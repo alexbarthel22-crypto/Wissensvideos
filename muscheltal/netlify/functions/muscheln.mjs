@@ -903,7 +903,9 @@ export default async (req) => {
     const a = Math.floor(Number(d.betrag));
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (!(a >= 1) || a > stand) return json({ ok: false, fehler: "Betrag", stand });
-    const id = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    // 26.11.: Spende gezielt für ein Bauprojekt („ziel“ = Bauplatz-Schlüssel, z. B. 1_2_-3) – Kennung endet dann auf „-Z<ziel>“
+    const ziel = /^[0-9]_-?[0-9]{1,2}_-?[0-9]{1,2}$/.test(String(d.ziel || "")) ? String(d.ziel) : "";
+    const id = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + (ziel ? "-Z" + ziel : "");
     await store.set("b/" + nm + "/spende/" + id + "/" + (-a), String(Date.now()));
     await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "/" + a, "1");
     // Erfolg „Inselfreund“ ab insgesamt 100 gespendeten Muscheln

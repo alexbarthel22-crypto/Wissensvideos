@@ -44,7 +44,10 @@ export default async (req) => {
       return json({ bonus, naechstes: z ? z + WOCHE : 0 });
     }
     if (new URL(req.url).searchParams.get("spenden")) return json({ bonus, spenden: await spenden() });
-    return json({ bonus });
+    // 26.11.: gezielte Spenden je Bauprojekt (Kennung „…-Z<ziel>“) – zählen zuerst für dieses Projekt
+    const ziel = {};
+    for (const k of await liste(store, "s/")) { const p = k.split("/"), i = String(p[2] || "").indexOf("-Z"); if (i >= 0) { const z = p[2].slice(i + 2); ziel[z] = (ziel[z] || 0) + (Number(p[p.length - 1]) || 0); } }
+    return json({ bonus, ziel });
   }
   if (req.method !== "POST") return json({ fehler: "Methode" }, 405);
   // Story-Bonus für die Inselkasse ist eingestellt (12.11.): keine neuen Buchungen mehr

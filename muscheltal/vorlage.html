@@ -811,7 +811,10 @@ const GEB=(I.gebaeude||[]).map(g=>{const [i,km]=g.key.split(':'),[k,m]=km.split(
 var KASSE=0;/* Inselkasse-Bonus vom Server (Story-Boni + Spenden) */
 // Bauprojekte mit Muschel-Preis: werden der Reihe nach aus der Inselkasse bezahlt (Kasse = 5 pro Einwohner + Boni/Spenden + Korrektur)
 const kasseStand=()=>Math.max(0,N*I.muscheln_pro_einwohner+KASSE+(I.kasse_korrektur||0));
-function bauIst(b){const L=I.baustellen||[];let k=kasseStand();for(const q of L){if(q.name===b.name)return Math.max(0,Math.min(q.preis,k));k-=q.preis;}return 0;}
+/* 26.11.: gezielte Spenden (KZIEL je Projekt) gehen zuerst an ihr Projekt; der Rest der Kasse füllt die Projekte der Reihe nach. Zu viel Gezieltes fließt in die Kasse zurück. */
+var KZIEL={};const zielKey=b=>String(b.key||b.name).replace(':','_').replace(',','_').replace(/[^0-9a-z_-]/gi,'');
+function bauVert(){const L=I.baustellen||[],out=new Map();let k=kasseStand();for(const q of L){const z=KZIEL[zielKey(q)]||0;k-=Math.min(z,q.preis);}for(const q of L){const z=Math.min(q.preis,KZIEL[zielKey(q)]||0),t=Math.max(0,Math.min(q.preis-z,k));k-=t;out.set(q.name,z+t);}return out;}
+function bauIst(b){return bauVert().get(b.name)||0;}
 const BAU=(I.baustellen||[]).map(b=>{if(b.ort==='steg'){const a=PIER_A,ca=Math.cos(a),sa=Math.sin(a),[ox,oy]=PIER0,len=170,w=18,ex=ox+ca*len,ey=oy+sa*len,xs=[ox-w,ox+w,ex-w,ex+w],ys=[oy-w,oy+w,ey-w,ey+w];
   return{...b,v:MAIN,steg:true,ox,oy,ang:a,len,w,inr:(x,y)=>{const dx=x-ox,dy=y-oy,u=dx*ca+dy*sa,v=-dx*sa+dy*ca;return u>-4&&u<len+2&&Math.abs(v)<w+2;},x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys),cx:(ox+ex)/2,cy:(oy+ey)/2,sx:ox+ca*(len+20),sy:oy+sa*(len+20)};}
  const [i,km]=b.key.split(':'),[k,m]=km.split(',').map(Number),v=ISL[+i],x0=v.x+(5*k+1)*S-9,x1=v.x+(5*k+4)*S+9,y0=v.y+(4*m+1)*S*.9-8,y1=v.y+(4*m+3)*S*.9+8;return{...b,v,k,m,x0,x1,y0,y1,cx:(x0+x1)/2,cy:(y0+y1)/2};});
@@ -5765,7 +5768,7 @@ function passBild(p){const W2=1080,H2=1920,cv=document.createElement('canvas');c
 // Inselkasse: Grundbetrag (5 pro Einwohner) + Bonus aus geteilten Storys (Server, Netlify-Funktion)
 const WOCHE=7*864e5;
 const kasseZeigen=()=>{$('nMu').textContent=fmt(kasseStand());};
-nachStart(()=>fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.bonus>=0){KASSE=d.bonus;kasseZeigen();}}).catch(()=>{}));
+nachStart(()=>fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.bonus>=0){KASSE=d.bonus;KZIEL=d.ziel||{};kasseZeigen();}}).catch(()=>{}));
 const shareKey=p=>'mt-story-'+p.name.toLowerCase();
 const naechster=p=>{try{return(+localStorage.getItem(shareKey(p))||0)+WOCHE;}catch(e){return 0;}};
 const datum=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
@@ -6315,16 +6318,21 @@ function mkLoginPop(){const me=mkMe(),d=MK.d;if(!me||!d)return;const s=d.serie,J
 // ---------- Spenden an die Inselkasse ----------
 let KSP=0;
 const mkProjekt=()=>(I.baustellen||[]).find(b=>bauIst(b)<b.preis)||(I.baustellen||[])[0]||null;
-function mkSpende(){const me=mkMe(),d=MK.d;if(!me||!d){return;}const b=mkProjekt(),st=d.stand;
- const opt=(v,l)=>'<button type="button" class="sopt" data-v="'+v+'"'+(st<(v==='alle'?1:+v)?' disabled':'')+'>'+l+'</button>';
- popup('<div class="big">💛</div><h2>An die Inselkasse spenden</h2><p style="margin:0">Mit deinen Muscheln wachsen die Bauprojekte von Muschel-Tal.</p>'+(b?mkZiel(b,0):'')
-  +'<div class="sopts">'+opt(1,'1&nbsp;🐚')+opt(10,'10&nbsp;🐚')+opt('alle','Alle')+'<button type="button" class="sopt" data-v="frei">✏️ Betrag</button></div><input class="sin" id="mksin" type="number" min="1" max="'+st+'" inputmode="numeric" placeholder="Betrag" hidden>'
+/* mkSpende(): ohne Angabe Auswahl, wohin die Muscheln gehen (bei mehreren offenen Projekten); mkSpende(null) = Inselkasse der Reihe nach; mkSpende(projekt) = gezielt für dieses Projekt */
+function mkSpende(t){const me=mkMe(),d=MK.d;if(!me||!d){return;}
+ const U=(I.baustellen||[]).filter(q=>bauIst(q)<q.preis);
+ if(t===undefined&&U.length>=2){popup('<div class="big">💛</div><h2>Wofür möchtest du spenden?</h2><p style="margin:0 0 6px">Such dir ein Bauprojekt aus – deine Muscheln gehen direkt dorthin.</p>'+U.map((q,i)=>'<button class="lbtn" type="button" data-sz="'+i+'" style="margin-top:8px">'+esc(q.emoji+' '+q.name)+' <small style="opacity:.8">· noch '+fmt(q.preis-bauIst(q))+'&nbsp;🐚</small></button>').join('')+'<button class="cbtn" type="button" data-sz="k" style="margin-top:10px">🏝️ Der Reihe nach (Inselkasse)</button>');
+  document.querySelectorAll('[data-sz]').forEach(x=>x.onclick=()=>mkSpende(x.dataset.sz==='k'?null:U[+x.dataset.sz]));return;}
+ const ziel=t&&U.includes(t)?t:null,b=ziel||mkProjekt(),max=ziel?Math.min(d.stand,ziel.preis-bauIst(ziel)):d.stand,st=d.stand;
+ const opt=(v,l)=>'<button type="button" class="sopt" data-v="'+v+'"'+(max<(v==='alle'?1:+v)?' disabled':'')+'>'+l+'</button>';
+ popup('<div class="big">💛</div><h2>'+(ziel?'Für '+esc(ziel.emoji+' '+ziel.name)+' spenden':'An die Inselkasse spenden')+'</h2><p style="margin:0">'+(ziel?'Deine Muscheln gehen direkt an dieses Bauprojekt.':'Mit deinen Muscheln wachsen die Bauprojekte von Muschel-Tal – eins nach dem anderen.')+'</p>'+(b?mkZiel(b,0):'')
+  +'<div class="sopts">'+opt(1,'1&nbsp;🐚')+opt(10,'10&nbsp;🐚')+opt('alle','Alle')+'<button type="button" class="sopt" data-v="frei">✏️ Betrag</button></div><input class="sin" id="mksin" type="number" min="1" max="'+max+'" inputmode="numeric" placeholder="Betrag" hidden>'
   +'<div class="lverm"><span>Dein Vermögen</span><b id="mkvv">'+fmt(st)+'&nbsp;🐚</b></div><button class="lbtn" type="button" id="mksgo" disabled>💛 Spenden</button>');
- let wert=0;const upd=()=>{$('mkvv').innerHTML=wert?fmt(st)+'&nbsp;→&nbsp;'+fmt(st-wert)+'&nbsp;🐚':fmt(st)+'&nbsp;🐚';$('mksgo').disabled=!(wert>=1&&wert<=st);$('mksgo').innerHTML=wert?'💛 '+fmt(wert)+'&nbsp;🐚 spenden':'💛 Spenden';};
- document.querySelectorAll('.sopt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.sopt').forEach(x=>x.classList.toggle('on',x===o));const v=o.dataset.v;$('mksin').hidden=v!=='frei';wert=v==='alle'?st:v==='frei'?Math.floor(+$('mksin').value||0):+v;if(v==='frei')$('mksin').focus();upd();});
- $('mksin').oninput=()=>{wert=Math.max(0,Math.min(st,Math.floor(+$('mksin').value||0)));upd();};
- $('mksgo').onclick=async()=>{const g=$('mksgo');g.disabled=true;g.textContent='⏳ Einen Moment …';const r=await mk('spende',{betrag:wert});if(!r||!r.ok){g.disabled=false;g.textContent='Bitte nochmal versuchen';return;}
-  KSP+=wert;KASSE+=wert;kasseZeigen();if(typeof r.stand==='number')MK.d.stand=r.stand;else MK.d.stand-=wert;mkAktuell();setTimeout(()=>mkStand().then(mkAktuell),1500);if(r.freund){const n=me.name.toLowerCase();(ERFS[n]=ERFS[n]||{}).FREUND=Date.now();}
+ let wert=0;const upd=()=>{$('mkvv').innerHTML=wert?fmt(st)+'&nbsp;→&nbsp;'+fmt(st-wert)+'&nbsp;🐚':fmt(st)+'&nbsp;🐚';$('mksgo').disabled=!(wert>=1&&wert<=max);$('mksgo').innerHTML=wert?'💛 '+fmt(wert)+'&nbsp;🐚 spenden':'💛 Spenden';};
+ document.querySelectorAll('.sopt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.sopt').forEach(x=>x.classList.toggle('on',x===o));const v=o.dataset.v;$('mksin').hidden=v!=='frei';wert=v==='alle'?max:v==='frei'?Math.min(max,Math.floor(+$('mksin').value||0)):+v;if(v==='frei')$('mksin').focus();upd();});
+ $('mksin').oninput=()=>{wert=Math.max(0,Math.min(max,Math.floor(+$('mksin').value||0)));upd();};
+ $('mksgo').onclick=async()=>{const g=$('mksgo');g.disabled=true;g.textContent='⏳ Einen Moment …';const r=await mk('spende',ziel?{betrag:wert,ziel:zielKey(ziel)}:{betrag:wert});if(!r||!r.ok){g.disabled=false;g.textContent='Bitte nochmal versuchen';return;}
+  KSP+=wert;KASSE+=wert;if(ziel){const zk=zielKey(ziel);KZIEL[zk]=(KZIEL[zk]||0)+wert;}kasseZeigen();if(typeof r.stand==='number')MK.d.stand=r.stand;else MK.d.stand-=wert;mkAktuell();setTimeout(()=>mkStand().then(mkAktuell),1500);if(r.freund){const n=me.name.toLowerCase();(ERFS[n]=ERFS[n]||{}).FREUND=Date.now();}
   popup('<div class="big">💛🏝️</div><h2>Danke, '+esc(me.name)+'!</h2><p style="margin:0 0 4px">Du hast <b>'+fmt(wert)+'&nbsp;🐚</b>'+(b?' für '+esc(b.emoji+' '+b.name):' für die Inselkasse')+' gespendet.</p>'+(b?mkZiel(b,0):'')+(r.freund?'<div class="lverm" style="background:#fff3b0"><span>🏅 Neuer Erfolg: Inselfreund</span><b>+10&nbsp;🐚</b></div>':'')+'<div class="lverm"><span>Dein Vermögen</span><b>'+fmt(MK.d.stand)+'&nbsp;🐚</b></div><button class="lbtn" type="button" id="mksshare">📲 Spende in der Story teilen</button>');
   $('mksshare').onclick=()=>mkTeilen(me,wert,b);};}
 function mkZiel(b,extra){const soll=b.preis,ist=Math.min(soll,bauIst(b)+extra),pr=Math.floor(ist*1000/soll)/10;
@@ -6598,7 +6606,7 @@ async function rangTeilen(btn){const E=RANGART==='e',d=E?RANGE.d:RANG.d,EH=E?' �
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-rang],a[href="#rangliste"]');if(!a)return;ev.preventDefault();const k=a.dataset.rang;if(k==='zu')rangZu();else if(k==='teilen')rangTeilen(a);else if(k==='m'||k==='e'){RANGART=k;rangSeite();}else{history.replaceState(null,'','#rangliste');rangSeite();}});
 if(location.hash==='#rangliste')setTimeout(rangSeite,600);
 /* 💛 Spenden direkt von der Bauprojekte-Seite (bau.html → ./#spenden) */
-if(location.hash==='#spenden')setTimeout(async()=>{history.replaceState(null,'',location.pathname+location.search);if(!mitmachen('💛','An die Inselkasse spenden'))return;if(!MK.d)await mkStand();mkSpende();},900);
+if(/^#spenden(=|$)/.test(location.hash))setTimeout(async()=>{const zk=decodeURIComponent(location.hash.split('=')[1]||''),t=zk?(I.baustellen||[]).find(q=>zielKey(q)===zk):undefined;history.replaceState(null,'',location.pathname+location.search);if(!mitmachen('💛','Muscheln spenden'))return;if(!MK.d)await mkStand();mkSpende(t);},900);
 // ================= Geheimcode aus dem Video (nur mit verknüpftem Namen; Server prüft Tag und Einmaligkeit) =================
 {const a=$('codeacc');if(a){a.href=ACCURL;a.textContent=ACC;}}
 document.addEventListener('submit',async ev=>{const f=ev.target.closest('form[data-code]');if(!f)return;ev.preventDefault();const box=f.parentNode,msg=box.querySelector('.codemsg'),inp=f.querySelector('input'),btn=f.querySelector('button'),code=inp.value.trim();
