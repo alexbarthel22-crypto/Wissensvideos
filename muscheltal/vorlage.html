@@ -6597,6 +6597,8 @@ async function rangTeilen(btn){const E=RANGART==='e',d=E?RANGE.d:RANG.d,EH=E?' �
  }catch(e){}btn.innerHTML=lab;}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-rang],a[href="#rangliste"]');if(!a)return;ev.preventDefault();const k=a.dataset.rang;if(k==='zu')rangZu();else if(k==='teilen')rangTeilen(a);else if(k==='m'||k==='e'){RANGART=k;rangSeite();}else{history.replaceState(null,'','#rangliste');rangSeite();}});
 if(location.hash==='#rangliste')setTimeout(rangSeite,600);
+/* 💛 Spenden direkt von der Bauprojekte-Seite (bau.html → ./#spenden) */
+if(location.hash==='#spenden')setTimeout(async()=>{history.replaceState(null,'',location.pathname+location.search);if(!mitmachen('💛','An die Inselkasse spenden'))return;if(!MK.d)await mkStand();mkSpende();},900);
 // ================= Geheimcode aus dem Video (nur mit verknüpftem Namen; Server prüft Tag und Einmaligkeit) =================
 {const a=$('codeacc');if(a){a.href=ACCURL;a.textContent=ACC;}}
 document.addEventListener('submit',async ev=>{const f=ev.target.closest('form[data-code]');if(!f)return;ev.preventDefault();const box=f.parentNode,msg=box.querySelector('.codemsg'),inp=f.querySelector('input'),btn=f.querySelector('button'),code=inp.value.trim();

@@ -802,6 +802,12 @@
       "emoji": "🏨",
       "preis": 1750,
       "bewohner": 1000
+    },
+    {
+      "key": "1:2,-3",
+      "name": "Möbel & Möwen",
+      "emoji": "🛋️",
+      "preis": 1650
     }
   ],
   "erfolg_entzug_alle": {

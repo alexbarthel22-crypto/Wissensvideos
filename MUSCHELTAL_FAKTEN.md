@@ -657,3 +657,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Story 26.11. (`videos/muscheltal-story-sunken/`, ~15 s)
 - Sunken Pearl (neues Gebäude) im Sonnenuntergang, Fähre „Seestern“ fährt los, Aufruf: Freunde einladen → Nachbarn werden, „Das Spiel beginnt bald“. Keine Zahlen genannt (Stand Homepage 26.11.: 812 Einwohner).
+- **🛋️ Möbel & Möwen (26.11., Möbelhaus):** neues Bauprojekt auf der **Kokos-Küste** (freier reservierter Bauplatz im Nordosten, Block [2,-3], grenzt an kein Gebäude; niemand musste umziehen). Kostet **1.650 🐚**, kommt in der Reihenfolge **nach Hotel Sandkorn** (bekommt erst Baufortschritt, wenn das Hotel bezahlt ist). Bauschild „MÖBEL & MÖWEN · IM BAU · X VON 1.650 MUSCHELN“. **Bauprojekte-Seite** hat oben neu den Knopf **„💛 Muscheln spenden“** (→ Karte mit Spenden-Fenster; ohne verknüpften Namen erst Mitmachen-Hinweis).

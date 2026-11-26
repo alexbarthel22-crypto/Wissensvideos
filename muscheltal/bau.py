@@ -524,13 +524,15 @@ def bauprojekte(sauber, insel, out):
 .bar i{display:block;height:100%;background:#2e9e5b}
 .zl{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:900}
 .bp u{display:block;margin-top:8px;font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
+.cta.spend{background:#ffd23f;color:var(--ink);margin:0 0 6px}
+.shint{font-size:13px;font-weight:800;color:#7a5a2b;text-align:center;margin:0 0 16px}
 </style>
 </head>
 <body>
 <header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird – bezahlt aus der Inselkasse, der Reihe nach. Jeder neue Bewohner bringt 5 🐚, Spenden helfen mit. Tipp auf ein Projekt, um auf der Karte hinzukommen.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
-""" + leer + "\n".join(teile) + """
+""" + ('<a class="cta spend" href="./#spenden">💛 Muscheln spenden</a><p class="shint">Deine Spende geht in die Inselkasse – damit wird ein Projekt nach dem anderen fertig.</p>' if teile else "") + leer + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
