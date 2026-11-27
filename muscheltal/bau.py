@@ -532,7 +532,7 @@ def bauprojekte(sauber, insel, out):
 </style>
 </head>
 <body>
-<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird – bezahlt aus der Inselkasse, der Reihe nach. Jeder neue Bewohner bringt 5 🐚, Spenden helfen mit. Tipp auf ein Projekt, um auf der Karte hinzukommen.</p>
+<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird. Jeder neue Bewohner bringt 5 🐚 in die Inselkasse – die bezahlt zuerst das oberste Projekt, dann das nächste. Mit einer Spende entscheidest du selbst, welches Projekt deine Muscheln bekommt.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
 """ + ('<p class="shint">Such dir aus, wohin deine Muscheln gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
