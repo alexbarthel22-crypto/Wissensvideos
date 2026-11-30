@@ -3329,7 +3329,32 @@ const DACHX={perlmutt:['#fbe3ef','#e6f4ff','#f6d9ff'],gold:['#fff6b8','#ffc21a',
 function dachFarbe(c,d,x,y){const g=DACHX[d];if(!g)return d;const G=c.createLinearGradient(x-9,y-12,x+9,y+2);G.addColorStop(0,g[0]);G.addColorStop(.5,g[1]);G.addColorStop(1,g[2]);return G;}
 function dachGlanz(c,d,x,y){if(d==='sterne'){c.fillStyle='#fff6c0';for(let k=0;k<7;k++){c.beginPath();c.arc(x-6+hash(k,7)*12,y-8+hash(k,9)*8*(1-Math.abs(hash(k,7)-.5)),.32,0,TAU);c.fill();}}
  else if((d==='diamant'||d==='gold'||d==='perlmutt')&&!REDUCED){const ph=(T*.35+x*.01)%1;c.fillStyle=`rgba(255,255,255,${Math.sin(ph*Math.PI)*.9})`;c.beginPath();const sx=x-4+ph*6,sy=y-7+ph*3;c.moveTo(sx,sy-1.2);c.lineTo(sx+.3,sy-.3);c.lineTo(sx+1.2,sy);c.lineTo(sx+.3,sy+.3);c.lineTo(sx,sy+1.2);c.lineTo(sx-.3,sy+.3);c.lineTo(sx-1.2,sy);c.lineTo(sx-.3,sy-.3);c.fill();}}
-function hutExtras(c,q,A,x,y,px,oben){if(!A||px<=10)return;const t=REDUCED?0:T;c.save();
+// 🎄 1.12.: Im Dezember sind alle Inseln festlich geschmückt (ohne Schnee): Lichterketten + Kränze an den Hütten, Girlanden an den Läden, Kranz + Bäumchen am Palast, Lichterringe um die Plätze, Lichter am Vorplatz von Sunken Pearl
+const XMB=['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a','#ff8ad8'];
+function xmasHut(c,x,y,px){if(!ADVOFFEN||px<=4)return;// Lichterkette unter dem Dach + Kranz an der Tür (ruhend gezeichnet)
+ c.strokeStyle='rgba(30,80,40,.9)';c.lineWidth=.3;c.beginPath();for(let k=0;k<=9;k++){const u=k/9,xx=x-9+u*18,yy=y+1.2+Math.sin(u*Math.PI*3)*.6;k?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();
+ for(let k=0;k<=9;k++){const u=k/9;c.fillStyle=XMB[(k+Math.round(x))%5];c.beginPath();c.arc(x-9+u*18,y+1.6+Math.sin(u*Math.PI*3)*.6,.42,0,TAU);c.fill();}
+ c.strokeStyle='#2f8a4a';c.lineWidth=.55;c.beginPath();c.arc(x,y+2.9,.85,0,TAU);c.stroke();c.fillStyle='#e8433c';c.beginPath();c.arc(x,y+3.7,.3,0,TAU);c.fill();}
+function xmasGirlande(c,x0,y0,w,t,seed){c.strokeStyle='#2f8a4a';c.lineWidth=1.1;c.beginPath();const n=Math.max(2,Math.round(w/8));for(let k=0;k<n;k++){const a=x0+k*w/n,b=x0+(k+1)*w/n;c.moveTo(a,y0);c.quadraticCurveTo((a+b)/2,y0+2.4,b,y0);}c.stroke();
+ for(let k=0;k<=n*3;k++){const u=k/(n*3),xx=x0+u*w,sub=(u*n)%1,yy=y0+Math.sin(sub*Math.PI)*1.7;const on=Math.sin(t*3+k+seed)>-.3;c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.6)';c.beginPath();c.arc(xx,yy+.6,.42,0,TAU);c.fill();}
+ for(let k=0;k<=n;k++){c.fillStyle='#e8433c';c.beginPath();c.arc(x0+k*w/n,y0,.55,0,TAU);c.fill();}}
+function xmasBaum(c,x,y,s,t){c.fillStyle='rgba(0,0,0,.15)';c.beginPath();c.ellipse(x+1*s,y+.5*s,5*s,1.4*s,0,0,TAU);c.fill();c.fillStyle='#c0262d';c.fillRect(x-2*s,y-2*s,4*s,2*s);c.fillStyle='#6b3f1d';c.fillRect(x-.6*s,y-3*s,1.2*s,1.2*s);
+ for(let k=0;k<3;k++){const yy=y-3*s-k*3*s,w=(5-k*1.3)*s;c.fillStyle=k%2?'#2f8a4a':'#237a3e';c.beginPath();c.moveTo(x-w,yy);c.lineTo(x,yy-4.4*s);c.lineTo(x+w,yy);c.closePath();c.fill();}
+ for(let k=0;k<8;k++){const on=Math.sin(t*3+k)>-.2;c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.5)';c.beginPath();c.arc(x+(hash(k,951)-.5)*7*s*(1-k/10),y-4*s-k*1.1*s,.45*s,0,TAU);c.fill();}
+ c.fillStyle='#ffd23f';c.beginPath();for(let k=0;k<10;k++){const r=(k%2?.6:1.4)*s,a=k/10*TAU-Math.PI/2;c.lineTo(x+Math.cos(a)*r,y-13.4*s+Math.sin(a)*r);}c.fill();}
+function xmasRing(c,cx,cy,rx,ry,n,t){const P=[];for(let k=0;k<n;k++){const a=k/n*TAU;P.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}
+ c.strokeStyle='#2f8a4a';c.lineWidth=1.2;c.beginPath();for(let k=0;k<n;k+=8){const [x0,y0]=P[k],[x1,y1]=P[(k+8)%n];c.moveTo(x0,y0-6);c.quadraticCurveTo((x0+x1)/2,(y0+y1)/2-1.5,x1,y1-6);}c.stroke();
+ for(let k=0;k<n;k++){const [x,y]=P[k],u=(k%8)/8,on=Math.sin(t*2.6+k*.9)>-.35;if(k%8===0){c.fillStyle='#2a1b12';c.fillRect(x-.5,y-6,1,6);c.fillStyle='#e8433c';c.beginPath();c.arc(x,y-6.4,1.2,0,TAU);c.fill();continue;}
+  c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.55)';c.beginPath();c.arc(x,y-6+Math.sin(u*Math.PI)*2.2+.9,1,0,TAU);c.fill();}}
+function xmasWelt(c){if(!ADVOFFEN||S*cam.z<4)return;const t=REDUCED?0:T;
+ if(MAIN.open!==false)xmasRing(c,MAIN.x,MAIN.y,(MAIN.plaza||128)-4,((MAIN.plaza||128)-4)*.92,96,t);
+ if(KOKV&&KOKV.open)xmasRing(c,KOKV.x,KOKV.y,(KOKV.plaza||112)-16,((KOKV.plaza||112)-16)*.92,80,t);
+ {for(let k=0;k<=30;k++){const a=Math.PI*(k/30),x=SPL.X+Math.cos(a)*(SPL.PRX-3),y=SPL.Y+SPL.PY+Math.sin(a)*(SPL.PRY-3),on=Math.sin(t*3+k)>-.3;c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.55)';c.beginPath();c.arc(x,y-1,.55,0,TAU);c.fill();}}}
+function xmasPalast(c){if(!ADVOFFEN)return;const t=REDUCED?0:T,P=PAL_S;c.save();c.scale(P,P);
+ xmasGirlande(c,-46,10.6,92,t,1);xmasGirlande(c,-36,2.4,72,t,2);
+ c.strokeStyle='#2f8a4a';c.lineWidth=1.3;c.beginPath();c.arc(0,-6,3.2,0,TAU);c.stroke();for(let k=0;k<6;k++){const a=k/6*TAU;c.fillStyle='#e8433c';c.beginPath();c.arc(Math.cos(a)*3.2,-6+Math.sin(a)*3.2,.45,0,TAU);c.fill();}c.fillStyle='#c0262d';c.beginPath();c.moveTo(0,-2.8);c.lineTo(-1.4,-1.4);c.lineTo(-.6,-2.9);c.lineTo(.6,-2.9);c.lineTo(1.4,-1.4);c.fill();
+ for(const s2 of[-1,1])xmasBaum(c,s2*31,9.6,.55,t);c.restore();}
+function hutExtras(c,q,A,x,y,px,oben){xmasHut(c,x,y,px);if(!A||px<=10)return;const t=REDUCED?0:T;c.save();
  if(A.fahne&&!(q.name&&AMT[q.name.toLowerCase()])){const [m,fc]=teil(A.fahne);c.strokeStyle='#2a1b12';c.lineWidth=.6;c.beginPath();c.moveTo(x,y-oben);c.lineTo(x,y-oben-7);c.stroke();const w=Math.sin(t*3+x)*.4;c.fillStyle=FX(fc);c.beginPath();c.moveTo(x,y-oben-7);c.quadraticCurveTo(x+3,y-oben-7.6+w,x+6,y-oben-7+w);c.lineTo(x+6,y-oben-3.2+w);c.quadraticCurveTo(x+3,y-oben-3.8+w,x,y-oben-3.2);c.closePath();c.fill();c.strokeStyle='rgba(42,27,18,.5)';c.lineWidth=.25;c.stroke();c.textAlign='center';c.textBaseline='middle';c.font='3px sans-serif';c.fillText(m,x+3,y-oben-5.1+w*.5);if(glaenzt(fc))funkel(c,x+4.6,y-oben-6.2+w,.6,x);}
  if(A.deko){const [d,dc]=teil(A.deko);dekoZ(c,d,dc,x-8.4,y+6.6);}
  c.restore();}
@@ -4866,6 +4891,7 @@ const DEKO={tierheim:{cat:'#f2a24e',bird:'#a07850',fl:['#ff8fb8','#ffd23f']},nag
 function gebDeko(c,g){if(S*cam.z<9)return;const D=DEKO[g.typ];if(!D)return;const t=T,nl=nightLevel(),seed=g.cx*.13+g.cy*.07;let [bx,by,bw]=signBox0(g);if(g.typ==='acai'){bx=-26;by=-26.4;bw=40;}else if(g.typ==='baeckerei'){bx=-14;by=-33;bw=28;}else if(g.typ==='nagel'){bx=-15;by=-38;bw=30;}
  // Katze döst auf dem Schild, Spatzen hüpfen daneben (Strandbar: Möwen)
  if(D.cat)katze(c,bx+bw-4.2,by+.15,D.cat,t+seed,nl);
+ if(ADVOFFEN)xmasGirlande(c,bx,by-.2,bw,t,seed);
  if(nl<.6)for(let k=0;k<(g.typ==='strandbar'?2:2);k++)vogel(c,bx+3.2+k*3.4,by+.15,D.bird,seed+k*2.3,t);
  // Schmetterlinge über dem Gelände (tags) bzw. Glühwürmchen (nachts) – in der Luft, kein Hindernis
  const W2=(g.x1-g.x0)/2,H2=(g.y1-g.y0)/2;for(let k=0;k<3;k++){const ph=seed+k*1.9,x=Math.sin(t*.23+ph)*W2*.7,y=Math.cos(t*.17+ph*1.3)*H2*.55-4;
@@ -5221,7 +5247,7 @@ function draw(){/* Selbstheilung: ungültige Kamera-/Spielerwerte (NaN) zurücks
  for(const v of ISL){if(!visR(v.x,v.y,v.R+80)||(GROWV&&v!==GROWV))continue;
   c.lineWidth=2.2;for(let k=0;k<3;k++){const ph=REDUCED?k/3:(T*.18*WFg+k/3)%1;c.strokeStyle=`rgba(255,255,255,${(1-ph)*.5})`;shape(c,v,12+ph*34,1.5*WFg,T+k);c.stroke();}
   c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.6;shape(c,v,11,1.2*WFg,T*1.4);c.stroke();
-  if(v.i===0){palDraw(c);if(PJ)beachbar(c);}else{landmark(c,v,nl);if(v.i===1&&v.open&&z*S>5)kokosLive(c,v,nl);}
+  if(v.i===0){palDraw(c);try{xmasPalast(c);}catch(e){}if(PJ)beachbar(c);}else{landmark(c,v,nl);if(v.i===1&&v.open&&z*S>5)kokosLive(c,v,nl);}
   if(z*S>5){for(const t of v.palms)if(vis(t.x,t.y))palm(c,t);}else{c.fillStyle='#3a9e4a';for(const t of v.palms)c.fillRect(t.x-2.5,t.y-2.5,5,5);}
   if(!v.open&&v.i)nebelZ(c,v);// noch gesperrte Insel: dichter, fest stehender Nebel
   if(GROWK!=null&&GROWV===v&&v.i&&GROWK<.12){c.fillStyle=`rgba(245,248,252,${.85*(1-GROWK/.12)})`;shape(c,v,30);c.fill();}}
@@ -6752,7 +6778,7 @@ setInterval(()=>{if(!WK.on){const b=$('mkact');if(b)b.remove();return;}mkNahe();
 {const _we=walkEnd;walkEnd=function(){_we();MK.hin=null;const c=$('mkchip');if(c)c.hidden=true;const s=$('mksheet');if(s)s.hidden=true;const b=$('mkact');if(b)b.remove();};}
 {const _ge=gibErf;gibErf=function(p,k){const r=_ge(p,k);if(r&&mkOwn(p))mk('erf',{key:k});return r;};}
 {const _sel=select;select=function(p,doFly){_sel(p,doFly);if(p&&mkOwn(p))(MK.d?Promise.resolve(MK.d):mkStand()).then(()=>{mkCard();setTimeout(()=>mkLoginCheck(),1400);});else mkCard();};}
-{const _d=draw;draw=function(){_d();mkShellDraw(ctx);{const c=ctx;c.save();world(c);try{mwZeichnen(c);}catch(e){}try{ptZeichnen(c);}catch(e){}c.restore();}mkOver();};}
+{const _d=draw;draw=function(){_d();mkShellDraw(ctx);{const c=ctx;c.save();world(c);try{mwZeichnen(c);}catch(e){}try{if(GROWK==null)xmasWelt(c);}catch(e){}try{ptZeichnen(c);}catch(e){}c.restore();}mkOver();};}
 if(mkClaim())mkStand();
 
 // ================= Muschel-Rangliste (Top 10 der verknüpften Namen nach Muschel-Vermögen) =================
