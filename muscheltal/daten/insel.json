@@ -121,8 +121,8 @@
     [
       "24.11.2026",
       "🎖️",
-      "Neue Ämter: @luana.mus1c und @marietayheld15",
-      "Live im Video gewählt: @luana.mus1c ist neue Bürgermeister/in von Muschel-Tal, @marietayheld15 übernimmt die Palast-Leitung und zieht in den Muschelpalast. Danke an @sophia.tsnr und @mxlan084 für ihre Amtszeit!"
+      "Neue Ämter: @luana.mus1c",
+      "Live im Video gewählt: @luana.mus1c ist neue Bürgermeister/in von Muschel-Tal. Danke an @sophia.tsnr und @mxlan084 für ihre Amtszeit!"
     ],
     [
       "24.11.2026",
@@ -362,7 +362,7 @@
       "8.11.2026",
       "🥙",
       "Die Dönerbude hat eröffnet",
-      "Geleitet von @lotta.fsthff, mit @alana_wbr und @em1lia.brn im Team. Alle drei wohnen jetzt direkt in der Dönerbude."
+      "Geleitet von @lotta.fsthff, mit @alana_wbr im Team. Beide wohnen jetzt direkt in der Dönerbude."
     ],
     [
       "8.11.2026",
@@ -433,11 +433,6 @@
       "Muschelpalast",
       "2026-11-30T12:00"
     ],
-    "marietayheld15": [
-      "Palast-Leitung",
-      "Muschelpalast",
-      "2026-11-30T12:00"
-    ],
     "swg.seliii": [
       "Team",
       "Tierheim Pfotenkuss"
@@ -475,10 +470,6 @@
       "Dönerbude"
     ],
     "alana_wbr": [
-      "Team",
-      "Dönerbude"
-    ],
-    "em1lia.brn": [
       "Team",
       "Dönerbude"
     ],
@@ -659,13 +650,8 @@
     ]
   },
   "wohnorte": {
-    "marietayheld15": [
-      "Muschelpalast",
-      "2026-11-30T12:00"
-    ],
     "lotta.fsthff": "Dönerbude",
     "alana_wbr": "Dönerbude",
-    "em1lia.brn": "Dönerbude",
     "paulepfpgfn": "Strandbar",
     "khmr.496": "Strandbar",
     "prvt.lott1": [
@@ -967,6 +953,21 @@
       "chayenne.k05",
       "chayenne.kie",
       "2026-11-25"
+    ],
+    [
+      "alex_mucc13",
+      "alex_mca13",
+      "2026-11-30"
+    ],
+    [
+      "just.me.and.mythoughtss",
+      "in.laura.wetrust",
+      "2026-11-30"
+    ],
+    [
+      "c.prvttt",
+      "charlotte_nnxx",
+      "2026-11-30"
     ]
   ]
 }
