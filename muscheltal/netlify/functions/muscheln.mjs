@@ -920,7 +920,7 @@ export default async (req) => {
     const nach = Math.floor(Number(d.nach)), ab = INSEL_AB || [];
     if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Advent Atoll (nur im Dezember)
     if (nach !== 99 && nach !== 98 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl (immer erreichbar)
-    const heim = INSEL && INSEL[nm] === nach, preis = heim ? 0 : 2;
+    const heim = INSEL && INSEL[nm] === nach, preis = heim || nach === 98 ? 0 : 2;// 🎄 Fahrt zum Advent Atoll ist geschenkt
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (preis > stand) return json({ ok: false, grund: "muscheln", stand });
     if (preis) {

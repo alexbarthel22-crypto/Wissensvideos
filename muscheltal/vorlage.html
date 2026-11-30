@@ -5916,16 +5916,16 @@ const SP_PREIS_C=[30,20,10];/* Wochenpreis Platz 1–3 (wie auf dem Server) */
 const spWert=(s,v)=>SPIELE[s].art==='zeit'?(v/1000).toFixed(1).replace('.',',')+' s':SPIELE[s].art==='hoehe'?'Höhe '+fmt(v):fmt(v);
 let GPEIN=null;function gpEingang(){if(GPEIN)return GPEIN;let y=GP.Y+60,last=null;for(;y>GP.y0;y-=1){if(canWalk(GP.X,y-4.4))last=y;else if(last)break;}GPEIN={x:GP.X,y:(last||GP.Y+30)};return GPEIN;}
 // ---------- ⛵ Bootsfahrt: vom Anleger der aktuellen Insel zu jedem anderen freigespielten Anleger ----------
-// Nur beim Erkunden direkt am Anleger. Fremde Insel 2 🐚 (gehen in die Inselkasse), nach Hause kostenlos. Das Schiff vom
+// Nur beim Erkunden direkt am Anleger. Fremde Insel 2 🐚 (gehen in die Inselkasse), nach Hause und zum Advent Atoll kostenlos. Das Schiff vom
 // Start-Anleger fährt sichtbar zum Ziel-Anleger (schnell, ohne Eingriff), legt an, setzt dich ab und fährt zurück.
 const BOOTSL=21,BOOTSB=6.4;
 const stegKopf=g=>g.pt(g.L-g.hl/2,0);
 const amSteg=()=>{if(!WK.on||BOOT)return null;const L=WK.L||{h:1},fy=WK.y+4.4*(L.h||1);for(const g of STEGE){if(!g.v.open)continue;const [x,y]=stegKopf(g);if(Math.hypot(WK.x-x,fy-y)<g.hw+3)return g;}return null;};
 function bootFrag(){const g=amSteg();if(!g)return;if(!mkOwn(WK.me)){mitmachen('⛵','Bootsfahrt');return;}
  const heim=WK.me.isl?WK.me.isl.i:0,stand=MK.d?MK.d.stand||0:0,ziele=STEGE.filter(h=>h!==g);
- const zu=ziele.filter(h=>!h.v.open).length,zeile=h=>{const v=h.v;if(!v.open)return '';const frei=v.i===heim,zuWenig=!frei&&stand<2;
-  return '<button class="cbtn'+(zuWenig?'':' hot')+'" type="button" data-boot="'+v.i+'"'+(zuWenig?' disabled':'')+'>'+esc(v.emoji||'🏝️')+' '+esc(v.name)+' · '+(frei?'kostenlos 🏠':'2 🐚')+(MK.hin&&MK.hin.z&&MK.hin.z.ueber===v.i?' 🎯':'')+'</button>';};
- popup('<div class="big">⛵</div><h2>Wohin möchtest du fahren?</h2><p>Die Fähre „Seestern“ bringt dich zum Anleger an der Südküste der Insel.</p><div class="bootl">'+ziele.map(zeile).join('')+'</div>'+(zu?'<p class="cft">🔒 '+zu+' weitere Insel'+(zu>1?'n werden':' wird')+' mit mehr Einwohnern freigespielt</p>':'')+'<p class="cft">Du hast '+fmt(stand)+' 🐚'+(stand<2&&ziele.some(h=>h.v.open&&h.v.i!==heim)?' – für eine fremde Insel brauchst du 2 🐚':'')+'</p>'+(g.v.i===heim?'<p class="cft" style="margin-top:2px;font-size:12px">🏠 Rückfahrt zu deiner Insel immer kostenlos</p>':''));
+ const zu=ziele.filter(h=>!h.v.open).length,zeile=h=>{const v=h.v;if(!v.open)return '';const frei=v.i===heim,adv=v.i===ADVV.i/* 🎄 Advent Atoll: Fahrt geschenkt */,zuWenig=!frei&&!adv&&stand<2;
+  return '<button class="cbtn'+(zuWenig?'':' hot')+'" type="button" data-boot="'+v.i+'"'+(zuWenig?' disabled':'')+'>'+esc(v.emoji||'🏝️')+' '+esc(v.name)+' · '+(frei?'kostenlos 🏠':adv?'<s style="opacity:.7">2 🐚</s> kostenlos 🎁':'2 🐚')+(MK.hin&&MK.hin.z&&MK.hin.z.ueber===v.i?' 🎯':'')+'</button>';};
+ popup('<div class="big">⛵</div><h2>Wohin möchtest du fahren?</h2><p>Die Fähre „Seestern“ bringt dich zum Anleger an der Südküste der Insel.</p><div class="bootl">'+ziele.map(zeile).join('')+'</div>'+(zu?'<p class="cft">🔒 '+zu+' weitere Insel'+(zu>1?'n werden':' wird')+' mit mehr Einwohnern freigespielt</p>':'')+'<p class="cft">Du hast '+fmt(stand)+' 🐚'+(stand<2&&ziele.some(h=>h.v.open&&h.v.i!==heim&&h.v.i!==ADVV.i)?' – für eine fremde Insel brauchst du 2 🐚':'')+'</p>'+(g.v.i===heim?'<p class="cft" style="margin-top:2px;font-size:12px">🏠 Rückfahrt zu deiner Insel immer kostenlos</p>':''));
  document.querySelectorAll('[data-boot]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.boot,h=STEGE.find(q=>q.v.i===i);if(!h)return;b.disabled=true;b.textContent='⏳ Einen Moment …';
   const r=await mk('boot',{nach:i});if(!r||!r.ok){$('pg').hidden=true;mkToast(r&&r.grund==='muscheln'?'🐚 Für diese Fahrt brauchst du 2 Muscheln':'😕 Hat nicht geklappt – bitte nochmal');return;}
   if(MK.d&&typeof r.stand==='number'){MK.d.stand=r.stand;try{mkChip();}catch(e){}}$('pg').hidden=true;try{statEv('bootfahrt');}catch(e){}bootStart(g,h);});}
