@@ -1,5 +1,5 @@
 {
- "title": "Muschel-Tal – Vorgeschmack Regionen-Serie (Look wie Referenz: Drohnenflug im Abendlicht)",
+ "title": "Muschel-Tal – Haupt-Insel (Regionen-Serie, Drohnenflug im Abendlicht)",
  "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Achird, 1.05, ruhiger Erzähler)",
  "notes": "30.11. Vorgeschmack ~10 s: 3D-Modell im lila-goldenen Abendlicht, Anton-Schrift, Bauteil-Labels wie Referenz.",
  "lead_in": 0.0,
@@ -32,14 +32,18 @@
     },
     {
      "id": "L2",
-     "text": "812|=achthundertzwölf Bewohner – / jeder hat sein eigenes Haus."
+     "text": "498|=vierhundertachtundneunzig Hütten – / jede mit dem Namen / eines Followers."
     },
     {
      "id": "L3",
-     "text": "Und in der Mitte: / der Muschelpalast."
+     "text": "Dazwischen: die Dönerbude, / die Bäckerei, / das Tierheim / und die Strandbar."
     },
     {
      "id": "L4",
+     "text": "Und in der Mitte: / der Muschelpalast."
+    },
+    {
+     "id": "L5",
      "text": "Was bauen wir als Nächstes?"
     }
    ],

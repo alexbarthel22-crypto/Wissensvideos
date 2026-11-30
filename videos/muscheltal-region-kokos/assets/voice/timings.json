@@ -1,0 +1,322 @@
+{
+ "duration": 17.05,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.229
+    },
+    {
+     "display": "dieser",
+     "spoken": "dieser",
+     "color": null,
+     "group": 0,
+     "start": 0.229,
+     "end": 0.687
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 0.687,
+     "end": 1.136
+    },
+    {
+     "display": "wohnen",
+     "spoken": "wohnen",
+     "color": null,
+     "group": 1,
+     "start": 1.136,
+     "end": 1.594
+    },
+    {
+     "display": "314",
+     "spoken": "dreihundertvierzehn",
+     "color": null,
+     "group": 1,
+     "start": 1.594,
+     "end": 2.771
+    },
+    {
+     "display": "Follower.",
+     "spoken": "Follower.",
+     "color": null,
+     "group": 1,
+     "start": 2.771,
+     "end": 3.45
+    }
+   ],
+   "spoken": "Auf dieser Insel wohnen dreihundertvierzehn Follower.",
+   "start": 0.0,
+   "end": 3.45
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Jeder",
+     "spoken": "Jeder",
+     "color": null,
+     "group": 0,
+     "start": 3.67,
+     "end": 4.073
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 4.073,
+     "end": 4.271
+    },
+    {
+     "display": "seiner",
+     "spoken": "seiner",
+     "color": null,
+     "group": 0,
+     "start": 4.271,
+     "end": 4.682
+    },
+    {
+     "display": "eigenen",
+     "spoken": "eigenen",
+     "color": null,
+     "group": 1,
+     "start": 4.682,
+     "end": 5.283
+    },
+    {
+     "display": "Kokos-Hütte.",
+     "spoken": "Kokos-Hütte.",
+     "color": null,
+     "group": 1,
+     "start": 5.283,
+     "end": 6.09
+    }
+   ],
+   "spoken": "Jeder in seiner eigenen Kokos-Hütte.",
+   "start": 3.67,
+   "end": 6.09
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Nachts",
+     "spoken": "Nachts",
+     "color": null,
+     "group": 0,
+     "start": 6.31,
+     "end": 6.587
+    },
+    {
+     "display": "geht's",
+     "spoken": "geht's",
+     "color": null,
+     "group": 0,
+     "start": 6.587,
+     "end": 6.856
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 6.856,
+     "end": 7.098
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 0,
+     "start": 7.098,
+     "end": 7.348
+    },
+    {
+     "display": "Kokos-Club,",
+     "spoken": "Kokos-Club,",
+     "color": null,
+     "group": 0,
+     "start": 7.348,
+     "end": 8.1
+    },
+    {
+     "display": "tagsüber",
+     "spoken": "tagsüber",
+     "color": null,
+     "group": 1,
+     "start": 8.45,
+     "end": 9.073
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 9.073,
+     "end": 9.275
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 9.275,
+     "end": 9.485
+    },
+    {
+     "display": "Game",
+     "spoken": "Game",
+     "color": null,
+     "group": 1,
+     "start": 9.485,
+     "end": 9.89
+    },
+    {
+     "display": "Lagoon.",
+     "spoken": "Lagoon.",
+     "color": null,
+     "group": 1,
+     "start": 9.89,
+     "end": 10.31
+    }
+   ],
+   "spoken": "Nachts geht's in den Kokos-Club, tagsüber in die Game Lagoon.",
+   "start": 6.31,
+   "end": 10.31
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Dazu",
+     "spoken": "Dazu",
+     "color": null,
+     "group": 0,
+     "start": 10.53,
+     "end": 10.993
+    },
+    {
+     "display": "CocoCare,",
+     "spoken": "CocoCare,",
+     "color": null,
+     "group": 0,
+     "start": 10.993,
+     "end": 11.92
+    },
+    {
+     "display": "Coast_&_Cotton",
+     "spoken": "Coast",
+     "color": null,
+     "group": 1,
+     "start": 12.27,
+     "end": 12.575
+    },
+    {
+     "display": "and",
+     "spoken": "and",
+     "color": null,
+     "group": 1,
+     "start": 12.575,
+     "end": 12.859
+    },
+    {
+     "display": "Cotton",
+     "spoken": "Cotton",
+     "color": null,
+     "group": 1,
+     "start": 12.859,
+     "end": 13.428
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 13.428,
+     "end": 13.712
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 2,
+     "start": 13.712,
+     "end": 13.997
+    },
+    {
+     "display": "Kokos-Bad.",
+     "spoken": "Kokos-Bad.",
+     "color": null,
+     "group": 2,
+     "start": 13.997,
+     "end": 14.84
+    }
+   ],
+   "spoken": "Dazu CocoCare, Coast and Cotton und das Kokos-Bad.",
+   "start": 10.53,
+   "end": 14.84
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 0,
+     "start": 15.06,
+     "end": 15.303
+    },
+    {
+     "display": "bauen",
+     "spoken": "bauen",
+     "color": null,
+     "group": 0,
+     "start": 15.303,
+     "end": 15.562
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 0,
+     "start": 15.562,
+     "end": 15.805
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 0,
+     "start": 15.805,
+     "end": 16.048
+    },
+    {
+     "display": "Nächstes?",
+     "spoken": "Nächstes?",
+     "color": null,
+     "group": 0,
+     "start": 16.048,
+     "end": 16.55
+    }
+   ],
+   "spoken": "Was bauen wir als Nächstes?",
+   "start": 15.06,
+   "end": 16.55
+  }
+ ]
+}

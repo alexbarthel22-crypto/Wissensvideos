@@ -181,18 +181,30 @@ def IN(sel, t, d=.55):
 def OUTC(sel, t):
     return f'tl.to("{sel}", {{ opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }}, {t});'
 
-scene("s01", CIN, """      <div class="grain"></div>
+scene("s01", CIN + """
+    .lb b { font-size: 96px; } .lb i { font-size: 32px; }""", """
+      <div class="grain"></div>
       <div class="chip">MUSCHEL-TAL</div>
       <div id="h1" class="hd" style="top:330px;font-size:118px">AUF DIESER INSEL<br>WIRD <span class="y">GEBAUT</span>,<br>WAS IHR SAGT.</div>
-      <div id="l2" class="lb" style="top:330px"><b><span id="cn">0</span> BEWOHNER</b><i>498 Haupt-Insel · 314 Kokos-Küste</i></div>
-      <div id="c2" class="cap">Jeder hat sein <span class="y">eigenes Haus.</span></div>
-      <div id="l3" class="lb" style="top:330px"><b>MUSCHELPALAST</b><i>das Herz der Insel</i></div>
-      <div id="c3" class="cap">Und in der Mitte: der <span class="y">Muschelpalast.</span></div>
-      <div id="h4" class="hd" style="top:420px;font-size:124px">WAS BAUEN WIR<br><span class="y">ALS NÄCHSTES?</span></div>""",
-"""      const L2 = line("L2")[0], L3 = line("L3")[0], L4 = line("L4")[0];
-      """ + IN("#h1", .15, .7) + OUTC("#h1", "L2 - .4") + """
-      """ + IN("#l2", "L2 - .05") + """
-      count(tl, "#cn", 0, 812, L2, 1.4);
-      """ + IN("#c2", 'at("L2", "jeder") - .1') + OUTC("#l2", "L3 - .35") + OUTC("#c2", "L3 - .35") + """
-      """ + IN("#l3", 'at("L3", "Muschelpalast") - .15') + IN("#c3", "L3 - .05") + OUTC("#l3", "L4 - .35") + OUTC("#c3", "L4 - .35") + """
-      """ + IN("#h4", "L4 - .05", .7), blur=False, wipe_in=False)
+      <div id="a1" class="lb" style="top:330px"><b>498 HÜTTEN</b><i>jede mit dem Namen eines Followers</i></div>
+      <div id="a2" class="lb" style="top:330px"><b><span id="cn">0</span> BEWOHNER</b><i>Haupt-Insel</i></div>
+      <div id="a3" class="lb" style="top:330px"><b>DÖNERBUDE</b><i>★ Lotta · Alana · Emilia</i></div>
+      <div id="a4" class="lb" style="top:330px"><b>BÄCKEREI</b><i>★ Lona · Team: 2</i></div>
+      <div id="a5" class="lb" style="top:330px"><b>TIERHEIM</b><i>Pfotenkuss · 4 Tierpfleger</i></div>
+      <div id="a6" class="lb" style="top:330px"><b>STRANDBAR</b><i>★ Paule · nachts Party</i></div>
+      <div id="a7" class="lb" style="top:330px"><b>MUSCHELPALAST</b><i>Bürgermeisterin & Palast-Leitung</i></div>
+      <div id="h5" class="hd" style="top:420px;font-size:124px">WAS BAUEN WIR<br><span class="y">ALS NÄCHSTES?</span></div>
+""",
+"""
+      const L2 = line("L2")[0], L5 = line("L5")[0];
+      tl.fromTo("#h1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.15); tl.to("#h1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L2 - .4);
+      tl.fromTo("#a1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L2")[0] - .05); tl.to("#a1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L2", "Followers") - .6);
+      tl.fromTo("#a2", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L2", "Followers") - .55); tl.to("#a2", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Dönerbude") - .35);
+      tl.fromTo("#a3", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Dönerbude") - .1); tl.to("#a3", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Bäckerei") - .3);
+      tl.fromTo("#a4", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Bäckerei") - .1); tl.to("#a4", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Tierheim") - .3);
+      tl.fromTo("#a5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Tierheim") - .1); tl.to("#a5", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Strandbar") - .3);
+      tl.fromTo("#a6", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Strandbar") - .1); tl.to("#a6", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L4")[0] - .35);
+      tl.fromTo("#a7", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L4")[0] + .3); tl.to("#a7", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
+      tl.fromTo("#h5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, L5 - .05);
+      count(tl, "#cn", 0, 498, at("L2", "Followers") - .4, 1.3);
+""", blur=False, wipe_in=False)
