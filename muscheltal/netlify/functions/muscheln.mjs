@@ -940,6 +940,19 @@ export default async (req) => {
     const erfNeu = gesp >= 500 && (await erfGib("GROSSHERZ")) ? ["GROSSHERZ"] : [];// 1.12.: „Großes Herz“ ab 500 gespendeten Muscheln
     return json({ ok: true, stand: stand - a + (freund ? 10 : 0) + erfNeu.length * 10, gespendet: gesp, freund, erfNeu });
   }
+  // 🎁 Advent Atoll (Dezember): 1× pro Tag ein leuchtendes Geschenk unter dem Baum – an ungeraden Tagen das nächste Stück Weihnachts-Deko (solange nicht alle da sind), sonst Muscheln (5, jeden 7. Tag 10). Kein Zufall.
+  if (act === "advgeschenk") {
+    if (!DEZEMBER()) return json({ ok: false, grund: "zeit" });
+    const B = await buch(store, nm);
+    if (B.some(e => e.art === "advgeschenk" && e.id === heute)) return json({ ok: false, grund: "schon" });
+    const XMAS = ["xmas_tanne", "xmas_geschenke", "xmas_kranz", "xmas_zuckerstange", "xmas_stern", "xmas_nussknacker", "xmas_rentier", "xmas_lichterbogen"];
+    const tagD = Number(String(heute).slice(8, 10)) || 1, naechst = XMAS.find(id => !besitz(B).includes(id));
+    const item = tagD % 2 === 1 && naechst ? naechst : null, betrag = item ? 0 : (tagD % 7 === 0 ? 10 : 5);
+    if (!(await setze("advgeschenk", heute, betrag))) return json({ ok: false, grund: "schon" });
+    if (item) await store.set("b/" + nm + "/kauf/" + heute + "-" + item + "/0", String(Date.now()));
+    const B2 = await buch(store, nm);
+    return json({ ok: true, item, betrag, stand: B2.reduce((x, e) => x + e.a, 0), inv: besitz(B2) });
+  }
   if (act === "kauf") {
     const id = String(d.id || ""), it = SHOP.items[id];
     if (!it) return json({ ok: false, grund: "item" });
@@ -995,7 +1008,7 @@ export default async (req) => {
     const posten = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }))
       .sort((x, y) => (y.id > x.id ? 1 : -1)).slice(0, 60);
     return mitCookie(json({
-      ok: true, pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2].map(i => [i, (x => x ? x.slice(x.indexOf("_") + 1) : null)((B.find(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_")) || {}).id) /* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden */])), sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
+      ok: true, advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2].map(i => [i, (x => x ? x.slice(x.indexOf("_") + 1) : null)((B.find(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_")) || {}).id) /* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden */])), sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
