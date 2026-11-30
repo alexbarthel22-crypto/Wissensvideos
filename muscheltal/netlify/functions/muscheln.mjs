@@ -17,7 +17,7 @@ const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includ
 const mitCookie = (res, nm, token) => { res.headers.append("set-cookie", "mt-k=" + encodeURIComponent(nm + "|" + token) + "; Max-Age=157680000; Path=/api/muscheln; HttpOnly; Secure; SameSite=Lax"); return res; };
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const NAME = /^@[a-z0-9._]{1,40}$/;
-const DEZEMBER = () => process.env.ADVENT_TEST === "1" || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric" }).format(new Date()) === "12";// 🎄 Advent Atoll nur im Dezember
+const DEZEMBER = () => process.env.ADVENT_TEST === "1" || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric" }).format(new Date()) === "12";// 🎄 Winter-Herz nur im Dezember
 const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
 const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "sunkenpearl", "angeln_sp", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "seestern", "geheimtuer", "advent"]);
@@ -688,7 +688,7 @@ export default async (req) => {
     if (k === "FRUEH" && (berlinStunde() < 6 || berlinStunde() > 9)) return json({ ok: false, grund: "zeit" });// Frühaufsteher: nur rund um den Sonnenaufgang
     if (k === "TIEFSEE" && berlinStunde() >= 8 && berlinStunde() < 16) return json({ ok: false, grund: "zeit" });// Tiefseeblick: nur abends/nachts
     if (k === "SCHNAPS") { const st = (await buch(store, nm)).reduce((x, e) => x + e.a, 0); if (!(st >= 111 && st <= 999 && st % 111 === 0)) return json({ ok: false, grund: "stand" }); }// Schnapszahl: Kontostand muss gerade stimmen
-    if (k === "LEBKUCHEN" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });// Lebkuchen-Finder: nur im Dezember (Advent Atoll)
+    if (k === "LEBKUCHEN" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });// Lebkuchen-Finder: nur im Dezember (Winter-Herz)
     if (k === "REGENGANG" && !(process.env.RB_TEST === "1" && d.test) && !bedingungOk("regen", await wetterJetzt(), 0)) return json({ ok: false, grund: "wetter" });// Regenspaziergang: nur bei echtem Regen
     return json({ ok: await setze("erf", k, 10) });
   }
@@ -919,9 +919,9 @@ export default async (req) => {
   // ⛵ Bootsfahrt zwischen den Anlegern: zu einer fremden Insel 2 🐚 (gehen in die Inselkasse), nach Hause kostenlos
   if (act === "boot") {
     const nach = Math.floor(Number(d.nach)), ab = INSEL_AB || [];
-    if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Advent Atoll (nur im Dezember)
+    if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Winter-Herz (nur im Dezember)
     if (nach !== 99 && nach !== 98 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl (immer erreichbar)
-    const heim = INSEL && INSEL[nm] === nach, preis = heim || nach === 98 ? 0 : 2;// 🎄 Fahrt zum Advent Atoll ist geschenkt
+    const heim = INSEL && INSEL[nm] === nach, preis = heim || nach === 98 ? 0 : 2;// 🎄 Fahrt zum Winter-Herz ist geschenkt
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (preis > stand) return json({ ok: false, grund: "muscheln", stand });
     if (preis) {
@@ -963,7 +963,7 @@ export default async (req) => {
     const erfNeu = gesp >= 500 && (await erfGib("GROSSHERZ")) ? ["GROSSHERZ"] : [];// 1.12.: „Großes Herz“ ab 500 gespendeten Muscheln
     return json({ ok: true, stand: stand - a + (freund ? 10 : 0) + erfNeu.length * 10, gespendet: gesp, freund, erfNeu });
   }
-  // 🎁 Advent Atoll (Dezember): 1× pro Tag ein leuchtendes Geschenk unter dem Baum – an ungeraden Tagen das nächste Stück Weihnachts-Deko (solange nicht alle da sind), sonst Muscheln (5, jeden 7. Tag 10). Kein Zufall.
+  // 🎁 Winter-Herz (Dezember): 1× pro Tag ein leuchtendes Geschenk unter dem Baum – an ungeraden Tagen das nächste Stück Weihnachts-Deko (solange nicht alle da sind), sonst Muscheln (5, jeden 7. Tag 10). Kein Zufall.
   if (act === "advgeschenk") {
     if (!DEZEMBER()) return json({ ok: false, grund: "zeit" });
     const B = await buch(store, nm);
