@@ -777,7 +777,7 @@ const inside=(v,x,y,m=0)=>{const lx=x-v.x,ly=(y-v.y)/0.92;return Math.hypot(lx,l
 // ---------- Geheime Insel am Kartenrand (im Nebel) ----------
 const EXT0=Math.max(...ISL.map(v=>Math.hypot(v.x,v.y)+Math.max(v.R,v.open?0:v.R)));
 /* 🎄 1.12.: Die geheime Insel ist das Advent Atoll – im ganzen Dezember (Berliner Zeit) offen, sonst im Nebel; Test: ?advent */
-const ADVOFFEN=/[?&]advent(=|&|$)/.test(location.search)||new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',month:'numeric'}).format(new Date())==='12';
+const ADVOFFEN=!/[?&]noadvent/.test(location.search)&&(/[?&]advent(=|&|$)/.test(location.search)||new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',month:'numeric'}).format(new Date())==='12');
 const XM={x:Math.cos(4.45)*(EXT0+330),y:Math.sin(4.45)*(EXT0+330)*.92,r:240,open:ADVOFFEN};
 /* R = Grundradius der Zeichnung, K = Vergrößerung, RW = Radius in der Welt */const ADV={x:XM.x,y:XM.y,R:150,K:1.5,RW:225,open:ADVOFFEN},ADVV={i:98,name:'Advent Atoll',emoji:'🎄',open:ADVOFFEN,x:XM.x,y:XM.y,R:225,cell:new Map(),people:[],plots:[],resv:[],free:[]};
 // 🔴 TikTok-LIVE-Insel: weit unten zwischen Schildkröten-Atoll und Kokos-Küste, verhüllt – gebaut wird nur im LIVE
@@ -2667,7 +2667,8 @@ function stkAlbum(){const H=stkHab();return'<div class="mkbox" id="mkstk"><h3>�
 document.addEventListener('visibilitychange',()=>{const t=$('stktoast');if(t&&!document.hidden)setTimeout(()=>t.classList.remove('an'),1200);});
 /* 1.12.: Sticker gibt es, sobald man das Gelände eines Ortes betritt (nicht erst an der Theke) */
 const STKK=()=>({kokosbad:KBAD,coast:KMODE,kokos:KCLUB,cococare:KDROG,gaming:KGAME,katzencafe:KCAT}),STKKI={kiosk:'ko',boba:'bo',pizza:'po'};
-function stkDrin(id){const x=WK.x,y=WK.y;let z=null;try{z=mkZiel2(id);}catch(e){}
+const STKZC=new Map();/* ⚡ Zielpunkte der Orte ändern sich nicht – 30 s merken statt alle 0,7 s neu suchen */
+function stkDrin(id){const x=WK.x,y=WK.y;let z=null;const zc=STKZC.get(id),jetzt=performance.now();if(zc&&jetzt-zc.t<30000)z=zc.z;else{try{z=mkZiel2(id);}catch(e){}STKZC.set(id,{z,t:jetzt});}
  const g=(z&&z.g)||GEB.find(q=>q.typ===id);if(g&&g.x0!=null)return x>g.x0-3&&x<g.x1+3&&y>g.y0-6&&y<g.y1+4;
  {let o=null;try{o=STKK()[id];}catch(e){}if(o&&exDa(o))return Math.abs(x-o.cx)<=o.hw+2&&y>=o.cy-o.hh-6&&y<=o.cy+o.hh+4;}
  if(id==='cocobay'&&typeof KBAR!=='undefined'){const ly=y-KBAR.cy;return Math.abs(x-KBAR.cx)<=KBAR.hw+2&&ly>-6&&ly+4.4<KBAR.dep+2;}
@@ -2833,6 +2834,19 @@ function advWalk(x,y){if(!ADV.open)return null;const f=y+4.4,lx=(x-ADV.x)/ADV.K,
  return true;}
 const advEis=(x,f)=>ADV.open&&(((x-ADV.x)/ADV.K-ADVSEE.x)/ADVSEE.rx)**2+(((f-ADV.y)/ADV.K-ADVSEE.y)/ADVSEE.ry)**2<1;
 function advSchneemann(c,x,y,s){c.fillStyle='#fff';for(const [dy,r] of[[0,5],[-7,3.8],[-12.6,2.8]]){c.beginPath();c.arc(x,y+dy*s,r*s,0,TAU);c.fill();}c.fillStyle='#2a1b12';c.fillRect(x-2.4*s,y-17.4*s,4.8*s,1*s);c.fillRect(x-1.6*s,y-21*s,3.2*s,3.8*s);c.fillStyle='#ff8a2a';c.beginPath();c.moveTo(x,y-12.6*s);c.lineTo(x+3*s,y-12.2*s);c.lineTo(x,y-11.8*s);c.fill();c.fillStyle='#e8433c';c.fillRect(x-3*s,y-10*s,6*s,1.2*s);}
+/* ⚡ 1.12.: Grundbild des Advent Atolls in Kacheln (512 px) zwischenspeichern – beim Laufen/Verschieben nur noch Bilder kopieren, neu gezeichnet wird erst, wenn der Zoom zur Ruhe kommt */
+const ADVK={key:'',m:new Map(),sc:0,t:0};
+function advKacheln(c){const m=c.getTransform(),sc=m.a,now=performance.now();if(Math.abs(sc-ADVK.sc)>1e-6){ADVK.sc=sc;ADVK.t=now;}
+ if(now-ADVK.t<180){advBasis(c);return;}/* während sich der Zoom ändert: direkt zeichnen */
+ const key=sc.toFixed(4)+'|'+Math.round(nightLevel()*16);if(ADVK.key!==key){ADVK.m.clear();ADVK.key=key;}
+ const TS=512,tw=TS/sc,bx0=ADV.x-ADV.RW-50,by0=ADV.y-ADV.RW-60,bx1=ADV.x+ADV.RW+100,by1=ADV.y+ADV.RW+40,[vx0,vy0]=s2w(0,0),[vx1,vy1]=s2w(W,H);
+ const i0=Math.max(0,Math.floor((vx0-bx0)/tw)),i1=Math.min(Math.floor((bx1-bx0)/tw),Math.floor((vx1-bx0)/tw)),j0=Math.max(0,Math.floor((vy0-by0)/tw)),j1=Math.min(Math.floor((by1-by0)/tw),Math.floor((vy1-by0)/tw));
+ c.save();c.setTransform(1,0,0,1,0,0);let neu=0;
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=i+','+j;let tl=ADVK.m.get(k);
+  if(!tl){if(neu>=2){c.restore();advBasis(c);if(typeof kick==='function')kick();return;}/* höchstens 2 neue Kacheln pro Bild (kein Ruckler), bis dahin direkt zeichnen */neu++;tl=document.createElement('canvas');tl.width=tl.height=TS;const o=tl.getContext('2d');o.setTransform(sc,0,0,sc,-(bx0+i*tw)*sc,-(by0+j*tw)*sc);advBasis(o);ADVK.m.set(k,tl);if(ADVK.m.size>60){ADVK.m.delete(ADVK.m.keys().next().value);}}
+  else{ADVK.m.delete(k);ADVK.m.set(k,tl);}
+  c.drawImage(tl,Math.round(m.a*(bx0+i*tw)+m.e),Math.round(m.d*(by0+j*tw)+m.f));}
+ c.restore();}
 function advBasis(c){c.save();c.translate(ADV.x,ADV.y);c.scale(ADV.K,ADV.K);advBasis0(c);advMehr0(c);c.restore();}
 function advBasis0(c){const X=0,Y=0,nl=nightLevel(),TW=TAU;
  // flaches Wasser + Eiskante + Schneefläche
@@ -2894,7 +2908,7 @@ const ADVT={elf:[0,0,0],rt:[0,0],pi:0};// letzte Tipp-Zeiten (performance.now)
 function advLive(c){if(!ADV.open)return;c.save();c.translate(ADV.x,ADV.y);c.scale(ADV.K,ADV.K);advLebkuchen(c);advLive0(c);advMehrLive0(c);c.restore();advRodelLive(c);}
 function advLive0(c){const X=0,Y=0,t=REDUCED?0:T,now=performance.now(),nl=nightLevel();
  // Lichterkette am Baum + Stern
- {const cols=['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a','#ff8ad8'];for(let k=0;k<26;k++){const lvl=k%4,yy=Y-8-lvl*14-hash(k,921)*8,w=(24-lvl*6)*(.3+.6*hash(k,922)),x=X+(hash(k,923)<.5?-w:w)*.8;const on=Math.sin(t*3+k*1.7)>-.2;c.fillStyle=on?cols[k%5]:'rgba(80,80,80,.5)';c.beginPath();c.arc(x,yy,1,0,TAU);c.fill();if(on&&nl>.3){c.fillStyle='rgba(255,240,180,.25)';c.beginPath();c.arc(x,yy,2.6,0,TAU);c.fill();}}
+ {const cols=['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a','#ff8ad8'];for(let k=0;k<26;k++){const lvl=k%4,yy=Y-8-lvl*14-hash(k,921)*8,w=(24-lvl*6)*(.3+.6*hash(k,922)),x=X+(hash(k,923)<.5?-w:w)*.8;const on=Math.sin(t*3+k*1.7)>-.2;if(on&&nl>.3)xmB('rgba(255,240,180,.25)',x,yy,2.6);xmB(on?cols[k%5]:'rgba(80,80,80,.5)',x,yy,1);}xmFlush(c);
   const sy=Y-76,s=1+.12*Math.sin(t*2.4);c.fillStyle='#ffd23f';c.beginPath();for(let k=0;k<10;k++){const r=(k%2?2.4:5.6)*s,a=k/10*TAU-Math.PI/2;c.lineTo(X+Math.cos(a)*r,sy+Math.sin(a)*r);}c.closePath();c.fill();c.fillStyle=`rgba(255,230,140,${.25+.15*Math.sin(t*2.4)})`;c.beginPath();c.arc(X,sy,10,0,TAU);c.fill();}
  // Förderband: Geschenke rollen von links nach rechts
  for(let k=0;k<6;k++){const u=((t*.18+k/6)%1),x=X-36+u*72,y=Y-84;c.fillStyle=['#e8433c','#2fb3a0','#ffd23f','#9b6bff','#ff8a2a','#3fa0e8'][k];c.fillRect(x-2.6,y-4.4,5.2,4.4);c.fillStyle='#fff';c.fillRect(x-.4,y-4.4,.8,4.4);c.fillRect(x-2.6,y-2.6,5.2,.8);}
@@ -2909,7 +2923,7 @@ function advLive0(c){const X=0,Y=0,t=REDUCED?0:T,now=performance.now(),nl=nightL
  {const px=X+ADVPI.x,py=Y+ADVPI.y,a=(now-ADVT.pi)/1000;for(let k=0;k<4;k++){let x=px-14+k*8,y=py-1;if(k===2){const u=a<2.4?a/2.4:((t*.25)%1)<.18?((t*.25)%1)/.18:0;if(u>0){x+=u*30;y+=Math.sin(u*Math.PI)*-4+u*6;}if(u>.8){c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.ellipse(px+16,py+6,4+(u-.8)*20,1.4,0,0,TAU);c.fill();continue;}}
    advPinguin(c,x,y,.9,Math.sin(t*5+k)*.6);}}
  // Schneefall über der Insel
- if(!REDUCED){c.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<70;k++){const sx=hash(k,931)*ADV.R*2.4-ADV.R*1.2,sp=12+hash(k,932)*10,yy=((t*sp+hash(k,933)*300)%300)-160,x=X+sx+Math.sin(t*.8+k)*3,y=Y+yy;c.beginPath();c.arc(x,y,.5+hash(k,934)*.6,0,TAU);c.fill();}}
+ if(!REDUCED){for(let k=0;k<70;k++){const sx=hash(k,931)*ADV.R*2.4-ADV.R*1.2,sp=12+hash(k,932)*10,yy=((t*sp+hash(k,933)*300)%300)-160;xmB('rgba(255,255,255,.9)',X+sx+Math.sin(t*.8+k)*3,Y+yy,.5+hash(k,934)*.6);}xmFlush(c);}
 }
 const amRodel=()=>ADV.open&&WK.on&&!WK.rodel&&Math.hypot(WK.x-(ADV.x+ADVHUE.top[0]*ADV.K),WK.y+4.4-(ADV.y+ADVHUE.top[1]*ADV.K))<14;
 function advRodeln(){if(!amRodel())return;WK.rodel={t0:performance.now()};}
@@ -2953,11 +2967,11 @@ function advMehr0(c){const nl=nightLevel(),TW=TAU;
 }
 function advMehrLive0(c){const t=REDUCED?0:T,nl=nightLevel(),now=performance.now();
  // Lichterketten zwischen den Laternen am Hauptweg
- for(const s2 of[-1,1])for(let i=0;i<2;i++){const y0=[34,64,96][i],y1=[34,64,96][i+1];for(let k=0;k<=8;k++){const u=k/8,x=s2*10,y=y0-9+(y1-y0)*u+Math.sin(u*Math.PI)*3,on=Math.sin(t*3.4+k+i*3+s2)>-.25;c.fillStyle=on?['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a','#ff8ad8'][k%5]:'rgba(90,90,90,.6)';c.beginPath();c.arc(x,y,.55,0,TAU);c.fill();}}
+ for(const s2 of[-1,1])for(let i=0;i<2;i++){const y0=[34,64,96][i],y1=[34,64,96][i+1];for(let k=0;k<=8;k++){const u=k/8;xmB(Math.sin(t*3.4+k+i*3+s2)>-.25?XMB[k%5]:'rgba(90,90,90,.6)',s2*10,y0-9+(y1-y0)*u+Math.sin(u*Math.PI)*3,.55);}}xmFlush(c);
  // Karussell dreht sich
  {const [x,y]=ADVKAR,a0=t*.8;for(let k=0;k<6;k++){const a=a0+k/6*TAU,hx=x+Math.cos(a)*11,hy=y+Math.sin(a)*3.4,up=Math.sin(t*3+k)*1.2;c.strokeStyle='#ffd23f';c.lineWidth=.3;c.beginPath();c.moveTo(hx,y-17);c.lineTo(hx,hy-3+up);c.stroke();c.fillStyle=['#fff','#ffb3cf','#bfe6f7'][k%3];c.beginPath();c.ellipse(hx,hy-4+up,2.2,1.2,0,0,TAU);c.fill();c.beginPath();c.arc(hx+(Math.cos(a)>0?-1.6:1.6),hy-5.6+up,.9,0,TAU);c.fill();}
   c.fillStyle='#e8467c';c.beginPath();c.moveTo(x-15,y-17);c.lineTo(x,y-26);c.lineTo(x+15,y-17);c.closePath();c.fill();for(let k=0;k<6;k++){c.fillStyle=k%2?'#fff':'#ffd23f';c.beginPath();c.arc(x-12.5+k*5,y-17,1.2,0,Math.PI);c.fill();}c.fillStyle='#ffd23f';c.beginPath();c.arc(x,y-26.6,1.2,0,TAU);c.fill();
-  for(let k=0;k<8;k++){const on=Math.sin(t*5+k)>0;c.fillStyle=on?'#fff6a8':'rgba(255,255,255,.3)';c.beginPath();c.arc(x-14+k*4,y-17.8,.45,0,TAU);c.fill();}}
+  for(let k=0;k<8;k++)xmB(Math.sin(t*5+k)>0?'#fff6a8':'rgba(255,255,255,.3)',x-14+k*4,y-17.8,.45);xmFlush(c);}
  // Nordlicht über der Insel (nachts)
  if(nl>.3){for(let b=0;b<3;b++){const g=c.createLinearGradient(0,-215,0,-150);const cols=[['120,255,200','80,200,255'],['180,120,255','120,255,200'],['80,200,255','255,120,220']][b];g.addColorStop(0,`rgba(${cols[0]},0)`);g.addColorStop(.5,`rgba(${cols[0]},${.22*nl})`);g.addColorStop(1,`rgba(${cols[1]},0)`);c.fillStyle=g;c.beginPath();for(let k=0;k<=24;k++){const x=-150+k*12.5,y=-185+b*12+Math.sin(k*.5+t*.6+b)*8;k?c.lineTo(x,y):c.moveTo(x,y);}for(let k=24;k>=0;k--){const x=-150+k*12.5,y=-160+b*12+Math.sin(k*.5+t*.6+b+1)*6;c.lineTo(x,y);}c.fill();}}
  // 🎁 leuchtendes Geschenk unter dem Baum (einmal am Tag abholen)
@@ -3329,30 +3343,34 @@ const DACHX={perlmutt:['#fbe3ef','#e6f4ff','#f6d9ff'],gold:['#fff6b8','#ffc21a',
 function dachFarbe(c,d,x,y){const g=DACHX[d];if(!g)return d;const G=c.createLinearGradient(x-9,y-12,x+9,y+2);G.addColorStop(0,g[0]);G.addColorStop(.5,g[1]);G.addColorStop(1,g[2]);return G;}
 function dachGlanz(c,d,x,y){if(d==='sterne'){c.fillStyle='#fff6c0';for(let k=0;k<7;k++){c.beginPath();c.arc(x-6+hash(k,7)*12,y-8+hash(k,9)*8*(1-Math.abs(hash(k,7)-.5)),.32,0,TAU);c.fill();}}
  else if((d==='diamant'||d==='gold'||d==='perlmutt')&&!REDUCED){const ph=(T*.35+x*.01)%1;c.fillStyle=`rgba(255,255,255,${Math.sin(ph*Math.PI)*.9})`;c.beginPath();const sx=x-4+ph*6,sy=y-7+ph*3;c.moveTo(sx,sy-1.2);c.lineTo(sx+.3,sy-.3);c.lineTo(sx+1.2,sy);c.lineTo(sx+.3,sy+.3);c.lineTo(sx,sy+1.2);c.lineTo(sx-.3,sy+.3);c.lineTo(sx-1.2,sy);c.lineTo(sx-.3,sy-.3);c.fill();}}
+/* ⚡ 1.12.: Lichter gebündelt zeichnen – je Farbe ein einziger Pfad statt einer Füllung pro Birne (schneller auf dem Handy) */
+const XMBUF=new Map();function xmB(col,x,y,r){let a=XMBUF.get(col);if(!a){a=[];XMBUF.set(col,a);}a.push(x,y,r);}
+function xmFlush(c){for(const [col,a] of XMBUF){if(!a.length)continue;c.fillStyle=col;c.beginPath();for(let i=0;i<a.length;i+=3){c.moveTo(a[i]+a[i+2],a[i+1]);c.arc(a[i],a[i+1],a[i+2],0,TAU);}c.fill();a.length=0;}}
+const xmSicht=(x,y,r)=>{const [a,b]=s2w(0,0),[e,f]=s2w(W,H);return x+r>a&&x-r<e&&y+r>b&&y-r<f;};
 // 🎄 1.12.: Im Dezember sind alle Inseln festlich geschmückt (ohne Schnee): Lichterketten + Kränze an den Hütten, Girlanden an den Läden, Kranz + Bäumchen am Palast, Lichterringe um die Plätze, Lichter am Vorplatz von Sunken Pearl
 const XMB=['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a','#ff8ad8'];
-function xmasHut(c,x,y,px){if(!ADVOFFEN||px<=4)return;// Lichterkette unter dem Dach + Kranz an der Tür (ruhend gezeichnet)
+function xmasHut(c,x,y,px){if(!ADVOFFEN||px/(typeof DPR==="number"&&DPR>0?DPR:1)<36)return;/* ⚡ erst ab sichtbarer Größe (vorher halbe Pixel, die nur Zeit kosten) */// Lichterkette unter dem Dach + Kranz an der Tür (ruhend gezeichnet)
  c.strokeStyle='rgba(30,80,40,.9)';c.lineWidth=.3;c.beginPath();for(let k=0;k<=9;k++){const u=k/9,xx=x-9+u*18,yy=y+1.2+Math.sin(u*Math.PI*3)*.6;k?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();
- for(let k=0;k<=9;k++){const u=k/9;c.fillStyle=XMB[(k+Math.round(x))%5];c.beginPath();c.arc(x-9+u*18,y+1.6+Math.sin(u*Math.PI*3)*.6,.42,0,TAU);c.fill();}
+ for(let k=0;k<=9;k++){const u=k/9;xmB(XMB[(k+Math.round(x))%5],x-9+u*18,y+1.6+Math.sin(u*Math.PI*3)*.6,.42);}xmFlush(c);
  c.strokeStyle='#2f8a4a';c.lineWidth=.55;c.beginPath();c.arc(x,y+2.9,.85,0,TAU);c.stroke();c.fillStyle='#e8433c';c.beginPath();c.arc(x,y+3.7,.3,0,TAU);c.fill();}
 function xmasGirlande(c,x0,y0,w,t,seed){c.strokeStyle='#2f8a4a';c.lineWidth=1.1;c.beginPath();const n=Math.max(2,Math.round(w/8));for(let k=0;k<n;k++){const a=x0+k*w/n,b=x0+(k+1)*w/n;c.moveTo(a,y0);c.quadraticCurveTo((a+b)/2,y0+2.4,b,y0);}c.stroke();
- for(let k=0;k<=n*3;k++){const u=k/(n*3),xx=x0+u*w,sub=(u*n)%1,yy=y0+Math.sin(sub*Math.PI)*1.7;const on=Math.sin(t*3+k+seed)>-.3;c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.6)';c.beginPath();c.arc(xx,yy+.6,.42,0,TAU);c.fill();}
- for(let k=0;k<=n;k++){c.fillStyle='#e8433c';c.beginPath();c.arc(x0+k*w/n,y0,.55,0,TAU);c.fill();}}
+ for(let k=0;k<=n*3;k++){const u=k/(n*3),xx=x0+u*w,sub=(u*n)%1,yy=y0+Math.sin(sub*Math.PI)*1.7;xmB(Math.sin(t*3+k+seed)>-.3?XMB[k%5]:'rgba(90,90,90,.6)',xx,yy+.6,.42);}
+ for(let k=0;k<=n;k++)xmB('#e8433c',x0+k*w/n,y0,.55);xmFlush(c);}
 function xmasBaum(c,x,y,s,t){c.fillStyle='rgba(0,0,0,.15)';c.beginPath();c.ellipse(x+1*s,y+.5*s,5*s,1.4*s,0,0,TAU);c.fill();c.fillStyle='#c0262d';c.fillRect(x-2*s,y-2*s,4*s,2*s);c.fillStyle='#6b3f1d';c.fillRect(x-.6*s,y-3*s,1.2*s,1.2*s);
  for(let k=0;k<3;k++){const yy=y-3*s-k*3*s,w=(5-k*1.3)*s;c.fillStyle=k%2?'#2f8a4a':'#237a3e';c.beginPath();c.moveTo(x-w,yy);c.lineTo(x,yy-4.4*s);c.lineTo(x+w,yy);c.closePath();c.fill();}
- for(let k=0;k<8;k++){const on=Math.sin(t*3+k)>-.2;c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.5)';c.beginPath();c.arc(x+(hash(k,951)-.5)*7*s*(1-k/10),y-4*s-k*1.1*s,.45*s,0,TAU);c.fill();}
+ for(let k=0;k<8;k++)xmB(Math.sin(t*3+k)>-.2?XMB[k%5]:'rgba(90,90,90,.5)',x+(hash(k,951)-.5)*7*s*(1-k/10),y-4*s-k*1.1*s,.45*s);xmFlush(c);
  c.fillStyle='#ffd23f';c.beginPath();for(let k=0;k<10;k++){const r=(k%2?.6:1.4)*s,a=k/10*TAU-Math.PI/2;c.lineTo(x+Math.cos(a)*r,y-13.4*s+Math.sin(a)*r);}c.fill();}
 function xmasRing(c,cx,cy,rx,ry,n,t){const P=[];for(let k=0;k<n;k++){const a=k/n*TAU;P.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}
  c.strokeStyle='#2f8a4a';c.lineWidth=1.2;c.beginPath();for(let k=0;k<n;k+=8){const [x0,y0]=P[k],[x1,y1]=P[(k+8)%n];c.moveTo(x0,y0-6);c.quadraticCurveTo((x0+x1)/2,(y0+y1)/2-1.5,x1,y1-6);}c.stroke();
- for(let k=0;k<n;k++){const [x,y]=P[k],u=(k%8)/8,on=Math.sin(t*2.6+k*.9)>-.35;if(k%8===0){c.fillStyle='#2a1b12';c.fillRect(x-.5,y-6,1,6);c.fillStyle='#e8433c';c.beginPath();c.arc(x,y-6.4,1.2,0,TAU);c.fill();continue;}
-  c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.55)';c.beginPath();c.arc(x,y-6+Math.sin(u*Math.PI)*2.2+.9,1,0,TAU);c.fill();}}
+ c.fillStyle='#2a1b12';for(let k=0;k<n;k+=8){const [x,y]=P[k];c.fillRect(x-.5,y-6,1,6);}
+ for(let k=0;k<n;k++){const [x,y]=P[k],u=(k%8)/8;if(k%8===0){xmB('#e8433c',x,y-6.4,1.2);continue;}xmB(Math.sin(t*2.6+k*.9)>-.35?XMB[k%5]:'rgba(90,90,90,.55)',x,y-6+Math.sin(u*Math.PI)*2.2+.9,1);}xmFlush(c);}
 function xmasWelt(c){if(!ADVOFFEN||S*cam.z<4)return;const t=REDUCED?0:T;
- if(MAIN.open!==false)xmasRing(c,MAIN.x,MAIN.y,(MAIN.plaza||128)-4,((MAIN.plaza||128)-4)*.92,96,t);
- if(KOKV&&KOKV.open)xmasRing(c,KOKV.x,KOKV.y,(KOKV.plaza||112)-16,((KOKV.plaza||112)-16)*.92,80,t);
- {for(let k=0;k<=30;k++){const a=Math.PI*(k/30),x=SPL.X+Math.cos(a)*(SPL.PRX-3),y=SPL.Y+SPL.PY+Math.sin(a)*(SPL.PRY-3),on=Math.sin(t*3+k)>-.3;c.fillStyle=on?XMB[k%5]:'rgba(90,90,90,.55)';c.beginPath();c.arc(x,y-1,.55,0,TAU);c.fill();}}}
+ if(MAIN.open!==false&&xmSicht(MAIN.x,MAIN.y,(MAIN.plaza||128)+10))xmasRing(c,MAIN.x,MAIN.y,(MAIN.plaza||128)-4,((MAIN.plaza||128)-4)*.92,96,t);
+ if(KOKV&&KOKV.open&&xmSicht(KOKV.x,KOKV.y,(KOKV.plaza||112)+10))xmasRing(c,KOKV.x,KOKV.y,(KOKV.plaza||112)-16,((KOKV.plaza||112)-16)*.92,80,t);
+ if(xmSicht(SPL.X,SPL.Y+SPL.PY,SPL.PRX+10)){for(let k=0;k<=30;k++){const a=Math.PI*(k/30);xmB(Math.sin(t*3+k)>-.3?XMB[k%5]:'rgba(90,90,90,.55)',SPL.X+Math.cos(a)*(SPL.PRX-3),SPL.Y+SPL.PY+Math.sin(a)*(SPL.PRY-3)-1,.55);}xmFlush(c);}}
 function xmasPalast(c){if(!ADVOFFEN)return;const t=REDUCED?0:T,P=PAL_S;c.save();c.scale(P,P);
  xmasGirlande(c,-46,10.6,92,t,1);xmasGirlande(c,-36,2.4,72,t,2);
- c.strokeStyle='#2f8a4a';c.lineWidth=1.3;c.beginPath();c.arc(0,-6,3.2,0,TAU);c.stroke();for(let k=0;k<6;k++){const a=k/6*TAU;c.fillStyle='#e8433c';c.beginPath();c.arc(Math.cos(a)*3.2,-6+Math.sin(a)*3.2,.45,0,TAU);c.fill();}c.fillStyle='#c0262d';c.beginPath();c.moveTo(0,-2.8);c.lineTo(-1.4,-1.4);c.lineTo(-.6,-2.9);c.lineTo(.6,-2.9);c.lineTo(1.4,-1.4);c.fill();
+ c.strokeStyle='#2f8a4a';c.lineWidth=1.3;c.beginPath();c.arc(0,-6,3.2,0,TAU);c.stroke();for(let k=0;k<6;k++){const a=k/6*TAU;xmB('#e8433c',Math.cos(a)*3.2,-6+Math.sin(a)*3.2,.45);}xmFlush(c);c.fillStyle='#c0262d';c.beginPath();c.moveTo(0,-2.8);c.lineTo(-1.4,-1.4);c.lineTo(-.6,-2.9);c.lineTo(.6,-2.9);c.lineTo(1.4,-1.4);c.fill();
  for(const s2 of[-1,1])xmasBaum(c,s2*31,9.6,.55,t);c.restore();}
 function hutExtras(c,q,A,x,y,px,oben){xmasHut(c,x,y,px);if(!A||px<=10)return;const t=REDUCED?0:T;c.save();
  if(A.fahne&&!(q.name&&AMT[q.name.toLowerCase()])){const [m,fc]=teil(A.fahne);c.strokeStyle='#2a1b12';c.lineWidth=.6;c.beginPath();c.moveTo(x,y-oben);c.lineTo(x,y-oben-7);c.stroke();const w=Math.sin(t*3+x)*.4;c.fillStyle=FX(fc);c.beginPath();c.moveTo(x,y-oben-7);c.quadraticCurveTo(x+3,y-oben-7.6+w,x+6,y-oben-7+w);c.lineTo(x+6,y-oben-3.2+w);c.quadraticCurveTo(x+3,y-oben-3.8+w,x,y-oben-3.2);c.closePath();c.fill();c.strokeStyle='rgba(42,27,18,.5)';c.lineWidth=.25;c.stroke();c.textAlign='center';c.textBaseline='middle';c.font='3px sans-serif';c.fillText(m,x+3,y-oben-5.1+w*.5);if(glaenzt(fc))funkel(c,x+4.6,y-oben-6.2+w,.6,x);}
@@ -5352,7 +5370,7 @@ function draw(){/* Selbstheilung: ungültige Kamera-/Spielerwerte (NaN) zurücks
  if(visR(SCH.x,SCH.y,SCH.r+60))sprite(c,'schloss',SCH.x-150,SCH.y-160,SCH.x+150,SCH.y+168,o=>drawSchloss(o,nl));
  if(visR(YACHT.cx,YACHT.cy,60))sprite(c,'yacht',YACHT.cx-150,YACHT.cy-70,YACHT.cx+150,YACHT.cy+45,o=>drawYacht(o,nl,z));
  if(visR(SPL.X,SPL.Y+60,140))sprite(c,'spunter',SPL.X-SPL.PRX-30,SPL.Y-42,SPL.X+SPL.PRX+30,SPL.Y+SPL.PY+SPL.PRY+120,o=>spUnter(o));
- if(ADV.open&&visR(ADV.x,ADV.y,ADV.RW+100)){sprite(c,'advent',ADV.x-ADV.RW-50,ADV.y-ADV.RW-60,ADV.x+ADV.RW+100,ADV.y+ADV.RW+40,o=>advBasis(o));advLive(c);}
+ if(ADV.open&&visR(ADV.x,ADV.y,ADV.RW+100)){advKacheln(c);advLive(c);}
  drawStege(c,nl,z,visR);/* Weg-Linie auch auf den Anlegern sichtbar */if(WK.on&&MK.hin&&typeof MKLINE==='function')for(const g of STEGE){if(!g.v.open)continue;const P=[g.pt(-3,-g.hw),g.pt(-3,g.hw),g.pt(g.L+1,-g.hw),g.pt(g.L+1,g.hw)];MKLINE(c,{x0:Math.min(...P.map(q=>q[0])),y0:Math.min(...P.map(q=>q[1])),x1:Math.max(...P.map(q=>q[0])),y1:Math.max(...P.map(q=>q[1]))});}try{bootZeichnen(c);}catch(e){}drawNeueOrte(c,nl,z,visR);if(visR(SPL.X,SPL.Y-10,130))sprite(c,'spoben',SPL.X-SPL.PRX-14,SPL.Y-90,SPL.X+SPL.PRX+14,SPL.Y+SPL.PY+SPL.PRY+8,o=>spOben(o));if(sel&&sel.gb===SPG&&!(WK.on&&WK.me===sel)&&visR(SPL.X,SPL.Y,130)){/* gesuchte Bewohner von Sunken Pearl stehen auf dem Vorplatz */const sp=standSpot(sel);c.save();c.translate(SPL.X,SPL.Y);ksFigur(c,sel,sp.x-SPL.X,sp.y-SPL.Y,null,.4,SPL.X,SPL.Y);c.restore();}
  if(exDa(KI)&&visR(KI.x,(KI.cy+KI.y0)/2,90))sprite(c,'kiosk',KI.x-KI.W-14,KI.cy-KI.H-36,KI.x+KI.W+14,KI.y0+14,o=>drawKiosk(o,nl));
  {const rp=RETTER();if(rp){const q=retterPos(REDUCED?0:T);if(vis(q.x,q.y))drawRetter(c,z);}}
