@@ -1,0 +1,687 @@
+{
+ "duration": 28.84,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Live-Wahl!",
+     "spoken": "Live-Wahl!",
+     "color": "p",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.56
+    },
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 1,
+     "start": 0.81,
+     "end": 1.004
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 1.004,
+     "end": 1.204
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 1.204,
+     "end": 1.398
+    },
+    {
+     "display": "neue",
+     "spoken": "neue",
+     "color": null,
+     "group": 1,
+     "start": 1.398,
+     "end": 1.598
+    },
+    {
+     "display": "Bürgermeister",
+     "spoken": "Bürgermeister",
+     "color": "y",
+     "group": 2,
+     "start": 1.598,
+     "end": 2.379
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 2,
+     "start": 2.379,
+     "end": 2.572
+    },
+    {
+     "display": "Muschel-Tal?",
+     "spoken": "Muschel-Tal?",
+     "color": "p",
+     "group": 2,
+     "start": 2.572,
+     "end": 3.16
+    }
+   ],
+   "spoken": "Live-Wahl! Wer wird der neue Bürgermeister von Muschel-Tal?",
+   "start": 0.0,
+   "end": 3.16
+  },
+  {
+   "scene": "s01",
+   "id": "L1a",
+   "words": [
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": "g",
+     "group": 0,
+     "start": 4.13,
+     "end": 4.74
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 1,
+     "start": 4.99,
+     "end": 5.152
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 5.152,
+     "end": 5.313
+    },
+    {
+     "display": "Palast-Leitung",
+     "spoken": "Palast-Leitung",
+     "color": "y",
+     "group": 1,
+     "start": 5.313,
+     "end": 5.966
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 1,
+     "start": 5.966,
+     "end": 6.11
+    }
+   ],
+   "spoken": "Glückwunsch! Und die Palast-Leitung …",
+   "start": 4.13,
+   "end": 6.11
+  },
+  {
+   "scene": "s01",
+   "id": "L1b",
+   "words": [
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": "g",
+     "group": 0,
+     "start": 7.08,
+     "end": 7.81
+    }
+   ],
+   "spoken": "Glückwunsch!",
+   "start": 7.08,
+   "end": 7.81
+  },
+  {
+   "scene": "s01",
+   "id": "L1c",
+   "words": [
+    {
+     "display": "Bürgermeister,",
+     "spoken": "Bürgermeister,",
+     "color": "y",
+     "group": 0,
+     "start": 8.23,
+     "end": 8.88
+    },
+    {
+     "display": "melde",
+     "spoken": "melde",
+     "color": "g",
+     "group": 1,
+     "start": 9.07,
+     "end": 9.37
+    },
+    {
+     "display": "dich",
+     "spoken": "dich",
+     "color": null,
+     "group": 1,
+     "start": 9.37,
+     "end": 9.528
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 1,
+     "start": 9.528,
+     "end": 9.681
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 1,
+     "start": 9.681,
+     "end": 9.834
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 9.834,
+     "end": 9.97
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 2,
+     "start": 10.22,
+     "end": 10.419
+    },
+    {
+     "display": "triffst",
+     "spoken": "triffst",
+     "color": null,
+     "group": 2,
+     "start": 10.419,
+     "end": 10.655
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 10.655,
+     "end": 10.862
+    },
+    {
+     "display": "erste",
+     "spoken": "erste",
+     "color": "p",
+     "group": 2,
+     "start": 10.862,
+     "end": 11.268
+    },
+    {
+     "display": "Amtshandlung!",
+     "spoken": "Amtshandlung!",
+     "color": "p",
+     "group": 2,
+     "start": 11.268,
+     "end": 11.91
+    }
+   ],
+   "spoken": "Bürgermeister, melde dich bei mir – du triffst die erste Amtshandlung!",
+   "start": 8.23,
+   "end": 11.91
+  },
+  {
+   "scene": "s02",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Bei",
+     "spoken": "Bei",
+     "color": null,
+     "group": 0,
+     "start": 12.29,
+     "end": 12.477
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "p",
+     "group": 0,
+     "start": 12.477,
+     "end": 12.859
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": "p",
+     "group": 0,
+     "start": 12.859,
+     "end": 13.421
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": "g",
+     "group": 1,
+     "start": 13.421,
+     "end": 13.802
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 13.802,
+     "end": 13.989
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "g",
+     "group": 1,
+     "start": 13.989,
+     "end": 14.19
+    }
+   ],
+   "spoken": "Bei tausend Bewohnern startet das Spiel!",
+   "start": 12.29,
+   "end": 14.19
+  },
+  {
+   "scene": "s02",
+   "id": "L2b",
+   "words": [
+    {
+     "display": "803",
+     "spoken": "achthundertdrei",
+     "color": "y",
+     "group": 0,
+     "start": 14.41,
+     "end": 15.283
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 15.283,
+     "end": 15.503
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 15.503,
+     "end": 15.73
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 15.73,
+     "end": 15.95
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 15.95,
+     "end": 16.14
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 1,
+     "start": 16.39,
+     "end": 16.553
+    },
+    {
+     "display": "fehlen",
+     "spoken": "fehlen",
+     "color": null,
+     "group": 1,
+     "start": 16.553,
+     "end": 16.891
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 1,
+     "start": 16.891,
+     "end": 17.06
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 1,
+     "start": 17.06,
+     "end": 17.235
+    },
+    {
+     "display": "197",
+     "spoken": "hundertsiebenundneunzig!",
+     "color": "y",
+     "group": 1,
+     "start": 17.235,
+     "end": 18.43
+    }
+   ],
+   "spoken": "achthundertdrei sind schon hier – es fehlen nur noch hundertsiebenundneunzig!",
+   "start": 14.41,
+   "end": 18.43
+  },
+  {
+   "scene": "s03",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 0,
+     "start": 18.81,
+     "end": 18.964
+    },
+    {
+     "display": "soll",
+     "spoken": "soll",
+     "color": null,
+     "group": 0,
+     "start": 18.964,
+     "end": 19.124
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 0,
+     "start": 19.124,
+     "end": 19.273
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": "g",
+     "group": 0,
+     "start": 19.273,
+     "end": 19.433
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 19.433,
+     "end": 19.587
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 0,
+     "start": 19.587,
+     "end": 19.741
+    },
+    {
+     "display": "Inseln",
+     "spoken": "Inseln",
+     "color": "g",
+     "group": 0,
+     "start": 19.741,
+     "end": 20.05
+    },
+    {
+     "display": "geben,",
+     "spoken": "geben,",
+     "color": null,
+     "group": 0,
+     "start": 20.05,
+     "end": 20.353
+    },
+    {
+     "display": "bevor",
+     "spoken": "bevor",
+     "color": null,
+     "group": 1,
+     "start": 20.353,
+     "end": 20.656
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 20.656,
+     "end": 20.811
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": "p",
+     "group": 1,
+     "start": 20.811,
+     "end": 20.976
+    },
+    {
+     "display": "losgeht?",
+     "spoken": "losgeht?",
+     "color": "p",
+     "group": 1,
+     "start": 20.976,
+     "end": 21.29
+    }
+   ],
+   "spoken": "Was soll es noch auf den Inseln geben, bevor das Spiel losgeht?",
+   "start": 18.81,
+   "end": 21.29
+  },
+  {
+   "scene": "s03",
+   "id": "L3b",
+   "words": [
+    {
+     "display": "Schreib's",
+     "spoken": "Schreib's",
+     "color": null,
+     "group": 0,
+     "start": 21.51,
+     "end": 21.695
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 21.695,
+     "end": 21.846
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 21.846,
+     "end": 22.003
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": "y",
+     "group": 0,
+     "start": 22.003,
+     "end": 22.62
+    }
+   ],
+   "spoken": "Schreib's in die Kommentare!",
+   "start": 21.51,
+   "end": 22.62
+  },
+  {
+   "scene": "s03",
+   "id": "L3c",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 23.04,
+     "end": 23.418
+    },
+    {
+     "display": "beeil",
+     "spoken": "beeil",
+     "color": "r",
+     "group": 0,
+     "start": 23.418,
+     "end": 23.627
+    },
+    {
+     "display": "dich:",
+     "spoken": "dich:",
+     "color": null,
+     "group": 0,
+     "start": 23.627,
+     "end": 23.83
+    },
+    {
+     "display": "Nur",
+     "spoken": "Nur",
+     "color": null,
+     "group": 1,
+     "start": 24.08,
+     "end": 24.238
+    },
+    {
+     "display": "bis",
+     "spoken": "bis",
+     "color": null,
+     "group": 1,
+     "start": 24.238,
+     "end": 24.395
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "p",
+     "group": 1,
+     "start": 24.395,
+     "end": 24.716
+    },
+    {
+     "display": "Abonnenten",
+     "spoken": "Abonnenten",
+     "color": "p",
+     "group": 1,
+     "start": 24.716,
+     "end": 25.336
+    },
+    {
+     "display": "kannst",
+     "spoken": "kannst",
+     "color": null,
+     "group": 2,
+     "start": 25.336,
+     "end": 25.51
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 2,
+     "start": 25.51,
+     "end": 25.662
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 25.662,
+     "end": 25.82
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 2,
+     "start": 25.82,
+     "end": 26.129
+    },
+    {
+     "display": "mitgestalten!",
+     "spoken": "mitgestalten!",
+     "color": "g",
+     "group": 2,
+     "start": 26.129,
+     "end": 26.76
+    }
+   ],
+   "spoken": "Aber beeil dich: Nur bis tausend Abonnenten kannst du die Insel mitgestalten!",
+   "start": 23.04,
+   "end": 26.76
+  },
+  {
+   "scene": "s03",
+   "id": "L3d",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 0,
+     "start": 26.98,
+     "end": 27.26
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 27.26,
+     "end": 27.53
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 27.53,
+     "end": 27.8
+    },
+    {
+     "display": "bau",
+     "spoken": "bau",
+     "color": "g",
+     "group": 1,
+     "start": 27.8,
+     "end": 28.07
+    },
+    {
+     "display": "mit!",
+     "spoken": "mit!",
+     "color": null,
+     "group": 1,
+     "start": 28.07,
+     "end": 28.34
+    }
+   ],
+   "spoken": "Folg mir und bau mit!",
+   "start": 26.98,
+   "end": 28.34
+  }
+ ]
+}
