@@ -2828,7 +2828,7 @@ const ADVEL=[[-26,-74],[0,-71],[26,-74]];// Elfen vor der Werkstatt
 const ADVRT=[[-62,104],[-40,108]];// Rentiere im Gehege
 const ADVLB=[118,-30];// versteckter Lebkuchenmann
 const ADVSEE={x:86,y:78,rx:60,ry:33};// 1.12.: größer// Eislaufbahn
-const ADVHUE={x:-94,y:-90,rx:44,ry:32,top:[-114,-116],unten:[-56,-46],mitte:[-96,-74]};// 1.12.: größer// Schlittenhügel
+const ADVHUE={x:-94,y:-90,rx:44,ry:32,top:[-114,-116],unten:[-56,-46],mitte:[-96,-74]};const ADVGIPF=[-100,-126];/* Bergspitze (nur Optik) */// 1.12.: größer// Schlittenhügel
 const ADVPI={x:ADV.R+36,y:34};// Pinguin-Eisscholle (im Wasser östlich)
 /* ⚡ 1.12.: Hindernisse einmalig als Formen in ein grobes Raster (12er-Felder) einsortiert – jede Abfrage prüft nur die Formen ihres Feldes (exakt gleiche Formen, ~3× schneller; wichtig für die Wegsuche) */
 let ADVOB=null;const ADVOBS=12;
@@ -2875,13 +2875,27 @@ function advBasis0(c){const X=0,Y=0,nl=nightLevel(),TW=TAU;
  {const e=ADVSEE;c.fillStyle='#bfe6f7';c.beginPath();c.ellipse(X+e.x,Y+e.y,e.rx,e.ry,0,0,TW);c.fill();c.strokeStyle='#fff';c.lineWidth=2.4;c.stroke();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=.6;for(let k=0;k<6;k++){c.beginPath();c.ellipse(X+e.x+(k-2.5)*4,Y+e.y,e.rx*.6-k*3,e.ry*.5-k*1.4,.2,0,4.5);c.stroke();}
   for(let k=0;k<14;k++){const a=k/14*TW,x=X+e.x+Math.cos(a)*(e.rx+4),y=Y+e.y+Math.sin(a)*(e.ry+3);c.fillStyle='#7a4a24';c.fillRect(x-.3,y-3,.6,3);}c.font='900 4px '+FONT;c.textAlign='center';c.fillStyle='#2a7ab8';c.fillText('⛸️ EISLAUFBAHN',X+e.x,Y+e.y-e.ry-9);}
  // Schlittenhügel
- {const h=ADVHUE;c.save();c.beginPath();for(let i=0;i<=72;i++){const a=i/72*TW,rr=ADVR(a)-2;c.lineTo(X+Math.cos(a)*rr,Y+Math.sin(a)*rr*.92);}c.clip();/* Hügel bleibt auf der Insel */const hg=c.createRadialGradient(X+h.top[0],Y+h.top[1],2,X+h.x,Y+h.y,h.rx*1.2);hg.addColorStop(0,'#ffffff');hg.addColorStop(1,'#d4e8f6');c.fillStyle='rgba(120,160,200,.28)';c.beginPath();c.ellipse(X+h.x+4,Y+h.y+5,h.rx,h.ry,-.3,0,TW);c.fill();/* Schatten an der Südseite */c.fillStyle=hg;c.beginPath();c.ellipse(X+h.x,Y+h.y,h.rx,h.ry,-.3,0,TW);c.fill();
-  c.strokeStyle='rgba(150,185,215,.55)';c.lineWidth=.7;for(const f2 of[.72,.45]){c.beginPath();c.ellipse(X+h.x-(1-f2)*10,Y+h.y-(1-f2)*14,h.rx*f2,h.ry*f2,-.3,0,TW);c.stroke();}/* Höhenlinien */
-  c.fillStyle='#fff';c.beginPath();c.ellipse(X+h.top[0],Y+h.top[1]+1,7,3,-.3,0,TW);c.fill();
+ {const h=ADVHUE;c.save();c.beginPath();for(let i=0;i<=72;i++){const a=i/72*TW,rr=ADVR(a)-2;c.lineTo(X+Math.cos(a)*rr,Y+Math.sin(a)*rr*.92);}c.clip();/* Hügel bleibt auf der Insel *//* 1.12.: als Berg erkennbar – Schlagschatten am Boden, gestufte Schneeschichten (nach oben kleiner, Licht von Nordwest, Schatten im Südosten), Felsen, Schneekuppe mit Fahne */
+  c.fillStyle='rgba(90,130,170,.25)';c.beginPath();c.ellipse(X+h.x+9,Y+h.y+8,h.rx*1.02,h.ry*1.02,-.3,0,TW);c.fill();
+  {/* Kegel-Berg: Spitze über dem Fuß, linke Flanke im Licht, rechte im Schatten, Schneekuppe */
+   const cx=X+h.x,cy=Y+h.y+6,rx=h.rx+2,ry=h.ry-6,px=X+ADVGIPF[0],py=Y+ADVGIPF[1];
+   const berg=()=>{c.beginPath();c.moveTo(cx-rx,cy);c.quadraticCurveTo(cx-rx*.5,cy-ry*1.05,px,py);c.quadraticCurveTo(cx+rx*.5,cy-ry*1.05,cx+rx,cy);c.ellipse(cx,cy,rx,ry,0,0,Math.PI,false);c.closePath();};
+   const g1=c.createLinearGradient(0,py,0,cy+ry);g1.addColorStop(0,'#ffffff');g1.addColorStop(.55,'#eef5fb');g1.addColorStop(1,'#c4d9ec');c.fillStyle=g1;berg();c.fill();
+   c.save();berg();c.clip();
+   c.fillStyle='rgba(90,132,186,.3)';c.beginPath();c.moveTo(px,py);c.quadraticCurveTo(cx+rx*.5,cy-ry*1.05,cx+rx,cy);c.ellipse(cx,cy,rx,ry,0,0,Math.PI*.42,false);c.quadraticCurveTo(cx+6,cy-ry*.3,px,py);c.closePath();c.fill();
+   c.fillStyle='rgba(90,132,186,.12)';c.beginPath();c.ellipse(cx,cy+ry*.55,rx*.95,ry*.5,0,0,TW);c.fill();
+   c.fillStyle='#ffffff';c.beginPath();c.moveTo(px,py);c.quadraticCurveTo(px-6,py+5,px-11,py+11);c.lineTo(px-7,py+9.6);c.lineTo(px-4,py+12);c.lineTo(px-.6,py+9.8);c.lineTo(px+3,py+12.4);c.lineTo(px+6.4,py+9.6);c.lineTo(px+10,py+11.4);c.quadraticCurveTo(px+6,py+5,px,py);c.fill();
+   c.fillStyle='rgba(150,185,220,.5)';c.beginPath();c.moveTo(px,py);c.quadraticCurveTo(px+6,py+5,px+10,py+11.4);c.lineTo(px+6.4,py+9.6);c.lineTo(px+3,py+12.4);c.quadraticCurveTo(px+3,py+6,px,py);c.fill();
+   c.restore();
+   c.strokeStyle='rgba(110,150,200,.55)';c.lineWidth=.6;berg();c.stroke();
+   c.strokeStyle='rgba(110,150,200,.35)';c.lineWidth=.45;c.beginPath();c.moveTo(px,py+.5);c.quadraticCurveTo(cx+4,cy-ry*.3,cx+rx*.42*.9,cy+ry*.9);c.stroke();}
+  for(const [rx2,ry2,rs] of[[-74,-74,2.4],[-112,-70,2],[-64,-96,1.8],[-120,-104,1.6],[-84,-108,1.4]]){c.fillStyle='#8a94a4';c.beginPath();c.moveTo(X+rx2-rs*1.4,Y+ry2);c.lineTo(X+rx2-rs*.4,Y+ry2-rs*1.3);c.lineTo(X+rx2+rs*.7,Y+ry2-rs*.9);c.lineTo(X+rx2+rs*1.4,Y+ry2);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(X+rx2-rs*.8,Y+ry2-rs*.6);c.lineTo(X+rx2-rs*.4,Y+ry2-rs*1.3);c.lineTo(X+rx2+rs*.5,Y+ry2-rs*.95);c.closePath();c.fill();}
+  
   for(const [tx,ty] of[[-128,-96],[-122,-78],[-76,-110],[-70,-98]]){c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(X+tx+1,Y+ty,3,1,0,0,TW);c.fill();c.fillStyle='#2f6a3a';for(let k=0;k<3;k++){c.beginPath();c.moveTo(X+tx-3+k*.6,Y+ty-k*2.6);c.lineTo(X+tx,Y+ty-5-k*2.6);c.lineTo(X+tx+3-k*.6,Y+ty-k*2.6);c.fill();}c.fillStyle='#fff';c.beginPath();c.moveTo(X+tx-1.2,Y+ty-8.6);c.lineTo(X+tx,Y+ty-10.2);c.lineTo(X+tx+1.2,Y+ty-8.6);c.fill();}/* Tannen am Hügel */
   c.strokeStyle='rgba(140,180,210,.7)';c.lineWidth=.8;for(const o2 of[-1.6,1.6]){c.beginPath();c.moveTo(X+h.top[0]+o2,Y+h.top[1]);c.quadraticCurveTo(X+h.mitte[0]+o2,Y+h.mitte[1],X+h.unten[0]+o2,Y+h.unten[1]);c.stroke();}c.beginPath();c.moveTo(X+h.top[0]+8,Y+h.top[1]+2);c.quadraticCurveTo(X+h.mitte[0]+18,Y+h.mitte[1]-4,X+h.unten[0]+6,Y+h.unten[1]-6);c.stroke();/* Rodelspuren */
   c.fillStyle='#c0262d';c.fillRect(X+h.top[0]-4,Y+h.top[1]+1,8,1.4);c.fillStyle='#7a4a24';c.fillRect(X+h.top[0]-3.4,Y+h.top[1]+2.4,.6,1.2);c.fillRect(X+h.top[0]+2.8,Y+h.top[1]+2.4,.6,1.2);
-  c.restore();c.font='900 4px '+FONT;c.textAlign='center';c.fillStyle='#c0262d';c.fillText('🛷 RODELHÜGEL',X+h.x+14,Y+h.y-h.ry+2);}
+  c.restore();{const sx=ADVGIPF[0],sy=ADVGIPF[1];
+   c.fillStyle='#5a3418';c.fillRect(X+sx-.3,Y+sy-10,.6,10.4);c.fillStyle='#e8433c';c.beginPath();c.moveTo(X+sx-.3,Y+sy-10);c.lineTo(X+sx-5.4,Y+sy-8.4);c.lineTo(X+sx-.3,Y+sy-6.8);c.closePath();c.fill();c.fillStyle='#fff';c.font='900 1.6px '+FONT;c.textAlign='center';c.fillText('★',X+sx-2.2,Y+sy-7.8);}c.font='900 4px '+FONT;c.textAlign='center';c.lineJoin='round';c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=1.4;c.strokeText('🛷 RODELHÜGEL',X+h.x-14,Y+h.y+2);c.fillStyle='#c0262d';c.fillText('🛷 RODELHÜGEL',X+h.x-14,Y+h.y+2);}
  // Elfen-Werkstatt (rot-grün, Zuckerguss-Dach)
  {const x0=X-46,y0=Y-126,w=92,h=40;c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x0+3,y0+h-2,w,6);c.fillStyle='#c0262d';c.fillRect(x0,y0+10,w,h-10);c.fillStyle='#fff';for(let k=0;k<9;k++)c.fillRect(x0+4+k*10,y0+10,2,h-10);
   c.fillStyle='#2f8a4a';c.beginPath();c.moveTo(x0-4,y0+12);c.lineTo(X,y0-14);c.lineTo(x0+w+4,y0+12);c.closePath();c.fill();c.fillStyle='#fff';for(let k=0;k<12;k++){const t=k/11,px=x0-4+t*(w+8);c.beginPath();c.arc(px,y0+12,2.4,0,Math.PI);c.fill();}c.beginPath();c.moveTo(x0+6,y0+8);c.lineTo(X,y0-12);c.lineTo(x0+w-6,y0+8);c.lineWidth=2;c.strokeStyle='#fff';c.stroke();
