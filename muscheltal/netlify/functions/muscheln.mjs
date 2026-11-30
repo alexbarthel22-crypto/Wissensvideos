@@ -778,7 +778,7 @@ export default async (req) => {
     const erfNeu = [];
     if (ok) { const B1 = await buch(store, nm); if ([0, 1, 2].every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
       if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
-      { const F = B1.filter(e => e.art === "angeln").map(e => { const u = e.id.indexOf("_"), [ff, ms] = e.id.slice(u + 1).split("~"); return { f: ff, t: ms ? Number(ms) : (Date.parse(e.id.slice(0, 10) + "T00:00:00+01:00") || 0) }; }).sort((a, b) => b.t - a.t);
+      { const F = B1.filter(e => e.art === "angeln").map(e => { const u = e.id.indexOf("_"), [ff, ms] = e.id.slice(u + 1).split("~"); return { f: ff, t: ms ? Number(ms) : (Date.parse(e.id.slice(0, 10) + "T00:00:00+01:00") || 0) + Number(e.id.slice(11, u)) }; }).sort((a, b) => b.t - a.t);/* alte Fänge ohne Zeit: Mitternacht + Stellen-Nr. (eindeutige Reihenfolge) */
         if (F.length >= 2 && F[0].f === f && F[1].f === f && (await erfGib("DEJAVU"))) erfNeu.push("DEJAVU"); }// 1.12.: „Déjà-vu“ – zweimal hintereinander derselbe Fisch
       { const hh = berlinStunde(); if (hh >= 6 && hh < 8 && (await erfGib("FRUEHANGEL"))) erfNeu.push("FRUEHANGEL"); } }// 1.12.: „Frühe Angel“ – zwischen 6 und 8 Uhr gefangen
     const B = await buch(store, nm);
