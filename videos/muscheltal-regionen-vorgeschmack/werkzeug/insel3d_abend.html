@@ -182,55 +182,58 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
  // ---------- Hütten ----------
  const H=PEOPLE.filter(p=>p.p&&!p.gb&&p.isl===v&&p.nr<=limit);
  const col=new THREE.Color(),win=[];
+ const HS=KOK?1:+(Q.get('hs')||1),HG=new Map();H.forEach(p=>{const k=Math.round(p.p.x/30)+','+Math.round((p.p.y-2)/30);(HG.get(k)||HG.set(k,[]).get(k)).push([p.p.x,p.p.y-2]);});
+ const nearH=(x,z)=>{let best=null,bd=196;const gx=Math.round(x/30),gz=Math.round(z/30);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const c of(HG.get((gx+i)+','+(gz+j))||[])){const d=(c[0]-x)**2+(c[1]-z)**2;if(d<bd){bd=d;best=c;}}return best;};
+ const instH=(gm,mat,n,f,sh)=>inst(gm,mat,n,(i,o)=>{f(i,o);if(HS!==1){const c=nearH(o.position.x,o.position.z);if(c){o.position.x=c[0]+(o.position.x-c[0])*HS;o.position.z=c[1]+(o.position.z-c[1])*HS;o.position.y=TOP+(o.position.y-TOP)*HS;o.scale.multiplyScalar(HS);}}},sh);
  if(!KOK){
-  inst(CYL(.5,.6,4.6,8),M(0x6b4423,{roughness:.9}),H.length*4,(i,o)=>{const p=H[i>>2],k=i&3;o.position.set(p.p.x+(k&1?-5.2:5.2),TOP+2.2,p.p.y-2+(k&2?-3.4:3.4));});
-  inst(BOX(14,.8,10.5),M(0x8a5a2b),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x,TOP+4.4,p.p.y-2);});// Plattform
+  instH(CYL(.5,.6,4.6,8),M(0x6b4423,{roughness:.9}),H.length*4,(i,o)=>{const p=H[i>>2],k=i&3;o.position.set(p.p.x+(k&1?-5.2:5.2),TOP+2.2,p.p.y-2+(k&2?-3.4:3.4));});
+  instH(BOX(14,.8,10.5),M(0x8a5a2b),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x,TOP+4.4,p.p.y-2);});// Plattform
   const plankM=new THREE.MeshStandardMaterial({color:0xffffff,map:PLANK,roughness:.9});
-  const body=inst(BOX(12,6.6,8.6),plankM,H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x,TOP+8.1,p.p.y-2);});
+  const body=instH(BOX(12,6.6,8.6),plankM,H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x,TOP+8.1,p.p.y-2);});
   H.forEach((p,i)=>body.setColorAt(i,col.set(p.wall||'#d9a066').lerp(new THREE.Color(1,1,1),.35).convertSRGBToLinear()));body.instanceColor.needsUpdate=true;
   const thatchM=new THREE.MeshStandardMaterial({color:0xffffff,map:THATCH,roughness:1});
   const sq=H.filter(p=>!p.round),rd=H.filter(p=>p.round),TH=[0xffffff,0xf2e2b8,0xffefc4];
-  const r1=inst(bauch(new THREE.ConeGeometry(10.8,9.4,4,6),.09),thatchM,sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+16.1,p.p.y-2);o.rotation.set(0,Math.PI/4,0);o.scale.set(1,1,.84);});
+  const r1=instH(bauch(new THREE.ConeGeometry(10.8,9.4,4,6),.09),thatchM,sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+16.1,p.p.y-2);o.rotation.set(0,Math.PI/4,0);o.scale.set(1,1,.84);});
   sq.forEach((p,i)=>r1.setColorAt(i,col.setHex(TH[(p.nr*7)%3])));r1.instanceColor.needsUpdate=true;
-  inst(bauch(new THREE.ConeGeometry(7.4,6.2,4,5),.08),thatchM.clone(),sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+19.4,p.p.y-2);o.rotation.set(0,Math.PI/4,0);o.scale.set(1,1,.84);});
-  inst(new THREE.CylinderGeometry(10.9,11.6,1.4,4,1,true),M(0xc99a3a,{roughness:1,side:THREE.DoubleSide}),sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+11.6,p.p.y-2);o.rotation.set(0,Math.PI/4,0);o.scale.set(1,1,.84);});
-  inst(SPH(.9,8),M(0x8a5a2b),sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+21,p.p.y-2);});
+  instH(bauch(new THREE.ConeGeometry(7.4,6.2,4,5),.08),thatchM.clone(),sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+19.4,p.p.y-2);o.rotation.set(0,Math.PI/4,0);o.scale.set(1,1,.84);});
+  instH(new THREE.CylinderGeometry(10.9,11.6,1.4,4,1,true),M(0xc99a3a,{roughness:1,side:THREE.DoubleSide}),sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+11.6,p.p.y-2);o.rotation.set(0,Math.PI/4,0);o.scale.set(1,1,.84);});
+  instH(SPH(.9,8),M(0x8a5a2b),sq.length,(i,o)=>{const p=sq[i];o.position.set(p.p.x,TOP+21,p.p.y-2);});
   // Strohfransen entlang der Traufe (eckige Dächer: 4 Kanten)
-  {const FR=48,fg=new THREE.ConeGeometry(.32,1.5,3);fg.rotateX(Math.PI);inst(fg,thatchM.clone(),sq.length*FR,(i,o)=>{const p=sq[(i/FR)|0],k=i%FR,side=(k/12)|0,t2=(k%12+.5)/12,hw=10.4,hd=10.4*.84;const pts=[[-hw,hd],[hw,hd],[hw,-hd],[-hw,-hd]],[ax,az]=pts[side],[bx2,bz2]=pts[(side+1)%4];o.position.set(p.p.x+ax+(bx2-ax)*t2,TOP+10.6,p.p.y-2+az+(bz2-az)*t2);o.rotation.set((rnd(i,1)-.5)*.3,0,(rnd(i,2)-.5)*.3);o.scale.set(1,.8+rnd(i,3)*.5,1);});}
+  {const FR=48,fg=new THREE.ConeGeometry(.32,1.5,3);fg.rotateX(Math.PI);instH(fg,thatchM.clone(),sq.length*FR,(i,o)=>{const p=sq[(i/FR)|0],k=i%FR,side=(k/12)|0,t2=(k%12+.5)/12,hw=10.4,hd=10.4*.84;const pts=[[-hw,hd],[hw,hd],[hw,-hd],[-hw,-hd]],[ax,az]=pts[side],[bx2,bz2]=pts[(side+1)%4];o.position.set(p.p.x+ax+(bx2-ax)*t2,TOP+10.6,p.p.y-2+az+(bz2-az)*t2);o.rotation.set((rnd(i,1)-.5)*.3,0,(rnd(i,2)-.5)*.3);o.scale.set(1,.8+rnd(i,3)*.5,1);});}
   // Seilbänder ums Dach
-  inst(new THREE.TorusGeometry(1,.09,4,4),M(0x7a5a2a),sq.length*2,(i,o)=>{const p=sq[i>>1],k=i&1;o.position.set(p.p.x,TOP+(k?17.4:13.2),p.p.y-2);o.rotation.set(Math.PI/2,0,Math.PI/4);const r2=k?5.2:8.2;o.scale.set(r2,r2*.84,1);});
-  const r2=inst(new THREE.SphereGeometry(9.2,22,12,0,Math.PI*2,0,Math.PI/2),thatchM,rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+11.3,p.p.y-2);o.scale.set(1,1.1,.86);});
+  instH(new THREE.TorusGeometry(1,.09,4,4),M(0x7a5a2a),sq.length*2,(i,o)=>{const p=sq[i>>1],k=i&1;o.position.set(p.p.x,TOP+(k?17.4:13.2),p.p.y-2);o.rotation.set(Math.PI/2,0,Math.PI/4);const r2=k?5.2:8.2;o.scale.set(r2,r2*.84,1);});
+  const r2=instH(new THREE.SphereGeometry(9.2,22,12,0,Math.PI*2,0,Math.PI/2),thatchM,rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+11.3,p.p.y-2);o.scale.set(1,1.1,.86);});
   rd.forEach((p,i)=>r2.setColorAt(i,col.setHex(TH[(p.nr*5)%3])));r2.instanceColor.needsUpdate=true;
-  {const FR=44,fg=new THREE.ConeGeometry(.32,1.5,3);fg.rotateX(Math.PI);inst(fg,thatchM.clone(),rd.length*FR,(i,o)=>{const p=rd[(i/FR)|0],a=(i%FR)/FR*Math.PI*2;o.position.set(p.p.x+Math.cos(a)*9.4,TOP+10.6,p.p.y-2+Math.sin(a)*9.4*.86);o.rotation.set((rnd(i,1)-.5)*.3,0,(rnd(i,2)-.5)*.3);o.scale.set(1,.8+rnd(i,3)*.5,1);});}
-  inst(SPH(1,10),M(0x8a5a2b),rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+21.2,p.p.y-2);o.scale.set(1,.7,1);});
-  inst(new THREE.TorusGeometry(1,.1,4,24),M(0x7a5a2a),rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+16.6,p.p.y-2);o.rotation.set(Math.PI/2,0,0);o.scale.set(6.6,6.6*.86,1);});
-  inst(new THREE.CylinderGeometry(9.3,9.9,1.4,22,1,true),M(0xc99a3a,{roughness:1,side:THREE.DoubleSide}),rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+11.2,p.p.y-2);o.scale.set(1,1,.86);});
-  inst(BOX(3,4.8,.4),M(0x4a2a14),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-1.6,TOP+7.2,p.p.y+2.35);});// Tür
-  inst(SPH(.22,8),M(0xd9a63a,{metalness:.7,roughness:.3}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-.5,TOP+7.1,p.p.y+2.6);});
+  {const FR=44,fg=new THREE.ConeGeometry(.32,1.5,3);fg.rotateX(Math.PI);instH(fg,thatchM.clone(),rd.length*FR,(i,o)=>{const p=rd[(i/FR)|0],a=(i%FR)/FR*Math.PI*2;o.position.set(p.p.x+Math.cos(a)*9.4,TOP+10.6,p.p.y-2+Math.sin(a)*9.4*.86);o.rotation.set((rnd(i,1)-.5)*.3,0,(rnd(i,2)-.5)*.3);o.scale.set(1,.8+rnd(i,3)*.5,1);});}
+  instH(SPH(1,10),M(0x8a5a2b),rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+21.2,p.p.y-2);o.scale.set(1,.7,1);});
+  instH(new THREE.TorusGeometry(1,.1,4,24),M(0x7a5a2a),rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+16.6,p.p.y-2);o.rotation.set(Math.PI/2,0,0);o.scale.set(6.6,6.6*.86,1);});
+  instH(new THREE.CylinderGeometry(9.3,9.9,1.4,22,1,true),M(0xc99a3a,{roughness:1,side:THREE.DoubleSide}),rd.length,(i,o)=>{const p=rd[i];o.position.set(p.p.x,TOP+11.2,p.p.y-2);o.scale.set(1,1,.86);});
+  instH(BOX(3,4.8,.4),M(0x4a2a14),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-1.6,TOP+7.2,p.p.y+2.35);});// Tür
+  instH(SPH(.22,8),M(0xd9a63a,{metalness:.7,roughness:.3}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-.5,TOP+7.1,p.p.y+2.6);});
   // Hängelaterne am Vordach, Fußmatte, Blumenkasten unter dem Fenster, Hausnummer
-  inst(CYL(.06,.06,1.6,4),M(0x333333),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-4.4,TOP+10.7,p.p.y+3.2);});
-  inst(new THREE.CylinderGeometry(.45,.35,1,6),M(0xfff0c0,{emissive:0xffb040,emissiveIntensity:NACHT?2.2:.35,roughness:.3}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-4.4,TOP+9.5,p.p.y+3.2);},false);
-  const mat2=inst(RBOX(2.6,.12,1.4,.05),M(0xffffff,{roughness:1}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-1.6,TOP+4.88,p.p.y+3.2);},false);H.forEach((p,i)=>mat2.setColorAt(i,col.setHex([0xb8862f,0x8a5a2b,0x5a7a40,0x9a4a3a][p.nr%4]).convertSRGBToLinear()));mat2.instanceColor.needsUpdate=true;
-  const WB=H.filter(p=>p.win!==false&&rnd(p.nr,13)<.6);inst(RBOX(3.2,.9,.9,.15),M(0x8a5a2b),WB.length,(i,o)=>{const p=WB[i];o.position.set(p.p.x+3,TOP+6.9,p.p.y+2.9);});
-  const wbf=inst(SPH(.42,6),M(0xffffff),WB.length*4,(i,o)=>{const p=WB[i>>2],k=i&3;o.position.set(p.p.x+1.9+k*.75,TOP+7.6,p.p.y+2.95);},false);WB.forEach((p,i)=>{for(let k=0;k<4;k++)wbf.setColorAt(i*4+k,col.setHex([0xff6fa3,0xffd23f,0xe8433c,0xffffff,0xb58ad0][(p.nr+k)%5]).convertSRGBToLinear());});wbf.instanceColor.needsUpdate=true;
+  instH(CYL(.06,.06,1.6,4),M(0x333333),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-4.4,TOP+10.7,p.p.y+3.2);});
+  instH(new THREE.CylinderGeometry(.45,.35,1,6),M(0xfff0c0,{emissive:0xffb040,emissiveIntensity:NACHT?2.2:.35,roughness:.3}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-4.4,TOP+9.5,p.p.y+3.2);},false);
+  const mat2=instH(RBOX(2.6,.12,1.4,.05),M(0xffffff,{roughness:1}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-1.6,TOP+4.88,p.p.y+3.2);},false);H.forEach((p,i)=>mat2.setColorAt(i,col.setHex([0xb8862f,0x8a5a2b,0x5a7a40,0x9a4a3a][p.nr%4]).convertSRGBToLinear()));mat2.instanceColor.needsUpdate=true;
+  const WB=H.filter(p=>p.win!==false&&rnd(p.nr,13)<.6);instH(RBOX(3.2,.9,.9,.15),M(0x8a5a2b),WB.length,(i,o)=>{const p=WB[i];o.position.set(p.p.x+3,TOP+6.9,p.p.y+2.9);});
+  const wbf=instH(SPH(.42,6),M(0xffffff),WB.length*4,(i,o)=>{const p=WB[i>>2],k=i&3;o.position.set(p.p.x+1.9+k*.75,TOP+7.6,p.p.y+2.95);},false);WB.forEach((p,i)=>{for(let k=0;k<4;k++)wbf.setColorAt(i*4+k,col.setHex([0xff6fa3,0xffd23f,0xe8433c,0xffffff,0xb58ad0][(p.nr+k)%5]).convertSRGBToLinear());});wbf.instanceColor.needsUpdate=true;
   // Geländer an der Plattform (links und rechts der Tür) mit Pfosten
-  inst(BOX(4.6,.35,.35),M(0x8a5a2b),H.length*2,(i,o)=>{const p=H[i>>1],k=i&1;o.position.set(p.p.x+(k?4.6:-5.6),TOP+7,p.p.y+3.1);});
-  inst(CYL(.18,.18,2.4,6),M(0x8a5a2b),H.length*4,(i,o)=>{const p=H[i>>2],k=i&3;o.position.set(p.p.x+[-7.6,-3.6,2.6,6.6][k],TOP+6,p.p.y+3.1);});
-  inst(BOX(3.6,.5,.5),M(0x6b4423),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-1.6,TOP+9.85,p.p.y+2.4);});
+  instH(BOX(4.6,.35,.35),M(0x8a5a2b),H.length*2,(i,o)=>{const p=H[i>>1],k=i&1;o.position.set(p.p.x+(k?4.6:-5.6),TOP+7,p.p.y+3.1);});
+  instH(CYL(.18,.18,2.4,6),M(0x8a5a2b),H.length*4,(i,o)=>{const p=H[i>>2],k=i&3;o.position.set(p.p.x+[-7.6,-3.6,2.6,6.6][k],TOP+6,p.p.y+3.1);});
+  instH(BOX(3.6,.5,.5),M(0x6b4423),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x-1.6,TOP+9.85,p.p.y+2.4);});
   const WN=H.filter(p=>p.win!==false);
-  inst(BOX(3.3,3.1,.32),M(0x6b4423),WN.length,(i,o)=>{const p=WN[i];o.position.set(p.p.x+3,TOP+8.6,p.p.y+2.28);});
-  inst(BOX(2.6,2.4,.3),M(0x1d2a33,NACHT?{emissive:0xffb040,emissiveIntensity:1.4}:{roughness:.1,metalness:.4}),WN.length,(i,o)=>{const p=WN[i];o.position.set(p.p.x+3,TOP+8.6,p.p.y+2.35);});
-  const sh2=inst(BOX(1.2,2.6,.3),M(0xffffff),WN.length*2,(i,o)=>{const p=WN[i>>1];o.position.set(p.p.x+3+(i&1?1.95:-1.95),TOP+8.6,p.p.y+2.4);});
+  instH(BOX(3.3,3.1,.32),M(0x6b4423),WN.length,(i,o)=>{const p=WN[i];o.position.set(p.p.x+3,TOP+8.6,p.p.y+2.28);});
+  instH(BOX(2.6,2.4,.3),M(0x1d2a33,NACHT?{emissive:0xffb040,emissiveIntensity:1.4}:{roughness:.1,metalness:.4}),WN.length,(i,o)=>{const p=WN[i];o.position.set(p.p.x+3,TOP+8.6,p.p.y+2.35);});
+  const sh2=instH(BOX(1.2,2.6,.3),M(0xffffff),WN.length*2,(i,o)=>{const p=WN[i>>1];o.position.set(p.p.x+3+(i&1?1.95:-1.95),TOP+8.6,p.p.y+2.4);});
   WN.forEach((p,i)=>{col.set(p.roof||'#e8467c').convertSRGBToLinear();sh2.setColorAt(i*2,col);sh2.setColorAt(i*2+1,col);});sh2.instanceColor.needsUpdate=true;
   // Treppe vor der Tür
   // drei Stufen zwischen zwei schrägen Wangen, die auf dem Boden stehen und an der Plattform enden
-  inst(BOX(3,.4,1.3),M(0x8a5a2b),H.length*3,(i,o)=>{const p=H[(i/3)|0],k=i%3;o.position.set(p.p.x-1.6,TOP+1.1+k*1.15,p.p.y+5.7-k*1.15);});
-  {const wl=Math.hypot(3.6,4.2);inst(BOX(.32,.9,wl),M(0x6b4423),H.length*2,(i,o)=>{const p=H[i>>1],s2=i&1?1:-1;o.position.set(p.p.x-1.6+s2*1.62,TOP+2.15,p.p.y+4.6);o.rotation.set(Math.atan2(4.2,3.6),0,0);});}
-  inst(BOX(.3,1.2,.3),M(0x6b4423),H.length*2,(i,o)=>{const p=H[i>>1],s2=i&1?1:-1;o.position.set(p.p.x-1.6+s2*1.62,TOP+.5,p.p.y+6.3);});
+  instH(BOX(3,.4,1.3),M(0x8a5a2b),H.length*3,(i,o)=>{const p=H[(i/3)|0],k=i%3;o.position.set(p.p.x-1.6,TOP+1.1+k*1.15,p.p.y+5.7-k*1.15);});
+  {const wl=Math.hypot(3.6,4.2);instH(BOX(.32,.9,wl),M(0x6b4423),H.length*2,(i,o)=>{const p=H[i>>1],s2=i&1?1:-1;o.position.set(p.p.x-1.6+s2*1.62,TOP+2.15,p.p.y+4.6);o.rotation.set(Math.atan2(4.2,3.6),0,0);});}
+  instH(BOX(.3,1.2,.3),M(0x6b4423),H.length*2,(i,o)=>{const p=H[i>>1],s2=i&1?1:-1;o.position.set(p.p.x-1.6+s2*1.62,TOP+.5,p.p.y+6.3);});
   // Blumentöpfe (bei jeder dritten Hütte)
   const POT=H.filter(p=>rnd(p.nr,9)<.38);
-  inst(CYL(1,.8,1.6,10),M(0xc8643c),POT.length,(i,o)=>{const p=POT[i];o.position.set(p.p.x+5.6,TOP+.8,p.p.y+4.6);});
-  const fl=inst(SPH(1.2,8),M(0xffffff),POT.length,(i,o)=>{const p=POT[i];o.position.set(p.p.x+5.6,TOP+2.2,p.p.y+4.6);o.scale.set(1,.8,1);});
+  instH(CYL(1,.8,1.6,10),M(0xc8643c),POT.length,(i,o)=>{const p=POT[i];o.position.set(p.p.x+5.6,TOP+.8,p.p.y+4.6);});
+  const fl=instH(SPH(1.2,8),M(0xffffff),POT.length,(i,o)=>{const p=POT[i];o.position.set(p.p.x+5.6,TOP+2.2,p.p.y+4.6);o.scale.set(1,.8,1);});
   POT.forEach((p,i)=>fl.setColorAt(i,col.setHex([0xff6fa3,0xffd23f,0xe8433c,0xb58ad0,0xffffff][p.nr%5]).convertSRGBToLinear()));fl.instanceColor.needsUpdate=true;
  }else{
   inst(SPH(8.5,24),M(0x6b3f1d,{roughness:.9}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x,TOP+7,p.p.y-1);o.scale.set(1,.92,1);});
@@ -259,7 +262,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
    const bw=tw+44,bx=cx+(CW-bw)/2,by=cy+10,bh=CH-24;x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.roundRect(bx,by+5,bw,bh,bh/2);x.fill();x.fillStyle='#fffaf2';x.beginPath();x.roundRect(bx,by,bw,bh,bh/2);x.fill();x.lineWidth=4;x.strokeStyle='#e8467c';x.stroke();
    x.fillStyle='#2a1b12';x.textAlign='center';x.textBaseline='middle';x.fillText(nm,cx+CW/2,by+bh/2+2);});
   const t=new THREE.CanvasTexture(cvs);t.encoding=THREE.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;
-  const YL=TOP+(KOK?23:24.5),C3=[],CR=[],UV=[],VI=[],ID=[];
+  const YL=TOP+(KOK?23:24.5*(+(Q.get('hs')||1))),C3=[],CR=[],UV=[],VI=[],ID=[];
   H.forEach((p,i)=>{const u0=(i%cols)*CW/cvs.width,u1=u0+CW/cvs.width,v1=1-((i/cols)|0)*CH/cvs.height,v0=v1-CH/cvs.height,b=C3.length/3;
    for(const [cx,cy,uu,vv] of[[-1,-1,u0,v0],[1,-1,u1,v0],[1,1,u1,v1],[-1,1,u0,v1]]){C3.push(p.p.x,YL,p.p.y-2);CR.push(cx,cy);UV.push(uu,vv);VI.push(1);}ID.push(b,b+1,b+2,b,b+2,b+3);});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(C3,3));g.setAttribute('crn',new THREE.Float32BufferAttribute(CR,2));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));const va=new THREE.Float32BufferAttribute(VI,1);va.setUsage(THREE.DynamicDrawUsage);g.setAttribute('vis',va);g.setIndex(ID);
@@ -268,7 +271,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
    fragmentShader:'uniform sampler2D map;varying vec2 vUv;varying float vA;void main(){vec4 c=texture2D(map,vUv);if(c.a<.04)discard;gl_FragColor=vec4(pow(c.rgb,vec3(1./2.2)),c.a*vA);}'});
   const hn=new THREE.Mesh(g,mt);hn.frustumCulled=false;hn.renderOrder=4;sc.add(hn);
   // Verdecker: Dächer anderer Hütten (Box), Gebäude, Palast – Schild ist ganz sichtbar oder ganz weg
-  const HB=H.map(p=>[p.p.x-10.5,p.p.x+10.5,TOP-2,TOP+(KOK?20:21.5),p.p.y-12,p.p.y+8]);/* x0,x1,y0,y1,z0,z1 */
+  const _hs=KOK?1:+(Q.get('hs')||1);const HB=H.map(p=>[p.p.x-10.5*_hs,p.p.x+10.5*_hs,TOP-2,TOP+(KOK?20:21.5*_hs),p.p.y-2-10*_hs,p.p.y-2+10*_hs]);/* x0,x1,y0,y1,z0,z1 */
   const GB=GEB.map(b=>[b.x0+6,b.x1-6,TOP-2,TOP+15,b.y0+6,b.y1-6]);if(MAINI)GB.push([-80*PAL_S,80*PAL_S,TOP-2,TOP+110*PAL_S,-56*PAL_S,58*PAL_S]);
   const hit=(o,d,L,B)=>{let t0=0,t1=L;for(let k=0;k<3;k++){const lo=B[k*2],hi=B[k*2+1],dd=d[k],oo=o[k];if(Math.abs(dd)<1e-9){if(oo<lo||oo>hi)return false;}else{let a1=(lo-oo)/dd,a2=(hi-oo)/dd;if(a1>a2){const q=a1;a1=a2;a2=q;}t0=Math.max(t0,a1);t1=Math.min(t1,a2);if(t0>t1)return false;}}return true;};
   const PV=new THREE.Vector3(),FR=new THREE.Frustum(),PM=new THREE.Matrix4();
@@ -752,7 +755,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
  try{for(const n of g('I.pool')||[]){const q=PEOPLE.find(p=>p.name.toLowerCase()==='@'+n.toLowerCase().replace(/^@/,''));if(!q||!q.p||q.isl!==v)continue;const ps=g('poolSpot')(q);if(!ps)continue;const [px,pz,vert]=ps,pw=vert?6:12,pd=vert?12:6;
    add(BOX(pw+1.6,1,pd+1.6),M(0xf7f4ee),px,TOP+.5,pz,{cast:false});add(BOX(pw,.6,pd),M(0x2fc0dc,{roughness:.06,emissive:0x0a7090,emissiveIntensity:NACHT?.9:.2}),px,TOP+1.05,pz,{cast:false});add(new THREE.TorusGeometry(1.2,.45,8,16),M(0xff6fa3),px+1,TOP+1.5,pz-1,{rx:Math.PI/2,cast:false});add(SPH(.6,8),M(0xffd23f),px-1.5,TOP+1.6,pz+1.5,{cast:false});}}catch(e){}
  // Nachbarn: rote Verbindung zwischen den Hüttenwänden mit 🤝
- try{const hs=document.createElement('canvas');hs.width=hs.height=64;const hx=hs.getContext('2d');hx.fillStyle='#fff';hx.beginPath();hx.arc(32,32,28,0,7);hx.fill();hx.lineWidth=6;hx.strokeStyle='#e8433c';hx.stroke();hx.font='34px serif';hx.textAlign='center';hx.textBaseline='middle';hx.fillText('🤝',32,35);const ht=new THREE.CanvasTexture(hs);ht.encoding=THREE.sRGBEncoding;
+ if(Q.get('nb')!=='0')try{const hs=document.createElement('canvas');hs.width=hs.height=64;const hx=hs.getContext('2d');hx.fillStyle='#fff';hx.beginPath();hx.arc(32,32,28,0,7);hx.fill();hx.lineWidth=6;hx.strokeStyle='#e8433c';hx.stroke();hx.font='34px serif';hx.textAlign='center';hx.textBaseline='middle';hx.fillText('🤝',32,35);const ht=new THREE.CanvasTexture(hs);ht.encoding=THREE.sRGBEncoding;
   for(const [a,b] of g('NBPget()')){if(!a||!b||!a.p||!b.p||a.isl!==v)continue;const [l,r]=a.p.x<b.p.x?[a,b]:[b,a],x0=l.p.x+6,x1=r.p.x-6,zz=l.p.y+2.4;add(BOX(x1-x0,.35,.35),M(0xe8433c),(x0+x1)/2,TOP+8,zz,{cast:false});const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ht}));sp.scale.set(3.6,3.6,1);sp.position.set((x0+x1)/2,TOP+8,zz+.3);sc.add(sp);}}catch(e){}
  // Wolken, Möwen, Segelboote
  const WOLKEN=[],MOEWEN=[],SEGEL=[];
