@@ -18,6 +18,7 @@ const mitCookie = (res, nm, token) => { res.headers.append("set-cookie", "mt-k="
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => process.env.ADVENT_TEST === "1" || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric" }).format(new Date()) === "12";// 🎄 Advent Atoll nur im Dezember
+const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
 const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "sunkenpearl", "angeln_sp", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "seestern", "geheimtuer", "advent"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
@@ -974,6 +975,7 @@ export default async (req) => {
   if (act === "anlegen") {
     // Slot belegen (id) oder leeren (id = null); nur eigene Items
     const slot = String(d.slot || ""), id = d.id ? String(d.id) : null;
+    if (slot === "xmas" && id && !XMASZEIT()) return json({ ok: false, grund: "zeit" });// 🎄 Weihnachts-Platz nur 1.12.–6.1.
     if (!Object.values(SHOP.items).some(v => v[1] === slot)) return json({ ok: false });
     if (id && (!SHOP.items[id] || SHOP.items[id][1] !== slot || !besitz(await buch(store, nm)).includes(id))) return json({ ok: false });
     const a = JSON.parse((await store.get("a/" + nm)) || "{}");

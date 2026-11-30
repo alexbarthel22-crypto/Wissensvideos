@@ -778,6 +778,7 @@ const inside=(v,x,y,m=0)=>{const lx=x-v.x,ly=(y-v.y)/0.92;return Math.hypot(lx,l
 const EXT0=Math.max(...ISL.map(v=>Math.hypot(v.x,v.y)+Math.max(v.R,v.open?0:v.R)));
 /* 🎄 1.12.: Die geheime Insel ist das Advent Atoll – im ganzen Dezember (Berliner Zeit) offen, sonst im Nebel; Test: ?advent */
 const ADVOFFEN=!/[?&]noadvent/.test(location.search)&&(/[?&]advent(=|&|$)/.test(location.search)||new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',month:'numeric'}).format(new Date())==='12');
+const XMASZEIT=ADVOFFEN||(!/[?&]noadvent/.test(location.search)&&(()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',month:'numeric',day:'numeric'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value;return g('month')===1&&g('day')<=6;})());
 const XM={x:Math.cos(4.45)*(EXT0+370),y:Math.sin(4.45)*(EXT0+370)*.92,r:270,open:ADVOFFEN};
 /* R = Grundradius der Zeichnung, K = Vergrößerung, RW = Radius in der Welt */const ADV={x:XM.x,y:XM.y,R:170,K:1.5,RW:255,open:ADVOFFEN},ADVV={i:98,name:'Advent Atoll',emoji:'🎄',open:ADVOFFEN,x:XM.x,y:XM.y,R:255,cell:new Map(),people:[],plots:[],resv:[],free:[]};
 // 🔴 TikTok-LIVE-Insel: weit unten zwischen Schildkröten-Atoll und Kokos-Küste, verhüllt – gebaut wird nur im LIVE
@@ -3440,7 +3441,8 @@ let PSIGNS=null;function plotSigns(){if(PSIGNS)return PSIGNS;PSIGNS=[];for(const
 function plotSignFront(c,x,y,tn){if(S*cam.z<=9)return;for(const [cx,cy] of plotSigns())if(Math.abs(x-cx)<17&&y<cy+7.6&&y>cy-26)tintDraw(c,tn,cx-16,cy-13,cx+16,cy+9,o=>plotSign(o,cx,cy));}
 // Shop-Ausrüstung einer Hütte (Vorschau: q.A)
 const hutA=q=>q.A||(q.name&&AUS[q.name.toLowerCase().replace(/^@/,'')]&&ausH(q.name));
-function ausH(n){const a=AUS[n.toLowerCase().replace(/^@/,'')],w={};for(const [sl,id] of Object.entries(a||{}))if(SIT[id])w[sl]=SIT[id].wert;return w;}
+function ausH(n){const a=AUS[n.toLowerCase().replace(/^@/,'')],w={};for(const [sl,id] of Object.entries(a||{}))if(SIT[id]&&(sl!=='xmas'||XMASZEIT))w[sl]=SIT[id].wert;return w;}
+/* 🎄 Eigener Weihnachts-Platz (Slot „xmas“): steht vom 1.12. bis 6.1. rechts neben der Hütte, danach nur noch im Inventar */
 const DACHX={perlmutt:['#fbe3ef','#e6f4ff','#f6d9ff'],gold:['#fff6b8','#ffc21a','#c98400'],sterne:['#2a3a7a','#1a2350','#101838'],diamant:['#e8fbff','#9ff0ff','#c9e8ff']};
 function dachFarbe(c,d,x,y){const g=DACHX[d];if(!g)return d;const G=c.createLinearGradient(x-9,y-12,x+9,y+2);G.addColorStop(0,g[0]);G.addColorStop(.5,g[1]);G.addColorStop(1,g[2]);return G;}
 function dachGlanz(c,d,x,y){if(d==='sterne'){c.fillStyle='#fff6c0';for(let k=0;k<7;k++){c.beginPath();c.arc(x-6+hash(k,7)*12,y-8+hash(k,9)*8*(1-Math.abs(hash(k,7)-.5)),.32,0,TAU);c.fill();}}
@@ -3477,6 +3479,7 @@ function xmasPalast(c){if(!ADVOFFEN)return;const t=REDUCED?0:T,P=PAL_S;c.save();
 function hutExtras(c,q,A,x,y,px,oben){xmasHut(c,x,y,px);if(!A||px<=10)return;const t=REDUCED?0:T;c.save();
  if(A.fahne&&!(q.name&&AMT[q.name.toLowerCase()])){const [m,fc]=teil(A.fahne);c.strokeStyle='#2a1b12';c.lineWidth=.6;c.beginPath();c.moveTo(x,y-oben);c.lineTo(x,y-oben-7);c.stroke();const w=Math.sin(t*3+x)*.4;c.fillStyle=FX(fc);c.beginPath();c.moveTo(x,y-oben-7);c.quadraticCurveTo(x+3,y-oben-7.6+w,x+6,y-oben-7+w);c.lineTo(x+6,y-oben-3.2+w);c.quadraticCurveTo(x+3,y-oben-3.8+w,x,y-oben-3.2);c.closePath();c.fill();c.strokeStyle='rgba(42,27,18,.5)';c.lineWidth=.25;c.stroke();c.textAlign='center';c.textBaseline='middle';c.font='3px sans-serif';c.fillText(m,x+3,y-oben-5.1+w*.5);if(glaenzt(fc))funkel(c,x+4.6,y-oben-6.2+w,.6,x);}
  if(A.deko){const [d,dc]=teil(A.deko);dekoZ(c,d,dc,x-8.4,y+6.6);}
+ if(A.xmas&&(XMASZEIT||q.vorschau)){const [d,dc]=teil(A.xmas);dekoZ(c,d,dc,x+8.4,y+6.6);}
  c.restore();}
 function hutBody(c,v,q,px,wet,snow){const x=q.p.x,y=q.p.y,A=hutA(q);let st=['#e8c25a','#dcb04a','#f0cd6a'][q.nr%3];
   if(v.i===1){coco(c,q,x,y,px,wet,snow,A);hutExtras(c,q,A,x,y,px,9.4);return;}
@@ -6501,7 +6504,7 @@ function shopVorschau(id){const it=SIT[id],me=mkMe();if(!it)return'';
  const cv=document.createElement('canvas');cv.width=cv.height=160;const c=cv.getContext('2d'),A={...meinA(),[it.slot]:it.wert};c.scale(160/120,160/120);
  const g=c.createRadialGradient(60,62,8,60,62,62);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#f3e3c0');c.fillStyle=g;c.beginPath();c.arc(60,60,58,0,TAU);c.fill();
  const L={...(me?(me.L||(me.L=look(me.k))):look(7)),h:1,ph:0,noOcc:1,A,bikec:MOPEDC};
- try{if(it.kat==='huette'){c.translate(60,76);c.scale(3.5,3.5);hutBody(c,{i:me&&me.isl&&me.isl.i===1?1:0},{p:{x:0,y:0},nr:me?me.nr:1,wall:me&&me.wall||'#f4e3c3',round:!!(me&&me.round),win:true,name:'',A},40,false,false);}
+ try{if(it.kat==='huette'||it.kat==='weihnacht'){c.translate(60,76);c.scale(3.5,3.5);hutBody(c,{i:me&&me.isl&&me.isl.i===1?1:0},{p:{x:0,y:0},nr:me?me.nr:1,wall:me&&me.wall||'#f4e3c3',round:!!(me&&me.round),win:true,name:'',vorschau:1,A},40,false,false);}
   else if(it.kat==='outfit'){c.translate(60,80);c.scale(8,8);person(c,L,0,true,0);}
   else if(it.kat==='tier'){const [art,st]=String(it.wert).split('|'),k=12.5/Math.max(.9,TGR[art]||1);c.translate(art==='pferd'?54:art==='robbe'||art==='schwein'?52:58,92);c.scale(k,k);tierZ(c,{x:0,y:-4.4,art,st:+st,view:'side',dir:1,mv:false,t:1.2,sz:1});}
   else{c.translate(56,74);c.scale(6.5,6.5);drawMover(c,L,0,0,1,false,'moped');}}catch(e){}
@@ -6604,6 +6607,7 @@ function itemInfo(it){const [ty]=teil(it.wert),w=it.wert;
   case'wand':return'Gibt den Wänden deiner Hütte eine neue Farbe – alle sehen es auf der Karte.';
   case'fahne':return'Eine Fahne ganz oben auf deinem Hüttendach, mit '+ty+'-Motiv. Weht im Wind.';
   case'deko':return(DEKOTXT[ty]||'Deko für deine Hütte.')+' Alle sehen es auf der Karte.';
+  case'xmas':return'Weihnachts-Deko vom Advent Atoll mit eigenem Platz rechts neben deiner Hütte – deine andere Deko bleibt stehen. Steht vom 1.12. bis 6.1., danach bleibt sie in deinem Inventar.';
   case'tier':return'Ein Haustier aus dem Tierheim Pfotenkuss: Wählst du es in deinem Inventar aus, läuft es beim Erkunden immer hinter dir her.';case'fahrzeug':return(ty==='scooter'?'Ein E-Scooter':'Ein Skateboard')+' für dich: Beim Erkunden fährst du damit statt mit dem Moped – genauso schnell, in allen Richtungen.';
   case'shirt':return'Ein neues Shirt für deine Figur – überall auf der Karte und im Muschelpass. Bei der Arbeit trägst du weiter deine Arbeitskleidung.';
   case'hose':return'Eine neue Hose für deine Figur – überall auf der Karte und im Muschelpass. Bei der Arbeit trägst du weiter deine Arbeitskleidung.';
@@ -6629,7 +6633,7 @@ function shopKaufFrag(id){const it=SIT[id],d=MK.d||{};if(!it)return;if(it.kat===
     popup('<div class="big">'+(g==='weg'?'💨':'😕')+'</div><h2>'+(g==='weg'?'Zu spät!':g==='geld'?'Nicht genug Muscheln':g==='angebot'?'Nicht mehr im Shop':g==='schon'?'Hast du schon':'Hat nicht geklappt')+'</h2><p>'+(g==='weg'?'Jemand anderes war schneller – dieses einzigartige Item ist vergeben.':g==='angebot'?'Der Shop hat sich gerade erneuert.':g==='schon'?'Das Item ist schon in deinem Inventar.':g==='geld'?'Sammle noch ein paar Muscheln.':'Bitte gleich nochmal versuchen. Es wurden keine Muscheln abgebucht.')+'</p>');if(g==='weg'&&SHD)SHD.weg=[...(SHD.weg||[]),id];if(g==='angebot')SHD=null;shopLaden();return;}
    MK.d.stand=r.stand;MK.d.inv=r.inv;mkHeroStand();try{shopZeig();mkCard();}catch(e){}return r;});
   $('shan2').onclick=async()=>{const r=fertig||await pr;if(!r||!r.ok)return;$('pg').hidden=true;if(it.slot==='fahrzeug'||it.slot==='tier'){const th=$('thpage');if(th&&!th.hidden){th.hidden=true;await mkSeite();}const iv=$('mkinv');if(iv)iv.scrollIntoView({behavior:'smooth',block:'start'});return;}await shopAnlegen(id,true);};};}
-async function shopAnlegen(id,an){const it=SIT[id];if(!it)return;const cur=MK.d&&MK.d.aus&&MK.d.aus[it.slot]===id;const neu=an===true?id:cur?null:id;
+async function shopAnlegen(id,an){const it=SIT[id];if(!it)return;if(it.slot==='xmas'&&!XMASZEIT){mkToast('🎄 Weihnachts-Deko steht nur vom 1.12. bis 6.1. – sie bleibt in deinem Inventar');shopZeig();return;}const cur=MK.d&&MK.d.aus&&MK.d.aus[it.slot]===id;const neu=an===true?id:cur?null:id;
  const r=await mk('anlegen',{slot:it.slot,id:neu});if(!r||!r.ok){mkToast('😕 Hat nicht geklappt – bitte nochmal');return;}
  MK.d.aus=r.aus;const c=mkClaim();if(c)ausSetz(c.n,r.aus);SVW.clear();shopZeig();mkToast(neu?'✨ '+it.name+' angelegt':'Abgelegt');if(WK.on&&WK.me&&WK.L)WK.L={...WK.L};}
 function mkHeroStand(){const b=document.querySelector('#mkpage .mkhero .bal');if(b&&MK.d)b.innerHTML=fmt(MK.d.stand)+'&nbsp;🐚';}

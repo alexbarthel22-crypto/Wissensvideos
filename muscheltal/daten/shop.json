@@ -61,7 +61,8 @@
     "huette": "🏠 Hütte",
     "fahrt": "🛵 Fortbewegung",
     "outfit": "👕 Outfit",
-    "pass": "🪪 Muschelpass"
+    "pass": "🪪 Muschelpass",
+    "weihnacht": "🎄 Weihnachten"
   },
   "items": [
     {
@@ -2527,8 +2528,8 @@
     {
       "id": "xmas_tanne",
       "name": "Mini-Tannenbaum",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "tanne|#2f8a4a",
       "icon": "🎄",
@@ -2537,8 +2538,8 @@
     {
       "id": "xmas_geschenke",
       "name": "Geschenkestapel",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "geschenke|#e8433c",
       "icon": "🎁",
@@ -2547,8 +2548,8 @@
     {
       "id": "xmas_kranz",
       "name": "Türkranz",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "kranz|#2f8a4a",
       "icon": "💚",
@@ -2557,8 +2558,8 @@
     {
       "id": "xmas_zuckerstange",
       "name": "Zuckerstange",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "zuckerstange|#e8433c",
       "icon": "🍭",
@@ -2567,8 +2568,8 @@
     {
       "id": "xmas_stern",
       "name": "Leuchtstern",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "stern|#ffd23f",
       "icon": "⭐",
@@ -2577,8 +2578,8 @@
     {
       "id": "xmas_nussknacker",
       "name": "Nussknacker",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "nussknacker|#c0262d",
       "icon": "💂",
@@ -2587,8 +2588,8 @@
     {
       "id": "xmas_rentier",
       "name": "Holz-Rentier",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "rentier|#b07a45",
       "icon": "🦌",
@@ -2597,8 +2598,8 @@
     {
       "id": "xmas_lichterbogen",
       "name": "Lichterbogen",
-      "kat": "huette",
-      "slot": "deko",
+      "kat": "weihnacht",
+      "slot": "xmas",
       "stufe": 11,
       "wert": "lichterbogen|#ffd23f",
       "icon": "✨",
