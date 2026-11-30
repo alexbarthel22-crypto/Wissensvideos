@@ -2990,7 +2990,7 @@ function advMehrLive0(c){const t=REDUCED?0:T,nl=nightLevel(),now=performance.now
  if(!(MK.d&&MK.d.advHeute)){/* 🎁 1.12.: deutlich hervorgehoben – Lichtkegel, pulsierender Ring am Boden, hüpfendes Geschenk, Pfeil + Schild „Dein Geschenk!“ */
   const p=.6+.4*Math.sin(t*3),x=0,y=16,hop=Math.abs(Math.sin(t*2.6))*2.2;
   const lg=c.createLinearGradient(0,y-46,0,y);lg.addColorStop(0,'rgba(255,236,150,0)');lg.addColorStop(1,`rgba(255,236,150,${.35+.2*p})`);c.fillStyle=lg;c.beginPath();c.moveTo(x-4,y-46);c.lineTo(x+4,y-46);c.lineTo(x+11,y);c.lineTo(x-11,y);c.closePath();c.fill();
-  for(let k=0;k<2;k++){const u=((t*.7+k*.5)%1);c.strokeStyle=`rgba(255,210,63,${1-u})`;c.lineWidth=1.2;c.beginPath();c.ellipse(x,y+1,8+u*12,(8+u*12)*.35,0,0,TAU);c.stroke();}
+  for(let k=0;k<2;k++){const u=((t*.7+k*.5)%1);c.strokeStyle=`rgba(255,210,63,${1-u})`;c.lineWidth=1.2;c.beginPath();c.ellipse(x,y+1,8+u*12,(8+u*12)*.62,0,0,TAU);c.stroke();}
   c.fillStyle=`rgba(255,230,120,${.45*p})`;c.beginPath();c.arc(x,y-6-hop,12+p*3,0,TAU);c.fill();
   c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x,y+.6,7,2,0,0,TAU);c.fill();
   const gy=y-hop;c.fillStyle='#e8433c';c.fillRect(x-6,gy-11,12,11);c.fillStyle='#ff6a5a';c.fillRect(x-6,gy-11,12,2);c.fillStyle='#ffd23f';c.fillRect(x-1,gy-11,2,11);c.fillRect(x-6,gy-6.6,12,2);c.beginPath();c.ellipse(x-2.6,gy-12.6,2.8,1.6,-.5,0,TAU);c.ellipse(x+2.6,gy-12.6,2.8,1.6,.5,0,TAU);c.fill();
@@ -3080,7 +3080,7 @@ function advGeschenkPop(r){if(!$('xmcss')){const st=document.createElement('styl
 .xmbild img{width:76px;height:76px}.xmbild b{font-size:38px;color:#c0262d;font-weight:900}
 @keyframes xmpop{from{transform:scale(.3) rotate(-15deg)}to{transform:none}}
 .xmname{display:inline-block;margin-top:6px;background:#fff;color:#c0262d;border:3px solid #ffd23f;border-radius:999px;padding:5px 16px;font-weight:900;font-size:18px}
-.xmtxt{margin:10px 2px 0;font-weight:800;color:#2a1b12;font-size:15px}.xmft{font-size:12px;color:#7a5a2b;margin:6px 0 0}
+.xmtxt{margin:10px 2px 0;font-weight:800;color:#2a1b12;font-size:15px}.xmft{font-size:12px;color:#7a5a2b;margin:26px 0 2px}
 .xmbtn{display:block;width:100%;margin-top:10px;border:3px solid #2a1b12;border-radius:16px;padding:12px;font-weight:900;font-size:17px;background:linear-gradient(#2fb34a,#1f8a3a);color:#fff;box-shadow:0 4px 0 #2a1b12;cursor:pointer}`;document.head.appendChild(st);}
  const flocken=[...Array(16)].map((_,i)=>'<span class="xms" style="left:'+(hash(i,971)*100).toFixed(0)+'%;font-size:'+(8+hash(i,972)*10).toFixed(0)+'px;animation-duration:'+(3+hash(i,973)*4).toFixed(1)+'s;animation-delay:-'+(hash(i,974)*4).toFixed(1)+'s">❄</span>').join('');
  const lichter='<div class="xml">'+[...Array(11)].map((_,i)=>'<i style="background:'+XMB[i%5]+';color:'+XMB[i%5]+';animation-delay:'+(i%3*.4)+'s"></i>').join('')+'</div>';
