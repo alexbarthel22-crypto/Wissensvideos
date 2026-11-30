@@ -19,7 +19,7 @@ const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, header
 const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => process.env.ADVENT_TEST === "1" || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric" }).format(new Date()) === "12";// 🎄 Advent Atoll nur im Dezember
 const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
-const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ"]);
+const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "sunkenpearl", "angeln_sp", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "seestern", "geheimtuer", "advent"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
 // 🎣 Angelstellen: je Insel 15 eigene Fänge in den Güteklassen 0 Gewöhnlich … 8 Kosmisch (kein Einzigartig). Manche beißen nur zu
@@ -932,7 +932,9 @@ export default async (req) => {
     const erfNeu = [];
     try {
       await store.set("x/fahrt/" + nm + "/" + Date.now(), String(nach));
-      if ((await liste(store, "x/fahrt/" + nm + "/")).length >= 10 && (await erfGib("SEEBAER"))) erfNeu.push("SEEBAER");
+      const fahrten = await liste(store, "x/fahrt/" + nm + "/");
+      if (fahrten.length >= 10 && (await erfGib("SEEBAER"))) erfNeu.push("SEEBAER");
+      if (fahrten.filter(k => tag(Number(k.split("/").pop())) === heute).length >= 5 && (await erfGib("PENDLER"))) erfNeu.push("PENDLER");// 1.12.: „Pendler“ – 5 Fahrten an einem Tag
       await store.set("x/inseltag/" + nm + "/" + heute + "/" + nach, "1");
       const da = new Set((await liste(store, "x/inseltag/" + nm + "/" + heute + "/")).map(k => Number(k.split("/").pop())));
       if (INSEL && INSEL[nm] != null) da.add(INSEL[nm]);
