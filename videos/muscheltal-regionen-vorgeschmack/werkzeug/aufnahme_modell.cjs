@@ -1,10 +1,10 @@
-// Vorgeschmack mit dem detaillierten Modell + Tropen-Kulisse (werkzeug/insel3d_abend.html = videos/muscheltal-3d/insel3d.html mit ?abend=1&tropen=1)
+// Vorgeschmack mit dem detaillierten Modell, originalgetreu (nur Abendlicht ?abend=1, keine Zusätze), volle Auflösung 1080x1920
 // node aufnahme_modell.cjs <timings.json> <out> <dauer> <t0> <t1> [test-zeiten]   (Server :8077: videos/muscheltal-3d + muscheltal/site)
 const {chromium}=require('playwright');const fs=require('fs');
-(async()=>{const [timf,out,durS,t0S,t1S,test]=process.argv.slice(2);const T=JSON.parse(fs.readFileSync(timf));const L={};for(const l of T.lines)L[l.id]=l;const dur=+durS;const VW=810,VH=1440;
+(async()=>{const [timf,out,durS,t0S,t1S,test]=process.argv.slice(2);const T=JSON.parse(fs.readFileSync(timf));const L={};for(const l of T.lines)L[l.id]=l;const dur=+durS;const VW=1080,VH=1920;
 const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const pg=[];for(const ins of [0,1]){const p=await br.newPage({viewport:{width:VW,height:VH}});p.setDefaultTimeout(900000);p.on('pageerror',e=>console.log('ERR',e.message));
- await p.goto(`http://localhost:8077/videos/muscheltal-3d/insel3d.html?insel=${ins}&w=${VW}&h=${VH}&still=1&t=0&abend=1&tropen=1`);await p.waitForFunction(()=>window.BEREIT===true);pg.push(p);}
+ await p.goto(`http://localhost:8077/videos/muscheltal-3d/insel3d.html?insel=${ins}&w=${VW}&h=${VH}&still=1&t=0&abend=1`);await p.waitForFunction(()=>window.BEREIT===true);pg.push(p);}
 const MID=(L.L2.start+L.L2.end)/2, KB=[MID-.1,L.L3.start-.15];
 const KA=[[0,[430,42,780],[0,28,0],44],[L.L1.end,[250,80,450],[0,30,-40],44],
  [L.L1.end+.15,[0,640,720],[0,0,-120],50],[KB[0],[0,560,560],[0,0,-120],50],

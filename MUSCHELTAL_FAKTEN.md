@@ -657,3 +657,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Story 26.11. (`videos/muscheltal-story-sunken/`, ~15 s)
 - Sunken Pearl (neues Gebäude) im Sonnenuntergang, Fähre „Seestern“ fährt los, Aufruf: Freunde einladen → Nachbarn werden, „Das Spiel beginnt bald“. Keine Zahlen genannt (Stand Homepage 26.11.: 812 Einwohner).
+
+## Regel 3D-Videos (30.11., Nutzer)
+- **3D-Darstellungen immer originalgetreu nach muscheltal.de** – nichts dazudichten (kein Berg, Wasserfall, zusätzliche Palmen o. Ä.). Nur Licht, Schärfe, Detailqualität verbessern (Referenz: KI-Drohnenvideos im Abendlicht). Modell: `videos/muscheltal-3d/insel3d.html` (detailliert), Kopie mit Abendlicht `videos/muscheltal-regionen-vorgeschmack/werkzeug/insel3d_abend.html` (`?abend=1`; `?tropen=1` NICHT verwenden). Rendern in voller Auflösung 1080×1920.
