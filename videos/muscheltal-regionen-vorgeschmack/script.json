@@ -1,0 +1,71 @@
+{
+ "title": "Muschel-Tal – Vorgeschmack Regionen-Serie (Look wie Referenz: Drohnenflug im Abendlicht)",
+ "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Achird, 1.05, ruhiger Erzähler)",
+ "notes": "30.11. Vorgeschmack ~10 s: 3D-Modell im lila-goldenen Abendlicht, Anton-Schrift, Bauteil-Labels wie Referenz.",
+ "lead_in": 0.0,
+ "bg": "#0a5a92",
+ "captions": {
+  "pop": true,
+  "first_at_zero": true,
+  "left": 60,
+  "right": 190,
+  "size": 88,
+  "bars": true,
+  "color": "#ffffff",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#e8467c"
+  ],
+  "top": 1150,
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }\n    .grp { display: none !important; }",
+  "off_scenes": []
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L1",
+     "text": "Auf dieser Insel / wird gebaut, was ihr sagt."
+    },
+    {
+     "id": "L2",
+     "text": "812|=achthundertzwölf Bewohner – / jeder hat sein eigenes Haus."
+    },
+    {
+     "id": "L3",
+     "text": "Und in der Mitte: / der Muschelpalast."
+    },
+    {
+     "id": "L4",
+     "text": "Was bauen wir als Nächstes?"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "fs_ocean",
+     "at": "s01+0.0",
+     "volume": 0.5
+    },
+    {
+     "name": "fs_seagull",
+     "at": "s01+1.5",
+     "volume": 0.25
+    }
+   ],
+   "hold": 1.4
+  }
+ ],
+ "loudness": -5,
+ "pitch": 0,
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ },
+ "style": "Style: a calm, confident young German narrator in a cinematic island documentary on TikTok. Warm, slightly impressed, clear. Not an announcer, not overexcited.\nPace: calm and steady.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+ "music": {
+  "src": "assets/music/suedsee.wav",
+  "volume": 1
+ }
+}

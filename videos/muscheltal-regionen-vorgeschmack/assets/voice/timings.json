@@ -1,0 +1,257 @@
+{
+ "duration": 11.75,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.228
+    },
+    {
+     "display": "dieser",
+     "spoken": "dieser",
+     "color": null,
+     "group": 0,
+     "start": 0.228,
+     "end": 0.682
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 0.682,
+     "end": 1.129
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 1.129,
+     "end": 1.365
+    },
+    {
+     "display": "gebaut,",
+     "spoken": "gebaut,",
+     "color": null,
+     "group": 1,
+     "start": 1.365,
+     "end": 1.82
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 1,
+     "start": 2.06,
+     "end": 2.34
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 1,
+     "start": 2.34,
+     "end": 2.62
+    },
+    {
+     "display": "sagt.",
+     "spoken": "sagt.",
+     "color": null,
+     "group": 1,
+     "start": 2.62,
+     "end": 2.91
+    }
+   ],
+   "spoken": "Auf dieser Insel wird gebaut, was ihr sagt.",
+   "start": 0.0,
+   "end": 2.91
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "812",
+     "spoken": "achthundertzwölf",
+     "color": null,
+     "group": 0,
+     "start": 3.13,
+     "end": 3.855
+    },
+    {
+     "display": "Bewohner",
+     "spoken": "Bewohner",
+     "color": null,
+     "group": 0,
+     "start": 3.855,
+     "end": 4.374
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 4.374,
+     "end": 4.53
+    },
+    {
+     "display": "jeder",
+     "spoken": "jeder",
+     "color": null,
+     "group": 1,
+     "start": 4.88,
+     "end": 5.321
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 1,
+     "start": 5.321,
+     "end": 5.546
+    },
+    {
+     "display": "sein",
+     "spoken": "sein",
+     "color": null,
+     "group": 1,
+     "start": 5.546,
+     "end": 5.779
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": null,
+     "group": 1,
+     "start": 5.779,
+     "end": 6.437
+    },
+    {
+     "display": "Haus.",
+     "spoken": "Haus.",
+     "color": null,
+     "group": 1,
+     "start": 6.437,
+     "end": 6.67
+    }
+   ],
+   "spoken": "achthundertzwölf Bewohner – jeder hat sein eigenes Haus.",
+   "start": 3.13,
+   "end": 6.67
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 6.89,
+     "end": 7.06
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 7.06,
+     "end": 7.225
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 7.225,
+     "end": 7.395
+    },
+    {
+     "display": "Mitte:",
+     "spoken": "Mitte:",
+     "color": null,
+     "group": 0,
+     "start": 7.395,
+     "end": 7.73
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 8.08,
+     "end": 8.294
+    },
+    {
+     "display": "Muschelpalast.",
+     "spoken": "Muschelpalast.",
+     "color": null,
+     "group": 1,
+     "start": 8.294,
+     "end": 9.16
+    }
+   ],
+   "spoken": "Und in der Mitte: der Muschelpalast.",
+   "start": 6.89,
+   "end": 9.16
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 0,
+     "start": 9.38,
+     "end": 9.684
+    },
+    {
+     "display": "bauen",
+     "spoken": "bauen",
+     "color": null,
+     "group": 0,
+     "start": 9.684,
+     "end": 10.011
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 0,
+     "start": 10.011,
+     "end": 10.315
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 0,
+     "start": 10.315,
+     "end": 10.619
+    },
+    {
+     "display": "Nächstes?",
+     "spoken": "Nächstes?",
+     "color": null,
+     "group": 0,
+     "start": 10.619,
+     "end": 11.25
+    }
+   ],
+   "spoken": "Was bauen wir als Nächstes?",
+   "start": 9.38,
+   "end": 11.25
+  }
+ ]
+}
