@@ -1,5 +1,5 @@
 {
- "duration": 11.75,
+ "duration": 18.2,
  "lines": [
   {
    "scene": "s01",
@@ -79,179 +79,276 @@
    "id": "L2",
    "words": [
     {
-     "display": "812",
-     "spoken": "achthundertzwölf",
+     "display": "498",
+     "spoken": "vierhundertachtundneunzig",
      "color": null,
      "group": 0,
      "start": 3.13,
-     "end": 3.855
+     "end": 4.603
     },
     {
-     "display": "Bewohner",
-     "spoken": "Bewohner",
+     "display": "Hütten",
+     "spoken": "Hütten",
      "color": null,
      "group": 0,
-     "start": 3.855,
-     "end": 4.374
+     "start": 4.603,
+     "end": 5.016
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 4.374,
-     "end": 4.53
+     "start": 5.016,
+     "end": 5.2
     },
     {
-     "display": "jeder",
-     "spoken": "jeder",
+     "display": "jede",
+     "spoken": "jede",
      "color": null,
      "group": 1,
-     "start": 4.88,
-     "end": 5.321
+     "start": 5.55,
+     "end": 5.928
     },
     {
-     "display": "hat",
-     "spoken": "hat",
+     "display": "mit",
+     "spoken": "mit",
      "color": null,
      "group": 1,
-     "start": 5.321,
-     "end": 5.546
+     "start": 5.928,
+     "end": 6.125
     },
     {
-     "display": "sein",
-     "spoken": "sein",
+     "display": "dem",
+     "spoken": "dem",
      "color": null,
      "group": 1,
-     "start": 5.546,
-     "end": 5.779
+     "start": 6.125,
+     "end": 6.321
     },
     {
-     "display": "eigenes",
-     "spoken": "eigenes",
+     "display": "Namen",
+     "spoken": "Namen",
      "color": null,
      "group": 1,
-     "start": 5.779,
-     "end": 6.437
+     "start": 6.321,
+     "end": 6.706
     },
     {
-     "display": "Haus.",
-     "spoken": "Haus.",
+     "display": "eines",
+     "spoken": "eines",
      "color": null,
-     "group": 1,
-     "start": 6.437,
-     "end": 6.67
+     "group": 2,
+     "start": 6.706,
+     "end": 7.091
+    },
+    {
+     "display": "Followers.",
+     "spoken": "Followers.",
+     "color": null,
+     "group": 2,
+     "start": 7.091,
+     "end": 7.68
     }
    ],
-   "spoken": "achthundertzwölf Bewohner – jeder hat sein eigenes Haus.",
+   "spoken": "vierhundertachtundneunzig Hütten – jede mit dem Namen eines Followers.",
    "start": 3.13,
-   "end": 6.67
+   "end": 7.68
   },
   {
    "scene": "s01",
    "id": "L3",
    "words": [
     {
-     "display": "Und",
-     "spoken": "Und",
+     "display": "Dazwischen:",
+     "spoken": "Dazwischen:",
      "color": null,
      "group": 0,
-     "start": 6.89,
-     "end": 7.06
+     "start": 7.9,
+     "end": 8.58
     },
     {
-     "display": "in",
-     "spoken": "in",
+     "display": "die",
+     "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 7.06,
-     "end": 7.225
+     "start": 8.93,
+     "end": 9.116
     },
     {
-     "display": "der",
-     "spoken": "der",
+     "display": "Dönerbude,",
+     "spoken": "Dönerbude,",
      "color": null,
      "group": 0,
-     "start": 7.225,
-     "end": 7.395
+     "start": 9.116,
+     "end": 9.84
     },
     {
-     "display": "Mitte:",
-     "spoken": "Mitte:",
-     "color": null,
-     "group": 0,
-     "start": 7.395,
-     "end": 7.73
-    },
-    {
-     "display": "der",
-     "spoken": "der",
+     "display": "die",
+     "spoken": "die",
      "color": null,
      "group": 1,
-     "start": 8.08,
-     "end": 8.294
+     "start": 10.19,
+     "end": 10.369
     },
     {
-     "display": "Muschelpalast.",
-     "spoken": "Muschelpalast.",
+     "display": "Bäckerei,",
+     "spoken": "Bäckerei,",
      "color": null,
      "group": 1,
-     "start": 8.294,
-     "end": 9.16
+     "start": 10.369,
+     "end": 10.9
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 2,
+     "start": 11.25,
+     "end": 11.51
+    },
+    {
+     "display": "Tierheim",
+     "spoken": "Tierheim",
+     "color": null,
+     "group": 2,
+     "start": 11.51,
+     "end": 12.05
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 3,
+     "start": 12.05,
+     "end": 12.311
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 3,
+     "start": 12.311,
+     "end": 12.571
+    },
+    {
+     "display": "Strandbar.",
+     "spoken": "Strandbar.",
+     "color": null,
+     "group": 3,
+     "start": 12.571,
+     "end": 13.12
     }
    ],
-   "spoken": "Und in der Mitte: der Muschelpalast.",
-   "start": 6.89,
-   "end": 9.16
+   "spoken": "Dazwischen: die Dönerbude, die Bäckerei, das Tierheim und die Strandbar.",
+   "start": 7.9,
+   "end": 13.12
   },
   {
    "scene": "s01",
    "id": "L4",
    "words": [
     {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 13.34,
+     "end": 13.51
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 13.51,
+     "end": 13.675
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 13.675,
+     "end": 13.845
+    },
+    {
+     "display": "Mitte:",
+     "spoken": "Mitte:",
+     "color": null,
+     "group": 0,
+     "start": 13.845,
+     "end": 14.18
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 14.53,
+     "end": 14.744
+    },
+    {
+     "display": "Muschelpalast.",
+     "spoken": "Muschelpalast.",
+     "color": null,
+     "group": 1,
+     "start": 14.744,
+     "end": 15.61
+    }
+   ],
+   "spoken": "Und in der Mitte: der Muschelpalast.",
+   "start": 13.34,
+   "end": 15.61
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
      "display": "Was",
      "spoken": "Was",
      "color": null,
      "group": 0,
-     "start": 9.38,
-     "end": 9.684
+     "start": 15.83,
+     "end": 16.134
     },
     {
      "display": "bauen",
      "spoken": "bauen",
      "color": null,
      "group": 0,
-     "start": 9.684,
-     "end": 10.011
+     "start": 16.134,
+     "end": 16.461
     },
     {
      "display": "wir",
      "spoken": "wir",
      "color": null,
      "group": 0,
-     "start": 10.011,
-     "end": 10.315
+     "start": 16.461,
+     "end": 16.765
     },
     {
      "display": "als",
      "spoken": "als",
      "color": null,
      "group": 0,
-     "start": 10.315,
-     "end": 10.619
+     "start": 16.765,
+     "end": 17.069
     },
     {
      "display": "Nächstes?",
      "spoken": "Nächstes?",
      "color": null,
      "group": 0,
-     "start": 10.619,
-     "end": 11.25
+     "start": 17.069,
+     "end": 17.7
     }
    ],
    "spoken": "Was bauen wir als Nächstes?",
-   "start": 9.38,
-   "end": 11.25
+   "start": 15.83,
+   "end": 17.7
   }
  ]
 }
