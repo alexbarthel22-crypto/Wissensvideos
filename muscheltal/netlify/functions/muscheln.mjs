@@ -368,12 +368,13 @@ async function liveErf(store, nm) { return (await store.get("live/" + nm)) ? awa
 // die Rangliste soll aber sofort da sein
 let RANGC = { t: 0, d: null };
 // 🏅 Erfolge-Rangliste: verschiedene Erfolge je beanspruchtem Namen (Server- und Browser-Erfolge, jeder einmal), 60 s zwischengespeichert
+const NICHT_RANG = new Set(["ERSTER", "GRUENDER"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
 let ERFC = { t: 0, d: null };
 async function erfDaten(store) {
   if (ERFC.d && Date.now() - ERFC.t < 60000) return ERFC.d;
   const claimed = new Set((await liste(store, "c/")).map(k => k.slice(2))), E = {};
-  for (const k of await liste(store, "b/")) { const [, n, art, id] = k.split("/"); if (art === "erf" && claimed.has(n)) (E[n] = E[n] || new Set()).add(id); }
-  for (const k of await liste(getStore("erfolge"), "e/")) { const [, n, K] = k.split("/"); if (claimed.has(n)) (E[n] = E[n] || new Set()).add(K); }
+  for (const k of await liste(store, "b/")) { const [, n, art, id] = k.split("/"); if (art === "erf" && claimed.has(n) && !NICHT_RANG.has(id)) (E[n] = E[n] || new Set()).add(id); }
+  for (const k of await liste(getStore("erfolge"), "e/")) { const [, n, K] = k.split("/"); if (claimed.has(n) && !NICHT_RANG.has(K)) (E[n] = E[n] || new Set()).add(K); }
   const order = Object.entries(E).map(([n, s]) => [n, s.size]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   ERFC = { t: Date.now(), d: order }; return order;
 }
