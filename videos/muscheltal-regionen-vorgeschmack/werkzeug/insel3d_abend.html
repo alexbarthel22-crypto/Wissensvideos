@@ -67,7 +67,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
  const cam=new THREE.PerspectiveCamera(36,1,3,v.R*14);
  const setSize=()=>{const w=FW||innerWidth,h=FH||innerHeight;R.setPixelRatio(FW?1:Math.min(MOBIL?1.5:2,devicePixelRatio));R.setSize(w,h,!FW);if(FW){cv.style.width='100%';cv.style.height='100%';cv.style.objectFit='contain';}cam.aspect=w/h;cam.updateProjectionMatrix();};
  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.LinearEncoding;R.toneMapping=THREE.NoToneMapping;R.shadowMap.autoUpdate=true;
- const sc=window._sc=new THREE.Scene(),SKY=NACHT?0x0c1a3a:ABEND?0xf0c9a8:0xbfe4f5;sc.background=LIN(SKY);sc.fog=new THREE.Fog(LIN(SKY),v.R*1.7,v.R*5.5);
+ const sc=window._sc=new THREE.Scene(),SKY=NACHT?0x0c1a3a:ABEND?0xf0c9a8:0xbfe4f5;sc.background=LIN(SKY);sc.fog=new THREE.Fog(LIN(SKY),v.R*(ABEND?3.2:1.7),v.R*(ABEND?10:5.5));
  // Sonnenstand (Höhe/Richtung) – tags tief genug für lange, weiche Schatten
  const SUNEL=(NACHT?35:ABEND?7:30)*Math.PI/180,SUNAZ=(+Q.get('sonne')||215)*Math.PI/180,SUNDIR=new THREE.Vector3(Math.cos(SUNEL)*Math.sin(SUNAZ),Math.sin(SUNEL),Math.cos(SUNEL)*Math.cos(SUNAZ)).normalize();
  // Tageshimmel: Verlauf von hellem Horizont zu kräftigem Blau, mit Sonnenglanz (auch als Spiegelung fürs Wasser/Umgebungslicht)
@@ -280,10 +280,37 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
   window.HUTNAMEN=()=>{};}
 
  LOG('// ---------- Natur: Palmen');
+
+ // ---------- Tropen-Kulisse (?tropen=1): Dschungelberg mit Regenwald, Felsen, Wasserfall und Lagune hinter der Insel ----------
+ if(Q.get('tropen')==='1'){const R0=v.R*1.05,CX=v.x+v.R*.1,CZ=v.y-v.R-R0*.8,PK=v.R*.62,N=150,SZ=R0*2.6;
+  const hgt=(x,z)=>{const dx=(x-CX)/R0,dz=(z-CZ)/R0,d=Math.hypot(dx,dz);let h=PK*Math.exp(-d*d*2.3)+PK*.38*Math.exp(-((dx-.55)**2+(dz+.15)**2)*7)+PK*.3*Math.exp(-((dx+.6)**2+(dz-.1)**2)*8);
+   h+=(Math.sin(x*.045)*Math.cos(z*.05)+Math.sin(x*.11+z*.07)*.5)*PK*.035;return h-(d>1.05?(d-1.05)*60:0);};
+  const gg=new THREE.PlaneGeometry(SZ,SZ,N,N);gg.rotateX(-Math.PI/2);const pa=gg.attributes.position,C=[],c=new THREE.Color();
+  for(let k=0;k<pa.count;k++){const x=pa.getX(k)+CX,z=pa.getZ(k)+CZ;let h=hgt(x,z);pa.setXYZ(k,x,Math.max(h,-9),z);
+   const e=h/PK;if(h<3)c.setHex(0xe8cf98);else if(e>.8)c.setHex(0x6f7a5a);else c.setHex([0x35a03a,0x42b546,0x2f9134,0x52c450][k%4]);c.convertSRGBToLinear();C.push(c.r,c.g,c.b);}
+  gg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));gg.computeVertexNormals();
+  const berg=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:false}));berg.receiveShadow=true;berg.castShadow=true;sc.add(berg);
+  // Regenwald: runde Laubkronen in vielen Grüntönen + Palmen an den Hängen
+  const TR=[];for(let i=0;i<24000&&TR.length<5200;i++){const x=CX+(rnd(i,301)-.5)*SZ*.9,z=CZ+(rnd(i,302)-.5)*SZ*.9,h=hgt(x,z);if(h<5||h>PK*.86)continue;
+   const sl=Math.abs(hgt(x+3,z)-h)+Math.abs(hgt(x,z+3)-h);if(sl>9&&rnd(i,303)<.7)continue;TR.push([x,h,z,i]);}
+  const kr=inst(new THREE.IcosahedronGeometry(1,1),M(0xffffff,{roughness:.95}),TR.length,(i,o)=>{const [x,h,z,k]=TR[i],s2=4+rnd(k,304)*5;o.position.set(x,h+s2*.7,z);o.scale.set(s2,s2*(.7+rnd(k,305)*.4),s2);},true);
+  TR.forEach(([,,,k],n)=>kr.setColorAt(n,col.setHex([0x2f9a35,0x3cae3e,0x48bf48,0x2a8a30,0x5ac850,0x34a040][k%6]).convertSRGBToLinear()));kr.instanceColor.needsUpdate=true;
+  inst(CYL(.5,.8,1,5),M(0x5a3a20),TR.length,(i,o)=>{const [x,h,z,k]=TR[i];o.position.set(x,h+1.5,z);o.scale.set(1,3,1);},false);
+  // Felswände
+  for(let i=0;i<60;i++){const a=rnd(i,311)*Math.PI*2,d=R0*(.25+rnd(i,312)*.45),x=CX+Math.cos(a)*d,z=CZ+Math.sin(a)*d,h=hgt(x,z);if(h<PK*.35)continue;add(new THREE.DodecahedronGeometry(6+rnd(i,313)*10,0),M([0x6f6a62,0x7d776d,0x5f5a54][i%3],{roughness:.9}),x,h,z,{s:[1,1.4,1],ry:i});}
+  // Wasserfall in einer Felsrinne + Becken (Lagune) am Fuß
+  {const wx=CX-R0*.18,wz0=CZ+R0*.18,wz1=CZ+R0*.62,top=hgt(wx,wz0),bot=Math.max(hgt(wx,wz1),2);
+   const WT=tex(64,256,(x,w,h)=>{x.fillStyle='#bfe9ff';x.fillRect(0,0,w,h);for(let k=0;k<120;k++){x.fillStyle='rgba(255,255,255,'+(.5+rnd(k,321)*.5)+')';x.fillRect(rnd(k,322)*w,rnd(k,323)*h,1+rnd(k,324)*3,8+rnd(k,325)*30);}});WT.wrapS=WT.wrapT=THREE.RepeatWrapping;WT.repeat.set(2,4);
+   {const P=[],U=[],I=[],n=24;for(let k=0;k<=n;k++){const t=k/n,z=wz0+(wz1-wz0)*t,y=hgt(wx,z)+1.8;for(const [dx,uu] of[[-7,0],[7,1]]){P.push(wx+dx,y,z);U.push(uu,t*6);}}for(let k=0;k<n;k++){const a=k*2;I.push(a,a+2,a+1,a+1,a+2,a+3);}
+    const g3=new THREE.BufferGeometry();g3.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g3.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g3.setIndex(I);g3.computeVertexNormals();
+    const fall=new THREE.Mesh(g3,new THREE.MeshStandardMaterial({map:WT,transparent:true,opacity:.95,emissive:0xbfeaff,emissiveIntensity:.35,side:THREE.DoubleSide,depthWrite:false}));fall.renderOrder=2;sc.add(fall);window._FALL=WT;}
+   add(CYL(22,22,1,32),M(0x40c8d8,{roughness:.05,metalness:.1,emissive:0x0a5060,emissiveIntensity:.3}),wx,bot+.6,wz1+6,{cast:false});
+   for(let k=0;k<14;k++)add(SPH(2+rnd(k,331)*2,8),M(0xffffff,{transparent:true,opacity:.75,emissive:0xffffff,emissiveIntensity:.3}),wx+(rnd(k,332)-.5)*14,bot+1.5,wz1+(rnd(k,333)-.5)*8,{cast:false,s:[1,.5,1]});}
+ }
  // ---------- Natur: Palmen, Büsche, Steine, Blumen, Gras ----------
  const PALMS=(v.palms||[]).filter(p=>!KOK||Math.hypot(p.x-v.x,p.y-v.y)>42);
- for(let i=0;i<90;i++){const a=i/90*Math.PI*2+rnd(i,1)*.05,r=coastAt(v,a)+BEX*.4+rnd(i,2)*8,x=v.x+Math.cos(a)*r,y=v.y+Math.sin(a)*r;if(GEB.some(b=>x>b.x0-14&&x<b.x1+14&&y>b.y0-14&&y<b.y1+14))continue;if(MAINI&&YACHT&&Math.hypot(x-YACHT.cx,y-YACHT.cy)<90)continue;if(rnd(i,3)<.3)continue;PALMS.push({x,y:y-3,s:.85+rnd(i,4)*.5});}
- const BUSH=(v.bush||[]).slice();(v.free||[]).forEach((f,i)=>{if(rnd(i,7)<.6)BUSH.push({x:f.x+(rnd(i,8)-.5)*6,y:f.y,r:3.2+rnd(i,9)*2.6});});
+ const NPALM=Q.get('tropen')==='1'?240:90;for(let i=0;i<NPALM;i++){const a=i/NPALM*Math.PI*2+rnd(i,1)*.05,r=coastAt(v,a)+BEX*.4+rnd(i,2)*8,x=v.x+Math.cos(a)*r,y=v.y+Math.sin(a)*r;if(GEB.some(b=>x>b.x0-14&&x<b.x1+14&&y>b.y0-14&&y<b.y1+14))continue;if(MAINI&&YACHT&&Math.hypot(x-YACHT.cx,y-YACHT.cy)<90)continue;if(rnd(i,3)<(Q.get('tropen')==='1'?.08:.3))continue;PALMS.push({x,y:y-3,s:.85+rnd(i,4)*.5});}
+ const BUSH=(v.bush||[]).slice();(v.free||[]).forEach((f,i)=>{if(rnd(i,7)<(Q.get('tropen')==='1'?.95:.6))BUSH.push({x:f.x+(rnd(i,8)-.5)*6,y:f.y,r:3.2+rnd(i,9)*2.6});});
  // Wedel-Textur (Fiederblatt mit Transparenz) und gebogene Wedel-Geometrie
  const FROND=tex(64,256,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='#5a6a28';x.lineWidth=3;x.beginPath();x.moveTo(w/2,0);x.lineTo(w/2,h);x.stroke();for(let k=4;k<h;k+=6){const f=Math.sin(k/h*Math.PI)*.95;for(const sg of[-1,1]){x.strokeStyle=['#1d5a2a','#246b30','#17501f','#2b7436'][k%4];x.lineWidth=3;x.beginPath();x.moveTo(w/2,k);x.lineTo(w/2+sg*w/2*f,k+10*f);x.stroke();}}});
  const frondGeo=(()=>{const gg=new THREE.PlaneGeometry(3.4,13,1,10),pa=gg.attributes.position;for(let k=0;k<pa.count;k++){const y=pa.getY(k)+6.5;pa.setXYZ(k,pa.getX(k)*(1-y/16),0,0);pa.setZ(k,y);pa.setY(k,-Math.pow(y/13,2)*5.5+y*.25);}gg.computeVertexNormals();return gg;})();

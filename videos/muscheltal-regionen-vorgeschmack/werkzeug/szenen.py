@@ -184,7 +184,7 @@ def OUTC(sel, t):
 scene("s01", CIN, """      <div class="grain"></div>
       <div class="chip">MUSCHEL-TAL</div>
       <div id="h1" class="hd" style="top:330px;font-size:118px">AUF DIESER INSEL<br>WIRD <span class="y">GEBAUT</span>,<br>WAS IHR SAGT.</div>
-      <div id="l2" class="lb" style="top:330px"><b><span id="cn">0</span> BEWOHNER</b><i>jeder mit eigenem Haus</i></div>
+      <div id="l2" class="lb" style="top:330px"><b><span id="cn">0</span> BEWOHNER</b><i>498 Haupt-Insel · 314 Kokos-Küste</i></div>
       <div id="c2" class="cap">Jeder hat sein <span class="y">eigenes Haus.</span></div>
       <div id="l3" class="lb" style="top:330px"><b>MUSCHELPALAST</b><i>das Herz der Insel</i></div>
       <div id="c3" class="cap">Und in der Mitte: der <span class="y">Muschelpalast.</span></div>
