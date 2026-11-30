@@ -3061,7 +3061,30 @@ let ADVGL=0;async function advGeschenk(){if(ADVGL)return;if(MK.d&&MK.d.advHeute)
  if(!WK.on||Math.hypot(WK.x-ADV.x,WK.y+4.4-(ADV.y+16*ADV.K))>38){mkToast('🎁 Lauf beim Erkunden zum großen Baum, um das Geschenk zu öffnen');return;}
  ADVGL=1;const r=await mk('advgeschenk',{});ADVGL=0;if(!r||!r.ok){if(r&&r.grund==='schon'&&MK.d)MK.d.advHeute=true;mkToast(r&&r.grund==='schon'?'🎁 Heute schon abgeholt – morgen gibt es ein neues!':'😕 Gerade nicht möglich – bitte gleich nochmal');return;}
  if(MK.d){MK.d.advHeute=true;MK.d.stand=r.stand;if(r.inv)MK.d.inv=r.inv;}try{mkCard();}catch(e){}
- popup('<div class="big">🎁</div><h2>Frohe Weihnachten! 🎄</h2>'+(r.item?'<p>Im Geschenk steckt Weihnachts-Deko für deine Hütte:</p><p style="font-size:26px;margin:6px 0"><b>'+esc(XMASN[r.item]||r.item)+'</b></p><p class="cft">Du findest sie im Muschel-Shop unter „Mein Inventar“ und kannst sie neben deine Hütte stellen.</p>':'<p>Im Geschenk stecken</p><p style="font-size:30px;margin:6px 0"><b>+'+r.betrag+'&nbsp;🐚</b></p>')+'<p class="cft">Morgen leuchtet hier wieder ein neues Geschenk ✨</p>');}
+ advGeschenkPop(r);}
+/* 🎄 1.12.: weihnachtliches Geschenk-Popup – roter Kopf mit fallendem Schnee und Lichterkette, Bild der Deko, Knopf „neben meine Hütte stellen“ */
+function xmasDekoBild(id,px){const it=SIT[id];if(!it)return'';const [typ,col]=String(it.wert).split('|');const cv2=document.createElement('canvas');cv2.width=cv2.height=px*2;const g=cv2.getContext('2d');g.scale(2,2);g.translate(px/2,px*.86);g.scale(px/9.5,px/9.5);try{dekoZ(g,typ,col,0,0);}catch(e){}return cv2.toDataURL();}
+function advGeschenkPop(r){if(!$('xmcss')){const st=document.createElement('style');st.id='xmcss';st.textContent=`
+.xmw{position:relative;margin:-14px -14px 0;padding:22px 16px 26px;border-radius:21px 21px 0 0;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,#e8433c 0%,#b3122a 60%,#7a0c1e 100%);color:#fff}
+.xmw h2{color:#ffd23f;font-size:26px;margin:6px 0 0;text-shadow:0 2px 0 #7a0c1e,0 0 12px rgba(255,210,63,.6)}
+.xmw .xms{position:absolute;top:-10px;color:#fff;opacity:.85;animation:xmfall linear infinite;pointer-events:none}
+@keyframes xmfall{to{transform:translateY(260px) rotate(180deg)}}
+.xmw .xml{position:absolute;left:0;right:0;top:6px;display:flex;justify-content:space-around}
+.xmw .xml i{width:9px;height:12px;border-radius:50% 50% 45% 45%;animation:xmblink 1.2s infinite alternate}
+@keyframes xmblink{from{opacity:.35}to{opacity:1;box-shadow:0 0 8px currentColor}}
+.xmbild{width:120px;height:120px;margin:10px auto 0;border-radius:50%;background:radial-gradient(circle,#fff8e0 0%,#ffe9a8 60%,rgba(255,233,168,0) 72%);display:grid;place-items:center;animation:xmpop .5s cubic-bezier(.3,1.6,.5,1)}
+.xmbild img{width:96px;height:96px}.xmbild b{font-size:46px;color:#c0262d;font-weight:900}
+@keyframes xmpop{from{transform:scale(.3) rotate(-15deg)}to{transform:none}}
+.xmname{display:inline-block;margin-top:10px;background:#fff;color:#c0262d;border:3px solid #ffd23f;border-radius:999px;padding:5px 16px;font-weight:900;font-size:18px}
+.xmtxt{margin:12px 4px 4px;font-weight:800;color:#2a1b12}.xmft{font-size:13px;color:#7a5a2b;margin:8px 0 0}
+.xmbtn{display:block;width:100%;margin-top:12px;border:3px solid #2a1b12;border-radius:16px;padding:12px;font-weight:900;font-size:17px;background:linear-gradient(#2fb34a,#1f8a3a);color:#fff;box-shadow:0 4px 0 #2a1b12;cursor:pointer}`;document.head.appendChild(st);}
+ const flocken=[...Array(16)].map((_,i)=>'<span class="xms" style="left:'+(hash(i,971)*100).toFixed(0)+'%;font-size:'+(8+hash(i,972)*10).toFixed(0)+'px;animation-duration:'+(3+hash(i,973)*4).toFixed(1)+'s;animation-delay:-'+(hash(i,974)*4).toFixed(1)+'s">❄</span>').join('');
+ const lichter='<div class="xml">'+[...Array(11)].map((_,i)=>'<i style="background:'+XMB[i%5]+';color:'+XMB[i%5]+';animation-delay:'+(i%3*.4)+'s"></i>').join('')+'</div>';
+ const bild=r.item?'<div class="xmbild"><img alt="" src="'+xmasDekoBild(r.item,96)+'"></div>':'<div class="xmbild"><b>+'+r.betrag+'</b></div>';
+ popup('<div class="xmw">'+lichter+flocken+'<div style="font-size:30px;margin-top:10px">🎁</div><h2>Frohe Weihnachten!</h2>'+bild+'<div class="xmname">'+(r.item?esc(XMASN[r.item]||r.item):r.betrag+' Muscheln 🐚')+'</div></div>'
+  +'<p class="xmtxt">'+(r.item?'Neue Weihnachts-Deko für deine Hütte – sie liegt jetzt in deinem Inventar.':'Die Muscheln sind schon auf deinem Konto.')+'</p>'
+  +(r.item?'<button class="xmbtn" type="button" id="xmstell">🏠 Gleich neben meine Hütte stellen</button>':'')+'<p class="xmft">Morgen leuchtet unter dem Baum wieder ein neues Geschenk ✨</p>');
+ if(r.item&&$('xmstell'))$('xmstell').onclick=async()=>{const b=$('xmstell');b.disabled=true;b.textContent='⏳ Einen Moment …';try{await shopAnlegen(r.item,true);}catch(e){}const ok=MK.d&&MK.d.aus&&Object.values(MK.d.aus).includes(r.item);b.textContent=ok?'✅ Steht neben deiner Hütte!':'😕 Hat nicht geklappt – im Inventar nochmal versuchen';b.disabled=!!ok;};}
 function advLebkuchen(c){if(!ADV.open)return;const x=ADVLB[0],y=ADVLB[1];c.fillStyle='#b8733a';c.beginPath();c.arc(x,y-4.6,1.4,0,TAU);c.fill();c.beginPath();c.ellipse(x,y-2,1.6,2,0,0,TAU);c.fill();c.fillRect(x-2.6,y-3,5.2,1);c.fillRect(x-1.4,y-1,1,1.6);c.fillRect(x+.4,y-1,1,1.6);c.fillStyle='#fff';c.fillRect(x-.2,y-2.6,.4,.4);c.fillRect(x-.2,y-1.6,.4,.4);c.beginPath();c.arc(x-.5,y-4.9,.2,0,TAU);c.arc(x+.5,y-4.9,.2,0,TAU);c.fill();}
 function angelWalk(x,y){for(const g of ANGELN){if(!g.v.open)continue;const fx=x-g.s[0],fy=y+4.4-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u<-2||u>g.L+1||Math.abs(w)>g.hw+1)continue;return Math.abs(w)<g.hw-.9&&u<g.L-1.2?true:null;}return null;}
 function drawAngelSteg(c,g){t=REDUCED?0:T;for(const u of[8,g.L*.5,g.L-2])for(const w of[-g.hw,g.hw]){const [px,py]=g.pt(u,w),ph=((t*.6+u*.05)%1+1)%1;c.strokeStyle=`rgba(255,255,255,${.45*(1-ph)})`;c.lineWidth=.35;c.beginPath();c.ellipse(px,py+1.6,1.4+ph*2.6,.6+ph,0,0,TAU);c.stroke();}
