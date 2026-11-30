@@ -174,7 +174,7 @@ CIN = ANTON + """
     .lb b { display: block; font: 400 104px/1 "Anton", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
     .lb i { display: block; font: 600 34px Inter, sans-serif; font-style: normal; letter-spacing: .04em; margin-top: 10px; opacity: .92; }
     .chip { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font: 400 34px "Anton", sans-serif; letter-spacing: .3em; color: #fff; opacity: .9; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
-    .grain { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,6,30,.45) 100%); pointer-events: none; }
+    .grain { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,6,30,.22) 100%); pointer-events: none; }
 """
 def IN(sel, t, d=.55):
     return f'tl.fromTo("{sel}", {{ opacity: 0, y: 26, filter: "blur(6px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: {d}, ease: "power3.out" }}, {t});'
