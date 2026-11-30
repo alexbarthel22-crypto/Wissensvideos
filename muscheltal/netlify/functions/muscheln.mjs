@@ -648,6 +648,8 @@ export default async (req) => {
       if ((await es.list({ prefix: pre })).blobs.length) continue;
       await es.set(pre + Date.now(), "1"); await setze("erf", k, 10); neu.push(k);
     }
+    // 1.12.: Erfolg „Tagwerk“ – das erste Mal alle Tages-Aufgaben erledigt
+    if (bonus && await erfGib("TAGWERK")) neu.push("TAGWERK");
     return json({ ok, bonus, neu, anz });
   }
   if (act === "shell") {

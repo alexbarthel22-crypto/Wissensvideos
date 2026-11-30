@@ -528,6 +528,7 @@ def bauprojekte(sauber, insel, out):
 .spb{display:block;text-align:center;background:#ffd23f;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px;font-weight:900;font-size:16px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .spb[hidden]{display:none}
 .kl{font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
+@media (min-width:900px){main{max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}main>.shint,main>.hint,main>.cta{grid-column:1/-1}}
 .shint{font-size:13px;font-weight:800;color:#7a5a2b;text-align:center;margin:0 0 16px}
 </style>
 </head>
