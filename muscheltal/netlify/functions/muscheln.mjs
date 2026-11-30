@@ -17,8 +17,9 @@ const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includ
 const mitCookie = (res, nm, token) => { res.headers.append("set-cookie", "mt-k=" + encodeURIComponent(nm + "|" + token) + "; Max-Age=157680000; Path=/api/muscheln; HttpOnly; Secure; SameSite=Lax"); return res; };
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const NAME = /^@[a-z0-9._]{1,40}$/;
-const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG"]);
-const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "sunkenpearl", "angeln_sp", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "seestern", "geheimtuer"]);
+const DEZEMBER = () => process.env.ADVENT_TEST === "1" || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric" }).format(new Date()) === "12";// 🎄 Advent Atoll nur im Dezember
+const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN"]);
+const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "sunkenpearl", "angeln_sp", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "seestern", "geheimtuer", "advent"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
 // 🎣 Angelstellen: je Insel 15 eigene Fänge in den Güteklassen 0 Gewöhnlich … 8 Kosmisch (kein Einzigartig). Manche beißen nur zu
 // bestimmter Tageszeit (Berlin) oder bei bestimmtem Wetter (Hamburg, vom Server geprüft). Nur selten gibt es zusätzlich 1–3 Muscheln.
@@ -670,6 +671,7 @@ export default async (req) => {
     if (k === "NACHT" && berlinStunde() !== 3) return json({ ok: false, grund: "zeit" });// Nachteule nur zwischen 3 und 4 Uhr
     if (k === "FRUEH" && (berlinStunde() < 6 || berlinStunde() > 9)) return json({ ok: false, grund: "zeit" });// Frühaufsteher: nur rund um den Sonnenaufgang
     if (k === "TIEFSEE" && berlinStunde() >= 8 && berlinStunde() < 16) return json({ ok: false, grund: "zeit" });// Tiefseeblick: nur abends/nachts
+    if (k === "LEBKUCHEN" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });// Lebkuchen-Finder: nur im Dezember (Advent Atoll)
     if (k === "REGENGANG" && !(process.env.RB_TEST === "1" && d.test) && !bedingungOk("regen", await wetterJetzt(), 0)) return json({ ok: false, grund: "wetter" });// Regenspaziergang: nur bei echtem Regen
     return json({ ok: await setze("erf", k, 10) });
   }
@@ -878,6 +880,7 @@ export default async (req) => {
   // 🧩 Sticker-Album: Ort besucht → Sticker (je Ort einmal)
   if (act === "sticker") {
     const id = String(d.id || ""); if (!STICKER.has(id)) return json({ ok: false });
+    if (id === "advent" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });
     if (id.startsWith("ev_")) {// Event-Sticker nur während des Events (Berliner Zeit)
       const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
       const h = +p.hour + p.minute / 60, wd = p.weekday;
@@ -895,7 +898,8 @@ export default async (req) => {
   // ⛵ Bootsfahrt zwischen den Anlegern: zu einer fremden Insel 2 🐚 (gehen in die Inselkasse), nach Hause kostenlos
   if (act === "boot") {
     const nach = Math.floor(Number(d.nach)), ab = INSEL_AB || [];
-    if (nach !== 99 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl (immer erreichbar)
+    if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Advent Atoll (nur im Dezember)
+    if (nach !== 99 && nach !== 98 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl (immer erreichbar)
     const heim = INSEL && INSEL[nm] === nach, preis = heim ? 0 : 2;
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (preis > stand) return json({ ok: false, grund: "muscheln", stand });
@@ -912,7 +916,7 @@ export default async (req) => {
       await store.set("x/inseltag/" + nm + "/" + heute + "/" + nach, "1");
       const da = new Set((await liste(store, "x/inseltag/" + nm + "/" + heute + "/")).map(k => Number(k.split("/").pop())));
       if (INSEL && INSEL[nm] != null) da.add(INSEL[nm]);
-      const offen = [99, ...ab.map((a, i) => i).filter(i => BEWOHNER.size > ab[i])];
+      const offen = [99, ...(DEZEMBER() ? [98] : []), ...ab.map((a, i) => i).filter(i => BEWOHNER.size > ab[i])];
       if (offen.every(i => da.has(i)) && (await erfGib("HUEPFER"))) erfNeu.push("HUEPFER");
     } catch (e) {}
     return json({ ok: true, preis, stand: stand - preis + erfNeu.length * 10, erfNeu });
