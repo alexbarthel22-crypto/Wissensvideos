@@ -104,6 +104,33 @@ function angelLetzt(B, i) {
   return best;
 }
 const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
+// 🔬 Forschungsstation (1.12.): gemeinsame Forschungspunkte aller Bewohner. Je Person höchstens 25 Punkte am Tag.
+// Tageswerte je Person: x/fpt/<tag>/<name>; vergangene Tage werden zu x/fpday/<tag> = {name: punkte} zusammengefasst.
+const FORSCH_STUFEN = [15000, 40000, 90000, 180000], FORSCH_MAX = 25;
+async function forschDazu(store, nm, heute, p) {
+  p = Math.floor(p); if (!(p > 0) || !nm) return 0;
+  const k = "x/fpt/" + heute + "/" + nm, cur = Number(await store.get(k)) || 0, add = Math.min(p, FORSCH_MAX - cur);
+  if (add > 0) await store.set(k, String(cur + add));
+  return Math.max(0, add);
+}
+let FORSCHC = { t: 0, d: null };
+async function forschStand(store, heute) {
+  if (FORSCHC.d && Date.now() - FORSCHC.t < 30000 && FORSCHC.d.heute === heute) return FORSCHC.d;
+  const tage = {};
+  for (const k of await liste(store, "x/fpt/")) { const [, , tag, n] = k.split("/"); (tage[tag] = tage[tag] || []).push(n); }
+  const fertig = new Set((await liste(store, "x/fpday/")).map(k => k.split("/")[2]));
+  for (const tag of Object.keys(tage)) {
+    if (tag >= heute) continue;
+    if (!fertig.has(tag)) { const D = {}; for (const n of tage[tag]) D[n] = Number(await store.get("x/fpt/" + tag + "/" + n)) || 0; if (!(await store.get("x/fpday/" + tag))) await store.set("x/fpday/" + tag, JSON.stringify(D)); fertig.add(tag); }
+    for (const n of tage[tag]) await store.delete("x/fpt/" + tag + "/" + n);
+  }
+  let gesamt = 0; const woche = {}, grenze = tag(Date.now() - 6 * 864e5);
+  for (const t of fertig) { let D = {}; try { D = JSON.parse((await store.get("x/fpday/" + t)) || "{}"); } catch (e) {} for (const [n, v] of Object.entries(D)) { gesamt += v; if (t >= grenze) woche[n] = (woche[n] || 0) + v; } }
+  const heuteW = {}; for (const n of tage[heute] || []) { const v = Number(await store.get("x/fpt/" + heute + "/" + n)) || 0; heuteW[n] = v; gesamt += v; woche[n] = (woche[n] || 0) + v; }
+  const top = Object.entries(woche).filter(([n]) => BEWOHNER.has(n)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => ({ n: "@" + n, p: v }));
+  FORSCHC = { t: Date.now(), d: { heute, gesamt, top, heuteW, forscher: Object.keys(heuteW).length } };
+  return FORSCHC.d;
+}
 async function buch(store, nm) {
   return (await liste(store, "b/" + nm + "/")).map(k => { const [, , art, id, a] = k.split("/"); return { art, id, a: Number(a) || 0 }; });
 }
@@ -468,6 +495,7 @@ export default async (req) => {
   const store = getStore({ name: "muscheln", consistency: "strong" });
   await vorarbeit(store);
   const url = new URL(req.url);
+  if (req.method === "GET" && url.searchParams.get("forschung")) { const F = await forschStand(store, tag()); return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX }); }
   if (req.method === "GET" && url.searchParams.get("duell")) { const id = String(url.searchParams.get("duell")).replace(/[^a-z0-9]/g, "").slice(0, 12); return json(await duellInfo(store, id)); }
   if (req.method === "GET" && url.searchParams.get("spielrang")) { try { await spPreise(store); } catch (e) {} return json(await spRang(store, null)); }
   if (req.method === "GET" && url.searchParams.get("erftop")) {
@@ -585,6 +613,7 @@ export default async (req) => {
     const pre = "b/" + nm + "/" + art + "/" + id + "/";
     if ((await store.list({ prefix: pre })).blobs.length) return false;
     await store.set(pre + a, String(Date.now()));
+    try { const FP = { quest: 1, erf: 3 }[art]; if (FP) await forschDazu(store, nm, heute, FP); } catch (e) {}// 🔬 Forschungspunkte
     return true;
   };
   // vom Server vergebener Erfolg (nur einmal; +10 Muscheln; auch in der Erfolgsliste für alle sichtbar)
@@ -778,7 +807,7 @@ export default async (req) => {
     const ab0 = angelAb(B0, insel);
     if (ab0 > Date.now()) return json({ ok: false, grund: "schon", ab: ab0 });
     const f = await fischZiehen(insel), betrag = zz() < 0.15 ? 1 + Math.floor(zz() * 3) : 0, ok = await setze("angeln", tagId + f + "~" + Date.now(), betrag);
-    if (ok) await store.set("x/fisch/" + nm + "/" + f, String(Date.now()));
+    if (ok) { const neuArt = (await store.get("x/fisch/" + nm + "/" + f)) === null; await store.set("x/fisch/" + nm + "/" + f, String(Date.now())); try { await forschDazu(store, nm, heute, 1 + (neuArt ? 5 : 0)); } catch (e) {} }// 🔬 1 Punkt je Fang, +5 für eine neue Art
     const erfNeu = [];
     if (ok) { const B1 = await buch(store, nm); if ([0, 1, 2].every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
       if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
@@ -866,6 +895,7 @@ export default async (req) => {
       const ak = "x/spielbest/" + nm + "/" + k, ab = await store.get(ak), aw = ab === null ? null : Number(ab);
       if (aw === null || (k === "memory" ? s < aw : s > aw)) { await store.set(ak, String(s)); if (aw !== null) { const rk = "x/rekorde/" + nm, rn = (Number(await store.get(rk)) || 0) + 1; await store.set(rk, String(rn)); if (rn >= 5 && (await erfGib("REKORD"))) erfNeu.push("REKORD"); } } } catch (e) {}
     try { if (duell && duell.gewonnen && (await erfGib("DUELLANT"))) erfNeu.push("DUELLANT"); } catch (e) {}// 1.12.: erstes gewonnenes Duell
+    try { await forschDazu(store, nm, heute, 1); } catch (e) {}// 🔬 1 Punkt je beendetem Golden-Pearl-Spiel
     return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: platz || null, duell });
   }
   if (act === "geschenk") {
@@ -918,7 +948,7 @@ export default async (req) => {
       const aktiv = { wochenmarkt: wd === "Wed" && h >= 6 && h < 12, flohmarkt: wd === "Sat" && h >= 10 && h < 18, konzert: wd === "Sun" && h >= 16 && h < 19, feuerwerk: wd === "Fri" && h >= 20 && h < 20.25, kino: (wd === "Fri" || wd === "Sat") && h >= 20.5 && h < 22.5, palastfest: festJetzt() };// 23.11.: Kino ab 20:30 (nach dem 30-Min.-Feuerwerk)
       if (process.env.EV_TEST !== "1" && !aktiv[id.slice(3)]) return json({ ok: false, grund: "zeit" });
     }
-    await store.set("x/sticker/" + nm + "/" + id, String(Date.now()));
+    { const neuS = (await store.get("x/sticker/" + nm + "/" + id)) === null; await store.set("x/sticker/" + nm + "/" + id, String(Date.now())); if (neuS) try { await forschDazu(store, nm, heute, 2); } catch (e) {} }// 🔬 2 Punkte je neuem Sticker
     return json({ ok: true, sticker: (await liste(store, "x/sticker/" + nm + "/")).map(k => k.split("/")[3]) });
   }
   if (act === "story") { // 20.11.: Muschelpass teilen = 1× pro Woche +10 🐚 aufs Konto und +10 🐚 in die Inselkasse
@@ -952,7 +982,19 @@ export default async (req) => {
       const offen = [99, ...(DEZEMBER() ? [98] : []), ...ab.map((a, i) => i).filter(i => BEWOHNER.size > ab[i])];
       if (offen.every(i => da.has(i)) && (await erfGib("HUEPFER"))) erfNeu.push("HUEPFER");
     } catch (e) {}
+    try { await forschDazu(store, nm, heute, 1); } catch (e) {}// 🔬 1 Punkt je Fährfahrt
     return json({ ok: true, preis, stand: stand - preis + erfNeu.length * 10, erfNeu });
+  }
+  if (act === "forschZeit") {
+    // 🔬 Erkunden: 1 Punkt je 5 Minuten (der Browser meldet sich höchstens alle 5 Min.)
+    const k = "x/fzeit/" + nm, last = Number(await store.get(k)) || 0;
+    if (Date.now() - last < 280000) return json({ ok: false, grund: "zeit" });
+    await store.set(k, String(Date.now()));
+    return json({ ok: true, punkte: await forschDazu(store, nm, heute, 1) });
+  }
+  if (act === "forschung") {
+    const F = await forschStand(store, heute);
+    return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX, ich: Number(await store.get("x/fpt/" + heute + "/" + nm)) || 0 });
   }
   if (act === "spende") {
     const a = Math.floor(Number(d.betrag));
@@ -963,6 +1005,7 @@ export default async (req) => {
     const id = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + (ziel ? "-Z" + ziel : "");
     await store.set("b/" + nm + "/spende/" + id + "/" + (-a), String(Date.now()));
     await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "/" + a, "1");
+    try { await forschDazu(store, nm, heute, a / 10); } catch (e) {}// 🔬 1 Punkt je 10 gespendete Muscheln
     // Erfolg „Inselfreund“ ab insgesamt 100 gespendeten Muscheln
     const gesp = -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0) + a;
     let freund = false;
