@@ -619,6 +619,28 @@ setInterval(()=>{if(document.hidden)return;ST.sicht++;ST.bereiche['unterseite_'+
 let g='';const s=()=>{if(ST.sicht<3)return;ST.dauer=Math.round((Date.now()-ST.t0)/1000);const b=JSON.stringify(ST);if(b===g)return;g=b;try{if(navigator.sendBeacon)navigator.sendBeacon('/api/stat',new Blob([b],{type:'application/json'}));else fetch('/api/stat',{method:'POST',body:b,keepalive:true});}catch(e){}};
 setInterval(s,60000);addEventListener('visibilitychange',()=>{if(document.hidden)s();});addEventListener('pagehide',s);})();</script>"""
 
+def fest_pruefen(insel):
+    """🎉 Palast-Fest darf sich nicht mit anderen Terminen auf dem Muschelplatz/am Palast überschneiden – sonst Abbruch."""
+    import datetime as _dt
+    P = insel.get("palastfest") or {}
+    if not P.get("start"):
+        return
+    s = _dt.datetime.strptime(P["start"], "%Y-%m-%dT%H:%M")
+    e = s + _dt.timedelta(minutes=P.get("dauer") or 60)
+    # feste Termine am Muschelplatz (Wochentag Mo=0 … So=6, Stunden) – siehe termin0() in vorlage.html
+    TERMINE = [(2, 6, 12, "Wochenmarkt (Mi 6–12 Uhr)"), (4, 20, 20.5, "Feuerwerk (Fr 20:00–20:30 Uhr)"), (5, 10, 18, "Flohmarkt (Sa 10–18 Uhr)"), (6, 16, 19, "Konzert der Muschelband (So 16–19 Uhr)")]
+    for wd, h0, h1, name in TERMINE:
+        for d in range(-1, 2):
+            tag = (s + _dt.timedelta(days=d)).date()
+            if tag.weekday() != wd:
+                continue
+            a = _dt.datetime.combine(tag, _dt.time()) + _dt.timedelta(hours=h0)
+            b = _dt.datetime.combine(tag, _dt.time()) + _dt.timedelta(hours=h1)
+            if s < b and a < e:
+                raise SystemExit("⚠️ Palast-Fest " + s.strftime("%a %d.%m. %H:%M") + "–" + e.strftime("%H:%M") + " überschneidet sich mit: " + name + " – bitte eine andere Uhrzeit wählen.")
+    print("🎉 Palast-Fest " + s.strftime("%d.%m. %H:%M") + "–" + e.strftime("%H:%M") + ": keine Überschneidung mit anderen Terminen am Palast")
+
+
 def berufe(sauber, insel, out):
     """berufe.html: alle Einwohner mit Job, nach Arbeitsort; Ort und Name verlinkt auf die Karte."""
     import html as H
@@ -826,6 +848,7 @@ def baue(rows, out):
     uebersicht(sauber, insel, out)
     nachrichten(insel, out)
     berufe(sauber, insel, out)
+    fest_pruefen(insel)
     bauprojekte(sauber, insel, out)
     schnell(out)
     auslagern(out)
