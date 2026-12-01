@@ -158,7 +158,7 @@ async function spPreise(store) {
 // ⚔️ Duelle: Herausforderung mit derselben Strecke (gleicher Startwert); Gegner spielen am Golden Pearl, beide sehen das Ergebnis
 async function duellInfo(store, id) { let D = null; try { D = JSON.parse((await store.get("x/duell/" + id)) || "null"); } catch (e) {} if (!D) return { ok: false, grund: "weg" };
   const A = []; for (const k of await liste(store, "x/duellerg/" + id + "/")) { const v = Number(await store.get(k)); if (v >= 0) A.push({ n: "@" + k.split("/").pop(), s: v }); }
-  A.sort((a, b) => D.k === "memory" ? a.s - b.s : b.s - a.s); return { ok: true, id, k: D.k, von: "@" + D.von, s: D.s, antworten: A.slice(0, 20) }; }
+  A.sort((a, b) => D.k === "memory" ? a.s - b.s : b.s - a.s); return { ok: true, id, k: D.k, von: "@" + D.von, s: D.s, geteilt: !!D.geteilt, antworten: A.slice(0, 20) }; }
 async function spRang(store, nm) { const w = spWoche(), out = {}; for (const k of Object.keys(SPIELE)) { const L = await spTop(store, w, k), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s }) => ({ n, s })), ich: i >= 0 ? { s: L[i].s, platz: i + 1 } : null }; } return { ok: true, woche: w, spiele: out }; }
 async function zuruecksetzen(store) {
   for (const [n, nr, ab, opt] of RESET) {
@@ -811,11 +811,18 @@ export default async (req) => {
     let L = null; try { L = JSON.parse((await store.get("x/spielletzt/" + nm)) || "null"); } catch (e) {}
     if (!L || Date.now() - L.t > 30 * 60000) return json({ ok: false, grund: "lauf" });
     if (L.duell) return json({ ok: true, id: L.duell, k: L.k, s: L.s });// derselbe Lauf = dasselbe Duell (mehrfach tippen erzeugt keine neuen)
-    if ((await liste(store, "x/duellvon/" + nm + "/" + heute + "-")).length >= 100) return json({ ok: false, grund: "genug" });// 1.12.: wird nach jedem Lauf im Hintergrund vorbereitet (zum sofortigen Teilen) – daher großzügiges Tageslimit
+    if ((await liste(store, "x/duellvon/" + nm + "/" + heute + "-")).length >= 30) return json({ ok: false, grund: "genug" });// 30 verschickte Duelle pro Tag (vorbereitete zählen nicht)
     const id = Math.random().toString(36).slice(2, 10);
-    await store.set("x/duell/" + id, JSON.stringify({ k: L.k, seed: L.seed, s: L.s, von: nm, t: Date.now() })); await store.set("x/duellvon/" + nm + "/" + heute + "-" + id, id);
+    await store.set("x/duell/" + id, JSON.stringify({ k: L.k, seed: L.seed, s: L.s, von: nm, t: Date.now() }));// 1.12.: nur vorbereitet – in „Meine Duelle“ erst nach „duellGeteilt“
     await store.set("x/spielletzt/" + nm, JSON.stringify({ ...L, duell: id }));
     return json({ ok: true, id, k: L.k, s: L.s });
+  }
+  if (act === "duellGeteilt") {
+    // 1.12.: Duell wurde wirklich verschickt (Teilen-Menü oder Link kopiert) → erst jetzt in „Meine Duelle“
+    const id = String(d.id || "").replace(/[^a-z0-9]/g, "").slice(0, 12); let D = null; try { D = JSON.parse((await store.get("x/duell/" + id)) || "null"); } catch (e) {}
+    if (!D || D.von !== nm) return json({ ok: false });
+    if (!D.geteilt) { D.geteilt = true; await store.set("x/duell/" + id, JSON.stringify(D)); await store.set("x/duellvon/" + nm + "/" + heute + "-" + id, id); }
+    return json({ ok: true });
   }
   if (act === "duellAblehnen") {
     const id = String(d.id || "").replace(/[^a-z0-9]/g, "").slice(0, 12); let D = null; try { D = JSON.parse((await store.get("x/duell/" + id)) || "null"); } catch (e) {}
@@ -823,7 +830,7 @@ export default async (req) => {
     return json({ ok: true });
   }
   if (act === "meineDuelle") {
-    const out = []; for (const k of (await liste(store, "x/duellvon/" + nm + "/")).slice(-8).reverse()) { const I = await duellInfo(store, String(await store.get(k))); if (I.ok) out.push(I); }
+    const out = []; for (const k of (await liste(store, "x/duellvon/" + nm + "/")).slice(-8).reverse()) { const I = await duellInfo(store, String(await store.get(k))); if (I.ok && (I.geteilt || I.antworten.length)) out.push(I); }
     return json({ ok: true, duelle: out });
   }
   if (act === "spielStart") {
