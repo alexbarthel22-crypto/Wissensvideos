@@ -85,11 +85,6 @@
    ],
    "sfx": [
     {
-     "name": "whoosh-cinematic",
-     "at": "s01+0.0",
-     "volume": 0.35
-    },
-    {
      "name": "fs_magic",
      "at": "L3:lichtet+0.0",
      "volume": 0.45
@@ -925,6 +920,21 @@
      "at": "s01+36.78",
      "volume": 0.2,
      "auto": true
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+0.0",
+     "volume": 0.45
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+0.1",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-cinematic",
+     "at": "L2:Doch-0.2",
+     "volume": 0.35
     }
    ],
    "hold": 1.4
