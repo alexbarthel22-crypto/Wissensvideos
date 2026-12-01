@@ -103,6 +103,828 @@
      "name": "bell",
      "at": "L13:selbst",
      "volume": 0.25
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+11.54",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+11.75",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+11.96",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+12.16",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+12.37",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+12.58",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+12.79",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+13.00",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+13.20",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+13.38",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+13.54",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+13.68",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+13.69",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+13.82",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+13.86",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+13.94",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+13.95",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+14.04",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+14.23",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+14.41",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+14.59",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+14.78",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+14.98",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+15.01",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+15.05",
+     "volume": 0.28,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+15.08",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+15.17",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+15.25",
+     "volume": 0.28,
+     "auto": true
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+15.34",
+     "volume": 0.32,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+15.37",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+15.45",
+     "volume": 0.28,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+15.51",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+15.54",
+     "volume": 0.32,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+15.64",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+15.68",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+15.68",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+15.74",
+     "volume": 0.32,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+15.78",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+15.86",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+15.89",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+16.10",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+16.29",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "whoosh-cinematic",
+     "at": "s01+16.35",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+16.44",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+16.48",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+16.48",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+16.68",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+16.87",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+17.24",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+17.29",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "bell",
+     "at": "s01+17.75",
+     "volume": 0.25,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+19.09",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+19.29",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+19.48",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+19.54",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+19.68",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+19.73",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+19.87",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+19.93",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+19.99",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+20.07",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+20.12",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+20.18",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+20.32",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+20.38",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+20.44",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+20.52",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+20.52",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+20.57",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+20.59",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+20.64",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+20.77",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+20.83",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+20.96",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+20.96",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+21.03",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+21.04",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+21.22",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+21.41",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+21.42",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+21.49",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+21.63",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+21.81",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+21.87",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+21.94",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+21.98",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+22.02",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+22.18",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+22.29",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+22.38",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+22.39",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+22.48",
+     "volume": 0.28,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+22.72",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+22.73",
+     "volume": 0.28,
+     "auto": true
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+22.77",
+     "volume": 0.32,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+22.78",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+23.02",
+     "volume": 0.32,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+23.07",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+23.42",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_magic",
+     "at": "s01+26.12",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+27.17",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+27.35",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+27.53",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+27.72",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+27.90",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+28.08",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_magic",
+     "at": "s01+28.31",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+28.50",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+28.57",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+29.32",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+29.52",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+29.73",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+29.82",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+30.02",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+30.23",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+30.43",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+30.55",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+30.62",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+30.63",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+31.05",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+31.12",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+31.88",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+32.08",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+32.29",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+32.58",
+     "volume": 0.28,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+32.63",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+32.67",
+     "volume": 0.2,
+     "auto": true
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+32.91",
+     "volume": 0.32,
+     "auto": true
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+33.06",
+     "volume": 0.28,
+     "auto": true
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+33.42",
+     "volume": 0.32,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+35.58",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+35.77",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "pop",
+     "at": "s01+35.95",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "click-soft",
+     "at": "s01+36.14",
+     "volume": 0.3,
+     "auto": true
+    },
+    {
+     "name": "fs_plank",
+     "at": "s01+36.33",
+     "volume": 0.22,
+     "auto": true
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+36.72",
+     "volume": 0.38,
+     "auto": true
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+36.78",
+     "volume": 0.2,
+     "auto": true
     }
    ],
    "hold": 1.4
