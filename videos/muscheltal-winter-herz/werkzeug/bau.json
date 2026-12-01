@@ -1,6 +1,1 @@
-{"insel":["L2",0],"kueste":["L2:Eis",0],"pinguine":["L2:Eisschollen",0],
- "baum":["L3:riesiger",0],"laternen":["L3:Lichterkette",-0.2],
- "werkstatt":["L4",0],"elfen":["L4:Elfen",-0.3],"pyramide":["L4:Geschenke",0],
- "schlitten":["L5:Daneben",0.3],"lebkuchen":["L6",0],"stall":["L7",0],
- "wald":["L8:wächst",-0.1],"berg":["L9:Rodelhügel",-0.3],"karussell":["L9:Karussell",-0.1],"eis":["L9:Eislaufbahn",-0.2],
- "buden":["L10",0],"feuer":["L10:Kakao",0],"deko":["L10:heißen",0],"geschenk":["L11:Baum",0],"tor":["L12",0]}
+{"insel": ["L2", 0], "kueste": ["L2:Eis", 0], "pinguine": ["L2:Eisschollen", 0], "baum": ["L3:riesiger", 0], "laternen": ["L3:Lichterkette", -0.2], "werkstatt": ["L4", 0], "elfen": ["L4:packen", -0.4], "pyramide": ["L4:Geschenke", 0.2], "schlitten": ["L5:Daneben", 0.3], "lebkuchen": ["L6", 0], "stall": ["L7", 0], "wald": ["L8:w\u00e4chst", -0.1], "berg": ["L9:Rodelh\u00fcgel", -0.3], "karussell": ["L9:Karussell", -0.1], "eis": ["L9:Eislaufbahn", -0.2], "buden": ["L10", 0], "feuer": ["L10:Kakao", 0], "deko": ["L10:hei\u00dfen", 0], "geschenk": ["L11:Baum", 0], "tor": ["L12", 0]}
