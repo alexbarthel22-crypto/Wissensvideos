@@ -1,78 +1,118 @@
 {
- "duration": 19.88,
+ "duration": 45.37,
  "lines": [
   {
    "scene": "s01",
    "id": "L1",
    "words": [
     {
-     "display": "Auf",
-     "spoken": "Auf",
+     "display": "Das",
+     "spoken": "Das",
      "color": null,
      "group": 0,
      "start": 0.0,
-     "end": 0.19
+     "end": 0.073
     },
     {
-     "display": "dieser",
-     "spoken": "dieser",
+     "display": "ist",
+     "spoken": "ist",
      "color": null,
      "group": 0,
-     "start": 0.19,
-     "end": 0.57
+     "start": 0.073,
+     "end": 0.147
     },
     {
-     "display": "Insel",
-     "spoken": "Insel",
+     "display": "Muschel-Tal.",
+     "spoken": "Muschel-Tal.",
      "color": null,
      "group": 0,
-     "start": 0.57,
-     "end": 0.943
+     "start": 0.147,
+     "end": 0.37
     },
     {
-     "display": "wird",
-     "spoken": "wird",
+     "display": "Eine",
+     "spoken": "Eine",
      "color": null,
      "group": 1,
-     "start": 0.943,
-     "end": 1.14
+     "start": 0.48,
+     "end": 0.852
     },
     {
-     "display": "gebaut,",
-     "spoken": "gebaut,",
+     "display": "Insel,",
+     "spoken": "Insel,",
      "color": null,
      "group": 1,
-     "start": 1.14,
-     "end": 1.52
+     "start": 0.852,
+     "end": 1.23
     },
     {
-     "display": "was",
-     "spoken": "was",
+     "display": "auf",
+     "spoken": "auf",
      "color": null,
      "group": 1,
-     "start": 1.67,
-     "end": 1.904
+     "start": 1.48,
+     "end": 1.672
     },
     {
-     "display": "ihr",
-     "spoken": "ihr",
+     "display": "der",
+     "spoken": "der",
      "color": null,
      "group": 1,
-     "start": 1.904,
-     "end": 2.138
+     "start": 1.672,
+     "end": 1.865
     },
     {
-     "display": "sagt.",
-     "spoken": "sagt.",
+     "display": "jeder",
+     "spoken": "jeder",
      "color": null,
      "group": 1,
-     "start": 2.138,
-     "end": 2.38
+     "start": 1.865,
+     "end": 2.243
+    },
+    {
+     "display": "Follower",
+     "spoken": "Follower",
+     "color": null,
+     "group": 1,
+     "start": 2.243,
+     "end": 2.813
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 2.813,
+     "end": 3.184
+    },
+    {
+     "display": "eigene",
+     "spoken": "eigene",
+     "color": null,
+     "group": 2,
+     "start": 3.184,
+     "end": 3.74
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 2,
+     "start": 3.74,
+     "end": 4.118
+    },
+    {
+     "display": "bekommt.",
+     "spoken": "bekommt.",
+     "color": null,
+     "group": 2,
+     "start": 4.118,
+     "end": 4.51
     }
    ],
-   "spoken": "Auf dieser Insel wird gebaut, was ihr sagt.",
+   "spoken": "Das ist Muschel-Tal. Eine Insel, auf der jeder Follower eine eigene Hütte bekommt.",
    "start": 0.0,
-   "end": 2.38
+   "end": 4.51
   },
   {
    "scene": "s01",
@@ -83,369 +123,1016 @@
      "spoken": "vierhundertachtundneunzig",
      "color": null,
      "group": 0,
-     "start": 2.6,
-     "end": 3.967
+     "start": 4.73,
+     "end": 5.976
     },
     {
      "display": "Hütten",
      "spoken": "Hütten",
      "color": null,
      "group": 0,
-     "start": 3.967,
-     "end": 4.349
+     "start": 5.976,
+     "end": 6.324
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 4.349,
-     "end": 4.52
+     "start": 6.324,
+     "end": 6.48
     },
     {
-     "display": "jede",
-     "spoken": "jede",
+     "display": "und",
+     "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 4.77,
-     "end": 5.118
+     "start": 6.73,
+     "end": 6.875
     },
     {
-     "display": "mit",
-     "spoken": "mit",
+     "display": "an",
+     "spoken": "an",
      "color": null,
      "group": 1,
-     "start": 5.118,
-     "end": 5.299
+     "start": 6.875,
+     "end": 7.015
     },
     {
-     "display": "dem",
-     "spoken": "dem",
+     "display": "jeder",
+     "spoken": "jeder",
      "color": null,
      "group": 1,
-     "start": 5.299,
-     "end": 5.479
+     "start": 7.015,
+     "end": 7.3
     },
     {
-     "display": "Namen",
-     "spoken": "Namen",
+     "display": "steht",
+     "spoken": "steht",
      "color": null,
      "group": 1,
-     "start": 5.479,
-     "end": 5.834
+     "start": 7.3,
+     "end": 7.455
     },
     {
-     "display": "eines",
-     "spoken": "eines",
+     "display": "ein",
+     "spoken": "ein",
      "color": null,
-     "group": 2,
-     "start": 5.834,
-     "end": 6.188
+     "group": 1,
+     "start": 7.455,
+     "end": 7.6
     },
     {
-     "display": "Followers.",
-     "spoken": "Followers.",
+     "display": "Name.",
+     "spoken": "Name.",
      "color": null,
-     "group": 2,
-     "start": 6.188,
-     "end": 6.73
+     "group": 1,
+     "start": 7.6,
+     "end": 7.88
     }
    ],
-   "spoken": "vierhundertachtundneunzig Hütten – jede mit dem Namen eines Followers.",
-   "start": 2.6,
-   "end": 6.73
+   "spoken": "vierhundertachtundneunzig Hütten – und an jeder steht ein Name.",
+   "start": 4.73,
+   "end": 7.88
   },
   {
    "scene": "s01",
    "id": "L3",
    "words": [
     {
-     "display": "Dazwischen:",
-     "spoken": "Dazwischen:",
+     "display": "Abends",
+     "spoken": "Abends",
      "color": null,
      "group": 0,
-     "start": 6.95,
-     "end": 7.634
+     "start": 8.1,
+     "end": 8.506
     },
     {
-     "display": "die",
-     "spoken": "die",
+     "display": "ist",
+     "spoken": "ist",
      "color": null,
      "group": 0,
-     "start": 7.634,
-     "end": 7.86
+     "start": 8.506,
+     "end": 8.71
     },
     {
-     "display": "Dönerbude,",
-     "spoken": "Dönerbude,",
+     "display": "hier",
+     "spoken": "hier",
      "color": null,
      "group": 0,
-     "start": 7.86,
-     "end": 8.738
+     "start": 8.71,
+     "end": 8.92
     },
     {
-     "display": "die",
-     "spoken": "die",
+     "display": "richtig",
+     "spoken": "richtig",
+     "color": null,
+     "group": 0,
+     "start": 8.92,
+     "end": 9.334
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 0,
+     "start": 9.334,
+     "end": 9.537
+    },
+    {
+     "display": "los:",
+     "spoken": "los:",
+     "color": null,
+     "group": 0,
+     "start": 9.537,
+     "end": 9.74
+    },
+    {
+     "display": "Alle",
+     "spoken": "Alle",
      "color": null,
      "group": 1,
-     "start": 8.738,
-     "end": 8.963
+     "start": 9.99,
+     "end": 10.24
     },
     {
-     "display": "Bäckerei,",
-     "spoken": "Bäckerei,",
+     "display": "sind",
+     "spoken": "sind",
      "color": null,
      "group": 1,
-     "start": 8.963,
-     "end": 9.631
+     "start": 10.24,
+     "end": 10.375
     },
     {
-     "display": "das",
-     "spoken": "das",
+     "display": "unterwegs",
+     "spoken": "unterwegs",
+     "color": null,
+     "group": 1,
+     "start": 10.375,
+     "end": 10.764
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 10.764,
+     "end": 10.88
+    },
+    {
+     "display": "zu",
+     "spoken": "zu",
      "color": null,
      "group": 2,
-     "start": 9.631,
-     "end": 9.857
+     "start": 11.07,
+     "end": 11.119
     },
     {
-     "display": "Tierheim",
-     "spoken": "Tierheim",
+     "display": "Fuß,",
+     "spoken": "Fuß,",
      "color": null,
      "group": 2,
-     "start": 9.857,
-     "end": 10.324
+     "start": 11.119,
+     "end": 11.17
     },
     {
-     "display": "und",
-     "spoken": "und",
+     "display": "mit",
+     "spoken": "mit",
      "color": null,
-     "group": 3,
-     "start": 10.324,
-     "end": 10.549
+     "group": 2,
+     "start": 11.28,
+     "end": 11.483
     },
     {
-     "display": "die",
-     "spoken": "die",
+     "display": "dem",
+     "spoken": "dem",
      "color": null,
-     "group": 3,
-     "start": 10.549,
-     "end": 10.775
+     "group": 2,
+     "start": 11.483,
+     "end": 11.685
     },
     {
-     "display": "Strandbar.",
-     "spoken": "Strandbar.",
+     "display": "Rad",
+     "spoken": "Rad",
+     "color": null,
+     "group": 2,
+     "start": 11.685,
+     "end": 11.888
+    },
+    {
+     "display": "oder",
+     "spoken": "oder",
      "color": null,
      "group": 3,
-     "start": 10.775,
-     "end": 11.25
+     "start": 11.888,
+     "end": 12.279
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 3,
+     "start": 12.279,
+     "end": 12.482
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 3,
+     "start": 12.482,
+     "end": 12.685
+    },
+    {
+     "display": "Roller.",
+     "spoken": "Roller.",
+     "color": null,
+     "group": 3,
+     "start": 12.685,
+     "end": 13.09
     }
    ],
-   "spoken": "Dazwischen: die Dönerbude, die Bäckerei, das Tierheim und die Strandbar.",
-   "start": 6.95,
-   "end": 11.25
+   "spoken": "Abends ist hier richtig was los: Alle sind unterwegs – zu Fuß, mit dem Rad oder auf dem Roller.",
+   "start": 8.1,
+   "end": 13.09
   },
   {
    "scene": "s01",
    "id": "L4",
    "words": [
     {
-     "display": "Und",
-     "spoken": "Und",
+     "display": "In",
+     "spoken": "In",
      "color": null,
      "group": 0,
-     "start": 11.47,
-     "end": 11.651
-    },
-    {
-     "display": "in",
-     "spoken": "in",
-     "color": null,
-     "group": 0,
-     "start": 11.651,
-     "end": 11.825
+     "start": 13.31,
+     "end": 13.461
     },
     {
      "display": "der",
      "spoken": "der",
      "color": null,
      "group": 0,
-     "start": 11.825,
-     "end": 12.005
+     "start": 13.461,
+     "end": 13.618
     },
     {
-     "display": "Mitte:",
-     "spoken": "Mitte:",
+     "display": "Dönerbude",
+     "spoken": "Dönerbude",
      "color": null,
      "group": 0,
-     "start": 12.005,
-     "end": 12.36
+     "start": 13.618,
+     "end": 14.228
     },
     {
-     "display": "der",
-     "spoken": "der",
+     "display": "stehen",
+     "spoken": "stehen",
      "color": null,
-     "group": 1,
-     "start": 12.61,
-     "end": 12.807
+     "group": 0,
+     "start": 14.228,
+     "end": 14.542
     },
     {
-     "display": "Muschelpalast.",
-     "spoken": "Muschelpalast.",
+     "display": "Lotta,",
+     "spoken": "Lotta,",
+     "color": null,
+     "group": 0,
+     "start": 14.542,
+     "end": 14.85
+    },
+    {
+     "display": "Alana",
+     "spoken": "Alana",
+     "color": null,
+     "group": 0,
+     "start": 15.0,
+     "end": 15.589
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 15.589,
+     "end": 15.795
+    },
+    {
+     "display": "Emilia",
+     "spoken": "Emilia",
+     "color": null,
+     "group": 0,
+     "start": 15.795,
+     "end": 16.391
+    },
+    {
+     "display": "am",
+     "spoken": "am",
      "color": null,
      "group": 1,
-     "start": 12.807,
-     "end": 13.6
+     "start": 16.391,
+     "end": 16.589
+    },
+    {
+     "display": "Spieß.",
+     "spoken": "Spieß.",
+     "color": null,
+     "group": 1,
+     "start": 16.589,
+     "end": 16.81
     }
    ],
-   "spoken": "Und in der Mitte: der Muschelpalast.",
-   "start": 11.47,
-   "end": 13.6
+   "spoken": "In der Dönerbude stehen Lotta, Alana und Emilia am Spieß.",
+   "start": 13.31,
+   "end": 16.81
   },
   {
    "scene": "s01",
    "id": "L5",
    "words": [
     {
-     "display": "Und",
-     "spoken": "Und",
+     "display": "Die",
+     "spoken": "Die",
      "color": null,
      "group": 0,
-     "start": 13.82,
-     "end": 14.003
+     "start": 17.03,
+     "end": 17.259
     },
     {
-     "display": "vor",
-     "spoken": "vor",
+     "display": "Bäckerei",
+     "spoken": "Bäckerei",
      "color": null,
      "group": 0,
-     "start": 14.003,
-     "end": 14.187
+     "start": 17.259,
+     "end": 17.939
     },
     {
-     "display": "der",
-     "spoken": "der",
+     "display": "verkauft",
+     "spoken": "verkauft",
      "color": null,
      "group": 0,
-     "start": 14.187,
-     "end": 14.37
+     "start": 17.939,
+     "end": 18.414
     },
     {
-     "display": "Küste?",
-     "spoken": "Küste?",
-     "color": null,
-     "group": 0,
-     "start": 14.37,
-     "end": 14.73
-    },
-    {
-     "display": "Springen",
-     "spoken": "Springen",
+     "display": "Cookies",
+     "spoken": "Cookies",
      "color": null,
      "group": 1,
-     "start": 14.98,
-     "end": 15.441
-    },
-    {
-     "display": "Wale,",
-     "spoken": "Wale,",
-     "color": null,
-     "group": 1,
-     "start": 15.441,
-     "end": 15.87
+     "start": 18.414,
+     "end": 18.88
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
-     "group": 2,
-     "start": 16.12,
-     "end": 16.309
+     "group": 1,
+     "start": 18.88,
+     "end": 19.11
     },
     {
-     "display": "Baby-Schildkröten",
-     "spoken": "Baby-Schildkröten",
+     "display": "Zimtschnecken.",
+     "spoken": "Zimtschnecken.",
      "color": null,
-     "group": 2,
-     "start": 16.309,
-     "end": 17.263
-    },
-    {
-     "display": "krabbeln",
-     "spoken": "krabbeln",
-     "color": null,
-     "group": 3,
-     "start": 17.263,
-     "end": 17.655
-    },
-    {
-     "display": "ins",
-     "spoken": "ins",
-     "color": null,
-     "group": 3,
-     "start": 17.655,
-     "end": 17.844
-    },
-    {
-     "display": "Meer.",
-     "spoken": "Meer.",
-     "color": null,
-     "group": 3,
-     "start": 17.844,
-     "end": 18.04
+     "group": 1,
+     "start": 19.11,
+     "end": 19.83
     }
    ],
-   "spoken": "Und vor der Küste? Springen Wale, und Baby-Schildkröten krabbeln ins Meer.",
-   "start": 13.82,
-   "end": 18.04
+   "spoken": "Die Bäckerei verkauft Cookies und Zimtschnecken.",
+   "start": 17.03,
+   "end": 19.83
   },
   {
    "scene": "s01",
    "id": "L6",
    "words": [
     {
+     "display": "Im",
+     "spoken": "Im",
+     "color": null,
+     "group": 0,
+     "start": 20.05,
+     "end": 20.223
+    },
+    {
+     "display": "Tierheim",
+     "spoken": "Tierheim",
+     "color": null,
+     "group": 0,
+     "start": 20.223,
+     "end": 20.596
+    },
+    {
+     "display": "Pfotenkuss",
+     "spoken": "Pfotenkuss",
+     "color": null,
+     "group": 0,
+     "start": 20.596,
+     "end": 21.141
+    },
+    {
+     "display": "warten",
+     "spoken": "warten",
+     "color": null,
+     "group": 1,
+     "start": 21.141,
+     "end": 21.501
+    },
+    {
+     "display": "Hunde",
+     "spoken": "Hunde",
+     "color": null,
+     "group": 1,
+     "start": 21.501,
+     "end": 21.854
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 1,
+     "start": 21.854,
+     "end": 22.034
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 22.034,
+     "end": 22.214
+    },
+    {
+     "display": "Zuhause.",
+     "spoken": "Zuhause.",
+     "color": null,
+     "group": 1,
+     "start": 22.214,
+     "end": 22.74
+    }
+   ],
+   "spoken": "Im Tierheim Pfotenkuss warten Hunde auf ein Zuhause.",
+   "start": 20.05,
+   "end": 22.74
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Am",
+     "spoken": "Am",
+     "color": null,
+     "group": 0,
+     "start": 22.96,
+     "end": 23.219
+    },
+    {
+     "display": "Açaí-Stand",
+     "spoken": "Açaí-Stand",
+     "color": null,
+     "group": 0,
+     "start": 23.219,
+     "end": 23.765
+    },
+    {
+     "display": "gibt’s",
+     "spoken": "gibt’s",
+     "color": null,
+     "group": 0,
+     "start": 23.765,
+     "end": 24.053
+    },
+    {
+     "display": "Bowls",
+     "spoken": "Bowls",
+     "color": null,
+     "group": 0,
+     "start": 24.053,
+     "end": 24.34
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 24.34,
+     "end": 24.58
+    },
+    {
+     "display": "Tag",
+     "spoken": "Tag",
+     "color": null,
+     "group": 1,
+     "start": 24.74,
+     "end": 25.056
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 25.056,
+     "end": 25.372
+    },
+    {
+     "display": "Nacht.",
+     "spoken": "Nacht.",
+     "color": null,
+     "group": 1,
+     "start": 25.372,
+     "end": 25.71
+    }
+   ],
+   "spoken": "Am Açaí-Stand gibt’s Bowls – Tag und Nacht.",
+   "start": 22.96,
+   "end": 25.71
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "In",
+     "spoken": "In",
+     "color": null,
+     "group": 0,
+     "start": 25.93,
+     "end": 26.13
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 26.13,
+     "end": 26.337
+    },
+    {
+     "display": "Moped-Werkstatt",
+     "spoken": "Moped-Werkstatt",
+     "color": null,
+     "group": 0,
+     "start": 26.337,
+     "end": 27.181
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 27.181,
+     "end": 27.396
+    },
+    {
+     "display": "geschraubt,",
+     "spoken": "geschraubt,",
+     "color": null,
+     "group": 0,
+     "start": 27.396,
+     "end": 27.84
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 1,
+     "start": 27.98,
+     "end": 28.209
+    },
+    {
+     "display": "Ocean",
+     "spoken": "Ocean",
+     "color": null,
+     "group": 1,
+     "start": 28.209,
+     "end": 28.66
+    },
+    {
+     "display": "Nails",
+     "spoken": "Nails",
+     "color": null,
+     "group": 1,
+     "start": 28.66,
+     "end": 28.906
+    },
+    {
+     "display": "gibt’s",
+     "spoken": "gibt’s",
+     "color": null,
+     "group": 2,
+     "start": 28.906,
+     "end": 29.152
+    },
+    {
+     "display": "neue",
+     "spoken": "neue",
+     "color": null,
+     "group": 2,
+     "start": 29.152,
+     "end": 29.389
+    },
+    {
+     "display": "Nägel.",
+     "spoken": "Nägel.",
+     "color": null,
+     "group": 2,
+     "start": 29.389,
+     "end": 29.84
+    }
+   ],
+   "spoken": "In der Moped-Werkstatt wird geschraubt, bei Ocean Nails gibt’s neue Nägel.",
+   "start": 25.93,
+   "end": 29.84
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "In",
+     "spoken": "In",
+     "color": null,
+     "group": 0,
+     "start": 30.06,
+     "end": 30.207
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 30.207,
+     "end": 30.359
+    },
+    {
+     "display": "Strandvilla",
+     "spoken": "Strandvilla",
+     "color": null,
+     "group": 0,
+     "start": 30.359,
+     "end": 30.827
+    },
+    {
+     "display": "wohnen",
+     "spoken": "wohnen",
+     "color": null,
+     "group": 0,
+     "start": 30.827,
+     "end": 31.131
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 31.131,
+     "end": 31.283
+    },
+    {
+     "display": "zwei",
+     "spoken": "zwei",
+     "color": null,
+     "group": 1,
+     "start": 31.283,
+     "end": 31.441
+    },
+    {
+     "display": "Gewinnerinnen",
+     "spoken": "Gewinnerinnen",
+     "color": null,
+     "group": 1,
+     "start": 31.441,
+     "end": 32.191
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 32.191,
+     "end": 32.343
+    },
+    {
+     "display": "Verlosung.",
+     "spoken": "Verlosung.",
+     "color": null,
+     "group": 1,
+     "start": 32.343,
+     "end": 32.8
+    }
+   ],
+   "spoken": "In der Strandvilla wohnen die zwei Gewinnerinnen der Verlosung.",
+   "start": 30.06,
+   "end": 32.8
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 33.02,
+     "end": 33.233
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 0,
+     "start": 33.233,
+     "end": 33.438
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 33.438,
+     "end": 33.651
+    },
+    {
+     "display": "Strandbar",
+     "spoken": "Strandbar",
+     "color": null,
+     "group": 0,
+     "start": 33.651,
+     "end": 34.1
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 34.1,
+     "end": 34.533
+    },
+    {
+     "display": "gleich",
+     "spoken": "gleich",
+     "color": null,
+     "group": 1,
+     "start": 34.533,
+     "end": 34.769
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 34.769,
+     "end": 34.982
+    },
+    {
+     "display": "Party.",
+     "spoken": "Party.",
+     "color": null,
+     "group": 1,
+     "start": 34.982,
+     "end": 35.4
+    }
+   ],
+   "spoken": "Und an der Strandbar startet gleich die Party.",
+   "start": 33.02,
+   "end": 35.4
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "In",
+     "spoken": "In",
+     "color": null,
+     "group": 0,
+     "start": 35.62,
+     "end": 35.775
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 35.775,
+     "end": 35.935
+    },
+    {
+     "display": "Mitte:",
+     "spoken": "Mitte:",
+     "color": null,
+     "group": 0,
+     "start": 35.935,
+     "end": 36.25
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 36.5,
+     "end": 36.655
+    },
+    {
+     "display": "Muschelpalast",
+     "spoken": "Muschelpalast",
+     "color": null,
+     "group": 0,
+     "start": 36.655,
+     "end": 37.281
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 37.281,
+     "end": 37.42
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 37.67,
+     "end": 37.832
+    },
+    {
+     "display": "regiert",
+     "spoken": "regiert",
+     "color": null,
+     "group": 1,
+     "start": 37.832,
+     "end": 38.151
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 38.151,
+     "end": 38.307
+    },
+    {
+     "display": "Bürgermeisterin.",
+     "spoken": "Bürgermeisterin.",
+     "color": null,
+     "group": 1,
+     "start": 38.307,
+     "end": 39.09
+    }
+   ],
+   "spoken": "In der Mitte: der Muschelpalast – hier regiert die Bürgermeisterin.",
+   "start": 35.62,
+   "end": 39.09
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 39.31,
+     "end": 39.493
+    },
+    {
+     "display": "vor",
+     "spoken": "vor",
+     "color": null,
+     "group": 0,
+     "start": 39.493,
+     "end": 39.677
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 39.677,
+     "end": 39.86
+    },
+    {
+     "display": "Küste?",
+     "spoken": "Küste?",
+     "color": null,
+     "group": 0,
+     "start": 39.86,
+     "end": 40.22
+    },
+    {
+     "display": "Springen",
+     "spoken": "Springen",
+     "color": null,
+     "group": 1,
+     "start": 40.47,
+     "end": 40.931
+    },
+    {
+     "display": "Wale,",
+     "spoken": "Wale,",
+     "color": null,
+     "group": 1,
+     "start": 40.931,
+     "end": 41.36
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 41.61,
+     "end": 41.799
+    },
+    {
+     "display": "Baby-Schildkröten",
+     "spoken": "Baby-Schildkröten",
+     "color": null,
+     "group": 2,
+     "start": 41.799,
+     "end": 42.753
+    },
+    {
+     "display": "krabbeln",
+     "spoken": "krabbeln",
+     "color": null,
+     "group": 3,
+     "start": 42.753,
+     "end": 43.145
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": null,
+     "group": 3,
+     "start": 43.145,
+     "end": 43.334
+    },
+    {
+     "display": "Meer.",
+     "spoken": "Meer.",
+     "color": null,
+     "group": 3,
+     "start": 43.334,
+     "end": 43.53
+    }
+   ],
+   "spoken": "Und vor der Küste? Springen Wale, und Baby-Schildkröten krabbeln ins Meer.",
+   "start": 39.31,
+   "end": 43.53
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
      "display": "Was",
      "spoken": "Was",
      "color": null,
      "group": 0,
-     "start": 18.26,
-     "end": 18.442
+     "start": 43.75,
+     "end": 43.932
     },
     {
      "display": "bauen",
      "spoken": "bauen",
      "color": null,
      "group": 0,
-     "start": 18.442,
-     "end": 18.638
+     "start": 43.932,
+     "end": 44.128
     },
     {
      "display": "wir",
      "spoken": "wir",
      "color": null,
      "group": 0,
-     "start": 18.638,
-     "end": 18.82
+     "start": 44.128,
+     "end": 44.31
     },
     {
      "display": "als",
      "spoken": "als",
      "color": null,
      "group": 0,
-     "start": 18.82,
-     "end": 19.002
+     "start": 44.31,
+     "end": 44.492
     },
     {
      "display": "Nächstes?",
      "spoken": "Nächstes?",
      "color": null,
      "group": 0,
-     "start": 19.002,
-     "end": 19.38
+     "start": 44.492,
+     "end": 44.87
     }
    ],
    "spoken": "Was bauen wir als Nächstes?",
-   "start": 18.26,
-   "end": 19.38
+   "start": 43.75,
+   "end": 44.87
   }
  ]
 }

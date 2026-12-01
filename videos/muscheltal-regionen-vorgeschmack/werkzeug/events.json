@@ -1,1 +1,1 @@
-[{"typ": "walsprung", "x": 200.8, "z": 455.9, "dir": -1.18, "t0": "L5", "dt0": 0.1, "dur": 3.6}, {"typ": "schildkroeten", "a": 1.18, "t0": "L5", "dt0": 0.6, "dur": 6, "vor": 6, "sp": 3, "s": 1.4}]
+[{"typ": "walsprung", "x": 200.8, "z": 455.9, "dir": -1.18, "t0": "L12", "dt0": 0.1, "dur": 3.6}, {"typ": "schildkroeten", "a": 1.18, "t0": "L12", "dt0": 0.6, "dur": 6, "vor": 6, "sp": 3, "s": 1.4}]
