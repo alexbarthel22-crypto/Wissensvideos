@@ -1,5 +1,5 @@
 {
- "title": "Muschel-Tal – Winter-Herz: Nebel lichtet sich, Insel wird bebaut (~42 s)",
+ "title": "Muschel-Tal – Winter-Herz: geheime Insel im Nebel wird bebaut (~52 s)",
  "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Achird, 1.12) – trocken, ohne Hall",
  "notes": "1.12. Winter-Herz (ehem. Advent Atoll) baut sich in 3D auf, originalgetreu nach muscheltal.de; Rauch, Dampf, Schnee, Lichter.",
  "lead_in": 0.0,
@@ -28,103 +28,81 @@
    "lines": [
     {
      "id": "L1",
-     "text": "Im Norden von Muschel-Tal / lag eine geheime Insel im Nebel."
+     "text": "Auf dieser Insel wird gebaut, / was ihr sagt."
     },
     {
      "id": "L2",
-     "text": "Jetzt lichtet sich der Nebel – / das Winter-Herz!"
+     "text": "Doch im Norden von Muschel-Tal / lag eine geheime Insel – / versteckt im Nebel."
     },
     {
      "id": "L3",
-     "text": "Und wir bebauen sie: / zuerst ein riesiger Weihnachtsbaum."
+     "text": "Jetzt lichtet sich der Nebel: / das Winter-Herz!"
     },
     {
      "id": "L4",
-     "text": "Dahinter die Elfen-Werkstatt – / hier packen die Elfen Geschenke."
+     "text": "Und wir bebauen sie: / zuerst ein riesiger Weihnachtsbaum."
     },
     {
      "id": "L5",
-     "text": "Daneben der Schlitten / vom Weihnachtsmann."
+     "text": "Dahinter die Elfen-Werkstatt – / hier packen die Elfen Geschenke."
     },
     {
      "id": "L6",
-     "text": "Links das Lebkuchen-Dorf / und der Rentier-Stall."
+     "text": "Daneben der Schlitten / vom Weihnachtsmann."
     },
     {
      "id": "L7",
-     "text": "Rechts der Zuckerstangen-Wald – / mit einem versteckten Lebkuchenmann."
+     "text": "Links das Lebkuchen-Dorf / und der Rentier-Stall."
     },
     {
      "id": "L8",
-     "text": "Dazu ein Rodelhügel, / ein Karussell / und eine Eislaufbahn."
+     "text": "Rechts der Zuckerstangen-Wald – / mit einem versteckten Lebkuchenmann."
     },
     {
      "id": "L9",
-     "text": "Ein Weihnachtsmarkt / mit Glühpunsch und heißem Kakao."
+     "text": "Dazu ein Rodelhügel, / ein Karussell / und eine Eislaufbahn."
     },
     {
      "id": "L10",
-     "text": "Unter dem Baum wartet / jeden Tag ein Geschenk."
+     "text": "Ein Weihnachtsmarkt / mit Glühpunsch und heißem Kakao."
     },
     {
      "id": "L11",
-     "text": "Die Fähre ist kostenlos – / den ganzen Dezember."
+     "text": "Unter dem Baum wartet / jeden Tag ein Geschenk."
     },
     {
      "id": "L12",
+     "text": "Hin kommt ihr mit der Fähre – / kostenlos, den ganzen Dezember."
+    },
+    {
+     "id": "L13",
+     "text": "Und ab 1.000|=tausend Bewohnern / könnt ihr die Insel selbst erkunden."
+    },
+    {
+     "id": "L14",
      "text": "Was bauen wir als Nächstes?"
     }
    ],
    "sfx": [
     {
+     "name": "whoosh-cinematic",
+     "at": "s01+0.0",
+     "volume": 0.35
+    },
+    {
      "name": "fs_magic",
-     "at": "L2:lichtet+0.0",
+     "at": "L3:lichtet+0.0",
      "volume": 0.45
     },
     {
-     "name": "fs_pop",
-     "at": "L3:riesiger+0.2",
-     "volume": 0.5
-    },
-    {
-     "name": "impact-bass-1",
-     "at": "L4:Dahinter+1.0",
-     "volume": 0.35
-    },
-    {
-     "name": "fs_pop",
-     "at": "L5:Daneben+0.9",
-     "volume": 0.45
-    },
-    {
-     "name": "fs_pop",
-     "at": "L6:Links+0.8",
-     "volume": 0.4
-    },
-    {
-     "name": "fs_pop",
-     "at": "L6:Rentier-Stall+0.6",
-     "volume": 0.4
-    },
-    {
      "name": "sparkle",
-     "at": "L7:Rechts+0.2",
-     "volume": 0.4
+     "at": "L11:Geschenk",
+     "volume": 0.3
     },
     {
-     "name": "fs_pop",
-     "at": "L9:Ein+0.8",
-     "volume": 0.4
-    },
-    {
-     "name": "fs_pop",
-     "at": "L10:Baum+0.9",
-     "volume": 0.5
-    },
-    {
-     "name": "sparkle",
-     "at": "L10:Geschenk",
-     "volume": 0.35
+     "name": "bell",
+     "at": "L13:selbst",
+     "volume": 0.25
     }
    ],
    "hold": 1.4

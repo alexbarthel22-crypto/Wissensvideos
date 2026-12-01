@@ -18,6 +18,7 @@ wait
 echo "frames $(ls "$FR" | wc -l)"
 ffmpeg -y -loglevel error -framerate 30 -i "$FR/f%05d.jpg" -filter_complex "[0]eq=contrast=1.05:saturation=1.05,split[a][b];[b]gblur=sigma=24[g];[a][g]blend=all_mode=screen:all_opacity=0.14,vignette=angle=0.4,format=yuv420p" -c:v libx264 -crf 17 -preset medium -movflags +faststart assets/bg.mp4
 rm -rf -- "$FR"
+[ -f werkzeug/sfx_bau.py ] && python3 werkzeug/sfx_bau.py
 python3 ../../tools/build_video.py . >/dev/null 2>&1
 mkdir -p renders
 bash ../../tools/hf.sh render . -o "$RAW" 2>&1 | tail -1

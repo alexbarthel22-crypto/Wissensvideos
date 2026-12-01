@@ -10,7 +10,7 @@ const SH=JSON.parse(fs.readFileSync(shf)).map(s=>({...s,t:ev(s.t)+(s.dt||0)}));
 const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const pg={};
 {const p=await br.newPage({viewport:{width:VW,height:VH}});p.setDefaultTimeout(900000);p.on('pageerror',e=>console.log('ERR',e.message));
  await p.goto(`http://localhost:8077/videos/muscheltal-3d/winterherz3d.html?w=${VW}&h=${VH}`);await p.waitForFunction(()=>window.BEREIT===true);pg[0]=p;}
-{const bf=require('path').join(require('path').dirname(shf),'bau.json');const B=JSON.parse(fs.readFileSync(bf));const O={};for(const k in B){const v=B[k];O[k]=(Array.isArray(v)?ev(v[0])+v[1]:ev(v));}await pg[0].evaluate(o=>{window.BAU=o;},O);}
+{const bf=require('path').join(require('path').dirname(shf),'bau.json');const B=JSON.parse(fs.readFileSync(bf));const O={};for(const k in B){const v=B[k];O[k]=(Array.isArray(v)?ev(v[0])+v[1]:ev(v));}await pg[0].evaluate(o=>{window.BAU=o;},O);if(+t0S===0&&!test)fs.writeFileSync(require('path').join(require('path').dirname(shf),'sfx_plan.json'),JSON.stringify(await pg[0].evaluate(()=>window.SFXPLAN()),null,0));}
 const shot=t=>{let j=0;while(j<SH.length-1&&SH[j+1].t<=t)j++;return j;};
 const cam=t=>{const j=shot(t),s=SH[j],e=j<SH.length-1?SH[j+1].t:dur;let k=Math.max(0,Math.min(1,(t-s.t)/(e-s.t)));k=k*k*(3-2*k)*.85+k*.15;
  const ln=(p,q)=>p.map((v,i)=>v+(q[i]-v)*k);return {i:0,fe:s.fertig?1:0,p:ln(s.a[0],s.b[0]),l:ln(s.a[1],s.b[1]),f:(s.f||46)};};
