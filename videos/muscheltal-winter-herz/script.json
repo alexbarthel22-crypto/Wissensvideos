@@ -1,5 +1,5 @@
 {
- "title": "Muschel-Tal – Winter-Herz wird gebaut (Dezember-Insel, ~44 s)",
+ "title": "Muschel-Tal – Winter-Herz: Nebel lichtet sich, Insel wird bebaut (~42 s)",
  "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Achird, 1.12) – trocken, ohne Hall",
  "notes": "1.12. Winter-Herz (ehem. Advent Atoll) baut sich in 3D auf, originalgetreu nach muscheltal.de; Rauch, Dampf, Schnee, Lichter.",
  "lead_in": 0.0,
@@ -28,66 +28,62 @@
    "lines": [
     {
      "id": "L1",
-     "text": "Wir bauen eine neue Insel – / nur für den Dezember: / das Winter-Herz."
+     "text": "Im Norden von Muschel-Tal / lag eine geheime Insel im Nebel."
     },
     {
      "id": "L2",
-     "text": "Zuerst taucht sie aus dem Meer auf: / Schnee, Eis und Eisschollen."
+     "text": "Jetzt lichtet sich der Nebel – / das Winter-Herz!"
     },
     {
      "id": "L3",
-     "text": "In die Mitte kommt ein riesiger Weihnachtsbaum – / mit Lichterkette und Stern."
+     "text": "Und wir bebauen sie: / zuerst ein riesiger Weihnachtsbaum."
     },
     {
      "id": "L4",
-     "text": "Dahinter die Elfen-Werkstatt. / Die Elfen packen schon Geschenke."
+     "text": "Dahinter die Elfen-Werkstatt – / hier packen die Elfen Geschenke."
     },
     {
      "id": "L5",
-     "text": "Daneben landet der Schlitten / vom Weihnachtsmann."
+     "text": "Daneben der Schlitten / vom Weihnachtsmann."
     },
     {
      "id": "L6",
-     "text": "Links das Lebkuchen-Dorf – / aus den Schornsteinen steigt Rauch."
+     "text": "Links das Lebkuchen-Dorf / und der Rentier-Stall."
     },
     {
      "id": "L7",
-     "text": "Der Rentier-Stall: / Die Rentiere ziehen direkt ein."
+     "text": "Rechts der Zuckerstangen-Wald – / mit einem versteckten Lebkuchenmann."
     },
     {
      "id": "L8",
-     "text": "Rechts wächst der Zuckerstangen-Wald. / Darin versteckt sich ein Lebkuchenmann."
-    },
-    {
-     "id": "L9",
      "text": "Dazu ein Rodelhügel, / ein Karussell / und eine Eislaufbahn."
     },
     {
+     "id": "L9",
+     "text": "Ein Weihnachtsmarkt / mit Glühpunsch und heißem Kakao."
+    },
+    {
      "id": "L10",
-     "text": "Am Weg gibt's Glühpunsch / und heißen Kakao."
+     "text": "Unter dem Baum wartet / jeden Tag ein Geschenk."
     },
     {
      "id": "L11",
-     "text": "Und unter dem Baum wartet / jeden Tag ein Geschenk."
+     "text": "Die Fähre ist kostenlos – / den ganzen Dezember."
     },
     {
      "id": "L12",
-     "text": "Die Fähre zum Winter-Herz ist kostenlos – / den ganzen Dezember."
-    },
-    {
-     "id": "L13",
      "text": "Was bauen wir als Nächstes?"
     }
    ],
    "sfx": [
     {
      "name": "fs_magic",
-     "at": "L2:Zuerst+0.0",
+     "at": "L2:lichtet+0.0",
      "volume": 0.45
     },
     {
      "name": "fs_pop",
-     "at": "L3:Weihnachtsbaum+0.2",
+     "at": "L3:riesiger+0.2",
      "volume": 0.5
     },
     {
@@ -97,7 +93,7 @@
     },
     {
      "name": "fs_pop",
-     "at": "L5:landet+0.9",
+     "at": "L5:Daneben+0.9",
      "volume": 0.45
     },
     {
@@ -107,27 +103,27 @@
     },
     {
      "name": "fs_pop",
-     "at": "L7:Der+0.9",
+     "at": "L6:Rentier-Stall+0.6",
      "volume": 0.4
     },
     {
      "name": "sparkle",
-     "at": "L8:wächst",
+     "at": "L7:Rechts+0.2",
      "volume": 0.4
     },
     {
      "name": "fs_pop",
-     "at": "L10:Am+0.8",
+     "at": "L9:Ein+0.8",
      "volume": 0.4
     },
     {
      "name": "fs_pop",
-     "at": "L11:Geschenk+0.6",
+     "at": "L10:Baum+0.9",
      "volume": 0.5
     },
     {
      "name": "sparkle",
-     "at": "L11:Geschenk+0.9",
+     "at": "L10:Geschenk",
      "volume": 0.35
     }
    ],
@@ -141,7 +137,7 @@
  },
  "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
  "music": {
-  "src": "assets/music/winter.wav",
+  "src": "assets/music/suedsee-xmas.wav",
   "volume": 1
  }
 }

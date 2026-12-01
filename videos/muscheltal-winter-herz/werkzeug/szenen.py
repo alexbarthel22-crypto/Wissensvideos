@@ -185,37 +185,37 @@ scene("s01", CIN + """
     .lb b { font-size: 96px; } .lb i { font-size: 32px; }""", """
       <div class="grain"></div>
       <div class="chip">MUSCHEL-TAL</div>
-      <div id="h1" class="hd" style="top:330px;font-size:118px">WIR BAUEN<br><span class="y">DAS WINTER-HERZ</span></div>
-      <div id="w1" class="lb" style="top:330px"><b>INSEL AUS EIS</b><i>Schnee · Eis · Eisschollen</i></div>
-      <div id="w2" class="lb" style="top:330px"><b>WEIHNACHTSBAUM</b><i>Lichterkette &amp; Stern</i></div>
-      <div id="w3" class="lb" style="top:330px"><b>ELFEN-WERKSTATT</b><i>Förderband mit Geschenken</i></div>
+      <div id="h1" class="hd" style="top:330px;font-size:118px">DIE GEHEIME<br><span class="y">INSEL</span></div>
+      <div id="w1" class="lb" style="top:330px"><b>WINTER-HERZ</b><i>nur im Dezember</i></div>
+      <div id="w2" class="lb" style="top:330px"><b>WEIHNACHTSBAUM</b><i></i></div>
+      <div id="w3" class="lb" style="top:330px"><b>ELFEN-WERKSTATT</b><i></i></div>
       <div id="w4" class="lb" style="top:330px"><b>SCHLITTEN</b><i>vom Weihnachtsmann</i></div>
-      <div id="w5" class="lb" style="top:330px"><b>LEBKUCHEN-DORF</b><i>4 Häuser · rauchende Schornsteine</i></div>
-      <div id="w6" class="lb" style="top:330px"><b>RENTIER-STALL</b><i>mit Gehege</i></div>
-      <div id="w7" class="lb" style="top:330px"><b>ZUCKERSTANGEN-WALD</b><i>+ versteckter Lebkuchenmann</i></div>
-      <div id="w8" class="lb" style="top:330px"><b>RODELHÜGEL</b><i>zum Runterrodeln</i></div>
-      <div id="w9" class="lb" style="top:330px"><b>KARUSSELL</b><i>dreht sich</i></div>
-      <div id="w10" class="lb" style="top:330px"><b>EISLAUFBAHN</b><i>man schlittert</i></div>
-      <div id="w11" class="lb" style="top:330px"><b>WEIHNACHTSMARKT</b><i>Glühpunsch · Heißer Kakao</i></div>
-      <div id="w12" class="lb" style="top:330px"><b>TÄGLICHES GESCHENK</b><i>unter dem Baum</i></div>
+      <div id="w5" class="lb" style="top:330px"><b>LEBKUCHEN-DORF</b><i></i></div>
+      <div id="w6" class="lb" style="top:330px"><b>RENTIER-STALL</b><i></i></div>
+      <div id="w7" class="lb" style="top:330px"><b>ZUCKERSTANGEN-WALD</b><i></i></div>
+      <div id="w8" class="lb" style="top:330px"><b>RODELHÜGEL</b><i></i></div>
+      <div id="w9" class="lb" style="top:330px"><b>KARUSSELL</b><i></i></div>
+      <div id="w10" class="lb" style="top:330px"><b>EISLAUFBAHN</b><i></i></div>
+      <div id="w11" class="lb" style="top:330px"><b>WEIHNACHTSMARKT</b><i></i></div>
+      <div id="w12" class="lb" style="top:330px"><b>JEDEN TAG EIN GESCHENK</b><i></i></div>
       <div id="w13" class="lb" style="top:330px"><b>FÄHRE KOSTENLOS</b><i>den ganzen Dezember</i></div>
       <div id="h5" class="hd" style="top:420px;font-size:124px">WAS BAUEN WIR<br><span class="y">ALS NÄCHSTES?</span></div>
 """,
 """
-      const L2 = line("L2")[0], L5 = line("L13")[0];
-      tl.fromTo("#h1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.15); tl.to("#h1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L2 - .4);
-      tl.fromTo("#w1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L2")[0] - .05); tl.to("#w1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "riesiger") - .35);
+      const L2 = line("L2")[0], L5 = line("L12")[0];
+      tl.fromTo("#h1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.15); tl.to("#h1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L2", "Winter-Herz") - .4);
+      tl.fromTo("#w1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L2", "Winter-Herz")); tl.to("#w1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "riesiger") - .35);
       tl.fromTo("#w2", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "riesiger")); tl.to("#w2", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L4")[0] + .2 - .35);
       tl.fromTo("#w3", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L4")[0] + .2); tl.to("#w3", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L5")[0] + .2 - .35);
       tl.fromTo("#w4", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L5")[0] + .2); tl.to("#w4", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L6")[0] + .1 - .35);
-      tl.fromTo("#w5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L6")[0] + .1); tl.to("#w5", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L7")[0] + .1 - .35);
-      tl.fromTo("#w6", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L7")[0] + .1); tl.to("#w6", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L8")[0] + .1 - .35);
-      tl.fromTo("#w7", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L8")[0] + .1); tl.to("#w7", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L9", "Rodelhügel") - .1 - .35);
-      tl.fromTo("#w8", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L9", "Rodelhügel") - .1); tl.to("#w8", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L9", "Karussell") - .1 - .35);
-      tl.fromTo("#w9", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L9", "Karussell") - .1); tl.to("#w9", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L9", "Eislaufbahn") - .1 - .35);
-      tl.fromTo("#w10", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L9", "Eislaufbahn") - .1); tl.to("#w10", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L10")[0] + .1 - .35);
-      tl.fromTo("#w11", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L10")[0] + .1); tl.to("#w11", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L11", "Baum") - .35);
-      tl.fromTo("#w12", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L11", "Baum")); tl.to("#w12", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L12")[0] + .1 - .35);
-      tl.fromTo("#w13", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L12")[0] + .1); tl.to("#w13", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
+      tl.fromTo("#w5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L6")[0] + .1); tl.to("#w5", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L6", "Rentier") - .35);
+      tl.fromTo("#w6", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L6", "Rentier")); tl.to("#w6", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L7")[0] + .1 - .35);
+      tl.fromTo("#w7", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L7")[0] + .1); tl.to("#w7", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L8", "Rodelhügel") - .1 - .35);
+      tl.fromTo("#w8", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L8", "Rodelhügel") - .1); tl.to("#w8", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L8", "Karussell") - .1 - .35);
+      tl.fromTo("#w9", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L8", "Karussell") - .1); tl.to("#w9", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L8", "Eislaufbahn") - .1 - .35);
+      tl.fromTo("#w10", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L8", "Eislaufbahn") - .1); tl.to("#w10", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L9")[0] + .1 - .35);
+      tl.fromTo("#w11", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L9")[0] + .1); tl.to("#w11", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L10", "Baum") - .35);
+      tl.fromTo("#w12", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L10", "Baum")); tl.to("#w12", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L11")[0] + .1 - .35);
+      tl.fromTo("#w13", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L11")[0] + .1); tl.to("#w13", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
       tl.fromTo("#h5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, L5 - .05);
 """, blur=False, wipe_in=False)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Lizenzfreie Südsee-Musik, komplett im Code erzeugt (Ukulele-Strumming, Marimba-Melodie, Bass, Shaker).
+--xmas: dieselbe Muschel-Tal-Musik weihnachtlich (Glockenspiel statt Marimba, Schlittenglöckchen statt Shaker, Glocken-Akzente).
 
   python3 tools/make_music_tropical.py <ausgabe.wav> <dauer_s> [--bpm 104] [--seed 3]
   python3 tools/make_music_tropical.py out.wav 54 --duck assets/voice/narration.wav --lufs -24
@@ -71,15 +72,29 @@ def shaker(dur=0.09, rnd=None):
     return x * np.exp(-np.linspace(0, 6, n)) * (1 - np.exp(-np.linspace(0, 40, n)))
 
 
+def glocke(f, dur=1.6):
+    t = np.arange(int(SR * dur)) / SR
+    env = np.exp(-t * 3.0) * (1 - np.exp(-t * 600))
+    return (np.sin(2 * np.pi * f * t) + .42 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 6) + .2 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 12)) * env
+
+
+def schelle(rnd, dur=.16):
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * t + rnd.uniform(0, 6)) for f in (5200, 6900, 8300, 9700)) / 4
+    noise = np.diff(np.concatenate(([0], rnd.normal(0, 1, n)))) * .35
+    return (s + noise) * np.exp(-t * 28) * (1 - np.exp(-t * 900))
+
+
 def add(buf, sig, t, gain=1.0):
-    i = int(t * SR)
+    i = max(0, int(t * SR))
     if i >= len(buf):
         return
     e = min(len(buf), i + len(sig))
     buf[i:e] += sig[:e - i] * gain
 
 
-def make(dur, bpm=104, seed=3):
+def make(dur, bpm=104, seed=3, xmas=False):
     rnd = np.random.default_rng(seed)
     beat = 60 / bpm
     bar = beat * 4
@@ -104,10 +119,15 @@ def make(dur, bpm=104, seed=3):
         add(bas, bass(hz(ro)), t0, .55)
         add(bas, bass(hz(ro) * 1.5), t0 + 2 * beat, .35)
         for e8 in range(8):
-            add(shk, shaker(rnd=rnd), t0 + e8 * beat / 2 + rnd.uniform(-.005, .005), .10 if e8 % 2 else .16)
+            if xmas:
+                add(shk, schelle(rnd), t0 + e8 * beat / 2 + rnd.uniform(-.004, .004), .16 if e8 in (2, 6) else .08)
+            else:
+                add(shk, shaker(rnd=rnd), t0 + e8 * beat / 2 + rnd.uniform(-.005, .005), .10 if e8 % 2 else .16)
+        if xmas and b % 2 == 0:  # tiefe Glocke auf der Eins
+            add(mel, glocke(hz(ro) * 4, 2.2), t0, .16)
         if b >= 2 and (b // 4) % 2 == 0:  # Melodie im Wechsel mit Pausen, damit es nicht nervt
             for e8, nm in motif[(b // 2) % 2] if b % 2 == 0 else []:
-                add(mel, marimba(hz(nm)), t0 + e8 * beat / 2, .28)
+                add(mel, glocke(hz(nm)) if xmas else marimba(hz(nm)), t0 + e8 * beat / 2, .24 if xmas else .28)
     mix_l = uke * 1.0 + mel * .85 + bas * .9 + shk * .55
     mix_r = uke * .9 + mel * 1.0 + bas * .9 + shk * .75
     st = np.stack([mix_l, mix_r], 1)
@@ -128,6 +148,7 @@ def main():
     ap.add_argument("duration", type=float)
     ap.add_argument("--bpm", type=float, default=104)
     ap.add_argument("--seed", type=int, default=3)
+    ap.add_argument("--xmas", action="store_true", help="weihnachtliche Variante")
     ap.add_argument("--duck", help="Sprachspur: Musik wird darunter automatisch leiser")
     ap.add_argument("--lufs", type=float, default=-24, help="Ziel-Lautheit der Musik (Stimme liegt bei ca. -11 bis -14)")
     a = ap.parse_args()
@@ -135,7 +156,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as d:
         raw = Path(d) / "raw.wav"
-        sf.write(raw, make(a.duration, a.bpm, a.seed), SR)
+        sf.write(raw, make(a.duration, a.bpm, a.seed, a.xmas), SR)
         if a.duck:
             fc = ("[1:a]aformat=channel_layouts=stereo,aresample=44100,apad[sc];"
                   "[0:a][sc]sidechaincompress=threshold=0.02:ratio=10:attack=12:release=350:makeup=1[m];"
