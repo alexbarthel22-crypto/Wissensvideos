@@ -971,9 +971,13 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
  try{const XMV=g('XM');if(XMV&&XMV.open){const wh=new THREE.Group();wh.position.set(XMV.x,0,XMV.y);sc.add(wh);const R0=255;
   const snow=new THREE.Mesh(new THREE.CylinderGeometry(R0,R0+12,6,64),M(0xf7fbff,{roughness:.9}));snow.position.y=1;snow.receiveShadow=true;wh.add(snow);const ice=new THREE.Mesh(new THREE.CircleGeometry(R0+40,64),M(0xc6e6f8,{roughness:.2,transparent:true,opacity:.85}));ice.rotation.x=-Math.PI/2;ice.position.y=-1.4;wh.add(ice);
   for(let k=0;k<5;k++)add(CONE(36-k*6,26,18),M(0x1d6b37),0,14+k*16,-12,{},wh);add(SPH(4,10),M(0xffe070,{emissive:0xffd000,emissiveIntensity:2}),0,100,-12,{},wh);
-  add(BOX(140,44,66),M(0xc0262d),0,26,-160,{},wh);add(CONE(80,26,4),M(0x2f8a4a),0,61,-160,{ry:Math.PI/4,s:[1.2,1,.7]},wh);
-  for(const [x,z] of[[-180,-36],[-126,-63],[-183,33],[-123,9]])add(BOX(40,30,26),M(0xa8642e),x,19,z,{},wh);add(CONE(68,84,40),M(0xeef6fd),-141,46,-147,{},wh);
-  for(let k=0;k<160;k++){const a=rnd(k,701)*Math.PI*2,r=Math.sqrt(rnd(k,702))*R0*.9;xb(XMV.x+Math.cos(a)*r,6,XMV.y+Math.sin(a)*r,k);}}}catch(e){console.warn('WinterHerz',e);}
+  add(BOX(140,44,66),M(0xc0262d),0,26,-160,{},wh);{const ds=new THREE.Shape([new THREE.Vector2(-76,0),new THREE.Vector2(0,26),new THREE.Vector2(76,0)]);const dg=new THREE.ExtrudeGeometry(ds,{depth:72,bevelEnabled:false});dg.translate(0,0,-36);add(dg,M(0x2f8a4a),0,48,-160,{},wh);const sn=add(dg,M(0xf7fbff),0,50,-160,{s:[.96,.5,1.02]},wh);sn.position.y=48+13;}
+  for(const [x,z] of[[-180,-36],[-126,-63],[-183,33],[-123,9]]){add(BOX(40,30,26),M(0xa8642e),x,19,z,{},wh);add(CONE(26,16,4),M(0xffffff),x,42,z,{ry:Math.PI/4},wh);}add(CONE(68,84,40),M(0xeef6fd),-141,46,-147,{},wh);
+  {const e=new THREE.Mesh(new THREE.CircleGeometry(1,40),M(0x9ad8f5,{roughness:.05}));e.rotation.x=-Math.PI/2;e.scale.set(90,50,1);e.position.set(129,4.2,117);wh.add(e);}
+  for(let k=0;k<30;k++){const x=105+rnd(k,801)*93,z=-138+rnd(k,802)*120;add(CYL(2.2,2.2,30,8),M(k%2?0xffffff:0xe8262d),x,18,z,{},wh);}
+  for(let k=0;k<40;k++){const a=k/40*Math.PI*2,r=R0-14;add(CONE(9,26,8),M(0x1d6b37),Math.cos(a)*r,16,Math.sin(a)*r*.92,{},wh);}
+  add(BOX(30,30,4),M(0xffffff),0,24,213,{},wh);
+  for(let k=0;k<160;k++){const a=rnd(k,701)*Math.PI*2,r=Math.sqrt(rnd(k,702))*R0*.9;xb(XMV.x+Math.cos(a)*r,6,XMV.y+Math.sin(a)*r,k);}for(let k=0;k<90;k++){const u=k/90,a=u*Math.PI*9,r=34*(1-u)+4;xb(XMV.x+Math.cos(a)*r,10+u*85,XMV.y-12+Math.sin(a)*r,k);}}}catch(e){console.warn('WinterHerz',e);}
  // Lagerfeuer-Platz der Kokos-Küste wie auf der Karte: Muschelkranz, 3 Matten mit Kissen, Kokosnüsse, Ananaskorb, Bongos, Ukulele, Fischernetz, Wegweiser, 6 Tiki-Fackeln, 7 Bewohner ums Feuer
  try{const KV=ISL[1];if(KV&&KV.open!==false){const X=(r,a)=>KV.x+Math.cos(a)*r*.86,Z=(r,a)=>KV.y+Math.sin(a)*r*.92,T2=TOP+.15;
   for(let k=0;k<64;k++){const a=k/64*Math.PI*2,R=(KV.plaza||112)-9;add(new THREE.SphereGeometry(1.1,10,6,0,Math.PI*2,0,Math.PI/2),M(['#ffd3e0','#fff3e0','#ffe0b8','#f7c6d9'][k%4],{roughness:.5}),X(R,a),T2,Z(R,a),{s:[1,.6,1]});}

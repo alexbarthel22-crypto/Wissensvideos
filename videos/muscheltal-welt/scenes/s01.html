@@ -1,0 +1,75 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
+    .hd { position: absolute; left: 70px; right: 70px; text-align: center; font-family: "Anton", sans-serif; color: #fff; text-transform: uppercase; line-height: 1.02; letter-spacing: .01em;
+      text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 30px rgba(0,0,0,.55); opacity: 0; }
+    .hd .y { color: #ffd23f; }
+    .cap { position: absolute; left: 90px; right: 210px; top: 1300px; text-align: center; font-family: "Anton", sans-serif; font-size: 66px; line-height: 1.08; color: #fff; text-transform: uppercase;
+      text-shadow: 0 3px 0 rgba(0,0,0,.4), 0 6px 22px rgba(0,0,0,.6); opacity: 0; }
+    .cap .y { color: #ffd23f; }
+    .lb { position: absolute; left: 70px; right: 70px; text-align: center; color: #fff; opacity: 0; text-shadow: 0 6px 26px rgba(0,0,0,.55); }
+    .lb b { display: block; font: 400 104px/1 "Anton", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .lb i { display: block; font: 600 34px Inter, sans-serif; font-style: normal; letter-spacing: .04em; margin-top: 10px; opacity: .92; }
+    .chip { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font: 400 34px "Anton", sans-serif; letter-spacing: .3em; color: #fff; opacity: .9; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .grain { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,6,30,.22) 100%); pointer-events: none; }
+
+    .lb b { font-size: 96px; } .lb i { font-size: 32px; }
+    .wp { position: absolute; left: -140px; top: 0; width: 1360px; height: 1920px; transform: skewX(-12deg); z-index: 50;
+      background: linear-gradient(90deg, #13c8d8 0%, #3ff0ff 30%, #ff3dbd 70%, #7a3dff 100%); pointer-events: none; }
+    .wp::after { content: "🐚"; position: absolute; left: 50%; top: 50%; font-size: 200px; transform: translate(-50%, -50%) skewX(12deg); }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
+
+      <div class="grain"></div>
+      <div class="chip">MUSCHEL-TAL</div>
+      <div id="h1" class="hd" style="top:280px;font-size:122px;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(255,210,63,.55)">AUF DIESER INSEL<br><span class="y">WIRD GEBAUT,<br>WAS IHR SAGT.</span></div>
+      <div id="w1" class="lb" style="top:330px"><b>ÜBER 800 BEWOHNER</b><i>jede Hütte mit Namen</i></div>
+      <div id="w2" class="lb" style="top:330px"><b>DEZEMBER</b><i>Lichterketten überall</i></div>
+      <div id="w3" class="lb" style="top:330px"><b>MUSCHELPALAST</b><i>mit Pfauen</i></div>
+      <div id="w4" class="lb" style="top:330px"><b>STRANDBAR</b><i></i></div>
+      <div id="w5" class="lb" style="top:330px"><b>FÄHRE</b><i>zur Kokos-Küste</i></div>
+      <div id="w6" class="lb" style="top:330px"><b>LAGERFEUER</b><i>Kokos-Küste</i></div>
+      <div id="w7" class="lb" style="top:330px"><b>CAFÉ MIAU</b><i></i></div>
+      <div id="w8" class="lb" style="top:330px"><b>GOLDENE HÜTTE</b><i>für Nr. 1.000</i></div>
+      <div id="w9" class="lb" style="top:330px"><b>GOLDEN PEARL</b><i></i></div>
+      <div id="w10" class="lb" style="top:330px"><b>SUNKEN PEARL</b><i></i></div>
+      <div id="w11" class="lb" style="top:330px"><b>WINTER-HERZ</b><i>nur im Dezember</i></div>
+      <div id="w12" class="lb" style="top:330px"><b>3 GEHEIME INSELN</b><i>im Nebel</i></div>
+      <div id="w13" class="lb" style="top:330px"><b>FOLG MIR</b><i>= Hütte mit deinem Namen</i></div>
+      <div id="h5" class="hd" style="top:420px;font-size:124px">KOMMENTIERT:<br><span class="y">WAS BAUEN WIR<br>ALS NÄCHSTES?</span></div>
+
+      <div class="wp" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*__CUE_HELPERS__*/
+      /*__COMMON_JS__*/
+      wrapBt("#s01-stage");
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#s01-stage .wp", { xPercent: 110 }, 0);
+
+      const L2 = line("L2")[0], L5 = line("L13")[0];
+      tl.fromTo("#h1", { opacity: 1, y: 0, filter: "blur(0px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.01 }, 0); tl.to("#h1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L2")[0] - .3);
+      tl.fromTo("#w1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L2")[0] + .05); tl.to("#w1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L3")[0] + .05 - .35);
+      tl.fromTo("#w2", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L3")[0] + .05); tl.to("#w2", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L4")[0] + .05 - .35);
+      tl.fromTo("#w3", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L4")[0] + .05); tl.to("#w3", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L5")[0] + .05 - .35);
+      tl.fromTo("#w4", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L5")[0] + .05); tl.to("#w4", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L6")[0] + .05 - .35);
+      tl.fromTo("#w5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L6")[0] + .05); tl.to("#w5", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L7")[0] + .05 - .35);
+      tl.fromTo("#w6", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L7")[0] + .05); tl.to("#w6", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L8")[0] + .05 - .35);
+      tl.fromTo("#w7", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L8")[0] + .05); tl.to("#w7", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L8", "goldene") - .1 - .35);
+      tl.fromTo("#w8", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L8", "goldene") - .1); tl.to("#w8", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L9")[0] + .05 - .35);
+      tl.fromTo("#w9", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L9")[0] + .05); tl.to("#w9", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L9", "Sunken") - .1 - .35);
+      tl.fromTo("#w10", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L9", "Sunken") - .1); tl.to("#w10", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L10")[0] + .05 - .35);
+      tl.fromTo("#w11", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L10")[0] + .05); tl.to("#w11", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L11")[0] + .05 - .35);
+      tl.fromTo("#w12", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L11")[0] + .05); tl.to("#w12", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L12")[0] + .05 - .35);
+      tl.fromTo("#w13", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L12")[0] + .05); tl.to("#w13", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
+      tl.fromTo("#h5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, L5 - .05);
+
+      
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

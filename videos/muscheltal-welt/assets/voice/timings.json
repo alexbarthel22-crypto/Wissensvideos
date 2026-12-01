@@ -1,0 +1,1050 @@
+{
+ "duration": 41.98,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.194
+    },
+    {
+     "display": "dieser",
+     "spoken": "dieser",
+     "color": null,
+     "group": 0,
+     "start": 0.194,
+     "end": 0.581
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 0.581,
+     "end": 0.962
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 0.962,
+     "end": 1.163
+    },
+    {
+     "display": "gebaut,",
+     "spoken": "gebaut,",
+     "color": null,
+     "group": 0,
+     "start": 1.163,
+     "end": 1.55
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 0,
+     "start": 1.69,
+     "end": 1.797
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 1.797,
+     "end": 1.904
+    },
+    {
+     "display": "sagt",
+     "spoken": "sagt",
+     "color": null,
+     "group": 0,
+     "start": 1.904,
+     "end": 2.015
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 2.015,
+     "end": 2.11
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 2.36,
+     "end": 2.588
+    },
+    {
+     "display": "so",
+     "spoken": "so",
+     "color": null,
+     "group": 1,
+     "start": 2.588,
+     "end": 2.807
+    },
+    {
+     "display": "sieht",
+     "spoken": "sieht",
+     "color": null,
+     "group": 1,
+     "start": 2.807,
+     "end": 3.051
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 1,
+     "start": 3.051,
+     "end": 3.279
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 1,
+     "start": 3.279,
+     "end": 3.522
+    },
+    {
+     "display": "aus.",
+     "spoken": "aus.",
+     "color": null,
+     "group": 1,
+     "start": 3.522,
+     "end": 3.75
+    }
+   ],
+   "spoken": "Auf dieser Insel wird gebaut, was ihr sagt – und so sieht sie jetzt aus.",
+   "start": 0.0,
+   "end": 3.75
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Über",
+     "spoken": "Über",
+     "color": null,
+     "group": 0,
+     "start": 3.97,
+     "end": 4.336
+    },
+    {
+     "display": "800",
+     "spoken": "achthundert",
+     "color": null,
+     "group": 0,
+     "start": 4.336,
+     "end": 4.92
+    },
+    {
+     "display": "Follower",
+     "spoken": "Follower",
+     "color": null,
+     "group": 0,
+     "start": 4.92,
+     "end": 5.483
+    },
+    {
+     "display": "wohnen",
+     "spoken": "wohnen",
+     "color": null,
+     "group": 0,
+     "start": 5.483,
+     "end": 5.863
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 5.863,
+     "end": 6.06
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 6.06,
+     "end": 6.243
+    },
+    {
+     "display": "Hütten",
+     "spoken": "Hütten",
+     "color": null,
+     "group": 1,
+     "start": 6.243,
+     "end": 6.623
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 1,
+     "start": 6.623,
+     "end": 6.813
+    },
+    {
+     "display": "ihrem",
+     "spoken": "ihrem",
+     "color": null,
+     "group": 1,
+     "start": 6.813,
+     "end": 7.187
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": null,
+     "group": 1,
+     "start": 7.187,
+     "end": 7.56
+    }
+   ],
+   "spoken": "Über achthundert Follower wohnen hier in Hütten mit ihrem Namen.",
+   "start": 3.97,
+   "end": 7.56
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Im",
+     "spoken": "Im",
+     "color": null,
+     "group": 0,
+     "start": 7.78,
+     "end": 7.977
+    },
+    {
+     "display": "Dezember",
+     "spoken": "Dezember",
+     "color": null,
+     "group": 0,
+     "start": 7.977,
+     "end": 8.583
+    },
+    {
+     "display": "leuchten",
+     "spoken": "leuchten",
+     "color": null,
+     "group": 0,
+     "start": 8.583,
+     "end": 9.006
+    },
+    {
+     "display": "überall",
+     "spoken": "überall",
+     "color": null,
+     "group": 0,
+     "start": 9.006,
+     "end": 9.605
+    },
+    {
+     "display": "Lichterketten.",
+     "spoken": "Lichterketten.",
+     "color": null,
+     "group": 0,
+     "start": 9.605,
+     "end": 10.43
+    }
+   ],
+   "spoken": "Im Dezember leuchten überall Lichterketten.",
+   "start": 7.78,
+   "end": 10.43
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "In",
+     "spoken": "In",
+     "color": null,
+     "group": 0,
+     "start": 10.65,
+     "end": 10.808
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 10.808,
+     "end": 10.971
+    },
+    {
+     "display": "Mitte",
+     "spoken": "Mitte",
+     "color": null,
+     "group": 0,
+     "start": 10.971,
+     "end": 11.292
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 11.292,
+     "end": 11.455
+    },
+    {
+     "display": "Muschelpalast",
+     "spoken": "Muschelpalast",
+     "color": null,
+     "group": 0,
+     "start": 11.455,
+     "end": 12.114
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 12.114,
+     "end": 12.26
+    },
+    {
+     "display": "davor",
+     "spoken": "davor",
+     "color": null,
+     "group": 1,
+     "start": 12.51,
+     "end": 12.973
+    },
+    {
+     "display": "stolzieren",
+     "spoken": "stolzieren",
+     "color": null,
+     "group": 1,
+     "start": 12.973,
+     "end": 13.689
+    },
+    {
+     "display": "Pfauen.",
+     "spoken": "Pfauen.",
+     "color": null,
+     "group": 1,
+     "start": 13.689,
+     "end": 13.95
+    }
+   ],
+   "spoken": "In der Mitte der Muschelpalast – davor stolzieren Pfauen.",
+   "start": 10.65,
+   "end": 13.95
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Am",
+     "spoken": "Am",
+     "color": null,
+     "group": 0,
+     "start": 14.17,
+     "end": 14.491
+    },
+    {
+     "display": "Strand:",
+     "spoken": "Strand:",
+     "color": null,
+     "group": 0,
+     "start": 14.491,
+     "end": 14.86
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 15.11,
+     "end": 15.367
+    },
+    {
+     "display": "Strandbar,",
+     "spoken": "Strandbar,",
+     "color": null,
+     "group": 0,
+     "start": 15.367,
+     "end": 15.91
+    },
+    {
+     "display": "Liegen",
+     "spoken": "Liegen",
+     "color": null,
+     "group": 1,
+     "start": 16.03,
+     "end": 16.365
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 16.365,
+     "end": 16.533
+    },
+    {
+     "display": "Sonnenschirme.",
+     "spoken": "Sonnenschirme.",
+     "color": null,
+     "group": 1,
+     "start": 16.533,
+     "end": 17.21
+    }
+   ],
+   "spoken": "Am Strand: die Strandbar, Liegen und Sonnenschirme.",
+   "start": 14.17,
+   "end": 17.21
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Mit",
+     "spoken": "Mit",
+     "color": null,
+     "group": 0,
+     "start": 17.43,
+     "end": 17.591
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 17.591,
+     "end": 17.752
+    },
+    {
+     "display": "Fähre",
+     "spoken": "Fähre",
+     "color": null,
+     "group": 0,
+     "start": 17.752,
+     "end": 18.068
+    },
+    {
+     "display": "geht",
+     "spoken": "geht",
+     "color": null,
+     "group": 0,
+     "start": 18.068,
+     "end": 18.235
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 0,
+     "start": 18.235,
+     "end": 18.39
+    },
+    {
+     "display": "rüber",
+     "spoken": "rüber",
+     "color": null,
+     "group": 0,
+     "start": 18.39,
+     "end": 18.706
+    },
+    {
+     "display": "zur",
+     "spoken": "zur",
+     "color": null,
+     "group": 1,
+     "start": 18.706,
+     "end": 18.868
+    },
+    {
+     "display": "Kokos-Küste.",
+     "spoken": "Kokos-Küste.",
+     "color": null,
+     "group": 1,
+     "start": 18.868,
+     "end": 19.5
+    }
+   ],
+   "spoken": "Mit der Fähre geht es rüber zur Kokos-Küste.",
+   "start": 17.43,
+   "end": 19.5
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Hier",
+     "spoken": "Hier",
+     "color": null,
+     "group": 0,
+     "start": 19.72,
+     "end": 19.882
+    },
+    {
+     "display": "sitzen",
+     "spoken": "sitzen",
+     "color": null,
+     "group": 0,
+     "start": 19.882,
+     "end": 20.196
+    },
+    {
+     "display": "abends",
+     "spoken": "abends",
+     "color": null,
+     "group": 0,
+     "start": 20.196,
+     "end": 20.51
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": null,
+     "group": 0,
+     "start": 20.51,
+     "end": 20.813
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 1,
+     "start": 20.813,
+     "end": 20.964
+    },
+    {
+     "display": "Lagerfeuer.",
+     "spoken": "Lagerfeuer.",
+     "color": null,
+     "group": 1,
+     "start": 20.964,
+     "end": 21.44
+    }
+   ],
+   "spoken": "Hier sitzen abends alle am Lagerfeuer.",
+   "start": 19.72,
+   "end": 21.44
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Dazu",
+     "spoken": "Dazu",
+     "color": null,
+     "group": 0,
+     "start": 21.66,
+     "end": 22.056
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 22.056,
+     "end": 22.262
+    },
+    {
+     "display": "Café",
+     "spoken": "Café",
+     "color": null,
+     "group": 0,
+     "start": 22.262,
+     "end": 22.467
+    },
+    {
+     "display": "Miau",
+     "spoken": "Miau",
+     "color": null,
+     "group": 0,
+     "start": 22.467,
+     "end": 22.68
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 22.68,
+     "end": 22.885
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 22.885,
+     "end": 23.281
+    },
+    {
+     "display": "goldene",
+     "spoken": "goldene",
+     "color": null,
+     "group": 1,
+     "start": 23.281,
+     "end": 23.883
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 1,
+     "start": 23.883,
+     "end": 24.287
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 24.287,
+     "end": 24.47
+    },
+    {
+     "display": "reserviert",
+     "spoken": "reserviert",
+     "color": null,
+     "group": 2,
+     "start": 24.72,
+     "end": 25.317
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 2,
+     "start": 25.317,
+     "end": 25.514
+    },
+    {
+     "display": "Bewohner",
+     "spoken": "Bewohner",
+     "color": null,
+     "group": 2,
+     "start": 25.514,
+     "end": 26.096
+    },
+    {
+     "display": "Nummer",
+     "spoken": "Nummer",
+     "color": null,
+     "group": 2,
+     "start": 26.096,
+     "end": 26.49
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend.",
+     "color": null,
+     "group": 2,
+     "start": 26.49,
+     "end": 26.89
+    }
+   ],
+   "spoken": "Dazu das Café Miau und eine goldene Hütte – reserviert für Bewohner Nummer tausend.",
+   "start": 21.66,
+   "end": 26.89
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Draußen",
+     "spoken": "Draußen",
+     "color": null,
+     "group": 0,
+     "start": 27.11,
+     "end": 27.463
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 27.463,
+     "end": 27.63
+    },
+    {
+     "display": "Meer:",
+     "spoken": "Meer:",
+     "color": null,
+     "group": 0,
+     "start": 27.63,
+     "end": 27.81
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 28.06,
+     "end": 28.285
+    },
+    {
+     "display": "Golden",
+     "spoken": "Golden",
+     "color": null,
+     "group": 1,
+     "start": 28.285,
+     "end": 28.734
+    },
+    {
+     "display": "Pearl",
+     "spoken": "Pearl",
+     "color": null,
+     "group": 1,
+     "start": 28.734,
+     "end": 28.975
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 28.975,
+     "end": 29.2
+    },
+    {
+     "display": "Sunken",
+     "spoken": "Sunken",
+     "color": null,
+     "group": 1,
+     "start": 29.2,
+     "end": 29.649
+    },
+    {
+     "display": "Pearl.",
+     "spoken": "Pearl.",
+     "color": null,
+     "group": 1,
+     "start": 29.649,
+     "end": 29.89
+    }
+   ],
+   "spoken": "Draußen im Meer: die Golden Pearl und Sunken Pearl.",
+   "start": 27.11,
+   "end": 29.89
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Ganz",
+     "spoken": "Ganz",
+     "color": null,
+     "group": 0,
+     "start": 30.11,
+     "end": 30.325
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 30.325,
+     "end": 30.525
+    },
+    {
+     "display": "Norden,",
+     "spoken": "Norden,",
+     "color": null,
+     "group": 0,
+     "start": 30.525,
+     "end": 30.94
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 0,
+     "start": 31.19,
+     "end": 31.371
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 31.371,
+     "end": 31.545
+    },
+    {
+     "display": "Dezember:",
+     "spoken": "Dezember:",
+     "color": null,
+     "group": 0,
+     "start": 31.545,
+     "end": 32.08
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 32.33,
+     "end": 32.622
+    },
+    {
+     "display": "Winter-Herz.",
+     "spoken": "Winter-Herz.",
+     "color": null,
+     "group": 1,
+     "start": 32.622,
+     "end": 33.51
+    }
+   ],
+   "spoken": "Ganz im Norden, nur im Dezember: das Winter-Herz.",
+   "start": 30.11,
+   "end": 33.51
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 33.73,
+     "end": 33.938
+    },
+    {
+     "display": "hinter",
+     "spoken": "hinter",
+     "color": null,
+     "group": 0,
+     "start": 33.938,
+     "end": 34.353
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 0,
+     "start": 34.353,
+     "end": 34.561
+    },
+    {
+     "display": "Nebel",
+     "spoken": "Nebel",
+     "color": null,
+     "group": 0,
+     "start": 34.561,
+     "end": 34.97
+    },
+    {
+     "display": "warten",
+     "spoken": "warten",
+     "color": null,
+     "group": 1,
+     "start": 34.97,
+     "end": 35.385
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 1,
+     "start": 35.385,
+     "end": 35.6
+    },
+    {
+     "display": "drei",
+     "spoken": "drei",
+     "color": null,
+     "group": 1,
+     "start": 35.6,
+     "end": 35.816
+    },
+    {
+     "display": "geheime",
+     "spoken": "geheime",
+     "color": null,
+     "group": 1,
+     "start": 35.816,
+     "end": 36.424
+    },
+    {
+     "display": "Inseln.",
+     "spoken": "Inseln.",
+     "color": null,
+     "group": 1,
+     "start": 36.424,
+     "end": 36.84
+    }
+   ],
+   "spoken": "Und hinter dem Nebel warten noch drei geheime Inseln.",
+   "start": 33.73,
+   "end": 36.84
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Folgt",
+     "spoken": "Folgt",
+     "color": null,
+     "group": 0,
+     "start": 37.06,
+     "end": 37.189
+    },
+    {
+     "display": "mir,",
+     "spoken": "mir,",
+     "color": null,
+     "group": 0,
+     "start": 37.189,
+     "end": 37.31
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 0,
+     "start": 37.42,
+     "end": 37.619
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 0,
+     "start": 37.619,
+     "end": 38.011
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 38.011,
+     "end": 38.203
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 38.203,
+     "end": 38.574
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 1,
+     "start": 38.574,
+     "end": 38.952
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 1,
+     "start": 38.952,
+     "end": 39.144
+    },
+    {
+     "display": "eurem",
+     "spoken": "eurem",
+     "color": null,
+     "group": 1,
+     "start": 39.144,
+     "end": 39.522
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": null,
+     "group": 1,
+     "start": 39.522,
+     "end": 39.9
+    }
+   ],
+   "spoken": "Folgt mir, dann bekommt ihr eine Hütte mit eurem Namen.",
+   "start": 37.06,
+   "end": 39.9
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 0,
+     "start": 40.12,
+     "end": 40.287
+    },
+    {
+     "display": "sollen",
+     "spoken": "sollen",
+     "color": null,
+     "group": 0,
+     "start": 40.287,
+     "end": 40.621
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 0,
+     "start": 40.621,
+     "end": 40.788
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 0,
+     "start": 40.788,
+     "end": 40.955
+    },
+    {
+     "display": "Nächstes",
+     "spoken": "Nächstes",
+     "color": null,
+     "group": 0,
+     "start": 40.955,
+     "end": 41.301
+    },
+    {
+     "display": "bauen?",
+     "spoken": "bauen?",
+     "color": null,
+     "group": 0,
+     "start": 41.301,
+     "end": 41.48
+    }
+   ],
+   "spoken": "Was sollen wir als Nächstes bauen?",
+   "start": 40.12,
+   "end": 41.48
+  }
+ ]
+}
