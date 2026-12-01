@@ -711,3 +711,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Realistischere Figuren (`videos/muscheltal-3d/lib/figur2.js`, Farben wie auf der Homepage) und Tiere (`lib/tiere2.js`). Erfundenes (Bannerflieger, Heißluftballon, Wimpel/Ballons an allen Läden, Tropen-Kulisse) ist aus.
 - Umgebungsgeräusche: CC0 von Freesound (`assets/sfx/amb_*.mp3`), gemischt mit `werkzeug/ambience.py`.
 - Video-Aussagen: über 800 Follower wohnen hier (Homepage 1.12.: Haupt 489 + Kokos 341), Lichterketten im Dezember, Pfauen am Palast, Fähre zur Kokos-Küste, Lagerfeuer, Café Miau, goldene Hütte für Nr. 1.000, Golden Pearl + Sunken Pearl, Winter-Herz nur im Dezember, 3 geheime Inseln im Nebel, „Folgt mir = Hütte mit eurem Namen“.
+
+## Story „Winter-Herz – Spiel ab 1.000“ (1.12., `videos/muscheltal-story-winterherz/`, ca. 14 s)
+- Bilder aus dem Winter-Herz-Video (Nebel, Baum, Fähre, ganze Insel). Aussagen: Winter-Herz nur im Dezember; bei 1.000 Bewohnern wird Muschel-Tal zum Spiel, du spielst dich selbst und erkundest alle Inseln; die ersten 1.000 bekommen Vorteile; Fortschrittsbalken „über 800 von 1.000“; „Folg mir & zieh ein – Hütte mit deinem Namen“.

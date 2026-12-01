@@ -1,0 +1,47 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
+    .hd { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-family: "Anton", sans-serif; color: #fff; text-transform: uppercase; line-height: 1.04;
+      text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 30px rgba(0,0,0,.6); opacity: 0; }
+    .hd .y { color: #ffd23f; } .hd .r { color: #ff4d5e; }
+    .hd i { display: block; font: 600 40px Inter, sans-serif; font-style: normal; letter-spacing: .05em; text-transform: none; margin-top: 14px; }
+    .chip { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font: 400 30px "Anton", sans-serif; letter-spacing: .3em; color: #fff; opacity: .9; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .bar { position: absolute; left: 140px; right: 140px; top: 880px; height: 120px; opacity: 0; }
+    .bar .tr { position: absolute; left: 0; right: 0; top: 54px; height: 40px; border-radius: 20px; background: rgba(10,20,50,.55); border: 4px solid #fff; overflow: hidden; }
+    .bar .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #c0262d, #ff5a5a 50%, #1f8a4a); }
+    .bar .tx { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 400 42px "Anton", sans-serif; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.6); }
+    .vig { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,35,.55) 0%, rgba(5,10,35,0) 32%, rgba(5,10,35,0) 70%, rgba(5,10,35,.35) 100%); }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
+      <div class="vig"></div>
+      <div class="chip">❄ MUSCHEL-TAL ❄</div>
+      <div id="s01-h1" class="hd" style="font-size:150px">WINTER-<span class="r">HERZ</span><i>🎄 nur im Dezember</i></div>
+      <div id="s01-h2" class="hd" style="font-size:96px">BEI <span class="y">1.000</span> BEWOHNERN<br>WIRD MUSCHEL-TAL<br><span class="y">ZUM SPIEL 🎮</span></div>
+      <div id="s01-h3" class="hd" style="font-size:104px">DU SPIELST<br><span class="y">DICH SELBST</span><i>und erkundest alle Inseln</i></div>
+      <div id="s01-h4" class="hd" style="font-size:104px">DIE ERSTEN <span class="y">1.000</span><br>BEKOMMEN<br><span class="y">VORTEILE ⭐</span></div>
+      <div id="s01-h5" class="hd" style="font-size:118px">FOLG MIR<br><span class="y">& ZIEH EIN!</span><i>🏠 Hütte mit deinem Namen</i></div>
+      <div id="s01-bar" class="bar"><div class="tx">ÜBER 800 VON 1.000 🐚</div><div class="tr"><div class="fl"></div></div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*__CUE_HELPERS__*/
+      const tl = gsap.timeline({ paused: true });
+      const ids = ["h1", "h2", "h3", "h4", "h5"], st = [0, line("L2")[0], line("L3")[0], line("L4")[0], line("L5")[0]];
+      ids.forEach((id, k) => {
+        const s = "#s01-" + id;
+        if (k === 0) tl.set(s, { opacity: 1, scale: 1 }, 0);
+        else tl.fromTo(s, { opacity: 0, scale: 1.25, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "back.out(2)" }, st[k] - 0.05);
+        if (k < 4) tl.to(s, { opacity: 0, y: -30, duration: 0.15, ease: "power2.in" }, st[k + 1] - 0.18);
+      });
+      tl.fromTo("#s01-h1", { scale: 1 }, { scale: 1.06, duration: 2.6, ease: "sine.inOut" }, 0);
+      tl.to("#s01-bar", { opacity: 1, duration: 0.25 }, line("L2")[0] + 0.3);
+      tl.fromTo("#s01-bar .fl", { width: "0%" }, { width: "83%", duration: 1.6, ease: "power2.out" }, line("L2")[0] + 0.4);
+      tl.to("#s01-bar", { opacity: 0, duration: 0.15 }, line("L3")[0] - 0.18);
+      tl.fromTo("#s01-h5", { scale: 1 }, { scale: 1.07, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, line("L5")[0] + 0.4);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
