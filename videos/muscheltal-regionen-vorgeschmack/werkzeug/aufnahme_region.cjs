@@ -8,7 +8,8 @@ const ev=e=>typeof e==='number'?e:e==='dur'?dur:(e.includes(':')?w(...e.split(':
 const SH=JSON.parse(fs.readFileSync(shf)).map(s=>({...s,t:ev(s.t)+(s.dt||0)}));
 const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const pg={};
 for(const ins of [...new Set(SH.map(s=>s.i))]){const p=await br.newPage({viewport:{width:VW,height:VH}});p.setDefaultTimeout(900000);p.on('pageerror',e=>console.log('ERR',e.message));
- await p.goto(`http://localhost:8077/videos/muscheltal-3d/insel3d.html?insel=${ins}&w=${VW}&h=${VH}&still=1&t=0&abend=1&nb=0&hs=0.78`);await p.waitForFunction(()=>window.BEREIT===true);pg[ins]=p;}
+ await p.goto(`http://localhost:8077/videos/muscheltal-3d/insel3d.html?insel=${ins}&w=${VW}&h=${VH}&still=1&t=0&abend=1&nb=0&hs=0.78&menge=0&lauf=260&leben=1&wind=1&wasser=4`);await p.waitForFunction(()=>window.BEREIT===true);pg[ins]=p;}
+{const evf=require('path').join(require('path').dirname(shf),'events.json');if(fs.existsSync(evf)){const E=JSON.parse(fs.readFileSync(evf)).map(e=>({...e,t0:(typeof e.t0==='number'?e.t0:ev(e.t0))+(e.dt0||0)}));for(const k in pg)await pg[k].evaluate(e=>{window.EVT=e;},E);}}
 const shot=t=>{let j=0;while(j<SH.length-1&&SH[j+1].t<=t)j++;return j;};
 const cam=t=>{const j=shot(t),s=SH[j],e=j<SH.length-1?SH[j+1].t:dur;let k=Math.max(0,Math.min(1,(t-s.t)/(e-s.t)));k=k*k*(3-2*k)*.85+k*.15;
  const ln=(p,q)=>p.map((v,i)=>v+(q[i]-v)*k);return {i:s.i,p:ln(s.a[0],s.b[0]),l:ln(s.a[1],s.b[1]),f:(s.f||46)};};
