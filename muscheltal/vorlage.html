@@ -2481,7 +2481,7 @@ setInterval(()=>{try{if(!fsAktiv()||!WK.on||!WK.me)return;const F=fsSpot();if(!F
 {let RGN=0;setInterval(()=>{try{const c=WX.code,rg=(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95;if(WK.on&&WK.me&&mkOwn(WK.me)&&rg&&!document.hidden){RGN+=10;if(RGN>=60&&gibErf(WK.me,'REGENGANG'))erfToast('REGENGANG');}else RGN=0;}catch(e){}},10000);}
 // 🫧 Geheim: nachts die leuchtenden Fenster in der Tiefe unter Sunken Pearl antippen → „Tiefseeblick“ (25.11.)
 const tiefAt=(wx,wy)=>nightLevel()>.6&&Math.abs(wx-SPL.X)<30&&wy>SPL.Y+SPL.PY+SPL.PRY-4&&wy<SPL.Y+SPL.PY+SPL.PRY+90;
-function tiefTap(){let me=null;try{me=WK.on&&WK.me?WK.me:mkMe();}catch(e){}if(!me||!gibErf(me,'TIEFSEE'))return false;popup('<div class="big">🫧</div><h2>Geheimer Erfolg! ✨</h2><p>Tief unten leuchten die Fenster von Sunken Pearl – du hast hineingeschaut: <b>„Tiefseeblick“</b></p>');return true;}
+function tiefTap(){let me=null;try{me=WK.on&&WK.me?WK.me:mkMe();}catch(e){}if(!me||!gibErf(me,'TIEFSEE'))return false;popup('<div class="big">🫧</div><h2>Neuer Erfolg! 🎉</h2><p>Tief unten leuchten die Fenster von Sunken Pearl – du hast hineingeschaut: <b>„Tiefseeblick“</b> (+10&nbsp;🐚)</p><button class="btn hib" type="button" id="zuerft">🏅 Zu meinen Erfolgen</button>');{const b=$('zuerft');if(b)b.onclick=()=>{$('pg').hidden=true;if(WK.on)walkEnd();zuMeinenErfolgen(me);};}return true;}
 // 🗝️ Geheim (25.11.): Geheimtür im Muschelpalast – Inschrift am linken Brunnen (🐚 → 🌊 → 👑): Muschel-Wappen über dem Tor, eine Brunnenfontäne, Krone in dieser Reihenfolge antippen → im linken Seitenflügel schiebt sich ein Stein zur Seite → „Geheime Kammer“ (geheimer Sticker + geheimer Erfolg „Palastgeheimnis“). Falsche Reihenfolge: nichts passiert, beliebig oft versuchbar. Danach bleibt die Tür für diesen Nutzer offen.
 const PT={taf:[-36,40.2],m:[0,-13.6],w:[[-36,31],[36,31]],k:[0,-36],tuer:[-61.35,18.8]};
 const ptW=([x,y])=>[x*PAL_S,y*PAL_S];let PTSEQ=[],PTFX=[],PTOFFEN=0;
@@ -6215,7 +6215,7 @@ function passSzene(c,p,W2){const A=(p.k!=null&&AUSK[p.k])||ausH(p.name)||{},gy=7
  try{c.save();c.translate(fz?610:590,gy-50);c.scale(19,19);if(fz)drawMover(c,L,0,0,1,false,'moped');else person(c,L,0,true,.4);c.restore();}catch(e){c.restore();}
  if(tier)try{c.save();const k=19/Math.max(1,(TGR[tier[0]]||1)*.9);c.translate(fz?850:780,gy-50);c.scale(k,k);tierZ(c,{x:0,y:-1.4,art:tier[0],st:+tier[1],view:'side',dir:-1,mv:false,sitz:1,t:1.2,sz:1});c.restore();}catch(e){c.restore();}}
 /* 📸 1.12.: liebevolle Details für alle Teilen-Bilder – Möwen, Segelboot am Horizont, Muscheln/Seesterne/Krebs im Sand, im Dezember Schnee + Lichterkette; Zähler und Neugier-Chips */
-const GEHEIMERF=new Set(['LEBKUCHEN','FAULPELZ','TUER','FRUEH','TIEFSEE','SCHOEPFER']);
+const GEHEIMERF=new Set(['LEBKUCHEN','FAULPELZ','TUER','FRUEH','SCHOEPFER']);
 function teilDeko(c,W2,o){const F=FONT,dez=ADVOFFEN;c.save();
  c.strokeStyle='rgba(42,27,18,.75)';c.lineWidth=5;c.lineCap='round';for(const [x,y,s] of o.moewen||[]){c.beginPath();c.moveTo(x-22*s,y);c.quadraticCurveTo(x-11*s,y-12*s,x,y);c.quadraticCurveTo(x+11*s,y-12*s,x+22*s,y);c.stroke();}
  if(o.boot){const [x,y]=o.boot;c.fillStyle='#7a4a24';c.beginPath();c.moveTo(x-46,y);c.lineTo(x+46,y);c.lineTo(x+32,y+18);c.lineTo(x-32,y+18);c.closePath();c.fill();c.fillStyle='#2a1b12';c.fillRect(x-2,y-78,4,78);c.fillStyle='#fff';c.beginPath();c.moveTo(x+4,y-74);c.lineTo(x+48,y-8);c.lineTo(x+4,y-8);c.closePath();c.fill();c.fillStyle='#e8467c';c.beginPath();c.moveTo(x-4,y-60);c.lineTo(x-36,y-8);c.lineTo(x-4,y-8);c.closePath();c.fill();c.fillStyle='#ffd23f';c.fillRect(x+2,y-86,18,9);}
