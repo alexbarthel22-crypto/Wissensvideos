@@ -5793,10 +5793,15 @@ const zoomWK=f=>{WK.zf=Math.max(.2,Math.min(2.4,(WK.zf||1)*f));};/* 21.11.: beim
 // 🎵 Musik aus den Videos (Tag 4 + Tag 5 im Wechsel) mit Meeresrauschen – startet immer aus, Knopf unter Zoom
 const SND={an:false,i:0,mus:null,meer:null};
 function sndSpiel(){/* 23.11.: ein langes Stück (ca. 10 Min., beide Südsee-Tracks im Wechsel, nahtlos) + 5 Min. Meeresrauschen, Lautstärke fest in den Dateien (iPhone ignoriert .volume) – nichts schwankt */if(!SND.mus){SND.mus=new Audio('musik/suedsee_lang.mp3');SND.mus.loop=true;SND.mus.preload='auto';SND.mus.volume=1;
- SND.meer=new Audio('musik/meer_lang.mp3');SND.meer.loop=true;SND.meer.volume=1;}SND.mus.play().catch(()=>{});SND.meer.play().catch(()=>{});}
-function sndSetz(an){SND.an=an;const b=$('snd');b.textContent=an?'🔊':'🔇';b.classList.toggle('an',an);b.setAttribute('aria-pressed',an);b.setAttribute('aria-label',an?'Musik ausschalten':'Musik einschalten');if(an)sndSpiel();else if(SND.mus){SND.mus.pause();SND.meer.pause();}}
+ SND.meer=new Audio('musik/meer_lang.mp3');SND.meer.loop=true;SND.meer.volume=1;}
+ if(ADVOFFEN&&!SND.xmas){/* 🎄 1.12.: weihnachtliche Muschel-Tal-Musik fürs Winter-Herz – im selben Tipp freischalten (iPhone erlaubt Abspielen sonst nur nach einer Berührung) */SND.xmas=new Audio('musik/winterherz_lang.mp3');SND.xmas.loop=true;SND.xmas.preload='auto';SND.xmas.volume=1;SND.xmas.play().then(()=>{if(!sndWinter())SND.xmas.pause();}).catch(()=>{});}
+ const w=sndWinter();SND.w=w;(w&&SND.xmas?SND.xmas:SND.mus).play().catch(()=>{});(w&&SND.xmas?SND.mus:SND.xmas)&&(w&&SND.xmas?SND.mus:SND.xmas).pause();SND.meer.play().catch(()=>{});}
+/* auf dem Winter-Herz: beim Erkunden dort oder wenn die Karte darauf zeigt */
+function sndWinter(){try{if(!ADV.open)return false;if(WK.on)return inselVon(WK.x,WK.y+4.4)===ADVV.i;return Math.hypot(cam.x-ADV.x,(cam.y-ADV.y)/.92)<ADV.RW*1.1&&cam.z*S>1.2;}catch(e){return false;}}
+setInterval(()=>{if(!SND.an||!SND.mus||document.hidden)return;const w=sndWinter();if(w!==SND.w)sndSpiel();},1000);
+function sndSetz(an){SND.an=an;const b=$('snd');b.textContent=an?'🔊':'🔇';b.classList.toggle('an',an);b.setAttribute('aria-pressed',an);b.setAttribute('aria-label',an?'Musik ausschalten':'Musik einschalten');if(an)sndSpiel();else if(SND.mus){SND.mus.pause();SND.meer.pause();if(SND.xmas)SND.xmas.pause();}}
 $('snd').onclick=()=>sndSetz(!SND.an);
-document.addEventListener('visibilitychange',()=>{if(!SND.mus||!SND.an)return;if(document.hidden){SND.mus.pause();SND.meer.pause();}else sndSpiel();});
+document.addEventListener('visibilitychange',()=>{if(!SND.mus||!SND.an)return;if(document.hidden){SND.mus.pause();SND.meer.pause();if(SND.xmas)SND.xmas.pause();}else sndSpiel();});
 $('zin').onclick=()=>WK.on?zoomWK(1.4):zoomAt(1.6);$('zout').onclick=()=>WK.on?zoomWK(1/1.4):zoomAt(1/1.6);
 // Wachsen sehen: genau die Insel, die man gerade ansieht – Einzüge + Bauten/Veränderungen in der richtigen Reihenfolge
 function islInView(){let best=MAIN,bd=1e9;for(const v of ISL){if(!v.open)continue;const d=Math.hypot(v.x-cam.x,v.y-cam.y)/(v.R+1);if(d<bd){bd=d;best=v;}}return best;}
