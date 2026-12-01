@@ -201,12 +201,13 @@ scene("s01", CIN + """
       <div id="w12" class="lb" style="top:330px"><b>JEDEN TAG EIN GESCHENK</b><i></i></div>
       <div id="w13" class="lb" style="top:330px"><b>FÄHRE KOSTENLOS</b><i>den ganzen Dezember</i></div>
       <div id="w14" class="lb" style="top:330px"><b>AB 1.000 BEWOHNERN</b><i>selbst erkunden</i></div>
-      <div id="h5" class="hd" style="top:420px;font-size:124px">WAS BAUEN WIR<br><span class="y">ALS NÄCHSTES?</span></div>
+      <div id="w15" class="lb" style="top:330px"><b>FOLG MIR</b><i>= Hütte mit deinem Namen</i></div>
+      <div id="h5" class="hd" style="top:420px;font-size:124px">KOMMENTIERT:<br><span class="y">WAS BAUEN WIR<br>ALS NÄCHSTES?</span></div>
 """,
 """
-      const L2 = line("L2")[0], L5 = line("L14")[0];
+      const L2 = line("L2")[0], L5 = line("L15")[0];
       tl.fromTo("#h1", { opacity: 1, y: 0, filter: "blur(0px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.01 }, 0); tl.to("#h1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L2")[0] - .3);
-      tl.fromTo("#w0", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L2", "geheime")); tl.to("#w0", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Winter-Herz") - .35);
+      tl.fromTo("#w0", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L2")[0] + .05); tl.to("#w0", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Winter-Herz") - .35);
       tl.fromTo("#w1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Winter-Herz")); tl.to("#w1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L4", "riesiger") - .35);
       tl.fromTo("#w2", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L4", "riesiger")); tl.to("#w2", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L5")[0] + .2 - .35);
       tl.fromTo("#w3", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L5")[0] + .2); tl.to("#w3", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L6")[0] + .2 - .35);
@@ -220,6 +221,7 @@ scene("s01", CIN + """
       tl.fromTo("#w11", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L10")[0] + .1); tl.to("#w11", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L11", "Baum") - .35);
       tl.fromTo("#w12", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L11", "Baum")); tl.to("#w12", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L12")[0] + .1 - .35);
       tl.fromTo("#w13", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L12")[0] + .1); tl.to("#w13", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L13")[0] + .1 - .35);
-      tl.fromTo("#w14", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L13")[0] + .1); tl.to("#w14", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
+      tl.fromTo("#w14", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L13")[0] + .1); tl.to("#w14", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L14")[0] + .1 - .35);
+      tl.fromTo("#w15", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L14")[0] + .1); tl.to("#w15", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
       tl.fromTo("#h5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, L5 - .05);
 """, blur=False, wipe_in=False)
