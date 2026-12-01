@@ -2761,7 +2761,7 @@ function spOben(c){const t=REDUCED?0:T,nl=nightLevel(),ink='#3a2414',gold='#d9a6
   // Deko nur am äußersten Rand (Platz bleibt frei zum Herumlaufen): Laternen auf der Balustrade, Palmen in Töpfen an den Seiten, Fernrohr vorne an der Kante
   for(let k=0;k<10;k++){const a=Math.PI*(.08+k*.093);const lx=Math.cos(a)*(PRX-3),ly=PY+Math.sin(a)*(PRY-2);c.fillStyle='#3a3a3a';c.fillRect(lx-.3,ly-6,.6,6);c.fillStyle=nl>.4?'#ffe08a':'#fff3c4';c.beginPath();c.arc(lx,ly-6.6,1.05,0,TAU);c.fill();c.strokeStyle=gold;c.lineWidth=.25;c.stroke();}
   for(const [px,py] of[[-PRX+8,PY-6],[PRX-8,PY-6]]){c.fillStyle='#c98a5a';c.beginPath();c.roundRect(px-2.2,py-1.2,4.4,3,.6);c.fill();palm(c,{x:px,y:py-1,s:.8,ph:px});}
-  {const tx=-14,ty=PY+PRY-3;c.strokeStyle='#5a3a20';c.lineWidth=.3;c.beginPath();c.moveTo(tx,ty);c.lineTo(tx-1,ty+2);c.moveTo(tx,ty);c.lineTo(tx+1,ty+2);c.stroke();c.fillStyle=gold;c.save();c.translate(tx,ty-.4);c.rotate(-.5);c.fillRect(-.6,-3,1.2,3.4);c.restore();}
+  fernZ(c,-14,PY+PRY-3);
   // Glas-Atrium im Vorplatz: Blick senkrecht nach unten in den Turm – Etagen-Ringe werden kleiner und dunkler, Luftblasen steigen auf
   {const ax=0,ay=PY+14,rx=24,ry=9.6;c.save();c.beginPath();c.ellipse(ax,ay,rx,ry,0,0,TAU);c.clip();c.fillStyle='#0c3554';c.fillRect(ax-rx,ay-ry,2*rx,2*ry);
    for(let k=0;k<8;k++){const f=1-k*.11,al=1-k*.1;c.strokeStyle=`rgba(${247-k*20},${205-k*14},${184-k*10},${al})`;c.lineWidth=1.6*f;c.beginPath();c.ellipse(ax,ay+k*.55,rx*f*.95,ry*f*.95,0,0,TAU);c.stroke();
@@ -2790,7 +2790,10 @@ function spOben(c){const t=REDUCED?0:T,nl=nightLevel(),ink='#3a2414',gold='#d9a6
   for(const s of[-1,1]){c.fillStyle='#c98a5a';c.beginPath();c.roundRect(s*34-1.6,-3.6,3.2,2.8,.5);c.fill();palm(c,{x:s*34,y:-3,s:.7,ph:s*3});}
   c.restore();}
 // 🔭 Fernrohr auf dem Vorplatz von Sunken Pearl (25.11.): Blick ganz weit hinaus auf die Schlossinsel – Echter Alex winkt. Kein Sticker, keine Aufgabe, kein eigener Erfolg.
-const FERN={x:()=>SPL.X-14,y:()=>SPL.Y+SPL.PY+SPL.PRY-3};
+const FERN={x:()=>SPL.X-14,y:()=>SPL.Y+SPL.PY+SPL.PRY-3}
+/* 🔭 Fernrohr zeichnen – das Rohr zeigt genau in Richtung der Schlossinsel (tx,ty: Standpunkt in den aktuellen Koordinaten) */
+function fernZ(c,tx,ty){const a=Math.atan2(SCH.y-FERN.y(),SCH.x-FERN.x());c.save();c.strokeStyle='#5a3a20';c.lineWidth=.3;c.lineCap='round';c.beginPath();c.moveTo(tx,ty-.4);c.lineTo(tx-1.1,ty+2);c.moveTo(tx,ty-.4);c.lineTo(tx+1.1,ty+2);c.moveTo(tx,ty-.4);c.lineTo(tx,ty+2.2);c.stroke();
+ c.translate(tx,ty-.6);c.scale(1,.75);c.rotate(a);c.fillStyle='#b8862a';c.fillRect(-1.6,-.45,1.2,.9);c.fillStyle='#d9a63a';c.fillRect(-.6,-.6,3.4,1.2);c.fillStyle='#f3d27a';c.fillRect(-.6,-.6,3.4,.35);c.fillStyle='#8fd3ff';c.beginPath();c.ellipse(2.8,0,.25,.6,0,0,TAU);c.fill();c.restore();};
 const amFern=()=>{if(!WK.on)return false;/* wer Echter Alex auf der Karte entdeckt hat (Erfolg „Schöpfer-Kontakt“), kann das Fernrohr nicht mehr nutzen */if(WK.me&&hatErf(WK.me,'SCHOEPFER'))return false;const L=WK.L||{h:1},fy=WK.y+4.4*(L.h||1);return Math.hypot(WK.x-FERN.x(),fy-FERN.y())<11;};
 function fernrohr(){try{statEv('fernrohr');}catch(e){}const sv={x:cam.x,y:cam.y,z:cam.z},Wv=W,Hv=H,S=Math.round(Math.min(Wv,Hv,520)-56);
  cam.x=SCH.x;cam.y=SCH.y-14;cam.z=3.4*S/520*1.15;try{for(let i=0;i<4;i++)draw();}catch(e){}
@@ -6421,7 +6424,7 @@ function walkerFig(c,occ){const L=WK.L,x=WK.x,y=WK.y;
  if(WK.mode==='walk'&&!WK.rodel&&advEis(x,y+4.4)){const t=performance.now()/1000,sw=WK.moving?Math.sin(t*9)*.7:0,fl=WK.vert?0:(WK.dir<0?-1:1);c.save();for(const [s2,ph] of[[-1,1],[1,-1]]){const fx=x+s2*.9+(WK.vert?0:sw*ph*.6),fy=y+3.9;c.fillStyle='#fff';c.strokeStyle='#2a1b12';c.lineWidth=.18;c.beginPath();c.roundRect(fx-.75,fy-1.1,1.5,1.3,.35);c.fill();c.stroke();c.fillStyle='#e8433c';c.fillRect(fx-.75,fy-1.15,1.5,.3);c.strokeStyle='#b8c4cc';c.lineWidth=.32;c.lineCap='round';c.beginPath();c.moveTo(fx-1.1*(fl||1),fy+.55);c.lineTo(fx+1.1*(fl||1),fy+.55);c.stroke();c.strokeStyle='#e8f2f8';c.lineWidth=.14;c.beginPath();c.moveTo(fx-1*(fl||1),fy+.5);c.lineTo(fx+1*(fl||1),fy+.5);c.stroke();if(!WK.vert){c.strokeStyle='#b8c4cc';c.lineWidth=.24;c.beginPath();c.arc(fx+1.1*fl,fy+.2,.35,fl>0?-Math.PI/2:Math.PI/2,fl>0?Math.PI/2:Math.PI*1.5,fl<0);c.stroke();}}c.restore();}
  if(occ)hutsFront(c,x,y,nightLevel());
  advVorne(c,x,y);/* Figur hinter Gebäuden/Tor → Gebäude davor */
- /* 🔭 Fernrohr am Sunken Pearl vor der Figur, wenn sie dahinter steht */{const tx=FERN.x(),ty=FERN.y(),fy=y+4.4;if(Math.abs(x-tx)<4.5&&fy<ty+2.2&&fy>ty-9){c.save();c.strokeStyle='#5a3a20';c.lineWidth=.3;c.beginPath();c.moveTo(tx,ty);c.lineTo(tx-1,ty+2);c.moveTo(tx,ty);c.lineTo(tx+1,ty+2);c.stroke();c.fillStyle='#d9a63a';c.translate(tx,ty-.4);c.rotate(-.5);c.fillRect(-.6,-3,1.2,3.4);c.restore();}}}
+ /* 🔭 Fernrohr am Sunken Pearl vor der Figur, wenn sie dahinter steht */{const tx=FERN.x(),ty=FERN.y(),fy=y+4.4;if(Math.abs(x-tx)<4.5&&fy<ty+2.2&&fy>ty-9){fernZ(c,tx,ty);}}}
 // Haustier läuft hinter der Spielfigur her – genau auf ihrem Weg (Spur), dadurch gelten alle Laufregeln (nie über Hütten/Hindernisse/Wasser); hält auch beim Fahren mit
 function tierMit(){const q=QP.get('tier');if(q){const [art,st]=q.split('|');if(TIERV[art]||art==='katze'||art==='hund')return{art,st:Math.max(1,Math.min(10,+st||1))};}
  const id=MK.d&&MK.d.aus&&MK.d.aus.tier,it=id&&SIT[id];if(!it)return null;const [art,st]=String(it.wert).split('|');return{art,st:+st};}
