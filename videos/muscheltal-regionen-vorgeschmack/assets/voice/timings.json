@@ -1,5 +1,5 @@
 {
- "duration": 18.2,
+ "duration": 19.88,
  "lines": [
   {
    "scene": "s01",
@@ -11,68 +11,68 @@
      "color": null,
      "group": 0,
      "start": 0.0,
-     "end": 0.228
+     "end": 0.19
     },
     {
      "display": "dieser",
      "spoken": "dieser",
      "color": null,
      "group": 0,
-     "start": 0.228,
-     "end": 0.682
+     "start": 0.19,
+     "end": 0.57
     },
     {
      "display": "Insel",
      "spoken": "Insel",
      "color": null,
      "group": 0,
-     "start": 0.682,
-     "end": 1.129
+     "start": 0.57,
+     "end": 0.943
     },
     {
      "display": "wird",
      "spoken": "wird",
      "color": null,
      "group": 1,
-     "start": 1.129,
-     "end": 1.365
+     "start": 0.943,
+     "end": 1.14
     },
     {
      "display": "gebaut,",
      "spoken": "gebaut,",
      "color": null,
      "group": 1,
-     "start": 1.365,
-     "end": 1.82
+     "start": 1.14,
+     "end": 1.52
     },
     {
      "display": "was",
      "spoken": "was",
      "color": null,
      "group": 1,
-     "start": 2.06,
-     "end": 2.34
+     "start": 1.67,
+     "end": 1.904
     },
     {
      "display": "ihr",
      "spoken": "ihr",
      "color": null,
      "group": 1,
-     "start": 2.34,
-     "end": 2.62
+     "start": 1.904,
+     "end": 2.138
     },
     {
      "display": "sagt.",
      "spoken": "sagt.",
      "color": null,
      "group": 1,
-     "start": 2.62,
-     "end": 2.91
+     "start": 2.138,
+     "end": 2.38
     }
    ],
    "spoken": "Auf dieser Insel wird gebaut, was ihr sagt.",
    "start": 0.0,
-   "end": 2.91
+   "end": 2.38
   },
   {
    "scene": "s01",
@@ -83,77 +83,77 @@
      "spoken": "vierhundertachtundneunzig",
      "color": null,
      "group": 0,
-     "start": 3.13,
-     "end": 4.603
+     "start": 2.6,
+     "end": 3.967
     },
     {
      "display": "Hütten",
      "spoken": "Hütten",
      "color": null,
      "group": 0,
-     "start": 4.603,
-     "end": 5.016
+     "start": 3.967,
+     "end": 4.349
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 5.016,
-     "end": 5.2
+     "start": 4.349,
+     "end": 4.52
     },
     {
      "display": "jede",
      "spoken": "jede",
      "color": null,
      "group": 1,
-     "start": 5.55,
-     "end": 5.928
+     "start": 4.77,
+     "end": 5.118
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 1,
-     "start": 5.928,
-     "end": 6.125
+     "start": 5.118,
+     "end": 5.299
     },
     {
      "display": "dem",
      "spoken": "dem",
      "color": null,
      "group": 1,
-     "start": 6.125,
-     "end": 6.321
+     "start": 5.299,
+     "end": 5.479
     },
     {
      "display": "Namen",
      "spoken": "Namen",
      "color": null,
      "group": 1,
-     "start": 6.321,
-     "end": 6.706
+     "start": 5.479,
+     "end": 5.834
     },
     {
      "display": "eines",
      "spoken": "eines",
      "color": null,
      "group": 2,
-     "start": 6.706,
-     "end": 7.091
+     "start": 5.834,
+     "end": 6.188
     },
     {
      "display": "Followers.",
      "spoken": "Followers.",
      "color": null,
      "group": 2,
-     "start": 7.091,
-     "end": 7.68
+     "start": 6.188,
+     "end": 6.73
     }
    ],
    "spoken": "vierhundertachtundneunzig Hütten – jede mit dem Namen eines Followers.",
-   "start": 3.13,
-   "end": 7.68
+   "start": 2.6,
+   "end": 6.73
   },
   {
    "scene": "s01",
@@ -164,85 +164,85 @@
      "spoken": "Dazwischen:",
      "color": null,
      "group": 0,
-     "start": 7.9,
-     "end": 8.58
+     "start": 6.95,
+     "end": 7.634
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 8.93,
-     "end": 9.116
+     "start": 7.634,
+     "end": 7.86
     },
     {
      "display": "Dönerbude,",
      "spoken": "Dönerbude,",
      "color": null,
      "group": 0,
-     "start": 9.116,
-     "end": 9.84
+     "start": 7.86,
+     "end": 8.738
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 1,
-     "start": 10.19,
-     "end": 10.369
+     "start": 8.738,
+     "end": 8.963
     },
     {
      "display": "Bäckerei,",
      "spoken": "Bäckerei,",
      "color": null,
      "group": 1,
-     "start": 10.369,
-     "end": 10.9
+     "start": 8.963,
+     "end": 9.631
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 2,
-     "start": 11.25,
-     "end": 11.51
+     "start": 9.631,
+     "end": 9.857
     },
     {
      "display": "Tierheim",
      "spoken": "Tierheim",
      "color": null,
      "group": 2,
-     "start": 11.51,
-     "end": 12.05
+     "start": 9.857,
+     "end": 10.324
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 3,
-     "start": 12.05,
-     "end": 12.311
+     "start": 10.324,
+     "end": 10.549
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 3,
-     "start": 12.311,
-     "end": 12.571
+     "start": 10.549,
+     "end": 10.775
     },
     {
      "display": "Strandbar.",
      "spoken": "Strandbar.",
      "color": null,
      "group": 3,
-     "start": 12.571,
-     "end": 13.12
+     "start": 10.775,
+     "end": 11.25
     }
    ],
    "spoken": "Dazwischen: die Dönerbude, die Bäckerei, das Tierheim und die Strandbar.",
-   "start": 7.9,
-   "end": 13.12
+   "start": 6.95,
+   "end": 11.25
   },
   {
    "scene": "s01",
@@ -253,102 +253,199 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 13.34,
-     "end": 13.51
+     "start": 11.47,
+     "end": 11.651
     },
     {
      "display": "in",
      "spoken": "in",
      "color": null,
      "group": 0,
-     "start": 13.51,
-     "end": 13.675
+     "start": 11.651,
+     "end": 11.825
     },
     {
      "display": "der",
      "spoken": "der",
      "color": null,
      "group": 0,
-     "start": 13.675,
-     "end": 13.845
+     "start": 11.825,
+     "end": 12.005
     },
     {
      "display": "Mitte:",
      "spoken": "Mitte:",
      "color": null,
      "group": 0,
-     "start": 13.845,
-     "end": 14.18
+     "start": 12.005,
+     "end": 12.36
     },
     {
      "display": "der",
      "spoken": "der",
      "color": null,
      "group": 1,
-     "start": 14.53,
-     "end": 14.744
+     "start": 12.61,
+     "end": 12.807
     },
     {
      "display": "Muschelpalast.",
      "spoken": "Muschelpalast.",
      "color": null,
      "group": 1,
-     "start": 14.744,
-     "end": 15.61
+     "start": 12.807,
+     "end": 13.6
     }
    ],
    "spoken": "Und in der Mitte: der Muschelpalast.",
-   "start": 13.34,
-   "end": 15.61
+   "start": 11.47,
+   "end": 13.6
   },
   {
    "scene": "s01",
    "id": "L5",
    "words": [
     {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 13.82,
+     "end": 14.003
+    },
+    {
+     "display": "vor",
+     "spoken": "vor",
+     "color": null,
+     "group": 0,
+     "start": 14.003,
+     "end": 14.187
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 14.187,
+     "end": 14.37
+    },
+    {
+     "display": "Küste?",
+     "spoken": "Küste?",
+     "color": null,
+     "group": 0,
+     "start": 14.37,
+     "end": 14.73
+    },
+    {
+     "display": "Springen",
+     "spoken": "Springen",
+     "color": null,
+     "group": 1,
+     "start": 14.98,
+     "end": 15.441
+    },
+    {
+     "display": "Wale,",
+     "spoken": "Wale,",
+     "color": null,
+     "group": 1,
+     "start": 15.441,
+     "end": 15.87
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 16.12,
+     "end": 16.309
+    },
+    {
+     "display": "Baby-Schildkröten",
+     "spoken": "Baby-Schildkröten",
+     "color": null,
+     "group": 2,
+     "start": 16.309,
+     "end": 17.263
+    },
+    {
+     "display": "krabbeln",
+     "spoken": "krabbeln",
+     "color": null,
+     "group": 3,
+     "start": 17.263,
+     "end": 17.655
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": null,
+     "group": 3,
+     "start": 17.655,
+     "end": 17.844
+    },
+    {
+     "display": "Meer.",
+     "spoken": "Meer.",
+     "color": null,
+     "group": 3,
+     "start": 17.844,
+     "end": 18.04
+    }
+   ],
+   "spoken": "Und vor der Küste? Springen Wale, und Baby-Schildkröten krabbeln ins Meer.",
+   "start": 13.82,
+   "end": 18.04
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
      "display": "Was",
      "spoken": "Was",
      "color": null,
      "group": 0,
-     "start": 15.83,
-     "end": 16.134
+     "start": 18.26,
+     "end": 18.442
     },
     {
      "display": "bauen",
      "spoken": "bauen",
      "color": null,
      "group": 0,
-     "start": 16.134,
-     "end": 16.461
+     "start": 18.442,
+     "end": 18.638
     },
     {
      "display": "wir",
      "spoken": "wir",
      "color": null,
      "group": 0,
-     "start": 16.461,
-     "end": 16.765
+     "start": 18.638,
+     "end": 18.82
     },
     {
      "display": "als",
      "spoken": "als",
      "color": null,
      "group": 0,
-     "start": 16.765,
-     "end": 17.069
+     "start": 18.82,
+     "end": 19.002
     },
     {
      "display": "Nächstes?",
      "spoken": "Nächstes?",
      "color": null,
      "group": 0,
-     "start": 17.069,
-     "end": 17.7
+     "start": 19.002,
+     "end": 19.38
     }
    ],
    "spoken": "Was bauen wir als Nächstes?",
-   "start": 15.83,
-   "end": 17.7
+   "start": 18.26,
+   "end": 19.38
   }
  ]
 }

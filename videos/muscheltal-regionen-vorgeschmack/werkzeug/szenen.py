@@ -193,10 +193,12 @@ scene("s01", CIN + """
       <div id="a5" class="lb" style="top:330px"><b>TIERHEIM</b><i>Pfotenkuss · 4 Tierpfleger</i></div>
       <div id="a6" class="lb" style="top:330px"><b>STRANDBAR</b><i>★ Paule · nachts Party</i></div>
       <div id="a7" class="lb" style="top:330px"><b>MUSCHELPALAST</b><i>Bürgermeisterin & Palast-Leitung</i></div>
+      <div id="a8" class="lb" style="top:330px"><b>WAL-SPRUNG</b><i>Natur-Event · für alle</i></div>
+      <div id="a9" class="lb" style="top:330px"><b>SCHILDKRÖTEN</b><i>Natur-Event · für alle</i></div>
       <div id="h5" class="hd" style="top:420px;font-size:124px">WAS BAUEN WIR<br><span class="y">ALS NÄCHSTES?</span></div>
 """,
 """
-      const L2 = line("L2")[0], L5 = line("L5")[0];
+      const L2 = line("L2")[0], L5 = line("L6")[0];
       tl.fromTo("#h1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.15); tl.to("#h1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L2 - .4);
       tl.fromTo("#a1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L2")[0] - .05); tl.to("#a1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L2", "Followers") - .6);
       tl.fromTo("#a2", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L2", "Followers") - .55); tl.to("#a2", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Dönerbude") - .35);
@@ -204,7 +206,9 @@ scene("s01", CIN + """
       tl.fromTo("#a4", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Bäckerei") - .1); tl.to("#a4", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Tierheim") - .3);
       tl.fromTo("#a5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Tierheim") - .1); tl.to("#a5", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Strandbar") - .3);
       tl.fromTo("#a6", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Strandbar") - .1); tl.to("#a6", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L4")[0] - .35);
-      tl.fromTo("#a7", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L4")[0] + .3); tl.to("#a7", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
+      tl.fromTo("#a7", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L4")[0] + .3); tl.to("#a7", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L5")[0] - .3);
+      tl.fromTo("#a8", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L5", "Wale") - .1); tl.to("#a8", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L5", "Baby-Schildkröten") - .3);
+      tl.fromTo("#a9", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L5", "Baby-Schildkröten") - .1); tl.to("#a9", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
       tl.fromTo("#h5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, L5 - .05);
       count(tl, "#cn", 0, 498, at("L2", "Followers") - .4, 1.3);
 """, blur=False, wipe_in=False)
