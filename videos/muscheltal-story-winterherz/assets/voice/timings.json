@@ -1,0 +1,314 @@
+{
+ "duration": 12.79,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.202
+    },
+    {
+     "display": "Winter-Herz",
+     "spoken": "Winter-Herz",
+     "color": null,
+     "group": 0,
+     "start": 0.202,
+     "end": 0.814
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 0.814,
+     "end": 1.015
+    },
+    {
+     "display": "da",
+     "spoken": "da",
+     "color": null,
+     "group": 0,
+     "start": 1.015,
+     "end": 1.21
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 1.21,
+     "end": 1.39
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 1,
+     "start": 1.64,
+     "end": 1.861
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 1.861,
+     "end": 2.074
+    },
+    {
+     "display": "Dezember.",
+     "spoken": "Dezember.",
+     "color": null,
+     "group": 1,
+     "start": 2.074,
+     "end": 2.73
+    }
+   ],
+   "spoken": "Das Winter-Herz ist da – nur im Dezember.",
+   "start": 0.0,
+   "end": 2.73
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Bei",
+     "spoken": "Bei",
+     "color": null,
+     "group": 0,
+     "start": 2.95,
+     "end": 3.174
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": null,
+     "group": 0,
+     "start": 3.174,
+     "end": 3.63
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 3.63,
+     "end": 4.303
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 4.303,
+     "end": 4.535
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 1,
+     "start": 4.535,
+     "end": 5.216
+    },
+    {
+     "display": "zum",
+     "spoken": "zum",
+     "color": null,
+     "group": 1,
+     "start": 5.216,
+     "end": 5.44
+    },
+    {
+     "display": "Spiel.",
+     "spoken": "Spiel.",
+     "color": null,
+     "group": 1,
+     "start": 5.44,
+     "end": 5.68
+    }
+   ],
+   "spoken": "Bei tausend Bewohnern wird Muschel-Tal zum Spiel.",
+   "start": 2.95,
+   "end": 5.68
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Du",
+     "spoken": "Du",
+     "color": null,
+     "group": 0,
+     "start": 5.9,
+     "end": 6.099
+    },
+    {
+     "display": "spielst",
+     "spoken": "spielst",
+     "color": null,
+     "group": 0,
+     "start": 6.099,
+     "end": 6.334
+    },
+    {
+     "display": "dich",
+     "spoken": "dich",
+     "color": null,
+     "group": 0,
+     "start": 6.334,
+     "end": 6.548
+    },
+    {
+     "display": "selbst",
+     "spoken": "selbst",
+     "color": null,
+     "group": 0,
+     "start": 6.548,
+     "end": 6.776
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 6.776,
+     "end": 6.982
+    },
+    {
+     "display": "erkundest",
+     "spoken": "erkundest",
+     "color": null,
+     "group": 1,
+     "start": 6.982,
+     "end": 7.6
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": null,
+     "group": 1,
+     "start": 7.6,
+     "end": 7.998
+    },
+    {
+     "display": "Inseln.",
+     "spoken": "Inseln.",
+     "color": null,
+     "group": 1,
+     "start": 7.998,
+     "end": 8.41
+    }
+   ],
+   "spoken": "Du spielst dich selbst und erkundest alle Inseln.",
+   "start": 5.9,
+   "end": 8.41
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 8.63,
+     "end": 8.806
+    },
+    {
+     "display": "ersten",
+     "spoken": "ersten",
+     "color": null,
+     "group": 0,
+     "start": 8.806,
+     "end": 9.158
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": null,
+     "group": 0,
+     "start": 9.158,
+     "end": 9.516
+    },
+    {
+     "display": "bekommen",
+     "spoken": "bekommen",
+     "color": null,
+     "group": 1,
+     "start": 9.516,
+     "end": 10.038
+    },
+    {
+     "display": "Vorteile.",
+     "spoken": "Vorteile.",
+     "color": null,
+     "group": 1,
+     "start": 10.038,
+     "end": 10.56
+    }
+   ],
+   "spoken": "Die ersten tausend bekommen Vorteile.",
+   "start": 8.63,
+   "end": 10.56
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 0,
+     "start": 10.78,
+     "end": 11.088
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 11.088,
+     "end": 11.386
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 11.386,
+     "end": 11.684
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": null,
+     "group": 0,
+     "start": 11.684,
+     "end": 11.992
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": null,
+     "group": 0,
+     "start": 11.992,
+     "end": 12.29
+    }
+   ],
+   "spoken": "Folg mir und zieh ein!",
+   "start": 10.78,
+   "end": 12.29
+  }
+ ]
+}

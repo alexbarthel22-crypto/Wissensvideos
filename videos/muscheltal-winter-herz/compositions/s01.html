@@ -1,0 +1,169 @@
+<template>
+  <style>
+        #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; }
+    .abs { position: absolute; }
+    svg { overflow: visible; }
+    /* Zähler-Box wie in der Referenz: Rahmen in Akzentfarbe, Label in Mono-Versalien, große Zahl */
+    .cbox { position: absolute; left: 290px; width: 500px; top: 268px; height: 126px; border: 3px solid #ff4fb0;
+      border-radius: 32px; background: rgba(13,16,38,.88); text-align: center; box-shadow: 0 0 28px rgba(255,79,176,.35); }
+    .cbox .lab { margin-top: 16px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 28px;
+      letter-spacing: .16em; color: #dfe2f5; }
+    .cbox .num { margin-top: 2px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px; color: #fff;
+      letter-spacing: .01em; }
+    .cbox.y { border-color: #ffd43b; box-shadow: 0 0 28px rgba(255,212,59,.3); }
+    .cbox.r { border-color: #ff3b55; box-shadow: 0 0 28px rgba(255,59,85,.35); }
+    .cbox.b { border-color: #4da3ff; box-shadow: 0 0 28px rgba(77,163,255,.3); }
+    .cbox.g { border-color: #39e27a; box-shadow: 0 0 28px rgba(57,226,122,.3); }
+    .mono { font-family: "Space Mono", monospace; font-weight: 700; letter-spacing: .12em; }
+    .heavy { font-family: "Inter", sans-serif; font-weight: 900; }
+    /* Muschel-Tal: Sticker-Look wie auf muscheltal.de. Sicherheitsbereich TikTok: x 40–930, y 200–1120 (Untertitel ab 1150). */
+    .ink { stroke: #2a1b12; }
+    .stk { background: #fff; border: 6px solid #2a1b12; border-radius: 28px; box-shadow: 10px 10px 0 #2a1b12; }
+    .ttl { font-family: "Inter", sans-serif; font-weight: 900; color: #fff; text-align: center; line-height: 1;
+      -webkit-text-stroke: 10px #2a1b12; paint-order: stroke fill; letter-spacing: -.01em; }
+    .kick { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 8px 24px; border-radius: 14px;
+      background: #2a1b12; color: #ffd23f; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: .14em; }
+    /* Text auf farbigem Balken (auffälliger, wie TikTok-Textboxen) */
+    .bt { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 740px; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 66px; line-height: 1.3; color: #fff; }
+    .bt .bx { padding: .06em .4em .14em; border-radius: .6em; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 10px 0 rgba(0,0,0,.28), 0 16px 30px rgba(0,0,0,.25); }
+    .bt .bx { background: #23285a; } .bt.or .bx { background: #ff5a3c; } .bt.pk .bx { background: #fe2c55; } .bt.tq .bx { background: #18b8c0; } .bt.vi .bx { background: #23285a; } .bt.bl .bx { background: #23285a; }
+    .bt.ye .bx { background: #ffc93c; } .bt.ye { color: #1a0f08; } .bt.gr .bx { background: #00b86b; } .bt.dk .bx { background: #23285a; } .bt.dk { color: #ffc93c; }
+    .bt.sm { font-size: 44px; }
+    .stamp { position: absolute; padding: 6px 30px; border: 10px solid; border-radius: 40px; background: rgba(255,255,255,.94);
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 84px; }
+    /* TikTok-Kommentare (echte Optik) */
+    .tk { position: absolute; left: 60px; width: 800px; background: #fff; border-radius: 30px; padding: 20px 26px 6px; box-shadow: 0 14px 0 rgba(0,0,0,.22); font-family: "Inter", sans-serif; }
+    .tk-h { position: relative; text-align: center; font-weight: 800; font-size: 30px; color: #161823; margin-bottom: 10px; }
+    .tk-h b { position: absolute; right: 4px; top: -4px; font-size: 38px; font-weight: 400; color: #161823; }
+    .tk-c { position: relative; display: flex; gap: 20px; padding: 12px 96px 16px 0; }
+    .tk-a { width: 84px; height: 84px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 38px; }
+    .tk-u { font-size: 28px; color: #8a8b91; font-weight: 600; }
+    .tk-t { font-size: 34px; color: #161823; font-weight: 500; line-height: 1.22; margin-top: 2px; }
+    .tk-m { font-size: 28px; color: #8a8b91; font-weight: 600; margin-top: 8px; } .tk-m span { margin-left: 30px; }
+    .tk-l { position: absolute; right: 4px; top: 16px; width: 86px; text-align: center; font-size: 28px; color: #8a8b91; font-weight: 600; }
+    .tk-l .hz { position: relative; width: 48px; height: 48px; margin: 0 auto 2px; }
+    .tk-l .hz svg { position: absolute; inset: 0; width: 48px; height: 48px; }
+    .tk-fh { position: absolute; left: 19px; top: 0; width: 50px; height: 50px; opacity: 0; }
+    .tk-pin { display: inline-block; font-size: 28px; font-weight: 800; color: #fe2c55; background: #ffe3ea; border-radius: 6px; padding: 2px 8px; margin-left: 10px; vertical-align: 3px; }
+
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
+    .hd { position: absolute; left: 70px; right: 70px; text-align: center; font-family: "Anton", sans-serif; color: #fff; text-transform: uppercase; line-height: 1.02; letter-spacing: .01em;
+      text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 30px rgba(0,0,0,.55); opacity: 0; }
+    .hd .y { color: #ffd23f; }
+    .cap { position: absolute; left: 90px; right: 210px; top: 1300px; text-align: center; font-family: "Anton", sans-serif; font-size: 66px; line-height: 1.08; color: #fff; text-transform: uppercase;
+      text-shadow: 0 3px 0 rgba(0,0,0,.4), 0 6px 22px rgba(0,0,0,.6); opacity: 0; }
+    .cap .y { color: #ffd23f; }
+    .lb { position: absolute; left: 70px; right: 70px; text-align: center; color: #fff; opacity: 0; text-shadow: 0 6px 26px rgba(0,0,0,.55); }
+    .lb b { display: block; font: 400 104px/1 "Anton", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .lb i { display: block; font: 600 34px Inter, sans-serif; font-style: normal; letter-spacing: .04em; margin-top: 10px; opacity: .92; }
+    .chip { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font: 400 34px "Anton", sans-serif; letter-spacing: .3em; color: #fff; opacity: .9; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .grain { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,6,30,.22) 100%); pointer-events: none; }
+
+    .lb b { font-size: 96px; } .lb i { font-size: 32px; }
+    .wp { position: absolute; left: -140px; top: 0; width: 1360px; height: 1920px; transform: skewX(-12deg); z-index: 50;
+      background: linear-gradient(90deg, #13c8d8 0%, #3ff0ff 30%, #ff3dbd 70%, #7a3dff 100%); pointer-events: none; }
+    .wp::after { content: "🐚"; position: absolute; left: 50%; top: 50%; font-size: 200px; transform: translate(-50%, -50%) skewX(12deg); }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="47.100" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="47.100" data-track-index="0">
+
+      <div class="grain"></div>
+      <div class="chip">MUSCHEL-TAL</div>
+      <div id="h1" class="hd" style="top:280px;font-size:122px;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(255,210,63,.55)">AUF DIESER INSEL<br><span class="y">WIRD GEBAUT,<br>WAS IHR SAGT.</span></div>
+      <div id="w0" class="lb" style="top:330px"><b>DIE GEHEIME INSEL</b><i>im Norden von Muschel-Tal</i></div>
+      <div id="w1" class="lb" style="top:330px"><b>WINTER-HERZ</b><i>nur im Dezember</i></div>
+      <div id="w2" class="lb" style="top:330px"><b>WEIHNACHTSBAUM</b><i></i></div>
+      <div id="w3" class="lb" style="top:330px"><b>ELFEN-WERKSTATT</b><i></i></div>
+      <div id="w4" class="lb" style="top:330px"><b>SCHLITTEN</b><i>vom Weihnachtsmann</i></div>
+      <div id="w5" class="lb" style="top:330px"><b>LEBKUCHEN-DORF</b><i></i></div>
+      <div id="w6" class="lb" style="top:330px"><b>RENTIER-STALL</b><i></i></div>
+      <div id="w7" class="lb" style="top:330px"><b>ZUCKERSTANGEN-WALD</b><i></i></div>
+      <div id="w8" class="lb" style="top:330px"><b>RODELHÜGEL</b><i></i></div>
+      <div id="w9" class="lb" style="top:330px"><b>KARUSSELL</b><i></i></div>
+      <div id="w10" class="lb" style="top:330px"><b>EISLAUFBAHN</b><i></i></div>
+      <div id="w11" class="lb" style="top:330px"><b>WEIHNACHTSMARKT</b><i></i></div>
+      <div id="w12" class="lb" style="top:330px"><b>JEDEN TAG EIN GESCHENK</b><i></i></div>
+      <div id="w13" class="lb" style="top:330px"><b>FÄHRE KOSTENLOS</b><i>den ganzen Dezember</i></div>
+      <div id="w14" class="lb" style="top:330px"><b>AB 1.000 BEWOHNERN</b><i>selbst erkunden</i></div>
+      <div id="w15" class="lb" style="top:330px"><b>FOLG MIR</b><i>= Hütte mit deinem Namen</i></div>
+      <div id="h5" class="hd" style="top:420px;font-size:124px">KOMMENTIERT:<br><span class="y">WAS BAUEN WIR<br>ALS NÄCHSTES?</span></div>
+
+      <div class="wp" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      
+      const C = {"__dur": 47.1, "L1": [0.0, 2.4], "L1.words": [["auf", 0.0, 0.214], ["dieser", 0.214, 0.641], ["insel", 0.641, 1.061], ["wird", 1.061, 1.282], ["gebaut", 1.282, 1.71], ["was", 1.84, 2.024], ["ihr", 2.024, 2.209], ["sagt", 2.209, 2.4]], "L2": [2.62, 4.87], "L2.words": [["im", 2.62, 2.837], ["norden", 2.837, 3.287], ["lag", 3.287, 3.512], ["sie", 3.512, 3.737], ["versteckt", 3.737, 4.211], ["im", 4.211, 4.428], ["nebel", 4.428, 4.87]], "L3": [5.09, 7.48], "L3.words": [["jetzt", 5.09, 5.302], ["lichtet", 5.302, 5.704], ["er", 5.704, 5.895], ["sich", 5.895, 6.1], ["das", 6.35, 6.63], ["winterherz", 6.63, 7.48]], "L4": [7.7, 11.0], "L4.words": [["so", 7.7, 7.856], ["haben", 7.856, 8.173], ["wir", 8.173, 8.335], ["sie", 8.335, 8.497], ["gebaut", 8.497, 8.82], ["zuerst", 9.07, 9.329], ["ein", 9.329, 9.563], ["riesiger", 9.563, 10.256], ["weihnachtsbaum", 10.256, 11.0]], "L5": [11.22, 14.07], "L5.words": [["dahinter", 11.22, 11.642], ["die", 11.642, 11.784], ["elfenwerkstatt", 11.784, 12.363], ["", 12.363, 12.49], ["hier", 12.74, 12.893], ["packen", 12.893, 13.189], ["die", 13.189, 13.336], ["elfen", 13.336, 13.627], ["geschenke", 13.627, 14.07]], "L6": [14.29, 16.51], "L6.words": [["daneben", 14.29, 14.927], ["der", 14.927, 15.144], ["schlitten", 15.144, 15.602], ["vom", 15.602, 15.819], ["weihnachtsmann", 15.819, 16.51]], "L7": [16.73, 19.34], "L7.words": [["links", 16.73, 16.979], ["das", 16.979, 17.212], ["lebkuchendorf", 17.212, 18.151], ["und", 18.151, 18.384], ["der", 18.384, 18.617], ["rentierstall", 18.617, 19.34]], "L8": [19.56, 23.28], "L8.words": [["rechts", 19.56, 19.79], ["der", 19.79, 19.999], ["zuckerstangenwald", 19.999, 21.054], ["", 21.054, 21.24], ["mit", 21.49, 21.668], ["einem", 21.668, 22.017], ["versteckten", 22.017, 22.563], ["lebkuchenmann", 22.563, 23.28]], "L9": [23.5, 26.74], "L9.words": [["dazu", 23.5, 23.871], ["ein", 23.871, 24.063], ["rodelhügel", 24.063, 24.818], ["ein", 24.818, 25.01], ["karussell", 25.01, 25.587], ["und", 25.587, 25.779], ["eine", 25.779, 26.15], ["eislaufbahn", 26.15, 26.74]], "L10": [26.96, 30.0], "L10.words": [["ein", 26.96, 27.207], ["weihnachtsmarkt", 27.207, 28.0], ["mit", 28.0, 28.246], ["glühpunsch", 28.246, 28.775], ["und", 28.775, 29.022], ["heißem", 29.022, 29.515], ["kakao", 29.515, 30.0]], "L11": [30.22, 33.0], "L11.words": [["unter", 30.22, 30.674], ["dem", 30.674, 30.905], ["baum", 30.905, 31.144], ["wartet", 31.144, 31.606], ["jeden", 31.606, 32.06], ["tag", 32.06, 32.291], ["ein", 32.291, 32.522], ["geschenk", 32.522, 33.0]], "L12": [33.22, 36.49], "L12.words": [["die", 33.22, 33.386], ["fähre", 33.386, 33.711], ["bringt", 33.711, 33.895], ["euch", 33.895, 34.066], ["hin", 34.066, 34.232], ["", 34.232, 34.38], ["kostenlos", 34.63, 35.25], ["den", 35.39, 35.574], ["ganzen", 35.574, 35.943], ["dezember", 35.943, 36.49]], "L13": [36.71, 39.44], "L13.words": [["ab", 36.71, 36.884], ["1000", 36.884, 37.252], ["bewohnern", 37.252, 37.794], ["könnt", 37.794, 37.988], ["ihr", 37.988, 38.169], ["die", 38.169, 38.349], ["insel", 38.349, 38.704], ["selbst", 38.704, 38.904], ["erkunden", 38.904, 39.44]], "L14": [39.66, 43.16], "L14.words": [["folgt", 39.66, 39.924], ["mir", 39.924, 40.17], ["dann", 40.42, 40.575], ["zieht", 40.575, 40.736], ["ihr", 40.736, 40.886], ["ein", 40.886, 41.036], ["", 41.036, 41.17], ["in", 41.42, 41.591], ["eine", 41.591, 41.934], ["hütte", 41.934, 42.284], ["mit", 42.284, 42.461], ["eurem", 42.461, 42.811], ["namen", 42.811, 43.16]], "L15": [43.38, 45.7], "L15.words": [["und", 43.38, 43.537], ["kommentiert", 43.537, 44.02], ["was", 44.27, 44.503], ["bauen", 44.503, 44.752], ["wir", 44.752, 44.985], ["als", 44.985, 45.218], ["nächstes", 45.218, 45.7]]};
+      const line = (id) => C[id];
+      const at = (id, word, which = 0) => {
+        const ws = C[id + ".words"];
+        if (typeof word === "number") return ws[word][1 + which];
+        const key = String(word).toLowerCase().replace(/[^\p{L}\p{N}_]/gu, "");
+        const hit = ws.find((w) => w[0].startsWith(key));
+        if (!hit) throw new Error("cue not found: " + id + " " + word);
+        return hit[1 + which];
+      };
+      // Zähler: schreibt Zahlen im deutschen Format (4.100.000.000) als Funktion der Timeline-Zeit
+      const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const count = (tl, sel, from, to, t, d, pre = "", post = "", ease = "power2.out") => {
+        const el = document.querySelector(sel);
+        const o = { v: from };
+        el.textContent = pre + fmt(from) + post;
+        tl.to(o, { v: to, duration: d, ease, onUpdate: () => { el.textContent = pre + fmt(o.v) + post; } }, t);
+      };
+      // deterministischer Zufall
+      const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+
+            // TikTok-Kommentar: Herz füllt sich rot, Zahl zählt hoch, Herzen schnellen nach oben
+      const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2 4.5 5.6 4c2-.3 3.6.6 4.4 2 .8-1.4 2.4-2.3 4.4-2 3.6.5 5.2 4.4 3.6 7.7C19.5 16.4 12 21 12 21z" fill="none" stroke="#8a8b91" stroke-width="2"/></svg>';
+      const HEART_R = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2 4.5 5.6 4c2-.3 3.6.6 4.4 2 .8-1.4 2.4-2.3 4.4-2 3.6.5 5.2 4.4 3.6 7.7C19.5 16.4 12 21 12 21z" fill="#fe2c55"/></svg>';
+      const fmtK = (n) => n >= 10000 ? (n / 1000).toFixed(1).replace(".", ",") + " Tsd." : Math.round(n).toLocaleString("de-DE");
+      function tkLike(tl, id, t, from, to, dur = 1.4, seed = 1) {
+        const box = document.querySelector(id + " .tk-l"), num = box.querySelector("i"), hz = box.querySelector(".hz");
+        hz.innerHTML = HEART + '<span class="red" style="position:absolute;inset:0;opacity:0">' + HEART_R + "</span>";
+        const R = rng(seed);
+        for (let k = 0; k < 7; k++) { const f = document.createElement("div"); f.className = "tk-fh"; f.innerHTML = HEART_R; box.appendChild(f);
+          const dx = (R() - .5) * 160, up = 200 + R() * 220, t0 = t + k * .11;
+          tl.fromTo(f, { opacity: 0, x: 0, y: 0, scale: .5, rotation: 0 }, { opacity: 1, x: dx * .4, y: -60, scale: 1.1, rotation: (R() - .5) * 40, duration: .15, ease: "power2.out" }, t0);
+          tl.to(f, { x: dx, y: -up, scale: .7, opacity: 0, duration: .7, ease: "power1.in" }, t0 + .15); }
+        tl.fromTo(hz.querySelector(".red"), { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(3)" }, t);
+        tl.fromTo(hz, { scale: 1 }, { scale: 1.3, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, t);
+        const o = { v: from }; num.textContent = fmtK(from);
+        tl.to(o, { v: to, duration: dur, ease: "power2.out", onUpdate: () => { num.textContent = fmtK(o.v); } }, t);
+      }
+      // Textbox füllt immer genau den Text: jede Zeile bekommt ihren eigenen Balken
+      function wrapBt(scope) { document.querySelectorAll(scope + " .bt").forEach((el) => { if (!el.querySelector(":scope > .bx")) el.innerHTML = '<span class="bx">' + el.innerHTML + "</span>"; }); }
+
+      wrapBt("#s01-stage");
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#s01-stage .wp", { xPercent: 110 }, 0);
+
+      const L2 = line("L2")[0], L5 = line("L15")[0];
+      tl.fromTo("#h1", { opacity: 1, y: 0, filter: "blur(0px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.01 }, 0); tl.to("#h1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L2")[0] - .3);
+      tl.fromTo("#w0", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L2")[0] + .05); tl.to("#w0", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L3", "Winter-Herz") - .35);
+      tl.fromTo("#w1", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L3", "Winter-Herz")); tl.to("#w1", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L4", "riesiger") - .35);
+      tl.fromTo("#w2", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L4", "riesiger")); tl.to("#w2", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L5")[0] + .2 - .35);
+      tl.fromTo("#w3", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L5")[0] + .2); tl.to("#w3", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L6")[0] + .2 - .35);
+      tl.fromTo("#w4", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L6")[0] + .2); tl.to("#w4", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L7")[0] + .1 - .35);
+      tl.fromTo("#w5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L7")[0] + .1); tl.to("#w5", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L7", "Rentier") - .35);
+      tl.fromTo("#w6", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L7", "Rentier")); tl.to("#w6", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L8")[0] + .1 - .35);
+      tl.fromTo("#w7", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L8")[0] + .1); tl.to("#w7", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L9", "Rodelhügel") - .1 - .35);
+      tl.fromTo("#w8", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L9", "Rodelhügel") - .1); tl.to("#w8", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L9", "Karussell") - .1 - .35);
+      tl.fromTo("#w9", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L9", "Karussell") - .1); tl.to("#w9", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L9", "Eislaufbahn") - .1 - .35);
+      tl.fromTo("#w10", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L9", "Eislaufbahn") - .1); tl.to("#w10", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L10")[0] + .1 - .35);
+      tl.fromTo("#w11", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L10")[0] + .1); tl.to("#w11", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, at("L11", "Baum") - .35);
+      tl.fromTo("#w12", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at("L11", "Baum")); tl.to("#w12", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L12")[0] + .1 - .35);
+      tl.fromTo("#w13", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L12")[0] + .1); tl.to("#w13", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L13")[0] + .1 - .35);
+      tl.fromTo("#w14", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L13")[0] + .1); tl.to("#w14", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, line("L14")[0] + .1 - .35);
+      tl.fromTo("#w15", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, line("L14")[0] + .1); tl.to("#w15", { opacity: 0, y: -14, filter: "blur(6px)", duration: .35, ease: "power2.in" }, L5 - .35);
+      tl.fromTo("#h5", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, L5 - .05);
+
+      
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

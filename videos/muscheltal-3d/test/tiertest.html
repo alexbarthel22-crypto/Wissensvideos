@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0;background:#9fd8f0">
+<script src="../lib/three.min.js"></script><script src="../lib/figur2.js"></script><script src="../lib/tiere2.js"></script>
+<script>
+const W=+new URLSearchParams(location.search).get('w')||1200,H=+new URLSearchParams(location.search).get('h')||800;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(R.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x9fd8f0);
+sc.add(new THREE.HemisphereLight(0xcfe8ff,0xd9c39a,.75));const s=new THREE.DirectionalLight(0xfff0dd,1.6);s.position.set(30,50,40);s.castShadow=true;s.shadow.mapSize.set(2048,2048);Object.assign(s.shadow.camera,{left:-40,right:40,top:40,bottom:-40});sc.add(s);
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xe9d7a8,roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;sc.add(gr);
+const T=[hund2({fell:"#c98a4a",fell2:"#f2e2c4",coll:"#e8262d"}),hund2({fell:"#2a2a2a",fell2:"#ffffff",ohr:1}),hund2({fell:"#f2e2c4",sz:.7}),katze2({fell:"#f4a460",muster:"#c8742a"}),katze2({fell:"#555",fell2:"#fff"}),moewe2()];T.forEach((t,i)=>{t.position.set(-10+i*4,i==5?6:0,6);t.rotation.y=-1;tier2Gang(t,i,1);t.traverse(o=>{if(o.isMesh)o.castShadow=true;});sc.add(t);});
+const F=[];for(let i=0;i<12;i++){const f=figur2({seed:i*17+3});f.position.set((i%6-2.5)*4.2,0,Math.floor(i/6)*-6);f.rotation.y=i%2?.3:-.3;f.traverse(o=>{if(o.isMesh)o.castShadow=true;});sc.add(f);F.push(f);}
+F.forEach((f,i)=>{if(i%3===0)figur2Gang(f,i,1);});
+const cam=new THREE.PerspectiveCamera(32,W/H,1,500);cam.position.set(0,7,22);cam.lookAt(0,2,4);
+R.render(sc,cam);window.BEREIT=true;
+</script></body></html>

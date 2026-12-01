@@ -1,5 +1,5 @@
 {
- "title": "Muschel-Tal – Haupt-Insel (Regionen-Serie, Drohnenflug im Abendlicht)",
+ "title": "Muschel-Tal – Haupt-Insel: Alltag (Regionen-Serie, ~40 s)",
  "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Achird, 1.12) – trocken, ohne Hall",
  "notes": "30.11. Vorgeschmack ~10 s: 3D-Modell im lila-goldenen Abendlicht, Anton-Schrift, Bauteil-Labels wie Referenz.",
  "lead_in": 0.0,
@@ -28,26 +28,54 @@
    "lines": [
     {
      "id": "L1",
-     "text": "Auf dieser Insel / wird gebaut, was ihr sagt."
+     "text": "Das ist Muschel-Tal. / Eine Insel, auf der jeder Follower / eine eigene Hütte bekommt."
     },
     {
      "id": "L2",
-     "text": "498|=vierhundertachtundneunzig Hütten – / jede mit dem Namen / eines Followers."
+     "text": "498|=vierhundertachtundneunzig Hütten – / und an jeder steht ein Name."
     },
     {
      "id": "L3",
-     "text": "Dazwischen: die Dönerbude, / die Bäckerei, / das Tierheim / und die Strandbar."
+     "text": "Abends ist hier richtig was los: / Alle sind unterwegs – / zu Fuß, mit dem Rad / oder auf dem Roller."
     },
     {
      "id": "L4",
-     "text": "Und in der Mitte: / der Muschelpalast."
+     "text": "In der Dönerbude stehen Lotta, Alana und Emilia / am Spieß."
     },
     {
      "id": "L5",
-     "text": "Und vor der Küste? / Springen Wale, / und Baby-Schildkröten / krabbeln ins Meer."
+     "text": "Die Bäckerei verkauft / Cookies und Zimtschnecken."
     },
     {
      "id": "L6",
+     "text": "Im Tierheim Pfotenkuss / warten Hunde auf ein Zuhause."
+    },
+    {
+     "id": "L7",
+     "text": "Am Açaí-Stand gibt’s Bowls – / Tag und Nacht."
+    },
+    {
+     "id": "L8",
+     "text": "In der Moped-Werkstatt wird geschraubt, / bei Ocean Nails / gibt’s neue Nägel."
+    },
+    {
+     "id": "L9",
+     "text": "In der Strandvilla wohnen / die zwei Gewinnerinnen der Verlosung."
+    },
+    {
+     "id": "L10",
+     "text": "Und an der Strandbar / startet gleich die Party."
+    },
+    {
+     "id": "L11",
+     "text": "In der Mitte: der Muschelpalast – / hier regiert die Bürgermeisterin."
+    },
+    {
+     "id": "L12",
+     "text": "Und vor der Küste? / Springen Wale, / und Baby-Schildkröten / krabbeln ins Meer."
+    },
+    {
+     "id": "L13",
      "text": "Was bauen wir als Nächstes?"
     }
    ],

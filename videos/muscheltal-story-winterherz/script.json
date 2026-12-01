@@ -1,0 +1,81 @@
+{
+ "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Achird, 1.12) – trocken, ohne Hall",
+ "lead_in": 0.0,
+ "bg": "#0b1a3a",
+ "captions": {
+  "pop": true,
+  "first_at_zero": true,
+  "left": 60,
+  "right": 190,
+  "size": 88,
+  "bars": true,
+  "color": "#ffffff",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#c0262d",
+   "#1f8a4a"
+  ],
+  "top": 1080,
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }\n    .grp { display: none !important; }",
+  "off_scenes": []
+ },
+ "loudness": -11,
+ "pitch": 0,
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ },
+ "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/suedsee-xmas.wav",
+  "volume": 1
+ },
+ "title": "Muschel-Tal – Story Winter-Herz: Spiel ab 1.000 Bewohnern (~15 s)",
+ "notes": "Story 1.12.: Winter-Herz-Aufnahme, Werbung für das Spiel ab 1.000 Bewohnern.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.6,
+   "lines": [
+    {
+     "id": "L1",
+     "text": "Das Winter-Herz ist da – / nur im Dezember."
+    },
+    {
+     "id": "L2",
+     "text": "Bei 1.000|=tausend Bewohnern / wird Muschel-Tal zum Spiel."
+    },
+    {
+     "id": "L3",
+     "text": "Du spielst dich selbst / und erkundest alle Inseln."
+    },
+    {
+     "id": "L4",
+     "text": "Die ersten 1.000|=tausend / bekommen Vorteile."
+    },
+    {
+     "id": "L5",
+     "text": "Folg mir und zieh ein!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bell",
+     "at": "s01+0.0",
+     "volume": 0.5
+    },
+    {
+     "name": "sparkle",
+     "at": "L2:Spiel",
+     "volume": 0.5
+    },
+    {
+     "name": "pop",
+     "at": "L5:Folg",
+     "volume": 0.5
+    }
+   ]
+  }
+ ]
+}

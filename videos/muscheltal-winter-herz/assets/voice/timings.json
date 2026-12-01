@@ -1,0 +1,1100 @@
+{
+ "duration": 46.2,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.214
+    },
+    {
+     "display": "dieser",
+     "spoken": "dieser",
+     "color": null,
+     "group": 0,
+     "start": 0.214,
+     "end": 0.641
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 0.641,
+     "end": 1.061
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 1.061,
+     "end": 1.282
+    },
+    {
+     "display": "gebaut,",
+     "spoken": "gebaut,",
+     "color": null,
+     "group": 0,
+     "start": 1.282,
+     "end": 1.71
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 1,
+     "start": 1.84,
+     "end": 2.024
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 1,
+     "start": 2.024,
+     "end": 2.209
+    },
+    {
+     "display": "sagt.",
+     "spoken": "sagt.",
+     "color": null,
+     "group": 1,
+     "start": 2.209,
+     "end": 2.4
+    }
+   ],
+   "spoken": "Auf dieser Insel wird gebaut, was ihr sagt.",
+   "start": 0.0,
+   "end": 2.4
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Im",
+     "spoken": "Im",
+     "color": null,
+     "group": 0,
+     "start": 2.62,
+     "end": 2.837
+    },
+    {
+     "display": "Norden",
+     "spoken": "Norden",
+     "color": null,
+     "group": 0,
+     "start": 2.837,
+     "end": 3.287
+    },
+    {
+     "display": "lag",
+     "spoken": "lag",
+     "color": null,
+     "group": 0,
+     "start": 3.287,
+     "end": 3.512
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 0,
+     "start": 3.512,
+     "end": 3.737
+    },
+    {
+     "display": "versteckt",
+     "spoken": "versteckt",
+     "color": null,
+     "group": 0,
+     "start": 3.737,
+     "end": 4.211
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 4.211,
+     "end": 4.428
+    },
+    {
+     "display": "Nebel.",
+     "spoken": "Nebel.",
+     "color": null,
+     "group": 0,
+     "start": 4.428,
+     "end": 4.87
+    }
+   ],
+   "spoken": "Im Norden lag sie versteckt im Nebel.",
+   "start": 2.62,
+   "end": 4.87
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Jetzt",
+     "spoken": "Jetzt",
+     "color": null,
+     "group": 0,
+     "start": 5.09,
+     "end": 5.302
+    },
+    {
+     "display": "lichtet",
+     "spoken": "lichtet",
+     "color": null,
+     "group": 0,
+     "start": 5.302,
+     "end": 5.704
+    },
+    {
+     "display": "er",
+     "spoken": "er",
+     "color": null,
+     "group": 0,
+     "start": 5.704,
+     "end": 5.895
+    },
+    {
+     "display": "sich:",
+     "spoken": "sich:",
+     "color": null,
+     "group": 0,
+     "start": 5.895,
+     "end": 6.1
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 6.35,
+     "end": 6.63
+    },
+    {
+     "display": "Winter-Herz!",
+     "spoken": "Winter-Herz!",
+     "color": null,
+     "group": 1,
+     "start": 6.63,
+     "end": 7.48
+    }
+   ],
+   "spoken": "Jetzt lichtet er sich: das Winter-Herz!",
+   "start": 5.09,
+   "end": 7.48
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "So",
+     "spoken": "So",
+     "color": null,
+     "group": 0,
+     "start": 7.7,
+     "end": 7.856
+    },
+    {
+     "display": "haben",
+     "spoken": "haben",
+     "color": null,
+     "group": 0,
+     "start": 7.856,
+     "end": 8.173
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 0,
+     "start": 8.173,
+     "end": 8.335
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 0,
+     "start": 8.335,
+     "end": 8.497
+    },
+    {
+     "display": "gebaut:",
+     "spoken": "gebaut:",
+     "color": null,
+     "group": 0,
+     "start": 8.497,
+     "end": 8.82
+    },
+    {
+     "display": "zuerst",
+     "spoken": "zuerst",
+     "color": null,
+     "group": 1,
+     "start": 9.07,
+     "end": 9.329
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 9.329,
+     "end": 9.563
+    },
+    {
+     "display": "riesiger",
+     "spoken": "riesiger",
+     "color": null,
+     "group": 1,
+     "start": 9.563,
+     "end": 10.256
+    },
+    {
+     "display": "Weihnachtsbaum.",
+     "spoken": "Weihnachtsbaum.",
+     "color": null,
+     "group": 1,
+     "start": 10.256,
+     "end": 11.0
+    }
+   ],
+   "spoken": "So haben wir sie gebaut: zuerst ein riesiger Weihnachtsbaum.",
+   "start": 7.7,
+   "end": 11.0
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Dahinter",
+     "spoken": "Dahinter",
+     "color": null,
+     "group": 0,
+     "start": 11.22,
+     "end": 11.642
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 11.642,
+     "end": 11.784
+    },
+    {
+     "display": "Elfen-Werkstatt",
+     "spoken": "Elfen-Werkstatt",
+     "color": null,
+     "group": 0,
+     "start": 11.784,
+     "end": 12.363
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 12.363,
+     "end": 12.49
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 12.74,
+     "end": 12.893
+    },
+    {
+     "display": "packen",
+     "spoken": "packen",
+     "color": null,
+     "group": 1,
+     "start": 12.893,
+     "end": 13.189
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 13.189,
+     "end": 13.336
+    },
+    {
+     "display": "Elfen",
+     "spoken": "Elfen",
+     "color": null,
+     "group": 1,
+     "start": 13.336,
+     "end": 13.627
+    },
+    {
+     "display": "Geschenke.",
+     "spoken": "Geschenke.",
+     "color": null,
+     "group": 1,
+     "start": 13.627,
+     "end": 14.07
+    }
+   ],
+   "spoken": "Dahinter die Elfen-Werkstatt – hier packen die Elfen Geschenke.",
+   "start": 11.22,
+   "end": 14.07
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Daneben",
+     "spoken": "Daneben",
+     "color": null,
+     "group": 0,
+     "start": 14.29,
+     "end": 14.927
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 14.927,
+     "end": 15.144
+    },
+    {
+     "display": "Schlitten",
+     "spoken": "Schlitten",
+     "color": null,
+     "group": 0,
+     "start": 15.144,
+     "end": 15.602
+    },
+    {
+     "display": "vom",
+     "spoken": "vom",
+     "color": null,
+     "group": 1,
+     "start": 15.602,
+     "end": 15.819
+    },
+    {
+     "display": "Weihnachtsmann.",
+     "spoken": "Weihnachtsmann.",
+     "color": null,
+     "group": 1,
+     "start": 15.819,
+     "end": 16.51
+    }
+   ],
+   "spoken": "Daneben der Schlitten vom Weihnachtsmann.",
+   "start": 14.29,
+   "end": 16.51
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Links",
+     "spoken": "Links",
+     "color": null,
+     "group": 0,
+     "start": 16.73,
+     "end": 16.979
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 16.979,
+     "end": 17.212
+    },
+    {
+     "display": "Lebkuchen-Dorf",
+     "spoken": "Lebkuchen-Dorf",
+     "color": null,
+     "group": 0,
+     "start": 17.212,
+     "end": 18.151
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 18.151,
+     "end": 18.384
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 18.384,
+     "end": 18.617
+    },
+    {
+     "display": "Rentier-Stall.",
+     "spoken": "Rentier-Stall.",
+     "color": null,
+     "group": 1,
+     "start": 18.617,
+     "end": 19.34
+    }
+   ],
+   "spoken": "Links das Lebkuchen-Dorf und der Rentier-Stall.",
+   "start": 16.73,
+   "end": 19.34
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Rechts",
+     "spoken": "Rechts",
+     "color": null,
+     "group": 0,
+     "start": 19.56,
+     "end": 19.79
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 19.79,
+     "end": 19.999
+    },
+    {
+     "display": "Zuckerstangen-Wald",
+     "spoken": "Zuckerstangen-Wald",
+     "color": null,
+     "group": 0,
+     "start": 19.999,
+     "end": 21.054
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 21.054,
+     "end": 21.24
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 1,
+     "start": 21.49,
+     "end": 21.668
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 1,
+     "start": 21.668,
+     "end": 22.017
+    },
+    {
+     "display": "versteckten",
+     "spoken": "versteckten",
+     "color": null,
+     "group": 1,
+     "start": 22.017,
+     "end": 22.563
+    },
+    {
+     "display": "Lebkuchenmann.",
+     "spoken": "Lebkuchenmann.",
+     "color": null,
+     "group": 1,
+     "start": 22.563,
+     "end": 23.28
+    }
+   ],
+   "spoken": "Rechts der Zuckerstangen-Wald – mit einem versteckten Lebkuchenmann.",
+   "start": 19.56,
+   "end": 23.28
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Dazu",
+     "spoken": "Dazu",
+     "color": null,
+     "group": 0,
+     "start": 23.5,
+     "end": 23.871
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 23.871,
+     "end": 24.063
+    },
+    {
+     "display": "Rodelhügel,",
+     "spoken": "Rodelhügel,",
+     "color": null,
+     "group": 0,
+     "start": 24.063,
+     "end": 24.818
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 24.818,
+     "end": 25.01
+    },
+    {
+     "display": "Karussell",
+     "spoken": "Karussell",
+     "color": null,
+     "group": 1,
+     "start": 25.01,
+     "end": 25.587
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 25.587,
+     "end": 25.779
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 25.779,
+     "end": 26.15
+    },
+    {
+     "display": "Eislaufbahn.",
+     "spoken": "Eislaufbahn.",
+     "color": null,
+     "group": 2,
+     "start": 26.15,
+     "end": 26.74
+    }
+   ],
+   "spoken": "Dazu ein Rodelhügel, ein Karussell und eine Eislaufbahn.",
+   "start": 23.5,
+   "end": 26.74
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Ein",
+     "spoken": "Ein",
+     "color": null,
+     "group": 0,
+     "start": 26.96,
+     "end": 27.207
+    },
+    {
+     "display": "Weihnachtsmarkt",
+     "spoken": "Weihnachtsmarkt",
+     "color": null,
+     "group": 0,
+     "start": 27.207,
+     "end": 28.0
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 1,
+     "start": 28.0,
+     "end": 28.246
+    },
+    {
+     "display": "Glühpunsch",
+     "spoken": "Glühpunsch",
+     "color": null,
+     "group": 1,
+     "start": 28.246,
+     "end": 28.775
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 28.775,
+     "end": 29.022
+    },
+    {
+     "display": "heißem",
+     "spoken": "heißem",
+     "color": null,
+     "group": 1,
+     "start": 29.022,
+     "end": 29.515
+    },
+    {
+     "display": "Kakao.",
+     "spoken": "Kakao.",
+     "color": null,
+     "group": 1,
+     "start": 29.515,
+     "end": 30.0
+    }
+   ],
+   "spoken": "Ein Weihnachtsmarkt mit Glühpunsch und heißem Kakao.",
+   "start": 26.96,
+   "end": 30.0
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Unter",
+     "spoken": "Unter",
+     "color": null,
+     "group": 0,
+     "start": 30.22,
+     "end": 30.674
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 0,
+     "start": 30.674,
+     "end": 30.905
+    },
+    {
+     "display": "Baum",
+     "spoken": "Baum",
+     "color": null,
+     "group": 0,
+     "start": 30.905,
+     "end": 31.144
+    },
+    {
+     "display": "wartet",
+     "spoken": "wartet",
+     "color": null,
+     "group": 0,
+     "start": 31.144,
+     "end": 31.606
+    },
+    {
+     "display": "jeden",
+     "spoken": "jeden",
+     "color": null,
+     "group": 1,
+     "start": 31.606,
+     "end": 32.06
+    },
+    {
+     "display": "Tag",
+     "spoken": "Tag",
+     "color": null,
+     "group": 1,
+     "start": 32.06,
+     "end": 32.291
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 32.291,
+     "end": 32.522
+    },
+    {
+     "display": "Geschenk.",
+     "spoken": "Geschenk.",
+     "color": null,
+     "group": 1,
+     "start": 32.522,
+     "end": 33.0
+    }
+   ],
+   "spoken": "Unter dem Baum wartet jeden Tag ein Geschenk.",
+   "start": 30.22,
+   "end": 33.0
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 33.22,
+     "end": 33.386
+    },
+    {
+     "display": "Fähre",
+     "spoken": "Fähre",
+     "color": null,
+     "group": 0,
+     "start": 33.386,
+     "end": 33.711
+    },
+    {
+     "display": "bringt",
+     "spoken": "bringt",
+     "color": null,
+     "group": 0,
+     "start": 33.711,
+     "end": 33.895
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 0,
+     "start": 33.895,
+     "end": 34.066
+    },
+    {
+     "display": "hin",
+     "spoken": "hin",
+     "color": null,
+     "group": 0,
+     "start": 34.066,
+     "end": 34.232
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 34.232,
+     "end": 34.38
+    },
+    {
+     "display": "kostenlos,",
+     "spoken": "kostenlos,",
+     "color": null,
+     "group": 1,
+     "start": 34.63,
+     "end": 35.25
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 1,
+     "start": 35.39,
+     "end": 35.574
+    },
+    {
+     "display": "ganzen",
+     "spoken": "ganzen",
+     "color": null,
+     "group": 1,
+     "start": 35.574,
+     "end": 35.943
+    },
+    {
+     "display": "Dezember.",
+     "spoken": "Dezember.",
+     "color": null,
+     "group": 1,
+     "start": 35.943,
+     "end": 36.49
+    }
+   ],
+   "spoken": "Die Fähre bringt euch hin – kostenlos, den ganzen Dezember.",
+   "start": 33.22,
+   "end": 36.49
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Ab",
+     "spoken": "Ab",
+     "color": null,
+     "group": 0,
+     "start": 36.71,
+     "end": 36.884
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": null,
+     "group": 0,
+     "start": 36.884,
+     "end": 37.252
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 37.252,
+     "end": 37.794
+    },
+    {
+     "display": "könnt",
+     "spoken": "könnt",
+     "color": null,
+     "group": 1,
+     "start": 37.794,
+     "end": 37.988
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 1,
+     "start": 37.988,
+     "end": 38.169
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 38.169,
+     "end": 38.349
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 1,
+     "start": 38.349,
+     "end": 38.704
+    },
+    {
+     "display": "selbst",
+     "spoken": "selbst",
+     "color": null,
+     "group": 1,
+     "start": 38.704,
+     "end": 38.904
+    },
+    {
+     "display": "erkunden.",
+     "spoken": "erkunden.",
+     "color": null,
+     "group": 1,
+     "start": 38.904,
+     "end": 39.44
+    }
+   ],
+   "spoken": "Ab tausend Bewohnern könnt ihr die Insel selbst erkunden.",
+   "start": 36.71,
+   "end": 39.44
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "Folgt",
+     "spoken": "Folgt",
+     "color": null,
+     "group": 0,
+     "start": 39.66,
+     "end": 39.924
+    },
+    {
+     "display": "mir,",
+     "spoken": "mir,",
+     "color": null,
+     "group": 0,
+     "start": 39.924,
+     "end": 40.17
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 0,
+     "start": 40.42,
+     "end": 40.575
+    },
+    {
+     "display": "zieht",
+     "spoken": "zieht",
+     "color": null,
+     "group": 0,
+     "start": 40.575,
+     "end": 40.736
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 40.736,
+     "end": 40.886
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 40.886,
+     "end": 41.036
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 41.036,
+     "end": 41.17
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 41.42,
+     "end": 41.591
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 41.591,
+     "end": 41.934
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 1,
+     "start": 41.934,
+     "end": 42.284
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 1,
+     "start": 42.284,
+     "end": 42.461
+    },
+    {
+     "display": "eurem",
+     "spoken": "eurem",
+     "color": null,
+     "group": 1,
+     "start": 42.461,
+     "end": 42.811
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": null,
+     "group": 1,
+     "start": 42.811,
+     "end": 43.16
+    }
+   ],
+   "spoken": "Folgt mir, dann zieht ihr ein – in eine Hütte mit eurem Namen.",
+   "start": 39.66,
+   "end": 43.16
+  },
+  {
+   "scene": "s01",
+   "id": "L15",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 43.38,
+     "end": 43.537
+    },
+    {
+     "display": "kommentiert:",
+     "spoken": "kommentiert:",
+     "color": null,
+     "group": 0,
+     "start": 43.537,
+     "end": 44.02
+    },
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 1,
+     "start": 44.27,
+     "end": 44.503
+    },
+    {
+     "display": "bauen",
+     "spoken": "bauen",
+     "color": null,
+     "group": 1,
+     "start": 44.503,
+     "end": 44.752
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 1,
+     "start": 44.752,
+     "end": 44.985
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 1,
+     "start": 44.985,
+     "end": 45.218
+    },
+    {
+     "display": "Nächstes?",
+     "spoken": "Nächstes?",
+     "color": null,
+     "group": 1,
+     "start": 45.218,
+     "end": 45.7
+    }
+   ],
+   "spoken": "Und kommentiert: Was bauen wir als Nächstes?",
+   "start": 43.38,
+   "end": 45.7
+  }
+ ]
+}
