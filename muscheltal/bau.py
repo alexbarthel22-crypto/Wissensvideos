@@ -724,7 +724,8 @@ def baue(rows, out):
     lib = os.path.join(HIER, "netlify", "lib")
     os.makedirs(lib, exist_ok=True)
     with open(os.path.join(lib, "jobs.mjs"), "w", encoding="utf-8") as f:
-        f.write("// automatisch aus daten/insel.json erzeugt (bau.py) – nicht von Hand ändern\nexport const JOBS = " + json.dumps({k.lower().lstrip("@"): v for k, v in insel.get("jobs", {}).items()}, ensure_ascii=False) + ";\n")
+        f.write("// automatisch aus daten/insel.json erzeugt (bau.py) – nicht von Hand ändern\nexport const JOBS = " + json.dumps({k.lower().lstrip("@"): v for k, v in insel.get("jobs", {}).items()}, ensure_ascii=False) + ";\n"
+                + "export const PALASTFEST = " + json.dumps(insel.get("palastfest") or {}, ensure_ascii=False) + ";\n")  # 🎉 Feier-Stunde am Palast (Start in Berliner Zeit)
     # aktuelle Bewohner für die Server-Funktionen (Rangliste zeigt nur, wer noch da ist)
     # Geheimcodes aus den Videos: nur für den Server (nicht in die öffentliche Seite)
     try:

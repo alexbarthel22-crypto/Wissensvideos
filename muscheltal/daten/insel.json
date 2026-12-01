@@ -117,6 +117,11 @@
   },
   "start": "2026-11-08",
   "tag_aktuell": 9,
+  "palastfest": {
+    "start": null,
+    "dauer": 60,
+    "info": "Neuwahl & Jobwechsel"
+  },
   "ereignisse": [
     [
       "30.11.2026",
