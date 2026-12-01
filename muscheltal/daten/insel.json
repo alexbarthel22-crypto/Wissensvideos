@@ -119,6 +119,12 @@
   "tag_aktuell": 9,
   "ereignisse": [
     [
+      "30.11.2026",
+      "🎖️",
+      "Neue Ämter: @.rindayo2 & @t1i059",
+      "Live im Video ausgelost: @.rindayo2 ist neue Bürgermeister/in und @t1i059 leitet den Muschelpalast – bis 7.12. Danke an @luana.mus1c für die Amtszeit!"
+    ],
+    [
       "1.12.2026",
       "🎣",
       "Angeln alle 6 Stunden",
@@ -434,6 +440,16 @@
     }
   ],
   "jobs": {
+    ".rindayo2": [
+      "Bürgermeister/in",
+      "Muschelpalast",
+      "2026-12-07T12:00"
+    ],
+    "t1i059": [
+      "Palast-Leitung",
+      "Muschelpalast",
+      "2026-12-07T12:00"
+    ],
     "luana.mus1c": [
       "Bürgermeister/in",
       "Muschelpalast",

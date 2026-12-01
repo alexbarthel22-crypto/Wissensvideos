@@ -653,12 +653,12 @@ def berufe(sauber, insel, out):
     for n, job in (insel.get("jobs") or {}).items():
         beruf, ort, bis = (list(job) + [None])[:3]
         if n.lower() in nr and bis_ok(bis):
-            orte.setdefault(ort, []).append((beruf, n, bis))
+            orte.setdefault("Muschelpalast" if beruf in ("Bürgermeisterin", "Bürgermeister", "Bürgermeister/in", "Palast-Leitung") else ort, []).append((beruf, n, bis))  # Ämter immer ganz oben (Palast)
     rang = {"Bürgermeisterin": 0, "Bürgermeister": 0, "Bürgermeister/in": 0, "Leitung": 1, "Palast-Leitung": 1}
     teile = []
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
-        li = "".join(f'<a class="p{" chef" if x[0] in rang else ""}" data-s="{H.escape((x[1] + " " + x[0]).lower())}" href="./?n={quote("@" + x[1])}"{f' data-bis="{x[2]}"' if x[2] else ""}><b>{H.escape("👑 " if x[0] == "Palast-Leitung" else "⭐ " if rang.get(x[0]) == 1 else "🎖️ " if rang.get(x[0]) == 0 else "")}@{H.escape(x[1])}</b><span>{H.escape(x[0])}{H.escape(" · bis Mo " + ".".join(str(int(t)) for t in reversed(x[2][:10].split("-")[1:])) + "." + (", " + str(int(x[2][11:13])) + " Uhr" if len(x[2]) > 10 else "")) if x[2] else ""}</span></a>' for x in leute)
+        li = "".join(f'<a class="p{" chef" if x[0] in rang else ""}" data-s="{H.escape((x[1] + " " + x[0]).lower())}" href="./?n={quote("@" + x[1])}"{f' data-bis="{x[2]}"' if x[2] else ""}><b>{H.escape("👑 " if x[0] == "Palast-Leitung" else "⭐ " if rang.get(x[0]) == 1 else "🎖️ " if rang.get(x[0]) == 0 else "")}@{H.escape(x[1])}</b><span>{H.escape(x[0])}{H.escape(" · bis Mo " + ".".join(str(int(t)) for t in reversed(x[2][:10].split("-")[1:])) + "." + (", " + str(int(x[2][11:13])) + " Uhr" if len(x[2]) > 10 else "")) if x[2] else ""}</span>{'<small class="zus">📜 Zu jedem Wochenanfang eine Amtshandlung</small>' if rang.get(x[0]) == 0 else ""}</a>' for x in leute)
         teile.append(f'<section data-ort="{H.escape(ort.lower())}"><a class="ort" href="./?ort={quote(ort)}">{emo.get(ort, "📍")} {H.escape(ort)} <small>auf der Karte ansehen →</small></a><div class="pl">{li}</div></section>')
     seite = head + "\n" + keep + """
 .hint{background:#fff;border:3px dashed var(--ink);border-radius:18px;padding:14px;margin:4px 0 18px;font-weight:800;text-align:center}
@@ -671,6 +671,7 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .p b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .p span{flex:none;font-size:14px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:2px 10px}
 .p.chef span{background:var(--hib)}
+.p .zus{flex-basis:100%;font-size:13px;font-weight:800;color:#7a5a45}
 .such{position:relative;margin:0 0 16px}.such input{width:100%;font:800 17px var(--f);padding:13px 44px 13px 44px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);outline:none;color:var(--ink)}
 .such:before{content:"🔎";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
 .such button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f0e2c8;border-radius:50%;width:28px;height:28px;font:900 15px var(--f);cursor:pointer;color:var(--ink)}
