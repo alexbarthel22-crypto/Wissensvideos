@@ -85,10 +85,10 @@ async function spieler() {
     const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v;
     if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; }
     else if (art === "quest") p.aufgaben++; else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") p.einladungen++;
-    else if (art === "erf" && v > 0) (EK[n] = EK[n] || new Set()).add(id);
+    else if (art === "erf" && v > 0 && id !== "ERSTER" && id !== "GRUENDER") (EK[n] = EK[n] || new Set()).add(id);
     else if (art === "euro") { const q = Object.values(PAKETE).find(x => x.muscheln === v); p.euro += q ? q.cent : 0; }
   }
-  for (const k of await liste(es, "e/")) { const [, n, K] = k.split("/"); if (P[n]) (EK[n] = EK[n] || new Set()).add(K); }
+  for (const k of await liste(es, "e/")) { const [, n, K] = k.split("/"); if (P[n] && K !== "ERSTER" && K !== "GRUENDER") (EK[n] = EK[n] || new Set()).add(K); }
   for (const [n, s] of Object.entries(EK)) if (P[n]) { P[n].erfolge = s.size; P[n].erfolgListe = [...s].sort(); }
   for (const [n, s] of Object.entries(tage)) { let d = [...s].sort().pop(), z = 0; while (s.has(d)) { z++; const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - 1); d = t.toISOString().slice(0, 10); } P[n].serie = z; }
   return Object.values(P).sort((a, b) => (b.letzter > a.letzter ? 1 : b.letzter < a.letzter ? -1 : b.stand - a.stand));
@@ -96,8 +96,8 @@ async function spieler() {
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
 let LEER2 = null;
 async function leeren2(store) {
-  if (await store.get("x/bereinigt/voll-6")) return;// voll-6: erneut nach den Tests vom 23./24.11.
-  await store.set("x/bereinigt/voll-2", String(Date.now())); await store.set("x/bereinigt/voll-3", String(Date.now())); await store.set("x/bereinigt/voll-4", String(Date.now())); await store.set("x/bereinigt/voll-5", String(Date.now())); await store.set("x/bereinigt/voll-6", String(Date.now()));
+  if (await store.get("x/bereinigt/voll-7")) return;// voll-7: erneut nach den Tests vom 30.11./1.12.
+  await store.set("x/bereinigt/voll-2", String(Date.now())); await store.set("x/bereinigt/voll-3", String(Date.now())); await store.set("x/bereinigt/voll-4", String(Date.now())); await store.set("x/bereinigt/voll-5", String(Date.now())); await store.set("x/bereinigt/voll-6", String(Date.now())); await store.set("x/bereinigt/voll-7", String(Date.now()));
   for (const k of [...await liste(store, "s/"), ...await liste(store, "agg/")]) await store.delete(k);
 }
 export default async (req) => {

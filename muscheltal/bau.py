@@ -509,8 +509,9 @@ def bauprojekte(sauber, insel, out):
         ist = max(0, min(b["preis"], rest)); rest -= b["preis"]
         pr = min(100, round(ist * 100 / b["preis"]))
         ort = "am Steg der Haupt-Insel" if b.get("ort") == "steg" else "auf der " + (insel["inseln"][int(b["key"].split(":")[0])]["name"] if b.get("key") else "Haupt-Insel")
-        teile.append(f'''<a class="bp" data-preis="{b["preis"]}" href="./?ort={quote(b["name"])}"><div class="kopf"><span class="em">{H.escape(b.get("emoji", "🏗️"))}</span><div><b>{H.escape(b["name"])}</b><small>{H.escape(ort)}</small></div></div>
-<div class="bar"><i style="width:{pr}%"></i></div><div class="zl"><span class="ist">{tz(ist)} von {tz(b["preis"])} 🐚</span><span class="noch">noch {tz(b["preis"] - ist)} 🐚</span></div><u>📍 Auf der Karte ansehen →</u></a>''')
+        zk = re.sub(r"[^0-9a-zA-Z_-]", "", str(b.get("key") or b["name"]).replace(":", "_", 1).replace(",", "_", 1))  # wie zielKey() in vorlage.html
+        teile.append(f'''<div class="bp" data-preis="{b["preis"]}" data-z="{zk}"><div class="kopf"><span class="em">{H.escape(b.get("emoji", "🏗️"))}</span><div><b>{H.escape(b["name"])}</b><small>{H.escape(ort)}</small></div></div>
+<div class="bar"><i style="width:{pr}%"></i></div><div class="zl"><span class="ist">{tz(ist)} von {tz(b["preis"])} 🐚</span><span class="noch">noch {tz(b["preis"] - ist)} 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden={zk}">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort={quote(b["name"])}">📍 Auf der Karte ansehen →</a></div></div>''')
     leer = '<p class="hint">Gerade wird nichts gebaut. Neue Projekte kommen bald!</p>' if not teile else ""
     seite = head + "\n" + keep + """
 .hint{background:#fff;border:3px dashed var(--ink);border-radius:18px;padding:14px;margin:4px 0 18px;font-weight:800;text-align:center}
@@ -523,19 +524,25 @@ def bauprojekte(sauber, insel, out):
 .bar{height:14px;background:#f0e2c8;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:12px 0 6px}
 .bar i{display:block;height:100%;background:#2e9e5b}
 .zl{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:900}
-.bp u{display:block;margin-top:8px;font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
+.bpk{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.spb{display:block;text-align:center;background:#ffd23f;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px;font-weight:900;font-size:16px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.spb[hidden]{display:none}
+.kl{font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
+@media (min-width:900px){main{max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}main>.shint,main>.hint,main>.cta{grid-column:1/-1}}
+.shint{font-size:13px;font-weight:800;color:#7a5a2b;text-align:center;margin:0 0 16px}
 </style>
 </head>
 <body>
-<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird – bezahlt aus der Inselkasse, der Reihe nach. Jeder neue Bewohner bringt 5 🐚, Spenden helfen mit. Tipp auf ein Projekt, um auf der Karte hinzukommen.</p>
+<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird. Jeder neue Bewohner bringt 5 🐚 in die Inselkasse – die bezahlt zuerst das oberste Projekt, dann das nächste. Mit einer Spende entscheidest du selbst, welches Projekt deine Muscheln bekommt.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
-""" + leer + "\n".join(teile) + """
+""" + ('<p class="shint">Such dir aus, wohin deine Muscheln gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
 fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,""" + str(basis) + """+d.bonus);const f=x=>x.toLocaleString('de-DE');
-document.querySelectorAll('.bp[data-preis]').forEach(a=>{const p=+a.dataset.preis,i=Math.max(0,Math.min(p,k));k-=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});}).catch(()=>{});</script>
+const Z=d.ziel||{},B=[...document.querySelectorAll('.bp[data-preis]')];B.forEach(a=>{k-=Math.min(+a.dataset.preis,Z[a.dataset.z]||0);});
+B.forEach(a=>{const p=+a.dataset.preis,z=Math.min(p,Z[a.dataset.z]||0),t=Math.max(0,Math.min(p-z,k)),i=z+t;k-=t;const sb=a.querySelector('.spb');if(sb)sb.hidden=i>=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});}).catch(()=>{});</script>
 </body>
 </html>
 """

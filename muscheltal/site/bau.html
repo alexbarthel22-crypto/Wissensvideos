@@ -29,20 +29,28 @@ main{max-width:720px}
 .bar{height:14px;background:#f0e2c8;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:12px 0 6px}
 .bar i{display:block;height:100%;background:#2e9e5b}
 .zl{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:900}
-.bp u{display:block;margin-top:8px;font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
+.bpk{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.spb{display:block;text-align:center;background:#ffd23f;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px;font-weight:900;font-size:16px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.spb[hidden]{display:none}
+.kl{font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
+@media (min-width:900px){main{max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}main>.shint,main>.hint,main>.cta{grid-column:1/-1}}
+.shint{font-size:13px;font-weight:800;color:#7a5a2b;text-align:center;margin:0 0 16px}
 </style>
 <style>@view-transition{navigation:auto}</style></head>
 <body>
-<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird – bezahlt aus der Inselkasse, der Reihe nach. Jeder neue Bewohner bringt 5 🐚, Spenden helfen mit. Tipp auf ein Projekt, um auf der Karte hinzukommen.</p>
+<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird. Jeder neue Bewohner bringt 5 🐚 in die Inselkasse – die bezahlt zuerst das oberste Projekt, dann das nächste. Mit einer Spende entscheidest du selbst, welches Projekt deine Muscheln bekommt.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
-<a class="bp" data-preis="1750" href="./?ort=Hotel%20Sandkorn"><div class="kopf"><span class="em">🏨</span><div><b>Hotel Sandkorn</b><small>auf der Haupt-Insel</small></div></div>
-<div class="bar"><i style="width:65%"></i></div><div class="zl"><span class="ist">1.135 von 1.750 🐚</span><span class="noch">noch 615 🐚</span></div><u>📍 Auf der Karte ansehen →</u></a>
+<p class="shint">Such dir aus, wohin deine Muscheln gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p><div class="bp" data-preis="1750" data-z="0_0_-3"><div class="kopf"><span class="em">🏨</span><div><b>Hotel Sandkorn</b><small>auf der Haupt-Insel</small></div></div>
+<div class="bar"><i style="width:70%"></i></div><div class="zl"><span class="ist">1.225 von 1.750 🐚</span><span class="noch">noch 525 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden=0_0_-3">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort=Hotel%20Sandkorn">📍 Auf der Karte ansehen →</a></div></div>
+<div class="bp" data-preis="1650" data-z="1_2_-3"><div class="kopf"><span class="em">🛋️</span><div><b>Möbel &amp; Möwen</b><small>auf der Kokos-Küste</small></div></div>
+<div class="bar"><i style="width:0%"></i></div><div class="zl"><span class="ist">0 von 1.650 🐚</span><span class="noch">noch 1.650 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden=1_2_-3">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort=M%C3%B6bel%20%26%20M%C3%B6wen">📍 Auf der Karte ansehen →</a></div></div>
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
-fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,1135+d.bonus);const f=x=>x.toLocaleString('de-DE');
-document.querySelectorAll('.bp[data-preis]').forEach(a=>{const p=+a.dataset.preis,i=Math.max(0,Math.min(p,k));k-=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});}).catch(()=>{});</script>
+fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,1225+d.bonus);const f=x=>x.toLocaleString('de-DE');
+const Z=d.ziel||{},B=[...document.querySelectorAll('.bp[data-preis]')];B.forEach(a=>{k-=Math.min(+a.dataset.preis,Z[a.dataset.z]||0);});
+B.forEach(a=>{const p=+a.dataset.preis,z=Math.min(p,Z[a.dataset.z]||0),t=Math.max(0,Math.min(p-z,k)),i=z+t;k-=t;const sb=a.querySelector('.spb');if(sb)sb.hidden=i>=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});}).catch(()=>{});</script>
 <script>(()=>{const done=new Set(),pre=u=>{if(done.has(u))return;done.add(u);try{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);fetch(u,{credentials:'same-origin'}).catch(()=>{});}catch(e){}};
 const h=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)pre(u.pathname);};
 addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,{passive:true});addEventListener('touchstart',h,{passive:true});

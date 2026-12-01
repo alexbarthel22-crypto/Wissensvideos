@@ -17,8 +17,10 @@ const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includ
 const mitCookie = (res, nm, token) => { res.headers.append("set-cookie", "mt-k=" + encodeURIComponent(nm + "|" + token) + "; Max-Age=157680000; Path=/api/muscheln; HttpOnly; Secure; SameSite=Lax"); return res; };
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const NAME = /^@[a-z0-9._]{1,40}$/;
-const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER"]);
-const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "sunkenpearl", "angeln_sp", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "seestern", "geheimtuer"]);
+const DEZEMBER = () => process.env.ADVENT_TEST === "1" || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric" }).format(new Date()) === "12";// 🎄 Winter-Herz nur im Dezember
+const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
+const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA"]);
+const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "sunkenpearl", "angeln_sp", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "seestern", "geheimtuer", "advent"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
 // 🎣 Angelstellen: je Insel 15 eigene Fänge in den Güteklassen 0 Gewöhnlich … 8 Kosmisch (kein Einzigartig). Manche beißen nur zu
 // bestimmter Tageszeit (Berlin) oder bei bestimmtem Wetter (Hamburg, vom Server geprüft). Nur selten gibt es zusätzlich 1–3 Muscheln.
@@ -85,6 +87,20 @@ function job(nm) {
   return { beruf: j[0] || "", ort: o, z };
 }
 // Kontobuch lesen: Einträge mit Art, Kennung, Betrag
+// 🎣 letzter Fang an einer Angelstelle: { f: Fisch, t: Zeit (ms) } – alte Fänge ohne Zeit zählen ab Mitternacht ihres Tages
+const ANGEL_PAUSE = 6 * 3600 * 1000;
+function angelLetzt(B, i) {
+  let best = { f: null, t: 0 };
+  for (const e of B) {
+    if (e.art !== "angeln") continue;
+    const u = e.id.indexOf("_"), tg = e.id.slice(0, u), st = Number(tg.slice(tg.lastIndexOf("-") + 1));
+    if (st !== i) continue;
+    const [f, ms] = e.id.slice(u + 1).split("~"), t = ms ? Number(ms) : (Date.parse(tg.slice(0, 10) + "T00:00:00+01:00") || 0);
+    if (t > best.t) best = { f, t };
+  }
+  return best;
+}
+const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
 async function buch(store, nm) {
   return (await liste(store, "b/" + nm + "/")).map(k => { const [, , art, id, a] = k.split("/"); return { art, id, a: Number(a) || 0 }; });
 }
@@ -352,12 +368,13 @@ async function liveErf(store, nm) { return (await store.get("live/" + nm)) ? awa
 // die Rangliste soll aber sofort da sein
 let RANGC = { t: 0, d: null };
 // 🏅 Erfolge-Rangliste: verschiedene Erfolge je beanspruchtem Namen (Server- und Browser-Erfolge, jeder einmal), 60 s zwischengespeichert
+const NICHT_RANG = new Set(["ERSTER", "GRUENDER"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
 let ERFC = { t: 0, d: null };
 async function erfDaten(store) {
   if (ERFC.d && Date.now() - ERFC.t < 60000) return ERFC.d;
   const claimed = new Set((await liste(store, "c/")).map(k => k.slice(2))), E = {};
-  for (const k of await liste(store, "b/")) { const [, n, art, id] = k.split("/"); if (art === "erf" && claimed.has(n)) (E[n] = E[n] || new Set()).add(id); }
-  for (const k of await liste(getStore("erfolge"), "e/")) { const [, n, K] = k.split("/"); if (claimed.has(n)) (E[n] = E[n] || new Set()).add(K); }
+  for (const k of await liste(store, "b/")) { const [, n, art, id] = k.split("/"); if (art === "erf" && claimed.has(n) && !NICHT_RANG.has(id)) (E[n] = E[n] || new Set()).add(id); }
+  for (const k of await liste(getStore("erfolge"), "e/")) { const [, n, K] = k.split("/"); if (claimed.has(n) && !NICHT_RANG.has(K)) (E[n] = E[n] || new Set()).add(K); }
   const order = Object.entries(E).map(([n, s]) => [n, s.size]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   ERFC = { t: Date.now(), d: order }; return order;
 }
@@ -626,6 +643,8 @@ export default async (req) => {
       const alt = JSON.parse((await store.get("q/" + nm + "/" + gestern(heute))) || "null");
       const B = await buch(store, nm), gDone = B.some(e => e.art === "quest" && e.id.startsWith(gestern(heute)));
       q = alt && !gDone ? alt : (Array.isArray(d.vorschlag) ? d.vorschlag.slice(0, 3).map(x => String(x).slice(0, 80)) : []);
+      // 1.12.: Die allerersten Aufgaben nach dem Verknüpfen enthalten immer „Minispiel im Golden Pearl“
+      if (!alt && q.length >= 2 && !q.includes("gpspiel") && !(await liste(store, "q/" + nm + "/")).length) q[1] = "gpspiel";
       if (q.length) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
     return json({ ok: true, quests: q });
@@ -646,6 +665,8 @@ export default async (req) => {
       if ((await es.list({ prefix: pre })).blobs.length) continue;
       await es.set(pre + Date.now(), "1"); await setze("erf", k, 10); neu.push(k);
     }
+    // 1.12.: Erfolg „Tagwerk“ – das erste Mal alle Tages-Aufgaben erledigt
+    if (bonus && await erfGib("TAGWERK")) neu.push("TAGWERK");
     return json({ ok, bonus, neu, anz });
   }
   if (act === "shell") {
@@ -666,6 +687,9 @@ export default async (req) => {
     if (k === "NACHT" && berlinStunde() !== 3) return json({ ok: false, grund: "zeit" });// Nachteule nur zwischen 3 und 4 Uhr
     if (k === "FRUEH" && (berlinStunde() < 6 || berlinStunde() > 9)) return json({ ok: false, grund: "zeit" });// Frühaufsteher: nur rund um den Sonnenaufgang
     if (k === "TIEFSEE" && berlinStunde() >= 8 && berlinStunde() < 16) return json({ ok: false, grund: "zeit" });// Tiefseeblick: nur abends/nachts
+    if (k === "SCHNAPS") { const st = (await buch(store, nm)).reduce((x, e) => x + e.a, 0); if (!(st >= 111 && st <= 999 && st % 111 === 0)) return json({ ok: false, grund: "stand" }); }// Schnapszahl: Kontostand muss gerade stimmen
+    if (k === "LEBKUCHEN" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });// Lebkuchen-Finder: nur im Dezember (Winter-Herz)
+    if (k === "REGENGANG" && !(process.env.RB_TEST === "1" && d.test) && !bedingungOk("regen", await wetterJetzt(), 0)) return json({ ok: false, grund: "wetter" });// Regenspaziergang: nur bei echtem Regen
     return json({ ok: await setze("erf", k, 10) });
   }
   // Tresor des Schöpfers (Schlossinsel): einmalige Verlosung je Name – 3, 5, 7 oder 10 Muscheln (je 25 %)
@@ -743,18 +767,23 @@ export default async (req) => {
     await store.set(k, String(Date.now()));// keine Muscheln – nur gemeinsamer Fortschritt
     return json({ ok: true, n: (await liste(store, "x/sand/" + wo + "/")).length });
   }
-  // 🎣 Angeln: 1 Fang pro Tag (der Server bestimmt den Fisch); jeder Fisch kommt ins Fisch-Album
+  // 🎣 Angeln: 1 Fang alle 6 Stunden je Angelstelle (der Server bestimmt den Fisch); jeder Fisch kommt ins Fisch-Album.
+  // Buchungs-Id: <tag>-<stelle>_<fisch>~<ms> (alte Fänge ohne „~ms“ zählen ab Mitternacht ihres Tages)
   if (act === "angeln") {
     const insel = [1, 2].includes(Number(d.insel)) ? Number(d.insel) : 0, tagId = heute + "-" + insel + "_";
     const B0 = await buch(store, nm);
-    if (B0.some(e => e.art === "angeln" && e.id.startsWith(tagId))) return json({ ok: false, grund: "schon" });
-    const f = await fischZiehen(insel), betrag = zz() < 0.15 ? 1 + Math.floor(zz() * 3) : 0, ok = await setze("angeln", tagId + f, betrag);
+    const ab0 = angelAb(B0, insel);
+    if (ab0 > Date.now()) return json({ ok: false, grund: "schon", ab: ab0 });
+    const f = await fischZiehen(insel), betrag = zz() < 0.15 ? 1 + Math.floor(zz() * 3) : 0, ok = await setze("angeln", tagId + f + "~" + Date.now(), betrag);
     if (ok) await store.set("x/fisch/" + nm + "/" + f, String(Date.now()));
     const erfNeu = [];
     if (ok) { const B1 = await buch(store, nm); if ([0, 1, 2].every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
-      if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG"); }
+      if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
+      { const F = B1.filter(e => e.art === "angeln").map(e => { const u = e.id.indexOf("_"), [ff, ms] = e.id.slice(u + 1).split("~"); return { f: ff, t: ms ? Number(ms) : (Date.parse(e.id.slice(0, 10) + "T00:00:00+01:00") || 0) + Number(e.id.slice(11, u)) }; }).sort((a, b) => b.t - a.t);/* alte Fänge ohne Zeit: Mitternacht + Stellen-Nr. (eindeutige Reihenfolge) */
+        if (F.length >= 2 && F[0].f === f && F[1].f === f && (await erfGib("DEJAVU"))) erfNeu.push("DEJAVU"); }// 1.12.: „Déjà-vu“ – zweimal hintereinander derselbe Fisch
+      { const hh = berlinStunde(); if (hh >= 6 && hh < 8 && (await erfGib("FRUEHANGEL"))) erfNeu.push("FRUEHANGEL"); } }// 1.12.: „Frühe Angel“ – zwischen 6 und 8 Uhr gefangen
     const B = await buch(store, nm);
-    return json({ ok, erfNeu, grund: ok ? null : "schon", fisch: ok ? f : null, betrag: ok ? betrag : 0, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]) });
+    return json({ ok, erfNeu, grund: ok ? null : "schon", ab: angelAb(B, insel), fisch: ok ? f : null, betrag: ok ? betrag : 0, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]) });
   }
   // 🌪️ Sturm-Treibgut: nur bei echtem Sturm (Gewitter oder Wind ab 35 km/h); Kiste = Stunde*100 + Insel*10 + Nr (aktuelle/letzte Stunde), je Kiste einmal, höchstens 6 pro Tag.
   // Inhalt wird hier gezogen: 50 % leer, 40 % 1–3 🐚, 10 % Fundstück fürs Fisch-Album (falls alle schon da: 3 🐚). 5 an einem Tag = Erfolg „Sturmjäger“.
@@ -782,7 +811,7 @@ export default async (req) => {
     let L = null; try { L = JSON.parse((await store.get("x/spielletzt/" + nm)) || "null"); } catch (e) {}
     if (!L || Date.now() - L.t > 30 * 60000) return json({ ok: false, grund: "lauf" });
     if (L.duell) return json({ ok: true, id: L.duell, k: L.k, s: L.s });// derselbe Lauf = dasselbe Duell (mehrfach tippen erzeugt keine neuen)
-    if ((await liste(store, "x/duellvon/" + nm + "/" + heute + "-")).length >= 20) return json({ ok: false, grund: "genug" });
+    if ((await liste(store, "x/duellvon/" + nm + "/" + heute + "-")).length >= 100) return json({ ok: false, grund: "genug" });// 1.12.: wird nach jedem Lauf im Hintergrund vorbereitet (zum sofortigen Teilen) – daher großzügiges Tageslimit
     const id = Math.random().toString(36).slice(2, 10);
     await store.set("x/duell/" + id, JSON.stringify({ k: L.k, seed: L.seed, s: L.s, von: nm, t: Date.now() })); await store.set("x/duellvon/" + nm + "/" + heute + "-" + id, id);
     await store.set("x/spielletzt/" + nm, JSON.stringify({ ...L, duell: id }));
@@ -826,6 +855,7 @@ export default async (req) => {
     try { await store.set("x/spielt/" + nm + "/" + k, "1"); if ((await liste(store, "x/spielt/" + nm + "/")).length >= Object.keys(SPIELE).length && (await erfGib("ALLROUNDER"))) erfNeu.push("ALLROUNDER");
       const ak = "x/spielbest/" + nm + "/" + k, ab = await store.get(ak), aw = ab === null ? null : Number(ab);
       if (aw === null || (k === "memory" ? s < aw : s > aw)) { await store.set(ak, String(s)); if (aw !== null) { const rk = "x/rekorde/" + nm, rn = (Number(await store.get(rk)) || 0) + 1; await store.set(rk, String(rn)); if (rn >= 5 && (await erfGib("REKORD"))) erfNeu.push("REKORD"); } } } catch (e) {}
+    try { if (duell && duell.gewonnen && (await erfGib("DUELLANT"))) erfNeu.push("DUELLANT"); } catch (e) {}// 1.12.: erstes gewonnenes Duell
     return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: platz || null, duell });
   }
   if (act === "geschenk") {
@@ -871,6 +901,7 @@ export default async (req) => {
   // 🧩 Sticker-Album: Ort besucht → Sticker (je Ort einmal)
   if (act === "sticker") {
     const id = String(d.id || ""); if (!STICKER.has(id)) return json({ ok: false });
+    if (id === "advent" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });
     if (id.startsWith("ev_")) {// Event-Sticker nur während des Events (Berliner Zeit)
       const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
       const h = +p.hour + p.minute / 60, wd = p.weekday;
@@ -888,8 +919,9 @@ export default async (req) => {
   // ⛵ Bootsfahrt zwischen den Anlegern: zu einer fremden Insel 2 🐚 (gehen in die Inselkasse), nach Hause kostenlos
   if (act === "boot") {
     const nach = Math.floor(Number(d.nach)), ab = INSEL_AB || [];
-    if (nach !== 99 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl (immer erreichbar)
-    const heim = INSEL && INSEL[nm] === nach, preis = heim ? 0 : 2;
+    if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Winter-Herz (nur im Dezember)
+    if (nach !== 99 && nach !== 98 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl (immer erreichbar)
+    const heim = INSEL && INSEL[nm] === nach, preis = heim || nach === 98 ? 0 : 2;// 🎄 Fahrt zum Winter-Herz ist geschenkt
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (preis > stand) return json({ ok: false, grund: "muscheln", stand });
     if (preis) {
@@ -897,13 +929,28 @@ export default async (req) => {
       await store.set("b/" + nm + "/boot/" + id + "/" + (-preis), String(Date.now()));
       await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "-boot/" + preis, "1");
     }
-    return json({ ok: true, preis, stand: stand - preis });
+    // 1.12.: Erfolge „Seebär“ (10 Fahrten) und „Inselhüpfer“ (an einem Tag auf allen offenen Inseln – zählt künftige Inseln automatisch mit)
+    const erfNeu = [];
+    try {
+      await store.set("x/fahrt/" + nm + "/" + Date.now(), String(nach));
+      const fahrten = await liste(store, "x/fahrt/" + nm + "/");
+      if (fahrten.length >= 10 && (await erfGib("SEEBAER"))) erfNeu.push("SEEBAER");
+      if (fahrten.filter(k => tag(Number(k.split("/").pop())) === heute).length >= 5 && (await erfGib("PENDLER"))) erfNeu.push("PENDLER");// 1.12.: „Pendler“ – 5 Fahrten an einem Tag
+      await store.set("x/inseltag/" + nm + "/" + heute + "/" + nach, "1");
+      const da = new Set((await liste(store, "x/inseltag/" + nm + "/" + heute + "/")).map(k => Number(k.split("/").pop())));
+      if (INSEL && INSEL[nm] != null) da.add(INSEL[nm]);
+      const offen = [99, ...(DEZEMBER() ? [98] : []), ...ab.map((a, i) => i).filter(i => BEWOHNER.size > ab[i])];
+      if (offen.every(i => da.has(i)) && (await erfGib("HUEPFER"))) erfNeu.push("HUEPFER");
+    } catch (e) {}
+    return json({ ok: true, preis, stand: stand - preis + erfNeu.length * 10, erfNeu });
   }
   if (act === "spende") {
     const a = Math.floor(Number(d.betrag));
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (!(a >= 1) || a > stand) return json({ ok: false, fehler: "Betrag", stand });
-    const id = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    // 26.11.: Spende gezielt für ein Bauprojekt („ziel“ = Bauplatz-Schlüssel, z. B. 1_2_-3) – Kennung endet dann auf „-Z<ziel>“
+    const ziel = /^[0-9]_-?[0-9]{1,2}_-?[0-9]{1,2}$/.test(String(d.ziel || "")) ? String(d.ziel) : "";
+    const id = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + (ziel ? "-Z" + ziel : "");
     await store.set("b/" + nm + "/spende/" + id + "/" + (-a), String(Date.now()));
     await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "/" + a, "1");
     // Erfolg „Inselfreund“ ab insgesamt 100 gespendeten Muscheln
@@ -913,7 +960,21 @@ export default async (req) => {
       const es = getStore("erfolge"), pre = "e/" + nm + "/FREUND/";
       if (!(await es.list({ prefix: pre })).blobs.length) { await es.set(pre + Date.now(), "1"); freund = true; await setze("erf", "FREUND", 10); }
     }
-    return json({ ok: true, stand: stand - a + (freund ? 10 : 0), gespendet: gesp, freund });
+    const erfNeu = gesp >= 500 && (await erfGib("GROSSHERZ")) ? ["GROSSHERZ"] : [];// 1.12.: „Großes Herz“ ab 500 gespendeten Muscheln
+    return json({ ok: true, stand: stand - a + (freund ? 10 : 0) + erfNeu.length * 10, gespendet: gesp, freund, erfNeu });
+  }
+  // 🎁 Winter-Herz (Dezember): 1× pro Tag ein leuchtendes Geschenk unter dem Baum – an ungeraden Tagen das nächste Stück Weihnachts-Deko (solange nicht alle da sind), sonst Muscheln (5, jeden 7. Tag 10). Kein Zufall.
+  if (act === "advgeschenk") {
+    if (!DEZEMBER()) return json({ ok: false, grund: "zeit" });
+    const B = await buch(store, nm);
+    if (B.some(e => e.art === "advgeschenk" && e.id === heute)) return json({ ok: false, grund: "schon" });
+    const XMAS = ["xmas_tanne", "xmas_geschenke", "xmas_kranz", "xmas_zuckerstange", "xmas_stern", "xmas_nussknacker", "xmas_rentier", "xmas_lichterbogen"];
+    const tagD = Number(String(heute).slice(8, 10)) || 1, naechst = XMAS.find(id => !besitz(B).includes(id));
+    const item = tagD % 2 === 1 && naechst ? naechst : null, betrag = item ? 0 : (tagD % 7 === 0 ? 10 : 5);
+    if (!(await setze("advgeschenk", heute, betrag))) return json({ ok: false, grund: "schon" });
+    if (item) await store.set("b/" + nm + "/kauf/" + heute + "-" + item + "/0", String(Date.now()));
+    const B2 = await buch(store, nm);
+    return json({ ok: true, item, betrag, stand: B2.reduce((x, e) => x + e.a, 0), inv: besitz(B2) });
   }
   if (act === "kauf") {
     const id = String(d.id || ""), it = SHOP.items[id];
@@ -936,6 +997,7 @@ export default async (req) => {
   if (act === "anlegen") {
     // Slot belegen (id) oder leeren (id = null); nur eigene Items
     const slot = String(d.slot || ""), id = d.id ? String(d.id) : null;
+    if (slot === "xmas" && id && !XMASZEIT()) return json({ ok: false, grund: "zeit" });// 🎄 Weihnachts-Platz nur 1.12.–6.1.
     if (!Object.values(SHOP.items).some(v => v[1] === slot)) return json({ ok: false });
     if (id && (!SHOP.items[id] || SHOP.items[id][1] !== slot || !besitz(await buch(store, nm)).includes(id))) return json({ ok: false });
     const a = JSON.parse((await store.get("a/" + nm)) || "{}");
@@ -964,11 +1026,13 @@ export default async (req) => {
     const duelle = [], spielpreise = [], erfNeu = [];
     await Promise.all([["x/duellmeld/", duelle], ["x/preismeld/", spielpreise]].map(async ([pre, A]) => { for (const k of await liste(store, pre + nm + "/")) { try { A.push(JSON.parse(await store.get(k))); } catch (e) {} await store.delete(k); } }));
     for (const k of await liste(store, "x/erfmeld/" + nm + "/")) { erfNeu.push(k.split("/").pop()); await store.delete(k); }
+    { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+      if (Number(p.hour) === 0 && Number(p.minute) < 5 && (await erfGib("MITTERNACHT"))) erfNeu.push("MITTERNACHT"); }// 1.12.: „Mitternachtsmuschel“ – zwischen 0:00 und 0:05 Uhr da
     const B = await buch(store, nm), s = await serie(B);// nach Nachbar-/LIVE-Erfolg, damit deren Buchungen schon drin sind
     const posten = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }))
       .sort((x, y) => (y.id > x.id ? 1 : -1)).slice(0, 60);
     return mitCookie(json({
-      ok: true, pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2].map(i => [i, (B.find(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_")) || {}).id?.split("_")[1] || null])), sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
+      ok: true, advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")

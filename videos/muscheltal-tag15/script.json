@@ -1,0 +1,148 @@
+{
+  "lead_in": 0.0,
+  "bg": "#0a5a92",
+  "captions": {
+    "pop": true,
+    "first_at_zero": false,
+    "left": 60,
+    "right": 190,
+    "size": 92,
+    "bars": true,
+    "color": "rgba(255,255,255,.62)",
+    "first_class": "hook",
+    "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner.hook { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 140px; line-height: 1.04; letter-spacing: .01em; top: -540px; }\n    .inner.hook .bar { background: #ff3d7f !important; padding: .02em .3em .08em; border-radius: .5em; }\n    .inner.hook .w { color: #fff; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; }\n    .inner .w { white-space: nowrap; }",
+    "vary": true,
+    "pop_scale": 1.2,
+    "hook_punch": true,
+    "bar_colors": [
+      "#ff3dbd",
+      "#13c8d8",
+      "#7a3dff"
+    ],
+    "off_scenes": []
+  },
+  "loudness": -9,
+  "pitch": 0,
+  "title": "Muschel-Tal Tag 15 – Live-Wahl Bürgermeister/in + Palast-Leitung, Wünsche bis 1.000",
+  "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Stimme Achird, --speed 1.12) – wie Video 1",
+  "notes": "30.11.: Hook = Live-Wahl (secrets, 742 Bewohner ohne Job/Amt/Sonder-Wohnort, ohne frühere Amtsinhaber): Bürgermeister/in @.rindayo2, Palast-Leitung @t1i059; Bürgermeister/in meldet sich für erste Amtshandlung; 803 Bewohner, noch 197; Appell Kommentare: was soll es noch geben, nur bis 1.000 Abos mitgestalten; Folgen.",
+  "scenes": [
+    {
+      "id": "s01",
+      "tag": "",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "*p:Live-Wahl! / Wer wird der neue / *y:Bürgermeister von *p:Muschel-Tal?"
+        },
+        {
+          "id": "L1a",
+          "text": "*g:Glückwunsch! / Und die *y:Palast-Leitung …",
+          "pause": 0.75
+        },
+        {
+          "id": "L1b",
+          "text": "*g:Glückwunsch!",
+          "pause": 0.75
+        },
+        {
+          "id": "L1c",
+          "text": "*y:Bürgermeister, / *g:melde dich bei mir – / du triffst die *p:erste *p:Amtshandlung!",
+          "pause": 0.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "slot-ticks",
+          "at": "L1:neue",
+          "volume": 0.35
+        },
+        {
+          "name": "jubel",
+          "at": "L1a:Glückwunsch",
+          "volume": 0.4
+        },
+        {
+          "name": "slot-ticks",
+          "at": "L1a:Palast-Leitung",
+          "volume": 0.35
+        },
+        {
+          "name": "jubel",
+          "at": "L1b:Glückwunsch",
+          "volume": 0.4
+        },
+        {
+          "name": "notification",
+          "at": "L1c:melde",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "tag": "",
+      "lines": [
+        {
+          "id": "L2",
+          "text": "Bei *p:1.000|=tausend *p:Bewohnern / *g:startet das *g:Spiel!"
+        },
+        {
+          "id": "L2b",
+          "text": "*y:803|=achthundertdrei sind schon hier – / es fehlen nur noch *y:197|=hundertsiebenundneunzig!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "at": "L2b:803",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "tag": "",
+      "hold": 2.0,
+      "lines": [
+        {
+          "id": "L3",
+          "text": "Was soll es *g:noch auf den *g:Inseln geben, / bevor das *p:Spiel *p:losgeht?"
+        },
+        {
+          "id": "L3b",
+          "text": "Schreib's in die *y:Kommentare!"
+        },
+        {
+          "id": "L3c",
+          "text": "Aber *r:beeil dich: / Nur bis *p:1.000|=tausend *p:Abonnenten / kannst du die Insel *g:mitgestalten!",
+          "pause": 0.2
+        },
+        {
+          "id": "L3d",
+          "text": "*p:Folg mir / und *g:bau mit!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "notification",
+          "at": "L3b:Kommentare",
+          "volume": 0.45
+        },
+        {
+          "name": "alarm",
+          "at": "L3c:beeil",
+          "volume": 0.3
+        }
+      ]
+    }
+  ],
+  "music": {
+    "src": "assets/music/suedsee.wav",
+    "volume": 1
+  },
+  "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+  "bgvideo": {
+    "src": "assets/bg.mp4"
+  }
+}
