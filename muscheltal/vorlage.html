@@ -1747,6 +1747,15 @@ function gpFront(c,x,y,tn){if(!KOKV.open||S*cam.z<=6)return;/* Laternen (Steg + 
 // Laufbereich (nur offene Inseln): Steg + Kopf-Plattform, Füße zählen
 function stegWalk(x,y){for(const g of STEGE){if(!g.v.open)continue;const fx=x-g.s[0],fy=y+4.4-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u<-2||u>g.L+1||Math.abs(w)>g.hw+1)continue;
  if(u<g.L-g.hl)return Math.abs(w)<g.pw-.9?true:null;return Math.abs(w)<g.hw-1.2&&u<g.L-1.2?true:null;}return null;}
+/* Steg-Pfosten mit Themen-Leuchte (auch vor der Figur nachgezeichnet) */
+function stegPostZ(c,g,C,u,w,t,nl){const [px,py]=g.pt(u,w);c.fillStyle=C.post;c.fillRect(px-.4,py-5,.8,5);
+  if(g.th==='kokos'){c.fillStyle='#6b4423';c.beginPath();c.arc(px,py-6,1.3,0,TAU);c.fill();c.fillStyle=nl>.4?'#ffcf70':'#a87a4a';c.fillRect(px-.7,py-6.2,1.4,.4);}
+  else if(g.th==='schild'){c.fillStyle='#3fb36a';c.beginPath();c.ellipse(px,py-6,1.4,1,0,0,TAU);c.fill();c.fillStyle='#2e7d6a';c.beginPath();c.arc(px,py-6,.5,0,TAU);c.fill();}
+  else if(g.th==='vulkan'){const f=REDUCED?1:.8+.3*Math.sin(t*12+u);c.fillStyle='#ff6a1a';c.beginPath();c.ellipse(px,py-6.2,.9,1.6*f,0,0,TAU);c.fill();c.fillStyle='#ffe08a';c.beginPath();c.ellipse(px,py-5.9,.4,.8*f,0,0,TAU);c.fill();}
+  else{c.fillStyle='#fff';c.beginPath();c.arc(px,py-6,1.2,0,TAU);c.fill();c.fillStyle='rgba(255,170,220,.7)';c.beginPath();c.arc(px-.35,py-6.35,.45,0,TAU);c.fill();}}
+/* 🏮 1.12.: Laternen am Steg, die vor der Figur stehen (weiter unten im Bild), über ihr nachzeichnen */
+function stegVorne(c,x,y){const t=REDUCED?0:T,nl=nightLevel(),fy=y+4.4;for(const g of STEGE){const [mx,my]=g.pt(g.L/2,0);if(Math.hypot(mx-x,my-y)>g.L/2+20)continue;const C=STH[g.th];const P=[];for(let u=8;u<g.L-g.hl;u+=12)for(const s2 of[-1,1])P.push([u,s2*g.pw]);for(const s2 of[-1,1]){P.push([g.L-g.hl,s2*g.hw]);P.push([g.L,s2*g.hw]);}
+ for(const [u,w] of P){const [px,py]=g.pt(u,w);if(py>fy&&py-7.5<fy&&Math.abs(px-x)<3.6)stegPostZ(c,g,C,u,w,t,nl);}}}
 function drawStege(c,nl,z,visR){const t=REDUCED?0:T;for(const g of STEGE){const [mx,my]=g.pt(g.L/2,0);if(!visR(mx,my,g.L))continue;const C=STH[g.th];
  // Wellenringe um die Pfähle
  for(const [u,w] of[[g.L*.35,g.pw],[g.L*.35,-g.pw],[g.L-g.hl,g.hw],[g.L-g.hl,-g.hw],[g.L,g.hw],[g.L,-g.hw]]){const [px,py]=g.pt(u,w),ph=((t*.6+u*.05)%1+1)%1;c.strokeStyle=`rgba(255,255,255,${.45*(1-ph)})`;c.lineWidth=.4;c.beginPath();c.ellipse(px,py+2,1.6+ph*3,.7+ph*1.2,0,0,TAU);c.stroke();}
@@ -1770,11 +1779,7 @@ function drawStege(c,nl,z,visR){const t=REDUCED?0:T;for(const g of STEGE){const 
  // aufrechte Pfosten mit Themen-Leuchten
  const posts=[];for(let u=8;u<g.L-g.hl;u+=12)for(const s of[-1,1])posts.push([u,s*g.pw]);for(const s of[-1,1]){posts.push([g.L-g.hl,s*g.hw]);posts.push([g.L,s*g.hw]);}
  posts.sort((p,q)=>g.pt(p[0],p[1])[1]-g.pt(q[0],q[1])[1]);
- for(const [u,w] of posts){const [px,py]=g.pt(u,w);c.fillStyle=C.post;c.fillRect(px-.4,py-5,.8,5);
-  if(g.th==='kokos'){c.fillStyle='#6b4423';c.beginPath();c.arc(px,py-6,1.3,0,TAU);c.fill();c.fillStyle=nl>.4?'#ffcf70':'#a87a4a';c.fillRect(px-.7,py-6.2,1.4,.4);}
-  else if(g.th==='schild'){c.fillStyle='#3fb36a';c.beginPath();c.ellipse(px,py-6,1.4,1,0,0,TAU);c.fill();c.fillStyle='#2e7d6a';c.beginPath();c.arc(px,py-6,.5,0,TAU);c.fill();}
-  else if(g.th==='vulkan'){const f=REDUCED?1:.8+.3*Math.sin(t*12+u);c.fillStyle='#ff6a1a';c.beginPath();c.ellipse(px,py-6.2,.9,1.6*f,0,0,TAU);c.fill();c.fillStyle='#ffe08a';c.beginPath();c.ellipse(px,py-5.9,.4,.8*f,0,0,TAU);c.fill();}
-  else{c.fillStyle='#fff';c.beginPath();c.arc(px,py-6,1.2,0,TAU);c.fill();c.fillStyle='rgba(255,170,220,.7)';c.beginPath();c.arc(px-.35,py-6.35,.45,0,TAU);c.fill();}}
+ for(const [u,w] of posts)stegPostZ(c,g,C,u,w,t,nl);
  // Themen-Deko am Kopf
  {const [hx,hy]=g.pt(g.L-g.hl/2,0);
   if(g.th==='kokos'){for(const s of[-1,1]){const [px,py]=g.pt(g.L-g.hl+3,s*(g.hw-2.4));palm(c,{x:px,y:py-2,s:.6,ph:s});}c.fillStyle='#6b4423';for(const [dx,dy] of[[0,0],[1.2,.3],[.6,-.7]]){c.beginPath();c.arc(hx+4+dx,hy+3+dy,.75,0,TAU);c.fill();}}
@@ -6494,7 +6499,7 @@ function walkerFig(c,occ){const L=WK.L,x=WK.x,y=WK.y;
  /* ⛸️ Schlittschuhe: auf der Eisbahn bekommt die Figur weiße Stiefel mit silberner Kufe */
  if(WK.mode==='walk'&&!WK.rodel&&advEis(x,y+4.4)){const t=performance.now()/1000,sw=WK.moving?Math.sin(t*9)*.7:0,fl=WK.vert?0:(WK.dir<0?-1:1);c.save();for(const [s2,ph] of[[-1,1],[1,-1]]){const fx=x+s2*.9+(WK.vert?0:sw*ph*.6),fy=y+3.9;c.fillStyle='#fff';c.strokeStyle='#2a1b12';c.lineWidth=.18;c.beginPath();c.roundRect(fx-.75,fy-1.1,1.5,1.3,.35);c.fill();c.stroke();c.fillStyle='#e8433c';c.fillRect(fx-.75,fy-1.15,1.5,.3);c.strokeStyle='#b8c4cc';c.lineWidth=.32;c.lineCap='round';c.beginPath();c.moveTo(fx-1.1*(fl||1),fy+.55);c.lineTo(fx+1.1*(fl||1),fy+.55);c.stroke();c.strokeStyle='#e8f2f8';c.lineWidth=.14;c.beginPath();c.moveTo(fx-1*(fl||1),fy+.5);c.lineTo(fx+1*(fl||1),fy+.5);c.stroke();if(!WK.vert){c.strokeStyle='#b8c4cc';c.lineWidth=.24;c.beginPath();c.arc(fx+1.1*fl,fy+.2,.35,fl>0?-Math.PI/2:Math.PI/2,fl>0?Math.PI/2:Math.PI*1.5,fl<0);c.stroke();}}c.restore();}
  if(occ)hutsFront(c,x,y,nightLevel());
- advVorne(c,x,y);/* Figur hinter Gebäuden/Tor → Gebäude davor */
+ advVorne(c,x,y);/* Figur hinter Gebäuden/Tor → Gebäude davor */try{stegVorne(c,x,y);}catch(e){}
  /* 🔭 Fernrohr am Sunken Pearl vor der Figur, wenn sie dahinter steht */{const tx=FERN.x(),ty=FERN.y(),fy=y+4.4;if(Math.abs(x-tx)<4.5&&fy<ty+2.2&&fy>ty-9){fernZ(c,tx,ty);}}}
 // Haustier läuft hinter der Spielfigur her – genau auf ihrem Weg (Spur), dadurch gelten alle Laufregeln (nie über Hütten/Hindernisse/Wasser); hält auch beim Fahren mit
 function tierMit(){const q=QP.get('tier');if(q){const [art,st]=q.split('|');if(TIERV[art]||art==='katze'||art==='hund')return{art,st:Math.max(1,Math.min(10,+st||1))};}
