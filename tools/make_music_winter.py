@@ -74,6 +74,8 @@ def add(buf, sig, t, gain=1.0):
 
 
 def make(takte, bpm=92, seed=5):
+    """Abschnitte à 8 Takte mit wechselnder Besetzung, Tonart (C, F, G, A-Moll-Färbung) und Melodie-Varianten –
+    damit auch 10–15 Minuten nicht nach Wiederholung klingen."""
     rnd = np.random.default_rng(seed)
     beat = 60 / bpm
     bar = beat * 4
@@ -82,24 +84,58 @@ def make(takte, bpm=92, seed=5):
     gl, pd, bs, sch = (np.zeros(n) for _ in range(4))
     chords = [["C4", "E4", "G4"], ["A3", "C4", "E4"], ["F3", "A3", "C4"], ["G3", "B3", "D4"]]  # C Am F G (wie Südsee)
     roots = ["C2", "A1", "F2", "G2"]
-    motif = [  # gleiche Muschel-Tal-Melodie wie in der Südsee-Musik
+    motif = [  # Muschel-Tal-Melodie wie in der Südsee-Musik
         [(0, "E5"), (2, "G5"), (3, "A5"), (5, "G5"), (8, "E5"), (10, "D5"), (12, "C5")],
         [(0, "A5"), (2, "G5"), (4, "E5"), (6, "G5"), (8, "D5"), (11, "E5"), (12, "C5"), (14, "D5")],
     ]
+    TON = [0, 0, 5, 0, 7, 0, 5, -3, 0, 2, 0, 5]          # Halbtöne je Abschnitt
+    ART = ["thema", "arp", "thema_tief", "ruhig", "thema", "glocken", "arp", "thema", "ruhig", "thema_tief", "glocken", "thema"]
+    SKALA = [0, 2, 4, 5, 7, 9, 11]
+
+    def var(m, k):
+        """Melodie-Variante: Nachbarnoten der Tonleiter, Verzierungen, verschobene Achtel."""
+        r2 = np.random.default_rng(1000 + k)
+        out = []
+        for e8, nm in m:
+            f = hz(nm)
+            if r2.random() < .3:
+                st = 12 * np.log2(f / hz("C5"))
+                idx = min(range(len(SKALA)), key=lambda q: abs((SKALA[q] - st % 12)))
+                f = hz("C5") * 2 ** ((int(st // 12) * 12 + SKALA[(idx + r2.choice([-1, 1])) % 7]) / 12)
+            e = min(15, max(0, e8 + (r2.choice([0, 0, 1]) if e8 % 2 == 0 else 0)))
+            out.append((e, f))
+            if r2.random() < .18 and e < 14:
+                out.append((e + 1, f * 2 ** (2 / 12)))
+        return out
+
     for b in range(takte):
         t0 = b * bar
+        sek = b // 8
+        tr = 2 ** (TON[sek % len(TON)] / 12)
+        art = ART[sek % len(ART)]
         ch, ro = chords[b % 4], roots[b % 4]
-        add(pd, pad([hz(x) for x in ch], bar + 0.6), t0, .55)
-        add(bs, zupf(hz(ro)), t0, .5)
-        add(bs, zupf(hz(ro) * 1.5), t0 + 2 * beat, .32)
-        for e8 in range(8):  # Schlittenglöckchen auf den Vierteln, leise Achtel dazwischen
-            add(sch, schelle(rnd), t0 + e8 * beat / 2 + rnd.uniform(-.004, .004), .09 if e8 % 2 == 0 else .045)
-        if (b // 4) % 2 == 0 and b % 2 == 0:
-            for e8, nm in motif[(b // 2) % 2]:
-                add(gl, glocke(hz(nm)), t0 + e8 * beat / 2, .3)
-        else:  # Zwischenteil: sanfte Glocken-Arpeggien der Akkorde eine Oktave höher
+        add(pd, pad([hz(x) * tr for x in ch], bar + 0.6), t0, .45 if art == "ruhig" else .55)
+        if art != "ruhig" or b % 2 == 0:
+            add(bs, zupf(hz(ro) * tr), t0, .5)
+            add(bs, zupf(hz(ro) * tr * 1.5), t0 + 2 * beat, .32)
+        if art not in ("ruhig",):
+            for e8 in range(8):
+                if art == "glocken" and e8 % 2:
+                    continue
+                add(sch, schelle(rnd), t0 + e8 * beat / 2 + rnd.uniform(-.004, .004), .09 if e8 % 2 == 0 else .045)
+        if art in ("thema", "thema_tief") and b % 2 == 0:
+            m = motif[(b // 2) % 2]
+            for e8, f in (var(m, sek * 10 + b % 4) if sek % 3 else [(e, hz(x)) for e, x in m]):
+                add(gl, glocke(f * tr * (.5 if art == "thema_tief" else 1), 2.4 if art == "thema_tief" else 2.2), t0 + e8 * beat / 2, .32 if art == "thema_tief" else .3)
+        elif art == "arp":
             for k, x in enumerate(ch + ch[1:2]):
-                add(gl, glocke(hz(x) * 2, 1.6), t0 + k * beat, .12)
+                add(gl, glocke(hz(x) * 2 * tr, 1.6), t0 + k * beat, .12)
+        elif art == "glocken":
+            for k in range(8):
+                x = ch[(k + b) % 3]
+                add(gl, glocke(hz(x) * (4 if k % 2 else 2) * tr, 1.2), t0 + k * beat / 2, .08)
+        elif art == "ruhig" and b % 4 == 0:
+            add(gl, glocke(hz(ch[0]) * 2 * tr, 3.0), t0, .14)
     L = gl * .95 + pd * .8 + bs * .85 + sch * .6
     R = gl * .85 + pd * .9 + bs * .85 + sch * .8
     st = np.stack([L, R], 1)
