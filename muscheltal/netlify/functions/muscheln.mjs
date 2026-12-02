@@ -104,6 +104,13 @@ function angelLetzt(B, i) {
   return best;
 }
 const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
+// 🧺 Reuse (2.12.)
+const REUSE_PREIS = 15, REUSE_DAUER = 8 * 3600e3;
+async function reuseInfo(store, nm, B) {
+  const hat = B.some(e => e.art === "reuse" && e.id === "kauf"); if (!hat) return { hat: false, preis: REUSE_PREIS };
+  let aus = null; try { aus = JSON.parse((await store.get("x/reuse/" + nm)) || "null"); } catch (e) {}
+  return { hat: true, preis: REUSE_PREIS, i: aus ? aus.i : null, fertig: aus ? aus.t + REUSE_DAUER : null };
+}
 // 🔬 Forschungsstation (1.12.): gemeinsame Forschungspunkte aller Bewohner. Je Person höchstens 25 Punkte am Tag.
 // Tageswerte je Person: x/fpt/<tag>/<name>; vergangene Tage werden zu x/fpday/<tag> = {name: punkte} zusammengefasst.
 const FORSCH_STUFEN = [15000, 40000, 90000, 180000], FORSCH_MAX = 25;
@@ -325,7 +332,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
+const TEXT = { reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -799,6 +806,37 @@ export default async (req) => {
     await store.set(k, String(Date.now()));// keine Muscheln – nur gemeinsamer Fortschritt
     return json({ ok: true, n: (await liste(store, "x/sand/" + wo + "/")).length });
   }
+  // 🧺 Reuse (2.12.): einmal kaufen (15 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
+  // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🐚. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
+  if (act === "reuse") {
+    const was = String(d.was || ""), rk = "x/reuse/" + nm, B0 = await buch(store, nm), stand0 = B0.reduce((s, e) => s + e.a, 0);
+    let aus = null; try { aus = JSON.parse((await store.get(rk)) || "null"); } catch (e) {}
+    const hat = B0.some(e => e.art === "reuse" && e.id === "kauf");
+    if (was === "kaufen") {
+      if (hat) return json({ ok: false, grund: "schon", reuse: await reuseInfo(store, nm, B0) });
+      if (stand0 < REUSE_PREIS) return json({ ok: false, grund: "geld", stand: stand0 });
+      const ok = await setze("reuse", "kauf", -REUSE_PREIS); const B = await buch(store, nm);
+      return json({ ok, stand: B.reduce((s, e) => s + e.a, 0), reuse: await reuseInfo(store, nm, B) });
+    }
+    if (!hat) return json({ ok: false, grund: "keine" });
+    if (was === "auslegen") {
+      const i = [0, 1, 2].includes(Number(d.insel)) ? Number(d.insel) : -1;
+      if (i < 0) return json({ ok: false, grund: "stelle" });
+      if (aus) return json({ ok: false, grund: "draussen", reuse: await reuseInfo(store, nm, B0) });
+      await store.set(rk, JSON.stringify({ i, t: Date.now() }));
+      return json({ ok: true, reuse: await reuseInfo(store, nm, B0) });
+    }
+    if (was === "einholen") {
+      if (!aus) return json({ ok: false, grund: "nichts", reuse: await reuseInfo(store, nm, B0) });
+      if (Date.now() < aus.t + REUSE_DAUER) return json({ ok: false, grund: "frueh", reuse: await reuseInfo(store, nm, B0) });
+      await store.delete(rk);
+      const f = await fischZiehen(aus.i), ok = await setze("reuse", heute + "-" + aus.i + "_" + f + "~" + Date.now(), 1);
+      if (ok) { const neuArt = (await store.get("x/fisch/" + nm + "/" + f)) === null; await store.set("x/fisch/" + nm + "/" + f, String(Date.now())); try { await forschDazu(store, nm, heute, 1 + (neuArt ? 5 : 0)); } catch (e) {} }
+      const B = await buch(store, nm);
+      return json({ ok, fisch: ok ? f : null, betrag: ok ? 1 : 0, insel: aus.i, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]), reuse: await reuseInfo(store, nm, B) });
+    }
+    return json({ ok: false, grund: "was" });
+  }
   // 🎣 Angeln: 1 Fang alle 6 Stunden je Angelstelle (der Server bestimmt den Fisch); jeder Fisch kommt ins Fisch-Album.
   // Buchungs-Id: <tag>-<stelle>_<fisch>~<ms> (alte Fänge ohne „~ms“ zählen ab Mitternacht ihres Tages)
   if (act === "angeln") {
@@ -1088,7 +1126,7 @@ export default async (req) => {
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
+      reuse: await reuseInfo(store, nm, B), gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
     }), nm, String(d.token || ""));
   }
   return json({ fehler: "Aktion" }, 400);
