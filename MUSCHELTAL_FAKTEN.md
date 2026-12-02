@@ -730,3 +730,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Story „Winter-Herz – Spiel ab 1.000“ (1.12., `videos/muscheltal-story-winterherz/`, ca. 14 s)
 - Bilder aus dem Winter-Herz-Video (Nebel, Baum, Fähre, ganze Insel). Aussagen: Winter-Herz nur im Dezember; bei 1.000 Bewohnern wird Muschel-Tal zum Spiel, du spielst dich selbst und erkundest alle Inseln; die ersten 1.000 bekommen Vorteile; Fortschrittsbalken „über 800 von 1.000“; „Folg mir & zieh ein – Hütte mit deinem Namen“.
+
+## 3D-Cartoon-Welt (2.12., `videos/muscheltal-welt-cartoon/`, 52 s, ohne Sprecher)
+- Rohmaterial für das nächste Video: Haupt-Insel + Kokos-Küste im Cartoon-Look (`welt3d.html?toon=1&wolken=1`: sattes Blau, Sonnenlicht, flauschige Wolken mit Schatten, Miniatur-Unschärfe, Schmetterlinge, Glitzerstaub), 20 Kamerafahrten: Insel von oben, Palast, Pfauen, Dönerbude, Hütten, Lichterketten, Bäckerei, Strandbar, Strandvilla, Strand, Fähre, Flug zur Kokos-Küste, Lagerfeuer, Café Miau, goldene Hütte Nr. 1.000, Açaí-Stand, Ocean Nails, Schlussflug. Musik: weihnachtliche Muschel-Tal-Musik + Umgebungsgeräusche.
