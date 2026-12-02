@@ -105,7 +105,7 @@ function angelLetzt(B, i) {
 }
 const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
 // 🧺 Reuse (2.12.)
-const REUSE_PREIS = 15, REUSE_DAUER = 8 * 3600e3;
+const REUSE_PREIS = 150, REUSE_DAUER = 8 * 3600e3;
 async function reuseInfo(store, nm, B) {
   const hat = B.some(e => e.art === "reuse" && e.id === "kauf"); if (!hat) return { hat: false, preis: REUSE_PREIS };
   let aus = null; try { aus = JSON.parse((await store.get("x/reuse/" + nm)) || "null"); } catch (e) {}
@@ -806,7 +806,7 @@ export default async (req) => {
     await store.set(k, String(Date.now()));// keine Muscheln – nur gemeinsamer Fortschritt
     return json({ ok: true, n: (await liste(store, "x/sand/" + wo + "/")).length });
   }
-  // 🧺 Reuse (2.12.): einmal kaufen (15 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
+  // 🧺 Reuse (2.12.): einmal kaufen (150 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
   // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🐚. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
   if (act === "reuse") {
     const was = String(d.was || ""), rk = "x/reuse/" + nm, B0 = await buch(store, nm), stand0 = B0.reduce((s, e) => s + e.a, 0);
