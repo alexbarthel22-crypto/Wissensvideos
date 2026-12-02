@@ -2157,7 +2157,7 @@ function palRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.qu
 function palShell(c,cx,cy,R,b,lobes){const a0=-3.02,a1=-.12,pt=(a,r)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r];c.beginPath();c.moveTo(cx,cy);c.lineTo(...pt(a0,R));for(let i=0;i<lobes;i++){const s=a0+(a1-a0)*i/lobes,e=a0+(a1-a0)*(i+1)/lobes;c.quadraticCurveTo(...pt((s+e)/2,R+b*2),...pt(e,R));}c.closePath();}
 function palace(c,T,label){
  const ink='#2a1b12',gold='#e0a93a',TW=Math.PI*2;
- if(pS(1)){c.fillStyle='rgba(60,40,20,.28)';c.beginPath();c.ellipse(sxh(14),25+syh(14),54,10,0,0,TW);c.fill();
+ if(pS(1)){/* 2.12.: Bodenschatten bleibt unter dem Palast – bei tiefer Wintersonne rutschte er sonst als runder Fleck über den Seitenflügel */c.fillStyle='rgba(60,40,20,.28)';c.beginPath();c.ellipse(Math.max(-4,Math.min(4,sxh(14))),25+Math.max(-2,Math.min(3,syh(14))),46,9,0,0,TW);c.fill();
  // königliches Bodenmosaik vor der Treppe: Stern mit Krone in Gold und Purpur
  {const my=41;c.fillStyle='#efe0c0';c.beginPath();c.ellipse(0,my,11,4.6,0,0,TW);c.fill();c.strokeStyle=gold;c.lineWidth=.5;c.stroke();c.beginPath();c.ellipse(0,my,9.6,3.9,0,0,TW);c.strokeStyle='rgba(107,45,140,.55)';c.lineWidth=.35;c.stroke();
   c.fillStyle='#d9a63a';c.beginPath();for(let k=0;k<16;k++){const r=k%2?2.2:8.4,a=k/16*TW;c.lineTo(Math.cos(a)*r,my+Math.sin(a)*r*.42);}c.closePath();c.fill();c.fillStyle='#7a3a9c';c.beginPath();for(let k=0;k<16;k++){const r=k%2?1.2:4.4,a=k/16*TW+TW/32;c.lineTo(Math.cos(a)*r,my+Math.sin(a)*r*.42);}c.closePath();c.fill();
