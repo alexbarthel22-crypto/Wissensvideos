@@ -283,7 +283,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
    for(const [cx,cy,uu,vv] of[[-1,-1,u0,v0],[1,-1,u1,v0],[1,1,u1,v1],[-1,1,u0,v1]]){C3.push(p.p.x,YL,p.p.y-2);CR.push(cx,cy);UV.push(uu,vv);VI.push(1);}ID.push(b,b+1,b+2,b,b+2,b+3);});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(C3,3));g.setAttribute('crn',new THREE.Float32BufferAttribute(CR,2));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));const va=new THREE.Float32BufferAttribute(VI,1);va.setUsage(THREE.DynamicDrawUsage);g.setAttribute('vis',va);g.setIndex(ID);
   const mt=new THREE.ShaderMaterial({uniforms:{map:{value:t},sz:{value:new THREE.Vector2(8.6,8.6*CH/CW)}},transparent:true,depthTest:false,depthWrite:false,
-   vertexShader:'attribute vec2 crn;attribute float vis;uniform vec2 sz;varying vec2 vUv;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=-mv.z;float k=1.;mv.xy+=crn*sz*k;gl_Position=projectionMatrix*mv;vUv=uv;vA=vis*(1.-smoothstep(160.,215.,d));if(vis<.01)gl_Position=vec4(2.,2.,2.,1.);}',
+   vertexShader:'attribute vec2 crn;attribute float vis;uniform vec2 sz;varying vec2 vUv;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=-mv.z;float k=1.;mv.xy+=crn*sz*k;gl_Position=projectionMatrix*mv;vUv=uv;vA=vis*(1.-smoothstep(160.,215.,d))*smoothstep(28.,50.,d);if(vis<.01)gl_Position=vec4(2.,2.,2.,1.);}',
    fragmentShader:'uniform sampler2D map;varying vec2 vUv;varying float vA;void main(){vec4 c=texture2D(map,vUv);if(c.a<.04)discard;gl_FragColor=vec4(pow(c.rgb,vec3(1./2.2)),c.a*vA);}'});
   const hn=new THREE.Mesh(g,mt);hn.frustumCulled=false;hn.renderOrder=4;sc.add(hn);
   // Verdecker: Dächer anderer Hütten (Box), Gebäude, Palast – Schild ist ganz sichtbar oder ganz weg
@@ -780,7 +780,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
  // Wolken, Möwen, Segelboote
  
  if(TOON&&Q.get('wolken')==='1'){const wm=new THREE.MeshStandardMaterial({color:LIN(0xffffff),roughness:1,emissive:LIN(0xdfe9ff),emissiveIntensity:.35});
-  for(let i=0;i<22;i++){const wg=new THREE.Group();const a=rnd(i,61)*Math.PI*2,r=v.R*(.3+rnd(i,62)*2.2);wg.position.set(v.x+300+Math.cos(a)*r,330+rnd(i,63)*140,v.y+300+Math.sin(a)*r);const n=9+(i%5);
+  for(let i=0;i<22;i++){const wg=new THREE.Group();const a=rnd(i,61)*Math.PI*2,r=v.R*(.3+rnd(i,62)*2.2);wg.position.set(v.x+300+Math.cos(a)*r,520+rnd(i,63)*140,v.y+300+Math.sin(a)*r);const n=9+(i%5);
    for(let k=0;k<n;k++){const rr=16+rnd(i,k+20)*22*(1-Math.abs(k-n/2)/n);add(SPH(rr,14),wm,(k-n/2)*15+rnd(i,k+30)*8,rr*.25+rnd(i,k+9)*8,(rnd(i,k+3)-.5)*26,{s:[1,.72,1],cast:true},wg);}
    add(SPH(1,16),wm,0,0,0,{s:[n*9,8,22],cast:false},wg);wg.rotation.y=rnd(i,65)*3;sc.add(wg);WOLKEN.push({g:wg,sp:2+rnd(i,64)*2});}}
  else for(let i=0;i<(Q.get('wolken')==='1'?14:0);i++){const wg=new THREE.Group();const a=rnd(i,61)*Math.PI*2,r=v.R*(.4+rnd(i,62)*1.4);wg.position.set(v.x+Math.cos(a)*r,150+rnd(i,63)*60,v.y+Math.sin(a)*r);for(let k=0;k<5;k++)add(SPH(10+rnd(i,k)*8,12),M(NACHT?0x5a6a8a:0xffffff,{roughness:1,transparent:true,opacity:NACHT?.5:.92}),(k-2)*11,rnd(i,k+9)*5,rnd(i,k+3)*8,{cast:true},wg);sc.add(wg);WOLKEN.push({g:wg,sp:3+rnd(i,64)*3});}
