@@ -105,6 +105,18 @@ function angelLetzt(B, i) {
 }
 const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
 const TIERFUND_MAX = 3;
+// 🧁 Bäckerei-Ofen (3.12.): kostenlos backen, Vorratskammer (3 Plätze, im Inventar), verschenken (Paket vor der Hütte), mittwochs 6–12 Uhr verkaufen
+const GEBAECK = { muffin: { n: "Muffin", h: 2, p: 2 }, kuchen: { n: "Muschelkuchen", h: 4, p: 5 }, torte: { n: "Torte", h: 8, p: 10 } };
+const VORRAT_MAX = 3, PAKET_MAX = 5;
+const marktOffen = () => { if (process.env.MARKT_TEST) return true; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value])); return p.weekday === "Wed" && +p.hour >= 6 && +p.hour < 12; };
+const jget = async (st, k, def) => { try { const v = await st.get(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
+async function ofenInfo(store, nm, melden) {
+  const [ofen, vorrat, pk, dk] = await Promise.all([jget(store, "x/ofen/" + nm, null), jget(store, "x/vorrat/" + nm, []), liste(store, "x/paket/" + nm + "/"), melden ? liste(store, "x/danke/" + nm + "/") : []]);
+  const pakete = (await Promise.all(pk.map(async k => ({ id: k.split("/")[3], ...(await jget(store, k, {})) })))).filter(x => x.s).sort((a, b) => a.t - b.t);
+  const danke = [];
+  for (const k of dk) { const x = await jget(store, k, null); if (x) danke.push(x); await store.delete(k); }
+  return { ofen: ofen ? { s: ofen.s, fertig: ofen.t + GEBAECK[ofen.s].h * 3600e3 } : null, vorrat, pakete: pakete.map(x => ({ id: x.id, s: x.s, von: "@" + x.von, dk: !!x.dk })), danke, markt: marktOffen() };
+}
 // 🧺 Reuse (2.12.)
 const REUSE_PREIS = 99, REUSE_DAUER = 8 * 3600e3;
 async function reuseInfo(store, nm, B) {
@@ -333,7 +345,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
+const TEXT = { gebaeck: "Gebäck verkauft 🧁", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -807,6 +819,59 @@ export default async (req) => {
     await store.set(k, String(Date.now()));// keine Muscheln – nur gemeinsamer Fortschritt
     return json({ ok: true, n: (await liste(store, "x/sand/" + wo + "/")).length });
   }
+  // 🧁 Bäckerei-Ofen (3.12.)
+  if (act === "ofen") {
+    const was = String(d.was || ""), ok = (x = {}) => ofenInfo(store, nm).then(o => json({ ok: true, ...x, o }));
+    const nein = async (grund, x = {}) => json({ ok: false, grund, ...x, o: await ofenInfo(store, nm) });
+    const vk = "x/vorrat/" + nm, V = await jget(store, vk, []);
+    if (was === "backen") {
+      const s0 = String(d.sorte || ""); if (!GEBAECK[s0]) return nein("sorte");
+      if (await store.get("x/ofen/" + nm)) return nein("belegt");
+      await store.set("x/ofen/" + nm, JSON.stringify({ s: s0, t: Date.now() })); return ok();
+    }
+    if (was === "abholen") {
+      const o = await jget(store, "x/ofen/" + nm, null); if (!o) return nein("leer");
+      if (Date.now() < o.t + GEBAECK[o.s].h * 3600e3) return nein("frueh");
+      if (V.length >= VORRAT_MAX) return nein("voll");
+      V.push({ s: o.s }); await store.set(vk, JSON.stringify(V)); await store.delete("x/ofen/" + nm); return ok({ s: o.s });
+    }
+    const i = Math.floor(Number(d.i)), it = V[i];
+    if (was === "naschen" || was === "verkaufen" || was === "schenken") {
+      if (!it) return nein("weg");
+      if (was === "verkaufen") {
+        if (!marktOffen()) return nein("markt");
+        V.splice(i, 1); await store.set(vk, JSON.stringify(V));
+        const g = GEBAECK[it.s]; await setze("gebaeck", heute + "-" + Date.now() + "-" + it.s, g.p);
+        const B = await buch(store, nm); return ok({ betrag: g.p, stand: B.reduce((s, e) => s + e.a, 0) });
+      }
+      if (was === "schenken") {
+        const an = String(d.an || "").toLowerCase().replace(/^@/, "");
+        if (!/^[a-z0-9._]{1,40}$/.test(an) || an === nm) return nein("an");
+        if (!(await store.get("c/" + an))) return nein("spielt");
+        if (await store.get("x/paketlog/" + nm + "/" + heute + "/" + an)) return nein("heute");
+        if ((await liste(store, "x/paket/" + an + "/")).length >= PAKET_MAX) return nein("viel");
+        V.splice(i, 1); await store.set(vk, JSON.stringify(V));
+        await store.set("x/paketlog/" + nm + "/" + heute + "/" + an, "1");
+        await store.set("x/paket/" + an + "/" + Date.now() + "-" + nm, JSON.stringify({ s: it.s, von: nm, t: Date.now() }));
+        return ok({ an: "@" + an, s: it.s });
+      }
+      V.splice(i, 1); await store.set(vk, JSON.stringify(V)); return ok({ s: it.s });// naschen
+    }
+    if (was === "paket" || was === "danke") {
+      const id = String(d.id || ""); if (!/^\d+-[a-z0-9._]{1,40}$/.test(id)) return nein("paket");
+      const pk = "x/paket/" + nm + "/" + id, P = await jget(store, pk, null); if (!P) return nein("paket");
+      if (was === "danke") {
+        if (!P.dk) { P.dk = 1; await store.set(pk, JSON.stringify(P)); await store.set("x/danke/" + P.von + "/" + Date.now() + "-" + nm, JSON.stringify({ wer: "@" + nm, s: P.s })); }
+        return ok();
+      }
+      const wie = String(d.wie || "");
+      if (wie === "lager") { if (V.length >= VORRAT_MAX) return nein("voll"); V.push({ s: P.s, von: P.von }); await store.set(vk, JSON.stringify(V)); }
+      else if (wie !== "naschen") return nein("wie");
+      await store.delete(pk); return ok({ s: P.s });
+    }
+    if (was === "info") return ok();
+    return nein("was");
+  }
   // 🐾 Tier-Fund (3.12.): Das Haustier, das beim Erkunden hinterherläuft, findet ab und zu Muscheln – höchstens 3 Funde am Tag
   // (je 1 🐚), mindestens 3 Minuten Abstand. Nur mit einem eigenen, gerade mitgenommenen Tier.
   if (act === "tierfund") {
@@ -1139,7 +1204,7 @@ export default async (req) => {
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      reuse: await reuseInfo(store, nm, B), tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
+      reuse: await reuseInfo(store, nm, B), ofen: await ofenInfo(store, nm, true), tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
     }), nm, String(d.token || ""));
   }
   return json({ fehler: "Aktion" }, 400);
