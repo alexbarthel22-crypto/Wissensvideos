@@ -1,0 +1,1038 @@
+{
+ "duration": 56.43,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 0,
+     "start": 0.55,
+     "end": 0.753
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 0.753,
+     "end": 0.956
+    },
+    {
+     "display": "kommentiert,",
+     "spoken": "kommentiert,",
+     "color": null,
+     "group": 0,
+     "start": 0.956,
+     "end": 1.58
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 1.79,
+     "end": 1.971
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 1.971,
+     "end": 2.151
+    },
+    {
+     "display": "gebaut.",
+     "spoken": "gebaut.",
+     "color": "y",
+     "group": 1,
+     "start": 2.151,
+     "end": 2.5
+    },
+    {
+     "display": "Jedes",
+     "spoken": "Jedes",
+     "color": null,
+     "group": 2,
+     "start": 2.75,
+     "end": 3.141
+    },
+    {
+     "display": "Mal.",
+     "spoken": "Mal.",
+     "color": null,
+     "group": 2,
+     "start": 3.141,
+     "end": 3.34
+    }
+   ],
+   "spoken": "Was ihr kommentiert, wird hier gebaut. Jedes Mal.",
+   "start": 0.55,
+   "end": 3.34
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 3.56,
+     "end": 3.808
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 3.808,
+     "end": 4.056
+    },
+    {
+     "display": "Muschel-Tal:",
+     "spoken": "Muschel-Tal:",
+     "color": "y",
+     "group": 0,
+     "start": 4.056,
+     "end": 4.81
+    },
+    {
+     "display": "Inseln",
+     "spoken": "Inseln",
+     "color": null,
+     "group": 1,
+     "start": 5.06,
+     "end": 5.443
+    },
+    {
+     "display": "mitten",
+     "spoken": "mitten",
+     "color": null,
+     "group": 1,
+     "start": 5.443,
+     "end": 5.827
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 5.827,
+     "end": 6.011
+    },
+    {
+     "display": "Meer,",
+     "spoken": "Meer,",
+     "color": null,
+     "group": 1,
+     "start": 6.011,
+     "end": 6.21
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 6.38,
+     "end": 6.553
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 2,
+     "start": 6.553,
+     "end": 6.888
+    },
+    {
+     "display": "800",
+     "spoken": "achthundert",
+     "color": "y",
+     "group": 2,
+     "start": 6.888,
+     "end": 7.42
+    },
+    {
+     "display": "Bewohnern.",
+     "spoken": "Bewohnern.",
+     "color": null,
+     "group": 2,
+     "start": 7.42,
+     "end": 7.94
+    }
+   ],
+   "spoken": "Das ist Muschel-Tal: Inseln mitten im Meer, mit über achthundert Bewohnern.",
+   "start": 3.56,
+   "end": 7.94
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 8.66,
+     "end": 8.868
+    },
+    {
+     "display": "ganz",
+     "spoken": "ganz",
+     "color": null,
+     "group": 0,
+     "start": 8.868,
+     "end": 9.083
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 0,
+     "start": 9.083,
+     "end": 9.284
+    },
+    {
+     "display": "Ende",
+     "spoken": "Ende",
+     "color": null,
+     "group": 0,
+     "start": 9.284,
+     "end": 9.685
+    },
+    {
+     "display": "zeig",
+     "spoken": "zeig",
+     "color": null,
+     "group": 0,
+     "start": 9.685,
+     "end": 9.901
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 0,
+     "start": 9.901,
+     "end": 10.109
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 10.109,
+     "end": 10.317
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 10.317,
+     "end": 10.525
+    },
+    {
+     "display": "Haus,",
+     "spoken": "Haus,",
+     "color": null,
+     "group": 1,
+     "start": 10.525,
+     "end": 10.74
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 10.99,
+     "end": 11.2
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 1,
+     "start": 11.2,
+     "end": 11.418
+    },
+    {
+     "display": "niemandem",
+     "spoken": "niemandem",
+     "color": "y",
+     "group": 1,
+     "start": 11.418,
+     "end": 12.049
+    },
+    {
+     "display": "gehört.",
+     "spoken": "gehört.",
+     "color": null,
+     "group": 1,
+     "start": 12.049,
+     "end": 12.47
+    }
+   ],
+   "spoken": "Und ganz am Ende zeig ich dir ein Haus, das noch niemandem gehört.",
+   "start": 8.66,
+   "end": 12.47
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Jemand",
+     "spoken": "Jemand",
+     "color": null,
+     "group": 0,
+     "start": 13.49,
+     "end": 13.789
+    },
+    {
+     "display": "wollte",
+     "spoken": "wollte",
+     "color": null,
+     "group": 0,
+     "start": 13.789,
+     "end": 14.088
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 14.088,
+     "end": 14.377
+    },
+    {
+     "display": "Pizzeria.",
+     "spoken": "Pizzeria.",
+     "color": null,
+     "group": 0,
+     "start": 14.377,
+     "end": 14.82
+    },
+    {
+     "display": "Also:",
+     "spoken": "Also:",
+     "color": null,
+     "group": 1,
+     "start": 15.07,
+     "end": 15.42
+    },
+    {
+     "display": "Porto Pizza.",
+     "spoken": "Porto Pizza.",
+     "color": "y",
+     "group": 1,
+     "start": 15.67,
+     "end": 16.52
+    }
+   ],
+   "spoken": "Jemand wollte eine Pizzeria. Also: Porto Pizza.",
+   "start": 13.49,
+   "end": 16.52
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Bubble",
+     "spoken": "Bubble",
+     "color": null,
+     "group": 0,
+     "start": 17.54,
+     "end": 17.994
+    },
+    {
+     "display": "Tea",
+     "spoken": "Tea",
+     "color": null,
+     "group": 0,
+     "start": 17.994,
+     "end": 18.22
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 0,
+     "start": 18.22,
+     "end": 18.439
+    },
+    {
+     "display": "Strand?",
+     "spoken": "Strand?",
+     "color": null,
+     "group": 0,
+     "start": 18.439,
+     "end": 18.69
+    },
+    {
+     "display": "Boba Beach.",
+     "spoken": "Boba Beach.",
+     "color": "y",
+     "group": 1,
+     "start": 18.94,
+     "end": 19.72
+    }
+   ],
+   "spoken": "Bubble Tea am Strand? Boba Beach.",
+   "start": 17.54,
+   "end": 19.72
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Ein",
+     "spoken": "Ein",
+     "color": null,
+     "group": 0,
+     "start": 20.74,
+     "end": 20.959
+    },
+    {
+     "display": "Kiosk",
+     "spoken": "Kiosk",
+     "color": null,
+     "group": 0,
+     "start": 20.959,
+     "end": 21.194
+    },
+    {
+     "display": "voller",
+     "spoken": "voller",
+     "color": null,
+     "group": 0,
+     "start": 21.194,
+     "end": 21.632
+    },
+    {
+     "display": "Süßigkeiten:",
+     "spoken": "Süßigkeiten:",
+     "color": null,
+     "group": 0,
+     "start": 21.632,
+     "end": 22.5
+    },
+    {
+     "display": "Kiosk Kunterbunt.",
+     "spoken": "Kiosk Kunterbunt.",
+     "color": "y",
+     "group": 1,
+     "start": 22.75,
+     "end": 23.9
+    }
+   ],
+   "spoken": "Ein Kiosk voller Süßigkeiten: Kiosk Kunterbunt.",
+   "start": 20.74,
+   "end": 23.9
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Ihr",
+     "spoken": "Ihr",
+     "color": null,
+     "group": 0,
+     "start": 24.92,
+     "end": 25.057
+    },
+    {
+     "display": "wolltet",
+     "spoken": "wolltet",
+     "color": null,
+     "group": 0,
+     "start": 25.057,
+     "end": 25.336
+    },
+    {
+     "display": "einen",
+     "spoken": "einen",
+     "color": null,
+     "group": 0,
+     "start": 25.336,
+     "end": 25.604
+    },
+    {
+     "display": "Supermarkt:",
+     "spoken": "Supermarkt:",
+     "color": null,
+     "group": 0,
+     "start": 25.604,
+     "end": 26.02
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 1,
+     "start": 26.27,
+     "end": 26.527
+    },
+    {
+     "display": "Meerkauf.",
+     "spoken": "Meerkauf.",
+     "color": "y",
+     "group": 1,
+     "start": 26.527,
+     "end": 27.06
+    }
+   ],
+   "spoken": "Ihr wolltet einen Supermarkt: den Meerkauf.",
+   "start": 24.92,
+   "end": 27.06
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Ein",
+     "spoken": "Ein",
+     "color": null,
+     "group": 0,
+     "start": 28.08,
+     "end": 28.306
+    },
+    {
+     "display": "Freibad",
+     "spoken": "Freibad",
+     "color": null,
+     "group": 0,
+     "start": 28.306,
+     "end": 28.765
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 28.765,
+     "end": 28.991
+    },
+    {
+     "display": "Rutsche:",
+     "spoken": "Rutsche:",
+     "color": null,
+     "group": 0,
+     "start": 28.991,
+     "end": 29.45
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 29.7,
+     "end": 29.909
+    },
+    {
+     "display": "Kokos-Bad.",
+     "spoken": "Kokos-Bad.",
+     "color": "y",
+     "group": 1,
+     "start": 29.909,
+     "end": 30.53
+    }
+   ],
+   "spoken": "Ein Freibad mit Rutsche: das Kokos-Bad.",
+   "start": 28.08,
+   "end": 30.53
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Eine",
+     "spoken": "Eine",
+     "color": null,
+     "group": 0,
+     "start": 31.55,
+     "end": 31.912
+    },
+    {
+     "display": "Beach",
+     "spoken": "Beach",
+     "color": null,
+     "group": 0,
+     "start": 31.912,
+     "end": 32.112
+    },
+    {
+     "display": "Bar:",
+     "spoken": "Bar:",
+     "color": null,
+     "group": 0,
+     "start": 32.112,
+     "end": 32.3
+    },
+    {
+     "display": "Coco Bay.",
+     "spoken": "Coco Bay.",
+     "color": "y",
+     "group": 1,
+     "start": 32.55,
+     "end": 33.16
+    }
+   ],
+   "spoken": "Eine Beach Bar: Coco Bay.",
+   "start": 31.55,
+   "end": 33.16
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Ein",
+     "spoken": "Ein",
+     "color": null,
+     "group": 0,
+     "start": 34.18,
+     "end": 34.415
+    },
+    {
+     "display": "Nachtclub:",
+     "spoken": "Nachtclub:",
+     "color": null,
+     "group": 0,
+     "start": 34.415,
+     "end": 34.91
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 35.16,
+     "end": 35.474
+    },
+    {
+     "display": "KOK(O)S",
+     "spoken": "Kokos.",
+     "color": "y",
+     "group": 1,
+     "start": 35.474,
+     "end": 36.09
+    }
+   ],
+   "spoken": "Ein Nachtclub: das Kokos.",
+   "start": 34.18,
+   "end": 36.09
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Ein",
+     "spoken": "Ein",
+     "color": null,
+     "group": 0,
+     "start": 37.11,
+     "end": 37.324
+    },
+    {
+     "display": "Gaming-Laden:",
+     "spoken": "Gaming-Laden:",
+     "color": null,
+     "group": 0,
+     "start": 37.324,
+     "end": 38.17
+    },
+    {
+     "display": "Game Lagoon.",
+     "spoken": "Game Lagoon.",
+     "color": "y",
+     "group": 1,
+     "start": 38.42,
+     "end": 39.13
+    }
+   ],
+   "spoken": "Ein Gaming-Laden: Game Lagoon.",
+   "start": 37.11,
+   "end": 39.13
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Auch",
+     "spoken": "Auch",
+     "color": null,
+     "group": 0,
+     "start": 39.95,
+     "end": 40.161
+    },
+    {
+     "display": "Jobs",
+     "spoken": "Jobs",
+     "color": "g",
+     "group": 0,
+     "start": 40.161,
+     "end": 40.372
+    },
+    {
+     "display": "wünscht",
+     "spoken": "wünscht",
+     "color": null,
+     "group": 0,
+     "start": 40.372,
+     "end": 40.605
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 40.605,
+     "end": 40.809
+    },
+    {
+     "display": "euch:",
+     "spoken": "euch:",
+     "color": null,
+     "group": 0,
+     "start": 40.809,
+     "end": 41.02
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 41.27,
+     "end": 41.456
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 41.456,
+     "end": 41.649
+    },
+    {
+     "display": "Dönerbude,",
+     "spoken": "Dönerbude,",
+     "color": null,
+     "group": 1,
+     "start": 41.649,
+     "end": 42.4
+    }
+   ],
+   "spoken": "Auch Jobs wünscht ihr euch: in der Dönerbude,",
+   "start": 39.95,
+   "end": 42.4
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 43.12,
+     "end": 43.292
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 43.292,
+     "end": 43.471
+    },
+    {
+     "display": "Bäckerei,",
+     "spoken": "Bäckerei,",
+     "color": null,
+     "group": 0,
+     "start": 43.471,
+     "end": 44.0
+    }
+   ],
+   "spoken": "in der Bäckerei,",
+   "start": 43.12,
+   "end": 44.0
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "oder",
+     "spoken": "oder",
+     "color": null,
+     "group": 0,
+     "start": 44.82,
+     "end": 45.115
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 45.115,
+     "end": 45.263
+    },
+    {
+     "display": "Tierheim.",
+     "spoken": "Tierheim.",
+     "color": null,
+     "group": 0,
+     "start": 45.263,
+     "end": 45.58
+    }
+   ],
+   "spoken": "oder im Tierheim.",
+   "start": 44.82,
+   "end": 45.58
+  },
+  {
+   "scene": "s01",
+   "id": "L15",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 46.4,
+     "end": 46.619
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 46.619,
+     "end": 46.839
+    },
+    {
+     "display": "Haus,",
+     "spoken": "Haus,",
+     "color": null,
+     "group": 0,
+     "start": 46.839,
+     "end": 47.066
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 47.066,
+     "end": 47.286
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 47.286,
+     "end": 47.513
+    },
+    {
+     "display": "niemandem",
+     "spoken": "niemandem",
+     "color": null,
+     "group": 0,
+     "start": 47.513,
+     "end": 48.171
+    },
+    {
+     "display": "gehört?",
+     "spoken": "gehört?",
+     "color": null,
+     "group": 0,
+     "start": 48.171,
+     "end": 48.61
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 1,
+     "start": 48.61,
+     "end": 48.837
+    },
+    {
+     "display": "mir,",
+     "spoken": "mir,",
+     "color": null,
+     "group": 1,
+     "start": 48.837,
+     "end": 49.057
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 2,
+     "start": 49.057,
+     "end": 49.284
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 2,
+     "start": 49.284,
+     "end": 49.503
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 2,
+     "start": 49.503,
+     "end": 49.715
+    },
+    {
+     "display": "deins:",
+     "spoken": "deins:",
+     "color": "y",
+     "group": 2,
+     "start": 49.715,
+     "end": 49.95
+    }
+   ],
+   "spoken": "Und das Haus, das noch niemandem gehört? Folg mir, dann ist es deins:",
+   "start": 46.4,
+   "end": 49.95
+  },
+  {
+   "scene": "s01",
+   "id": "L16",
+   "words": [
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 50.67,
+     "end": 51.055
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": "y",
+     "group": 0,
+     "start": 51.055,
+     "end": 51.448
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 1,
+     "start": 51.448,
+     "end": 51.648
+    },
+    {
+     "display": "deinem",
+     "spoken": "deinem",
+     "color": null,
+     "group": 1,
+     "start": 51.648,
+     "end": 52.047
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": "y",
+     "group": 1,
+     "start": 52.047,
+     "end": 52.44
+    }
+   ],
+   "spoken": "eine Hütte mit deinem Namen.",
+   "start": 50.67,
+   "end": 52.44
+  },
+  {
+   "scene": "s01",
+   "id": "L17",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 53.26,
+     "end": 53.449
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 53.449,
+     "end": 53.638
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 53.638,
+     "end": 54.022
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 54.022,
+     "end": 54.588
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 54.588,
+     "end": 54.973
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 54.973,
+     "end": 55.161
+    },
+    {
+     "display": "Open-World-Spiel!",
+     "spoken": "Open-World-Spiel!",
+     "color": "y",
+     "group": 1,
+     "start": 55.161,
+     "end": 55.93
+    }
+   ],
+   "spoken": "Und bei tausend Bewohnern startet das Open-World-Spiel!",
+   "start": 53.26,
+   "end": 55.93
+  }
+ ]
+}
