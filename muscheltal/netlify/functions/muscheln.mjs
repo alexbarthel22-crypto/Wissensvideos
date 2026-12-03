@@ -29,7 +29,7 @@ const SERIE = [3, 5, 8, 12, 17, 23, 32];
 // bestimmter Tageszeit (Berlin) oder bei bestimmtem Wetter (Hamburg, vom Server geprüft). Nur selten gibt es zusätzlich 1–3 Muscheln.
 const WETTERFANG = new Set(["regen", "sturm", "sonne"]);
 const GUETE = [30, 22, 15, 11, 8, 6, 4, 2.4, 1.2, 0.4];
-export const FISCHE = {stiefel: [0, 0, ""], sardine: [0, 0, ""], qualle: [0, 0, ""], krabbe: [1, 0, ""], seestern: [1, 0, ""], kugel: [2, 0, ""], tinte: [2, 0, "nacht"], hummer: [3, 0, ""], kompass: [3, 0, "regen"], hai: [4, 0, ""], schluessel: [4, 0, "morgen"], ring: [5, 0, ""], amphore: [5, 0, "sturm"], geist: [6, 0, "nacht"], krone: [7, 0, "morgen"], mondfisch: [8, 0, "klarnacht"], treibholz: [0, 1, ""], garnele: [0, 1, ""], seegras: [0, 1, ""], schnecke: [1, 1, ""], schwamm: [1, 1, ""], clown: [2, 1, ""], kokosnuss: [2, 1, "sonne"], okto: [3, 1, ""], koralle: [3, 1, "sonne"], anker: [4, 1, ""], auster: [4, 1, "regen"], dreizack: [5, 1, ""], muenze: [5, 1, "abend"], drache: [6, 1, "sturm"], diamant: [7, 1, "nacht"], sternfisch: [8, 1, "klarnacht"], sp_falter: [0, 2, ""], sp_pottwal: [2, 2, ""], sp_laterne: [4, 2, "nacht"], sp_kiste: [5, 2, "regen"], sp_sturmperle: [6, 2, "sturm"]};
+export const FISCHE = {stiefel: [0, 0, ""], sardine: [0, 0, ""], qualle: [0, 0, ""], krabbe: [1, 0, ""], seestern: [1, 0, ""], kugel: [2, 0, ""], tinte: [2, 0, "nacht"], hummer: [3, 0, ""], kompass: [3, 0, "regen"], hai: [4, 0, ""], schluessel: [4, 0, "morgen"], ring: [5, 0, ""], amphore: [5, 0, "sturm"], geist: [6, 0, "nacht"], krone: [7, 0, "morgen"], mondfisch: [8, 0, "klarnacht"], treibholz: [0, 1, ""], garnele: [0, 1, ""], seegras: [0, 1, ""], schnecke: [1, 1, ""], schwamm: [1, 1, ""], clown: [2, 1, ""], kokosnuss: [2, 1, "sonne"], okto: [3, 1, ""], koralle: [3, 1, "sonne"], anker: [4, 1, ""], auster: [4, 1, "regen"], dreizack: [5, 1, ""], muenze: [5, 1, "abend"], drache: [6, 1, "sturm"], diamant: [7, 1, "nacht"], sternfisch: [8, 1, "klarnacht"], sp_falter: [0, 2, ""], sp_pottwal: [2, 2, ""], sp_laterne: [4, 2, "nacht"], sp_kiste: [5, 2, "regen"], sp_sturmperle: [6, 2, "sturm"], wb_blatt: [0, 3, ""], wb_wurzelaal: [1, 3, ""], wb_eichel: [2, 3, ""], wb_moos: [3, 3, ""], wb_tropfen: [4, 3, "regen"], wb_sonne: [4, 3, "sonne"], wb_gluehw: [6, 3, "nacht"], wb_karpfen: [7, 3, "fest"]};
 const zz = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 const PRO = {}; for (const [t, i] of Object.values(FISCHE)) PRO[i + "/" + t] = (PRO[i + "/" + t] || 0) + 1;// Fänge je Insel und Güteklasse
 let WJ = { t: 0, code: 0, wind: 0 };
@@ -42,6 +42,7 @@ function bedingungOk(b, w, h) {
   const c = w.code, regen = (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95, klar = c <= 2, nacht = h >= 22 || h < 5;
   if (!b) return true;
   if (b === "nacht") return nacht; if (b === "morgen") return h >= 5 && h < 9; if (b === "abend") return h >= 18 && h < 22;
+  if (b === "fest") return festJetzt();/* 3.12.: Kronen-Karpfen nur während des Palast-Fests */
   if (b === "regen") return regen; if (b === "sturm") return c >= 95 || w.wind >= 35; if (b === "sonne") return klar && h >= 8 && h < 18; if (b === "klarnacht") return klar && nacht;
   return false;
 }
@@ -105,6 +106,13 @@ function angelLetzt(B, i) {
 }
 const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
 const TIERFUND_MAX = 3;
+// 🌳 Weltenbaum (3.12.): Stufen (im Spiel geheim, man sieht nur den Fortschritt bis zur nächsten)
+const WB_STUFEN = [100, 500, 1500, 3000];
+async function wbInfo(store, nm) {
+  const L = await liste(store, "x/giess/"), heute = tag();
+  const gesamt = L.length, stufe = WB_STUFEN.filter(x => gesamt >= x).length, ziel = WB_STUFEN[stufe] || null, ab = stufe ? WB_STUFEN[stufe - 1] : 0;
+  return { gesamt, stufe, ab, ziel, heute: L.filter(k => k.split("/")[2] === heute).length, ich: nm ? L.includes("x/giess/" + heute + "/" + nm) : false };
+}
 // 🧁 Bäckerei-Ofen (3.12.): kostenlos backen, Vorratskammer (3 Plätze, im Inventar), verschenken (Paket vor der Hütte), mittwochs 6–12 Uhr verkaufen
 const GEBAECK = { muffin: { n: "Muffin", h: 2, p: 2 }, kuchen: { n: "Muschelkuchen", h: 4, p: 5 }, torte: { n: "Torte", h: 8, p: 10 } };
 const VORRAT_MAX = 3, PAKET_MAX = 5;
@@ -345,7 +353,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { gebaeck: "Gebäck verkauft 🧁", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
+const TEXT = { giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -515,6 +523,7 @@ export default async (req) => {
   const store = getStore({ name: "muscheln", consistency: "strong" });
   await vorarbeit(store);
   const url = new URL(req.url);
+  if (req.method === "GET" && url.searchParams.get("weltenbaum")) return json({ ok: true, ...(await wbInfo(store, null)) });// 🌳
   if (req.method === "GET" && url.searchParams.get("forschung")) { const F = await forschStand(store, tag()); return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX }); }
   if (req.method === "GET" && url.searchParams.get("duell")) { const id = String(url.searchParams.get("duell")).replace(/[^a-z0-9]/g, "").slice(0, 12); return json(await duellInfo(store, id)); }
   if (req.method === "GET" && url.searchParams.get("spielrang")) { try { await spPreise(store); } catch (e) {} return json(await spRang(store, null)); }
@@ -819,6 +828,13 @@ export default async (req) => {
     await store.set(k, String(Date.now()));// keine Muscheln – nur gemeinsamer Fortschritt
     return json({ ok: true, n: (await liste(store, "x/sand/" + wo + "/")).length });
   }
+  // 🌳 Weltenbaum (3.12.): jede Person gießt 1× am Tag (+4 🐚); alle Güsse zählen gemeinsam für das Wachstum
+  if (act === "giessen") {
+    const ok = await setze("giessen", heute, 4);
+    if (ok) await store.set("x/giess/" + heute + "/" + nm, String(Date.now()));
+    const B = await buch(store, nm);
+    return json({ ok, grund: ok ? null : "heute", betrag: ok ? 4 : 0, stand: B.reduce((s, e) => s + e.a, 0), wb: await wbInfo(store, nm) });
+  }
   // 🧁 Bäckerei-Ofen (3.12.)
   if (act === "ofen") {
     const was = String(d.was || ""), ok = (x = {}) => ofenInfo(store, nm).then(o => json({ ok: true, ...x, o }));
@@ -898,7 +914,7 @@ export default async (req) => {
     }
     if (!hat) return json({ ok: false, grund: "keine" });
     if (was === "auslegen") {
-      const i = [0, 1, 2].includes(Number(d.insel)) ? Number(d.insel) : -1;
+      const i = [0, 1, 2, 3].includes(Number(d.insel)) ? Number(d.insel) : -1;
       if (i < 0) return json({ ok: false, grund: "stelle" });
       if (aus) return json({ ok: false, grund: "draussen", reuse: await reuseInfo(store, nm, B0) });
       await store.set(rk, JSON.stringify({ i, t: Date.now() }));
@@ -918,7 +934,7 @@ export default async (req) => {
   // 🎣 Angeln: 1 Fang alle 6 Stunden je Angelstelle (der Server bestimmt den Fisch); jeder Fisch kommt ins Fisch-Album.
   // Buchungs-Id: <tag>-<stelle>_<fisch>~<ms> (alte Fänge ohne „~ms“ zählen ab Mitternacht ihres Tages)
   if (act === "angeln") {
-    const insel = [1, 2].includes(Number(d.insel)) ? Number(d.insel) : 0, tagId = heute + "-" + insel + "_";
+    const insel = [1, 2, 3].includes(Number(d.insel)) ? Number(d.insel) : 0, tagId = heute + "-" + insel + "_";
     const B0 = await buch(store, nm);
     const ab0 = angelAb(B0, insel);
     if (ab0 > Date.now()) return json({ ok: false, grund: "schon", ab: ab0 });
@@ -1076,7 +1092,7 @@ export default async (req) => {
   if (act === "boot") {
     const nach = Math.floor(Number(d.nach)), ab = INSEL_AB || [];
     if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Winter-Herz (nur im Dezember)
-    if (nach !== 99 && nach !== 98 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl (immer erreichbar)
+    if (nach !== 99 && nach !== 98 && nach !== 97 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl, 97 = Weltenbaum (immer erreichbar)
     const heim = INSEL && INSEL[nm] === nach, preis = heim || nach === 98 ? 0 : 2;// 🎄 Fahrt zum Winter-Herz ist geschenkt
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (preis > stand) return json({ ok: false, grund: "muscheln", stand });
@@ -1201,10 +1217,10 @@ export default async (req) => {
     const posten = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }))
       .sort((x, y) => (y.id > x.id ? 1 : -1)).slice(0, 60);
     return mitCookie(json({
-      ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
+      ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      reuse: await reuseInfo(store, nm, B), ofen: await ofenInfo(store, nm, true), tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
+      reuse: await reuseInfo(store, nm, B), wb: await wbInfo(store, nm), ofen: await ofenInfo(store, nm, true), tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
     }), nm, String(d.token || ""));
   }
   return json({ fehler: "Aktion" }, 400);
