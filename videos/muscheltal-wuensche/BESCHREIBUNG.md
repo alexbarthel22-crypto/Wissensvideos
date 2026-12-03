@@ -3,7 +3,7 @@
 **Cover:** `renders/cover.jpg` (`cover/index.html`) – „KOMMENTIER BLOSS KEINEN WUNSCH ❌ …er wird gebaut! 🏗️“, fertiges Kokos-Bad mit Rutsche, Kommentar „Freibad mit Rutsche pls“ mit ✓ GEBAUT, unten „🏠 Zieh ein – bei 1.000 startet das Spiel 🎮“.
 
 ## Lange Version für maximale Reichweite (empfohlen)
-Kommentier hier bloß keinen Wunsch… er wird nämlich gebaut 🏗️ Muschel-Tal: die Inselwelt, die ihr mit euren Kommentaren baut.
+Was ihr kommentiert, wird hier gebaut. Jedes Mal. 🏗️ Muschel-Tal: die Inselwelt, die ihr mit euren Kommentaren baut.
 
 🏝️ Was ist Muschel-Tal?
 Eine eigene Inselwelt mitten im Meer: die Haupt-Insel und die Kokos-Küste, mit über 800 Bewohnern. Jeder Bewohner ist ein echter Follower – mit eigener Hütte und eigenem Namensschild.
@@ -33,7 +33,7 @@ Teile das Video mit jemandem, der auch einziehen soll 🐚
 #muscheltal #inselwelt #openworld #fyp #fürdich
 
 ## Kurze Version
-Kommentier hier bloß keinen Wunsch… er wird nämlich gebaut 🏗️
+Was ihr kommentiert, wird hier gebaut. Jedes Mal. 🏗️
 
 🏝️ Muschel-Tal: Inseln mitten im Meer, über 800 Bewohner – Pizzeria, Bubble Tea, Freibad, Club, Gaming-Laden: alles aus euren Wünschen.
 🏠 Folg mir und zieh ein: Du bekommst eine Hütte mit deinem Namen.

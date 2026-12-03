@@ -6,80 +6,72 @@
    "id": "L1",
    "words": [
     {
-     "display": "Kommentier",
-     "spoken": "Kommentier",
+     "display": "Was",
+     "spoken": "Was",
      "color": null,
      "group": 0,
-     "start": 0.25,
-     "end": 0.948
+     "start": 0.55,
+     "end": 0.753
     },
     {
-     "display": "hier",
-     "spoken": "hier",
+     "display": "ihr",
+     "spoken": "ihr",
      "color": null,
      "group": 0,
-     "start": 0.948,
-     "end": 1.187
+     "start": 0.753,
+     "end": 0.956
     },
     {
-     "display": "bloß",
-     "spoken": "bloß",
+     "display": "kommentiert,",
+     "spoken": "kommentiert,",
      "color": null,
      "group": 0,
-     "start": 1.187,
-     "end": 1.425
-    },
-    {
-     "display": "keinen",
-     "spoken": "keinen",
-     "color": null,
-     "group": 0,
-     "start": 1.425,
-     "end": 1.885
-    },
-    {
-     "display": "Wunsch.",
-     "spoken": "Wunsch.",
-     "color": "y",
-     "group": 0,
-     "start": 1.885,
-     "end": 2.14
-    },
-    {
-     "display": "Er",
-     "spoken": "Er",
-     "color": null,
-     "group": 1,
-     "start": 2.39,
-     "end": 2.542
+     "start": 0.956,
+     "end": 1.58
     },
     {
      "display": "wird",
      "spoken": "wird",
      "color": null,
      "group": 1,
-     "start": 2.542,
-     "end": 2.705
+     "start": 1.79,
+     "end": 1.971
     },
     {
-     "display": "nämlich",
-     "spoken": "nämlich",
+     "display": "hier",
+     "spoken": "hier",
      "color": null,
      "group": 1,
-     "start": 2.705,
-     "end": 3.025
+     "start": 1.971,
+     "end": 2.151
     },
     {
      "display": "gebaut.",
      "spoken": "gebaut.",
      "color": "y",
      "group": 1,
-     "start": 3.025,
+     "start": 2.151,
+     "end": 2.5
+    },
+    {
+     "display": "Jedes",
+     "spoken": "Jedes",
+     "color": null,
+     "group": 2,
+     "start": 2.75,
+     "end": 3.141
+    },
+    {
+     "display": "Mal.",
+     "spoken": "Mal.",
+     "color": null,
+     "group": 2,
+     "start": 3.141,
      "end": 3.34
     }
    ],
-   "spoken": "Kommentier hier bloß keinen Wunsch. Er wird nämlich gebaut.",
-   "start": 0.25,
+   "spoken": "Was ihr kommentiert, wird hier gebaut. Jedes Mal.",
+   "start": 0.55,
    "end": 3.34
   },
   {

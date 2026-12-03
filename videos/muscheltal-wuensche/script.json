@@ -40,8 +40,8 @@
       "lines": [
         {
           "id": "L1",
-          "text": "Kommentier hier bloß keinen *y:Wunsch. / Er wird nämlich *y:gebaut.",
-          "pause": 0.25
+          "text": "Was ihr kommentiert, / wird hier *y:gebaut. / Jedes Mal.",
+          "pause": 0.55
         },
         {
           "id": "L2",
@@ -136,7 +136,7 @@
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+3.02",
+          "at": "s01+2.15",
           "volume": 0.4
         },
         {

@@ -29,8 +29,7 @@ for i,(lid,key,nm,col,txt,lk,ort) in enumerate(K):
     ev.append(dict(a=round(t0,3),b=round(nxt-.08,3),d=round(min(done,nxt-1.0),3),nm=nm,col=col,txt=txt,lk=lk,ort=ort,job=key.startswith('JOB')))
 folg=[w['start'] for w in L['L15']['words'] if w['display'].lower().startswith('folg')][0]
 w2=[w['start'] for w in L['L1']['words'] if w['display'].lower().startswith('gebaut')][0]
-er=[w['start'] for w in L['L1']['words'] if w['display'].lower()=='er'][0]
-D=dict(ev=ev,hk=HK,gebaut=round(w2,3),er=round(er,3),teaser=[round(st('L3'),3),round(en('L3')+.3,3)],hook_end=round(st('L2')+.05,3),reg=[round(st('L2'),3),round(en('L2')+.1,3)],folg=round(folg,3),hutte=round(st('L16'),3),end=round(st('L17')-.1,3))
+D=dict(ev=ev,hk=HK,gebaut=round(w2,3),ws=[round(w['start'],3) for w in L['L1']['words']],grp=[[0,1,2],[3,4,5],[6,7]],l1end=round(en('L1'),3),teaser=[round(st('L3'),3),round(en('L3')+.3,3)],hook_end=round(st('L2')+.05,3),reg=[round(st('L2'),3),round(en('L2')+.1,3)],folg=round(folg,3),hutte=round(st('L16'),3),end=round(st('L17')-.1,3))
 html=r'''<template>
   <style>
     /*__COMMON_CSS__*/
@@ -48,6 +47,17 @@ html=r'''<template>
     .fl { position:absolute; inset:0; background:#fff; opacity:0; }
     .tz { position:absolute; left:60px; right:60px; top:300px; text-align:center; font:400 104px/1.04 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
     .tz .y { color:#ffe14a; } .tz i { display:block; font-style:normal; font-size:150px; margin-top:10px; }
+    .cw { position:absolute; left:60px; right:60px; top:640px; text-align:center; }
+    .cw .ph { position:absolute; left:0; right:0; top:0; opacity:0; }
+    .cw .w { display:inline-block; margin:0 12px; font:900 96px/1.08 Inter,Arial,sans-serif; letter-spacing:-.02em; color:#fff; -webkit-text-stroke:10px rgba(0,0,0,.85); paint-order:stroke fill; text-shadow:0 8px 24px rgba(0,0,0,.45); opacity:0; }
+    .cw .w.y { color:#ffe14a; }
+    .rp { position:absolute; left:110px; width:860px; top:330px; opacity:0; }
+    .rp .bx { position:relative; background:#fff; border-radius:30px; padding:22px 30px 26px 118px; box-shadow:0 16px 44px rgba(0,0,0,.32); }
+    .rp .bx:after { content:""; position:absolute; left:56px; bottom:-22px; border:14px solid transparent; border-top:16px solid #fff; border-left:16px solid #fff; }
+    .rp .av { position:absolute; left:24px; top:24px; width:74px; height:74px; border-radius:50%; color:#fff; font:400 42px/74px "Lilita One",sans-serif; text-align:center; }
+    .rp .hd { font:600 28px Inter,Arial,sans-serif; color:#8a8a8a; }
+    .rp .tx { font:800 50px/1.15 Inter,Arial,sans-serif; color:#111; margin-top:4px; }
+    .rp .ok { display:inline-block; margin-left:14px; padding:4px 16px 6px; border-radius:16px; background:#22b35a; color:#fff; font:800 30px Inter,Arial,sans-serif; vertical-align:middle; opacity:0; }
     .rg { position:absolute; left:60px; right:60px; top:300px; text-align:center; opacity:0; }
     .rg b { display:block; font:400 150px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); }
     .rg .ch { display:inline-block; margin:18px 8px 0; padding:10px 26px; border-radius:40px; background:rgba(255,255,255,.92); font:800 36px Inter,sans-serif; color:#2a1b12; box-shadow:0 6px 18px rgba(0,0,0,.2); }
@@ -75,8 +85,7 @@ html=r'''<template>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div id="s01-fl" class="fl"></div>
-      <div id="s01-hk" class="hk" style="font-size:132px">KOMMENTIER<br>HIER BLOSS<br><span class="r">KEINEN WUNSCH</span> ❌</div>
-      <div id="s01-hk2" class="hk2">…ER WIRD<br>NÄMLICH<br><span class="y">GEBAUT!</span> 🏗️</div>
+      <div id="s01-hk" class="cw">__CW__</div>
 __MINI__
       <div id="s01-tz" class="tz">AM ENDE: EIN HAUS,<br>DAS NOCH <span class="y">NIEMANDEM</span><br>GEHÖRT<i>🏠❓</i></div>
       <div id="s01-rg" class="rg"><b>MUSCHEL-TAL</b><span class="ch">🏝️ Haupt-Insel</span><span class="ch">🥥 Kokos-Küste</span><br><span class="ch">🏠 über 800 Bewohner</span></div>
@@ -92,21 +101,26 @@ __CARDS__
       /*__CUE_HELPERS__*/
       const D = __DATA__;
       const tl = gsap.timeline({ paused: true });
-      tl.set("#s01-hk", { opacity: 1, scale: 1 }, 0);
       tl.set("#s01-fl", { opacity: 0 }, 0);
-      tl.fromTo("#s01-hk", { scale: 1.12 }, { scale: 1, duration: .35, ease: "back.out(3)" }, 0);
-      tl.fromTo("#s01-hk .r", { scale: 1 }, { scale: 1.12, duration: .16, yoyo: true, repeat: 3, ease: "power2.out" }, .45);
-      tl.to("#s01-hk", { opacity: 0, scale: .9, duration: .1, ease: "power2.in" }, D.er - .1);
-      tl.fromTo("#s01-hk2", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(3)" }, D.er);
-      tl.fromTo("#s01-hk2 .y", { scale: 1 }, { scale: 1.25, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, D.gebaut);
-      tl.to("#s01-hk2", { opacity: 0, y: -40, duration: .18, ease: "power2.in" }, D.hook_end - .18);
-      tl.fromTo("#s01-stage", { x: 0 }, { x: 14, duration: .04, yoyo: true, repeat: 5, ease: "none" }, D.gebaut);
+      // Untertitel: Wort für Wort, je Phrase eine Seite (moderner Caption-Stil)
+      D.grp.forEach((ix, g) => {
+        const t0 = g === 0 ? 0 : D.ws[ix[0]] - .04, t1 = g < D.grp.length - 1 ? D.ws[D.grp[g + 1][0]] - .04 : D.hook_end - .15;
+        tl.set("#s01-p" + g, { opacity: 1 }, t0);
+        ix.forEach((i, k) => {
+          const at = g === 0 ? 0 : D.ws[i] - .05;
+          if (at <= 0) tl.set("#s01-w" + i, { opacity: 1, y: 0, scale: 1 }, 0);
+          else tl.fromTo("#s01-w" + i, { opacity: 0, y: 24, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .14, ease: "back.out(2.5)" }, at);
+        });
+        tl.set("#s01-p" + g, { opacity: 0 }, t1);
+      });
+      tl.fromTo("#s01-w" + D.ws.findIndex((x, i) => i === D.grp[1][2]), { scale: 1 }, { scale: 1.18, duration: .12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, D.gebaut + .1);
+      // Kommentar-Sticker wechseln bei jedem Schnitt
       D.hk.forEach((h, i) => {
-        if (i > 0) tl.fromTo("#s01-fl", { opacity: .75 }, { opacity: 0, duration: .16, ease: "power2.out", immediateRender: false }, h.cut);
         const m = "#s01-m" + i;
-        if (i === 0) tl.set(m, { opacity: 1 }, 0); else tl.fromTo(m, { opacity: 0, x: -80, scale: .85 }, { opacity: 1, x: 0, scale: 1, duration: .2, ease: "back.out(2)" }, Math.max(0, h.cut + .05));
-        tl.fromTo(m + " .ok", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .18, ease: "back.out(2.5)" }, h.cut + .45);
-        tl.to(m, { opacity: 0, duration: .1 }, h.end - .1);
+        if (i > 0) tl.fromTo("#s01-fl", { opacity: .3 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, h.cut);
+        if (i === 0) tl.set(m, { opacity: 1, scale: 1 }, 0); else tl.fromTo(m, { opacity: 0, scale: .82, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .18, ease: "back.out(2.2)" }, h.cut);
+        tl.fromTo(m + " .ok", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .16, ease: "back.out(2.5)" }, h.cut + .5);
+        tl.to(m, { opacity: 0, duration: .08 }, h.end - .08);
       });
       tl.fromTo("#s01-tz", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.2)" }, D.teaser[0]);
       tl.fromTo("#s01-tz i", { rotation: -8 }, { rotation: 8, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut" }, D.teaser[0] + .3);
@@ -141,7 +155,10 @@ __CARDS__
 cards=[]
 for i,e in enumerate(ev):
     cards.append(f'''      <div id="s01-c{i}" class="cm"><div class="card"><div class="av" style="background:{e['col']}">{e['nm'][0].upper()}</div><div class="nm">{e['nm']}</div><div class="tx">{e['txt']}</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>{e['lk']}</div><div class="st">{'✓ JOB FÜR DICH' if e['job'] else '✓ GEBAUT'}</div></div><span class="ort">📍 {e['ort']}</span></div>''')
-mini=[f'''      <div id="s01-m{i}" class="mc"><div class="av" style="background:{h['col']}">{h['nm'][0].upper()}</div><div class="n">{h['nm']}</div><div class="t">{h['txt']}</div><div class="ok">✓ GEBAUT</div></div>''' for i,h in enumerate(HK)]
+mini=[f'''      <div id="s01-m{i}" class="rp"><div class="bx"><div class="av" style="background:{h['col']}">{h['nm'][0].upper()}</div><div class="hd">Antwort auf den Kommentar von {h['nm']}</div><div class="tx">{h['txt']}<span class="ok">✓ gebaut</span></div></div></div>''' for i,h in enumerate(HK)]
+W=L['L1']['words'];grp=[[0,1,2],[3,4,5],[6,7]]
+cw=''.join('<div class="ph" id="s01-p%d">'%g+''.join('<span class="w%s" id="s01-w%d">%s</span>'%(' y' if W[i]['display'].lower().startswith('gebaut') else '',i,W[i]['display']) for i in ix)+'</div>' for g,ix in enumerate(grp))
+html=html.replace('__CW__',cw)
 html=html.replace('__MINI__','\n'.join(mini)).replace('__CARDS__','\n'.join(cards)).replace('__DATA__',json.dumps(D,ensure_ascii=False))
 (P/'scenes/s01.html').write_text(html)
 print('Szene:',len(ev),'Kommentare')
