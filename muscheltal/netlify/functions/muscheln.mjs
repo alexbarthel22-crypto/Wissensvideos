@@ -109,9 +109,12 @@ const TIERFUND_MAX = 3;
 // 🌳 Weltenbaum (3.12.): Stufen (im Spiel geheim, man sieht nur den Fortschritt bis zur nächsten)
 const WB_STUFEN = [100, 500, 1500, 3000];
 async function wbInfo(store, nm) {
-  const L = await liste(store, "x/giess/"), heute = tag();
-  const gesamt = L.length, stufe = WB_STUFEN.filter(x => gesamt >= x).length, ziel = WB_STUFEN[stufe] || null, ab = stufe ? WB_STUFEN[stufe - 1] : 0;
-  return { gesamt, stufe, ab, ziel, heute: L.filter(k => k.split("/")[2] === heute).length, ich: nm ? L.includes("x/giess/" + heute + "/" + nm) : false };
+  // 3.12. (Tempo): nur die Güsse von heute auflisten; die Summe aller früheren Tage steht im Zwischenspeicher x/wbalt (einmal am Tag neu gezählt)
+  const heute = tag(), [L, alt0] = await Promise.all([liste(store, "x/giess/" + heute + "/"), store.get("x/wbalt")]);
+  let alt = null; try { alt = JSON.parse(alt0 || "null"); } catch (e) {}
+  if (!alt || alt.tag !== heute) { const A = await liste(store, "x/giess/"); alt = { tag: heute, n: A.filter(k => k.split("/")[2] !== heute).length }; try { await store.set("x/wbalt", JSON.stringify(alt)); } catch (e) {} }
+  const gesamt = alt.n + L.length, stufe = WB_STUFEN.filter(x => gesamt >= x).length, ziel = WB_STUFEN[stufe] || null, ab = stufe ? WB_STUFEN[stufe - 1] : 0;
+  return { gesamt, stufe, ab, ziel, heute: L.length, ich: nm ? L.includes("x/giess/" + heute + "/" + nm) : false };
 }
 // 🧁 Bäckerei-Ofen (3.12.): kostenlos backen, Vorratskammer (3 Plätze, im Inventar), verschenken (Paket vor der Hütte), mittwochs 6–12 Uhr verkaufen
 const GEBAECK = { muffin: { n: "Muffin", h: 2, p: 2 }, kuchen: { n: "Muschelkuchen", h: 4, p: 5 }, torte: { n: "Torte", h: 8, p: 10 } };
@@ -1214,13 +1217,14 @@ export default async (req) => {
     { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
       if (Number(p.hour) === 0 && Number(p.minute) < 5 && (await erfGib("MITTERNACHT"))) erfNeu.push("MITTERNACHT"); }// 1.12.: „Mitternachtsmuschel“ – zwischen 0:00 und 0:05 Uhr da
     const B = await buch(store, nm), s = await serie(B);// nach Nachbar-/LIVE-Erfolg, damit deren Buchungen schon drin sind
+    const XI = await Promise.all([reuseInfo(store, nm, B), wbInfo(store, nm), ofenInfo(store, nm, true)]);// 3.12. (Tempo): gleichzeitig laden
     const posten = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }))
       .sort((x, y) => (y.id > x.id ? 1 : -1)).slice(0, 60);
     return mitCookie(json({
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      reuse: await reuseInfo(store, nm, B), wb: await wbInfo(store, nm), ofen: await ofenInfo(store, nm, true), tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
+      reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
     }), nm, String(d.token || ""));
   }
   return json({ fehler: "Aktion" }, 400);
