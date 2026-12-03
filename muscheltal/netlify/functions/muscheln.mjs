@@ -1002,10 +1002,10 @@ export default async (req) => {
     { const neuS = (await store.get("x/sticker/" + nm + "/" + id)) === null; await store.set("x/sticker/" + nm + "/" + id, String(Date.now())); if (neuS) try { await forschDazu(store, nm, heute, 2); } catch (e) {} }// 🔬 2 Punkte je neuem Sticker
     return json({ ok: true, sticker: (await liste(store, "x/sticker/" + nm + "/")).map(k => k.split("/")[3]) });
   }
-  if (act === "story") { // 20.11.: Muschelpass teilen = 1× pro Woche +10 🐚 aufs Konto und +10 🐚 in die Inselkasse
+  if (act === "story") { // 20.11.: Muschelpass teilen = 1× pro Woche +10 🐚 aufs Konto (bis 3.12. zusätzlich +10 🐚 Inselkasse)
     const w = woche(heute), ok = await setze("story", w, 10);
-    if (ok) await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + Date.now() + "-story/10", "1");
-    return json({ ok, kasse: ok ? 10 : 0 });
+    // 3.12.: keine +10 mehr für die Inselkasse – nur noch +10 🐚 aufs eigene Konto (weiterhin höchstens 1× pro Woche)
+    return json({ ok, kasse: 0 });
   }
   // ⛵ Bootsfahrt zwischen den Anlegern: zu einer fremden Insel 2 🐚 (gehen in die Inselkasse), nach Hause kostenlos
   if (act === "boot") {
