@@ -33,6 +33,11 @@
     .tap { position:absolute; left:620px; top:440px; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,.85); border:6px solid rgba(0,0,0,.25); opacity:0; }
     .en { position:absolute; left:60px; right:60px; top:290px; text-align:center; font:400 104px/1.04 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
     .en .y { color:#ffe14a; }
+    .bar { position:absolute; left:140px; right:220px; top:1010px; height:120px; opacity:0; }
+    .bar .tr { position:absolute; left:0; right:0; top:58px; height:44px; border-radius:22px; background:rgba(10,20,50,.55); border:5px solid #fff; overflow:hidden; }
+    .bar .fl2 { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#2fb3a0,#ffe14a); }
+    .bar .tx { position:absolute; left:0; right:0; top:0; text-align:center; font:400 46px "Lilita One",sans-serif; color:#fff; text-shadow:0 3px 12px rgba(0,0,0,.6); }
+    .fe { position:absolute; left:150px; width:720px; top:1180px; height:120px; border-radius:30px; background:#fe2c55; color:#fff; font:400 58px/120px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
@@ -57,7 +62,9 @@
       <div id="s01-c9" class="cm"><div class="card"><div class="av" style="background:#c98a4a">M</div><div class="nm">mara.k_05</div><div class="tx">Ich will Brötchen backen 🥐</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>287</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
       <div id="s01-c10" class="cm"><div class="card"><div class="av" style="background:#2fb3a0">S</div><div class="nm">soph1e.lng</div><div class="tx">Darf ich im Tierheim helfen? 🐶</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>641</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
       <div id="s01-fb" class="fb">+ FOLGEN</div><div id="s01-fb2" class="fb2">✓ EINGEZOGEN 🏠</div><div id="s01-tap" class="tap"></div>
-      <div id="s01-en" class="en">KOMMENTIERT:<br><span class="y">WAS BAUEN WIR<br>ALS NÄCHSTES?</span> 💬</div>
+      <div id="s01-en" class="en">BEI <span class="y">1.000</span> BEWOHNERN<br>STARTET DAS<br><span class="y">OPEN-WORLD-<br>SPIEL</span> 🎮</div>
+      <div id="s01-bar" class="bar"><div class="tx">ÜBER 800 VON 1.000 🐚</div><div class="tr"><div class="fl2"></div></div></div>
+      <div id="s01-fe" class="fe">+ FOLGEN &amp; EINZIEHEN 🏠</div>
     </div>
   </div>
   <script>
@@ -102,7 +109,10 @@
       tl.fromTo("#s01-fb2", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)" }, D.folg + .75);
       tl.to("#s01-fb2", { opacity: 0, y: -30, duration: .2 }, D.hutte - .1);
       tl.fromTo("#s01-en", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)" }, D.end);
-      tl.fromTo("#s01-en", { scale: 1 }, { scale: 1.05, duration: .5, yoyo: true, repeat: 5, ease: "sine.inOut" }, D.end + .4);
+      tl.fromTo("#s01-bar", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, ease: "back.out(2)" }, D.end + .5);
+      tl.fromTo("#s01-bar .fl2", { width: "0%" }, { width: "83%", duration: 1.4, ease: "power2.out" }, D.end + .6);
+      tl.fromTo("#s01-fe", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)" }, D.end + 1.6);
+      tl.fromTo("#s01-fe", { scale: 1 }, { scale: 1.07, duration: .4, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.end + 2.0);
       window.__timelines["s01"] = tl;
     })();
   </script>

@@ -30,7 +30,7 @@
     "src": "assets/music/suedsee-xmas.wav",
     "volume": 1
   },
-  "title": "Muschel-Tal – Kommentier bloß keinen Wunsch: Gebäude & Jobs aus Kommentaren (~58 s)",
+  "title": "Muschel-Tal – Kommentier bloß keinen Wunsch: Gebäude & Jobs aus Kommentaren, Einziehen, Open-World-Spiel bei 1.000 (~58 s)",
   "notes": "3.12. Cartoon-3D-Welt: jedes Gebäude baut sich auf, dazu ein fiktiver Kommentar mit dem Wunsch; Jobs; Einziehen = Hütte mit Namen.",
   "scenes": [
     {
@@ -119,7 +119,7 @@
         },
         {
           "id": "L17",
-          "text": "Und jetzt *y:doch: / Kommentier, was wir als Nächstes bauen!",
+          "text": "Und bei *y:1.000|tausend Bewohnern / startet das *y:Open-World-Spiel!",
           "pause": 0.6
         }
       ],

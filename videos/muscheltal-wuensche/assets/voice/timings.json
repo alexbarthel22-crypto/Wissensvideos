@@ -1,5 +1,5 @@
 {
- "duration": 56.55,
+ "duration": 56.43,
  "lines": [
   {
    "scene": "s01",
@@ -987,76 +987,60 @@
      "color": null,
      "group": 0,
      "start": 53.26,
-     "end": 53.405
+     "end": 53.449
     },
     {
-     "display": "jetzt",
-     "spoken": "jetzt",
+     "display": "bei",
+     "spoken": "bei",
      "color": null,
      "group": 0,
-     "start": 53.405,
-     "end": 53.56
+     "start": 53.449,
+     "end": 53.638
     },
     {
-     "display": "doch:",
-     "spoken": "doch:",
+     "display": "1.000",
+     "spoken": "tausend",
      "color": "y",
      "group": 0,
-     "start": 53.56,
-     "end": 53.71
+     "start": 53.638,
+     "end": 54.022
     },
     {
-     "display": "Kommentier,",
-     "spoken": "Kommentier,",
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
      "color": null,
-     "group": 1,
-     "start": 53.89,
-     "end": 54.14
+     "group": 0,
+     "start": 54.022,
+     "end": 54.588
     },
     {
-     "display": "was",
-     "spoken": "was",
+     "display": "startet",
+     "spoken": "startet",
      "color": null,
      "group": 1,
-     "start": 54.39,
-     "end": 54.66
+     "start": 54.588,
+     "end": 54.973
     },
     {
-     "display": "wir",
-     "spoken": "wir",
+     "display": "das",
+     "spoken": "das",
      "color": null,
      "group": 1,
-     "start": 54.66,
-     "end": 54.93
+     "start": 54.973,
+     "end": 55.161
     },
     {
-     "display": "als",
-     "spoken": "als",
-     "color": null,
+     "display": "Open-World-Spiel!",
+     "spoken": "Open-World-Spiel!",
+     "color": "y",
      "group": 1,
-     "start": 54.93,
-     "end": 55.201
-    },
-    {
-     "display": "Nächstes",
-     "spoken": "Nächstes",
-     "color": null,
-     "group": 1,
-     "start": 55.201,
-     "end": 55.76
-    },
-    {
-     "display": "bauen!",
-     "spoken": "bauen!",
-     "color": null,
-     "group": 1,
-     "start": 55.76,
-     "end": 56.05
+     "start": 55.161,
+     "end": 55.93
     }
    ],
-   "spoken": "Und jetzt doch: Kommentier, was wir als Nächstes bauen!",
+   "spoken": "Und bei tausend Bewohnern startet das Open-World-Spiel!",
    "start": 53.26,
-   "end": 56.05
+   "end": 55.93
   }
  ]
 }
