@@ -808,7 +808,7 @@ export default async (req) => {
     return json({ ok: true, n: (await liste(store, "x/sand/" + wo + "/")).length });
   }
   // 🐾 Tier-Fund (3.12.): Das Haustier, das beim Erkunden hinterherläuft, findet ab und zu Muscheln – höchstens 3 Funde am Tag
-  // (je 2 🐚), mindestens 3 Minuten Abstand. Nur mit einem eigenen, gerade mitgenommenen Tier.
+  // (je 1 🐚), mindestens 3 Minuten Abstand. Nur mit einem eigenen, gerade mitgenommenen Tier.
   if (act === "tierfund") {
     const B0 = await buch(store, nm); let aus = {}; try { aus = JSON.parse((await store.get("a/" + nm)) || "{}"); } catch (e) {}
     if (!aus.tier || !besitz(B0).includes(aus.tier)) return json({ ok: false, grund: "tier" });
@@ -816,8 +816,8 @@ export default async (req) => {
     if (F.length >= TIERFUND_MAX) return json({ ok: false, grund: "tag", heute: F.length });
     const lz = Number((await store.get("x/tfz/" + nm)) || 0); if (Date.now() - lz < 3 * 60e3) return json({ ok: false, grund: "frueh", heute: F.length });
     await store.set("x/tfz/" + nm, String(Date.now()));
-    const ok = await setze("tierfund", heute + "-" + (F.length + 1), 2); const B = await buch(store, nm);
-    return json({ ok, betrag: ok ? 2 : 0, heute: F.length + (ok ? 1 : 0), stand: B.reduce((s, e) => s + e.a, 0) });
+    const ok = await setze("tierfund", heute + "-" + (F.length + 1), 1); const B = await buch(store, nm);
+    return json({ ok, betrag: ok ? 1 : 0, heute: F.length + (ok ? 1 : 0), stand: B.reduce((s, e) => s + e.a, 0) });
   }
   // 🧺 Reuse (2.12.): einmal kaufen (99 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
   // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🐚. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.

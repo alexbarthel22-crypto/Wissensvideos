@@ -6586,7 +6586,7 @@ function tfFlugZ(c){const f=TFD.flug;if(!f)return;const k=(T-f.t0)/1.1;if(k>=1){
 function tfHop(){const k=T-TFD.hop;return TFD.hop&&k<.8?Math.abs(Math.sin(k/.8*TAU))*1.6:0;}
 const tfAt=(wx,wy)=>{const f=TFD.fund;return !!(f&&T-f.t0>.4&&Math.hypot(wx-f.x,wy-(f.y-1.4))<4.6);};
 async function tfTap(){const f=TFD.fund;if(!f||TFD.busy)return;TFD.busy=1;const r=await mk('tierfund');TFD.busy=0;
- if(r&&r.ok){TFD.fund=null;TFD.flug={x:f.x,y:f.y,t0:T,b:r.betrag||2};TFD.hop=T;if(MK.d){MK.d.stand=r.stand;MK.d.tierFunde=r.heute;}try{mkChip();}catch(e){}try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}
+ if(r&&r.ok){TFD.fund=null;TFD.flug={x:f.x,y:f.y,t0:T,b:r.betrag||1};TFD.hop=T;if(MK.d){MK.d.stand=r.stand;MK.d.tierFunde=r.heute;}try{mkChip();}catch(e){}try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}
   if(r.heute>=3)setTimeout(()=>mkToast('🐾 Super Spürnase! Das waren heute alle 3 Funde – morgen sucht dein Tier weiter.'),900);return;}
  TFD.fund=null;if(r&&r.grund==='tag'){if(MK.d)MK.d.tierFunde=3;mkToast('🐾 Für heute hat dein Tier schon 3 Funde gemacht – morgen geht’s weiter!');}else if(r&&r.grund==='frueh')mkToast('🐾 Kurz verschnaufen – gleich schnüffelt dein Tier weiter.');}
 function tierZeichnen(c){const tm=tierFolge();if(!tm)return;try{tfSchritt(tm);}catch(e){}tierZ(c,{x:TF_.x,y:TF_.y-tfHop(),art:tm.art,st:tm.st,view:TF_.view,dir:TF_.dir,mv:TF_.mv,t:TF_.t,sz:1});hutsFront(c,TF_.x,TF_.y,nightLevel());tfSchnuppZ(c);if(TFD.hop&&T-TFD.hop<1.2){c.save();c.font='1.6px '+FONT;c.textAlign='center';c.globalAlpha=1-(T-TFD.hop)/1.2;c.fillText('💕',TF_.x,TF_.y-8-(T-TFD.hop)*3);c.restore();}}
