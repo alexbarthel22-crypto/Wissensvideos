@@ -1,0 +1,77 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
+    .hk { position:absolute; left:60px; right:60px; top:300px; text-align:center; font:400 118px/1.02 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); }
+    .hk .y { color:#ffe14a; }
+    .rg { position:absolute; left:60px; right:60px; top:300px; text-align:center; opacity:0; }
+    .rg b { display:block; font:400 150px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); }
+    .rg .ch { display:inline-block; margin:18px 8px 0; padding:10px 26px; border-radius:40px; background:rgba(255,255,255,.92); font:800 36px Inter,sans-serif; color:#2a1b12; box-shadow:0 6px 18px rgba(0,0,0,.2); }
+    .cm { position:absolute; left:70px; width:800px; top:290px; opacity:0; }
+    .cm .card { position:relative; background:#fff; border-radius:34px; padding:26px 116px 24px 132px; box-shadow:0 14px 40px rgba(0,0,0,.28); min-height:120px; }
+    .cm .av { position:absolute; left:26px; top:26px; width:84px; height:84px; border-radius:50%; color:#fff; font:400 50px/84px "Lilita One",sans-serif; text-align:center; }
+    .cm .nm { font:700 30px Inter,sans-serif; color:#8a8a8a; }
+    .cm .tx { font:600 42px/1.2 Inter,sans-serif; color:#161616; margin-top:6px; }
+    .cm .mt { font:600 26px Inter,sans-serif; color:#a0a0a0; margin-top:10px; }
+    .cm .hz { position:absolute; right:30px; top:34px; text-align:center; font:700 24px Inter,sans-serif; color:#a0a0a0; }
+    .cm .hz i { display:block; font-style:normal; font-size:42px; color:#ff2d55; line-height:1; }
+    .cm .ort { display:inline-block; margin-top:16px; padding:8px 22px; border-radius:30px; background:rgba(20,30,60,.6); color:#fff; font:700 30px Inter,sans-serif; }
+    .cm .st { position:absolute; right:-24px; bottom:-34px; padding:12px 28px; border-radius:18px; background:#22b35a; color:#fff; font:400 52px "Lilita One",sans-serif; transform:rotate(-8deg); box-shadow:0 8px 20px rgba(0,0,0,.3); opacity:0; border:5px solid #fff; }
+    .fb { position:absolute; left:290px; width:500px; top:360px; height:130px; border-radius:30px; background:#fe2c55; color:#fff; font:400 72px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .fb2 { position:absolute; left:240px; width:600px; top:360px; height:130px; border-radius:30px; background:#22b35a; color:#fff; font:400 66px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .tap { position:absolute; left:620px; top:440px; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,.85); border:6px solid rgba(0,0,0,.25); opacity:0; }
+    .en { position:absolute; left:60px; right:60px; top:290px; text-align:center; font:400 104px/1.04 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
+    .en .y { color:#ffe14a; }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
+      <div id="s01-hk" class="hk">AUF DIESEN INSELN<br>WIRD GEBAUT,<br><span class="y">WAS IHR SAGT</span></div>
+      <div id="s01-rg" class="rg"><b>MUSCHEL-TAL</b><span class="ch">🏝️ Haupt-Insel</span><span class="ch">🥥 Kokos-Küste</span><br><span class="ch">🏠 über 800 Bewohner</span></div>
+      <div id="s01-c0" class="cm"><div class="card"><div class="av" style="background:#e8433c">P</div><div class="nm">pizzaliebe.07</div><div class="tx">Bitte baut eine Pizzeria!! 🍕</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>812</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c1" class="cm"><div class="card"><div class="av" style="background:#d4469c">B</div><div class="nm">bubbletea.queen</div><div class="tx">Ich brauch Bubble Tea am Strand 🧋</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>655</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c2" class="cm"><div class="card"><div class="av" style="background:#2fb3a0">L</div><div class="nm">lina.sweets</div><div class="tx">Ein Kiosk mit Süßigkeiten wär so süß 🍭</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>431</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c3" class="cm"><div class="card"><div class="av" style="background:#1f6fd6">E</div><div class="nm">einkaufs.lotte</div><div class="tx">Wo kauft man hier eigentlich ein? 🛒</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>509</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c4" class="cm"><div class="card"><div class="av" style="background:#1fb3c8">P</div><div class="nm">poolgirl.ava</div><div class="tx">Freibad mit Rutsche pls 🏊‍♀️</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>977</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c5" class="cm"><div class="card"><div class="av" style="background:#ff8a3c">B</div><div class="nm">beachvibes.nora</div><div class="tx">Die Kokos-Küste braucht ne Beach Bar 🍹</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>588</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c6" class="cm"><div class="card"><div class="av" style="background:#7b3fe0">N</div><div class="nm">nachteule.finn</div><div class="tx">Wann kommt endlich ein Club?? 🪩</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>1204</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c7" class="cm"><div class="card"><div class="av" style="background:#00b8d0">G</div><div class="nm">gamer.jonas</div><div class="tx">Ein Gaming-Laden wär mega 🎮</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>733</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c8" class="cm"><div class="card"><div class="av" style="background:#7b3fe0">S</div><div class="nm">shopping.mia</div><div class="tx">Ich will hier shoppen gehen 👗</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>466</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c9" class="cm"><div class="card"><div class="av" style="background:#e8433c">D</div><div class="nm">doenerfan.leni</div><div class="tx">Kann ich in der Dönerbude arbeiten? 🥙</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>392</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c10" class="cm"><div class="card"><div class="av" style="background:#c98a4a">B</div><div class="nm">brezel.mara</div><div class="tx">Ich will Brötchen backen 🥐</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>287</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c11" class="cm"><div class="card"><div class="av" style="background:#2fb3a0">T</div><div class="nm">tierlieb.sophie</div><div class="tx">Darf ich im Tierheim helfen? 🐶</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>641</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-fb" class="fb">+ FOLGEN</div><div id="s01-fb2" class="fb2">✓ EINGEZOGEN 🏠</div><div id="s01-tap" class="tap"></div>
+      <div id="s01-en" class="en">KOMMENTIERT:<br><span class="y">WAS BAUEN WIR<br>ALS NÄCHSTES?</span> 💬</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*__CUE_HELPERS__*/
+      const D = {"ev": [{"a": 8.38, "b": 11.48, "d": 10.56, "nm": "pizzaliebe.07", "col": "#e8433c", "txt": "Bitte baut eine Pizzeria!! 🍕", "lk": 812, "ort": "Haupt-Insel", "job": false}, {"a": 11.56, "b": 14.88, "d": 13.91, "nm": "bubbletea.queen", "col": "#d4469c", "txt": "Ich brauch Bubble Tea am Strand 🧋", "lk": 655, "ort": "Haupt-Insel", "job": false}, {"a": 14.96, "b": 19.26, "d": 17.31, "nm": "lina.sweets", "col": "#2fb3a0", "txt": "Ein Kiosk mit Süßigkeiten wär so süß 🍭", "lk": 431, "ort": "Haupt-Insel", "job": false}, {"a": 19.34, "b": 22.62, "d": 21.69, "nm": "einkaufs.lotte", "col": "#1f6fd6", "txt": "Wo kauft man hier eigentlich ein? 🛒", "lk": 509, "ort": "Haupt-Insel", "job": false}, {"a": 22.7, "b": 26.29, "d": 25.05, "nm": "poolgirl.ava", "col": "#1fb3c8", "txt": "Freibad mit Rutsche pls 🏊‍♀️", "lk": 977, "ort": "Kokos-Küste", "job": false}, {"a": 26.37, "b": 29.12, "d": 28.2, "nm": "beachvibes.nora", "col": "#ff8a3c", "txt": "Die Kokos-Küste braucht ne Beach Bar 🍹", "lk": 588, "ort": "Kokos-Küste", "job": false}, {"a": 29.2, "b": 32.25, "d": 31.33, "nm": "nachteule.finn", "col": "#7b3fe0", "txt": "Wann kommt endlich ein Club?? 🪩", "lk": 1204, "ort": "Kokos-Küste", "job": false}, {"a": 32.33, "b": 35.49, "d": 34.57, "nm": "gamer.jonas", "col": "#00b8d0", "txt": "Ein Gaming-Laden wär mega 🎮", "lk": 733, "ort": "Kokos-Küste", "job": false}, {"a": 35.57, "b": 41.399, "d": 37.92, "nm": "shopping.mia", "col": "#7b3fe0", "txt": "Ich will hier shoppen gehen 👗", "lk": 466, "ort": "Kokos-Küste", "job": false}, {"a": 41.479, "b": 43.07, "d": 42.15, "nm": "doenerfan.leni", "col": "#e8433c", "txt": "Kann ich in der Dönerbude arbeiten? 🥙", "lk": 392, "ort": "Haupt-Insel", "job": true}, {"a": 43.15, "b": 44.87, "d": 43.95, "nm": "brezel.mara", "col": "#c98a4a", "txt": "Ich will Brötchen backen 🥐", "lk": 287, "ort": "Haupt-Insel", "job": true}, {"a": 44.95, "b": 46.53, "d": 45.61, "nm": "tierlieb.sophie", "col": "#2fb3a0", "txt": "Darf ich im Tierheim helfen? 🐶", "lk": 641, "ort": "Haupt-Insel", "job": true}], "hook_end": 2.88, "reg": [2.83, 7.71], "folg": 47.99, "hutte": 50.1, "end": 53.02};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#s01-hk", { opacity: 1, scale: 1 }, 0);
+      tl.fromTo("#s01-hk", { scale: 1 }, { scale: 1.05, duration: D.hook_end, ease: "sine.inOut" }, 0);
+      tl.to("#s01-hk", { opacity: 0, y: -40, duration: .2, ease: "power2.in" }, D.hook_end - .2);
+      tl.fromTo("#s01-rg", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)" }, D.reg[0]);
+      tl.fromTo("#s01-rg .ch", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, stagger: .25, ease: "back.out(2)" }, D.reg[0] + .5);
+      tl.to("#s01-rg", { opacity: 0, y: -30, duration: .2 }, D.reg[1] - .2);
+      D.ev.forEach((e, i) => {
+        const s = "#s01-c" + i;
+        tl.fromTo(s, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: "back.out(1.8)" }, e.a);
+        tl.fromTo(s + " .hz i", { scale: 1 }, { scale: 1.35, duration: .18, yoyo: true, repeat: 1, ease: "power2.out" }, e.a + .5);
+        tl.fromTo(s + " .st", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2.5)" }, e.d);
+        tl.to(s, { opacity: 0, y: -40, duration: .18, ease: "power2.in" }, e.b - .18);
+      });
+      tl.fromTo("#s01-fb", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)" }, D.folg - .2);
+      tl.fromTo("#s01-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: .8, duration: .2, ease: "power2.out" }, D.folg + .45);
+      tl.to("#s01-tap", { opacity: 0, duration: .2 }, D.folg + .7);
+      tl.to("#s01-fb", { scale: .9, duration: .1, yoyo: true, repeat: 1 }, D.folg + .5);
+      tl.to("#s01-fb", { opacity: 0, duration: .12 }, D.folg + .75);
+      tl.fromTo("#s01-fb2", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)" }, D.folg + .75);
+      tl.to("#s01-fb2", { opacity: 0, y: -30, duration: .2 }, D.hutte - .1);
+      tl.fromTo("#s01-en", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)" }, D.end);
+      tl.fromTo("#s01-en", { scale: 1 }, { scale: 1.05, duration: .5, yoyo: true, repeat: 5, ease: "sine.inOut" }, D.end + .4);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,146 @@
+<template>
+  <style>
+        #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; }
+    .abs { position: absolute; }
+    svg { overflow: visible; }
+    /* Zähler-Box wie in der Referenz: Rahmen in Akzentfarbe, Label in Mono-Versalien, große Zahl */
+    .cbox { position: absolute; left: 290px; width: 500px; top: 268px; height: 126px; border: 3px solid #ff4fb0;
+      border-radius: 32px; background: rgba(13,16,38,.88); text-align: center; box-shadow: 0 0 28px rgba(255,79,176,.35); }
+    .cbox .lab { margin-top: 16px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 28px;
+      letter-spacing: .16em; color: #dfe2f5; }
+    .cbox .num { margin-top: 2px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px; color: #fff;
+      letter-spacing: .01em; }
+    .cbox.y { border-color: #ffd43b; box-shadow: 0 0 28px rgba(255,212,59,.3); }
+    .cbox.r { border-color: #ff3b55; box-shadow: 0 0 28px rgba(255,59,85,.35); }
+    .cbox.b { border-color: #4da3ff; box-shadow: 0 0 28px rgba(77,163,255,.3); }
+    .cbox.g { border-color: #39e27a; box-shadow: 0 0 28px rgba(57,226,122,.3); }
+    .mono { font-family: "Space Mono", monospace; font-weight: 700; letter-spacing: .12em; }
+    .heavy { font-family: "Inter", sans-serif; font-weight: 900; }
+    /* Muschel-Tal: Sticker-Look wie auf muscheltal.de. Sicherheitsbereich TikTok: x 40–930, y 200–1120 (Untertitel ab 1150). */
+    .ink { stroke: #2a1b12; }
+    .stk { background: #fff; border: 6px solid #2a1b12; border-radius: 28px; box-shadow: 10px 10px 0 #2a1b12; }
+    .ttl { font-family: "Inter", sans-serif; font-weight: 900; color: #fff; text-align: center; line-height: 1;
+      -webkit-text-stroke: 10px #2a1b12; paint-order: stroke fill; letter-spacing: -.01em; }
+    .kick { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 8px 24px; border-radius: 14px;
+      background: #2a1b12; color: #ffd23f; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: .14em; }
+    /* Text auf farbigem Balken (auffälliger, wie TikTok-Textboxen) */
+    .bt { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 740px; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 66px; line-height: 1.3; color: #fff; }
+    .bt .bx { padding: .06em .4em .14em; border-radius: .6em; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 10px 0 rgba(0,0,0,.28), 0 16px 30px rgba(0,0,0,.25); }
+    .bt .bx { background: #23285a; } .bt.or .bx { background: #ff5a3c; } .bt.pk .bx { background: #fe2c55; } .bt.tq .bx { background: #18b8c0; } .bt.vi .bx { background: #23285a; } .bt.bl .bx { background: #23285a; }
+    .bt.ye .bx { background: #ffc93c; } .bt.ye { color: #1a0f08; } .bt.gr .bx { background: #00b86b; } .bt.dk .bx { background: #23285a; } .bt.dk { color: #ffc93c; }
+    .bt.sm { font-size: 44px; }
+    .stamp { position: absolute; padding: 6px 30px; border: 10px solid; border-radius: 40px; background: rgba(255,255,255,.94);
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 84px; }
+    /* TikTok-Kommentare (echte Optik) */
+    .tk { position: absolute; left: 60px; width: 800px; background: #fff; border-radius: 30px; padding: 20px 26px 6px; box-shadow: 0 14px 0 rgba(0,0,0,.22); font-family: "Inter", sans-serif; }
+    .tk-h { position: relative; text-align: center; font-weight: 800; font-size: 30px; color: #161823; margin-bottom: 10px; }
+    .tk-h b { position: absolute; right: 4px; top: -4px; font-size: 38px; font-weight: 400; color: #161823; }
+    .tk-c { position: relative; display: flex; gap: 20px; padding: 12px 96px 16px 0; }
+    .tk-a { width: 84px; height: 84px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 38px; }
+    .tk-u { font-size: 28px; color: #8a8b91; font-weight: 600; }
+    .tk-t { font-size: 34px; color: #161823; font-weight: 500; line-height: 1.22; margin-top: 2px; }
+    .tk-m { font-size: 28px; color: #8a8b91; font-weight: 600; margin-top: 8px; } .tk-m span { margin-left: 30px; }
+    .tk-l { position: absolute; right: 4px; top: 16px; width: 86px; text-align: center; font-size: 28px; color: #8a8b91; font-weight: 600; }
+    .tk-l .hz { position: relative; width: 48px; height: 48px; margin: 0 auto 2px; }
+    .tk-l .hz svg { position: absolute; inset: 0; width: 48px; height: 48px; }
+    .tk-fh { position: absolute; left: 19px; top: 0; width: 50px; height: 50px; opacity: 0; }
+    .tk-pin { display: inline-block; font-size: 28px; font-weight: 800; color: #fe2c55; background: #ffe3ea; border-radius: 6px; padding: 2px 8px; margin-left: 10px; vertical-align: 3px; }
+
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
+    .hk { position:absolute; left:60px; right:60px; top:300px; text-align:center; font:400 118px/1.02 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); }
+    .hk .y { color:#ffe14a; }
+    .rg { position:absolute; left:60px; right:60px; top:300px; text-align:center; opacity:0; }
+    .rg b { display:block; font:400 150px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); }
+    .rg .ch { display:inline-block; margin:18px 8px 0; padding:10px 26px; border-radius:40px; background:rgba(255,255,255,.92); font:800 36px Inter,sans-serif; color:#2a1b12; box-shadow:0 6px 18px rgba(0,0,0,.2); }
+    .cm { position:absolute; left:70px; width:800px; top:290px; opacity:0; }
+    .cm .card { position:relative; background:#fff; border-radius:34px; padding:26px 116px 24px 132px; box-shadow:0 14px 40px rgba(0,0,0,.28); min-height:120px; }
+    .cm .av { position:absolute; left:26px; top:26px; width:84px; height:84px; border-radius:50%; color:#fff; font:400 50px/84px "Lilita One",sans-serif; text-align:center; }
+    .cm .nm { font:700 30px Inter,sans-serif; color:#8a8a8a; }
+    .cm .tx { font:600 42px/1.2 Inter,sans-serif; color:#161616; margin-top:6px; }
+    .cm .mt { font:600 26px Inter,sans-serif; color:#a0a0a0; margin-top:10px; }
+    .cm .hz { position:absolute; right:30px; top:34px; text-align:center; font:700 24px Inter,sans-serif; color:#a0a0a0; }
+    .cm .hz i { display:block; font-style:normal; font-size:42px; color:#ff2d55; line-height:1; }
+    .cm .ort { display:inline-block; margin-top:16px; padding:8px 22px; border-radius:30px; background:rgba(20,30,60,.6); color:#fff; font:700 30px Inter,sans-serif; }
+    .cm .st { position:absolute; right:-24px; bottom:-34px; padding:12px 28px; border-radius:18px; background:#22b35a; color:#fff; font:400 52px "Lilita One",sans-serif; transform:rotate(-8deg); box-shadow:0 8px 20px rgba(0,0,0,.3); opacity:0; border:5px solid #fff; }
+    .fb { position:absolute; left:290px; width:500px; top:360px; height:130px; border-radius:30px; background:#fe2c55; color:#fff; font:400 72px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .fb2 { position:absolute; left:240px; width:600px; top:360px; height:130px; border-radius:30px; background:#22b35a; color:#fff; font:400 66px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .tap { position:absolute; left:620px; top:440px; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,.85); border:6px solid rgba(0,0,0,.25); opacity:0; }
+    .en { position:absolute; left:60px; right:60px; top:290px; text-align:center; font:400 104px/1.04 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
+    .en .y { color:#ffe14a; }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="56.530" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="56.530" data-track-index="0">
+      <div id="s01-hk" class="hk">AUF DIESEN INSELN<br>WIRD GEBAUT,<br><span class="y">WAS IHR SAGT</span></div>
+      <div id="s01-rg" class="rg"><b>MUSCHEL-TAL</b><span class="ch">🏝️ Haupt-Insel</span><span class="ch">🥥 Kokos-Küste</span><br><span class="ch">🏠 über 800 Bewohner</span></div>
+      <div id="s01-c0" class="cm"><div class="card"><div class="av" style="background:#e8433c">P</div><div class="nm">pizzaliebe.07</div><div class="tx">Bitte baut eine Pizzeria!! 🍕</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>812</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c1" class="cm"><div class="card"><div class="av" style="background:#d4469c">B</div><div class="nm">bubbletea.queen</div><div class="tx">Ich brauch Bubble Tea am Strand 🧋</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>655</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c2" class="cm"><div class="card"><div class="av" style="background:#2fb3a0">L</div><div class="nm">lina.sweets</div><div class="tx">Ein Kiosk mit Süßigkeiten wär so süß 🍭</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>431</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c3" class="cm"><div class="card"><div class="av" style="background:#1f6fd6">E</div><div class="nm">einkaufs.lotte</div><div class="tx">Wo kauft man hier eigentlich ein? 🛒</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>509</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c4" class="cm"><div class="card"><div class="av" style="background:#1fb3c8">P</div><div class="nm">poolgirl.ava</div><div class="tx">Freibad mit Rutsche pls 🏊‍♀️</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>977</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c5" class="cm"><div class="card"><div class="av" style="background:#ff8a3c">B</div><div class="nm">beachvibes.nora</div><div class="tx">Die Kokos-Küste braucht ne Beach Bar 🍹</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>588</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c6" class="cm"><div class="card"><div class="av" style="background:#7b3fe0">N</div><div class="nm">nachteule.finn</div><div class="tx">Wann kommt endlich ein Club?? 🪩</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>1204</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c7" class="cm"><div class="card"><div class="av" style="background:#00b8d0">G</div><div class="nm">gamer.jonas</div><div class="tx">Ein Gaming-Laden wär mega 🎮</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>733</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c8" class="cm"><div class="card"><div class="av" style="background:#7b3fe0">S</div><div class="nm">shopping.mia</div><div class="tx">Ich will hier shoppen gehen 👗</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>466</div><div class="st">✓ GEBAUT</div></div><span class="ort">📍 Kokos-Küste</span></div>
+      <div id="s01-c9" class="cm"><div class="card"><div class="av" style="background:#e8433c">D</div><div class="nm">doenerfan.leni</div><div class="tx">Kann ich in der Dönerbude arbeiten? 🥙</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>392</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c10" class="cm"><div class="card"><div class="av" style="background:#c98a4a">B</div><div class="nm">brezel.mara</div><div class="tx">Ich will Brötchen backen 🥐</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>287</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-c11" class="cm"><div class="card"><div class="av" style="background:#2fb3a0">T</div><div class="nm">tierlieb.sophie</div><div class="tx">Darf ich im Tierheim helfen? 🐶</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>641</div><div class="st">✓ JOB FÜR DICH</div></div><span class="ort">📍 Haupt-Insel</span></div>
+      <div id="s01-fb" class="fb">+ FOLGEN</div><div id="s01-fb2" class="fb2">✓ EINGEZOGEN 🏠</div><div id="s01-tap" class="tap"></div>
+      <div id="s01-en" class="en">KOMMENTIERT:<br><span class="y">WAS BAUEN WIR<br>ALS NÄCHSTES?</span> 💬</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      
+      const C = {"__dur": 56.53, "L1": [0.0, 2.61], "L1.words": [["auf", 0.0, 0.118], ["diesen", 0.118, 0.355], ["inseln", 0.355, 0.591], ["wird", 0.591, 0.714], ["gebaut", 0.714, 0.95], ["was", 1.16, 1.638], ["ihr", 1.638, 2.115], ["sagt", 2.115, 2.61]], "L2": [2.83, 7.61], "L2.words": [["das", 2.83, 3.068], ["ist", 3.068, 3.307], ["muscheltal", 3.307, 4.03], ["eine", 4.28, 4.63], ["inselwelt", 4.63, 5.174], ["mitten", 5.174, 5.537], ["im", 5.537, 5.712], ["meer", 5.712, 5.9], ["mit", 6.15, 6.312], ["über", 6.312, 6.625], ["800", 6.625, 7.123], ["bewohnern", 7.123, 7.61]], "L3": [8.93, 11.96], "L3.words": [["jemand", 8.93, 9.229], ["wollte", 9.229, 9.528], ["eine", 9.528, 9.817], ["pizzeria", 9.817, 10.26], ["also", 10.51, 10.86], ["portopizza", 11.11, 11.96]], "L4": [13.18, 15.36], "L4.words": [["bubble", 13.18, 13.634], ["tea", 13.634, 13.86], ["am", 13.86, 14.079], ["strand", 14.079, 14.33], ["bobabeach", 14.58, 15.36]], "L5": [16.58, 19.74], "L5.words": [["ein", 16.58, 16.799], ["kiosk", 16.799, 17.034], ["voller", 17.034, 17.472], ["süßigkeiten", 17.472, 18.34], ["kioskkunterbunt", 18.59, 19.74]], "L6": [20.96, 23.1], "L6.words": [["ihr", 20.96, 21.097], ["wolltet", 21.097, 21.376], ["einen", 21.376, 21.644], ["supermarkt", 21.644, 22.06], ["den", 22.31, 22.567], ["meerkauf", 22.567, 23.1]], "L7": [24.32, 26.77], "L7.words": [["ein", 24.32, 24.546], ["freibad", 24.546, 25.005], ["mit", 25.005, 25.231], ["rutsche", 25.231, 25.69], ["das", 25.94, 26.149], ["kokosbad", 26.149, 26.77]], "L8": [27.99, 29.6], "L8.words": [["eine", 27.99, 28.352], ["beach", 28.352, 28.552], ["bar", 28.552, 28.74], ["cocobay", 28.99, 29.6]], "L9": [30.82, 32.73], "L9.words": [["ein", 30.82, 31.055], ["nachtclub", 31.055, 31.55], ["das", 31.8, 32.114], ["kokos", 32.114, 32.73]], "L10": [33.95, 35.97], "L10.words": [["ein", 33.95, 34.164], ["gamingladen", 34.164, 35.01], ["gamelagoon", 35.26, 35.97]], "L11": [37.19, 39.78], "L11.words": [["und", 37.19, 37.434], ["eine", 37.434, 37.905], ["modeboutique", 37.905, 39.1], ["coastcotton", 39.22, 39.78]], "L12": [40.7, 42.98], "L12.words": [["dazu", 40.7, 41.108], ["gibt", 41.108, 41.327], ["es", 41.327, 41.531], ["jobs", 41.531, 41.75], ["in", 42.0, 42.161], ["der", 42.161, 42.329], ["dönerbude", 42.329, 42.98]], "L13": [43.8, 44.68], "L13.words": [["in", 43.8, 43.972], ["der", 43.972, 44.151], ["bäckerei", 44.151, 44.68]], "L14": [45.6, 46.36], "L14.words": [["oder", 45.6, 45.895], ["im", 45.895, 46.043], ["tierheim", 46.043, 46.36]], "L15": [47.38, 49.38], "L15.words": [["und", 47.38, 47.563], ["du", 47.563, 47.74], ["folg", 47.99, 48.173], ["mir", 48.173, 48.35], ["dann", 48.6, 48.797], ["ziehst", 48.797, 49.007], ["du", 49.007, 49.19], ["ein", 49.19, 49.38]], "L16": [50.1, 52.3], "L16.words": [["du", 50.1, 50.278], ["bekommst", 50.278, 50.662], ["eine", 50.662, 51.018], ["hütte", 51.018, 51.382], ["mit", 51.382, 51.567], ["deinem", 51.567, 51.937], ["namen", 51.937, 52.3]], "L17": [53.12, 54.93], "L17.words": [["und", 53.12, 53.298], ["kommentier", 53.298, 53.838], ["was", 53.838, 54.015], ["wir", 54.015, 54.193], ["als", 54.193, 54.371], ["nächstes", 54.371, 54.739], ["bauen", 54.739, 54.93]]};
+      const line = (id) => C[id];
+      const at = (id, word, which = 0) => {
+        const ws = C[id + ".words"];
+        if (typeof word === "number") return ws[word][1 + which];
+        const key = String(word).toLowerCase().replace(/[^\p{L}\p{N}_]/gu, "");
+        const hit = ws.find((w) => w[0].startsWith(key));
+        if (!hit) throw new Error("cue not found: " + id + " " + word);
+        return hit[1 + which];
+      };
+      // Zähler: schreibt Zahlen im deutschen Format (4.100.000.000) als Funktion der Timeline-Zeit
+      const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const count = (tl, sel, from, to, t, d, pre = "", post = "", ease = "power2.out") => {
+        const el = document.querySelector(sel);
+        const o = { v: from };
+        el.textContent = pre + fmt(from) + post;
+        tl.to(o, { v: to, duration: d, ease, onUpdate: () => { el.textContent = pre + fmt(o.v) + post; } }, t);
+      };
+      // deterministischer Zufall
+      const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+
+      const D = {"ev": [{"a": 8.38, "b": 11.48, "d": 10.56, "nm": "pizzaliebe.07", "col": "#e8433c", "txt": "Bitte baut eine Pizzeria!! 🍕", "lk": 812, "ort": "Haupt-Insel", "job": false}, {"a": 11.56, "b": 14.88, "d": 13.91, "nm": "bubbletea.queen", "col": "#d4469c", "txt": "Ich brauch Bubble Tea am Strand 🧋", "lk": 655, "ort": "Haupt-Insel", "job": false}, {"a": 14.96, "b": 19.26, "d": 17.31, "nm": "lina.sweets", "col": "#2fb3a0", "txt": "Ein Kiosk mit Süßigkeiten wär so süß 🍭", "lk": 431, "ort": "Haupt-Insel", "job": false}, {"a": 19.34, "b": 22.62, "d": 21.69, "nm": "einkaufs.lotte", "col": "#1f6fd6", "txt": "Wo kauft man hier eigentlich ein? 🛒", "lk": 509, "ort": "Haupt-Insel", "job": false}, {"a": 22.7, "b": 26.29, "d": 25.05, "nm": "poolgirl.ava", "col": "#1fb3c8", "txt": "Freibad mit Rutsche pls 🏊‍♀️", "lk": 977, "ort": "Kokos-Küste", "job": false}, {"a": 26.37, "b": 29.12, "d": 28.2, "nm": "beachvibes.nora", "col": "#ff8a3c", "txt": "Die Kokos-Küste braucht ne Beach Bar 🍹", "lk": 588, "ort": "Kokos-Küste", "job": false}, {"a": 29.2, "b": 32.25, "d": 31.33, "nm": "nachteule.finn", "col": "#7b3fe0", "txt": "Wann kommt endlich ein Club?? 🪩", "lk": 1204, "ort": "Kokos-Küste", "job": false}, {"a": 32.33, "b": 35.49, "d": 34.57, "nm": "gamer.jonas", "col": "#00b8d0", "txt": "Ein Gaming-Laden wär mega 🎮", "lk": 733, "ort": "Kokos-Küste", "job": false}, {"a": 35.57, "b": 41.399, "d": 37.92, "nm": "shopping.mia", "col": "#7b3fe0", "txt": "Ich will hier shoppen gehen 👗", "lk": 466, "ort": "Kokos-Küste", "job": false}, {"a": 41.479, "b": 43.07, "d": 42.15, "nm": "doenerfan.leni", "col": "#e8433c", "txt": "Kann ich in der Dönerbude arbeiten? 🥙", "lk": 392, "ort": "Haupt-Insel", "job": true}, {"a": 43.15, "b": 44.87, "d": 43.95, "nm": "brezel.mara", "col": "#c98a4a", "txt": "Ich will Brötchen backen 🥐", "lk": 287, "ort": "Haupt-Insel", "job": true}, {"a": 44.95, "b": 46.53, "d": 45.61, "nm": "tierlieb.sophie", "col": "#2fb3a0", "txt": "Darf ich im Tierheim helfen? 🐶", "lk": 641, "ort": "Haupt-Insel", "job": true}], "hook_end": 2.88, "reg": [2.83, 7.71], "folg": 47.99, "hutte": 50.1, "end": 53.02};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#s01-hk", { opacity: 1, scale: 1 }, 0);
+      tl.fromTo("#s01-hk", { scale: 1 }, { scale: 1.05, duration: D.hook_end, ease: "sine.inOut" }, 0);
+      tl.to("#s01-hk", { opacity: 0, y: -40, duration: .2, ease: "power2.in" }, D.hook_end - .2);
+      tl.fromTo("#s01-rg", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)" }, D.reg[0]);
+      tl.fromTo("#s01-rg .ch", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, stagger: .25, ease: "back.out(2)" }, D.reg[0] + .5);
+      tl.to("#s01-rg", { opacity: 0, y: -30, duration: .2 }, D.reg[1] - .2);
+      D.ev.forEach((e, i) => {
+        const s = "#s01-c" + i;
+        tl.fromTo(s, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: "back.out(1.8)" }, e.a);
+        tl.fromTo(s + " .hz i", { scale: 1 }, { scale: 1.35, duration: .18, yoyo: true, repeat: 1, ease: "power2.out" }, e.a + .5);
+        tl.fromTo(s + " .st", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2.5)" }, e.d);
+        tl.to(s, { opacity: 0, y: -40, duration: .18, ease: "power2.in" }, e.b - .18);
+      });
+      tl.fromTo("#s01-fb", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)" }, D.folg - .2);
+      tl.fromTo("#s01-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: .8, duration: .2, ease: "power2.out" }, D.folg + .45);
+      tl.to("#s01-tap", { opacity: 0, duration: .2 }, D.folg + .7);
+      tl.to("#s01-fb", { scale: .9, duration: .1, yoyo: true, repeat: 1 }, D.folg + .5);
+      tl.to("#s01-fb", { opacity: 0, duration: .12 }, D.folg + .75);
+      tl.fromTo("#s01-fb2", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)" }, D.folg + .75);
+      tl.to("#s01-fb2", { opacity: 0, y: -30, duration: .2 }, D.hutte - .1);
+      tl.fromTo("#s01-en", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)" }, D.end);
+      tl.fromTo("#s01-en", { scale: 1 }, { scale: 1.05, duration: .5, yoyo: true, repeat: 5, ease: "sine.inOut" }, D.end + .4);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
