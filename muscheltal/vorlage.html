@@ -2873,7 +2873,7 @@ const ADVPI={x:ADV.R+36,y:34};// Pinguin-Eisscholle (im Wasser östlich)
 /* ⚡ 1.12.: Hindernisse einmalig als Formen in ein grobes Raster (12er-Felder) einsortiert – jede Abfrage prüft nur die Formen ihres Feldes (exakt gleiche Formen, ~3× schneller; wichtig für die Wegsuche) */
 let ADVOB=null;const ADVOBS=12;
 function advObsBau(){const L=[],C=(x,y,r,ky=1)=>L.push({c:1,x,y,r,ky,x0:x-r,x1:x+r,y0:y-r*ky,y1:y+r*ky}),Q=(x0,x1,y0,y1)=>L.push({c:0,x0,x1,y0,y1});
- for(const [x,y] of ADVLAT)C(x,y,1.4);for(const [bx,by] of ADVBUD){Q(bx-11,bx+11,by-7,by+2);C(bx+13.6,by-1.4,2);}C(ADVKAR[0],ADVKAR[1],15,.7);Q(ADVSL[0]-20,ADVSL[0]+14,ADVSL[1]-6,ADVSL[1]+2);for(const [x,y] of ADVSM)C(x,y,4.5);C(ADVBK[0],ADVBK[1],2.2);for(const s2 of[-1,1])C(s2*13,ADVTOR,1.8);
+ for(const [x,y] of ADVLAT)C(x,y,1.4);for(const [bx,by] of ADVBUD){Q(bx-11,bx+11,by-7,by+2);C(bx+13.6,by-1.4,2);}C(ADVKAR[0],ADVKAR[1],15,.7);Q(ADVSL[0]-36,ADVSL[0]+14,ADVSL[1]-6,ADVSL[1]+2);for(const [x,y] of ADVSM)C(x,y,4.5);C(ADVBK[0],ADVBK[1],2.2);for(const s2 of[-1,1])C(s2*13,ADVTOR,1.8);
  C(0,-2,6,.7);for(const [x,y] of ADVKUE)C(x,y,2.4);for(const [x,y] of ADVSK)C(x,y,4.5);C(ADVKUG[0],ADVKUG[1],7.6);C(ADVBERG[0],ADVBERG[1],8.5,.7);C(ADVPYR[0],ADVPYR[1],6.4,.6);C(ADVFEU[0],ADVFEU[1],5.4,.6);for(const s2 of[-1,1])Q(ADVFEU[0]+s2*10-4.6,ADVFEU[0]+s2*10+4.6,ADVFEU[1]-1.6,ADVFEU[1]+1.6);Q(ADVBANK[0]-7.4,ADVBANK[0]+7.4,ADVBANK[1]-3.6,ADVBANK[1]+.8);
  Q(-48,48,-128,-84);Q(-38,38,-83,-77);for(const [hx,hy] of ADVH)Q(hx-14,hx+14,hy-8,hy+3);for(const [zx,zy] of ADVZ)C(zx,zy,1.8);Q(-74,-28,58,90);C(-78,85,3.2);C(-75,81.6,3);C(-24,85,3.2);Q(-82,-18,90,118);
  const G=new Map();for(const o of L){for(let i=Math.floor(o.x0/ADVOBS);i<=Math.floor(o.x1/ADVOBS);i++)for(let j=Math.floor(o.y0/ADVOBS);j<=Math.floor(o.y1/ADVOBS);j++){const k=i*1000+j;let a=G.get(k);if(!a){a=[];G.set(k,a);}a.push(o);}}
@@ -3012,7 +3012,7 @@ const advSicht=(x,y,r)=>Math.abs(x-cam.x)<W/2/cam.z+r&&Math.abs(y-cam.y)<H/2/cam
 // 🎄 1.12.: mehr Details (Weihnachtsmarkt, Zuckerstangen-Tor, Laternen mit Lichterketten, Karussell, Schlitten, Briefkasten, Schneemänner, Nordlicht) + Geschenk unter dem Baum
 const ADVLAT=[[10,34],[-10,34],[10,74],[-10,64],[-10,96],[22,134],[-22,134],[-40,6],[-72,2],[40,30],[-30,-32],[-60,-58],[10,-44],[-10,-44]];
 const ADVBUD=[[22,56,'GLÜHPUNSCH','#c0262d'],[22,108,'HEISSER KAKAO','#2f8a4a']];
-const ADVKAR=[40,-46],ADVSL=[68,-104],ADVSM=[[30,18],[54,-12],[-52,36]],ADVBK=[-28,24],ADVTOR=142;
+const ADVKAR=[40,-46],ADVSL=[84,-103]/* 3.12.: weiter rechts – Rentiere standen sonst vor/in der Werkstatt */,ADVSM=[[30,18],[54,-12],[-52,36]],ADVBK=[-28,24],ADVTOR=142;
 /* Text passend in eine Box: füllt ca. 80 % der Breite, nie bis an den Rand */
 function advFit(c,t,x,y,w,px,col,max){c.font='900 '+px+'px '+FONT;const m=c.measureText(t).width||1;const f=Math.min((max||1.3),w*.8/m);c.font='900 '+(px*f).toFixed(2)+'px '+FONT;c.textAlign='center';c.textBaseline='middle';if(col)c.fillStyle=col;c.fillText(t,x,y);c.textBaseline='alphabetic';}
 /* Zuckerstangen-Tor mit Willkommens-Schild (lokale Koordinaten) – auch über der Figur nachgezeichnet, wenn sie dahinter steht */
@@ -3089,7 +3089,7 @@ function advMehr0(c){const nl=nightLevel(),TW=TAU;
  // Schlitten des Weihnachtsmanns mit Rentieren neben der Werkstatt
  {const [x,y]=ADVSL;c.fillStyle='#c0262d';c.beginPath();c.moveTo(x-6,y);c.lineTo(x+10,y);c.quadraticCurveTo(x+14,y,x+12,y-8);c.lineTo(x+8,y-8);c.lineTo(x+8,y-4);c.lineTo(x-6,y-4);c.closePath();c.fill();c.strokeStyle='#ffd23f';c.lineWidth=.8;c.beginPath();c.moveTo(x-8,y+1.4);c.lineTo(x+12,y+1.4);c.quadraticCurveTo(x+15,y+1.4,x+14,y-1);c.stroke();
   for(const [gx,col] of[[-3,'#2fb3a0'],[1,'#ffd23f'],[5,'#9b6bff']]){c.fillStyle=col;c.fillRect(x+gx-1.6,y-8,3.2,4);}c.fillStyle='#e8433c';c.fillRect(x-.6,y-11,3,3);
-  for(const k of[0,1])advRentier(c,x-12-k*9,y+1,-1,0);c.strokeStyle='#7a4a24';c.lineWidth=.3;c.beginPath();c.moveTo(x-6,y-2);c.lineTo(x-20,y-6);c.stroke();}
+  c.strokeStyle='#7a4a24';c.lineWidth=.3;c.beginPath();c.moveTo(x-6,y-2.4);c.lineTo(x-12.5,y-5.4);c.moveTo(x-6,y-2.4);c.lineTo(x-24.5,y-5.4);c.stroke();for(const k of[1,0])advRentier(c,x-13-k*12,y+1,-1,0);/* Zügel hinter den Tieren, Tiere mit Abstand hintereinander */}
  // Eiszapfen an der Werkstatt
  c.fillStyle='rgba(220,240,255,.95)';for(let k=0;k<18;k++){const x=-48+k*5.4,l=2+hash(k,941)*3;c.beginPath();c.moveTo(x-1,-114);c.lineTo(x+1,-114);c.lineTo(x,-114+l);c.fill();}
  // Karussell (Sockel)
@@ -3119,7 +3119,7 @@ function advMehrLive0(c){const t=REDUCED?0:T,nl=nightLevel(),now=performance.now
 // 🎄 1.12. (3): weniger leere Schneefläche – flache, begehbare Deko (Mosaik, Lichter im Schnee, Spuren, Teppich) + kleine Hingucker mit wenig Platzbedarf; Küsten-Schmuck direkt am Ufer
 const ADVPYR=[64,-74],ADVFEU=[104,18],ADVKUG=[122,116],ADVBERG=[-42,136],ADVBANK=[-50,-16];
 const ADVSK=[[-122,58,'stern'],[-134,86,'rentier'],[-108,100,'muschel']];
-const ADVKUE=(()=>{const L=[];for(let k=0;k<44;k++){const a=k/44*TAU;if(Math.abs(a-Math.PI/2)<.22)continue;/* Anleger frei */const r=ADVR(a)-9,x=Math.cos(a)*r,y=Math.sin(a)*r*.92;if(x>-146&&x<-48&&y>-126&&y<-56)continue;/* Rodelhügel frei */L.push([x,y,k%3]);}return L;})();
+const ADVKUE=(()=>{const L=[];for(let k=0;k<44;k++){const a=k/44*TAU;if(Math.abs(a-Math.PI/2)<.22)continue;/* Anleger frei */const r=ADVR(a)-9,x=Math.cos(a)*r,y=Math.sin(a)*r*.92;if(x>-146&&x<-48&&y>-126&&y<-56)continue;/* Rodelhügel frei */if(x>ADVSL[0]-36&&x<ADVSL[0]+22&&Math.abs(y-ADVSL[1])<14)continue;/* Schlitten frei */L.push([x,y,k%3]);}return L;})();
 const advFrei=(x,y)=>{if(Math.hypot(x,(y+2)/.7)<14)return false;if(Math.abs(x)<24&&y>100&&y<146)return false;/* Willkommens-Tor */for(const [bx,by] of ADVBUD)if(Math.abs(x-bx-2)<17&&y>by-23&&y<by+4)return false;/* Buden */if(x>-52&&x<52&&y>-132&&y<-70)return false;for(const [hx,hy] of ADVH)if(Math.abs(x-hx)<18&&y>hy-28&&y<hy+6)return false;for(const [zx,zy] of ADVZ)if(Math.hypot(x-zx,y-zy)<6)return false;if(x>-86&&x<-14&&y>54&&y<122)return false;
  if(((x-ADVSEE.x)/(ADVSEE.rx+6))**2+((y-ADVSEE.y)/(ADVSEE.ry+6))**2<1)return false;if(((x-ADVHUE.x)/ADVHUE.rx)**2+((y-ADVHUE.y)/ADVHUE.ry)**2<1)return false;if(Math.abs(x)<14&&y>-80&&y<160)return false;for(const b of ADVBUD)if(Math.abs(x-b[0])<14&&Math.abs(y-b[1]+4)<12)return false;
  for(const p of[ADVPYR,ADVFEU,ADVKUG,ADVBERG,ADVBANK,ADVKAR,ADVSL,ADVBK])if(Math.hypot(x-p[0],y-p[1])<18)return false;for(const s of ADVSK)if(Math.hypot(x-s[0],y-s[1])<12)return false;for(const s of ADVSM)if(Math.hypot(x-s[0],y-s[1])<9)return false;return advIn(x,y,14);};
