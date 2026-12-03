@@ -5,29 +5,32 @@ import json
 from pathlib import Path
 P=Path(__file__).resolve().parent.parent
 T=json.loads((P/'assets/voice/timings.json').read_text());L={l['id']:l for l in T['lines']}
-BAU=json.loads((P/'werkzeug/bau.json').read_text())
+BAU={k:(v[-1] if isinstance(v,list) else v) for k,v in json.loads((P/'werkzeug/bau.json').read_text()).items()}
 st=lambda i:L[i]['start'];en=lambda i:L[i]['end']
 # (Zeile, Bau-Schlüssel, Name, Farbe, Kommentar, Likes, Ort)
-K=[('L3','Porto Pizza','pizzaliebe.07','#e8433c','Bitte baut eine Pizzeria!! 🍕',812,'Haupt-Insel'),
-('L4','Boba Beach','bubbletea.queen','#d4469c','Ich brauch Bubble Tea am Strand 🧋',655,'Haupt-Insel'),
-('L5','Kiosk Kunterbunt','lina.sweets','#2fb3a0','Ein Kiosk mit Süßigkeiten wär so süß 🍭',431,'Haupt-Insel'),
-('L6','Meerkauf','einkaufs.lotte','#1f6fd6','Wo kauft man hier eigentlich ein? 🛒',509,'Haupt-Insel'),
-('L7','Kokos-Bad','poolgirl.ava','#1fb3c8','Freibad mit Rutsche pls 🏊‍♀️',977,'Kokos-Küste'),
-('L8','Coco Bay','beachvibes.nora','#ff8a3c','Die Kokos-Küste braucht ne Beach Bar 🍹',588,'Kokos-Küste'),
-('L9','KOK(O)S','nachteule.finn','#7b3fe0','Wann kommt endlich ein Club?? 🪩',1204,'Kokos-Küste'),
-('L10','Game Lagoon','gamer.jonas','#00b8d0','Ein Gaming-Laden wär mega 🎮',733,'Kokos-Küste'),
-('L11','Coast & Cotton','shopping.mia','#7b3fe0','Ich will hier shoppen gehen 👗',466,'Kokos-Küste'),
-('L12','JOB:Dönerbude','doenerfan.leni','#e8433c','Kann ich in der Dönerbude arbeiten? 🥙',392,'Haupt-Insel'),
-('L13','JOB:Bäckerei','brezel.mara','#c98a4a','Ich will Brötchen backen 🥐',287,'Haupt-Insel'),
-('L14','JOB:Tierheim Pfotenkuss','tierlieb.sophie','#2fb3a0','Darf ich im Tierheim helfen? 🐶',641,'Haupt-Insel')]
+K=[('L4','Porto Pizza','lena.mxr','#e8433c','Bitte baut eine Pizzeria!! 🍕',812,'Haupt-Insel'),
+('L5','Boba Beach','mia.s0phie','#d4469c','Ich brauch Bubble Tea am Strand 🧋',655,'Haupt-Insel'),
+('L6','Kiosk Kunterbunt','luisa.hlr','#2fb3a0','Ein Kiosk mit Süßigkeiten wär so süß 🍭',431,'Haupt-Insel'),
+('L7','Meerkauf','carla.mnz06','#1f6fd6','Wo kauft man hier eigentlich ein? 🛒',509,'Haupt-Insel'),
+('L8','Kokos-Bad','ava.mzr','#1fb3c8','Freibad mit Rutsche pls 🏊‍♀️',977,'Kokos-Küste'),
+('L9','Coco Bay','emily.tsx','#ff8a3c','Die Kokos-Küste braucht ne Beach Bar 🍹',588,'Kokos-Küste'),
+('L10','KOK(O)S','finn.2k10','#7b3fe0','Wann kommt endlich ein Club?? 🪩',1204,'Kokos-Küste'),
+('L11','Game Lagoon','jonas_k08','#00b8d0','Ein Gaming-Laden wär mega 🎮',733,'Kokos-Küste'),
+('L12','JOB:Dönerbude','leni_rmr','#e8433c','Kann ich in der Dönerbude arbeiten? 🥙',392,'Haupt-Insel'),
+('L13','JOB:Bäckerei','mara.k_05','#c98a4a','Ich will Brötchen backen 🥐',287,'Haupt-Insel'),
+('L14','JOB:Tierheim Pfotenkuss','soph1e.lng','#2fb3a0','Darf ich im Tierheim helfen? 🐶',641,'Haupt-Insel')]
+# Hook-Montage: schnelle Schnitte, je ein Gebäude baut sich auf + Mini-Kommentar
+HK=json.loads((P/'werkzeug/hook.json').read_text())
 ev=[]
 for i,(lid,key,nm,col,txt,lk,ort) in enumerate(K):
     t0=BAU[key]-(0.75 if not key.startswith('JOB') else 0.55)
     nxt=(BAU[K[i+1][1]]-(0.75 if not K[i+1][1].startswith('JOB') else 0.55)) if i+1<len(K) else en('L14')+.25
-    done=BAU[key]+(1.6 if not key.startswith('JOB') else 0.7)
+    done=BAU[key]+(1.05 if not key.startswith('JOB') else 0.5)
     ev.append(dict(a=round(t0,3),b=round(nxt-.08,3),d=round(min(done,nxt-1.0),3),nm=nm,col=col,txt=txt,lk=lk,ort=ort,job=key.startswith('JOB')))
 folg=[w['start'] for w in L['L15']['words'] if w['display'].lower().startswith('folg')][0]
-D=dict(ev=ev,hook_end=round(st('L2')+.05,3),reg=[round(st('L2'),3),round(en('L2')+.1,3)],folg=round(folg,3),hutte=round(st('L16'),3),end=round(st('L17')-.1,3))
+w2=[w['start'] for w in L['L1']['words'] if w['display'].lower().startswith('gebaut')][0]
+er=[w['start'] for w in L['L1']['words'] if w['display'].lower()=='er'][0]
+D=dict(ev=ev,hk=HK,gebaut=round(w2,3),er=round(er,3),teaser=[round(st('L3'),3),round(en('L3')+.3,3)],hook_end=round(st('L2')+.05,3),reg=[round(st('L2'),3),round(en('L2')+.1,3)],folg=round(folg,3),hutte=round(st('L16'),3),end=round(st('L17')-.1,3))
 html=r'''<template>
   <style>
     /*__COMMON_CSS__*/
@@ -35,6 +38,16 @@ html=r'''<template>
 @font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
     .hk { position:absolute; left:60px; right:60px; top:300px; text-align:center; font:400 118px/1.02 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); }
     .hk .y { color:#ffe14a; }
+    .hk .r { color:#ff4d5e; }
+    .hk2 { position:absolute; left:50px; right:50px; top:300px; text-align:center; font:400 138px/1.0 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
+    .hk2 .y { color:#ffe14a; }
+    .mc { position:absolute; left:70px; top:1330px; max-width:760px; padding:18px 30px 18px 96px; border-radius:30px; background:#fff; box-shadow:0 12px 34px rgba(0,0,0,.3); opacity:0; }
+    .mc .av { position:absolute; left:18px; top:18px; width:62px; height:62px; border-radius:50%; color:#fff; font:400 38px/62px "Lilita One",sans-serif; text-align:center; }
+    .mc .n { font:700 24px Inter,sans-serif; color:#8a8a8a; } .mc .t { font:600 36px/1.15 Inter,sans-serif; color:#161616; }
+    .mc .ok { position:absolute; right:-20px; top:-26px; padding:6px 18px; border-radius:14px; background:#22b35a; color:#fff; font:400 36px "Lilita One",sans-serif; transform:rotate(8deg); border:4px solid #fff; opacity:0; }
+    .fl { position:absolute; inset:0; background:#fff; opacity:0; }
+    .tz { position:absolute; left:60px; right:60px; top:300px; text-align:center; font:400 104px/1.04 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
+    .tz .y { color:#ffe14a; } .tz i { display:block; font-style:normal; font-size:150px; margin-top:10px; }
     .rg { position:absolute; left:60px; right:60px; top:300px; text-align:center; opacity:0; }
     .rg b { display:block; font:400 150px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); }
     .rg .ch { display:inline-block; margin:18px 8px 0; padding:10px 26px; border-radius:40px; background:rgba(255,255,255,.92); font:800 36px Inter,sans-serif; color:#2a1b12; box-shadow:0 6px 18px rgba(0,0,0,.2); }
@@ -56,7 +69,11 @@ html=r'''<template>
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
-      <div id="s01-hk" class="hk">AUF DIESEN INSELN<br>WIRD GEBAUT,<br><span class="y">WAS IHR SAGT</span></div>
+      <div id="s01-fl" class="fl"></div>
+      <div id="s01-hk" class="hk" style="font-size:132px">KOMMENTIER<br>HIER BLOSS<br><span class="r">KEINEN WUNSCH</span> ❌</div>
+      <div id="s01-hk2" class="hk2">…ER WIRD<br>NÄMLICH<br><span class="y">GEBAUT!</span> 🏗️</div>
+__MINI__
+      <div id="s01-tz" class="tz">AM ENDE: EIN HAUS,<br>DAS NOCH <span class="y">NIEMANDEM</span><br>GEHÖRT<i>🏠❓</i></div>
       <div id="s01-rg" class="rg"><b>MUSCHEL-TAL</b><span class="ch">🏝️ Haupt-Insel</span><span class="ch">🥥 Kokos-Küste</span><br><span class="ch">🏠 über 800 Bewohner</span></div>
 __CARDS__
       <div id="s01-fb" class="fb">+ FOLGEN</div><div id="s01-fb2" class="fb2">✓ EINGEZOGEN 🏠</div><div id="s01-tap" class="tap"></div>
@@ -69,8 +86,24 @@ __CARDS__
       const D = __DATA__;
       const tl = gsap.timeline({ paused: true });
       tl.set("#s01-hk", { opacity: 1, scale: 1 }, 0);
-      tl.fromTo("#s01-hk", { scale: 1 }, { scale: 1.05, duration: D.hook_end, ease: "sine.inOut" }, 0);
-      tl.to("#s01-hk", { opacity: 0, y: -40, duration: .2, ease: "power2.in" }, D.hook_end - .2);
+      tl.set("#s01-fl", { opacity: 0 }, 0);
+      tl.fromTo("#s01-hk", { scale: 1.12 }, { scale: 1, duration: .35, ease: "back.out(3)" }, 0);
+      tl.fromTo("#s01-hk .r", { scale: 1 }, { scale: 1.12, duration: .16, yoyo: true, repeat: 3, ease: "power2.out" }, .45);
+      tl.to("#s01-hk", { opacity: 0, scale: .9, duration: .1, ease: "power2.in" }, D.er - .1);
+      tl.fromTo("#s01-hk2", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(3)" }, D.er);
+      tl.fromTo("#s01-hk2 .y", { scale: 1 }, { scale: 1.25, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, D.gebaut);
+      tl.to("#s01-hk2", { opacity: 0, y: -40, duration: .18, ease: "power2.in" }, D.hook_end - .18);
+      tl.fromTo("#s01-stage", { x: 0 }, { x: 14, duration: .04, yoyo: true, repeat: 5, ease: "none" }, D.gebaut);
+      D.hk.forEach((h, i) => {
+        if (i > 0) tl.fromTo("#s01-fl", { opacity: .75 }, { opacity: 0, duration: .16, ease: "power2.out", immediateRender: false }, h.cut);
+        const m = "#s01-m" + i;
+        if (i === 0) tl.set(m, { opacity: 1 }, 0); else tl.fromTo(m, { opacity: 0, x: -80, scale: .85 }, { opacity: 1, x: 0, scale: 1, duration: .2, ease: "back.out(2)" }, Math.max(0, h.cut + .05));
+        tl.fromTo(m + " .ok", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .18, ease: "back.out(2.5)" }, h.cut + .45);
+        tl.to(m, { opacity: 0, duration: .1 }, h.end - .1);
+      });
+      tl.fromTo("#s01-tz", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.2)" }, D.teaser[0]);
+      tl.fromTo("#s01-tz i", { rotation: -8 }, { rotation: 8, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut" }, D.teaser[0] + .3);
+      tl.to("#s01-tz", { opacity: 0, y: -30, duration: .2 }, D.teaser[1] - .2);
       tl.fromTo("#s01-rg", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)" }, D.reg[0]);
       tl.fromTo("#s01-rg .ch", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, stagger: .25, ease: "back.out(2)" }, D.reg[0] + .5);
       tl.to("#s01-rg", { opacity: 0, y: -30, duration: .2 }, D.reg[1] - .2);
@@ -98,6 +131,7 @@ __CARDS__
 cards=[]
 for i,e in enumerate(ev):
     cards.append(f'''      <div id="s01-c{i}" class="cm"><div class="card"><div class="av" style="background:{e['col']}">{e['nm'][0].upper()}</div><div class="nm">{e['nm']}</div><div class="tx">{e['txt']}</div><div class="mt">vor 2 Std. · Antworten</div><div class="hz"><i>♥</i>{e['lk']}</div><div class="st">{'✓ JOB FÜR DICH' if e['job'] else '✓ GEBAUT'}</div></div><span class="ort">📍 {e['ort']}</span></div>''')
-html=html.replace('__CARDS__','\n'.join(cards)).replace('__DATA__',json.dumps(D,ensure_ascii=False))
+mini=[f'''      <div id="s01-m{i}" class="mc"><div class="av" style="background:{h['col']}">{h['nm'][0].upper()}</div><div class="n">{h['nm']}</div><div class="t">{h['txt']}</div><div class="ok">✓ GEBAUT</div></div>''' for i,h in enumerate(HK)]
+html=html.replace('__MINI__','\n'.join(mini)).replace('__CARDS__','\n'.join(cards)).replace('__DATA__',json.dumps(D,ensure_ascii=False))
 (P/'scenes/s01.html').write_text(html)
 print('Szene:',len(ev),'Kommentare')

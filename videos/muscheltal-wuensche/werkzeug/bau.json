@@ -1,15 +1,26 @@
 {
-"Porto Pizza": 9.13,
-"Boba Beach": 12.31,
-"Kiosk Kunterbunt": 15.71,
-"Meerkauf": 20.09,
-"Kokos-Bad": 23.45,
-"Coco Bay": 27.12,
-"KOK(O)S": 29.95,
-"Game Lagoon": 33.08,
-"Coast & Cotton": 36.32,
-"JOB:Dönerbude": 42.029,
-"JOB:Bäckerei": 43.7,
-"JOB:Tierheim Pfotenkuss": 45.5,
-"HUETTE": 49.95
+"KOK(O)S": [
+-0.45,
+33.46
+],
+"Kokos-Bad": [
+0.44,
+27.36
+],
+"Game Lagoon": [
+1.33,
+36.39
+],
+"Coco Bay": [
+2.22,
+30.83
+],
+"Porto Pizza": 13.64,
+"Boba Beach": 16.82,
+"Kiosk Kunterbunt": 20.02,
+"Meerkauf": 24.2,
+"JOB:Dönerbude": 41.349,
+"JOB:Bäckerei": 43.02,
+"JOB:Tierheim Pfotenkuss": 44.72,
+"HUETTE": 49.615
 }
