@@ -3294,7 +3294,7 @@ function angelSzene(ai){const V='<svg class="aszene" viewBox="0 0 300 120" prese
   +sterne+schnur+E;}
 /* 🧺 2.12.: Reuse – einmal kaufen, an einer Angelstelle auslegen, nach 8 Stunden einholen (auch wenn man offline war) */
 const REUSE_ORT=['an der Haupt-Insel','an der Kokos-Küste','in Sunken Pearl'];
-function reuseBox(ai){const R=MK.d&&MK.d.reuse;if(!R)return'';const P=R.preis||150;let h='<div class="reusebox" id="reusebox"><h3>🧺 Deine Reuse</h3>';
+function reuseBox(ai){const R=MK.d&&MK.d.reuse;if(!R)return'';const P=R.preis||99;let h='<div class="reusebox" id="reusebox"><h3>🧺 Deine Reuse</h3>';
  if(!R.hat)h+='<p>Leg eine Reuse ins Wasser – nach <b>8 Stunden</b> ist <b>ein Fisch</b> drin (kommt ins Fisch-Album) plus <b>1&nbsp;🐚</b>. Das klappt auch, wenn du gar nicht online bist.</p><p>Du kaufst sie <b>einmal</b> und kannst sie immer wieder benutzen.</p><button class="cbtn" type="button" data-reuse="kaufen">🧺 Reuse kaufen · '+P+'&nbsp;🐚</button>';
  else if(R.i==null)h+='<p>Deine Reuse ist gerade frei. Leg sie hier aus und hol sie in 8 Stunden wieder ab.</p><button class="cbtn hot" type="button" data-reuse="auslegen">🧺 Reuse hier auslegen</button>';
  else if(R.fertig<=Date.now())h+=R.i===ai?'<p>Da zappelt was in deiner Reuse! 🐟</p><button class="cbtn hot" type="button" data-reuse="einholen">🧺 Reuse einholen</button>':'<p>Deine Reuse '+REUSE_ORT[R.i]+' ist voll – hol sie dort ab! 🐟</p>';
