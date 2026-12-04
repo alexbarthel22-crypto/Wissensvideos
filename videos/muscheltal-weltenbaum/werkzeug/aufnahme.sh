@@ -26,6 +26,6 @@ wait
 # Winter-Herz-Abschnitt: Bilder aus dem Winter-Herz-Video (ganze Insel, dann Geschenk unterm Baum)
 read WA WB < <(python3 -c "import json;d=json.load(open('werkzeug/winter.json'));print(round(d['a']*30),round(d['b']*30))")
   D1=$(python3 -c "print(round(($WB-$WA)*0.5/30,3))"); D2=$(python3 -c "print(round(($WB-$WA)/30-($WB-$WA)*0.5/30+0.1,3))")
-  ffmpeg -y -loglevel error -ss 41.6 -t $D1 -i ../muscheltal-winter-herz/assets/bg.mp4 -ss 29.0 -t $D2 -i ../muscheltal-winter-herz/assets/bg.mp4 -filter_complex "[0:v]fps=30,setpts=PTS-STARTPTS[a];[1:v]fps=30,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1[v]" -map "[v]" -frames:v $((WB-WA)) -q:v 2 -start_number $WA "$FR/f%05d.jpg"
+  ffmpeg -y -loglevel error -ss 41.6 -t $D1 -i ../muscheltal-winter-herz/assets/bg.mp4 -ss 27.5 -t $D2 -i ../muscheltal-winter-herz/assets/bg.mp4 -filter_complex "[0:v]fps=30,setpts=PTS-STARTPTS[a];[1:v]fps=30,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1[v]" -map "[v]" -frames:v $((WB-WA)) -q:v 2 -start_number $WA "$FR/f%05d.jpg"
 echo "frames $(ls "$FR" | wc -l) / $N"
 [ "$(ls "$FR" | wc -l)" -ge "$N" ] && bash werkzeug/fertig.sh "$DUR" "$FR"

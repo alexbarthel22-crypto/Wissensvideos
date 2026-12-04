@@ -973,7 +973,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
   return f;};
  const STEGE=g('STEGE')||[];
  for(const gS of STEGE){if(!gS.v||(gS.v.i!==0&&gS.v.i!==1&&gS.v.i!==97))continue;const pt=(u,w)=>[gS.s[0]+gS.d[0]*u+gS.n[0]*w,gS.s[1]+gS.d[1]*u+gS.n[1]*w],ry=-Math.atan2(gS.d[1],gS.d[0]);
-  const st=new THREE.Group();sc.add(st);const L=gS.L,pw=gS.pw,hw=gS.hw,hl=gS.hl,PL=new THREE.MeshStandardMaterial({map:PLANK,color:LIN(0xc99a62),roughness:.85});
+  const st=new THREE.Group();sc.add(st);if(gS.th==='welt')window.__WBSTEG=st;const L=gS.L,pw=gS.pw,hw=gS.hw,hl=gS.hl,PL=new THREE.MeshStandardMaterial({map:PLANK,color:LIN(0xc99a62),roughness:.85});
   const lay=(u0,u1,W)=>{const [cx,cz]=pt((u0+u1)/2,0);add(BOX(u1-u0,1,W*2),PL,cx,1.7,cz,{ry},st);};
   lay(-2,L-hl,pw);lay(L-hl,L,hw);
   for(let u=4;u<L;u+=8)for(const w of[-pw-.3,pw+.3]){const [x,z]=pt(u,w);add(CYL(.7,.7,7,8),pfM,x,-1.8,z,{},st);}
@@ -984,7 +984,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
   for(const sd of[-1,1]){const [x,z]=pt(L-hl+1,sd*(hw-1));add(CYL(.35,.45,9,8),M(0x2a2a32,{metalness:.5}),x,6.3,z,{},st);add(BOX(1.6,2,1.6),M(0xfff1c0,{emissive:0xffc860,emissiveIntensity:1.4}),x,11.5,z,{},st);}
   if(XMAS)for(const sd of[-1,1])for(let u=0;u<=L-hl;u+=3){const [x,z]=pt(u,sd*(pw-.2));xb(x,5.8,z,u*3+sd);}
   // zwei „Seestern“-Fähren seitlich am Kopf (Haupt: blau + orange, Kokos: orange + blau – wie auf der Karte)
-  const cols=gS.th==='haupt'?[0x2f7fc0,0xe8743a]:gS.th==='welt'?[0x3f9b45,0x3f9b45]:[0xe8743a,0x2f7fc0];[-1,1].forEach((sd,k)=>{const fe=faehre(cols[k]);const [x,z]=pt(L-hl-10,sd*(hw+9));fe.position.set(x,-.6,z);fe.rotation.y=ry;sc.add(fe);WX.FAEHRE.push({f:fe,ph:k*2+gS.v.i});});}
+  const cols=gS.th==='haupt'?[0x2f7fc0,0xe8743a]:gS.th==='welt'?[0x3f9b45,0x3f9b45]:[0xe8743a,0x2f7fc0];[-1,1].forEach((sd,k)=>{const fe=faehre(cols[k]);const [x,z]=pt(L-hl-10,sd*(hw+9));fe.position.set(x,-.6,z);fe.rotation.y=ry;sc.add(fe);if(gS.th==='welt')(window.__WBF=window.__WBF||[]).push({fe,x,z});WX.FAEHRE.push({f:fe,ph:k*2+gS.v.i});});}
  // Weihnachtsdeko am Palast (Girlanden an Sockel und Terrasse, Kranz am Tor, zwei geschmückte Bäumchen) und Lichterringe um Muschelplatz + Lagerfeuer-Platz
  if(XMAS){const P=PAL_S,H0=ISL[0];
   const girl=(x0,x1,z,y)=>{const n=Math.max(2,Math.round((x1-x0)/(8*P)));for(let k=0;k<n;k++){const a=x0+k*(x1-x0)/n,b=x0+(k+1)*(x1-x0)/n,cu=new THREE.QuadraticBezierCurve3(new THREE.Vector3(a,y,z),new THREE.Vector3((a+b)/2,y-2.4,z+.3),new THREE.Vector3(b,y,z));sc.add(new THREE.Mesh(new THREE.TubeGeometry(cu,12,.55,6,false),M(0x2f8a4a,{roughness:.8})));
@@ -1053,41 +1053,74 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
   add(CYL(.3,.3,4,6),M(0x333333),SP.PRX*.5,5,SP.PY+SP.PRY*.6,{},sp);add(CYL(.6,.9,4,10),M(0xb08040,{metalness:.6,roughness:.3}),SP.PRX*.5,7.4,SP.PY+SP.PRY*.6,{rx:1.1},sp);
   if(XMAS)for(let k=0;k<=30;k++){const a=Math.PI*(k/30);xb(SP.X+Math.cos(a)*(SP.PRX-3),6.4,SP.Y+SP.PY+Math.sin(a)*(SP.PRY-3),k);}}}catch(e){console.warn('Sunken',e);}
  // 🌳 Weltenbaum-Insel (3.12.) – 1:1 nach wbBoden/wbBaum der Homepage: Sandrand, Wiese, Weg vom Anleger, Bogenweg, Hügel, Blumen, Schild; Baum je Stufe (?wbst=0..4, Wachsen per ?wbgrow=t0,t1,s0,s1)
+ // Animation: ?wbauf=t0[,t1…] → Insel taucht auf (Wasserring), Wiese breitet sich aus, Wege/Blumen/Schild erscheinen, Steg baut sich aus, Fähren fahren ein, Keimling ploppt auf. Dauernd: Wind, Schmetterlinge, Lichtfunken, Gischt.
  try{const WB=g('WBI');if(WB){const wb=new THREE.Group();wb.position.set(WB.X,0,WB.Y);sc.add(wb);const WR=a=>1+.05*Math.sin(3*a+.7)+.03*Math.sin(5*a+2.1);
+  const cl=(x)=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
   const form=(m,h,mat,y)=>{const sh=new THREE.Shape();for(let k=0;k<=96;k++){const a=k/96*Math.PI*2,r=WR(a),x=Math.cos(a)*(WB.RX*r-m),z=Math.sin(a)*(WB.RY*r-m);k?sh.lineTo(x,z):sh.moveTo(x,z);}const gg=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:true,bevelThickness:.6,bevelSize:m<0?0:1.4,bevelSegments:3,curveSegments:4});gg.rotateX(Math.PI/2);const me=new THREE.Mesh(gg,mat);me.position.y=y;me.receiveShadow=true;me.castShadow=false;wb.add(me);return me;};
-  {const f=form(-10,.2,new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.35,depthWrite:false}),.15);f.renderOrder=1;}
-  form(0,7,M(0xf3dca0,{roughness:.95}),TOP-1.2);form(11,1,M(0x9fd77a,{roughness:.9}),TOP-.55);
-  for(let k=0;k<40;k++){const a=rnd(k,971)*Math.PI*2,r=rnd(k,972)*.8;add(CYL(1,1,.1,10),M(0x86c264,{roughness:.9}),Math.cos(a)*WB.RX*r,TOP+.16,Math.sin(a)*WB.RY*r,{s:[2.2,1,1],cast:false},wb);}
-  const wegM=M(0xe8d6a0,{roughness:.95});add(BOX(7,.4,WB.RY-4-34,1),wegM,0,TOP+.2,(WB.RY-4+34)/2,{cast:false},wb);
-  for(let k=0;k<=40;k++){const a=.1+(Math.PI-.2)*k/40,x=62*Math.cos(a),z=8+30*Math.sin(a),dx=-62*Math.sin(a),dz=30*Math.cos(a);add(BOX(7,.4,Math.hypot(dx,dz)*(Math.PI-.2)/40+1,1),wegM,x,TOP+.2,z,{ry:Math.atan2(dx,dz),cast:false},wb);}
-  add(SPH(1,32),M(0xb5e08c,{roughness:.9}),0,TOP,0,{s:[26,3.2,10]},wb);add(new THREE.TorusGeometry(1,.035,6,64),wegM,0,TOP+.25,0,{rx:Math.PI/2,s:[26,10,1],cast:false},wb);
-  for(let k=0;k<14;k++){const s=k%2?1:-1,z=40+k*3.4,x=s*(6+rnd(k,973)*3);const col=[0xff8ad8,0xffd23f,0xffffff,0x9b6bff][k%4];add(CYL(.12,.12,1.6,5),M(0x3f9b45),x,TOP+.9,z,{},wb);for(let j=0;j<5;j++)add(SPH(.42,8),M(col,{roughness:.5}),x+Math.cos(j*1.26)*.55,TOP+1.8,z+Math.sin(j*1.26)*.55,{cast:false},wb);add(SPH(.32,8),M(0xffe070),x,TOP+1.85,z,{cast:false},wb);}
-  {const sx=12,sz=WB.RY-14;add(CYL(.4,.4,7,8),M(0x8a5a2b),sx,TOP+3.5,sz,{},wb);const sg=schild('🌳 WELTENBAUM',0xd9b26a,18,'#2f5a1a');sg.position.set(sx,TOP+8,sz+.5);wb.add(sg);}
+  const foamM=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.35,depthWrite:false});const foam=form(-10,.2,foamM,.15);foam.renderOrder=1;
+  form(0,7,M(0xf3dca0,{roughness:.95}),TOP-1.2);const gras=form(11,1,M(0x9fd77a,{roughness:.9}),TOP-.55);
+  const FL=[];for(let k=0;k<40;k++){const a=rnd(k,971)*Math.PI*2,r=rnd(k,972)*.8;FL.push(add(CYL(1,1,.1,10),M(0x86c264,{roughness:.9}),Math.cos(a)*WB.RX*r,TOP+.16,Math.sin(a)*WB.RY*r,{s:[2.2,1,1],cast:false},wb));}
+  const wegM=M(0xe8d6a0,{roughness:.95}),WEG=[];
+  {const z0=WB.RY-4,z1=34,n=10;for(let i=0;i<n;i++){const za=z0-(z0-z1)*i/n,zb=z0-(z0-z1)*(i+1)/n;WEG.push([i,add(BOX(7,.4,za-zb+.6,1),wegM,0,TOP+.2,(za+zb)/2,{cast:false},wb)]);}}
+  for(let k=0;k<=40;k++){const a=.1+(Math.PI-.2)*k/40,x=62*Math.cos(a),z=8+30*Math.sin(a),dx=-62*Math.sin(a),dz=30*Math.cos(a);WEG.push([10+Math.abs(a-Math.PI/2)*14,add(BOX(7,.4,Math.hypot(dx,dz)*(Math.PI-.2)/40+1,1),wegM,x,TOP+.2,z,{ry:Math.atan2(dx,dz),cast:false},wb)]);}
+  const hug=add(SPH(1,32),M(0xb5e08c,{roughness:.9}),0,TOP,0,{s:[26,3.2,10]},wb),hring=add(new THREE.TorusGeometry(1,.035,6,64),wegM,0,TOP+.25,0,{rx:Math.PI/2,s:[26,10,1],cast:false},wb);
+  const BL=[];for(let k=0;k<14;k++){const s=k%2?1:-1,z=40+k*3.4,x=s*(6+rnd(k,973)*3),col=[0xff8ad8,0xffd23f,0xffffff,0x9b6bff][k%4],b=new THREE.Group();b.position.set(x,TOP,z);wb.add(b);add(CYL(.12,.12,1.6,5),M(0x3f9b45),0,.9,0,{},b);for(let j=0;j<5;j++)add(SPH(.42,8),M(col,{roughness:.5}),Math.cos(j*1.26)*.55,1.8,Math.sin(j*1.26)*.55,{cast:false},b);add(SPH(.32,8),M(0xffe070),0,1.85,0,{cast:false},b);BL.push(b);}
+  const SG=new THREE.Group();wb.add(SG);{const sx=12,sz=WB.RY-14;add(CYL(.4,.4,7,8),M(0x8a5a2b),sx,TOP+3.5,sz,{},SG);const sg=schild('🌳 WELTENBAUM',0xd9b26a,18,'#2f5a1a');sg.position.set(sx,TOP+8,sz+.5);SG.add(sg);}
   // Baum: Stufen 0 Samen, 1 Keimling, 2 Setzling, 3 junger Baum, 4 blühender Baum
   const stamm=M(0x6b4423,{roughness:.85}),stamm2=M(0x5a3a1a,{roughness:.85}),ST=[];
-  add(CYL(1,1,.5,24),M(0x7a4a24,{roughness:1}),0,TOP+3.05,0,{s:[5.5,1,2.6],cast:false},wb);
-  {const s0=new THREE.Group();add(SPH(1,14),M(0x8a5a2b,{roughness:.6}),0,TOP+3.6,0,{s:[1.6,1.1,1.1]},s0);add(SPH(.35,8),M(0xffffff,{emissive:0xffffff,emissiveIntensity:.3,transparent:true,opacity:.6}),-.5,TOP+4.3,-.3,{cast:false},s0);ST.push(s0);}
-  {const s1=new THREE.Group(),cu=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,TOP+3,0),new THREE.Vector3(.4,TOP+6,0),new THREE.Vector3(0,TOP+8,0));s1.add(new THREE.Mesh(new THREE.TubeGeometry(cu,16,.3,8,false),M(0x3f9b45)));
-   for(const sd of[-1,1]){const bl=add(SPH(1,16),M(0x7ed957,{roughness:.6}),sd*1.6,TOP+8.4+(sd>0?.4:0),0,{s:[1.9,.45,1],rz:sd*.4},s1);}ST.push(s1);}
-  const krone=(H,TW,CR,ast,blueten)=>{const t=new THREE.Group();const pts=[];for(let i=0;i<=8;i++){const u=i/8;pts.push(new THREE.Vector2(TW*(1-u*.5)*(1+.25*(1-u)**3),u*H));}add(new THREE.LatheGeometry(pts,14),stamm,0,TOP+2.6,0,{},t);
-   if(ast){for(const [sx,h0,h1] of[[-1,.55,.85],[1,.6,.9]]){const cu=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,TOP+H*h0,0),new THREE.Vector3(sx*CR*.25,TOP+H*(h0+h1)/2,0),new THREE.Vector3(sx*CR*.55,TOP+H*h1,0));t.add(new THREE.Mesh(new THREE.TubeGeometry(cu,10,TW*.28,8,false),stamm));}
-    for(let k=0;k<5;k++){const a=k/5*Math.PI*2+.3,cu=new THREE.QuadraticBezierCurve3(new THREE.Vector3(Math.cos(a)*TW*.6,TOP+3.4,Math.sin(a)*TW*.6),new THREE.Vector3(Math.cos(a)*TW*1.5,TOP+3.2,Math.sin(a)*TW*1.5),new THREE.Vector3(Math.cos(a)*TW*2.3,TOP+2.6,Math.sin(a)*TW*2.3));t.add(new THREE.Mesh(new THREE.TubeGeometry(cu,8,TW*.18,6,false),stamm2));}}
-   const cy=TOP+2.6+H+CR*.35,bl=(dx,dy,dz,r,col)=>add(new THREE.IcosahedronGeometry(1,3),M(col,{roughness:.8}),dx,cy+dy,dz,{s:[r,r*.92,r]},t);
+  const erde=add(CYL(1,1,.5,24),M(0x7a4a24,{roughness:1}),0,TOP+3.05,0,{s:[5.5,1,2.6],cast:false},wb);
+  {const s0=new THREE.Group();add(SPH(1,14),M(0x8a5a2b,{roughness:.6}),0,TOP+3.6,0,{s:[1.6,1.1,1.1]},s0);ST.push(s0);}
+  const BLATT=[];{const s1=new THREE.Group(),cu=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0),new THREE.Vector3(.4,3,0),new THREE.Vector3(0,5,0));s1.add(new THREE.Mesh(new THREE.TubeGeometry(cu,16,.3,8,false),M(0x3f9b45)));
+   for(const sd of[-1,1]){const p=new THREE.Group();p.position.set(0,5,0);s1.add(p);add(SPH(1,16),M(0x7ed957,{roughness:.6}),sd*1.6,.4+(sd>0?.4:0),0,{s:[1.9,.45,1],rz:sd*.4},p);BLATT.push([p,sd]);}ST.push(s1);}
+  const krone=(H,TW,CR,ast,blueten)=>{const t=new THREE.Group();const pts=[];for(let i=0;i<=8;i++){const u=i/8;pts.push(new THREE.Vector2(TW*(1-u*.5)*(1+.25*(1-u)**3),u*H));}add(new THREE.LatheGeometry(pts,14),stamm,0,-.4,0,{},t);
+   if(ast){for(const [sx,h0,h1] of[[-1,.55,.85],[1,.6,.9]]){const cu=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,H*h0-3,0),new THREE.Vector3(sx*CR*.25,H*(h0+h1)/2-3,0),new THREE.Vector3(sx*CR*.55,H*h1-3,0));t.add(new THREE.Mesh(new THREE.TubeGeometry(cu,10,TW*.28,8,false),stamm));}
+    for(let k=0;k<5;k++){const a=k/5*Math.PI*2+.3,cu=new THREE.QuadraticBezierCurve3(new THREE.Vector3(Math.cos(a)*TW*.6,.4,Math.sin(a)*TW*.6),new THREE.Vector3(Math.cos(a)*TW*1.5,.2,Math.sin(a)*TW*1.5),new THREE.Vector3(Math.cos(a)*TW*2.3,-.4,Math.sin(a)*TW*2.3));t.add(new THREE.Mesh(new THREE.TubeGeometry(cu,8,TW*.18,6,false),stamm2));}}
+   const cy=-.4+H+CR*.35,bl=(dx,dy,dz,r,col)=>add(new THREE.IcosahedronGeometry(1,3),M(col,{roughness:.8}),dx,cy+dy,dz,{s:[r,r*.92,r]},t);
    bl(-CR*.55,-CR*.15,0,CR*.62,0x2f8a3a);bl(CR*.55,-CR*.12,0,CR*.62,0x2f8a3a);bl(0,CR*.25,0,CR*.75,0x3f9b45);bl(-CR*.3,CR*.05,CR*.25,CR*.5,0x4aa84f);bl(CR*.35,CR*.35,CR*.2,CR*.45,0x5fbf4a);bl(0,0,-CR*.4,CR*.55,0x2f8a3a);bl(0,-CR*.05,CR*.45,CR*.5,0x3f9b45);
    if(blueten)for(let k=0;k<60;k++){const a=rnd(k,981)*Math.PI*2,b=rnd(k,983)*Math.PI*.9,r=CR*.95;add(SPH(.8,6),M(k%3?0xff8ad8:0xffd23f,{emissive:k%3?0x501030:0x504000,emissiveIntensity:.4}),Math.cos(a)*Math.sin(b)*r,cy+CR*.1+Math.cos(b)*r*.8,Math.sin(a)*Math.sin(b)*r,{cast:false},t);}
    return t;};
   ST.push(krone(16,1.4,7,false,false),krone(34,3.2,15,true,false),krone(52,5.2,24,true,true));
-  ST.forEach(s=>{s.visible=false;wb.add(s);});
-  const st0=+(Q.get('wbst')||1),gr=(Q.get('wbgrow')||'').split(',').map(Number);
-  const setSt=s=>{ST.forEach(x=>x.visible=false);const i=Math.floor(s),f=s-i;const a=ST[Math.min(4,i)];a.visible=true;a.scale.setScalar(1);if(f>0&&i<4){const b=ST[i+1],e=f*f*(3-2*f);b.visible=true;b.scale.set(Math.max(.01,e),Math.max(.01,e),Math.max(.01,e));a.scale.setScalar(Math.max(.01,1-e));}};
-  setSt(st0);window.__WBU=t=>{if(gr.length===4){const u=Math.min(1,Math.max(0,(t-gr[0])/(gr[1]-gr[0])));setSt(gr[2]+(gr[3]-gr[2])*u);}};
+  ST.forEach((s,i)=>{s.visible=false;s.position.y=i===1?TOP+3:i>=2?TOP+3:0;wb.add(s);});
+  // Schmetterlinge, Lichtfunken, Wasserring
+  const SM=[];for(let k=0;k<5;k++){const b=new THREE.Group(),col=[0xff8ad8,0xffd23f,0xffffff,0x9b6bff,0x5ec8ff][k],wm=new THREE.MeshStandardMaterial({color:LIN(col),side:THREE.DoubleSide,roughness:.6});const wg=[];for(const sd of[-1,1]){const w=new THREE.Group();b.add(w);const m=new THREE.Mesh(new THREE.CircleGeometry(1.1,10),wm);m.position.x=sd*1.1;m.rotation.x=-Math.PI/2;m.scale.set(1,1.3,1);w.add(m);wg.push([w,sd]);}add(CYL(.12,.12,1.6,5),M(0x2a1b12),0,0,0,{rx:Math.PI/2,cast:false},b);wb.add(b);SM.push({b,wg,r:25+k*12,ph:k*1.3,h:6+k%3*2,sp:.25+k*.04});}
+  const NF=60,fp=new Float32Array(NF*3),FS=[];for(let k=0;k<NF;k++){const a=rnd(k,991)*Math.PI*2,r=4+rnd(k,992)*30;FS.push([Math.cos(a)*r,Math.sin(a)*r*.6,rnd(k,993),.18+rnd(k,994)*.25]);}
+  const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));const ftx=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gg=x.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,255,255,1)');gg.addColorStop(.25,'rgba(255,245,180,.9)');gg.addColorStop(1,'rgba(255,230,120,0)');x.fillStyle=gg;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();const fm=new THREE.PointsMaterial({map:ftx,color:LIN(0xfff3a0),size:1.3,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending});const fpts=new THREE.Points(fg,fm);fpts.frustumCulled=false;wb.add(fpts);
+  const ringM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),ring=new THREE.Mesh(new THREE.RingGeometry(.92,1,96),ringM);ring.rotation.x=-Math.PI/2;ring.position.y=.5;ring.scale.set(WB.RX,WB.RY,1);wb.add(ring);
+  const ring2=ring.clone();ring2.material=ringM.clone();wb.add(ring2);
+  // Steg + Fähren (aus der STEGE-Schleife) für das Ausbauen
+  const STG=window.__WBSTEG?window.__WBSTEG.children.map(c=>[c.position.lengthSq()?c.position.z:1e9,c]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]):[];
+  const FAE=window.__WBF||[];
+  const st0=+(Q.get('wbst')||1),gr=(Q.get('wbgrow')||'').split(',').map(Number),AUF=(Q.get('wbauf')||'').split(',').filter(x=>x!=='').map(Number);
+  const setSt=s=>{ST.forEach(x=>x.visible=false);const i=Math.floor(s),f=s-i;const a=ST[Math.min(4,i)];a.visible=true;a.scale.setScalar(1);if(f>0&&i<4){const b=ST[i+1],e=f*f*(3-2*f);b.visible=true;b.scale.setScalar(Math.max(.01,e));a.scale.setScalar(Math.max(.01,1-e));}};
+  setSt(st0);
+  window.__WBU=t=>{let s=st0;if(gr.length===4){const u=cl((t-gr[0])/(gr[1]-gr[0]));s=gr[2]+(gr[3]-gr[2])*u;}setSt(s);
+   const s0=AUF.length?(AUF.filter(x=>x<=t).pop()??AUF[0]):-99,T=t-s0;
+   // Auftauchen
+   const e1=eo(T/1.1);wb.position.y=-16*(1-e1);
+   [ring,ring2].forEach((r,i)=>{const u=cl((T-.15-i*.35)/1.4);r.material.opacity=u>0&&u<1?.85*(1-u):0;const k=1+u*(1.2+i*.5);r.scale.set(WB.RX*k,WB.RY*k,1);});
+   const e2=eo((T-.6)/.9);gras.scale.set(Math.max(.01,e2),1,Math.max(.01,e2));gras.visible=e2>0;FL.forEach((f,k)=>f.visible=T>1.3+k*.01);
+   WEG.forEach(([o,m])=>{const u=eo((T-1.2-o*.045)/.25);m.visible=u>0;m.scale.set(1,1,Math.max(.01,u));});
+   const e3=eo((T-1.5)/.5);hug.scale.set(26,3.2*Math.max(.01,e3),10);hug.visible=e3>0;hring.visible=T>1.9;erde.visible=T>2.0;
+   BL.forEach((b,k)=>{const u=eb((T-2.0-k*.06)/.3);b.visible=u>0;b.scale.setScalar(Math.max(.01,u));});
+   SG.position.y=20*(1-eo((T-2.2)/.45));SG.visible=T>2.2;
+   STG.forEach((c,k)=>{c.visible=T>2.0+k*.012;});
+   FAE.forEach((F,k)=>{const u=eo((T-2.6-k*.25)/1.4);F.fe.visible=T>2.6+k*.25;F.fe.position.x=F.x+(k?1:-1)*40*(1-u);F.fe.position.z=F.z+70*(1-u);});
+   const pop=eb((T-2.5)/.45);ST.forEach(x=>{if(x.visible)x.scale.multiplyScalar(Math.max(.01,pop));});
+   // Wind
+   ST.forEach((x,i)=>{x.rotation.z=Math.sin(t*1.7)*(i===1?.07:.015);x.rotation.x=Math.sin(t*1.3+1)*(i===1?.04:.01);});
+   BLATT.forEach(([p,sd])=>{p.rotation.z=sd*(.08+.1*Math.sin(t*3.1+sd));p.rotation.y=Math.sin(t*2.3+sd)*.15;});
+   foamM.opacity=.28+.12*Math.sin(t*1.6);
+   SM.forEach(m=>{const a=t*m.sp+m.ph,x=Math.cos(a)*m.r*1.3,z=Math.sin(a*1.1)*m.r*.75;m.b.position.set(x,TOP+m.h+Math.sin(t*2+m.ph)*1.2,z);m.b.rotation.y=-a-Math.PI/2;m.b.visible=T>2.8;const fl=Math.sin(t*16+m.ph)*.9;m.wg.forEach(([w,sd])=>w.rotation.z=sd*fl);});
+   const gw=gr.length===4&&t>gr[0]-.3&&t<gr[1]+.8?2.2:1;fm.size=1.3*gw;
+   FS.forEach(([x,z,ph,sp],k)=>{const u=(t*sp+ph)%1;fp[k*3]=x+Math.sin(t+k)*1.5;fp[k*3+1]=TOP+2+u*(gw>1?40:18);fp[k*3+2]=z;});fg.attributes.position.needsUpdate=true;fm.opacity=T>2.6?.9:0;};
   window.NEUORTE=window.NEUORTE||{};window.NEUORTE.weltenbaum=[WB.X,WB.Y];
   if(Q.get('wbplaetze')==='1'){const PP=g('WBP');(PP||[]).forEach(([px,pz],i)=>{add(new THREE.TorusGeometry(7,.5,8,40),M(0xffe070,{emissive:0xffd23f,emissiveIntensity:1.4}),px,TOP+.6,pz,{rx:Math.PI/2,cast:false},wb);const q=schild('?',0xffd23f,5,'#2a1b12');q.position.set(px,TOP+6,pz);wb.add(q);});}
-  // Angelsteg an der Westküste
+  // Angelsteg an der Westküste (taucht mit der Insel auf)
   const A=g('ANGELN[3]');if(A){const gq=new THREE.Group();gq.position.set(A.s[0],TOP-.5,A.s[1]);gq.rotation.y=-Math.atan2(A.d[1],A.d[0]);sc.add(gq);
    add(BOX(A.L,1,A.hw*2),M(0xb98a5a),A.L/2,0,0,{},gq);for(let u=2;u<A.L;u+=3)add(BOX(.25,1.05,A.hw*2),M(0x8a5a2b),u,.02,0,{cast:false},gq);
    for(let u=4;u<A.L;u+=10)for(const w of[-A.hw,A.hw])add(CYL(.6,.6,9,8),M(0x6b4423),u,-3,w,{},gq);
-   const [sx,sz]=A.pt(A.L-3,0),t=schild('🎣 ANGELSTEG',0x2f7ab0,18);t.position.set(sx,TOP+9,sz);sc.add(t);window.NEUORTE.wbangel=A.pt(A.L/2,0);}
+   const [sx,sz]=A.pt(A.L-3,0),t=schild('🎣 ANGELSTEG',0x2f7ab0,18);t.position.set(sx-A.s[0],9.5,sz-A.s[1]);t.position.applyAxisAngle(new THREE.Vector3(0,1,0),-gq.rotation.y);t.rotation.y=-gq.rotation.y;gq.add(t);window.NEUORTE.wbangel=A.pt(A.L/2,0);
+   const u0=window.__WBU;window.__WBU=t2=>{u0(t2);gq.position.y=wb.position.y+TOP-.5;};}
  }}catch(e){console.warn('Weltenbaum',e);}
  // Winter-Herz (geheime Insel im Norden, im Dezember offen) – in der Ferne: verschneite Insel mit großem leuchtenden Baum, roter Werkstatt und Lichtern
  try{const XMV=g('XM');if(XMV&&XMV.open){const wh=new THREE.Group();wh.position.set(XMV.x,0,XMV.y);sc.add(wh);const R0=255;
