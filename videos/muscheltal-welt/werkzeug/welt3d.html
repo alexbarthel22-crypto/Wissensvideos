@@ -261,6 +261,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
   for(let k=0;k<3;k++)inst(SPH(.75,10),M(0x5a3418,{roughness:.6}),H.length,(i,o)=>{const p=H[i],a=k*2.1+p.nr;o.position.set(p.p.x+Math.cos(a)*1.3,TOP+14.1,p.p.y-1+Math.sin(a)*1.3);});
   // Bogentür: Holzbretter, Rahmen, Knauf, Schwelle
   const DS=geo('kokDoor',()=>{const sh=new THREE.Shape();sh.moveTo(-1.9,0);sh.lineTo(-1.9,3.4);sh.absarc(0,3.4,1.9,Math.PI,0,true);sh.lineTo(1.9,0);sh.lineTo(-1.9,0);return new THREE.ExtrudeGeometry(sh,{depth:1.6,bevelEnabled:false,curveSegments:16});});
+  window.__KOKG={KOKT,LM,LG,DS};
   inst(DS,new THREE.MeshStandardMaterial({color:LIN(0x8a5a2b),map:PLANK,roughness:.85}),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x,TOP+.4,p.p.y+5.6);});
   inst(new THREE.TorusGeometry(2.25,.42,8,20,Math.PI),M(0x5a3418),H.length,(i,o)=>{const p=H[i];o.position.set(p.p.x,TOP+3.8,p.p.y+7.25);});
   inst(BOX(.8,3.6,.8),M(0x5a3418),H.length*2,(i,o)=>{const p=H[i>>1];o.position.set(p.p.x+(i&1?2.25:-2.25),TOP+2.1,p.p.y+7.25);});
@@ -797,6 +798,21 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
    add(BOX(3,2.6,.3),M(0x9fd8ee,{roughness:.05,metalness:.4}),hx+3.4,TOP+8.6,z+4.35,{cast:false});add(BOX(3.4,.6,.9),M(0xff6fa3),hx+3.4,TOP+7,z+4.6);for(let k=0;k<4;k++)add(SPH(.4,8),M([0xff6fa3,0xffd23f,0xffffff,0xe8433c][k]),hx+2.2+k*.8,TOP+7.5,z+4.7,{cast:false});
    for(let k=0;k<4;k++)add(BOX(3,.3,.9),M(0x8a5a2b),hx-1.6,TOP+.6+k*1.05,z+6.2+ (3-k)*.9);
    const ns=schild('@dein.name',0xffffff,20,'#2a1b12');ns.position.set(hx,TOP+26,z);sc.add(ns);window.NEUSCHILD=ns;}}catch(e){console.warn('neue Hütte',e);}}
+ // ?neukokos=x,z : neue Kokosnuss-Hütte (wie auf der Karte) mit Schild „@dein.name“ an freier Stelle der Kokos-Küste (BAUORTE.KHUETTE)
+ if(KOK&&Q.get('neukokos')&&window.__KOKG){try{const [px,pz]=Q.get('neukokos').split(',').map(Number);let hx=null,hz=null;const HH=PEOPLE.filter(p=>p.p&&p.isl===v);const GO=g('GOLD');
+  for(let r=0;r<200&&hx==null;r+=5)for(let a=0;a<24&&hx==null;a++){const x=px+Math.cos(a/24*Math.PI*2)*r,z=pz+Math.sin(a/24*Math.PI*2)*r;let ok=!Object.values(window.BAUORTE).some(R=>x>R[0]-14&&x<R[2]+14&&z>R[1]-14&&z<R[3]+14)&&!HH.some(p=>Math.hypot(p.p.x-x,p.p.y-z)<24)&&!(GO&&Math.hypot(GO.x-x,GO.y-z)<34);for(let i=-1;i<=1&&ok;i++)for(let j=-1;j<=1&&ok;j++)if(!frei(x+i*8,z+j*8))ok=false;if(ok){hx=x;hz=z;}}
+  console.log('[3D] neue Kokos-Hütte',hx,hz);if(hx!=null){window.NEUKOKOS=[hx,hz];window.BAUORTE.KHUETTE=[hx-12,hz-12,hx+12,hz+12];const {KOKT,LM,LG,DS}=window.__KOKG,G=new THREE.Group();G.position.set(hx,0,hz);sc.add(G);
+   add(CYL(10.2,10.6,.3,28),M(0xead7a4,{roughness:1}),0,TOP+.1,-1,{cast:false},G);
+   add(SPH(8.5,40),new THREE.MeshStandardMaterial({color:0xfff2e6,map:KOKT,roughness:.92}),0,TOP+7,-1,{s:[1,.92,1]},G);
+   for(let k=0;k<9;k++){const m=new THREE.Mesh(LG,LM.clone());m.material.color.setHSL(.3+rnd(k,8)*.05,.55,.7);m.position.set(0,TOP+14.2,-1);m.rotation.set(0,k/9*Math.PI*2,0);m.rotateX(.18);m.scale.setScalar(.84);m.castShadow=true;G.add(m);}
+   for(let k=0;k<5;k++){const m=new THREE.Mesh(LG,LM);m.position.set(0,TOP+15.2,-1);m.rotation.set(0,k/5*Math.PI*2+.4,0);m.rotateX(.7);m.scale.setScalar(.45);G.add(m);}
+   add(SPH(1.2,10),M(0x6b8a2a),0,TOP+15,-1,{s:[1,.6,1]},G);for(let k=0;k<3;k++)add(SPH(.75,10),M(0x5a3418,{roughness:.6}),Math.cos(k*2.1)*1.3,TOP+14.1,-1+Math.sin(k*2.1)*1.3,{},G);
+   add(DS,new THREE.MeshStandardMaterial({color:LIN(0x8a5a2b),map:PLANK,roughness:.85}),0,TOP+.4,5.6,{},G);add(new THREE.TorusGeometry(2.25,.42,8,20,Math.PI),M(0x5a3418),0,TOP+3.8,7.25,{},G);
+   for(const sx of[-2.25,2.25])add(BOX(.8,3.6,.8),M(0x5a3418),sx,TOP+2.1,7.25,{},G);add(SPH(.3,8),M(0xd9a63a,{metalness:.7,roughness:.3}),1.1,TOP+2.6,7.35,{},G);add(BOX(5.2,.5,1.8),M(0x6b4423),0,TOP+.25,7.9,{},G);
+   const wy=Math.atan2(4,7.3);add(new THREE.CircleGeometry(1.7,20),M(0x1d2a33,{roughness:.1,metalness:.4}),4,TOP+8.4,6.35,{ry:wy,cast:false},G);add(new THREE.TorusGeometry(1.8,.38,8,22),M(0x5a3418),4,TOP+8.4,6.4,{ry:wy},G);
+   add(BOX(3.4,.8,.9),M(0x8a5a2b),4.4,TOP+6.2,7.1,{ry:wy},G);for(let k=0;k<4;k++)add(SPH(.42,6),M([0xff6fa3,0xffd23f,0xe8433c,0xffffff][k]),3.2+k*.8,TOP+6.85,7.6-k*.45,{cast:false},G);
+   add(CYL(.22,.26,7,6),M(0x6b4423),-5.6,TOP+3.5,6.6,{},G);add(new THREE.CylinderGeometry(.5,.4,1.1,6),M(0xfff0c0,{emissive:0xffb040,emissiveIntensity:.45}),-5.6,TOP+6.4,7.2,{},G);
+   const ns=schild('@dein.name',0xffffff,20,'#2a1b12');ns.position.set(hx,TOP+22,hz);sc.add(ns);window.NEUSCHILD=ns;}}catch(e){console.warn('neue Kokos-Hütte',e);}}
 
  // ---------- Baustellen ----------
  for(const b of BAU||[]){if(b.steg||!(b.key||'').startsWith(v.i+':'))continue;const x=b.cx,z=b.cy;
@@ -1027,7 +1043,7 @@ function baue(W){const T0=performance.now(),LOG=m=>console.log('[3D] '+m+' '+Mat
   add(SPH(9,28),M(0xf2c14e,{metalness:.3,roughness:.22,emissive:0x8a5a00,emissiveIntensity:.4}),0,7.5,0,{s:[1,.95,1]},gh);add(new THREE.CylinderGeometry(3,3,6,16,1,false,0,Math.PI),M(0x3a2410),0,4,7.2,{rx:0,ry:Math.PI},gh);add(BOX(4.6,5.6,.4),M(0xfff0b0,{emissive:0xffc040,emissiveIntensity:1.2}),0,3.6,8.3,{},gh);
   for(let k=0;k<6;k++)add(BOX(1.4,.3,8,1),goldM,Math.cos(k*1.05)*3,17,Math.sin(k*1.05)*3,{ry:k*1.05,rz:.5},gh);add(SPH(1.3,10),M(0xffffff,{emissive:0xffe070,emissiveIntensity:2}),0,18.4,0,{},gh);
   for(let k=0;k<28;k++){const a=k/28*Math.PI*2;if(Math.abs(a-Math.PI/2)<.3)continue;add(CYL(.3,.3,3.6,6),M(0xc8a04a),Math.cos(a)*19,1.8,4+Math.sin(a)*15,{},gh);add(SPH(.4,6),goldM,Math.cos(a)*19,3.8,4+Math.sin(a)*15,{},gh);}
-  const sg=schild('✨ Reserviert · Nr. 1.000',0xe0b040,20,'#2a1b12');sg.position.set(0,2.5,20);gh.add(sg);}}catch(e){console.warn('Gold',e);}
+  if(Q.get('goldschild')!=='0'){const sg=schild('✨ Reserviert · Nr. 1.000',0xe0b040,20,'#2a1b12');sg.position.set(0,2.5,20);gh.add(sg);}}}catch(e){console.warn('Gold',e);}
  // Gesperrte Inseln (Schildkröten-Atoll, Vulkaninsel, Perleninsel) – Umriss im Meer, darüber dichte Nebelwolken wie auf der Karte („???“)
  const NEBTX=[0,1,2].map(sd=>tex(256,256,(x,w,h)=>{const im=x.createImageData(w,h),vn=(px,py,o)=>{const xi=Math.floor(px),yi=Math.floor(py),xf=px-xi,yf=py-yi,hh=(a,b)=>rnd(a*7+o+sd*131,b*13+o),u=xf*xf*(3-2*xf),v2=yf*yf*(3-2*yf);return(hh(xi,yi)*(1-u)+hh(xi+1,yi)*u)*(1-v2)+(hh(xi,yi+1)*(1-u)+hh(xi+1,yi+1)*u)*v2;};
   for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){let n=0,am=.5,fq=4/w;for(let o=0;o<5;o++){n+=vn(xx*fq,y*fq,o*17)*am;am*=.5;fq*=2;}const dx=xx/w-.5,dy=y/h-.5,r=Math.sqrt(dx*dx+dy*dy)*2,fall=Math.max(0,1-r*r),al=Math.max(0,Math.min(1,(n-.25)*2.2))*fall;const i=(y*w+xx)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=al*255;}x.putImageData(im,0,0);}));
