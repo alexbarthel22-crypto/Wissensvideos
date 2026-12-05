@@ -14,17 +14,20 @@ W1=[x for x in L['L1']['words'] if x['display'] not in('–','-')]
 _s=[i for i,x in enumerate(W1) if x['display'].lower().startswith('sonst')][0];grp=[list(range(_s)),list(range(_s,len(W1)))]
 D=dict(ws=[round(x['start'],3) for x in W1],grp=grp,hook_end=st('L2'),nicht=w('L1','nicht'),hier=w('L1','hier'),
  gold=[st('L2'),w('L2','goldene'),en('L2')+.25],
- mt=[w('L3','muschel'),w('L3','followern'),en('L3')+.2],
+ mt=[w('L3','haupt'),w('L3','followern'),en('L3')+.2],
  h1=[w('L4','hütte'),w('L4','namen'),en('L4')+.2],
- z830=[st('L5'),en('L5')+.25],voll=[w('L6','voll'),en('L6')+.25],
- kk=[w('L7','kokos'),w('L7','341'),en('L7')+.25],
- kn=[w('L8','kokosnüsse'),w('L8','tür'),w('L8','fenster'),w('L8','palm'),en('L8')+.2],
- nb=[w('L9','echte'),en('L9')+.2],
- web=[w('L10','muscheltal'),w('L10','namen'),w('L10','fliegt'),en('L10')],
- aus=[st('L11'),w('L11','entfolgt'),w('L11','zieht'),en('L11')+.25],
- g2=[w('L12','goldene'),w('L12','1.000'),en('L12')+.3],
- z170=[w('L13','170'),w('L13','du'),en('L13')+.15],
- folg=w('L14','folg'),hier2=w('L14','hier'),end=st('L15'),ow=w('L15','open'))
+ z830=[st('L5'),en('L5')+.25],
+ pal=[w('L6','palast'),w('L6','bürger'),en('L6')+.2],
+ shop=[w('L7','läden'),w('L7','pizza'),w('L7','boba'),w('L7','kiosk'),w('L7','bäckerei'),en('L7')+.2],
+ nb=[w('L8','echte'),en('L8')+.2],
+ voll=[w('L9','voll'),en('L9')+.25],
+ kk=[w('L10','kokos'),w('L10','kokosnüssen'),en('L10')+.2],
+ fr=[w('L11','frei'),w('L11','rückt'),en('L11')+.2],
+ aus=[st('L12'),w('L12','entfolgt'),w('L12','zieht'),en('L12')+.25],
+ web=[w('L13','muscheltal'),w('L13','namen'),w('L13','fliegt'),en('L13')],
+ g2=[w('L14','goldene'),w('L14','1.000'),en('L14')+.3],
+ z170=[w('L15','170'),w('L15','du'),en('L15')+.15],
+ folg=w('L16','folg'),hier2=w('L16','hier'),end=st('L17'),ow=w('L17','open'))
 def box(i,x):
     d=x['display'].upper().rstrip('.,')
     c=' r' if d.startswith('NICHT') else (' g' if d.startswith('HIER') else '')
@@ -85,20 +88,25 @@ html=r'''<template>
       <div id="s01-pin" class="pin">🏠 DEINE HÜTTE</div>
       <div id="s01-rg" class="rg"></div><div id="s01-rq" class="rq">?</div>
       <div class="lp" style="top:1180px"><div id="s01-gq" class="nm y">✨ WEM GEHÖRT SIE?</div></div>
-      <div class="lp" style="top:700px"><div id="s01-mt" class="nm">🌊 MUSCHEL-TAL</div></div>
+      <div class="lp" style="top:700px"><div id="s01-mt" class="nm">🏝️ HAUPT-INSEL</div></div>
       <div class="lp" style="top:860px"><div id="s01-fo" class="nm p">👥 = MEINE FOLLOWER</div></div>
       <div class="lp" style="top:1200px"><div id="s01-h1" class="nm y">1 FOLLOW = 1 HÜTTE 🏠</div></div>
-      <div id="s01-ar" class="tag" style="left:330px;top:820px">👆 DEIN NAME</div>
+      <div id="s01-ar" class="tag" style="left:350px;top:1130px">👆 DEIN NAME</div>
       <div class="lp" style="top:760px"><div id="s01-z1" class="big"><b id="s01-z1n">0</b><i>LEUTE WOHNEN HIER 🏠</i></div></div>
       <div id="s01-vl" class="stp">VOLL! ✋</div>
       <div class="lp" style="top:1220px"><div id="s01-kk" class="nm">🥥 KOKOS-KÜSTE</div></div>
-      <div class="lp" style="top:700px"><div id="s01-z2" class="big"><b id="s01-z2n">0</b><i>WOHNEN HIER SCHON</i></div></div>
-      <div class="lp" style="top:640px"><div id="s01-kn" class="nm y">🥥 = DEIN HAUS</div></div>
-      <div id="s01-t1" class="tag" style="left:110px;top:1380px">🚪 TÜR</div>
-      <div id="s01-t2" class="tag" style="left:640px;top:1040px">🪟 FENSTER</div>
-      <div id="s01-t3" class="tag" style="left:330px;top:640px">🌴 PALMBLATT-DACH</div>
+      <div class="lp" style="top:1340px"><div id="s01-kn" class="nm y">🥥 = HAUS</div></div>
+      <div class="lp" style="top:1240px"><div id="s01-pa1" class="nm">🏰 DER PALAST</div></div>
+      <div class="lp" style="top:1240px"><div id="s01-pa2" class="nm p">🎖️ BÜRGERMEISTERIN</div></div>
+      <div class="lp" style="top:1240px"><div id="s01-sh0" class="nm">🛍️ ÜBERALL LÄDEN</div></div>
+      <div class="lp" style="top:1240px"><div id="s01-sh1" class="nm y">🍕 PIZZA</div></div>
+      <div class="lp" style="top:1240px"><div id="s01-sh2" class="nm y">🧋 BOBA</div></div>
+      <div class="lp" style="top:1240px"><div id="s01-sh3" class="nm y">🍭 KIOSK</div></div>
+      <div class="lp" style="top:1240px"><div id="s01-sh4" class="nm y">🥐 BÄCKEREI</div></div>
+      <div id="s01-fr1" class="stp" style="color:#22b35a;border-color:#22b35a">🏠 FREI!</div>
+      <div class="lp" style="top:1240px"><div id="s01-fr2" class="nm y" style="font-size:60px">⬆️ NÄCHSTER RÜCKT NACH</div></div>
       <div class="lp" style="top:1220px"><div id="s01-nb" class="nm">👋 ECHTE NACHBARN</div></div>
-      <div id="s01-ph" class="ph2"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>Kokos-Küste · Hütte gefunden</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
+      <div id="s01-ph" class="ph2"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Hütte gefunden</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
       <div class="lp" style="top:1180px"><div id="s01-ef" class="nm p">➖ ENTFOLGT</div></div>
       <div id="s01-za" class="stp">📦 ZIEHT AUS</div>
       <div class="lp" style="top:1220px"><div id="s01-gq2" class="nm y">✨ WEM GEHÖRT SIE?</div></div>
@@ -163,13 +171,19 @@ html=r'''<template>
       FLASH(D.z830[0] - .02, .3); IN("#s01-z1", D.z830[0] - .05); COUNT("#s01-z1n", D.z830[0], 0, 830, .9); PULSE("#s01-z1 b", D.z830[0] + .95, 1); OUT("#s01-z1", D.z830[1]);
       // Haupt-Insel voll
       SLAM("#s01-vl", D.voll[0] - .03); SHAKE(D.voll[0] + .1); OUT("#s01-vl", D.voll[1]);
-      // Kokos-Küste + 341
-      IN("#s01-kk", D.kk[0], { y: 30 }); OUT("#s01-kk", D.kk[2]);
-      IN("#s01-z2", D.kk[1] - .1); COUNT("#s01-z2n", D.kk[1] - .1, 0, 341, .7); OUT("#s01-z2", D.kk[2]);
-      // Kokosnuss-Häuser: Tür, Fenster, Palmblätter
-      IN("#s01-kn", D.kn[0] - .05); BURST(D.kn[0], "900px"); tl.to("#s01-kn", { opacity: 0, duration: .12 }, D.kn[1] - .1);
-      IN("#s01-t1", D.kn[1] - .05, { y: 30 }); IN("#s01-t2", D.kn[2] - .05, { y: 30 }); IN("#s01-t3", D.kn[3] - .05, { y: 30 });
-      OUT("#s01-t1", D.kn[4]); OUT("#s01-t2", D.kn[4]); OUT("#s01-t3", D.kn[4]);
+      // Palast + Bürgermeisterin
+      IN("#s01-pa1", D.pal[0] - .05, { y: 30 }); tl.to("#s01-pa1", { opacity: 0, duration: .1 }, D.pal[1] - .1);
+      IN("#s01-pa2", D.pal[1] - .05, { y: 30 }); PULSE("#s01-pa2", D.pal[1] + .35, 1); OUT("#s01-pa2", D.pal[2]);
+      // Läden – jeder auf seinem Wort
+      IN("#s01-sh0", D.shop[0] - .05, { y: 30 }); tl.to("#s01-sh0", { opacity: 0, duration: .08 }, D.shop[1] - .08);
+      for (let k = 1; k <= 4; k++) { IN("#s01-sh" + k, D.shop[k] - .04, { y: 30 }); if (k < 4) tl.to("#s01-sh" + k, { opacity: 0, duration: .08 }, D.shop[k + 1] - .08); }
+      OUT("#s01-sh4", D.shop[5]);
+      // Kokos-Küste
+      IN("#s01-kk", D.kk[0], { y: 30 }); tl.to("#s01-kk", { opacity: 0, duration: .1 }, D.kk[1] - .1);
+      IN("#s01-kn", D.kk[1] - .05); BURST(D.kk[1], "900px"); OUT("#s01-kn", D.kk[2]);
+      // Hütte frei → Nächster rückt nach
+      SLAM("#s01-fr1", D.fr[0] - .03, -6); FLASH(D.fr[0], .25); tl.to("#s01-fr1", { opacity: 0, duration: .1 }, D.fr[1] - .1);
+      IN("#s01-fr2", D.fr[1] - .05, { y: 30 }); OUT("#s01-fr2", D.fr[2]);
       // echte Nachbarn
       IN("#s01-nb", D.nb[0] - .05, { y: 30 }); PULSE("#s01-nb", D.nb[0] + .35, 2); OUT("#s01-nb", D.nb[1]);
       // Webseite: Suche tippen, Treffer, Karte fliegt

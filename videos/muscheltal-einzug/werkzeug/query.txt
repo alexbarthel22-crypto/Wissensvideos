@@ -1,1 +1,1 @@
-goldschild=0&neukokos=790,950
+goldschild=0&neuhuette=-280,240

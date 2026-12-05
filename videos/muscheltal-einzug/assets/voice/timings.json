@@ -1,5 +1,5 @@
 {
- "duration": 55.39,
+ "duration": 55.83,
  "lines": [
   {
    "scene": "s01",
@@ -11,76 +11,76 @@
      "color": null,
      "group": 0,
      "start": 0.3,
-     "end": 0.458
+     "end": 0.46
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": null,
      "group": 0,
-     "start": 0.458,
-     "end": 0.611
+     "start": 0.46,
+     "end": 0.615
     },
     {
      "display": "bloß",
      "spoken": "bloß",
      "color": null,
      "group": 0,
-     "start": 0.611,
-     "end": 0.77
+     "start": 0.615,
+     "end": 0.776
     },
     {
      "display": "nicht",
      "spoken": "nicht",
      "color": "y",
      "group": 0,
-     "start": 0.77,
-     "end": 0.933
+     "start": 0.776,
+     "end": 0.942
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 0.933,
-     "end": 1.07
+     "start": 0.942,
+     "end": 1.08
     },
     {
      "display": "sonst",
      "spoken": "sonst",
      "color": null,
      "group": 1,
-     "start": 1.32,
-     "end": 1.543
+     "start": 1.33,
+     "end": 1.556
     },
     {
      "display": "wohnst",
      "spoken": "wohnst",
      "color": null,
      "group": 1,
-     "start": 1.543,
-     "end": 1.774
+     "start": 1.556,
+     "end": 1.789
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 1,
-     "start": 1.774,
-     "end": 1.974
+     "start": 1.789,
+     "end": 1.992
     },
     {
      "display": "hier.",
      "spoken": "hier.",
      "color": "y",
      "group": 1,
-     "start": 1.974,
-     "end": 2.19
+     "start": 1.992,
+     "end": 2.21
     }
    ],
    "spoken": "Folg mir bloß nicht – sonst wohnst du hier.",
    "start": 0.3,
-   "end": 2.19
+   "end": 2.21
   },
   {
    "scene": "s01",
@@ -91,93 +91,93 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 2.96,
-     "end": 3.113
+     "start": 2.88,
+     "end": 3.035
     },
     {
      "display": "am",
      "spoken": "am",
      "color": null,
      "group": 0,
-     "start": 3.113,
-     "end": 3.261
+     "start": 3.035,
+     "end": 3.184
     },
     {
      "display": "Ende",
      "spoken": "Ende",
      "color": null,
      "group": 0,
-     "start": 3.261,
-     "end": 3.557
+     "start": 3.184,
+     "end": 3.482
     },
     {
      "display": "verrat",
      "spoken": "verrat",
      "color": null,
      "group": 0,
-     "start": 3.557,
-     "end": 3.863
+     "start": 3.482,
+     "end": 3.791
     },
     {
      "display": "ich",
      "spoken": "ich",
      "color": null,
      "group": 0,
-     "start": 3.863,
-     "end": 4.017
+     "start": 3.791,
+     "end": 3.945
     },
     {
      "display": "dir,",
      "spoken": "dir,",
      "color": null,
      "group": 0,
-     "start": 4.017,
-     "end": 4.17
+     "start": 3.945,
+     "end": 4.1
     },
     {
      "display": "wem",
      "spoken": "wem",
      "color": null,
      "group": 1,
-     "start": 4.29,
-     "end": 4.442
+     "start": 4.34,
+     "end": 4.475
     },
     {
-     "display": "diese",
-     "spoken": "diese",
+     "display": "die",
+     "spoken": "die",
      "color": null,
      "group": 1,
-     "start": 4.442,
-     "end": 4.741
+     "start": 4.475,
+     "end": 4.61
     },
     {
      "display": "goldene",
      "spoken": "goldene",
      "color": "y",
      "group": 1,
-     "start": 4.741,
-     "end": 5.187
+     "start": 4.61,
+     "end": 5.005
     },
     {
      "display": "Hütte",
      "spoken": "Hütte",
      "color": null,
      "group": 1,
-     "start": 5.187,
-     "end": 5.486
+     "start": 5.005,
+     "end": 5.27
     },
     {
      "display": "gehört.",
      "spoken": "gehört.",
      "color": null,
      "group": 1,
-     "start": 5.486,
-     "end": 5.79
+     "start": 5.27,
+     "end": 5.54
     }
    ],
-   "spoken": "Und am Ende verrat ich dir, wem diese goldene Hütte gehört.",
-   "start": 2.96,
-   "end": 5.79
+   "spoken": "Und am Ende verrat ich dir, wem die goldene Hütte gehört.",
+   "start": 2.88,
+   "end": 5.54
   },
   {
    "scene": "s01",
@@ -188,101 +188,93 @@
      "spoken": "Das",
      "color": null,
      "group": 0,
-     "start": 6.56,
-     "end": 6.751
+     "start": 6.21,
+     "end": 6.36
     },
     {
      "display": "ist",
      "spoken": "ist",
      "color": null,
      "group": 0,
-     "start": 6.751,
-     "end": 6.941
+     "start": 6.36,
+     "end": 6.511
     },
     {
-     "display": "Muschel-Tal:",
-     "spoken": "Muschel-Tal:",
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 6.511,
+     "end": 6.661
+    },
+    {
+     "display": "Haupt-Insel",
+     "spoken": "Haupt-Insel",
      "color": "y",
      "group": 0,
-     "start": 6.941,
-     "end": 7.52
+     "start": 6.661,
+     "end": 7.118
     },
     {
-     "display": "eine",
-     "spoken": "eine",
+     "display": "von",
+     "spoken": "von",
      "color": null,
      "group": 1,
-     "start": 7.77,
-     "end": 8.064
+     "start": 7.118,
+     "end": 7.269
     },
     {
-     "display": "Inselwelt",
-     "spoken": "Inselwelt",
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
      "color": null,
      "group": 1,
-     "start": 8.064,
-     "end": 8.521
+     "start": 7.269,
+     "end": 7.726
     },
     {
-     "display": "mitten",
-     "spoken": "mitten",
+     "display": "–",
+     "spoken": "–",
      "color": null,
      "group": 1,
-     "start": 8.521,
-     "end": 8.825
-    },
-    {
-     "display": "im",
-     "spoken": "im",
-     "color": null,
-     "group": 1,
-     "start": 8.825,
-     "end": 8.972
-    },
-    {
-     "display": "Meer,",
-     "spoken": "Meer,",
-     "color": null,
-     "group": 1,
-     "start": 8.972,
-     "end": 9.13
+     "start": 7.726,
+     "end": 7.86
     },
     {
      "display": "gebaut",
      "spoken": "gebaut",
      "color": null,
      "group": 2,
-     "start": 9.29,
-     "end": 9.618
+     "start": 8.09,
+     "end": 8.373
     },
     {
      "display": "aus",
      "spoken": "aus",
      "color": null,
      "group": 2,
-     "start": 9.618,
-     "end": 9.781
+     "start": 8.373,
+     "end": 8.514
     },
     {
      "display": "meinen",
      "spoken": "meinen",
      "color": null,
      "group": 2,
-     "start": 9.781,
-     "end": 10.109
+     "start": 8.514,
+     "end": 8.796
     },
     {
      "display": "Followern.",
      "spoken": "Followern.",
      "color": "y",
      "group": 2,
-     "start": 10.109,
-     "end": 10.6
+     "start": 8.796,
+     "end": 9.22
     }
    ],
-   "spoken": "Das ist Muschel-Tal: eine Inselwelt mitten im Meer, gebaut aus meinen Followern.",
-   "start": 6.56,
-   "end": 10.6
+   "spoken": "Das ist die Haupt-Insel von Muschel-Tal – gebaut aus meinen Followern.",
+   "start": 6.21,
+   "end": 9.22
   },
   {
    "scene": "s01",
@@ -293,117 +285,109 @@
      "spoken": "Jeder,",
      "color": null,
      "group": 0,
-     "start": 11.37,
-     "end": 11.697
+     "start": 9.89,
+     "end": 10.193
     },
     {
      "display": "der",
      "spoken": "der",
      "color": null,
      "group": 0,
-     "start": 11.697,
-     "end": 11.863
+     "start": 10.193,
+     "end": 10.348
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": null,
      "group": 0,
-     "start": 11.863,
-     "end": 12.029
+     "start": 10.348,
+     "end": 10.502
     },
     {
      "display": "folgt,",
      "spoken": "folgt,",
      "color": null,
      "group": 0,
-     "start": 12.029,
-     "end": 12.208
+     "start": 10.502,
+     "end": 10.668
     },
     {
      "display": "bekommt",
      "spoken": "bekommt",
      "color": null,
      "group": 1,
-     "start": 12.208,
-     "end": 12.546
-    },
-    {
-     "display": "hier",
-     "spoken": "hier",
-     "color": null,
-     "group": 1,
-     "start": 12.546,
-     "end": 12.719
+     "start": 10.668,
+     "end": 10.982
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 1,
-     "start": 12.719,
-     "end": 13.039
+     "start": 10.982,
+     "end": 11.28
     },
     {
      "display": "eigene",
      "spoken": "eigene",
      "color": null,
      "group": 1,
-     "start": 13.039,
-     "end": 13.521
+     "start": 11.28,
+     "end": 11.727
     },
     {
      "display": "Hütte",
      "spoken": "Hütte",
      "color": "y",
      "group": 1,
-     "start": 13.521,
-     "end": 13.847
+     "start": 11.727,
+     "end": 12.03
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 1,
-     "start": 13.847,
-     "end": 13.996
+     "start": 12.03,
+     "end": 12.168
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 2,
-     "start": 13.996,
-     "end": 14.162
+     "start": 12.168,
+     "end": 12.322
     },
     {
      "display": "seinem",
      "spoken": "seinem",
      "color": null,
      "group": 2,
-     "start": 14.162,
-     "end": 14.495
+     "start": 12.322,
+     "end": 12.631
     },
     {
      "display": "Namen",
      "spoken": "Namen",
      "color": "y",
      "group": 2,
-     "start": 14.495,
-     "end": 14.822
+     "start": 12.631,
+     "end": 12.935
     },
     {
      "display": "drauf.",
      "spoken": "drauf.",
      "color": null,
      "group": 2,
-     "start": 14.822,
-     "end": 15.0
+     "start": 12.935,
+     "end": 13.1
     }
    ],
-   "spoken": "Jeder, der mir folgt, bekommt hier eine eigene Hütte – mit seinem Namen drauf.",
-   "start": 11.37,
-   "end": 15.0
+   "spoken": "Jeder, der mir folgt, bekommt eine eigene Hütte – mit seinem Namen drauf.",
+   "start": 9.89,
+   "end": 13.1
   },
   {
    "scene": "s01",
@@ -414,887 +398,1025 @@
      "spoken": "830",
      "color": "y",
      "group": 0,
-     "start": 15.77,
-     "end": 15.97
+     "start": 13.77,
+     "end": 13.943
     },
     {
      "display": "Leute",
      "spoken": "Leute",
      "color": null,
      "group": 0,
-     "start": 15.97,
-     "end": 16.41
+     "start": 13.943,
+     "end": 14.323
     },
     {
      "display": "wohnen",
      "spoken": "wohnen",
      "color": null,
      "group": 1,
-     "start": 16.41,
-     "end": 16.858
+     "start": 14.323,
+     "end": 14.709
     },
     {
      "display": "schon",
      "spoken": "schon",
      "color": null,
      "group": 1,
-     "start": 16.858,
-     "end": 17.098
+     "start": 14.709,
+     "end": 14.916
     },
     {
-     "display": "hier.",
-     "spoken": "hier.",
+     "display": "in",
+     "spoken": "in",
      "color": null,
      "group": 1,
-     "start": 17.098,
-     "end": 17.33
+     "start": 14.916,
+     "end": 15.103
+    },
+    {
+     "display": "Muschel-Tal.",
+     "spoken": "Muschel-Tal.",
+     "color": null,
+     "group": 1,
+     "start": 15.103,
+     "end": 15.69
     }
    ],
-   "spoken": "830 Leute wohnen schon hier.",
-   "start": 15.77,
-   "end": 17.33
+   "spoken": "830 Leute wohnen schon in Muschel-Tal.",
+   "start": 13.77,
+   "end": 15.69
   },
   {
    "scene": "s01",
    "id": "L6",
    "words": [
     {
-     "display": "Die",
-     "spoken": "Die",
+     "display": "Mittendrin:",
+     "spoken": "Mittendrin:",
      "color": null,
      "group": 0,
-     "start": 18.1,
-     "end": 18.296
+     "start": 16.36,
+     "end": 16.89
     },
     {
-     "display": "Haupt-Insel",
-     "spoken": "Haupt-Insel",
+     "display": "der",
+     "spoken": "der",
      "color": null,
      "group": 0,
-     "start": 18.296,
-     "end": 18.893
+     "start": 17.05,
+     "end": 17.207
     },
     {
-     "display": "ist",
-     "spoken": "ist",
-     "color": null,
-     "group": 1,
-     "start": 18.893,
-     "end": 19.089
-    },
-    {
-     "display": "längst",
-     "spoken": "längst",
-     "color": null,
-     "group": 1,
-     "start": 19.089,
-     "end": 19.307
-    },
-    {
-     "display": "voll.",
-     "spoken": "voll.",
+     "display": "Palast.",
+     "spoken": "Palast.",
      "color": "y",
+     "group": 0,
+     "start": 17.207,
+     "end": 17.52
+    },
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
      "group": 1,
-     "start": 19.307,
-     "end": 19.51
+     "start": 17.77,
+     "end": 17.915
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 17.915,
+     "end": 18.061
+    },
+    {
+     "display": "Treppe",
+     "spoken": "Treppe",
+     "color": null,
+     "group": 1,
+     "start": 18.061,
+     "end": 18.352
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 1,
+     "start": 18.352,
+     "end": 18.507
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 18.507,
+     "end": 18.653
+    },
+    {
+     "display": "Bürgermeisterin.",
+     "spoken": "Bürgermeisterin.",
+     "color": "y",
+     "group": 2,
+     "start": 18.653,
+     "end": 19.38
     }
    ],
-   "spoken": "Die Haupt-Insel ist längst voll.",
-   "start": 18.1,
-   "end": 19.51
+   "spoken": "Mittendrin: der Palast. Auf der Treppe steht die Bürgermeisterin.",
+   "start": 16.36,
+   "end": 19.38
   },
   {
    "scene": "s01",
    "id": "L7",
    "words": [
     {
-     "display": "Wer",
-     "spoken": "Wer",
+     "display": "Und",
+     "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 20.28,
-     "end": 20.52
+     "start": 20.05,
+     "end": 20.189
     },
     {
-     "display": "jetzt",
-     "spoken": "jetzt",
+     "display": "überall",
+     "spoken": "überall",
      "color": null,
      "group": 0,
-     "start": 20.52,
-     "end": 20.777
+     "start": 20.189,
+     "end": 20.597
     },
     {
-     "display": "einzieht,",
-     "spoken": "einzieht,",
-     "color": null,
+     "display": "Läden:",
+     "spoken": "Läden:",
+     "color": "y",
      "group": 0,
-     "start": 20.777,
-     "end": 21.274
+     "start": 20.597,
+     "end": 20.87
     },
     {
-     "display": "kommt",
-     "spoken": "kommt",
-     "color": null,
-     "group": 1,
-     "start": 21.274,
-     "end": 21.531
-    },
-    {
-     "display": "auf",
-     "spoken": "auf",
-     "color": null,
-     "group": 1,
-     "start": 21.531,
-     "end": 21.771
-    },
-    {
-     "display": "die",
-     "spoken": "die",
-     "color": null,
-     "group": 1,
-     "start": 21.771,
-     "end": 22.011
-    },
-    {
-     "display": "Kokos-Küste",
-     "spoken": "Kokos-Küste",
+     "display": "Pizza,",
+     "spoken": "Pizza,",
      "color": "y",
      "group": 1,
-     "start": 22.011,
-     "end": 22.954
+     "start": 21.12,
+     "end": 21.46
+    },
+    {
+     "display": "Boba,",
+     "spoken": "Boba,",
+     "color": "y",
+     "group": 1,
+     "start": 21.68,
+     "end": 22.03
+    },
+    {
+     "display": "Kiosk",
+     "spoken": "Kiosk",
+     "color": "y",
+     "group": 1,
+     "start": 22.24,
+     "end": 22.431
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 1,
-     "start": 22.954,
-     "end": 23.169
-    },
-    {
-     "display": "dort",
-     "spoken": "dort",
-     "color": null,
-     "group": 2,
-     "start": 23.169,
-     "end": 23.417
-    },
-    {
-     "display": "wohnen",
-     "spoken": "wohnen",
-     "color": null,
-     "group": 2,
-     "start": 23.417,
-     "end": 23.897
-    },
-    {
-     "display": "schon",
-     "spoken": "schon",
-     "color": null,
-     "group": 2,
-     "start": 23.897,
-     "end": 24.154
-    },
-    {
-     "display": "341",
-     "spoken": "341",
-     "color": "y",
-     "group": 2,
-     "start": 24.154,
-     "end": 24.369
-    },
-    {
-     "display": "Leute.",
-     "spoken": "Leute.",
-     "color": null,
-     "group": 2,
-     "start": 24.369,
-     "end": 24.84
-    }
-   ],
-   "spoken": "Wer jetzt einzieht, kommt auf die Kokos-Küste – dort wohnen schon 341 Leute.",
-   "start": 20.28,
-   "end": 24.84
-  },
-  {
-   "scene": "s01",
-   "id": "L8",
-   "words": [
-    {
-     "display": "Und",
-     "spoken": "Und",
-     "color": null,
-     "group": 0,
-     "start": 25.61,
-     "end": 25.835
-    },
-    {
-     "display": "die",
-     "spoken": "die",
-     "color": null,
-     "group": 0,
-     "start": 25.835,
-     "end": 26.061
-    },
-    {
-     "display": "Häuser",
-     "spoken": "Häuser",
-     "color": null,
-     "group": 0,
-     "start": 26.061,
-     "end": 26.512
-    },
-    {
-     "display": "dort?",
-     "spoken": "dort?",
-     "color": null,
-     "group": 0,
-     "start": 26.512,
-     "end": 26.745
-    },
-    {
-     "display": "Kokosnüsse!",
-     "spoken": "Kokosnüsse!",
-     "color": "y",
-     "group": 1,
-     "start": 26.745,
-     "end": 27.63
-    },
-    {
-     "display": "Mit",
-     "spoken": "Mit",
-     "color": null,
-     "group": 2,
-     "start": 27.63,
-     "end": 27.856
-    },
-    {
-     "display": "Tür,",
-     "spoken": "Tür,",
-     "color": null,
-     "group": 2,
-     "start": 27.856,
-     "end": 28.081
-    },
-    {
-     "display": "Fenster",
-     "spoken": "Fenster",
-     "color": null,
-     "group": 2,
-     "start": 28.081,
-     "end": 28.54
+     "start": 22.431,
+     "end": 22.59
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
-     "group": 3,
-     "start": 28.54,
-     "end": 28.765
+     "group": 2,
+     "start": 22.84,
+     "end": 22.972
     },
     {
-     "display": "Palmblättern",
-     "spoken": "Palmblättern",
-     "color": null,
-     "group": 3,
-     "start": 28.765,
-     "end": 29.466
-    },
-    {
-     "display": "auf",
-     "spoken": "auf",
-     "color": null,
-     "group": 3,
-     "start": 29.466,
-     "end": 29.691
-    },
-    {
-     "display": "dem",
-     "spoken": "dem",
-     "color": null,
-     "group": 3,
-     "start": 29.691,
-     "end": 29.917
-    },
-    {
-     "display": "Dach.",
-     "spoken": "Dach.",
-     "color": null,
-     "group": 3,
-     "start": 29.917,
-     "end": 30.15
-    }
-   ],
-   "spoken": "Und die Häuser dort? Kokosnüsse! Mit Tür, Fenster und Palmblättern auf dem Dach.",
-   "start": 25.61,
-   "end": 30.15
-  },
-  {
-   "scene": "s01",
-   "id": "L9",
-   "words": [
-    {
-     "display": "Deine",
-     "spoken": "Deine",
-     "color": null,
-     "group": 0,
-     "start": 30.92,
-     "end": 31.248
-    },
-    {
-     "display": "Nachbarn?",
-     "spoken": "Nachbarn?",
-     "color": null,
-     "group": 0,
-     "start": 31.248,
-     "end": 31.594
-    },
-    {
-     "display": "Echte",
-     "spoken": "Echte",
-     "color": "y",
-     "group": 1,
-     "start": 31.594,
-     "end": 31.922
-    },
-    {
-     "display": "Leute,",
-     "spoken": "Leute,",
-     "color": null,
-     "group": 1,
-     "start": 31.922,
-     "end": 32.249
-    },
-    {
-     "display": "die",
-     "spoken": "die",
+     "display": "eine",
+     "spoken": "eine",
      "color": null,
      "group": 2,
-     "start": 32.249,
-     "end": 32.416
+     "start": 22.972,
+     "end": 23.228
     },
     {
-     "display": "mir",
-     "spoken": "mir",
-     "color": null,
-     "group": 2,
-     "start": 32.416,
-     "end": 32.583
-    },
-    {
-     "display": "auch",
-     "spoken": "auch",
-     "color": null,
-     "group": 2,
-     "start": 32.583,
-     "end": 32.756
-    },
-    {
-     "display": "folgen.",
-     "spoken": "folgen.",
-     "color": null,
-     "group": 2,
-     "start": 32.756,
-     "end": 33.09
-    }
-   ],
-   "spoken": "Deine Nachbarn? Echte Leute, die mir auch folgen.",
-   "start": 30.92,
-   "end": 33.09
-  },
-  {
-   "scene": "s01",
-   "id": "L10",
-   "words": [
-    {
-     "display": "Deine",
-     "spoken": "Deine",
-     "color": null,
-     "group": 0,
-     "start": 33.86,
-     "end": 34.224
-    },
-    {
-     "display": "Hütte",
-     "spoken": "Hütte",
-     "color": null,
-     "group": 0,
-     "start": 34.224,
-     "end": 34.588
-    },
-    {
-     "display": "findest",
-     "spoken": "findest",
-     "color": null,
-     "group": 0,
-     "start": 34.588,
-     "end": 34.966
-    },
-    {
-     "display": "du",
-     "spoken": "du",
-     "color": null,
-     "group": 0,
-     "start": 34.966,
-     "end": 35.144
-    },
-    {
-     "display": "auf",
-     "spoken": "auf",
-     "color": null,
-     "group": 1,
-     "start": 35.144,
-     "end": 35.33
-    },
-    {
-     "display": "muscheltal.de:",
-     "spoken": "Muscheltal punkt de:",
-     "color": "y",
-     "group": 1,
-     "start": 35.33,
-     "end": 36.27
-    },
-    {
-     "display": "Namen",
-     "spoken": "Namen",
-     "color": null,
-     "group": 2,
-     "start": 36.52,
-     "end": 36.888
-    },
-    {
-     "display": "eingeben",
-     "spoken": "eingeben",
-     "color": null,
-     "group": 2,
-     "start": 36.888,
-     "end": 37.443
-    },
-    {
-     "display": "–",
-     "spoken": "–",
-     "color": null,
-     "group": 2,
-     "start": 37.443,
-     "end": 37.61
-    },
-    {
-     "display": "und",
-     "spoken": "und",
-     "color": null,
-     "group": 3,
-     "start": 37.85,
-     "end": 38.049
-    },
-    {
-     "display": "die",
-     "spoken": "die",
-     "color": null,
-     "group": 3,
-     "start": 38.049,
-     "end": 38.248
-    },
-    {
-     "display": "Karte",
-     "spoken": "Karte",
-     "color": null,
-     "group": 3,
-     "start": 38.248,
-     "end": 38.639
-    },
-    {
-     "display": "fliegt",
-     "spoken": "fliegt",
-     "color": "y",
-     "group": 3,
-     "start": 38.639,
-     "end": 38.859
-    },
-    {
-     "display": "zu",
-     "spoken": "zu",
-     "color": null,
-     "group": 3,
-     "start": 38.859,
-     "end": 39.051
-    },
-    {
-     "display": "dir.",
-     "spoken": "dir.",
-     "color": null,
-     "group": 3,
-     "start": 39.051,
-     "end": 39.25
-    }
-   ],
-   "spoken": "Deine Hütte findest du auf Muscheltal punkt de: Namen eingeben – und die Karte fliegt zu dir.",
-   "start": 33.86,
-   "end": 39.25
-  },
-  {
-   "scene": "s01",
-   "id": "L11",
-   "words": [
-    {
-     "display": "Aber",
-     "spoken": "Aber",
-     "color": null,
-     "group": 0,
-     "start": 40.02,
-     "end": 40.494
-    },
-    {
-     "display": "Achtung:",
-     "spoken": "Achtung:",
-     "color": null,
-     "group": 0,
-     "start": 40.494,
-     "end": 40.995
-    },
-    {
-     "display": "Wer",
-     "spoken": "Wer",
-     "color": null,
-     "group": 1,
-     "start": 40.995,
-     "end": 41.241
-    },
-    {
-     "display": "entfolgt,",
-     "spoken": "entfolgt,",
-     "color": null,
-     "group": 1,
-     "start": 41.241,
-     "end": 41.751
-    },
-    {
-     "display": "zieht",
-     "spoken": "zieht",
+     "display": "Bäckerei",
+     "spoken": "Bäckerei",
      "color": "y",
      "group": 2,
-     "start": 41.751,
-     "end": 42.014
-    },
-    {
-     "display": "aus.",
-     "spoken": "aus.",
-     "color": null,
-     "group": 2,
-     "start": 42.014,
-     "end": 42.26
-    }
-   ],
-   "spoken": "Aber Achtung: Wer entfolgt, zieht aus.",
-   "start": 40.02,
-   "end": 42.26
-  },
-  {
-   "scene": "s01",
-   "id": "L12",
-   "words": [
-    {
-     "display": "Und",
-     "spoken": "Und",
-     "color": null,
-     "group": 0,
-     "start": 43.03,
-     "end": 43.165
-    },
-    {
-     "display": "die",
-     "spoken": "die",
-     "color": null,
-     "group": 0,
-     "start": 43.165,
-     "end": 43.3
-    },
-    {
-     "display": "goldene",
-     "spoken": "goldene",
-     "color": null,
-     "group": 0,
-     "start": 43.3,
-     "end": 43.695
-    },
-    {
-     "display": "Hütte?",
-     "spoken": "Hütte?",
-     "color": null,
-     "group": 0,
-     "start": 43.695,
-     "end": 43.96
-    },
-    {
-     "display": "Sie",
-     "spoken": "Sie",
-     "color": null,
-     "group": 1,
-     "start": 44.21,
-     "end": 44.376
-    },
-    {
-     "display": "gehört",
-     "spoken": "gehört",
-     "color": null,
-     "group": 1,
-     "start": 44.376,
-     "end": 44.709
-    },
-    {
-     "display": "der",
-     "spoken": "der",
-     "color": null,
-     "group": 1,
-     "start": 44.709,
-     "end": 44.875
-    },
-    {
-     "display": "Person",
-     "spoken": "Person",
-     "color": null,
-     "group": 1,
-     "start": 44.875,
-     "end": 45.207
+     "start": 23.228,
+     "end": 23.62
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 2,
-     "start": 45.207,
-     "end": 45.373
+     "start": 23.62,
+     "end": 23.753
+    },
+    {
+     "display": "Steinofen.",
+     "spoken": "Steinofen.",
+     "color": null,
+     "group": 2,
+     "start": 23.753,
+     "end": 24.15
+    }
+   ],
+   "spoken": "Und überall Läden: Pizza, Boba, Kiosk – und eine Bäckerei mit Steinofen.",
+   "start": 20.05,
+   "end": 24.15
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Deine",
+     "spoken": "Deine",
+     "color": null,
+     "group": 0,
+     "start": 24.82,
+     "end": 25.163
+    },
+    {
+     "display": "Nachbarn?",
+     "spoken": "Nachbarn?",
+     "color": null,
+     "group": 0,
+     "start": 25.163,
+     "end": 25.525
+    },
+    {
+     "display": "Echte",
+     "spoken": "Echte",
+     "color": "y",
+     "group": 1,
+     "start": 25.525,
+     "end": 25.868
+    },
+    {
+     "display": "Leute,",
+     "spoken": "Leute,",
+     "color": null,
+     "group": 1,
+     "start": 25.868,
+     "end": 26.211
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 26.211,
+     "end": 26.385
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 2,
+     "start": 26.385,
+     "end": 26.56
+    },
+    {
+     "display": "auch",
+     "spoken": "auch",
+     "color": null,
+     "group": 2,
+     "start": 26.56,
+     "end": 26.741
+    },
+    {
+     "display": "folgen.",
+     "spoken": "folgen.",
+     "color": null,
+     "group": 2,
+     "start": 26.741,
+     "end": 27.09
+    }
+   ],
+   "spoken": "Deine Nachbarn? Echte Leute, die mir auch folgen.",
+   "start": 24.82,
+   "end": 27.09
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Aber:",
+     "spoken": "Aber:",
+     "color": null,
+     "group": 0,
+     "start": 27.76,
+     "end": 28.08
+    },
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 28.33,
+     "end": 28.498
+    },
+    {
+     "display": "Haupt-Insel",
+     "spoken": "Haupt-Insel",
+     "color": null,
+     "group": 0,
+     "start": 28.498,
+     "end": 29.008
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 29.008,
+     "end": 29.176
+    },
+    {
+     "display": "voll.",
+     "spoken": "voll.",
+     "color": "y",
+     "group": 1,
+     "start": 29.176,
+     "end": 29.35
+    }
+   ],
+   "spoken": "Aber: Die Haupt-Insel ist voll.",
+   "start": 27.76,
+   "end": 29.35
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Neue",
+     "spoken": "Neue",
+     "color": null,
+     "group": 0,
+     "start": 30.02,
+     "end": 30.175
+    },
+    {
+     "display": "ziehen",
+     "spoken": "ziehen",
+     "color": null,
+     "group": 0,
+     "start": 30.175,
+     "end": 30.474
+    },
+    {
+     "display": "erst",
+     "spoken": "erst",
+     "color": null,
+     "group": 0,
+     "start": 30.474,
+     "end": 30.629
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 1,
+     "start": 30.629,
+     "end": 30.779
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 30.779,
+     "end": 30.929
+    },
+    {
+     "display": "Kokos-Küste",
+     "spoken": "Kokos-Küste",
+     "color": "y",
+     "group": 1,
+     "start": 30.929,
+     "end": 31.516
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 31.516,
+     "end": 31.65
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 2,
+     "start": 31.87,
+     "end": 32.006
+    },
+    {
+     "display": "Häuser",
+     "spoken": "Häuser",
+     "color": null,
+     "group": 2,
+     "start": 32.006,
+     "end": 32.289
+    },
+    {
+     "display": "aus",
+     "spoken": "aus",
+     "color": null,
+     "group": 2,
+     "start": 32.289,
+     "end": 32.43
+    },
+    {
+     "display": "Kokosnüssen.",
+     "spoken": "Kokosnüssen.",
+     "color": "y",
+     "group": 2,
+     "start": 32.43,
+     "end": 32.99
+    }
+   ],
+   "spoken": "Neue ziehen erst auf die Kokos-Küste – in Häuser aus Kokosnüssen.",
+   "start": 30.02,
+   "end": 32.99
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Wird",
+     "spoken": "Wird",
+     "color": null,
+     "group": 0,
+     "start": 33.66,
+     "end": 33.818
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 33.818,
+     "end": 33.977
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 33.977,
+     "end": 34.271
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 0,
+     "start": 34.271,
+     "end": 34.572
+    },
+    {
+     "display": "frei,",
+     "spoken": "frei,",
+     "color": "y",
+     "group": 0,
+     "start": 34.572,
+     "end": 34.73
+    },
+    {
+     "display": "rückt",
+     "spoken": "rückt",
+     "color": null,
+     "group": 1,
+     "start": 34.94,
+     "end": 35.111
     },
     {
      "display": "der",
      "spoken": "der",
      "color": null,
-     "group": 2,
-     "start": 45.373,
-     "end": 45.539
+     "group": 1,
+     "start": 35.111,
+     "end": 35.27
     },
     {
-     "display": "Nummer",
-     "spoken": "Nummer",
-     "color": null,
-     "group": 2,
-     "start": 45.539,
-     "end": 45.872
-    },
-    {
-     "display": "1.000.",
-     "spoken": "tausend.",
+     "display": "Nächste",
+     "spoken": "Nächste",
      "color": "y",
-     "group": 2,
-     "start": 45.872,
-     "end": 46.21
+     "group": 1,
+     "start": 35.27,
+     "end": 35.595
+    },
+    {
+     "display": "nach.",
+     "spoken": "nach.",
+     "color": null,
+     "group": 1,
+     "start": 35.595,
+     "end": 35.76
     }
    ],
-   "spoken": "Und die goldene Hütte? Sie gehört der Person mit der Nummer tausend.",
-   "start": 43.03,
-   "end": 46.21
+   "spoken": "Wird hier eine Hütte frei, rückt der Nächste nach.",
+   "start": 33.66,
+   "end": 35.76
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Denn",
+     "spoken": "Denn",
+     "color": null,
+     "group": 0,
+     "start": 36.43,
+     "end": 36.627
+    },
+    {
+     "display": "wer",
+     "spoken": "wer",
+     "color": null,
+     "group": 0,
+     "start": 36.627,
+     "end": 36.817
+    },
+    {
+     "display": "entfolgt,",
+     "spoken": "entfolgt,",
+     "color": null,
+     "group": 0,
+     "start": 36.817,
+     "end": 37.21
+    },
+    {
+     "display": "zieht",
+     "spoken": "zieht",
+     "color": "y",
+     "group": 1,
+     "start": 37.36,
+     "end": 37.624
+    },
+    {
+     "display": "aus.",
+     "spoken": "aus.",
+     "color": null,
+     "group": 1,
+     "start": 37.624,
+     "end": 37.87
+    }
+   ],
+   "spoken": "Denn wer entfolgt, zieht aus.",
+   "start": 36.43,
+   "end": 37.87
   },
   {
    "scene": "s01",
    "id": "L13",
    "words": [
     {
-     "display": "Noch",
-     "spoken": "Noch",
+     "display": "Deine",
+     "spoken": "Deine",
      "color": null,
      "group": 0,
-     "start": 46.98,
-     "end": 47.27
+     "start": 38.54,
+     "end": 38.856
     },
     {
-     "display": "170",
-     "spoken": "170",
-     "color": "y",
-     "group": 0,
-     "start": 47.27,
-     "end": 47.52
-    },
-    {
-     "display": "fehlen.",
-     "spoken": "fehlen.",
+     "display": "Hütte",
+     "spoken": "Hütte",
      "color": null,
      "group": 0,
-     "start": 47.52,
-     "end": 48.08
+     "start": 38.856,
+     "end": 39.172
     },
     {
-     "display": "Vielleicht",
-     "spoken": "Vielleicht",
+     "display": "findest",
+     "spoken": "findest",
      "color": null,
-     "group": 1,
-     "start": 48.2,
-     "end": 48.578
-    },
-    {
-     "display": "bist",
-     "spoken": "bist",
-     "color": null,
-     "group": 1,
-     "start": 48.578,
-     "end": 48.76
+     "group": 0,
+     "start": 39.172,
+     "end": 39.499
     },
     {
      "display": "du",
      "spoken": "du",
-     "color": "y",
-     "group": 1,
-     "start": 48.76,
-     "end": 48.93
+     "color": null,
+     "group": 0,
+     "start": 39.499,
+     "end": 39.654
     },
     {
-     "display": "es.",
-     "spoken": "es.",
+     "display": "auf",
+     "spoken": "auf",
      "color": null,
      "group": 1,
-     "start": 48.93,
-     "end": 49.1
+     "start": 39.654,
+     "end": 39.815
+    },
+    {
+     "display": "muscheltal.de:",
+     "spoken": "Muscheltal punkt de:",
+     "color": "y",
+     "group": 1,
+     "start": 39.815,
+     "end": 40.63
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": null,
+     "group": 2,
+     "start": 40.82,
+     "end": 41.087
+    },
+    {
+     "display": "eingeben",
+     "spoken": "eingeben",
+     "color": null,
+     "group": 2,
+     "start": 41.087,
+     "end": 41.489
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 41.489,
+     "end": 41.61
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 3,
+     "start": 41.84,
+     "end": 42.03
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 3,
+     "start": 42.03,
+     "end": 42.221
+    },
+    {
+     "display": "Karte",
+     "spoken": "Karte",
+     "color": null,
+     "group": 3,
+     "start": 42.221,
+     "end": 42.595
+    },
+    {
+     "display": "fliegt",
+     "spoken": "fliegt",
+     "color": "y",
+     "group": 3,
+     "start": 42.595,
+     "end": 42.806
+    },
+    {
+     "display": "zu",
+     "spoken": "zu",
+     "color": null,
+     "group": 3,
+     "start": 42.806,
+     "end": 42.99
+    },
+    {
+     "display": "dir.",
+     "spoken": "dir.",
+     "color": null,
+     "group": 3,
+     "start": 42.99,
+     "end": 43.18
     }
    ],
-   "spoken": "Noch 170 fehlen. Vielleicht bist du es.",
-   "start": 46.98,
-   "end": 49.1
+   "spoken": "Deine Hütte findest du auf Muscheltal punkt de: Namen eingeben – und die Karte fliegt zu dir.",
+   "start": 38.54,
+   "end": 43.18
   },
   {
    "scene": "s01",
    "id": "L14",
    "words": [
     {
-     "display": "Also:",
-     "spoken": "Also:",
+     "display": "Und",
+     "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 49.52,
-     "end": 49.76
+     "start": 43.85,
+     "end": 43.983
     },
     {
-     "display": "Folg",
-     "spoken": "Folg",
+     "display": "die",
+     "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 49.88,
-     "end": 50.045
+     "start": 43.983,
+     "end": 44.117
     },
     {
-     "display": "mir",
-     "spoken": "mir",
+     "display": "goldene",
+     "spoken": "goldene",
      "color": null,
      "group": 0,
-     "start": 50.045,
-     "end": 50.205
+     "start": 44.117,
+     "end": 44.508
     },
     {
-     "display": "doch.",
-     "spoken": "doch.",
+     "display": "Hütte?",
+     "spoken": "Hütte?",
+     "color": null,
+     "group": 0,
+     "start": 44.508,
+     "end": 44.77
+    },
+    {
+     "display": "Sie",
+     "spoken": "Sie",
+     "color": null,
+     "group": 1,
+     "start": 45.02,
+     "end": 45.175
+    },
+    {
+     "display": "gehört",
+     "spoken": "gehört",
+     "color": null,
+     "group": 1,
+     "start": 45.175,
+     "end": 45.484
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 45.484,
+     "end": 45.638
+    },
+    {
+     "display": "Person",
+     "spoken": "Person",
+     "color": null,
+     "group": 1,
+     "start": 45.638,
+     "end": 45.947
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 45.947,
+     "end": 46.102
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 2,
+     "start": 46.102,
+     "end": 46.256
+    },
+    {
+     "display": "Nummer",
+     "spoken": "Nummer",
+     "color": null,
+     "group": 2,
+     "start": 46.256,
+     "end": 46.565
+    },
+    {
+     "display": "1.000.",
+     "spoken": "tausend.",
      "color": "y",
-     "group": 0,
-     "start": 50.205,
-     "end": 50.37
-    },
-    {
-     "display": "Dann",
-     "spoken": "Dann",
-     "color": null,
-     "group": 1,
-     "start": 50.62,
-     "end": 50.803
-    },
-    {
-     "display": "wohnst",
-     "spoken": "wohnst",
-     "color": null,
-     "group": 1,
-     "start": 50.803,
-     "end": 50.998
-    },
-    {
-     "display": "du",
-     "spoken": "du",
-     "color": null,
-     "group": 1,
-     "start": 50.998,
-     "end": 51.168
-    },
-    {
-     "display": "hier.",
-     "spoken": "hier.",
-     "color": "y",
-     "group": 1,
-     "start": 51.168,
-     "end": 51.35
+     "group": 2,
+     "start": 46.565,
+     "end": 46.88
     }
    ],
-   "spoken": "Also: Folg mir doch. Dann wohnst du hier.",
-   "start": 49.52,
-   "end": 51.35
+   "spoken": "Und die goldene Hütte? Sie gehört der Person mit der Nummer tausend.",
+   "start": 43.85,
+   "end": 46.88
   },
   {
    "scene": "s01",
    "id": "L15",
    "words": [
     {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 47.55,
+     "end": 47.853
+    },
+    {
+     "display": "170",
+     "spoken": "170",
+     "color": "y",
+     "group": 0,
+     "start": 47.853,
+     "end": 48.115
+    },
+    {
+     "display": "fehlen.",
+     "spoken": "fehlen.",
+     "color": null,
+     "group": 0,
+     "start": 48.115,
+     "end": 48.7
+    },
+    {
+     "display": "Vielleicht",
+     "spoken": "Vielleicht",
+     "color": null,
+     "group": 1,
+     "start": 48.93,
+     "end": 49.341
+    },
+    {
+     "display": "bist",
+     "spoken": "bist",
+     "color": null,
+     "group": 1,
+     "start": 49.341,
+     "end": 49.54
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": "y",
+     "group": 1,
+     "start": 49.54,
+     "end": 49.725
+    },
+    {
+     "display": "es.",
+     "spoken": "es.",
+     "color": null,
+     "group": 1,
+     "start": 49.725,
+     "end": 49.91
+    }
+   ],
+   "spoken": "Noch 170 fehlen. Vielleicht bist du es.",
+   "start": 47.55,
+   "end": 49.91
+  },
+  {
+   "scene": "s01",
+   "id": "L16",
+   "words": [
+    {
+     "display": "Also:",
+     "spoken": "Also:",
+     "color": null,
+     "group": 0,
+     "start": 50.33,
+     "end": 50.58
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 0,
+     "start": 50.75,
+     "end": 50.895
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 50.895,
+     "end": 51.035
+    },
+    {
+     "display": "doch.",
+     "spoken": "doch.",
+     "color": "y",
+     "group": 0,
+     "start": 51.035,
+     "end": 51.18
+    },
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 1,
+     "start": 51.43,
+     "end": 51.622
+    },
+    {
+     "display": "wohnst",
+     "spoken": "wohnst",
+     "color": null,
+     "group": 1,
+     "start": 51.622,
+     "end": 51.828
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 1,
+     "start": 51.828,
+     "end": 52.008
+    },
+    {
+     "display": "hier.",
+     "spoken": "hier.",
+     "color": "y",
+     "group": 1,
+     "start": 52.008,
+     "end": 52.2
+    }
+   ],
+   "spoken": "Also: Folg mir doch. Dann wohnst du hier.",
+   "start": 50.33,
+   "end": 52.2
+  },
+  {
+   "scene": "s01",
+   "id": "L17",
+   "words": [
+    {
      "display": "Und",
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 52.12,
-     "end": 52.316
+     "start": 52.87,
+     "end": 53.044
     },
     {
      "display": "bei",
      "spoken": "bei",
      "color": null,
      "group": 0,
-     "start": 52.316,
-     "end": 52.512
+     "start": 53.044,
+     "end": 53.218
     },
     {
      "display": "1.000",
      "spoken": "tausend",
      "color": "y",
      "group": 0,
-     "start": 52.512,
-     "end": 52.91
+     "start": 53.218,
+     "end": 53.572
     },
     {
      "display": "Bewohnern",
      "spoken": "Bewohnern",
      "color": null,
      "group": 0,
-     "start": 52.91,
-     "end": 53.498
+     "start": 53.572,
+     "end": 54.094
     },
     {
      "display": "startet",
      "spoken": "startet",
      "color": null,
      "group": 1,
-     "start": 53.498,
-     "end": 53.897
+     "start": 54.094,
+     "end": 54.448
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 1,
-     "start": 53.897,
-     "end": 54.093
+     "start": 54.448,
+     "end": 54.622
     },
     {
      "display": "Open-World-Spiel!",
      "spoken": "Open-World-Spiel!",
      "color": "y",
      "group": 1,
-     "start": 54.093,
-     "end": 54.89
+     "start": 54.622,
+     "end": 55.33
     }
    ],
    "spoken": "Und bei tausend Bewohnern startet das Open-World-Spiel!",
-   "start": 52.12,
-   "end": 54.89
+   "start": 52.87,
+   "end": 55.33
   }
  ]
 }
