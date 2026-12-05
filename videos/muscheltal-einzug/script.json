@@ -1,5 +1,5 @@
 {
-  "voice": "ElevenLabs Lars (raYPS0b2ZPlIzZWkcD0G, jung/dynamisch, eleven_multilingual_v2) – eine Generation",
+  "voice": "ElevenLabs Leander (qIvYM790licxrEuzK2qI, modern/dynamisch/jung, eleven_multilingual_v2, Tempo 1.16) – eine Generation",
   "lead_in": 0.0,
   "bg": "#0b1a3a",
   "captions": {
@@ -137,12 +137,12 @@
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+1.99",
+          "at": "s01+2.01",
           "volume": 0.45
         },
         {
           "name": "sparkle",
-          "at": "s01+2.09",
+          "at": "s01+2.11",
           "volume": 0.35
         },
         {
@@ -177,142 +177,142 @@
         },
         {
           "name": "sparkle",
-          "at": "s01+4.61",
+          "at": "s01+4.49",
           "volume": 0.35
         },
         {
           "name": "fs_pop",
-          "at": "s01+6.66",
+          "at": "s01+6.78",
           "volume": 0.25
         },
         {
           "name": "fs_pop",
-          "at": "s01+11.73",
+          "at": "s01+12.37",
           "volume": 0.25
         },
         {
           "name": "bell",
-          "at": "s01+12.63",
+          "at": "s01+13.33",
           "volume": 0.3
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+13.77",
+          "at": "s01+14.50",
           "volume": 0.4
         },
         {
           "name": "fs_pop",
-          "at": "s01+17.21",
+          "at": "s01+18.29",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+18.65",
+          "at": "s01+19.93",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+21.12",
+          "at": "s01+22.66",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+21.68",
+          "at": "s01+23.08",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+22.24",
+          "at": "s01+23.48",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+23.23",
+          "at": "s01+24.52",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+25.52",
+          "at": "s01+27.41",
           "volume": 0.25
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+29.18",
+          "at": "s01+31.08",
           "volume": 0.45
         },
         {
           "name": "fs_pop",
-          "at": "s01+30.93",
+          "at": "s01+32.92",
           "volume": 0.25
         },
         {
           "name": "fs_pop",
-          "at": "s01+32.43",
+          "at": "s01+34.62",
           "volume": 0.3
         },
         {
           "name": "bell",
-          "at": "s01+34.57",
+          "at": "s01+37.00",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+34.94",
+          "at": "s01+37.33",
           "volume": 0.3
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+37.36",
+          "at": "s01+40.09",
           "volume": 0.45
         },
         {
           "name": "fs_pop",
-          "at": "s01+39.81",
+          "at": "s01+42.73",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+42.59",
+          "at": "s01+45.46",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+44.12",
+          "at": "s01+47.00",
           "volume": 0.35
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+46.56",
+          "at": "s01+49.65",
           "volume": 0.5
         },
         {
           "name": "bell",
-          "at": "s01+46.56",
+          "at": "s01+49.65",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+47.85",
+          "at": "s01+50.90",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+50.75",
+          "at": "s01+53.65",
           "volume": 0.3
         },
         {
           "name": "bell",
-          "at": "s01+52.01",
+          "at": "s01+54.92",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+54.62",
+          "at": "s01+57.70",
           "volume": 0.4
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+54.62",
+          "at": "s01+57.70",
           "volume": 0.35
         }
       ]
