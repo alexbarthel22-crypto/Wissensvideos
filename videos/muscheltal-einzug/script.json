@@ -1,5 +1,5 @@
 {
-  "voice": "ElevenLabs Leander (qIvYM790licxrEuzK2qI, modern/dynamisch/jung, eleven_multilingual_v2, Tempo 1.16) – eine Generation",
+  "voice": "ElevenLabs Leander (qIvYM790licxrEuzK2qI, modern/dynamisch/jung, eleven_multilingual_v2, Tempo 1.28) – eine Generation",
   "lead_in": 0.0,
   "bg": "#0b1a3a",
   "captions": {
@@ -41,87 +41,87 @@
         {
           "id": "L1",
           "text": "Folg mir bloß *y:nicht – / sonst wohnst du *y:hier.",
-          "pause": 0.3
+          "pause": 0.22
         },
         {
           "id": "L2",
           "text": "Und am Ende verrat ich dir, / wem die *y:goldene Hütte gehört.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L3",
           "text": "Das ist die *y:Haupt-Insel / von Muschel-Tal – / gebaut aus meinen *y:Followern.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L4",
           "text": "Jeder, der mir folgt, / bekommt eine eigene *y:Hütte – / mit seinem *y:Namen drauf.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L5",
           "text": "*y:830 Leute / wohnen schon in Muschel-Tal.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L6",
           "text": "Mittendrin: der *y:Palast. / Auf der Treppe steht / die *y:Bürgermeisterin.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L7",
           "text": "Und überall *y:Läden: / *y:Pizza, *y:Boba, *y:Kiosk – / und eine *y:Bäckerei mit Steinofen.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L8",
           "text": "Deine Nachbarn? / *y:Echte Leute, / die mir auch folgen.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L9",
           "text": "Aber: Die Haupt-Insel / ist *y:voll.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L10",
           "text": "Neue ziehen erst / auf die *y:Kokos-Küste – / in Häuser aus *y:Kokosnüssen.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L11",
           "text": "Wird hier eine Hütte *y:frei, / rückt der *y:Nächste nach.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L12",
           "text": "Denn wer entfolgt, / *y:zieht aus.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L13",
           "text": "Deine Hütte findest du / auf *y:muscheltal.de:|Muscheltal_punkt_de: / Namen eingeben – / und die Karte *y:fliegt zu dir.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L14",
           "text": "Und die goldene Hütte? / Sie gehört der Person / mit der Nummer *y:1.000.|tausend.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L15",
           "text": "Noch *y:170 fehlen. / Vielleicht bist *y:du es.",
-          "pause": 0.45
+          "pause": 0.28
         },
         {
           "id": "L16",
           "text": "Also: Folg mir *y:doch. / Dann wohnst du *y:hier.",
-          "pause": 0.2
+          "pause": 0.15
         },
         {
           "id": "L17",
           "text": "Und bei *y:1.000|tausend Bewohnern / startet das *y:Open-World-Spiel!",
-          "pause": 0.45
+          "pause": 0.28
         }
       ],
       "sfx": [
@@ -137,182 +137,182 @@
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+2.01",
+          "at": "s01+1.77",
           "volume": 0.45
         },
         {
           "name": "sparkle",
-          "at": "s01+2.11",
+          "at": "s01+1.87",
           "volume": 0.35
         },
         {
           "name": "fs_pop",
-          "at": "s01+1.79",
+          "at": "s01+1.57",
           "volume": 0.2
         },
         {
           "name": "fs_pop",
-          "at": "s01+1.95",
+          "at": "s01+1.73",
           "volume": 0.2
         },
         {
           "name": "fs_pop",
-          "at": "s01+2.11",
+          "at": "s01+1.89",
           "volume": 0.2
         },
         {
           "name": "fs_pop",
-          "at": "s01+2.27",
+          "at": "s01+2.05",
           "volume": 0.2
         },
         {
           "name": "fs_pop",
-          "at": "s01+2.43",
+          "at": "s01+2.21",
           "volume": 0.2
         },
         {
           "name": "fs_pop",
-          "at": "s01+2.59",
+          "at": "s01+2.37",
           "volume": 0.2
         },
         {
           "name": "sparkle",
-          "at": "s01+4.49",
+          "at": "s01+3.92",
           "volume": 0.35
         },
         {
           "name": "fs_pop",
-          "at": "s01+6.78",
+          "at": "s01+5.88",
           "volume": 0.25
         },
         {
           "name": "fs_pop",
-          "at": "s01+12.37",
+          "at": "s01+10.78",
           "volume": 0.25
         },
         {
           "name": "bell",
-          "at": "s01+13.33",
+          "at": "s01+11.65",
           "volume": 0.3
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+14.50",
+          "at": "s01+12.60",
           "volume": 0.4
         },
         {
           "name": "fs_pop",
-          "at": "s01+18.29",
+          "at": "s01+15.88",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+19.93",
+          "at": "s01+17.32",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+22.66",
+          "at": "s01+19.68",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+23.08",
+          "at": "s01+20.05",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+23.48",
+          "at": "s01+20.41",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+24.52",
+          "at": "s01+21.34",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+27.41",
+          "at": "s01+23.82",
           "volume": 0.25
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+31.08",
+          "at": "s01+27.03",
           "volume": 0.45
         },
         {
           "name": "fs_pop",
-          "at": "s01+32.92",
+          "at": "s01+28.60",
           "volume": 0.25
         },
         {
           "name": "fs_pop",
-          "at": "s01+34.62",
+          "at": "s01+30.12",
           "volume": 0.3
         },
         {
           "name": "bell",
-          "at": "s01+37.00",
+          "at": "s01+32.19",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+37.33",
+          "at": "s01+32.48",
           "volume": 0.3
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+40.09",
+          "at": "s01+34.90",
           "volume": 0.45
         },
         {
           "name": "fs_pop",
-          "at": "s01+42.73",
+          "at": "s01+37.18",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+45.46",
+          "at": "s01+39.64",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+47.00",
+          "at": "s01+40.93",
           "volume": 0.35
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+49.65",
+          "at": "s01+43.33",
           "volume": 0.5
         },
         {
           "name": "bell",
-          "at": "s01+49.65",
+          "at": "s01+43.33",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+50.90",
+          "at": "s01+44.36",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+53.65",
+          "at": "s01+46.85",
           "volume": 0.3
         },
         {
           "name": "bell",
-          "at": "s01+54.92",
+          "at": "s01+48.01",
           "volume": 0.3
         },
         {
           "name": "sparkle",
-          "at": "s01+57.70",
+          "at": "s01+50.44",
           "volume": 0.4
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+57.70",
+          "at": "s01+50.44",
           "volume": 0.35
         }
       ]
