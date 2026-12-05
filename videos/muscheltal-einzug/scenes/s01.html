@@ -13,6 +13,10 @@
     .vb { position:absolute; left:780px; top:150px; font-size:120px; opacity:0; filter:drop-shadow(0 8px 16px rgba(0,0,0,.4)); }
     .pin { position:absolute; left:50%; top:1180px; transform:translateX(-50%); white-space:nowrap; padding:12px 34px 16px; border-radius:40px; background:#fff; color:#2a1b12; font:400 64px "Lilita One",sans-serif; box-shadow:0 0 0 6px #3fc35a, 0 14px 36px rgba(0,0,0,.4); opacity:0; }
     .sp { position:absolute; left:540px; top:1000px; font-size:80px; opacity:0; }
+    .gr { position:absolute; left:540px; top:1000px; width:1500px; height:1500px; margin:-750px 0 0 -750px; border-radius:50%; background:repeating-conic-gradient(rgba(255,214,70,.55) 0deg 7deg, rgba(255,214,70,0) 7deg 20deg); -webkit-mask:radial-gradient(circle, rgba(0,0,0,0) 12%, #000 24%, rgba(0,0,0,.5) 45%, rgba(0,0,0,0) 68%); mix-blend-mode:screen; opacity:0; }
+    .gh { position:absolute; left:540px; top:1000px; width:620px; height:620px; margin:-310px 0 0 -310px; border-radius:50%; background:radial-gradient(circle, rgba(255,236,140,.55), rgba(255,200,40,.25) 40%, rgba(255,200,40,0) 70%); mix-blend-mode:screen; opacity:0; }
+    .gs { position:absolute; font-size:64px; opacity:0; filter:drop-shadow(0 0 14px #ffe14a); }
+    .gw { position:absolute; inset:0; background:linear-gradient(105deg, rgba(255,240,170,0) 35%, rgba(255,240,170,.5) 50%, rgba(255,240,170,0) 65%); mix-blend-mode:screen; opacity:0; }
     .rg { position:absolute; left:540px; top:1000px; width:360px; height:360px; margin:-180px 0 0 -180px; border-radius:50%; border:12px solid #ffe14a; box-shadow:0 0 40px #ffe14a, inset 0 0 40px rgba(255,225,74,.6); opacity:0; }
     .rq { position:absolute; left:700px; top:640px; font:400 190px "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 0 30px rgba(255,225,74,.9), 0 6px 0 rgba(0,0,0,.3); opacity:0; }
     .lp { position:absolute; left:0; right:0; display:flex; justify-content:center; pointer-events:none; }
@@ -51,6 +55,7 @@
       <div id="s01-hk" class="cw"><div class="ph" id="s01-p0" style="top:0px"><span class="w" id="s01-w0">FOLG</span><span class="w" id="s01-w1">MIR</span><span class="w" id="s01-w2">BLOSS</span><span class="w r" id="s01-w3">NICHT</span></div><div class="ph" id="s01-p1" style="top:340px"><span class="w" id="s01-w4">SONST</span><span class="w" id="s01-w5">WOHNST</span><span class="w" id="s01-w6">DU</span><span class="w g" id="s01-w7">HIER</span></div></div>
       <div id="s01-vb" class="vb">⛔</div>
       <div id="s01-pin" class="pin">🏠 DEINE HÜTTE</div>
+      <div id="s01-gr" class="gr"></div><div id="s01-gh" class="gh"></div><div id="s01-gw" class="gw"></div><div class="gs gsp" style="left:330px;top:1150px">✨</div><div class="gs gsp" style="left:720px;top:1180px">✨</div><div class="gs gsp" style="left:420px;top:820px">✨</div><div class="gs gsp" style="left:660px;top:860px">✨</div><div class="gs gsp" style="left:250px;top:980px">✨</div><div class="gs gsp" style="left:820px;top:1000px">✨</div><div class="gs gsp" style="left:540px;top:1240px">✨</div><div class="gs gsp" style="left:470px;top:700px">✨</div>
       <div id="s01-rg" class="rg"></div><div id="s01-rq" class="rq">?</div>
       <div class="lp" style="top:1180px"><div id="s01-gq" class="nm y">✨ WEM GEHÖRT SIE?</div></div>
       <div class="lp" style="top:700px"><div id="s01-mt" class="nm">🏝️ HAUPT-INSEL</div></div>
@@ -88,7 +93,7 @@
   <script>
     (() => {
       /*__CUE_HELPERS__*/
-      const D = {"ws": [0.3, 0.465, 0.623, 0.788, 1.29, 1.536, 1.791, 2.012], "grp": [[0, 1, 2, 3], [4, 5, 6, 7]], "hook_end": 2.92, "nicht": 0.788, "hier": 2.012, "gold": [2.92, 4.494, 5.84], "mt": [6.783, 9.245, 9.94], "h1": [12.367, 13.331, 14.03], "z830": [14.5, 16.76], "pal": [18.293, 19.932, 20.939999999999998], "shop": [22.243, 22.66, 23.076, 23.485, 24.523, 26.2], "nb": [27.412, 29.259999999999998], "voll": [31.079, 31.53], "kk": [32.92, 34.615, 35.510000000000005], "fr": [37.002, 37.33, 38.6], "aus": [39.07, 39.577, 40.094, 40.86], "web": [42.733, 43.663, 45.457, 46.02], "g2": [46.998, 49.648, 50.3], "z170": [50.898, 52.235, 52.809999999999995], "folg": 53.65, "hier2": 54.92, "end": 55.78, "ow": 57.703};
+      const D = {"ws": [0.22, 0.368, 0.511, 0.659, 1.11, 1.336, 1.569, 1.772], "grp": [[0, 1, 2, 3], [4, 5, 6, 7]], "hook_end": 2.49, "nicht": 0.659, "hier": 1.772, "gold": [2.49, 3.916, 5.16], "mt": [5.883, 8.07, 8.719999999999999], "h1": [10.782, 11.65, 12.299999999999999], "z830": [12.6, 14.67], "pal": [15.883, 17.324, 18.259999999999998], "shop": [19.304, 19.676, 20.048, 20.414, 21.341, 22.86], "nb": [23.824, 25.5], "voll": [27.027, 27.46], "kk": [28.596, 30.12, 30.96], "fr": [32.189, 32.48, 33.660000000000004], "aus": [33.96, 34.425, 34.897, 35.62], "web": [37.182, 38.022, 39.642, 40.15], "g2": [40.929, 43.332, 43.949999999999996], "z170": [44.359, 45.582, 46.12], "folg": 46.85, "hier2": 48.013, "end": 48.69, "ow": 50.442};
       const tl = gsap.timeline({ paused: true });
       const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .7 }, o || {}), { opacity: 1, scale: 1, y: 0, x: 0, duration: .3, ease: "back.out(2.2)" }, t);
       const OUT = (s, t) => tl.to(s, { opacity: 0, y: -30, duration: .18, ease: "power2.in" }, t - .18);
@@ -120,6 +125,23 @@
       FLASH(D.hier - .02, .5); SHAKE(D.hier); BURST(D.hier, "1000px");
       tl.fromTo("#s01-w" + D.grp[1][D.grp[1].length - 1], { scale: 1 }, { scale: 1.18, rotation: 3, duration: .12, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, D.hier + .2);
       
+      // Gold-Effekt: Strahlen drehen, Glühen pulsiert, Funken steigen, Glanz-Wisch
+      const GOLD = (a, b) => {
+        tl.fromTo("#s01-gr", { opacity: 0, scale: .4, rotation: 0 }, { opacity: 1, scale: 1, rotation: 25, duration: .45, ease: "power2.out", immediateRender: false }, a);
+        tl.to("#s01-gr", { rotation: 25 + (b - a) * 28, duration: b - a - .45, ease: "none" }, a + .45);
+        tl.fromTo("#s01-gh", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, a);
+        tl.fromTo("#s01-gh", { scale: 1 }, { scale: 1.15, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((b - a) / .35) - 2), ease: "sine.inOut", immediateRender: false }, a + .35);
+        tl.fromTo("#s01-gw", { opacity: 1, xPercent: -100 }, { xPercent: 100, duration: .7, ease: "power2.inOut", immediateRender: false }, a + .15);
+        tl.set("#s01-gw", { opacity: 0 }, a + .86);
+        document.querySelectorAll("#s01 .gsp").forEach((el, k) => {
+          for (let t0 = a + k * .13; t0 < b - .5; t0 += 1.1) {
+            tl.fromTo(el, { opacity: 0, y: 40, scale: .4, rotation: -20 }, { opacity: 1, y: -30, scale: 1.1, rotation: 15, duration: .35, ease: "power2.out", immediateRender: false }, t0);
+            tl.to(el, { opacity: 0, y: -90, scale: .6, duration: .4, ease: "power1.in" }, t0 + .35);
+          }
+        });
+        OUT("#s01-gr", b); OUT("#s01-gh", b);
+      };
+      GOLD(D.gold[0] + .1, D.gold[2]); GOLD(D.g2[0] - .1, D.g2[2]);
       // goldene Hütte: Ring + Fragezeichen (offene Frage)
       FLASH(D.gold[0], .3);
       tl.fromTo("#s01-rg", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, D.gold[1]);
