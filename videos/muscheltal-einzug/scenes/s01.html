@@ -114,7 +114,7 @@
       // „hier“: Hütte wächst (3D), Ausschlag, Funkeln, Pin
       FLASH(D.hier - .02, .5); SHAKE(D.hier); BURST(D.hier, "1000px");
       tl.fromTo("#s01-w" + D.grp[1][D.grp[1].length - 1], { scale: 1 }, { scale: 1.18, rotation: 3, duration: .12, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, D.hier + .2);
-      IN("#s01-pin", D.hier + .25, { y: 40 }); OUT("#s01-pin", D.hook_end);
+      
       // goldene Hütte: Ring + Fragezeichen (offene Frage)
       FLASH(D.gold[0], .3);
       tl.fromTo("#s01-rg", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, D.gold[1]);
