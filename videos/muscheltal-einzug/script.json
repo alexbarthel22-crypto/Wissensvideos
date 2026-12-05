@@ -1,5 +1,5 @@
 {
-  "voice": "ElevenLabs Ben (aTTiK3YzK3dXETpuDE2h, eleven_multilingual_v2, Tempo 1.0) – eine Generation",
+  "voice": "ElevenLabs Lars (raYPS0b2ZPlIzZWkcD0G, jung/dynamisch, eleven_multilingual_v2) – eine Generation",
   "lead_in": 0.0,
   "bg": "#0b1a3a",
   "captions": {
@@ -31,7 +31,7 @@
     "volume": 1
   },
   "title": "Muschel-Tal – Einziehen: Folg mir und du wohnst hier (~60 s)",
-  "notes": "5.12.: Hook-Regeln (10 Hooks bewertet, Verbot-Formel gewählt); offene Frage goldene Hütte → Auflösung am Ende; Untertitel oben.",
+  "notes": "5.12. v2 (Nutzer): Haupt-Insel statt Kokos-Küste im Bild, jüngere dynamische Stimme. Hook Verbot-Formel; offene Frage goldene Hütte → Nr. 1.000.",
   "scenes": [
     {
       "id": "s01",
@@ -45,73 +45,83 @@
         },
         {
           "id": "L2",
-          "text": "Und am Ende verrat ich dir, / wem diese *y:goldene Hütte gehört.",
-          "pause": 0.55
+          "text": "Und am Ende verrat ich dir, / wem die *y:goldene Hütte gehört.",
+          "pause": 0.45
         },
         {
           "id": "L3",
-          "text": "Das ist *y:Muschel-Tal: / eine Inselwelt mitten im Meer, / gebaut aus meinen *y:Followern.",
-          "pause": 0.55
+          "text": "Das ist die *y:Haupt-Insel / von Muschel-Tal – / gebaut aus meinen *y:Followern.",
+          "pause": 0.45
         },
         {
           "id": "L4",
-          "text": "Jeder, der mir folgt, / bekommt hier eine eigene *y:Hütte – / mit seinem *y:Namen drauf.",
-          "pause": 0.55
+          "text": "Jeder, der mir folgt, / bekommt eine eigene *y:Hütte – / mit seinem *y:Namen drauf.",
+          "pause": 0.45
         },
         {
           "id": "L5",
-          "text": "*y:830 Leute / wohnen schon hier.",
-          "pause": 0.55
+          "text": "*y:830 Leute / wohnen schon in Muschel-Tal.",
+          "pause": 0.45
         },
         {
           "id": "L6",
-          "text": "Die Haupt-Insel / ist längst *y:voll.",
-          "pause": 0.55
+          "text": "Mittendrin: der *y:Palast. / Auf der Treppe steht / die *y:Bürgermeisterin.",
+          "pause": 0.45
         },
         {
           "id": "L7",
-          "text": "Wer jetzt einzieht, / kommt auf die *y:Kokos-Küste – / dort wohnen schon *y:341 Leute.",
-          "pause": 0.55
+          "text": "Und überall *y:Läden: / *y:Pizza, *y:Boba, *y:Kiosk – / und eine *y:Bäckerei mit Steinofen.",
+          "pause": 0.45
         },
         {
           "id": "L8",
-          "text": "Und die Häuser dort? / *y:Kokosnüsse! / Mit Tür, Fenster / und Palmblättern auf dem Dach.",
-          "pause": 0.55
+          "text": "Deine Nachbarn? / *y:Echte Leute, / die mir auch folgen.",
+          "pause": 0.45
         },
         {
           "id": "L9",
-          "text": "Deine Nachbarn? / *y:Echte Leute, / die mir auch folgen.",
-          "pause": 0.55
+          "text": "Aber: Die Haupt-Insel / ist *y:voll.",
+          "pause": 0.45
         },
         {
           "id": "L10",
-          "text": "Deine Hütte findest du / auf *y:muscheltal.de:|Muscheltal_punkt_de: / Namen eingeben – / und die Karte *y:fliegt zu dir.",
-          "pause": 0.55
+          "text": "Neue ziehen erst / auf die *y:Kokos-Küste – / in Häuser aus *y:Kokosnüssen.",
+          "pause": 0.45
         },
         {
           "id": "L11",
-          "text": "Aber Achtung: / Wer entfolgt, / *y:zieht aus.",
-          "pause": 0.55
+          "text": "Wird hier eine Hütte *y:frei, / rückt der *y:Nächste nach.",
+          "pause": 0.45
         },
         {
           "id": "L12",
-          "text": "Und die goldene Hütte? / Sie gehört der Person / mit der Nummer *y:1.000.|tausend.",
-          "pause": 0.55
+          "text": "Denn wer entfolgt, / *y:zieht aus.",
+          "pause": 0.45
         },
         {
           "id": "L13",
-          "text": "Noch *y:170 fehlen. / Vielleicht bist *y:du es.",
-          "pause": 0.55
+          "text": "Deine Hütte findest du / auf *y:muscheltal.de:|Muscheltal_punkt_de: / Namen eingeben – / und die Karte *y:fliegt zu dir.",
+          "pause": 0.45
         },
         {
           "id": "L14",
+          "text": "Und die goldene Hütte? / Sie gehört der Person / mit der Nummer *y:1.000.|tausend.",
+          "pause": 0.45
+        },
+        {
+          "id": "L15",
+          "text": "Noch *y:170 fehlen. / Vielleicht bist *y:du es.",
+          "pause": 0.45
+        },
+        {
+          "id": "L16",
           "text": "Also: Folg mir *y:doch. / Dann wohnst du *y:hier.",
           "pause": 0.2
         },
         {
-          "id": "L15",
+          "id": "L17",
           "text": "Und bei *y:1.000|tausend Bewohnern / startet das *y:Open-World-Spiel!",
-          "pause": 0.55
+          "pause": 0.45
         }
       ],
       "sfx": [
