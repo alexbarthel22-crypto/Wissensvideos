@@ -69,7 +69,7 @@
     {
      "id": "L2",
      "tag": "[excited]",
-     "text": "Das ist *p:Muschel-Tal: / ein *y:Browser-Spiel / auf *y:muscheltal.de|Muscheltal_punkt_D_E, / in dem du *y:wohnst."
+     "text": "Das ist *p:Muschel-Tal: / ein *y:interaktives / *y:Community-Spiel / im *y:Browser, / auf *y:muscheltal.de|Muscheltal_punkt_D_E."
     },
     {
      "id": "L3",
@@ -220,7 +220,7 @@
     {
      "id": "L11",
      "tag": "[excited]",
-     "text": "Und was hier passiert, / *y:bestimmt *y:ihr: / mit *g:Kommentaren, / *g:Abstimmungen / und *g:Events / hier in den Videos!"
+     "text": "Und *y:alles wird / *y:hier auf *y:TikTok gestaltet: / ihr *y:bestimmt / mit *g:Kommentaren, / *g:Abstimmungen / und *g:Events!"
     }
    ],
    "sfx": [

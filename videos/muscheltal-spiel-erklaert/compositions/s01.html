@@ -67,8 +67,8 @@
 .step .n { width:84px; height:84px; border-radius:50%; background:#ff5aa8; color:#fff; display:flex; align-items:center; justify-content:center; font-size:54px; }
 
   </style>
-  <div id="root" data-composition-id="s01" data-start="0" data-duration="3.990" data-width="1080" data-height="1920">
-    <div id="s01-stage" class="clip stage" data-start="0" data-duration="3.990" data-track-index="0">
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="3.427" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="3.427" data-track-index="0">
       <div class="bgx" id="s01-bg"></div>
       <div class="bub" id="s01-b0" style="left:73px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s01-b1" style="left:210px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s01-b2" style="left:347px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s01-b3" style="left:484px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s01-b4" style="left:621px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s01-b5" style="left:758px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s01-b6" style="left:895px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s01-b7" style="left:32px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s01-b8" style="left:169px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s01-b9" style="left:306px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s01-b10" style="left:443px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s01-b11" style="left:580px;top:2171px;width:53px;height:53px"></div>
 
@@ -96,6 +96,7 @@
       <div class="pill" id="s01-c3" style="left:40px;top:1370px;background:#ff5aa8;color:#fff;font-size:44px">🌙 Tag &amp; Nacht</div>
       <div class="pill" id="s01-c4" style="right:40px;top:1530px;background:#7ef09a;font-size:44px">👑 ihr bestimmt</div>
       <div id="s01-sp"></div>
+      <div id="s01-al" style="position:absolute;inset:0;box-shadow:inset 0 0 90px 30px rgba(255,30,50,.95), inset 0 0 0 14px rgba(255,40,60,.9);pointer-events:none"></div>
       <div id="s01-fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
 
     </div>
@@ -103,7 +104,7 @@
   <script>
     (() => {
       
-      const C = {"__dur": 3.99, "L1": [0.0, 3.81], "L1.words": [["warte", 0.0, 0.51], ["du", 0.76, 0.952], ["kannst", 0.952, 1.172], ["teil", 1.172, 1.378], ["von", 1.378, 1.577], ["etwas", 1.577, 1.968], ["ganz", 1.968, 2.174], ["großem", 2.174, 2.572], ["werden", 2.572, 2.97], ["bleib", 3.22, 3.52], ["dran", 3.52, 3.81]]};
+      const C = {"__dur": 3.427, "L1": [0.0, 3.247], "L1.words": [["warte", 0.0, 0.44], ["du", 0.69, 0.851], ["kannst", 0.851, 1.035], ["teil", 1.035, 1.208], ["von", 1.208, 1.374], ["etwas", 1.374, 1.701], ["ganz", 1.701, 1.874], ["großem", 1.874, 2.207], ["werden", 2.207, 2.54], ["bleib", 2.75, 3.003], ["dran", 3.003, 3.247]]};
       const line = (id) => C[id];
       const at = (id, word, which = 0) => {
         const ws = C[id + ".words"];
@@ -142,12 +143,16 @@
       tl.fromTo("#s01-ray", { rotation: 0 }, { rotation: 70, duration: D, ease: "none" }, 0);
       tl.fromTo("#s01-ph", { y: 0, rotation: -3 }, { y: -24, rotation: 3, duration: D / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
       tl.fromTo("#s01-w", { scale: 1 }, { scale: 1.08, duration: .22, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0); shake(.05, 14);
+      tl.fromTo("#s01-w span", { textShadow: "0 0 20px rgba(255,75,92,.5)", color: "#ff4b5c" }, { textShadow: "0 0 90px rgba(255,90,100,1), 0 0 30px #fff", color: "#ff8a95", duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
+      tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .25, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
       tl.fromTo("#s01-gg", { scale: 1 }, { scale: 1.08, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "Großem") - .05);
       tl.to("#s01-gg", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "Großem") + .1); shake(at("L1", "Großem"), 16);
       tl.fromTo("#s01-bd", { scale: 1 }, { scale: 1.25, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "bleib") - .05);
       tl.to("#s01-bd", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "bleib") + .1);
       tl.fromTo("#s01-fl", { opacity: .5 }, { opacity: 0, duration: .2, immediateRender: false }, at("L1", "bleib"));
-      ["#s01-c1","#s01-c2","#s01-c3","#s01-c4"].forEach((c, i) => { tl.fromTo(c, { rotation: i % 2 ? 4 : -4, y: 0 }, { rotation: i % 2 ? -3 : 3, y: -14, duration: .5, yoyo: true, repeat: Math.max(1, Math.floor(D / .5) - 1), ease: "sine.inOut" }, i * .12); });/* ab Bild 0 sichtbar, schweben */
+      ["#s01-c1","#s01-c2","#s01-c3","#s01-c4"].forEach((c, i) => { const t0 = i === 0 ? 0 : .35 + i * .5;
+        tl.fromTo(c, { opacity: i === 0 ? 1 : 0, scale: i === 0 ? 1 : .2, x: i === 0 ? 0 : (i % 2 ? 200 : -200), rotation: i % 2 ? 12 : -12 }, { opacity: 1, scale: 1, x: 0, rotation: i % 2 ? 3 : -3, duration: .3, ease: "back.out(2.6)", immediateRender: true }, t0);
+        tl.to(c, { y: -12, duration: .45, yoyo: true, repeat: Math.max(1, Math.floor((D - t0) / .45) - 2), ease: "sine.inOut" }, t0 + .3); });/* nacheinander: 1. ab Bild 0, dann alle 0,5 s */
       const sp = document.querySelector("#s01-sp"), r = rng(9);
       for (let i = 0; i < 16; i++) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); e.textContent = ["✨","⭐","✨","💫"][i % 4]; e.style.cssText = "position:absolute;font-size:" + (30 + r() * 34) + "px;left:" + (r() * 1000) + "px;top:" + (750 + r() * 1000) + "px;opacity:0"; sp.appendChild(e);
         tl.fromTo(e, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .25, yoyo: true, repeat: 1, immediateRender: false }, (i * .15) % (D - .4)); }
