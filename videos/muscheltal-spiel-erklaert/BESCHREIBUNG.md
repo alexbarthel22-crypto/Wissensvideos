@@ -1,16 +1,21 @@
-# Beschreibung – „Sowas gab es auf TikTok noch nie!“
+# Beschreibung – „Warte! Du kannst Teil von etwas ganz Großem werden“
 
 **Hauptversion**
-Sowas gab es auf TikTok noch nie 🏝️ Muschel-Tal wird ein Browser-Spiel auf muscheltal.de – und was dort passiert, bestimmt ihr: mit Kommentaren, Abstimmungen und Events. Was soll als Erstes kommen? 👇
-#muscheltal #inselspiel #tiktokspiel #gaming #fyp
+Sowas gab es auf TikTok noch nie 🚨 Ein ganzes Spiel nur für Follower: Folg @muscheltal und du bekommst eine Hütte mit DEINEM Namen 🏠 Was als Nächstes gebaut wird, bestimmt ihr mit Kommentaren und Abstimmungen. Bei 1.000 Bewohnern geht das Spiel online 🎮 Ziehst du ein? 👇
+#muscheltal #tiktokspiel #browsergame #gaming #fyp #fürdich
 
-**Alternative 1**
-Ein ganzes Spiel – nur für Follower 🐚 Und auf einer Insel wächst ein Baum, von dem keiner weiß, was er kann 🌳🤫 Ziehst du ein?
-#muscheltal #weltenbaum #geheimnis #gaming #fyp
+**Alternative 1 (Neugier)**
+Auf einer der Inseln steckt ein Geheimnis, das noch keiner gelöst hat 🤫🌳 Zieh ein und find's raus – deine Hütte wartet schon 🏝️
+#muscheltal #geheimnis #gaming #fyp #fürdich
 
-**Alternative 2**
-Muschel-Tal verändert sich jeden Tag – und was ihr euch wünscht, wird gebaut 🏗️ Was soll als Nächstes kommen?
-#muscheltal #community #wünsche #gaming #fyp
+**Alternative 2 (Mitmachen)**
+Kommentier, was gebaut werden soll – das Beste kommt ins Spiel 🏗️ Muschel-Tal wird komplett von euch gestaltet 💬
+#muscheltal #community #mitmachen #gaming #fyp
 
 **Angepinnter Kommentar**
-👉 So ziehst du ein: folg @muscheltal → deine Hütte mit deinem Namen erscheint → spiel auf muscheltal.de. Bei 1.000 Bewohnern startet das große Spiel! 🎮
+👉 So ziehst du ein: @muscheltal folgen → deine Hütte mit deinem Namen erscheint → auf muscheltal.de nachschauen 🔎 Bei 1.000 Bewohnern wird das Spiel freigeschaltet! Was soll als Erstes gebaut werden? 👇
+
+**Tipps fürs Posten**
+- Cover: `renders/cover.jpg` als Titelbild wählen.
+- Abends 18–20 Uhr posten, in der ersten Stunde auf Kommentare antworten (am besten mit Video-Antwort).
+- Angepinnten Kommentar direkt nach dem Posten setzen – die Frage am Ende bringt Kommentare.
