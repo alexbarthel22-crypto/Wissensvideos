@@ -56,38 +56,52 @@ def scene(sid, body, js, seed):
 """
 
 S = {}
-# s01 – HOOK: ab Bild 0 voll: Spiel-Welt im Handy, riesige Schrift, Herzen, „NIE!“-Stempel auf seinem Wort
+# s01 – HOOK (v4): hochwertiger Hintergrund – dieselbe Spielwelt wechselt Tag → Nacht → Regen → Schnee (Echtzeit), LIVE-Plakette, Feature-Chips
 S["s01"] = scene("s01", """
-      <div class="card" id="s01-full" style="left:-40px;right:-40px;top:-40px;bottom:-40px;border:0;border-radius:0"><img src="assets/img/haupt.jpg" style="filter:saturate(1.2) brightness(.55) blur(2px)"></div>
-      <div id="s01-ray" style="position:absolute;left:-500px;top:-200px;width:2080px;height:2080px;background:conic-gradient(from 0deg, rgba(255,90,168,.0) 0 20deg, rgba(255,90,168,.22) 20deg 30deg, rgba(95,232,255,0) 30deg 60deg, rgba(95,232,255,.2) 60deg 70deg, rgba(255,210,63,0) 70deg 110deg, rgba(255,210,63,.2) 110deg 120deg, transparent 120deg 360deg);border-radius:50%"></div>
-      <div class="lbl" id="s01-t1" style="top:150px;font-size:150px">SOWAS GAB ES</div>
-      <div class="lbl" id="s01-t2" style="top:300px;font-size:170px"><span id="s01-tt" style="color:#5fe8ff;text-shadow:7px 6px 0 #ff2d6b">AUF TIKTOK</span></div>
-      <div class="lbl" id="s01-t3" style="top:470px;font-size:190px;white-space:nowrap;left:0;right:0"><span class="y">NOCH</span> <span class="r" id="s01-nie" style="display:inline-block">NIE!</span></div>
-      <div id="s01-ph" style="position:absolute;left:265px;width:550px;top:720px;height:1000px;border-radius:70px;border:16px solid #111;background:#111;box-shadow:0 0 0 6px #555, 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(255,90,168,.5);overflow:hidden">
-        <img id="s01-pi" src="assets/img/palast.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        <div style="position:absolute;right:18px;bottom:180px;display:flex;flex-direction:column;gap:30px;font-size:62px;text-align:center">
-          <span id="s01-h">❤️</span><span>💬</span><span>🐚</span></div>
-        <div style="position:absolute;left:24px;bottom:40px;font:900 40px 'Lilita One',sans-serif;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">@muscheltal</div>
+      <div id="s01-bgw" style="position:absolute;left:-60px;right:-60px;top:-60px;bottom:-60px">
+        <img id="s01-w0" src="assets/img/wx_tag.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <img id="s01-w1" src="assets/img/wx_nacht.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0">
+        <img id="s01-w2" src="assets/img/wx_regen.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0">
+        <img id="s01-w3" src="assets/img/wx_schnee.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0">
       </div>
-      <div class="pill" id="s01-neu" style="left:50px;top:900px;background:#ff4b5c;color:#fff;transform:rotate(-12deg)">🚨 NEU</div>
-      <div id="s01-hz"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,40,.92) 0%,rgba(8,16,40,.55) 30%,rgba(8,16,40,.05) 52%,rgba(8,16,40,.15) 72%,rgba(8,16,40,.85) 100%)"></div>
+      <div style="position:absolute;inset:0;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.55)"></div>
+      <div id="s01-ray" style="position:absolute;left:-500px;top:-400px;width:2080px;height:2080px;mix-blend-mode:screen;background:conic-gradient(from 0deg, transparent 0 20deg, rgba(255,90,168,.18) 20deg 28deg, transparent 28deg 64deg, rgba(95,232,255,.16) 64deg 72deg, transparent 72deg 112deg, rgba(255,210,63,.16) 112deg 120deg, transparent 120deg 360deg);border-radius:50%"></div>
+      <div class="pill" id="s01-live" style="left:50%;top:120px;transform:translateX(-50%);background:rgba(8,16,40,.85);color:#fff;border:4px solid #ff4b5c;font-size:40px"><span id="s01-dot" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#ff4b5c;margin-right:12px;vertical-align:middle"></span>LIVE · <span id="s01-wl">☀️ TAG</span></div>
+      <div class="lbl" id="s01-t1" style="top:230px;font-size:140px">SOWAS GAB ES</div>
+      <div class="lbl" id="s01-t2" style="top:370px;font-size:168px"><span id="s01-tt" style="color:#5fe8ff;text-shadow:7px 6px 0 #ff2d6b">AUF TIKTOK</span></div>
+      <div class="lbl" id="s01-t3" style="top:540px;font-size:190px;white-space:nowrap;left:0;right:0"><span class="y">NOCH</span> <span class="r" id="s01-nie" style="display:inline-block;text-shadow:0 0 60px rgba(255,75,92,.8)">NIE!</span></div>
+      <div id="s01-ph" style="position:absolute;left:300px;width:480px;top:800px;height:860px;border-radius:64px;border:14px solid #111;background:#111;box-shadow:0 0 0 5px #666, 0 40px 90px rgba(0,0,0,.65), 0 0 140px rgba(95,232,255,.45);overflow:hidden">
+        <img id="s01-pi" src="assets/img/palast.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(#000a,transparent)"></div>
+        <div style="position:absolute;left:22px;bottom:30px;font:900 36px 'Lilita One',sans-serif;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">@muscheltal</div>
+      </div>
+      <div class="pill" id="s01-c1" style="left:40px;top:900px;background:#5fe8ff;font-size:44px">🎮 Browser-Spiel</div>
+      <div class="pill" id="s01-c2" style="right:40px;top:1120px;background:#ffd23f;font-size:44px">🌦️ echtes Wetter</div>
+      <div class="pill" id="s01-c3" style="left:40px;top:1340px;background:#ff5aa8;color:#fff;font-size:44px">🌙 Tag &amp; Nacht</div>
+      <div class="pill" id="s01-c4" style="right:40px;top:1560px;background:#7ef09a;font-size:44px">👑 ihr bestimmt</div>
+      <div id="s01-sp"></div>
       <div id="s01-fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
 """, """
-      kb("#s01-full img", 1.05, 1.25); kb("#s01-pi", 1, 1.3);
-      tl.fromTo("#s01-ray", { rotation: 0 }, { rotation: 90, duration: D, ease: "none" }, 0);
-      tl.fromTo("#s01-ph", { y: 0, rotation: -4 }, { y: -30, rotation: 4, duration: D / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
-      tl.fromTo(["#s01-t1","#s01-t2","#s01-t3"], { scale: 1 }, { scale: 1.06, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: .08 }, 0);
-      tl.fromTo("#s01-tt", { x: -8 }, { x: 8, duration: .07, yoyo: true, repeat: Math.max(1, Math.floor(D / .07) - 1), ease: "none" }, 0);
-      tl.to("#s01-neu", { rotation: -4, scale: 1.12, duration: .3, yoyo: true, repeat: Math.max(1, Math.floor(D / .3) - 1), ease: "sine.inOut" }, 0);
-      const hz = document.querySelector("#s01-hz"), r = rng(7);
-      for (let i = 0; i < 14; i++) { const e = document.createElement("div"); e.textContent = ["❤️","💖","🐚","✨"][i % 4]; e.style.cssText = "position:absolute;font-size:" + (50 + r() * 40) + "px;left:" + (640 + r() * 220) + "px;top:1500px;opacity:0"; hz.appendChild(e);
-        tl.fromTo(e, { y: 0, opacity: 0, x: 0 }, { y: -900 - r() * 400, x: (r() - .5) * 260, opacity: 1, duration: 1.6, ease: "power1.out", immediateRender: false }, .05 + i * .13);
-        tl.to(e, { opacity: 0, duration: .3 }, 1.4 + i * .13); }
+      tl.fromTo("#s01-bgw", { scale: 1.02 }, { scale: 1.16, duration: D, ease: "none" }, 0);
+      kb("#s01-pi", 1, 1.3);
+      const W = ["☀️ TAG", "🌙 NACHT", "🌧️ REGEN", "❄️ SCHNEE"], wl = document.querySelector("#s01-wl"), seg = Math.max(.45, (D - .2) / 4);
+      for (let k = 1; k < 4; k++) { tl.to("#s01-w" + k, { opacity: 1, duration: .18, ease: "none" }, k * seg); tl.call(() => {}, null, k * seg);
+        const ws = { v: 0 }; tl.to(ws, { v: 1, duration: .01, onUpdate: () => { wl.textContent = W[k]; } , onReverseComplete: () => { wl.textContent = W[k - 1]; } }, k * seg); }
+      tl.to("#s01-dot", { opacity: .2, duration: .3, yoyo: true, repeat: Math.max(1, Math.floor(D / .3) - 1), ease: "steps(1)" }, 0);
+      tl.fromTo("#s01-ray", { rotation: 0 }, { rotation: 70, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s01-ph", { y: 0, rotation: -3 }, { y: -24, rotation: 3, duration: D / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+      tl.fromTo(["#s01-t1","#s01-t2","#s01-t3"], { scale: 1 }, { scale: 1.05, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: .08 }, 0);
+      tl.fromTo("#s01-tt", { x: -7 }, { x: 7, duration: .07, yoyo: true, repeat: Math.max(1, Math.floor(D / .07) - 1), ease: "none" }, 0);
+      ["#s01-c1","#s01-c2","#s01-c3","#s01-c4"].forEach((c, i) => { tl.fromTo(c, { rotation: i % 2 ? 4 : -4, y: 0 }, { rotation: i % 2 ? -3 : 3, y: -14, duration: .5, yoyo: true, repeat: Math.max(1, Math.floor(D / .5) - 1), ease: "sine.inOut" }, i * .12); });/* ab Bild 0 sichtbar, schweben */
+      const sp = document.querySelector("#s01-sp"), r = rng(9);
+      for (let i = 0; i < 16; i++) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); e.textContent = ["✨","⭐","✨","💫"][i % 4]; e.style.cssText = "position:absolute;font-size:" + (30 + r() * 34) + "px;left:" + (r() * 1000) + "px;top:" + (750 + r() * 1000) + "px;opacity:0"; sp.appendChild(e);
+        tl.fromTo(e, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .25, yoyo: true, repeat: 1, immediateRender: false }, (i * .15) % (D - .4)); }
       const t = at("L1", "nie");
       tl.fromTo("#s01-nie", { scale: 1 }, { scale: 1.45, duration: .08, ease: "power4.out", immediateRender: false }, t - .03);
       tl.to("#s01-nie", { scale: 1, duration: .3, ease: "back.out(3)" }, t + .08);
-      tl.fromTo("#s01-fl", { opacity: .6 }, { opacity: 0, duration: .2, immediateRender: false }, t);
-      shake(t, 22);
+      tl.fromTo("#s01-fl", { opacity: .55 }, { opacity: 0, duration: .2, immediateRender: false }, t);
+      shake(t, 20);
 """, 1)
 # s02 – Browser-Spiel auf muscheltal.de + offene Schleife
 S["s02"] = scene("s02", """
@@ -167,25 +181,38 @@ S["s05"] = scene("s05", tiles + """
 """, 5)
 # s06 – jeden Tag anders: Tag/Nacht-Scheibe, Event-Karten, Wunsch → Bau
 S["s06"] = scene("s06", """
-      <div id="s06-dial" style="position:absolute;left:340px;top:480px;width:400px;height:400px;border-radius:50%;background:conic-gradient(#ffd23f 0 50%, #1d2a5a 50% 100%);box-shadow:0 0 60px rgba(255,210,63,.5)"><span style="position:absolute;left:150px;top:30px;font-size:100px">☀️</span><span style="position:absolute;left:150px;top:270px;font-size:100px">🌙</span></div>
-      <div class="lbl" id="s06-t" style="top:900px;font-size:110px;opacity:0">JEDEN TAG <span class="y">ANDERS</span></div>
+      <div id="s06-grid" style="position:absolute;left:90px;right:90px;top:500px;height:500px">
+        <div class="card" id="s06-g0" style="left:0;top:0;width:440px;height:230px"><img src="assets/img/wx_tag.jpg"></div>
+        <div class="card" id="s06-g1" style="right:0;top:0;width:440px;height:230px;opacity:0"><img src="assets/img/wx_nacht.jpg"></div>
+        <div class="card" id="s06-g2" style="left:0;top:262px;width:440px;height:230px;opacity:0"><img src="assets/img/wx_regen.jpg"></div>
+        <div class="card" id="s06-g3" style="right:0;top:262px;width:440px;height:230px;opacity:0"><img src="assets/img/wx_schnee.jpg"></div>
+        <div class="pill" id="s06-l0" style="left:12px;top:150px;font-size:38px;opacity:0">☀️ Tag</div>
+        <div class="pill" id="s06-l1" style="right:12px;top:150px;font-size:38px;opacity:0;background:#1d2a5a;color:#fff">🌙 Nacht</div>
+        <div class="pill" id="s06-l2" style="left:12px;top:412px;font-size:38px;opacity:0;background:#5fe8ff">🌧️ Regen</div>
+        <div class="pill" id="s06-l3" style="right:12px;top:412px;font-size:38px;opacity:0;background:#fff">❄️ Schnee</div>
+      </div>
+      <div class="lbl" id="s06-t" style="top:1020px;font-size:120px;opacity:0">⏱️ <span class="y">ECHTZEIT</span></div>
       <div id="s06-ev" style="position:absolute;inset:0">
-      <div class="pill" id="s06-e1" style="left:60px;top:1060px;opacity:0;background:#7ef09a">🍎 Markt</div>
-      <div class="pill" id="s06-e2" style="left:380px;top:1060px;opacity:0;background:#ff5aa8;color:#fff">🎆 Feuerwerk</div>
-      <div class="pill" id="s06-e3" style="right:60px;top:1060px;opacity:0;background:#5fe8ff">🎬 Kino</div>
-      <div class="pill" id="s06-n" style="left:50%;top:1190px;transform:translateX(-50%);opacity:0">🆕 neue Sachen im Shop</div>
+      <div class="pill" id="s06-e1" style="left:60px;top:1200px;opacity:0;background:#7ef09a">🍎 Markt</div>
+      <div class="pill" id="s06-e2" style="left:380px;top:1200px;opacity:0;background:#ff5aa8;color:#fff">🎆 Feuerwerk</div>
+      <div class="pill" id="s06-e3" style="right:60px;top:1200px;opacity:0;background:#5fe8ff">🎬 Kino</div>
+      <div class="pill" id="s06-n" style="left:50%;top:1330px;transform:translateX(-50%);opacity:0">🆕 neue Sachen im Shop</div>
       </div>
       <div class="lbl" id="s06-ib" style="top:1010px;font-size:124px;white-space:nowrap;left:0;right:0;opacity:0">👑 <span class="y">IHR</span> BESTIMMT</div>
       <div class="pill" id="s06-k1" style="left:60px;top:1230px;font-size:58px;opacity:0;background:#fff">💬 Kommentare</div>
       <div class="pill" id="s06-k2" style="right:60px;top:1380px;font-size:58px;opacity:0;background:#ffd23f">🗳️ Abstimmungen</div>
       <div class="pill" id="s06-k3" style="left:25%;top:1530px;font-size:58px;transform:translateX(-50%);opacity:0;background:#7ef09a">🎉 Events</div>
 """, """
-      pop("#s06-dial", 0, { scale: .3 }); tl.to("#s06-dial", { rotation: 720, duration: D, ease: "none" }, 0);
-      pop("#s06-t", at("L9", "verändert"), { scale: 1.6 }); tl.to("#s06-t .y", { scale: 1.2, duration: .2, yoyo: true, repeat: 1 }, at("L9", "Tag"));
+      pop("#s06-g0", 0, { scale: .7 }); pop("#s06-l0", .2);
+      pop("#s06-t", at("L9", "Echtzeit"), { scale: 1.8 }); tl.to("#s06-t .y", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L9", "Echtzeit") + .3); shake(at("L9", "Echtzeit"), 12);
+      pop("#s06-g2", at("L9", "Wetter"), { x: -120 }); pop("#s06-l2", at("L9", "Wetter") + .1);
+      pop("#s06-g3", at("L9", "Wetter") + .25, { x: 120 }); pop("#s06-l3", at("L9", "Wetter") + .35);
+      pop("#s06-g1", at("L9", "Nacht"), { y: -120 }); pop("#s06-l1", at("L9", "Nacht") + .1);
+      ["#s06-g0","#s06-g1","#s06-g2","#s06-g3"].forEach((g, i) => kb(g + " img", 1, 1.25));
       [["#s06-e1","Markt"],["#s06-e2","Feuerwerk"],["#s06-e3","Kino"]].forEach(([s,w],i) => { pop(s, at("L10", w), { y: -120, rotation: (i - 1) * 20 }); bob(s, at("L10", w), 10, 1 + i * .2); });
       pop("#s06-n", at("L10", "neue"), { scale: 1.8 });
-      tl.to(["#s06-dial","#s06-t"], { opacity: 0, scale: .6, duration: .3, ease: "power2.in" }, line("L11")[0] - .1);
-      tl.to("#s06-ev", { y: -420, duration: .45, ease: "power2.inOut" }, line("L11")[0] - .05);
+      tl.to(["#s06-grid","#s06-t"], { opacity: 0, scale: .6, duration: .3, ease: "power2.in" }, line("L11")[0] - .1);
+      tl.to("#s06-ev", { y: -560, duration: .45, ease: "power2.inOut" }, line("L11")[0] - .05);
       pop("#s06-ib", at("L11", "bestimmt"), { scale: 2.2 }); shake(at("L11", "bestimmt"), 16);
       tl.to("#s06-ib .y", { scale: 1.25, duration: .25, yoyo: true, repeat: 5 }, at("L11", "bestimmt") + .3);
       [["#s06-k1","Kommentaren"],["#s06-k2","Abstimmungen"],["#s06-k3","Events"]].forEach(([s,w],i) => { pop(s, at("L11", w), { y: 150, rotation: (i - 1) * 18 }); bob(s, at("L11", w), 12, 1 + i * .2); });
