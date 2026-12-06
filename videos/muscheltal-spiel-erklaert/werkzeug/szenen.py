@@ -89,16 +89,24 @@ S["s01"] = scene("s01", """
       tl.fromTo("#s01-fl", { opacity: .6 }, { opacity: 0, duration: .2, immediateRender: false }, t);
       shake(t, 22);
 """, 1)
-# s02 – Was ist das? + offene Schleife
+# s02 – Browser-Spiel auf muscheltal.de + offene Schleife
 S["s02"] = scene("s02", """
-      <div class="card" id="s02-k" style="left:90px;right:90px;top:520px;height:820px"><img src="assets/img/karte.jpg"></div>
-      <div class="pill" id="s02-a" style="left:120px;top:560px;background:#7ef09a">🏝️ Inselwelt</div>
-      <div class="pill" id="s02-b" style="right:110px;top:1240px;background:#ff5aa8;color:#fff">🏠 du wohnst hier</div>
-      <div class="lbl" id="s02-q" style="top:1420px;font-size:110px;opacity:0">WIE ZIEHST<br>DU <span class="g">EIN?</span> 👀</div>
-      <div class="pill" id="s02-e" style="left:50%;top:1680px;transform:translateX(-50%);background:#ffd23f;opacity:0">⏳ am Ende!</div>
+      <div id="s02-win" style="position:absolute;left:80px;right:80px;top:500px;height:860px;border-radius:34px;background:#fffaf0;box-shadow:0 18px 0 rgba(0,0,0,.28),0 0 70px rgba(95,232,255,.35);overflow:hidden">
+        <div style="height:96px;background:#e9e2d3;display:flex;align-items:center;gap:14px;padding:0 24px">
+          <i style="width:26px;height:26px;border-radius:50%;background:#ff5f57"></i><i style="width:26px;height:26px;border-radius:50%;background:#febc2e"></i><i style="width:26px;height:26px;border-radius:50%;background:#28c840"></i>
+          <div style="flex:1;margin-left:14px;height:62px;border-radius:31px;background:#fff;display:flex;align-items:center;padding:0 24px;font:900 40px 'Lilita One',sans-serif;color:#2a1b12">🔒&nbsp;<span id="s02-url"></span><span id="s02-cur" style="color:#ff5aa8">|</span></div></div>
+        <div style="position:absolute;left:0;right:0;top:96px;bottom:0;overflow:hidden"><img id="s02-img" src="assets/img/karte.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+      </div>
+      <div class="pill" id="s02-a" style="left:90px;top:1300px;background:#5fe8ff">🌐 Browser-Spiel</div>
+      <div class="pill" id="s02-b" style="right:90px;top:1300px;background:#ff5aa8;color:#fff">🏠 du wohnst hier</div>
+      <div class="lbl" id="s02-q" style="top:1450px;font-size:110px;opacity:0">WIE ZIEHST<br>DU <span class="g">EIN?</span> 👀</div>
+      <div class="pill" id="s02-e" style="left:50%;top:1700px;transform:translateX(-50%);background:#ffd23f;opacity:0">⏳ am Ende!</div>
 """, """
-      pop("#s02-k", 0, { scale: .8 }); kb("#s02-k img", 1, 1.2);
-      pop("#s02-a", at("L2", "Inselwelt"), { x: -80 }); bob("#s02-a", at("L2", "Inselwelt"));
+      pop("#s02-win", 0, { scale: .8 }); kb("#s02-img", 1, 1.2);
+      const url = "muscheltal.de", ue = document.querySelector("#s02-url"), uo = { n: 0 };
+      tl.to(uo, { n: url.length, duration: .7, ease: "none", onUpdate: () => { ue.textContent = url.slice(0, Math.round(uo.n)); } }, at("L2", "muscheltal") - .1);
+      tl.to("#s02-cur", { opacity: 0, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "steps(1)" }, 0);
+      pop("#s02-a", at("L2", "Browser"), { x: -80 }); bob("#s02-a", at("L2", "Browser"));
       pop("#s02-b", at("L2", "wohnst"), { x: 80 }); bob("#s02-b", at("L2", "wohnst"), 10, 1.3);
       pop("#s02-q", at("L3", "einziehst"), { scale: 1.6 });
       tl.to("#s02-q .g", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L3", "einziehst") + .3);
@@ -116,11 +124,6 @@ S["s03"] = scene("s03", """
         <text id="s03-mo" x="120" y="470" font-size="80" opacity="0">🛵</text>
         <text id="s03-fig" x="200" y="380" font-size="84" opacity="0">🚶</text>
       </svg>
-      <div class="card" id="s03-p" style="left:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/palast.jpg"></div>
-      <div class="card" id="s03-s" style="right:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/sp.jpg"></div>
-      <div class="pill" id="s03-pt" style="left:110px;top:1580px;opacity:0">🏰 Palast</div>
-      <div class="pill" id="s03-st" style="right:90px;top:1580px;opacity:0;background:#5fe8ff">🗼 Turm im Meer</div>
-      <div class="pill" id="s03-bt" style="left:50%;top:1150px;transform:translateX(-50%);opacity:0;background:#ff5aa8;color:#fff">🍹 Strandbar</div>
 """, """
       ["#s03-i1","#s03-i2","#s03-i3","#s03-i4"].forEach((s,i) => { tl.fromTo(s, { opacity: 0, scale: .2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2)", immediateRender: i ? false : true }, Math.max(0, at("L4", "Inseln") - .5 + i*.12)); });
       tl.to(["#s03-i1","#s03-i2","#s03-i3","#s03-i4"], { y: -10, duration: .9, yoyo: true, repeat: 7, ease: "sine.inOut", stagger: .2 }, .6);
@@ -131,10 +134,6 @@ S["s03"] = scene("s03", """
       const path = document.querySelector("#s03-f"), boot = document.querySelector("#s03-boot"), PL = path.getTotalLength() * .42, PP = [...Array(41).keys()].map(i => path.getPointAtLength(PL * i / 40)), bp = { t: 0 };
       tl.to(boot, { opacity: 1, duration: .15 }, at("L4", "Fähre"));
       tl.to(bp, { t: 1, duration: 1.8, ease: "power1.inOut", onUpdate: () => { const f = bp.t * 40, i = Math.min(39, Math.floor(f)), u = f - i, a = PP[i], b = PP[i + 1]; boot.setAttribute("x", a.x + (b.x - a.x) * u - 40); boot.setAttribute("y", a.y + (b.y - a.y) * u + 25); } }, at("L4", "Fähre"));
-      tl.to("#s03-m", { y: -60, scale: .8, duration: .4, ease: "power2.inOut", transformOrigin: "50% 0%" }, line("L4b")[0] - .15);
-      pop("#s03-p", at("L4b", "Palast"), { x: -150, rotation: -12 }); pop("#s03-pt", at("L4b", "Palast") + .1); kb("#s03-p img", 1, 1.25);
-      pop("#s03-bt", at("L4b", "Strandbar"), { scale: 2 }); bob("#s03-bt", at("L4b", "Strandbar"));
-      pop("#s03-s", at("L4b", "Turm"), { x: 150, rotation: 12 }); pop("#s03-st", at("L4b", "Turm") + .1); kb("#s03-s img", 1, 1.25);
 """, 3)
 # s04 – Muscheln + Shop: Muschel dreht, Muscheln fliegen in den Shop, Kategorien hüpfen
 S["s04"] = scene("s04", """
@@ -170,24 +169,26 @@ S["s05"] = scene("s05", tiles + """
 S["s06"] = scene("s06", """
       <div id="s06-dial" style="position:absolute;left:340px;top:480px;width:400px;height:400px;border-radius:50%;background:conic-gradient(#ffd23f 0 50%, #1d2a5a 50% 100%);box-shadow:0 0 60px rgba(255,210,63,.5)"><span style="position:absolute;left:150px;top:30px;font-size:100px">☀️</span><span style="position:absolute;left:150px;top:270px;font-size:100px">🌙</span></div>
       <div class="lbl" id="s06-t" style="top:900px;font-size:110px;opacity:0">JEDEN TAG <span class="y">ANDERS</span></div>
+      <div id="s06-ev" style="position:absolute;inset:0">
       <div class="pill" id="s06-e1" style="left:60px;top:1060px;opacity:0;background:#7ef09a">🍎 Markt</div>
       <div class="pill" id="s06-e2" style="left:380px;top:1060px;opacity:0;background:#ff5aa8;color:#fff">🎆 Feuerwerk</div>
       <div class="pill" id="s06-e3" style="right:60px;top:1060px;opacity:0;background:#5fe8ff">🎬 Kino</div>
       <div class="pill" id="s06-n" style="left:50%;top:1190px;transform:translateX(-50%);opacity:0">🆕 neue Sachen im Shop</div>
-      <div class="box" id="s06-w" style="left:110px;right:110px;top:1340px;height:150px;font-size:62px;display:flex;align-items:center;justify-content:center;gap:24px;opacity:0">💬 → <span id="s06-kr" style="display:inline-block">🏗️</span> → <span id="s06-h" style="display:inline-block;opacity:0">🏠</span></div>
-      <div class="bar" id="s06-b" style="top:1530px;opacity:0"><i id="s06-bi"></i></div>
-      <div class="lbl" id="s06-g" style="top:1650px;font-size:110px;opacity:0"><span class="g">GEBAUT!</span></div>
+      </div>
+      <div class="lbl" id="s06-ib" style="top:1010px;font-size:124px;white-space:nowrap;left:0;right:0;opacity:0">👑 <span class="y">IHR</span> BESTIMMT</div>
+      <div class="pill" id="s06-k1" style="left:60px;top:1230px;font-size:58px;opacity:0;background:#fff">💬 Kommentare</div>
+      <div class="pill" id="s06-k2" style="right:60px;top:1380px;font-size:58px;opacity:0;background:#ffd23f">🗳️ Abstimmungen</div>
+      <div class="pill" id="s06-k3" style="left:25%;top:1530px;font-size:58px;transform:translateX(-50%);opacity:0;background:#7ef09a">🎉 Events</div>
 """, """
       pop("#s06-dial", 0, { scale: .3 }); tl.to("#s06-dial", { rotation: 720, duration: D, ease: "none" }, 0);
       pop("#s06-t", at("L9", "verändert"), { scale: 1.6 }); tl.to("#s06-t .y", { scale: 1.2, duration: .2, yoyo: true, repeat: 1 }, at("L9", "Tag"));
       [["#s06-e1","Markt"],["#s06-e2","Feuerwerk"],["#s06-e3","Kino"]].forEach(([s,w],i) => { pop(s, at("L10", w), { y: -120, rotation: (i - 1) * 20 }); bob(s, at("L10", w), 10, 1 + i * .2); });
       pop("#s06-n", at("L10", "neue"), { scale: 1.8 });
-      pop("#s06-w", at("L11", "wünscht"), { x: -200 });
-      tl.to("#s06-kr", { rotation: 15, duration: .2, yoyo: true, repeat: 5 }, at("L11", "wünscht") + .3);
-      tl.to("#s06-b", { opacity: 1, duration: .15 }, at("L11", "wünscht") + .2);
-      tl.fromTo("#s06-bi", { width: "0%" }, { width: "100%", duration: .8, ease: "power1.in", immediateRender: false }, at("L11", "wünscht") + .2);
-      tl.to("#s06-h", { opacity: 1, scale: 1.4, duration: .2, yoyo: true, repeat: 1 }, at("L11", "gebaut"));
-      pop("#s06-g", at("L11", "gebaut"), { scale: 2 }); shake(at("L11", "gebaut"), 14);
+      tl.to(["#s06-dial","#s06-t"], { opacity: 0, scale: .6, duration: .3, ease: "power2.in" }, line("L11")[0] - .1);
+      tl.to("#s06-ev", { y: -420, duration: .45, ease: "power2.inOut" }, line("L11")[0] - .05);
+      pop("#s06-ib", at("L11", "bestimmt"), { scale: 2.2 }); shake(at("L11", "bestimmt"), 16);
+      tl.to("#s06-ib .y", { scale: 1.25, duration: .25, yoyo: true, repeat: 5 }, at("L11", "bestimmt") + .3);
+      [["#s06-k1","Kommentaren"],["#s06-k2","Abstimmungen"],["#s06-k3","Events"]].forEach(([s,w],i) => { pop(s, at("L11", w), { y: 150, rotation: (i - 1) * 18 }); bob(s, at("L11", w), 12, 1 + i * .2); });
 """, 6)
 # s07 – Geheimnis Weltenbaum
 S["s07"] = scene("s07", """

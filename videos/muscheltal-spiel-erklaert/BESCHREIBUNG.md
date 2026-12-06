@@ -1,7 +1,7 @@
 # Beschreibung – „Sowas gab es auf TikTok noch nie!“
 
 **Hauptversion**
-Sowas gab es auf TikTok noch nie 🏝️ Muschel-Tal: ein Spiel, in dem du mit eigener Hütte wohnst – angeln, backen, Minispiele, jeden Tag neu. Was würdest du zuerst machen? 👇
+Sowas gab es auf TikTok noch nie 🏝️ Muschel-Tal wird ein Browser-Spiel auf muscheltal.de – und was dort passiert, bestimmt ihr: mit Kommentaren, Abstimmungen und Events. Was soll als Erstes kommen? 👇
 #muscheltal #inselspiel #tiktokspiel #gaming #fyp
 
 **Alternative 1**

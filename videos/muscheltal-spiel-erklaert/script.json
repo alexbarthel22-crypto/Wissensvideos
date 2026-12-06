@@ -64,7 +64,7 @@
     {
      "id": "L2",
      "tag": "[excited]",
-     "text": "Das ist *p:Muschel-Tal: / eine *y:Inselwelt, / in der du *y:wohnst."
+     "text": "Das ist *p:Muschel-Tal: / ein *y:Browser-Spiel / auf *y:muscheltal.de|Muscheltal_punkt_D_E, / in dem du *y:wohnst."
     },
     {
      "id": "L3",
@@ -81,10 +81,6 @@
      "id": "L4",
      "tag": "[excited]",
      "text": "Du läufst mit deiner *y:Figur / über die *y:Inseln, / fährst *y:Moped / oder nimmst die *y:Fähre."
-    },
-    {
-     "id": "L4b",
-     "text": "Mit *y:Palast, *y:Strandbar / und einem *y:Turm mitten im Meer."
     }
    ],
    "sfx": [
@@ -201,7 +197,7 @@
     {
      "id": "L11",
      "tag": "[excited]",
-     "text": "und was ihr euch *y:wünscht, / wird *y:gebaut!"
+     "text": "Und was hier passiert, / *y:bestimmt *y:ihr: / mit *g:Kommentaren, / *g:Abstimmungen / und *g:Events / hier in den Videos!"
     }
    ],
    "sfx": [
@@ -221,8 +217,23 @@
      "volume": 0.4
     },
     {
+     "name": "pop",
+     "at": "L11:Kommentaren",
+     "volume": 0.45
+    },
+    {
+     "name": "pop",
+     "at": "L11:Abstimmungen",
+     "volume": 0.45
+    },
+    {
+     "name": "pop",
+     "at": "L11:Events",
+     "volume": 0.45
+    },
+    {
      "name": "impact-bass-1",
-     "at": "L11:gebaut",
+     "at": "L11:bestimmt",
      "volume": 0.5
     }
    ]

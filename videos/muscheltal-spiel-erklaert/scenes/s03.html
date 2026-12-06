@@ -35,11 +35,6 @@
         <text id="s03-mo" x="120" y="470" font-size="80" opacity="0">🛵</text>
         <text id="s03-fig" x="200" y="380" font-size="84" opacity="0">🚶</text>
       </svg>
-      <div class="card" id="s03-p" style="left:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/palast.jpg"></div>
-      <div class="card" id="s03-s" style="right:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/sp.jpg"></div>
-      <div class="pill" id="s03-pt" style="left:110px;top:1580px;opacity:0">🏰 Palast</div>
-      <div class="pill" id="s03-st" style="right:90px;top:1580px;opacity:0;background:#5fe8ff">🗼 Turm im Meer</div>
-      <div class="pill" id="s03-bt" style="left:50%;top:1150px;transform:translateX(-50%);opacity:0;background:#ff5aa8;color:#fff">🍹 Strandbar</div>
 
     </div>
   </div>
@@ -63,10 +58,6 @@
       const path = document.querySelector("#s03-f"), boot = document.querySelector("#s03-boot"), PL = path.getTotalLength() * .42, PP = [...Array(41).keys()].map(i => path.getPointAtLength(PL * i / 40)), bp = { t: 0 };
       tl.to(boot, { opacity: 1, duration: .15 }, at("L4", "Fähre"));
       tl.to(bp, { t: 1, duration: 1.8, ease: "power1.inOut", onUpdate: () => { const f = bp.t * 40, i = Math.min(39, Math.floor(f)), u = f - i, a = PP[i], b = PP[i + 1]; boot.setAttribute("x", a.x + (b.x - a.x) * u - 40); boot.setAttribute("y", a.y + (b.y - a.y) * u + 25); } }, at("L4", "Fähre"));
-      tl.to("#s03-m", { y: -60, scale: .8, duration: .4, ease: "power2.inOut", transformOrigin: "50% 0%" }, line("L4b")[0] - .15);
-      pop("#s03-p", at("L4b", "Palast"), { x: -150, rotation: -12 }); pop("#s03-pt", at("L4b", "Palast") + .1); kb("#s03-p img", 1, 1.25);
-      pop("#s03-bt", at("L4b", "Strandbar"), { scale: 2 }); bob("#s03-bt", at("L4b", "Strandbar"));
-      pop("#s03-s", at("L4b", "Turm"), { x: 150, rotation: 12 }); pop("#s03-st", at("L4b", "Turm") + .1); kb("#s03-s img", 1, 1.25);
 
       tl.to("#s03-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, D - 0.18);
       window.__timelines["s03"] = tl;

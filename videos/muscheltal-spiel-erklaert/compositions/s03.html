@@ -67,8 +67,8 @@
 .step .n { width:84px; height:84px; border-radius:50%; background:#ff5aa8; color:#fff; display:flex; align-items:center; justify-content:center; font-size:54px; }
 
   </style>
-  <div id="root" data-composition-id="s03" data-start="0" data-duration="8.300" data-width="1080" data-height="1920">
-    <div id="s03-stage" class="clip stage" data-start="0" data-duration="8.300" data-track-index="0">
+  <div id="root" data-composition-id="s03" data-start="0" data-duration="4.750" data-width="1080" data-height="1920">
+    <div id="s03-stage" class="clip stage" data-start="0" data-duration="4.750" data-track-index="0">
       <div class="bgx" id="s03-bg"></div>
       <div class="bub" id="s03-b0" style="left:179px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s03-b1" style="left:316px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s03-b2" style="left:453px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s03-b3" style="left:590px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s03-b4" style="left:727px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s03-b5" style="left:864px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s03-b6" style="left:1001px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s03-b7" style="left:138px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s03-b8" style="left:275px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s03-b9" style="left:412px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s03-b10" style="left:549px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s03-b11" style="left:686px;top:2171px;width:53px;height:53px"></div>
 
@@ -82,18 +82,13 @@
         <text id="s03-mo" x="120" y="470" font-size="80" opacity="0">🛵</text>
         <text id="s03-fig" x="200" y="380" font-size="84" opacity="0">🚶</text>
       </svg>
-      <div class="card" id="s03-p" style="left:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/palast.jpg"></div>
-      <div class="card" id="s03-s" style="right:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/sp.jpg"></div>
-      <div class="pill" id="s03-pt" style="left:110px;top:1580px;opacity:0">🏰 Palast</div>
-      <div class="pill" id="s03-st" style="right:90px;top:1580px;opacity:0;background:#5fe8ff">🗼 Turm im Meer</div>
-      <div class="pill" id="s03-bt" style="left:50%;top:1150px;transform:translateX(-50%);opacity:0;background:#ff5aa8;color:#fff">🍹 Strandbar</div>
 
     </div>
   </div>
   <script>
     (() => {
       
-      const C = {"__dur": 8.3, "L4": [0.2, 4.57], "L4.words": [["du", 0.2, 0.386], ["läufst", 0.386, 0.6], ["mit", 0.6, 0.793], ["deiner", 0.793, 1.179], ["figur", 1.179, 1.558], ["über", 1.558, 1.931], ["die", 1.931, 2.124], ["inseln", 2.124, 2.51], ["fährst", 2.64, 2.876], ["moped", 2.876, 3.293], ["oder", 3.293, 3.704], ["nimmst", 3.704, 3.939], ["die", 3.939, 4.152], ["fähre", 4.152, 4.57]], "L4b": [4.79, 8.12], "L4b.words": [["mit", 4.79, 5.007], ["palast", 5.007, 5.44], ["strandbar", 5.62, 6.141], ["und", 6.141, 6.389], ["einem", 6.389, 6.874], ["turm", 6.874, 7.131], ["mitten", 7.131, 7.625], ["im", 7.625, 7.864], ["meer", 7.864, 8.12]]};
+      const C = {"__dur": 4.75, "L4": [0.2, 4.57], "L4.words": [["du", 0.2, 0.386], ["läufst", 0.386, 0.6], ["mit", 0.6, 0.793], ["deiner", 0.793, 1.179], ["figur", 1.179, 1.558], ["über", 1.558, 1.931], ["die", 1.931, 2.124], ["inseln", 2.124, 2.51], ["fährst", 2.64, 2.876], ["moped", 2.876, 3.293], ["oder", 3.293, 3.704], ["nimmst", 3.704, 3.939], ["die", 3.939, 4.152], ["fähre", 4.152, 4.57]]};
       const line = (id) => C[id];
       const at = (id, word, which = 0) => {
         const ws = C[id + ".words"];
@@ -132,10 +127,6 @@
       const path = document.querySelector("#s03-f"), boot = document.querySelector("#s03-boot"), PL = path.getTotalLength() * .42, PP = [...Array(41).keys()].map(i => path.getPointAtLength(PL * i / 40)), bp = { t: 0 };
       tl.to(boot, { opacity: 1, duration: .15 }, at("L4", "Fähre"));
       tl.to(bp, { t: 1, duration: 1.8, ease: "power1.inOut", onUpdate: () => { const f = bp.t * 40, i = Math.min(39, Math.floor(f)), u = f - i, a = PP[i], b = PP[i + 1]; boot.setAttribute("x", a.x + (b.x - a.x) * u - 40); boot.setAttribute("y", a.y + (b.y - a.y) * u + 25); } }, at("L4", "Fähre"));
-      tl.to("#s03-m", { y: -60, scale: .8, duration: .4, ease: "power2.inOut", transformOrigin: "50% 0%" }, line("L4b")[0] - .15);
-      pop("#s03-p", at("L4b", "Palast"), { x: -150, rotation: -12 }); pop("#s03-pt", at("L4b", "Palast") + .1); kb("#s03-p img", 1, 1.25);
-      pop("#s03-bt", at("L4b", "Strandbar"), { scale: 2 }); bob("#s03-bt", at("L4b", "Strandbar"));
-      pop("#s03-s", at("L4b", "Turm"), { x: 150, rotation: 12 }); pop("#s03-st", at("L4b", "Turm") + .1); kb("#s03-s img", 1, 1.25);
 
       tl.to("#s03-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, D - 0.18);
       window.__timelines["s03"] = tl;
