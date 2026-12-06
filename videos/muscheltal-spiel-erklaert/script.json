@@ -6,7 +6,7 @@
   "first_at_zero": false,
   "left": 60,
   "right": 190,
-  "size": 92,
+  "size": 78,
   "bars": true,
   "color": "#ffffff",
   "first_class": "",
@@ -45,12 +45,12 @@
     },
     {
      "name": "impact-bass-2",
-     "at": "L1:Glück",
+     "at": "L1:Großem",
      "volume": 0.6
     },
     {
-     "name": "impact-bass-1",
-     "at": "L1b:Großem",
+     "name": "pop",
+     "at": "L1:bleib",
      "volume": 0.55
     }
    ],
@@ -58,12 +58,7 @@
     {
      "id": "L1",
      "tag": "[excited]",
-     "text": "*r:Stopp! / Wenn du das siehst, / hast du *y:riesiges *y:Glück."
-    },
-    {
-     "id": "L1b",
-     "tag": "[excited]",
-     "text": "Du kannst Teil von etwas / *g:ganz *g:Großem werden!"
+     "text": "*r:Warte! / Du kannst Teil / von etwas *g:ganz *g:Großem / werden, *y:bleib *y:dran!"
     }
    ]
   },
@@ -155,7 +150,7 @@
     {
      "id": "L8",
      "tag": "[mischievously]",
-     "text": "Dazu *g:Jobs, *g:Erfolge / und eine *r:geheime *r:Tür."
+     "text": "Dazu *g:Jobs, *g:Erfolge / und *r:viele *r:Geheimnisse."
     }
    ],
    "sfx": [
@@ -186,7 +181,7 @@
     },
     {
      "name": "impact-bass-2",
-     "at": "L8:geheime",
+     "at": "L8:Geheimnisse",
      "volume": 0.5
     }
    ]
@@ -202,7 +197,7 @@
     },
     {
      "id": "L10",
-     "text": "*g:Events jede Woche: / *y:Markt, *y:Feuerwerk, *y:Kino, / *g:neue Sachen im Shop,"
+     "text": "*g:Events jede Woche: / *y:Markt, *y:Feuerwerk, / *y:Kino und noch / *y:viele mehr, / *g:neue Sachen im Shop,"
     },
     {
      "id": "L11",
@@ -211,21 +206,6 @@
     }
    ],
    "sfx": [
-    {
-     "name": "pop",
-     "at": "L10:Markt",
-     "volume": 0.4
-    },
-    {
-     "name": "pop",
-     "at": "L10:Feuerwerk",
-     "volume": 0.4
-    },
-    {
-     "name": "pop",
-     "at": "L10:Kino",
-     "volume": 0.4
-    },
     {
      "name": "pop",
      "at": "L11:Kommentaren",
@@ -260,6 +240,26 @@
      "name": "pop",
      "at": "L9:Nacht",
      "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L10:Markt",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L10:Feuerwerk",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L10:Kino",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L10:viele",
+     "volume": 0.4
     }
    ]
   },
@@ -293,12 +293,12 @@
     },
     {
      "id": "L14",
-     "text": "Folg *y:@muscheltal|ät_muscheltal / und du bekommst / eine *y:Hütte mit deinem *y:Namen!"
+     "text": "Folg *y:@muscheltal|ät_muscheltal / und du bekommst / eine *y:Hütte / mit deinem *y:Namen!"
     },
     {
      "id": "L15",
      "tag": "[excited]",
-     "text": "Alles auf *y:muscheltal.de|Muscheltal_punkt_D_E. / Und bei *y:1.000|tausend Bewohnern / startet das *g:große Spiel!"
+     "text": "Alles auf *y:muscheltal.de|Muscheltal_punkt_D_E. / Und bei *y:1.000|tausend Bewohnern / geht das *g:Spiel *g:online!"
     }
    ],
    "sfx": [
@@ -309,7 +309,7 @@
     },
     {
      "name": "impact-bass-1",
-     "at": "L15:startet",
+     "at": "L15:online",
      "volume": 0.55
     }
    ]

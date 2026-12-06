@@ -24,7 +24,7 @@
     <div id="s05-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div class="bgx" id="s05-bg"></div>
       <div class="bub" id="s05-b0" style="left:285px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s05-b1" style="left:422px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s05-b2" style="left:559px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s05-b3" style="left:696px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s05-b4" style="left:833px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s05-b5" style="left:970px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s05-b6" style="left:107px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s05-b7" style="left:244px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s05-b8" style="left:381px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s05-b9" style="left:518px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s05-b10" style="left:655px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s05-b11" style="left:792px;top:2171px;width:53px;height:53px"></div>
-<div class="tile" id="s05-t0" style="left:70px;top:500px"><span class="ic">🎣</span><span>Angeln</span></div><div class="tile" id="s05-t1" style="left:570px;top:500px"><span class="ic">🧁</span><span>Backen</span></div><div class="tile" id="s05-t2" style="left:70px;top:730px"><span class="ic">🎁</span><span>Geschenke</span></div><div class="tile" id="s05-t3" style="left:570px;top:730px"><span class="ic">🐾</span><span>Haustier</span></div><div class="tile" id="s05-t4" style="left:70px;top:960px"><span class="ic">🎮</span><span>Minispiele</span></div><div class="tile" id="s05-t5" style="left:570px;top:960px"><span class="ic">💼</span><span>Jobs</span></div><div class="tile" id="s05-t6" style="left:70px;top:1190px"><span class="ic">🏅</span><span>Erfolge</span></div><div class="tile" id="s05-t7" style="left:570px;top:1190px"><span class="ic">🚪</span><span>Geheime Tür</span></div>
+<div class="tile" id="s05-t0" style="left:70px;top:500px"><span class="ic">🎣</span><span>Angeln</span></div><div class="tile" id="s05-t1" style="left:570px;top:500px"><span class="ic">🧁</span><span>Backen</span></div><div class="tile" id="s05-t2" style="left:70px;top:730px"><span class="ic">🎁</span><span>Geschenke</span></div><div class="tile" id="s05-t3" style="left:570px;top:730px"><span class="ic">🐾</span><span>Haustier</span></div><div class="tile" id="s05-t4" style="left:70px;top:960px"><span class="ic">🎮</span><span>Minispiele</span></div><div class="tile" id="s05-t5" style="left:570px;top:960px"><span class="ic">💼</span><span>Jobs</span></div><div class="tile" id="s05-t6" style="left:70px;top:1190px"><span class="ic">🏅</span><span>Erfolge</span></div><div class="tile" id="s05-t7" style="left:570px;top:1190px"><span class="ic">🤫</span><span>Geheimnisse</span></div>
       <div id="s05-glow" style="position:absolute;left:540px;top:1170px;width:480px;height:240px;border-radius:40px;box-shadow:0 0 80px 20px #ffd23f;opacity:0"></div>
 
     </div>
@@ -54,10 +54,10 @@
       tl.to("#s05-t5 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L8", "Jobs")) / .35) - 2), ease: "sine.inOut" }, at("L8", "Jobs") + .4);
       pop("#s05-t6", at("L8", "Erfolge"), { x: -200, rotation: -14 });
       tl.to("#s05-t6 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L8", "Erfolge")) / .35) - 2), ease: "sine.inOut" }, at("L8", "Erfolge") + .4);
-      pop("#s05-t7", at("L8", "geheime"), { x: 200, rotation: 14 });
-      tl.to("#s05-t7 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L8", "geheime")) / .35) - 2), ease: "sine.inOut" }, at("L8", "geheime") + .4);
-      tl.fromTo("#s05-glow", { opacity: 0 }, { opacity: 1, duration: .3, yoyo: true, repeat: 3, immediateRender: false }, at("L8", "Tür"));
-      shake(at("L8", "geheime"), 12);
+      pop("#s05-t7", at("L8", "Geheimnisse"), { x: 200, rotation: 14 });
+      tl.to("#s05-t7 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L8", "Geheimnisse")) / .35) - 2), ease: "sine.inOut" }, at("L8", "Geheimnisse") + .4);
+      tl.fromTo("#s05-glow", { opacity: 0 }, { opacity: 1, duration: .3, yoyo: true, repeat: 3, immediateRender: false }, at("L8", "Geheimnisse"));
+      shake(at("L8", "Geheimnisse"), 12);
 
       tl.to("#s05-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, D - 0.18);
       window.__timelines["s05"] = tl;
