@@ -1,5 +1,5 @@
 {
- "duration": 80.247,
+ "duration": 84.357,
  "lines": [
   {
    "scene": "s01",
@@ -197,76 +197,92 @@
      "color": null,
      "group": 0,
      "start": 10.157,
-     "end": 10.384
+     "end": 10.435
     },
     {
      "display": "wie",
      "spoken": "wie",
      "color": null,
      "group": 0,
-     "start": 10.384,
-     "end": 10.611
+     "start": 10.435,
+     "end": 10.712
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 0,
-     "start": 10.611,
-     "end": 10.829
+     "start": 10.712,
+     "end": 10.98
     },
     {
-     "display": "einziehst,",
-     "spoken": "einziehst,",
+     "display": "einziehst",
+     "spoken": "einziehst",
      "color": "g",
      "group": 0,
-     "start": 10.829,
-     "end": 11.307
+     "start": 10.98,
+     "end": 11.565
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 11.565,
+     "end": 11.842
+    },
+    {
+     "display": "mitspielst,",
+     "spoken": "mitspielst,",
+     "color": "g",
+     "group": 1,
+     "start": 11.842,
+     "end": 12.437
     },
     {
      "display": "zeig",
      "spoken": "zeig",
      "color": null,
-     "group": 1,
-     "start": 11.557,
-     "end": 11.718
+     "group": 2,
+     "start": 12.627,
+     "end": 12.858
     },
     {
      "display": "ich",
      "spoken": "ich",
      "color": null,
-     "group": 1,
-     "start": 11.718,
-     "end": 11.873
+     "group": 2,
+     "start": 12.858,
+     "end": 13.08
     },
     {
      "display": "dir",
      "spoken": "dir",
      "color": null,
-     "group": 1,
-     "start": 11.873,
-     "end": 12.028
+     "group": 2,
+     "start": 13.08,
+     "end": 13.303
     },
     {
      "display": "am",
      "spoken": "am",
      "color": "y",
-     "group": 1,
-     "start": 12.028,
-     "end": 12.178
+     "group": 2,
+     "start": 13.303,
+     "end": 13.518
     },
     {
      "display": "Ende.",
      "spoken": "Ende.",
      "color": "y",
-     "group": 1,
-     "start": 12.178,
-     "end": 12.477
+     "group": 2,
+     "start": 13.518,
+     "end": 13.947
     }
    ],
-   "spoken": "[mischievously] Und wie du einziehst, zeig ich dir am Ende.",
+   "spoken": "[mischievously] Und wie du einziehst und mitspielst, zeig ich dir am Ende.",
    "start": 10.157,
-   "end": 12.477
+   "end": 13.947
   },
   {
    "scene": "s02b",
@@ -277,45 +293,45 @@
      "spoken": "Aber",
      "color": null,
      "group": 0,
-     "start": 12.857,
-     "end": 13.256
+     "start": 14.327,
+     "end": 14.726
     },
     {
      "display": "was",
      "spoken": "was",
      "color": null,
      "group": 0,
-     "start": 13.256,
-     "end": 13.463
+     "start": 14.726,
+     "end": 14.933
     },
     {
      "display": "ist",
      "spoken": "ist",
      "color": null,
      "group": 0,
-     "start": 13.463,
-     "end": 13.67
+     "start": 14.933,
+     "end": 15.14
     },
     {
      "display": "Muschel-Tal",
      "spoken": "Muschel-Tal",
      "color": "p",
      "group": 0,
-     "start": 13.67,
-     "end": 14.299
+     "start": 15.14,
+     "end": 15.769
     },
     {
      "display": "eigentlich?",
      "spoken": "eigentlich?",
      "color": "y",
      "group": 1,
-     "start": 14.299,
-     "end": 14.927
+     "start": 15.769,
+     "end": 16.397
     }
    ],
    "spoken": "[curious] Aber was ist Muschel-Tal eigentlich?",
-   "start": 12.857,
-   "end": 14.927
+   "start": 14.327,
+   "end": 16.397
   },
   {
    "scene": "s03",
@@ -326,117 +342,117 @@
      "spoken": "Du",
      "color": null,
      "group": 0,
-     "start": 15.307,
-     "end": 15.493
+     "start": 16.777,
+     "end": 16.963
     },
     {
      "display": "läufst",
      "spoken": "läufst",
      "color": null,
      "group": 0,
-     "start": 15.493,
-     "end": 15.707
+     "start": 16.963,
+     "end": 17.177
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 0,
-     "start": 15.707,
-     "end": 15.9
+     "start": 17.177,
+     "end": 17.37
     },
     {
      "display": "deiner",
      "spoken": "deiner",
      "color": null,
      "group": 0,
-     "start": 15.9,
-     "end": 16.286
+     "start": 17.37,
+     "end": 17.756
     },
     {
      "display": "Figur",
      "spoken": "Figur",
      "color": "y",
      "group": 0,
-     "start": 16.286,
-     "end": 16.665
+     "start": 17.756,
+     "end": 18.135
     },
     {
      "display": "über",
      "spoken": "über",
      "color": null,
      "group": 1,
-     "start": 16.665,
-     "end": 17.038
+     "start": 18.135,
+     "end": 18.508
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 1,
-     "start": 17.038,
-     "end": 17.231
+     "start": 18.508,
+     "end": 18.701
     },
     {
      "display": "Inseln,",
      "spoken": "Inseln,",
      "color": "y",
      "group": 1,
-     "start": 17.231,
-     "end": 17.617
+     "start": 18.701,
+     "end": 19.087
     },
     {
      "display": "fährst",
      "spoken": "fährst",
      "color": null,
      "group": 2,
-     "start": 17.747,
-     "end": 17.983
+     "start": 19.217,
+     "end": 19.453
     },
     {
      "display": "Moped",
      "spoken": "Moped",
      "color": "y",
      "group": 2,
-     "start": 17.983,
-     "end": 18.4
+     "start": 19.453,
+     "end": 19.87
     },
     {
      "display": "oder",
      "spoken": "oder",
      "color": null,
      "group": 3,
-     "start": 18.4,
-     "end": 18.811
+     "start": 19.87,
+     "end": 20.281
     },
     {
      "display": "nimmst",
      "spoken": "nimmst",
      "color": null,
      "group": 3,
-     "start": 18.811,
-     "end": 19.046
+     "start": 20.281,
+     "end": 20.516
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 3,
-     "start": 19.046,
-     "end": 19.259
+     "start": 20.516,
+     "end": 20.729
     },
     {
      "display": "Fähre.",
      "spoken": "Fähre.",
      "color": "y",
      "group": 3,
-     "start": 19.259,
-     "end": 19.677
+     "start": 20.729,
+     "end": 21.147
     }
    ],
    "spoken": "[excited] Du läufst mit deiner Figur über die Inseln, fährst Moped oder nimmst die Fähre.",
-   "start": 15.307,
-   "end": 19.677
+   "start": 16.777,
+   "end": 21.147
   },
   {
    "scene": "s04",
@@ -447,125 +463,125 @@
      "spoken": "Du",
      "color": null,
      "group": 0,
-     "start": 20.057,
-     "end": 20.262
+     "start": 21.527,
+     "end": 21.732
     },
     {
      "display": "sammelst",
      "spoken": "sammelst",
      "color": null,
      "group": 0,
-     "start": 20.262,
-     "end": 20.703
+     "start": 21.732,
+     "end": 22.173
     },
     {
      "display": "Muscheln",
      "spoken": "Muscheln",
      "color": "y",
      "group": 0,
-     "start": 20.703,
-     "end": 21.144
+     "start": 22.173,
+     "end": 22.614
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 21.144,
-     "end": 21.357
+     "start": 22.614,
+     "end": 22.827
     },
     {
      "display": "holst",
      "spoken": "holst",
      "color": null,
      "group": 1,
-     "start": 21.357,
-     "end": 21.585
+     "start": 22.827,
+     "end": 23.055
     },
     {
      "display": "dir",
      "spoken": "dir",
      "color": null,
      "group": 1,
-     "start": 21.585,
-     "end": 21.798
+     "start": 23.055,
+     "end": 23.268
     },
     {
      "display": "im",
      "spoken": "im",
      "color": null,
      "group": 1,
-     "start": 21.798,
-     "end": 22.003
+     "start": 23.268,
+     "end": 23.473
     },
     {
      "display": "Shop",
      "spoken": "Shop",
      "color": "y",
      "group": 1,
-     "start": 22.003,
-     "end": 22.223
+     "start": 23.473,
+     "end": 23.693
     },
     {
      "display": "Outfits,",
      "spoken": "Outfits,",
      "color": "g",
      "group": 2,
-     "start": 22.223,
-     "end": 22.656
+     "start": 23.693,
+     "end": 24.126
     },
     {
      "display": "Fahrzeuge",
      "spoken": "Fahrzeuge",
      "color": "g",
      "group": 2,
-     "start": 22.656,
-     "end": 23.295
+     "start": 24.126,
+     "end": 24.765
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 3,
-     "start": 23.295,
-     "end": 23.508
+     "start": 24.765,
+     "end": 24.978
     },
     {
      "display": "Deko",
      "spoken": "Deko",
      "color": "g",
      "group": 3,
-     "start": 23.508,
-     "end": 23.918
+     "start": 24.978,
+     "end": 25.388
     },
     {
      "display": "für",
      "spoken": "für",
      "color": null,
      "group": 3,
-     "start": 23.918,
-     "end": 24.131
+     "start": 25.388,
+     "end": 25.601
     },
     {
      "display": "deine",
      "spoken": "deine",
      "color": null,
      "group": 3,
-     "start": 24.131,
-     "end": 24.549
+     "start": 25.601,
+     "end": 26.019
     },
     {
      "display": "Hütte.",
      "spoken": "Hütte.",
      "color": null,
      "group": 3,
-     "start": 24.549,
-     "end": 24.967
+     "start": 26.019,
+     "end": 26.437
     }
    ],
    "spoken": "[excited] Du sammelst Muscheln und holst dir im Shop Outfits, Fahrzeuge und Deko für deine Hütte.",
-   "start": 20.057,
-   "end": 24.967
+   "start": 21.527,
+   "end": 26.437
   },
   {
    "scene": "s05",
@@ -576,53 +592,53 @@
      "spoken": "Du",
      "color": null,
      "group": 0,
-     "start": 25.347,
-     "end": 25.56
+     "start": 26.817,
+     "end": 27.03
     },
     {
      "display": "kannst",
      "spoken": "kannst",
      "color": null,
      "group": 0,
-     "start": 25.56,
-     "end": 25.804
+     "start": 27.03,
+     "end": 27.274
     },
     {
      "display": "angeln,",
      "spoken": "angeln,",
      "color": "g",
      "group": 0,
-     "start": 25.804,
-     "end": 26.246
+     "start": 27.274,
+     "end": 27.716
     },
     {
      "display": "backen,",
      "spoken": "backen,",
      "color": "g",
      "group": 1,
-     "start": 26.246,
-     "end": 26.687
+     "start": 27.716,
+     "end": 28.157
     },
     {
      "display": "Geschenke",
      "spoken": "Geschenke",
      "color": "g",
      "group": 2,
-     "start": 26.687,
-     "end": 27.349
+     "start": 28.157,
+     "end": 28.819
     },
     {
      "display": "verschicken,",
      "spoken": "verschicken,",
      "color": null,
      "group": 2,
-     "start": 27.349,
-     "end": 28.027
+     "start": 28.819,
+     "end": 29.497
     }
    ],
    "spoken": "[excited] Du kannst angeln, backen, Geschenke verschicken,",
-   "start": 25.347,
-   "end": 28.027
+   "start": 26.817,
+   "end": 29.497
   },
   {
    "scene": "s05",
@@ -633,77 +649,77 @@
      "spoken": "dir",
      "color": null,
      "group": 0,
-     "start": 28.247,
-     "end": 28.445
+     "start": 29.717,
+     "end": 29.915
     },
     {
      "display": "ein",
      "spoken": "ein",
      "color": null,
      "group": 0,
-     "start": 28.445,
-     "end": 28.643
+     "start": 29.915,
+     "end": 30.113
     },
     {
      "display": "Haustier",
      "spoken": "Haustier",
      "color": "g",
      "group": 0,
-     "start": 28.643,
-     "end": 29.053
+     "start": 30.113,
+     "end": 30.523
     },
     {
      "display": "holen",
      "spoken": "holen",
      "color": null,
      "group": 0,
-     "start": 29.053,
-     "end": 29.442
+     "start": 30.523,
+     "end": 30.912
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 29.442,
-     "end": 29.641
+     "start": 30.912,
+     "end": 31.111
     },
     {
      "display": "im",
      "spoken": "im",
      "color": null,
      "group": 1,
-     "start": 29.641,
-     "end": 29.832
+     "start": 31.111,
+     "end": 31.302
     },
     {
      "display": "Golden Pearl",
      "spoken": "Golden Pörl",
      "color": "y",
      "group": 1,
-     "start": 29.832,
-     "end": 30.433
+     "start": 31.302,
+     "end": 31.903
     },
     {
      "display": "Minispiele",
      "spoken": "Minispiele",
      "color": "y",
      "group": 2,
-     "start": 30.433,
-     "end": 31.211
+     "start": 31.903,
+     "end": 32.681
     },
     {
      "display": "zocken.",
      "spoken": "zocken.",
      "color": null,
      "group": 2,
-     "start": 31.211,
-     "end": 31.607
+     "start": 32.681,
+     "end": 33.077
     }
    ],
    "spoken": "dir ein Haustier holen und im Golden Pörl Minispiele zocken.",
-   "start": 28.247,
-   "end": 31.607
+   "start": 29.717,
+   "end": 33.077
   },
   {
    "scene": "s05",
@@ -714,53 +730,53 @@
      "spoken": "Dazu",
      "color": null,
      "group": 0,
-     "start": 31.827,
-     "end": 32.211
+     "start": 33.297,
+     "end": 33.681
     },
     {
      "display": "Jobs,",
      "spoken": "Jobs,",
      "color": "g",
      "group": 0,
-     "start": 32.211,
-     "end": 32.417
+     "start": 33.681,
+     "end": 33.887
     },
     {
      "display": "Erfolge",
      "spoken": "Erfolge",
      "color": "g",
      "group": 0,
-     "start": 32.597,
-     "end": 33.473
+     "start": 34.067,
+     "end": 34.943
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 33.473,
-     "end": 33.773
+     "start": 34.943,
+     "end": 35.243
     },
     {
      "display": "viele",
      "spoken": "viele",
      "color": "r",
      "group": 1,
-     "start": 33.773,
-     "end": 34.361
+     "start": 35.243,
+     "end": 35.831
     },
     {
      "display": "Geheimnisse.",
      "spoken": "Geheimnisse.",
      "color": "r",
      "group": 1,
-     "start": 34.361,
-     "end": 35.547
+     "start": 35.831,
+     "end": 37.017
     }
    ],
    "spoken": "[mischievously] Dazu Jobs, Erfolge und viele Geheimnisse.",
-   "start": 31.827,
-   "end": 35.547
+   "start": 33.297,
+   "end": 37.017
   },
   {
    "scene": "s06",
@@ -771,117 +787,117 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 35.927,
-     "end": 36.137
+     "start": 37.397,
+     "end": 37.607
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 0,
-     "start": 36.137,
-     "end": 36.347
+     "start": 37.607,
+     "end": 37.817
     },
     {
      "display": "Krasse:",
      "spoken": "Krasse:",
      "color": null,
      "group": 0,
-     "start": 36.347,
-     "end": 36.767
+     "start": 37.817,
+     "end": 38.237
     },
     {
      "display": "Alles",
      "spoken": "Alles",
      "color": null,
      "group": 1,
-     "start": 37.017,
-     "end": 37.496
+     "start": 38.487,
+     "end": 38.966
     },
     {
      "display": "läuft",
      "spoken": "läuft",
      "color": null,
      "group": 1,
-     "start": 37.496,
-     "end": 37.757
+     "start": 38.966,
+     "end": 39.227
     },
     {
      "display": "in",
      "spoken": "in",
      "color": null,
      "group": 1,
-     "start": 37.757,
-     "end": 37.992
+     "start": 39.227,
+     "end": 39.462
     },
     {
      "display": "Echtzeit,",
      "spoken": "Echtzeit,",
      "color": "y",
      "group": 1,
-     "start": 37.992,
-     "end": 38.497
+     "start": 39.462,
+     "end": 39.967
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 2,
-     "start": 38.747,
-     "end": 39.019
+     "start": 40.217,
+     "end": 40.489
     },
     {
      "display": "Tag",
      "spoken": "Tag",
      "color": "y",
      "group": 2,
-     "start": 39.019,
-     "end": 39.292
+     "start": 40.489,
+     "end": 40.762
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 2,
-     "start": 39.292,
-     "end": 39.564
+     "start": 40.762,
+     "end": 41.034
     },
     {
      "display": "Nacht",
      "spoken": "Nacht",
      "color": "y",
      "group": 2,
-     "start": 39.564,
-     "end": 39.856
+     "start": 41.034,
+     "end": 41.326
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 3,
-     "start": 39.856,
-     "end": 40.128
+     "start": 41.326,
+     "end": 41.598
     },
     {
      "display": "echtem",
      "spoken": "echtem",
      "color": null,
      "group": 3,
-     "start": 40.128,
-     "end": 40.672
+     "start": 41.598,
+     "end": 42.142
     },
     {
      "display": "Wetter.",
      "spoken": "Wetter.",
      "color": "y",
      "group": 3,
-     "start": 40.672,
-     "end": 41.217
+     "start": 42.142,
+     "end": 42.687
     }
    ],
    "spoken": "[excited] Und das Krasse: Alles läuft in Echtzeit, mit Tag und Nacht und echtem Wetter.",
-   "start": 35.927,
-   "end": 41.217
+   "start": 37.397,
+   "end": 42.687
   },
   {
    "scene": "s06",
@@ -892,117 +908,117 @@
      "spoken": "Events",
      "color": "g",
      "group": 0,
-     "start": 41.437,
-     "end": 41.865
+     "start": 42.907,
+     "end": 43.335
     },
     {
      "display": "jede",
      "spoken": "jede",
      "color": null,
      "group": 0,
-     "start": 41.865,
-     "end": 42.277
+     "start": 43.335,
+     "end": 43.747
     },
     {
      "display": "Woche:",
      "spoken": "Woche:",
      "color": null,
      "group": 0,
-     "start": 42.277,
-     "end": 42.697
+     "start": 43.747,
+     "end": 44.167
     },
     {
      "display": "Markt,",
      "spoken": "Markt,",
      "color": "y",
      "group": 1,
-     "start": 42.917,
-     "end": 43.237
+     "start": 44.387,
+     "end": 44.707
     },
     {
      "display": "Feuerwerk,",
      "spoken": "Feuerwerk,",
      "color": "y",
      "group": 1,
-     "start": 43.487,
-     "end": 44.067
+     "start": 44.957,
+     "end": 45.537
     },
     {
      "display": "Kino",
      "spoken": "Kino",
      "color": "y",
      "group": 2,
-     "start": 44.317,
-     "end": 44.752
+     "start": 45.787,
+     "end": 46.222
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 2,
-     "start": 44.752,
-     "end": 44.977
+     "start": 46.222,
+     "end": 46.447
     },
     {
      "display": "noch",
      "spoken": "noch",
      "color": null,
      "group": 2,
-     "start": 44.977,
-     "end": 45.211
+     "start": 46.447,
+     "end": 46.681
     },
     {
      "display": "viele",
      "spoken": "viele",
      "color": "y",
      "group": 3,
-     "start": 45.211,
-     "end": 45.654
+     "start": 46.681,
+     "end": 47.124
     },
     {
      "display": "mehr,",
      "spoken": "mehr,",
      "color": null,
      "group": 3,
-     "start": 45.654,
-     "end": 45.887
+     "start": 47.124,
+     "end": 47.357
     },
     {
      "display": "neue",
      "spoken": "neue",
      "color": "g",
      "group": 4,
-     "start": 46.137,
-     "end": 46.38
+     "start": 47.607,
+     "end": 47.85
     },
     {
      "display": "Sachen",
      "spoken": "Sachen",
      "color": null,
      "group": 4,
-     "start": 46.38,
-     "end": 46.848
+     "start": 47.85,
+     "end": 48.318
     },
     {
      "display": "im",
      "spoken": "im",
      "color": null,
      "group": 4,
-     "start": 46.848,
-     "end": 47.074
+     "start": 48.318,
+     "end": 48.544
     },
     {
      "display": "Shop,",
      "spoken": "Shop,",
      "color": null,
      "group": 4,
-     "start": 47.074,
-     "end": 47.317
+     "start": 48.544,
+     "end": 48.787
     }
    ],
    "spoken": "Events jede Woche: Markt, Feuerwerk, Kino und noch viele mehr, neue Sachen im Shop,",
-   "start": 41.437,
-   "end": 47.317
+   "start": 42.907,
+   "end": 48.787
   },
   {
    "scene": "s06",
@@ -1013,117 +1029,117 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 47.537,
-     "end": 47.742
+     "start": 49.007,
+     "end": 49.212
     },
     {
      "display": "alles",
      "spoken": "alles",
      "color": "y",
      "group": 0,
-     "start": 47.742,
-     "end": 48.144
+     "start": 49.212,
+     "end": 49.614
     },
     {
      "display": "wird",
      "spoken": "wird",
      "color": null,
      "group": 0,
-     "start": 48.144,
-     "end": 48.356
+     "start": 49.614,
+     "end": 49.826
     },
     {
      "display": "hier",
      "spoken": "hier",
      "color": "y",
      "group": 1,
-     "start": 48.356,
-     "end": 48.568
+     "start": 49.826,
+     "end": 50.038
     },
     {
      "display": "auf",
      "spoken": "auf",
      "color": null,
      "group": 1,
-     "start": 48.568,
-     "end": 48.773
+     "start": 50.038,
+     "end": 50.243
     },
     {
      "display": "TikTok",
      "spoken": "TikTok",
      "color": "y",
      "group": 1,
-     "start": 48.773,
-     "end": 49.183
+     "start": 50.243,
+     "end": 50.653
     },
     {
      "display": "gestaltet:",
      "spoken": "gestaltet:",
      "color": null,
      "group": 1,
-     "start": 49.183,
-     "end": 49.797
+     "start": 50.653,
+     "end": 51.267
     },
     {
      "display": "ihr",
      "spoken": "ihr",
      "color": null,
      "group": 2,
-     "start": 50.047,
-     "end": 50.245
+     "start": 51.517,
+     "end": 51.715
     },
     {
      "display": "bestimmt",
      "spoken": "bestimmt",
      "color": "y",
      "group": 2,
-     "start": 50.245,
-     "end": 50.655
+     "start": 51.715,
+     "end": 52.125
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 3,
-     "start": 50.655,
-     "end": 50.853
+     "start": 52.125,
+     "end": 52.323
     },
     {
      "display": "Kommentaren,",
      "spoken": "Kommentaren,",
      "color": "g",
      "group": 3,
-     "start": 50.853,
-     "end": 51.637
+     "start": 52.323,
+     "end": 53.107
     },
     {
      "display": "Abstimmungen",
      "spoken": "Abstimmungen",
      "color": "g",
      "group": 4,
-     "start": 51.747,
-     "end": 52.581
+     "start": 53.217,
+     "end": 54.051
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 5,
-     "start": 52.581,
-     "end": 52.79
+     "start": 54.051,
+     "end": 54.26
     },
     {
      "display": "Events!",
      "spoken": "Events!",
      "color": "g",
      "group": 5,
-     "start": 52.79,
-     "end": 53.207
+     "start": 54.26,
+     "end": 54.677
     }
    ],
    "spoken": "[excited] Und alles wird hier auf TikTok gestaltet: ihr bestimmt mit Kommentaren, Abstimmungen und Events!",
-   "start": 47.537,
-   "end": 53.207
+   "start": 49.007,
+   "end": 54.677
   },
   {
    "scene": "s07",
@@ -1134,85 +1150,85 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 53.587,
-     "end": 53.879
+     "start": 55.057,
+     "end": 55.349
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 0,
-     "start": 53.879,
-     "end": 54.17
+     "start": 55.349,
+     "end": 55.64
     },
     {
      "display": "ist",
      "spoken": "ist",
      "color": null,
      "group": 0,
-     "start": 54.17,
-     "end": 54.462
+     "start": 55.64,
+     "end": 55.932
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 54.462,
-     "end": 54.754
+     "start": 55.932,
+     "end": 56.224
     },
     {
      "display": "Karte:",
      "spoken": "Karte:",
      "color": "y",
      "group": 0,
-     "start": 54.754,
-     "end": 55.327
+     "start": 56.224,
+     "end": 56.797
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 1,
-     "start": 55.577,
-     "end": 55.791
+     "start": 57.047,
+     "end": 57.261
     },
     {
      "display": "Haupt-Insel",
      "spoken": "Haupt-Insel",
      "color": "y",
      "group": 1,
-     "start": 55.791,
-     "end": 56.441
+     "start": 57.261,
+     "end": 57.911
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 1,
-     "start": 56.441,
-     "end": 56.655
+     "start": 57.911,
+     "end": 58.125
     },
     {
      "display": "dem",
      "spoken": "dem",
      "color": null,
      "group": 1,
-     "start": 56.655,
-     "end": 56.869
+     "start": 58.125,
+     "end": 58.339
     },
     {
      "display": "Palast,",
      "spoken": "Palast,",
      "color": "y",
      "group": 1,
-     "start": 56.869,
-     "end": 57.297
+     "start": 58.339,
+     "end": 58.767
     }
    ],
    "spoken": "[excited] Und das ist die Karte: die Haupt-Insel mit dem Palast,",
-   "start": 53.587,
-   "end": 57.297
+   "start": 55.057,
+   "end": 58.767
   },
   {
    "scene": "s07",
@@ -1223,53 +1239,53 @@
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 57.517,
-     "end": 57.763
+     "start": 58.987,
+     "end": 59.233
     },
     {
      "display": "Kokos-Küste",
      "spoken": "Kokos-Küste",
      "color": "g",
      "group": 0,
-     "start": 57.763,
-     "end": 58.728
+     "start": 59.233,
+     "end": 60.198
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 1,
-     "start": 58.728,
-     "end": 58.974
+     "start": 60.198,
+     "end": 60.444
     },
     {
      "display": "Strand",
      "spoken": "Strand",
      "color": null,
      "group": 1,
-     "start": 58.974,
-     "end": 59.246
+     "start": 60.444,
+     "end": 60.716
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 59.246,
-     "end": 59.491
+     "start": 60.716,
+     "end": 60.961
     },
     {
      "display": "Golden Pearl",
      "spoken": "Golden Pörl,",
      "color": "g",
      "group": 1,
-     "start": 59.491,
-     "end": 60.237
+     "start": 60.961,
+     "end": 61.707
     }
    ],
    "spoken": "die Kokos-Küste mit Strand und Golden Pörl,",
-   "start": 57.517,
-   "end": 60.237
+   "start": 58.987,
+   "end": 61.707
   },
   {
    "scene": "s07",
@@ -1280,142 +1296,166 @@
      "spoken": "Sanken Pörl,",
      "color": "p",
      "group": 0,
-     "start": 60.457,
-     "end": 61.384
+     "start": 61.927,
+     "end": 62.854
     },
     {
      "display": "der",
      "spoken": "der",
      "color": null,
      "group": 1,
-     "start": 61.384,
-     "end": 61.689
+     "start": 62.854,
+     "end": 63.159
     },
     {
      "display": "Turm",
      "spoken": "Turm",
      "color": null,
      "group": 1,
-     "start": 61.689,
-     "end": 62.006
+     "start": 63.159,
+     "end": 63.476
     },
     {
      "display": "mitten",
      "spoken": "mitten",
      "color": null,
      "group": 1,
-     "start": 62.006,
-     "end": 62.616
+     "start": 63.476,
+     "end": 64.086
     },
     {
      "display": "im",
      "spoken": "im",
      "color": null,
      "group": 1,
-     "start": 62.616,
-     "end": 62.911
+     "start": 64.086,
+     "end": 64.381
     },
     {
      "display": "Meer,",
      "spoken": "Meer,",
      "color": null,
      "group": 1,
-     "start": 62.911,
-     "end": 63.227
+     "start": 64.381,
+     "end": 64.697
     }
    ],
    "spoken": "Sanken Pörl, der Turm mitten im Meer,",
-   "start": 60.457,
-   "end": 63.227
+   "start": 61.927,
+   "end": 64.697
   },
   {
    "scene": "s07",
    "id": "L12d",
    "words": [
     {
-     "display": "und",
-     "spoken": "und",
-     "color": null,
-     "group": 0,
-     "start": 63.447,
-     "end": 63.653
-    },
-    {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 63.653,
-     "end": 63.858
+     "start": 64.917,
+     "end": 65.148
     },
     {
-     "display": "Weltenbaum-Insel.",
-     "spoken": "Weltenbaum-Insel.",
+     "display": "Weltenbaum-Insel",
+     "spoken": "Weltenbaum-Insel",
      "color": "g",
      "group": 0,
-     "start": 63.858,
-     "end": 64.887
+     "start": 65.148,
+     "end": 66.301
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 66.301,
+     "end": 66.531
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 66.531,
+     "end": 66.753
+    },
+    {
+     "display": "Dezember",
+     "spoken": "Dezember",
+     "color": null,
+     "group": 1,
+     "start": 66.753,
+     "end": 67.437
+    },
+    {
+     "display": "Winter-Herz.",
+     "spoken": "Winter-Herz.",
+     "color": "p",
+     "group": 1,
+     "start": 67.437,
+     "end": 68.137
     },
     {
      "display": "Mit",
      "spoken": "Mit",
      "color": null,
-     "group": 1,
-     "start": 65.137,
-     "end": 65.351
+     "group": 2,
+     "start": 68.387,
+     "end": 68.608
     },
     {
      "display": "mehr",
      "spoken": "mehr",
      "color": null,
-     "group": 1,
-     "start": 65.351,
-     "end": 65.573
+     "group": 2,
+     "start": 68.608,
+     "end": 68.837
     },
     {
      "display": "Followern",
      "spoken": "Followern",
      "color": null,
-     "group": 1,
-     "start": 65.573,
-     "end": 66.215
+     "group": 2,
+     "start": 68.837,
+     "end": 69.499
     },
     {
      "display": "kommen",
      "spoken": "kommen",
      "color": null,
-     "group": 2,
-     "start": 66.215,
-     "end": 66.644
+     "group": 3,
+     "start": 69.499,
+     "end": 69.941
     },
     {
      "display": "neue",
      "spoken": "neue",
      "color": "y",
-     "group": 2,
-     "start": 66.644,
-     "end": 66.866
+     "group": 3,
+     "start": 69.941,
+     "end": 70.169
     },
     {
      "display": "Inseln",
      "spoken": "Inseln",
      "color": null,
-     "group": 2,
-     "start": 66.866,
-     "end": 67.294
+     "group": 3,
+     "start": 70.169,
+     "end": 70.611
     },
     {
      "display": "dazu!",
      "spoken": "dazu!",
      "color": null,
-     "group": 2,
-     "start": 67.294,
-     "end": 67.707
+     "group": 3,
+     "start": 70.611,
+     "end": 71.037
     }
    ],
-   "spoken": "[mischievously] und die Weltenbaum-Insel. Mit mehr Followern kommen neue Inseln dazu!",
-   "start": 63.447,
-   "end": 67.707
+   "spoken": "[mischievously] die Weltenbaum-Insel und im Dezember Winter-Herz. Mit mehr Followern kommen neue Inseln dazu!",
+   "start": 64.917,
+   "end": 71.037
   },
   {
    "scene": "s08",
@@ -1426,45 +1466,69 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 68.087,
-     "end": 68.375
+     "start": 71.417,
+     "end": 71.69
     },
     {
      "display": "so",
      "spoken": "so",
      "color": null,
      "group": 0,
-     "start": 68.375,
-     "end": 68.653
+     "start": 71.69,
+     "end": 71.953
     },
     {
      "display": "ziehst",
      "spoken": "ziehst",
      "color": null,
      "group": 0,
-     "start": 68.653,
-     "end": 68.971
+     "start": 71.953,
+     "end": 72.254
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 0,
-     "start": 68.971,
-     "end": 69.249
+     "start": 72.254,
+     "end": 72.517
     },
     {
-     "display": "ein:",
-     "spoken": "ein:",
+     "display": "ein",
+     "spoken": "ein",
      "color": "g",
      "group": 0,
-     "start": 69.249,
-     "end": 69.537
+     "start": 72.517,
+     "end": 72.79
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 72.79,
+     "end": 73.063
+    },
+    {
+     "display": "spielst",
+     "spoken": "spielst",
+     "color": "g",
+     "group": 1,
+     "start": 73.063,
+     "end": 73.374
+    },
+    {
+     "display": "mit:",
+     "spoken": "mit:",
+     "color": "g",
+     "group": 1,
+     "start": 73.374,
+     "end": 73.647
     }
    ],
-   "spoken": "[excited] Und so ziehst du ein:",
-   "start": 68.087,
-   "end": 69.537
+   "spoken": "[excited] Und so ziehst du ein und spielst mit:",
+   "start": 71.417,
+   "end": 73.647
   },
   {
    "scene": "s08",
@@ -1475,101 +1539,101 @@
      "spoken": "Folg",
      "color": null,
      "group": 0,
-     "start": 69.757,
-     "end": 70.128
+     "start": 73.867,
+     "end": 74.238
     },
     {
      "display": "mir,",
      "spoken": "mir,",
      "color": "y",
      "group": 0,
-     "start": 70.128,
-     "end": 70.487
+     "start": 74.238,
+     "end": 74.597
     },
     {
      "display": "also",
      "spoken": "also",
      "color": null,
      "group": 0,
-     "start": 70.727,
-     "end": 71.061
+     "start": 74.837,
+     "end": 75.171
     },
     {
      "display": "Muscheltal,",
      "spoken": "Muscheltal,",
      "color": "y",
      "group": 0,
-     "start": 71.061,
-     "end": 71.587
+     "start": 75.171,
+     "end": 75.697
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 71.837,
-     "end": 72.017
+     "start": 75.947,
+     "end": 76.127
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 1,
-     "start": 72.017,
-     "end": 72.19
+     "start": 76.127,
+     "end": 76.3
     },
     {
      "display": "bekommst",
      "spoken": "bekommst",
      "color": null,
      "group": 1,
-     "start": 72.19,
-     "end": 72.563
+     "start": 76.3,
+     "end": 76.673
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 2,
-     "start": 72.563,
-     "end": 72.91
+     "start": 76.673,
+     "end": 77.02
     },
     {
      "display": "Hütte",
      "spoken": "Hütte",
      "color": "y",
      "group": 2,
-     "start": 72.91,
-     "end": 73.264
+     "start": 77.02,
+     "end": 77.374
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 3,
-     "start": 73.264,
-     "end": 73.444
+     "start": 77.374,
+     "end": 77.554
     },
     {
      "display": "deinem",
      "spoken": "deinem",
      "color": null,
      "group": 3,
-     "start": 73.444,
-     "end": 73.804
+     "start": 77.554,
+     "end": 77.914
     },
     {
      "display": "Namen!",
      "spoken": "Namen!",
      "color": "y",
      "group": 3,
-     "start": 73.804,
-     "end": 74.157
+     "start": 77.914,
+     "end": 78.267
     }
    ],
    "spoken": "Folg mir, also Muscheltal, und du bekommst eine Hütte mit deinem Namen!",
-   "start": 69.757,
-   "end": 74.157
+   "start": 73.867,
+   "end": 78.267
   },
   {
    "scene": "s08",
@@ -1580,93 +1644,93 @@
      "spoken": "Alles",
      "color": null,
      "group": 0,
-     "start": 74.377,
-     "end": 74.878
+     "start": 78.487,
+     "end": 78.988
     },
     {
      "display": "auf",
      "spoken": "auf",
      "color": null,
      "group": 0,
-     "start": 74.878,
-     "end": 75.132
+     "start": 78.988,
+     "end": 79.242
     },
     {
      "display": "muscheltal.de",
      "spoken": "Muscheltal punkt D E.",
      "color": "y",
      "group": 0,
-     "start": 75.132,
-     "end": 76.425
+     "start": 79.242,
+     "end": 80.535
     },
     {
      "display": "Und",
      "spoken": "Und",
      "color": null,
      "group": 1,
-     "start": 76.425,
-     "end": 76.68
+     "start": 80.535,
+     "end": 80.79
     },
     {
      "display": "bei",
      "spoken": "bei",
      "color": null,
      "group": 1,
-     "start": 76.68,
-     "end": 76.935
+     "start": 80.79,
+     "end": 81.045
     },
     {
      "display": "1.000",
      "spoken": "tausend",
      "color": "y",
      "group": 1,
-     "start": 76.935,
-     "end": 77.453
+     "start": 81.045,
+     "end": 81.563
     },
     {
      "display": "Bewohnern",
      "spoken": "Bewohnern",
      "color": null,
      "group": 1,
-     "start": 77.453,
-     "end": 78.218
+     "start": 81.563,
+     "end": 82.328
     },
     {
      "display": "geht",
      "spoken": "geht",
      "color": null,
      "group": 2,
-     "start": 78.218,
-     "end": 78.482
+     "start": 82.328,
+     "end": 82.592
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 2,
-     "start": 78.482,
-     "end": 78.737
+     "start": 82.592,
+     "end": 82.847
     },
     {
      "display": "Spiel",
      "spoken": "Spiel",
      "color": "g",
      "group": 2,
-     "start": 78.737,
-     "end": 79.01
+     "start": 82.847,
+     "end": 83.12
     },
     {
      "display": "online!",
      "spoken": "online!",
      "color": "g",
      "group": 2,
-     "start": 79.01,
-     "end": 79.747
+     "start": 83.12,
+     "end": 83.857
     }
    ],
    "spoken": "[excited] Alles auf Muscheltal punkt D E. Und bei tausend Bewohnern geht das Spiel online!",
-   "start": 74.377,
-   "end": 79.747
+   "start": 78.487,
+   "end": 83.857
   }
  ]
 }

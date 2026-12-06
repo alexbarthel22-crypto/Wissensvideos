@@ -118,7 +118,7 @@ S["s02"] = scene("s02", """
       </div>
       <div class="pill" id="s02-a" style="left:50px;top:1410px;background:#5fe8ff">🌐 Browser-Spiel</div>
       <div class="pill" id="s02-b" style="right:50px;top:1480px;background:#ff5aa8;color:#fff">👥 Community-Spiel</div>
-      <div class="lbl" id="s02-q" style="top:1600px;font-size:86px;opacity:0">WIE ZIEHST<br>DU <span class="g">EIN?</span> 👀</div>
+      <div class="lbl" id="s02-q" style="top:1590px;font-size:74px;opacity:0">WIE DU <span class="g">EINZIEHST</span><br>&amp; <span class="g">MITSPIELST</span> 👀</div>
       <div class="pill" id="s02-e" style="left:50%;top:1800px;transform:translateX(-50%);background:#ffd23f;opacity:0">⏳ am Ende!</div>
 """, """
       pop("#s02-win", 0, { scale: .8 }); tl.fromTo("#s02-img", { scale: 1.35, x: 60, y: 40 }, { scale: 1, x: 0, y: 0, duration: 2.2, ease: "power2.out" }, 0); tl.to("#s02-img", { scale: 1.12, duration: D - 2.2, ease: "none" }, 2.2);
@@ -127,7 +127,7 @@ S["s02"] = scene("s02", """
       tl.to("#s02-cur", { opacity: 0, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "steps(1)" }, 0);
       pop("#s02-a", at("L2", "Browser"), { x: -80 }); bob("#s02-a", at("L2", "Browser"));
       pop("#s02-b", at("L2", "Community"), { x: 80 }); bob("#s02-b", at("L2", "Community"), 10, 1.3);
-      pop("#s02-q", at("L3", "einziehst"), { scale: 1.6 });
+      pop("#s02-q", at("L3", "einziehst"), { scale: 1.6 }); tl.to("#s02-q .g:last-child", { scale: 1.15, duration: .2, yoyo: true, repeat: 1 }, at("L3", "mitspielst"));
       tl.to("#s02-q .g", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L3", "einziehst") + .3);
       pop("#s02-e", at("L3", "zeig")); shake(at("L3", "Ende"), 10);
 """, 2)
@@ -252,6 +252,8 @@ S["s07"] = scene("s07", """
       <div class="pill" id="s07-p3" style="left:520px;top:560px;opacity:0;background:#ff5aa8;color:#fff">🫧 Sunken Pearl</div>
       <div id="s07-r4" style="position:absolute;left:900px;top:680px;width:150px;height:150px;border-radius:50%;border:9px solid #5fe8ff;box-shadow:0 0 40px #5fe8ff;opacity:0"></div>
       <div class="pill" id="s07-p4" style="right:40px;top:840px;opacity:0;background:#5fe8ff">🌳 Weltenbaum</div>
+      <div id="s07-w" style="position:absolute;left:84px;top:494px;width:220px;height:220px;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 0 0 5px #9fd8ff,0 0 50px rgba(159,216,255,.9);opacity:0"><img src="assets/img/winterherz.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="pill" id="s07-wp" style="left:300px;top:560px;opacity:0;background:#eaf6ff;font-size:44px">❄️ Winter-Herz <span style="font-size:32px">↑ Norden · Dezember</span></div>
       <div class="pill" id="s07-p5" style="left:50%;top:1600px;transform:translateX(-50%);opacity:0;background:#fff">🔒 neue Inseln kommen!</div>
 """, """
       pop("#s07-k", 0, { scale: .85 }); tl.fromTo("#s07-ki", { scale: 1.25 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 0); tl.to("#s07-ki", { scale: 1.06, duration: Math.max(.5, D - 1.4), ease: "none" }, 1.4);
@@ -259,11 +261,14 @@ S["s07"] = scene("s07", """
       M.forEach(([n,l,w]) => { tl.fromTo("#s07-r" + n, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false }, at(l, w) - .05);
         tl.to("#s07-r" + n, { scale: 1.08, duration: .4, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(l, w) + .3);
         pop("#s07-p" + n, at(l, w) + .05, { scale: 1.6 }); bob("#s07-p" + n, at(l, w), 8, 1.1); });
+      tl.to("#s07-p3", { opacity: 0, scale: .6, duration: .2 }, at("L12d", "Winter") - .15);
+      pop("#s07-w", at("L12d", "Winter"), { scale: .2, y: -80 }); tl.to("#s07-w", { rotation: 6, duration: .5, yoyo: true, repeat: 5, ease: "sine.inOut" }, at("L12d", "Winter") + .4);
+      pop("#s07-wp", at("L12d", "Winter") + .1, { x: 120 }); bob("#s07-wp", at("L12d", "Winter"), 8, 1.1);
       pop("#s07-p5", at("L12d", "neue"), { scale: 1.8 }); shake(at("L12d", "neue"), 10);
 """, 7)
 # s08 – Auflösung: So ziehst du ein (3 Schritte) + großes Spiel
 S["s08"] = scene("s08", """
-      <div class="lbl" id="s08-t" style="top:540px;font-size:120px;opacity:0">SO ZIEHST DU <span class="g">EIN!</span></div>
+      <div class="lbl" id="s08-t" style="top:500px;font-size:86px;opacity:0">SO ZIEHST DU <span class="g">EIN</span><br>&amp; <span class="g">SPIELST MIT!</span></div>
       <div class="step" id="s08-1" style="top:700px"><span class="n">1</span><span>❤️ Folg <span style="color:#ff5aa8">@muscheltal</span></span></div>
       <div class="card" id="s08-h" style="left:150px;right:150px;top:880px;height:420px;opacity:0"><img src="assets/img/huette.jpg"></div>
       <div class="pill" id="s08-n" style="left:50%;top:1240px;transform:translateX(-50%);background:#fff;font-size:56px;opacity:0">🏠 DEIN NAME</div>

@@ -74,7 +74,7 @@
     {
      "id": "L3",
      "tag": "[mischievously]",
-     "text": "Und wie du *g:einziehst, / zeig ich dir *y:am *y:Ende."
+     "text": "Und wie du *g:einziehst / und *g:mitspielst, / zeig ich dir *y:am *y:Ende."
     }
    ]
   },
@@ -306,7 +306,7 @@
     {
      "id": "L12d",
      "tag": "[mischievously]",
-     "text": "und die *g:Weltenbaum-Insel. / Mit mehr Followern / kommen *y:neue Inseln dazu!"
+     "text": "die *g:Weltenbaum-Insel / und im Dezember *p:Winter-Herz. / Mit mehr Followern / kommen *y:neue Inseln dazu!"
     }
    ],
    "sfx": [
@@ -339,6 +339,11 @@
      "name": "impact-bass-2",
      "at": "L12d:neue",
      "volume": 0.45
+    },
+    {
+     "name": "pop",
+     "at": "L12d:Winter",
+     "volume": 0.4
     }
    ]
   },
@@ -350,7 +355,7 @@
     {
      "id": "L13",
      "tag": "[excited]",
-     "text": "Und so ziehst du *g:ein:"
+     "text": "Und so ziehst du *g:ein / und *g:spielst *g:mit:"
     },
     {
      "id": "L14",
