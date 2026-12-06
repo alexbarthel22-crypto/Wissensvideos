@@ -82,6 +82,8 @@
       <div class="lp" style="top:700px"><div id="s01-z3" class="big"><b>NOCH 170</b><i>BIS ZUR NR. 1.000</i></div></div>
       <div class="lp" style="top:760px"><div id="s01-nf" class="nm p">🔍 NICHT GEFUNDEN?</div></div>
       <div id="s01-fb" class="fb">+ FOLGEN</div><div id="s01-fb2" class="fb2">✓ DEIN NAME 🏠</div><div id="s01-tap2" class="tap2"></div>
+      <div class="lp" style="top:560px"><div id="s01-gt" class="nm p">🤫 GEHEIMTIPP</div></div>
+      <div id="s01-ph" class="ph2" style="top:720px;height:720px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Hier wohnst du</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
       <div id="s01-bar" class="bar" style="top:1330px"><div class="tx">830 VON 1.000 🏠</div><div class="tr"><div class="fl2"></div></div></div>
       <span class="sp" id="s01-sp0">✨</span><span class="sp" id="s01-sp1">🏠</span><span class="sp" id="s01-sp2">✨</span><span class="sp" id="s01-sp3">🔍</span><span class="sp" id="s01-sp4">✨</span><span class="sp" id="s01-sp5">🏠</span><span class="sp" id="s01-sp6">✨</span><span class="sp" id="s01-sp7">🔍</span>
     </div>
@@ -89,7 +91,7 @@
   <script>
     (() => {
       /*__CUE_HELPERS__*/
-      const D = {"ws": [0.22, 0.442, 0.649, 1.44, 1.834, 2.235, 2.629, 2.829], "grp": [[0, 1, 2], [3, 4, 5, 6, 7]], "hook_end": 3.73, "deiner": 2.829, "fehlt": [7.087, 7.53], "mt": [8.231, 11.062, 11.93], "h1": [12.614, 15.43, 16.529999999999998], "z": [16.83, 18.68, 20.11, 21.76], "lu": [22.01, 25.79], "pa": [27.36, 28.982, 29.49], "kk": [30.899, 32.547, 34.760000000000005], "fast": [37.102, 39.68], "mo": [38.08, 39.32, 40.51, 43.32], "g1": [43.62, 45.179, 46.364, 47.33], "g2": [48.877, 49.84, 51.339999999999996], "nf": 51.56, "folg": 52.804, "dein": 54.271, "end": 55.2};
+      const D = {"ws": [0.22, 0.442, 0.649, 1.44, 1.834, 2.235, 2.629, 2.829], "grp": [[0, 1, 2], [3, 4, 5, 6, 7]], "hook_end": 3.73, "deiner": 2.829, "fehlt": [7.087, 7.53], "mt": [8.231, 11.062, 11.93], "h1": [12.614, 15.43, 16.529999999999998], "z": [16.83, 18.68, 20.11, 21.76], "lu": [22.01, 25.79], "pa": [27.36, 28.982, 29.49], "kk": [30.899, 32.547, 34.760000000000005], "fast": [37.102, 39.68], "mo": [38.08, 39.32, 40.51, 43.32], "g1": [43.62, 45.179, 46.364, 47.33], "g2": [48.877, 49.84, 51.339999999999996], "nf": 51.56, "folg": 52.804, "dein": 54.271, "end": 55.2, "gt": [55.72, 56.656, 58.267, 58.94, 59.94]};
       const tl = gsap.timeline({ paused: true });
       const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .7 }, o || {}), { opacity: 1, scale: 1, y: 0, x: 0, duration: .3, ease: "back.out(2.2)" }, t);
       const OUT = (s, t) => tl.to(s, { opacity: 0, y: -30, duration: .18, ease: "power2.in" }, t - .18);
@@ -178,6 +180,14 @@
       PULSE("#s01-fb2", D.dein, 1); BURST(D.dein, "1100px"); FLASH(D.dein - .02, .3);
       tl.fromTo("#s01-bar", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, ease: "back.out(2)" }, D.dein + .1);
       tl.fromTo("#s01-bar .fl2", { width: "0%" }, { width: "83%", duration: 1.2, ease: "power2.out" }, D.dein + .2);
+      // Geheimtipp: muscheltal.de zeigt, wo du wohnst
+      tl.to(["#s01-nf", "#s01-fb2", "#s01-bar"], { opacity: 0, y: -30, duration: .2 }, D.gt[0] - .1);
+      SLAM("#s01-gt", D.gt[0] - .03, -4); IN("#s01-ph", D.gt[1] - .15, { y: 60 });
+      tl.set("#s01-ty", { textContent: "" }, 0);
+      const nm = "dein.name"; for (let k = 1; k <= nm.length; k++) tl.call(() => { document.querySelector("#s01-ty").textContent = nm.slice(0, k); }, null, D.gt[1] + .2 + k * .07);
+      IN("#s01-rs", D.gt[2] - .05, { y: 20 }); IN("#s01-mb", D.gt[3] - .1, { y: 20 }); FLASH(D.gt[3], .3);
+      tl.fromTo("#s01-mb span", { y: -60 }, { y: 0, duration: .3, ease: "bounce.out", immediateRender: false }, D.gt[3]);
+      PULSE("#s01-gt", D.gt[2], 2);
       window.__timelines["s01"] = tl;
     })();
   </script>
