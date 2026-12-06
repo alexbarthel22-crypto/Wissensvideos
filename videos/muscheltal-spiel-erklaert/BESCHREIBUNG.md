@@ -1,7 +1,7 @@
 # Beschreibung – „Warte! Du kannst Teil von etwas ganz Großem werden“
 
 **Hauptversion**
-Sowas gab es auf TikTok noch nie 🚨 Ein ganzes Spiel nur für Follower: Folg @muscheltal und du bekommst eine Hütte mit DEINEM Namen 🏠 Was als Nächstes gebaut wird, bestimmt ihr mit Kommentaren und Abstimmungen. Bei 1.000 Bewohnern geht das Spiel online 🎮 Ziehst du ein? 👇
+Sowas gab es auf TikTok noch nie 🚨 Ein ganzes Spiel nur für Follower: Folg @muscheltal und du bekommst eine Hütte mit DEINEM Namen 🏠 Was als Nächstes gebaut wird, bestimmt ihr mit Kommentaren und Abstimmungen. Bei 1.000 Bewohnern geht das Spiel online 🎮 Und bleib bis zum Ende – da gibt’s einen Geheimtipp 🤫 Ziehst du ein? 👇
 #muscheltal #tiktokspiel #browsergame #gaming #fyp #fürdich
 
 **Alternative 1 (Neugier)**
