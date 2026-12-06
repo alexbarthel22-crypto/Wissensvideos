@@ -26,7 +26,7 @@
       <div class="bub" id="s06-b0" style="left:338px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s06-b1" style="left:475px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s06-b2" style="left:612px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s06-b3" style="left:749px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s06-b4" style="left:886px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s06-b5" style="left:23px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s06-b6" style="left:160px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s06-b7" style="left:297px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s06-b8" style="left:434px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s06-b9" style="left:571px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s06-b10" style="left:708px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s06-b11" style="left:845px;top:2171px;width:53px;height:53px"></div>
 
       <div id="s06-grid" style="position:absolute;left:90px;right:90px;top:500px;height:500px">
-        <div class="card" id="s06-g0" style="left:0;top:0;width:440px;height:230px"><img src="assets/img/wx_tag.jpg"></div>
+        <div class="card" id="s06-g0" style="left:0;top:0;width:440px;height:230px;opacity:0"><img src="assets/img/wx_tag.jpg"></div>
         <div class="card" id="s06-g1" style="right:0;top:0;width:440px;height:230px;opacity:0"><img src="assets/img/wx_nacht.jpg"></div>
         <div class="card" id="s06-g2" style="left:0;top:262px;width:440px;height:230px;opacity:0"><img src="assets/img/wx_regen.jpg"></div>
         <div class="card" id="s06-g3" style="right:0;top:262px;width:440px;height:230px;opacity:0"><img src="assets/img/wx_schnee.jpg"></div>
@@ -61,11 +61,11 @@
       tl.fromTo("#s06-bg", { scale: 1, rotation: 0 }, { scale: 1.08, rotation: 2, duration: D, ease: "none" }, 0);
       for (let i = 0; i < 12; i++) tl.to("#s06-b" + i, { y: -2300, x: (i % 2 ? 40 : -40), duration: 4 + (i % 4), ease: "none", repeat: 3 }, (i * .37) % 2.5);
 
-      pop("#s06-g0", 0, { scale: .7 }); pop("#s06-l0", .2);
+      pop("#s06-g0", at("L9", "Tag"), { x: -120 }); pop("#s06-l0", at("L9", "Tag") + .1);
       pop("#s06-t", at("L9", "Echtzeit"), { scale: 1.8 }); tl.to("#s06-t .y", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L9", "Echtzeit") + .3); shake(at("L9", "Echtzeit"), 12);
-      pop("#s06-g2", at("L9", "Wetter"), { x: -120 }); pop("#s06-l2", at("L9", "Wetter") + .1);
+      pop("#s06-g2", at("L9", "Wetter"), { y: 120 }); pop("#s06-l2", at("L9", "Wetter") + .1);
       pop("#s06-g3", at("L9", "Wetter") + .25, { x: 120 }); pop("#s06-l3", at("L9", "Wetter") + .35);
-      pop("#s06-g1", at("L9", "Nacht"), { y: -120 }); pop("#s06-l1", at("L9", "Nacht") + .1);
+      pop("#s06-g1", at("L9", "Nacht"), { x: 120 }); pop("#s06-l1", at("L9", "Nacht") + .1);
       ["#s06-g0","#s06-g1","#s06-g2","#s06-g3"].forEach((g, i) => kb(g + " img", 1, 1.25));
       [["#s06-e1","Markt"],["#s06-e2","Feuerwerk"],["#s06-e3","Kino"]].forEach(([s,w],i) => { pop(s, at("L10", w), { y: -120, rotation: (i - 1) * 20 }); bob(s, at("L10", w), 10, 1 + i * .2); });
       pop("#s06-vm", at("L10", "viele"), { scale: 1.8 }); bob("#s06-vm", at("L10", "viele"), 10, 1.1);

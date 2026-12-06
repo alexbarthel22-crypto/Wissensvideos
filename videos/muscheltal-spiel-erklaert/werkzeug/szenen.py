@@ -67,12 +67,12 @@ S["s01"] = scene("s01", """
       <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,40,.92) 0%,rgba(8,16,40,.55) 30%,rgba(8,16,40,.05) 52%,rgba(8,16,40,.15) 72%,rgba(8,16,40,.85) 100%)"></div>
       <div style="position:absolute;inset:0;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.55)"></div>
       <div id="s01-ray" style="position:absolute;left:-500px;top:-400px;width:2080px;height:2080px;mix-blend-mode:screen;background:conic-gradient(from 0deg, transparent 0 20deg, rgba(255,90,168,.18) 20deg 28deg, transparent 28deg 64deg, rgba(95,232,255,.16) 64deg 72deg, transparent 72deg 112deg, rgba(255,210,63,.16) 112deg 120deg, transparent 120deg 360deg);border-radius:50%"></div>
-      <div class="pill" id="s01-live" style="left:50%;top:120px;transform:translateX(-50%);background:rgba(8,16,40,.85);color:#fff;border:4px solid #ff4b5c;font-size:40px"><span id="s01-dot" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#ff4b5c;margin-right:12px;vertical-align:middle"></span>LIVE · <span id="s01-wl">☀️ TAG</span></div>
-      <div class="lbl" id="s01-w" style="top:170px;font-size:230px"><span class="r" style="display:inline-block;text-shadow:0 0 70px rgba(255,75,92,.85)">WARTE!</span></div>
-      <div class="lbl" style="top:420px;font-size:88px;white-space:nowrap;left:0;right:0">DU KANNST TEIL VON</div>
-      <div class="lbl" style="top:528px;font-size:86px;white-space:nowrap;left:0;right:0"><span class="g" id="s01-gg" style="display:inline-block;text-shadow:0 0 60px rgba(126,240,154,.8)">ETWAS GANZ GROSSEM</span></div>
-      <div class="lbl" style="top:640px;font-size:88px;white-space:nowrap;left:0;right:0">WERDEN – <span class="y" id="s01-bd" style="display:inline-block;text-shadow:0 0 50px rgba(255,210,63,.85)">BLEIB DRAN!</span> 👀</div>
-      <div id="s01-ph" style="position:absolute;left:320px;width:440px;top:900px;height:780px;border-radius:64px;border:14px solid #111;background:#111;box-shadow:0 0 0 5px #666, 0 40px 90px rgba(0,0,0,.65), 0 0 140px rgba(95,232,255,.45);overflow:hidden">
+      <div class="pill" id="s01-live" style="left:50%;top:230px;transform:translateX(-50%);background:rgba(8,16,40,.85);color:#fff;border:4px solid #ff4b5c;font-size:40px"><span id="s01-dot" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#ff4b5c;margin-right:12px;vertical-align:middle"></span>LIVE · <span id="s01-wl">☀️ TAG</span></div>
+      <div class="lbl" id="s01-w" style="top:330px;font-size:190px"><span class="r" style="display:inline-block;text-shadow:0 0 70px rgba(255,75,92,.85)">WARTE!</span></div>
+      <div class="lbl" style="top:560px;font-size:80px;white-space:nowrap;left:0;right:0">DU KANNST TEIL VON</div>
+      <div class="lbl" style="top:675px;font-size:80px;white-space:nowrap;left:0;right:0"><span class="g" id="s01-gg" style="display:inline-block;text-shadow:0 0 60px rgba(126,240,154,.8)">ETWAS GANZ GROSSEM</span></div>
+      <div class="lbl" style="top:790px;font-size:80px;white-space:nowrap;left:0;right:0">WERDEN – <span class="y" id="s01-bd" style="display:inline-block;text-shadow:0 0 50px rgba(255,210,63,.85)">BLEIB DRAN!</span> 👀</div>
+      <div id="s01-ph" style="position:absolute;left:340px;width:400px;top:940px;height:720px;border-radius:64px;border:14px solid #111;background:#111;box-shadow:0 0 0 5px #666, 0 40px 90px rgba(0,0,0,.65), 0 0 140px rgba(95,232,255,.45);overflow:hidden">
         <img id="s01-pi" src="assets/img/palast.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
         <div style="position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(#000a,transparent)"></div>
         <div style="position:absolute;left:22px;bottom:30px;font:900 36px 'Lilita One',sans-serif;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">@muscheltal</div>
@@ -80,7 +80,7 @@ S["s01"] = scene("s01", """
       <div class="pill" id="s01-c1" style="left:40px;top:960px;background:#5fe8ff;font-size:44px">🎮 Browser-Spiel</div>
       <div class="pill" id="s01-c2" style="right:40px;top:1160px;background:#ffd23f;font-size:44px">🌦️ echtes Wetter</div>
       <div class="pill" id="s01-c3" style="left:40px;top:1370px;background:#ff5aa8;color:#fff;font-size:44px">🌙 Tag &amp; Nacht</div>
-      <div class="pill" id="s01-c4" style="right:40px;top:1580px;background:#7ef09a;font-size:44px">👑 ihr bestimmt</div>
+      <div class="pill" id="s01-c4" style="right:40px;top:1530px;background:#7ef09a;font-size:44px">👑 ihr bestimmt</div>
       <div id="s01-sp"></div>
       <div id="s01-fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
 """, """
@@ -126,6 +126,18 @@ S["s02"] = scene("s02", """
       tl.to("#s02-q .g", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L3", "einziehst") + .3);
       pop("#s02-e", at("L3", "zeig")); shake(at("L3", "Ende"), 10);
 """, 2)
+# s02b – Frage „Was ist Muschel-Tal eigentlich?“
+S["s02b"] = scene("s02b", """
+      <div class="card" id="s02b-k" style="left:120px;right:120px;top:560px;height:780px;opacity:.35"><img src="assets/img/haupt.jpg" style="filter:blur(3px)"></div>
+      <div class="lbl" id="s02b-q" style="top:1380px;font-size:300px"><span class="y">?</span></div>
+      <div id="s02b-qq"></div>
+""", """
+      pop("#s02b-k", 0, { scale: .9 }); kb("#s02b-k img", 1, 1.2);
+      pop("#s02b-q", at("L3q", "eigentlich"), { scale: 2.4, rotation: -30 }); tl.to("#s02b-q", { rotation: 12, duration: .25, yoyo: true, repeat: 5, ease: "sine.inOut" }, at("L3q", "eigentlich") + .3);
+      const qq = document.querySelector("#s02b-qq"), r = rng(21);
+      for (let i = 0; i < 8; i++) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); e.textContent = "?"; e.style.cssText = "position:absolute;font:400 " + (70 + r() * 70) + "px 'Lilita One',sans-serif;color:" + ["#ffd23f","#ff5aa8","#5fe8ff","#7ef09a"][i % 4] + ";left:" + (100 + r() * 820) + "px;top:" + (600 + r() * 700) + "px;opacity:0"; qq.appendChild(e);
+        tl.fromTo(e, { opacity: 0, scale: .2, rotation: (r() - .5) * 60 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: "back.out(2)", immediateRender: false }, .05 + i * .1); tl.to(e, { y: -40, duration: .6, yoyo: true, repeat: 2, ease: "sine.inOut" }, .4 + i * .1); }
+""", 22)
 # s03 – Erkunden: Karte mit Fähre + Moped, dann Palast/Strandbar/Turm
 S["s03"] = scene("s03", """
       <svg class="abs" id="s03-m" style="left:0;top:500px" width="1080" height="1000" viewBox="0 0 1080 1000">
@@ -170,19 +182,22 @@ S["s04"] = scene("s04", """
 # s05 – Was man alles macht: 8 Kacheln (ohne Zahlen), springen rein und wackeln
 T = [("🎣","Angeln","L6","angeln"),("🧁","Backen","L6","backen"),("🎁","Geschenke","L6","Geschenke"),("🐾","Haustier","L7","Haustier"),
      ("🎮","Minispiele","L7","Minispiele"),("💼","Jobs","L8","Jobs"),("🏅","Erfolge","L8","Erfolge"),("🤫","Geheimnisse","L8","Geheimnisse")]
-tiles = "".join(f'<div class="tile" id="s05-t{i}" style="left:{70 if i%2==0 else 570}px;top:{500+(i//2)*230}px"><span class="ic">{e}</span><span>{n}</span></div>' for i,(e,n,_,_) in enumerate(T))
+T7 = T[:7]
+tiles = "".join(f'<div class="tile" id="s05-t{i}" style="left:{70 if i%2==0 else 570}px;top:{500+(i//2)*230}px"><span class="ic">{e}</span><span>{n}</span></div>' for i,(e,n,_,_) in enumerate(T7))
+tiles += '<div class="tile" id="s05-t7" style="left:570px;top:1190px;justify-content:center;background:linear-gradient(135deg,#7a3dff,#ff5aa8);color:#fff;font-size:58px;box-shadow:0 10px 0 rgba(0,0,0,.3),0 0 50px rgba(255,90,168,.7);border:5px solid #ffd23f">GEHEIMNISSE</div>'
+
 S["s05"] = scene("s05", tiles + """
-      <div id="s05-glow" style="position:absolute;left:540px;top:1170px;width:480px;height:240px;border-radius:40px;box-shadow:0 0 80px 20px #ffd23f;opacity:0"></div>
+      <div id="s05-glow" style="position:absolute;left:570px;top:1190px;width:440px;height:200px;border-radius:34px;box-shadow:0 0 90px 24px #ff5aa8;opacity:0"></div>
 """, "".join(f"""
-      pop("#s05-t{i}", at("{l}", "{w}"), {{ x: {-200 if i%2==0 else 200}, rotation: {-14 if i%2==0 else 14} }});
-      tl.to("#s05-t{i} .ic", {{ rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("{l}", "{w}")) / .35) - 2), ease: "sine.inOut" }}, at("{l}", "{w}") + .4);""" for i,(_,_,l,w) in enumerate(T)) + """
-      tl.fromTo("#s05-glow", { opacity: 0 }, { opacity: 1, duration: .3, yoyo: true, repeat: 3, immediateRender: false }, at("L8", "Geheimnisse"));
+      pop("#s05-t{i}", at("{l}", "{w}"), {{ x: {-200 if i%2==0 else 200}, rotation: {0 if i==7 else (-14 if i%2==0 else 14)} }});
+      if ({i} < 7) tl.to("#s05-t{i} .ic", {{ rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("{l}", "{w}")) / .35) - 2), ease: "sine.inOut" }}, at("{l}", "{w}") + .4);""" for i,(_,_,l,w) in enumerate(T)) + """
+      tl.fromTo("#s05-glow", { opacity: 0 }, { opacity: 1, duration: .3, yoyo: true, repeat: 5, immediateRender: false }, at("L8", "Geheimnisse") + .2); tl.to("#s05-t7", { scale: 1.08, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut" }, at("L8", "Geheimnisse") + .4);
       shake(at("L8", "Geheimnisse"), 12);
 """, 5)
 # s06 – jeden Tag anders: Tag/Nacht-Scheibe, Event-Karten, Wunsch → Bau
 S["s06"] = scene("s06", """
       <div id="s06-grid" style="position:absolute;left:90px;right:90px;top:500px;height:500px">
-        <div class="card" id="s06-g0" style="left:0;top:0;width:440px;height:230px"><img src="assets/img/wx_tag.jpg"></div>
+        <div class="card" id="s06-g0" style="left:0;top:0;width:440px;height:230px;opacity:0"><img src="assets/img/wx_tag.jpg"></div>
         <div class="card" id="s06-g1" style="right:0;top:0;width:440px;height:230px;opacity:0"><img src="assets/img/wx_nacht.jpg"></div>
         <div class="card" id="s06-g2" style="left:0;top:262px;width:440px;height:230px;opacity:0"><img src="assets/img/wx_regen.jpg"></div>
         <div class="card" id="s06-g3" style="right:0;top:262px;width:440px;height:230px;opacity:0"><img src="assets/img/wx_schnee.jpg"></div>
@@ -204,11 +219,11 @@ S["s06"] = scene("s06", """
       <div class="pill" id="s06-k2" style="right:60px;top:1380px;font-size:58px;opacity:0;background:#ffd23f">🗳️ Abstimmungen</div>
       <div class="pill" id="s06-k3" style="left:25%;top:1530px;font-size:58px;transform:translateX(-50%);opacity:0;background:#7ef09a">🎉 Events</div>
 """, """
-      pop("#s06-g0", 0, { scale: .7 }); pop("#s06-l0", .2);
+      pop("#s06-g0", at("L9", "Tag"), { x: -120 }); pop("#s06-l0", at("L9", "Tag") + .1);
       pop("#s06-t", at("L9", "Echtzeit"), { scale: 1.8 }); tl.to("#s06-t .y", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L9", "Echtzeit") + .3); shake(at("L9", "Echtzeit"), 12);
-      pop("#s06-g2", at("L9", "Wetter"), { x: -120 }); pop("#s06-l2", at("L9", "Wetter") + .1);
+      pop("#s06-g2", at("L9", "Wetter"), { y: 120 }); pop("#s06-l2", at("L9", "Wetter") + .1);
       pop("#s06-g3", at("L9", "Wetter") + .25, { x: 120 }); pop("#s06-l3", at("L9", "Wetter") + .35);
-      pop("#s06-g1", at("L9", "Nacht"), { y: -120 }); pop("#s06-l1", at("L9", "Nacht") + .1);
+      pop("#s06-g1", at("L9", "Nacht"), { x: 120 }); pop("#s06-l1", at("L9", "Nacht") + .1);
       ["#s06-g0","#s06-g1","#s06-g2","#s06-g3"].forEach((g, i) => kb(g + " img", 1, 1.25));
       [["#s06-e1","Markt"],["#s06-e2","Feuerwerk"],["#s06-e3","Kino"]].forEach(([s,w],i) => { pop(s, at("L10", w), { y: -120, rotation: (i - 1) * 20 }); bob(s, at("L10", w), 10, 1 + i * .2); });
       pop("#s06-vm", at("L10", "viele"), { scale: 1.8 }); bob("#s06-vm", at("L10", "viele"), 10, 1.1);
@@ -219,21 +234,25 @@ S["s06"] = scene("s06", """
       tl.to("#s06-ib .y", { scale: 1.25, duration: .25, yoyo: true, repeat: 5 }, at("L11", "bestimmt") + .3);
       [["#s06-k1","Kommentaren"],["#s06-k2","Abstimmungen"],["#s06-k3","Events"]].forEach(([s,w],i) => { pop(s, at("L11", w), { y: 150, rotation: (i - 1) * 18 }); bob(s, at("L11", w), 12, 1 + i * .2); });
 """, 6)
-# s07 – Geheimnis Weltenbaum
+# s07 – Karte mit allen Inseln, jede auf ihrem Wort markiert
 S["s07"] = scene("s07", """
-      <div class="card" id="s07-w" style="left:110px;right:110px;top:520px;height:820px"><img src="assets/img/wb.jpg"></div>
-      <div id="s07-q"></div>
-      <div class="lbl" id="s07-x" style="top:1400px;font-size:150px;opacity:0"><span class="r">???</span></div>
-      <div class="stamp" id="s07-s" style="left:150px;top:1580px;font-size:96px">KEINER WEISS ES</div>
+      <div class="card" id="s07-k" style="left:60px;right:60px;top:470px;height:1082px"><img id="s07-ki" src="assets/img/karte_alle.jpg" style="transform-origin:30% 35%"></div>
+      <div id="s07-r1" style="position:absolute;left:150px;top:730px;width:250px;height:250px;border-radius:50%;border:10px solid #ffd23f;box-shadow:0 0 40px #ffd23f;opacity:0"></div>
+      <div class="pill" id="s07-p1" style="left:90px;top:990px;opacity:0">🏰 Haupt-Insel</div>
+      <div id="s07-r2" style="position:absolute;left:440px;top:950px;width:390px;height:390px;border-radius:50%;border:10px solid #7ef09a;box-shadow:0 0 40px #7ef09a;opacity:0"></div>
+      <div class="pill" id="s07-p2" style="left:430px;top:1340px;opacity:0;background:#7ef09a">🥥 Kokos-Küste</div>
+      <div id="s07-r3" style="position:absolute;left:620px;top:640px;width:160px;height:160px;border-radius:50%;border:9px solid #ff5aa8;box-shadow:0 0 40px #ff5aa8;opacity:0"></div>
+      <div class="pill" id="s07-p3" style="left:520px;top:560px;opacity:0;background:#ff5aa8;color:#fff">🫧 Sunken Pearl</div>
+      <div id="s07-r4" style="position:absolute;left:900px;top:680px;width:150px;height:150px;border-radius:50%;border:9px solid #5fe8ff;box-shadow:0 0 40px #5fe8ff;opacity:0"></div>
+      <div class="pill" id="s07-p4" style="right:40px;top:840px;opacity:0;background:#5fe8ff">🌳 Weltenbaum</div>
+      <div class="pill" id="s07-p5" style="left:50%;top:1600px;transform:translateX(-50%);opacity:0;background:#fff">🔒 neue Inseln kommen!</div>
 """, """
-      pop("#s07-w", 0, { scale: .85 }); kb("#s07-w img", 1.05, 1.35);
-      const qq = document.querySelector("#s07-q"), r = rng(5);
-      for (let i = 0; i < 9; i++) { const e = document.createElement("div"); e.textContent = i % 3 ? "✨" : "❓"; e.setAttribute("data-layout-ignore", ""); e.style.cssText = "position:absolute;font-size:" + (60 + r() * 50) + "px;left:" + (160 + r() * 700) + "px;top:" + (600 + r() * 600) + "px;opacity:0"; qq.appendChild(e);
-        tl.fromTo(e, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .3, immediateRender: false }, at("L12", "Baum") + i * .12);
-        tl.to(e, { y: -60, duration: 1, yoyo: true, repeat: 3, ease: "sine.inOut" }, at("L12", "Baum") + .3 + i * .12); }
-      pop("#s07-x", at("L12", "kann"), { scale: 2.2 }); tl.to("#s07-x", { scale: 1.15, duration: .25, yoyo: true, repeat: 5 }, at("L12", "kann") + .4);
-      tl.fromTo("#s07-s", { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: -9, duration: .22, ease: "power4.in", immediateRender: false }, at("L12", "keiner") - .05);
-      shake(at("L12", "keiner") + .17, 18);
+      pop("#s07-k", 0, { scale: .85 }); tl.fromTo("#s07-ki", { scale: 1.25 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 0); tl.to("#s07-ki", { scale: 1.06, duration: Math.max(.5, D - 1.4), ease: "none" }, 1.4);
+      const M = [["1","L12","Haupt"],["2","L12b","Kokos"],["3","L12c","Sunken"],["4","L12d","Weltenbaum"]];
+      M.forEach(([n,l,w]) => { tl.fromTo("#s07-r" + n, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false }, at(l, w) - .05);
+        tl.to("#s07-r" + n, { scale: 1.08, duration: .4, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(l, w) + .3);
+        pop("#s07-p" + n, at(l, w) + .05, { scale: 1.6 }); bob("#s07-p" + n, at(l, w), 8, 1.1); });
+      pop("#s07-p5", at("L12d", "neue"), { scale: 1.8 }); shake(at("L12d", "neue"), 10);
 """, 7)
 # s08 – Auflösung: So ziehst du ein (3 Schritte) + großes Spiel
 S["s08"] = scene("s08", """

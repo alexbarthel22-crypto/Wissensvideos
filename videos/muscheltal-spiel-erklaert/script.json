@@ -79,6 +79,24 @@
    ]
   },
   {
+   "id": "s02b",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L3q",
+     "tag": "[curious]",
+     "text": "Aber was ist *p:Muschel-Tal / *y:eigentlich?"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh-short",
+     "at": "L3q:eigentlich",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
    "id": "s03",
    "tag": "",
    "lines": [
@@ -193,7 +211,7 @@
     {
      "id": "L9",
      "tag": "[excited]",
-     "text": "Und das Krasse: / Alles läuft in *y:Echtzeit, / mit echtem *y:Wetter / und *y:Tag und *y:Nacht."
+     "text": "Und das Krasse: / Alles läuft in *y:Echtzeit, / mit *y:Tag und *y:Nacht / und echtem *y:Wetter."
     },
     {
      "id": "L10",
@@ -227,21 +245,6 @@
      "volume": 0.5
     },
     {
-     "name": "impact-bass-2",
-     "at": "L9:Echtzeit",
-     "volume": 0.5
-    },
-    {
-     "name": "pop",
-     "at": "L9:Wetter",
-     "volume": 0.4
-    },
-    {
-     "name": "pop",
-     "at": "L9:Nacht",
-     "volume": 0.4
-    },
-    {
      "name": "pop",
      "at": "L10:Markt",
      "volume": 0.4
@@ -260,6 +263,26 @@
      "name": "pop",
      "at": "L10:viele",
      "volume": 0.4
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L9:Echtzeit",
+     "volume": 0.5
+    },
+    {
+     "name": "pop",
+     "at": "L9:Tag",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L9:Nacht",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L9:Wetter",
+     "volume": 0.4
     }
    ]
   },
@@ -269,15 +292,53 @@
    "lines": [
     {
      "id": "L12",
-     "tag": "[whispers]",
-     "text": "Und auf einer Insel / wächst ein *g:Baum. / Was er *r:kann? / Weiß noch *r:keiner."
+     "tag": "[excited]",
+     "text": "Und das ist die *y:Karte: / die *y:Haupt-Insel mit dem *y:Palast,"
+    },
+    {
+     "id": "L12b",
+     "text": "die *g:Kokos-Küste / mit Strand und *g:Golden_Pearl|Golden_Pörl,"
+    },
+    {
+     "id": "L12c",
+     "text": "*p:Sunken_Pearl|Sanken_Pörl, / der Turm mitten im Meer,"
+    },
+    {
+     "id": "L12d",
+     "tag": "[mischievously]",
+     "text": "und die *g:Weltenbaum-Insel. / Mit mehr Followern / kommen *y:neue Inseln dazu!"
     }
    ],
    "sfx": [
     {
+     "name": "whoosh-short",
+     "at": "L12:Karte",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L12:Haupt",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L12b:Kokos",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L12c:Sunken",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L12d:Weltenbaum",
+     "volume": 0.4
+    },
+    {
      "name": "impact-bass-2",
-     "at": "L12:keiner",
-     "volume": 0.5
+     "at": "L12d:neue",
+     "volume": 0.45
     }
    ]
   },
@@ -293,7 +354,7 @@
     },
     {
      "id": "L14",
-     "text": "Folg *y:@muscheltal|ät_muscheltal / und du bekommst / eine *y:Hütte / mit deinem *y:Namen!"
+     "text": "Folg *y:mir, also *y:Muscheltal, / und du bekommst / eine *y:Hütte / mit deinem *y:Namen!"
     },
     {
      "id": "L15",
@@ -303,14 +364,14 @@
    ],
    "sfx": [
     {
-     "name": "notification",
-     "at": "L14:Folg",
-     "volume": 0.5
-    },
-    {
      "name": "impact-bass-1",
      "at": "L15:online",
      "volume": 0.55
+    },
+    {
+     "name": "notification",
+     "at": "L14:Folg",
+     "volume": 0.5
     }
    ]
   }

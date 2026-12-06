@@ -25,10 +25,16 @@
       <div class="bgx" id="s07-bg"></div>
       <div class="bub" id="s07-b0" style="left:391px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s07-b1" style="left:528px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s07-b2" style="left:665px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s07-b3" style="left:802px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s07-b4" style="left:939px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s07-b5" style="left:76px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s07-b6" style="left:213px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s07-b7" style="left:350px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s07-b8" style="left:487px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s07-b9" style="left:624px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s07-b10" style="left:761px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s07-b11" style="left:898px;top:2171px;width:53px;height:53px"></div>
 
-      <div class="card" id="s07-w" style="left:110px;right:110px;top:520px;height:820px"><img src="assets/img/wb.jpg"></div>
-      <div id="s07-q"></div>
-      <div class="lbl" id="s07-x" style="top:1400px;font-size:150px;opacity:0"><span class="r">???</span></div>
-      <div class="stamp" id="s07-s" style="left:150px;top:1580px;font-size:96px">KEINER WEISS ES</div>
+      <div class="card" id="s07-k" style="left:60px;right:60px;top:470px;height:1082px"><img id="s07-ki" src="assets/img/karte_alle.jpg" style="transform-origin:30% 35%"></div>
+      <div id="s07-r1" style="position:absolute;left:150px;top:730px;width:250px;height:250px;border-radius:50%;border:10px solid #ffd23f;box-shadow:0 0 40px #ffd23f;opacity:0"></div>
+      <div class="pill" id="s07-p1" style="left:90px;top:990px;opacity:0">🏰 Haupt-Insel</div>
+      <div id="s07-r2" style="position:absolute;left:440px;top:950px;width:390px;height:390px;border-radius:50%;border:10px solid #7ef09a;box-shadow:0 0 40px #7ef09a;opacity:0"></div>
+      <div class="pill" id="s07-p2" style="left:430px;top:1340px;opacity:0;background:#7ef09a">🥥 Kokos-Küste</div>
+      <div id="s07-r3" style="position:absolute;left:620px;top:640px;width:160px;height:160px;border-radius:50%;border:9px solid #ff5aa8;box-shadow:0 0 40px #ff5aa8;opacity:0"></div>
+      <div class="pill" id="s07-p3" style="left:520px;top:560px;opacity:0;background:#ff5aa8;color:#fff">🫧 Sunken Pearl</div>
+      <div id="s07-r4" style="position:absolute;left:900px;top:680px;width:150px;height:150px;border-radius:50%;border:9px solid #5fe8ff;box-shadow:0 0 40px #5fe8ff;opacity:0"></div>
+      <div class="pill" id="s07-p4" style="right:40px;top:840px;opacity:0;background:#5fe8ff">🌳 Weltenbaum</div>
+      <div class="pill" id="s07-p5" style="left:50%;top:1600px;transform:translateX(-50%);opacity:0;background:#fff">🔒 neue Inseln kommen!</div>
 
     </div>
   </div>
@@ -43,14 +49,12 @@
       tl.fromTo("#s07-bg", { scale: 1, rotation: 0 }, { scale: 1.08, rotation: 2, duration: D, ease: "none" }, 0);
       for (let i = 0; i < 12; i++) tl.to("#s07-b" + i, { y: -2300, x: (i % 2 ? 40 : -40), duration: 4 + (i % 4), ease: "none", repeat: 3 }, (i * .37) % 2.5);
 
-      pop("#s07-w", 0, { scale: .85 }); kb("#s07-w img", 1.05, 1.35);
-      const qq = document.querySelector("#s07-q"), r = rng(5);
-      for (let i = 0; i < 9; i++) { const e = document.createElement("div"); e.textContent = i % 3 ? "✨" : "❓"; e.setAttribute("data-layout-ignore", ""); e.style.cssText = "position:absolute;font-size:" + (60 + r() * 50) + "px;left:" + (160 + r() * 700) + "px;top:" + (600 + r() * 600) + "px;opacity:0"; qq.appendChild(e);
-        tl.fromTo(e, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .3, immediateRender: false }, at("L12", "Baum") + i * .12);
-        tl.to(e, { y: -60, duration: 1, yoyo: true, repeat: 3, ease: "sine.inOut" }, at("L12", "Baum") + .3 + i * .12); }
-      pop("#s07-x", at("L12", "kann"), { scale: 2.2 }); tl.to("#s07-x", { scale: 1.15, duration: .25, yoyo: true, repeat: 5 }, at("L12", "kann") + .4);
-      tl.fromTo("#s07-s", { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: -9, duration: .22, ease: "power4.in", immediateRender: false }, at("L12", "keiner") - .05);
-      shake(at("L12", "keiner") + .17, 18);
+      pop("#s07-k", 0, { scale: .85 }); tl.fromTo("#s07-ki", { scale: 1.25 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 0); tl.to("#s07-ki", { scale: 1.06, duration: Math.max(.5, D - 1.4), ease: "none" }, 1.4);
+      const M = [["1","L12","Haupt"],["2","L12b","Kokos"],["3","L12c","Sunken"],["4","L12d","Weltenbaum"]];
+      M.forEach(([n,l,w]) => { tl.fromTo("#s07-r" + n, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false }, at(l, w) - .05);
+        tl.to("#s07-r" + n, { scale: 1.08, duration: .4, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(l, w) + .3);
+        pop("#s07-p" + n, at(l, w) + .05, { scale: 1.6 }); bob("#s07-p" + n, at(l, w), 8, 1.1); });
+      pop("#s07-p5", at("L12d", "neue"), { scale: 1.8 }); shake(at("L12d", "neue"), 10);
 
       tl.to("#s07-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, D - 0.18);
       window.__timelines["s07"] = tl;
