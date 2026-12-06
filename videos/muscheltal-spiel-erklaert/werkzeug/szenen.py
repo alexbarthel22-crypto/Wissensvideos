@@ -9,6 +9,7 @@ CSS = r"""
 .bgx { position:absolute; inset:-60px; background: radial-gradient(1100px 1000px at 50% 52%, #1f6aa0 0%, #123a6b 45%, #0b1a3a 100%); }
 .bub { position:absolute; border-radius:50%; border:4px solid rgba(255,255,255,.35); background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.35), rgba(255,255,255,.04) 60%); }
 .card { position:absolute; border-radius:38px; overflow:hidden; border:9px solid #fff; background:#fff; box-shadow:0 18px 0 rgba(0,0,0,.28), 0 0 70px rgba(95,232,255,.35); }
+.gpf { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
 .card img { display:block; width:100%; height:100%; object-fit:cover; transform-origin:50% 50%; }
 .lbl { position:absolute; left:40px; right:40px; text-align:center; font-family:'Lilita One',sans-serif; color:#fff; line-height:.98; -webkit-text-stroke:14px #0b1a3a; paint-order:stroke fill; }
 .y { color:#ffd23f; } .p { color:#ff5aa8; } .g { color:#7ef09a; } .t { color:#5fe8ff; } .r { color:#ff4b5c; }
@@ -167,28 +168,28 @@ S["s02b"] = scene("s02b", """
       for (let i = 0; i < 8; i++) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); e.textContent = "?"; e.style.cssText = "position:absolute;font:400 " + (70 + r() * 70) + "px 'Lilita One',sans-serif;color:" + ["#ffd23f","#ff5aa8","#5fe8ff","#7ef09a"][i % 4] + ";left:" + (100 + r() * 820) + "px;top:" + (600 + r() * 700) + "px;opacity:0"; qq.appendChild(e);
         tl.fromTo(e, { opacity: 0, scale: .2, rotation: (r() - .5) * 60 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: "back.out(2)", immediateRender: false }, .05 + i * .1); tl.to(e, { y: -40, duration: .6, yoyo: true, repeat: 2, ease: "sine.inOut" }, .4 + i * .1); }
 """, 22)
-# s03 – Erkunden: Karte mit Fähre + Moped, dann Palast/Strandbar/Turm
+# s03 – echte Spielszenen: Figur läuft, Moped, Fähre (Bildfolge aus dem Spiel, 20 Bilder/s) im Handy-Rahmen
+NA, NB, NC = 56, 24, 20
+GP = "".join(f'<img class="gpf" id="s03-{k}{n:03d}" src="assets/img/gp/{k}{n:03d}.jpg">' for k, N in (("a", NA), ("b", NB), ("c", NC)) for n in range(1, N + 1))
 S["s03"] = scene("s03", """
-      <svg class="abs" id="s03-m" style="left:0;top:500px" width="1080" height="1000" viewBox="0 0 1080 1000">
-        <path id="s03-f" d="M260 420 C400 330 560 320 640 220 C700 150 820 150 900 200 M260 420 C330 560 500 620 640 680" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="26 20" stroke-linecap="round" opacity="0"/>
-        <g id="s03-i1"><circle cx="260" cy="420" r="130" fill="#7ed957" stroke="#f3dca0" stroke-width="22"/><text x="260" y="420" text-anchor="middle" font-size="90">🏰</text></g>
-        <g id="s03-i2"><circle cx="640" cy="680" r="150" fill="#a8d98a" stroke="#f3dca0" stroke-width="22"/><text x="640" y="700" text-anchor="middle" font-size="96">🥥</text></g>
-        <g id="s03-i3"><circle cx="640" cy="220" r="70" fill="#f7cdb8" stroke="#d9a63a" stroke-width="12"/><text x="640" y="245" text-anchor="middle" font-size="64">🫧</text></g>
-        <g id="s03-i4"><circle cx="900" cy="200" r="80" fill="#7ed957" stroke="#f3dca0" stroke-width="14"/><text x="900" y="225" text-anchor="middle" font-size="70">🌳</text></g>
-        <text id="s03-boot" x="0" y="0" font-size="80" opacity="0">⛴️</text>
-        <text id="s03-mo" x="120" y="470" font-size="80" opacity="0">🛵</text>
-        <text id="s03-fig" x="200" y="380" font-size="84" opacity="0">🚶</text>
-      </svg>
+      <div id="s03-ph" style="position:absolute;left:215px;width:650px;top:470px;height:1000px;border-radius:70px;border:16px solid #111;background:#111;box-shadow:0 0 0 6px #555,0 40px 90px rgba(0,0,0,.55),0 0 120px rgba(95,232,255,.45);overflow:hidden">
+        """ + GP + """
+        <div style="position:absolute;inset:0;box-shadow:inset 0 0 50px rgba(0,0,0,.35)"></div>
+      </div>
+      <div class="pill" id="s03-m1" style="left:40px;top:560px;background:#7ef09a;font-size:52px;opacity:0">🚶 Laufen</div>
+      <div class="pill" id="s03-m2" style="right:40px;top:860px;background:#ffd23f;font-size:52px;opacity:0">🛵 Moped</div>
+      <div class="pill" id="s03-m3" style="left:40px;top:1160px;background:#5fe8ff;font-size:52px;opacity:0">⛴️ Fähre</div>
 """, """
-      ["#s03-i1","#s03-i2","#s03-i3","#s03-i4"].forEach((s,i) => { tl.fromTo(s, { opacity: 0, scale: .2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2)", immediateRender: i ? false : true }, Math.max(0, at("L4", "Inseln") - .5 + i*.12)); });
-      tl.to(["#s03-i1","#s03-i2","#s03-i3","#s03-i4"], { y: -10, duration: .9, yoyo: true, repeat: 7, ease: "sine.inOut", stagger: .2 }, .6);
-      pop("#s03-fig", at("L4", "Figur")); tl.to("#s03-fig", { attr: { x: 330 }, duration: 1.2, ease: "none" }, at("L4", "Figur"));
-      tl.to("#s03-mo", { opacity: 1, duration: .1 }, at("L4", "Moped")); tl.fromTo("#s03-mo", { attr: { x: 60 } }, { attr: { x: 520 }, duration: 1.1, ease: "power1.in", immediateRender: false }, at("L4", "Moped"));
-      tl.to("#s03-f", { opacity: .9, duration: .2 }, at("L4", "Fähre") - .1);
-      tl.fromTo("#s03-f", { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.6, ease: "none", immediateRender: false }, at("L4", "Fähre") - .1);
-      const path = document.querySelector("#s03-f"), boot = document.querySelector("#s03-boot"), PL = path.getTotalLength() * .42, PP = [...Array(41).keys()].map(i => path.getPointAtLength(PL * i / 40)), bp = { t: 0 };
-      tl.to(boot, { opacity: 1, duration: .15 }, at("L4", "Fähre"));
-      tl.to(bp, { t: 1, duration: 1.8, ease: "power1.inOut", onUpdate: () => { const f = bp.t * 40, i = Math.min(39, Math.floor(f)), u = f - i, a = PP[i], b = PP[i + 1]; boot.setAttribute("x", a.x + (b.x - a.x) * u - 40); boot.setAttribute("y", a.y + (b.y - a.y) * u + 25); } }, at("L4", "Fähre"));
+      tl.fromTo("#s03-ph", { rotationY: -25, scale: .8, opacity: 0, x: 120 }, { rotationY: 0, scale: 1, opacity: 1, x: 0, duration: .45, ease: "power3.out" }, 0);
+      tl.to("#s03-ph", { y: -14, rotation: 1.5, duration: 1, yoyo: true, repeat: Math.max(1, Math.floor(D / 1) - 1), ease: "sine.inOut" }, .45);
+      const seg = (k, N, t0, t1) => { for (let n = 1; n <= N; n++) { const t = t0 + (n - 1) / 20; if (t >= t1) break; const id = "#s03-" + k + String(n).padStart(3, "0"), te = Math.min(t1, t0 + n / 20); tl.set(id, { opacity: 1 }, t); if (n < N && te < t1) tl.set(id, { opacity: 0 }, te); else tl.set(id, { opacity: 0 }, t1); } };
+      const tM = at("L4", "Moped") - .1, tF = at("L4", "Fähre") - .15;
+      seg("a", 56, 0, tM); seg("b", 24, tM, tF); seg("c", 20, tF, D + .1);
+      tl.fromTo("#s03-ph", { filter: "brightness(1.8)" }, { filter: "brightness(1)", duration: .2, immediateRender: false }, tM);
+      tl.fromTo("#s03-ph", { filter: "brightness(1.8)" }, { filter: "brightness(1)", duration: .2, immediateRender: false }, tF);
+      pop("#s03-m1", at("L4", "läufst"), { x: -150, rotation: -12 }); bob("#s03-m1", at("L4", "läufst"), 10, 1);
+      pop("#s03-m2", at("L4", "Moped"), { x: 150, rotation: 12 }); bob("#s03-m2", at("L4", "Moped"), 10, 1);
+      pop("#s03-m3", at("L4", "Fähre"), { x: -150, rotation: -12 });
 """, 3)
 # s04 – Muscheln + Shop: Muschel dreht, Muscheln fliegen in den Shop, Kategorien hüpfen
 S["s04"] = scene("s04", """
