@@ -5912,21 +5912,23 @@ function draw(){/* Selbstheilung: ungültige Kamera-/Spielerwerte (NaN) zurücks
 let onScreen=true,last=0;
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{onScreen=e[0].isIntersecting;},{threshold:0}).observe($('hero'));
 // Bildrate passt sich dem Gerät an: bis 60 Bilder/s (auch auf 120-Hz-Displays max. 60), bei schwachen Geräten 30
-const FR={hi:true,ema:6,gap:16.7,lang:0};
+const FR={hi:true,ema:6,gap:16.7,lang:0,t:0};
 // 🎚️ Automatische Qualität (24.11.): jedes Gerät bekommt die beste Qualität, die es flüssig schafft.
 // Stufe 0 = beste (doppelte Auflösung, alle Effekte) … Stufe 4 = einfache Auflösung ohne teure Vollbild-Lichteffekte.
 // Alle 2 s wird gemessen: ruckelt es (< 27 Bilder/s), eine Stufe runter; läuft es mit Reserve flüssig (> 55 Bilder/s), nach 8 s wieder hoch.
 // Das Gerät merkt sich seine Stufe für den nächsten Besuch (startet dann gleich passend).
 var LITE=false;const QSTUF=[2,1.5,1.25,1,1];let QL=0;try{QL=Math.max(0,Math.min(4,+(localStorage.getItem('mt-ql')||0)));}catch(e){}
-const QM={t0:0,n:0,wechsel:0,lt:0};DPRMAX=QSTUF[QL];LITE=QL>=4;try{if(QL)resize();}catch(e){}function qSetz(l){QL=Math.max(0,Math.min(4,l));LITE=QL>=4;DPRMAX=QSTUF[QL];if(QL===0)PXMAX=5e6;try{localStorage.setItem('mt-ql',String(QL));}catch(e){}QM.wechsel=performance.now();resize();}
+const QM={t0:0,n:0,wechsel:0,lt:0,schlecht:0,gut:0};DPRMAX=QSTUF[QL];LITE=QL>=4;try{if(QL)resize();}catch(e){}function qSetz(l){QL=Math.max(0,Math.min(4,l));LITE=QL>=4;DPRMAX=QSTUF[QL];if(QL===0)PXMAX=5e6;try{localStorage.setItem('mt-ql',String(QL));}catch(e){}QM.wechsel=performance.now();resize();}
 function frAnpassen(n){/* Pausen (Karte nicht sichtbar, Tab im Hintergrund, Spiel) nicht als Ruckeln werten */if(!QM.t0||n-QM.lt>500){QM.t0=n;QM.n=0;QM.lt=n;return;}QM.lt=n;QM.n++;const el=n-QM.t0;if(el<2000)return;const f=QM.n*1000/el;QM.t0=n;QM.n=0;if(n<5000)return;/* Startphase nicht werten */
- if(f<27&&QL<4)qSetz(QL+1);else if(f>55&&FR.ema<8&&QL>0&&n-QM.wechsel>8000)qSetz(QL-1);}
+ /* 6.12.: stabiler – erst nach 2 Messungen in Folge (4 s) runter, nach einem Wechsel 6 s Ruhe; hoch erst nach 4 guten Messungen (8 s) */
+ if(f<27){QM.gut=0;QM.schlecht++;if(QM.schlecht>=2&&QL<4&&n-QM.wechsel>6000){QM.schlecht=0;qSetz(QL+1);}}else{QM.schlecht=0;if(f>55&&FR.ema<8){QM.gut++;if(QM.gut>=4&&QL>0&&n-QM.wechsel>15000){QM.gut=0;qSetz(QL-1);}}else QM.gut=0;}}
 // Fehler beim Zeichnen (z. B. Safari-Speicherlimit): Zwischenbilder freigeben und weiterzeichnen statt einzufrieren; einmal in der Statistik melden
 let ZFT=0,ZFN=0;/* kurze, lesbare Fehlerbeschreibung für die Statistik: Funktion + Grund */
 function fehlerKurz(err){const m=String(err&&err.message||err||'?'),fn=((String(err&&err.stack||'').match(/^\s*(?:at\s+)?([A-Za-z_$][\w$]*)/m)||String(err&&err.stack||'').match(/at ([A-Za-z_$][\w$]*)/)||[])[1]||'').slice(0,12);const g=/non-finite/i.test(m)?'NaN':/createPattern/i.test(m)?'Muster':/memory|allocation|too large/i.test(m)?'Speicher':m.replace(/Failed to execute|on .CanvasRenderingContext2D.|The provided|value is/gi,'').replace(/[^\p{L}\p{N}_:.\- &()]/gu,' ').replace(/\s+/g,' ').trim().slice(0,16);return (fn?fn+' ':'')+g;}
 function zeichenFehler(err){const n=performance.now();if(n-ZFT<1500)return;ZFT=n;ZFN++;try{sprAllesFrei();}catch(_){}try{if(ZFN<=3&&window.statEv)statEv('fehler: Z '+fehlerKurz(err).slice(0,30));}catch(_){}}
-function loop(n){requestAnimationFrame(loop);if(!onScreen||document.hidden||SPIELT)return;/* während eines Spiels ruht die Karte */const dt=n-last;if(dt<(FR.hi?13:30))return;if(dt<120)FR.gap=FR.gap*.9+dt*.1;last=n;T=TNOW();const a=performance.now();try{draw();feuerwerkZeichnen();sternZeichnen();}catch(err){zeichenFehler(err);}FR.ema=FR.ema*.9+(performance.now()-a)*.1;
- if(FR.hi&&(FR.ema>12||FR.gap>26))FR.hi=false;else if(!FR.hi&&FR.ema<8&&FR.gap<40)FR.hi=true;frAnpassen(n);}
+function loop(n){requestAnimationFrame(loop);if(!onScreen||document.hidden||SPIELT)return;/* während eines Spiels ruht die Karte */const dt=n-last;if(dt<(FR.hi?13:26))return;/* 6.12.: 26 statt 30 ms – kleine Taktschwankungen lassen sonst ein ganzes Bild aus */if(dt<120)FR.gap=FR.gap*.9+dt*.1;last=n;T=TNOW();const a=performance.now();try{draw();feuerwerkZeichnen();sternZeichnen();}catch(err){zeichenFehler(err);}FR.ema=FR.ema*.9+(performance.now()-a)*.1;
+ /* 6.12.: Wechsel 60↔30 Bilder/s frühestens nach 3 s – ständiges Umschalten wirkt wie Ruckeln */
+ if(n-FR.t>3000){if(FR.hi&&(FR.ema>12||FR.gap>26)){FR.hi=false;FR.t=n;}else if(!FR.hi&&FR.ema<8&&FR.gap<40){FR.hi=true;FR.t=n;}}frAnpassen(n);}
 if(!REDUCED)requestAnimationFrame(loop);
 // Neu zeichnen nach Verschieben/Zoomen: läuft die Animationsschleife, zeichnet sie das nächste Bild ohnehin (sonst doppelt gezeichnet → Ruckeln)
 let raf=0;function kick(){if(!REDUCED)return;if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});}
