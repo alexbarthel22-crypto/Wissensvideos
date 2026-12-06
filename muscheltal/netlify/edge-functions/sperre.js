@@ -116,6 +116,7 @@ export default async (req, context) => {
   }
   const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + COOKIE + "=([0-9a-f]{64})"));
   if (m && gleich(m[1], token)) {
+    if (url.searchParams.has("vorschau")) return html(seite(false, url.searchParams.get("n")).replace('<form method="get" action="/">', '<form method="get" action="/"><input type="hidden" name="vorschau" value="1">'));// 6.12.: Betreiber sieht die Sperrseite (ohne Zählung)
     const r = await context.next();
     const h = new Headers(r.headers);
     // Programmcode (app.<hash>.js, Name ändert sich bei jeder Änderung) und Musik dürfen im Browser bleiben – sonst lädt jeder Besuch alles neu
