@@ -115,6 +115,12 @@
           "text": "Nicht gefunden? / Dann *y:folg mir – / und bald steht *y:dein Name hier.",
           "pause": 0.15,
           "tag": "[warmly]"
+        },
+        {
+          "id": "L14",
+          "text": "Geheimtipp: / Auf *y:muscheltal.de|Muscheltal_punkt_de / siehst du *y:jetzt schon, / wo du wohnst.",
+          "pause": 0.3,
+          "tag": "[whispers]"
         }
       ],
       "sfx": [
@@ -247,6 +253,16 @@
           "name": "fs_pop",
           "at": "s01+49.84",
           "volume": 0.3
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+55.72",
+          "volume": 0.3
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+58.94",
+          "volume": 0.35
         },
         {
           "name": "fs_pop",

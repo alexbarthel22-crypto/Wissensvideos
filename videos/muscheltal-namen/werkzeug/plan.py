@@ -31,7 +31,8 @@ B=[(0,[[-120,95,330],[-200,0,120]],[[-150,82,300],[-210,0,120]],42,.4),
    (st('L11')-.02,{'c':[GX,8,GZ],'a0':-1.1,'a1':.6,'r0':85,'r1':55,'h0':32,'h1':20},None,42,.35),
    (w('L12','1.000')-.04,[[GX-12,20,GZ+58],[GX,9,GZ]],[[GX-8,17,GZ+44],[GX,9,GZ]],42,.15),
    (w('L12','170')-.04,[[GX-8,17,GZ+44],[GX,9,GZ]],[[GX+200,260,GZ+420],[KX-120,0,KZ]],42,.5),
-   (st('L13')-.02,STR,[[-120,140,380],[-200,0,120]],42,.6)]
+   (st('L13')-.02,STR,[[-120,140,380],[-200,0,120]],42,.6),
+   (w('L14','wo')-.1,[[-120,140,380],[-200,0,120]],STR,42,.4)]
 shots=[({"t":round(max(0,t),3),"orb":a,"a":[a["c"],a["c"]],"b":[a["c"],a["c"]]} if isinstance(a,dict) else {"t":round(max(0,t),3),"a":a,"b":b})|{"f":f,"ts":ts} for t,a,b,f,ts in B]
 (P/'werkzeug/shots.json').write_text(json.dumps(shots,indent=0))
 (P/'werkzeug/bau.json').write_text('{}')
@@ -44,7 +45,7 @@ ev('impact-bass-1','L5','830',.4);ev('impact-bass-1','L5','489',.35);ev('fs_pop'
 ev('fs_pop','L7','palast',.3);ev('fs_pop','L7','strand',.3);ev('fs_pop','L8','kokos',.25);ev('impact-bass-1','L8','341',.35)
 ev('impact-bass-1','L9','schneller',.5);ev('fs_pop','L10','hütte',.3);ev('fs_pop','L10','name',.3);ev('impact-bass-1','L10','830',.4);ev('sparkle','L10','830',.3)
 ev('sparkle','L11','goldene',.4);ev('bell','L11','fehlt',.3);ev('impact-bass-1','L12','1.000',.5);ev('bell','L12','1.000',.3);ev('fs_pop','L12','170',.3)
-ev('fs_pop','L13','folg',.3);ev('bell','L13','dein',.3);ev('sparkle','L13','dein',.35)
+ev('fs_pop','L14','geheimtipp',.3);ev('sparkle','L14','wo',.35);ev('fs_pop','L13','folg',.3);ev('bell','L13','dein',.3);ev('sparkle','L13','dein',.35)
 S=json.loads((P/'script.json').read_text());S['scenes'][0]['sfx']=sf
 (P/'script.json').write_text(json.dumps(S,ensure_ascii=False,indent=2))
 print('Shots',len(shots),'Ende',round(en('L13'),2))
