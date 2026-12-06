@@ -21,7 +21,7 @@ D=dict(ws=[round(x['start'],3) for x in W1],grp=grp,hook_end=st('L2'),deiner=w('
  pa=[w('L7','palast'),w('L7','strand'),en('L7')+.2],
  kk=[w('L8','kokos'),w('L8','341'),en('L8')+.2],
  fast=[w('L9','schneller'),st('L10')+1.6],
- web=[w('L10','muscheltal'),w('L10','namen'),w('L10','fliegt'),en('L10')],
+ mo=[st('L10'),w('L10','name'),w('L10','830'),en('L10')+.2],
  g1=[st('L11'),w('L11','fehlt'),w('L11','goldene'),en('L11')],
  g2=[w('L12','1.000'),w('L12','170'),en('L12')+.15],
  nf=st('L13'),folg=w('L13','folg'),dein=w('L13','dein'),end=en('L13'))
@@ -105,7 +105,9 @@ html=r'''<template>
       <div class="lp" style="top:1240px"><div id="s01-kk" class="nm">🥥 KOKOS-KÜSTE</div></div>
       <div class="lp" style="top:760px"><div id="s01-k2" class="big"><b>+341</b><i>DIE NEUEN 🥥</i></div></div>
       <div id="s01-fs" class="stp" style="top:820px;color:#1b7fc4;border-color:#1b7fc4">⏩ SCHNELLER</div>
-      <div id="s01-ph" class="ph2"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Hütte gefunden</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
+      <div class="lp" style="top:1000px"><div id="s01-m1" class="nm">🏠 HÜTTE AN HÜTTE</div></div>
+      <div class="lp" style="top:1160px"><div id="s01-m2" class="nm y">🏷️ NAME AN NAME</div></div>
+      <div class="lp" style="top:760px"><div id="s01-m3" class="big"><b>830</b><i>ECHTE MENSCHEN 👥</i></div></div>
       <div class="lp" style="top:700px"><div id="s01-q1" class="nm" style="font-size:92px;color:#7a5a00;box-shadow:0 0 0 8px #ffe14a,0 0 60px rgba(255,225,74,.9),0 14px 36px rgba(0,0,0,.4)">@ ? ? ?</div></div>
       <div class="lp" style="top:1240px"><div id="s01-q2" class="nm y">✨ DER FEHLENDE NAME</div></div>
       <div class="lp" style="top:640px"><div id="s01-n1k" class="big"><b>NR. 1.000</b><i>🏆 DIE GOLDENE HÜTTE</i></div></div>
@@ -171,13 +173,10 @@ html=r'''<template>
       tl.fromTo("#s01-sl", { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, D.fast[0]);
       tl.fromTo("#s01-sl", { rotation: 0, scale: 1 }, { rotation: 8, scale: 1.25, duration: D.fast[1] - D.fast[0], ease: "none", immediateRender: false }, D.fast[0]);
       OUT("#s01-sl", D.fast[1]);
-      // Webseite: Namen eingeben → Karte fliegt
-      IN("#s01-ph", D.web[0] - .1, { y: 60 });
-      const nm = "dein.name"; for (let k = 1; k <= nm.length; k++) tl.call(() => { document.querySelector("#s01-ty").textContent = nm.slice(0, k); }, null, D.web[1] + k * .07);
-      tl.call(() => { document.querySelector("#s01-ty").textContent = ""; }, null, D.web[0] - .12);
-      IN("#s01-rs", D.web[1] + nm.length * .07 + .1, { y: 20 }); IN("#s01-mb", D.web[2] - .1, { y: 20 });
-      tl.fromTo("#s01-mb span", { y: -60 }, { y: 0, duration: .3, ease: "bounce.out", immediateRender: false }, D.web[2]);
-      tl.to("#s01-ph", { opacity: 0, scale: .6, y: -200, duration: .3, ease: "power2.in" }, D.web[3] + .05);
+      // Montage: Hütte an Hütte, Name an Name – 830 echte Menschen
+      IN("#s01-m1", D.mo[0] - .05, { x: -60 }); IN("#s01-m2", D.mo[1] - .05, { x: 60 });
+      tl.to(["#s01-m1", "#s01-m2"], { opacity: 0, duration: .12 }, D.mo[2] - .12);
+      SLAM("#s01-m3", D.mo[2] - .05, 0); FLASH(D.mo[2], .35); BURST(D.mo[2], "900px"); PULSE("#s01-m3", D.mo[2] + .3, 1); OUT("#s01-m3", D.mo[3]);
       // goldene Hütte: fehlender Name
       const GOLD = (a, b) => {
         tl.fromTo("#s01-gr", { opacity: 0, scale: .4, rotation: 0 }, { opacity: 1, scale: 1, rotation: 25, duration: .45, ease: "power2.out", immediateRender: false }, a);
