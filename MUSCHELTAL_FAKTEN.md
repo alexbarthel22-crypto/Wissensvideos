@@ -795,6 +795,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **v2 (Nutzer):** Webseite nicht erwähnen → Satz „Hütte an Hütte, Name an Name – 830 echte Menschen“ statt Namenssuche. Stimme: **ElevenLabs Markus** (Bibliothek, „Young Natural German“) mit **eleven_v3** + Regie-Tags je Zeile (excited, whispers, dramatic …), Tempo 1,15, eine Generation. (v1: Leander.)
 - **v3 (Nutzer):** Musik schneller (118 BPM) und lauter (−12 LUFS, Endmix −9 LUFS); am Ende Geheimtipp (nur diese Zeile neu generiert, geflüstert): „Geheimtipp: Auf muscheltal.de siehst du jetzt schon, wo du wohnst.“ mit Handy-Overlay „🤫 GEHEIMTIPP“, Suche „dein.name“ → „📍 Hier wohnst du“.
 
-## Story „Such deinen Namen“ (6.12., `videos/muscheltal-story-namen/`, ca. 15,6 s)
+## Story „Such deinen Namen“ (6.12., `videos/muscheltal-story-namen/`, ca. 13,2 s, ohne Hook-Szene „Wohnst du schon …“ – Nutzerwunsch; Render ab 2,46 s geschnitten)
 - 3D-Bilder aus `videos/muscheltal-namen` (Luftbild mit Namen, Flug zur Hütte, beide Inseln, Tempo-Montage). Stimme Markus (eleven_v3, eine Generation), Musik 118 BPM laut, Endmix −9 LUFS.
 - Aussagen: „Wohnst du schon in Muschel-Tal?“ → auf muscheltal.de Namen eingeben, du siehst deine Hütte (passt zur Sperrseite mit Vorschau 6.12.) → bei 1.000 Bewohnern startet das Spiel (Balken 830/1.000) → noch 170 fehlen, „Schick's deinen Freunden“.
