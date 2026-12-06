@@ -1,0 +1,136 @@
+<template>
+  <style>
+        #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; }
+    .abs { position: absolute; }
+    svg { overflow: visible; }
+    /* Zähler-Box wie in der Referenz: Rahmen in Akzentfarbe, Label in Mono-Versalien, große Zahl */
+    .cbox { position: absolute; left: 290px; width: 500px; top: 268px; height: 126px; border: 3px solid #ff4fb0;
+      border-radius: 32px; background: rgba(13,16,38,.88); text-align: center; box-shadow: 0 0 28px rgba(255,79,176,.35); }
+    .cbox .lab { margin-top: 16px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 28px;
+      letter-spacing: .16em; color: #dfe2f5; }
+    .cbox .num { margin-top: 2px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px; color: #fff;
+      letter-spacing: .01em; }
+    .cbox.y { border-color: #ffd43b; box-shadow: 0 0 28px rgba(255,212,59,.3); }
+    .cbox.r { border-color: #ff3b55; box-shadow: 0 0 28px rgba(255,59,85,.35); }
+    .cbox.b { border-color: #4da3ff; box-shadow: 0 0 28px rgba(77,163,255,.3); }
+    .cbox.g { border-color: #39e27a; box-shadow: 0 0 28px rgba(57,226,122,.3); }
+    .mono { font-family: "Space Mono", monospace; font-weight: 700; letter-spacing: .12em; }
+    .heavy { font-family: "Inter", sans-serif; font-weight: 900; }
+    /* Muschel-Tal: Sticker-Look wie auf muscheltal.de. Sicherheitsbereich TikTok: x 40–930, y 200–1120 (Untertitel ab 1150). */
+    .ink { stroke: #2a1b12; }
+    .stk { background: #fff; border: 6px solid #2a1b12; border-radius: 28px; box-shadow: 10px 10px 0 #2a1b12; }
+    .ttl { font-family: "Inter", sans-serif; font-weight: 900; color: #fff; text-align: center; line-height: 1;
+      -webkit-text-stroke: 10px #2a1b12; paint-order: stroke fill; letter-spacing: -.01em; }
+    .kick { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 8px 24px; border-radius: 14px;
+      background: #2a1b12; color: #ffd23f; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: .14em; }
+    /* Text auf farbigem Balken (auffälliger, wie TikTok-Textboxen) */
+    .bt { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 740px; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 66px; line-height: 1.3; color: #fff; }
+    .bt .bx { padding: .06em .4em .14em; border-radius: .6em; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 10px 0 rgba(0,0,0,.28), 0 16px 30px rgba(0,0,0,.25); }
+    .bt .bx { background: #23285a; } .bt.or .bx { background: #ff5a3c; } .bt.pk .bx { background: #fe2c55; } .bt.tq .bx { background: #18b8c0; } .bt.vi .bx { background: #23285a; } .bt.bl .bx { background: #23285a; }
+    .bt.ye .bx { background: #ffc93c; } .bt.ye { color: #1a0f08; } .bt.gr .bx { background: #00b86b; } .bt.dk .bx { background: #23285a; } .bt.dk { color: #ffc93c; }
+    .bt.sm { font-size: 44px; }
+    .stamp { position: absolute; padding: 6px 30px; border: 10px solid; border-radius: 40px; background: rgba(255,255,255,.94);
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 84px; }
+    /* TikTok-Kommentare (echte Optik) */
+    .tk { position: absolute; left: 60px; width: 800px; background: #fff; border-radius: 30px; padding: 20px 26px 6px; box-shadow: 0 14px 0 rgba(0,0,0,.22); font-family: "Inter", sans-serif; }
+    .tk-h { position: relative; text-align: center; font-weight: 800; font-size: 30px; color: #161823; margin-bottom: 10px; }
+    .tk-h b { position: absolute; right: 4px; top: -4px; font-size: 38px; font-weight: 400; color: #161823; }
+    .tk-c { position: relative; display: flex; gap: 20px; padding: 12px 96px 16px 0; }
+    .tk-a { width: 84px; height: 84px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 38px; }
+    .tk-u { font-size: 28px; color: #8a8b91; font-weight: 600; }
+    .tk-t { font-size: 34px; color: #161823; font-weight: 500; line-height: 1.22; margin-top: 2px; }
+    .tk-m { font-size: 28px; color: #8a8b91; font-weight: 600; margin-top: 8px; } .tk-m span { margin-left: 30px; }
+    .tk-l { position: absolute; right: 4px; top: 16px; width: 86px; text-align: center; font-size: 28px; color: #8a8b91; font-weight: 600; }
+    .tk-l .hz { position: relative; width: 48px; height: 48px; margin: 0 auto 2px; }
+    .tk-l .hz svg { position: absolute; inset: 0; width: 48px; height: 48px; }
+    .tk-fh { position: absolute; left: 19px; top: 0; width: 50px; height: 50px; opacity: 0; }
+    .tk-pin { display: inline-block; font-size: 28px; font-weight: 800; color: #fe2c55; background: #ffe3ea; border-radius: 6px; padding: 2px 8px; margin-left: 10px; vertical-align: 3px; }
+
+
+@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); }
+.bgx { position:absolute; inset:-60px; background: radial-gradient(1100px 1000px at 50% 52%, #1f6aa0 0%, #123a6b 45%, #0b1a3a 100%); }
+.bub { position:absolute; border-radius:50%; border:4px solid rgba(255,255,255,.35); background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.35), rgba(255,255,255,.04) 60%); }
+.card { position:absolute; border-radius:38px; overflow:hidden; border:9px solid #fff; background:#fff; box-shadow:0 18px 0 rgba(0,0,0,.28), 0 0 70px rgba(95,232,255,.35); }
+.gpf { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+.card img { display:block; width:100%; height:100%; object-fit:cover; transform-origin:50% 50%; }
+.lbl { position:absolute; left:40px; right:40px; text-align:center; font-family:'Lilita One',sans-serif; color:#fff; line-height:.98; -webkit-text-stroke:14px #0b1a3a; paint-order:stroke fill; }
+.y { color:#ffd23f; } .p { color:#ff5aa8; } .g { color:#7ef09a; } .t { color:#5fe8ff; } .r { color:#ff4b5c; }
+.pill { position:absolute; padding:12px 30px 16px; border-radius:999px; background:#ffd23f; color:#2a1b12; font-family:'Lilita One',sans-serif; font-size:50px; box-shadow:0 8px 0 rgba(0,0,0,.28); white-space:nowrap; }
+.box { position:absolute; border-radius:32px; background:#fffaf0; color:#2a1b12; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; }
+.tile { position:absolute; width:440px; height:200px; border-radius:34px; background:#fffaf0; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; color:#2a1b12; font-size:54px; display:flex; align-items:center; gap:18px; padding:0 26px; opacity:0; }
+.tile .ic { font-size:96px; }
+.stamp { position:absolute; font-family:'Lilita One',sans-serif; color:#ff4b5c; border:12px solid #ff4b5c; border-radius:26px; padding:6px 34px 14px; transform:rotate(-9deg); background:rgba(255,255,255,.92); opacity:0; }
+.bar { position:absolute; left:110px; right:110px; height:90px; border-radius:45px; background:rgba(255,255,255,.18); border:6px solid #fff; overflow:hidden; }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#7ef09a,#2fb3a0); border-radius:45px; }
+.step { position:absolute; left:110px; right:110px; height:150px; border-radius:34px; background:#fffaf0; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; font-size:58px; color:#2a1b12; display:flex; align-items:center; gap:22px; padding:0 30px; opacity:0; }
+.step .n { width:84px; height:84px; border-radius:50%; background:#ff5aa8; color:#fff; display:flex; align-items:center; justify-content:center; font-size:54px; }
+
+  </style>
+  <div id="root" data-composition-id="s05" data-start="0" data-duration="10.580" data-width="1080" data-height="1920">
+    <div id="s05-stage" class="clip stage" data-start="0" data-duration="10.580" data-track-index="0">
+      <div class="bgx" id="s05-bg"></div>
+      <div class="bub" id="s05-b0" style="left:285px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s05-b1" style="left:422px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s05-b2" style="left:559px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s05-b3" style="left:696px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s05-b4" style="left:833px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s05-b5" style="left:970px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s05-b6" style="left:107px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s05-b7" style="left:244px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s05-b8" style="left:381px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s05-b9" style="left:518px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s05-b10" style="left:655px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s05-b11" style="left:792px;top:2171px;width:53px;height:53px"></div>
+<div class="tile" id="s05-t0" style="left:70px;top:500px"><span class="ic">🎣</span><span>Angeln</span></div><div class="tile" id="s05-t1" style="left:570px;top:500px"><span class="ic">🧁</span><span>Backen</span></div><div class="tile" id="s05-t2" style="left:70px;top:730px"><span class="ic">🎁</span><span>Geschenke</span></div><div class="tile" id="s05-t3" style="left:570px;top:730px"><span class="ic">🐾</span><span>Haustier</span></div><div class="tile" id="s05-t4" style="left:70px;top:960px"><span class="ic">🎮</span><span>Minispiele</span></div><div class="tile" id="s05-t5" style="left:570px;top:960px"><span class="ic">💼</span><span>Jobs</span></div><div class="tile" id="s05-t6" style="left:70px;top:1190px"><span class="ic">🏅</span><span>Erfolge</span></div><div class="tile" id="s05-t7" style="left:570px;top:1190px;justify-content:center;background:linear-gradient(135deg,#7a3dff,#ff5aa8);color:#fff;font-size:58px;box-shadow:0 10px 0 rgba(0,0,0,.3),0 0 50px rgba(255,90,168,.7);border:5px solid #ffd23f">GEHEIMNISSE</div>
+      <div id="s05-glow" style="position:absolute;left:570px;top:1190px;width:440px;height:200px;border-radius:34px;box-shadow:0 0 90px 24px #ff5aa8;opacity:0"></div>
+
+    </div>
+  </div>
+  <script>
+    (() => {
+      
+      const C = {"__dur": 10.58, "L6": [0.2, 2.88], "L6.words": [["du", 0.2, 0.413], ["kannst", 0.413, 0.657], ["angeln", 0.657, 1.099], ["backen", 1.099, 1.54], ["geschenke", 1.54, 2.202], ["verschicken", 2.202, 2.88]], "L7": [3.1, 6.46], "L7.words": [["dir", 3.1, 3.298], ["ein", 3.298, 3.496], ["haustier", 3.496, 3.906], ["holen", 3.906, 4.295], ["und", 4.295, 4.494], ["im", 4.494, 4.685], ["goldenpearl", 4.685, 5.286], ["minispiele", 5.286, 6.064], ["zocken", 6.064, 6.46]], "L8": [6.68, 10.4], "L8.words": [["dazu", 6.68, 7.064], ["jobs", 7.064, 7.27], ["erfolge", 7.45, 8.326], ["und", 8.326, 8.626], ["viele", 8.626, 9.214], ["geheimnisse", 9.214, 10.4]]};
+      const line = (id) => C[id];
+      const at = (id, word, which = 0) => {
+        const ws = C[id + ".words"];
+        if (typeof word === "number") return ws[word][1 + which];
+        const key = String(word).toLowerCase().replace(/[^\p{L}\p{N}_]/gu, "");
+        const hit = ws.find((w) => w[0].startsWith(key));
+        if (!hit) throw new Error("cue not found: " + id + " " + word);
+        return hit[1 + which];
+      };
+      // Zähler: schreibt Zahlen im deutschen Format (4.100.000.000) als Funktion der Timeline-Zeit
+      const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const count = (tl, sel, from, to, t, d, pre = "", post = "", ease = "power2.out") => {
+        const el = document.querySelector(sel);
+        const o = { v: from };
+        el.textContent = pre + fmt(from) + post;
+        tl.to(o, { v: to, duration: d, ease, onUpdate: () => { el.textContent = pre + fmt(o.v) + post; } }, t);
+      };
+      // deterministischer Zufall
+      const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+
+      const tl = gsap.timeline({ paused: true }), D = C.__dur;
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, scale: .5, y: 50, rotation: -8, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: .36, ease: "back.out(2.4)", immediateRender: t > 0.01 ? false : true }, Math.max(0, t - .04));
+      const kb = (sel, a = 1, b = 1.14) => tl.fromTo(sel, { scale: a }, { scale: b, duration: D, ease: "none" }, 0);
+      const bob = (sel, t, amp = 12, per = 1.1) => tl.to(sel, { y: "-=" + amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((D - t) / (per / 2)) - 1) }, t + .4);
+      const shake = (t, k = 16) => [[k,-k*.6],[-k*.9,k*.5],[k*.5,k*.4],[0,0]].forEach(([x,y],i) => tl.to("#s05-stage", { x, y, duration: .04 }, t + i*.04));
+      tl.fromTo("#s05-bg", { scale: 1, rotation: 0 }, { scale: 1.08, rotation: 2, duration: D, ease: "none" }, 0);
+      for (let i = 0; i < 12; i++) tl.to("#s05-b" + i, { y: -2300, x: (i % 2 ? 40 : -40), duration: 4 + (i % 4), ease: "none", repeat: 3 }, (i * .37) % 2.5);
+
+      pop("#s05-t0", at("L6", "angeln"), { x: -200, rotation: -14 });
+      if (0 < 7) tl.to("#s05-t0 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L6", "angeln")) / .35) - 2), ease: "sine.inOut" }, at("L6", "angeln") + .4);
+      pop("#s05-t1", at("L6", "backen"), { x: 200, rotation: 14 });
+      if (1 < 7) tl.to("#s05-t1 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L6", "backen")) / .35) - 2), ease: "sine.inOut" }, at("L6", "backen") + .4);
+      pop("#s05-t2", at("L6", "Geschenke"), { x: -200, rotation: -14 });
+      if (2 < 7) tl.to("#s05-t2 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L6", "Geschenke")) / .35) - 2), ease: "sine.inOut" }, at("L6", "Geschenke") + .4);
+      pop("#s05-t3", at("L7", "Haustier"), { x: 200, rotation: 14 });
+      if (3 < 7) tl.to("#s05-t3 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L7", "Haustier")) / .35) - 2), ease: "sine.inOut" }, at("L7", "Haustier") + .4);
+      pop("#s05-t4", at("L7", "Minispiele"), { x: -200, rotation: -14 });
+      if (4 < 7) tl.to("#s05-t4 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L7", "Minispiele")) / .35) - 2), ease: "sine.inOut" }, at("L7", "Minispiele") + .4);
+      pop("#s05-t5", at("L8", "Jobs"), { x: 200, rotation: 14 });
+      if (5 < 7) tl.to("#s05-t5 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L8", "Jobs")) / .35) - 2), ease: "sine.inOut" }, at("L8", "Jobs") + .4);
+      pop("#s05-t6", at("L8", "Erfolge"), { x: -200, rotation: -14 });
+      if (6 < 7) tl.to("#s05-t6 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L8", "Erfolge")) / .35) - 2), ease: "sine.inOut" }, at("L8", "Erfolge") + .4);
+      pop("#s05-t7", at("L8", "Geheimnisse"), { x: 200, rotation: 0 });
+      if (7 < 7) tl.to("#s05-t7 .ic", { rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L8", "Geheimnisse")) / .35) - 2), ease: "sine.inOut" }, at("L8", "Geheimnisse") + .4);
+      tl.fromTo("#s05-glow", { opacity: 0 }, { opacity: 1, duration: .3, yoyo: true, repeat: 5, immediateRender: false }, at("L8", "Geheimnisse") + .2); tl.to("#s05-t7", { scale: 1.08, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut" }, at("L8", "Geheimnisse") + .4);
+      shake(at("L8", "Geheimnisse"), 12);
+
+      tl.to("#s05-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, D - 0.18);
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

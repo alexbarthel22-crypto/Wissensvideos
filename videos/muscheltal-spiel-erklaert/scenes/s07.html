@@ -1,0 +1,69 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+
+@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); }
+.bgx { position:absolute; inset:-60px; background: radial-gradient(1100px 1000px at 50% 52%, #1f6aa0 0%, #123a6b 45%, #0b1a3a 100%); }
+.bub { position:absolute; border-radius:50%; border:4px solid rgba(255,255,255,.35); background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.35), rgba(255,255,255,.04) 60%); }
+.card { position:absolute; border-radius:38px; overflow:hidden; border:9px solid #fff; background:#fff; box-shadow:0 18px 0 rgba(0,0,0,.28), 0 0 70px rgba(95,232,255,.35); }
+.gpf { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+.card img { display:block; width:100%; height:100%; object-fit:cover; transform-origin:50% 50%; }
+.lbl { position:absolute; left:40px; right:40px; text-align:center; font-family:'Lilita One',sans-serif; color:#fff; line-height:.98; -webkit-text-stroke:14px #0b1a3a; paint-order:stroke fill; }
+.y { color:#ffd23f; } .p { color:#ff5aa8; } .g { color:#7ef09a; } .t { color:#5fe8ff; } .r { color:#ff4b5c; }
+.pill { position:absolute; padding:12px 30px 16px; border-radius:999px; background:#ffd23f; color:#2a1b12; font-family:'Lilita One',sans-serif; font-size:50px; box-shadow:0 8px 0 rgba(0,0,0,.28); white-space:nowrap; }
+.box { position:absolute; border-radius:32px; background:#fffaf0; color:#2a1b12; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; }
+.tile { position:absolute; width:440px; height:200px; border-radius:34px; background:#fffaf0; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; color:#2a1b12; font-size:54px; display:flex; align-items:center; gap:18px; padding:0 26px; opacity:0; }
+.tile .ic { font-size:96px; }
+.stamp { position:absolute; font-family:'Lilita One',sans-serif; color:#ff4b5c; border:12px solid #ff4b5c; border-radius:26px; padding:6px 34px 14px; transform:rotate(-9deg); background:rgba(255,255,255,.92); opacity:0; }
+.bar { position:absolute; left:110px; right:110px; height:90px; border-radius:45px; background:rgba(255,255,255,.18); border:6px solid #fff; overflow:hidden; }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#7ef09a,#2fb3a0); border-radius:45px; }
+.step { position:absolute; left:110px; right:110px; height:150px; border-radius:34px; background:#fffaf0; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; font-size:58px; color:#2a1b12; display:flex; align-items:center; gap:22px; padding:0 30px; opacity:0; }
+.step .n { width:84px; height:84px; border-radius:50%; background:#ff5aa8; color:#fff; display:flex; align-items:center; justify-content:center; font-size:54px; }
+
+  </style>
+  <div id="root" data-composition-id="s07" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="s07-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
+      <div class="bgx" id="s07-bg"></div>
+      <div class="bub" id="s07-b0" style="left:391px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s07-b1" style="left:528px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s07-b2" style="left:665px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s07-b3" style="left:802px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s07-b4" style="left:939px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s07-b5" style="left:76px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s07-b6" style="left:213px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s07-b7" style="left:350px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s07-b8" style="left:487px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s07-b9" style="left:624px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s07-b10" style="left:761px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s07-b11" style="left:898px;top:2171px;width:53px;height:53px"></div>
+
+      <div class="card" id="s07-k" style="left:60px;right:60px;top:470px;height:1082px"><img id="s07-ki" src="assets/img/karte_alle.jpg" style="transform-origin:30% 35%"></div>
+      <div id="s07-r1" style="position:absolute;left:150px;top:730px;width:250px;height:250px;border-radius:50%;border:10px solid #ffd23f;box-shadow:0 0 40px #ffd23f;opacity:0"></div>
+      <div class="pill" id="s07-p1" style="left:90px;top:990px;opacity:0">🏰 Haupt-Insel</div>
+      <div id="s07-r2" style="position:absolute;left:440px;top:950px;width:390px;height:390px;border-radius:50%;border:10px solid #7ef09a;box-shadow:0 0 40px #7ef09a;opacity:0"></div>
+      <div class="pill" id="s07-p2" style="left:430px;top:1340px;opacity:0;background:#7ef09a">🥥 Kokos-Küste</div>
+      <div id="s07-r3" style="position:absolute;left:620px;top:640px;width:160px;height:160px;border-radius:50%;border:9px solid #ff5aa8;box-shadow:0 0 40px #ff5aa8;opacity:0"></div>
+      <div class="pill" id="s07-p3" style="left:520px;top:560px;opacity:0;background:#ff5aa8;color:#fff">🫧 Sunken Pearl</div>
+      <div id="s07-r4" style="position:absolute;left:900px;top:680px;width:150px;height:150px;border-radius:50%;border:9px solid #5fe8ff;box-shadow:0 0 40px #5fe8ff;opacity:0"></div>
+      <div class="pill" id="s07-p4" style="right:40px;top:840px;opacity:0;background:#5fe8ff">🌳 Weltenbaum</div>
+      <div id="s07-w" style="position:absolute;left:84px;top:494px;width:220px;height:220px;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 0 0 5px #9fd8ff,0 0 50px rgba(159,216,255,.9);opacity:0"><img src="assets/img/winterherz.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="pill" id="s07-wp" style="left:300px;top:560px;opacity:0;background:#eaf6ff;font-size:44px">❄️ Winter-Herz <span style="font-size:32px">↑ Norden · Dezember</span></div>
+      <div class="pill" id="s07-p5" style="left:0;right:0;margin:0 auto;width:fit-content;top:1600px;opacity:0;background:#fff">🔒 neue Inseln kommen!</div>
+
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*__CUE_HELPERS__*/
+      const tl = gsap.timeline({ paused: true }), D = C.__dur;
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, scale: .5, y: 50, rotation: -8, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: .36, ease: "back.out(2.4)", immediateRender: t > 0.01 ? false : true }, Math.max(0, t - .04));
+      const kb = (sel, a = 1, b = 1.14) => tl.fromTo(sel, { scale: a }, { scale: b, duration: D, ease: "none" }, 0);
+      const bob = (sel, t, amp = 12, per = 1.1) => tl.to(sel, { y: "-=" + amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((D - t) / (per / 2)) - 1) }, t + .4);
+      const shake = (t, k = 16) => [[k,-k*.6],[-k*.9,k*.5],[k*.5,k*.4],[0,0]].forEach(([x,y],i) => tl.to("#s07-stage", { x, y, duration: .04 }, t + i*.04));
+      tl.fromTo("#s07-bg", { scale: 1, rotation: 0 }, { scale: 1.08, rotation: 2, duration: D, ease: "none" }, 0);
+      for (let i = 0; i < 12; i++) tl.to("#s07-b" + i, { y: -2300, x: (i % 2 ? 40 : -40), duration: 4 + (i % 4), ease: "none", repeat: 3 }, (i * .37) % 2.5);
+
+      pop("#s07-k", 0, { scale: .85 }); tl.fromTo("#s07-ki", { scale: 1.25 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 0); tl.to("#s07-ki", { scale: 1.06, duration: Math.max(.5, D - 1.4), ease: "none" }, 1.4);
+      const M = [["1","L12","Haupt"],["2","L12b","Kokos"],["3","L12c","Sunken"],["4","L12d","Weltenbaum"]];
+      M.forEach(([n,l,w]) => { tl.fromTo("#s07-r" + n, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false }, at(l, w) - .05);
+        tl.to("#s07-r" + n, { scale: 1.08, duration: .4, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(l, w) + .3);
+        pop("#s07-p" + n, at(l, w) + .05, { scale: 1.6 }); bob("#s07-p" + n, at(l, w), 8, 1.1); });
+      tl.to("#s07-p3", { opacity: 0, scale: .6, duration: .2 }, at("L12d", "Winter") - .15);
+      pop("#s07-w", at("L12d", "Winter"), { scale: .2, y: -80 }); tl.to("#s07-w", { rotation: 6, duration: .5, yoyo: true, repeat: 5, ease: "sine.inOut" }, at("L12d", "Winter") + .4);
+      pop("#s07-wp", at("L12d", "Winter") + .1, { x: 120 }); bob("#s07-wp", at("L12d", "Winter"), 8, 1.1);
+      pop("#s07-p5", at("L12d", "neue"), { scale: 1.8 }); shake(at("L12d", "neue"), 10);
+
+      tl.to("#s07-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, D - 0.18);
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>
