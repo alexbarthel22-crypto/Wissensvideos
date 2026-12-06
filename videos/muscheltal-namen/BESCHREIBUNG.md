@@ -13,7 +13,7 @@ Hast du dich gefunden? 👀
 #muscheltal #findedeinennamen #followerinsel #deinname #fyp
 
 ## Alternative 1
-830 Namen auf einer Insel. Findest du deinen? 🔍🏝️ Tipp: Auf muscheltal.de Namen eingeben, die Karte fliegt zu dir.
+830 Namen auf einer Insel. Findest du deinen? 🔍🏝️ Pausier und such genau.
 
 #muscheltal #followerinsel #deinname #fyp
 

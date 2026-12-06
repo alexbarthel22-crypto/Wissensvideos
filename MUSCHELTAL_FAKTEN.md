@@ -771,8 +771,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Stimme: v1 ElevenLabs Ben; **v2 ElevenLabs „Leander“** (Bibliotheksstimme, jung/dynamisch, eleven_multilingual_v2, eine Generation, lokal auf Tempo 1,16). Untertitel oben (`captions.top` 262, `off_until` 2,9 – Hook hat eigene große Schrift).
 - 3D: neue Kokosnuss-Hütte mit Schild „@dein.name“ per `?neukokos=x,z` in `welt3d.html` (freier Platz nahe der goldenen Hütte, `BAUORTE.KHUETTE` → wächst im Hook auf „du hier“); `?goldschild=0` blendet das Schild „Reserviert · Nr. 1.000“ aus, damit die Auflösung nicht vorher verraten wird.
 
-## Video „Such deinen Namen“ (6.12., `videos/muscheltal-namen/`, ca. 43 s)
+## Video „Such deinen Namen“ (6.12., `videos/muscheltal-namen/`, v2 ca. 57 s)
 - Hook (10 Hooks bewertet, gewählt Geheimnis/Befehl 9/10): „Stopp das Video – einer dieser Namen ist deiner.“ ab Bild 0 groß über dem Luftbild voller echter Namensschilder, Lupe sucht über die Schilder. Offene Frage: „der eine Name, der hier noch fehlt“ → aufgelöst: goldene Hütte, Nr. 1.000, noch 170.
 - Fakten (`einwohner.csv` 6.12.): **830** Namen, Haupt-Insel **489**, Kokos-Küste **341**; jede Hütte gehört einem echten Follower mit Namensschild; Namenssuche auf muscheltal.de → Karte fliegt zur Hütte. Schluss: „Nicht gefunden? Dann folg mir – und bald steht dein Name hier.“ (bewusst kein „morgen“).
 - Bilder: echte Hüttenschilder aus `welt3d.html` (Straßen der Haupt-Insel, Palast, Strandbar, Kokos-Lagerfeuer, goldene Hütte im Orbit). Keine Bürgermeisterin erwähnt (Fakten widersprüchlich: Z. 30 „steht auf der Treppe“, Z. 49 „ausgezogen“).
-- Stimme: ElevenLabs Leander (eine Generation, Tempo 1,28 wie „Einziehen“ v3).
+- **v2 (Nutzer):** Webseite nicht erwähnen → Satz „Hütte an Hütte, Name an Name – 830 echte Menschen“ statt Namenssuche. Stimme: **ElevenLabs Markus** (Bibliothek, „Young Natural German“) mit **eleven_v3** + Regie-Tags je Zeile (excited, whispers, dramatic …), Tempo 1,15, eine Generation. (v1: Leander.)
