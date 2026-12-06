@@ -72,16 +72,24 @@
       <div class="bgx" id="s02-bg"></div>
       <div class="bub" id="s02-b0" style="left:126px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s02-b1" style="left:263px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s02-b2" style="left:400px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s02-b3" style="left:537px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s02-b4" style="left:674px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s02-b5" style="left:811px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s02-b6" style="left:948px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s02-b7" style="left:85px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s02-b8" style="left:222px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s02-b9" style="left:359px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s02-b10" style="left:496px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s02-b11" style="left:633px;top:2171px;width:53px;height:53px"></div>
 
-      <div id="s02-win" style="position:absolute;left:50px;right:50px;top:470px;height:920px;border-radius:34px;background:#fffaf0;box-shadow:0 18px 0 rgba(0,0,0,.28),0 0 70px rgba(95,232,255,.35);overflow:hidden">
-        <div style="height:96px;background:#e9e2d3;display:flex;align-items:center;gap:14px;padding:0 24px">
-          <i style="width:26px;height:26px;border-radius:50%;background:#ff5f57"></i><i style="width:26px;height:26px;border-radius:50%;background:#febc2e"></i><i style="width:26px;height:26px;border-radius:50%;background:#28c840"></i>
-          <div style="flex:1;margin-left:14px;height:62px;border-radius:31px;background:#fff;display:flex;align-items:center;padding:0 24px;font:900 40px 'Lilita One',sans-serif;color:#2a1b12">🔒&nbsp;<span id="s02-url"></span><span id="s02-cur" style="color:#ff5aa8">|</span></div></div>
-        <div style="position:absolute;left:0;right:0;top:96px;bottom:0;overflow:hidden"><img id="s02-img" src="assets/img/karte.jpg" style="width:100%;height:100%;object-fit:cover"></div>
-      </div>
-      <div class="pill" id="s02-a" style="left:50px;top:1410px;background:#5fe8ff">🌐 Browser-Spiel</div>
-      <div class="pill" id="s02-b" style="right:50px;top:1480px;background:#ff5aa8;color:#fff">👥 Community-Spiel</div>
-      <div class="lbl" id="s02-q" style="top:1590px;font-size:74px;opacity:0">WIE DU <span class="g">EINZIEHST</span><br>&amp; <span class="g">MITSPIELST</span> 👀</div>
-      <div class="pill" id="s02-e" style="left:50%;top:1800px;transform:translateX(-50%);background:#ffd23f;opacity:0">⏳ am Ende!</div>
+      <div id="s02-bgk" style="position:absolute;left:-200px;right:-200px;top:-200px;bottom:-200px;opacity:0"><img src="assets/img/karte_alle.jpg" style="width:100%;height:100%;object-fit:cover;filter:blur(6px) saturate(1.2) brightness(.55)"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(800px 700px at 50% 45%,rgba(11,26,58,0) 0%,rgba(11,26,58,.75) 100%)"></div>
+      <div id="s02-pv" style="position:absolute;left:50px;right:50px;top:470px;height:820px;perspective:1600px">
+      <div id="s02-win" style="position:absolute;inset:0;border-radius:34px;background:#fffaf0;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.9),0 0 90px rgba(95,232,255,.55);overflow:hidden;transform-origin:50% 100%">
+        <div style="height:90px;background:linear-gradient(#f3ecdd,#e2d8c3);display:flex;align-items:center;gap:14px;padding:0 24px">
+          <i style="width:24px;height:24px;border-radius:50%;background:#ff5f57"></i><i style="width:24px;height:24px;border-radius:50%;background:#febc2e"></i><i style="width:24px;height:24px;border-radius:50%;background:#28c840"></i>
+          <div style="flex:1;margin-left:14px;height:58px;border-radius:29px;background:#fff;display:flex;align-items:center;padding:0 24px;font:900 38px 'Lilita One',sans-serif;color:#2a1b12;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)">🔒&nbsp;<span id="s02-url"></span><span id="s02-cur" style="color:#ff5aa8">|</span></div></div>
+        <div id="s02-vp" style="position:absolute;left:0;right:0;top:90px;bottom:0;overflow:hidden;background:#1fa3c4">
+          <img id="s02-img" src="assets/img/karte_alle.jpg" style="position:absolute;left:0;top:0;width:1640px;height:1848px;transform-origin:0 0">
+          <div id="s02-bub"></div>
+          <div style="position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(0,30,60,.35)"></div>
+        </div>
+        <div id="s02-sh" style="position:absolute;top:-20%;bottom:-20%;width:160px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg)"></div>
+      </div></div>
+      <div class="pill" id="s02-a" style="left:50px;top:1330px;background:#5fe8ff">🌐 Browser-Spiel</div>
+      <div class="pill" id="s02-b" style="right:50px;top:1330px;background:#ff5aa8;color:#fff">👥 Community-Spiel</div>
+      <div class="lbl" id="s02-q" style="top:1450px;font-size:70px;opacity:0">WIE DU <span class="g">EINZIEHST</span><br>&amp; <span class="g">MITSPIELST</span> 👀</div>
+      <div class="pill" id="s02-e" style="left:0;right:0;margin:0 auto;width:fit-content;top:1620px;background:#ffd23f;opacity:0;font-size:42px">⏳ am Ende!</div>
 
     </div>
   </div>
@@ -118,14 +126,30 @@
       tl.fromTo("#s02-bg", { scale: 1, rotation: 0 }, { scale: 1.08, rotation: 2, duration: D, ease: "none" }, 0);
       for (let i = 0; i < 12; i++) tl.to("#s02-b" + i, { y: -2300, x: (i % 2 ? 40 : -40), duration: 4 + (i % 4), ease: "none", repeat: 3 }, (i * .37) % 2.5);
 
-      pop("#s02-win", 0, { scale: .8 }); tl.fromTo("#s02-img", { scale: 1.35, x: 60, y: 40 }, { scale: 1, x: 0, y: 0, duration: 2.2, ease: "power2.out" }, 0); tl.to("#s02-img", { scale: 1.12, duration: D - 2.2, ease: "none" }, 2.2);
+      tl.fromTo("#s02-bgk", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1.25, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s02-win", { rotationX: 28, y: 160, scale: .82, opacity: 0 }, { rotationX: 0, y: 0, scale: 1, opacity: 1, duration: .6, ease: "power3.out" }, 0);
+      tl.to("#s02-pv", { y: -8, duration: 1.2, yoyo: true, repeat: Math.max(1, Math.floor(D / 1.2) - 1), ease: "sine.inOut" }, .6);
+      // Kamerafahrt in der Karte: Haupt-Insel nah → rauszoomen → Kokos-Küste → alle Inseln
+      const im = "#s02-img";
+      tl.fromTo(im, { scale: .95, x: -180, y: -480 }, { scale: .72, x: -110, y: -330, duration: 1.6, ease: "power2.inOut" }, 0);
+      tl.to(im, { scale: .68, x: -130, y: -500, duration: 1.8, ease: "power2.inOut" }, 1.6);
+      tl.to(im, { scale: .61, x: -10, y: -260, duration: Math.max(1, D - 3.4), ease: "sine.inOut" }, 3.4);
+      tl.fromTo("#s02-sh", { x: 0 }, { x: 1500, duration: .9, ease: "power2.inOut", immediateRender: false }, at("L2", "muscheltal") + .3);
+      tl.fromTo("#s02-sh", { x: 0 }, { x: 1500, duration: .9, ease: "power2.inOut", immediateRender: false }, .55);
       const url = "muscheltal.de", ue = document.querySelector("#s02-url"), uo = { n: 0 };
       tl.to(uo, { n: url.length, duration: .7, ease: "none", onUpdate: () => { ue.textContent = url.slice(0, Math.round(uo.n)); } }, at("L2", "muscheltal") - .1);
       tl.to("#s02-cur", { opacity: 0, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "steps(1)" }, 0);
+      // Community: Sprechblasen ploppen über den Inseln auf
+      const bb = document.querySelector("#s02-bub"), r = rng(31), TX = ["👋 Hi!", "❤️", "💬 lol", "🎉", "🐚 +5", "👀", "🔥", "✨ wow"];
+      for (let i = 0; i < 10; i++) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); e.textContent = TX[i % TX.length];
+        e.style.cssText = "position:absolute;padding:6px 16px 10px;border-radius:22px;background:#fff;border:3px solid #2a1b12;box-shadow:0 5px 0 rgba(0,0,0,.25);font:400 34px 'Lilita One',sans-serif;color:#2a1b12;white-space:nowrap;left:" + (60 + r() * 760) + "px;top:" + (80 + r() * 560) + "px;opacity:0"; bb.appendChild(e);
+        const t0 = at("L2", "Community") - .3 + i * .22;
+        tl.fromTo(e, { opacity: 0, scale: .2, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .25, ease: "back.out(3)", immediateRender: false }, t0);
+        tl.to(e, { y: -50, opacity: 0, duration: .5, ease: "power1.in" }, t0 + 1.1); }
       pop("#s02-a", at("L2", "Browser"), { x: -80 }); bob("#s02-a", at("L2", "Browser"));
       pop("#s02-b", at("L2", "Community"), { x: 80 }); bob("#s02-b", at("L2", "Community"), 10, 1.3);
-      pop("#s02-q", at("L3", "einziehst"), { scale: 1.6 }); tl.to("#s02-q .g:last-child", { scale: 1.15, duration: .2, yoyo: true, repeat: 1 }, at("L3", "mitspielst"));
-      tl.to("#s02-q .g", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L3", "einziehst") + .3);
+      pop("#s02-q", at("L3", "einziehst"), { scale: 1.6 });
+      tl.to("#s02-q .g", { scale: 1.15, duration: .25, yoyo: true, repeat: 3 }, at("L3", "einziehst") + .3);
       pop("#s02-e", at("L3", "zeig")); shake(at("L3", "Ende"), 10);
 
       tl.to("#s02-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, D - 0.18);
