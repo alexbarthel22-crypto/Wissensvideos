@@ -125,9 +125,26 @@ export default async (req, context) => {
     return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
   }
   if (url.pathname === "/api/live") return context.next();
+  if (url.pathname === "/api/sperrstat" && req.method === "POST") return context.next();// nur mit Kennung (siehe melden)
   if (url.pathname === "/api/stripe") return context.next();// Stripe meldet Zahlungen (signiert, eigener geheimer Schlüssel)// Live-Overlay meldet Zuschauer (eigener geheimer Schlüssel)
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/.netlify/")) return new Response(JSON.stringify({ fehler: "Gesperrt" }), { status: 403, headers: { "content-type": "application/json", "cache-control": "no-store" } });
-  return html(seite(false, url.searchParams.get("n")));
+  const q = url.searchParams.get("n");
+  if (req.method === "GET" && (req.headers.get("accept") || "").includes("text/html")) melden(req, context, url, q);
+  return html(seite(false, q));
 };
+// 6.12.: Aufrufe und Suchen der Sperrseite für die Statistik melden (ohne IP – nur Tages-Hash; Bots ausgenommen)
+function melden(req, context, url, q) {
+  try {
+    const ua = req.headers.get("user-agent") || "";
+    if (/bot|crawl|spider|preview|facebookexternalhit|slurp|headless|lighthouse/i.test(ua)) return;
+    const p = (async () => {
+      const tag = new Date().toISOString().slice(0, 10), b = (await sha((context.ip || "") + "|" + ua + "|" + tag + "|" + PW_HASH)).slice(0, 16);
+      let qu = ""; try { const r = req.headers.get("referer"); if (r) { const h = new URL(r).hostname.replace(/^www\./, ""); if (h !== url.hostname) qu = h; } } catch (e) {}
+      const r = q ? suche(q) : null, body = r ? { art: "suche", n: r.n, da: r.da, b, q: qu } : { art: "besuch", b, q: qu };
+      await fetch(url.origin + "/api/sperrstat", { method: "POST", headers: { "content-type": "application/json", "x-sp": await sha(PW_HASH + ":sperrstat") }, body: JSON.stringify(body) });
+    })().catch(() => {});
+    if (context.waitUntil) context.waitUntil(p);
+  } catch (e) {}
+}
 
 export const config = { path: "/*" };
