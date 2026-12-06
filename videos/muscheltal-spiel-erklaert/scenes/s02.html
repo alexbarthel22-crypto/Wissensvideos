@@ -25,16 +25,16 @@
       <div class="bgx" id="s02-bg"></div>
       <div class="bub" id="s02-b0" style="left:126px;top:1950px;width:26px;height:26px"></div><div class="bub" id="s02-b1" style="left:263px;top:2161px;width:43px;height:43px"></div><div class="bub" id="s02-b2" style="left:400px;top:2072px;width:60px;height:60px"></div><div class="bub" id="s02-b3" style="left:537px;top:1983px;width:37px;height:37px"></div><div class="bub" id="s02-b4" style="left:674px;top:2194px;width:54px;height:54px"></div><div class="bub" id="s02-b5" style="left:811px;top:2105px;width:31px;height:31px"></div><div class="bub" id="s02-b6" style="left:948px;top:2016px;width:48px;height:48px"></div><div class="bub" id="s02-b7" style="left:85px;top:2227px;width:65px;height:65px"></div><div class="bub" id="s02-b8" style="left:222px;top:2138px;width:42px;height:42px"></div><div class="bub" id="s02-b9" style="left:359px;top:2049px;width:59px;height:59px"></div><div class="bub" id="s02-b10" style="left:496px;top:1960px;width:36px;height:36px"></div><div class="bub" id="s02-b11" style="left:633px;top:2171px;width:53px;height:53px"></div>
 
-      <div id="s02-win" style="position:absolute;left:80px;right:80px;top:500px;height:860px;border-radius:34px;background:#fffaf0;box-shadow:0 18px 0 rgba(0,0,0,.28),0 0 70px rgba(95,232,255,.35);overflow:hidden">
+      <div id="s02-win" style="position:absolute;left:50px;right:50px;top:470px;height:920px;border-radius:34px;background:#fffaf0;box-shadow:0 18px 0 rgba(0,0,0,.28),0 0 70px rgba(95,232,255,.35);overflow:hidden">
         <div style="height:96px;background:#e9e2d3;display:flex;align-items:center;gap:14px;padding:0 24px">
           <i style="width:26px;height:26px;border-radius:50%;background:#ff5f57"></i><i style="width:26px;height:26px;border-radius:50%;background:#febc2e"></i><i style="width:26px;height:26px;border-radius:50%;background:#28c840"></i>
           <div style="flex:1;margin-left:14px;height:62px;border-radius:31px;background:#fff;display:flex;align-items:center;padding:0 24px;font:900 40px 'Lilita One',sans-serif;color:#2a1b12">🔒&nbsp;<span id="s02-url"></span><span id="s02-cur" style="color:#ff5aa8">|</span></div></div>
         <div style="position:absolute;left:0;right:0;top:96px;bottom:0;overflow:hidden"><img id="s02-img" src="assets/img/karte.jpg" style="width:100%;height:100%;object-fit:cover"></div>
       </div>
-      <div class="pill" id="s02-a" style="left:90px;top:1300px;background:#5fe8ff">🌐 Browser-Spiel</div>
-      <div class="pill" id="s02-b" style="right:90px;top:1300px;background:#ff5aa8;color:#fff">🏠 du wohnst hier</div>
-      <div class="lbl" id="s02-q" style="top:1450px;font-size:110px;opacity:0">WIE ZIEHST<br>DU <span class="g">EIN?</span> 👀</div>
-      <div class="pill" id="s02-e" style="left:50%;top:1700px;transform:translateX(-50%);background:#ffd23f;opacity:0">⏳ am Ende!</div>
+      <div class="pill" id="s02-a" style="left:70px;top:1420px;background:#5fe8ff">🌐 Browser-Spiel</div>
+      <div class="pill" id="s02-b" style="right:70px;top:1420px;background:#ff5aa8;color:#fff">🏠 du wohnst hier</div>
+      <div class="lbl" id="s02-q" style="top:1540px;font-size:96px;opacity:0">WIE ZIEHST<br>DU <span class="g">EIN?</span> 👀</div>
+      <div class="pill" id="s02-e" style="left:50%;top:1760px;transform:translateX(-50%);background:#ffd23f;opacity:0">⏳ am Ende!</div>
 
     </div>
   </div>
@@ -49,7 +49,7 @@
       tl.fromTo("#s02-bg", { scale: 1, rotation: 0 }, { scale: 1.08, rotation: 2, duration: D, ease: "none" }, 0);
       for (let i = 0; i < 12; i++) tl.to("#s02-b" + i, { y: -2300, x: (i % 2 ? 40 : -40), duration: 4 + (i % 4), ease: "none", repeat: 3 }, (i * .37) % 2.5);
 
-      pop("#s02-win", 0, { scale: .8 }); kb("#s02-img", 1, 1.2);
+      pop("#s02-win", 0, { scale: .8 }); tl.fromTo("#s02-img", { scale: 1.35, x: 60, y: 40 }, { scale: 1, x: 0, y: 0, duration: 2.2, ease: "power2.out" }, 0); tl.to("#s02-img", { scale: 1.12, duration: D - 2.2, ease: "none" }, 2.2);
       const url = "muscheltal.de", ue = document.querySelector("#s02-url"), uo = { n: 0 };
       tl.to(uo, { n: url.length, duration: .7, ease: "none", onUpdate: () => { ue.textContent = url.slice(0, Math.round(uo.n)); } }, at("L2", "muscheltal") - .1);
       tl.to("#s02-cur", { opacity: 0, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "steps(1)" }, 0);
