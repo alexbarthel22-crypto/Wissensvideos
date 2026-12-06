@@ -1,0 +1,53 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+
+@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); }
+.bgx { position:absolute; inset:0; background: radial-gradient(1100px 1000px at 50% 52%, #1f6aa0 0%, #123a6b 45%, #0b1a3a 100%); }
+.bgx::after { content:""; position:absolute; inset:0; background: radial-gradient(circle at 20% 80%, rgba(255,255,255,.06) 0 3px, transparent 4px) 0 0/90px 90px; }
+.card { position:absolute; border-radius:38px; overflow:hidden; border:9px solid #fff; background:#fff; box-shadow:0 18px 0 rgba(0,0,0,.28), 0 0 70px rgba(95,232,255,.35); }
+.card img { display:block; width:100%; height:100%; object-fit:cover; }
+.lbl { position:absolute; left:40px; right:40px; text-align:center; font-family:'Lilita One',sans-serif; color:#fff; line-height:.98; -webkit-text-stroke:14px #0b1a3a; paint-order:stroke fill; }
+.y { color:#ffd23f; } .p { color:#ff5aa8; } .g { color:#7ef09a; } .t { color:#5fe8ff; } .r { color:#ff4b5c; }
+.pill { position:absolute; padding:12px 30px 16px; border-radius:999px; background:#ffd23f; color:#2a1b12; font-family:'Lilita One',sans-serif; font-size:46px; box-shadow:0 8px 0 rgba(0,0,0,.28); white-space:nowrap; }
+.box { position:absolute; border-radius:32px; background:#fffaf0; color:#2a1b12; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; }
+.row { position:absolute; left:90px; right:90px; height:138px; display:flex; align-items:center; gap:26px; padding:0 30px; border-radius:30px; background:#fffaf0; box-shadow:0 9px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; font-size:52px; color:#2a1b12; opacity:0; }
+.row .ic { font-size:72px; width:90px; text-align:center; } .row .ok { margin-left:auto; width:70px; height:70px; border-radius:50%; background:#2fb3a0; color:#fff; font-size:46px; display:flex; align-items:center; justify-content:center; }
+.row small { display:block; font-size:34px; color:#8a6a40; }
+.arrow { position:absolute; left:50%; width:0; height:0; margin-left:-30px; border-left:30px solid transparent; border-right:30px solid transparent; border-top:40px solid #ffd23f; opacity:0; }
+.bar { position:absolute; left:90px; right:90px; height:86px; border-radius:43px; background:rgba(255,255,255,.18); border:6px solid #fff; overflow:hidden; }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#7ef09a,#2fb3a0); border-radius:43px; }
+.stamp { position:absolute; font-family:'Lilita One',sans-serif; color:#ff4b5c; border:12px solid #ff4b5c; border-radius:26px; padding:6px 34px 14px; transform:rotate(-9deg); background:rgba(255,255,255,.9); opacity:0; }
+
+  </style>
+  <div id="root" data-composition-id="s03" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="s03-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
+      <div class="bgx"></div>
+
+      <div class="card" id="s03-h" style="left:170px;right:170px;top:580px;height:500px"><img src="assets/img/huette.jpg"></div>
+      <div class="row" id="s03-a" style="top:1130px"><span class="ic">❤️</span><span>Folge <span class="p">@muscheltal</span></span></div>
+      <div class="arrow" id="s03-p1" style="top:1280px"></div>
+      <div class="row" id="s03-b" style="top:1335px"><span class="ic">🏠</span><span>Deine eigene Hütte</span></div>
+      <div class="arrow" id="s03-p2" style="top:1485px"></div>
+      <div class="row" id="s03-c" style="top:1540px"><span class="ic">🪪</span><span>Mit <span class="y" style="-webkit-text-stroke:6px #2a1b12">deinem Namen</span></span></div>
+
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*__CUE_HELPERS__*/
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, scale: .6, y: 40, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, duration: .32, ease: "back.out(2.2)", immediateRender: t > 0.01 ? false : true }, Math.max(0, t - .04));
+
+      pop("#s03-h", line("L4")[0], { scale: .9 });
+      pop("#s03-a", at("L4", "folgt"), { x: -80 });
+      pop("#s03-p1", at("L5", "bekommt"));
+      pop("#s03-b", at("L5", "Hütte"), { x: 80 });
+      pop("#s03-p2", at("L5", "mit"));
+      pop("#s03-c", at("L5", "Namen"), { x: -80 });
+
+      tl.to("#s03-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, C.__dur - 0.18);
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

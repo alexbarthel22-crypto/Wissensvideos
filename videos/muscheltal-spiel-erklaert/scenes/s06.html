@@ -1,0 +1,55 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+
+@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); }
+.bgx { position:absolute; inset:0; background: radial-gradient(1100px 1000px at 50% 52%, #1f6aa0 0%, #123a6b 45%, #0b1a3a 100%); }
+.bgx::after { content:""; position:absolute; inset:0; background: radial-gradient(circle at 20% 80%, rgba(255,255,255,.06) 0 3px, transparent 4px) 0 0/90px 90px; }
+.card { position:absolute; border-radius:38px; overflow:hidden; border:9px solid #fff; background:#fff; box-shadow:0 18px 0 rgba(0,0,0,.28), 0 0 70px rgba(95,232,255,.35); }
+.card img { display:block; width:100%; height:100%; object-fit:cover; }
+.lbl { position:absolute; left:40px; right:40px; text-align:center; font-family:'Lilita One',sans-serif; color:#fff; line-height:.98; -webkit-text-stroke:14px #0b1a3a; paint-order:stroke fill; }
+.y { color:#ffd23f; } .p { color:#ff5aa8; } .g { color:#7ef09a; } .t { color:#5fe8ff; } .r { color:#ff4b5c; }
+.pill { position:absolute; padding:12px 30px 16px; border-radius:999px; background:#ffd23f; color:#2a1b12; font-family:'Lilita One',sans-serif; font-size:46px; box-shadow:0 8px 0 rgba(0,0,0,.28); white-space:nowrap; }
+.box { position:absolute; border-radius:32px; background:#fffaf0; color:#2a1b12; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; }
+.row { position:absolute; left:90px; right:90px; height:138px; display:flex; align-items:center; gap:26px; padding:0 30px; border-radius:30px; background:#fffaf0; box-shadow:0 9px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; font-size:52px; color:#2a1b12; opacity:0; }
+.row .ic { font-size:72px; width:90px; text-align:center; } .row .ok { margin-left:auto; width:70px; height:70px; border-radius:50%; background:#2fb3a0; color:#fff; font-size:46px; display:flex; align-items:center; justify-content:center; }
+.row small { display:block; font-size:34px; color:#8a6a40; }
+.arrow { position:absolute; left:50%; width:0; height:0; margin-left:-30px; border-left:30px solid transparent; border-right:30px solid transparent; border-top:40px solid #ffd23f; opacity:0; }
+.bar { position:absolute; left:90px; right:90px; height:86px; border-radius:43px; background:rgba(255,255,255,.18); border:6px solid #fff; overflow:hidden; }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#7ef09a,#2fb3a0); border-radius:43px; }
+.stamp { position:absolute; font-family:'Lilita One',sans-serif; color:#ff4b5c; border:12px solid #ff4b5c; border-radius:26px; padding:6px 34px 14px; transform:rotate(-9deg); background:rgba(255,255,255,.9); opacity:0; }
+
+  </style>
+  <div id="root" data-composition-id="s06" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="s06-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
+      <div class="bgx"></div>
+
+      <div class="row" id="s06-1" style="top:520px"><span class="ic">🎣</span><span>Angeln<small>45 Fänge im Album</small></span><span class="ok">✓</span></div>
+      <div class="row" id="s06-2" style="top:670px"><span class="ic">🧁</span><span>Backen<small>& verschenken</small></span><span class="ok">✓</span></div>
+      <div class="row" id="s06-3" style="top:820px"><span class="ic">🐾</span><span>Haustier<small>aus dem Tierheim</small></span><span class="ok">✓</span></div>
+      <div class="row" id="s06-4" style="top:970px"><span class="ic">🎮</span><span>Minispiele<small>im Golden Pearl</small></span><span class="ok">✓</span></div>
+      <svg class="abs" id="s06-pod" style="left:240px;top:1130px;opacity:0" width="600" height="330" viewBox="0 0 600 330">
+        <rect x="200" y="90" width="200" height="240" rx="16" fill="#ffd23f"/><rect x="0" y="160" width="190" height="170" rx="16" fill="#cfd8e6"/><rect x="410" y="210" width="190" height="120" rx="16" fill="#e0a06a"/>
+        <text x="300" y="70" text-anchor="middle" font-size="64">🥇</text><text x="95" y="140" text-anchor="middle" font-size="56">🥈</text><text x="505" y="190" text-anchor="middle" font-size="52">🥉</text>
+        <text x="300" y="230" text-anchor="middle" font-family="Lilita One" font-size="62" fill="#2a1b12">30 🐚</text><text x="95" y="270" text-anchor="middle" font-family="Lilita One" font-size="52" fill="#2a1b12">20 🐚</text><text x="505" y="295" text-anchor="middle" font-family="Lilita One" font-size="48" fill="#2a1b12">10 🐚</text>
+      </svg>
+      <div class="row" id="s06-5" style="top:1480px"><span class="ic">💼</span><span>Jobs & Ämter</span><span class="ok">✓</span></div>
+      <div class="row" id="s06-6" style="top:1630px"><span class="ic">🏅</span><span>Über 50 Erfolge</span><span class="ok">✓</span></div>
+
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*__CUE_HELPERS__*/
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, scale: .6, y: 40, ...from }, { opacity: 1, scale: 1, x: 0, y: 0, duration: .32, ease: "back.out(2.2)", immediateRender: t > 0.01 ? false : true }, Math.max(0, t - .04));
+
+      const R = [["#s06-1","L11","angelst"],["#s06-2","L12","backst"],["#s06-3","L12","Haustier"],["#s06-4","L13","Minispiele"],["#s06-5","L15","Jobs"],["#s06-6","L15","Erfolge"]];
+      R.forEach(([s,l,w]) => { pop(s, at(l, w), { x: -120, scale: .9 }); tl.fromTo(s + " .ok", { scale: 0 }, { scale: 1, duration: .25, ease: "back.out(3)", immediateRender: false }, at(l, w) + .25); });
+      pop("#s06-pod", at("L14", "Top"), { y: 80 });
+
+      tl.to("#s06-stage > *", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, C.__dur - 0.18);
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>
