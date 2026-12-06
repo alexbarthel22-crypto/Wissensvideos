@@ -43,8 +43,10 @@ function huette(r) {
 <rect x="30" y="196" width="200" height="30" rx="10" fill="#fff8e7" stroke="#3a2414" stroke-width="4"/><text x="130" y="217" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#2a1b12">${esc(name)}</text></svg>`;
 }
 function fortschritt() {
-  const n = BEWOHNER.size, pr = Math.min(100, Math.round(n / ZIEL * 1000) / 10);
-  return `<div class="fbtn">🏝️ <b>${n.toLocaleString("de-DE")}</b> Bewohner</div><div class="bar"><i style="width:${pr}%"></i></div>`;
+  const n = BEWOHNER.size, pr = Math.min(100, Math.round(n / ZIEL * 1000) / 10), fehlt = Math.max(0, ZIEL - n);
+  return `<div class="ziel"><div class="zk">🎯 ZIEL</div><div class="zz"><b>${n.toLocaleString("de-DE")}</b> / ${ZIEL.toLocaleString("de-DE")} Bewohner</div>
+<div class="bar"><i style="width:${pr}%"></i><span>${Math.floor(pr)} %</span></div>
+<div class="zt">🔓 Bei <b>1.000</b> wird das Spiel <b>freigeschaltet</b>!${fehlt ? `<br><small>Noch ${fehlt.toLocaleString("de-DE")} – hol deine Freunde dazu!</small>` : ""}</div></div>`;
 }
 function seite(fehler, q) {
   const r = suche(q);
@@ -55,38 +57,48 @@ function seite(fehler, q) {
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muschel-Tal – bald verfügbar</title><meta name="robots" content="noindex">
 <style>
-:root{--ink:#2a1b12;--sun:#ffd23f;--pink:#e8467c;--mint:#2fb3a0}
+:root{--ink:#2a1b12;--sun:#ffd23f;--pink:#e8467c;--mint:#2fb3a0;--sky:#5fe8ff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 50% 0%,#5fe0e8,transparent 60%),linear-gradient(160deg,#14b3c2,#07547a);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
-.k{background:#fff8e7;border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);max-width:440px;width:100%;padding:24px 20px 20px;text-align:center}
-.logo{font-size:60px;line-height:1;cursor:default;user-select:none;display:inline-block;animation:w 3s ease-in-out infinite}@keyframes w{50%{transform:rotate(-8deg) scale(1.06)}}
-h1{margin:6px 0 2px;font-size:30px;font-weight:900;letter-spacing:.5px}.by{font-weight:800;color:#7a5a2b;margin:0 0 14px}
-.bald{display:inline-block;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:900;font-size:18px;margin-bottom:12px}
-p{font-size:15.5px;line-height:1.45;margin:0 0 14px}
-.feat{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 16px}.feat span{background:#fff;border:2px solid #e6d3a8;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
-.suche{margin:4px 0 16px;padding:18px 14px;border-radius:20px;background:#fff;border:3px dashed var(--pink)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px 90px;position:relative;overflow-x:hidden;
+ background:radial-gradient(600px 400px at 85% 8%,rgba(255,236,150,.85),transparent 60%),radial-gradient(700px 500px at 10% 0%,rgba(255,140,190,.45),transparent 60%),linear-gradient(180deg,#7fe6f0 0%,#25b9cf 38%,#0a7fa6 70%,#065478 100%)}
+.sonne{position:fixed;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#fff6c0,#ffd23f 55%,rgba(255,210,63,0) 72%);animation:p 4s ease-in-out infinite}@keyframes p{50%{transform:scale(1.08)}}
+.welle{position:fixed;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+.bl{position:fixed;bottom:-30px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.5),rgba(255,255,255,.05) 60%);animation:auf linear infinite}@keyframes auf{to{transform:translateY(-110vh)}}
+.k{position:relative;z-index:1;background:#fff8e7;border:4px solid var(--ink);border-radius:30px;box-shadow:0 10px 0 var(--ink),0 30px 60px rgba(0,40,70,.35);max-width:440px;width:100%;overflow:hidden;text-align:center}
+.kopf{padding:22px 20px 16px;background:linear-gradient(135deg,#ff7ab6,#ffb86b 55%,#ffd23f);border-bottom:4px solid var(--ink);position:relative}
+.kopf::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 0 6px,transparent 7px) 0 0/46px 46px;opacity:.5}
+.logo{font-size:58px;line-height:1;cursor:default;user-select:none;display:inline-block;animation:w 3s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2));position:relative;z-index:1}@keyframes w{50%{transform:rotate(-8deg) scale(1.06)}}
+h1{margin:6px 0 2px;font-size:32px;font-weight:900;letter-spacing:.5px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);position:relative;z-index:1}
+.by{font-weight:800;color:#5a2a10;position:relative;z-index:1}
+.inhalt{padding:18px 18px 20px}
+.bald{display:inline-block;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:900;font-size:17px;margin:-34px 0 14px;position:relative;z-index:2;box-shadow:0 3px 0 var(--ink)}
+p{font-size:15.5px;line-height:1.45;margin:0 0 10px}
+.suche{margin:0 0 16px;padding:16px 14px;border-radius:22px;background:linear-gradient(180deg,#e8fbff,#fff);border:3px solid var(--sky);box-shadow:0 0 0 4px rgba(95,232,255,.25)}
 .suche b{display:block;margin-bottom:10px;font-size:22px}
-form{display:flex;gap:8px}input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px}
-button{font:inherit;font-weight:900;font-size:15px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--sun);cursor:pointer}
-.erg{margin:14px 0 4px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#c8f3ff,#9fd77a);border:3px solid var(--ink)}.erg.nein{background:#fff3d6}
-.wohnt{font-weight:900;font-size:18px;margin-bottom:6px}.hut{width:100%;max-width:260px;display:block;margin:0 auto}
+form{display:flex;gap:8px}input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff}
+button{font:inherit;font-weight:900;font-size:15px;padding:11px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--pink);color:#fff;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.erg{margin:14px 0 2px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#c8f3ff,#9fd77a);border:3px solid var(--ink)}.erg.nein{background:#fff3d6}
+.wohnt{font-weight:900;font-size:18px;margin-bottom:6px}.hut{width:100%;max-width:250px;display:block;margin:0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.chips span{background:#fff8e7;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
-.lock{margin-top:10px;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.75);border-radius:12px;padding:8px}
+.lock{margin-top:10px;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.8);border-radius:12px;padding:8px}
+.ziel{margin:0 0 16px;padding:14px;border-radius:22px;background:linear-gradient(135deg,#2a1b5a,#5b2d8f);color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.zk{display:inline-block;background:var(--sun);color:var(--ink);border-radius:999px;padding:2px 12px;font-weight:900;font-size:13px;letter-spacing:.1em}
+.zz{font-weight:900;font-size:22px;margin:8px 0}.zz b{color:var(--sun);font-size:28px}
+.bar{position:relative;height:22px;background:rgba(255,255,255,.18);border:2px solid #fff;border-radius:999px;overflow:hidden}.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7ed957,#2fb3a0,#5fe8ff);border-radius:999px;box-shadow:0 0 14px rgba(126,217,87,.8)}
+.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.zt{margin-top:10px;font-weight:800;font-size:15px}.zt b{color:var(--sun)}.zt small{font-weight:700;opacity:.85}
 .btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border:3px solid var(--ink);border-radius:999px;padding:11px 20px;box-shadow:0 4px 0 var(--ink)}
-.fbtn{font-weight:800;font-size:15px;margin-top:4px}
-.bar{height:12px;margin:6px 0 16px;background:#eadbc0;border:2px solid var(--ink);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7ed957,#2fb3a0)}
-.fz{font-size:13.5px;font-weight:700;color:#5a4a3a;margin-bottom:12px}
-.st{list-style:none;padding:0;margin:6px 0 10px;text-align:left}.st li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;background:#fff;border:2px solid #e6d3a8;margin-bottom:6px;font-weight:800;font-size:14px}.st li span{min-width:62px;font-weight:900}.st li.ok{background:#e4f8d8;border-color:#7ed957}
-#pw{margin-top:14px}.f{color:#c0392b;font-weight:800;margin-top:8px}
-</style></head><body><main class="k">
-<div class="logo" id="lg">🐚</div><h1>MUSCHEL-TAL</h1><div class="by">by @${ACC}</div>
-<div class="bald">✨ Bald geht's los</div>
+#pw{margin-top:14px}#pw button{background:var(--sun);color:var(--ink)}.f{color:#c0392b;font-weight:800;margin-top:8px}
+</style></head><body><div class="sonne"></div>${[[8,34,9],[22,22,12],[47,30,7],[71,18,11],[88,40,8]].map(([x,w,d],i)=>`<div class="bl" style="left:${x}%;width:${w}px;height:${w}px;animation-duration:${d}s;animation-delay:-${i*1.7}s"></div>`).join("")}
+<svg class="welle" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="rgba(255,255,255,.18)"/><path d="M0 85 Q150 50 300 85 T600 85 T900 85 T1200 85 V120 H0Z" fill="#f3dca0"/></svg>
+<main class="k"><div class="kopf"><div class="logo" id="lg">🐚</div><h1>MUSCHEL-TAL</h1><div class="by">by @${ACC}</div></div>
+<div class="inhalt"><div class="bald">✨ Bald geht's los</div>
 <div class="suche"><b>🔎 Finde deine Hütte</b>
 <form method="get" action="/"><input name="n" placeholder="Dein TikTok-Name" value="${r ? esc(r.n) : ""}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="41" required><button type="submit">Suchen</button></form>${treffer}</div>
 ${fortschritt()}
 <a class="btn" href="https://www.tiktok.com/@${ACC}" target="_blank" rel="noopener">➕ @${ACC} auf TikTok folgen</a>
 <div id="pw"${fehler ? "" : " hidden"}><form method="post" action="/zugang"><input type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required><button type="submit">→</button></form>${fehler ? '<div class="f">Falsches Passwort</div>' : ""}</div>
-<script>(function(){var n=0,t=0,l=document.getElementById('lg');l.addEventListener('click',function(){var j=Date.now();n=j-t<800?n+1:1;t=j;if(n>=3)document.getElementById('pw').hidden=false;});})();</script>
+</div><script>(function(){var n=0,t=0,l=document.getElementById('lg');l.addEventListener('click',function(){var j=Date.now();n=j-t<800?n+1:1;t=j;if(n>=3)document.getElementById('pw').hidden=false;});})();</script>
 </main></body></html>`;
 }
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...extra } });
