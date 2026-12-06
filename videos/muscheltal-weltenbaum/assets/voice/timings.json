@@ -1,0 +1,1290 @@
+{
+ "duration": 52.13,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Sieht",
+     "spoken": "Sieht",
+     "color": null,
+     "group": 0,
+     "start": 0.45,
+     "end": 0.676
+    },
+    {
+     "display": "aus",
+     "spoken": "aus",
+     "color": null,
+     "group": 0,
+     "start": 0.676,
+     "end": 0.886
+    },
+    {
+     "display": "wie",
+     "spoken": "wie",
+     "color": null,
+     "group": 0,
+     "start": 0.886,
+     "end": 1.097
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 1.097,
+     "end": 1.503
+    },
+    {
+     "display": "leere",
+     "spoken": "leere",
+     "color": "y",
+     "group": 1,
+     "start": 1.503,
+     "end": 1.916
+    },
+    {
+     "display": "Insel.",
+     "spoken": "Insel.",
+     "color": null,
+     "group": 1,
+     "start": 1.916,
+     "end": 2.33
+    },
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 2,
+     "start": 2.47,
+     "end": 2.845
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 2,
+     "start": 2.845,
+     "end": 3.047
+    },
+    {
+     "display": "wächst",
+     "spoken": "wächst",
+     "color": null,
+     "group": 2,
+     "start": 3.047,
+     "end": 3.262
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 3,
+     "start": 3.262,
+     "end": 3.456
+    },
+    {
+     "display": "Geheimnis.",
+     "spoken": "Geheimnis.",
+     "color": "y",
+     "group": 3,
+     "start": 3.456,
+     "end": 4.04
+    }
+   ],
+   "spoken": "Sieht aus wie eine leere Insel. Aber hier wächst ein Geheimnis.",
+   "start": 0.45,
+   "end": 4.04
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 0,
+     "start": 4.26,
+     "end": 4.453
+    },
+    {
+     "display": "daraus",
+     "spoken": "daraus",
+     "color": null,
+     "group": 0,
+     "start": 4.453,
+     "end": 4.84
+    },
+    {
+     "display": "wird,",
+     "spoken": "wird,",
+     "color": null,
+     "group": 0,
+     "start": 4.84,
+     "end": 5.04
+    },
+    {
+     "display": "zeig",
+     "spoken": "zeig",
+     "color": null,
+     "group": 1,
+     "start": 5.29,
+     "end": 5.425
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 1,
+     "start": 5.425,
+     "end": 5.554
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 1,
+     "start": 5.554,
+     "end": 5.684
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 1,
+     "start": 5.684,
+     "end": 5.81
+    },
+    {
+     "display": "Ende.",
+     "spoken": "Ende.",
+     "color": "y",
+     "group": 1,
+     "start": 5.81,
+     "end": 6.06
+    }
+   ],
+   "spoken": "Was daraus wird, zeig ich dir am Ende.",
+   "start": 4.26,
+   "end": 6.06
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 6.28,
+     "end": 6.46
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 6.46,
+     "end": 6.64
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 6.64,
+     "end": 6.82
+    },
+    {
+     "display": "Weltenbaum-Insel",
+     "spoken": "Weltenbaum-Insel",
+     "color": "y",
+     "group": 0,
+     "start": 6.82,
+     "end": 7.719
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 7.719,
+     "end": 7.88
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 8.13,
+     "end": 8.296
+    },
+    {
+     "display": "neueste",
+     "spoken": "neueste",
+     "color": "y",
+     "group": 1,
+     "start": 8.296,
+     "end": 8.634
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 1,
+     "start": 8.634,
+     "end": 8.96
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 1,
+     "start": 8.96,
+     "end": 9.126
+    },
+    {
+     "display": "Muschel-Tal.",
+     "spoken": "Muschel-Tal.",
+     "color": null,
+     "group": 1,
+     "start": 9.126,
+     "end": 9.63
+    },
+    {
+     "display": "Gerade",
+     "spoken": "Gerade",
+     "color": null,
+     "group": 2,
+     "start": 9.88,
+     "end": 10.285
+    },
+    {
+     "display": "erst",
+     "spoken": "erst",
+     "color": null,
+     "group": 2,
+     "start": 10.285,
+     "end": 10.43
+    },
+    {
+     "display": "aufgetaucht.",
+     "spoken": "aufgetaucht.",
+     "color": "y",
+     "group": 2,
+     "start": 10.43,
+     "end": 10.86
+    }
+   ],
+   "spoken": "Das ist die Weltenbaum-Insel – die neueste Insel von Muschel-Tal. Gerade erst aufgetaucht.",
+   "start": 6.28,
+   "end": 10.86
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Ganz",
+     "spoken": "Ganz",
+     "color": null,
+     "group": 0,
+     "start": 11.08,
+     "end": 11.289
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 11.289,
+     "end": 11.484
+    },
+    {
+     "display": "Osten,",
+     "spoken": "Osten,",
+     "color": "y",
+     "group": 0,
+     "start": 11.484,
+     "end": 11.88
+    },
+    {
+     "display": "mitten",
+     "spoken": "mitten",
+     "color": null,
+     "group": 1,
+     "start": 12.13,
+     "end": 12.515
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 12.515,
+     "end": 12.701
+    },
+    {
+     "display": "Meer.",
+     "spoken": "Meer.",
+     "color": null,
+     "group": 1,
+     "start": 12.701,
+     "end": 12.9
+    }
+   ],
+   "spoken": "Ganz im Osten, mitten im Meer.",
+   "start": 11.08,
+   "end": 12.9
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Vom",
+     "spoken": "Vom",
+     "color": null,
+     "group": 0,
+     "start": 13.12,
+     "end": 13.281
+    },
+    {
+     "display": "Anleger",
+     "spoken": "Anleger",
+     "color": null,
+     "group": 0,
+     "start": 13.281,
+     "end": 13.751
+    },
+    {
+     "display": "führt",
+     "spoken": "führt",
+     "color": null,
+     "group": 0,
+     "start": 13.751,
+     "end": 13.923
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 13.923,
+     "end": 14.084
+    },
+    {
+     "display": "Weg",
+     "spoken": "Weg",
+     "color": null,
+     "group": 0,
+     "start": 14.084,
+     "end": 14.244
+    },
+    {
+     "display": "direkt",
+     "spoken": "direkt",
+     "color": null,
+     "group": 1,
+     "start": 14.244,
+     "end": 14.566
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 14.566,
+     "end": 14.72
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 14.72,
+     "end": 14.881
+    },
+    {
+     "display": "Mitte",
+     "spoken": "Mitte",
+     "color": "y",
+     "group": 1,
+     "start": 14.881,
+     "end": 15.197
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 15.197,
+     "end": 15.34
+    },
+    {
+     "display": "vorbei",
+     "spoken": "vorbei",
+     "color": null,
+     "group": 2,
+     "start": 15.59,
+     "end": 15.981
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 2,
+     "start": 15.981,
+     "end": 16.169
+    },
+    {
+     "display": "bunten",
+     "spoken": "bunten",
+     "color": null,
+     "group": 2,
+     "start": 16.169,
+     "end": 16.559
+    },
+    {
+     "display": "Blumen.",
+     "spoken": "Blumen.",
+     "color": "y",
+     "group": 2,
+     "start": 16.559,
+     "end": 16.95
+    }
+   ],
+   "spoken": "Vom Anleger führt ein Weg direkt in die Mitte – vorbei an bunten Blumen.",
+   "start": 13.12,
+   "end": 16.95
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 17.17,
+     "end": 17.382
+    },
+    {
+     "display": "genau",
+     "spoken": "genau",
+     "color": null,
+     "group": 0,
+     "start": 17.382,
+     "end": 17.799
+    },
+    {
+     "display": "dort",
+     "spoken": "dort",
+     "color": null,
+     "group": 0,
+     "start": 17.799,
+     "end": 18.019
+    },
+    {
+     "display": "wächst",
+     "spoken": "wächst",
+     "color": null,
+     "group": 1,
+     "start": 18.019,
+     "end": 18.254
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 18.254,
+     "end": 18.466
+    },
+    {
+     "display": "Weltenbaum.",
+     "spoken": "Weltenbaum.",
+     "color": "y",
+     "group": 1,
+     "start": 18.466,
+     "end": 19.11
+    },
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 2,
+     "start": 19.36,
+     "end": 19.526
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 2,
+     "start": 19.526,
+     "end": 19.686
+    },
+    {
+     "display": "er",
+     "spoken": "er",
+     "color": null,
+     "group": 2,
+     "start": 19.686,
+     "end": 19.84
+    },
+    {
+     "display": "winzig.",
+     "spoken": "winzig.",
+     "color": "y",
+     "group": 2,
+     "start": 19.84,
+     "end": 20.16
+    }
+   ],
+   "spoken": "Und genau dort wächst der Weltenbaum. Noch ist er winzig.",
+   "start": 17.17,
+   "end": 20.16
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Am",
+     "spoken": "Am",
+     "color": null,
+     "group": 0,
+     "start": 20.38,
+     "end": 20.576
+    },
+    {
+     "display": "Westufer:",
+     "spoken": "Westufer:",
+     "color": null,
+     "group": 0,
+     "start": 20.576,
+     "end": 21.18
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 21.43,
+     "end": 21.608
+    },
+    {
+     "display": "eigener",
+     "spoken": "eigener",
+     "color": null,
+     "group": 1,
+     "start": 21.608,
+     "end": 22.127
+    },
+    {
+     "display": "Angelsteg.",
+     "spoken": "Angelsteg.",
+     "color": "y",
+     "group": 1,
+     "start": 22.127,
+     "end": 22.66
+    }
+   ],
+   "spoken": "Am Westufer: ein eigener Angelsteg.",
+   "start": 20.38,
+   "end": 22.66
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 0,
+     "start": 22.88,
+     "end": 23.469
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 23.469,
+     "end": 23.663
+    },
+    {
+     "display": "inzwischen",
+     "spoken": "inzwischen",
+     "color": null,
+     "group": 0,
+     "start": 23.663,
+     "end": 24.252
+    },
+    {
+     "display": "riesig:",
+     "spoken": "riesig:",
+     "color": "y",
+     "group": 0,
+     "start": 24.252,
+     "end": 24.64
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 24.89,
+     "end": 25.081
+    },
+    {
+     "display": "Haupt-Insel,",
+     "spoken": "Haupt-Insel,",
+     "color": null,
+     "group": 1,
+     "start": 25.081,
+     "end": 25.66
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 25.82,
+     "end": 26.009
+    },
+    {
+     "display": "Kokos-Küste,",
+     "spoken": "Kokos-Küste,",
+     "color": null,
+     "group": 2,
+     "start": 26.009,
+     "end": 26.75
+    },
+    {
+     "display": "Golden",
+     "spoken": "Golden",
+     "color": null,
+     "group": 3,
+     "start": 26.94,
+     "end": 27.422
+    },
+    {
+     "display": "Pearl,",
+     "spoken": "Pearl,",
+     "color": null,
+     "group": 3,
+     "start": 27.422,
+     "end": 27.68
+    },
+    {
+     "display": "Sunken",
+     "spoken": "Sunken",
+     "color": null,
+     "group": 4,
+     "start": 27.79,
+     "end": 28.226
+    },
+    {
+     "display": "Pearl",
+     "spoken": "Pearl",
+     "color": null,
+     "group": 4,
+     "start": 28.226,
+     "end": 28.459
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 5,
+     "start": 28.459,
+     "end": 28.677
+    },
+    {
+     "display": "drei",
+     "spoken": "drei",
+     "color": null,
+     "group": 5,
+     "start": 28.677,
+     "end": 28.902
+    },
+    {
+     "display": "Inseln",
+     "spoken": "Inseln",
+     "color": null,
+     "group": 5,
+     "start": 28.902,
+     "end": 29.338
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 5,
+     "start": 29.338,
+     "end": 29.548
+    },
+    {
+     "display": "Nebel",
+     "spoken": "Nebel",
+     "color": "y",
+     "group": 5,
+     "start": 29.548,
+     "end": 29.976
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 5,
+     "start": 29.976,
+     "end": 30.17
+    }
+   ],
+   "spoken": "Muschel-Tal ist inzwischen riesig: die Haupt-Insel, die Kokos-Küste, Golden Pearl, Sunken Pearl und drei Inseln im Nebel …",
+   "start": 22.88,
+   "end": 30.17
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 30.39,
+     "end": 31.02
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 31.27,
+     "end": 31.492
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 31.492,
+     "end": 31.706
+    },
+    {
+     "display": "Norden,",
+     "spoken": "Norden,",
+     "color": null,
+     "group": 0,
+     "start": 31.706,
+     "end": 32.15
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 0,
+     "start": 32.4,
+     "end": 32.55
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 32.55,
+     "end": 32.695
+    },
+    {
+     "display": "Dezember:",
+     "spoken": "Dezember:",
+     "color": null,
+     "group": 0,
+     "start": 32.695,
+     "end": 33.14
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 33.25,
+     "end": 33.315
+    },
+    {
+     "display": "Winter-Herz",
+     "spoken": "Winter-Herz",
+     "color": "y",
+     "group": 1,
+     "start": 33.315,
+     "end": 33.512
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 33.512,
+     "end": 33.57
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 33.68,
+     "end": 33.872
+    },
+    {
+     "display": "Weihnachtsmarkt,",
+     "spoken": "Weihnachtsmarkt,",
+     "color": null,
+     "group": 2,
+     "start": 33.872,
+     "end": 34.49
+    },
+    {
+     "display": "Eislaufbahn",
+     "spoken": "Eislaufbahn",
+     "color": null,
+     "group": 2,
+     "start": 34.7,
+     "end": 35.297
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 3,
+     "start": 35.297,
+     "end": 35.491
+    },
+    {
+     "display": "Geschenken",
+     "spoken": "Geschenken",
+     "color": null,
+     "group": 3,
+     "start": 35.491,
+     "end": 36.08
+    },
+    {
+     "display": "unterm",
+     "spoken": "unterm",
+     "color": null,
+     "group": 3,
+     "start": 36.08,
+     "end": 36.469
+    },
+    {
+     "display": "Baum.",
+     "spoken": "Baum.",
+     "color": null,
+     "group": 3,
+     "start": 36.469,
+     "end": 36.67
+    }
+   ],
+   "spoken": "… und im Norden, nur im Dezember: das Winter-Herz – mit Weihnachtsmarkt, Eislaufbahn und Geschenken unterm Baum.",
+   "start": 30.39,
+   "end": 36.67
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 36.89,
+     "end": 37.055
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 37.055,
+     "end": 37.22
+    },
+    {
+     "display": "Weltenbaum?",
+     "spoken": "Weltenbaum?",
+     "color": null,
+     "group": 0,
+     "start": 37.22,
+     "end": 37.72
+    },
+    {
+     "display": "Mit",
+     "spoken": "Mit",
+     "color": null,
+     "group": 1,
+     "start": 37.97,
+     "end": 38.152
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 1,
+     "start": 38.152,
+     "end": 38.341
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 38.341,
+     "end": 38.53
+    },
+    {
+     "display": "er",
+     "spoken": "er",
+     "color": null,
+     "group": 1,
+     "start": 38.53,
+     "end": 38.706
+    },
+    {
+     "display": "wachsen",
+     "spoken": "wachsen",
+     "color": "y",
+     "group": 1,
+     "start": 38.706,
+     "end": 39.077
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 39.077,
+     "end": 39.24
+    },
+    {
+     "display": "immer",
+     "spoken": "immer",
+     "color": null,
+     "group": 2,
+     "start": 39.49,
+     "end": 39.857
+    },
+    {
+     "display": "größer.",
+     "spoken": "größer.",
+     "color": "y",
+     "group": 2,
+     "start": 39.857,
+     "end": 40.23
+    }
+   ],
+   "spoken": "Und der Weltenbaum? Mit euch wird er wachsen – immer größer.",
+   "start": 36.89,
+   "end": 40.23
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 40.8,
+     "end": 41.019
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 0,
+     "start": 41.019,
+     "end": 41.238
+    },
+    {
+     "display": "passiert,",
+     "spoken": "passiert,",
+     "color": null,
+     "group": 0,
+     "start": 41.238,
+     "end": 41.692
+    },
+    {
+     "display": "wenn",
+     "spoken": "wenn",
+     "color": null,
+     "group": 1,
+     "start": 41.692,
+     "end": 41.918
+    },
+    {
+     "display": "er",
+     "spoken": "er",
+     "color": null,
+     "group": 1,
+     "start": 41.918,
+     "end": 42.129
+    },
+    {
+     "display": "ganz",
+     "spoken": "ganz",
+     "color": null,
+     "group": 1,
+     "start": 42.129,
+     "end": 42.356
+    },
+    {
+     "display": "groß",
+     "spoken": "groß",
+     "color": null,
+     "group": 1,
+     "start": 42.356,
+     "end": 42.583
+    },
+    {
+     "display": "ist?",
+     "spoken": "ist?",
+     "color": null,
+     "group": 1,
+     "start": 42.583,
+     "end": 42.802
+    },
+    {
+     "display": "Geheim.",
+     "spoken": "Geheim.",
+     "color": "y",
+     "group": 2,
+     "start": 42.802,
+     "end": 43.24
+    }
+   ],
+   "spoken": "Und was passiert, wenn er ganz groß ist? Geheim.",
+   "start": 40.8,
+   "end": 43.24
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Über",
+     "spoken": "Über",
+     "color": null,
+     "group": 0,
+     "start": 43.46,
+     "end": 43.841
+    },
+    {
+     "display": "800",
+     "spoken": "achthundert",
+     "color": "y",
+     "group": 0,
+     "start": 43.841,
+     "end": 44.448
+    },
+    {
+     "display": "wohnen",
+     "spoken": "wohnen",
+     "color": null,
+     "group": 0,
+     "start": 44.448,
+     "end": 44.844
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 44.844,
+     "end": 45.055
+    },
+    {
+     "display": "hier.",
+     "spoken": "hier.",
+     "color": null,
+     "group": 0,
+     "start": 45.055,
+     "end": 45.26
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 1,
+     "start": 45.51,
+     "end": 45.698
+    },
+    {
+     "display": "mir,",
+     "spoken": "mir,",
+     "color": null,
+     "group": 1,
+     "start": 45.698,
+     "end": 45.88
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 1,
+     "start": 46.1,
+     "end": 46.245
+    },
+    {
+     "display": "ziehst",
+     "spoken": "ziehst",
+     "color": null,
+     "group": 1,
+     "start": 46.245,
+     "end": 46.4
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 1,
+     "start": 46.4,
+     "end": 46.535
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 46.535,
+     "end": 46.675
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 46.675,
+     "end": 46.8
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 47.05,
+     "end": 47.377
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 2,
+     "start": 47.377,
+     "end": 47.709
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 47.709,
+     "end": 47.879
+    },
+    {
+     "display": "deinem",
+     "spoken": "deinem",
+     "color": null,
+     "group": 2,
+     "start": 47.879,
+     "end": 48.217
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": "y",
+     "group": 2,
+     "start": 48.217,
+     "end": 48.55
+    }
+   ],
+   "spoken": "Über achthundert wohnen schon hier. Folg mir, dann ziehst du ein – eine Hütte mit deinem Namen.",
+   "start": 43.46,
+   "end": 48.55
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 48.77,
+     "end": 48.972
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 48.972,
+     "end": 49.174
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 49.174,
+     "end": 49.586
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 49.586,
+     "end": 50.193
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 50.193,
+     "end": 50.604
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 50.604,
+     "end": 50.807
+    },
+    {
+     "display": "Open-World-Spiel!",
+     "spoken": "Open-World-Spiel!",
+     "color": "y",
+     "group": 1,
+     "start": 50.807,
+     "end": 51.63
+    }
+   ],
+   "spoken": "Und bei tausend Bewohnern startet das Open-World-Spiel!",
+   "start": 48.77,
+   "end": 51.63
+  }
+ ]
+}
