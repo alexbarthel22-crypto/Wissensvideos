@@ -1,5 +1,5 @@
 {
- "duration": 84.357,
+ "duration": 89.257,
  "lines": [
   {
    "scene": "s01",
@@ -693,7 +693,7 @@
      "end": 31.302
     },
     {
-     "display": "Golden Pearl",
+     "display": "Golden_Pearl",
      "spoken": "Golden Pörl",
      "color": "y",
      "group": 1,
@@ -1275,7 +1275,7 @@
      "end": 60.961
     },
     {
-     "display": "Golden Pearl",
+     "display": "Golden_Pearl",
      "spoken": "Golden Pörl,",
      "color": "g",
      "group": 1,
@@ -1292,7 +1292,7 @@
    "id": "L12c",
    "words": [
     {
-     "display": "Sunken Pearl",
+     "display": "Sunken_Pearl",
      "spoken": "Sanken Pörl,",
      "color": "p",
      "group": 0,
@@ -1731,6 +1731,111 @@
    "spoken": "[excited] Alles auf Muscheltal punkt D E. Und bei tausend Bewohnern geht das Spiel online!",
    "start": 78.487,
    "end": 83.857
+  },
+  {
+   "scene": "s08",
+   "id": "L16",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 84.077,
+     "end": 84.252
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 84.252,
+     "end": 84.427
+    },
+    {
+     "display": "Geheimtipp:",
+     "spoken": "Geheimtipp:",
+     "color": "p",
+     "group": 0,
+     "start": 84.427,
+     "end": 84.957
+    },
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 1,
+     "start": 85.207,
+     "end": 85.352
+    },
+    {
+     "display": "muscheltal.de",
+     "spoken": "Muscheltal punkt D E",
+     "color": "y",
+     "group": 1,
+     "start": 85.352,
+     "end": 86.087
+    },
+    {
+     "display": "siehst",
+     "spoken": "siehst",
+     "color": null,
+     "group": 2,
+     "start": 86.087,
+     "end": 86.247
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 2,
+     "start": 86.247,
+     "end": 86.387
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": "g",
+     "group": 2,
+     "start": 86.387,
+     "end": 86.542
+    },
+    {
+     "display": "schon,",
+     "spoken": "schon,",
+     "color": "g",
+     "group": 2,
+     "start": 86.542,
+     "end": 86.697
+    },
+    {
+     "display": "wo",
+     "spoken": "wo",
+     "color": null,
+     "group": 3,
+     "start": 86.947,
+     "end": 87.522
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 3,
+     "start": 87.522,
+     "end": 88.097
+    },
+    {
+     "display": "wohnst!",
+     "spoken": "wohnst!",
+     "color": "y",
+     "group": 3,
+     "start": 88.097,
+     "end": 88.757
+    }
+   ],
+   "spoken": "[whispers] Und ein Geheimtipp: Auf Muscheltal punkt D E siehst du jetzt schon, wo du wohnst!",
+   "start": 84.077,
+   "end": 88.757
   }
  ]
 }

@@ -301,6 +301,15 @@ S["s08"] = scene("s08", """
       <div class="bar" id="s08-b" style="top:1500px;opacity:0"><i id="s08-bi"></i></div>
       <div class="lbl" id="s08-g" style="top:1600px;font-size:72px;opacity:0">🎮 <span class="y">SPIEL GEHT ONLINE</span> bei 1.000!</div>
       <div id="s08-k"></div>
+      <div class="lbl" id="s08-gt" style="top:540px;font-size:92px;opacity:0">🤫 <span style="color:#ff5aa8">GEHEIMTIPP</span></div>
+      <div id="s08-w" style="position:absolute;left:110px;right:110px;top:700px;height:900px;border-radius:44px;background:#fff;box-shadow:0 0 0 8px #ffd23f,0 30px 80px rgba(0,0,0,.55);overflow:hidden;opacity:0">
+        <div style="height:92px;background:#eef1f6;display:flex;align-items:center;gap:14px;padding:0 28px;font:700 40px/1 system-ui;color:#333"><span style="font-size:34px">🔒</span><span style="background:#fff;border-radius:999px;padding:12px 26px;flex:1">muscheltal<b style="color:#ff2d7a">.de</b></span></div>
+        <div style="background:linear-gradient(#7b5cff,#ff6fb5);padding:34px 30px 40px;text-align:center"><div style="font:900 58px/1 system-ui;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.2)">🔎 Finde deine Hütte</div>
+          <div id="s08-in" style="margin:28px auto 0;width:600px;height:96px;border-radius:24px;background:#fff;text-align:left;padding:0 28px;font:800 50px/96px system-ui;color:#222;white-space:nowrap;overflow:hidden">@<span id="s08-ty"></span><i id="s08-cu" style="display:inline-block;width:5px;height:56px;background:#7b5cff;vertical-align:middle;margin-left:4px"></i></div></div>
+        <div id="s08-r" style="position:absolute;left:0;right:0;top:345px;bottom:0;opacity:0;text-align:center;background:linear-gradient(#8fe0ff,#e9f9ff 70%,#f5deb0 70%)">
+          <img src="assets/img/huette.jpg" style="margin-top:50px;width:460px;height:320px;object-fit:cover;border-radius:30px;border:6px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.3)">
+          <div style="margin:22px auto 0;width:fit-content;padding:12px 30px;border-radius:999px;background:#2fd06a;color:#fff;font:900 50px/1 system-ui">✅ Hier wohnst du!</div></div>
+      </div>
 """, """
       pop("#s08-t", at("L13", "ein"), { scale: 1.8 }); tl.to("#s08-t .g", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L13", "ein") + .3);
       pop("#s08-1", at("L14", "Folg"), { x: -250 }); bob("#s08-1", at("L14", "Folg"), 8, 1.2);
@@ -314,6 +323,16 @@ S["s08"] = scene("s08", """
       for (let i = 0; i < 24; i++) { const e = document.createElement("div"); e.style.cssText = "position:absolute;left:540px;top:1600px;width:22px;height:30px;border-radius:5px;opacity:0;background:" + ["#ffd23f","#ff5aa8","#5fe8ff","#7ef09a"][i % 4]; kk.appendChild(e);
         tl.fromTo(e, { opacity: 1, x: 0, y: 0, rotation: 0 }, { x: (r() - .5) * 1000, y: -400 - r() * 700, rotation: r() * 720, duration: 1.4, ease: "power2.out", immediateRender: false }, at("L15", "online") + .05);
         tl.to(e, { y: "+=900", opacity: 0, duration: 1.2, ease: "power1.in" }, at("L15", "online") + 1.45); }
+      // Geheimtipp: schon jetzt auf muscheltal.de nachschauen, wo man wohnt
+      const g0 = at("L16", "Geheimtipp");
+      tl.to(["#s08-t", "#s08-1", "#s08-h", "#s08-n", "#s08-3", "#s08-b", "#s08-g"], { opacity: 0, scale: .85, duration: .3 }, g0 - .3);
+      pop("#s08-gt", g0, { scale: 2.2 }); tl.to("#s08-gt", { rotation: -3, duration: .2, yoyo: true, repeat: 5 }, g0 + .3);
+      pop("#s08-w", at("L16", "muscheltal"), { y: 300, scale: .8 });
+      const ty = document.querySelector("#s08-ty"), nm = "deinname", t1 = at("L16", "muscheltal") + .45;
+      for (let i = 1; i <= nm.length; i++) tl.set(ty, { textContent: nm.slice(0, i) }, t1 + i * .09);
+      tl.to("#s08-cu", { opacity: 0, duration: .01, yoyo: true, repeat: 15, repeatDelay: .25 }, t1);
+      tl.fromTo("#s08-r", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .4, ease: "back.out(1.6)", immediateRender: false }, at("L16", "wohnst") - .15);
+      tl.to("#s08-r img", { scale: 1.08, duration: .35, yoyo: true, repeat: 3 }, at("L16", "wohnst") + .3);
 """, 8)
 
 for f in D.glob("s*.html"):
