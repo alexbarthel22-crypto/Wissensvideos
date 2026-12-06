@@ -1,46 +1,54 @@
 #!/usr/bin/env python3
-"""Erzeugt scenes/s01–s10.html (Erklärvideo „Kein Spiel. Noch nicht.“). Jede Animation hängt an ihrem Wort (at/line)."""
+"""v2 (6.12.): Szenen s01–s08 für „Sowas gab es auf TikTok noch nie!“. Mehr Bewegung: Ken-Burns auf Bildern,
+schwebende Elemente, aufsteigende Blasen in jeder Szene; jede Animation auf ihrem Wort (at/line)."""
 from pathlib import Path
 D = Path(__file__).resolve().parent.parent / "scenes"
 
 CSS = r"""
 @font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); }
-.bgx { position:absolute; inset:0; background: radial-gradient(1100px 1000px at 50% 52%, #1f6aa0 0%, #123a6b 45%, #0b1a3a 100%); }
-.bgx::after { content:""; position:absolute; inset:0; background: radial-gradient(circle at 20% 80%, rgba(255,255,255,.06) 0 3px, transparent 4px) 0 0/90px 90px; }
+.bgx { position:absolute; inset:-60px; background: radial-gradient(1100px 1000px at 50% 52%, #1f6aa0 0%, #123a6b 45%, #0b1a3a 100%); }
+.bub { position:absolute; border-radius:50%; border:4px solid rgba(255,255,255,.35); background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.35), rgba(255,255,255,.04) 60%); }
 .card { position:absolute; border-radius:38px; overflow:hidden; border:9px solid #fff; background:#fff; box-shadow:0 18px 0 rgba(0,0,0,.28), 0 0 70px rgba(95,232,255,.35); }
-.card img { display:block; width:100%; height:100%; object-fit:cover; }
+.card img { display:block; width:100%; height:100%; object-fit:cover; transform-origin:50% 50%; }
 .lbl { position:absolute; left:40px; right:40px; text-align:center; font-family:'Lilita One',sans-serif; color:#fff; line-height:.98; -webkit-text-stroke:14px #0b1a3a; paint-order:stroke fill; }
 .y { color:#ffd23f; } .p { color:#ff5aa8; } .g { color:#7ef09a; } .t { color:#5fe8ff; } .r { color:#ff4b5c; }
-.pill { position:absolute; padding:12px 30px 16px; border-radius:999px; background:#ffd23f; color:#2a1b12; font-family:'Lilita One',sans-serif; font-size:46px; box-shadow:0 8px 0 rgba(0,0,0,.28); white-space:nowrap; }
+.pill { position:absolute; padding:12px 30px 16px; border-radius:999px; background:#ffd23f; color:#2a1b12; font-family:'Lilita One',sans-serif; font-size:50px; box-shadow:0 8px 0 rgba(0,0,0,.28); white-space:nowrap; }
 .box { position:absolute; border-radius:32px; background:#fffaf0; color:#2a1b12; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; }
-.row { position:absolute; left:90px; right:90px; height:138px; display:flex; align-items:center; gap:26px; padding:0 30px; border-radius:30px; background:#fffaf0; box-shadow:0 9px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; font-size:52px; color:#2a1b12; opacity:0; }
-.row .ic { font-size:72px; width:90px; text-align:center; } .row .ok { margin-left:auto; width:70px; height:70px; border-radius:50%; background:#2fb3a0; color:#fff; font-size:46px; display:flex; align-items:center; justify-content:center; }
-.row small { display:block; font-size:34px; color:#8a6a40; }
-.arrow { position:absolute; left:50%; width:0; height:0; margin-left:-30px; border-left:30px solid transparent; border-right:30px solid transparent; border-top:40px solid #ffd23f; opacity:0; }
-.bar { position:absolute; left:90px; right:90px; height:86px; border-radius:43px; background:rgba(255,255,255,.18); border:6px solid #fff; overflow:hidden; }
-.bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#7ef09a,#2fb3a0); border-radius:43px; }
-.stamp { position:absolute; font-family:'Lilita One',sans-serif; color:#ff4b5c; border:12px solid #ff4b5c; border-radius:26px; padding:6px 34px 14px; transform:rotate(-9deg); background:rgba(255,255,255,.9); opacity:0; }
+.tile { position:absolute; width:440px; height:200px; border-radius:34px; background:#fffaf0; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; color:#2a1b12; font-size:54px; display:flex; align-items:center; gap:18px; padding:0 26px; opacity:0; }
+.tile .ic { font-size:96px; }
+.stamp { position:absolute; font-family:'Lilita One',sans-serif; color:#ff4b5c; border:12px solid #ff4b5c; border-radius:26px; padding:6px 34px 14px; transform:rotate(-9deg); background:rgba(255,255,255,.92); opacity:0; }
+.bar { position:absolute; left:110px; right:110px; height:90px; border-radius:45px; background:rgba(255,255,255,.18); border:6px solid #fff; overflow:hidden; }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#7ef09a,#2fb3a0); border-radius:45px; }
+.step { position:absolute; left:110px; right:110px; height:150px; border-radius:34px; background:#fffaf0; box-shadow:0 10px 0 rgba(0,0,0,.28); font-family:'Lilita One',sans-serif; font-size:58px; color:#2a1b12; display:flex; align-items:center; gap:22px; padding:0 30px; opacity:0; }
+.step .n { width:84px; height:84px; border-radius:50%; background:#ff5aa8; color:#fff; display:flex; align-items:center; justify-content:center; font-size:54px; }
 """
 
-def scene(sid, body, js, extra_css=""):
+def scene(sid, body, js, seed):
+    bubs = "".join(f'<div class="bub" id="{sid}-b{i}" style="left:{(i*137+seed*53)%1000+20}px;top:{1950+(i*211)%300}px;width:{26+(i*17)%40}px;height:{26+(i*17)%40}px"></div>' for i in range(12))
     return f"""<template>
   <style>
     /*__COMMON_CSS__*/
-{CSS}{extra_css}
+{CSS}
   </style>
   <div id="root" data-composition-id="{sid}" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="{sid}-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
-      <div class="bgx"></div>
+      <div class="bgx" id="{sid}-bg"></div>
+      {bubs}
 {body}
     </div>
   </div>
   <script>
     (() => {{
       /*__CUE_HELPERS__*/
-      const tl = gsap.timeline({{ paused: true }});
-      const pop = (sel, t, from = {{}}) => tl.fromTo(sel, {{ opacity: 0, scale: .6, y: 40, ...from }}, {{ opacity: 1, scale: 1, x: 0, y: 0, duration: .32, ease: "back.out(2.2)", immediateRender: t > 0.01 ? false : true }}, Math.max(0, t - .04));
+      const tl = gsap.timeline({{ paused: true }}), D = C.__dur;
+      const pop = (sel, t, from = {{}}) => tl.fromTo(sel, {{ opacity: 0, scale: .5, y: 50, rotation: -8, ...from }}, {{ opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: .36, ease: "back.out(2.4)", immediateRender: t > 0.01 ? false : true }}, Math.max(0, t - .04));
+      const kb = (sel, a = 1, b = 1.14) => tl.fromTo(sel, {{ scale: a }}, {{ scale: b, duration: D, ease: "none" }}, 0);
+      const bob = (sel, t, amp = 12, per = 1.1) => tl.to(sel, {{ y: "-=" + amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((D - t) / (per / 2)) - 1) }}, t + .4);
+      const shake = (t, k = 16) => [[k,-k*.6],[-k*.9,k*.5],[k*.5,k*.4],[0,0]].forEach(([x,y],i) => tl.to("#{sid}-stage", {{ x, y, duration: .04 }}, t + i*.04));
+      tl.fromTo("#{sid}-bg", {{ scale: 1, rotation: 0 }}, {{ scale: 1.08, rotation: 2, duration: D, ease: "none" }}, 0);
+      for (let i = 0; i < 12; i++) tl.to("#{sid}-b" + i, {{ y: -2300, x: (i % 2 ? 40 : -40), duration: 4 + (i % 4), ease: "none", repeat: 3 }}, (i * .37) % 2.5);
 {js}
-      tl.to("#{sid}-stage > *", {{ opacity: 0, filter: "blur(8px)", duration: 0.18 }}, C.__dur - 0.18);
+      tl.to("#{sid}-stage > *", {{ opacity: 0, filter: "blur(8px)", duration: 0.18 }}, D - 0.18);
       window.__timelines["{sid}"] = tl;
     }})();
   </script>
@@ -48,208 +56,182 @@ def scene(sid, body, js, extra_css=""):
 """
 
 S = {}
-# s01 – Hook: ganzer Satz ab Bild 0 groß, „NOCH NICHT“ als Stempel auf seinem Wort
+# s01 – HOOK: ab Bild 0 voll: Spiel-Welt im Handy, riesige Schrift, Herzen, „NIE!“-Stempel auf seinem Wort
 S["s01"] = scene("s01", """
-      <div class="card" style="left:70px;right:70px;top:300px;height:820px;border-color:#ffd23f"><img src="assets/img/haupt.jpg" style="filter:saturate(1.15)"></div>
-      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,58,.15),rgba(11,26,58,.55) 55%,rgba(11,26,58,.92))"></div>
-      <div class="pill" style="left:50%;top:190px;transform:translateX(-50%);background:#ff5aa8;color:#fff">🐚 MUSCHEL-TAL</div>
-      <div id="s01-h" class="lbl" style="top:1030px;font-size:150px">DAS HIER IST<br><span class="r">KEIN SPIEL.</span></div>
-      <div id="s01-st" class="stamp" style="left:190px;top:1420px;font-size:120px">NOCH NICHT.</div>
-      <div class="lbl" id="s01-z" style="top:1700px;font-size:84px;opacity:0">ÜBER <span class="y">830</span> WOHNEN<br>SCHON HIER 🏠</div>
+      <div class="card" id="s01-full" style="left:-40px;right:-40px;top:-40px;bottom:-40px;border:0;border-radius:0"><img src="assets/img/haupt.jpg" style="filter:saturate(1.2) brightness(.55) blur(2px)"></div>
+      <div id="s01-ray" style="position:absolute;left:-500px;top:-200px;width:2080px;height:2080px;background:conic-gradient(from 0deg, rgba(255,90,168,.0) 0 20deg, rgba(255,90,168,.22) 20deg 30deg, rgba(95,232,255,0) 30deg 60deg, rgba(95,232,255,.2) 60deg 70deg, rgba(255,210,63,0) 70deg 110deg, rgba(255,210,63,.2) 110deg 120deg, transparent 120deg 360deg);border-radius:50%"></div>
+      <div class="lbl" id="s01-t1" style="top:150px;font-size:150px">SOWAS GAB ES</div>
+      <div class="lbl" id="s01-t2" style="top:300px;font-size:170px"><span id="s01-tt" style="color:#5fe8ff;text-shadow:7px 6px 0 #ff2d6b">AUF TIKTOK</span></div>
+      <div class="lbl" id="s01-t3" style="top:470px;font-size:190px;white-space:nowrap;left:0;right:0"><span class="y">NOCH</span> <span class="r" id="s01-nie" style="display:inline-block">NIE!</span></div>
+      <div id="s01-ph" style="position:absolute;left:265px;width:550px;top:720px;height:1000px;border-radius:70px;border:16px solid #111;background:#111;box-shadow:0 0 0 6px #555, 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(255,90,168,.5);overflow:hidden">
+        <img id="s01-pi" src="assets/img/palast.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;right:18px;bottom:180px;display:flex;flex-direction:column;gap:30px;font-size:62px;text-align:center">
+          <span id="s01-h">❤️</span><span>💬</span><span>🐚</span></div>
+        <div style="position:absolute;left:24px;bottom:40px;font:900 40px 'Lilita One',sans-serif;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">@muscheltal</div>
+      </div>
+      <div class="pill" id="s01-neu" style="left:50px;top:900px;background:#ff4b5c;color:#fff;transform:rotate(-12deg)">🚨 NEU</div>
+      <div id="s01-hz"></div>
+      <div id="s01-fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
 """, """
-      tl.fromTo("#s01-h", { scale: 1.12 }, { scale: 1, duration: .25, ease: "power3.out" }, 0);
-      tl.fromTo("#s01-st", { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: -9, duration: .22, ease: "power4.in", immediateRender: false }, at("L1", "Noch") - .05);
-      [[16,-10],[-14,8],[8,6],[0,0]].forEach(([x,y],i) => tl.to("#s01-stage", { x, y, duration: .04 }, at("L1","Noch") + .17 + i*.04));
-      pop("#s01-z", line("L2")[0]);
-      tl.to("#s01-z .y", { scale: 1.3, duration: .2, yoyo: true, repeat: 1 }, at("L2", "830"));
-""")
-# s02 – 830 Bewohner + „nur noch eins“
+      kb("#s01-full img", 1.05, 1.25); kb("#s01-pi", 1, 1.3);
+      tl.fromTo("#s01-ray", { rotation: 0 }, { rotation: 90, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s01-ph", { y: 0, rotation: -4 }, { y: -30, rotation: 4, duration: D / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+      tl.fromTo(["#s01-t1","#s01-t2","#s01-t3"], { scale: 1 }, { scale: 1.06, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: .08 }, 0);
+      tl.fromTo("#s01-tt", { x: -8 }, { x: 8, duration: .07, yoyo: true, repeat: Math.max(1, Math.floor(D / .07) - 1), ease: "none" }, 0);
+      tl.to("#s01-neu", { rotation: -4, scale: 1.12, duration: .3, yoyo: true, repeat: Math.max(1, Math.floor(D / .3) - 1), ease: "sine.inOut" }, 0);
+      const hz = document.querySelector("#s01-hz"), r = rng(7);
+      for (let i = 0; i < 14; i++) { const e = document.createElement("div"); e.textContent = ["❤️","💖","🐚","✨"][i % 4]; e.style.cssText = "position:absolute;font-size:" + (50 + r() * 40) + "px;left:" + (640 + r() * 220) + "px;top:1500px;opacity:0"; hz.appendChild(e);
+        tl.fromTo(e, { y: 0, opacity: 0, x: 0 }, { y: -900 - r() * 400, x: (r() - .5) * 260, opacity: 1, duration: 1.6, ease: "power1.out", immediateRender: false }, .05 + i * .13);
+        tl.to(e, { opacity: 0, duration: .3 }, 1.4 + i * .13); }
+      const t = at("L1", "nie");
+      tl.fromTo("#s01-nie", { scale: 1 }, { scale: 1.45, duration: .08, ease: "power4.out", immediateRender: false }, t - .03);
+      tl.to("#s01-nie", { scale: 1, duration: .3, ease: "back.out(3)" }, t + .08);
+      tl.fromTo("#s01-fl", { opacity: .6 }, { opacity: 0, duration: .2, immediateRender: false }, t);
+      shake(t, 22);
+""", 1)
+# s02 – Was ist das? + offene Schleife
 S["s02"] = scene("s02", """
-      <div class="card" id="s02-k" style="left:110px;right:110px;top:520px;height:640px"><img src="assets/img/karte.jpg"></div>
-      <div class="box" id="s02-c" style="left:210px;right:210px;top:1220px;height:230px;text-align:center"><div style="font-size:40px;color:#8a6a40;margin-top:20px">BEWOHNER</div><div id="s02-n" style="font-size:130px;line-height:1">0</div></div>
-      <div class="lbl" id="s02-q" style="top:1500px;font-size:110px;opacity:0">Es fehlt <span class="y">1</span> Sache <span class="p">?</span></div>
+      <div class="card" id="s02-k" style="left:90px;right:90px;top:520px;height:820px"><img src="assets/img/karte.jpg"></div>
+      <div class="pill" id="s02-a" style="left:120px;top:560px;background:#7ef09a">🏝️ Inselwelt</div>
+      <div class="pill" id="s02-b" style="right:110px;top:1240px;background:#ff5aa8;color:#fff">🏠 du wohnst hier</div>
+      <div class="lbl" id="s02-q" style="top:1420px;font-size:110px;opacity:0">WIE ZIEHST<br>DU <span class="g">EIN?</span> 👀</div>
+      <div class="pill" id="s02-e" style="left:50%;top:1680px;transform:translateX(-50%);background:#ffd23f;opacity:0">⏳ am Ende!</div>
 """, """
-      pop("#s02-k", 0, { scale: .9 });
-      pop("#s02-c", 0);
-      count(tl, "#s02-n", 0, 830, .05, .8);
-      pop("#s02-q", at("L3", "fehlt"));
-      tl.to("#s02-q .y", { scale: 1.5, duration: .2, yoyo: true, repeat: 1 }, at("L3", "eins"));
-      tl.to("#s02-q .p", { scale: 1.4, duration: .25, yoyo: true, repeat: 3 }, at("L3", "eins") + .2);
-""")
-# s03 – Ablauf: Folgen → Hütte → Name
+      pop("#s02-k", 0, { scale: .8 }); kb("#s02-k img", 1, 1.2);
+      pop("#s02-a", at("L2", "Inselwelt"), { x: -80 }); bob("#s02-a", at("L2", "Inselwelt"));
+      pop("#s02-b", at("L2", "wohnst"), { x: 80 }); bob("#s02-b", at("L2", "wohnst"), 10, 1.3);
+      pop("#s02-q", at("L3", "einziehst"), { scale: 1.6 });
+      tl.to("#s02-q .g", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L3", "einziehst") + .3);
+      pop("#s02-e", at("L3", "zeig")); shake(at("L3", "Ende"), 10);
+""", 2)
+# s03 – Erkunden: Karte mit Fähre + Moped, dann Palast/Strandbar/Turm
 S["s03"] = scene("s03", """
-      <div class="card" id="s03-h" style="left:170px;right:170px;top:580px;height:500px"><img src="assets/img/huette.jpg"></div>
-      <div class="row" id="s03-a" style="top:1130px"><span class="ic">❤️</span><span>Folge <span class="p">@muscheltal</span></span></div>
-      <div class="arrow" id="s03-p1" style="top:1280px"></div>
-      <div class="row" id="s03-b" style="top:1335px"><span class="ic">🏠</span><span>Deine eigene Hütte</span></div>
-      <div class="arrow" id="s03-p2" style="top:1485px"></div>
-      <div class="row" id="s03-c" style="top:1540px"><span class="ic">🪪</span><span>Mit <span class="y" style="-webkit-text-stroke:6px #2a1b12">deinem Namen</span></span></div>
+      <svg class="abs" id="s03-m" style="left:0;top:500px" width="1080" height="1000" viewBox="0 0 1080 1000">
+        <path id="s03-f" d="M260 420 C400 330 560 320 640 220 C700 150 820 150 900 200 M260 420 C330 560 500 620 640 680" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="26 20" stroke-linecap="round" opacity="0"/>
+        <g id="s03-i1"><circle cx="260" cy="420" r="130" fill="#7ed957" stroke="#f3dca0" stroke-width="22"/><text x="260" y="420" text-anchor="middle" font-size="90">🏰</text></g>
+        <g id="s03-i2"><circle cx="640" cy="680" r="150" fill="#a8d98a" stroke="#f3dca0" stroke-width="22"/><text x="640" y="700" text-anchor="middle" font-size="96">🥥</text></g>
+        <g id="s03-i3"><circle cx="640" cy="220" r="70" fill="#f7cdb8" stroke="#d9a63a" stroke-width="12"/><text x="640" y="245" text-anchor="middle" font-size="64">🫧</text></g>
+        <g id="s03-i4"><circle cx="900" cy="200" r="80" fill="#7ed957" stroke="#f3dca0" stroke-width="14"/><text x="900" y="225" text-anchor="middle" font-size="70">🌳</text></g>
+        <text id="s03-boot" x="0" y="0" font-size="80" opacity="0">⛴️</text>
+        <text id="s03-mo" x="120" y="470" font-size="80" opacity="0">🛵</text>
+        <text id="s03-fig" x="200" y="380" font-size="84" opacity="0">🚶</text>
+      </svg>
+      <div class="card" id="s03-p" style="left:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/palast.jpg"></div>
+      <div class="card" id="s03-s" style="right:70px;width:440px;top:1240px;height:380px;opacity:0"><img src="assets/img/sp.jpg"></div>
+      <div class="pill" id="s03-pt" style="left:110px;top:1580px;opacity:0">🏰 Palast</div>
+      <div class="pill" id="s03-st" style="right:90px;top:1580px;opacity:0;background:#5fe8ff">🗼 Turm im Meer</div>
+      <div class="pill" id="s03-bt" style="left:50%;top:1150px;transform:translateX(-50%);opacity:0;background:#ff5aa8;color:#fff">🍹 Strandbar</div>
 """, """
-      pop("#s03-h", line("L4")[0], { scale: .9 });
-      pop("#s03-a", at("L4", "folgt"), { x: -80 });
-      pop("#s03-p1", at("L5", "bekommt"));
-      pop("#s03-b", at("L5", "Hütte"), { x: 80 });
-      pop("#s03-p2", at("L5", "mit"));
-      pop("#s03-c", at("L5", "Namen"), { x: -80 });
-""")
-# s04 – Inselkarte (5 Inseln, Fähre, neue Inseln mit Schloss)
+      ["#s03-i1","#s03-i2","#s03-i3","#s03-i4"].forEach((s,i) => { tl.fromTo(s, { opacity: 0, scale: .2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2)", immediateRender: i ? false : true }, Math.max(0, at("L4", "Inseln") - .5 + i*.12)); });
+      tl.to(["#s03-i1","#s03-i2","#s03-i3","#s03-i4"], { y: -10, duration: .9, yoyo: true, repeat: 7, ease: "sine.inOut", stagger: .2 }, .6);
+      pop("#s03-fig", at("L4", "Figur")); tl.to("#s03-fig", { attr: { x: 330 }, duration: 1.2, ease: "none" }, at("L4", "Figur"));
+      tl.to("#s03-mo", { opacity: 1, duration: .1 }, at("L4", "Moped")); tl.fromTo("#s03-mo", { attr: { x: 60 } }, { attr: { x: 520 }, duration: 1.1, ease: "power1.in", immediateRender: false }, at("L4", "Moped"));
+      tl.to("#s03-f", { opacity: .9, duration: .2 }, at("L4", "Fähre") - .1);
+      tl.fromTo("#s03-f", { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.6, ease: "none", immediateRender: false }, at("L4", "Fähre") - .1);
+      const path = document.querySelector("#s03-f"), boot = document.querySelector("#s03-boot"), PL = path.getTotalLength() * .42, PP = [...Array(41).keys()].map(i => path.getPointAtLength(PL * i / 40)), bp = { t: 0 };
+      tl.to(boot, { opacity: 1, duration: .15 }, at("L4", "Fähre"));
+      tl.to(bp, { t: 1, duration: 1.8, ease: "power1.inOut", onUpdate: () => { const f = bp.t * 40, i = Math.min(39, Math.floor(f)), u = f - i, a = PP[i], b = PP[i + 1]; boot.setAttribute("x", a.x + (b.x - a.x) * u - 40); boot.setAttribute("y", a.y + (b.y - a.y) * u + 25); } }, at("L4", "Fähre"));
+      tl.to("#s03-m", { y: -60, scale: .8, duration: .4, ease: "power2.inOut", transformOrigin: "50% 0%" }, line("L4b")[0] - .15);
+      pop("#s03-p", at("L4b", "Palast"), { x: -150, rotation: -12 }); pop("#s03-pt", at("L4b", "Palast") + .1); kb("#s03-p img", 1, 1.25);
+      pop("#s03-bt", at("L4b", "Strandbar"), { scale: 2 }); bob("#s03-bt", at("L4b", "Strandbar"));
+      pop("#s03-s", at("L4b", "Turm"), { x: 150, rotation: 12 }); pop("#s03-st", at("L4b", "Turm") + .1); kb("#s03-s img", 1, 1.25);
+""", 3)
+# s04 – Muscheln + Shop: Muschel dreht, Muscheln fliegen in den Shop, Kategorien hüpfen
 S["s04"] = scene("s04", """
-      <svg class="abs" style="left:0;top:470px" width="1080" height="1250" viewBox="0 0 1080 1250">
-        <path id="s04-f" d="M300 520 C420 440 560 420 640 300 C700 220 820 210 900 260 M300 520 C360 640 520 700 640 760 M640 300 C600 160 520 120 430 90" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="26 20" stroke-linecap="round" opacity="0"/>
-        <g id="s04-i1"><circle cx="300" cy="520" r="120" fill="#7ed957" stroke="#f3dca0" stroke-width="22"/><text x="300" y="532" text-anchor="middle" font-family="Lilita One" font-size="36" fill="#2a1b12">Haupt-Insel</text></g>
-        <g id="s04-i2"><circle cx="640" cy="760" r="150" fill="#a8d98a" stroke="#f3dca0" stroke-width="22"/><text x="640" y="775" text-anchor="middle" font-family="Lilita One" font-size="40" fill="#2a1b12">Kokos-Küste</text></g>
-        <g id="s04-i3"><circle cx="640" cy="300" r="62" fill="#f7cdb8" stroke="#d9a63a" stroke-width="12"/><text x="640" y="390" text-anchor="middle" font-family="Lilita One" font-size="34" fill="#fff">Sunken Pearl</text></g>
-        <g id="s04-i4"><circle cx="900" cy="260" r="72" fill="#7ed957" stroke="#f3dca0" stroke-width="14"/><text x="900" y="275" text-anchor="middle" font-size="58">🌳</text><text x="900" y="370" text-anchor="middle" font-family="Lilita One" font-size="34" fill="#fff">Weltenbaum</text></g>
-        <g id="s04-i5"><circle cx="430" cy="90" r="64" fill="#eaf6ff" stroke="#bfe3ff" stroke-width="12"/><text x="430" y="108" text-anchor="middle" font-size="52">🎄</text><text x="430" y="190" text-anchor="middle" font-family="Lilita One" font-size="34" fill="#fff">Winter-Herz</text></g>
-        <g id="s04-l1" opacity="0"><circle cx="160" cy="900" r="95" fill="#5a6f8a" opacity=".85"/><text x="160" y="900" text-anchor="middle" font-size="60">🔒</text><text x="160" y="950" text-anchor="middle" font-family="Lilita One" font-size="30" fill="#fff">ab 2.000</text></g>
-        <g id="s04-l2" opacity="0"><circle cx="140" cy="200" r="80" fill="#5a6f8a" opacity=".85"/><text x="140" y="200" text-anchor="middle" font-size="54">🔒</text><text x="140" y="246" text-anchor="middle" font-family="Lilita One" font-size="28" fill="#fff">ab 5.000</text></g>
-        <g id="s04-l3" opacity="0"><circle cx="900" cy="1080" r="85" fill="#5a6f8a" opacity=".85"/><text x="900" y="1080" text-anchor="middle" font-size="56">🔒</text><text x="900" y="1128" text-anchor="middle" font-family="Lilita One" font-size="28" fill="#fff">ab 10.000</text></g>
-        <text id="s04-boot" x="0" y="0" font-size="64" opacity="0">⛴️</text>
-      </svg>
-      <div class="box" id="s04-n" style="left:330px;right:330px;top:1690px;height:120px;text-align:center;font-size:72px;line-height:120px;opacity:0"><span id="s04-z">0</span> Inseln</div>
+      <div class="lbl" id="s04-m" style="top:520px;font-size:230px">🐚</div>
+      <div id="s04-fly"></div>
+      <div class="card" id="s04-s" style="left:150px;right:150px;top:880px;height:520px;opacity:0"><img src="assets/img/inventar.jpg" style="object-position:50% 8%"></div>
+      <div class="pill" id="s04-sh" style="left:50%;top:840px;transform:translateX(-50%);background:#ff5aa8;color:#fff;opacity:0">🛍️ SHOP</div>
+      <div class="pill" id="s04-o" style="left:60px;top:1470px;opacity:0">👕 Outfits</div>
+      <div class="pill" id="s04-f" style="left:380px;top:1600px;opacity:0;background:#5fe8ff">🛵 Fahrzeuge</div>
+      <div class="pill" id="s04-d" style="right:60px;top:1470px;opacity:0;background:#7ef09a">🌸 Deko</div>
 """, """
-      ["#s04-i1","#s04-i2","#s04-i3","#s04-i4","#s04-i5"].forEach((s,i) => tl.fromTo(s, { opacity: 0, scale: .2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, Math.max(0, at("L6","fünf") - .3 + i*.12)));
-      pop("#s04-n", at("L6", "fünf") - .1);
-      count(tl, "#s04-z", 0, 5, at("L6", "fünf"), .6);
-      tl.to("#s04-f", { opacity: .9, duration: .2 }, at("L7", "Fähre") - .1);
-      tl.fromTo("#s04-f", { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.6, ease: "none", immediateRender: false }, at("L7", "Fähre") - .1);
-      const path = document.querySelector("#s04-f"), boot = document.querySelector("#s04-boot"), PL = path.getTotalLength() * .42, PP = [...Array(41).keys()].map(i => path.getPointAtLength(PL * i / 40)), bp = { t: 0 };/* Punkte einmal vorab berechnen (keine DOM-Messung im Callback) */
-      tl.to(boot, { opacity: 1, duration: .15 }, at("L7", "Fähre"));
-      tl.to(bp, { t: 1, duration: 1.8, ease: "power1.inOut", onUpdate: () => { const f = bp.t * 40, i = Math.min(39, Math.floor(f)), u = f - i, a = PP[i], b = PP[i + 1]; boot.setAttribute("x", a.x + (b.x - a.x) * u - 32); boot.setAttribute("y", a.y + (b.y - a.y) * u + 20); } }, at("L7", "Fähre"));
-      ["#s04-l1","#s04-l2","#s04-l3"].forEach((s,i) => tl.fromTo(s, { opacity: 0, scale: .3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false }, at("L8", "neue") + i*.18));
-""")
-# s05 – Muschel-Kreislauf + Shop jeden Tag neu
-S["s05"] = scene("s05", """
-      <div class="lbl" id="s05-m" style="top:560px;font-size:200px">🐚</div>
-      <div class="box" id="s05-c" style="left:360px;right:360px;top:800px;height:110px;text-align:center;font-size:64px;line-height:110px;opacity:0">+<span id="s05-z">0</span> 🐚</div>
-      <div class="pill" id="s05-a" style="left:70px;top:980px;opacity:0">📋 Aufgaben</div>
-      <div class="pill" id="s05-b" style="left:340px;top:1090px;opacity:0;background:#5fe8ff">🔥 Login-Serie</div>
-      <div class="pill" id="s05-e" style="right:70px;top:980px;opacity:0;background:#7ef09a">🚶 Erkunden</div>
-      <div class="card" id="s05-s" style="left:150px;right:150px;top:1230px;height:420px;opacity:0"><img src="assets/img/inventar.jpg" style="object-position:50% 12%"></div>
-      <div class="pill" id="s05-n" style="left:50%;top:1600px;transform:translateX(-50%) rotate(-4deg);background:#ff5aa8;color:#fff;opacity:0">🕛 JEDEN TAG NEU</div>
-""", """
-      pop("#s05-m", line("L9")[0]);
-      tl.to("#s05-m", { rotation: 360, duration: 1.2, ease: "power2.inOut" }, line("L9")[0] + .1);
-      pop("#s05-c", at("L9", "Muscheln"));
-      pop("#s05-a", at("L9", "Aufgaben"), { x: -60 });
-      count(tl, "#s05-z", 0, 5, at("L9", "Aufgaben"), .4);
-      pop("#s05-b", at("L9", "Login"), { y: 60 });
-      count(tl, "#s05-z", 5, 15, at("L9", "Login"), .4);
-      pop("#s05-e", at("L9", "Erkunden"), { x: 60 });
-      count(tl, "#s05-z", 15, 25, at("L9", "Erkunden"), .4);
-      pop("#s05-s", at("L10", "Shop"), { y: 120, scale: .9 });
-      pop("#s05-n", at("L10", "jeden"));
-""")
-# s06 – Checkliste mit Haken + Podium
+      pop("#s04-m", 0, { scale: .2 }); tl.to("#s04-m", { rotation: 360, duration: 1.4, ease: "power2.inOut" }, at("L5", "Muscheln") - .2); bob("#s04-m", .5, 16, 1);
+      const fl = document.querySelector("#s04-fly"), r = rng(11);
+      for (let i = 0; i < 10; i++) { const e = document.createElement("div"); e.textContent = "🐚"; e.style.cssText = "position:absolute;font-size:70px;left:" + (480 + (r() - .5) * 200) + "px;top:640px;opacity:0"; fl.appendChild(e);
+        tl.fromTo(e, { opacity: 1, x: 0, y: 0, scale: 1 }, { x: (r() - .5) * 500, y: 420 + r() * 200, rotation: r() * 360, scale: .5, opacity: 0, duration: .9, ease: "power2.in", immediateRender: false }, at("L5", "Shop") - .1 + i * .06); }
+      pop("#s04-s", at("L5", "Shop"), { y: 200, scale: .8 }); kb("#s04-s img", 1, 1.12);
+      pop("#s04-sh", at("L5", "Shop") + .1); bob("#s04-sh", at("L5", "Shop"), 8, .8);
+      [["#s04-o","Outfits"],["#s04-f","Fahrzeuge"],["#s04-d","Deko"]].forEach(([s,w],i) => { pop(s, at("L5", w), { scale: 1.8 }); bob(s, at("L5", w), 12, 1 + i * .15); });
+""", 4)
+# s05 – Was man alles macht: 8 Kacheln (ohne Zahlen), springen rein und wackeln
+T = [("🎣","Angeln","L6","angeln"),("🧁","Backen","L6","backen"),("🎁","Geschenke","L6","Geschenke"),("🐾","Haustier","L7","Haustier"),
+     ("🎮","Minispiele","L7","Minispiele"),("💼","Jobs","L8","Jobs"),("🏅","Erfolge","L8","Erfolge"),("🚪","Geheime Tür","L8","geheime")]
+tiles = "".join(f'<div class="tile" id="s05-t{i}" style="left:{70 if i%2==0 else 570}px;top:{500+(i//2)*230}px"><span class="ic">{e}</span><span>{n}</span></div>' for i,(e,n,_,_) in enumerate(T))
+S["s05"] = scene("s05", tiles + """
+      <div id="s05-glow" style="position:absolute;left:540px;top:1170px;width:480px;height:240px;border-radius:40px;box-shadow:0 0 80px 20px #ffd23f;opacity:0"></div>
+""", "".join(f"""
+      pop("#s05-t{i}", at("{l}", "{w}"), {{ x: {-200 if i%2==0 else 200}, rotation: {-14 if i%2==0 else 14} }});
+      tl.to("#s05-t{i} .ic", {{ rotation: 10, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((D - at("{l}", "{w}")) / .35) - 2), ease: "sine.inOut" }}, at("{l}", "{w}") + .4);""" for i,(_,_,l,w) in enumerate(T)) + """
+      tl.fromTo("#s05-glow", { opacity: 0 }, { opacity: 1, duration: .3, yoyo: true, repeat: 3, immediateRender: false }, at("L8", "Tür"));
+      shake(at("L8", "geheime"), 12);
+""", 5)
+# s06 – jeden Tag anders: Tag/Nacht-Scheibe, Event-Karten, Wunsch → Bau
 S["s06"] = scene("s06", """
-      <div class="row" id="s06-1" style="top:520px"><span class="ic">🎣</span><span>Angeln<small>45 Fänge im Album</small></span><span class="ok">✓</span></div>
-      <div class="row" id="s06-2" style="top:670px"><span class="ic">🧁</span><span>Backen<small>& verschenken</small></span><span class="ok">✓</span></div>
-      <div class="row" id="s06-3" style="top:820px"><span class="ic">🐾</span><span>Haustier<small>aus dem Tierheim</small></span><span class="ok">✓</span></div>
-      <div class="row" id="s06-4" style="top:970px"><span class="ic">🎮</span><span>Minispiele<small>im Golden Pearl</small></span><span class="ok">✓</span></div>
-      <svg class="abs" id="s06-pod" style="left:240px;top:1130px;opacity:0" width="600" height="330" viewBox="0 0 600 330">
-        <rect x="200" y="90" width="200" height="240" rx="16" fill="#ffd23f"/><rect x="0" y="160" width="190" height="170" rx="16" fill="#cfd8e6"/><rect x="410" y="210" width="190" height="120" rx="16" fill="#e0a06a"/>
-        <text x="300" y="70" text-anchor="middle" font-size="64">🥇</text><text x="95" y="140" text-anchor="middle" font-size="56">🥈</text><text x="505" y="190" text-anchor="middle" font-size="52">🥉</text>
-        <text x="300" y="230" text-anchor="middle" font-family="Lilita One" font-size="62" fill="#2a1b12">30 🐚</text><text x="95" y="270" text-anchor="middle" font-family="Lilita One" font-size="52" fill="#2a1b12">20 🐚</text><text x="505" y="295" text-anchor="middle" font-family="Lilita One" font-size="48" fill="#2a1b12">10 🐚</text>
-      </svg>
-      <div class="row" id="s06-5" style="top:1480px"><span class="ic">💼</span><span>Jobs & Ämter</span><span class="ok">✓</span></div>
-      <div class="row" id="s06-6" style="top:1630px"><span class="ic">🏅</span><span>Über 50 Erfolge</span><span class="ok">✓</span></div>
+      <div id="s06-dial" style="position:absolute;left:340px;top:480px;width:400px;height:400px;border-radius:50%;background:conic-gradient(#ffd23f 0 50%, #1d2a5a 50% 100%);box-shadow:0 0 60px rgba(255,210,63,.5)"><span style="position:absolute;left:150px;top:30px;font-size:100px">☀️</span><span style="position:absolute;left:150px;top:270px;font-size:100px">🌙</span></div>
+      <div class="lbl" id="s06-t" style="top:900px;font-size:110px;opacity:0">JEDEN TAG <span class="y">ANDERS</span></div>
+      <div class="pill" id="s06-e1" style="left:60px;top:1060px;opacity:0;background:#7ef09a">🍎 Markt</div>
+      <div class="pill" id="s06-e2" style="left:380px;top:1060px;opacity:0;background:#ff5aa8;color:#fff">🎆 Feuerwerk</div>
+      <div class="pill" id="s06-e3" style="right:60px;top:1060px;opacity:0;background:#5fe8ff">🎬 Kino</div>
+      <div class="pill" id="s06-n" style="left:50%;top:1190px;transform:translateX(-50%);opacity:0">🆕 neue Sachen im Shop</div>
+      <div class="box" id="s06-w" style="left:110px;right:110px;top:1340px;height:150px;font-size:62px;display:flex;align-items:center;justify-content:center;gap:24px;opacity:0">💬 → <span id="s06-kr" style="display:inline-block">🏗️</span> → <span id="s06-h" style="display:inline-block;opacity:0">🏠</span></div>
+      <div class="bar" id="s06-b" style="top:1530px;opacity:0"><i id="s06-bi"></i></div>
+      <div class="lbl" id="s06-g" style="top:1650px;font-size:110px;opacity:0"><span class="g">GEBAUT!</span></div>
 """, """
-      const R = [["#s06-1","L11","angelst"],["#s06-2","L12","backst"],["#s06-3","L12","Haustier"],["#s06-4","L13","Minispiele"],["#s06-5","L15","Jobs"],["#s06-6","L15","Erfolge"]];
-      R.forEach(([s,l,w]) => { pop(s, at(l, w), { x: -120, scale: .9 }); tl.fromTo(s + " .ok", { scale: 0 }, { scale: 1, duration: .25, ease: "back.out(3)", immediateRender: false }, at(l, w) + .25); });
-      pop("#s06-pod", at("L14", "Top"), { y: 80 });
-""")
-# s07 – Jeden Tag anders: Wochenkalender + Wunsch → Bau
+      pop("#s06-dial", 0, { scale: .3 }); tl.to("#s06-dial", { rotation: 720, duration: D, ease: "none" }, 0);
+      pop("#s06-t", at("L9", "verändert"), { scale: 1.6 }); tl.to("#s06-t .y", { scale: 1.2, duration: .2, yoyo: true, repeat: 1 }, at("L9", "Tag"));
+      [["#s06-e1","Markt"],["#s06-e2","Feuerwerk"],["#s06-e3","Kino"]].forEach(([s,w],i) => { pop(s, at("L10", w), { y: -120, rotation: (i - 1) * 20 }); bob(s, at("L10", w), 10, 1 + i * .2); });
+      pop("#s06-n", at("L10", "neue"), { scale: 1.8 });
+      pop("#s06-w", at("L11", "wünscht"), { x: -200 });
+      tl.to("#s06-kr", { rotation: 15, duration: .2, yoyo: true, repeat: 5 }, at("L11", "wünscht") + .3);
+      tl.to("#s06-b", { opacity: 1, duration: .15 }, at("L11", "wünscht") + .2);
+      tl.fromTo("#s06-bi", { width: "0%" }, { width: "100%", duration: .8, ease: "power1.in", immediateRender: false }, at("L11", "wünscht") + .2);
+      tl.to("#s06-h", { opacity: 1, scale: 1.4, duration: .2, yoyo: true, repeat: 1 }, at("L11", "gebaut"));
+      pop("#s06-g", at("L11", "gebaut"), { scale: 2 }); shake(at("L11", "gebaut"), 14);
+""", 6)
+# s07 – Geheimnis Weltenbaum
 S["s07"] = scene("s07", """
-      <div class="lbl" id="s07-t" style="top:520px;font-size:110px">JEDEN TAG<br><span class="y">ANDERS</span></div>
-      <div id="s07-cal" style="position:absolute;left:70px;right:70px;top:700px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;opacity:0">
-        <div class="box" style="position:relative;height:250px;text-align:center"><div style="font-size:40px;padding-top:12px">Mo</div></div>
-        <div class="box" style="position:relative;height:250px;text-align:center"><div style="font-size:40px;padding-top:12px">Di</div></div>
-        <div class="box" style="position:relative;height:250px;text-align:center"><div style="font-size:40px;padding-top:12px">Mi</div><div id="s07-e1" style="font-size:66px;opacity:0">🍎</div><div id="s07-e1t" style="font-size:28px;opacity:0">Markt</div></div>
-        <div class="box" style="position:relative;height:250px;text-align:center"><div style="font-size:40px;padding-top:12px">Do</div></div>
-        <div class="box" style="position:relative;height:250px;text-align:center"><div style="font-size:40px;padding-top:12px">Fr</div><div id="s07-e2" style="font-size:66px;opacity:0">🎆</div><div id="s07-e2t" style="font-size:28px;opacity:0;letter-spacing:-1px">Feuer­werk</div></div>
-        <div class="box" style="position:relative;height:250px;text-align:center"><div style="font-size:40px;padding-top:12px">Sa</div><div id="s07-e3" style="font-size:66px;opacity:0">🎬</div><div id="s07-e3t" style="font-size:28px;opacity:0">Kino</div></div>
-        <div class="box" style="position:relative;height:250px;text-align:center"><div style="font-size:40px;padding-top:12px">So</div><div id="s07-e4" style="font-size:66px;opacity:0">🎵</div><div id="s07-e4t" style="font-size:28px;opacity:0">Konzert</div></div>
-      </div>
-      <div class="row" id="s07-w1" style="top:1090px"><span class="ic">💬</span><span>Ihr wünscht euch was</span></div>
-      <div class="arrow" id="s07-p1" style="top:1240px"></div>
-      <div class="row" id="s07-w2" style="top:1295px"><span class="ic">🏗️</span><span>Es wird gebaut</span></div>
-      <div class="bar" id="s07-b" style="top:1470px;opacity:0"><i id="s07-bi"></i></div>
-      <div class="lbl" id="s07-ok" style="top:1590px;font-size:90px;opacity:0">🏠 <span class="g">FERTIG!</span></div>
+      <div class="card" id="s07-w" style="left:110px;right:110px;top:520px;height:820px"><img src="assets/img/wb.jpg"></div>
+      <div id="s07-q"></div>
+      <div class="lbl" id="s07-x" style="top:1400px;font-size:150px;opacity:0"><span class="r">???</span></div>
+      <div class="stamp" id="s07-s" style="left:150px;top:1580px;font-size:96px">KEINER WEISS ES</div>
 """, """
-      pop("#s07-t", line("L16")[0]);
-      tl.to("#s07-t .y", { scale: 1.15, duration: .2, yoyo: true, repeat: 1 }, at("L16", "jeden"));
-      pop("#s07-cal", line("L17")[0], { y: 60, scale: .95 });
-      [["1","Wochenmarkt"],["2","Feuerwerk"],["3","Kino"],["4","Konzert"]].forEach(([n,w]) => { pop("#s07-e" + n, at("L17", w), { scale: 0 }); tl.to("#s07-e" + n + "t", { opacity: 1, duration: .2 }, at("L17", w)); });
-      tl.to("#s07-t", { opacity: 0, duration: .2 }, line("L18")[0] - .1);
-      tl.to("#s07-cal", { y: 0, scale: .9, duration: .35, ease: "power2.inOut" }, line("L18")[0] - .1);
-      pop("#s07-w1", at("L18", "wünscht"), { x: -100 });
-      pop("#s07-p1", at("L18", "Gebäude"));
-      pop("#s07-w2", at("L18", "werden"), { x: 100 });
-      tl.to("#s07-b", { opacity: 1, duration: .15 }, at("L18", "werden"));
-      tl.fromTo("#s07-bi", { width: "0%" }, { width: "100%", duration: .9, ease: "power1.inOut", immediateRender: false }, at("L18", "werden"));
-      pop("#s07-ok", at("L18", "gebaut") + .2);
-""")
-# s08 – Weltenbaum gemeinsam gießen, Geheimnis
+      pop("#s07-w", 0, { scale: .85 }); kb("#s07-w img", 1.05, 1.35);
+      const qq = document.querySelector("#s07-q"), r = rng(5);
+      for (let i = 0; i < 9; i++) { const e = document.createElement("div"); e.textContent = i % 3 ? "✨" : "❓"; e.setAttribute("data-layout-ignore", ""); e.style.cssText = "position:absolute;font-size:" + (60 + r() * 50) + "px;left:" + (160 + r() * 700) + "px;top:" + (600 + r() * 600) + "px;opacity:0"; qq.appendChild(e);
+        tl.fromTo(e, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .3, immediateRender: false }, at("L12", "Baum") + i * .12);
+        tl.to(e, { y: -60, duration: 1, yoyo: true, repeat: 3, ease: "sine.inOut" }, at("L12", "Baum") + .3 + i * .12); }
+      pop("#s07-x", at("L12", "kann"), { scale: 2.2 }); tl.to("#s07-x", { scale: 1.15, duration: .25, yoyo: true, repeat: 5 }, at("L12", "kann") + .4);
+      tl.fromTo("#s07-s", { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: -9, duration: .22, ease: "power4.in", immediateRender: false }, at("L12", "keiner") - .05);
+      shake(at("L12", "keiner") + .17, 18);
+""", 7)
+# s08 – Auflösung: So ziehst du ein (3 Schritte) + großes Spiel
 S["s08"] = scene("s08", """
-      <div class="card" id="s08-w" style="left:120px;right:120px;top:480px;height:760px"><img src="assets/img/wb.jpg"></div>
-      <div id="s08-d" style="position:absolute;left:0;right:0;top:520px;height:400px">
-        <i style="position:absolute;left:480px;top:0;width:26px;height:40px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5ec8ff;opacity:0"></i>
-        <i style="position:absolute;left:560px;top:-60px;width:26px;height:40px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5ec8ff;opacity:0"></i>
-        <i style="position:absolute;left:620px;top:20px;width:26px;height:40px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5ec8ff;opacity:0"></i>
-        <i style="position:absolute;left:420px;top:-40px;width:26px;height:40px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5ec8ff;opacity:0"></i>
-      </div>
-      <div class="lbl" id="s08-x" style="top:1290px;font-size:84px;opacity:0">💧 alle gießen <span class="t">zusammen</span></div>
-      <div class="bar" id="s08-b" style="top:1430px;opacity:0"><i id="s08-bi"></i></div>
-      <div class="lbl" id="s08-s" style="top:1540px;font-size:72px;opacity:0">🌱 → <span class="y">❓</span></div>
-      <div class="stamp" id="s08-g" style="left:250px;top:1610px;font-size:120px">GEHEIM 🤫</div>
+      <div class="lbl" id="s08-t" style="top:500px;font-size:120px;opacity:0">SO ZIEHST DU <span class="g">EIN!</span></div>
+      <div class="step" id="s08-1" style="top:700px"><span class="n">1</span><span>❤️ Folg <span style="color:#ff5aa8">@muscheltal</span></span></div>
+      <div class="card" id="s08-h" style="left:150px;right:150px;top:880px;height:420px;opacity:0"><img src="assets/img/huette.jpg"></div>
+      <div class="pill" id="s08-n" style="left:50%;top:1240px;transform:translateX(-50%);background:#fff;font-size:56px;opacity:0">🏠 DEIN NAME</div>
+      <div class="step" id="s08-3" style="top:1370px"><span class="n">2</span><span>🌐 muscheltal<span style="color:#ff5aa8">.de</span></span></div>
+      <div class="bar" id="s08-b" style="top:1560px;opacity:0"><i id="s08-bi"></i></div>
+      <div class="lbl" id="s08-g" style="top:1670px;font-size:96px;opacity:0">🎮 <span class="y">GROSSES SPIEL</span> bei 1.000!</div>
+      <div id="s08-k"></div>
 """, """
-      pop("#s08-w", line("L19")[0], { scale: .9 });
-      document.querySelectorAll("#s08-d i").forEach((e, i) => { tl.fromTo(e, { opacity: 0, y: 0 }, { opacity: 1, y: 320, duration: .7, ease: "power1.in", repeat: 2, immediateRender: false }, at("L19", "gießen") + i*.15); });
-      pop("#s08-x", at("L19", "zusammen"));
-      tl.to("#s08-b", { opacity: 1, duration: .15 }, at("L19", "Weltenbaum"));
-      tl.fromTo("#s08-bi", { width: "0%" }, { width: "62%", duration: .9, ease: "power2.out", immediateRender: false }, at("L19", "Weltenbaum"));
-      pop("#s08-s", at("L20", "wächst"));
-      tl.fromTo("#s08-g", { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: -9, duration: .22, ease: "power4.in", immediateRender: false }, at("L20", "Geheim") - .05);
-      [[14,-10],[-12,8],[6,4],[0,0]].forEach(([x,y],i) => tl.to("#s08-stage", { x, y, duration: .04 }, at("L20","Geheim") + .17 + i*.04));
-""")
-# s09 – Auflösung: noch 170, bei 1.000 startet das Spiel
-S["s09"] = scene("s09", """
-      <div class="lbl" id="s09-q" style="top:560px;font-size:110px">WAS <span class="y">FEHLT?</span></div>
-      <div class="box" id="s09-c" style="left:200px;right:200px;top:760px;height:250px;text-align:center;opacity:0"><div style="font-size:42px;color:#8a6a40;margin-top:22px">NOCH</div><div style="font-size:120px;line-height:1"><span id="s09-n">0</span> 👥</div></div>
-      <div class="bar" id="s09-b" style="top:1060px;height:110px;opacity:0"><i id="s09-bi"></i></div>
-      <div class="lbl" id="s09-z" style="top:1190px;font-size:64px;opacity:0"><span id="s09-v">830</span> / 1.000 Bewohner</div>
-      <div class="lbl" id="s09-go" style="top:1360px;font-size:150px;opacity:0">🎮 <span class="g">DAS SPIEL</span><br><span class="y">STARTET!</span></div>
-      <div id="s09-fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
-""", """
-      pop("#s09-q", line("L21")[0]);
-      pop("#s09-c", at("L21", "170") - .15);
-      count(tl, "#s09-n", 0, 170, at("L21", "170"), .7);
-      tl.to("#s09-b", { opacity: 1, duration: .15 }, at("L21", "Bewohner"));
-      tl.fromTo("#s09-bi", { width: "0%" }, { width: "83%", duration: .7, ease: "power2.out", immediateRender: false }, at("L21", "Bewohner"));
-      tl.to("#s09-z", { opacity: 1, duration: .2 }, at("L21", "Bewohner"));
-      tl.to("#s09-bi", { width: "100%", duration: .5, ease: "power2.in" }, at("L22", "1000") - .1);
-      count(tl, "#s09-v", 830, 1000, at("L22", "1000") - .1, .5);
-      tl.fromTo("#s09-fl", { opacity: .8 }, { opacity: 0, duration: .35, immediateRender: false }, at("L22", "startet"));
-      pop("#s09-go", at("L22", "startet"), { scale: 1.6 });
-      [[18,-12],[-16,10],[8,6],[0,0]].forEach(([x,y],i) => tl.to("#s09-stage", { x, y, duration: .04 }, at("L22","Spiel") + i*.04));
-""")
-# s10 – Aufruf
-S["s10"] = scene("s10", """
-      <div class="card" id="s10-h" style="left:150px;right:150px;top:480px;height:620px"><img src="assets/img/huette.jpg"></div>
-      <div class="pill" id="s10-n" style="left:50%;top:1000px;transform:translateX(-50%);background:#fff;font-size:54px;opacity:0">🏠 DEIN NAME</div>
-      <div class="box" id="s10-u" style="left:140px;right:140px;top:1170px;height:150px;text-align:center;font-size:96px;line-height:150px;opacity:0">muscheltal<span class="p">.de</span></div>
-      <div class="pill" id="s10-f" style="left:50%;top:1380px;transform:translateX(-50%);font-size:60px;background:#ff5aa8;color:#fff;opacity:0">❤️ @muscheltal folgen</div>
-      <div class="lbl" id="s10-e" style="top:1500px;font-size:130px;opacity:0">👆</div>
-""", """
-      pop("#s10-h", line("L23")[0], { scale: .9 });
-      pop("#s10-u", at("L23", "muscheltal"));
-      pop("#s10-f", at("L23", "Folg"));
-      pop("#s10-n", at("L23", "Folg") + .3, { scale: 0 });
-      pop("#s10-e", at("L23", "ein"));
-      tl.to("#s10-e", { y: -30, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut" }, at("L23", "ein") + .3);
-      tl.to("#s10-f", { scale: 1.08, duration: .3, yoyo: true, repeat: 5 }, at("L23", "ein") + .3);
-""")
+      pop("#s08-t", at("L13", "ein"), { scale: 1.8 }); tl.to("#s08-t .g", { scale: 1.2, duration: .25, yoyo: true, repeat: 3 }, at("L13", "ein") + .3);
+      pop("#s08-1", at("L14", "Folg"), { x: -250 }); bob("#s08-1", at("L14", "Folg"), 8, 1.2);
+      pop("#s08-h", at("L14", "Hütte"), { scale: .6 }); kb("#s08-h img", 1, 1.18);
+      pop("#s08-n", at("L14", "Namen"), { scale: 2.2 }); tl.to("#s08-n", { scale: 1.1, duration: .3, yoyo: true, repeat: 7 }, at("L14", "Namen") + .4);
+      pop("#s08-3", at("L15", "muscheltal"), { x: 250 });
+      tl.to("#s08-b", { opacity: 1, duration: .15 }, at("L15", "Bewohnern") - .2);
+      tl.fromTo("#s08-bi", { width: "0%" }, { width: "100%", duration: .9, ease: "power2.in", immediateRender: false }, at("L15", "Bewohnern") - .2);
+      pop("#s08-g", at("L15", "startet"), { scale: 2 }); shake(at("L15", "startet"), 18);
+      const kk = document.querySelector("#s08-k"), r = rng(3);
+      for (let i = 0; i < 24; i++) { const e = document.createElement("div"); e.style.cssText = "position:absolute;left:540px;top:1600px;width:22px;height:30px;border-radius:5px;opacity:0;background:" + ["#ffd23f","#ff5aa8","#5fe8ff","#7ef09a"][i % 4]; kk.appendChild(e);
+        tl.fromTo(e, { opacity: 1, x: 0, y: 0, rotation: 0 }, { x: (r() - .5) * 1000, y: -400 - r() * 700, rotation: r() * 720, duration: 1.4, ease: "power2.out", immediateRender: false }, at("L15", "startet") + .05);
+        tl.to(e, { y: "+=900", opacity: 0, duration: 1.2, ease: "power1.in" }, at("L15", "startet") + 1.45); }
+""", 8)
 
+for f in D.glob("s*.html"):
+    f.unlink()
 for k, v in S.items():
     (D / f"{k}.html").write_text(v)
 print("Szenen:", ", ".join(S))

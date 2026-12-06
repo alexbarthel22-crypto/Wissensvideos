@@ -1,4 +1,14 @@
-# Prompt: Muschel-Tal – „Das hier ist kein Spiel. Noch nicht.“
+# Prompt: Muschel-Tal – „Sowas gab es auf TikTok noch nie!“ (v2)
+
+## v2 (6.12., Nutzer-Feedback)
+- Hook zum Spiel selbst, Richtung „Sowas gab es noch nie auf TikTok“ – 10 neue Hooks: 1 „Sowas gab es noch nie auf TikTok.“ (9) · 2 „Kein TikToker hat so etwas je gebaut.“ (8) · 3 „Noch nie hat ein TikTok-Account sowas gemacht.“ (8) · 4 „Sowas gab es auf TikTok noch nie – und du bist drin.“ (8) · 5 „Dieser Account hat ein eigenes Spiel. Für dich.“ (8) · 6 „… ein Spiel für Follower.“ (7, verrät zu viel) · 7 „Das erste Spiel, in dem jeder Follower wohnt.“ (7) · 8 „Hier wurde ein ganzes Spiel aus Followern gebaut.“ (7) · 9 „Ein Spiel, das es nur auf TikTok gibt?“ (7) · 10 „Achtung: Das hier gibt's nur auf diesem Account.“ (7). **Gewählt: „Sowas gab es auf TikTok noch nie!“**; offene Frage „wie du einziehst – zeig ich dir am Ende“, Auflösung im Schluss (Folgen → Hütte mit Namen → muscheltal.de, großes Spiel bei 1.000).
+- Keine Bewohnerzahlen, keine Zahlen bei Aktivitäten (nur dass es geht). Stimme jünger/aufgeregter: ElevenLabs Markus, eleven_v3 mit Regie-Tags ([excited], [mischievously], [whispers]), Tempo 1,15.
+- Hook-Optik: ab Bild 0 Spielwelt im Hintergrund (Zoom + Lichtstrahlen), riesige Schrift „SOWAS GAB ES / AUF TIKTOK / NOCH NIE!“ (TikTok-Farbversatz), schwebendes Handy mit dem Palast, „🚨 NEU“-Plakette, aufsteigende Herzen; auf „nie“ Wackeln + Wort springt.
+- Mehr Bewegung: Zoom auf allen Bildern, schwebende Pills, aufsteigende Blasen in jeder Szene, fahrende Fähre + Moped, fliegende Muscheln, Kacheln mit wackelnden Icons, drehende Tag/Nacht-Scheibe, Bau-Balken, Konfetti.
+
+---
+
+## v1 (ersetzt)
 
 ## Hook-Auswahl (10 Hooks, bewertet: Macht er neugierig, ohne die Antwort zu verraten?)
 
