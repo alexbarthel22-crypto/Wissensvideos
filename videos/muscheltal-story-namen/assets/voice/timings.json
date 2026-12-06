@@ -1,0 +1,281 @@
+{
+ "duration": 14.32,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Wohnst",
+     "spoken": "Wohnst",
+     "color": null,
+     "group": 0,
+     "start": 0.25,
+     "end": 0.521
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 0.521,
+     "end": 0.758
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 0.758,
+     "end": 1.02
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 1.02,
+     "end": 1.256
+    },
+    {
+     "display": "Muschel-Tal?",
+     "spoken": "Muschel-Tal?",
+     "color": "y",
+     "group": 1,
+     "start": 1.256,
+     "end": 2.0
+    }
+   ],
+   "spoken": "[excited] Wohnst du schon in Muschel-Tal?",
+   "start": 0.25,
+   "end": 2.0
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 2.47,
+     "end": 2.677
+    },
+    {
+     "display": "muscheltal.de",
+     "spoken": "Muscheltal punkt de",
+     "color": "y",
+     "group": 0,
+     "start": 2.677,
+     "end": 3.724
+    },
+    {
+     "display": "deinen",
+     "spoken": "deinen",
+     "color": null,
+     "group": 1,
+     "start": 3.724,
+     "end": 4.137
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": null,
+     "group": 1,
+     "start": 4.137,
+     "end": 4.543
+    },
+    {
+     "display": "eingeben",
+     "spoken": "eingeben",
+     "color": null,
+     "group": 1,
+     "start": 4.543,
+     "end": 5.156
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 5.156,
+     "end": 5.34
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 5.54,
+     "end": 5.796
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 2,
+     "start": 5.796,
+     "end": 6.042
+    },
+    {
+     "display": "siehst",
+     "spoken": "siehst",
+     "color": null,
+     "group": 2,
+     "start": 6.042,
+     "end": 6.325
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 2,
+     "start": 6.325,
+     "end": 6.828
+    },
+    {
+     "display": "Hütte.",
+     "spoken": "Hütte.",
+     "color": "y",
+     "group": 2,
+     "start": 6.828,
+     "end": 7.33
+    }
+   ],
+   "spoken": "[excited] Auf Muscheltal punkt de deinen Namen eingeben – und du siehst deine Hütte.",
+   "start": 2.47,
+   "end": 7.33
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Bei",
+     "spoken": "Bei",
+     "color": null,
+     "group": 0,
+     "start": 7.8,
+     "end": 8.003
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 8.003,
+     "end": 8.417
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 8.417,
+     "end": 9.026
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 9.026,
+     "end": 9.439
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 9.439,
+     "end": 9.642
+    },
+    {
+     "display": "Spiel.",
+     "spoken": "Spiel.",
+     "color": "y",
+     "group": 1,
+     "start": 9.642,
+     "end": 9.86
+    }
+   ],
+   "spoken": "[dramatic] Bei tausend Bewohnern startet das Spiel.",
+   "start": 7.8,
+   "end": 9.86
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 10.28,
+     "end": 10.512
+    },
+    {
+     "display": "170",
+     "spoken": "hundertsiebzig",
+     "color": "y",
+     "group": 0,
+     "start": 10.512,
+     "end": 11.423
+    },
+    {
+     "display": "fehlen",
+     "spoken": "fehlen",
+     "color": null,
+     "group": 0,
+     "start": 11.423,
+     "end": 11.87
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 11.87,
+     "end": 12.07
+    },
+    {
+     "display": "schick",
+     "spoken": "schick",
+     "color": null,
+     "group": 1,
+     "start": 12.27,
+     "end": 12.548
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 12.548,
+     "end": 12.799
+    },
+    {
+     "display": "deinen",
+     "spoken": "deinen",
+     "color": null,
+     "group": 1,
+     "start": 12.799,
+     "end": 13.3
+    },
+    {
+     "display": "Freunden!",
+     "spoken": "Freunden!",
+     "color": "y",
+     "group": 1,
+     "start": 13.3,
+     "end": 13.82
+    }
+   ],
+   "spoken": "[excited] Noch hundertsiebzig fehlen – schick das deinen Freunden!",
+   "start": 10.28,
+   "end": 13.82
+  }
+ ]
+}
