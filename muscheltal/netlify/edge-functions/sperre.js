@@ -43,17 +43,15 @@ function huette(r) {
 <rect x="30" y="196" width="200" height="30" rx="10" fill="#fff8e7" stroke="#3a2414" stroke-width="4"/><text x="130" y="217" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#2a1b12">${esc(name)}</text></svg>`;
 }
 function fortschritt() {
-  const n = BEWOHNER.size, pr = Math.min(100, Math.round(n / ZIEL * 1000) / 10), fehlt = Math.max(0, ZIEL - n);
-  return `<button type="button" class="fbtn" onclick="var e=document.getElementById('fs');e.hidden=!e.hidden">📈 Fortschritt: <b>${n.toLocaleString("de-DE")}</b> / ${ZIEL.toLocaleString("de-DE")} Bewohner</button>
-<div class="bar"><i style="width:${pr}%"></i></div><div class="fz">Noch <b>${fehlt.toLocaleString("de-DE")}</b> Follower bis das Spiel online geht 🚀</div>
-<div id="fs" hidden><ul class="st">${STUFEN.map(([z, t]) => `<li class="${n >= z ? "ok" : ""}"><span>${z.toLocaleString("de-DE")}</span>${t}${z > ZIEL ? " 🤫" : ""}</li>`).join("")}</ul><div class="fz">Jeder neue Follower von <b>@${ACC}</b> zieht ein und bringt uns näher ans Ziel.</div></div>`;
+  const n = BEWOHNER.size, pr = Math.min(100, Math.round(n / ZIEL * 1000) / 10);
+  return `<div class="fbtn">🏝️ <b>${n.toLocaleString("de-DE")}</b> Bewohner</div><div class="bar"><i style="width:${pr}%"></i></div>`;
 }
 function seite(fehler, q) {
   const r = suche(q);
   const treffer = !r ? "" : r.da
     ? `<div class="erg"><div class="wohnt">🎉 Du wohnst schon in Muschel-Tal!</div>${huette(r)}<div class="chips"><span>🏝️ ${esc(r.insel)}</span><span>🪪 Einwohner Nr. ${r.nr}</span>${r.seit ? `<span>📅 seit ${datum(r.seit)}</span>` : ""}</div>
-<div class="lock">🔒 Reingehen, erkunden und mitspielen kannst du, sobald das Spiel online geht.</div></div>`
-    : `<div class="erg nein"><div class="wohnt">🏗️ @${esc(r.n)} wohnt hier noch nicht</div><p>Folge <b>@${ACC}</b> auf TikTok – dann wird deine Hütte mit deinem Namen gebaut! (Neue Bewohner ziehen nach ein paar Tagen ein.)</p><a class="btn" href="https://www.tiktok.com/@${ACC}" target="_blank" rel="noopener">➕ Jetzt folgen</a></div>`;
+<div class="lock">🔒 Mitspielen bald!</div></div>`
+    : `<div class="erg nein"><div class="wohnt">🏗️ @${esc(r.n)} wohnt hier noch nicht</div><p>Folge <span style="font-weight:900">@${ACC}</span> – dann bekommst du deine Hütte.</p></div>`;
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muschel-Tal – bald verfügbar</title><meta name="robots" content="noindex">
 <style>
@@ -66,8 +64,8 @@ h1{margin:6px 0 2px;font-size:30px;font-weight:900;letter-spacing:.5px}.by{font-
 .bald{display:inline-block;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:900;font-size:18px;margin-bottom:12px}
 p{font-size:15.5px;line-height:1.45;margin:0 0 14px}
 .feat{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 16px}.feat span{background:#fff;border:2px solid #e6d3a8;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
-.suche{margin:4px 0 16px;padding:14px;border-radius:20px;background:#fff;border:3px dashed var(--pink)}
-.suche b{display:block;margin-bottom:8px;font-size:16px}
+.suche{margin:4px 0 16px;padding:18px 14px;border-radius:20px;background:#fff;border:3px dashed var(--pink)}
+.suche b{display:block;margin-bottom:10px;font-size:22px}
 form{display:flex;gap:8px}input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px}
 button{font:inherit;font-weight:900;font-size:15px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--sun);cursor:pointer}
 .erg{margin:14px 0 4px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#c8f3ff,#9fd77a);border:3px solid var(--ink)}.erg.nein{background:#fff3d6}
@@ -75,18 +73,16 @@ button{font:inherit;font-weight:900;font-size:15px;padding:10px 14px;border:2px 
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.chips span{background:#fff8e7;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
 .lock{margin-top:10px;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.75);border-radius:12px;padding:8px}
 .btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border:3px solid var(--ink);border-radius:999px;padding:11px 20px;box-shadow:0 4px 0 var(--ink)}
-.fbtn{width:100%;background:var(--mint);color:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:12px;font-size:16px;margin-top:6px}
-.bar{height:16px;margin:10px 0 6px;background:#eadbc0;border:2px solid var(--ink);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7ed957,#2fb3a0)}
+.fbtn{font-weight:800;font-size:15px;margin-top:4px}
+.bar{height:12px;margin:6px 0 16px;background:#eadbc0;border:2px solid var(--ink);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7ed957,#2fb3a0)}
 .fz{font-size:13.5px;font-weight:700;color:#5a4a3a;margin-bottom:12px}
 .st{list-style:none;padding:0;margin:6px 0 10px;text-align:left}.st li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;background:#fff;border:2px solid #e6d3a8;margin-bottom:6px;font-weight:800;font-size:14px}.st li span{min-width:62px;font-weight:900}.st li.ok{background:#e4f8d8;border-color:#7ed957}
 #pw{margin-top:14px}.f{color:#c0392b;font-weight:800;margin-top:8px}
 </style></head><body><main class="k">
 <div class="logo" id="lg">🐚</div><h1>MUSCHEL-TAL</h1><div class="by">by @${ACC}</div>
 <div class="bald">✨ Bald geht's los</div>
-<p>Ein <b>interaktives Community-Spiel</b> im Browser – jeder Follower von <b>@${ACC}</b> bekommt eine eigene Hütte mit seinem Namen. Und alles wird auf TikTok gestaltet: <b>ihr bestimmt</b>, was gebaut wird.</p>
-<div class="feat"><span>🏝️ Inseln erkunden</span><span>🎣 Angeln</span><span>🧁 Backen</span><span>🎮 Minispiele</span><span>🌦️ echtes Wetter</span><span>🤫 viele Geheimnisse</span></div>
-<div class="suche"><b>🔎 Wohnst du schon hier? Schau dir deine Hütte an:</b>
-<form method="get" action="/"><input name="n" placeholder="Dein TikTok-Name" value="${r ? esc(r.n) : ""}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="41" required><button type="submit">Ansehen</button></form>${treffer}</div>
+<div class="suche"><b>🔎 Finde deine Hütte</b>
+<form method="get" action="/"><input name="n" placeholder="Dein TikTok-Name" value="${r ? esc(r.n) : ""}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="41" required><button type="submit">Suchen</button></form>${treffer}</div>
 ${fortschritt()}
 <a class="btn" href="https://www.tiktok.com/@${ACC}" target="_blank" rel="noopener">➕ @${ACC} auf TikTok folgen</a>
 <div id="pw"${fehler ? "" : " hidden"}><form method="post" action="/zugang"><input type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required><button type="submit">→</button></form>${fehler ? '<div class="f">Falsches Passwort</div>' : ""}</div>
