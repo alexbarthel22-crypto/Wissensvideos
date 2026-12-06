@@ -72,6 +72,8 @@ async function echtgeld(tageN) {
   }
   E.kaeufer = Object.keys(proKunde).length; E.wiederkaeufer = Object.values(proKunde).filter(v => v > 1).length;
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
+  // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen
+  if (!(await st.get("x/bereinigt/premium-1"))) { for (const k of await liste(st, "x/premium/")) await st.delete(k); await st.set("x/bereinigt/premium-1", String(Date.now())); }
   E.entsperrt = (await liste(st, "x/premium/")).length;
   E.liste.sort((a, b) => b.zeit - a.zeit); E.liste = E.liste.slice(0, 100);
   return E;
