@@ -24,9 +24,13 @@ __CSS__
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div id="s01-fl" class="fl"></div>
       <div id="s01-hv" class="hv"></div>
-      <div class="lp" style="top:600px"><div id="s01-z" class="big" style="opacity:1"><b style="font-size:300px">922</b><i>VON 1.000 BEWOHNERN 🏠</i></div></div>
-      <div id="s01-bar" class="bar" style="top:1130px;opacity:1"><div class="tx">922 / 1.000</div><div class="tr"><div class="fl2" style="width:92.2%"></div></div></div>
-      <div class="lp" style="top:1310px"><div id="s01-bv" class="nm p" style="font-size:90px">⏳ BALD VOLL!</div></div>
+      <div id="s01-bg" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#3fd0e0 0%,#1590b8 45%,#0b3f6e 100%)"></div>
+      <div id="s01-rays" style="position:absolute;left:540px;top:700px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;background:repeating-conic-gradient(rgba(255,255,255,.09) 0deg 10deg,rgba(255,255,255,0) 10deg 20deg);border-radius:50%"></div>
+      <div id="s01-wv" style="position:absolute;left:-200px;right:-200px;bottom:-40px;height:330px;background:repeating-radial-gradient(circle at 50% -60px,rgba(255,255,255,.16) 0 18px,rgba(255,255,255,0) 18px 60px)"></div>
+      __FLOAT__
+      <div class="lp" style="top:880px"><div id="s01-gd" style="display:grid;grid-template-columns:repeat(10,54px);gap:10px;padding:26px;border-radius:40px;background:rgba(5,20,50,.45);box-shadow:0 0 0 5px rgba(255,255,255,.6),0 20px 50px rgba(0,0,0,.35)">__GRID__</div></div>
+      <div class="lp" style="top:560px"><div id="s01-z" class="big" style="opacity:1"><b style="font-size:260px">922</b><i>VON 1.000 BEWOHNERN 🏠</i></div></div>
+      <div class="lp" style="top:1600px"><div id="s01-bv" class="nm p" style="font-size:90px">⏳ BALD VOLL!</div></div>
       <div id="s01-ph" class="ph2" style="top:640px;height:800px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Dein Haus</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
       <div class="lp" style="top:600px"><div id="s01-n1" class="big"><b>🎮 SPIEL</b><i>STARTET BEI 1.000 BEWOHNERN</i></div></div>
       <div id="s01-bd" class="stp" style="top:1120px">BALD! 🚀</div>
@@ -52,9 +56,10 @@ __CSS__
       // Hook ab Bild 0: 922 von 1.000 groß, Balken fast voll
       tl.fromTo("#s01-z b", { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, D.z);
       FLASH(D.z, .3); BURST(D.z, "700px");
-      tl.fromTo("#s01-bar .fl2", { filter: "brightness(1)" }, { filter: "brightness(1.6)", duration: .25, yoyo: true, repeat: 5, immediateRender: false }, D.voll[0]);
+      tl.fromTo(".s01-em", { opacity: .25 }, { opacity: 1, duration: .25, yoyo: true, repeat: Math.ceil((D.hook_end + .2) / .25), ease: "sine.inOut", immediateRender: false }, 0);
+      tl.fromTo("#s01-gd", { scale: 1 }, { scale: 1.05, duration: .2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, D.voll[1]);
       SLAM("#s01-bv", D.voll[0] - .05, -4); PULSE("#s01-bv", D.voll[1], 1);
-      tl.to(["#s01-z", "#s01-bar", "#s01-bv"], { opacity: 0, y: -30, duration: .2 }, D.hook_end - .2);
+      tl.to(["#s01-z", "#s01-gd", "#s01-bv"], { opacity: 0, y: -30, duration: .2 }, D.hook_end - .2);
       // Handy: Namen eingeben → Haus
       IN("#s01-ph", D.web[0] - .1, { y: 80 }); IN("#s01-ft", D.web[0], { y: 20 });
       tl.set("#s01-ty", { textContent: "" }, 0);
@@ -65,12 +70,18 @@ __CSS__
       // Spiel startet bald
       SLAM("#s01-n1", D.sp[0] - .05, 0); FLASH(D.sp[0], .4); SHAKE(D.sp[0]); PULSE("#s01-n1", D.sp[1], 1);
       SLAM("#s01-bd", D.sp[2] - .05, -6); SHAKE(D.sp[2]); BURST(D.sp[2], "1200px"); PULSE("#s01-bd", D.sp[2] + .3, 3);
+      tl.fromTo("#s01-rays", { rotation: 0 }, { rotation: 40, duration: D.end + 2, ease: "none" }, 0);
+      tl.fromTo("#s01-wv", { x: 0 }, { x: 120, duration: D.end + 2, ease: "none" }, 0);
+      document.querySelectorAll("#s01 .flt").forEach((el, k) => tl.fromTo(el, { y: 0, rotation: -10 }, { y: -60 - (k % 3) * 30, rotation: 10, duration: 1.6 + (k % 4) * .3, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0));
       window.__timelines["s01"] = tl;
     })();
   </script>
 </template>
 """
 SP=''.join(f'<span class="sp" id="s01-sp{k}">{e}</span>' for k,e in enumerate('✨🏠✨🎮✨🚀✨🎮'))
+GRID=''.join(f'<div class="{"s01-em" if i>=92 else ""}" style="width:54px;height:54px;border-radius:14px;background:{"rgba(255,255,255,.18)" if i>=92 else "#ffe14a"};box-shadow:{"inset 0 0 0 4px #fff" if i>=92 else "0 4px 0 #c99a00"};font-size:32px;line-height:54px;text-align:center">{"" if i>=92 else "🏠"}</div>' for i in range(100))
+FL=''.join(f'<span class="flt" style="position:absolute;left:{x}px;top:{y}px;font-size:{f}px;opacity:.55">{e}</span>' for x,y,f,e in [(60,300,90,'🐚'),(900,260,80,'🌴'),(80,1300,100,'🏝️'),(930,1200,90,'🐚'),(70,820,70,'⭐'),(960,760,70,'🥥'),(500,1700,80,'🐠'),(860,1620,90,'🏠')])
+html=html.replace('__GRID__',GRID).replace('__FLOAT__',FL)
 html=html.replace('__CSS__',CSS).replace('__CW__',CW).replace('__SP__',SP).replace('__DATA__',json.dumps(D,ensure_ascii=False))
 (P/'scenes/s01.html').write_text(html)
 print('Szene ok',round(D['end'],2))

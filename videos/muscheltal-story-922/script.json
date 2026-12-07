@@ -1,7 +1,7 @@
 {
   "voice": "ElevenLabs Markus (IeQubAjK1ujbppIdhJw4), eleven_v3 mit Regie-Tags, Tempo 1.15 – eine Generation",
   "lead_in": 0.0,
-  "bg": "#0b1a3a",
+  "bg": "#0e6f8f",
   "captions": {
     "pop": true,
     "left": 60,
@@ -22,16 +22,13 @@
   },
   "loudness": -11,
   "pitch": 0,
-  "bgvideo": {
-    "src": "assets/bg.mp4"
-  },
   "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
   "music": {
     "src": "assets/music/suedsee-xmas.wav",
     "volume": 1
   },
   "title": "Muschel-Tal – Story: 922 von 1.000, bald startet das Spiel (~13 s)",
-  "notes": "Story 7.12.: 922 Bewohner (Zahl vom Nutzer, einwohner.csv noch 830), Haus auf muscheltal.de ansehen, Spiel startet bald (bei 1.000).",
+  "notes": "Story 7.12.: 922 Bewohner (Zahl vom Nutzer, einwohner.csv noch 830), Haus auf muscheltal.de ansehen, Spiel startet bald (bei 1.000). 7.12. v2 (Nutzer): nur Grafiken, keine Bilder von der Homepage/3D.",
   "scenes": [
     {
       "id": "s01",
