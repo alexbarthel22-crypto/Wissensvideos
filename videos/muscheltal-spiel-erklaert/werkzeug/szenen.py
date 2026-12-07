@@ -65,49 +65,26 @@ S["s01"] = scene("s01", """
         <img id="s01-w2" src="assets/img/wx_regen.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0">
         <img id="s01-w3" src="assets/img/wx_schnee.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0">
       </div>
-      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,40,.92) 0%,rgba(8,16,40,.55) 30%,rgba(8,16,40,.05) 52%,rgba(8,16,40,.15) 72%,rgba(8,16,40,.85) 100%)"></div>
-      <div style="position:absolute;inset:0;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.55)"></div>
-      <div id="s01-ray" style="position:absolute;left:-500px;top:-400px;width:2080px;height:2080px;mix-blend-mode:screen;background:conic-gradient(from 0deg, transparent 0 20deg, rgba(255,90,168,.18) 20deg 28deg, transparent 28deg 64deg, rgba(95,232,255,.16) 64deg 72deg, transparent 72deg 112deg, rgba(255,210,63,.16) 112deg 120deg, transparent 120deg 360deg);border-radius:50%"></div>
-      <div class="pill" id="s01-live" style="left:0;right:0;margin:0 auto;width:fit-content;top:230px;background:rgba(8,16,40,.85);color:#fff;border:4px solid #ff4b5c;font-size:40px"><span id="s01-dot" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#ff4b5c;margin-right:12px;vertical-align:middle"></span>LIVE · <span id="s01-wl">☀️ TAG</span></div>
-      <div class="lbl" id="s01-w" style="top:330px;font-size:190px"><span class="r" style="display:inline-block;text-shadow:0 0 70px rgba(255,75,92,.85)">STOPP!</span></div>
-      <div class="lbl" style="top:560px;font-size:84px;white-space:nowrap;left:0;right:0">DAS GAB'S AUF <span class="p">TIKTOK</span></div>
-      <div class="lbl" style="top:675px;font-size:80px;white-space:nowrap;left:0;right:0"><span class="g" id="s01-gg" style="display:inline-block;font-size:104px;text-shadow:0 0 60px rgba(126,240,154,.8)">NOCH NIE! 🤯</span></div>
-      <div class="lbl" style="top:805px;font-size:64px;white-space:nowrap;left:0;right:0">EIN SPIEL, IN DEM <span class="y" id="s01-bd" style="display:inline-block;text-shadow:0 0 50px rgba(255,210,63,.85)">DU WOHNST!</span></div>
-      <div id="s01-ph" style="position:absolute;left:340px;width:400px;top:940px;height:720px;border-radius:64px;border:14px solid #111;background:#111;box-shadow:0 0 0 5px #666, 0 40px 90px rgba(0,0,0,.65), 0 0 140px rgba(95,232,255,.45);overflow:hidden">
-        <img id="s01-pi" src="assets/img/palast.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        <div style="position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(#000a,transparent)"></div>
-        <div style="position:absolute;left:22px;bottom:30px;font:900 36px 'Lilita One',sans-serif;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">@muscheltal</div>
+      <div style="position:absolute;inset:0;background:rgba(6,8,20,.62);backdrop-filter:blur(3px)"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(6,8,20,0) 30%,rgba(6,8,20,.75) 100%)"></div>
+      <div id="s01-al" style="position:absolute;inset:0;pointer-events:none"><div style="position:absolute;inset:0;box-shadow:inset 0 0 160px 50px rgba(255,30,50,.7)"></div><div style="position:absolute;left:64px;right:64px;top:64px;bottom:64px;border-radius:70px;border:14px solid rgba(255,45,65,.95);box-shadow:0 0 50px 14px rgba(255,30,50,.9), inset 0 0 70px 18px rgba(255,30,50,.7)"></div></div>
+      <div class="lbl" id="s01-w" style="top:560px;font-size:230px;left:0;right:0"><span style="display:inline-block;color:#ff3b4f;text-shadow:0 0 70px rgba(255,59,79,.9)">STOPP!</span></div>
+      <div id="s01-box" style="position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:900px;padding:34px 48px 40px;border-radius:40px;background:rgba(10,10,22,.88);border:6px solid #ff3b4f;box-shadow:0 0 60px rgba(255,59,79,.55),0 30px 80px rgba(0,0,0,.5);text-align:center">
+        <div class="lbl" style="position:static;font-size:70px;white-space:nowrap">DAS GAB'S AUF TIKTOK</div>
+        <div class="lbl" id="s01-nie" style="position:static;margin-top:14px;font-size:146px;white-space:nowrap;display:inline-block"><span style="color:#fff">NOCH</span> <span style="color:#ff3b4f;text-shadow:0 0 50px rgba(255,59,79,.85)">NIE!</span></div>
       </div>
-      <div class="pill" id="s01-c1" style="left:85px;top:960px;background:#5fe8ff;font-size:44px">🎮 Browser-Spiel</div>
-      <div class="pill" id="s01-c2" style="right:85px;top:1160px;background:#ffd23f;font-size:44px">🌦️ echtes Wetter</div>
-      <div class="pill" id="s01-c3" style="left:85px;top:1370px;background:#ff5aa8;color:#fff;font-size:44px">🌙 Tag &amp; Nacht</div>
-      <div class="pill" id="s01-c4" style="right:85px;top:1530px;background:#7ef09a;font-size:44px">👑 ihr bestimmt</div>
-      <div id="s01-sp"></div>
-      <div id="s01-al" style="position:absolute;inset:0;pointer-events:none"><div style="position:absolute;inset:0;box-shadow:inset 0 0 160px 50px rgba(255,30,50,.75)"></div><div style="position:absolute;left:64px;right:64px;top:64px;bottom:64px;border-radius:70px;border:14px solid rgba(255,45,65,.95);box-shadow:0 0 50px 14px rgba(255,30,50,.9), inset 0 0 70px 18px rgba(255,30,50,.75)"></div></div>
       <div id="s01-fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
 """, """
-      tl.fromTo("#s01-bgw", { scale: 1.02 }, { scale: 1.16, duration: D, ease: "none" }, 0);
-      kb("#s01-pi", 1, 1.3);
-      const W = ["☀️ TAG", "🌙 NACHT", "🌧️ REGEN", "❄️ SCHNEE"], wl = document.querySelector("#s01-wl"), seg = Math.max(.45, (D - .2) / 4);
-      for (let k = 1; k < 4; k++) { tl.to("#s01-w" + k, { opacity: 1, duration: .18, ease: "none" }, k * seg); tl.call(() => {}, null, k * seg);
-        const ws = { v: 0 }; tl.to(ws, { v: 1, duration: .01, onUpdate: () => { wl.textContent = W[k]; } , onReverseComplete: () => { wl.textContent = W[k - 1]; } }, k * seg); }
-      tl.to("#s01-dot", { opacity: .2, duration: .3, yoyo: true, repeat: Math.max(1, Math.floor(D / .3) - 1), ease: "steps(1)" }, 0);
-      tl.fromTo("#s01-ray", { rotation: 0 }, { rotation: 70, duration: D, ease: "none" }, 0);
-      tl.fromTo("#s01-ph", { y: 0, rotation: -3 }, { y: -24, rotation: 3, duration: D / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
-      tl.fromTo("#s01-w", { scale: 1 }, { scale: 1.08, duration: .22, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0); shake(.05, 14);
-      tl.fromTo("#s01-w span", { textShadow: "0 0 20px rgba(255,75,92,.5)", color: "#ff4b5c" }, { textShadow: "0 0 90px rgba(255,90,100,1), 0 0 30px #fff", color: "#ff8a95", duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
-      tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .25, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
-      tl.fromTo("#s01-gg", { scale: 1 }, { scale: 1.08, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "NIE") - .05);
-      tl.to("#s01-gg", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "NIE") + .1); shake(at("L1", "NIE"), 16);
-      tl.fromTo("#s01-bd", { scale: 1 }, { scale: 1.1, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "DU") - .05);
-      tl.to("#s01-bd", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "DU") + .1);
-      tl.fromTo("#s01-fl", { opacity: .5 }, { opacity: 0, duration: .2, immediateRender: false }, at("L1", "DU"));
-      ["#s01-c1","#s01-c2","#s01-c3","#s01-c4"].forEach((c, i) => { const t0 = i === 0 ? 0 : .35 + i * .5;
-        tl.fromTo(c, { opacity: i === 0 ? 1 : 0, scale: i === 0 ? 1 : .2, x: i === 0 ? 0 : (i % 2 ? 200 : -200), rotation: i % 2 ? 12 : -12 }, { opacity: 1, scale: 1, x: 0, rotation: i % 2 ? 3 : -3, duration: .3, ease: "back.out(2.6)", immediateRender: true }, t0);
-        tl.to(c, { y: -12, duration: .45, yoyo: true, repeat: Math.max(1, Math.floor((D - t0) / .45) - 2), ease: "sine.inOut" }, t0 + .3); });/* nacheinander: 1. ab Bild 0, dann alle 0,5 s */
-      const sp = document.querySelector("#s01-sp"), r = rng(9);
-      for (let i = 0; i < 16; i++) { const e = document.createElement("div"); e.setAttribute("data-layout-ignore", ""); e.textContent = ["✨","⭐","✨","💫"][i % 4]; e.style.cssText = "position:absolute;font-size:" + (30 + r() * 34) + "px;left:" + (r() * 1000) + "px;top:" + (750 + r() * 1000) + "px;opacity:0"; sp.appendChild(e);
-        tl.fromTo(e, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .25, yoyo: true, repeat: 1, immediateRender: false }, (i * .15) % (D - .4)); }
+      tl.fromTo("#s01-bgw", { scale: 1.02 }, { scale: 1.14, duration: D, ease: "none" }, 0);
+      const seg = Math.max(.45, (D - .2) / 4);
+      for (let k = 1; k < 4; k++) tl.to("#s01-w" + k, { opacity: 1, duration: .18, ease: "none" }, k * seg);
+      tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .3, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
+      tl.fromTo("#s01-w", { scale: 1 }, { scale: 1.07, duration: .22, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0); shake(.05, 14);
+      tl.fromTo("#s01-box", { opacity: 0, scale: .6, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: .35, ease: "back.out(2.2)", immediateRender: false }, Math.max(.05, at("L1", "Das") - .08));
+      tl.fromTo("#s01-nie", { scale: 1 }, { scale: 1.12, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "NIE") - .05);
+      tl.to("#s01-nie", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "NIE") + .1); shake(at("L1", "NIE"), 16);
+      tl.fromTo("#s01-fl", { opacity: .45 }, { opacity: 0, duration: .2, immediateRender: false }, at("L1", "NIE"));
+      tl.to("#s01-box", { scale: 1.03, duration: .5, yoyo: true, repeat: Math.max(1, Math.floor((D - at("L1", "NIE")) / .5) - 1), ease: "sine.inOut" }, at("L1", "NIE") + .45);
 """, 1)
 # s02 – Browser-Spiel auf muscheltal.de (hochwertig: Kamerafahrt über die Karte, 3D-Fenster, Lichtschimmer, Community-Bubbles)
 S["s02"] = scene("s02", """
