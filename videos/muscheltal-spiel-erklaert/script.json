@@ -52,6 +52,11 @@
           "name": "pop",
           "at": "L1:DU",
           "volume": 0.55
+        },
+        {
+          "name": "notalarm",
+          "at": "s01+0.0",
+          "volume": 0.3
         }
       ],
       "lines": [
