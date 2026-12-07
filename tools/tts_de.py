@@ -143,7 +143,7 @@ def synth_eleven(texts, voice, scales, model, cache_dir=None, force=()):
     key = os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")
     out = []
     for idx, (t, ls) in enumerate(zip(texts, scales)):
-        h = hashlib.sha1(json.dumps([t, voice, model] + ([round(ls, 3)] if model.startswith("eleven_v3") and abs(ls - 1) > 0.01 else [])).encode()).hexdigest()[:16]
+        h = hashlib.sha1(json.dumps([t, voice, model] + ([round(ls, 3)] if model.startswith("eleven_v3") and abs(ls - 1) > 0.01 else []) + ([sorted(EL_SET.items())] if EL_SET else [])).encode()).hexdigest()[:16]
         cpath = Path(cache_dir) / f"{h}.wav" if cache_dir else None
         if cpath and cpath.exists() and idx not in force:
             pcm, sr = sf.read(cpath, dtype="float32")
@@ -151,7 +151,7 @@ def synth_eleven(texts, voice, scales, model, cache_dir=None, force=()):
             body = {"text": t, "model_id": model, "language_code": "de",
                     "voice_settings": {"stability": EL_SET.get("stability", 0.45), "similarity_boost": 0.8, "style": EL_SET.get("style", 0.35), "use_speaker_boost": True}}
             if model.startswith("eleven_v3"):  # v3: Regie-Tags wie [shocked]; stability nur 0/0.5/1 (0 = emotional)
-                body["voice_settings"] = {"stability": 0.0, "similarity_boost": 0.8}
+                body["voice_settings"] = {"stability": EL_SET.get("stability", 0.0), "similarity_boost": 0.8}
                 if abs(ls - 1) > 0.01:  # Tempo direkt bei ElevenLabs (klingt natürlicher als atempo)
                     body["voice_settings"]["speed"] = round(min(1.2, max(0.7, 1 / ls)), 2)
             elif model.startswith("eleven_multilingual_v1"):
@@ -399,7 +399,7 @@ def main():
     ap.add_argument("project")
     ap.add_argument("--backend", choices=["elevenlabs", "gemini", "google", "coqui", "piper"], default="coqui")
     ap.add_argument("--model", default=None, help="TTS-Modell (Gemini: gemini-3.8-flash-tts, ElevenLabs: eleven_multilingual_v2)")
-    ap.add_argument("--el-stability", type=float, help="ElevenLabs v2: Stabilität (niedriger = emotionaler)")
+    ap.add_argument("--el-stability", type=float, help="ElevenLabs: Stabilität (v3: 0/0.5/1; niedriger = emotionaler)")
     ap.add_argument("--el-style", type=float, help="ElevenLabs v2: Stil-Stärke (höher = ausdrucksstärker)")
     ap.add_argument("--redo", help="Zeilen-IDs (L2,L8) neu erzeugen statt aus dem Cache")
     ap.add_argument("--voice-dir", help="Piper-Stimmenordner oder Coqui-Modellordner (Standard: aus tools/setup.sh)")
@@ -411,6 +411,8 @@ def main():
     ap.add_argument("--max-gap", type=float, default=0.55, help="längste Pause innerhalb einer Zeile in Sekunden")
     ap.add_argument("--noise", type=float, default=0.667, help="Ausdruck/Variation der Stimme (0.33 monoton … 0.9 lebhaft)")
     args = ap.parse_args()
+    if args.el_stability is not None: EL_SET["stability"] = args.el_stability
+    if args.el_style is not None: EL_SET["style"] = args.el_style
     if args.model is None:
         args.model = "eleven_multilingual_v2" if args.backend == "elevenlabs" else "gemini-3.8-flash-tts"
 

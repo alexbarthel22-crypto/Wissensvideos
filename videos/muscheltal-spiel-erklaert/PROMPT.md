@@ -1,5 +1,9 @@
 # Prompt: Muschel-Tal – „Sowas gab es auf TikTok noch nie!“ (v2)
 
+## v14 (7.12.) – neue Stimme
+- Ganzes Video neu mit ElevenLabs **Lars** (raYPS0b2ZPlIzZWkcD0G), eleven_v3, Stabilität 0.5, Tempo 1.1 (vom Nutzer aus Hörproben gewählt: „C – begeistert“). Hook natürlich gesprochen (Betonung nicht auf „du“, kein [shouting] → kein Raumhall), Hook-Zeile +2,5 dB.
+- Untertitel „Golden Pearl“ ohne Unterstrich.
+
 ## v13 (7.12.) – neuer Hook, viel aufgeregter
 10 Hooks, bewertet nach „würde ich in den ersten 3 s weiterswipen?“:
 1 „Warte! Du kannst Teil von etwas ganz Großem werden“ (alt, 5 – zu vage, swipe) · 2 „Das gab's auf TikTok noch nie!“ (7 – stark, aber was?) · 3 „Ich hab aus meinen Followern ein ganzes Spiel gebaut!“ (8) · 4 „Wenn du mir folgst, bekommst du ein eigenes Haus. Kein Witz!“ (7 – klingt nach Fake) · 5 „Das ist kein normales TikTok – das ist ein Spiel!“ (7) · 6 „Achtung, Sensation: das erste TikTok-Spiel, in dem DU wohnst!“ (8) · 7 „Dieser Account hat ein eigenes Spiel – nur für DICH!“ (8) · 8 „Stopp! Hier wohnen Hunderte Follower – in einem Spiel!“ (7) · 9 „Niemand auf TikTok hat das je gemacht!“ (6) · **10 „STOPP! Das gab's auf TikTok noch NIE: ein Spiel, in dem DU wohnst!“ (9 – Neuheit + konkret + persönlich) → gewählt.**

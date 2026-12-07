@@ -79,7 +79,7 @@
       tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .25, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
       tl.fromTo("#s01-gg", { scale: 1 }, { scale: 1.08, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "NIE") - .05);
       tl.to("#s01-gg", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "NIE") + .1); shake(at("L1", "NIE"), 16);
-      tl.fromTo("#s01-bd", { scale: 1 }, { scale: 1.25, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "DU") - .05);
+      tl.fromTo("#s01-bd", { scale: 1 }, { scale: 1.1, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "DU") - .05);
       tl.to("#s01-bd", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "DU") + .1);
       tl.fromTo("#s01-fl", { opacity: .5 }, { opacity: 0, duration: .2, immediateRender: false }, at("L1", "DU"));
       ["#s01-c1","#s01-c2","#s01-c3","#s01-c4"].forEach((c, i) => { const t0 = i === 0 ? 0 : .35 + i * .5;

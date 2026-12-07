@@ -26,7 +26,7 @@
   "loudness": -9,
   "pitch": 0,
   "title": "Muschel-Tal – Stopp! Wenn du das siehst, hast du riesiges Glück.",
-  "voice": "ElevenLabs Markus (IeQubAjK1ujbppIdhJw4, Young Natural German), eleven_v3 mit Regie-Tags, Tempo 1.15 – v2 6.12., eine Generation",
+  "voice": "ElevenLabs Lars (raYPS0b2ZPlIzZWkcD0G, young upbeat German), eleven_v3, stability 0.5, Tempo 1.1 – v14 7.12.",
   "notes": "v2 6.12. (Nutzer): Hook (Nutzerwunsch-Richtung) „Sowas gab es auf TikTok noch nie!“ (10 Hooks bewertet, 9/10) – offene Frage „wie du einziehst“, Auflösung am Ende. Keine Bewohner-Zahlen, keine Zahlen bei Fängen. Jüngere, aufgeregte Stimme. Mehr Bewegung in allen Grafiken. v5 6.12.: ohne Musik; Hook „Stopp! Wenn du das siehst, hast du riesiges Glück. Du kannst Teil von etwas ganz Großem werden!“; danach Erklärung mit Insel-Ansicht.",
   "scenes": [
     {
@@ -57,8 +57,8 @@
       "lines": [
         {
           "id": "L1",
-          "tag": "[shouting excitedly]",
-          "text": "*r:STOPP! / Das gab's auf *p:TikTok / noch *g:NIE: / ein *y:Spiel, in dem *y:DU *y:wohnst!"
+          "tag": "[excited]",
+          "text": "*r:Stopp! / Das gab's auf *p:TikTok / noch *g:NIE|nie: / ein *y:Spiel, in dem *y:DU|du *y:wohnst!"
         }
       ]
     },
@@ -163,7 +163,7 @@
         },
         {
           "id": "L7",
-          "text": "dir ein *g:Haustier holen / und im *y:Golden_Pearl|Golden_Pörl / *y:Minispiele zocken."
+          "text": "dir ein *g:Haustier holen / und im *y:Golden|Golden_Pörl *y:Pearl|~ / *y:Minispiele zocken."
         },
         {
           "id": "L8",
@@ -297,7 +297,7 @@
         },
         {
           "id": "L12b",
-          "text": "die *g:Kokos-Küste / mit Strand und *g:Golden_Pearl|Golden_Pörl,"
+          "text": "die *g:Kokos-Küste / mit Strand und *g:Golden|Golden_Pörl *g:Pearl|~,"
         },
         {
           "id": "L12c",
