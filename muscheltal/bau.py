@@ -645,9 +645,15 @@ def fest_pruefen(insel):
     """🎉 Palast-Fest darf sich nicht mit anderen Terminen auf dem Muschelplatz/am Palast überschneiden – sonst Abbruch."""
     import datetime as _dt
     P = insel.get("palastfest") or {}
-    if not P.get("start"):
+    if P.get("start"):
+        s = _dt.datetime.strptime(P["start"], "%Y-%m-%dT%H:%M")
+    elif P.get("woechentlich"):  # 7.12.: jede Woche (tag wie in JS: 0 = So, 1 = Mo …)
+        w = P["woechentlich"]
+        heute = _dt.date.today()
+        d = next(heute + _dt.timedelta(days=k) for k in range(7) if ((heute + _dt.timedelta(days=k)).weekday() + 1) % 7 == w["tag"])
+        s = _dt.datetime.combine(d, _dt.datetime.strptime(w["zeit"], "%H:%M").time())
+    else:
         return
-    s = _dt.datetime.strptime(P["start"], "%Y-%m-%dT%H:%M")
     e = s + _dt.timedelta(minutes=P.get("dauer") or 60)
     # feste Termine am Muschelplatz (Wochentag Mo=0 … So=6, Stunden) – siehe termin0() in vorlage.html
     TERMINE = [(2, 6, 12, "Wochenmarkt (Mi 6–12 Uhr)"), (4, 20, 20.5, "Feuerwerk (Fr 20:00–20:30 Uhr)"), (5, 10, 18, "Flohmarkt (Sa 10–18 Uhr)"), (6, 16, 19, "Konzert der Muschelband (So 16–19 Uhr)")]
