@@ -1,0 +1,248 @@
+{
+ "duration": 12.29,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Wir",
+     "spoken": "Wir",
+     "color": null,
+     "group": 0,
+     "start": 0.25,
+     "end": 0.524
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 0.524,
+     "end": 0.807
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 0.807,
+     "end": 1.1
+    },
+    {
+     "display": "922!",
+     "spoken": "neunhundertzweiundzwanzig!",
+     "color": "y",
+     "group": 0,
+     "start": 1.1,
+     "end": 2.81
+    },
+    {
+     "display": "Bald",
+     "spoken": "Bald",
+     "color": null,
+     "group": 1,
+     "start": 3.01,
+     "end": 3.226
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 1,
+     "start": 3.226,
+     "end": 3.442
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 3.442,
+     "end": 3.65
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 1,
+     "start": 3.65,
+     "end": 4.074
+    },
+    {
+     "display": "voll.",
+     "spoken": "voll.",
+     "color": null,
+     "group": 1,
+     "start": 4.074,
+     "end": 4.29
+    }
+   ],
+   "spoken": "[excited] Wir sind schon neunhundertzweiundzwanzig! Bald sind die tausend voll.",
+   "start": 0.25,
+   "end": 4.29
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 4.76,
+     "end": 5.017
+    },
+    {
+     "display": "muscheltal.de",
+     "spoken": "Muscheltal punkt de",
+     "color": "y",
+     "group": 0,
+     "start": 5.017,
+     "end": 6.318
+    },
+    {
+     "display": "siehst",
+     "spoken": "siehst",
+     "color": null,
+     "group": 1,
+     "start": 6.318,
+     "end": 6.602
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 1,
+     "start": 6.602,
+     "end": 6.849
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 1,
+     "start": 6.849,
+     "end": 7.124
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 1,
+     "start": 7.124,
+     "end": 7.399
+    },
+    {
+     "display": "dein",
+     "spoken": "dein",
+     "color": null,
+     "group": 2,
+     "start": 7.399,
+     "end": 7.664
+    },
+    {
+     "display": "Haus.",
+     "spoken": "Haus.",
+     "color": "y",
+     "group": 2,
+     "start": 7.664,
+     "end": 7.93
+    }
+   ],
+   "spoken": "[excited] Auf Muscheltal punkt de siehst du jetzt schon dein Haus.",
+   "start": 4.76,
+   "end": 7.93
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 8.35,
+     "end": 8.565
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 8.565,
+     "end": 8.78
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 8.78,
+     "end": 9.218
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 9.218,
+     "end": 9.864
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 9.864,
+     "end": 10.302
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 10.302,
+     "end": 10.517
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": "y",
+     "group": 1,
+     "start": 10.517,
+     "end": 10.748
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 10.748,
+     "end": 10.94
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 2,
+     "start": 11.14,
+     "end": 11.471
+    },
+    {
+     "display": "bald!",
+     "spoken": "bald!",
+     "color": null,
+     "group": 2,
+     "start": 11.471,
+     "end": 11.79
+    }
+   ],
+   "spoken": "[dramatic] Und bei tausend Bewohnern startet das Spiel – schon bald!",
+   "start": 8.35,
+   "end": 11.79
+  }
+ ]
+}
