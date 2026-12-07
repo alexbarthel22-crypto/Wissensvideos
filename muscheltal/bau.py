@@ -21,6 +21,12 @@ MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August"
           "September", "Oktober", "November", "Dezember"]
 
 
+def ausgeschlossen():
+    """7.12.: Namen, die nie (wieder) einziehen – daten/ausgeschlossen.json (eigene Datei, weil das Entfernen alle Namen aus insel.json löscht)."""
+    p = os.path.join(HIER, "daten", "ausgeschlossen.json")
+    return {n.lower().lstrip("@") for n in (json.load(open(p, encoding="utf-8")) if os.path.exists(p) else [])}
+
+
 def norm(name):
     name = name.strip().lstrip("@").strip()
     return "@" + name if re.fullmatch(r"[A-Za-z0-9._]{1,40}", name) else None
@@ -153,6 +159,9 @@ def importiere_liste(pfad, rows):
     paare = re.findall(r"Datum:\s*(\d{4})-(\d\d)-(\d\d)[ T]([\d:]+)[^\n]*\n\s*Anmeldename:\s*(\S+)", txt)
     if len(paare) < 10:
         sys.exit("Liste nicht erkannt (zu wenige Einträge) – nichts geändert.")
+    # 7.12.: ausgeschlossene Namen (daten/ausgeschlossen.json) nie (wieder) einziehen lassen – auch wenn sie folgen
+    aus = ausgeschlossen()
+    paare = [p for p in paare if p[4].lower().lstrip("@") not in aus]
     paare.sort(key=lambda p: p[:4])
     drin = {p[4].lower().lstrip("@") for p in paare}
     heute = dt.date.today()
@@ -901,6 +910,12 @@ def main():
             sys.exit("Demo nie nach site/ bauen – bitte --out angeben.")
         return baue(demo_rows(a.demo), a.out)
     rows = lade_csv()
+    aus = ausgeschlossen()
+    raus = [r["name"].lower().lstrip("@") for r in rows if r["name"].lower().lstrip("@") in aus]
+    if raus:  # komplett entfernen wie beim Entfolgen (Jobs, Texte, Faktenliste …); Hütte wird neu besetzt
+        rows[:] = [r for r in rows if r["name"].lower().lstrip("@") not in aus]
+        entferne_ausgezogene(raus)
+        print("Ausgeschlossen (entfernt):", ", ".join("@" + n for n in raus))
     if a.liste:
         importiere_liste(a.liste, rows)
     if a.imp:
