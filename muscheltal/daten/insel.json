@@ -373,7 +373,7 @@
       "8.11.2026",
       "🍹",
       "Die Strandbar hat eröffnet",
-      "Direkt am Meer – geleitet von @paulepfpgfn, mit @khmr.496 im Team."
+      "Direkt am Meer – geleitet von @paulepfpgfn im Team."
     ],
     [
       "8.11.2026",
@@ -504,10 +504,6 @@
       "Leitung",
       "Strandbar"
     ],
-    "khmr.496": [
-      "Team",
-      "Strandbar"
-    ],
     "prvt.lott1": [
       "Palast-Leitung",
       "Muschelpalast",
@@ -564,10 +560,6 @@
     "charlie._.pink": [
       "Leitung",
       "Porto Pizza"
-    ],
-    "leonie27628": [
-      "Team",
-      "Meerkauf"
     ],
     "priv.greto.2": [
       "Leitung",
@@ -676,7 +668,6 @@
     "lotta.fsthff": "Dönerbude",
     "alana_wbr": "Dönerbude",
     "paulepfpgfn": "Strandbar",
-    "khmr.496": "Strandbar",
     "prvt.lott1": [
       "Muschelpalast",
       "2026-11-16T12:00"
@@ -738,24 +729,6 @@
         1794244444608
       ]
     },
-    "leonie27628": {
-      "SCOOT": [
-        1794243600000,
-        1794245537361
-      ],
-      "LUPE": [
-        1794243600000,
-        1794245537361
-      ],
-      "AUF": [
-        1794243600000,
-        1794245537361
-      ],
-      "UNTER": [
-        1794243600000,
-        1794245537361
-      ]
-    },
     "emely.hac": {
       "UNTER": 1794325222038
     },
@@ -796,9 +769,6 @@
     },
     "charlieeee5108": {
       "UNTER": 1794671736301
-    },
-    "ben371650": {
-      "UNTER": 1794842509356
     },
     "xxmelixx954": {
       "UNTER": 1794842675941
@@ -853,10 +823,6 @@
       "azhuela"
     ],
     [
-      "khmr.496",
-      "gratisninja_tv"
-    ],
-    [
       "spongebobblue0",
       "julian68151"
     ],
@@ -901,9 +867,7 @@
       "laura.ngynn"
     ]
   ],
-  "wohnnaehe": {
-    "khmr.496": "Strandbar"
-  },
+  "wohnnaehe": {},
   "platz_tausch": [
     [
       0,
@@ -991,6 +955,61 @@
       "c.prvttt",
       "charlotte_nnxx",
       "2026-11-30"
+    ],
+    [
+      "blackshepardmuttdog",
+      "pawsome.border",
+      "2026-12-07"
+    ],
+    [
+      "arzu.bunnx",
+      "luv.bugg11",
+      "2026-12-07"
+    ],
+    [
+      "s3lma.sv",
+      "s3lma.vgt",
+      "2026-12-07"
+    ],
+    [
+      "klabautermann6767",
+      "havalfw",
+      "2026-12-07"
+    ],
+    [
+      "..angrylittleprincess",
+      "alexa.bckm",
+      "2026-12-07"
+    ],
+    [
+      "g.12422",
+      "user1928271838182",
+      "2026-12-07"
+    ],
+    [
+      "theyva.1",
+      "pup.xxd161",
+      "2026-12-07"
+    ],
+    [
+      "typisch_d",
+      "dismastik1",
+      "2026-12-07"
+    ],
+    [
+      "lovemylive039",
+      "itslenii0",
+      "2026-12-07"
+    ],
+    [
+      "lian73194",
+      "lianonrose",
+      "2026-12-07"
+    ],
+    [
+      "liya.mrb",
+      "liya_mrb",
+      "2026-12-07"
     ]
   ]
 }
