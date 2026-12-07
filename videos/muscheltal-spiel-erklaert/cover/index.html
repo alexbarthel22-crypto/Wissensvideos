@@ -1,28 +1,22 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><style>
 @font-face{font-family:L;src:url(LilitaOne-Regular.woff2)}*{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0b1a3a url(bg.jpg) center/cover}
-#sh{position:absolute;inset:0;background:linear-gradient(rgba(10,8,40,.82),rgba(10,8,40,.15) 40%,rgba(10,8,40,.1) 62%,rgba(10,8,40,.9))}
-#rand{position:absolute;inset:0;box-shadow:inset 0 0 0 14px #ff2d55,inset 0 0 90px rgba(255,45,85,.7)}
-.t{position:absolute;left:40px;right:40px;text-align:center;font-family:L;color:#fff;line-height:1;-webkit-text-stroke:18px #1a0410;paint-order:stroke fill}
-#neu{position:absolute;left:0;right:0;top:250px;margin:0 auto;width:fit-content;padding:10px 30px 14px;border-radius:999px;background:#ff2d55;color:#fff;font:400 50px/1 L;box-shadow:0 0 0 6px #fff,0 0 40px rgba(255,45,85,.8);transform:rotate(-2deg)}
-#t0{top:345px;font-size:80px}
-#t1{top:440px;font-size:175px;color:#ffd23f;text-shadow:0 0 70px rgba(255,210,63,.8)}
-#t2{top:630px;font-size:96px} #t2 span{color:#5ef0a0}
-#ph{position:absolute;left:330px;top:790px;width:420px;height:630px;border-radius:52px;border:14px solid #111;background:#000 url(gp.jpg) center/cover;box-shadow:0 0 0 5px #fff,0 30px 80px rgba(0,0,0,.6);transform:rotate(4deg)}
-.chip{position:absolute;padding:12px 26px 16px;border-radius:999px;color:#14102a;font:400 46px/1 L;box-shadow:0 0 0 5px #fff,0 10px 30px rgba(0,0,0,.45);white-space:nowrap}
-#c1{left:50px;top:880px;background:#ffd23f;transform:rotate(-6deg)}
-#c2{right:40px;top:1110px;background:#5ef0a0;transform:rotate(5deg)}
-#c3{left:40px;top:1300px;background:#ff7ab8;transform:rotate(-4deg)}
-#q{position:absolute;left:0;right:0;top:1500px;margin:0 auto;width:fit-content;padding:16px 34px 20px;border-radius:30px;border:6px solid #ffd23f;background:rgba(12,6,28,.94);color:#fff;font:400 62px/1.05 L;text-align:center;box-shadow:0 0 40px rgba(255,210,63,.6);white-space:nowrap}
-#q span{color:#ffd23f}
-</style></head><body><div id="sh"></div><div id="rand"></div>
-<div id="neu">🚨 NOCH NIE AUF TIKTOK</div>
-<div class="t" id="t0">EIN GANZES</div>
-<div class="t" id="t1">SPIEL</div>
-<div class="t" id="t2">nur für <span>Follower</span> 🏝️</div>
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0b1a3a}
+#bg{position:absolute;inset:-30px;background:url(bg.jpg) center/cover;filter:blur(3px)}
+#sh{position:absolute;inset:0;background:rgba(6,8,20,.6)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(6,8,20,0) 30%,rgba(6,8,20,.78) 100%)}
+#glow{position:absolute;inset:0;box-shadow:inset 0 0 160px 50px rgba(255,30,50,.7)}
+#rand{position:absolute;left:64px;right:64px;top:64px;bottom:64px;border-radius:70px;border:14px solid #ff2d41;box-shadow:0 0 50px 14px rgba(255,30,50,.9),inset 0 0 70px 18px rgba(255,30,50,.7)}
+.t{position:absolute;left:0;right:0;text-align:center;font-family:L;color:#fff;line-height:1;-webkit-text-stroke:16px #1a0410;paint-order:stroke fill}
+#stopp{top:330px;font-size:230px;color:#ff3b4f;text-shadow:0 0 70px rgba(255,59,79,.9)}
+#box{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:640px;padding:34px 48px 40px;border-radius:40px;background:rgba(10,10,22,.9);border:6px solid #ff3b4f;box-shadow:0 0 60px rgba(255,59,79,.55),0 30px 80px rgba(0,0,0,.5);text-align:center}
+#box .a{font:400 70px/1 L;color:#fff;-webkit-text-stroke:14px #1a0410;paint-order:stroke fill;white-space:nowrap}
+#box .b{margin-top:14px;font:400 146px/1 L;color:#fff;-webkit-text-stroke:16px #1a0410;paint-order:stroke fill;white-space:nowrap}
+#box .b span{color:#ff3b4f;text-shadow:0 0 50px rgba(255,59,79,.85)}
+#ph{position:absolute;left:0;right:0;margin:0 auto;top:1010px;width:360px;height:540px;border-radius:48px;border:12px solid #111;background:#000 url(gp.jpg) center/cover;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 30px 80px rgba(0,0,0,.6)}
+#q{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:1590px;padding:14px 34px 18px;border-radius:999px;background:#fff;color:#14102a;font:400 54px/1 L;box-shadow:0 10px 30px rgba(0,0,0,.45);white-space:nowrap}
+</style></head><body><div id="bg"></div><div id="sh"></div><div id="vig"></div><div id="glow"></div><div id="rand"></div>
+<div class="t" id="stopp">STOPP!</div>
+<div id="box"><div class="a">DAS GAB'S AUF TIKTOK</div><div class="b">NOCH <span>NIE!</span></div></div>
 <div id="ph"></div>
-<div class="chip" id="c1">🏠 Hütte mit DEINEM Namen</div>
-<div class="chip" id="c2">🗳️ ihr bestimmt</div>
-<div class="chip" id="c3">🤫 Geheimtipp am Ende!</div>
-<div id="q">Ziehst du ein? <span>👀</span></div>
+<div id="q">🏠 Ein Spiel, in dem DU wohnst</div>
 </body></html>
