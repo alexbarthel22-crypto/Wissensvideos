@@ -1,5 +1,5 @@
 {
- "duration": 55.7,
+ "duration": 60.44,
  "lines": [
   {
    "scene": "s01",
@@ -1109,6 +1109,95 @@
    "spoken": "[warmly] Nicht gefunden? Dann folg mir – und bald steht dein Name hier.",
    "start": 51.56,
    "end": 55.2
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "Geheimtipp:",
+     "spoken": "Geheimtipp:",
+     "color": null,
+     "group": 0,
+     "start": 55.72,
+     "end": 56.23
+    },
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 1,
+     "start": 56.43,
+     "end": 56.656
+    },
+    {
+     "display": "muscheltal.de",
+     "spoken": "Muscheltal punkt de",
+     "color": "y",
+     "group": 1,
+     "start": 56.656,
+     "end": 57.799
+    },
+    {
+     "display": "siehst",
+     "spoken": "siehst",
+     "color": null,
+     "group": 2,
+     "start": 57.799,
+     "end": 58.049
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 2,
+     "start": 58.049,
+     "end": 58.267
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": "y",
+     "group": 2,
+     "start": 58.267,
+     "end": 58.508
+    },
+    {
+     "display": "schon,",
+     "spoken": "schon,",
+     "color": null,
+     "group": 2,
+     "start": 58.508,
+     "end": 58.75
+    },
+    {
+     "display": "wo",
+     "spoken": "wo",
+     "color": null,
+     "group": 3,
+     "start": 58.94,
+     "end": 59.258
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 3,
+     "start": 59.258,
+     "end": 59.575
+    },
+    {
+     "display": "wohnst.",
+     "spoken": "wohnst.",
+     "color": null,
+     "group": 3,
+     "start": 59.575,
+     "end": 59.94
+    }
+   ],
+   "spoken": "[whispers] Geheimtipp: Auf Muscheltal punkt de siehst du jetzt schon, wo du wohnst.",
+   "start": 55.72,
+   "end": 59.94
   }
  ]
 }

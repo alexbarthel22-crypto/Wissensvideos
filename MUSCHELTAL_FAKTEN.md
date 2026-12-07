@@ -788,8 +788,13 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Stimme: v1 ElevenLabs Ben; **v2 ElevenLabs „Leander“** (Bibliotheksstimme, jung/dynamisch, eleven_multilingual_v2, eine Generation, lokal auf Tempo 1,16). Untertitel oben (`captions.top` 262, `off_until` 2,9 – Hook hat eigene große Schrift).
 - 3D: neue Kokosnuss-Hütte mit Schild „@dein.name“ per `?neukokos=x,z` in `welt3d.html` (freier Platz nahe der goldenen Hütte, `BAUORTE.KHUETTE` → wächst im Hook auf „du hier“); `?goldschild=0` blendet das Schild „Reserviert · Nr. 1.000“ aus, damit die Auflösung nicht vorher verraten wird.
 
-## Video „Such deinen Namen“ (6.12., `videos/muscheltal-namen/`, v2 ca. 57 s)
+## Video „Such deinen Namen“ (6.12., `videos/muscheltal-namen/`, v3 ca. 62 s)
 - Hook (10 Hooks bewertet, gewählt Geheimnis/Befehl 9/10): „Stopp das Video – einer dieser Namen ist deiner.“ ab Bild 0 groß über dem Luftbild voller echter Namensschilder, Lupe sucht über die Schilder. Offene Frage: „der eine Name, der hier noch fehlt“ → aufgelöst: goldene Hütte, Nr. 1.000, noch 170.
 - Fakten (`einwohner.csv` 6.12.): **830** Namen, Haupt-Insel **489**, Kokos-Küste **341**; jede Hütte gehört einem echten Follower mit Namensschild; Namenssuche auf muscheltal.de → Karte fliegt zur Hütte. Schluss: „Nicht gefunden? Dann folg mir – und bald steht dein Name hier.“ (bewusst kein „morgen“).
 - Bilder: echte Hüttenschilder aus `welt3d.html` (Straßen der Haupt-Insel, Palast, Strandbar, Kokos-Lagerfeuer, goldene Hütte im Orbit). Keine Bürgermeisterin erwähnt (Fakten widersprüchlich: Z. 30 „steht auf der Treppe“, Z. 49 „ausgezogen“).
 - **v2 (Nutzer):** Webseite nicht erwähnen → Satz „Hütte an Hütte, Name an Name – 830 echte Menschen“ statt Namenssuche. Stimme: **ElevenLabs Markus** (Bibliothek, „Young Natural German“) mit **eleven_v3** + Regie-Tags je Zeile (excited, whispers, dramatic …), Tempo 1,15, eine Generation. (v1: Leander.)
+- **v3 (Nutzer):** Musik schneller (118 BPM) und lauter (−12 LUFS, Endmix −9 LUFS); am Ende Geheimtipp (nur diese Zeile neu generiert, geflüstert): „Geheimtipp: Auf muscheltal.de siehst du jetzt schon, wo du wohnst.“ mit Handy-Overlay „🤫 GEHEIMTIPP“, Suche „dein.name“ → „📍 Hier wohnst du“.
+
+## Story „Such deinen Namen“ (6.12., `videos/muscheltal-story-namen/`, ca. 13,2 s, ohne Hook-Szene „Wohnst du schon …“ – Nutzerwunsch; Render ab 2,46 s geschnitten)
+- 3D-Bilder aus `videos/muscheltal-namen` (Luftbild mit Namen, Flug zur Hütte, beide Inseln, Tempo-Montage). Stimme Markus (eleven_v3, eine Generation), Musik 118 BPM laut, Endmix −9 LUFS.
+- Aussagen: „Wohnst du schon in Muschel-Tal?“ → auf muscheltal.de Namen eingeben, du siehst deine Hütte (passt zur Sperrseite mit Vorschau 6.12.) → bei 1.000 Bewohnern startet das Spiel (Balken 830/1.000) → noch 170 fehlen, „Schick's deinen Freunden“.

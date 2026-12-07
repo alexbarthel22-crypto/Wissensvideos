@@ -24,7 +24,7 @@ D=dict(ws=[round(x['start'],3) for x in W1],grp=grp,hook_end=st('L2'),deiner=w('
  mo=[st('L10'),w('L10','name'),w('L10','830'),en('L10')+.2],
  g1=[st('L11'),w('L11','fehlt'),w('L11','goldene'),en('L11')],
  g2=[w('L12','1.000'),w('L12','170'),en('L12')+.15],
- nf=st('L13'),folg=w('L13','folg'),dein=w('L13','dein'),end=en('L13'))
+ nf=st('L13'),folg=w('L13','folg'),dein=w('L13','dein'),end=en('L13'),gt=[st('L14'),w('L14','muscheltal'),w('L14','jetzt'),w('L14','wo'),en('L14')])
 def box(i,x):
     d=x['display'].upper().rstrip('.,–')
     c=' g' if d.startswith('DEINER') else (' r' if d.startswith('STOPP') else '')
@@ -114,6 +114,8 @@ html=r'''<template>
       <div class="lp" style="top:700px"><div id="s01-z3" class="big"><b>NOCH 170</b><i>BIS ZUR NR. 1.000</i></div></div>
       <div class="lp" style="top:760px"><div id="s01-nf" class="nm p">🔍 NICHT GEFUNDEN?</div></div>
       <div id="s01-fb" class="fb">+ FOLGEN</div><div id="s01-fb2" class="fb2">✓ DEIN NAME 🏠</div><div id="s01-tap2" class="tap2"></div>
+      <div class="lp" style="top:640px"><div id="s01-gt" class="nm p">🤫 GEHEIMTIPP</div></div>
+      <div id="s01-ph" class="ph2" style="top:800px;height:780px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Hier wohnst du</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
       <div id="s01-bar" class="bar" style="top:1330px"><div class="tx">830 VON 1.000 🏠</div><div class="tr"><div class="fl2"></div></div></div>
       __SP__
     </div>
@@ -210,6 +212,14 @@ html=r'''<template>
       PULSE("#s01-fb2", D.dein, 1); BURST(D.dein, "1100px"); FLASH(D.dein - .02, .3);
       tl.fromTo("#s01-bar", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3, ease: "back.out(2)" }, D.dein + .1);
       tl.fromTo("#s01-bar .fl2", { width: "0%" }, { width: "83%", duration: 1.2, ease: "power2.out" }, D.dein + .2);
+      // Geheimtipp: muscheltal.de zeigt, wo du wohnst
+      tl.to(["#s01-nf", "#s01-fb2", "#s01-bar"], { opacity: 0, y: -30, duration: .2 }, D.gt[0] - .1);
+      SLAM("#s01-gt", D.gt[0] - .03, -4); IN("#s01-ph", D.gt[1] - .15, { y: 60 });
+      tl.set("#s01-ty", { textContent: "" }, 0);
+      const nm = "dein.name"; for (let k = 1; k <= nm.length; k++) tl.call(() => { document.querySelector("#s01-ty").textContent = nm.slice(0, k); }, null, D.gt[1] + .2 + k * .07);
+      IN("#s01-rs", D.gt[2] - .05, { y: 20 }); IN("#s01-mb", D.gt[3] - .1, { y: 20 }); FLASH(D.gt[3], .3);
+      tl.fromTo("#s01-mb span", { y: -60 }, { y: 0, duration: .3, ease: "bounce.out", immediateRender: false }, D.gt[3]);
+      PULSE("#s01-gt", D.gt[2], 2);
       window.__timelines["s01"] = tl;
     })();
   </script>
