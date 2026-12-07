@@ -130,6 +130,9 @@ def synth_google(texts, voice, scales, prons=None):
     return out
 
 
+EL_SET = {}  # 7.12.: optionale Stimm-Einstellungen für eleven_multilingual_v2 (--el-stability/--el-style)
+
+
 def synth_eleven(texts, voice, scales, model, cache_dir=None, force=()):
     """ElevenLabs (Priorität 1). Schlüssel injiziert der Netzwerk-Proxy für api.elevenlabs.io (Header xi-api-key);
     $ELEVENLABS_API_KEY nur nötig, falls kein Proxy-Secret hinterlegt ist. voice = Voice-ID. Tempo über atempo."""
@@ -146,7 +149,7 @@ def synth_eleven(texts, voice, scales, model, cache_dir=None, force=()):
             pcm, sr = sf.read(cpath, dtype="float32")
         else:
             body = {"text": t, "model_id": model, "language_code": "de",
-                    "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True}}
+                    "voice_settings": {"stability": EL_SET.get("stability", 0.45), "similarity_boost": 0.8, "style": EL_SET.get("style", 0.35), "use_speaker_boost": True}}
             if model.startswith("eleven_v3"):  # v3: Regie-Tags wie [shocked]; stability nur 0/0.5/1 (0 = emotional)
                 body["voice_settings"] = {"stability": 0.0, "similarity_boost": 0.8}
                 if abs(ls - 1) > 0.01:  # Tempo direkt bei ElevenLabs (klingt natürlicher als atempo)
@@ -396,6 +399,8 @@ def main():
     ap.add_argument("project")
     ap.add_argument("--backend", choices=["elevenlabs", "gemini", "google", "coqui", "piper"], default="coqui")
     ap.add_argument("--model", default=None, help="TTS-Modell (Gemini: gemini-3.8-flash-tts, ElevenLabs: eleven_multilingual_v2)")
+    ap.add_argument("--el-stability", type=float, help="ElevenLabs v2: Stabilität (niedriger = emotionaler)")
+    ap.add_argument("--el-style", type=float, help="ElevenLabs v2: Stil-Stärke (höher = ausdrucksstärker)")
     ap.add_argument("--redo", help="Zeilen-IDs (L2,L8) neu erzeugen statt aus dem Cache")
     ap.add_argument("--voice-dir", help="Piper-Stimmenordner oder Coqui-Modellordner (Standard: aus tools/setup.sh)")
     ap.add_argument("--coqui-python", default=str(CACHE / "coqui" / "bin" / "python"))
@@ -418,7 +423,7 @@ def main():
         for li, line in enumerate(scene["lines"]):
             words = parse_tokens(line["text"])
             spoken = " ".join(w["spoken"] for w in words if w["spoken"])
-            if line.get("tag"):  # nur gesprochen, z. B. "[shocked]" (eleven_v3-Regie)
+            if line.get("tag") and (args.backend != "elevenlabs" or (args.model or "").startswith("eleven_v3")):  # nur gesprochen, z. B. "[shocked]" (eleven_v3-Regie)
                 spoken = line["tag"] + " " + spoken
             lines.append({"scene": scene["id"], "id": line["id"], "words": words, "spoken": spoken,
                           "new_scene": li == 0 and si > 0, "pause": line.get("pause", 0.0),
