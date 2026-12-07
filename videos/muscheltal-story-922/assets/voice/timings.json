@@ -1,5 +1,5 @@
 {
- "duration": 12.29,
+ "duration": 13.91,
  "lines": [
   {
    "scene": "s01",
@@ -87,162 +87,210 @@
    "id": "L2",
    "words": [
     {
-     "display": "Auf",
-     "spoken": "Auf",
-     "color": null,
-     "group": 0,
-     "start": 4.76,
-     "end": 5.017
-    },
-    {
-     "display": "muscheltal.de",
-     "spoken": "Muscheltal punkt de",
-     "color": "y",
-     "group": 0,
-     "start": 5.017,
-     "end": 6.318
-    },
-    {
-     "display": "siehst",
-     "spoken": "siehst",
-     "color": null,
-     "group": 1,
-     "start": 6.318,
-     "end": 6.602
-    },
-    {
-     "display": "du",
-     "spoken": "du",
-     "color": null,
-     "group": 1,
-     "start": 6.602,
-     "end": 6.849
-    },
-    {
-     "display": "jetzt",
-     "spoken": "jetzt",
-     "color": null,
-     "group": 1,
-     "start": 6.849,
-     "end": 7.124
-    },
-    {
-     "display": "schon",
-     "spoken": "schon",
-     "color": null,
-     "group": 1,
-     "start": 7.124,
-     "end": 7.399
-    },
-    {
-     "display": "dein",
-     "spoken": "dein",
-     "color": null,
-     "group": 2,
-     "start": 7.399,
-     "end": 7.664
-    },
-    {
-     "display": "Haus.",
-     "spoken": "Haus.",
-     "color": "y",
-     "group": 2,
-     "start": 7.664,
-     "end": 7.93
-    }
-   ],
-   "spoken": "[excited] Auf Muscheltal punkt de siehst du jetzt schon dein Haus.",
-   "start": 4.76,
-   "end": 7.93
-  },
-  {
-   "scene": "s01",
-   "id": "L3",
-   "words": [
-    {
      "display": "Und",
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 8.35,
-     "end": 8.565
+     "start": 4.76,
+     "end": 4.975
     },
     {
      "display": "bei",
      "spoken": "bei",
      "color": null,
      "group": 0,
-     "start": 8.565,
-     "end": 8.78
+     "start": 4.975,
+     "end": 5.19
     },
     {
      "display": "1.000",
      "spoken": "tausend",
      "color": "y",
      "group": 0,
-     "start": 8.78,
-     "end": 9.218
+     "start": 5.19,
+     "end": 5.628
     },
     {
      "display": "Bewohnern",
      "spoken": "Bewohnern",
      "color": null,
      "group": 0,
-     "start": 9.218,
-     "end": 9.864
+     "start": 5.628,
+     "end": 6.274
     },
     {
      "display": "startet",
      "spoken": "startet",
      "color": null,
      "group": 1,
-     "start": 9.864,
-     "end": 10.302
+     "start": 6.274,
+     "end": 6.712
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 1,
-     "start": 10.302,
-     "end": 10.517
+     "start": 6.712,
+     "end": 6.927
     },
     {
      "display": "Spiel",
      "spoken": "Spiel",
      "color": "y",
      "group": 1,
-     "start": 10.517,
-     "end": 10.748
+     "start": 6.927,
+     "end": 7.158
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 1,
-     "start": 10.748,
-     "end": 10.94
+     "start": 7.158,
+     "end": 7.35
     },
     {
      "display": "schon",
      "spoken": "schon",
      "color": null,
      "group": 2,
-     "start": 11.14,
-     "end": 11.471
+     "start": 7.55,
+     "end": 7.881
     },
     {
      "display": "bald!",
      "spoken": "bald!",
      "color": null,
      "group": 2,
-     "start": 11.471,
-     "end": 11.79
+     "start": 7.881,
+     "end": 8.2
     }
    ],
    "spoken": "[dramatic] Und bei tausend Bewohnern startet das Spiel – schon bald!",
-   "start": 8.35,
-   "end": 11.79
+   "start": 4.76,
+   "end": 8.2
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Geh",
+     "spoken": "Geh",
+     "color": null,
+     "group": 0,
+     "start": 8.62,
+     "end": 8.911
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 8.911,
+     "end": 9.223
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 9.223,
+     "end": 9.514
+    },
+    {
+     "display": "muscheltal.de,",
+     "spoken": "Muschel Tal Punkt D E,",
+     "color": "y",
+     "group": 0,
+     "start": 9.514,
+     "end": 10.99
+    },
+    {
+     "display": "such",
+     "spoken": "such",
+     "color": null,
+     "group": 1,
+     "start": 11.1,
+     "end": 11.225
+    },
+    {
+     "display": "deinen",
+     "spoken": "deinen",
+     "color": null,
+     "group": 1,
+     "start": 11.225,
+     "end": 11.466
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": "y",
+     "group": 1,
+     "start": 11.466,
+     "end": 11.702
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 11.702,
+     "end": 11.81
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 12.01,
+     "end": 12.187
+    },
+    {
+     "display": "sieh",
+     "spoken": "sieh",
+     "color": null,
+     "group": 2,
+     "start": 12.187,
+     "end": 12.369
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 2,
+     "start": 12.369,
+     "end": 12.546
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 2,
+     "start": 12.546,
+     "end": 12.893
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": "y",
+     "group": 2,
+     "start": 12.893,
+     "end": 13.24
+    },
+    {
+     "display": "an!",
+     "spoken": "an!",
+     "color": null,
+     "group": 2,
+     "start": 13.24,
+     "end": 13.41
+    }
+   ],
+   "spoken": "[excited] Geh jetzt auf Muschel Tal Punkt D E, such deinen Namen – und sieh dir deine Hütte an!",
+   "start": 8.62,
+   "end": 13.41
   }
  ]
 }

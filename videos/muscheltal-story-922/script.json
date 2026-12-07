@@ -33,7 +33,7 @@
     {
       "id": "s01",
       "tag": "",
-      "hold": 1.8,
+      "hold": 2.2,
       "lines": [
         {
           "id": "L1",
@@ -43,15 +43,15 @@
         },
         {
           "id": "L2",
-          "text": "Auf *y:muscheltal.de|Muscheltal_punkt_de / siehst du jetzt schon / dein *y:Haus.",
+          "text": "Und bei *y:1.000|tausend Bewohnern / startet das *y:Spiel – / schon bald!",
           "pause": 0.25,
-          "tag": "[excited]"
+          "tag": "[dramatic]"
         },
         {
           "id": "L3",
-          "text": "Und bei *y:1.000|tausend Bewohnern / startet das *y:Spiel – / schon bald!",
+          "text": "Geh jetzt auf *y:muscheltal.de,|Muschel-Tal_Punkt_D-E, / such deinen *y:Namen – / und sieh dir deine *y:Hütte an!",
           "pause": 0.2,
-          "tag": "[dramatic]"
+          "tag": "[excited]"
         }
       ],
       "sfx": [
@@ -66,38 +66,48 @@
           "volume": 0.5
         },
         {
-          "name": "sparkle",
-          "at": "s01+1.26",
-          "volume": 0.35
+          "name": "impact-bass-1",
+          "at": "s01+1.10",
+          "volume": 0.45
         },
         {
-          "name": "fs_pop",
-          "at": "s01+2.68",
-          "volume": 0.3
+          "name": "sparkle",
+          "at": "s01+1.10",
+          "volume": 0.35
         },
         {
           "name": "bell",
-          "at": "s01+6.83",
-          "volume": 0.35
+          "at": "s01+4.07",
+          "volume": 0.3
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+8.00",
+          "at": "s01+5.19",
           "volume": 0.5
         },
         {
           "name": "sparkle",
-          "at": "s01+9.64",
+          "at": "s01+6.93",
           "volume": 0.35
         },
         {
+          "name": "impact-bass-1",
+          "at": "s01+7.88",
+          "volume": 0.4
+        },
+        {
           "name": "fs_pop",
-          "at": "s01+10.51",
+          "at": "s01+9.51",
+          "volume": 0.3
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+11.47",
           "volume": 0.3
         },
         {
           "name": "bell",
-          "at": "s01+13.30",
+          "at": "s01+12.89",
           "volume": 0.35
         }
       ]
