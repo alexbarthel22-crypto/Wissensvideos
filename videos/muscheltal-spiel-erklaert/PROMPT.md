@@ -1,5 +1,10 @@
 # Prompt: Muschel-Tal – „Sowas gab es auf TikTok noch nie!“ (v2)
 
+## v13 (7.12.) – neuer Hook, viel aufgeregter
+10 Hooks, bewertet nach „würde ich in den ersten 3 s weiterswipen?“:
+1 „Warte! Du kannst Teil von etwas ganz Großem werden“ (alt, 5 – zu vage, swipe) · 2 „Das gab's auf TikTok noch nie!“ (7 – stark, aber was?) · 3 „Ich hab aus meinen Followern ein ganzes Spiel gebaut!“ (8) · 4 „Wenn du mir folgst, bekommst du ein eigenes Haus. Kein Witz!“ (7 – klingt nach Fake) · 5 „Das ist kein normales TikTok – das ist ein Spiel!“ (7) · 6 „Achtung, Sensation: das erste TikTok-Spiel, in dem DU wohnst!“ (8) · 7 „Dieser Account hat ein eigenes Spiel – nur für DICH!“ (8) · 8 „Stopp! Hier wohnen Hunderte Follower – in einem Spiel!“ (7) · 9 „Niemand auf TikTok hat das je gemacht!“ (6) · **10 „STOPP! Das gab's auf TikTok noch NIE: ein Spiel, in dem DU wohnst!“ (9 – Neuheit + konkret + persönlich) → gewählt.**
+- Stimme: eleven_v3 Tag [shouting excitedly], danach atempo 1.2 + Kompressor/Limiter; Hook ca. 3 dB lauter als der Rest (Endmix linear auf -12 LUFS statt loudnorm, damit der Unterschied bleibt).
+
 ## v12 (6.12.)
 - Am Ende Geheimtipp (geflüstert): „Auf muscheltal.de siehst du jetzt schon, wo du wohnst!“ – Browser-Fenster „Finde deine Hütte“, Name wird getippt, „✅ Hier wohnst du!“.
 

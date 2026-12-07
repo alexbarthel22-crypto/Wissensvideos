@@ -69,10 +69,10 @@ S["s01"] = scene("s01", """
       <div style="position:absolute;inset:0;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.55)"></div>
       <div id="s01-ray" style="position:absolute;left:-500px;top:-400px;width:2080px;height:2080px;mix-blend-mode:screen;background:conic-gradient(from 0deg, transparent 0 20deg, rgba(255,90,168,.18) 20deg 28deg, transparent 28deg 64deg, rgba(95,232,255,.16) 64deg 72deg, transparent 72deg 112deg, rgba(255,210,63,.16) 112deg 120deg, transparent 120deg 360deg);border-radius:50%"></div>
       <div class="pill" id="s01-live" style="left:0;right:0;margin:0 auto;width:fit-content;top:230px;background:rgba(8,16,40,.85);color:#fff;border:4px solid #ff4b5c;font-size:40px"><span id="s01-dot" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#ff4b5c;margin-right:12px;vertical-align:middle"></span>LIVE · <span id="s01-wl">☀️ TAG</span></div>
-      <div class="lbl" id="s01-w" style="top:330px;font-size:190px"><span class="r" style="display:inline-block;text-shadow:0 0 70px rgba(255,75,92,.85)">WARTE!</span></div>
-      <div class="lbl" style="top:560px;font-size:80px;white-space:nowrap;left:0;right:0">DU KANNST TEIL VON</div>
-      <div class="lbl" style="top:675px;font-size:80px;white-space:nowrap;left:0;right:0"><span class="g" id="s01-gg" style="display:inline-block;text-shadow:0 0 60px rgba(126,240,154,.8)">ETWAS GANZ GROSSEM</span></div>
-      <div class="lbl" style="top:790px;font-size:80px;white-space:nowrap;left:0;right:0">WERDEN – <span class="y" id="s01-bd" style="display:inline-block;text-shadow:0 0 50px rgba(255,210,63,.85)">BLEIB DRAN!</span> 👀</div>
+      <div class="lbl" id="s01-w" style="top:330px;font-size:190px"><span class="r" style="display:inline-block;text-shadow:0 0 70px rgba(255,75,92,.85)">STOPP!</span></div>
+      <div class="lbl" style="top:560px;font-size:84px;white-space:nowrap;left:0;right:0">DAS GAB'S AUF <span class="p">TIKTOK</span></div>
+      <div class="lbl" style="top:675px;font-size:80px;white-space:nowrap;left:0;right:0"><span class="g" id="s01-gg" style="display:inline-block;font-size:104px;text-shadow:0 0 60px rgba(126,240,154,.8)">NOCH NIE! 🤯</span></div>
+      <div class="lbl" style="top:800px;font-size:72px;white-space:nowrap;left:0;right:0">EIN SPIEL, IN DEM <span class="y" id="s01-bd" style="display:inline-block;text-shadow:0 0 50px rgba(255,210,63,.85)">DU WOHNST!</span></div>
       <div id="s01-ph" style="position:absolute;left:340px;width:400px;top:940px;height:720px;border-radius:64px;border:14px solid #111;background:#111;box-shadow:0 0 0 5px #666, 0 40px 90px rgba(0,0,0,.65), 0 0 140px rgba(95,232,255,.45);overflow:hidden">
         <img id="s01-pi" src="assets/img/palast.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
         <div style="position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(#000a,transparent)"></div>
@@ -97,11 +97,11 @@ S["s01"] = scene("s01", """
       tl.fromTo("#s01-w", { scale: 1 }, { scale: 1.08, duration: .22, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0); shake(.05, 14);
       tl.fromTo("#s01-w span", { textShadow: "0 0 20px rgba(255,75,92,.5)", color: "#ff4b5c" }, { textShadow: "0 0 90px rgba(255,90,100,1), 0 0 30px #fff", color: "#ff8a95", duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
       tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .25, duration: .25, yoyo: true, repeat: Math.max(1, Math.floor(D / .25) - 1), ease: "sine.inOut" }, 0);
-      tl.fromTo("#s01-gg", { scale: 1 }, { scale: 1.08, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "Großem") - .05);
-      tl.to("#s01-gg", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "Großem") + .1); shake(at("L1", "Großem"), 16);
-      tl.fromTo("#s01-bd", { scale: 1 }, { scale: 1.25, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "bleib") - .05);
-      tl.to("#s01-bd", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "bleib") + .1);
-      tl.fromTo("#s01-fl", { opacity: .5 }, { opacity: 0, duration: .2, immediateRender: false }, at("L1", "bleib"));
+      tl.fromTo("#s01-gg", { scale: 1 }, { scale: 1.08, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "NIE") - .05);
+      tl.to("#s01-gg", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "NIE") + .1); shake(at("L1", "NIE"), 16);
+      tl.fromTo("#s01-bd", { scale: 1 }, { scale: 1.25, duration: .12, ease: "power4.out", immediateRender: false }, at("L1", "DU") - .05);
+      tl.to("#s01-bd", { scale: 1, duration: .35, ease: "back.out(3)" }, at("L1", "DU") + .1);
+      tl.fromTo("#s01-fl", { opacity: .5 }, { opacity: 0, duration: .2, immediateRender: false }, at("L1", "DU"));
       ["#s01-c1","#s01-c2","#s01-c3","#s01-c4"].forEach((c, i) => { const t0 = i === 0 ? 0 : .35 + i * .5;
         tl.fromTo(c, { opacity: i === 0 ? 1 : 0, scale: i === 0 ? 1 : .2, x: i === 0 ? 0 : (i % 2 ? 200 : -200), rotation: i % 2 ? 12 : -12 }, { opacity: 1, scale: 1, x: 0, rotation: i % 2 ? 3 : -3, duration: .3, ease: "back.out(2.6)", immediateRender: true }, t0);
         tl.to(c, { y: -12, duration: .45, yoyo: true, repeat: Math.max(1, Math.floor((D - t0) / .45) - 2), ease: "sine.inOut" }, t0 + .3); });/* nacheinander: 1. ab Bild 0, dann alle 0,5 s */

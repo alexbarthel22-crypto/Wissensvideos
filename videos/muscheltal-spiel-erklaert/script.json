@@ -45,20 +45,20 @@
         },
         {
           "name": "impact-bass-2",
-          "at": "L1:Großem",
+          "at": "L1:NIE",
           "volume": 0.6
         },
         {
           "name": "pop",
-          "at": "L1:bleib",
+          "at": "L1:DU",
           "volume": 0.55
         }
       ],
       "lines": [
         {
           "id": "L1",
-          "tag": "[excited]",
-          "text": "*r:Warte! / Du kannst Teil / von etwas *g:ganz *g:Großem / werden, *y:bleib *y:dran!"
+          "tag": "[shouting excitedly]",
+          "text": "*r:STOPP! / Das gab's auf *p:TikTok / noch *g:NIE: / ein *y:Spiel, in dem *y:DU *y:wohnst!"
         }
       ]
     },
