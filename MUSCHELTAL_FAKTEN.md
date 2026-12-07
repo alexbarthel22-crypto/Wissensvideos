@@ -801,3 +801,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Story „Such deinen Namen“ (6.12., `videos/muscheltal-story-namen/`, ca. 13,2 s, ohne Hook-Szene „Wohnst du schon …“ – Nutzerwunsch; Render ab 2,46 s geschnitten)
 - 3D-Bilder aus `videos/muscheltal-namen` (Luftbild mit Namen, Flug zur Hütte, beide Inseln, Tempo-Montage). Stimme Markus (eleven_v3, eine Generation), Musik 118 BPM laut, Endmix −9 LUFS.
 - Aussagen: „Wohnst du schon in Muschel-Tal?“ → auf muscheltal.de Namen eingeben, du siehst deine Hütte (passt zur Sperrseite mit Vorschau 6.12.) → bei 1.000 Bewohnern startet das Spiel (Balken 830/1.000) → noch 170 fehlen, „Schick's deinen Freunden“.
+
+## Story „922 – bald 1.000“ (7.12., `videos/muscheltal-story-922/`, ca. 13,6 s)
+- Aussagen: „Wir sind schon 922! Bald sind die 1.000 voll.“ → „Und bei 1.000 Bewohnern startet das Spiel – schon bald!“ → CTA (v3): „Geh jetzt auf muscheltal.de, such deinen Namen – und sieh dir deine Hütte an!“ (Aussprache „Muschel-Tal Punkt D-E“), Knopf „🔍 SUCH DEINEN NAMEN!“ Stimme Markus (eleven_v3, eine Generation), v2 (Nutzer): **nur Grafiken**, keine Bilder von Homepage/3D – Ozean-Hintergrund mit Strahlen, 10×10-Häuser-Raster (92 gefüllt), Handy-Grafik.
+- ⚠️ **922 = Zahl vom Nutzer (7.12.).** `muscheltal/daten/einwohner.csv` und die Homepage (Fortschritt Sperrseite) stehen noch auf **830** (Followerliste 30.11.) → Followerliste aktualisieren, sonst sieht man auf der Seite 830 statt 922.
