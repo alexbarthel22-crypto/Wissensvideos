@@ -348,6 +348,19 @@ def insel_je(sauber, insel):
         erster = min(kand)
         isl[erster], isl[k] = isl[k], 1
         print(f"Kokos-Job: @{sauber[k][0].lstrip('@')} zieht auf die Kokos-Küste, @{sauber[erster][0].lstrip('@')} zieht dafür um")
+    # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten auf die Kokos-Küste
+    # gezogen sind (niedrigste Einwohner-Nr. dort; ohne Kokos-Job, Gebäude-Bewohner und Nachbarn-Paare)
+    h = insel["inseln"][0]
+    gold0 = (h.get("gold") or {}).get("nr")
+    def huette0(j):
+        return isl[j] == 0 and not (sauber[j][0].lower().lstrip("@") in wo and j not in mit) and j + 1 != gold0
+    frei = h["plaetze"] - len({g for g in (h.get("gesperrt") or []) if g < h["plaetze"]}) - sum(1 for j in range(len(sauber)) if huette0(j))
+    gold1 = (insel["inseln"][1].get("gold") or {}).get("nr")
+    kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit and j + 1 != gold1
+            and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
+    for j in kand[:max(0, frei)]:
+        isl[j] = 0
+        print(f"Auffüllen: @{sauber[j][0].lstrip('@')} zieht von der Kokos-Küste auf die Haupt-Insel")
     return isl
 
 
