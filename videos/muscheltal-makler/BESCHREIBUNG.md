@@ -1,0 +1,29 @@
+# Muschel-Tal – Makler-Parodie „Exklusives Objekt mit Meerblick“ · Beschreibung
+
+**Cover:** `renders/cover.jpg` (`cover/index.html`): Hütte mit Namensschild, goldene Pille „🔑 EXKLUSIVES OBJEKT“, Wort-Boxen „HÜTTE MIT MEERBLICK / **FÜR 0 €**“, Exposé-Karte, unten „🔒 Der Haken kommt am Ende …“.
+
+## Hauptversion (zum Posten)
+Diese Immobilie kostet keinen Cent 🏝️🔑 Den Haken verrate ich am Ende …
+
+Pfahlhütte, Strohdach, Namensschild inklusive. Pizza, Boba & Strandbar vor der Tür. Die Haupt-Insel ist ausgebucht, auf der Kokos-Küste sind noch Hütten frei 🥥
+
+Bis zum Ende geschaut? Dann weißt du, was die Miete ist 😏
+
+#muscheltal #makler #traumhaus #followerinsel #fyp
+
+## Alternative 1
+Luxusmakler zeigt: Hütte mit Meerblick für 0 € 🏠 Miete: 1 Follow. Kaution: keine.
+
+#muscheltal #immobilien #parodie #fyp
+
+## Alternative 2
+Exposé Objekt 001 – Pfahlhütte mit Namensschild 🪧 Besichtigung jederzeit möglich 🔍
+
+#muscheltal #makler #inselleben #fyp
+
+## Angepinnter Kommentar (vom Account selbst)
+Wer will besichtigen? 🔑 Schreib „Kokos“ oder „Haupt-Insel“ 👇
+
+## Warum so
+- Hook „kostet keinen Cent“ + offene Schleife „Haken am Ende“ → Wiedergabezeit bis zum Schluss.
+- Parodie-Format überrascht, Inhalt bleibt Muschel-Tal (echte 3D-Aufnahmen, echte Orte).

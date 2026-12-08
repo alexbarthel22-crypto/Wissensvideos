@@ -1,0 +1,1011 @@
+{
+ "duration": 60.509,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Diese",
+     "spoken": "Diese",
+     "color": null,
+     "group": 0,
+     "start": 0.259,
+     "end": 0.783
+    },
+    {
+     "display": "Immobilie",
+     "spoken": "Immobilie",
+     "color": null,
+     "group": 0,
+     "start": 0.783,
+     "end": 1.822
+    },
+    {
+     "display": "kostet",
+     "spoken": "kostet",
+     "color": null,
+     "group": 1,
+     "start": 1.822,
+     "end": 2.356
+    },
+    {
+     "display": "keinen",
+     "spoken": "keinen",
+     "color": "y",
+     "group": 1,
+     "start": 2.356,
+     "end": 2.89
+    },
+    {
+     "display": "Cent.",
+     "spoken": "Cent.",
+     "color": null,
+     "group": 1,
+     "start": 2.89,
+     "end": 3.167
+    },
+    {
+     "display": "Nur",
+     "spoken": "Nur",
+     "color": null,
+     "group": 2,
+     "start": 3.333,
+     "end": 3.538
+    },
+    {
+     "display": "einen",
+     "spoken": "einen",
+     "color": null,
+     "group": 2,
+     "start": 3.538,
+     "end": 3.939
+    },
+    {
+     "display": "Klick.",
+     "spoken": "Klick.",
+     "color": "y",
+     "group": 2,
+     "start": 3.939,
+     "end": 4.157
+    }
+   ],
+   "spoken": "[smug] Diese Immobilie kostet keinen Cent. Nur einen Klick.",
+   "start": 0.259,
+   "end": 4.157
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Den",
+     "spoken": "Den",
+     "color": null,
+     "group": 0,
+     "start": 4.62,
+     "end": 4.828
+    },
+    {
+     "display": "Haken",
+     "spoken": "Haken",
+     "color": "y",
+     "group": 0,
+     "start": 4.828,
+     "end": 5.234
+    },
+    {
+     "display": "verrate",
+     "spoken": "verrate",
+     "color": null,
+     "group": 1,
+     "start": 5.234,
+     "end": 5.842
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 1,
+     "start": 5.842,
+     "end": 6.049
+    },
+    {
+     "display": "Ihnen",
+     "spoken": "Ihnen",
+     "color": null,
+     "group": 1,
+     "start": 6.049,
+     "end": 6.456
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 1,
+     "start": 6.456,
+     "end": 6.656
+    },
+    {
+     "display": "Ende.",
+     "spoken": "Ende.",
+     "color": null,
+     "group": 1,
+     "start": 6.656,
+     "end": 7.056
+    }
+   ],
+   "spoken": "[mischievously] Den Haken verrate ich Ihnen am Ende.",
+   "start": 4.62,
+   "end": 7.056
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Willkommen",
+     "spoken": "Willkommen",
+     "color": null,
+     "group": 0,
+     "start": 7.519,
+     "end": 8.13
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 8.13,
+     "end": 8.324
+    },
+    {
+     "display": "Muschel-Tal:",
+     "spoken": "Muschel-Tal:",
+     "color": "y",
+     "group": 0,
+     "start": 8.324,
+     "end": 8.935
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 9.139,
+     "end": 9.497
+    },
+    {
+     "display": "exklusive",
+     "spoken": "exklusive",
+     "color": null,
+     "group": 1,
+     "start": 9.497,
+     "end": 10.221
+    },
+    {
+     "display": "Inselwelt",
+     "spoken": "Inselwelt",
+     "color": null,
+     "group": 1,
+     "start": 10.221,
+     "end": 10.779
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 10.779,
+     "end": 10.944
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 2,
+     "start": 11.139,
+     "end": 11.361
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 2,
+     "start": 11.361,
+     "end": 11.582
+    },
+    {
+     "display": "meine",
+     "spoken": "meine",
+     "color": null,
+     "group": 2,
+     "start": 11.582,
+     "end": 12.019
+    },
+    {
+     "display": "Follower.",
+     "spoken": "Follower.",
+     "color": "y",
+     "group": 2,
+     "start": 12.019,
+     "end": 12.676
+    }
+   ],
+   "spoken": "[sophisticated] Willkommen in Muschel-Tal: eine exklusive Inselwelt – nur für meine Follower.",
+   "start": 7.519,
+   "end": 12.676
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Ihr",
+     "spoken": "Ihr",
+     "color": null,
+     "group": 0,
+     "start": 13.139,
+     "end": 13.336
+    },
+    {
+     "display": "Objekt:",
+     "spoken": "Objekt:",
+     "color": null,
+     "group": 0,
+     "start": 13.336,
+     "end": 13.731
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 13.935,
+     "end": 14.287
+    },
+    {
+     "display": "charmante",
+     "spoken": "charmante",
+     "color": null,
+     "group": 0,
+     "start": 14.287,
+     "end": 14.835
+    },
+    {
+     "display": "Pfahlhütte,",
+     "spoken": "Pfahlhütte,",
+     "color": "y",
+     "group": 0,
+     "start": 14.835,
+     "end": 15.389
+    },
+    {
+     "display": "Strohdach,",
+     "spoken": "Strohdach,",
+     "color": null,
+     "group": 1,
+     "start": 15.593,
+     "end": 16.204
+    },
+    {
+     "display": "Namensschild",
+     "spoken": "Namensschild",
+     "color": "y",
+     "group": 2,
+     "start": 16.407,
+     "end": 17.012
+    },
+    {
+     "display": "inklusive.",
+     "spoken": "inklusive.",
+     "color": null,
+     "group": 2,
+     "start": 17.012,
+     "end": 17.769
+    }
+   ],
+   "spoken": "[sophisticated] Ihr Objekt: eine charmante Pfahlhütte, Strohdach, Namensschild inklusive.",
+   "start": 13.139,
+   "end": 17.769
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 18.231,
+     "end": 18.444
+    },
+    {
+     "display": "Lage?",
+     "spoken": "Lage?",
+     "color": null,
+     "group": 0,
+     "start": 18.444,
+     "end": 18.852
+    },
+    {
+     "display": "Traumhaft.",
+     "spoken": "Traumhaft.",
+     "color": "y",
+     "group": 1,
+     "start": 19.056,
+     "end": 19.685
+    },
+    {
+     "display": "Fußläufig",
+     "spoken": "Fußläufig",
+     "color": null,
+     "group": 2,
+     "start": 19.889,
+     "end": 20.569
+    },
+    {
+     "display": "zum",
+     "spoken": "zum",
+     "color": null,
+     "group": 2,
+     "start": 20.569,
+     "end": 20.796
+    },
+    {
+     "display": "Palast.",
+     "spoken": "Palast.",
+     "color": "y",
+     "group": 2,
+     "start": 20.796,
+     "end": 21.25
+    }
+   ],
+   "spoken": "[impressed] Die Lage? Traumhaft. Fußläufig zum Palast.",
+   "start": 18.231,
+   "end": 21.25
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Kulinarik",
+     "spoken": "Kulinarik",
+     "color": null,
+     "group": 0,
+     "start": 21.713,
+     "end": 22.555
+    },
+    {
+     "display": "vor",
+     "spoken": "vor",
+     "color": null,
+     "group": 0,
+     "start": 22.555,
+     "end": 22.771
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 22.771,
+     "end": 22.987
+    },
+    {
+     "display": "Tür:",
+     "spoken": "Tür:",
+     "color": null,
+     "group": 0,
+     "start": 22.987,
+     "end": 23.204
+    },
+    {
+     "display": "Pizza,",
+     "spoken": "Pizza,",
+     "color": "y",
+     "group": 1,
+     "start": 23.407,
+     "end": 23.954
+    },
+    {
+     "display": "Boba,",
+     "spoken": "Boba,",
+     "color": "y",
+     "group": 1,
+     "start": 24.157,
+     "end": 24.648
+    },
+    {
+     "display": "Kiosk",
+     "spoken": "Kiosk",
+     "color": "y",
+     "group": 1,
+     "start": 24.852,
+     "end": 25.064
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 25.064,
+     "end": 25.241
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 25.444,
+     "end": 25.661
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 25.661,
+     "end": 26.078
+    },
+    {
+     "display": "Bäckerei",
+     "spoken": "Bäckerei",
+     "color": null,
+     "group": 2,
+     "start": 26.078,
+     "end": 26.719
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 26.719,
+     "end": 26.935
+    },
+    {
+     "display": "Steinofen.",
+     "spoken": "Steinofen.",
+     "color": "y",
+     "group": 2,
+     "start": 26.935,
+     "end": 27.583
+    }
+   ],
+   "spoken": "[sophisticated] Kulinarik vor der Tür: Pizza, Boba, Kiosk – und eine Bäckerei mit Steinofen.",
+   "start": 21.713,
+   "end": 27.583
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Abends",
+     "spoken": "Abends",
+     "color": null,
+     "group": 0,
+     "start": 28.046,
+     "end": 28.569
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 28.569,
+     "end": 28.831
+    },
+    {
+     "display": "Drink",
+     "spoken": "Drink",
+     "color": null,
+     "group": 0,
+     "start": 28.831,
+     "end": 29.111
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 29.111,
+     "end": 29.363
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 29.363,
+     "end": 29.625
+    },
+    {
+     "display": "Strandbar.",
+     "spoken": "Strandbar.",
+     "color": "y",
+     "group": 1,
+     "start": 29.625,
+     "end": 30.176
+    }
+   ],
+   "spoken": "[relaxed] Abends ein Drink in der Strandbar.",
+   "start": 28.046,
+   "end": 30.176
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 30.639,
+     "end": 30.843
+    },
+    {
+     "display": "Nachbarschaft:",
+     "spoken": "Nachbarschaft:",
+     "color": null,
+     "group": 0,
+     "start": 30.843,
+     "end": 31.481
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 1,
+     "start": 31.685,
+     "end": 32.087
+    },
+    {
+     "display": "850",
+     "spoken": "achthundertfünfzig",
+     "color": "y",
+     "group": 1,
+     "start": 32.087,
+     "end": 33.153
+    },
+    {
+     "display": "handverlesene",
+     "spoken": "handverlesene",
+     "color": null,
+     "group": 2,
+     "start": 33.153,
+     "end": 34.181
+    },
+    {
+     "display": "Persönlichkeiten.",
+     "spoken": "Persönlichkeiten.",
+     "color": "y",
+     "group": 2,
+     "start": 34.181,
+     "end": 35.231
+    }
+   ],
+   "spoken": "[smug] Die Nachbarschaft: über achthundertfünfzig handverlesene Persönlichkeiten.",
+   "start": 30.639,
+   "end": 35.231
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Unter",
+     "spoken": "Unter",
+     "color": null,
+     "group": 0,
+     "start": 35.694,
+     "end": 36.192
+    },
+    {
+     "display": "uns:",
+     "spoken": "uns:",
+     "color": null,
+     "group": 0,
+     "start": 36.192,
+     "end": 36.444
+    },
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 1,
+     "start": 36.648,
+     "end": 36.907
+    },
+    {
+     "display": "Haupt-Insel",
+     "spoken": "Haupt-Insel",
+     "color": null,
+     "group": 1,
+     "start": 36.907,
+     "end": 37.694
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 2,
+     "start": 37.694,
+     "end": 37.954
+    },
+    {
+     "display": "ausgebucht.",
+     "spoken": "ausgebucht.",
+     "color": "y",
+     "group": 2,
+     "start": 37.954,
+     "end": 38.741
+    }
+   ],
+   "spoken": "[whispers] Unter uns: Die Haupt-Insel ist ausgebucht.",
+   "start": 35.694,
+   "end": 38.741
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 39.204,
+     "end": 39.556
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 39.556,
+     "end": 39.733
+    },
+    {
+     "display": "Neubaugebiet",
+     "spoken": "Neubaugebiet",
+     "color": "y",
+     "group": 0,
+     "start": 39.733,
+     "end": 40.466
+    },
+    {
+     "display": "Kokos-Küste",
+     "spoken": "Kokos-Küste",
+     "color": null,
+     "group": 0,
+     "start": 40.466,
+     "end": 41.185
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 1,
+     "start": 41.185,
+     "end": 41.375
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 1,
+     "start": 41.375,
+     "end": 41.565
+    },
+    {
+     "display": "Objekte",
+     "spoken": "Objekte",
+     "color": null,
+     "group": 1,
+     "start": 41.565,
+     "end": 42.101
+    },
+    {
+     "display": "frei",
+     "spoken": "frei",
+     "color": null,
+     "group": 1,
+     "start": 42.101,
+     "end": 42.29
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 42.29,
+     "end": 42.454
+    },
+    {
+     "display": "Häuser",
+     "spoken": "Häuser",
+     "color": null,
+     "group": 2,
+     "start": 42.657,
+     "end": 43.123
+    },
+    {
+     "display": "aus",
+     "spoken": "aus",
+     "color": null,
+     "group": 2,
+     "start": 43.123,
+     "end": 43.356
+    },
+    {
+     "display": "Kokosnüssen.",
+     "spoken": "Kokosnüssen.",
+     "color": "y",
+     "group": 2,
+     "start": 43.356,
+     "end": 44.278
+    }
+   ],
+   "spoken": "[excited] Aber im Neubaugebiet Kokos-Küste sind noch Objekte frei – Häuser aus Kokosnüssen.",
+   "start": 39.204,
+   "end": 44.278
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Miete:",
+     "spoken": "Miete:",
+     "color": null,
+     "group": 0,
+     "start": 44.741,
+     "end": 45.306
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": "y",
+     "group": 0,
+     "start": 45.509,
+     "end": 45.729
+    },
+    {
+     "display": "Follow.",
+     "spoken": "Follow.",
+     "color": null,
+     "group": 0,
+     "start": 45.729,
+     "end": 46.167
+    },
+    {
+     "display": "Kaution:",
+     "spoken": "Kaution:",
+     "color": null,
+     "group": 1,
+     "start": 46.37,
+     "end": 46.889
+    },
+    {
+     "display": "keine.",
+     "spoken": "keine.",
+     "color": "y",
+     "group": 1,
+     "start": 47.093,
+     "end": 47.481
+    }
+   ],
+   "spoken": "[smug] Miete: ein Follow. Kaution: keine.",
+   "start": 44.741,
+   "end": 47.481
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 47.944,
+     "end": 48.155
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 48.155,
+     "end": 48.365
+    },
+    {
+     "display": "Haken?",
+     "spoken": "Haken?",
+     "color": null,
+     "group": 0,
+     "start": 48.365,
+     "end": 48.778
+    },
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 1,
+     "start": 48.981,
+     "end": 49.259
+    },
+    {
+     "display": "entfolgt,",
+     "spoken": "entfolgt,",
+     "color": "y",
+     "group": 1,
+     "start": 49.259,
+     "end": 49.833
+    },
+    {
+     "display": "muss",
+     "spoken": "muss",
+     "color": null,
+     "group": 2,
+     "start": 50.037,
+     "end": 50.296
+    },
+    {
+     "display": "ausziehen.",
+     "spoken": "ausziehen.",
+     "color": "y",
+     "group": 2,
+     "start": 50.296,
+     "end": 51.046
+    }
+   ],
+   "spoken": "[dramatic] Und der Haken? Wer entfolgt, muss ausziehen.",
+   "start": 47.944,
+   "end": 51.046
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 51.509,
+     "end": 51.756
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 51.756,
+     "end": 52.002
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 52.002,
+     "end": 52.503
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 52.503,
+     "end": 53.241
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 53.241,
+     "end": 53.742
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 53.742,
+     "end": 53.996
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 53.996,
+     "end": 54.243
+    },
+    {
+     "display": "Spiel.",
+     "spoken": "Spiel.",
+     "color": "y",
+     "group": 1,
+     "start": 54.243,
+     "end": 54.506
+    },
+    {
+     "display": "Zugreifen,",
+     "spoken": "Zugreifen,",
+     "color": null,
+     "group": 2,
+     "start": 54.506,
+     "end": 55.244
+    },
+    {
+     "display": "Herrschaften!",
+     "spoken": "Herrschaften!",
+     "color": "y",
+     "group": 2,
+     "start": 55.244,
+     "end": 56.009
+    }
+   ],
+   "spoken": "[excited] Und bei tausend Bewohnern startet hier das Spiel. Zugreifen, Herrschaften!",
+   "start": 51.509,
+   "end": 56.009
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "Besichtigung?",
+     "spoken": "Besichtigung?",
+     "color": null,
+     "group": 0,
+     "start": 56.472,
+     "end": 57.13
+    },
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 1,
+     "start": 57.333,
+     "end": 57.58
+    },
+    {
+     "display": "muscheltal.de",
+     "spoken": "Muschel Tal Punkt D E",
+     "color": "y",
+     "group": 1,
+     "start": 57.58,
+     "end": 58.831
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": null,
+     "group": 2,
+     "start": 58.831,
+     "end": 59.315
+    },
+    {
+     "display": "eingeben.",
+     "spoken": "eingeben.",
+     "color": null,
+     "group": 2,
+     "start": 59.315,
+     "end": 60.046
+    }
+   ],
+   "spoken": "[sophisticated] Besichtigung? Auf Muschel Tal Punkt D E Namen eingeben.",
+   "start": 56.472,
+   "end": 60.046
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+  "voice": "ElevenLabs Peter Hartlapp (AMJfLTmTy3vPtjSvrGqZ, tiefe Podcaststimme) als Luxusmakler, eleven_v3 mit Regie-Tags, Tempo 1.12 – eine Generation",
+  "lead_in": 0.0,
+  "bg": "#0b1a3a",
+  "captions": {
+    "pop": true,
+    "left": 60,
+    "right": 190,
+    "size": 88,
+    "bars": true,
+    "color": "#ffffff",
+    "vary": true,
+    "pop_scale": 1.2,
+    "bar_colors": [
+      "#e8467c",
+      "#2fb3a0"
+    ],
+    "top": 262,
+    "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }",
+    "off_scenes": [],
+    "off_until": 0
+  },
+  "loudness": -11,
+  "pitch": 0,
+  "bgvideo": {
+    "src": "assets/bg.mp4"
+  },
+  "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+  "music": {
+    "src": "assets/music/suedsee-xmas.wav",
+    "volume": 1
+  },
+  "title": "Muschel-Tal – Makler-Parodie: Exklusives Objekt mit Meerblick (~55 s)",
+  "notes": "8.12.: Parodie Luxusmakler. Hook „Diese Immobilie kostet keinen Cent. Nur einen Klick.“ Offene Schleife: „Den Haken verrate ich am Ende.“ → Wer entfolgt, muss ausziehen. Zahlen: einwohner.csv 7.12. = 853 (Haupt 506, Kokos 347) → „über 850“.",
+  "scenes": [
+    {
+      "id": "s01",
+      "tag": "",
+      "hold": 2.0,
+      "lines": [
+        {
+          "id": "L1",
+          "text": "Diese Immobilie / kostet *y:keinen Cent. / Nur einen *y:Klick.",
+          "pause": 0.28,
+          "tag": "[smug]"
+        },
+        {
+          "id": "L2",
+          "text": "Den *y:Haken / verrate ich Ihnen am Ende.",
+          "pause": 0.28,
+          "tag": "[mischievously]"
+        },
+        {
+          "id": "L3",
+          "text": "Willkommen in *y:Muschel-Tal: / eine exklusive Inselwelt – / nur für meine *y:Follower.",
+          "pause": 0.28,
+          "tag": "[sophisticated]"
+        },
+        {
+          "id": "L4",
+          "text": "Ihr Objekt: eine charmante *y:Pfahlhütte, / Strohdach, / *y:Namensschild inklusive.",
+          "pause": 0.28,
+          "tag": "[sophisticated]"
+        },
+        {
+          "id": "L5",
+          "text": "Die Lage? / *y:Traumhaft. / Fußläufig zum *y:Palast.",
+          "pause": 0.28,
+          "tag": "[impressed]"
+        },
+        {
+          "id": "L6",
+          "text": "Kulinarik vor der Tür: / *y:Pizza, *y:Boba, *y:Kiosk – / und eine Bäckerei mit *y:Steinofen.",
+          "pause": 0.28,
+          "tag": "[sophisticated]"
+        },
+        {
+          "id": "L7",
+          "text": "Abends ein Drink / in der *y:Strandbar.",
+          "pause": 0.28,
+          "tag": "[relaxed]"
+        },
+        {
+          "id": "L8",
+          "text": "Die Nachbarschaft: / über *y:850|achthundertfünfzig / handverlesene *y:Persönlichkeiten.",
+          "pause": 0.28,
+          "tag": "[smug]"
+        },
+        {
+          "id": "L9",
+          "text": "Unter uns: / Die Haupt-Insel / ist *y:ausgebucht.",
+          "pause": 0.28,
+          "tag": "[whispers]"
+        },
+        {
+          "id": "L10",
+          "text": "Aber im *y:Neubaugebiet Kokos-Küste / sind noch Objekte frei – / Häuser aus *y:Kokosnüssen.",
+          "pause": 0.28,
+          "tag": "[excited]"
+        },
+        {
+          "id": "L11",
+          "text": "Miete: *y:ein Follow. / Kaution: *y:keine.",
+          "pause": 0.28,
+          "tag": "[smug]"
+        },
+        {
+          "id": "L12",
+          "text": "Und der Haken? / Wer *y:entfolgt, / muss *y:ausziehen.",
+          "pause": 0.28,
+          "tag": "[dramatic]"
+        },
+        {
+          "id": "L13",
+          "text": "Und bei *y:1.000|tausend Bewohnern / startet hier das *y:Spiel. / Zugreifen, *y:Herrschaften!",
+          "pause": 0.28,
+          "tag": "[excited]"
+        },
+        {
+          "id": "L14",
+          "text": "Besichtigung? / Auf *y:muscheltal.de|Muschel-Tal_Punkt_D-E / Namen eingeben.",
+          "pause": 0.28,
+          "tag": "[sophisticated]"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "amb_wellen",
+          "at": "s01+0",
+          "volume": 0.4
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+0",
+          "volume": 0.5
+        },
+        {
+          "name": "bell",
+          "at": "s01+2.36",
+          "volume": 0.5
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+2.36",
+          "volume": 0.45
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+3.94",
+          "volume": 0.5
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+3.94",
+          "volume": 0.35
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+7.6",
+          "volume": 0.3
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+13.4",
+          "volume": 0.35
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+14.6",
+          "volume": 0.35
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+15.8",
+          "volume": 0.35
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+32.09",
+          "volume": 0.4
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+37.95",
+          "volume": 0.5
+        },
+        {
+          "name": "bell",
+          "at": "s01+39.73",
+          "volume": 0.4
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+41.5",
+          "volume": 0.35
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+50.3",
+          "volume": 0.55
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+52.0",
+          "volume": 0.5
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+53.5",
+          "volume": 0.35
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+58.83",
+          "volume": 0.4
+        },
+        {
+          "name": "amb_moewen",
+          "at": "s01+28.0",
+          "volume": 0.3
+        }
+      ]
+    }
+  ]
+}

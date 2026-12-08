@@ -805,3 +805,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Story „922 – bald 1.000“ (7.12., `videos/muscheltal-story-922/`, ca. 13,6 s)
 - Aussagen: „Wir sind schon 922! Bald sind die 1.000 voll.“ → „Und bei 1.000 Bewohnern startet das Spiel – schon bald!“ → CTA (v3): „Geh jetzt auf muscheltal.de, such deinen Namen – und sieh dir deine Hütte an!“ (Aussprache „Muschel-Tal Punkt D-E“), Knopf „🔍 SUCH DEINEN NAMEN!“ Stimme Markus (eleven_v3, eine Generation), v2 (Nutzer): **nur Grafiken**, keine Bilder von Homepage/3D – Ozean-Hintergrund mit Strahlen, 10×10-Häuser-Raster (92 gefüllt), Handy-Grafik.
 - ⚠️ **922 = Zahl vom Nutzer (7.12.).** `muscheltal/daten/einwohner.csv` und die Homepage (Fortschritt Sperrseite) stehen noch auf **830** (Followerliste 30.11.) → Followerliste aktualisieren, sonst sieht man auf der Seite 830 statt 922.
+
+## Video „Makler-Parodie“ (8.12., `videos/muscheltal-makler/`, ca. 62 s)
+- Luxusmakler (Stimme Peter Hartlapp, eleven_v3) präsentiert die Hütte als Exposé: „kostet keinen Cent, nur einen Klick“, Haken am Ende: „Wer entfolgt, muss ausziehen.“
+- Ausstattung/Lage nur echte Orte: Pfahlhütte, Strohdach, Namensschild, Palast, Pizza, Boba, Kiosk, Bäckerei mit Steinofen, Strandbar.
+- Zahlen: „über 850“ (einwohner.csv 7.12.: 853; Haupt 506, Kokos 347). Haupt-Insel „ausgebucht“, Kokos-Küste „noch Objekte frei“. Spiel startet bei 1.000 Bewohnern.
+- CTA: „Auf muscheltal.de Namen eingeben“ (Aussprache „Muschel-Tal Punkt D-E“). Hintergrund aus den 3D-Aufnahmen von „Einziehen“ und „Such deinen Namen“ geschnitten.
