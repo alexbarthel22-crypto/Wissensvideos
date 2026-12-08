@@ -1,0 +1,693 @@
+{
+ "duration": 34.57,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Jemand",
+     "spoken": "Jemand",
+     "color": null,
+     "group": 0,
+     "start": 0.2,
+     "end": 0.673
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 0.673,
+     "end": 0.909
+    },
+    {
+     "display": "gefragt:",
+     "spoken": "gefragt:",
+     "color": null,
+     "group": 0,
+     "start": 0.909,
+     "end": 1.39
+    },
+    {
+     "display": "Wo",
+     "spoken": "Wo",
+     "color": "y",
+     "group": 1,
+     "start": 1.54,
+     "end": 1.736
+    },
+    {
+     "display": "wohne",
+     "spoken": "wohne",
+     "color": null,
+     "group": 1,
+     "start": 1.736,
+     "end": 2.136
+    },
+    {
+     "display": "ich?",
+     "spoken": "ich?",
+     "color": null,
+     "group": 1,
+     "start": 2.136,
+     "end": 2.34
+    },
+    {
+     "display": "Ich",
+     "spoken": "Ich",
+     "color": null,
+     "group": 2,
+     "start": 2.54,
+     "end": 2.749
+    },
+    {
+     "display": "zeig's",
+     "spoken": "zeig's",
+     "color": null,
+     "group": 2,
+     "start": 2.749,
+     "end": 2.974
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 2,
+     "start": 2.974,
+     "end": 3.183
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 3.183,
+     "end": 3.37
+    },
+    {
+     "display": "aber",
+     "spoken": "aber",
+     "color": null,
+     "group": 3,
+     "start": 3.57,
+     "end": 4.013
+    },
+    {
+     "display": "pass",
+     "spoken": "pass",
+     "color": null,
+     "group": 3,
+     "start": 4.013,
+     "end": 4.251
+    },
+    {
+     "display": "gut",
+     "spoken": "gut",
+     "color": "y",
+     "group": 3,
+     "start": 4.251,
+     "end": 4.48
+    },
+    {
+     "display": "auf.",
+     "spoken": "auf.",
+     "color": null,
+     "group": 3,
+     "start": 4.48,
+     "end": 4.71
+    }
+   ],
+   "spoken": "[excited] Jemand hat gefragt: Wo wohne ich? Ich zeig's dir – aber pass gut auf.",
+   "start": 0.2,
+   "end": 4.71
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Jedes",
+     "spoken": "Jedes",
+     "color": null,
+     "group": 0,
+     "start": 5.13,
+     "end": 5.556
+    },
+    {
+     "display": "Schild",
+     "spoken": "Schild",
+     "color": null,
+     "group": 0,
+     "start": 5.556,
+     "end": 5.796
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 5.796,
+     "end": 6.02
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 6.02,
+     "end": 6.237
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 6.237,
+     "end": 6.454
+    },
+    {
+     "display": "echter",
+     "spoken": "echter",
+     "color": "y",
+     "group": 1,
+     "start": 6.454,
+     "end": 6.887
+    },
+    {
+     "display": "Follower.",
+     "spoken": "Follower.",
+     "color": null,
+     "group": 1,
+     "start": 6.887,
+     "end": 7.53
+    },
+    {
+     "display": "Über",
+     "spoken": "Über",
+     "color": null,
+     "group": 2,
+     "start": 7.73,
+     "end": 8.196
+    },
+    {
+     "display": "850",
+     "spoken": "achthundertfünfzig",
+     "color": "y",
+     "group": 2,
+     "start": 8.196,
+     "end": 9.431
+    },
+    {
+     "display": "Stück.",
+     "spoken": "Stück.",
+     "color": null,
+     "group": 2,
+     "start": 9.431,
+     "end": 9.69
+    }
+   ],
+   "spoken": "[excited] Jedes Schild hier ist ein echter Follower. Über achthundertfünfzig Stück.",
+   "start": 5.13,
+   "end": 9.69
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Lies",
+     "spoken": "Lies",
+     "color": null,
+     "group": 0,
+     "start": 10.11,
+     "end": 10.319
+    },
+    {
+     "display": "mal",
+     "spoken": "mal",
+     "color": null,
+     "group": 0,
+     "start": 10.319,
+     "end": 10.521
+    },
+    {
+     "display": "genau",
+     "spoken": "genau",
+     "color": null,
+     "group": 0,
+     "start": 10.521,
+     "end": 10.918
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 10.918,
+     "end": 11.12
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 11.12,
+     "end": 11.3
+    },
+    {
+     "display": "vielleicht",
+     "spoken": "vielleicht",
+     "color": null,
+     "group": 1,
+     "start": 11.5,
+     "end": 12.007
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 1,
+     "start": 12.007,
+     "end": 12.261
+    },
+    {
+     "display": "da",
+     "spoken": "da",
+     "color": null,
+     "group": 1,
+     "start": 12.261,
+     "end": 12.489
+    },
+    {
+     "display": "dein",
+     "spoken": "dein",
+     "color": "y",
+     "group": 2,
+     "start": 12.489,
+     "end": 12.734
+    },
+    {
+     "display": "Name.",
+     "spoken": "Name.",
+     "color": null,
+     "group": 2,
+     "start": 12.734,
+     "end": 13.19
+    }
+   ],
+   "spoken": "[whispers] Lies mal genau mit … vielleicht steht da dein Name.",
+   "start": 10.11,
+   "end": 13.19
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Hier?",
+     "spoken": "Hier?",
+     "color": null,
+     "group": 0,
+     "start": 13.61,
+     "end": 13.96
+    },
+    {
+     "display": "Nein.",
+     "spoken": "Nein.",
+     "color": "y",
+     "group": 1,
+     "start": 14.16,
+     "end": 14.5
+    },
+    {
+     "display": "Hier?",
+     "spoken": "Hier?",
+     "color": null,
+     "group": 2,
+     "start": 14.7,
+     "end": 15.23
+    },
+    {
+     "display": "Auch",
+     "spoken": "Auch",
+     "color": null,
+     "group": 3,
+     "start": 15.43,
+     "end": 15.725
+    },
+    {
+     "display": "nicht.",
+     "spoken": "nicht.",
+     "color": "y",
+     "group": 3,
+     "start": 15.725,
+     "end": 16.03
+    }
+   ],
+   "spoken": "[curious] Hier? Nein. Hier? Auch nicht.",
+   "start": 13.61,
+   "end": 16.03
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Rüber",
+     "spoken": "Rüber",
+     "color": null,
+     "group": 0,
+     "start": 16.45,
+     "end": 16.892
+    },
+    {
+     "display": "zur",
+     "spoken": "zur",
+     "color": null,
+     "group": 0,
+     "start": 16.892,
+     "end": 17.116
+    },
+    {
+     "display": "Kokos-Küste",
+     "spoken": "Kokos-Küste",
+     "color": "y",
+     "group": 0,
+     "start": 17.116,
+     "end": 17.999
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 17.999,
+     "end": 18.2
+    },
+    {
+     "display": "Häuser",
+     "spoken": "Häuser",
+     "color": null,
+     "group": 1,
+     "start": 18.4,
+     "end": 18.853
+    },
+    {
+     "display": "aus",
+     "spoken": "aus",
+     "color": null,
+     "group": 1,
+     "start": 18.853,
+     "end": 19.08
+    },
+    {
+     "display": "Kokosnüssen",
+     "spoken": "Kokosnüssen",
+     "color": "y",
+     "group": 1,
+     "start": 19.08,
+     "end": 19.979
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 19.979,
+     "end": 20.205
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 2,
+     "start": 20.205,
+     "end": 20.44
+    },
+    {
+     "display": "mehr",
+     "spoken": "mehr",
+     "color": "y",
+     "group": 2,
+     "start": 20.44,
+     "end": 20.675
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": null,
+     "group": 2,
+     "start": 20.675,
+     "end": 21.12
+    }
+   ],
+   "spoken": "[excited] Rüber zur Kokos-Küste – Häuser aus Kokosnüssen und noch mehr Namen.",
+   "start": 16.45,
+   "end": 21.12
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Moment",
+     "spoken": "Moment",
+     "color": null,
+     "group": 0,
+     "start": 21.54,
+     "end": 22.148
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 22.148,
+     "end": 22.42
+    },
+    {
+     "display": "da",
+     "spoken": "da",
+     "color": null,
+     "group": 1,
+     "start": 22.62,
+     "end": 22.796
+    },
+    {
+     "display": "hinten!",
+     "spoken": "hinten!",
+     "color": "y",
+     "group": 1,
+     "start": 22.796,
+     "end": 23.16
+    }
+   ],
+   "spoken": "[gasps] Moment … da hinten!",
+   "start": 21.54,
+   "end": 23.16
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Da",
+     "spoken": "Da",
+     "color": null,
+     "group": 0,
+     "start": 23.58,
+     "end": 23.834
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 23.834,
+     "end": 24.097
+    },
+    {
+     "display": "sie:",
+     "spoken": "sie:",
+     "color": null,
+     "group": 0,
+     "start": 24.097,
+     "end": 24.36
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": "y",
+     "group": 1,
+     "start": 24.56,
+     "end": 24.955
+    },
+    {
+     "display": "Hütte!",
+     "spoken": "Hütte!",
+     "color": null,
+     "group": 1,
+     "start": 24.955,
+     "end": 25.35
+    },
+    {
+     "display": "Einwohner",
+     "spoken": "Einwohner",
+     "color": null,
+     "group": 2,
+     "start": 25.55,
+     "end": 26.247
+    },
+    {
+     "display": "Nummer",
+     "spoken": "Nummer",
+     "color": null,
+     "group": 2,
+     "start": 26.247,
+     "end": 26.711
+    },
+    {
+     "display": "854",
+     "spoken": "achthundertvierundfünfzig.",
+     "color": "y",
+     "group": 2,
+     "start": 26.711,
+     "end": 28.37
+    }
+   ],
+   "spoken": "[excited] Da ist sie: deine Hütte! Einwohner Nummer achthundertvierundfünfzig.",
+   "start": 23.58,
+   "end": 28.37
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Pausier",
+     "spoken": "Pausier",
+     "color": null,
+     "group": 0,
+     "start": 28.79,
+     "end": 29.246
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 29.246,
+     "end": 29.47
+    },
+    {
+     "display": "such",
+     "spoken": "such",
+     "color": "y",
+     "group": 0,
+     "start": 29.47,
+     "end": 29.702
+    },
+    {
+     "display": "deinen",
+     "spoken": "deinen",
+     "color": null,
+     "group": 0,
+     "start": 29.702,
+     "end": 30.15
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": null,
+     "group": 0,
+     "start": 30.15,
+     "end": 30.59
+    },
+    {
+     "display": "Nicht",
+     "spoken": "Nicht",
+     "color": "y",
+     "group": 1,
+     "start": 30.79,
+     "end": 31.01
+    },
+    {
+     "display": "gefunden?",
+     "spoken": "gefunden?",
+     "color": null,
+     "group": 1,
+     "start": 31.01,
+     "end": 31.62
+    },
+    {
+     "display": "Kommentier",
+     "spoken": "Kommentier",
+     "color": null,
+     "group": 2,
+     "start": 31.82,
+     "end": 32.288
+    },
+    {
+     "display": "ihn",
+     "spoken": "ihn",
+     "color": null,
+     "group": 2,
+     "start": 32.288,
+     "end": 32.442
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 32.442,
+     "end": 32.58
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": "y",
+     "group": 3,
+     "start": 32.78,
+     "end": 32.984
+    },
+    {
+     "display": "bist",
+     "spoken": "bist",
+     "color": null,
+     "group": 3,
+     "start": 32.984,
+     "end": 33.202
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 3,
+     "start": 33.202,
+     "end": 33.414
+    },
+    {
+     "display": "Nächstes",
+     "spoken": "Nächstes",
+     "color": null,
+     "group": 3,
+     "start": 33.414,
+     "end": 33.851
+    },
+    {
+     "display": "dran!",
+     "spoken": "dran!",
+     "color": null,
+     "group": 3,
+     "start": 33.851,
+     "end": 34.07
+    }
+   ],
+   "spoken": "[excited] Pausier und such deinen Namen! Nicht gefunden? Kommentier ihn – du bist als Nächstes dran!",
+   "start": 28.79,
+   "end": 34.07
+  }
+ ]
+}

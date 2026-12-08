@@ -1,0 +1,184 @@
+{
+  "lead_in": 0.0,
+  "bg": "#0b1a3a",
+  "captions": {
+    "pop": true,
+    "left": 60,
+    "right": 190,
+    "size": 88,
+    "bars": true,
+    "color": "#ffffff",
+    "vary": true,
+    "pop_scale": 1.2,
+    "bar_colors": [
+      "#e8467c",
+      "#2fb3a0"
+    ],
+    "top": 262,
+    "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }",
+    "off_scenes": [],
+    "off_until": 0
+  },
+  "loudness": -11,
+  "pitch": 0,
+  "bgvideo": {
+    "src": "assets/bg.mp4"
+  },
+  "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+  "music": {
+    "src": "assets/music/suedsee-xmas.wav",
+    "volume": 1
+  },
+  "voice": "ElevenLabs Markus (IeQubAjK1ujbppIdhJw4, Young Natural German), eleven_v3 mit Regie-Tags, Tempo 1.15 – eine Generation pro Folge",
+  "title": "Muschel-Tal – Antwort-Serie „Wo wohne ich?“ (Demo @dein.name, ~35 s)",
+  "notes": "8.12.: Serie: Antwort auf Kommentar mit Namen → 3D-Flug zur echten Hütte. Demo mit Platzhalter @dein.name (neuhuette Haupt-Insel), Nr. 854 = nächste Nummer (einwohner.csv 853). v2: 30–40 s, viele Namen gestochen scharf (ts 0, Straßenhöhe), Spannung „Hier? Nein.“ → Auflösung.",
+  "antwort": {
+    "name": "dein.name",
+    "nr": 854,
+    "kommentar": "wo wohne ich?? 😭"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "tag": "",
+      "hold": 1.6,
+      "sfx": [
+        {
+          "name": "amb_wellen",
+          "at": "s01+0",
+          "volume": 0.35
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+0",
+          "volume": 0.5
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+0.05",
+          "volume": 0.45
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+8.2",
+          "volume": 0.3
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+6.45",
+          "volume": 0.3
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+10.11",
+          "volume": 0.25
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+14.16",
+          "volume": 0.4
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+15.43",
+          "volume": 0.4
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+17.12",
+          "volume": 0.35
+        },
+        {
+          "name": "bell",
+          "at": "s01+22.8",
+          "volume": 0.45
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+22.8",
+          "volume": 0.5
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+24.56",
+          "volume": 0.45
+        },
+        {
+          "name": "bell",
+          "at": "s01+24.56",
+          "volume": 0.4
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+25.55",
+          "volume": 0.35
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+28.79",
+          "volume": 0.35
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+31.82",
+          "volume": 0.4
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+31.82",
+          "volume": 0.35
+        }
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "text": "Jemand hat gefragt: / *y:Wo wohne ich? / Ich zeig's dir – / aber pass *y:gut auf.",
+          "pause": 0.2,
+          "tag": "[excited]"
+        },
+        {
+          "id": "L2",
+          "text": "Jedes Schild hier / ist ein *y:echter Follower. / Über *y:850|achthundertfünfzig Stück.",
+          "pause": 0.2,
+          "tag": "[excited]"
+        },
+        {
+          "id": "L3",
+          "text": "Lies mal genau mit … / vielleicht steht da / *y:dein Name.",
+          "pause": 0.2,
+          "tag": "[whispers]"
+        },
+        {
+          "id": "L4",
+          "text": "Hier? / *y:Nein. / Hier? / Auch *y:nicht.",
+          "pause": 0.2,
+          "tag": "[curious]"
+        },
+        {
+          "id": "L5",
+          "text": "Rüber zur *y:Kokos-Küste – / Häuser aus *y:Kokosnüssen / und noch *y:mehr Namen.",
+          "pause": 0.2,
+          "tag": "[excited]"
+        },
+        {
+          "id": "L6",
+          "text": "Moment … / da *y:hinten!",
+          "pause": 0.2,
+          "tag": "[gasps]"
+        },
+        {
+          "id": "L7",
+          "text": "Da ist sie: / *y:deine Hütte! / Einwohner Nummer *y:854|achthundertvierundfünfzig.",
+          "pause": 0.2,
+          "tag": "[excited]"
+        },
+        {
+          "id": "L8",
+          "text": "Pausier und *y:such deinen Namen! / *y:Nicht gefunden? / Kommentier ihn – / *y:du bist als Nächstes dran!",
+          "pause": 0.2,
+          "tag": "[excited]"
+        }
+      ]
+    }
+  ]
+}

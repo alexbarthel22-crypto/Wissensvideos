@@ -1,0 +1,1 @@
+goldschild=0&wolken=1&neuhuette=-280,240
