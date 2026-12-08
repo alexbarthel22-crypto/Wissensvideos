@@ -16,47 +16,50 @@ D=dict(k1=[w('L1','kostet'),w('L1','keinen'),w('L1','klick')],k2=[st('L2'),w('L2
  k5=[w('L5','traumhaft'),w('L5','palast')],k6=[w('L6','pizza'),w('L6','boba'),w('L6','kiosk'),w('L6','steinofen')],
  k7=[w('L7','strandbar')],k8=[w('L8','850'),w('L8','persönlich')],k9=[w('L9','haupt'),w('L9','ausgebucht')],
  k10=[w('L10','neubau'),w('L10','objekte'),w('L10','kokosnüssen')],k11=[w('L11','ein'),w('L11','keine')],
- k12=[st('L12'),w('L12','entfolgt'),w('L12','ausziehen')],k13=[w('L13','1.000'),w('L13','spiel'),w('L13','herrschaften')],
- k14=[st('L14'),w('L14','muscheltal'),w('L14','namen')],ends={i:en(i) for i in L},end=en('L14'))
+ k12=[st('L12'),w('L12','entfolgt'),w('L12','ausziehen')],k13=[w('L13','1.000'),w('L13','spiel'),w('L13','zugreifen')],
+ k14=[st('L14'),w('L14','muscheltal'),w('L14','deinen')],ends={i:en(i) for i in L},end=en('L14'))
 html=r"""<template>
 __CSS__
   <style>
     .lo { position:absolute; left:0; right:0; bottom:0; height:1250px; background:linear-gradient(rgba(5,8,30,0),rgba(5,8,30,.35) 45%,rgba(5,8,30,.6)); opacity:0; }
-    .ex { position:absolute; left:110px; width:860px; top:700px; padding:34px 40px 44px; border-radius:34px; background:linear-gradient(160deg,#fffaf0,#f3e6c8); border:6px solid #c9a24a; box-shadow:0 0 0 4px #fffaf0, 0 30px 70px rgba(0,0,0,.5); text-align:center; color:#2a1b12; opacity:0; }
+    .ex { position:absolute; left:190px; width:700px; top:640px; padding:22px 30px 26px; border-radius:34px; background:linear-gradient(160deg,#fffaf0,#f3e6c8); border:6px solid #c9a24a; box-shadow:0 0 0 4px #fffaf0, 0 30px 70px rgba(0,0,0,.5); text-align:center; color:#2a1b12; opacity:0; }
     .ex .kl { font:800 34px Inter,Arial,sans-serif; letter-spacing:.35em; color:#a07d2c; }
     .ex .tt { font:italic 700 78px/1.05 Georgia,"Times New Roman",serif; margin:14px 0 6px; }
     .ex .st { font:700 40px Inter,Arial,sans-serif; color:#6b5a3e; }
     .ex .ln { height:4px; margin:22px 80px; background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a,rgba(201,162,74,0)); }
     .ex .rw { display:flex; justify-content:space-between; font:700 44px Inter,Arial,sans-serif; padding:6px 30px; }
-    .pt { position:absolute; left:640px; top:540px; padding:16px 40px 22px; border-radius:24px; background:#fe2c55; color:#fff; font:400 130px/1 "Lilita One",sans-serif; transform:rotate(10deg); box-shadow:0 0 0 7px #fff, 0 16px 40px rgba(0,0,0,.45); white-space:nowrap; opacity:0; }
-    .ck { position:absolute; left:50%; top:1330px; transform:translateX(-50%); padding:18px 46px 24px; border-radius:60px; background:#ffe14a; color:#2a1b12; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.8), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
+    .pt { position:absolute; left:50%; top:860px; width:760px; margin-left:-380px; text-align:center; padding:10px 0 36px; border-radius:60px; background:linear-gradient(135deg,#fe2c55,#ff7a45); color:#fff; font:400 330px/1 "Lilita One",sans-serif; box-shadow:0 0 0 12px #ffe14a, 0 0 120px rgba(255,225,74,.9), 0 24px 60px rgba(0,0,0,.5); text-shadow:0 10px 0 rgba(0,0,0,.25); white-space:nowrap; opacity:0; }
+    .ex .old { position:relative; display:inline-block; font:400 96px/1.1 "Lilita One",sans-serif; color:#6b5a3e; }
+    .ex .old::after { content:""; position:absolute; left:-14px; right:-14px; top:52%; height:14px; border-radius:7px; background:#fe2c55; transform:rotate(-8deg) scaleX(var(--x,0)); transform-origin:0 50%; }
+    .ck { position:absolute; left:50%; top:1300px; transform:translateX(-50%); padding:16px 44px 22px; border-radius:60px; background:#ffe14a; color:#2a1b12; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.8), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .hk { position:absolute; left:50%; top:1180px; transform:translateX(-50%) rotate(-4deg); padding:18px 44px 24px; border-radius:26px; background:#14102a; color:#fff; font:400 70px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #ffe14a, 0 16px 40px rgba(0,0,0,.45); opacity:0; }
     .bd { position:absolute; left:50%; top:1250px; transform:translateX(-50%); padding:16px 44px 22px; border-radius:60px; background:linear-gradient(135deg,#c9a24a,#ffe08a,#c9a24a); color:#2a1b12; font:400 62px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #fff, 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .fs { position:absolute; left:130px; width:820px; top:1020px; padding:26px 40px 30px; border-radius:34px; background:rgba(255,250,240,.96); border:6px solid #c9a24a; box-shadow:0 26px 60px rgba(0,0,0,.45); color:#2a1b12; opacity:0; }
     .fs .kl { font:800 32px Inter,Arial,sans-serif; letter-spacing:.3em; color:#a07d2c; text-align:center; margin-bottom:10px; }
-    .fs .it { font:400 62px/1.35 "Lilita One",sans-serif; opacity:0; white-space:nowrap; }
+    .fs .it { font:400 58px/1.35 "Lilita One",sans-serif; opacity:0; white-space:nowrap; }
     .fs .it b { color:#3fc35a; font-weight:400; }
-    .pl { display:inline-block; margin:12px 10px; padding:12px 34px 18px; border-radius:50px; background:#fff; color:#2a1b12; font:400 66px "Lilita One",sans-serif; box-shadow:0 0 0 6px #ffe14a, 0 12px 30px rgba(0,0,0,.4); white-space:nowrap; opacity:0; }
+    .pl { display:inline-block; margin:12px 10px; padding:12px 34px 18px; border-radius:50px; background:#fff; color:#2a1b12; font:400 62px "Lilita One",sans-serif; box-shadow:0 0 0 6px #ffe14a, 0 12px 30px rgba(0,0,0,.4); white-space:nowrap; opacity:0; }
     .pw { position:absolute; left:40px; right:40px; text-align:center; }
     .stars { font-size:74px; letter-spacing:.1em; filter:drop-shadow(0 4px 10px rgba(0,0,0,.5)); opacity:0; }
-    .sm { position:absolute; left:50%; padding:14px 50px 22px; border-radius:24px; border:12px solid #fe2c55; color:#fe2c55; background:rgba(255,255,255,.93); font:400 124px "Lilita One",sans-serif; transform:translateX(-50%) rotate(-9deg); white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.45); opacity:0; }
+    .sm { position:absolute; left:50%; padding:14px 50px 22px; border-radius:24px; border:12px solid #fe2c55; color:#fe2c55; background:rgba(255,255,255,.93); font:400 112px "Lilita One",sans-serif; transform:translateX(-50%) rotate(-9deg); white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.45); opacity:0; }
     .sm.g { border-color:#2fa84a; color:#2fa84a; font-size:84px; transform:translateX(-50%) rotate(6deg); }
-    .vt { position:absolute; left:110px; width:860px; top:880px; padding:30px 44px 40px; border-radius:30px; background:#fffaf0; border:6px solid #2a1b12; box-shadow:0 30px 70px rgba(0,0,0,.5); color:#2a1b12; opacity:0; }
+    .vt { position:absolute; left:150px; width:780px; top:880px; padding:28px 56px 36px; border-radius:30px; background:#fffaf0; border:6px solid #2a1b12; box-shadow:0 30px 70px rgba(0,0,0,.5); color:#2a1b12; opacity:0; }
     .vt .kl { font:italic 700 60px Georgia,serif; text-align:center; border-bottom:4px solid #2a1b12; padding-bottom:14px; margin-bottom:18px; }
-    .vt .rw { display:flex; justify-content:space-between; font:400 70px/1.5 "Lilita One",sans-serif; opacity:0; }
+    .vt .rw { display:flex; justify-content:space-between; gap:30px; font:400 64px/1.5 "Lilita One",sans-serif; opacity:0; }
     .vt .rw b { color:#fe2c55; font-weight:400; }
     .vt .sig { margin-top:18px; font:italic 700 46px Georgia,serif; color:#6b5a3e; text-align:right; }
-    .wn { position:absolute; left:80px; right:80px; top:860px; text-align:center; opacity:0; }
-    .wn b { display:inline-block; padding:10px 40px 24px; border-radius:36px; background:rgba(12,10,28,.85); font:400 140px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.3), 0 0 50px rgba(255,225,74,.6); }
-    .wn i { display:inline-block; margin-top:26px; padding:18px 40px 24px; border-radius:30px; background:#fe2c55; color:#fff; font:400 74px "Lilita One",sans-serif; font-style:normal; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(254,44,85,.8); white-space:nowrap; }
+    .wn { position:absolute; left:60px; right:60px; top:860px; text-align:center; opacity:0; }
+    .wn b { display:inline-block; white-space:nowrap; padding:14px 44px 26px; border-radius:36px; background:rgba(12,10,28,.85); font:400 112px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.3), 0 0 50px rgba(255,225,74,.6); }
+    .wn i { display:inline-block; margin-top:26px; padding:18px 40px 24px; border-radius:30px; background:#fe2c55; color:#fff; font:400 66px "Lilita One",sans-serif; font-style:normal; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(254,44,85,.8); white-space:nowrap; }
     .bx { position:absolute; left:820px; top:1380px; font-size:150px; opacity:0; filter:drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
-    .cta { position:absolute; left:70px; width:940px; white-space:nowrap; top:1420px; height:140px; border-radius:40px; background:linear-gradient(135deg,#c9a24a,#ffe08a,#c9a24a); color:#2a1b12; font:400 58px/140px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.7), 0 16px 40px rgba(0,0,0,.4); }
+    .cta { position:absolute; left:90px; width:900px; white-space:nowrap; top:1420px; height:140px; border-radius:40px; background:linear-gradient(135deg,#c9a24a,#ffe08a,#c9a24a); color:#2a1b12; font:400 54px/140px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.7), 0 16px 40px rgba(0,0,0,.4); }
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div id="s01-lo" class="lo"></div>
       <div id="s01-fl" class="fl"></div>
-      <div id="s01-ex" class="ex"><div class="kl">EXPOSÉ · OBJEKT 001</div><div class="tt">Pfahlhütte<br>mit Meerblick</div><div class="st">🐚 Muschel-Tal · Südsee</div><div class="ln"></div><div class="rw"><span>Kaufpreis</span><span id="s01-pr">auf Anfrage</span></div></div>
+      <div id="s01-ry" class="gr" style="top:1080px"></div>
+      <div id="s01-ex" class="ex"><div class="kl">🏝️ HÜTTE MIT MEERBLICK</div><div class="old">999.999 €</div></div>
       <div id="s01-pt" class="pt">0 €</div>
       <div id="s01-ck" class="ck">👆 NUR 1 KLICK</div>
       <div id="s01-hk" class="hk">🔒 DER HAKEN? AM ENDE…</div>
@@ -65,17 +68,17 @@ __CSS__
       <div class="pw" style="top:1080px"><div id="s01-la" class="pl" style="box-shadow:0 0 0 6px #3fc35a,0 12px 30px rgba(0,0,0,.4)">📍 LAGE: TRAUMHAFT</div><div id="s01-ss" class="stars">⭐⭐⭐⭐⭐</div><div id="s01-pa" class="pl">🏰 fußläufig zum Palast</div></div>
       <div class="pw" style="top:1080px"><div id="s01-k0" class="pl">🍕 Pizza</div><div id="s01-k1" class="pl">🧋 Boba</div><div id="s01-k2" class="pl">🛒 Kiosk</div><div id="s01-k3" class="pl">🥖 Steinofen-Bäckerei</div></div>
       <div class="pw" style="top:1250px"><div id="s01-sb" class="pl" style="font-size:84px">🍹 Strandbar</div></div>
-      <div class="lp" style="top:900px"><div id="s01-n8" class="big"><b>850+</b><i>HANDVERLESENE NACHBARN</i></div></div>
+      <div class="lp" style="top:900px"><div id="s01-n8" class="big"><b>850+</b><i style="font-size:58px">HANDVERLESENE NACHBARN</i></div></div>
       <div id="s01-ab" class="sm" style="top:1000px">AUSGEBUCHT</div>
       <div id="s01-hi" class="pl" style="position:absolute;left:50%;top:780px;transform:translateX(-50%)">🏝️ Haupt-Insel</div>
       <div id="s01-nb" class="sm g" style="top:880px">🥥 NEUBAU · FREI!</div>
       <div class="pw" style="top:1300px"><div id="s01-kk" class="pl">🥥 Häuser aus Kokosnüssen</div></div>
-      <div id="s01-vt" class="vt"><div class="kl">Mietvertrag</div><div class="rw" id="s01-v0"><span>Miete:</span><b>1 Follow</b></div><div class="rw" id="s01-v1"><span>Kaution:</span><b>0 €</b></div><div class="sig">✍️ Ihr Makler</div></div>
+      <div id="s01-vt" class="vt"><div class="kl">Mietvertrag</div><div class="rw" id="s01-v0"><span>Miete:</span><b>1 Follow</b></div><div class="rw" id="s01-v1"><span>Kaution:</span><b>0 €</b></div><div class="sig">✍️ Dein Makler</div></div>
       <div id="s01-wn" class="wn"><b>⚠️ DER HAKEN</b><i>ENTFOLGT = AUSZIEHEN</i></div>
       <div id="s01-bx" class="bx">📦</div>
-      <div class="lp" style="top:860px"><div id="s01-n1" class="big"><b>1.000</b><i>BEWOHNER = 🎮 SPIEL STARTET</i></div></div>
-      <div id="s01-zg" class="ck" style="top:1330px">🔨 ZUGREIFEN!</div>
-      <div id="s01-ph" class="ph2" style="top:640px;height:700px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Ihre Hütte – Besichtigung frei</small></div></div>
+      <div class="lp" style="top:860px"><div id="s01-n1" class="big"><b>1.000</b><i style="font-size:56px">BEWOHNER = 🎮 SPIEL STARTET</i></div></div>
+      <div id="s01-zg" class="ck" style="top:1330px">🔨 SCHNELL ZUGREIFEN!</div>
+      <div id="s01-ph" class="ph2" style="top:640px;height:700px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Deine Hütte – Besichtigung frei</small></div></div>
       <div id="s01-ct" class="cta">🔍 BESICHTIGUNG: muscheltal.de</div>
       __SP__
     </div>
@@ -96,13 +99,16 @@ __CSS__
         tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
       const E = D.ends;
       tl.set("#s01-fl", { opacity: 0 }, 0); tl.set("#s01-lo", { opacity: 1 }, 0);
-      // Hook ab Bild 0: Exposé steht schon, Preis wird gestempelt
-      tl.set("#s01-ex", { opacity: 1 }, 0); tl.fromTo("#s01-ex", { scale: .96 }, { scale: 1, duration: 4, ease: "none" }, 0);
-      tl.call(() => { document.querySelector("#s01-pr").textContent = "auf Anfrage"; }, null, 0);
-      tl.call(() => { document.querySelector("#s01-pr").textContent = "0,00 €"; }, null, D.k1[1]);
-      tl.fromTo("#s01-pt", { opacity: 0, scale: 3, rotation: 30 }, { opacity: 1, scale: 1, rotation: 10, duration: .22, ease: "back.out(2.5)" }, D.k1[1]); FLASH(D.k1[1], .35); SHAKE(D.k1[1]);
-      SLAM("#s01-ck", D.k1[2] - .05); BURST(D.k1[2], "1380px");
-      OUT(["#s01-ex", "#s01-pt", "#s01-ck"], E.L1 + .2);
+      // Hook ab Bild 0: Riesen-0 € über dem Sonnenuntergang, alter Preis wird durchgestrichen
+      tl.set(["#s01-ex", "#s01-pt", "#s01-ry"], { opacity: 1 }, 0);
+      tl.fromTo("#s01-ry", { rotation: 0 }, { rotation: 60, duration: 5, ease: "none" }, 0);
+      tl.fromTo("#s01-ex .old", { "--x": 0 }, { "--x": 1, duration: .25, ease: "power2.out" }, .35);
+      tl.fromTo("#s01-pt", { scale: 1.6, rotation: -14 }, { scale: 1, rotation: -4, duration: .3, ease: "back.out(3)" }, 0);
+      tl.fromTo("#s01-pt", { scale: 1 }, { scale: 1.07, duration: .28, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .4);
+      BURST(.05, "1040px"); FLASH(D.k1[1], .45); SHAKE(D.k1[1]); BURST(D.k1[1], "1040px");
+      tl.fromTo("#s01-pt", { scale: 1.35, rotation: 6 }, { scale: 1, rotation: -4, duration: .25, ease: "back.out(3)", immediateRender: false }, D.k1[1]);
+      SLAM("#s01-ck", D.k1[2] - .05); BURST(D.k1[2], "1330px");
+      OUT(["#s01-ex", "#s01-pt", "#s01-ck", "#s01-ry"], E.L1 + .2);
       IN("#s01-hk", D.k2[0], { y: 40 }); tl.fromTo("#s01-hk", { x: 0 }, { x: 10, duration: .05, yoyo: true, repeat: 5, immediateRender: false }, D.k2[1]); OUT("#s01-hk", E.L2 + .2);
       IN("#s01-bd", D.k3[0]); PULSE("#s01-bd", D.k3[1], 2); OUT("#s01-bd", E.L3 + .2);
       IN("#s01-fs", D.k4[0] - .05, { y: 60 }); [1, 2, 3].forEach(i => IN("#s01-f" + (i - 1), D.k4[i], { x: -60 })); OUT("#s01-fs", E.L4 + .2);
@@ -130,7 +136,7 @@ __CSS__
   </script>
 </template>
 """
-SP=''.join(f'<span class="sp" id="s01-sp{k}">{e}</span>' for k,e in enumerate('✨🏠✨💰✨🏠✨💰'))
+SP=''.join(f'<span class="sp" id="s01-sp{k}">{e}</span>' for k,e in enumerate('💰✨💸🏠💰✨💸🏠'))
 html=html.replace('__CSS__',CSS).replace('__SP__',SP).replace('__DATA__',json.dumps(D,ensure_ascii=False))
 (P/'scenes/s01.html').write_text(html)
 print('Szene ok',round(D['end'],2))
