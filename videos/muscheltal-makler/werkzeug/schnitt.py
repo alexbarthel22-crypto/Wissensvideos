@@ -22,7 +22,7 @@ C=[(0,H_,0),(4.95,H_,14.0),
  (st('L11'),H_,7.5),(w('L11','kaution')-.1,H_,12.0),
  (st('L12'),H_,5.0),(st('L12')+2.4,E_,48.67),
  (st('L13'),N_,37.06),(w('L13','zugreifen')-.1,N_,7.81),
- (st('L14'),N_,56.0)]
+ (st('L14'),N_,55.9)]
 dur=float(sys.argv[1]);C=[(max(0,round(t,3)),s,a) for t,s,a in C]
 src=['../muscheltal-einzug/assets/bg.mp4','../muscheltal-namen/assets/bg.mp4',sys.argv[2]]
 LEN=[52.8,61.6,17.0]

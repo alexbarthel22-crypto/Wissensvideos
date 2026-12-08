@@ -99,41 +99,45 @@
   </style>
   <style>
     .lo { position:absolute; left:0; right:0; bottom:0; height:1250px; background:linear-gradient(rgba(5,8,30,0),rgba(5,8,30,.35) 45%,rgba(5,8,30,.6)); opacity:0; }
-    .ex { position:absolute; left:110px; width:860px; top:700px; padding:34px 40px 44px; border-radius:34px; background:linear-gradient(160deg,#fffaf0,#f3e6c8); border:6px solid #c9a24a; box-shadow:0 0 0 4px #fffaf0, 0 30px 70px rgba(0,0,0,.5); text-align:center; color:#2a1b12; opacity:0; }
+    .ex { position:absolute; left:240px; width:600px; top:830px; padding:18px 24px 22px; border-radius:34px; background:linear-gradient(160deg,#fffaf0,#f3e6c8); border:6px solid #c9a24a; box-shadow:0 0 0 4px #fffaf0, 0 30px 70px rgba(0,0,0,.5); text-align:center; color:#2a1b12; opacity:0; }
     .ex .kl { font:800 34px Inter,Arial,sans-serif; letter-spacing:.35em; color:#a07d2c; }
     .ex .tt { font:italic 700 78px/1.05 Georgia,"Times New Roman",serif; margin:14px 0 6px; }
     .ex .st { font:700 40px Inter,Arial,sans-serif; color:#6b5a3e; }
     .ex .ln { height:4px; margin:22px 80px; background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a,rgba(201,162,74,0)); }
     .ex .rw { display:flex; justify-content:space-between; font:700 44px Inter,Arial,sans-serif; padding:6px 30px; }
-    .pt { position:absolute; left:640px; top:540px; padding:16px 40px 22px; border-radius:24px; background:#fe2c55; color:#fff; font:400 130px/1 "Lilita One",sans-serif; transform:rotate(10deg); box-shadow:0 0 0 7px #fff, 0 16px 40px rgba(0,0,0,.45); white-space:nowrap; opacity:0; }
-    .ck { position:absolute; left:50%; top:1330px; transform:translateX(-50%); padding:18px 46px 24px; border-radius:60px; background:#ffe14a; color:#2a1b12; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.8), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
+    .pt { position:absolute; left:50%; top:1040px; width:700px; margin-left:-350px; text-align:center; padding:10px 0 32px; border-radius:60px; background:linear-gradient(135deg,#fe2c55,#ff7a45); color:#fff; font:400 290px/1 "Lilita One",sans-serif; box-shadow:0 0 0 12px #ffe14a, 0 0 120px rgba(255,225,74,.9), 0 24px 60px rgba(0,0,0,.5); text-shadow:0 10px 0 rgba(0,0,0,.25); white-space:nowrap; opacity:0; }
+    .ex .old { position:relative; display:inline-block; font:400 84px/1.1 "Lilita One",sans-serif; color:#6b5a3e; }
+    .ex .old::after { content:""; position:absolute; left:-14px; right:-14px; top:52%; height:14px; border-radius:7px; background:#fe2c55; transform:rotate(-8deg) scaleX(var(--x,0)); transform-origin:0 50%; }
+    .ck { position:absolute; left:50%; top:1480px; transform:translateX(-50%); padding:16px 44px 22px; border-radius:60px; background:#ffe14a; color:#2a1b12; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.8), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .hk { position:absolute; left:50%; top:1180px; transform:translateX(-50%) rotate(-4deg); padding:18px 44px 24px; border-radius:26px; background:#14102a; color:#fff; font:400 70px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #ffe14a, 0 16px 40px rgba(0,0,0,.45); opacity:0; }
     .bd { position:absolute; left:50%; top:1250px; transform:translateX(-50%); padding:16px 44px 22px; border-radius:60px; background:linear-gradient(135deg,#c9a24a,#ffe08a,#c9a24a); color:#2a1b12; font:400 62px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #fff, 0 16px 40px rgba(0,0,0,.4); opacity:0; }
-    .fs { position:absolute; left:130px; width:820px; top:1020px; padding:26px 40px 30px; border-radius:34px; background:rgba(255,250,240,.96); border:6px solid #c9a24a; box-shadow:0 26px 60px rgba(0,0,0,.45); color:#2a1b12; opacity:0; }
+    .fs { position:absolute; left:110px; width:860px; top:1400px; text-align:center; padding:20px 24px 24px; border-radius:34px; background:rgba(255,250,240,.96); border:6px solid #c9a24a; box-shadow:0 26px 60px rgba(0,0,0,.45); color:#2a1b12; opacity:0; }
     .fs .kl { font:800 32px Inter,Arial,sans-serif; letter-spacing:.3em; color:#a07d2c; text-align:center; margin-bottom:10px; }
-    .fs .it { font:400 62px/1.35 "Lilita One",sans-serif; opacity:0; white-space:nowrap; }
+    .fs .it { display:inline-block; margin:4px 14px; font:400 52px/1.3 "Lilita One",sans-serif; opacity:0; white-space:nowrap; }
     .fs .it b { color:#3fc35a; font-weight:400; }
-    .pl { display:inline-block; margin:12px 10px; padding:12px 34px 18px; border-radius:50px; background:#fff; color:#2a1b12; font:400 66px "Lilita One",sans-serif; box-shadow:0 0 0 6px #ffe14a, 0 12px 30px rgba(0,0,0,.4); white-space:nowrap; opacity:0; }
+    .pl { display:inline-block; margin:12px 10px; padding:12px 34px 18px; border-radius:50px; background:#fff; color:#2a1b12; font:400 62px "Lilita One",sans-serif; box-shadow:0 0 0 6px #ffe14a, 0 12px 30px rgba(0,0,0,.4); white-space:nowrap; opacity:0; }
     .pw { position:absolute; left:40px; right:40px; text-align:center; }
     .stars { font-size:74px; letter-spacing:.1em; filter:drop-shadow(0 4px 10px rgba(0,0,0,.5)); opacity:0; }
-    .sm { position:absolute; left:50%; padding:14px 50px 22px; border-radius:24px; border:12px solid #fe2c55; color:#fe2c55; background:rgba(255,255,255,.93); font:400 124px "Lilita One",sans-serif; transform:translateX(-50%) rotate(-9deg); white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.45); opacity:0; }
+    .sm { position:absolute; left:50%; padding:14px 50px 22px; border-radius:24px; border:12px solid #fe2c55; color:#fe2c55; background:rgba(255,255,255,.93); font:400 112px "Lilita One",sans-serif; transform:translateX(-50%) rotate(-9deg); white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.45); opacity:0; }
     .sm.g { border-color:#2fa84a; color:#2fa84a; font-size:84px; transform:translateX(-50%) rotate(6deg); }
-    .vt { position:absolute; left:110px; width:860px; top:880px; padding:30px 44px 40px; border-radius:30px; background:#fffaf0; border:6px solid #2a1b12; box-shadow:0 30px 70px rgba(0,0,0,.5); color:#2a1b12; opacity:0; }
+    .vt { position:absolute; left:150px; width:780px; top:880px; padding:28px 56px 36px; border-radius:30px; background:#fffaf0; border:6px solid #2a1b12; box-shadow:0 30px 70px rgba(0,0,0,.5); color:#2a1b12; opacity:0; }
     .vt .kl { font:italic 700 60px Georgia,serif; text-align:center; border-bottom:4px solid #2a1b12; padding-bottom:14px; margin-bottom:18px; }
-    .vt .rw { display:flex; justify-content:space-between; font:400 70px/1.5 "Lilita One",sans-serif; opacity:0; }
+    .vt .rw { display:flex; justify-content:space-between; gap:30px; font:400 64px/1.5 "Lilita One",sans-serif; opacity:0; }
     .vt .rw b { color:#fe2c55; font-weight:400; }
     .vt .sig { margin-top:18px; font:italic 700 46px Georgia,serif; color:#6b5a3e; text-align:right; }
-    .wn { position:absolute; left:80px; right:80px; top:860px; text-align:center; opacity:0; }
-    .wn b { display:inline-block; padding:10px 40px 24px; border-radius:36px; background:rgba(12,10,28,.85); font:400 140px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.3), 0 0 50px rgba(255,225,74,.6); }
-    .wn i { display:inline-block; margin-top:26px; padding:18px 40px 24px; border-radius:30px; background:#fe2c55; color:#fff; font:400 74px "Lilita One",sans-serif; font-style:normal; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(254,44,85,.8); white-space:nowrap; }
+    .wn { position:absolute; left:60px; right:60px; top:860px; text-align:center; opacity:0; }
+    .wn b { display:inline-block; white-space:nowrap; padding:14px 44px 26px; border-radius:36px; background:rgba(12,10,28,.85); font:400 112px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.3), 0 0 50px rgba(255,225,74,.6); }
+    .wn i { display:inline-block; margin-top:26px; padding:18px 40px 24px; border-radius:30px; background:#fe2c55; color:#fff; font:400 66px "Lilita One",sans-serif; font-style:normal; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(254,44,85,.8); white-space:nowrap; }
     .bx { position:absolute; left:820px; top:1380px; font-size:150px; opacity:0; filter:drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
-    .cta { position:absolute; left:70px; width:940px; white-space:nowrap; top:1420px; height:140px; border-radius:40px; background:linear-gradient(135deg,#c9a24a,#ffe08a,#c9a24a); color:#2a1b12; font:400 58px/140px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.7), 0 16px 40px rgba(0,0,0,.4); }
+    .cta { position:absolute; left:90px; width:900px; white-space:nowrap; top:1420px; height:140px; border-radius:40px; background:linear-gradient(135deg,#c9a24a,#ffe08a,#c9a24a); color:#2a1b12; font:400 54px/140px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.7), 0 16px 40px rgba(0,0,0,.4); }
   </style>
-  <div id="root" data-composition-id="s01" data-start="0" data-duration="62.046" data-width="1080" data-height="1920">
-    <div id="s01-stage" class="clip stage" data-start="0" data-duration="62.046" data-track-index="0">
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="62.898" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="62.898" data-track-index="0">
       <div id="s01-lo" class="lo"></div>
       <div id="s01-fl" class="fl"></div>
-      <div id="s01-ex" class="ex"><div class="kl">EXPOSÉ · OBJEKT 001</div><div class="tt">Pfahlhütte<br>mit Meerblick</div><div class="st">🐚 Muschel-Tal · Südsee</div><div class="ln"></div><div class="rw"><span>Kaufpreis</span><span id="s01-pr">auf Anfrage</span></div></div>
+      <span class="sp" id="s01-sp0">💰</span><span class="sp" id="s01-sp1">✨</span><span class="sp" id="s01-sp2">💸</span><span class="sp" id="s01-sp3">🏠</span><span class="sp" id="s01-sp4">💰</span><span class="sp" id="s01-sp5">✨</span><span class="sp" id="s01-sp6">💸</span><span class="sp" id="s01-sp7">🏠</span>
+      <div id="s01-ry" class="gr" style="top:1200px"></div>
+      <div id="s01-ex" class="ex"><div class="kl" style="letter-spacing:.12em;white-space:nowrap;font-size:34px">🏝️ HÜTTE MIT MEERBLICK</div><div class="old">999.999 €</div></div>
       <div id="s01-pt" class="pt">0 €</div>
       <div id="s01-ck" class="ck">👆 NUR 1 KLICK</div>
       <div id="s01-hk" class="hk">🔒 DER HAKEN? AM ENDE…</div>
@@ -142,25 +146,24 @@
       <div class="pw" style="top:1080px"><div id="s01-la" class="pl" style="box-shadow:0 0 0 6px #3fc35a,0 12px 30px rgba(0,0,0,.4)">📍 LAGE: TRAUMHAFT</div><div id="s01-ss" class="stars">⭐⭐⭐⭐⭐</div><div id="s01-pa" class="pl">🏰 fußläufig zum Palast</div></div>
       <div class="pw" style="top:1080px"><div id="s01-k0" class="pl">🍕 Pizza</div><div id="s01-k1" class="pl">🧋 Boba</div><div id="s01-k2" class="pl">🛒 Kiosk</div><div id="s01-k3" class="pl">🥖 Steinofen-Bäckerei</div></div>
       <div class="pw" style="top:1250px"><div id="s01-sb" class="pl" style="font-size:84px">🍹 Strandbar</div></div>
-      <div class="lp" style="top:900px"><div id="s01-n8" class="big"><b>850+</b><i>HANDVERLESENE NACHBARN</i></div></div>
+      <div class="lp" style="top:900px"><div id="s01-n8" class="big"><b>850+</b><i style="font-size:58px">HANDVERLESENE NACHBARN</i></div></div>
       <div id="s01-ab" class="sm" style="top:1000px">AUSGEBUCHT</div>
       <div id="s01-hi" class="pl" style="position:absolute;left:50%;top:780px;transform:translateX(-50%)">🏝️ Haupt-Insel</div>
       <div id="s01-nb" class="sm g" style="top:880px">🥥 NEUBAU · FREI!</div>
       <div class="pw" style="top:1300px"><div id="s01-kk" class="pl">🥥 Häuser aus Kokosnüssen</div></div>
-      <div id="s01-vt" class="vt"><div class="kl">Mietvertrag</div><div class="rw" id="s01-v0"><span>Miete:</span><b>1 Follow</b></div><div class="rw" id="s01-v1"><span>Kaution:</span><b>0 €</b></div><div class="sig">✍️ Ihr Makler</div></div>
+      <div id="s01-vt" class="vt"><div class="kl">Mietvertrag</div><div class="rw" id="s01-v0"><span>Miete:</span><b>1 Follow</b></div><div class="rw" id="s01-v1"><span>Kaution:</span><b>0 €</b></div><div class="sig">✍️ Dein Makler</div></div>
       <div id="s01-wn" class="wn"><b>⚠️ DER HAKEN</b><i>ENTFOLGT = AUSZIEHEN</i></div>
       <div id="s01-bx" class="bx">📦</div>
-      <div class="lp" style="top:860px"><div id="s01-n1" class="big"><b>1.000</b><i>BEWOHNER = 🎮 SPIEL STARTET</i></div></div>
-      <div id="s01-zg" class="ck" style="top:1330px">🔨 ZUGREIFEN!</div>
-      <div id="s01-ph" class="ph2" style="top:640px;height:700px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Ihre Hütte – Besichtigung frei</small></div></div>
+      <div class="lp" style="top:860px"><div id="s01-n1" class="big"><b>1.000</b><i style="font-size:56px">BEWOHNER = 🎮 SPIEL STARTET</i></div></div>
+      <div id="s01-zg" class="ck" style="top:1330px">🔨 SCHNELL ZUGREIFEN!</div>
+      <div id="s01-ph" class="ph2" style="top:640px;height:700px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Deine Hütte – Besichtigung frei</small></div></div>
       <div id="s01-ct" class="cta">🔍 BESICHTIGUNG: muscheltal.de</div>
-      <span class="sp" id="s01-sp0">✨</span><span class="sp" id="s01-sp1">🏠</span><span class="sp" id="s01-sp2">✨</span><span class="sp" id="s01-sp3">💰</span><span class="sp" id="s01-sp4">✨</span><span class="sp" id="s01-sp5">🏠</span><span class="sp" id="s01-sp6">✨</span><span class="sp" id="s01-sp7">💰</span>
     </div>
   </div>
   <script>
     (() => {
       
-      const C = {"__dur": 62.046, "L1": [0.259, 4.157], "L1.words": [["diese", 0.259, 0.783], ["immobilie", 0.783, 1.822], ["kostet", 1.822, 2.356], ["keinen", 2.356, 2.89], ["cent", 2.89, 3.167], ["nur", 3.333, 3.538], ["einen", 3.538, 3.939], ["klick", 3.939, 4.157]], "L2": [4.62, 7.056], "L2.words": [["den", 4.62, 4.828], ["haken", 4.828, 5.234], ["verrate", 5.234, 5.842], ["ich", 5.842, 6.049], ["ihnen", 6.049, 6.456], ["am", 6.456, 6.656], ["ende", 6.656, 7.056]], "L3": [7.519, 12.676], "L3.words": [["willkommen", 7.519, 8.13], ["in", 8.13, 8.324], ["muscheltal", 8.324, 8.935], ["eine", 9.139, 9.497], ["exklusive", 9.497, 10.221], ["inselwelt", 10.221, 10.779], ["", 10.779, 10.944], ["nur", 11.139, 11.361], ["für", 11.361, 11.582], ["meine", 11.582, 12.019], ["follower", 12.019, 12.676]], "L4": [13.139, 17.769], "L4.words": [["ihr", 13.139, 13.336], ["objekt", 13.336, 13.731], ["eine", 13.935, 14.287], ["charmante", 14.287, 14.835], ["pfahlhütte", 14.835, 15.389], ["strohdach", 15.593, 16.204], ["namensschild", 16.407, 17.012], ["inklusive", 17.012, 17.769]], "L5": [18.231, 21.25], "L5.words": [["die", 18.231, 18.444], ["lage", 18.444, 18.852], ["traumhaft", 19.056, 19.685], ["fußläufig", 19.889, 20.569], ["zum", 20.569, 20.796], ["palast", 20.796, 21.25]], "L6": [21.713, 27.583], "L6.words": [["kulinarik", 21.713, 22.555], ["vor", 22.555, 22.771], ["der", 22.771, 22.987], ["tür", 22.987, 23.204], ["pizza", 23.407, 23.954], ["boba", 24.157, 24.648], ["kiosk", 24.852, 25.064], ["", 25.064, 25.241], ["und", 25.444, 25.661], ["eine", 25.661, 26.078], ["bäckerei", 26.078, 26.719], ["mit", 26.719, 26.935], ["steinofen", 26.935, 27.583]], "L7": [28.046, 30.176], "L7.words": [["abends", 28.046, 28.569], ["ein", 28.569, 28.831], ["drink", 28.831, 29.111], ["in", 29.111, 29.363], ["der", 29.363, 29.625], ["strandbar", 29.625, 30.176]], "L8": [30.639, 35.231], "L8.words": [["die", 30.639, 30.843], ["nachbarschaft", 30.843, 31.481], ["über", 31.685, 32.087], ["850", 32.087, 33.153], ["handverlesene", 33.153, 34.181], ["persönlichkeiten", 34.181, 35.231]], "L9": [35.694, 38.741], "L9.words": [["unter", 35.694, 36.192], ["uns", 36.192, 36.444], ["die", 36.648, 36.907], ["hauptinsel", 36.907, 37.694], ["ist", 37.694, 37.954], ["ausgebucht", 37.954, 38.741]], "L10": [39.204, 44.278], "L10.words": [["aber", 39.204, 39.556], ["im", 39.556, 39.733], ["neubaugebiet", 39.733, 40.466], ["kokosküste", 40.466, 41.185], ["sind", 41.185, 41.375], ["noch", 41.375, 41.565], ["objekte", 41.565, 42.101], ["frei", 42.101, 42.29], ["", 42.29, 42.454], ["häuser", 42.657, 43.123], ["aus", 43.123, 43.356], ["kokosnüssen", 43.356, 44.278]], "L11": [44.741, 47.481], "L11.words": [["miete", 44.741, 45.306], ["ein", 45.509, 45.729], ["follow", 45.729, 46.167], ["kaution", 46.37, 46.889], ["keine", 47.093, 47.481]], "L12": [47.944, 51.046], "L12.words": [["und", 47.944, 48.155], ["der", 48.155, 48.365], ["haken", 48.365, 48.778], ["wer", 48.981, 49.259], ["entfolgt", 49.259, 49.833], ["muss", 50.037, 50.296], ["ausziehen", 50.296, 51.046]], "L13": [51.509, 56.009], "L13.words": [["und", 51.509, 51.756], ["bei", 51.756, 52.002], ["1000", 52.002, 52.503], ["bewohnern", 52.503, 53.241], ["startet", 53.241, 53.742], ["hier", 53.742, 53.996], ["das", 53.996, 54.243], ["spiel", 54.243, 54.506], ["zugreifen", 54.506, 55.244], ["herrschaften", 55.244, 56.009]], "L14": [56.472, 60.046], "L14.words": [["besichtigung", 56.472, 57.13], ["auf", 57.333, 57.58], ["muscheltalde", 57.58, 58.831], ["namen", 58.831, 59.315], ["eingeben", 59.315, 60.046]]};
+      const C = {"__dur": 62.898, "L1": [0.259, 4.991], "L1.words": [["diese", 0.259, 0.741], ["hütte", 0.741, 1.222], ["mit", 1.222, 1.468], ["meerblick", 1.468, 1.984], ["kostet", 1.984, 2.474], ["dich", 2.474, 2.728], ["keinen", 2.728, 3.219], ["cent", 3.219, 3.472], ["nur", 3.657, 3.988], ["einen", 3.988, 4.637], ["klick", 4.637, 4.991]], "L2": [5.454, 7.62], "L2.words": [["den", 5.454, 5.655], ["haken", 5.655, 6.049], ["verrate", 6.049, 6.637], ["ich", 6.637, 6.838], ["dir", 6.838, 7.039], ["am", 7.039, 7.233], ["ende", 7.233, 7.62]], "L3": [8.083, 13.204], "L3.words": [["willkommen", 8.083, 8.694], ["in", 8.694, 8.889], ["muscheltal", 8.889, 9.5], ["eine", 9.685, 10.044], ["exklusive", 10.044, 10.768], ["inselwelt", 10.768, 11.325], ["", 11.325, 11.491], ["nur", 11.667, 11.889], ["für", 11.889, 12.11], ["meine", 12.11, 12.546], ["follower", 12.546, 13.204]], "L4": [13.667, 18.269], "L4.words": [["dein", 13.667, 13.872], ["objekt", 13.872, 14.269], ["eine", 14.454, 14.785], ["charmante", 14.785, 15.302], ["pfahlhütte", 15.302, 15.824], ["strohdach", 16.009, 16.602], ["namensschild", 16.787, 17.444], ["inklusive", 17.444, 18.269]], "L5": [18.731, 21.713], "L5.words": [["die", 18.731, 18.944], ["lage", 18.944, 19.352], ["traumhaft", 19.537, 20.167], ["fußläufig", 20.352, 21.032], ["zum", 21.032, 21.259], ["palast", 21.259, 21.713]], "L6": [22.176, 27.972], "L6.words": [["kulinarik", 22.176, 23.018], ["vor", 23.018, 23.234], ["der", 23.234, 23.45], ["tür", 23.45, 23.667], ["pizza", 23.852, 24.398], ["boba", 24.583, 25.074], ["kiosk", 25.259, 25.471], ["", 25.471, 25.648], ["und", 25.833, 26.05], ["eine", 26.05, 26.467], ["bäckerei", 26.467, 27.107], ["mit", 27.107, 27.324], ["steinofen", 27.324, 27.972]], "L7": [28.435, 30.565], "L7.words": [["abends", 28.435, 28.958], ["ein", 28.958, 29.219], ["drink", 29.219, 29.5], ["in", 29.5, 29.752], ["der", 29.752, 30.014], ["strandbar", 30.014, 30.565]], "L8": [31.028, 35.602], "L8.words": [["die", 31.028, 31.231], ["nachbarschaft", 31.231, 31.87], ["über", 32.056, 32.457], ["850", 32.457, 33.523], ["handverlesene", 33.523, 34.551], ["persönlichkeiten", 34.551, 35.602]], "L9": [36.065, 39.074], "L9.words": [["unter", 36.065, 36.562], ["uns", 36.562, 36.815], ["die", 37.0, 37.257], ["hauptinsel", 37.257, 38.037], ["ist", 38.037, 38.294], ["ausgebucht", 38.294, 39.074]], "L10": [39.537, 44.574], "L10.words": [["aber", 39.537, 39.89], ["im", 39.89, 40.067], ["neubaugebiet", 40.067, 40.799], ["kokosküste", 40.799, 41.519], ["sind", 41.519, 41.708], ["noch", 41.708, 41.898], ["objekte", 41.898, 42.434], ["frei", 42.434, 42.623], ["", 42.623, 42.787], ["häuser", 42.972, 43.432], ["aus", 43.432, 43.662], ["kokosnüssen", 43.662, 44.574]], "L11": [45.037, 47.722], "L11.words": [["miete", 45.037, 45.602], ["ein", 45.787, 46.006], ["follow", 46.006, 46.444], ["kaution", 46.63, 47.148], ["keine", 47.333, 47.722]], "L12": [48.185, 51.25], "L12.words": [["und", 48.185, 48.395], ["der", 48.395, 48.606], ["haken", 48.606, 49.019], ["wer", 49.204, 49.481], ["entfolgt", 49.481, 50.056], ["muss", 50.241, 50.5], ["ausziehen", 50.5, 51.25]], "L13": [51.713, 56.806], "L13.words": [["und", 51.713, 51.975], ["bei", 51.975, 52.238], ["1000", 52.238, 52.771], ["bewohnern", 52.771, 53.558], ["startet", 53.558, 54.093], ["hier", 54.093, 54.364], ["das", 54.364, 54.626], ["spiel", 54.626, 54.907], ["also", 55.093, 55.444], ["schnell", 55.63, 55.954], ["zugreifen", 55.954, 56.806]], "L14": [57.269, 60.898], "L14.words": [["besichtigung", 57.269, 57.898], ["auf", 58.083, 58.3], ["muscheltalde", 58.3, 59.398], ["deinen", 59.398, 59.831], ["namen", 59.831, 60.256], ["eingeben", 60.256, 60.898]]};
       const line = (id) => C[id];
       const at = (id, word, which = 0) => {
         const ws = C[id + ".words"];
@@ -182,7 +185,7 @@
       const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
         x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 
-      const D = {"k1": [1.822, 2.356, 3.939], "k2": [4.62, 6.656], "k3": [8.324, 12.019], "k4": [13.139, 14.835, 15.593, 16.407], "k5": [19.056, 20.796], "k6": [23.407, 24.157, 24.852, 26.935], "k7": [29.625], "k8": [32.087, 34.181], "k9": [36.907, 37.954], "k10": [39.733, 41.565, 43.356], "k11": [45.509, 47.093], "k12": [47.944, 49.259, 50.296], "k13": [52.002, 54.243, 55.244], "k14": [56.472, 57.58, 58.831], "ends": {"L1": 4.157, "L2": 7.056, "L3": 12.676, "L4": 17.769, "L5": 21.25, "L6": 27.583, "L7": 30.176, "L8": 35.231, "L9": 38.741, "L10": 44.278, "L11": 47.481, "L12": 51.046, "L13": 56.009, "L14": 60.046}, "end": 60.046};
+      const D = {"k1": [1.984, 2.728, 4.637], "k2": [5.454, 7.233], "k3": [8.889, 12.546], "k4": [13.667, 15.302, 16.009, 16.787], "k5": [19.537, 21.259], "k6": [23.852, 24.583, 25.259, 27.324], "k7": [30.014], "k8": [32.457, 34.551], "k9": [37.257, 38.294], "k10": [40.067, 41.898, 43.662], "k11": [45.787, 47.333], "k12": [48.185, 49.481, 50.5], "k13": [52.238, 54.626, 55.954], "k14": [57.269, 58.3, 59.398], "ends": {"L1": 4.991, "L2": 7.62, "L3": 13.204, "L4": 18.269, "L5": 21.713, "L6": 27.972, "L7": 30.565, "L8": 35.602, "L9": 39.074, "L10": 44.574, "L11": 47.722, "L12": 51.25, "L13": 56.806, "L14": 60.898}, "end": 60.898};
       const tl = gsap.timeline({ paused: true });
       const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .7 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);
       const OUT = (s, t) => tl.to(s, { opacity: 0, duration: .18, ease: "power2.in" }, t - .18);
@@ -195,16 +198,19 @@
         tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
       const E = D.ends;
       tl.set("#s01-fl", { opacity: 0 }, 0); tl.set("#s01-lo", { opacity: 1 }, 0);
-      // Hook ab Bild 0: Exposé steht schon, Preis wird gestempelt
-      tl.set("#s01-ex", { opacity: 1 }, 0); tl.fromTo("#s01-ex", { scale: .96 }, { scale: 1, duration: 4, ease: "none" }, 0);
-      tl.call(() => { document.querySelector("#s01-pr").textContent = "auf Anfrage"; }, null, 0);
-      tl.call(() => { document.querySelector("#s01-pr").textContent = "0,00 €"; }, null, D.k1[1]);
-      tl.fromTo("#s01-pt", { opacity: 0, scale: 3, rotation: 30 }, { opacity: 1, scale: 1, rotation: 10, duration: .22, ease: "back.out(2.5)" }, D.k1[1]); FLASH(D.k1[1], .35); SHAKE(D.k1[1]);
-      SLAM("#s01-ck", D.k1[2] - .05); BURST(D.k1[2], "1380px");
-      OUT(["#s01-ex", "#s01-pt", "#s01-ck"], E.L1 + .2);
+      // Hook ab Bild 0: Riesen-0 € über dem Sonnenuntergang, alter Preis wird durchgestrichen
+      tl.set(["#s01-ex", "#s01-pt", "#s01-ry"], { opacity: 1 }, 0);
+      tl.fromTo("#s01-ry", { rotation: 0 }, { rotation: 60, duration: 5, ease: "none" }, 0);
+      tl.fromTo("#s01-ex .old", { "--x": 0 }, { "--x": 1, duration: .25, ease: "power2.out" }, .35);
+      tl.fromTo("#s01-pt", { scale: 1.6, rotation: -14 }, { scale: 1, rotation: -4, duration: .3, ease: "back.out(3)" }, 0);
+      tl.fromTo("#s01-pt", { scale: 1 }, { scale: 1.07, duration: .28, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .4);
+      BURST(.05, "1200px"); FLASH(D.k1[1], .45); SHAKE(D.k1[1]); BURST(D.k1[1], "1200px");
+      tl.fromTo("#s01-pt", { scale: 1.35, rotation: 6 }, { scale: 1, rotation: -4, duration: .25, ease: "back.out(3)", immediateRender: false }, D.k1[1]);
+      SLAM("#s01-ck", D.k1[2] - .05); BURST(D.k1[2], "1500px");
+      OUT(["#s01-ex", "#s01-pt", "#s01-ck", "#s01-ry"], E.L1 + .2);
       IN("#s01-hk", D.k2[0], { y: 40 }); tl.fromTo("#s01-hk", { x: 0 }, { x: 10, duration: .05, yoyo: true, repeat: 5, immediateRender: false }, D.k2[1]); OUT("#s01-hk", E.L2 + .2);
       IN("#s01-bd", D.k3[0]); PULSE("#s01-bd", D.k3[1], 2); OUT("#s01-bd", E.L3 + .2);
-      IN("#s01-fs", D.k4[0] - .05, { y: 60 }); [1, 2, 3].forEach(i => IN("#s01-f" + (i - 1), D.k4[i], { x: -60 })); OUT("#s01-fs", E.L4 + .2);
+      IN("#s01-fs", D.k4[1] - .1, { y: 60 }); [1, 2, 3].forEach(i => IN("#s01-f" + (i - 1), D.k4[i], { y: 30 })); OUT("#s01-fs", E.L4 + .2);
       IN("#s01-la", D.k5[0] - .05); tl.fromTo("#s01-ss", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(3)" }, D.k5[0] + .25); IN("#s01-pa", D.k5[1] - .05);
       OUT(["#s01-la", "#s01-ss", "#s01-pa"], E.L5 + .2);
       [0, 1, 2, 3].forEach(i => IN("#s01-k" + i, D.k6[i] - .05, { y: 40 })); OUT(["#s01-k0", "#s01-k1", "#s01-k2", "#s01-k3"], E.L6 + .2);
@@ -213,7 +219,7 @@
       IN("#s01-hi", D.k9[0] - .05); tl.fromTo("#s01-ab", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: .2, ease: "back.out(2)" }, D.k9[1]); SHAKE(D.k9[1]); OUT(["#s01-hi", "#s01-ab"], E.L9 + .2);
       tl.fromTo("#s01-nb", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2)" }, D.k10[0]); FLASH(D.k10[0], .25); PULSE("#s01-nb", D.k10[1], 2);
       IN("#s01-kk", D.k10[2] - .1, { y: 40 }); BURST(D.k10[2], "1350px"); OUT(["#s01-nb", "#s01-kk"], E.L10 + .2);
-      IN("#s01-vt", D.k11[0] - .5, { y: 80 }); IN("#s01-v0", D.k11[0] - .05, { x: -60 }); IN("#s01-v1", D.k11[1] - .05, { x: -60 }); OUT("#s01-vt", E.L11 + .2);
+      IN("#s01-vt", D.k11[0] - .5, { y: 80 }); IN("#s01-v0", D.k11[0] - .05, { y: 30 }); IN("#s01-v1", D.k11[1] - .05, { y: 30 }); OUT("#s01-vt", E.L11 + .2);
       SLAM("#s01-wn", D.k12[0]); tl.set("#s01-wn i", { opacity: 0 }, 0); tl.fromTo("#s01-wn i", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2.5)", immediateRender: false }, D.k12[1] - .05);
       FLASH(D.k12[2], .4); SHAKE(D.k12[2]); tl.fromTo("#s01-bx", { opacity: 0, x: 300, rotation: 30 }, { opacity: 1, x: 0, rotation: -8, duration: .35, ease: "back.out(2)" }, D.k12[2]);
       OUT(["#s01-wn", "#s01-bx"], E.L12 + .2);

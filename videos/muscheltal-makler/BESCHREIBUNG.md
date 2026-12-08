@@ -1,9 +1,9 @@
 # Muschel-Tal – Makler-Parodie „Exklusives Objekt mit Meerblick“ · Beschreibung
 
-**Cover:** `renders/cover.jpg` (`cover/index.html`): Hütte mit Namensschild, goldene Pille „🔑 EXKLUSIVES OBJEKT“, Wort-Boxen „HÜTTE MIT MEERBLICK / **FÜR 0 €**“, Exposé-Karte, unten „🔒 Der Haken kommt am Ende …“.
+**Cover:** `renders/cover.jpg` (`cover/index.html`): Sonnenuntergang übers Meer, goldene Pille „🔑 EXKLUSIVES OBJEKT“, „HÜTTE MIT MEERBLICK“, durchgestrichen „999.999 €“, riesiges **0 €**, unten „🔒 Der Haken kommt am Ende …“.
 
 ## Hauptversion (zum Posten)
-Diese Immobilie kostet keinen Cent 🏝️🔑 Den Haken verrate ich am Ende …
+Diese Hütte mit Meerblick kostet dich keinen Cent 🏝️🔑 Den Haken verrate ich am Ende …
 
 Pfahlhütte, Strohdach, Namensschild inklusive. Pizza, Boba & Strandbar vor der Tür. Die Haupt-Insel ist ausgebucht, auf der Kokos-Küste sind noch Hütten frei 🥥
 

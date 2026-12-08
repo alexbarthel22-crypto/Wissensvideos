@@ -22,21 +22,21 @@ html=r"""<template>
 __CSS__
   <style>
     .lo { position:absolute; left:0; right:0; bottom:0; height:1250px; background:linear-gradient(rgba(5,8,30,0),rgba(5,8,30,.35) 45%,rgba(5,8,30,.6)); opacity:0; }
-    .ex { position:absolute; left:190px; width:700px; top:640px; padding:22px 30px 26px; border-radius:34px; background:linear-gradient(160deg,#fffaf0,#f3e6c8); border:6px solid #c9a24a; box-shadow:0 0 0 4px #fffaf0, 0 30px 70px rgba(0,0,0,.5); text-align:center; color:#2a1b12; opacity:0; }
+    .ex { position:absolute; left:240px; width:600px; top:830px; padding:18px 24px 22px; border-radius:34px; background:linear-gradient(160deg,#fffaf0,#f3e6c8); border:6px solid #c9a24a; box-shadow:0 0 0 4px #fffaf0, 0 30px 70px rgba(0,0,0,.5); text-align:center; color:#2a1b12; opacity:0; }
     .ex .kl { font:800 34px Inter,Arial,sans-serif; letter-spacing:.35em; color:#a07d2c; }
     .ex .tt { font:italic 700 78px/1.05 Georgia,"Times New Roman",serif; margin:14px 0 6px; }
     .ex .st { font:700 40px Inter,Arial,sans-serif; color:#6b5a3e; }
     .ex .ln { height:4px; margin:22px 80px; background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a,rgba(201,162,74,0)); }
     .ex .rw { display:flex; justify-content:space-between; font:700 44px Inter,Arial,sans-serif; padding:6px 30px; }
-    .pt { position:absolute; left:50%; top:860px; width:760px; margin-left:-380px; text-align:center; padding:10px 0 36px; border-radius:60px; background:linear-gradient(135deg,#fe2c55,#ff7a45); color:#fff; font:400 330px/1 "Lilita One",sans-serif; box-shadow:0 0 0 12px #ffe14a, 0 0 120px rgba(255,225,74,.9), 0 24px 60px rgba(0,0,0,.5); text-shadow:0 10px 0 rgba(0,0,0,.25); white-space:nowrap; opacity:0; }
-    .ex .old { position:relative; display:inline-block; font:400 96px/1.1 "Lilita One",sans-serif; color:#6b5a3e; }
+    .pt { position:absolute; left:50%; top:1040px; width:700px; margin-left:-350px; text-align:center; padding:10px 0 32px; border-radius:60px; background:linear-gradient(135deg,#fe2c55,#ff7a45); color:#fff; font:400 290px/1 "Lilita One",sans-serif; box-shadow:0 0 0 12px #ffe14a, 0 0 120px rgba(255,225,74,.9), 0 24px 60px rgba(0,0,0,.5); text-shadow:0 10px 0 rgba(0,0,0,.25); white-space:nowrap; opacity:0; }
+    .ex .old { position:relative; display:inline-block; font:400 84px/1.1 "Lilita One",sans-serif; color:#6b5a3e; }
     .ex .old::after { content:""; position:absolute; left:-14px; right:-14px; top:52%; height:14px; border-radius:7px; background:#fe2c55; transform:rotate(-8deg) scaleX(var(--x,0)); transform-origin:0 50%; }
-    .ck { position:absolute; left:50%; top:1300px; transform:translateX(-50%); padding:16px 44px 22px; border-radius:60px; background:#ffe14a; color:#2a1b12; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.8), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
+    .ck { position:absolute; left:50%; top:1480px; transform:translateX(-50%); padding:16px 44px 22px; border-radius:60px; background:#ffe14a; color:#2a1b12; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff, 0 0 60px rgba(255,225,74,.8), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .hk { position:absolute; left:50%; top:1180px; transform:translateX(-50%) rotate(-4deg); padding:18px 44px 24px; border-radius:26px; background:#14102a; color:#fff; font:400 70px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #ffe14a, 0 16px 40px rgba(0,0,0,.45); opacity:0; }
     .bd { position:absolute; left:50%; top:1250px; transform:translateX(-50%); padding:16px 44px 22px; border-radius:60px; background:linear-gradient(135deg,#c9a24a,#ffe08a,#c9a24a); color:#2a1b12; font:400 62px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #fff, 0 16px 40px rgba(0,0,0,.4); opacity:0; }
-    .fs { position:absolute; left:130px; width:820px; top:1020px; padding:26px 40px 30px; border-radius:34px; background:rgba(255,250,240,.96); border:6px solid #c9a24a; box-shadow:0 26px 60px rgba(0,0,0,.45); color:#2a1b12; opacity:0; }
+    .fs { position:absolute; left:110px; width:860px; top:1400px; text-align:center; padding:20px 24px 24px; border-radius:34px; background:rgba(255,250,240,.96); border:6px solid #c9a24a; box-shadow:0 26px 60px rgba(0,0,0,.45); color:#2a1b12; opacity:0; }
     .fs .kl { font:800 32px Inter,Arial,sans-serif; letter-spacing:.3em; color:#a07d2c; text-align:center; margin-bottom:10px; }
-    .fs .it { font:400 58px/1.35 "Lilita One",sans-serif; opacity:0; white-space:nowrap; }
+    .fs .it { display:inline-block; margin:4px 14px; font:400 52px/1.3 "Lilita One",sans-serif; opacity:0; white-space:nowrap; }
     .fs .it b { color:#3fc35a; font-weight:400; }
     .pl { display:inline-block; margin:12px 10px; padding:12px 34px 18px; border-radius:50px; background:#fff; color:#2a1b12; font:400 62px "Lilita One",sans-serif; box-shadow:0 0 0 6px #ffe14a, 0 12px 30px rgba(0,0,0,.4); white-space:nowrap; opacity:0; }
     .pw { position:absolute; left:40px; right:40px; text-align:center; }
@@ -58,8 +58,9 @@ __CSS__
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div id="s01-lo" class="lo"></div>
       <div id="s01-fl" class="fl"></div>
-      <div id="s01-ry" class="gr" style="top:1080px"></div>
-      <div id="s01-ex" class="ex"><div class="kl">🏝️ HÜTTE MIT MEERBLICK</div><div class="old">999.999 €</div></div>
+      __SP__
+      <div id="s01-ry" class="gr" style="top:1200px"></div>
+      <div id="s01-ex" class="ex"><div class="kl" style="letter-spacing:.12em;white-space:nowrap;font-size:34px">🏝️ HÜTTE MIT MEERBLICK</div><div class="old">999.999 €</div></div>
       <div id="s01-pt" class="pt">0 €</div>
       <div id="s01-ck" class="ck">👆 NUR 1 KLICK</div>
       <div id="s01-hk" class="hk">🔒 DER HAKEN? AM ENDE…</div>
@@ -80,7 +81,6 @@ __CSS__
       <div id="s01-zg" class="ck" style="top:1330px">🔨 SCHNELL ZUGREIFEN!</div>
       <div id="s01-ph" class="ph2" style="top:640px;height:700px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Deine Hütte – Besichtigung frei</small></div></div>
       <div id="s01-ct" class="cta">🔍 BESICHTIGUNG: muscheltal.de</div>
-      __SP__
     </div>
   </div>
   <script>
@@ -105,13 +105,13 @@ __CSS__
       tl.fromTo("#s01-ex .old", { "--x": 0 }, { "--x": 1, duration: .25, ease: "power2.out" }, .35);
       tl.fromTo("#s01-pt", { scale: 1.6, rotation: -14 }, { scale: 1, rotation: -4, duration: .3, ease: "back.out(3)" }, 0);
       tl.fromTo("#s01-pt", { scale: 1 }, { scale: 1.07, duration: .28, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .4);
-      BURST(.05, "1040px"); FLASH(D.k1[1], .45); SHAKE(D.k1[1]); BURST(D.k1[1], "1040px");
+      BURST(.05, "1200px"); FLASH(D.k1[1], .45); SHAKE(D.k1[1]); BURST(D.k1[1], "1200px");
       tl.fromTo("#s01-pt", { scale: 1.35, rotation: 6 }, { scale: 1, rotation: -4, duration: .25, ease: "back.out(3)", immediateRender: false }, D.k1[1]);
-      SLAM("#s01-ck", D.k1[2] - .05); BURST(D.k1[2], "1330px");
+      SLAM("#s01-ck", D.k1[2] - .05); BURST(D.k1[2], "1500px");
       OUT(["#s01-ex", "#s01-pt", "#s01-ck", "#s01-ry"], E.L1 + .2);
       IN("#s01-hk", D.k2[0], { y: 40 }); tl.fromTo("#s01-hk", { x: 0 }, { x: 10, duration: .05, yoyo: true, repeat: 5, immediateRender: false }, D.k2[1]); OUT("#s01-hk", E.L2 + .2);
       IN("#s01-bd", D.k3[0]); PULSE("#s01-bd", D.k3[1], 2); OUT("#s01-bd", E.L3 + .2);
-      IN("#s01-fs", D.k4[0] - .05, { y: 60 }); [1, 2, 3].forEach(i => IN("#s01-f" + (i - 1), D.k4[i], { x: -60 })); OUT("#s01-fs", E.L4 + .2);
+      IN("#s01-fs", D.k4[1] - .1, { y: 60 }); [1, 2, 3].forEach(i => IN("#s01-f" + (i - 1), D.k4[i], { y: 30 })); OUT("#s01-fs", E.L4 + .2);
       IN("#s01-la", D.k5[0] - .05); tl.fromTo("#s01-ss", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(3)" }, D.k5[0] + .25); IN("#s01-pa", D.k5[1] - .05);
       OUT(["#s01-la", "#s01-ss", "#s01-pa"], E.L5 + .2);
       [0, 1, 2, 3].forEach(i => IN("#s01-k" + i, D.k6[i] - .05, { y: 40 })); OUT(["#s01-k0", "#s01-k1", "#s01-k2", "#s01-k3"], E.L6 + .2);
@@ -120,7 +120,7 @@ __CSS__
       IN("#s01-hi", D.k9[0] - .05); tl.fromTo("#s01-ab", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: .2, ease: "back.out(2)" }, D.k9[1]); SHAKE(D.k9[1]); OUT(["#s01-hi", "#s01-ab"], E.L9 + .2);
       tl.fromTo("#s01-nb", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2)" }, D.k10[0]); FLASH(D.k10[0], .25); PULSE("#s01-nb", D.k10[1], 2);
       IN("#s01-kk", D.k10[2] - .1, { y: 40 }); BURST(D.k10[2], "1350px"); OUT(["#s01-nb", "#s01-kk"], E.L10 + .2);
-      IN("#s01-vt", D.k11[0] - .5, { y: 80 }); IN("#s01-v0", D.k11[0] - .05, { x: -60 }); IN("#s01-v1", D.k11[1] - .05, { x: -60 }); OUT("#s01-vt", E.L11 + .2);
+      IN("#s01-vt", D.k11[0] - .5, { y: 80 }); IN("#s01-v0", D.k11[0] - .05, { y: 30 }); IN("#s01-v1", D.k11[1] - .05, { y: 30 }); OUT("#s01-vt", E.L11 + .2);
       SLAM("#s01-wn", D.k12[0]); tl.set("#s01-wn i", { opacity: 0 }, 0); tl.fromTo("#s01-wn i", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2.5)", immediateRender: false }, D.k12[1] - .05);
       FLASH(D.k12[2], .4); SHAKE(D.k12[2]); tl.fromTo("#s01-bx", { opacity: 0, x: 300, rotation: 30 }, { opacity: 1, x: 0, rotation: -8, duration: .35, ease: "back.out(2)" }, D.k12[2]);
       OUT(["#s01-wn", "#s01-bx"], E.L12 + .2);
