@@ -12,13 +12,13 @@ E_,N_=0,1  # Quellen: 0 = einzug, 1 = namen
 K_=3  # ruhige Kulinarik-Fahrt (werkzeug/kul: 0 Pizza→Boba→Kiosk, 4.2 Bäckerei)
 H_=2  # neue Abendaufnahmen (werkzeug/hut: 0 Hook-Blick, 5 Hütte vorn, 7.5 Orbit, 10 Orbit 2, 12 Schild, 14 Sonnenuntergang)
 C=[(0,H_,0),(4.95,H_,14.0),
- (st('L3')-.13,E_,12.58),(w('L3','inselwelt')-.1,E_,5.39),
+ (4.95+2.98,E_,12.58),(w('L3','inselwelt')-.1,E_,5.39),
  (st('L4'),H_,5.0),(w('L4','pfahl')-.1,H_,7.5),(w('L4','stroh')-.1,H_,10.0),(w('L4','namens')-.1,H_,12.0),
  (st('L5'),E_,0.0),(w('L5','palast')-.5,E_,14.9),
  (st('L6'),K_,0.0),(w('L6','bäckerei')-.1,K_,4.2),
  (st('L7'),E_,0.2),(w('L7','strandbar')-.1,N_,28.94),(w('L7','strandbar')+.72,E_,23.14),
  (st('L8'),N_,12.21),(w('L8','handverlesene')-.1,N_,20.07),
- (st('L9'),E_,25.78),(w('L9','ausgebucht')-.1,E_,5.6),
+ (st('L9'),E_,25.78),(w('L9','haupt')-.1,E_,5.39),
  (st('L10'),E_,27.69),(w('L10','objekte')-.1,N_,32.6),(w('L10','kokosnüssen')-.2,E_,29.6),
  (st('L11'),H_,7.5),(w('L11','kaution')-.1,H_,12.0),
  (st('L12'),H_,5.0),(st('L12')+2.4,E_,48.67),
