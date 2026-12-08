@@ -31,7 +31,7 @@
     "volume": 1
   },
   "title": "Muschel-Tal – Makler-Parodie: Exklusives Objekt mit Meerblick (~55 s)",
-  "notes": "8.12.: Parodie Luxusmakler. Hook „Diese Immobilie kostet keinen Cent. Nur einen Klick.“ Offene Schleife: „Den Haken verrate ich am Ende.“ → Wer entfolgt, muss ausziehen. Zahlen: einwohner.csv 7.12. = 853 (Haupt 506, Kokos 347) → „über 850“. 8.12. v2: geduzt, Hook Sonnenuntergang aus der Hütte, 0 € groß.",
+  "notes": "8.12.: Parodie Luxusmakler. Hook „Diese Immobilie kostet keinen Cent. Nur einen Klick.“ Offene Schleife: „Den Haken verrate ich am Ende.“ → Wer entfolgt, muss ausziehen. Zahlen: einwohner.csv 7.12. = 853 (Haupt 506, Kokos 347) → „über 850“. 8.12. v2: geduzt, Hook Sonnenuntergang aus der Hütte, 0 € groß. v3: „Das Beste am Ende“ = Spielstart, Sperrseiten-Vorschau vor dem Spielstart (L14 vor L13), Haupt-Insel = OG-Gebiet, ruhige Kulinarik-Fahrt.",
   "scenes": [
     {
       "id": "s01",
@@ -46,7 +46,7 @@
         },
         {
           "id": "L2",
-          "text": "Den *y:Haken / verrate ich dir am Ende.",
+          "text": "Und das *y:Beste / verrate ich dir am Ende.",
           "pause": 0.28,
           "tag": "[mischievously]"
         },
@@ -88,7 +88,7 @@
         },
         {
           "id": "L9",
-          "text": "Unter uns: / Die Haupt-Insel / ist *y:ausgebucht.",
+          "text": "Unter uns: / Die Haupt-Insel, / das *y:OG-Gebiet|O-G-Gebiet, / ist *y:ausgebucht.",
           "pause": 0.28,
           "tag": "[whispers]"
         },
@@ -111,16 +111,16 @@
           "tag": "[dramatic]"
         },
         {
-          "id": "L13",
-          "text": "Und bei *y:1.000|tausend Bewohnern / startet hier das *y:Spiel. / Also: schnell *y:zugreifen!",
-          "pause": 0.28,
-          "tag": "[excited]"
-        },
-        {
           "id": "L14",
-          "text": "Besichtigung? / Auf *y:muscheltal.de|Muschel-Tal_Punkt_D-E / deinen Namen eingeben.",
+          "text": "Hier eine kleine *y:Vorschau: / Auf *y:muscheltal.de|Muschel-Tal_Punkt_D-E / deinen Namen eingeben – / und deine *y:Hütte sehen.",
           "pause": 0.28,
           "tag": "[sophisticated]"
+        },
+        {
+          "id": "L13",
+          "text": "Und das *y:Beste: / Bei *y:1.000|tausend Bewohnern / wird das *y:Spiel freigeschaltet! / Also: schnell *y:zugreifen!",
+          "pause": 0.28,
+          "tag": "[excited]"
         }
       ],
       "sfx": [
@@ -160,64 +160,94 @@
           "volume": 0.35
         },
         {
+          "name": "sparkle",
+          "at": "s01+5.92",
+          "volume": 0.4
+        },
+        {
           "name": "fs_pop",
-          "at": "s01+15.3",
+          "at": "s01+15.88",
           "volume": 0.35
         },
         {
           "name": "fs_pop",
-          "at": "s01+16.01",
+          "at": "s01+16.58",
           "volume": 0.35
         },
         {
           "name": "fs_pop",
-          "at": "s01+16.79",
+          "at": "s01+17.36",
           "volume": 0.35
         },
         {
           "name": "amb_moewen",
-          "at": "s01+28.43",
+          "at": "s01+29.01",
           "volume": 0.3
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+32.46",
+          "at": "s01+33.03",
           "volume": 0.4
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+38.29",
+          "at": "s01+40.05",
           "volume": 0.5
         },
         {
           "name": "bell",
-          "at": "s01+40.07",
+          "at": "s01+41.84",
           "volume": 0.4
         },
         {
           "name": "sparkle",
-          "at": "s01+43.66",
+          "at": "s01+45.43",
           "volume": 0.35
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+50.5",
+          "at": "s01+52.27",
           "volume": 0.55
         },
         {
+          "name": "fs_pop",
+          "at": "s01+54.34",
+          "volume": 0.45
+        },
+        {
+          "name": "fs_pop",
+          "at": "s01+56.480000000000004",
+          "volume": 0.4
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+58.26",
+          "volume": 0.4
+        },
+        {
+          "name": "bell",
+          "at": "s01+59.87",
+          "volume": 0.4
+        },
+        {
           "name": "impact-bass-1",
-          "at": "s01+52.24",
+          "at": "s01+60.59",
+          "volume": 0.5
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+62.19",
           "volume": 0.5
         },
         {
           "name": "sparkle",
-          "at": "s01+55.95",
-          "volume": 0.35
+          "at": "s01+62.19",
+          "volume": 0.4
         },
         {
           "name": "sparkle",
-          "at": "s01+59.4",
-          "volume": 0.4
+          "at": "s01+64.09",
+          "volume": 0.35
         }
       ]
     }

@@ -808,6 +808,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „Makler-Parodie“ (8.12., `videos/muscheltal-makler/`, ca. 62 s)
 - v2 (8.12.): geduzt; Hook = Sonnenuntergang übers Meer von der Hütte @dein.name (3D-Abendaufnahme, `assets/hut_abend.mp4`, Plan in `werkzeug/hut/`), riesiges „0 €“ statt durchgestrichener „999.999 €“ (Parodie-Übertreibung).
+- v3 (8.12.): Anfang „Das Beste verrate ich dir am Ende“ → Ende „Das Beste: Bei 1.000 Bewohnern wird das Spiel freigeschaltet!“; davor **Vorschau der Sperrseite** (echtes Layout aus `sperre.js`, Platzhalter @dein.name als Nr. 854 Kokos-Küste, 853/1.000). Haupt-Insel = **„OG-Gebiet“** (neuer Begriff vom Nutzer, steht noch nicht auf der Homepage). Kulinarik als eine ruhige Fahrt Pizza→Boba→Kiosk + Bäckerei.
 - Luxusmakler (Stimme Peter Hartlapp, eleven_v3) präsentiert die Hütte als Exposé: „kostet keinen Cent, nur einen Klick“, Haken am Ende: „Wer entfolgt, muss ausziehen.“
 - Ausstattung/Lage nur echte Orte: Pfahlhütte, Strohdach, Namensschild, Palast, Pizza, Boba, Kiosk, Bäckerei mit Steinofen, Strandbar.
 - Zahlen: „über 850“ (einwohner.csv 7.12.: 853; Haupt 506, Kokos 347). Haupt-Insel „ausgebucht“, Kokos-Küste „noch Objekte frei“. Spiel startet bei 1.000 Bewohnern.
