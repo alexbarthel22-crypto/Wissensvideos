@@ -813,3 +813,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Ausstattung/Lage nur echte Orte: Pfahlhütte, Strohdach, Namensschild, Palast, Pizza, Boba, Kiosk, Bäckerei mit Steinofen, Strandbar.
 - Zahlen: „über 850“ (einwohner.csv 7.12.: 853; Haupt 506, Kokos 347). Haupt-Insel „ausgebucht“, Kokos-Küste „noch Objekte frei“. Spiel startet bei 1.000 Bewohnern.
 - CTA: „Auf muscheltal.de Namen eingeben“ (Aussprache „Muschel-Tal Punkt D-E“). Hintergrund aus den 3D-Aufnahmen von „Einziehen“ und „Such deinen Namen“ geschnitten.
+
+## Video „Antwort-Serie: Wo wohne ich?“ (8.12., `videos/muscheltal-antwort/`, ca. 36 s, Demo)
+- Format: Antwort auf einen Kommentar „wo wohne ich??“ → Fahrt durch die Straßen mit vielen echten Namensschildern (scharf, Straßenhöhe), „Hier? Nein.“, Kokos-Küste, „Moment … da hinten!“ → Hütte mit Schild, „Einwohner Nummer …“, CTA „Kommentier deinen Namen“.
+- Demo mit Platzhalter @dein.name (neuhuette Haupt-Insel), Nr. 854 = nächste Nummer (einwohner.csv 853). Für echte Folgen: Name/Nr. in `script.json → antwort`, Hütte des Namens suchen (welt3d `?name=@…`), Flug neu aufnehmen. Stimme Markus.
