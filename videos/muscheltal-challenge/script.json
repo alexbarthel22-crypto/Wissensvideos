@@ -257,24 +257,24 @@
   "challenge": [
     {
       "img": "assets/img/r1.jpg",
-      "name": "@mouctar1117",
-      "x": 800,
-      "y": 940,
-      "w": 300
+      "name": "@hrv.bln",
+      "x": 192,
+      "y": 975,
+      "w": 110
     },
     {
       "img": "assets/img/r2.jpg",
-      "name": "@i_am_amiiiii",
-      "x": 697,
-      "y": 716,
-      "w": 215
+      "name": "@uma.maisa5",
+      "x": 657,
+      "y": 1314,
+      "w": 150
     },
     {
       "img": "assets/img/r3.jpg",
-      "name": "@adhya0477",
-      "x": 688,
-      "y": 745,
-      "w": 220
+      "name": "@prvt_4ia",
+      "x": 310,
+      "y": 1176,
+      "w": 112
     }
   ]
 }

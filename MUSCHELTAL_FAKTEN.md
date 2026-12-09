@@ -820,5 +820,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „Such-Challenge: 3 Namen, 30 Sekunden“ (9.12.)
 - 3 Runden Wimmelbild aus der 3D-Welt (Haupt-Insel: Döner/Tierheim Pfotenkuss, Strandvilla-Viertel), echte Namensschilder.
-- Gesuchte Namen: @mouctar1117, @i_am_amiiiii, @adhya0477 (alle in `einwohner.csv`). Timer 8 s / 6 s / 5 s, Auflösung mit Zoom + Kreis.
+- Gesuchte Namen (v2, schwer: weite Ansichten, winzige Schilder): @hrv.bln (Strandvilla-Viertel), @uma.maisa5 (Kokos-Küste am Lagerfeuer), @prvt_4ia (beim Döner). Alle in `einwohner.csv`. Timer 8 s / 6 s / 5 s, Auflösung mit Zoom + Kreis.
 - CTA: Ergebnis (0/3–3/3) kommentieren, eigenen Namen auf muscheltal.de suchen. Keine neuen Fakten gegenüber der Homepage.
