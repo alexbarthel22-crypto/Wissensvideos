@@ -1,13 +1,9 @@
-# Such-Challenge „3 Namen, 30 Sekunden“
+# Such-Challenge „Nur 1 % findet alle 3 Namen“
 
 **Beschreibung:**
 
-3 Namen, 30 Sekunden ⏱️ Wie viele findest du? Schreib dein Ergebnis in die Kommentare 👇 (ehrlich sein 😅)
+Nur 1 % findet alle 3 Namen 🔎 Schaffst du es? ⏱️
 
-Alle Namen sind echte Follower, jeder hat seine eigene Hütte auf Muschel-Tal 🏝️ Noch nicht dabei? Folg mir – dann ziehst du auch ein und bekommst eine Hütte mit deinem Namen 🏠 Deinen Namen suchen: muscheltal.de
+Alle Namen sind echte Follower – jeder hat seine eigene Hütte auf Muschel-Tal 🏝️ Noch nicht dabei? Folg mir und zieh ein – deine Hütte mit deinem @Namen wartet 🏠
 
-#muscheltal #challenge #suchbild #findest #fyp
-
-**Angepinnter Kommentar:**
-
-Ich hab 2/3 geschafft 👀 Und du?
+#muscheltal #challenge #suchbild #nur1prozent #fyp

@@ -11,10 +11,10 @@ def w(lid,word):
     r=[x['start'] for x in L[lid]['words'] if x['display'].lower().startswith(word)]
     return round(r[0] if r else L[lid]['start'],3)
 # Runden: [Bild ab, Timer ab, Timer Ende = Auflösung]
-R=[[0,0.0,st('L2')],[st('L3')-.25,round(en('L3')-.6,3),st('L4')],[st('L5')-.25,w('L5','sekunden')+.35,st('L6')]]
+R=[[0,w('L1','los')+.3,st('L2')],[st('L3')-.25,round(en('L3')-.6,3),st('L4')],[st('L5')-.25,w('L5','sekunden')+.35,st('L6')]]
 for r in R: r[1]=round(r[2]-round(r[2]-r[1]),3)   # ganze Sekunden
 END=round(en('L8')+1.6,3)
-D=dict(R=R,C=C,ends={i:en(i) for i in L},cta=st('L7'),kom=w('L7',"schreib"),fo=st('L8'),fm=w('L8','folg'),fe=w('L8','ein!'),end=END)
+D=dict(R=R,C=C,ends={i:en(i) for i in L},cta=st('L8'),hk=w('L1','los'),fo=st('L8'),fm=w('L8','folg'),fe=w('L8','ein!'),end=END)
 imgs=''.join(f'<div id="s01-im{k}" class="im"><img src="{c["img"]}"><div class="ring" style="left:{c["x"]}px;top:{c["y"]}px;width:{c["w"]+30}px;height:{c.get("h",62)+16}px;margin-top:-{(c.get("h",62)+16)//2}px"></div></div>' for k,c in enumerate(C))
 digs=''.join(f'<span id="s01-d{k}-{n}" class="dg">{n}</span>' for k,r in enumerate(R) for n in range(round(r[2]-r[1]),-1,-1))
 html=r"""<template>
@@ -32,6 +32,9 @@ __CSS__
     .dg { position:absolute; left:0; right:0; top:0; text-align:center; font:400 136px/186px "Lilita One",sans-serif; color:#fff; opacity:0; }
     .hud .tb { position:absolute; left:44px; right:260px; top:236px; height:30px; border-radius:15px; background:rgba(255,255,255,.18); overflow:hidden; }
     .hud .tb i { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:15px; background:linear-gradient(90deg,#fe2c55,#ffe14a); transform-origin:0 50%; }
+    .hk { position:absolute; left:70px; right:70px; top:760px; padding:30px 20px 40px; border-radius:50px; background:#fe2c55; text-align:center; box-shadow:0 0 0 10px #fff, 0 0 90px rgba(254,44,85,.8), 0 20px 50px rgba(0,0,0,.5); transform:rotate(-3deg); opacity:0; }
+    .hk b { display:block; font:400 200px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.25); }
+    .hk i { display:block; font:400 72px/1.1 "Lilita One",sans-serif; font-style:normal; color:#fff; }
     .ok { position:absolute; left:50%; top:1440px; transform:translateX(-50%); padding:16px 46px 22px; border-radius:60px; background:#22b35a; color:#fff; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 0 60px rgba(60,220,110,.7), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .zt { position:absolute; left:50%; top:1440px; transform:translateX(-50%); padding:16px 46px 22px; border-radius:60px; background:#fe2c55; color:#fff; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .sc { position:absolute; left:60px; right:60px; top:760px; text-align:center; opacity:0; }
@@ -48,19 +51,17 @@ __CSS__
       <div id="s01-fl" class="fl"></div>
       __SP__
       <div id="s01-hud" class="hud">
-        <div class="rd"><span id="s01-r0">RUNDE 1/3 · 60+ Namen</span><span id="s01-r1">RUNDE 2/3 · schwerer</span><span id="s01-r2">RUNDE 3/3 · PROFI · 5 Sek.!</span></div>
+        <div class="rd"><span id="s01-r0">1/3 · FINDE DIESEN NAMEN:</span><span id="s01-r1">2/3 · NOCH SCHWERER:</span><span id="s01-r2">3/3 · PROFI · NUR 5 SEK.:</span></div>
         <div class="fn"><span id="s01-f0">🔎 __N0__</span><span id="s01-f1">🔎 __N1__</span><span id="s01-f2">🔎 __N2__</span></div>
         <div class="tm">__DIGS__</div>
         <div class="tb"><i id="s01-tb"></i></div>
       </div>
+      <div id="s01-hk" class="hk"><b>NUR 1 %</b><i>findet alle 3 Namen!</i></div>
       <div id="s01-zt" class="zt">⏰ ZEIT!</div>
       <div id="s01-ok" class="ok">✅ GEFUNDEN?</div>
-      <div id="s01-sc" class="sc"><div class="q">Wie viele hast<br>du geschafft?</div><div class="row"><span>0/3</span><span>1/3</span><span>2/3</span><span>3/3</span></div></div>
-      <div id="s01-ct" class="cta3">💬 SCHREIB'S IN DIE KOMMENTARE</div>
       <div id="s01-fq" class="sc"><div class="q">Noch nicht<br>dabei? 🏝️</div></div>
       <div id="s01-fb" class="cta3" style="top:1130px;font-size:66px;background:linear-gradient(135deg,#22b35a,#2fb3a0)">➕ FOLGEN = EINZIEHEN 🏠</div>
       <div id="s01-fs" class="ms" style="top:1320px;font-size:46px">Jeder Follower bekommt eine Hütte<br>mit seinem @Namen</div>
-      <div id="s01-ms" class="ms">🔎 Deinen Namen suchen: muscheltal.de</div>
     </div>
   </div>
   <script>
@@ -77,6 +78,9 @@ __CSS__
         tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, left: x, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);
         tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
       tl.set("#s01-fl", { opacity: 0 }, 0);
+      tl.set("#s01-hk", { opacity: 1 }, 0); tl.fromTo("#s01-hk", { scale: 1.25 }, { scale: 1, duration: .35, ease: "back.out(3)" }, 0);
+      tl.fromTo("#s01-hk", { scale: 1 }, { scale: 1.06, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, .5);
+      tl.to("#s01-hk", { opacity: 0, scale: .6, y: -380, duration: .35, ease: "power2.in" }, D.hk);
       tl.set("#s01-r0", { opacity: 1 }, 0); tl.set("#s01-f0", { opacity: 1 }, 0);
       R.forEach(([a, t0, t1], k) => {
         const im = "#s01-im" + k, rg = im + " .ring", nx = R[k + 1] ? R[k + 1][0] : D.cta;
@@ -89,7 +93,7 @@ __CSS__
         // Timer: Ziffern + Balken
         const n = Math.round(t1 - t0);
         for (let s = n; s >= 0; s--) { const el = "#s01-d" + k + "-" + s, t = t0 + (n - s);
-          tl.set(el, { opacity: 1 }, t); if (s) tl.set(el, { opacity: 0 }, t + 1);
+          tl.set(el, { opacity: 1 }, s === n ? a : t); if (s) tl.set(el, { opacity: 0 }, t + 1);
           tl.fromTo(el, { scale: 1.35 }, { scale: 1, duration: .25, ease: "back.out(3)", immediateRender: false }, t); }
         tl.set("#s01-d" + k + "-0", { opacity: 0 }, nx);
         tl.fromTo("#s01-tb", { scaleX: 1 }, { scaleX: 0, duration: t1 - t0, ease: "none", immediateRender: false }, t0);
@@ -105,12 +109,6 @@ __CSS__
       // Ergebnis + CTA
       tl.fromTo("#s01-im2 img", { filter: "brightness(1) blur(0px)" }, { filter: "brightness(.38) blur(6px)", duration: .35, immediateRender: false }, D.cta - .1);
       tl.to(["#s01-hud", ".ring"], { opacity: 0, duration: .2 }, D.cta - .1);
-      IN("#s01-sc", D.cta, { y: 40 });
-      tl.from("#s01-sc .row span", { opacity: 0, scale: .4, duration: .25, stagger: .12, ease: "back.out(3)" }, D.cta + .4);
-      IN("#s01-ct", D.kom - .05, { y: 40 }); BURST(D.kom, "540px", "1470px");
-      tl.fromTo("#s01-ct", { scale: 1 }, { scale: 1.05, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.kom + .35);
-      IN("#s01-ms", D.kom + .6, { y: 20 });
-      OUT(["#s01-sc", "#s01-ct"], D.fo);
       IN("#s01-fq", D.fo, { y: 40 }); SLAM("#s01-fb", D.fm - .05); FLASH(D.fm, .3); BURST(D.fm, "540px", "1200px");
       tl.fromTo("#s01-fb", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, D.fm + .35);
       IN("#s01-fs", D.fe - .1, { y: 20 });
@@ -129,6 +127,6 @@ for k,(a,t0,t1) in enumerate(R):
     if k: sf.append({'name':'whoosh-short','at':f's01+{a:.2f}','volume':.45})
     for s in range(round(t1-t0)): sf.append({'name':'tick','at':f's01+{t0+s:.2f}','volume':.5 if t1-t0-s>3 else .7})
     sf+= [{'name':'bell','at':f's01+{t1+.55:.2f}','volume':.45},{'name':'impact-bass-1','at':f's01+{t1+.55:.2f}','volume':.4},{'name':'sparkle','at':f's01+{t1+.6:.2f}','volume':.3}]
-sf+= [{'name':'fs_pop','at':f's01+{D["cta"]:.2f}','volume':.35},{'name':'sparkle','at':f's01+{D["kom"]:.2f}','volume':.4},{'name':'impact-bass-1','at':f's01+{D["fm"]:.2f}','volume':.4},{'name':'sparkle','at':f's01+{D["fm"]:.2f}','volume':.4}]
+sf+= [{'name':'fs_pop','at':f's01+{D["cta"]:.2f}','volume':.35},{'name':'impact-bass-1','at':f's01+{D["fm"]:.2f}','volume':.4},{'name':'sparkle','at':f's01+{D["fm"]:.2f}','volume':.4}]
 S['scenes'][0]['sfx']=sf;(P/'script.json').write_text(json.dumps(S,ensure_ascii=False,indent=2))
 print('Szene ok',R,END)

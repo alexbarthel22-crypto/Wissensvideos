@@ -49,186 +49,171 @@
         },
         {
           "name": "tick",
-          "at": "s01+0.17",
+          "at": "s01+4.11",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+1.17",
+          "at": "s01+5.11",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+2.17",
+          "at": "s01+6.11",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+3.17",
-          "volume": 0.5
-        },
-        {
-          "name": "tick",
-          "at": "s01+4.17",
-          "volume": 0.5
-        },
-        {
-          "name": "tick",
-          "at": "s01+5.17",
+          "at": "s01+7.11",
           "volume": 0.7
         },
         {
           "name": "tick",
-          "at": "s01+6.17",
+          "at": "s01+8.11",
           "volume": 0.7
         },
         {
           "name": "tick",
-          "at": "s01+7.17",
+          "at": "s01+9.11",
           "volume": 0.7
         },
         {
           "name": "bell",
-          "at": "s01+8.72",
+          "at": "s01+10.66",
           "volume": 0.45
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+8.72",
+          "at": "s01+10.66",
           "volume": 0.4
         },
         {
           "name": "sparkle",
-          "at": "s01+8.77",
+          "at": "s01+10.71",
           "volume": 0.3
         },
         {
           "name": "whoosh-short",
-          "at": "s01+10.06",
+          "at": "s01+12.00",
           "volume": 0.45
         },
         {
           "name": "tick",
-          "at": "s01+11.11",
+          "at": "s01+13.05",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+12.11",
+          "at": "s01+14.05",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+13.11",
+          "at": "s01+15.05",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+14.11",
+          "at": "s01+16.05",
           "volume": 0.7
         },
         {
           "name": "tick",
-          "at": "s01+15.11",
+          "at": "s01+17.05",
           "volume": 0.7
         },
         {
           "name": "tick",
-          "at": "s01+16.11",
+          "at": "s01+18.05",
           "volume": 0.7
         },
         {
           "name": "bell",
-          "at": "s01+17.66",
+          "at": "s01+19.60",
           "volume": 0.45
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+17.66",
+          "at": "s01+19.60",
           "volume": 0.4
         },
         {
           "name": "sparkle",
-          "at": "s01+17.71",
+          "at": "s01+19.65",
           "volume": 0.3
         },
         {
           "name": "whoosh-short",
-          "at": "s01+18.50",
+          "at": "s01+20.44",
           "volume": 0.45
         },
         {
           "name": "tick",
-          "at": "s01+20.85",
+          "at": "s01+22.79",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+21.85",
+          "at": "s01+23.79",
           "volume": 0.5
         },
         {
           "name": "tick",
-          "at": "s01+22.85",
+          "at": "s01+24.79",
           "volume": 0.7
         },
         {
           "name": "tick",
-          "at": "s01+23.85",
+          "at": "s01+25.79",
           "volume": 0.7
         },
         {
           "name": "tick",
-          "at": "s01+24.85",
+          "at": "s01+26.79",
           "volume": 0.7
         },
         {
           "name": "bell",
-          "at": "s01+26.40",
+          "at": "s01+28.34",
           "volume": 0.45
         },
         {
           "name": "impact-bass-1",
-          "at": "s01+26.40",
+          "at": "s01+28.34",
           "volume": 0.4
         },
         {
           "name": "sparkle",
-          "at": "s01+26.45",
+          "at": "s01+28.39",
           "volume": 0.3
         },
         {
           "name": "fs_pop",
-          "at": "s01+27.30",
+          "at": "s01+29.14",
           "volume": 0.35
         },
         {
-          "name": "sparkle",
-          "at": "s01+28.49",
-          "volume": 0.4
-        },
-        {
           "name": "impact-bass-1",
-          "at": "s01+31.28",
+          "at": "s01+30.24",
           "volume": 0.4
         },
         {
           "name": "sparkle",
-          "at": "s01+31.28",
+          "at": "s01+30.24",
           "volume": 0.4
         }
       ],
       "lines": [
         {
           "id": "L1",
-          "text": "Drei Namen. Dreißig Sekunden. Findest du *y:alle? Los!",
+          "text": "Nur *y:ein Prozent findet alle drei Namen. Schaffst *y:du es? Los!",
           "pause": 0,
           "tag": "[excited]"
         },
         {
           "id": "L2",
           "text": "*y:Da ist er! Hattest du ihn?",
-          "pause": 4.4,
+          "pause": 5.6,
           "tag": "[excited]"
         },
         {
@@ -253,12 +238,6 @@
           "id": "L6",
           "text": "*y:Da war er!",
           "pause": 4.6,
-          "tag": "[excited]"
-        },
-        {
-          "id": "L7",
-          "text": "Wie viele hast *y:du geschafft? Schreib's in die *y:Kommentare!",
-          "pause": 0.35,
           "tag": "[excited]"
         },
         {
