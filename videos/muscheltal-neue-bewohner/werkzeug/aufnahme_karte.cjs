@@ -11,7 +11,7 @@ const G=await p.evaluate(()=>{resize();cancelAnimationFrame(fly);return{a:fitAll
 console.error(JSON.stringify(G));
 const a=G.a,m=G.m,ko=G.ko,wh=G.wh,n1=G.n1;
 const FX=1299,FY=1257;
-const HP=[[813,732],[1093,696],[1833,912],[513,750],[1813,1056],[1333,678],[813,984],[933,660]];const NT=1.92,Z=3.3;
+const HP=[[813,732],[1093,696],[1833,912],[513,750],[1813,1056],[1333,678],[813,986],[933,660]];const NT=1.92,Z=3.3;
 const K=[];HP.forEach(([x,y],i)=>{const t=i*NT;if(i>0)K.push([t-.05,HP[i-1][0],HP[i-1][1]+14,Z*1.06]);K.push([t+.4,x,y+14,Z]);});
 K.push([HP.length*NT-.1,HP[7][0],HP[7][1]+14,Z*1.06]);
 K.push([L.L4.start+.1,a.x,a.y,a.z*1.05],[L.L4.end+.3,a.x,a.y,a.z*1.12],[L.L5.start+.1,ko.x,ko.y+40,.33],[dur,ko.x,ko.y+40,.38]);

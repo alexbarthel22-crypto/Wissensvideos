@@ -838,3 +838,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „Ich hab euch eine Insel gekauft – heute 928“ (9.12., `videos/muscheltal-insel-gekauft-2/`, ca. 30 s)
 - Ursprungsgeschichte neu erzählt (Muster des 7.11.-Videos) für Leute, die Muschel-Tal nicht kennen: „Vor einem Monat hab ich meinen Followern eine Insel gekauft“, Folgen = Haus mit Namen, heute 928 (Nutzer; einwohner.csv 9.12. nachmittags: 927 = 506 + 421), Haupt-Insel voll → Kokos-Küste, Spiel bei 1.000, noch 72 frei, Abstimmung „Wie soll die nächste Insel heißen? Top-Kommentar gewinnt“ (wie im Video „Nur noch 72 Hütten frei“).
+
+## Video „Neue Bewohner“ (9.12.)
+- Zeigt die 8 neuesten Einträge aus `einwohner.csv` (Kokos-Küste, Hütten Nr. 919–927, außer 922): @emely62584 (927), @.m1ssed.calls1 (926), @2234678m (925), @ambra7455 (924), @halim6940 (923), @alexanderw176 (921), @tim_grigorskiy (920), @kathrin.kargol (919).
+- Balken 927 / 1.000 = CSV-Stand 9.12. (506 + 421). Gesprochen „Schon über 920 Bewohner“.

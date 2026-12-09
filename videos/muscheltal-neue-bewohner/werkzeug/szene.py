@@ -59,7 +59,7 @@ __CSS__
       <div id="s01-ne" class="gm" style="top:540px;font-size:84px;background:linear-gradient(135deg,#7b2ff7,#fe2c55)">🎉 NEU EINGEZOGEN!</div>
       <div id="s01-rg" style="position:absolute;left:540px;top:830px;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;border:12px solid #ffe14a;box-shadow:0 0 50px rgba(255,225,74,.9),inset 0 0 40px rgba(255,225,74,.5);opacity:0"></div>
       __NM__
-      <div id="s01-mk" class="tkg" style="top:1380px">🏷️ MARKIER DEINE FREUNDE!</div>
+      <div id="s01-mk" class="tkg" style="top:1500px">🏷️ MARKIER DEINE FREUNDE!</div>
       <div id="s01-pg" class="pg" style="top:1240px"><span class="n" id="s01-pn">0</span> / 1.000 Bewohner<div class="bb"><div class="bf" id="s01-bf"></div></div></div>
       <div id="s01-gm" class="gm">🎮 SPIEL AB 1.000</div>
       <div id="s01-ct" class="ctab">➕ FOLGEN = EINZIEHEN 🏠</div>
