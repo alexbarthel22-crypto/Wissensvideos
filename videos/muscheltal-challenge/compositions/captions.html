@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .grp { position: absolute; left: 0; width: 100%; top: 1150px; height: 220px; overflow: visible; }
+    .inner { position: absolute; left: 70px; right: 70px; top: 0; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 80px; line-height: 1.04;
+      letter-spacing: -0.01em; transform-origin: 50% 40%; }
+    .w { color: #7d8197; text-shadow: 0 5px 0 rgba(0,0,0,.55); }
+    .inner { font-size: 92px; line-height: 1.06; }
+    .w { display: inline-block; transform-origin: 50% 70%; }
+    .inner { left: 60px; right: 190px; font-size: 78px; }
+    .bar { padding: .04em .26em .1em; border-radius: .2em; line-height: 1.34; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 6px 0 rgba(0,0,0,.28); } .inner .w { text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+    @font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }
+    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }
+    .inner .bar .w { margin: 0 .07em; }
+    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }
+    .inner .w { white-space: nowrap; color: #fff; }
+    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }
+    .grp { top: 262px; }
+    .w { color: #ffffff; }
+  </style>
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="31.310" data-width="1080" data-height="1920"
+       data-layout-allow-caption-zone>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

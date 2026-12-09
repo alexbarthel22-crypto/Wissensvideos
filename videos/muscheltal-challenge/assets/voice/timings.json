@@ -1,0 +1,364 @@
+{
+ "duration": 30.21,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Drei",
+     "spoken": "Drei",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.249
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": null,
+     "group": 0,
+     "start": 0.249,
+     "end": 0.72
+    },
+    {
+     "display": "Dreißig",
+     "spoken": "Dreißig",
+     "color": null,
+     "group": 0,
+     "start": 0.92,
+     "end": 1.323
+    },
+    {
+     "display": "Sekunden.",
+     "spoken": "Sekunden.",
+     "color": null,
+     "group": 0,
+     "start": 1.323,
+     "end": 1.91
+    },
+    {
+     "display": "Findest",
+     "spoken": "Findest",
+     "color": null,
+     "group": 0,
+     "start": 2.1,
+     "end": 2.43
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 2.43,
+     "end": 2.587
+    },
+    {
+     "display": "alle?",
+     "spoken": "alle?",
+     "color": "y",
+     "group": 0,
+     "start": 2.587,
+     "end": 2.9
+    },
+    {
+     "display": "Los!",
+     "spoken": "Los!",
+     "color": null,
+     "group": 0,
+     "start": 3.1,
+     "end": 3.55
+    }
+   ],
+   "spoken": "[excited] Drei Namen. Dreißig Sekunden. Findest du alle? Los!",
+   "start": 0.0,
+   "end": 3.55
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Da",
+     "spoken": "Da",
+     "color": "y",
+     "group": 0,
+     "start": 8.17,
+     "end": 8.387
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 8.387,
+     "end": 8.613
+    },
+    {
+     "display": "er!",
+     "spoken": "er!",
+     "color": null,
+     "group": 0,
+     "start": 8.613,
+     "end": 8.83
+    },
+    {
+     "display": "Hattest",
+     "spoken": "Hattest",
+     "color": null,
+     "group": 0,
+     "start": 9.03,
+     "end": 9.391
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 9.391,
+     "end": 9.563
+    },
+    {
+     "display": "ihn?",
+     "spoken": "ihn?",
+     "color": null,
+     "group": 0,
+     "start": 9.563,
+     "end": 9.74
+    }
+   ],
+   "spoken": "[excited] Da ist er! Hattest du ihn?",
+   "start": 8.17,
+   "end": 9.74
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Runde",
+     "spoken": "Runde",
+     "color": null,
+     "group": 0,
+     "start": 10.31,
+     "end": 10.769
+    },
+    {
+     "display": "zwei",
+     "spoken": "zwei",
+     "color": null,
+     "group": 0,
+     "start": 10.769,
+     "end": 11.011
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 11.011,
+     "end": 11.22
+    },
+    {
+     "display": "schwerer!",
+     "spoken": "schwerer!",
+     "color": "y",
+     "group": 0,
+     "start": 11.42,
+     "end": 12.09
+    }
+   ],
+   "spoken": "[excited] Runde zwei – schwerer!",
+   "start": 10.31,
+   "end": 12.09
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Hier!",
+     "spoken": "Hier!",
+     "color": "y",
+     "group": 0,
+     "start": 17.11,
+     "end": 17.4
+    },
+    {
+     "display": "Gefunden?",
+     "spoken": "Gefunden?",
+     "color": null,
+     "group": 0,
+     "start": 17.6,
+     "end": 18.18
+    }
+   ],
+   "spoken": "[excited] Hier! Gefunden?",
+   "start": 17.11,
+   "end": 18.18
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Letzte",
+     "spoken": "Letzte",
+     "color": null,
+     "group": 0,
+     "start": 18.75,
+     "end": 19.259
+    },
+    {
+     "display": "Runde:",
+     "spoken": "Runde:",
+     "color": null,
+     "group": 0,
+     "start": 19.259,
+     "end": 19.758
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 0,
+     "start": 19.758,
+     "end": 20.013
+    },
+    {
+     "display": "fünf",
+     "spoken": "fünf",
+     "color": "y",
+     "group": 0,
+     "start": 20.013,
+     "end": 20.276
+    },
+    {
+     "display": "Sekunden!",
+     "spoken": "Sekunden!",
+     "color": null,
+     "group": 0,
+     "start": 20.276,
+     "end": 21.03
+    }
+   ],
+   "spoken": "[excited] Letzte Runde: nur fünf Sekunden!",
+   "start": 18.75,
+   "end": 21.03
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Da",
+     "spoken": "Da",
+     "color": "y",
+     "group": 0,
+     "start": 25.85,
+     "end": 26.14
+    },
+    {
+     "display": "war",
+     "spoken": "war",
+     "color": null,
+     "group": 0,
+     "start": 26.14,
+     "end": 26.44
+    },
+    {
+     "display": "er!",
+     "spoken": "er!",
+     "color": null,
+     "group": 0,
+     "start": 26.44,
+     "end": 26.73
+    }
+   ],
+   "spoken": "[excited] Da war er!",
+   "start": 25.85,
+   "end": 26.73
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Wie",
+     "spoken": "Wie",
+     "color": null,
+     "group": 0,
+     "start": 27.3,
+     "end": 27.44
+    },
+    {
+     "display": "viele",
+     "spoken": "viele",
+     "color": null,
+     "group": 0,
+     "start": 27.44,
+     "end": 27.715
+    },
+    {
+     "display": "hast",
+     "spoken": "hast",
+     "color": null,
+     "group": 0,
+     "start": 27.715,
+     "end": 27.86
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": "y",
+     "group": 0,
+     "start": 27.86,
+     "end": 27.995
+    },
+    {
+     "display": "geschafft?",
+     "spoken": "geschafft?",
+     "color": null,
+     "group": 0,
+     "start": 27.995,
+     "end": 28.29
+    },
+    {
+     "display": "Schreib's",
+     "spoken": "Schreib's",
+     "color": null,
+     "group": 0,
+     "start": 28.49,
+     "end": 28.693
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 28.693,
+     "end": 28.86
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 28.86,
+     "end": 29.032
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": "y",
+     "group": 0,
+     "start": 29.032,
+     "end": 29.71
+    }
+   ],
+   "spoken": "[excited] Wie viele hast du geschafft? Schreib's in die Kommentare!",
+   "start": 27.3,
+   "end": 29.71
+  }
+ ]
+}

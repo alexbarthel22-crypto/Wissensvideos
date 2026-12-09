@@ -817,3 +817,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Antwort-Serie: Wo wohne ich?“ (8.12., `videos/muscheltal-antwort/`, ca. 36 s, Demo)
 - Format: Antwort auf einen Kommentar „wo wohne ich??“ → Fahrt durch die Straßen mit vielen echten Namensschildern (scharf, Straßenhöhe), „Hier? Nein.“, Kokos-Küste, „Moment … da hinten!“ → Hütte mit Schild, „Einwohner Nummer …“, CTA „Kommentier deinen Namen“.
 - Demo mit Platzhalter @dein.name (neuhuette Haupt-Insel), Nr. 854 = nächste Nummer (einwohner.csv 853). Für echte Folgen: Name/Nr. in `script.json → antwort`, Hütte des Namens suchen (welt3d `?name=@…`), Flug neu aufnehmen. Stimme Markus.
+
+## Video „Such-Challenge: 3 Namen, 30 Sekunden“ (9.12.)
+- 3 Runden Wimmelbild aus der 3D-Welt (Haupt-Insel: Döner/Tierheim Pfotenkuss, Strandvilla-Viertel), echte Namensschilder.
+- Gesuchte Namen: @mouctar1117, @i_am_amiiiii, @adhya0477 (alle in `einwohner.csv`). Timer 8 s / 6 s / 5 s, Auflösung mit Zoom + Kreis.
+- CTA: Ergebnis (0/3–3/3) kommentieren, eigenen Namen auf muscheltal.de suchen. Keine neuen Fakten gegenüber der Homepage.
