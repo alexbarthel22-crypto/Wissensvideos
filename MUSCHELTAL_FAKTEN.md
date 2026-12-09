@@ -828,3 +828,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Echte Homepage-Karte (2D, muscheltal.de) als Kamerafahrt: Muschelpalast → ganze Inselwelt → Haupt-Insel (506 Einwohner) → Muschelpalast → Kokos-Küste (347, Häuser = Kokosnüsse, Lagerfeuer) → Winter-Herz (nur im Dezember) → Nebel-Inseln „???“ (ab 2.001 / 5.001 / 10.001 Followern) → Gesamtkarte.
 - v2 (Nutzer): **928 Bewohner** (Zahl vom Nutzer; einwohner.csv und Karten-Beschriftung zeigen noch 853 = 506 + 347 – Abweichung im Bild sichtbar). Spiel startet bei 1.000 – „schon bald“.
 - Schluss v2: „Geh auf muscheltal.de, such deinen Namen – und sieh deine Hütte, bevor das Spiel startet!“ (Handy-Suche „dein.name“ → Deine Hütte, Schild „VOR DEM SPIEL-START!“), danach „Folg mir – und zieh ein!“ (Button „FOLGEN = EINZIEHEN“). Ca. 38 s, Stimme Markus.
+
+## Video „Nur noch 72 Hütten frei“ (9.12., `videos/muscheltal-letzte-huetten/`, ca. 35 s)
+- Nach dem Muster des erfolgreichsten Videos (7.11., 29,5K Aufrufe, 797 Follower): Geschenk/Angebot, Knappheit, Mitbestimmen.
+- Zahlen: **928 Bewohner** (Zahl vom Nutzer; einwohner.csv/Karte noch 853) → **noch 72 Hütten frei** bis 1.000; **Hütte Nr. 929 frei**. Spiel startet bei 1.000; **die ersten 1.000 sind beim Spielstart dabei und bekommen Vorteile** (bestehende Aussage).
+- **Abstimmung:** „Wie soll die nächste Insel heißen? Der Top-Kommentar gewinnt!“ → Name der nächsten Insel (ab 2.001) kommt aus dem Top-Kommentar. ⚠️ Homepage: Inseln heißen dort noch „???“ – nach der Abstimmung umbenennen.
+- Bild: echte Homepage-Karte, freier Platz auf der Kokos-Küste mit eingeblendetem Schild „@dein.name“ / „HÜTTE NR. 929 · FREI!“ (Overlay, nicht auf der Homepage).

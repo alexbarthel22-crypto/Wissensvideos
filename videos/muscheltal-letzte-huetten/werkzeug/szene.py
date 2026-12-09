@@ -27,7 +27,7 @@ __CSS__
     .pg .n { color:#ffe14a; }
     .gm { position:absolute; left:50%; top:960px; transform:translateX(-50%) rotate(-5deg); white-space:nowrap; padding:20px 52px 28px; border-radius:36px; background:linear-gradient(135deg,#ff2d6f,#ff8a3c); color:#fff; font:400 92px "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 0 70px rgba(255,60,100,.7), 0 18px 44px rgba(0,0,0,.45); opacity:0; }
     .sg { position:absolute; left:50%; top:820px; transform:translateX(-50%); white-space:nowrap; padding:16px 44px 22px; border-radius:26px; background:#fff; color:#14305a; font:400 84px "Lilita One",sans-serif; box-shadow:0 0 0 6px #ffe14a, 0 0 50px rgba(255,225,74,.8), 0 16px 36px rgba(0,0,0,.45); opacity:0; }
-    .pin { position:absolute; left:50%; top:960px; margin-left:-60px; font-size:120px; opacity:0; }
+    .pnx { position:absolute; left:50%; top:960px; margin-left:-60px; font-size:120px; opacity:0; }
     .fbt { position:absolute; left:50%; top:1300px; transform:translateX(-50%); white-space:nowrap; padding:20px 60px 26px; border-radius:30px; background:#fe2c55; color:#fff; font:400 80px "Lilita One",sans-serif; box-shadow:0 14px 36px rgba(0,0,0,.45); opacity:0; }
     .fbt.ok { background:#2a2f3a; }
     .hand { position:absolute; left:640px; top:1380px; font-size:120px; opacity:0; }
@@ -46,7 +46,7 @@ __CSS__
     .cm .tx small { display:block; font-size:36px; color:#8a8b91; }
     .cm .ht { flex:none; text-align:center; font-size:40px; color:#fe2c55; width:120px; }
     .cm .ht span { display:block; font-size:56px; }
-    .cr { position:absolute; left:50%; top:1350px; transform:translateX(-50%) rotate(-4deg); white-space:nowrap; padding:18px 52px 26px; border-radius:34px; background:linear-gradient(135deg,#ffd23f,#ff9f1c); color:#3a1c00; font:400 80px "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 18px 44px rgba(0,0,0,.45); opacity:0; }
+    .tkg { position:absolute; left:50%; top:1350px; transform:translateX(-50%) rotate(-4deg); white-space:nowrap; padding:18px 52px 26px; border-radius:34px; background:linear-gradient(135deg,#ffd23f,#ff9f1c); color:#3a1c00; font:400 64px "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 18px 44px rgba(0,0,0,.45); opacity:0; }
     .ctab { position:absolute; left:110px; right:110px; top:1400px; height:150px; border-radius:40px; background:linear-gradient(135deg,#1fc46b,#17b3a3); color:#fff; font:400 70px/150px "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 6px #fff, 0 0 60px rgba(31,196,107,.7), 0 18px 44px rgba(0,0,0,.45); opacity:0; }
     .lt { position:absolute; left:50%; top:1590px; transform:translateX(-50%); white-space:nowrap; font:400 60px "Lilita One",sans-serif; color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.6); opacity:0; }
     .lt b { color:#ffe14a; font-weight:400; }
@@ -59,7 +59,7 @@ __CSS__
       <div id="s01-pg" class="pg"><span class="n" id="s01-pn">0</span> / 1.000 Bewohner<div class="bb"><div class="bf" id="s01-bf"></div></div></div>
       <div id="s01-gm" class="gm">🎮 DANN = SPIEL!</div>
       <div id="s01-sg" class="sg">🏠 @dein.name</div>
-      <div id="s01-pin" class="pin">📍</div>
+      <div id="s01-pin" class="pnx">📍</div>
       <div id="s01-fb" class="fbt">+ Folgen</div>
       <div id="s01-fb2" class="fbt ok">Gefolgt ✓</div>
       <div id="s01-hd" class="hand">👆</div>
@@ -71,7 +71,7 @@ __CSS__
       <div id="s01-cm" class="cm"><div class="hd">🏝️ Wie soll die nächste<br>Insel heißen?</div>
         <div class="row"><div class="av">🐚</div><div class="tx">dein Vorschlag 💡<small>Top-Kommentar</small></div><div class="ht"><span>♥</span><em id="s01-lk">12</em></div></div>
         <div class="row"><div class="av" style="background:#9be7ff">🌴</div><div class="tx">… oder deiner? 👀<small>Antworten</small></div><div class="ht" style="color:#bbb"><span>♡</span>3</div></div></div>
-      <div id="s01-cr" class="cr">🏆 TOP-KOMMENTAR GEWINNT!</div>
+      <div id="s01-cr" class="tkg">🏆 TOP-KOMMENTAR GEWINNT!</div>
       <div id="s01-ct" class="ctab">➕ FOLGEN = EINZIEHEN 🏠</div>
       <div id="s01-lt" class="lt">⏳ Nur noch <b>72</b> Hütten frei</div>
       __SP__
