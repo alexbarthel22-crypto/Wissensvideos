@@ -33,6 +33,7 @@ __CSS__
     .hud .tb { position:absolute; left:44px; right:260px; top:236px; height:30px; border-radius:15px; background:rgba(255,255,255,.18); overflow:hidden; }
     .hud .tb i { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:15px; background:linear-gradient(90deg,#fe2c55,#ffe14a); transform-origin:0 50%; }
     .hk { position:absolute; left:70px; right:70px; top:760px; padding:30px 20px 40px; border-radius:50px; background:#fe2c55; text-align:center; box-shadow:0 0 0 10px #fff, 0 0 90px rgba(254,44,85,.8), 0 20px 50px rgba(0,0,0,.5); transform:rotate(-3deg); opacity:0; }
+    .hk u { position:absolute; left:50%; top:-62px; transform:translateX(-50%); text-decoration:none; white-space:nowrap; padding:10px 40px 16px; border-radius:50px; background:#ffe14a; color:#2a1b12; font:400 68px "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 12px 30px rgba(0,0,0,.4); }
     .hk b { display:block; font:400 200px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.25); }
     .hk i { display:block; font:400 72px/1.1 "Lilita One",sans-serif; font-style:normal; color:#fff; }
     .ok { position:absolute; left:50%; top:1440px; transform:translateX(-50%); padding:16px 46px 22px; border-radius:60px; background:#22b35a; color:#fff; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 0 60px rgba(60,220,110,.7), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
@@ -56,12 +57,11 @@ __CSS__
         <div class="tm">__DIGS__</div>
         <div class="tb"><i id="s01-tb"></i></div>
       </div>
-      <div id="s01-hk" class="hk"><b>NUR 1 %</b><i>findet alle 3 Namen!</i></div>
+      <div id="s01-hk" class="hk"><u>🔎 SUCHSPIEL</u><b>NUR 1 %</b><i>findet alle 3 Namen!</i></div>
       <div id="s01-zt" class="zt">⏰ ZEIT!</div>
       <div id="s01-ok" class="ok">✅ GEFUNDEN?</div>
-      <div id="s01-fq" class="sc"><div class="q">Noch nicht<br>dabei? 🏝️</div></div>
+      <div id="s01-fq" class="sc" style="top:640px"><div class="q">Du willst auch eine Hütte mit deinem Namen? 🏠</div></div>
       <div id="s01-fb" class="cta3" style="top:1130px;font-size:66px;background:linear-gradient(135deg,#22b35a,#2fb3a0)">➕ FOLGEN = EINZIEHEN 🏠</div>
-      <div id="s01-fs" class="ms" style="top:1320px;font-size:46px">Jeder Follower bekommt eine Hütte<br>mit seinem @Namen</div>
     </div>
   </div>
   <script>
@@ -111,7 +111,7 @@ __CSS__
       tl.to(["#s01-hud", ".ring"], { opacity: 0, duration: .2 }, D.cta - .1);
       IN("#s01-fq", D.fo, { y: 40 }); SLAM("#s01-fb", D.fm - .05); FLASH(D.fm, .3); BURST(D.fm, "540px", "1200px");
       tl.fromTo("#s01-fb", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, D.fm + .35);
-      IN("#s01-fs", D.fe - .1, { y: 20 });
+
       window.__timelines["s01"] = tl;
     })();
   </script>

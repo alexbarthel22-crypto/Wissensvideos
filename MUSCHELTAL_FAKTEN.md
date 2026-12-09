@@ -821,5 +821,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Such-Challenge: 3 Namen, 30 Sekunden“ (9.12.)
 - 3 Runden Wimmelbild aus der 3D-Welt (Haupt-Insel: Döner/Tierheim Pfotenkuss, Strandvilla-Viertel), echte Namensschilder.
 - Gesuchte Namen (v3, sehr schwer: je 60–70 Namensschilder pro Bild, für die Aufnahme ohne Entfernungs-Ausblendung): @t1m_tull_prvt, @oskar.kch, @finja.0004 (alle in `einwohner.csv`). Timer 8 s / 6 s / 5 s.
-- v4 (Wunsch Nutzer): Hook „Nur 1 % findet alle 3 Namen“ ab Bild 0, Auftrag „FINDE DIESEN NAMEN:“. Schluss nur noch Folgen-Aufruf: „Noch nicht dabei? Folg mir – und du ziehst auch hier ein!“ (kein Kommentar-Aufruf mehr). „1 %“ ist ein Challenge-Spruch, keine gemessene Zahl.
+- v4 (Wunsch Nutzer): Hook „Nur 1 % findet alle 3 Namen“ ab Bild 0, Auftrag „FINDE DIESEN NAMEN:“. v5: „Suchspiel!“ im Hook (Schild + Stimme). Schluss nur noch Folgen-Aufruf: „Du willst auch eine Hütte mit deinem Namen? Folg mir – und du ziehst hier ein!“ (kein Kommentar-Aufruf mehr). „1 %“ ist ein Challenge-Spruch, keine gemessene Zahl.
 - CTA: Ergebnis (0/3–3/3) kommentieren, eigenen Namen auf muscheltal.de suchen. Keine neuen Fakten gegenüber der Homepage.
