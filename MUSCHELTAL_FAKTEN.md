@@ -826,4 +826,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Story „Die Karte erklärt“ (9.12., `videos/muscheltal-story-karte/`, ca. 32 s)
 - Echte Homepage-Karte (2D, muscheltal.de) als Kamerafahrt: Muschelpalast → ganze Inselwelt → Haupt-Insel (506 Einwohner) → Muschelpalast → Kokos-Küste (347, Häuser = Kokosnüsse, Lagerfeuer) → Winter-Herz (nur im Dezember) → Nebel-Inseln „???“ (ab 2.001 / 5.001 / 10.001 Followern) → Gesamtkarte.
-- Zahlen: „über 850“ gesprochen, Balken 853 / 1.000 (einwohner.csv 9.12.: 853 = 506 + 347). Spiel startet bei 1.000 – „schon bald“. CTA: „Folg mir – und zieh ein!“ (Button „FOLGEN = EINZIEHEN“). Stimme Markus.
+- v2 (Nutzer): **928 Bewohner** (Zahl vom Nutzer; einwohner.csv und Karten-Beschriftung zeigen noch 853 = 506 + 347 – Abweichung im Bild sichtbar). Spiel startet bei 1.000 – „schon bald“.
+- Schluss v2: „Geh auf muscheltal.de, such deinen Namen – und sieh deine Hütte, bevor das Spiel startet!“ (Handy-Suche „dein.name“ → Deine Hütte, Schild „VOR DEM SPIEL-START!“), danach „Folg mir – und zieh ein!“ (Button „FOLGEN = EINZIEHEN“). Ca. 38 s, Stimme Markus.

@@ -39,9 +39,9 @@ __CSS__
       <div id="s01-gm" class="gm">🎮 SPIEL AB 1.000</div>
       <div id="s01-bd" class="stp" style="top:600px">BALD! 🚀</div>
       <div id="s01-fb" class="ctab">➕ FOLGEN = EINZIEHEN 🏠</div>
-      <div id="s01-ph" class="ph2" style="top:560px;height:780px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Deine Hütte</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
-      <div id="s01-vs" class="gm" style="top:1380px;font-size:66px">⏳ VOR DEM SPIEL-START!</div>
-      <div id="s01-ft" class="ft" style="top:1580px">🔍 muscheltal.de · Namen eingeben</div>
+      <div id="s01-ph" class="ph2" style="top:540px;height:880px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Deine Hütte</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
+      <div id="s01-vs" class="gm" style="top:1478px;font-size:66px">⏳ VOR DEM SPIEL-START!</div>
+      <div id="s01-ft" class="ft" style="top:1622px">🔍 muscheltal.de · Namen eingeben</div>
       __SP__
     </div>
   </div>
