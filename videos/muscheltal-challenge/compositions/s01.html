@@ -91,8 +91,9 @@
       <div id="s01-hk" class="hk"><u>🔎 SUCHSPIEL</u><b>NUR 1 %</b><i>findet alle 3 Namen!</i></div>
       <div id="s01-zt" class="zt">⏰ ZEIT!</div>
       <div id="s01-ok" class="ok">✅ GEFUNDEN?</div>
-      <div id="s01-fq" class="sc" style="top:640px"><div class="q">Du willst auch eine Hütte mit deinem Namen? 🏠</div></div>
-      <div id="s01-fb" class="cta3" style="top:1130px;font-size:66px;background:linear-gradient(135deg,#22b35a,#2fb3a0)">➕ FOLGEN = EINZIEHEN 🏠</div>
+      <div id="s01-hv" class="hv" style="height:620px;background:linear-gradient(rgba(5,8,30,.45),rgba(5,8,30,0))"></div>
+      <div id="s01-fq" class="sc" style="top:240px"><div class="q" style="font-size:72px">Du willst auch eine Hütte<br>mit deinem Namen? 🏠</div></div>
+      <div id="s01-fb" class="cta3" style="top:1540px;font-size:66px;background:linear-gradient(135deg,#22b35a,#2fb3a0)">➕ FOLGEN = EINZIEHEN 🏠</div>
     </div>
   </div>
   <script>
@@ -160,9 +161,10 @@
         IN("#s01-ok", t1 + .7, { y: 30 }); OUT("#s01-ok", nx - .02);
       });
       // Ergebnis + CTA
-      tl.fromTo("#s01-im2 img", { filter: "brightness(1) blur(0px)" }, { filter: "brightness(.38) blur(6px)", duration: .35, immediateRender: false }, D.cta - .1);
+      tl.to("#s01-im2", { opacity: 0, duration: .45 }, D.cta - .2); FLASH(D.cta - .2, .4);
+      tl.to("#s01-hv", { opacity: 1, duration: .4 }, D.cta);
       tl.to(["#s01-hud", ".ring"], { opacity: 0, duration: .2 }, D.cta - .1);
-      IN("#s01-fq", D.fo, { y: 40 }); SLAM("#s01-fb", D.fm - .05); FLASH(D.fm, .3); BURST(D.fm, "540px", "1200px");
+      IN("#s01-fq", D.fo, { y: 40 }); SLAM("#s01-fb", D.fm - .05); FLASH(D.fm, .3); BURST(D.fm, "540px", "1610px");
       tl.fromTo("#s01-fb", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, D.fm + .35);
 
       window.__timelines["s01"] = tl;

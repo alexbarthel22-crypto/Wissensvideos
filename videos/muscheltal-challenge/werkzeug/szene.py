@@ -60,8 +60,8 @@ __CSS__
       <div id="s01-hk" class="hk"><u>🔎 SUCHSPIEL</u><b>NUR 1 %</b><i>findet alle 3 Namen!</i></div>
       <div id="s01-zt" class="zt">⏰ ZEIT!</div>
       <div id="s01-ok" class="ok">✅ GEFUNDEN?</div>
-      <div id="s01-hv" class="hv" style="height:760px"></div>
-      <div id="s01-fq" class="sc" style="top:250px"><div class="q" style="font-size:80px">Du willst auch eine Hütte<br>mit deinem Namen? 🏠</div></div>
+      <div id="s01-hv" class="hv" style="height:620px;background:linear-gradient(rgba(5,8,30,.45),rgba(5,8,30,0))"></div>
+      <div id="s01-fq" class="sc" style="top:240px"><div class="q" style="font-size:72px">Du willst auch eine Hütte<br>mit deinem Namen? 🏠</div></div>
       <div id="s01-fb" class="cta3" style="top:1540px;font-size:66px;background:linear-gradient(135deg,#22b35a,#2fb3a0)">➕ FOLGEN = EINZIEHEN 🏠</div>
     </div>
   </div>
