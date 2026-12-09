@@ -58,6 +58,7 @@
     .pg .bf { position:absolute; left:0; top:0; bottom:0; width:0; border-radius:30px; background:linear-gradient(90deg,#2fd27a,#ffe14a); }
     .pg .n { color:#ffe14a; }
     .gm { position:absolute; left:50%; top:930px; transform:translateX(-50%) rotate(-5deg); white-space:nowrap; padding:20px 52px 28px; border-radius:36px; background:linear-gradient(135deg,#ff2d6f,#ff8a3c); color:#fff; font:400 92px "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 0 70px rgba(255,60,100,.7), 0 18px 44px rgba(0,0,0,.45); opacity:0; }
+    .ft { position:absolute; left:0; right:0; top:1560px; text-align:center; font:400 54px "Lilita One",sans-serif; color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.5); opacity:0; }
     .ctab { position:absolute; left:110px; right:110px; top:1460px; height:150px; border-radius:40px; background:linear-gradient(135deg,#1fc46b,#17b3a3); color:#fff; font:400 70px/150px "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 6px #fff, 0 0 60px rgba(31,196,107,.7), 0 18px 44px rgba(0,0,0,.45); opacity:0; }
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
@@ -74,13 +75,16 @@
       <div id="s01-gm" class="gm">🎮 SPIEL AB 1.000</div>
       <div id="s01-bd" class="stp" style="top:600px">BALD! 🚀</div>
       <div id="s01-fb" class="ctab">➕ FOLGEN = EINZIEHEN 🏠</div>
+      <div id="s01-ph" class="ph2" style="top:560px;height:780px"><div class="hd">🐚 muscheltal.de</div><div class="sb">🔍 <span id="s01-ty"></span><span class="cu"></span></div><div class="rs" id="s01-rs">🏠 @dein.name<small>📍 Deine Hütte</small></div><div class="mpb" id="s01-mb"><span>📍</span></div></div>
+      <div id="s01-vs" class="gm" style="top:1380px;font-size:66px">⏳ VOR DEM SPIEL-START!</div>
+      <div id="s01-ft" class="ft" style="top:1580px">🔍 muscheltal.de · Namen eingeben</div>
       <span class="sp" id="s01-sp0">✨</span><span class="sp" id="s01-sp1">🏠</span><span class="sp" id="s01-sp2">✨</span><span class="sp" id="s01-sp3">🎮</span><span class="sp" id="s01-sp4">✨</span><span class="sp" id="s01-sp5">🚀</span><span class="sp" id="s01-sp6">✨</span><span class="sp" id="s01-sp7">🐚</span>
     </div>
   </div>
   <script>
     (() => {
       /*__CUE_HELPERS__*/
-      const D = {"L": {"L1": [0.0, 3.87], "L2": [4.44, 8.39], "L3": [8.91, 10.87], "L4": [11.44, 15.57], "L5": [16.14, 19.12], "L6": [19.69, 22.88], "L7": [23.5, 29.15], "L8": [29.67, 31.44]}, "hp": 5.253, "mp": 10.02, "ko": 12.634, "kn": 14.682, "wh": 17.243, "dz": 18.567, "ne": 20.683, "gi": 21.698, "z850": 24.415, "t1k": 26.572, "sp": 27.695, "bald": 28.747, "fo": 30.05, "ein": 31.173, "end": 31.44};
+      const D = {"L": {"L1": [0.0, 3.87], "L2": [4.44, 8.39], "L3": [8.91, 10.87], "L4": [11.44, 15.57], "L5": [16.14, 19.12], "L6": [19.69, 22.88], "L7": [23.5, 28.83], "L8": [29.4, 35.06], "L9": [35.58, 37.35]}, "hp": 5.253, "mp": 10.02, "ko": 12.634, "kn": 14.682, "wh": 17.243, "dz": 18.567, "ne": 20.683, "gi": 21.698, "z850": 24.171, "t1k": 26.304, "sp": 27.44, "bald": 28.461, "web": [29.4, 31.75, 33.117, 33.59, 35.06], "fo": 35.96, "ein": 37.083, "end": 37.35};
       const tl = gsap.timeline({ paused: true });
       const IN = (s, t) => tl.fromTo(s, { opacity: 0, scale: .6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);
       const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .8, y: -20, duration: .2, ease: "power2.in" }, t - .2);
@@ -97,12 +101,19 @@
       FLASH(D.mp, .25); FLASH(D.kn, .2); FLASH(D.wh, .25);
       // Fortschritt 853 / 1.000
       IN("#s01-pg", D.L.L7[0] + .3);
-      const cnt = { v: 0 }; tl.fromTo(cnt, { v: 0 }, { v: 853, duration: 1.1, ease: "power2.out", onUpdate: () => { document.querySelector("#s01-pn").textContent = Math.round(cnt.v); } }, D.L.L7[0] + .4);
-      tl.fromTo("#s01-bf", { width: "0%" }, { width: "85.3%", duration: 1.1, ease: "power2.out" }, D.L.L7[0] + .4);
+      const cnt = { v: 0 }; tl.fromTo(cnt, { v: 0 }, { v: 928, duration: 1.1, ease: "power2.out", onUpdate: () => { document.querySelector("#s01-pn").textContent = Math.round(cnt.v); } }, D.L.L7[0] + .4);
+      tl.fromTo("#s01-bf", { width: "0%" }, { width: "92.8%", duration: 1.1, ease: "power2.out" }, D.L.L7[0] + .4);
       SLAM("#s01-gm", D.t1k - .05); FLASH(D.t1k, .35); SHAKE(D.t1k); BURST(D.t1k, "950px");
       tl.fromTo("#s01-gm", { scale: 1 }, { scale: 1.07, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, D.t1k + .3);
       tl.fromTo("#s01-bd", { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, D.bald - .05); SHAKE(D.bald);
       OUT("#s01-gm", D.L.L8[0]); OUT("#s01-bd", D.L.L8[0]); OUT("#s01-pg", D.L.L8[0]);
+      IN("#s01-ph", D.web[0] - .05); IN("#s01-ft", D.web[0] + .1);
+      tl.set("#s01-ty", { textContent: "" }, 0);
+      const nm = "dein.name"; for (let k = 1; k <= nm.length; k++) tl.call(() => { document.querySelector("#s01-ty").textContent = nm.slice(0, k); }, null, D.web[1] - .55 + k * .06);
+      IN("#s01-rs", D.web[1] + .1); IN("#s01-mb", D.web[2] - .1); FLASH(D.web[2], .3); BURST(D.web[2], "1150px");
+      tl.fromTo("#s01-mb span", { y: -60 }, { y: 0, duration: .3, ease: "bounce.out", immediateRender: false }, D.web[2]);
+      IN("#s01-vs", D.web[3] - .05);
+      OUT("#s01-ph", D.L.L9[0]); OUT("#s01-ft", D.L.L9[0]); OUT("#s01-vs", D.L.L9[0]);
       SLAM("#s01-fb", D.fo - .05); BURST(D.ein, "1500px"); FLASH(D.ein, .25);
       tl.fromTo("#s01-fb", { scale: 1 }, { scale: 1.07, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.ein);
       window.__timelines["s01"] = tl;

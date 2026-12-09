@@ -17,7 +17,8 @@ const K=[[0,0,-10,m.z*3.0],[.9,0,-10,m.z*2.6],[L.L1.end-.2,a.x,a.y,a.z*1.02],
  [L.L5.start+.1,wh.x,wh.y,150/wh.R],[L.L5.end+.35,wh.x,wh.y,175/wh.R],
  [L.L6.start+.1,n1.x,n1.y+60,105/n1.R],[L.L6.end+.3,n1.x,n1.y+60,125/n1.R],
  [L.L7.start+.1,a.x,a.y,a.z*1.0],[L.L7.end+.3,a.x,a.y,a.z*1.08],
- [L.L8.start,m.x,m.y,m.z*.5],[dur,m.x,m.y,m.z*.6]];
+ [L.L8.start,m.x,m.y,m.z*.9],[at('L8','such')-.1,-170,130,m.z*2.2],[at('L8','hütte'),-170,130,m.z*3.4],[L.L8.end+.3,-170,130,m.z*3.7],
+ [L.L9.start,m.x,m.y,m.z*.5],[dur,m.x,m.y,m.z*.6]];
 const cam=t=>{let j=0;while(j<K.length-1&&K[j+1][0]<=t)j++;const A=K[j],C=K[Math.min(j+1,K.length-1)];let k=C[0]>A[0]?Math.max(0,Math.min(1,(t-A[0])/(C[0]-A[0]))):1;k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  return [A[1]+(C[1]-A[1])*k,A[2]+(C[2]-A[2])*k,Math.exp(Math.log(A[3])+(Math.log(C[3])-Math.log(A[3]))*k)];};
 let last=0;const shot=async(t,f)=>{const c=cam(t);const ms=Math.round((t-last)*1000);if(ms>0)await p.clock.runFor(ms);last=t;

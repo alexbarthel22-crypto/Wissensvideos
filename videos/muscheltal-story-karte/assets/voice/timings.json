@@ -1,5 +1,5 @@
 {
- "duration": 31.94,
+ "duration": 37.85,
  "lines": [
   {
    "scene": "s01",
@@ -468,170 +468,291 @@
    "id": "L7",
    "words": [
     {
-     "display": "Über",
-     "spoken": "Über",
+     "display": "Schon",
+     "spoken": "Schon",
      "color": null,
      "group": 0,
-     "start": 24.052,
-     "end": 24.415
+     "start": 23.992,
+     "end": 24.171
     },
     {
-     "display": "850",
-     "spoken": "achthundertfünfzig",
+     "display": "928",
+     "spoken": "neunhundertachtundzwanzig",
      "color": "y",
      "group": 0,
-     "start": 24.415,
-     "end": 25.377
+     "start": 24.171,
+     "end": 25.37
     },
     {
      "display": "wohnen",
      "spoken": "wohnen",
      "color": null,
      "group": 0,
-     "start": 25.377,
-     "end": 25.753
-    },
-    {
-     "display": "schon",
-     "spoken": "schon",
-     "color": null,
-     "group": 0,
-     "start": 25.753,
-     "end": 25.955
+     "start": 25.37,
+     "end": 25.706
     },
     {
      "display": "hier.",
      "spoken": "hier.",
      "color": null,
      "group": 0,
-     "start": 25.955,
-     "end": 26.15
+     "start": 25.706,
+     "end": 25.88
     },
     {
      "display": "Bei",
      "spoken": "Bei",
      "color": null,
      "group": 1,
-     "start": 26.35,
-     "end": 26.572
+     "start": 26.08,
+     "end": 26.304
     },
     {
      "display": "1.000",
      "spoken": "tausend",
      "color": "y",
      "group": 1,
-     "start": 26.572,
-     "end": 27.022
+     "start": 26.304,
+     "end": 26.76
     },
     {
      "display": "startet",
      "spoken": "startet",
      "color": null,
      "group": 1,
-     "start": 27.022,
-     "end": 27.473
+     "start": 26.76,
+     "end": 27.216
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 1,
-     "start": 27.473,
-     "end": 27.695
+     "start": 27.216,
+     "end": 27.44
     },
     {
      "display": "Spiel",
      "spoken": "Spiel",
      "color": "y",
      "group": 1,
-     "start": 27.695,
-     "end": 27.932
+     "start": 27.44,
+     "end": 27.68
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 1,
-     "start": 27.932,
-     "end": 28.13
+     "start": 27.68,
+     "end": 27.88
     },
     {
      "display": "schon",
      "spoken": "schon",
      "color": null,
      "group": 2,
-     "start": 28.33,
-     "end": 28.747
+     "start": 28.08,
+     "end": 28.461
     },
     {
      "display": "bald!",
      "spoken": "bald!",
      "color": "y",
      "group": 2,
-     "start": 28.747,
-     "end": 29.15
+     "start": 28.461,
+     "end": 28.83
     }
    ],
-   "spoken": "[excited] Über achthundertfünfzig wohnen schon hier. Bei tausend startet das Spiel – schon bald!",
+   "spoken": "[excited] Schon neunhundertachtundzwanzig wohnen hier. Bei tausend startet das Spiel – schon bald!",
    "start": 23.5,
-   "end": 29.15
+   "end": 28.83
   },
   {
    "scene": "s01",
    "id": "L8",
    "words": [
     {
+     "display": "Geh",
+     "spoken": "Geh",
+     "color": null,
+     "group": 0,
+     "start": 29.898,
+     "end": 30.068
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 30.068,
+     "end": 30.238
+    },
+    {
+     "display": "muscheltal.de,",
+     "spoken": "Muschel Tal Punkt D E,",
+     "color": "y",
+     "group": 0,
+     "start": 30.238,
+     "end": 31.1
+    },
+    {
+     "display": "such",
+     "spoken": "such",
+     "color": null,
+     "group": 1,
+     "start": 31.23,
+     "end": 31.408
+    },
+    {
+     "display": "deinen",
+     "spoken": "deinen",
+     "color": null,
+     "group": 1,
+     "start": 31.408,
+     "end": 31.75
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": "y",
+     "group": 1,
+     "start": 31.75,
+     "end": 32.087
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 32.087,
+     "end": 32.24
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 32.44,
+     "end": 32.609
+    },
+    {
+     "display": "sieh",
+     "spoken": "sieh",
+     "color": null,
+     "group": 2,
+     "start": 32.609,
+     "end": 32.785
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 2,
+     "start": 32.785,
+     "end": 33.117
+    },
+    {
+     "display": "Hütte,",
+     "spoken": "Hütte,",
+     "color": "y",
+     "group": 2,
+     "start": 33.117,
+     "end": 33.45
+    },
+    {
+     "display": "bevor",
+     "spoken": "bevor",
+     "color": null,
+     "group": 3,
+     "start": 33.59,
+     "end": 34.066
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 3,
+     "start": 34.066,
+     "end": 34.308
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": "y",
+     "group": 3,
+     "start": 34.308,
+     "end": 34.567
+    },
+    {
+     "display": "startet!",
+     "spoken": "startet!",
+     "color": null,
+     "group": 3,
+     "start": 34.567,
+     "end": 35.06
+    }
+   ],
+   "spoken": "[excited] Geh auf Muschel Tal Punkt D E, such deinen Namen – und sieh deine Hütte, bevor das Spiel startet!",
+   "start": 29.4,
+   "end": 35.06
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
      "display": "Folg",
      "spoken": "Folg",
      "color": null,
      "group": 0,
-     "start": 30.05,
-     "end": 30.184
+     "start": 35.96,
+     "end": 36.094
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": null,
      "group": 0,
-     "start": 30.184,
-     "end": 30.314
+     "start": 36.094,
+     "end": 36.224
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 30.314,
-     "end": 30.43
+     "start": 36.224,
+     "end": 36.34
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 30.63,
-     "end": 30.897
+     "start": 36.54,
+     "end": 36.807
     },
     {
      "display": "zieh",
      "spoken": "zieh",
      "color": null,
      "group": 1,
-     "start": 30.897,
-     "end": 31.173
+     "start": 36.807,
+     "end": 37.083
     },
     {
      "display": "ein!",
      "spoken": "ein!",
      "color": "y",
      "group": 1,
-     "start": 31.173,
-     "end": 31.44
+     "start": 37.083,
+     "end": 37.35
     }
    ],
    "spoken": "[excited] Folg mir – und zieh ein!",
-   "start": 29.67,
-   "end": 31.44
+   "start": 35.58,
+   "end": 37.35
   }
  ]
 }
