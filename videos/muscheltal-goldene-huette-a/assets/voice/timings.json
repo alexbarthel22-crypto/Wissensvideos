@@ -1,0 +1,580 @@
+{
+ "duration": 27.33,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Diese",
+     "spoken": "Diese",
+     "color": null,
+     "group": 0,
+     "start": 0.515,
+     "end": 0.86
+    },
+    {
+     "display": "goldene",
+     "spoken": "goldene",
+     "color": "y",
+     "group": 0,
+     "start": 0.86,
+     "end": 1.374
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 0,
+     "start": 1.374,
+     "end": 1.72
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 1,
+     "start": 1.72,
+     "end": 2.077
+    },
+    {
+     "display": "mein",
+     "spoken": "mein",
+     "color": null,
+     "group": 1,
+     "start": 2.077,
+     "end": 2.259
+    },
+    {
+     "display": "1.000.",
+     "spoken": "tausendster",
+     "color": "y",
+     "group": 2,
+     "start": 2.259,
+     "end": 2.799
+    },
+    {
+     "display": "Follower!",
+     "spoken": "Follower!",
+     "color": null,
+     "group": 2,
+     "start": 2.799,
+     "end": 3.32
+    }
+   ],
+   "spoken": "[excited] Diese goldene Hütte bekommt mein tausendster Follower!",
+   "start": 0.0,
+   "end": 3.32
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 4.274,
+     "end": 4.427
+    },
+    {
+     "display": "73",
+     "spoken": "dreiundsiebzig",
+     "color": "r",
+     "group": 0,
+     "start": 4.427,
+     "end": 4.898
+    },
+    {
+     "display": "Follower",
+     "spoken": "Follower",
+     "color": null,
+     "group": 0,
+     "start": 4.898,
+     "end": 5.338
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 5.338,
+     "end": 5.47
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 1,
+     "start": 5.67,
+     "end": 5.867
+    },
+    {
+     "display": "zieht",
+     "spoken": "zieht",
+     "color": null,
+     "group": 1,
+     "start": 5.867,
+     "end": 6.071
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 6.071,
+     "end": 6.269
+    },
+    {
+     "display": "jemand",
+     "spoken": "jemand",
+     "color": null,
+     "group": 2,
+     "start": 6.269,
+     "end": 6.65
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": "g",
+     "group": 2,
+     "start": 6.65,
+     "end": 6.84
+    }
+   ],
+   "spoken": "[excited] Noch dreiundsiebzig Follower – dann zieht hier jemand ein!",
+   "start": 3.84,
+   "end": 6.84
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 7.889,
+     "end": 8.07
+    },
+    {
+     "display": "jeder,",
+     "spoken": "jeder,",
+     "color": "y",
+     "group": 0,
+     "start": 8.07,
+     "end": 8.424
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 8.424,
+     "end": 8.605
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 8.605,
+     "end": 8.785
+    },
+    {
+     "display": "folgt,",
+     "spoken": "folgt,",
+     "color": null,
+     "group": 0,
+     "start": 8.785,
+     "end": 8.979
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 1,
+     "start": 8.979,
+     "end": 9.347
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 9.347,
+     "end": 9.695
+    },
+    {
+     "display": "eigene",
+     "spoken": "eigene",
+     "color": "y",
+     "group": 1,
+     "start": 9.695,
+     "end": 10.217
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 1,
+     "start": 10.217,
+     "end": 10.572
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 10.572,
+     "end": 10.733
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 10.733,
+     "end": 10.914
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 2,
+     "start": 10.914,
+     "end": 11.275
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": "g",
+     "group": 2,
+     "start": 11.275,
+     "end": 11.63
+    }
+   ],
+   "spoken": "[excited] Und jeder, der mir folgt, bekommt eine eigene Hütte – mit seinem Namen!",
+   "start": 7.36,
+   "end": 11.63
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Schon",
+     "spoken": "Schon",
+     "color": null,
+     "group": 0,
+     "start": 12.712,
+     "end": 12.917
+    },
+    {
+     "display": "927",
+     "spoken": "neunhundertsiebenundzwanzig",
+     "color": "y",
+     "group": 0,
+     "start": 12.917,
+     "end": 14.471
+    },
+    {
+     "display": "Leute",
+     "spoken": "Leute",
+     "color": null,
+     "group": 1,
+     "start": 14.471,
+     "end": 14.848
+    },
+    {
+     "display": "wohnen",
+     "spoken": "wohnen",
+     "color": null,
+     "group": 1,
+     "start": 14.848,
+     "end": 15.231
+    },
+    {
+     "display": "hier!",
+     "spoken": "hier!",
+     "color": null,
+     "group": 1,
+     "start": 15.231,
+     "end": 15.43
+    }
+   ],
+   "spoken": "[excited] Schon neunhundertsiebenundzwanzig Leute wohnen hier!",
+   "start": 12.15,
+   "end": 15.43
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Bei",
+     "spoken": "Bei",
+     "color": null,
+     "group": 0,
+     "start": 16.441,
+     "end": 16.609
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 16.609,
+     "end": 16.95
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 16.95,
+     "end": 17.124
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 0,
+     "start": 17.124,
+     "end": 17.633
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 17.633,
+     "end": 17.801
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": "y",
+     "group": 0,
+     "start": 17.801,
+     "end": 17.98
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 17.98,
+     "end": 18.13
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 18.33,
+     "end": 18.508
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 18.508,
+     "end": 18.686
+    },
+    {
+     "display": "ersten",
+     "spoken": "ersten",
+     "color": null,
+     "group": 1,
+     "start": 18.686,
+     "end": 19.042
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 1,
+     "start": 19.042,
+     "end": 19.405
+    },
+    {
+     "display": "bekommen",
+     "spoken": "bekommen",
+     "color": null,
+     "group": 2,
+     "start": 19.405,
+     "end": 19.932
+    },
+    {
+     "display": "Vorteile!",
+     "spoken": "Vorteile!",
+     "color": "g",
+     "group": 2,
+     "start": 19.932,
+     "end": 20.46
+    }
+   ],
+   "spoken": "[excited] Bei tausend wird Muschel-Tal ein Spiel – und die ersten tausend bekommen Vorteile!",
+   "start": 15.95,
+   "end": 20.46
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 21.544,
+     "end": 21.719
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 21.719,
+     "end": 21.895
+    },
+    {
+     "display": "goldene",
+     "spoken": "goldene",
+     "color": "y",
+     "group": 0,
+     "start": 21.895,
+     "end": 22.408
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 0,
+     "start": 22.408,
+     "end": 22.753
+    },
+    {
+     "display": "gibt",
+     "spoken": "gibt",
+     "color": null,
+     "group": 1,
+     "start": 22.753,
+     "end": 22.935
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 1,
+     "start": 22.935,
+     "end": 23.104
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 1,
+     "start": 23.104,
+     "end": 23.279
+    },
+    {
+     "display": "einmal!",
+     "spoken": "einmal!",
+     "color": "r",
+     "group": 1,
+     "start": 23.279,
+     "end": 23.63
+    }
+   ],
+   "spoken": "[excited] Und die goldene Hütte gibt es nur einmal!",
+   "start": 21.03,
+   "end": 23.63
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 0,
+     "start": 24.566,
+     "end": 24.695
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 24.695,
+     "end": 24.829
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 24.829,
+     "end": 24.94
+    },
+    {
+     "display": "vielleicht",
+     "spoken": "vielleicht",
+     "color": null,
+     "group": 1,
+     "start": 25.14,
+     "end": 25.535
+    },
+    {
+     "display": "bist",
+     "spoken": "bist",
+     "color": null,
+     "group": 1,
+     "start": 25.535,
+     "end": 25.725
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": "y",
+     "group": 1,
+     "start": 25.725,
+     "end": 25.903
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 25.903,
+     "end": 26.087
+    },
+    {
+     "display": "Nummer",
+     "spoken": "Nummer",
+     "color": null,
+     "group": 2,
+     "start": 26.087,
+     "end": 26.455
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend!",
+     "color": "y",
+     "group": 2,
+     "start": 26.455,
+     "end": 26.83
+    }
+   ],
+   "spoken": "[excited] Folg jetzt – vielleicht bist du die Nummer tausend!",
+   "start": 24.2,
+   "end": 26.83
+  }
+ ]
+}
