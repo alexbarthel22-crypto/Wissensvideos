@@ -13,16 +13,16 @@ def w(lid,word):
 # Runden: [Bild ab, Timer ab, Timer Ende = Auflösung]
 R=[[0,0.0,st('L2')],[st('L3')-.25,round(en('L3')-.6,3),st('L4')],[st('L5')-.25,w('L5','sekunden')+.35,st('L6')]]
 for r in R: r[1]=round(r[2]-round(r[2]-r[1]),3)   # ganze Sekunden
-END=round(en('L7')+1.6,3)
-D=dict(R=R,C=C,ends={i:en(i) for i in L},cta=st('L7'),kom=w('L7',"schreib"),end=END)
-imgs=''.join(f'<div id="s01-im{k}" class="im"><img src="{c["img"]}"><div class="ring" style="left:{c["x"]}px;top:{c["y"]}px;width:{c["w"]+34}px"></div></div>' for k,c in enumerate(C))
+END=round(en('L8')+1.6,3)
+D=dict(R=R,C=C,ends={i:en(i) for i in L},cta=st('L7'),kom=w('L7',"schreib"),fo=st('L8'),fm=w('L8','folg'),fe=w('L8','ein!'),end=END)
+imgs=''.join(f'<div id="s01-im{k}" class="im"><img src="{c["img"]}"><div class="ring" style="left:{c["x"]}px;top:{c["y"]}px;width:{c["w"]+30}px;height:{c.get("h",62)+16}px;margin-top:-{(c.get("h",62)+16)//2}px"></div></div>' for k,c in enumerate(C))
 digs=''.join(f'<span id="s01-d{k}-{n}" class="dg">{n}</span>' for k,r in enumerate(R) for n in range(round(r[2]-r[1]),-1,-1))
 html=r"""<template>
 __CSS__
   <style>
     .im { position:absolute; inset:0; opacity:0; }
     .im img { position:absolute; inset:0; width:1080px; height:1920px; }
-    .ring { position:absolute; height:62px; margin-top:-31px; transform:translateX(-50%); border:5px solid #fe2c55; border-radius:40px; box-shadow:0 0 0 2px #fff, 0 0 20px rgba(254,44,85,.9), inset 0 0 0 2px #fff; opacity:0; }
+    .ring { position:absolute; height:62px; margin-top:-31px; transform:translateX(-50%); border:4px solid #fe2c55; border-radius:40px; box-shadow:0 0 0 2px #fff, 0 0 20px rgba(254,44,85,.9), inset 0 0 0 2px #fff; opacity:0; }
     .hud { position:absolute; left:60px; right:60px; top:250px; height:300px; border-radius:44px; background:rgba(14,12,34,.9); box-shadow:0 0 0 6px #ffe14a, 0 20px 50px rgba(0,0,0,.45); }
     .hud .rd { position:absolute; left:44px; top:30px; font:400 50px "Lilita One",sans-serif; color:#ffe14a; white-space:nowrap; }
     .hud .rd span { position:absolute; left:0; top:0; opacity:0; }
@@ -48,7 +48,7 @@ __CSS__
       <div id="s01-fl" class="fl"></div>
       __SP__
       <div id="s01-hud" class="hud">
-        <div class="rd"><span id="s01-r0">RUNDE 1/3 · schwer</span><span id="s01-r1">RUNDE 2/3 · schwerer</span><span id="s01-r2">RUNDE 3/3 · PROFI · 5 Sek.!</span></div>
+        <div class="rd"><span id="s01-r0">RUNDE 1/3 · 60+ Namen</span><span id="s01-r1">RUNDE 2/3 · schwerer</span><span id="s01-r2">RUNDE 3/3 · PROFI · 5 Sek.!</span></div>
         <div class="fn"><span id="s01-f0">🔎 __N0__</span><span id="s01-f1">🔎 __N1__</span><span id="s01-f2">🔎 __N2__</span></div>
         <div class="tm">__DIGS__</div>
         <div class="tb"><i id="s01-tb"></i></div>
@@ -57,6 +57,9 @@ __CSS__
       <div id="s01-ok" class="ok">✅ GEFUNDEN?</div>
       <div id="s01-sc" class="sc"><div class="q">Wie viele hast<br>du geschafft?</div><div class="row"><span>0/3</span><span>1/3</span><span>2/3</span><span>3/3</span></div></div>
       <div id="s01-ct" class="cta3">💬 SCHREIB'S IN DIE KOMMENTARE</div>
+      <div id="s01-fq" class="sc"><div class="q">Noch nicht<br>dabei? 🏝️</div></div>
+      <div id="s01-fb" class="cta3" style="top:1130px;font-size:66px;background:linear-gradient(135deg,#22b35a,#2fb3a0)">➕ FOLGEN = EINZIEHEN 🏠</div>
+      <div id="s01-fs" class="ms" style="top:1320px;font-size:46px">Jeder Follower bekommt eine Hütte<br>mit seinem @Namen</div>
       <div id="s01-ms" class="ms">🔎 Deinen Namen suchen: muscheltal.de</div>
     </div>
   </div>
@@ -91,9 +94,9 @@ __CSS__
         tl.set("#s01-d" + k + "-0", { opacity: 0 }, nx);
         tl.fromTo("#s01-tb", { scaleX: 1 }, { scaleX: 0, duration: t1 - t0, ease: "none", immediateRender: false }, t0);
         // Auflösung: Zoom auf den Namen + Kreis
-        const c = CH[k], sx = 2.8;
+        const c = CH[k], sx = c.z || 2.8;
         SLAM("#s01-zt", t1 - .05); OUT("#s01-zt", t1 + .55);
-        tl.to(im, { scale: sx, transformOrigin: c.x + "px " + c.y + "px", x: (540 - c.x), y: (1000 - c.y), duration: .55, ease: "power3.inOut" }, t1 + .15);
+        tl.to(im, { scale: sx, transformOrigin: c.x + "px " + c.y + "px", x: Math.min(c.x * (sx - 1), Math.max(1080 - c.x - (1080 - c.x) * sx, 540 - c.x)), y: Math.min(c.y * (sx - 1), Math.max(1920 - c.y - (1920 - c.y) * sx, 1000 - c.y)), duration: .55, ease: "power3.inOut" }, t1 + .15);
         tl.fromTo(rg, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, t1 + .55);
         tl.fromTo(rg, { scale: 1 }, { scale: 1.07, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, t1 + .9);
         FLASH(t1 + .55, .3); SHAKE(t1 + .55); BURST(t1 + .6, "540px", "1000px");
@@ -107,6 +110,10 @@ __CSS__
       IN("#s01-ct", D.kom - .05, { y: 40 }); BURST(D.kom, "540px", "1470px");
       tl.fromTo("#s01-ct", { scale: 1 }, { scale: 1.05, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.kom + .35);
       IN("#s01-ms", D.kom + .6, { y: 20 });
+      OUT(["#s01-sc", "#s01-ct"], D.fo);
+      IN("#s01-fq", D.fo, { y: 40 }); SLAM("#s01-fb", D.fm - .05); FLASH(D.fm, .3); BURST(D.fm, "540px", "1200px");
+      tl.fromTo("#s01-fb", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, D.fm + .35);
+      IN("#s01-fs", D.fe - .1, { y: 20 });
       window.__timelines["s01"] = tl;
     })();
   </script>
@@ -114,7 +121,7 @@ __CSS__
 """
 SP=''.join(f'<span class="sp" id="s01-sp{k}">{e}</span>' for k,e in enumerate('✨⭐✨🎉✨⭐✨🎉'))
 html=html.replace('__CSS__',CSS).replace('__SP__',SP).replace('__IMGS__',imgs).replace('__DIGS__',digs).replace('__DATA__',json.dumps(D,ensure_ascii=False))
-for k,c in enumerate(C): html=html.replace(f'__N{k}__',c['name'])
+for k,c in enumerate(C): html=html.replace(f'<span id="s01-f{k}">',f'<span id="s01-f{k}" style="font-size:{82 if len(c["name"])<=11 else 66}px">').replace(f'__N{k}__',c['name'])
 (P/'scenes/s01.html').write_text(html)
 # sfx
 sf=[{'name':'amb_wellen','at':'s01+0','volume':.25},{'name':'impact-bass-1','at':'s01+0','volume':.45}]
@@ -122,6 +129,6 @@ for k,(a,t0,t1) in enumerate(R):
     if k: sf.append({'name':'whoosh-short','at':f's01+{a:.2f}','volume':.45})
     for s in range(round(t1-t0)): sf.append({'name':'tick','at':f's01+{t0+s:.2f}','volume':.5 if t1-t0-s>3 else .7})
     sf+= [{'name':'bell','at':f's01+{t1+.55:.2f}','volume':.45},{'name':'impact-bass-1','at':f's01+{t1+.55:.2f}','volume':.4},{'name':'sparkle','at':f's01+{t1+.6:.2f}','volume':.3}]
-sf+= [{'name':'fs_pop','at':f's01+{D["cta"]:.2f}','volume':.35},{'name':'sparkle','at':f's01+{D["kom"]:.2f}','volume':.4}]
+sf+= [{'name':'fs_pop','at':f's01+{D["cta"]:.2f}','volume':.35},{'name':'sparkle','at':f's01+{D["kom"]:.2f}','volume':.4},{'name':'impact-bass-1','at':f's01+{D["fm"]:.2f}','volume':.4},{'name':'sparkle','at':f's01+{D["fm"]:.2f}','volume':.4}]
 S['scenes'][0]['sfx']=sf;(P/'script.json').write_text(json.dumps(S,ensure_ascii=False,indent=2))
 print('Szene ok',R,END)

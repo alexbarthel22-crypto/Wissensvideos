@@ -1,5 +1,5 @@
 {
- "duration": 30.21,
+ "duration": 34.16,
  "lines": [
   {
    "scene": "s01",
@@ -359,6 +359,111 @@
    "spoken": "[excited] Wie viele hast du geschafft? Schreib's in die Kommentare!",
    "start": 27.3,
    "end": 29.71
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 30.18,
+     "end": 30.409
+    },
+    {
+     "display": "nicht",
+     "spoken": "nicht",
+     "color": null,
+     "group": 0,
+     "start": 30.409,
+     "end": 30.646
+    },
+    {
+     "display": "dabei?",
+     "spoken": "dabei?",
+     "color": null,
+     "group": 0,
+     "start": 30.646,
+     "end": 31.08
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "y",
+     "group": 0,
+     "start": 31.28,
+     "end": 31.513
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 31.513,
+     "end": 31.739
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 31.739,
+     "end": 31.94
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 32.14,
+     "end": 32.387
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 32.387,
+     "end": 32.626
+    },
+    {
+     "display": "ziehst",
+     "spoken": "ziehst",
+     "color": null,
+     "group": 0,
+     "start": 32.626,
+     "end": 32.9
+    },
+    {
+     "display": "auch",
+     "spoken": "auch",
+     "color": null,
+     "group": 0,
+     "start": 32.9,
+     "end": 33.156
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 33.156,
+     "end": 33.413
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": "y",
+     "group": 0,
+     "start": 33.413,
+     "end": 33.66
+    }
+   ],
+   "spoken": "[excited] Noch nicht dabei? Folg mir – und du ziehst auch hier ein!",
+   "start": 30.18,
+   "end": 33.66
   }
  ]
 }

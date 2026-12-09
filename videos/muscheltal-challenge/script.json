@@ -206,6 +206,16 @@
           "name": "sparkle",
           "at": "s01+28.49",
           "volume": 0.4
+        },
+        {
+          "name": "impact-bass-1",
+          "at": "s01+31.28",
+          "volume": 0.4
+        },
+        {
+          "name": "sparkle",
+          "at": "s01+31.28",
+          "volume": 0.4
         }
       ],
       "lines": [
@@ -250,6 +260,12 @@
           "text": "Wie viele hast *y:du geschafft? Schreib's in die *y:Kommentare!",
           "pause": 0.35,
           "tag": "[excited]"
+        },
+        {
+          "id": "L8",
+          "text": "Noch nicht dabei? *y:Folg mir – und du ziehst auch hier *y:ein!",
+          "pause": 0.25,
+          "tag": "[excited]"
         }
       ]
     }
@@ -257,24 +273,30 @@
   "challenge": [
     {
       "img": "assets/img/r1.jpg",
-      "name": "@hrv.bln",
-      "x": 192,
-      "y": 975,
-      "w": 110
+      "name": "@t1m_tull_prvt",
+      "x": 130,
+      "y": 997,
+      "w": 150,
+      "h": 46,
+      "z": 2.6
     },
     {
       "img": "assets/img/r2.jpg",
-      "name": "@uma.maisa5",
-      "x": 657,
-      "y": 1314,
-      "w": 150
+      "name": "@oskar.kch",
+      "x": 692,
+      "y": 690,
+      "w": 80,
+      "h": 30,
+      "z": 3.4
     },
     {
       "img": "assets/img/r3.jpg",
-      "name": "@prvt_4ia",
-      "x": 310,
-      "y": 1176,
-      "w": 112
+      "name": "@finja.0004",
+      "x": 205,
+      "y": 680,
+      "w": 80,
+      "h": 28,
+      "z": 3.6
     }
   ]
 }
