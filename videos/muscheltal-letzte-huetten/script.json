@@ -1,0 +1,201 @@
+{
+ "voice": "ElevenLabs Markus (IeQubAjK1ujbppIdhJw4), eleven_v3 mit Regie-Tags, Tempo 1.15 – eine Generation",
+ "lead_in": 0.0,
+ "bg": "#0e6f8f",
+ "captions": {
+  "pop": true,
+  "left": 60,
+  "right": 190,
+  "size": 88,
+  "bars": true,
+  "color": "#ffffff",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#e8467c",
+   "#2fb3a0"
+  ],
+  "top": 262,
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }",
+  "off_scenes": [],
+  "off_until": 0
+ },
+ "loudness": -11,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/suedsee-xmas.wav",
+  "volume": 1
+ },
+ "title": "Muschel-Tal – Nur noch 72 Hütten frei (~35 s)",
+ "notes": "9.12.: Nach Muster des erfolgreichsten Videos (7.11.): Geschenk/Angebot, Knappheit (72 frei bis 1.000 = Spielstart, 928 laut Nutzer), Hütte Nr. 929 frei, erste 1.000 bekommen Vorteile, Abstimmung Name der nächsten Insel in den Kommentaren.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.0,
+   "lines": [
+    {
+     "id": "L1",
+     "pause": 0,
+     "text": "[excited] *r:Nur noch *y:72|zweiundsiebzig Hütten frei!"
+    },
+    {
+     "id": "L2",
+     "pause": 0.3,
+     "text": "[excited] Dann sind wir *y:1.000|tausend – / und Muschel-Tal / wird ein *y:Spiel!"
+    },
+    {
+     "id": "L3",
+     "pause": 0.35,
+     "text": "[excited] So bekommst *g:du eine: / Du folgst mir – / und hier steht *y:dein Name."
+    },
+    {
+     "id": "L4",
+     "pause": 0.3,
+     "text": "[excited] Deine eigene *g:Hütte, / mitten in der *y:Südsee!"
+    },
+    {
+     "id": "L5",
+     "pause": 0.35,
+     "text": "[excited] Die ersten *y:1.000|tausend / sind beim *p:Spielstart dabei / und bekommen *y:Vorteile!"
+    },
+    {
+     "id": "L6",
+     "pause": 0.35,
+     "text": "[excited] Hütte *y:929|neunhundertneunundzwanzig / ist noch *g:frei. / Wer schnappt sie sich?"
+    },
+    {
+     "id": "L7",
+     "pause": 0.35,
+     "text": "[excited] Und *p:ihr entscheidet: / Wie soll die *y:nächste Insel heißen? / Schreibt's in die *y:Kommentare!"
+    },
+    {
+     "id": "L8",
+     "pause": 0.3,
+     "text": "[excited] Der *g:Top-Kommentar *g:gewinnt!"
+    },
+    {
+     "id": "L9",
+     "pause": 0.35,
+     "text": "[excited] *p:Folg mir – / bevor *r:alle Hütten weg sind!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "amb_wellen",
+     "at": "s01+0",
+     "volume": 0.22
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+0",
+     "volume": 0.5
+    },
+    {
+     "name": "zap-sting",
+     "at": "s01+0.05",
+     "volume": 0.35
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+1.03",
+     "volume": 0.45
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+2.79",
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+6.95",
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+11.18",
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+14.84",
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+19.54",
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+23.64",
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+31.61",
+     "volume": 0.4
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+6.12",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+8.65",
+     "volume": 0.45
+    },
+    {
+     "name": "magic-kurz",
+     "at": "s01+10.34",
+     "volume": 0.4
+    },
+    {
+     "name": "chime",
+     "at": "s01+18.44",
+     "volume": 0.4
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+18.44",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+20.4",
+     "volume": 0.4
+    },
+    {
+     "name": "zap-sting",
+     "at": "s01+21.91",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+24.37",
+     "volume": 0.35
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+30.66",
+     "volume": 0.4
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+32.08",
+     "volume": 0.4
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+33.99",
+     "volume": 0.35
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

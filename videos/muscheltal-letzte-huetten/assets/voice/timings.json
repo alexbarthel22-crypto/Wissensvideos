@@ -1,0 +1,710 @@
+{
+ "duration": 34.93,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Nur",
+     "spoken": "Nur",
+     "color": "r",
+     "group": 0,
+     "start": 0.608,
+     "end": 0.815
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 0.815,
+     "end": 1.03
+    },
+    {
+     "display": "72",
+     "spoken": "zweiundsiebzig",
+     "color": "y",
+     "group": 0,
+     "start": 1.03,
+     "end": 1.69
+    },
+    {
+     "display": "Hütten",
+     "spoken": "Hütten",
+     "color": null,
+     "group": 0,
+     "start": 1.69,
+     "end": 2.105
+    },
+    {
+     "display": "frei!",
+     "spoken": "frei!",
+     "color": null,
+     "group": 0,
+     "start": 2.105,
+     "end": 2.32
+    }
+   ],
+   "spoken": "[excited] Nur noch zweiundsiebzig Hütten frei!",
+   "start": 0.0,
+   "end": 2.32
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 3.28,
+     "end": 3.435
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 3.435,
+     "end": 3.59
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 0,
+     "start": 3.59,
+     "end": 3.74
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 3.74,
+     "end": 4.046
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 4.046,
+     "end": 4.18
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 4.36,
+     "end": 4.65
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 1,
+     "start": 4.65,
+     "end": 5.53
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 2,
+     "start": 5.53,
+     "end": 5.83
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 2,
+     "start": 5.83,
+     "end": 6.12
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "y",
+     "group": 2,
+     "start": 6.12,
+     "end": 6.43
+    }
+   ],
+   "spoken": "[excited] Dann sind wir tausend – und Muschel-Tal wird ein Spiel!",
+   "start": 2.84,
+   "end": 6.43
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "So",
+     "spoken": "So",
+     "color": null,
+     "group": 0,
+     "start": 7.407,
+     "end": 7.541
+    },
+    {
+     "display": "bekommst",
+     "spoken": "bekommst",
+     "color": null,
+     "group": 0,
+     "start": 7.541,
+     "end": 7.828
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": "g",
+     "group": 0,
+     "start": 7.828,
+     "end": 7.962
+    },
+    {
+     "display": "eine:",
+     "spoken": "eine:",
+     "color": null,
+     "group": 0,
+     "start": 7.962,
+     "end": 8.23
+    },
+    {
+     "display": "Du",
+     "spoken": "Du",
+     "color": null,
+     "group": 1,
+     "start": 8.43,
+     "end": 8.651
+    },
+    {
+     "display": "folgst",
+     "spoken": "folgst",
+     "color": null,
+     "group": 1,
+     "start": 8.651,
+     "end": 8.905
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 1,
+     "start": 8.905,
+     "end": 9.135
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 9.135,
+     "end": 9.34
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 9.54,
+     "end": 9.733
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 2,
+     "start": 9.733,
+     "end": 9.932
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 2,
+     "start": 9.932,
+     "end": 10.139
+    },
+    {
+     "display": "dein",
+     "spoken": "dein",
+     "color": "y",
+     "group": 2,
+     "start": 10.139,
+     "end": 10.338
+    },
+    {
+     "display": "Name.",
+     "spoken": "Name.",
+     "color": null,
+     "group": 2,
+     "start": 10.338,
+     "end": 10.71
+    }
+   ],
+   "spoken": "[excited] So bekommst du eine: Du folgst mir – und hier steht dein Name.",
+   "start": 7.0,
+   "end": 10.71
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Deine",
+     "spoken": "Deine",
+     "color": null,
+     "group": 0,
+     "start": 11.608,
+     "end": 11.862
+    },
+    {
+     "display": "eigene",
+     "spoken": "eigene",
+     "color": null,
+     "group": 0,
+     "start": 11.862,
+     "end": 12.236
+    },
+    {
+     "display": "Hütte,",
+     "spoken": "Hütte,",
+     "color": "g",
+     "group": 0,
+     "start": 12.236,
+     "end": 12.49
+    },
+    {
+     "display": "mitten",
+     "spoken": "mitten",
+     "color": null,
+     "group": 1,
+     "start": 12.69,
+     "end": 13.237
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 13.237,
+     "end": 13.5
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 13.5,
+     "end": 13.773
+    },
+    {
+     "display": "Südsee!",
+     "spoken": "Südsee!",
+     "color": "y",
+     "group": 1,
+     "start": 13.773,
+     "end": 14.32
+    }
+   ],
+   "spoken": "[excited] Deine eigene Hütte, mitten in der Südsee!",
+   "start": 11.23,
+   "end": 14.32
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 15.464,
+     "end": 15.66
+    },
+    {
+     "display": "ersten",
+     "spoken": "ersten",
+     "color": null,
+     "group": 0,
+     "start": 15.66,
+     "end": 16.052
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 16.052,
+     "end": 16.451
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 1,
+     "start": 16.451,
+     "end": 16.654
+    },
+    {
+     "display": "beim",
+     "spoken": "beim",
+     "color": null,
+     "group": 1,
+     "start": 16.654,
+     "end": 16.857
+    },
+    {
+     "display": "Spielstart",
+     "spoken": "Spielstart",
+     "color": "p",
+     "group": 1,
+     "start": 16.857,
+     "end": 17.277
+    },
+    {
+     "display": "dabei",
+     "spoken": "dabei",
+     "color": null,
+     "group": 1,
+     "start": 17.277,
+     "end": 17.662
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 17.662,
+     "end": 17.858
+    },
+    {
+     "display": "bekommen",
+     "spoken": "bekommen",
+     "color": null,
+     "group": 2,
+     "start": 17.858,
+     "end": 18.439
+    },
+    {
+     "display": "Vorteile!",
+     "spoken": "Vorteile!",
+     "color": "y",
+     "group": 2,
+     "start": 18.439,
+     "end": 19.02
+    }
+   ],
+   "spoken": "[excited] Die ersten tausend sind beim Spielstart dabei und bekommen Vorteile!",
+   "start": 14.89,
+   "end": 19.02
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 0,
+     "start": 20.073,
+     "end": 20.396
+    },
+    {
+     "display": "929",
+     "spoken": "neunhundertneunundzwanzig",
+     "color": "y",
+     "group": 0,
+     "start": 20.396,
+     "end": 21.574
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 21.574,
+     "end": 21.739
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 1,
+     "start": 21.739,
+     "end": 21.909
+    },
+    {
+     "display": "frei.",
+     "spoken": "frei.",
+     "color": "g",
+     "group": 1,
+     "start": 21.909,
+     "end": 22.08
+    },
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 2,
+     "start": 22.26,
+     "end": 22.464
+    },
+    {
+     "display": "schnappt",
+     "spoken": "schnappt",
+     "color": null,
+     "group": 2,
+     "start": 22.464,
+     "end": 22.705
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 2,
+     "start": 22.705,
+     "end": 22.909
+    },
+    {
+     "display": "sich?",
+     "spoken": "sich?",
+     "color": null,
+     "group": 2,
+     "start": 22.909,
+     "end": 23.12
+    }
+   ],
+   "spoken": "[excited] Hütte neunhundertneunundzwanzig ist noch frei. Wer schnappt sie sich?",
+   "start": 19.59,
+   "end": 23.12
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 24.096,
+     "end": 24.235
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": "p",
+     "group": 0,
+     "start": 24.235,
+     "end": 24.374
+    },
+    {
+     "display": "entscheidet:",
+     "spoken": "entscheidet:",
+     "color": null,
+     "group": 0,
+     "start": 24.374,
+     "end": 24.8
+    },
+    {
+     "display": "Wie",
+     "spoken": "Wie",
+     "color": null,
+     "group": 1,
+     "start": 25.0,
+     "end": 25.216
+    },
+    {
+     "display": "soll",
+     "spoken": "soll",
+     "color": null,
+     "group": 1,
+     "start": 25.216,
+     "end": 25.439
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 25.439,
+     "end": 25.655
+    },
+    {
+     "display": "nächste",
+     "spoken": "nächste",
+     "color": "y",
+     "group": 1,
+     "start": 25.655,
+     "end": 26.094
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 1,
+     "start": 26.094,
+     "end": 26.518
+    },
+    {
+     "display": "heißen?",
+     "spoken": "heißen?",
+     "color": null,
+     "group": 1,
+     "start": 26.518,
+     "end": 26.95
+    },
+    {
+     "display": "Schreibt's",
+     "spoken": "Schreibt's",
+     "color": null,
+     "group": 2,
+     "start": 27.15,
+     "end": 27.37
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 2,
+     "start": 27.37,
+     "end": 27.545
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 27.545,
+     "end": 27.727
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": "y",
+     "group": 2,
+     "start": 27.727,
+     "end": 28.44
+    }
+   ],
+   "spoken": "[excited] Und ihr entscheidet: Wie soll die nächste Insel heißen? Schreibt's in die Kommentare!",
+   "start": 23.69,
+   "end": 28.44
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Der",
+     "spoken": "Der",
+     "color": null,
+     "group": 0,
+     "start": 29.586,
+     "end": 29.8
+    },
+    {
+     "display": "Top-Kommentar",
+     "spoken": "Top-Kommentar",
+     "color": "g",
+     "group": 0,
+     "start": 29.8,
+     "end": 30.655
+    },
+    {
+     "display": "gewinnt!",
+     "spoken": "gewinnt!",
+     "color": "g",
+     "group": 0,
+     "start": 30.655,
+     "end": 31.09
+    }
+   ],
+   "spoken": "[excited] Der Top-Kommentar gewinnt!",
+   "start": 28.96,
+   "end": 31.09
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 0,
+     "start": 32.08,
+     "end": 32.229
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 32.229,
+     "end": 32.372
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 32.372,
+     "end": 32.5
+    },
+    {
+     "display": "bevor",
+     "spoken": "bevor",
+     "color": null,
+     "group": 1,
+     "start": 32.7,
+     "end": 33.129
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": "r",
+     "group": 1,
+     "start": 33.129,
+     "end": 33.549
+    },
+    {
+     "display": "Hütten",
+     "spoken": "Hütten",
+     "color": null,
+     "group": 1,
+     "start": 33.549,
+     "end": 33.986
+    },
+    {
+     "display": "weg",
+     "spoken": "weg",
+     "color": null,
+     "group": 1,
+     "start": 33.986,
+     "end": 34.204
+    },
+    {
+     "display": "sind!",
+     "spoken": "sind!",
+     "color": null,
+     "group": 1,
+     "start": 34.204,
+     "end": 34.43
+    }
+   ],
+   "spoken": "[excited] Folg mir – bevor alle Hütten weg sind!",
+   "start": 31.66,
+   "end": 34.43
+  }
+ ]
+}
