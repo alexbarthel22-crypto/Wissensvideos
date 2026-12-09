@@ -1,0 +1,637 @@
+{
+ "duration": 29.04,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Vor",
+     "spoken": "Vor",
+     "color": null,
+     "group": 0,
+     "start": 0.485,
+     "end": 0.65
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 0,
+     "start": 0.65,
+     "end": 0.975
+    },
+    {
+     "display": "Monat",
+     "spoken": "Monat",
+     "color": null,
+     "group": 0,
+     "start": 0.975,
+     "end": 1.3
+    },
+    {
+     "display": "hab",
+     "spoken": "hab",
+     "color": null,
+     "group": 1,
+     "start": 1.3,
+     "end": 1.466
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 1,
+     "start": 1.466,
+     "end": 1.631
+    },
+    {
+     "display": "meinen",
+     "spoken": "meinen",
+     "color": null,
+     "group": 1,
+     "start": 1.631,
+     "end": 1.962
+    },
+    {
+     "display": "Followern",
+     "spoken": "Followern",
+     "color": null,
+     "group": 1,
+     "start": 1.962,
+     "end": 2.459
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 2.459,
+     "end": 2.778
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": "y",
+     "group": 2,
+     "start": 2.778,
+     "end": 3.103
+    },
+    {
+     "display": "gekauft!",
+     "spoken": "gekauft!",
+     "color": "y",
+     "group": 2,
+     "start": 3.103,
+     "end": 3.44
+    }
+   ],
+   "spoken": "[excited] Vor einem Monat hab ich meinen Followern eine Insel gekauft!",
+   "start": 0.0,
+   "end": 3.44
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Jeder,",
+     "spoken": "Jeder,",
+     "color": null,
+     "group": 0,
+     "start": 4.545,
+     "end": 4.937
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 4.937,
+     "end": 5.137
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 5.137,
+     "end": 5.336
+    },
+    {
+     "display": "folgt,",
+     "spoken": "folgt,",
+     "color": null,
+     "group": 0,
+     "start": 5.336,
+     "end": 5.55
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 1,
+     "start": 5.55,
+     "end": 5.957
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 5.957,
+     "end": 6.164
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 6.164,
+     "end": 6.364
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": "y",
+     "group": 1,
+     "start": 6.364,
+     "end": 6.57
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 6.57,
+     "end": 6.749
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 6.749,
+     "end": 6.948
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 2,
+     "start": 6.948,
+     "end": 7.348
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": "g",
+     "group": 2,
+     "start": 7.348,
+     "end": 7.74
+    }
+   ],
+   "spoken": "[excited] Jeder, der mir folgt, bekommt hier ein Haus – mit seinem Namen.",
+   "start": 3.96,
+   "end": 7.74
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Heute",
+     "spoken": "Heute",
+     "color": null,
+     "group": 0,
+     "start": 8.761,
+     "end": 9.098
+    },
+    {
+     "display": "wohnen",
+     "spoken": "wohnen",
+     "color": null,
+     "group": 0,
+     "start": 9.098,
+     "end": 9.44
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 9.44,
+     "end": 9.617
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 1,
+     "start": 9.617,
+     "end": 9.801
+    },
+    {
+     "display": "928",
+     "spoken": "neunhundertachtundzwanzig",
+     "color": "y",
+     "group": 1,
+     "start": 9.801,
+     "end": 11.024
+    },
+    {
+     "display": "Leute!",
+     "spoken": "Leute!",
+     "color": null,
+     "group": 1,
+     "start": 11.024,
+     "end": 11.36
+    }
+   ],
+   "spoken": "[excited] Heute wohnen hier schon neunhundertachtundzwanzig Leute!",
+   "start": 8.26,
+   "end": 11.36
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 12.3,
+     "end": 12.444
+    },
+    {
+     "display": "Haupt-Insel",
+     "spoken": "Haupt-Insel",
+     "color": "p",
+     "group": 0,
+     "start": 12.444,
+     "end": 12.88
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 12.88,
+     "end": 13.023
+    },
+    {
+     "display": "voll",
+     "spoken": "voll",
+     "color": "r",
+     "group": 0,
+     "start": 13.023,
+     "end": 13.172
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 13.172,
+     "end": 13.3
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 1,
+     "start": 13.5,
+     "end": 13.722
+    },
+    {
+     "display": "zieht",
+     "spoken": "zieht",
+     "color": null,
+     "group": 1,
+     "start": 13.722,
+     "end": 13.943
+    },
+    {
+     "display": "man",
+     "spoken": "man",
+     "color": null,
+     "group": 1,
+     "start": 13.943,
+     "end": 14.15
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 2,
+     "start": 14.15,
+     "end": 14.35
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 14.35,
+     "end": 14.557
+    },
+    {
+     "display": "Kokos-Küste.",
+     "spoken": "Kokos-Küste.",
+     "color": "y",
+     "group": 2,
+     "start": 14.557,
+     "end": 15.37
+    }
+   ],
+   "spoken": "[excited] Die Haupt-Insel ist voll – jetzt zieht man an die Kokos-Küste.",
+   "start": 11.88,
+   "end": 15.37
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 16.549,
+     "end": 16.774
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 16.774,
+     "end": 16.999
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 16.999,
+     "end": 17.457
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 17.457,
+     "end": 17.691
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 1,
+     "start": 17.691,
+     "end": 18.374
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 18.374,
+     "end": 18.599
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "y",
+     "group": 1,
+     "start": 18.599,
+     "end": 18.84
+    }
+   ],
+   "spoken": "[excited] Und bei tausend wird Muschel-Tal ein Spiel!",
+   "start": 15.89,
+   "end": 18.84
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Nur",
+     "spoken": "Nur",
+     "color": null,
+     "group": 0,
+     "start": 19.884,
+     "end": 20.063
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 20.063,
+     "end": 20.248
+    },
+    {
+     "display": "72",
+     "spoken": "zweiundsiebzig",
+     "color": "r",
+     "group": 0,
+     "start": 20.248,
+     "end": 20.817
+    },
+    {
+     "display": "Hütten",
+     "spoken": "Hütten",
+     "color": null,
+     "group": 0,
+     "start": 20.817,
+     "end": 21.175
+    },
+    {
+     "display": "frei.",
+     "spoken": "frei.",
+     "color": null,
+     "group": 0,
+     "start": 21.175,
+     "end": 21.36
+    }
+   ],
+   "spoken": "[excited] Nur noch zweiundsiebzig Hütten frei.",
+   "start": 19.36,
+   "end": 21.36
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 22.303,
+     "end": 22.431
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 22.431,
+     "end": 22.558
+    },
+    {
+     "display": "entscheidet:",
+     "spoken": "entscheidet:",
+     "color": null,
+     "group": 0,
+     "start": 22.558,
+     "end": 22.95
+    },
+    {
+     "display": "Wie",
+     "spoken": "Wie",
+     "color": null,
+     "group": 1,
+     "start": 23.15,
+     "end": 23.33
+    },
+    {
+     "display": "soll",
+     "spoken": "soll",
+     "color": null,
+     "group": 1,
+     "start": 23.33,
+     "end": 23.517
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 23.517,
+     "end": 23.698
+    },
+    {
+     "display": "nächste",
+     "spoken": "nächste",
+     "color": "y",
+     "group": 1,
+     "start": 23.698,
+     "end": 24.065
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 1,
+     "start": 24.065,
+     "end": 24.419
+    },
+    {
+     "display": "heißen?",
+     "spoken": "heißen?",
+     "color": null,
+     "group": 1,
+     "start": 24.419,
+     "end": 24.78
+    },
+    {
+     "display": "Schreibt's",
+     "spoken": "Schreibt's",
+     "color": null,
+     "group": 2,
+     "start": 24.98,
+     "end": 25.212
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 2,
+     "start": 25.212,
+     "end": 25.397
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 25.397,
+     "end": 25.588
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": "y",
+     "group": 2,
+     "start": 25.588,
+     "end": 26.34
+    }
+   ],
+   "spoken": "[excited] Und ihr entscheidet: Wie soll die nächste Insel heißen? Schreibt's in die Kommentare!",
+   "start": 21.93,
+   "end": 26.34
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 0,
+     "start": 27.185,
+     "end": 27.3
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 27.3,
+     "end": 27.411
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 27.411,
+     "end": 27.51
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 27.71,
+     "end": 27.983
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": null,
+     "group": 1,
+     "start": 27.983,
+     "end": 28.267
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": "y",
+     "group": 1,
+     "start": 28.267,
+     "end": 28.54
+    }
+   ],
+   "spoken": "[excited] Folg mir – und zieh ein!",
+   "start": 26.86,
+   "end": 28.54
+  }
+ ]
+}
