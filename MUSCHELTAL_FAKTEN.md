@@ -835,3 +835,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Zahlen: **928 Bewohner** (Zahl vom Nutzer; einwohner.csv/Karte noch 853) → **noch 72 Hütten frei** bis 1.000; **Hütte Nr. 929 frei**. Spiel startet bei 1.000; **die ersten 1.000 sind beim Spielstart dabei und bekommen Vorteile** (bestehende Aussage).
 - **Abstimmung:** „Wie soll die nächste Insel heißen? Der Top-Kommentar gewinnt!“ → Name der nächsten Insel (ab 2.001) kommt aus dem Top-Kommentar. ⚠️ Homepage: Inseln heißen dort noch „???“ – nach der Abstimmung umbenennen.
 - Bild: echte Homepage-Karte, freier Platz auf der Kokos-Küste mit eingeblendetem Schild „@dein.name“ / „HÜTTE NR. 929 · FREI!“ (Overlay, nicht auf der Homepage).
+
+## Video „Ich hab euch eine Insel gekauft – heute 928“ (9.12., `videos/muscheltal-insel-gekauft-2/`, ca. 30 s)
+- Ursprungsgeschichte neu erzählt (Muster des 7.11.-Videos) für Leute, die Muschel-Tal nicht kennen: „Vor einem Monat hab ich meinen Followern eine Insel gekauft“, Folgen = Haus mit Namen, heute 928 (Nutzer; einwohner.csv 9.12. nachmittags: 927 = 506 + 421), Haupt-Insel voll → Kokos-Küste, Spiel bei 1.000, noch 72 frei, Abstimmung „Wie soll die nächste Insel heißen? Top-Kommentar gewinnt“ (wie im Video „Nur noch 72 Hütten frei“).
