@@ -6,14 +6,6 @@
    "id": "L1",
    "words": [
     {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 0.0,
-     "end": 0.377
-    },
-    {
      "display": "Das",
      "spoken": "Das",
      "color": null,
@@ -111,14 +103,6 @@
    "id": "L2",
    "words": [
     {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 4.44,
-     "end": 4.92
-    },
-    {
      "display": "Hier",
      "spoken": "Hier",
      "color": null,
@@ -200,14 +184,6 @@
    "id": "L3",
    "words": [
     {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 8.91,
-     "end": 9.209
-    },
-    {
      "display": "In",
      "spoken": "In",
      "color": null,
@@ -256,14 +232,6 @@
    "scene": "s01",
    "id": "L4",
    "words": [
-    {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 11.44,
-     "end": 11.83
-    },
     {
      "display": "Unten",
      "spoken": "Unten",
@@ -354,14 +322,6 @@
    "id": "L5",
    "words": [
     {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 16.14,
-     "end": 16.488
-    },
-    {
      "display": "Ganz",
      "spoken": "Ganz",
      "color": null,
@@ -435,14 +395,6 @@
    "id": "L6",
    "words": [
     {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 19.69,
-     "end": 20.285
-    },
-    {
      "display": "Und",
      "spoken": "Und",
      "color": null,
@@ -515,14 +467,6 @@
    "scene": "s01",
    "id": "L7",
    "words": [
-    {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 23.5,
-     "end": 24.052
-    },
     {
      "display": "Über",
      "spoken": "Über",
@@ -636,14 +580,6 @@
    "scene": "s01",
    "id": "L8",
    "words": [
-    {
-     "display": "[excited]",
-     "spoken": "[excited]",
-     "color": null,
-     "group": 0,
-     "start": 29.67,
-     "end": 30.05
-    },
     {
      "display": "Folg",
      "spoken": "Folg",
