@@ -842,3 +842,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Neue Bewohner“ (9.12.)
 - Zeigt die 8 neuesten Einträge aus `einwohner.csv` (Kokos-Küste, Hütten Nr. 919–927, außer 922): @emely62584 (927), @.m1ssed.calls1 (926), @2234678m (925), @ambra7455 (924), @halim6940 (923), @alexanderw176 (921), @tim_grigorskiy (920), @kathrin.kargol (919).
 - Balken 927 / 1.000 = CSV-Stand 9.12. (506 + 421). Gesprochen „Schon über 920 Bewohner“.
+
+## Video „Goldene Hütte für Nr. 1.000“ A/B (9.12., Posting 10.12.)
+- Homepage: goldene Kokos-Hütte auf der Kokos-Küste „✨ Reserviert · Nr. 1.000“ – „Hier zieht der 1.000. Bewohner … ein“. Video: „Diese goldene Hütte bekommt mein 1.000. Follower!“, „gibt es nur einmal“.
+- Zahlen: 927 Bewohner (CSV 9.12.), „noch 73“. ⚠️ Wenn am 10.12. mehr Follower da sind, stimmt „noch 73“ nicht mehr genau.
+- Version A: Hook goldene Hütte zuerst; Version B: Hook „Noch 73 Follower – dann passiert das hier!“ mit Balken 927/1.000.

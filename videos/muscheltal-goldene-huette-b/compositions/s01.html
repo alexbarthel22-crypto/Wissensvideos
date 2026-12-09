@@ -145,10 +145,10 @@
         tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);
         tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
       tl.set("#s01-fl", { opacity: 0 }, 0);
-      const GOLD = (t) => { SLAM("#s01-gc", t); FLASH(t + .05, .4); SHAKE(t + .05); BURST(t + .1, "1050px");
+      const GOLD = (t) => { SLAM("#s01-gc", t); FLASH(t + .05, .4); SHAKE(t + .05); BURST(t + .1, "880px");
         tl.fromTo("#s01-gc", { scale: 1 }, { scale: 1.06, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, t + .4); };
       if (D.V === "a") {
-        tl.set("#s01-gc", { opacity: 1 }, 0); tl.fromTo("#s01-gc", { scale: 1.5, rotation: -10 }, { scale: 1, rotation: -2, duration: .3, ease: "back.out(2.5)" }, 0); SHAKE(.05); BURST(.1, "1050px");
+        tl.set("#s01-gc", { opacity: 1 }, 0); tl.fromTo("#s01-gc", { scale: 1.5, rotation: -10 }, { scale: 1, rotation: -2, duration: .3, ease: "back.out(2.5)" }, 0); SHAKE(.05); BURST(.1, "880px");
         tl.fromTo("#s01-gc", { scale: 1 }, { scale: 1.06, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .5);
         FLASH(D.f1k, .35); tl.fromTo("#s01-gc i", { scale: 1 }, { scale: 1.2, duration: .14, yoyo: true, repeat: 1, immediateRender: false }, D.f1k);
         OUT("#s01-gc", D.L.L2[0] + .1);
@@ -181,7 +181,7 @@
       tl.fromTo("#s01-e1", { opacity: 0, scale: 2.8 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, D.em - .05); SHAKE(D.em); FLASH(D.em, .3);
       OUT("#s01-e1", D.L.L6[0]);
       // Schluss
-      SLAM("#s01-ct", D.f9 - .05); IN("#s01-lt", D.f9 + .3); FLASH(D.f9, .25); BURST(D.nr, "1450px");
+      SLAM("#s01-ct", D.f9 - .05); IN("#s01-lt", D.f9 + .3); FLASH(D.f9, .25); BURST(D.nr, "1200px");
       tl.fromTo("#s01-ct", { scale: 1 }, { scale: 1.07, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, D.f9 + .4);
       window.__timelines["s01"] = tl;
     })();
