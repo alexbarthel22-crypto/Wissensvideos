@@ -128,7 +128,7 @@ sf=[{'name':'amb_wellen','at':'s01+0','volume':.25},{'name':'impact-bass-1','at'
 for k,(a,t0,t1) in enumerate(R):
     if k: sf.append({'name':'whoosh-short','at':f's01+{a:.2f}','volume':.45})
     for s in range(round(t1-t0)): sf.append({'name':'tick','at':f's01+{t0+s:.2f}','volume':.5 if t1-t0-s>3 else .7})
-    sf+= [{'name':'bell','at':f's01+{t1+.55:.2f}','volume':.45},{'name':'impact-bass-1','at':f's01+{t1+.55:.2f}','volume':.4},{'name':'sparkle','at':f's01+{t1+.6:.2f}','volume':.3}]
+    sf+= [{'name':'zap-sting','at':f's01+{t1:.2f}','volume':.4},{'name':'whoosh-zoom','at':f's01+{t1+.1:.2f}','volume':.45},{'name':'impact-bass-2','at':f's01+{t1+.55:.2f}','volume':.45},{'name':'magic-kurz','at':f's01+{t1+.55:.2f}','volume':.45},{'name':'chime','at':f's01+{t1+.8:.2f}','volume':.35}]
 sf+= [{'name':'fs_pop','at':f's01+{D["cta"]:.2f}','volume':.35},{'name':'impact-bass-1','at':f's01+{D["fm"]:.2f}','volume':.4},{'name':'sparkle','at':f's01+{D["fm"]:.2f}','volume':.4}]
 S['scenes'][0]['sfx']=sf;(P/'script.json').write_text(json.dumps(S,ensure_ascii=False,indent=2))
 print('Szene ok',R,END)
