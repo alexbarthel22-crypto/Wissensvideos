@@ -1,0 +1,434 @@
+{
+ "duration": 23.82,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 0.356,
+     "end": 0.477
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 0.477,
+     "end": 0.603
+    },
+    {
+     "display": "neu",
+     "spoken": "neu",
+     "color": "y",
+     "group": 0,
+     "start": 0.603,
+     "end": 0.724
+    },
+    {
+     "display": "eingezogen",
+     "spoken": "eingezogen",
+     "color": null,
+     "group": 0,
+     "start": 0.724,
+     "end": 1.202
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 1.202,
+     "end": 1.31
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 1.51,
+     "end": 1.717
+    },
+    {
+     "display": "dein",
+     "spoken": "dein",
+     "color": "y",
+     "group": 1,
+     "start": 1.717,
+     "end": 1.932
+    },
+    {
+     "display": "Name",
+     "spoken": "Name",
+     "color": null,
+     "group": 1,
+     "start": 1.932,
+     "end": 2.332
+    },
+    {
+     "display": "dabei?",
+     "spoken": "dabei?",
+     "color": null,
+     "group": 1,
+     "start": 2.332,
+     "end": 2.74
+    }
+   ],
+   "spoken": "[excited] Die sind neu eingezogen – ist dein Name dabei?",
+   "start": 0.0,
+   "end": 2.74
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Jeder",
+     "spoken": "Jeder",
+     "color": null,
+     "group": 0,
+     "start": 5.293,
+     "end": 5.583
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 5.583,
+     "end": 5.736
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 5.736,
+     "end": 5.884
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 5.884,
+     "end": 6.032
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": null,
+     "group": 1,
+     "start": 6.032,
+     "end": 6.465
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": "g",
+     "group": 1,
+     "start": 6.465,
+     "end": 6.618
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 6.618,
+     "end": 6.75
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 6.95,
+     "end": 7.178
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 2,
+     "start": 7.178,
+     "end": 7.633
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": "y",
+     "group": 2,
+     "start": 7.633,
+     "end": 8.08
+    }
+   ],
+   "spoken": "[excited] Jeder hier hat ein eigenes Haus – mit seinem Namen!",
+   "start": 4.86,
+   "end": 8.08
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Erkennst",
+     "spoken": "Erkennst",
+     "color": null,
+     "group": 0,
+     "start": 10.567,
+     "end": 10.827
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 10.827,
+     "end": 10.948
+    },
+    {
+     "display": "jemanden?",
+     "spoken": "jemanden?",
+     "color": "y",
+     "group": 0,
+     "start": 10.948,
+     "end": 11.32
+    },
+    {
+     "display": "Markier",
+     "spoken": "Markier",
+     "color": "p",
+     "group": 1,
+     "start": 11.52,
+     "end": 11.865
+    },
+    {
+     "display": "ihn",
+     "spoken": "ihn",
+     "color": null,
+     "group": 1,
+     "start": 11.865,
+     "end": 12.035
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 12.035,
+     "end": 12.198
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 1,
+     "start": 12.198,
+     "end": 12.368
+    },
+    {
+     "display": "Kommentaren!",
+     "spoken": "Kommentaren!",
+     "color": null,
+     "group": 1,
+     "start": 12.368,
+     "end": 13.04
+    }
+   ],
+   "spoken": "[excited] Erkennst du jemanden? Markier ihn in den Kommentaren!",
+   "start": 10.2,
+   "end": 13.04
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Schon",
+     "spoken": "Schon",
+     "color": null,
+     "group": 0,
+     "start": 16.162,
+     "end": 16.382
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 16.382,
+     "end": 16.778
+    },
+    {
+     "display": "920",
+     "spoken": "neunhundertzwanzig",
+     "color": "y",
+     "group": 0,
+     "start": 16.778,
+     "end": 17.827
+    },
+    {
+     "display": "Bewohner",
+     "spoken": "Bewohner",
+     "color": null,
+     "group": 0,
+     "start": 17.827,
+     "end": 18.437
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 18.437,
+     "end": 18.62
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 1,
+     "start": 18.77,
+     "end": 18.914
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 1,
+     "start": 18.914,
+     "end": 19.208
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 19.208,
+     "end": 19.501
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 19.501,
+     "end": 19.646
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "y",
+     "group": 1,
+     "start": 19.646,
+     "end": 19.8
+    }
+   ],
+   "spoken": "[excited] Schon über neunhundertzwanzig Bewohner – bei tausend startet das Spiel!",
+   "start": 15.56,
+   "end": 19.8
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Du",
+     "spoken": "Du",
+     "color": null,
+     "group": 0,
+     "start": 20.722,
+     "end": 20.838
+    },
+    {
+     "display": "willst",
+     "spoken": "willst",
+     "color": null,
+     "group": 0,
+     "start": 20.838,
+     "end": 20.971
+    },
+    {
+     "display": "auch",
+     "spoken": "auch",
+     "color": null,
+     "group": 0,
+     "start": 20.971,
+     "end": 21.095
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 21.095,
+     "end": 21.22
+    },
+    {
+     "display": "wohnen?",
+     "spoken": "wohnen?",
+     "color": "g",
+     "group": 0,
+     "start": 21.22,
+     "end": 21.46
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 1,
+     "start": 21.66,
+     "end": 21.911
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 1,
+     "start": 21.911,
+     "end": 22.154
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 22.154,
+     "end": 22.37
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 22.57,
+     "end": 22.817
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": "y",
+     "group": 2,
+     "start": 22.817,
+     "end": 23.073
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": null,
+     "group": 2,
+     "start": 23.073,
+     "end": 23.32
+    }
+   ],
+   "spoken": "[excited] Du willst auch hier wohnen? Folg mir – und zieh ein!",
+   "start": 20.37,
+   "end": 23.32
+  }
+ ]
+}

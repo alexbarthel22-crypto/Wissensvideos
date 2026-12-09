@@ -1,0 +1,190 @@
+{
+ "voice": "ElevenLabs Markus (IeQubAjK1ujbppIdhJw4), eleven_v3 mit Regie-Tags, Tempo 1.15 – eine Generation",
+ "lead_in": 0.0,
+ "bg": "#0e6f8f",
+ "captions": {
+  "pop": true,
+  "left": 60,
+  "right": 190,
+  "size": 88,
+  "bars": true,
+  "color": "#ffffff",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#e8467c",
+   "#2fb3a0"
+  ],
+  "top": 262,
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }",
+  "off_scenes": [],
+  "off_until": 0
+ },
+ "loudness": -11,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/suedsee-xmas.wav",
+  "volume": 1
+ },
+ "title": "Muschel-Tal – Neue Bewohner (echte Namen, ~25 s)",
+ "notes": "9.12.: Neueste Bewohner aus einwohner.csv (Nr. 919–927, eingezogen 7./8.12.) mit echtem Namen auf ihrer Hütte (Homepage-Karte). Ziel: Teilen/Markieren auslösen.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.0,
+   "lines": [
+    {
+     "id": "L1",
+     "pause": 0,
+     "text": "[excited] Die sind *y:neu eingezogen – / ist *y:dein Name dabei?"
+    },
+    {
+     "id": "L2",
+     "pause": 1.9,
+     "text": "[excited] Jeder hier hat / ein eigenes *g:Haus – / mit seinem *y:Namen!"
+    },
+    {
+     "id": "L3",
+     "pause": 1.9,
+     "text": "[excited] Erkennst du *y:jemanden? / *p:Markier ihn in den Kommentaren!"
+    },
+    {
+     "id": "L4",
+     "pause": 2.3,
+     "text": "[excited] Schon über *y:920|neunhundertzwanzig Bewohner – / bei *y:1.000|tausend startet das *y:Spiel!"
+    },
+    {
+     "id": "L5",
+     "pause": 0.35,
+     "text": "[excited] Du willst auch hier *g:wohnen? / *p:Folg mir – / und *y:zieh ein!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "amb_wellen",
+     "at": "s01+0",
+     "volume": 0.22
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+0",
+     "volume": 0.45
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+0.05",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+0.3",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+2.22",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+4.14",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+6.06",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+7.98",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+9.9",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+11.82",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+13.74",
+     "volume": 0.45
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+15.51",
+     "volume": 0.4
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+19.65",
+     "volume": 0.45
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+20.32",
+     "volume": 0.4
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+21.66",
+     "volume": 0.4
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+23.07",
+     "volume": 0.4
+    },
+    {
+     "name": "chime",
+     "at": "s01+11.52",
+     "volume": 0.3
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ },
+ "bewohner": [
+  [
+   "emely62584",
+   927
+  ],
+  [
+   ".m1ssed.calls1",
+   926
+  ],
+  [
+   "2234678m",
+   925
+  ],
+  [
+   "ambra7455",
+   924
+  ],
+  [
+   "halim6940",
+   923
+  ],
+  [
+   "alexanderw176",
+   921
+  ],
+  [
+   "tim_grigorskiy",
+   920
+  ],
+  [
+   "kathrin.kargol",
+   919
+  ]
+ ]
+}
