@@ -63,10 +63,13 @@
     .dg { position:absolute; left:0; right:0; top:0; text-align:center; font:400 136px/186px "Lilita One",sans-serif; color:#fff; opacity:0; }
     .hud .tb { position:absolute; left:44px; right:260px; top:236px; height:30px; border-radius:15px; background:rgba(255,255,255,.18); overflow:hidden; }
     .hud .tb i { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:15px; background:linear-gradient(90deg,#fe2c55,#ffe14a); transform-origin:0 50%; }
-    .hk { position:absolute; left:70px; right:70px; top:760px; padding:30px 20px 40px; border-radius:50px; background:#fe2c55; text-align:center; box-shadow:0 0 0 10px #fff, 0 0 90px rgba(254,44,85,.8), 0 20px 50px rgba(0,0,0,.5); transform:rotate(-3deg); opacity:0; }
-    .hk u { position:absolute; left:50%; top:-62px; transform:translateX(-50%); text-decoration:none; white-space:nowrap; padding:10px 40px 16px; border-radius:50px; background:#ffe14a; color:#2a1b12; font:400 68px "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 12px 30px rgba(0,0,0,.4); }
-    .hk b { display:block; font:400 200px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.25); }
-    .hk i { display:block; font:400 72px/1.1 "Lilita One",sans-serif; font-style:normal; color:#fff; }
+    .ss { position:absolute; left:50%; top:600px; transform:translateX(-50%) rotate(2deg); white-space:nowrap; padding:18px 54px 24px 40px; border-radius:28px; background:rgba(8,12,36,.86); border:5px solid #3ff0ff; box-shadow:0 0 0 3px rgba(63,240,255,.25), 0 0 50px rgba(63,240,255,.75), inset 0 0 30px rgba(63,240,255,.25), 0 20px 50px rgba(0,0,0,.5); font:400 104px/1 "Lilita One",sans-serif; letter-spacing:.07em; color:#fff; text-shadow:0 0 18px rgba(63,240,255,.9); opacity:0; }
+    .ss em { display:inline-block; font-style:normal; margin-right:18px; transform-origin:70% 70%; }
+    .pc { position:absolute; left:110px; right:110px; top:860px; height:330px; border-radius:46px; background:linear-gradient(135deg,#ff2d6f 0%,#ff5a3c 55%,#ffb02e 100%); transform:rotate(-4deg); box-shadow:0 0 0 8px #fff, 0 0 80px rgba(255,70,90,.75), 0 26px 60px rgba(0,0,0,.5); overflow:visible; opacity:0; }
+    .pc .nb { position:absolute; left:-26px; top:-46px; padding:8px 30px 14px; border-radius:22px; background:#ffe14a; color:#1a1030; font:400 70px "Lilita One",sans-serif; transform:rotate(-6deg); box-shadow:0 10px 24px rgba(0,0,0,.35); }
+    .pc .big1 { position:absolute; left:0; right:0; top:14px; text-align:center; font:400 270px/1 "Lilita One",sans-serif; color:#fff; letter-spacing:-.02em; text-shadow:0 10px 0 rgba(120,0,40,.45), 0 0 40px rgba(255,255,255,.35); }
+    .sub { position:absolute; left:50%; top:1235px; transform:translateX(-50%) rotate(-4deg); white-space:nowrap; padding:16px 44px 22px; border-radius:60px; background:#111; color:#fff; font:400 70px "Lilita One",sans-serif; box-shadow:0 0 0 5px #ffe14a, 0 16px 40px rgba(0,0,0,.45); opacity:0; }
+    .sub b { color:#ffe14a; font-weight:400; }
     .ok { position:absolute; left:50%; top:1440px; transform:translateX(-50%); padding:16px 46px 22px; border-radius:60px; background:#22b35a; color:#fff; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 0 60px rgba(60,220,110,.7), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .zt { position:absolute; left:50%; top:1440px; transform:translateX(-50%); padding:16px 46px 22px; border-radius:60px; background:#fe2c55; color:#fff; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .sc { position:absolute; left:60px; right:60px; top:760px; text-align:center; opacity:0; }
@@ -88,7 +91,9 @@
         <div class="tm"><span id="s01-d0-5" class="dg">5</span><span id="s01-d0-4" class="dg">4</span><span id="s01-d0-3" class="dg">3</span><span id="s01-d0-2" class="dg">2</span><span id="s01-d0-1" class="dg">1</span><span id="s01-d0-0" class="dg">0</span><span id="s01-d1-5" class="dg">5</span><span id="s01-d1-4" class="dg">4</span><span id="s01-d1-3" class="dg">3</span><span id="s01-d1-2" class="dg">2</span><span id="s01-d1-1" class="dg">1</span><span id="s01-d1-0" class="dg">0</span><span id="s01-d2-3" class="dg">3</span><span id="s01-d2-2" class="dg">2</span><span id="s01-d2-1" class="dg">1</span><span id="s01-d2-0" class="dg">0</span></div>
         <div class="tb"><i id="s01-tb"></i></div>
       </div>
-      <div id="s01-hk" class="hk"><u>🔎 SUCHSPIEL</u><b>NUR 1 %</b><i>findet alle 3 Namen!</i></div>
+      <div id="s01-ss" class="ss"><em id="s01-ssl">🔍</em>SUCHSPIEL</div>
+      <div id="s01-pc" class="pc"><div class="nb">NUR</div><div class="big1">1 %</div></div>
+      <div id="s01-sub" class="sub">findet <b>alle 3</b> Namen!</div>
       <div id="s01-zt" class="zt">⏰ ZEIT!</div>
       <div id="s01-ok" class="ok">✅ GEFUNDEN?</div>
       <div id="s01-hv" class="hv" style="height:620px;background:linear-gradient(rgba(5,8,30,.45),rgba(5,8,30,0))"></div>
@@ -99,7 +104,7 @@
   <script>
     (() => {
       /*__CUE_HELPERS__*/
-      const D = {"R": [[0, 5.21, 10.21], [12.1, 13.15, 18.15], [19.54, 21.75, 24.75]], "C": [{"img": "assets/img/r1.jpg", "name": "@t1m_tull_prvt", "x": 130, "y": 997, "w": 150, "h": 46, "z": 2.6}, {"img": "assets/img/r2.jpg", "name": "@oskar.kch", "x": 692, "y": 690, "w": 80, "h": 30, "z": 3.4}, {"img": "assets/img/r3.jpg", "name": "@finja.0004", "x": 205, "y": 680, "w": 80, "h": 28, "z": 3.6}], "ends": {"L1": 5.39, "L2": 11.78, "L3": 14.13, "L4": 19.22, "L5": 21.93, "L6": 25.63, "L8": 30.68}, "cta": 26.1, "hk": 4.9, "fo": 26.1, "fm": 28.39, "fe": 30.406, "end": 32.28}, E = D.ends, R = D.R, CH = D.C;
+      const D = {"R": [[0, 5.21, 10.21], [12.1, 13.15, 18.15], [19.54, 21.75, 24.75]], "C": [{"img": "assets/img/r1.jpg", "name": "@t1m_tull_prvt", "x": 130, "y": 997, "w": 150, "h": 46, "z": 2.6}, {"img": "assets/img/r2.jpg", "name": "@oskar.kch", "x": 692, "y": 690, "w": 80, "h": 30, "z": 3.4}, {"img": "assets/img/r3.jpg", "name": "@finja.0004", "x": 205, "y": 680, "w": 80, "h": 28, "z": 3.6}], "ends": {"L1": 5.39, "L2": 11.78, "L3": 14.13, "L4": 19.22, "L5": 21.93, "L6": 25.63, "L8": 30.68}, "cta": 26.1, "hk": 4.9, "nu": 1.22, "fi": 2.14, "fo": 26.1, "fm": 28.39, "fe": 30.406, "end": 32.28}, E = D.ends, R = D.R, CH = D.C;
       const tl = gsap.timeline({ paused: true });
       const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .7 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);
       const OUT = (s, t) => tl.to(s, { opacity: 0, duration: .18, ease: "power2.in" }, t - .18);
@@ -110,9 +115,13 @@
         tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, left: x, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);
         tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
       tl.set("#s01-fl", { opacity: 0 }, 0);
-      tl.set("#s01-hk", { opacity: 1 }, 0); tl.fromTo("#s01-hk", { scale: 1.25 }, { scale: 1, duration: .35, ease: "back.out(3)" }, 0);
-      tl.fromTo("#s01-hk", { scale: 1 }, { scale: 1.06, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, .5);
-      tl.to("#s01-hk", { opacity: 0, scale: .6, y: -380, duration: .35, ease: "power2.in" }, D.hk);
+      tl.set("#s01-ss", { opacity: 1 }, 0); tl.fromTo("#s01-ss", { x: -1100 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0);
+      tl.fromTo("#s01-ssl", { rotation: -25 }, { rotation: 25, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut" }, .2);
+      tl.fromTo("#s01-ss", { boxShadow: "0 0 0 3px rgba(63,240,255,.25), 0 0 30px rgba(63,240,255,.5), inset 0 0 20px rgba(63,240,255,.2), 0 20px 50px rgba(0,0,0,.5)" }, { boxShadow: "0 0 0 3px rgba(63,240,255,.5), 0 0 90px rgba(63,240,255,1), inset 0 0 40px rgba(63,240,255,.4), 0 20px 50px rgba(0,0,0,.5)", duration: .4, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .3);
+      tl.fromTo("#s01-pc", { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: .26, ease: "back.out(2.2)" }, D.nu - .05); FLASH(D.nu, .35); SHAKE(D.nu + .05);
+      tl.fromTo("#s01-pc .big1", { scale: 1 }, { scale: 1.08, duration: .22, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.nu + .4);
+      tl.fromTo("#s01-sub", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .25, ease: "back.out(2)" }, D.fi - .05);
+      tl.to("#s01-ss", { x: -1100, duration: .3, ease: "power2.in" }, D.hk); tl.to("#s01-pc", { x: 1200, rotation: 10, duration: .32, ease: "power2.in" }, D.hk + .04); tl.to("#s01-sub", { opacity: 0, y: 80, duration: .25 }, D.hk);
       tl.set("#s01-r0", { opacity: 1 }, 0); tl.set("#s01-f0", { opacity: 1 }, 0);
       R.forEach(([a, t0, t1], k) => {
         const im = "#s01-im" + k, rg = im + " .ring", nx = R[k + 1] ? R[k + 1][0] : D.cta;

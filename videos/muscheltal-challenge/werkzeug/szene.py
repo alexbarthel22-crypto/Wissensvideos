@@ -14,7 +14,7 @@ def w(lid,word):
 R=[[0,w('L1','los')+.3,st('L2')],[st('L3')-.25,round(en('L3')-.6,3),st('L4')],[st('L5')-.25,w('L5','sekunden')+.35,st('L6')]]
 for r in R: r[1]=round(r[2]-round(r[2]-r[1]),3)   # ganze Sekunden
 END=round(en('L8')+1.6,3)
-D=dict(R=R,C=C,ends={i:en(i) for i in L},cta=st('L8'),hk=w('L1','los'),fo=st('L8'),fm=w('L8','folg'),fe=w('L8','ein!'),end=END)
+D=dict(R=R,C=C,ends={i:en(i) for i in L},cta=st('L8'),hk=w('L1','los'),nu=w('L1','nur'),fi=w('L1','findet'),fo=st('L8'),fm=w('L8','folg'),fe=w('L8','ein!'),end=END)
 imgs=''.join(f'<div id="s01-im{k}" class="im"><img src="{c["img"]}"><div class="ring" style="left:{c["x"]}px;top:{c["y"]}px;width:{c["w"]+30}px;height:{c.get("h",62)+16}px;margin-top:-{(c.get("h",62)+16)//2}px"></div></div>' for k,c in enumerate(C))
 digs=''.join(f'<span id="s01-d{k}-{n}" class="dg">{n}</span>' for k,r in enumerate(R) for n in range(round(r[2]-r[1]),-1,-1))
 html=r"""<template>
@@ -32,10 +32,13 @@ __CSS__
     .dg { position:absolute; left:0; right:0; top:0; text-align:center; font:400 136px/186px "Lilita One",sans-serif; color:#fff; opacity:0; }
     .hud .tb { position:absolute; left:44px; right:260px; top:236px; height:30px; border-radius:15px; background:rgba(255,255,255,.18); overflow:hidden; }
     .hud .tb i { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:15px; background:linear-gradient(90deg,#fe2c55,#ffe14a); transform-origin:0 50%; }
-    .hk { position:absolute; left:70px; right:70px; top:760px; padding:30px 20px 40px; border-radius:50px; background:#fe2c55; text-align:center; box-shadow:0 0 0 10px #fff, 0 0 90px rgba(254,44,85,.8), 0 20px 50px rgba(0,0,0,.5); transform:rotate(-3deg); opacity:0; }
-    .hk u { position:absolute; left:50%; top:-62px; transform:translateX(-50%); text-decoration:none; white-space:nowrap; padding:10px 40px 16px; border-radius:50px; background:#ffe14a; color:#2a1b12; font:400 68px "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 12px 30px rgba(0,0,0,.4); }
-    .hk b { display:block; font:400 200px/1 "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 8px 0 rgba(0,0,0,.25); }
-    .hk i { display:block; font:400 72px/1.1 "Lilita One",sans-serif; font-style:normal; color:#fff; }
+    .ss { position:absolute; left:50%; top:600px; transform:translateX(-50%) rotate(2deg); white-space:nowrap; padding:18px 54px 24px 40px; border-radius:28px; background:rgba(8,12,36,.86); border:5px solid #3ff0ff; box-shadow:0 0 0 3px rgba(63,240,255,.25), 0 0 50px rgba(63,240,255,.75), inset 0 0 30px rgba(63,240,255,.25), 0 20px 50px rgba(0,0,0,.5); font:400 104px/1 "Lilita One",sans-serif; letter-spacing:.07em; color:#fff; text-shadow:0 0 18px rgba(63,240,255,.9); opacity:0; }
+    .ss em { display:inline-block; font-style:normal; margin-right:18px; transform-origin:70% 70%; }
+    .pc { position:absolute; left:110px; right:110px; top:860px; height:330px; border-radius:46px; background:linear-gradient(135deg,#ff2d6f 0%,#ff5a3c 55%,#ffb02e 100%); transform:rotate(-4deg); box-shadow:0 0 0 8px #fff, 0 0 80px rgba(255,70,90,.75), 0 26px 60px rgba(0,0,0,.5); overflow:visible; opacity:0; }
+    .pc .nb { position:absolute; left:-26px; top:-46px; padding:8px 30px 14px; border-radius:22px; background:#ffe14a; color:#1a1030; font:400 70px "Lilita One",sans-serif; transform:rotate(-6deg); box-shadow:0 10px 24px rgba(0,0,0,.35); }
+    .pc .big1 { position:absolute; left:0; right:0; top:14px; text-align:center; font:400 270px/1 "Lilita One",sans-serif; color:#fff; letter-spacing:-.02em; text-shadow:0 10px 0 rgba(120,0,40,.45), 0 0 40px rgba(255,255,255,.35); }
+    .sub { position:absolute; left:50%; top:1235px; transform:translateX(-50%) rotate(-4deg); white-space:nowrap; padding:16px 44px 22px; border-radius:60px; background:#111; color:#fff; font:400 70px "Lilita One",sans-serif; box-shadow:0 0 0 5px #ffe14a, 0 16px 40px rgba(0,0,0,.45); opacity:0; }
+    .sub b { color:#ffe14a; font-weight:400; }
     .ok { position:absolute; left:50%; top:1440px; transform:translateX(-50%); padding:16px 46px 22px; border-radius:60px; background:#22b35a; color:#fff; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 0 60px rgba(60,220,110,.7), 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .zt { position:absolute; left:50%; top:1440px; transform:translateX(-50%); padding:16px 46px 22px; border-radius:60px; background:#fe2c55; color:#fff; font:400 76px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 16px 40px rgba(0,0,0,.4); opacity:0; }
     .sc { position:absolute; left:60px; right:60px; top:760px; text-align:center; opacity:0; }
@@ -57,7 +60,9 @@ __CSS__
         <div class="tm">__DIGS__</div>
         <div class="tb"><i id="s01-tb"></i></div>
       </div>
-      <div id="s01-hk" class="hk"><u>🔎 SUCHSPIEL</u><b>NUR 1 %</b><i>findet alle 3 Namen!</i></div>
+      <div id="s01-ss" class="ss"><em id="s01-ssl">🔍</em>SUCHSPIEL</div>
+      <div id="s01-pc" class="pc"><div class="nb">NUR</div><div class="big1">1 %</div></div>
+      <div id="s01-sub" class="sub">findet <b>alle 3</b> Namen!</div>
       <div id="s01-zt" class="zt">⏰ ZEIT!</div>
       <div id="s01-ok" class="ok">✅ GEFUNDEN?</div>
       <div id="s01-hv" class="hv" style="height:620px;background:linear-gradient(rgba(5,8,30,.45),rgba(5,8,30,0))"></div>
@@ -79,9 +84,13 @@ __CSS__
         tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, left: x, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);
         tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
       tl.set("#s01-fl", { opacity: 0 }, 0);
-      tl.set("#s01-hk", { opacity: 1 }, 0); tl.fromTo("#s01-hk", { scale: 1.25 }, { scale: 1, duration: .35, ease: "back.out(3)" }, 0);
-      tl.fromTo("#s01-hk", { scale: 1 }, { scale: 1.06, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, .5);
-      tl.to("#s01-hk", { opacity: 0, scale: .6, y: -380, duration: .35, ease: "power2.in" }, D.hk);
+      tl.set("#s01-ss", { opacity: 1 }, 0); tl.fromTo("#s01-ss", { x: -1100 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0);
+      tl.fromTo("#s01-ssl", { rotation: -25 }, { rotation: 25, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut" }, .2);
+      tl.fromTo("#s01-ss", { boxShadow: "0 0 0 3px rgba(63,240,255,.25), 0 0 30px rgba(63,240,255,.5), inset 0 0 20px rgba(63,240,255,.2), 0 20px 50px rgba(0,0,0,.5)" }, { boxShadow: "0 0 0 3px rgba(63,240,255,.5), 0 0 90px rgba(63,240,255,1), inset 0 0 40px rgba(63,240,255,.4), 0 20px 50px rgba(0,0,0,.5)", duration: .4, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .3);
+      tl.fromTo("#s01-pc", { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: .26, ease: "back.out(2.2)" }, D.nu - .05); FLASH(D.nu, .35); SHAKE(D.nu + .05);
+      tl.fromTo("#s01-pc .big1", { scale: 1 }, { scale: 1.08, duration: .22, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.nu + .4);
+      tl.fromTo("#s01-sub", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .25, ease: "back.out(2)" }, D.fi - .05);
+      tl.to("#s01-ss", { x: -1100, duration: .3, ease: "power2.in" }, D.hk); tl.to("#s01-pc", { x: 1200, rotation: 10, duration: .32, ease: "power2.in" }, D.hk + .04); tl.to("#s01-sub", { opacity: 0, y: 80, duration: .25 }, D.hk);
       tl.set("#s01-r0", { opacity: 1 }, 0); tl.set("#s01-f0", { opacity: 1 }, 0);
       R.forEach(([a, t0, t1], k) => {
         const im = "#s01-im" + k, rg = im + " .ring", nx = R[k + 1] ? R[k + 1][0] : D.cta;
