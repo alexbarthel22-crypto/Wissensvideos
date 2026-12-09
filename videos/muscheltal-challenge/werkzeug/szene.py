@@ -52,7 +52,7 @@ __CSS__
       <div id="s01-fl" class="fl"></div>
       __SP__
       <div id="s01-hud" class="hud">
-        <div class="rd"><span id="s01-r0">1/3 · FINDE DIESEN NAMEN:</span><span id="s01-r1">2/3 · NOCH SCHWERER:</span><span id="s01-r2">3/3 · PROFI · NUR 5 SEK.:</span></div>
+        <div class="rd"><span id="s01-r0">1/3 · FINDE DIESEN NAMEN:</span><span id="s01-r1">2/3 · NOCH SCHWERER:</span><span id="s01-r2">3/3 · PROFI · NUR 3 SEK.:</span></div>
         <div class="fn"><span id="s01-f0">🔎 __N0__</span><span id="s01-f1">🔎 __N1__</span><span id="s01-f2">🔎 __N2__</span></div>
         <div class="tm">__DIGS__</div>
         <div class="tb"><i id="s01-tb"></i></div>

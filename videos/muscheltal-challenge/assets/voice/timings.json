@@ -1,5 +1,5 @@
 {
- "duration": 35.32,
+ "duration": 31.18,
  "lines": [
   {
    "scene": "s01",
@@ -115,53 +115,53 @@
      "spoken": "Da",
      "color": "y",
      "group": 0,
-     "start": 11.21,
-     "end": 11.427
+     "start": 10.21,
+     "end": 10.427
     },
     {
      "display": "ist",
      "spoken": "ist",
      "color": null,
      "group": 0,
-     "start": 11.427,
-     "end": 11.653
+     "start": 10.427,
+     "end": 10.653
     },
     {
      "display": "er!",
      "spoken": "er!",
      "color": null,
      "group": 0,
-     "start": 11.653,
-     "end": 11.87
+     "start": 10.653,
+     "end": 10.87
     },
     {
      "display": "Hattest",
      "spoken": "Hattest",
      "color": null,
      "group": 0,
-     "start": 12.07,
-     "end": 12.431
+     "start": 11.07,
+     "end": 11.431
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 0,
-     "start": 12.431,
-     "end": 12.603
+     "start": 11.431,
+     "end": 11.603
     },
     {
      "display": "ihn?",
      "spoken": "ihn?",
      "color": null,
      "group": 0,
-     "start": 12.603,
-     "end": 12.78
+     "start": 11.603,
+     "end": 11.78
     }
    ],
    "spoken": "[excited] Da ist er! Hattest du ihn?",
-   "start": 11.21,
-   "end": 12.78
+   "start": 10.21,
+   "end": 11.78
   },
   {
    "scene": "s01",
@@ -172,37 +172,37 @@
      "spoken": "Runde",
      "color": null,
      "group": 0,
-     "start": 13.35,
-     "end": 13.809
+     "start": 12.35,
+     "end": 12.809
     },
     {
      "display": "zwei",
      "spoken": "zwei",
      "color": null,
      "group": 0,
-     "start": 13.809,
-     "end": 14.051
+     "start": 12.809,
+     "end": 13.051
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 14.051,
-     "end": 14.26
+     "start": 13.051,
+     "end": 13.26
     },
     {
      "display": "schwerer!",
      "spoken": "schwerer!",
      "color": "y",
      "group": 0,
-     "start": 14.46,
-     "end": 15.13
+     "start": 13.46,
+     "end": 14.13
     }
    ],
    "spoken": "[excited] Runde zwei – schwerer!",
-   "start": 13.35,
-   "end": 15.13
+   "start": 12.35,
+   "end": 14.13
   },
   {
    "scene": "s01",
@@ -213,21 +213,21 @@
      "spoken": "Hier!",
      "color": "y",
      "group": 0,
-     "start": 20.15,
-     "end": 20.44
+     "start": 18.15,
+     "end": 18.44
     },
     {
      "display": "Gefunden?",
      "spoken": "Gefunden?",
      "color": null,
      "group": 0,
-     "start": 20.64,
-     "end": 21.22
+     "start": 18.64,
+     "end": 19.22
     }
    ],
    "spoken": "[excited] Hier! Gefunden?",
-   "start": 20.15,
-   "end": 21.22
+   "start": 18.15,
+   "end": 19.22
   },
   {
    "scene": "s01",
@@ -238,45 +238,45 @@
      "spoken": "Letzte",
      "color": null,
      "group": 0,
-     "start": 21.79,
-     "end": 22.299
+     "start": 19.79,
+     "end": 20.267
     },
     {
      "display": "Runde:",
      "spoken": "Runde:",
      "color": null,
      "group": 0,
-     "start": 22.299,
-     "end": 22.798
+     "start": 20.267,
+     "end": 20.736
     },
     {
      "display": "nur",
      "spoken": "nur",
      "color": null,
      "group": 0,
-     "start": 22.798,
-     "end": 23.053
+     "start": 20.736,
+     "end": 20.975
     },
     {
-     "display": "fünf",
-     "spoken": "fünf",
+     "display": "drei",
+     "spoken": "drei",
      "color": "y",
      "group": 0,
-     "start": 23.053,
-     "end": 23.316
+     "start": 20.975,
+     "end": 21.222
     },
     {
      "display": "Sekunden!",
      "spoken": "Sekunden!",
      "color": null,
      "group": 0,
-     "start": 23.316,
-     "end": 24.07
+     "start": 21.222,
+     "end": 21.93
     }
    ],
-   "spoken": "[excited] Letzte Runde: nur fünf Sekunden!",
-   "start": 21.79,
-   "end": 24.07
+   "spoken": "[excited] Letzte Runde: nur drei Sekunden!",
+   "start": 19.79,
+   "end": 21.93
   },
   {
    "scene": "s01",
@@ -287,29 +287,29 @@
      "spoken": "Da",
      "color": "y",
      "group": 0,
-     "start": 28.89,
-     "end": 29.18
+     "start": 24.75,
+     "end": 25.04
     },
     {
      "display": "war",
      "spoken": "war",
      "color": null,
      "group": 0,
-     "start": 29.18,
-     "end": 29.48
+     "start": 25.04,
+     "end": 25.34
     },
     {
      "display": "er!",
      "spoken": "er!",
      "color": null,
      "group": 0,
-     "start": 29.48,
-     "end": 29.77
+     "start": 25.34,
+     "end": 25.63
     }
    ],
    "spoken": "[excited] Da war er!",
-   "start": 28.89,
-   "end": 29.77
+   "start": 24.75,
+   "end": 25.63
   },
   {
    "scene": "s01",
@@ -320,133 +320,133 @@
      "spoken": "Du",
      "color": null,
      "group": 0,
-     "start": 30.24,
-     "end": 30.408
+     "start": 26.1,
+     "end": 26.268
     },
     {
      "display": "willst",
      "spoken": "willst",
      "color": null,
      "group": 0,
-     "start": 30.408,
-     "end": 30.602
+     "start": 26.268,
+     "end": 26.462
     },
     {
      "display": "auch",
      "spoken": "auch",
      "color": null,
      "group": 0,
-     "start": 30.602,
-     "end": 30.783
+     "start": 26.462,
+     "end": 26.643
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 0,
-     "start": 30.783,
-     "end": 31.12
+     "start": 26.643,
+     "end": 26.98
     },
     {
      "display": "Hütte",
      "spoken": "Hütte",
      "color": "y",
      "group": 0,
-     "start": 31.12,
-     "end": 31.463
+     "start": 26.98,
+     "end": 27.323
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 0,
-     "start": 31.463,
-     "end": 31.637
+     "start": 27.323,
+     "end": 27.497
     },
     {
      "display": "deinem",
      "spoken": "deinem",
      "color": null,
      "group": 0,
-     "start": 31.637,
-     "end": 31.987
+     "start": 27.497,
+     "end": 27.847
     },
     {
      "display": "Namen?",
      "spoken": "Namen?",
      "color": "y",
      "group": 0,
-     "start": 31.987,
-     "end": 32.33
+     "start": 27.847,
+     "end": 28.19
     },
     {
      "display": "Folg",
      "spoken": "Folg",
      "color": null,
      "group": 0,
-     "start": 32.53,
-     "end": 32.774
+     "start": 28.39,
+     "end": 28.634
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": null,
      "group": 0,
-     "start": 32.774,
-     "end": 33.01
+     "start": 28.634,
+     "end": 28.87
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 33.01,
-     "end": 33.22
+     "start": 28.87,
+     "end": 29.08
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 0,
-     "start": 33.42,
-     "end": 33.694
+     "start": 29.28,
+     "end": 29.554
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 0,
-     "start": 33.694,
-     "end": 33.958
+     "start": 29.554,
+     "end": 29.818
     },
     {
      "display": "ziehst",
      "spoken": "ziehst",
      "color": null,
      "group": 0,
-     "start": 33.958,
-     "end": 34.262
+     "start": 29.818,
+     "end": 30.122
     },
     {
      "display": "hier",
      "spoken": "hier",
      "color": null,
      "group": 0,
-     "start": 34.262,
-     "end": 34.546
+     "start": 30.122,
+     "end": 30.406
     },
     {
      "display": "ein!",
      "spoken": "ein!",
      "color": "y",
      "group": 0,
-     "start": 34.546,
-     "end": 34.82
+     "start": 30.406,
+     "end": 30.68
     }
    ],
    "spoken": "[excited] Du willst auch eine Hütte mit deinem Namen? Folg mir – und du ziehst hier ein!",
-   "start": 30.24,
-   "end": 34.82
+   "start": 26.1,
+   "end": 30.68
   }
  ]
 }
