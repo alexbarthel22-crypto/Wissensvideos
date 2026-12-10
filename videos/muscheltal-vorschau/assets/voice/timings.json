@@ -1,0 +1,668 @@
+{
+ "duration": 27.02,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "display": "dieser",
+     "spoken": "dieser",
+     "color": null,
+     "group": 0,
+     "start": 0.18,
+     "end": 0.541
+    },
+    {
+     "display": "Seite",
+     "spoken": "Seite",
+     "color": null,
+     "group": 0,
+     "start": 0.541,
+     "end": 0.895
+    },
+    {
+     "display": "siehst",
+     "spoken": "siehst",
+     "color": null,
+     "group": 0,
+     "start": 0.895,
+     "end": 1.094
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 1.094,
+     "end": 1.268
+    },
+    {
+     "display": "dein",
+     "spoken": "dein",
+     "color": null,
+     "group": 1,
+     "start": 1.268,
+     "end": 1.455
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": null,
+     "group": 1,
+     "start": 1.455,
+     "end": 1.982
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": null,
+     "group": 1,
+     "start": 1.982,
+     "end": 2.169
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 2.169,
+     "end": 2.33
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 2.53,
+     "end": 2.739
+    },
+    {
+     "display": "deinem",
+     "spoken": "deinem",
+     "color": null,
+     "group": 2,
+     "start": 2.739,
+     "end": 3.156
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": null,
+     "group": 2,
+     "start": 3.156,
+     "end": 3.566
+    },
+    {
+     "display": "drauf.",
+     "spoken": "drauf.",
+     "color": null,
+     "group": 2,
+     "start": 3.566,
+     "end": 3.79
+    }
+   ],
+   "spoken": "Auf dieser Seite siehst du dein eigenes Haus – mit deinem Namen drauf.",
+   "start": 0.0,
+   "end": 3.79
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Einfach",
+     "spoken": "Einfach",
+     "color": null,
+     "group": 0,
+     "start": 4.26,
+     "end": 4.621
+    },
+    {
+     "display": "deinen",
+     "spoken": "deinen",
+     "color": null,
+     "group": 0,
+     "start": 4.621,
+     "end": 4.975
+    },
+    {
+     "display": "TikTok-Namen",
+     "spoken": "TikTok-Namen",
+     "color": null,
+     "group": 0,
+     "start": 4.975,
+     "end": 5.677
+    },
+    {
+     "display": "eingeben",
+     "spoken": "eingeben",
+     "color": null,
+     "group": 0,
+     "start": 5.677,
+     "end": 6.202
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 6.202,
+     "end": 6.36
+    }
+   ],
+   "spoken": "Einfach deinen TikTok-Namen eingeben …",
+   "start": 4.26,
+   "end": 6.36
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 7.08,
+     "end": 7.91
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 8.11,
+     "end": 8.297
+    },
+    {
+     "display": "da",
+     "spoken": "da",
+     "color": null,
+     "group": 0,
+     "start": 8.297,
+     "end": 8.477
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 8.477,
+     "end": 8.663
+    },
+    {
+     "display": "sie:",
+     "spoken": "sie:",
+     "color": null,
+     "group": 0,
+     "start": 8.663,
+     "end": 8.85
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 1,
+     "start": 9.05,
+     "end": 9.227
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 1,
+     "start": 9.227,
+     "end": 9.403
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 1,
+     "start": 9.403,
+     "end": 9.493
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 9.493,
+     "end": 9.583
+    },
+    {
+     "display": "Insel!",
+     "spoken": "Insel!",
+     "color": null,
+     "group": 1,
+     "start": 9.583,
+     "end": 9.76
+    }
+   ],
+   "spoken": "… und da ist sie: deine Hütte auf der Insel!",
+   "start": 7.08,
+   "end": 9.76
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 10.33,
+     "end": 10.671
+    },
+    {
+     "display": "Achtung:",
+     "spoken": "Achtung:",
+     "color": null,
+     "group": 0,
+     "start": 10.671,
+     "end": 11.03
+    },
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 1,
+     "start": 11.23,
+     "end": 11.426
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 11.426,
+     "end": 11.621
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 1,
+     "start": 11.621,
+     "end": 11.817
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 11.817,
+     "end": 12.195
+    },
+    {
+     "display": "Vorschau.",
+     "spoken": "Vorschau.",
+     "color": null,
+     "group": 1,
+     "start": 12.195,
+     "end": 12.6
+    }
+   ],
+   "spoken": "Aber Achtung: Das ist nur eine Vorschau.",
+   "start": 10.33,
+   "end": 12.6
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Bei",
+     "spoken": "Bei",
+     "color": null,
+     "group": 0,
+     "start": 13.12,
+     "end": 13.313
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": null,
+     "group": 0,
+     "start": 13.313,
+     "end": 13.706
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 13.706,
+     "end": 14.285
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 1,
+     "start": 14.285,
+     "end": 14.678
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 14.678,
+     "end": 14.871
+    },
+    {
+     "display": "echte",
+     "spoken": "echte",
+     "color": null,
+     "group": 1,
+     "start": 14.871,
+     "end": 15.251
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": null,
+     "group": 1,
+     "start": 15.251,
+     "end": 15.458
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 15.458,
+     "end": 15.63
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 15.83,
+     "end": 16.039
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 2,
+     "start": 16.039,
+     "end": 16.241
+    },
+    {
+     "display": "fehlen",
+     "spoken": "fehlen",
+     "color": null,
+     "group": 2,
+     "start": 16.241,
+     "end": 16.659
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 2,
+     "start": 16.659,
+     "end": 16.868
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 2,
+     "start": 16.868,
+     "end": 17.085
+    },
+    {
+     "display": "73",
+     "spoken": "dreiundsiebzig!",
+     "color": null,
+     "group": 2,
+     "start": 17.085,
+     "end": 17.75
+    }
+   ],
+   "spoken": "Bei tausend Bewohnern startet das echte Spiel – und es fehlen nur noch dreiundsiebzig!",
+   "start": 13.12,
+   "end": 17.75
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 18.27,
+     "end": 18.449
+    },
+    {
+     "display": "läufst",
+     "spoken": "läufst",
+     "color": null,
+     "group": 0,
+     "start": 18.449,
+     "end": 18.64
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 18.64,
+     "end": 18.807
+    },
+    {
+     "display": "selbst",
+     "spoken": "selbst",
+     "color": null,
+     "group": 0,
+     "start": 18.807,
+     "end": 18.998
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 1,
+     "start": 18.998,
+     "end": 19.332
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 19.332,
+     "end": 19.504
+    },
+    {
+     "display": "Inseln,",
+     "spoken": "Inseln,",
+     "color": null,
+     "group": 1,
+     "start": 19.504,
+     "end": 19.85
+    },
+    {
+     "display": "erkundest",
+     "spoken": "erkundest",
+     "color": null,
+     "group": 2,
+     "start": 20.04,
+     "end": 20.526
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 20.526,
+     "end": 20.688
+    },
+    {
+     "display": "Welt",
+     "spoken": "Welt",
+     "color": null,
+     "group": 2,
+     "start": 20.688,
+     "end": 20.855
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 20.855,
+     "end": 21.0
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 3,
+     "start": 21.2,
+     "end": 21.398
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 3,
+     "start": 21.398,
+     "end": 21.596
+    },
+    {
+     "display": "ersten",
+     "spoken": "ersten",
+     "color": null,
+     "group": 3,
+     "start": 21.596,
+     "end": 21.992
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": null,
+     "group": 3,
+     "start": 21.992,
+     "end": 22.396
+    },
+    {
+     "display": "bekommen",
+     "spoken": "bekommen",
+     "color": null,
+     "group": 4,
+     "start": 22.396,
+     "end": 22.983
+    },
+    {
+     "display": "Vorteile.",
+     "spoken": "Vorteile.",
+     "color": null,
+     "group": 4,
+     "start": 22.983,
+     "end": 23.57
+    }
+   ],
+   "spoken": "Dann läufst du selbst über die Inseln, erkundest die Welt – und die ersten tausend bekommen Vorteile.",
+   "start": 18.27,
+   "end": 23.57
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 0,
+     "start": 24.09,
+     "end": 24.32
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 24.32,
+     "end": 24.542
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 24.542,
+     "end": 24.74
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 1,
+     "start": 24.94,
+     "end": 25.145
+    },
+    {
+     "display": "hast",
+     "spoken": "hast",
+     "color": null,
+     "group": 1,
+     "start": 25.145,
+     "end": 25.351
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 1,
+     "start": 25.351,
+     "end": 25.542
+    },
+    {
+     "display": "auch",
+     "spoken": "auch",
+     "color": null,
+     "group": 1,
+     "start": 25.542,
+     "end": 25.748
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 25.748,
+     "end": 26.13
+    },
+    {
+     "display": "Hütte.",
+     "spoken": "Hütte.",
+     "color": null,
+     "group": 1,
+     "start": 26.13,
+     "end": 26.52
+    }
+   ],
+   "spoken": "Folg mir – dann hast du auch eine Hütte.",
+   "start": 24.09,
+   "end": 26.52
+  }
+ ]
+}

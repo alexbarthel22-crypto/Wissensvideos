@@ -852,3 +852,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Nach Muster des Top-Videos: „Die Haupt-Insel ist voll – also hab ich euch eine zweite Insel gekauft!“ (Kokos-Küste ist seit dem 501. Follower offen – im Video als Ereignis erzählt, nicht als heute neu eröffnet).
 - Gezeigt: Kokosnuss-Hütten mit Namen, Lagerfeuer, Strandbar Coco Bay, Nachtclub KOK(O)S, Bauplatz „bald: ???“. Zahlen: 1.500 Plätze, 421 Bewohner → „noch über 1.000 Kokosnüsse frei“; 927 gesamt → „noch 73“ bis 1.000; die ersten 1.000 bekommen Vorteile.
 - Abstimmung: „Was soll ich hier als Nächstes bauen? Schreibt's in die Kommentare!“ → Homepage: nächster Kokos-Bauplatz sollte nach dem Top-Kommentar gebaut werden.
+
+## Video „Vorschau aufs Spiel“ – Handy-Bildschirmaufnahme (10.12.)
+- Neues Format: wirkt wie echte Handy-Aufnahme der Sperrseite muscheltal.de (Statusleiste, Safari-Leiste „muscheltal.de“, Tipp-Kreise). Name „dein.name“ eingetippt → Hütte (Kokos-Küste, Einwohner Nr. 928, seit 10.12.2026 – Platzhalter, nicht in der CSV).
+- Klar als Vorschau gekennzeichnet („⚠️ ACHTUNG – NUR EINE VORSCHAU 👀 – das echte Spiel kommt noch“), passt zu „🔒 Mitspielen bald!“ auf der Seite.
+- Spiel-Vorteile: du läufst selbst über die Inseln, erkundest die Welt, die ersten 1.000 bekommen Vorteile, mit Job Extra-Vorteil. Stand 927 / 1.000, noch 73.
