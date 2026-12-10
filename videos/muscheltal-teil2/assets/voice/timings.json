@@ -1,0 +1,613 @@
+{
+ "duration": 25.76,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.191
+    },
+    {
+     "display": "war",
+     "spoken": "war",
+     "color": null,
+     "group": 0,
+     "start": 0.191,
+     "end": 0.381
+    },
+    {
+     "display": "vor",
+     "spoken": "vor",
+     "color": null,
+     "group": 0,
+     "start": 0.381,
+     "end": 0.572
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 0,
+     "start": 0.572,
+     "end": 0.946
+    },
+    {
+     "display": "Monat.",
+     "spoken": "Monat.",
+     "color": "y",
+     "group": 0,
+     "start": 0.946,
+     "end": 1.32
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 1,
+     "start": 1.57,
+     "end": 1.755
+    },
+    {
+     "display": "so",
+     "spoken": "so",
+     "color": null,
+     "group": 1,
+     "start": 1.755,
+     "end": 1.934
+    },
+    {
+     "display": "sieht",
+     "spoken": "sieht",
+     "color": null,
+     "group": 1,
+     "start": 1.934,
+     "end": 2.132
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 2.132,
+     "end": 2.317
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 1,
+     "start": 2.317,
+     "end": 2.681
+    },
+    {
+     "display": "heute",
+     "spoken": "heute",
+     "color": "y",
+     "group": 1,
+     "start": 2.681,
+     "end": 3.045
+    },
+    {
+     "display": "aus!",
+     "spoken": "aus!",
+     "color": null,
+     "group": 1,
+     "start": 3.045,
+     "end": 3.23
+    }
+   ],
+   "spoken": "Das war vor einem Monat. Und so sieht die Insel heute aus!",
+   "start": 0.0,
+   "end": 3.23
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Jedes",
+     "spoken": "Jedes",
+     "color": null,
+     "group": 0,
+     "start": 3.75,
+     "end": 4.107
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": "y",
+     "group": 0,
+     "start": 4.107,
+     "end": 4.295
+    },
+    {
+     "display": "gehört",
+     "spoken": "gehört",
+     "color": null,
+     "group": 1,
+     "start": 4.295,
+     "end": 4.659
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 1,
+     "start": 4.659,
+     "end": 5.016
+    },
+    {
+     "display": "Follower",
+     "spoken": "Follower",
+     "color": "g",
+     "group": 1,
+     "start": 5.016,
+     "end": 5.555
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 5.555,
+     "end": 5.717
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 5.717,
+     "end": 5.899
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 2,
+     "start": 5.899,
+     "end": 6.263
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": "g",
+     "group": 2,
+     "start": 6.263,
+     "end": 6.62
+    }
+   ],
+   "spoken": "Jedes Haus gehört einem Follower – mit seinem Namen!",
+   "start": 3.75,
+   "end": 6.62
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Schon",
+     "spoken": "Schon",
+     "color": null,
+     "group": 0,
+     "start": 7.14,
+     "end": 7.381
+    },
+    {
+     "display": "932",
+     "spoken": "neunhundertzweiunddreißig",
+     "color": "y",
+     "group": 0,
+     "start": 7.381,
+     "end": 8.784
+    },
+    {
+     "display": "Bewohner!",
+     "spoken": "Bewohner!",
+     "color": "y",
+     "group": 0,
+     "start": 8.784,
+     "end": 9.45
+    }
+   ],
+   "spoken": "Schon neunhundertzweiunddreißig Bewohner!",
+   "start": 7.14,
+   "end": 9.45
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 9.97,
+     "end": 10.147
+    },
+    {
+     "display": "Haupt-Insel",
+     "spoken": "Haupt-Insel",
+     "color": null,
+     "group": 0,
+     "start": 10.147,
+     "end": 10.683
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 10.683,
+     "end": 10.859
+    },
+    {
+     "display": "voll",
+     "spoken": "voll",
+     "color": "r",
+     "group": 0,
+     "start": 10.859,
+     "end": 11.042
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 11.042,
+     "end": 11.2
+    },
+    {
+     "display": "also",
+     "spoken": "also",
+     "color": null,
+     "group": 1,
+     "start": 11.45,
+     "end": 11.779
+    },
+    {
+     "display": "kam",
+     "spoken": "kam",
+     "color": null,
+     "group": 1,
+     "start": 11.779,
+     "end": 11.95
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 11.95,
+     "end": 12.12
+    },
+    {
+     "display": "Kokos-Küste",
+     "spoken": "Kokos-Küste",
+     "color": "g",
+     "group": 1,
+     "start": 12.12,
+     "end": 12.791
+    },
+    {
+     "display": "dazu!",
+     "spoken": "dazu!",
+     "color": null,
+     "group": 1,
+     "start": 12.791,
+     "end": 13.12
+    }
+   ],
+   "spoken": "Die Haupt-Insel ist voll – also kam die Kokos-Küste dazu!",
+   "start": 9.97,
+   "end": 13.12
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Ihr",
+     "spoken": "Ihr",
+     "color": null,
+     "group": 0,
+     "start": 13.64,
+     "end": 13.788
+    },
+    {
+     "display": "wolltet",
+     "spoken": "wolltet",
+     "color": null,
+     "group": 0,
+     "start": 13.788,
+     "end": 14.089
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 14.089,
+     "end": 14.375
+    },
+    {
+     "display": "Dönerbude,",
+     "spoken": "Dönerbude,",
+     "color": "y",
+     "group": 0,
+     "start": 14.375,
+     "end": 14.951
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 14.951,
+     "end": 15.237
+    },
+    {
+     "display": "Strandbar",
+     "spoken": "Strandbar",
+     "color": "y",
+     "group": 1,
+     "start": 15.237,
+     "end": 15.549
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 15.549,
+     "end": 15.697
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 15.697,
+     "end": 15.982
+    },
+    {
+     "display": "Bäckerei",
+     "spoken": "Bäckerei",
+     "color": "y",
+     "group": 2,
+     "start": 15.982,
+     "end": 16.421
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 16.421,
+     "end": 16.553
+    },
+    {
+     "display": "alles",
+     "spoken": "alles",
+     "color": "g",
+     "group": 3,
+     "start": 16.553,
+     "end": 16.844
+    },
+    {
+     "display": "gebaut!",
+     "spoken": "gebaut!",
+     "color": "g",
+     "group": 3,
+     "start": 16.844,
+     "end": 17.14
+    }
+   ],
+   "spoken": "Ihr wolltet eine Dönerbude, eine Strandbar und eine Bäckerei – alles gebaut!",
+   "start": 13.64,
+   "end": 17.14
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 17.66,
+     "end": 17.878
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 17.878,
+     "end": 18.096
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 18.096,
+     "end": 18.539
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 18.539,
+     "end": 19.192
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 19.192,
+     "end": 19.418
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 1,
+     "start": 19.418,
+     "end": 20.079
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 20.079,
+     "end": 20.297
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "g",
+     "group": 1,
+     "start": 20.297,
+     "end": 20.53
+    }
+   ],
+   "spoken": "Und bei tausend Bewohnern wird Muschel-Tal ein Spiel!",
+   "start": 17.66,
+   "end": 20.53
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Nur",
+     "spoken": "Nur",
+     "color": null,
+     "group": 0,
+     "start": 21.05,
+     "end": 21.272
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 21.272,
+     "end": 21.502
+    },
+    {
+     "display": "68",
+     "spoken": "achtundsechzig",
+     "color": "r",
+     "group": 0,
+     "start": 21.502,
+     "end": 22.406
+    },
+    {
+     "display": "Plätze!",
+     "spoken": "Plätze!",
+     "color": null,
+     "group": 0,
+     "start": 22.406,
+     "end": 22.85
+    }
+   ],
+   "spoken": "Nur noch achtundsechzig Plätze!",
+   "start": 21.05,
+   "end": 22.85
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 0,
+     "start": 23.37,
+     "end": 23.549
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": "p",
+     "group": 0,
+     "start": 23.549,
+     "end": 23.722
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 23.722,
+     "end": 23.876
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 23.876,
+     "end": 24.049
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": null,
+     "group": 1,
+     "start": 24.049,
+     "end": 24.229
+    },
+    {
+     "display": "ein,",
+     "spoken": "ein,",
+     "color": null,
+     "group": 1,
+     "start": 24.229,
+     "end": 24.401
+    },
+    {
+     "display": "bevor",
+     "spoken": "bevor",
+     "color": null,
+     "group": 2,
+     "start": 24.401,
+     "end": 24.741
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 2,
+     "start": 24.741,
+     "end": 24.908
+    },
+    {
+     "display": "losgeht!",
+     "spoken": "losgeht!",
+     "color": "y",
+     "group": 2,
+     "start": 24.908,
+     "end": 25.26
+    }
+   ],
+   "spoken": "Folg mir – und zieh ein, bevor es losgeht!",
+   "start": 23.37,
+   "end": 25.26
+  }
+ ]
+}
