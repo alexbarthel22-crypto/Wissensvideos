@@ -865,3 +865,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Job-Test“ (videos/muscheltal-job-test, 41 s)
 - Persönlichkeitstest: 3 Fragen (A–D), Auflösung „meistens A/B/C/D“ → 👑 Bürgermeister/in (Muschelpalast), 🪩 Türsteher/in (Nachtclub KOK(O)S), 🐾 Tierheim-Team (Tierheim Pfotenkuss), 🥙 Döner-Team (Dönerbude).
 - Alle vier Jobs stehen echt in `muscheltal/netlify/lib/jobs.mjs`; Hinweis im Video „Jobs gibt's beim Palast-Fest neu“ (passt zu „Neuwahl & Jobwechsel“). Kein Versprechen, dass man den Test-Job automatisch bekommt.
+
+## Video „Teil 2 – ein Monat später“ (videos/muscheltal-teil2, 31 s)
+- Erste 4,95 s = Original-Hook des Top-Videos („Ich habe euch eine Insel gekauft! Und jeder von euch bekommt darauf ein eigenes Haus“) mit Pille „📼 VOR 1 MONAT“, danach Karte von heute.
+- Stand 10.12.: 932 Bewohner (506 Haupt-Insel + 426 Kokos-Küste, passt zur Homepage), noch 68 bis 1.000. Gebaut: Dönerbude, Strandbar, Bäckerei. Stimme Gemini Achird wie im Top-Video.
