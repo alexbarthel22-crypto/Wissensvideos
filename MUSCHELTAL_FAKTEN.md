@@ -873,3 +873,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Story „Nur noch 65 frei – Freunde einladen“ (videos/muscheltal-story-65, 19 s)
 - „Nur noch 65 Plätze frei“ = Zahl vom Nutzer (10.12.); `einwohner.csv` zählt noch 932 (= 68 frei). Bei nächster Liste abgleichen.
 - Freunde einladen: unter dem Video markieren → folgen → Nachbarn (Nachbarn-Wunsch wie bisher, greift beim nächsten Listen-Update) → zusammen ins Spiel ab 1.000.
+
+## Video „Shellys Rätsel: Der Steg bei Nacht“ (videos/muscheltal-raetsel-steg, 56 s)
+- Rätsel-Serie nach dem Erfolg des Shelly-Rätsels (26.11.: 2.760 Aufrufe, Ø 19,7 s). Figuren: Shelly (1 Min), Kai (2), Opa Kurt (5), Schildkröte Tilda (10); Lösung 17 Min. Schauplatz: Steg zur Strandbar (Haupt-Insel), Party in 17 Min. Kai, Opa Kurt und Tilda sind reine Rätsel-Figuren, keine Bewohner.
+- Versprochen: „Morgen kommt Shellys nächstes Rätsel“ → nächstes Rätsel einplanen.

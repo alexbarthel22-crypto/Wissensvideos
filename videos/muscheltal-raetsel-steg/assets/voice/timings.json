@@ -1,0 +1,1393 @@
+{
+ "duration": 55.99,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Rätsel:",
+     "spoken": "Rätsel:",
+     "color": "y",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "display": "Schaffen",
+     "spoken": "Schaffen",
+     "color": null,
+     "group": 1,
+     "start": 0.62,
+     "end": 0.98
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 1,
+     "start": 0.98,
+     "end": 1.154
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 1,
+     "start": 1.154,
+     "end": 1.322
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 1.322,
+     "end": 1.49
+    },
+    {
+     "display": "17",
+     "spoken": "siebzehn",
+     "color": "y",
+     "group": 1,
+     "start": 1.49,
+     "end": 1.85
+    },
+    {
+     "display": "Minuten?",
+     "spoken": "Minuten?",
+     "color": "y",
+     "group": 1,
+     "start": 1.85,
+     "end": 2.36
+    }
+   ],
+   "spoken": "Rätsel: Schaffen sie es in siebzehn Minuten?",
+   "start": 0.0,
+   "end": 2.36
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Es",
+     "spoken": "Es",
+     "color": null,
+     "group": 0,
+     "start": 2.88,
+     "end": 3.077
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 3.077,
+     "end": 3.282
+    },
+    {
+     "display": "Nacht",
+     "spoken": "Nacht",
+     "color": "b",
+     "group": 0,
+     "start": 3.282,
+     "end": 3.501
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 3.501,
+     "end": 3.699
+    },
+    {
+     "display": "Muschel-Tal.",
+     "spoken": "Muschel-Tal.",
+     "color": null,
+     "group": 0,
+     "start": 3.699,
+     "end": 4.32
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 1,
+     "start": 4.57,
+     "end": 4.886
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 4.886,
+     "end": 5.044
+    },
+    {
+     "display": "drei",
+     "spoken": "drei",
+     "color": null,
+     "group": 1,
+     "start": 5.044,
+     "end": 5.208
+    },
+    {
+     "display": "Freunde",
+     "spoken": "Freunde",
+     "color": null,
+     "group": 1,
+     "start": 5.208,
+     "end": 5.529
+    },
+    {
+     "display": "wollen",
+     "spoken": "wollen",
+     "color": null,
+     "group": 2,
+     "start": 5.529,
+     "end": 5.846
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 2,
+     "start": 5.846,
+     "end": 6.15
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 2,
+     "start": 6.15,
+     "end": 6.308
+    },
+    {
+     "display": "langen",
+     "spoken": "langen",
+     "color": null,
+     "group": 2,
+     "start": 6.308,
+     "end": 6.624
+    },
+    {
+     "display": "Steg",
+     "spoken": "Steg",
+     "color": null,
+     "group": 2,
+     "start": 6.624,
+     "end": 6.788
+    },
+    {
+     "display": "zur",
+     "spoken": "zur",
+     "color": null,
+     "group": 3,
+     "start": 6.788,
+     "end": 6.946
+    },
+    {
+     "display": "Party",
+     "spoken": "Party",
+     "color": "y",
+     "group": 3,
+     "start": 6.946,
+     "end": 7.257
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 3,
+     "start": 7.257,
+     "end": 7.409
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 3,
+     "start": 7.409,
+     "end": 7.567
+    },
+    {
+     "display": "Strandbar.",
+     "spoken": "Strandbar.",
+     "color": null,
+     "group": 3,
+     "start": 7.567,
+     "end": 7.9
+    }
+   ],
+   "spoken": "Es ist Nacht in Muschel-Tal. Shelly und drei Freunde wollen über den langen Steg zur Party an der Strandbar.",
+   "start": 2.88,
+   "end": 7.9
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 8.42,
+     "end": 8.761
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 0,
+     "start": 8.761,
+     "end": 8.938
+    },
+    {
+     "display": "haben",
+     "spoken": "haben",
+     "color": null,
+     "group": 0,
+     "start": 8.938,
+     "end": 9.286
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 0,
+     "start": 9.286,
+     "end": 9.463
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": "y",
+     "group": 0,
+     "start": 9.463,
+     "end": 9.804
+    },
+    {
+     "display": "Laterne",
+     "spoken": "Laterne",
+     "color": "y",
+     "group": 0,
+     "start": 9.804,
+     "end": 10.322
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 10.322,
+     "end": 10.48
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 10.73,
+     "end": 10.915
+    },
+    {
+     "display": "ohne",
+     "spoken": "ohne",
+     "color": null,
+     "group": 1,
+     "start": 10.915,
+     "end": 11.271
+    },
+    {
+     "display": "Licht",
+     "spoken": "Licht",
+     "color": null,
+     "group": 1,
+     "start": 11.271,
+     "end": 11.469
+    },
+    {
+     "display": "geht",
+     "spoken": "geht",
+     "color": null,
+     "group": 2,
+     "start": 11.469,
+     "end": 11.661
+    },
+    {
+     "display": "niemand",
+     "spoken": "niemand",
+     "color": "r",
+     "group": 2,
+     "start": 11.661,
+     "end": 12.037
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 2,
+     "start": 12.037,
+     "end": 12.394
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 2,
+     "start": 12.394,
+     "end": 12.579
+    },
+    {
+     "display": "Steg.",
+     "spoken": "Steg.",
+     "color": null,
+     "group": 2,
+     "start": 12.579,
+     "end": 12.77
+    }
+   ],
+   "spoken": "Aber sie haben nur eine Laterne – und ohne Licht geht niemand über den Steg.",
+   "start": 8.42,
+   "end": 12.77
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 13.29,
+     "end": 13.492
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 0,
+     "start": 13.492,
+     "end": 13.693
+    },
+    {
+     "display": "Steg",
+     "spoken": "Steg",
+     "color": null,
+     "group": 0,
+     "start": 13.693,
+     "end": 13.902
+    },
+    {
+     "display": "passen",
+     "spoken": "passen",
+     "color": null,
+     "group": 0,
+     "start": 13.902,
+     "end": 14.306
+    },
+    {
+     "display": "höchstens",
+     "spoken": "höchstens",
+     "color": "y",
+     "group": 0,
+     "start": 14.306,
+     "end": 14.731
+    },
+    {
+     "display": "zwei.",
+     "spoken": "zwei.",
+     "color": "y",
+     "group": 0,
+     "start": 14.731,
+     "end": 14.94
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 1,
+     "start": 15.19,
+     "end": 15.338
+    },
+    {
+     "display": "wer",
+     "spoken": "wer",
+     "color": null,
+     "group": 1,
+     "start": 15.338,
+     "end": 15.486
+    },
+    {
+     "display": "zu",
+     "spoken": "zu",
+     "color": null,
+     "group": 1,
+     "start": 15.486,
+     "end": 15.628
+    },
+    {
+     "display": "zweit",
+     "spoken": "zweit",
+     "color": null,
+     "group": 1,
+     "start": 15.628,
+     "end": 15.787
+    },
+    {
+     "display": "geht,",
+     "spoken": "geht,",
+     "color": null,
+     "group": 1,
+     "start": 15.787,
+     "end": 15.94
+    },
+    {
+     "display": "muss",
+     "spoken": "muss",
+     "color": null,
+     "group": 2,
+     "start": 16.16,
+     "end": 16.298
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 2,
+     "start": 16.298,
+     "end": 16.431
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 2,
+     "start": 16.431,
+     "end": 16.565
+    },
+    {
+     "display": "Langsameren",
+     "spoken": "Langsameren",
+     "color": "r",
+     "group": 2,
+     "start": 16.565,
+     "end": 17.093
+    },
+    {
+     "display": "warten.",
+     "spoken": "warten.",
+     "color": null,
+     "group": 2,
+     "start": 17.093,
+     "end": 17.36
+    }
+   ],
+   "spoken": "Auf den Steg passen höchstens zwei. Und wer zu zweit geht, muss auf den Langsameren warten.",
+   "start": 13.29,
+   "end": 17.36
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 0,
+     "start": 17.88,
+     "end": 18.126
+    },
+    {
+     "display": "braucht",
+     "spoken": "braucht",
+     "color": null,
+     "group": 0,
+     "start": 18.126,
+     "end": 18.267
+    },
+    {
+     "display": "1",
+     "spoken": "eine",
+     "color": "y",
+     "group": 0,
+     "start": 18.267,
+     "end": 18.504
+    },
+    {
+     "display": "Minute,",
+     "spoken": "Minute,",
+     "color": null,
+     "group": 0,
+     "start": 18.504,
+     "end": 18.86
+    },
+    {
+     "display": "Kai",
+     "spoken": "Kai",
+     "color": "b",
+     "group": 1,
+     "start": 19.11,
+     "end": 19.31
+    },
+    {
+     "display": "2",
+     "spoken": "zwei,",
+     "color": "y",
+     "group": 1,
+     "start": 19.31,
+     "end": 19.518
+    },
+    {
+     "display": "Opa",
+     "spoken": "Opa",
+     "color": "g",
+     "group": 2,
+     "start": 19.518,
+     "end": 19.897
+    },
+    {
+     "display": "Kurt",
+     "spoken": "Kurt",
+     "color": "g",
+     "group": 2,
+     "start": 19.897,
+     "end": 20.104
+    },
+    {
+     "display": "5",
+     "spoken": "fünf",
+     "color": "y",
+     "group": 2,
+     "start": 20.104,
+     "end": 20.311
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 20.311,
+     "end": 20.49
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 3,
+     "start": 20.74,
+     "end": 20.911
+    },
+    {
+     "display": "Schildkröte",
+     "spoken": "Schildkröte",
+     "color": null,
+     "group": 3,
+     "start": 20.911,
+     "end": 21.436
+    },
+    {
+     "display": "Tilda",
+     "spoken": "Tilda",
+     "color": "g",
+     "group": 3,
+     "start": 21.436,
+     "end": 21.772
+    },
+    {
+     "display": "10",
+     "spoken": "zehn",
+     "color": "y",
+     "group": 3,
+     "start": 21.772,
+     "end": 21.949
+    },
+    {
+     "display": "Minuten.",
+     "spoken": "Minuten.",
+     "color": null,
+     "group": 3,
+     "start": 21.949,
+     "end": 22.45
+    }
+   ],
+   "spoken": "Shelly braucht eine Minute, Kai zwei, Opa Kurt fünf – und Schildkröte Tilda zehn Minuten.",
+   "start": 17.88,
+   "end": 22.45
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "In",
+     "spoken": "In",
+     "color": null,
+     "group": 0,
+     "start": 22.97,
+     "end": 23.123
+    },
+    {
+     "display": "17",
+     "spoken": "siebzehn",
+     "color": "y",
+     "group": 0,
+     "start": 23.123,
+     "end": 23.452
+    },
+    {
+     "display": "Minuten",
+     "spoken": "Minuten",
+     "color": null,
+     "group": 0,
+     "start": 23.452,
+     "end": 23.917
+    },
+    {
+     "display": "beginnt",
+     "spoken": "beginnt",
+     "color": "r",
+     "group": 0,
+     "start": 23.917,
+     "end": 24.24
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 24.24,
+     "end": 24.398
+    },
+    {
+     "display": "Party.",
+     "spoken": "Party.",
+     "color": null,
+     "group": 0,
+     "start": 24.398,
+     "end": 24.71
+    },
+    {
+     "display": "Schaffen",
+     "spoken": "Schaffen",
+     "color": null,
+     "group": 1,
+     "start": 24.96,
+     "end": 25.263
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 1,
+     "start": 25.263,
+     "end": 25.409
+    },
+    {
+     "display": "es?",
+     "spoken": "es?",
+     "color": null,
+     "group": 1,
+     "start": 25.409,
+     "end": 25.55
+    }
+   ],
+   "spoken": "In siebzehn Minuten beginnt die Party. Schaffen sie es?",
+   "start": 22.97,
+   "end": 25.55
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Pausier",
+     "spoken": "Pausier",
+     "color": "y",
+     "group": 0,
+     "start": 26.07,
+     "end": 26.409
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 26.409,
+     "end": 26.575
+    },
+    {
+     "display": "denk",
+     "spoken": "denk",
+     "color": null,
+     "group": 0,
+     "start": 26.575,
+     "end": 26.748
+    },
+    {
+     "display": "nach!",
+     "spoken": "nach!",
+     "color": null,
+     "group": 0,
+     "start": 26.748,
+     "end": 26.92
+    },
+    {
+     "display": "Tipp:",
+     "spoken": "Tipp:",
+     "color": null,
+     "group": 1,
+     "start": 27.17,
+     "end": 27.27
+    },
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 1,
+     "start": 27.52,
+     "end": 27.683
+    },
+    {
+     "display": "zwei",
+     "spoken": "zwei",
+     "color": null,
+     "group": 1,
+     "start": 27.683,
+     "end": 27.853
+    },
+    {
+     "display": "Langsamsten",
+     "spoken": "Langsamsten",
+     "color": "g",
+     "group": 1,
+     "start": 27.853,
+     "end": 28.355
+    },
+    {
+     "display": "gehen",
+     "spoken": "gehen",
+     "color": null,
+     "group": 2,
+     "start": 28.355,
+     "end": 28.676
+    },
+    {
+     "display": "zusammen.",
+     "spoken": "zusammen.",
+     "color": "g",
+     "group": 2,
+     "start": 28.676,
+     "end": 29.16
+    }
+   ],
+   "spoken": "Pausier und denk nach! Tipp: Die zwei Langsamsten gehen zusammen.",
+   "start": 26.07,
+   "end": 29.16
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 32.58,
+     "end": 32.742
+    },
+    {
+     "display": "meisten",
+     "spoken": "meisten",
+     "color": null,
+     "group": 0,
+     "start": 32.742,
+     "end": 33.073
+    },
+    {
+     "display": "rechnen",
+     "spoken": "rechnen",
+     "color": null,
+     "group": 0,
+     "start": 33.073,
+     "end": 33.403
+    },
+    {
+     "display": "so:",
+     "spoken": "so:",
+     "color": null,
+     "group": 0,
+     "start": 33.403,
+     "end": 33.56
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": null,
+     "group": 1,
+     "start": 33.81,
+     "end": 34.189
+    },
+    {
+     "display": "bringt",
+     "spoken": "bringt",
+     "color": null,
+     "group": 1,
+     "start": 34.189,
+     "end": 34.399
+    },
+    {
+     "display": "jeden",
+     "spoken": "jeden",
+     "color": "y",
+     "group": 1,
+     "start": 34.399,
+     "end": 34.772
+    },
+    {
+     "display": "einzeln",
+     "spoken": "einzeln",
+     "color": "y",
+     "group": 1,
+     "start": 34.772,
+     "end": 35.158
+    },
+    {
+     "display": "rüber.",
+     "spoken": "rüber.",
+     "color": null,
+     "group": 1,
+     "start": 35.158,
+     "end": 35.53
+    },
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 2,
+     "start": 35.78,
+     "end": 35.891
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 2,
+     "start": 35.891,
+     "end": 36.006
+    },
+    {
+     "display": "19",
+     "spoken": "neunzehn",
+     "color": "r",
+     "group": 2,
+     "start": 36.006,
+     "end": 36.236
+    },
+    {
+     "display": "Minuten",
+     "spoken": "Minuten",
+     "color": "r",
+     "group": 2,
+     "start": 36.236,
+     "end": 36.561
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 36.561,
+     "end": 36.66
+    },
+    {
+     "display": "zu",
+     "spoken": "zu",
+     "color": "r",
+     "group": 3,
+     "start": 36.91,
+     "end": 37.194
+    },
+    {
+     "display": "spät!",
+     "spoken": "spät!",
+     "color": "r",
+     "group": 3,
+     "start": 37.194,
+     "end": 37.5
+    }
+   ],
+   "spoken": "Die meisten rechnen so: Shelly bringt jeden einzeln rüber. Das sind neunzehn Minuten – zu spät!",
+   "start": 32.58,
+   "end": 37.5
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 38.02,
+     "end": 38.217
+    },
+    {
+     "display": "Lösung:",
+     "spoken": "Lösung:",
+     "color": null,
+     "group": 0,
+     "start": 38.217,
+     "end": 38.61
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 1,
+     "start": 38.86,
+     "end": 39.189
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 39.189,
+     "end": 39.353
+    },
+    {
+     "display": "Kai",
+     "spoken": "Kai",
+     "color": "b",
+     "group": 1,
+     "start": 39.353,
+     "end": 39.518
+    },
+    {
+     "display": "gehen",
+     "spoken": "gehen",
+     "color": null,
+     "group": 1,
+     "start": 39.518,
+     "end": 39.841
+    },
+    {
+     "display": "zuerst",
+     "spoken": "zuerst",
+     "color": null,
+     "group": 1,
+     "start": 39.841,
+     "end": 40.023
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 40.023,
+     "end": 40.17
+    },
+    {
+     "display": "2",
+     "spoken": "zwei",
+     "color": "y",
+     "group": 2,
+     "start": 40.42,
+     "end": 40.572
+    },
+    {
+     "display": "Minuten.",
+     "spoken": "Minuten.",
+     "color": null,
+     "group": 2,
+     "start": 40.572,
+     "end": 41.0
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": null,
+     "group": 3,
+     "start": 41.25,
+     "end": 41.468
+    },
+    {
+     "display": "bringt",
+     "spoken": "bringt",
+     "color": null,
+     "group": 3,
+     "start": 41.468,
+     "end": 41.588
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 3,
+     "start": 41.588,
+     "end": 41.697
+    },
+    {
+     "display": "Laterne",
+     "spoken": "Laterne",
+     "color": null,
+     "group": 3,
+     "start": 41.697,
+     "end": 42.015
+    },
+    {
+     "display": "zurück",
+     "spoken": "zurück",
+     "color": null,
+     "group": 3,
+     "start": 42.015,
+     "end": 42.233
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 3,
+     "start": 42.233,
+     "end": 42.33
+    },
+    {
+     "display": "3",
+     "spoken": "drei.",
+     "color": "y",
+     "group": 4,
+     "start": 42.58,
+     "end": 42.82
+    }
+   ],
+   "spoken": "Die Lösung: Shelly und Kai gehen zuerst – zwei Minuten. Shelly bringt die Laterne zurück – drei.",
+   "start": 38.02,
+   "end": 42.82
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Jetzt",
+     "spoken": "Jetzt",
+     "color": null,
+     "group": 0,
+     "start": 43.34,
+     "end": 43.509
+    },
+    {
+     "display": "gehen",
+     "spoken": "gehen",
+     "color": null,
+     "group": 0,
+     "start": 43.509,
+     "end": 43.82
+    },
+    {
+     "display": "Opa",
+     "spoken": "Opa",
+     "color": "g",
+     "group": 0,
+     "start": 43.82,
+     "end": 44.119
+    },
+    {
+     "display": "Kurt",
+     "spoken": "Kurt",
+     "color": "g",
+     "group": 0,
+     "start": 44.119,
+     "end": 44.282
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 44.282,
+     "end": 44.44
+    },
+    {
+     "display": "Tilda",
+     "spoken": "Tilda",
+     "color": "g",
+     "group": 0,
+     "start": 44.44,
+     "end": 44.751
+    },
+    {
+     "display": "zusammen",
+     "spoken": "zusammen",
+     "color": "y",
+     "group": 0,
+     "start": 44.751,
+     "end": 45.219
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 45.219,
+     "end": 45.36
+    },
+    {
+     "display": "13",
+     "spoken": "dreizehn.",
+     "color": "y",
+     "group": 1,
+     "start": 45.61,
+     "end": 45.943
+    },
+    {
+     "display": "Kai",
+     "spoken": "Kai",
+     "color": "b",
+     "group": 2,
+     "start": 45.943,
+     "end": 46.104
+    },
+    {
+     "display": "bringt",
+     "spoken": "bringt",
+     "color": null,
+     "group": 2,
+     "start": 46.104,
+     "end": 46.282
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 46.282,
+     "end": 46.443
+    },
+    {
+     "display": "Laterne",
+     "spoken": "Laterne",
+     "color": null,
+     "group": 2,
+     "start": 46.443,
+     "end": 46.915
+    },
+    {
+     "display": "zurück",
+     "spoken": "zurück",
+     "color": null,
+     "group": 2,
+     "start": 46.915,
+     "end": 47.236
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 47.236,
+     "end": 47.38
+    },
+    {
+     "display": "15",
+     "spoken": "fünfzehn.",
+     "color": "y",
+     "group": 3,
+     "start": 47.63,
+     "end": 48.0
+    }
+   ],
+   "spoken": "Jetzt gehen Opa Kurt und Tilda zusammen – dreizehn. Kai bringt die Laterne zurück – fünfzehn.",
+   "start": 43.34,
+   "end": 48.0
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Zum",
+     "spoken": "Zum",
+     "color": null,
+     "group": 0,
+     "start": 48.52,
+     "end": 48.71
+    },
+    {
+     "display": "Schluss",
+     "spoken": "Schluss",
+     "color": null,
+     "group": 0,
+     "start": 48.71,
+     "end": 48.928
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 0,
+     "start": 48.928,
+     "end": 49.309
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 49.309,
+     "end": 49.499
+    },
+    {
+     "display": "Kai",
+     "spoken": "Kai",
+     "color": "b",
+     "group": 0,
+     "start": 49.499,
+     "end": 49.69
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 49.69,
+     "end": 49.86
+    },
+    {
+     "display": "17",
+     "spoken": "siebzehn",
+     "color": "g",
+     "group": 1,
+     "start": 50.11,
+     "end": 50.479
+    },
+    {
+     "display": "Minuten.",
+     "spoken": "Minuten.",
+     "color": "g",
+     "group": 1,
+     "start": 50.479,
+     "end": 51.0
+    },
+    {
+     "display": "Geschafft!",
+     "spoken": "Geschafft!",
+     "color": "g",
+     "group": 2,
+     "start": 51.25,
+     "end": 51.72
+    }
+   ],
+   "spoken": "Zum Schluss Shelly und Kai – siebzehn Minuten. Geschafft!",
+   "start": 48.52,
+   "end": 51.72
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Hast",
+     "spoken": "Hast",
+     "color": null,
+     "group": 0,
+     "start": 52.24,
+     "end": 52.39
+    },
+    {
+     "display": "du's",
+     "spoken": "du's",
+     "color": null,
+     "group": 0,
+     "start": 52.39,
+     "end": 52.535
+    },
+    {
+     "display": "gewusst?",
+     "spoken": "gewusst?",
+     "color": "y",
+     "group": 0,
+     "start": 52.535,
+     "end": 52.83
+    },
+    {
+     "display": "Morgen",
+     "spoken": "Morgen",
+     "color": null,
+     "group": 1,
+     "start": 53.07,
+     "end": 53.414
+    },
+    {
+     "display": "kommt",
+     "spoken": "kommt",
+     "color": null,
+     "group": 1,
+     "start": 53.414,
+     "end": 53.598
+    },
+    {
+     "display": "Shellys",
+     "spoken": "Shellys",
+     "color": "p",
+     "group": 1,
+     "start": 53.598,
+     "end": 53.947
+    },
+    {
+     "display": "nächstes",
+     "spoken": "nächstes",
+     "color": null,
+     "group": 1,
+     "start": 53.947,
+     "end": 54.303
+    },
+    {
+     "display": "Rätsel",
+     "spoken": "Rätsel",
+     "color": null,
+     "group": 1,
+     "start": 54.303,
+     "end": 54.647
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 54.647,
+     "end": 54.8
+    },
+    {
+     "display": "folg",
+     "spoken": "folg",
+     "color": "p",
+     "group": 2,
+     "start": 55.05,
+     "end": 55.274
+    },
+    {
+     "display": "mir!",
+     "spoken": "mir!",
+     "color": "p",
+     "group": 2,
+     "start": 55.274,
+     "end": 55.49
+    }
+   ],
+   "spoken": "Hast du's gewusst? Morgen kommt Shellys nächstes Rätsel – folg mir!",
+   "start": 52.24,
+   "end": 55.49
+  }
+ ]
+}

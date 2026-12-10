@@ -1,0 +1,332 @@
+{
+ "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Stimme Achird), --speed 1.12",
+ "lead_in": 0.0,
+ "bg": "#ffd9e8",
+ "captions": {
+  "pop": true,
+  "left": 60,
+  "right": 190,
+  "size": 80,
+  "bars": true,
+  "color": "#ffffff",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#e8467c",
+   "#2fb3a0"
+  ],
+  "top": 1470,
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }",
+  "off_scenes": [],
+  "off_until": 0
+ },
+ "loudness": -11,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/suedsee-xmas.wav",
+  "volume": 1
+ },
+ "title": "Shellys Rätsel: Der Steg bei Nacht",
+ "notes": "Rätsel-Serie nach dem Erfolg des Shelly-Rätsels (26.11.): Brücken-/Laternen-Rätsel 1-2-5-10 = 17 Min, Schauplatz Strandbar-Steg (Haupt-Insel).",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.0,
+   "lines": [
+    {
+     "id": "L1",
+     "text": "*y:Rätsel: / Schaffen sie es in *y:17|siebzehn *y:Minuten?",
+     "pause": 0,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L2",
+     "text": "Es ist *b:Nacht in Muschel-Tal. / *p:Shelly und drei Freunde / wollen über den langen Steg / zur *y:Party an der Strandbar.",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L3",
+     "text": "Aber sie haben nur *y:eine *y:Laterne – / und ohne Licht / geht *r:niemand über den Steg.",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L4",
+     "text": "Auf den Steg passen *y:höchstens *y:zwei. / Und wer zu zweit geht, / muss auf den *r:Langsameren warten.",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L5",
+     "text": "*p:Shelly braucht *y:1|eine Minute, / *b:Kai *y:2|zwei, / *g:Opa *g:Kurt *y:5|fünf – / und Schildkröte *g:Tilda *y:10|zehn Minuten.",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L6",
+     "text": "In *y:17|siebzehn Minuten *r:beginnt die Party. / Schaffen sie es?",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L7",
+     "text": "*y:Pausier und denk nach! / Tipp: Die zwei *g:Langsamsten / gehen *g:zusammen.",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L8",
+     "text": "Die meisten rechnen so: / Shelly bringt *y:jeden *y:einzeln rüber. / Das sind *r:19|neunzehn *r:Minuten – / *r:zu *r:spät!",
+     "pause": 3.2,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L9",
+     "text": "Die Lösung: / *p:Shelly und *b:Kai gehen zuerst – / *y:2|zwei Minuten. / Shelly bringt die Laterne zurück – / *y:3|drei.",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L10",
+     "text": "Jetzt gehen *g:Opa *g:Kurt und *g:Tilda *y:zusammen – / *y:13|dreizehn. / *b:Kai bringt die Laterne zurück – / *y:15|fünfzehn.",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L11",
+     "text": "Zum Schluss *p:Shelly und *b:Kai – / *g:17|siebzehn *g:Minuten. / *g:Geschafft!",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L12",
+     "text": "Hast du's *y:gewusst? / Morgen kommt *p:Shellys nächstes Rätsel – / *p:folg *p:mir!",
+     "pause": 0.3,
+     "speed": 1.1,
+     "style": "Style: a young German guy telling a fun riddle to friends, curious and playful, building suspense, natural German intonation, normal pitch.\nPace: brisk but clear.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "amb_wellen",
+     "at": "s01+0",
+     "volume": 0.25
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+0",
+     "volume": 0.5
+    },
+    {
+     "name": "zap-sting",
+     "at": "s01+0",
+     "volume": 0.35
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+1.49",
+     "volume": 0.3
+    },
+    {
+     "name": "chime",
+     "at": "s01+4.57",
+     "volume": 0.25
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+6.95",
+     "volume": 0.3
+    },
+    {
+     "name": "magic-kurz",
+     "at": "s01+9.8",
+     "volume": 0.3
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+14.73",
+     "volume": 0.3
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+18.27",
+     "volume": 0.25
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+19.11",
+     "volume": 0.25
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+19.52",
+     "volume": 0.25
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+21.44",
+     "volume": 0.25
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+23.72",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+25.97",
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": "s01+29.36",
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": "s01+30.37",
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": "s01+31.37",
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+34.67",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+35.09",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+35.34",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+35.76",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+36.01",
+     "volume": 0.3
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+36.91",
+     "volume": 0.5
+    },
+    {
+     "name": "zap-sting",
+     "at": "s01+36.91",
+     "volume": 0.35
+    },
+    {
+     "name": "whoosh-zoom",
+     "at": "s01+37.92",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+40.42",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+42.58",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+45.61",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+47.63",
+     "volume": 0.35
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+39.52",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+41.81",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+44.45",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+46.71",
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh-short",
+     "at": "s01+49.4",
+     "volume": 0.3
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+50.11",
+     "volume": 0.35
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "s01+51.25",
+     "volume": 0.55
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+51.25",
+     "volume": 0.4
+    },
+    {
+     "name": "chime",
+     "at": "s01+51.35",
+     "volume": 0.3
+    },
+    {
+     "name": "fs_pop",
+     "at": "s01+52.33",
+     "volume": 0.3
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "s01+55.05",
+     "volume": 0.45
+    },
+    {
+     "name": "sparkle",
+     "at": "s01+55.25",
+     "volume": 0.35
+    }
+   ]
+  }
+ ]
+}
