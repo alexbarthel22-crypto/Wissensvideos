@@ -847,3 +847,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Homepage: goldene Kokos-Hütte auf der Kokos-Küste „✨ Reserviert · Nr. 1.000“ – „Hier zieht der 1.000. Bewohner … ein“. Video: „Diese goldene Hütte bekommt mein 1.000. Follower!“, „gibt es nur einmal“.
 - Zahlen: 927 Bewohner (CSV 9.12.), „noch 73“. ⚠️ Wenn am 10.12. mehr Follower da sind, stimmt „noch 73“ nicht mehr genau.
 - Version A: Hook goldene Hütte zuerst; Version B: Hook „Noch 73 Follower – dann passiert das hier!“ mit Balken 927/1.000.
+
+## Video „Zweite Insel gekauft: Kokos-Küste“ (10.12.)
+- Nach Muster des Top-Videos: „Die Haupt-Insel ist voll – also hab ich euch eine zweite Insel gekauft!“ (Kokos-Küste ist seit dem 501. Follower offen – im Video als Ereignis erzählt, nicht als heute neu eröffnet).
+- Gezeigt: Kokosnuss-Hütten mit Namen, Lagerfeuer, Strandbar Coco Bay, Nachtclub KOK(O)S, Bauplatz „bald: ???“. Zahlen: 1.500 Plätze, 421 Bewohner → „noch über 1.000 Kokosnüsse frei“; 927 gesamt → „noch 73“ bis 1.000; die ersten 1.000 bekommen Vorteile.
+- Abstimmung: „Was soll ich hier als Nächstes bauen? Schreibt's in die Kommentare!“ → Homepage: nächster Kokos-Bauplatz sollte nach dem Top-Kommentar gebaut werden.

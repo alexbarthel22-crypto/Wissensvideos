@@ -1,0 +1,652 @@
+{
+ "duration": 29.65,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 0.512,
+     "end": 0.687
+    },
+    {
+     "display": "Haupt-Insel",
+     "spoken": "Haupt-Insel",
+     "color": null,
+     "group": 0,
+     "start": 0.687,
+     "end": 1.218
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 1.218,
+     "end": 1.393
+    },
+    {
+     "display": "voll",
+     "spoken": "voll",
+     "color": "r",
+     "group": 0,
+     "start": 1.393,
+     "end": 1.574
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 1.574,
+     "end": 1.73
+    },
+    {
+     "display": "also",
+     "spoken": "also",
+     "color": null,
+     "group": 1,
+     "start": 1.93,
+     "end": 2.292
+    },
+    {
+     "display": "hab",
+     "spoken": "hab",
+     "color": null,
+     "group": 1,
+     "start": 2.292,
+     "end": 2.48
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 1,
+     "start": 2.48,
+     "end": 2.667
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 1,
+     "start": 2.667,
+     "end": 2.862
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 2.862,
+     "end": 3.224
+    },
+    {
+     "display": "zweite",
+     "spoken": "zweite",
+     "color": "y",
+     "group": 2,
+     "start": 3.224,
+     "end": 3.599
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 2,
+     "start": 3.599,
+     "end": 3.968
+    },
+    {
+     "display": "gekauft!",
+     "spoken": "gekauft!",
+     "color": null,
+     "group": 2,
+     "start": 3.968,
+     "end": 4.35
+    }
+   ],
+   "spoken": "[excited] Die Haupt-Insel ist voll – also hab ich euch eine zweite Insel gekauft!",
+   "start": 0.0,
+   "end": 4.35
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 5.29,
+     "end": 5.433
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 5.433,
+     "end": 5.576
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 5.576,
+     "end": 5.719
+    },
+    {
+     "display": "Kokos-Küste",
+     "spoken": "Kokos-Küste",
+     "color": "y",
+     "group": 0,
+     "start": 5.719,
+     "end": 6.282
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 6.282,
+     "end": 6.41
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 6.61,
+     "end": 6.815
+    },
+    {
+     "display": "wohnt",
+     "spoken": "wohnt",
+     "color": null,
+     "group": 1,
+     "start": 6.815,
+     "end": 7.027
+    },
+    {
+     "display": "man",
+     "spoken": "man",
+     "color": null,
+     "group": 1,
+     "start": 7.027,
+     "end": 7.225
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 7.225,
+     "end": 7.416
+    },
+    {
+     "display": "Kokosnüssen!",
+     "spoken": "Kokosnüssen!",
+     "color": "y",
+     "group": 1,
+     "start": 7.416,
+     "end": 8.2
+    }
+   ],
+   "spoken": "[excited] Das ist die Kokos-Küste – hier wohnt man in Kokosnüssen!",
+   "start": 4.87,
+   "end": 8.2
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Jeder,",
+     "spoken": "Jeder,",
+     "color": null,
+     "group": 0,
+     "start": 9.259,
+     "end": 9.62
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 9.62,
+     "end": 9.804
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 9.804,
+     "end": 9.988
+    },
+    {
+     "display": "folgt,",
+     "spoken": "folgt,",
+     "color": "y",
+     "group": 0,
+     "start": 9.988,
+     "end": 10.185
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 1,
+     "start": 10.185,
+     "end": 10.56
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 10.56,
+     "end": 10.915
+    },
+    {
+     "display": "Kokosnuss",
+     "spoken": "Kokosnuss",
+     "color": null,
+     "group": 1,
+     "start": 10.915,
+     "end": 11.467
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 11.467,
+     "end": 11.651
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 2,
+     "start": 11.651,
+     "end": 12.019
+    },
+    {
+     "display": "Namen.",
+     "spoken": "Namen.",
+     "color": "g",
+     "group": 2,
+     "start": 12.019,
+     "end": 12.38
+    }
+   ],
+   "spoken": "[excited] Jeder, der mir folgt, bekommt eine Kokosnuss mit seinem Namen.",
+   "start": 8.72,
+   "end": 12.38
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Mit",
+     "spoken": "Mit",
+     "color": null,
+     "group": 0,
+     "start": 13.375,
+     "end": 13.537
+    },
+    {
+     "display": "Lagerfeuer,",
+     "spoken": "Lagerfeuer,",
+     "color": "y",
+     "group": 0,
+     "start": 13.537,
+     "end": 14.03
+    },
+    {
+     "display": "einer",
+     "spoken": "einer",
+     "color": null,
+     "group": 1,
+     "start": 14.15,
+     "end": 14.655
+    },
+    {
+     "display": "Strandbar",
+     "spoken": "Strandbar",
+     "color": "y",
+     "group": 1,
+     "start": 14.655,
+     "end": 15.196
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 15.196,
+     "end": 15.454
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 2,
+     "start": 15.454,
+     "end": 15.958
+    },
+    {
+     "display": "Nachtclub!",
+     "spoken": "Nachtclub!",
+     "color": "p",
+     "group": 2,
+     "start": 15.958,
+     "end": 16.5
+    }
+   ],
+   "spoken": "[excited] Mit Lagerfeuer, einer Strandbar und einem Nachtclub!",
+   "start": 12.9,
+   "end": 16.5
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 17.467,
+     "end": 17.619
+    },
+    {
+     "display": "ersten",
+     "spoken": "ersten",
+     "color": null,
+     "group": 0,
+     "start": 17.619,
+     "end": 17.924
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 17.924,
+     "end": 18.235
+    },
+    {
+     "display": "bekommen",
+     "spoken": "bekommen",
+     "color": null,
+     "group": 1,
+     "start": 18.235,
+     "end": 18.687
+    },
+    {
+     "display": "beim",
+     "spoken": "beim",
+     "color": null,
+     "group": 1,
+     "start": 18.687,
+     "end": 18.845
+    },
+    {
+     "display": "Spielstart",
+     "spoken": "Spielstart",
+     "color": null,
+     "group": 1,
+     "start": 18.845,
+     "end": 19.172
+    },
+    {
+     "display": "Vorteile",
+     "spoken": "Vorteile",
+     "color": "g",
+     "group": 1,
+     "start": 19.172,
+     "end": 19.624
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 19.624,
+     "end": 19.76
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 2,
+     "start": 19.96,
+     "end": 20.183
+    },
+    {
+     "display": "fehlen",
+     "spoken": "fehlen",
+     "color": null,
+     "group": 2,
+     "start": 20.183,
+     "end": 20.645
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 2,
+     "start": 20.645,
+     "end": 20.876
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 2,
+     "start": 20.876,
+     "end": 21.115
+    },
+    {
+     "display": "73",
+     "spoken": "dreiundsiebzig!",
+     "color": "r",
+     "group": 2,
+     "start": 21.115,
+     "end": 21.85
+    }
+   ],
+   "spoken": "[excited] Die ersten tausend bekommen beim Spielstart Vorteile – es fehlen nur noch dreiundsiebzig!",
+   "start": 17.02,
+   "end": 21.85
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 22.768,
+     "end": 22.887
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 22.887,
+     "end": 23.005
+    },
+    {
+     "display": "entscheidet:",
+     "spoken": "entscheidet:",
+     "color": null,
+     "group": 0,
+     "start": 23.005,
+     "end": 23.37
+    },
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 1,
+     "start": 23.57,
+     "end": 23.768
+    },
+    {
+     "display": "soll",
+     "spoken": "soll",
+     "color": null,
+     "group": 1,
+     "start": 23.768,
+     "end": 23.974
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 1,
+     "start": 23.974,
+     "end": 24.172
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 24.172,
+     "end": 24.378
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 1,
+     "start": 24.378,
+     "end": 24.576
+    },
+    {
+     "display": "Nächstes",
+     "spoken": "Nächstes",
+     "color": "y",
+     "group": 1,
+     "start": 24.576,
+     "end": 24.987
+    },
+    {
+     "display": "bauen?",
+     "spoken": "bauen?",
+     "color": null,
+     "group": 1,
+     "start": 24.987,
+     "end": 25.2
+    },
+    {
+     "display": "Schreibt's",
+     "spoken": "Schreibt's",
+     "color": null,
+     "group": 2,
+     "start": 25.4,
+     "end": 25.637
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 2,
+     "start": 25.637,
+     "end": 25.826
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 25.826,
+     "end": 26.022
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": "y",
+     "group": 2,
+     "start": 26.022,
+     "end": 26.79
+    }
+   ],
+   "spoken": "[excited] Und ihr entscheidet: Was soll ich hier als Nächstes bauen? Schreibt's in die Kommentare!",
+   "start": 22.42,
+   "end": 26.79
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 0,
+     "start": 27.63,
+     "end": 27.743
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 27.743,
+     "end": 27.852
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 27.852,
+     "end": 27.95
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 28.15,
+     "end": 28.479
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": null,
+     "group": 1,
+     "start": 28.479,
+     "end": 28.821
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": "y",
+     "group": 1,
+     "start": 28.821,
+     "end": 29.15
+    }
+   ],
+   "spoken": "[excited] Folg mir – und zieh ein!",
+   "start": 27.31,
+   "end": 29.15
+  }
+ ]
+}
