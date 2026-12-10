@@ -1030,5 +1030,17 @@
       "sunnyrainbow707",
       "2026-12-09"
     ]
+  ],
+  "wochenziele": [
+    {
+      "id": "fische",
+      "art": "fisch",
+      "icon": "🎣",
+      "titel": "Fisch-Woche",
+      "text": "Fangt diese Woche zusammen {ziel} Fische – am Angelsteg oder mit der Reuse. Jeder Fang zählt!",
+      "einheit": "Fische",
+      "ziel": 1500,
+      "belohnung": 10
+    }
   ]
 }
