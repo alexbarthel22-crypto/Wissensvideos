@@ -146,33 +146,41 @@ async function forschDazu(store, nm, heute, p) {
   return Math.max(0, add);
 }
 let FORSCHC = { t: 0, d: null };
-// 🎯 10.12.: Wochenziele – gemeinsame Ziele aller Bewohner (insel.json → wochenziele), jede Woche (Mo–So, Berliner Zeit) neu.
-// Beitrag je Person und Woche: x/wz/<montag>/<ziel-id>/<name> = Anzahl. Ist das Ziel geschafft, bekommt jeder mit Beitrag ≥ 1 die Belohnung (1× je Woche).
-const WZC = { t: 0, w: "", d: null };
-async function wzZaehlen(store, w) {
-  const d = {};
-  for (const z of WOCHENZIELE || []) {
-    const pre = "x/wz/" + w + "/" + z.id + "/", L = [];
-    for (const k of await liste(store, pre)) L.push([k.slice(pre.length), Number(await store.get(k)) || 0]);
-    d[z.id] = { gesamt: L.reduce((a, x) => a + x[1], 0), helfer: L.length, top: L.filter(([n]) => BEWOHNER.has(n)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => ({ n: "@" + n, p: v })) };
+// 🎯 10.12.: Gemeinsame Ziele/Events aller Bewohner (insel.json → wochenziele).
+// Mit „start“ (YYYY-MM-DDTHH:MM, Berliner Zeit) ist es ein einmaliges Event über „tage“ Tage; start = null → startet erst mit dem Spielstart (noch gesperrt).
+// Ohne „start“-Feld läuft das Ziel jede Woche (Mo–So) neu. Beitrag je Person: x/wz/<zeitraum>/<ziel-id>/<name> = Anzahl.
+// Ist das Ziel geschafft, bekommt jeder mit Beitrag ≥ 1 die Belohnung (1× je Zeitraum; noch 7 Tage nach Ende abholbar).
+const WZC = { t: 0, k: "", d: null };
+function wzZeit(z, n = Date.now()) {
+  if ("start" in z) {
+    if (!z.start) return { pid: "", status: "bald" };
+    const s = berlinMs(z.start), e = s + (Number(z.tage) || 7) * 864e5;
+    return { pid: "e" + z.start.slice(0, 10), status: n < s ? "bald" : n < e ? "laeuft" : "vorbei", s, e, nachher: n < e + 7 * 864e5 };
   }
-  return d;
+  const w = woche(tag(n)), s = berlinMs(w + "T00:00");
+  return { pid: w, status: "laeuft", s, e: s + 7 * 864e5, vorher: woche(tag(s - 3 * 864e5)), nachher: true };
 }
-async function wzStand(store, heute) {
-  const w = woche(heute);
-  if (!(WZC.d && WZC.w === w && Date.now() - WZC.t < 30000)) { WZC.d = await wzZaehlen(store, w); WZC.w = w; WZC.t = Date.now(); }
-  return { w, d: WZC.d };
+async function wzZaehlen(store, z, pid) {
+  if (!pid) return { gesamt: 0, helfer: 0, top: [] };
+  const pre = "x/wz/" + pid + "/" + z.id + "/", L = [];
+  for (const k of await liste(store, pre)) L.push([k.slice(pre.length), Number(await store.get(k)) || 0]);
+  return { gesamt: L.reduce((a, x) => a + x[1], 0), helfer: L.length, top: L.filter(([n]) => BEWOHNER.has(n)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => ({ n: "@" + n, p: v })) };
+}
+async function wzStand(store) {
+  const Z = (WOCHENZIELE || []).map(z => [z, wzZeit(z)]), key = Z.map(([z, t]) => z.id + t.pid).join("|");
+  if (!(WZC.d && WZC.k === key && Date.now() - WZC.t < 30000)) { const d = {}; for (const [z, t] of Z) d[z.id] = await wzZaehlen(store, z, t.pid); WZC.d = d; WZC.k = key; WZC.t = Date.now(); }
+  return { Z, d: WZC.d };
 }
 async function wzDazu(store, nm, heute, art, n = 1) {
-  const w = woche(heute);
   for (const z of WOCHENZIELE || []) {
     if (z.art !== art) continue;
-    const k = "x/wz/" + w + "/" + z.id + "/" + nm, alt = Number(await store.get(k)) || 0;
+    const t = wzZeit(z); if (t.status !== "laeuft") continue;
+    const k = "x/wz/" + t.pid + "/" + z.id + "/" + nm, alt = Number(await store.get(k)) || 0;
     await store.set(k, String(alt + n));
-    if (WZC.d && WZC.w === w && WZC.d[z.id]) { WZC.d[z.id].gesamt += n; if (!alt) WZC.d[z.id].helfer++; }
+    if (WZC.d && WZC.d[z.id] && WZC.k.includes(z.id + t.pid)) { WZC.d[z.id].gesamt += n; if (!alt) WZC.d[z.id].helfer++; }
   }
 }
-function wzListe(S, ich) { return (WOCHENZIELE || []).map(z => ({ id: z.id, icon: z.icon, titel: z.titel, text: z.text, einheit: z.einheit, ziel: z.ziel, ...(S.d[z.id] || { gesamt: 0, helfer: 0, top: [] }), ...(ich ? ich[z.id] : {}) })); }
+function wzListe(S, ich) { return S.Z.map(([z, t]) => ({ id: z.id, icon: z.icon, titel: z.titel, text: z.text, einheit: z.einheit, ziel: z.ziel, status: t.status, start: t.s || null, ende: t.e || null, woechentlich: !("start" in z), ...(S.d[z.id] || { gesamt: 0, helfer: 0, top: [] }), ...(ich ? ich[z.id] : {}) })); }
 async function forschStand(store, heute) {
   if (FORSCHC.d && Date.now() - FORSCHC.t < 30000 && FORSCHC.d.heute === heute) return FORSCHC.d;
   const tage = {};
@@ -555,7 +563,7 @@ export default async (req) => {
   await vorarbeit(store);
   const url = new URL(req.url);
   if (req.method === "GET" && url.searchParams.get("weltenbaum")) return json({ ok: true, ...(await wbInfo(store, null)) });// 🌳
-  if (req.method === "GET" && url.searchParams.get("wochenziele")) { const S = await wzStand(store, tag()); return json({ ok: true, woche: S.w, ziele: wzListe(S) }); }
+  if (req.method === "GET" && url.searchParams.get("wochenziele")) { const S = await wzStand(store); return json({ ok: true, ziele: wzListe(S) }); }
   if (req.method === "GET" && url.searchParams.get("forschung")) { const F = await forschStand(store, tag()); return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX }); }
   if (req.method === "GET" && url.searchParams.get("duell")) { const id = String(url.searchParams.get("duell")).replace(/[^a-z0-9]/g, "").slice(0, 12); return json(await duellInfo(store, id)); }
   if (req.method === "GET" && url.searchParams.get("spielrang")) { try { await spPreise(store); } catch (e) {} return json(await spRang(store, null)); }
@@ -1158,24 +1166,19 @@ export default async (req) => {
   }
   // 🎯 Wochenziele: Stand + eigener Beitrag; mit abholen=1 werden fällige Belohnungen (diese und letzte Woche) gutgeschrieben
   if (act === "wochenziele") {
-    const S = await wzStand(store, heute), vorher = woche(tag(Date.parse(S.w + "T12:00:00Z") - 7 * 864e5)), ich = {}, gut = [];
-    for (const z of WOCHENZIELE || []) {
-      const mein = Number(await store.get("x/wz/" + S.w + "/" + z.id + "/" + nm)) || 0;
-      const B = await buch(store, nm), hat = (w) => B.some(e => e.art === "wochenziel" && String(e.id).startsWith(w + "-" + z.id));
-      let abholbar = mein > 0 && (S.d[z.id] || {}).gesamt >= z.ziel && !hat(S.w);
+    const S = await wzStand(store), ich = {}, gut = [], B0 = await buch(store, nm);
+    const hat = (pid, z) => B0.some(e => e.art === "wochenziel" && String(e.id) === pid + "-" + z.id) || gut.some(x => x.id === z.id && x.pid === pid);
+    for (const [z, t] of S.Z) {
+      const mein = t.pid ? Number(await store.get("x/wz/" + t.pid + "/" + z.id + "/" + nm)) || 0 : 0, geschafft = (S.d[z.id] || {}).gesamt >= z.ziel;
       if (d.abholen) {
-        for (const w of [S.w, vorher]) {
-          const m = w === S.w ? mein : Number(await store.get("x/wz/" + w + "/" + z.id + "/" + nm)) || 0;
-          if (!(m > 0) || hat(w)) continue;
-          const g = w === S.w ? (S.d[z.id] || {}).gesamt : ((await wzZaehlen(store, w))[z.id] || {}).gesamt;
-          if (g >= z.ziel && (await setze("wochenziel", w + "-" + z.id, Number(z.belohnung) || 10))) gut.push({ id: z.id, betrag: Number(z.belohnung) || 10 });
-        }
-        if (gut.some(x => x.id === z.id)) abholbar = false;
+        const pids = [[t.pid, mein, geschafft && t.nachher]];
+        if (t.vorher) { const m = Number(await store.get("x/wz/" + t.vorher + "/" + z.id + "/" + nm)) || 0; if (m > 0 && !hat(t.vorher, z)) pids.push([t.vorher, m, ((await wzZaehlen(store, z, t.vorher)).gesamt >= z.ziel)]); }
+        for (const [pid, m, ok] of pids) if (pid && m > 0 && ok && !hat(pid, z) && (await setze("wochenziel", pid + "-" + z.id, Number(z.belohnung) || 10))) gut.push({ id: z.id, pid, betrag: Number(z.belohnung) || 10 });
       }
-      ich[z.id] = { ich: mein, abholbar, abgeholt: hat(S.w) || gut.some(x => x.id === z.id) };
+      ich[z.id] = { ich: mein, abholbar: !!(mein > 0 && geschafft && t.nachher && !hat(t.pid, z)), abgeholt: !!(t.pid && hat(t.pid, z)) };
     }
     const B = await buch(store, nm);
-    return json({ ok: true, woche: S.w, ziele: wzListe(S, ich), gut, stand: B.reduce((s, e) => s + e.a, 0) });
+    return json({ ok: true, ziele: wzListe(S, ich), gut, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   if (act === "forschung") {
     const F = await forschStand(store, heute);

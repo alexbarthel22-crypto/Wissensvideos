@@ -1033,14 +1033,16 @@
   ],
   "wochenziele": [
     {
-      "id": "fische",
+      "id": "anglerfieber",
       "art": "fisch",
       "icon": "🎣",
-      "titel": "Fisch-Woche",
-      "text": "Fangt diese Woche zusammen {ziel} Fische – am Angelsteg oder mit der Reuse. Jeder Fang zählt!",
+      "titel": "Anglerfieber",
+      "text": "Das große Angel-Event zum Spielstart: Fangt in 7 Tagen zusammen {ziel} Fische – am Angelsteg oder mit der Reuse. Jeder Fang zählt!",
       "einheit": "Fische",
-      "ziel": 1500,
-      "belohnung": 10
+      "ziel": 500,
+      "belohnung": 10,
+      "start": null,
+      "tage": 7
     }
   ]
 }
