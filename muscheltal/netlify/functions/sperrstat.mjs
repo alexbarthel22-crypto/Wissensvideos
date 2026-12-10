@@ -21,7 +21,7 @@ export default async (req) => {
     await store.set("sp/" + tag() + "/" + e.t + "-" + Math.random().toString(36).slice(2, 8), JSON.stringify(e));
     return json({ ok: true });
   }
-  if ((await sha(req.headers.get("x-pw") || "")) !== PW_HASH) return json({ fehler: "Passwort" }, 403);
+  if ((await sha(req.headers.get("x-pw") || "")) !== PW_HASH && (req.headers.get("x-tok") || "") !== (await sha(PW_HASH + ":merken"))) return json({ fehler: "Passwort" }, 403);// 10.12.: gemerkter Schlüssel (angemeldet bleiben)
   const tage = Math.max(1, Math.min(90, Number(new URL(req.url).searchParams.get("tage")) || 14));
   const T = []; for (let i = tage - 1; i >= 0; i--) T.push(tag(Date.now() - i * 864e5));
   const E = [];

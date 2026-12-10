@@ -19,6 +19,8 @@ const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includ
 // Seitenspeicher (z. B. Safari nach 7 Tagen ohne Besuch), stellt die Seite die Anmeldung damit still wieder her – die PIN
 // braucht man so nur beim Wechsel in einen anderen Browser oder auf ein anderes Handy.
 const mitCookie = (res, nm, token) => { res.headers.append("set-cookie", "mt-k=" + encodeURIComponent(nm + "|" + token) + "; Max-Age=157680000; Path=/api/muscheln; HttpOnly; Secure; SameSite=Lax"); return res; };
+// 10.12.: öffentliche Stände (Events, Forschung) dürfen 30 s im Netlify-Zwischenspeicher liegen – spart Server-Aufrufe bei vielen Besuchern
+const jsonCdn = (d) => new Response(JSON.stringify(d), { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, s-maxage=30, stale-while-revalidate=60" } });
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => process.env.ADVENT_TEST === "1" || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric" }).format(new Date()) === "12";// 🎄 Winter-Herz nur im Dezember
@@ -563,8 +565,8 @@ export default async (req) => {
   await vorarbeit(store);
   const url = new URL(req.url);
   if (req.method === "GET" && url.searchParams.get("weltenbaum")) return json({ ok: true, ...(await wbInfo(store, null)) });// 🌳
-  if (req.method === "GET" && url.searchParams.get("wochenziele")) { const S = await wzStand(store); return json({ ok: true, ziele: wzListe(S) }); }
-  if (req.method === "GET" && url.searchParams.get("forschung")) { const F = await forschStand(store, tag()); return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX }); }
+  if (req.method === "GET" && url.searchParams.get("wochenziele")) { const S = await wzStand(store); return jsonCdn({ ok: true, ziele: wzListe(S) }); }
+  if (req.method === "GET" && url.searchParams.get("forschung")) { const F = await forschStand(store, tag()); return jsonCdn({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX }); }
   if (req.method === "GET" && url.searchParams.get("duell")) { const id = String(url.searchParams.get("duell")).replace(/[^a-z0-9]/g, "").slice(0, 12); return json(await duellInfo(store, id)); }
   if (req.method === "GET" && url.searchParams.get("spielrang")) { try { await spPreise(store); } catch (e) {} return json(await spRang(store, null)); }
   if (req.method === "GET" && url.searchParams.get("erftop")) {

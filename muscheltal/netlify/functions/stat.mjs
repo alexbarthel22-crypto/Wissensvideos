@@ -11,6 +11,9 @@ const tag = (t = Date.now()) => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ 
 const stunde = (t) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date(t)));
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+// 10.12.: schneller – die Liste aller Buchungen (sehr viele Einträge) nur einmal laden und 60 s wiederverwenden
+const BK = { t: 0, p: null };
+function buchKeys(st) { if (!BK.p || Date.now() - BK.t > 60000) { BK.t = Date.now(); BK.p = liste(st, "b/").catch(e => { BK.p = null; throw e; }); } return BK.p; }
 async function liste(store, prefix) { const out = []; let cursor; do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor); return out; }
 const W = /^[\p{L}\p{N}_:.\- &()]{1,40}$/u;
 // Eingehende Werte streng begrenzen (nur bekannte Felder, Zahlen gedeckelt, Schlüssel kurz)
@@ -53,7 +56,7 @@ async function echtgeld(tageN) {
   const st = getStore({ name: "muscheln", consistency: "strong" });
   const proM = {}; for (const [id, p] of Object.entries(PAKETE)) proM[p.muscheln] = { id, cent: p.cent };
   const K = [], zur = {};
-  for (const k of await liste(st, "b/")) {
+  for (const k of await buchKeys(st)) {
     const [, n, art, id, a] = k.split("/");
     if (art === "euro") K.push({ k, name: "@" + n, sid: id, muscheln: Number(a) || 0 });
     else if (art === "euro-zurueck") zur[n] = (zur[n] || 0) + (Number(a) || 0);
@@ -83,7 +86,7 @@ async function spieler() {
   const claimed = new Map(); for (const k of await liste(st, "c/")) claimed.set(k.slice(2), null);
   const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0 };
   const tage = {}, EK = {};// Erfolge je Name: Server-Erfolge (e/) und im Browser verdiente (Buchung „erf“), jeder nur einmal
-  for (const k of await liste(st, "b/")) {
+  for (const k of await buchKeys(st)) {
     const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v;
     if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; }
     else if (art === "quest") p.aufgaben++; else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") p.einladungen++;
@@ -96,7 +99,7 @@ async function spieler() {
   return Object.values(P).sort((a, b) => (b.letzter > a.letzter ? 1 : b.letzter < a.letzter ? -1 : b.stand - a.stand));
 }
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
-let LEER2 = null;
+let LEER2 = null, AUFR = "", HEUTE = { t: 0, d: "", A: null };
 async function leeren2(store) {
   if (await store.get("x/bereinigt/voll-7")) return;// voll-7: erneut nach den Tests vom 30.11./1.12.
   await store.set("x/bereinigt/voll-2", String(Date.now())); await store.set("x/bereinigt/voll-3", String(Date.now())); await store.set("x/bereinigt/voll-4", String(Date.now())); await store.set("x/bereinigt/voll-5", String(Date.now())); await store.set("x/bereinigt/voll-6", String(Date.now())); await store.set("x/bereinigt/voll-7", String(Date.now()));
@@ -113,7 +116,7 @@ export default async (req) => {
     return json({ ok: true });
   }
   // Auswertung nur mit Passwort
-  if ((await sha(req.headers.get("x-pw") || "")) !== PW_HASH) return json({ fehler: "Passwort" }, 403);
+  if ((await sha(req.headers.get("x-pw") || "")) !== PW_HASH && (req.headers.get("x-tok") || "") !== (await sha(PW_HASH + ":merken"))) return json({ fehler: "Passwort" }, 403);// 10.12.: gemerkter Schlüssel (angemeldet bleiben)
   // Einmalig (18.11.): Testkäufe aus der Statistik entfernen – Kauf-Schritte (Haken, zur Bezahlung, bezahlt/abgebrochen, Fehler)
   // der Testtage 17./18.11. löschen und die Tagessummen neu berechnen lassen, als hätte es die Testkäufe nie gegeben
   // Einmalig (18.11.): Statistik komplett zurücksetzen – Start mit echten Besuchern (Testphase hinter der Zugangssperre zählt nicht)
@@ -132,23 +135,25 @@ export default async (req) => {
   const u = new URL(req.url), tageN = Math.max(1, Math.min(60, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
   const alle = [];
-  for (let i = tageN - 1; i >= 0; i--) {
-    const d = tag(Date.now() - i * 864e5);
-    let S = null;
-    if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const A = JSON.parse(c); out.tage.push({ tag: d, ...A }); alle.push(A); continue; } }
-    const keys = await liste(store, "s/" + d + "/"); S = [];
-    for (let j = 0; j < keys.length; j += 50) S.push(...(await Promise.all(keys.slice(j, j + 50).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x)));
-    const A = auswerten(S); if (d !== heute && d < heute) await store.set("agg/" + d, JSON.stringify(A));
-    out.tage.push({ tag: d, ...A }); alle.push(A);
-  }
+  const tagListe = []; for (let i = tageN - 1; i >= 0; i--) tagListe.push(tag(Date.now() - i * 864e5));
+  const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN)]) : null;// läuft gleichzeitig mit den Tagen
+  const ergeb = await Promise.all(tagListe.map(async d => {
+    if (d !== heute) { const c = await store.get("agg/" + d); if (c) return JSON.parse(c); }
+    else if (HEUTE.d === d && Date.now() - HEUTE.t < 60000) return HEUTE.A;// heutige Summe 60 s wiederverwenden
+    const keys = await liste(store, "s/" + d + "/"), S = [];
+    for (let j = 0; j < keys.length; j += 100) S.push(...(await Promise.all(keys.slice(j, j + 100).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x)));
+    const A = auswerten(S); if (d < heute) await store.set("agg/" + d, JSON.stringify(A)); else HEUTE = { t: Date.now(), d, A };
+    return A;
+  }));
+  tagListe.forEach((d, i) => { out.tage.push({ tag: d, ...ergeb[i] }); alle.push(ergeb[i]); });
   // Summe über den Zeitraum
   const G = { sitzungen: 0, seiten: {}, sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, stunden: Array(24).fill(0), zoom: {}, konto: 0, trichter: {}, premium: {}, kurz: 0, lang: 0 };
   for (const A of alle) { G.sitzungen += A.sitzungen; G.sicht += A.sicht; G.kurz += A.kurz; G.lang += A.lang; G.konto += A.konto; for (const k of ["geraet", "quelle", "bereiche", "ereignisse", "orte", "heat", "ende", "zoom", "trichter", "premium", "seiten"]) add(G[k], A[k] || {}); A.stunden.forEach((v, i) => G.stunden[i] += v); }
   G.dauerSchnitt = G.sitzungen ? Math.round(G.sicht / G.sitzungen) : 0;
   out.gesamt = G;
-  if (u.searchParams.get("spieler")) { out.spieler = await spieler(); out.echtgeld = await echtgeld(tageN); }
+  if (sp) { const [a, b] = await sp; out.spieler = a; out.echtgeld = b; }
   // Aufräumen laut Datenschutzerklärung: Einzelwerte älter als 14 Monate löschen (Tagessummen "agg/" bleiben)
-  for (let i = 425; i < 455; i++) for (const k of await liste(store, "s/" + tag(Date.now() - i * 864e5) + "/")) await store.delete(k);
+  if (AUFR !== heute) { AUFR = heute; const mk = "x/aufgeraeumt/" + heute; if (!(await store.get(mk))) { await store.set(mk, "1"); for (let i = 425; i < 455; i++) for (const k of await liste(store, "s/" + tag(Date.now() - i * 864e5) + "/")) await store.delete(k); } }// 10.12.: nur 1× am Tag statt bei jedem Aufruf
   return json(out);
 };
 export const config = { path: "/api/stat" };
