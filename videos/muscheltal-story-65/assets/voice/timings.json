@@ -1,0 +1,435 @@
+{
+ "duration": 18.84,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Nur",
+     "spoken": "Nur",
+     "color": null,
+     "group": 0,
+     "start": 0.519,
+     "end": 0.696
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 0.696,
+     "end": 0.88
+    },
+    {
+     "display": "65",
+     "spoken": "fünfundsechzig",
+     "color": "r",
+     "group": 0,
+     "start": 0.88,
+     "end": 1.602
+    },
+    {
+     "display": "Plätze",
+     "spoken": "Plätze",
+     "color": null,
+     "group": 0,
+     "start": 1.602,
+     "end": 1.956
+    },
+    {
+     "display": "frei!",
+     "spoken": "frei!",
+     "color": null,
+     "group": 0,
+     "start": 1.956,
+     "end": 2.14
+    }
+   ],
+   "spoken": "[excited] Nur noch fünfundsechzig Plätze frei!",
+   "start": 0.0,
+   "end": 2.14
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 2.997,
+     "end": 3.134
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 3.134,
+     "end": 3.271
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 0,
+     "start": 3.271,
+     "end": 3.403
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 3.403,
+     "end": 3.672
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 3.672,
+     "end": 3.79
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 3.99,
+     "end": 4.278
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 1,
+     "start": 4.278,
+     "end": 4.566
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": "g",
+     "group": 1,
+     "start": 4.566,
+     "end": 4.874
+    },
+    {
+     "display": "startet!",
+     "spoken": "startet!",
+     "color": null,
+     "group": 1,
+     "start": 4.874,
+     "end": 5.46
+    }
+   ],
+   "spoken": "[excited] Dann sind wir tausend – und das Spiel startet!",
+   "start": 2.61,
+   "end": 5.46
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Also:",
+     "spoken": "Also:",
+     "color": null,
+     "group": 0,
+     "start": 6.177,
+     "end": 6.34
+    },
+    {
+     "display": "Lad",
+     "spoken": "Lad",
+     "color": null,
+     "group": 0,
+     "start": 6.54,
+     "end": 6.754
+    },
+    {
+     "display": "schnell",
+     "spoken": "schnell",
+     "color": "y",
+     "group": 0,
+     "start": 6.754,
+     "end": 6.999
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 6.999,
+     "end": 7.42
+    },
+    {
+     "display": "Freunde",
+     "spoken": "Freunde",
+     "color": "p",
+     "group": 0,
+     "start": 7.42,
+     "end": 7.856
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": null,
+     "group": 0,
+     "start": 7.856,
+     "end": 8.07
+    }
+   ],
+   "spoken": "[excited] Also: Lad schnell deine Freunde ein!",
+   "start": 5.93,
+   "end": 8.07
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Markier",
+     "spoken": "Markier",
+     "color": "y",
+     "group": 0,
+     "start": 9.131,
+     "end": 9.542
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 0,
+     "start": 9.542,
+     "end": 9.744
+    },
+    {
+     "display": "unter",
+     "spoken": "unter",
+     "color": null,
+     "group": 0,
+     "start": 9.744,
+     "end": 10.14
+    },
+    {
+     "display": "meinem",
+     "spoken": "meinem",
+     "color": null,
+     "group": 0,
+     "start": 10.14,
+     "end": 10.544
+    },
+    {
+     "display": "Video,",
+     "spoken": "Video,",
+     "color": null,
+     "group": 0,
+     "start": 10.544,
+     "end": 10.94
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 1,
+     "start": 11.14,
+     "end": 11.207
+    },
+    {
+     "display": "folgen",
+     "spoken": "folgen",
+     "color": "y",
+     "group": 1,
+     "start": 11.207,
+     "end": 11.342
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 1,
+     "start": 11.342,
+     "end": 11.41
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 11.41,
+     "end": 11.47
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 11.67,
+     "end": 11.824
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 2,
+     "start": 11.824,
+     "end": 11.977
+    },
+    {
+     "display": "wohnt",
+     "spoken": "wohnt",
+     "color": null,
+     "group": 2,
+     "start": 11.977,
+     "end": 12.142
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 2,
+     "start": 12.142,
+     "end": 12.295
+    },
+    {
+     "display": "Nachbarn",
+     "spoken": "Nachbarn",
+     "color": "g",
+     "group": 2,
+     "start": 12.295,
+     "end": 12.613
+    },
+    {
+     "display": "nebeneinander!",
+     "spoken": "nebeneinander!",
+     "color": null,
+     "group": 2,
+     "start": 12.613,
+     "end": 13.37
+    }
+   ],
+   "spoken": "[excited] Markier sie unter meinem Video, sie folgen mir – und ihr wohnt als Nachbarn nebeneinander!",
+   "start": 8.54,
+   "end": 13.37
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 14.354,
+     "end": 14.529
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 0,
+     "start": 14.529,
+     "end": 14.886
+    },
+    {
+     "display": "zusammen",
+     "spoken": "zusammen",
+     "color": "g",
+     "group": 0,
+     "start": 14.886,
+     "end": 15.407
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": null,
+     "group": 0,
+     "start": 15.407,
+     "end": 15.582
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "g",
+     "group": 0,
+     "start": 15.582,
+     "end": 15.77
+    }
+   ],
+   "spoken": "[excited] Und startet zusammen ins Spiel!",
+   "start": 13.84,
+   "end": 15.77
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Schnell",
+     "spoken": "Schnell",
+     "color": null,
+     "group": 0,
+     "start": 16.559,
+     "end": 16.683
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 16.683,
+     "end": 16.78
+    },
+    {
+     "display": "bevor",
+     "spoken": "bevor",
+     "color": null,
+     "group": 0,
+     "start": 16.98,
+     "end": 17.317
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": null,
+     "group": 0,
+     "start": 17.317,
+     "end": 17.648
+    },
+    {
+     "display": "Plätze",
+     "spoken": "Plätze",
+     "color": null,
+     "group": 0,
+     "start": 17.648,
+     "end": 17.991
+    },
+    {
+     "display": "weg",
+     "spoken": "weg",
+     "color": "r",
+     "group": 0,
+     "start": 17.991,
+     "end": 18.162
+    },
+    {
+     "display": "sind!",
+     "spoken": "sind!",
+     "color": null,
+     "group": 0,
+     "start": 18.162,
+     "end": 18.34
+    }
+   ],
+   "spoken": "[excited] Schnell – bevor alle Plätze weg sind!",
+   "start": 16.24,
+   "end": 18.34
+  }
+ ]
+}

@@ -869,3 +869,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Teil 2 – ein Monat später“ (videos/muscheltal-teil2, 31 s)
 - Erste 4,95 s = Original-Hook des Top-Videos („Ich habe euch eine Insel gekauft! Und jeder von euch bekommt darauf ein eigenes Haus“) mit Pille „📼 VOR 1 MONAT“, danach Karte von heute.
 - Stand 10.12.: 932 Bewohner (506 Haupt-Insel + 426 Kokos-Küste, passt zur Homepage), noch 68 bis 1.000. Gebaut: Dönerbude, Strandbar, Bäckerei. Stimme Gemini Achird wie im Top-Video.
+
+## Story „Nur noch 65 frei – Freunde einladen“ (videos/muscheltal-story-65, 19 s)
+- „Nur noch 65 Plätze frei“ = Zahl vom Nutzer (10.12.); `einwohner.csv` zählt noch 932 (= 68 frei). Bei nächster Liste abgleichen.
+- Freunde einladen: unter dem Video markieren → folgen → Nachbarn (Nachbarn-Wunsch wie bisher, greift beim nächsten Listen-Update) → zusammen ins Spiel ab 1.000.
