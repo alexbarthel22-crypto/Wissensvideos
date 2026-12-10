@@ -857,3 +857,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Neues Format: wirkt wie echte Handy-Aufnahme der Sperrseite muscheltal.de (Statusleiste, Safari-Leiste „muscheltal.de“, Tipp-Kreise). Name „dein.name“ eingetippt → Hütte (Kokos-Küste, Einwohner Nr. 928, seit 10.12.2026 – Platzhalter, nicht in der CSV).
 - Klar als Vorschau gekennzeichnet („⚠️ ACHTUNG – NUR EINE VORSCHAU 👀 – das echte Spiel kommt noch“), passt zu „🔒 Mitspielen bald!“ auf der Seite.
 - Spiel-Vorteile: du läufst selbst über die Inseln, erkundest die Welt, die ersten 1.000 bekommen Vorteile, mit Job Extra-Vorteil. Stand 927 / 1.000, noch 73.
+
+## Video „Job-Test“ (videos/muscheltal-job-test, 41 s)
+- Persönlichkeitstest: 3 Fragen (A–D), Auflösung „meistens A/B/C/D“ → 👑 Bürgermeister/in (Muschelpalast), 🪩 Türsteher/in (Nachtclub KOK(O)S), 🐾 Tierheim-Team (Tierheim Pfotenkuss), 🥙 Döner-Team (Dönerbude).
+- Alle vier Jobs stehen echt in `muscheltal/netlify/lib/jobs.mjs`; Hinweis im Video „Jobs gibt's beim Palast-Fest neu“ (passt zu „Neuwahl & Jobwechsel“). Kein Versprechen, dass man den Test-Job automatisch bekommt.

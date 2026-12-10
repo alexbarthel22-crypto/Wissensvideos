@@ -1,0 +1,688 @@
+{
+ "duration": 40.89,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Welcher",
+     "spoken": "Welcher",
+     "color": null,
+     "group": 0,
+     "start": 0.566,
+     "end": 0.96
+    },
+    {
+     "display": "Job",
+     "spoken": "Job",
+     "color": "y",
+     "group": 0,
+     "start": 0.96,
+     "end": 1.153
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 1.153,
+     "end": 1.346
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 0,
+     "start": 1.346,
+     "end": 1.933
+    },
+    {
+     "display": "passt",
+     "spoken": "passt",
+     "color": null,
+     "group": 1,
+     "start": 1.933,
+     "end": 2.14
+    },
+    {
+     "display": "zu",
+     "spoken": "zu",
+     "color": null,
+     "group": 1,
+     "start": 2.14,
+     "end": 2.327
+    },
+    {
+     "display": "dir?",
+     "spoken": "dir?",
+     "color": "y",
+     "group": 1,
+     "start": 2.327,
+     "end": 2.52
+    },
+    {
+     "display": "Merk",
+     "spoken": "Merk",
+     "color": null,
+     "group": 2,
+     "start": 2.72,
+     "end": 2.983
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 2,
+     "start": 2.983,
+     "end": 3.238
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 2,
+     "start": 3.238,
+     "end": 3.737
+    },
+    {
+     "display": "Antworten!",
+     "spoken": "Antworten!",
+     "color": null,
+     "group": 2,
+     "start": 3.737,
+     "end": 4.5
+    }
+   ],
+   "spoken": "[excited] Welcher Job auf Muschel-Tal passt zu dir? Merk dir deine Antworten!",
+   "start": 0.0,
+   "end": 4.5
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Frage",
+     "spoken": "Frage",
+     "color": null,
+     "group": 0,
+     "start": 5.395,
+     "end": 5.647
+    },
+    {
+     "display": "eins:",
+     "spoken": "eins:",
+     "color": null,
+     "group": 0,
+     "start": 5.647,
+     "end": 5.78
+    },
+    {
+     "display": "Freitagabend",
+     "spoken": "Freitagabend",
+     "color": null,
+     "group": 1,
+     "start": 5.97,
+     "end": 6.714
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 6.714,
+     "end": 6.88
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 2,
+     "start": 7.08,
+     "end": 7.35
+    },
+    {
+     "display": "machst",
+     "spoken": "machst",
+     "color": null,
+     "group": 2,
+     "start": 7.35,
+     "end": 7.649
+    },
+    {
+     "display": "du?",
+     "spoken": "du?",
+     "color": "y",
+     "group": 2,
+     "start": 7.649,
+     "end": 7.91
+    }
+   ],
+   "spoken": "[excited] Frage eins: Freitagabend – was machst du?",
+   "start": 5.02,
+   "end": 7.91
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Frage",
+     "spoken": "Frage",
+     "color": null,
+     "group": 0,
+     "start": 10.605,
+     "end": 10.857
+    },
+    {
+     "display": "zwei:",
+     "spoken": "zwei:",
+     "color": null,
+     "group": 0,
+     "start": 10.857,
+     "end": 10.99
+    },
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 1,
+     "start": 11.19,
+     "end": 11.429
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 11.429,
+     "end": 11.667
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 1,
+     "start": 11.667,
+     "end": 12.136
+    },
+    {
+     "display": "Superkraft?",
+     "spoken": "Superkraft?",
+     "color": "y",
+     "group": 1,
+     "start": 12.136,
+     "end": 12.86
+    }
+   ],
+   "spoken": "[excited] Frage zwei: Was ist deine Superkraft?",
+   "start": 10.23,
+   "end": 12.86
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Frage",
+     "spoken": "Frage",
+     "color": null,
+     "group": 0,
+     "start": 15.654,
+     "end": 15.972
+    },
+    {
+     "display": "drei:",
+     "spoken": "drei:",
+     "color": null,
+     "group": 0,
+     "start": 15.972,
+     "end": 16.14
+    },
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 1,
+     "start": 16.34,
+     "end": 16.563
+    },
+    {
+     "display": "nimmst",
+     "spoken": "nimmst",
+     "color": null,
+     "group": 1,
+     "start": 16.563,
+     "end": 16.809
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 1,
+     "start": 16.809,
+     "end": 17.024
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 1,
+     "start": 17.024,
+     "end": 17.247
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 2,
+     "start": 17.247,
+     "end": 17.47
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 17.47,
+     "end": 17.692
+    },
+    {
+     "display": "Insel?",
+     "spoken": "Insel?",
+     "color": "y",
+     "group": 2,
+     "start": 17.692,
+     "end": 18.13
+    }
+   ],
+   "spoken": "[excited] Frage drei: Was nimmst du mit auf die Insel?",
+   "start": 15.18,
+   "end": 18.13
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 21.003,
+     "end": 21.192
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 21.192,
+     "end": 21.394
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 21.394,
+     "end": 21.583
+    },
+    {
+     "display": "Auflösung!",
+     "spoken": "Auflösung!",
+     "color": "y",
+     "group": 1,
+     "start": 21.583,
+     "end": 22.15
+    }
+   ],
+   "spoken": "[excited] Und jetzt die Auflösung!",
+   "start": 20.45,
+   "end": 22.15
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Meistens",
+     "spoken": "Meistens",
+     "color": null,
+     "group": 0,
+     "start": 23.169,
+     "end": 23.522
+    },
+    {
+     "display": "A:",
+     "spoken": "A:",
+     "color": null,
+     "group": 0,
+     "start": 23.522,
+     "end": 23.68
+    },
+    {
+     "display": "Bürgermeister",
+     "spoken": "Bürgermeister",
+     "color": "y",
+     "group": 1,
+     "start": 23.88,
+     "end": 24.8
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 24.8,
+     "end": 25.02
+    },
+    {
+     "display": "Muschelpalast!",
+     "spoken": "Muschelpalast!",
+     "color": null,
+     "group": 1,
+     "start": 25.02,
+     "end": 25.94
+    }
+   ],
+   "spoken": "[excited] Meistens A: Bürgermeister im Muschelpalast!",
+   "start": 22.67,
+   "end": 25.94
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Meistens",
+     "spoken": "Meistens",
+     "color": null,
+     "group": 0,
+     "start": 26.84,
+     "end": 27.144
+    },
+    {
+     "display": "B:",
+     "spoken": "B:",
+     "color": null,
+     "group": 0,
+     "start": 27.144,
+     "end": 27.28
+    },
+    {
+     "display": "Türsteher",
+     "spoken": "Türsteher",
+     "color": "p",
+     "group": 1,
+     "start": 27.44,
+     "end": 28.063
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 28.063,
+     "end": 28.263
+    },
+    {
+     "display": "Nachtclub!",
+     "spoken": "Nachtclub!",
+     "color": null,
+     "group": 1,
+     "start": 28.263,
+     "end": 28.7
+    }
+   ],
+   "spoken": "[excited] Meistens B: Türsteher im Nachtclub!",
+   "start": 26.41,
+   "end": 28.7
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Meistens",
+     "spoken": "Meistens",
+     "color": null,
+     "group": 0,
+     "start": 29.634,
+     "end": 29.963
+    },
+    {
+     "display": "C:",
+     "spoken": "C:",
+     "color": null,
+     "group": 0,
+     "start": 29.963,
+     "end": 30.11
+    },
+    {
+     "display": "Team",
+     "spoken": "Team",
+     "color": null,
+     "group": 1,
+     "start": 30.31,
+     "end": 30.597
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 30.597,
+     "end": 30.865
+    },
+    {
+     "display": "Tierheim!",
+     "spoken": "Tierheim!",
+     "color": "g",
+     "group": 1,
+     "start": 30.865,
+     "end": 31.44
+    }
+   ],
+   "spoken": "[excited] Meistens C: Team im Tierheim!",
+   "start": 29.17,
+   "end": 31.44
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Meistens",
+     "spoken": "Meistens",
+     "color": null,
+     "group": 0,
+     "start": 32.443,
+     "end": 32.821
+    },
+    {
+     "display": "D:",
+     "spoken": "D:",
+     "color": null,
+     "group": 0,
+     "start": 32.821,
+     "end": 32.99
+    },
+    {
+     "display": "Dönerbude!",
+     "spoken": "Dönerbude!",
+     "color": "y",
+     "group": 1,
+     "start": 33.19,
+     "end": 33.91
+    }
+   ],
+   "spoken": "[excited] Meistens D: Dönerbude!",
+   "start": 31.91,
+   "end": 33.91
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Welcher",
+     "spoken": "Welcher",
+     "color": null,
+     "group": 0,
+     "start": 34.844,
+     "end": 35.097
+    },
+    {
+     "display": "Job",
+     "spoken": "Job",
+     "color": null,
+     "group": 0,
+     "start": 35.097,
+     "end": 35.221
+    },
+    {
+     "display": "bist",
+     "spoken": "bist",
+     "color": null,
+     "group": 0,
+     "start": 35.221,
+     "end": 35.35
+    },
+    {
+     "display": "du?",
+     "spoken": "du?",
+     "color": null,
+     "group": 0,
+     "start": 35.35,
+     "end": 35.47
+    },
+    {
+     "display": "Schreib's",
+     "spoken": "Schreib's",
+     "color": null,
+     "group": 1,
+     "start": 35.67,
+     "end": 35.872
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 35.872,
+     "end": 36.037
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 36.037,
+     "end": 36.208
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": "y",
+     "group": 1,
+     "start": 36.208,
+     "end": 36.88
+    }
+   ],
+   "spoken": "[excited] Welcher Job bist du? Schreib's in die Kommentare!",
+   "start": 34.48,
+   "end": 36.88
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 38.093,
+     "end": 38.33
+    },
+    {
+     "display": "Jobs",
+     "spoken": "Jobs",
+     "color": null,
+     "group": 0,
+     "start": 38.33,
+     "end": 38.575
+    },
+    {
+     "display": "gibt's",
+     "spoken": "gibt's",
+     "color": null,
+     "group": 0,
+     "start": 38.575,
+     "end": 38.828
+    },
+    {
+     "display": "wirklich",
+     "spoken": "wirklich",
+     "color": "y",
+     "group": 0,
+     "start": 38.828,
+     "end": 39.319
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 39.319,
+     "end": 39.53
+    },
+    {
+     "display": "folg",
+     "spoken": "folg",
+     "color": null,
+     "group": 1,
+     "start": 39.65,
+     "end": 39.801
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 1,
+     "start": 39.801,
+     "end": 39.947
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 39.947,
+     "end": 40.093
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": null,
+     "group": 1,
+     "start": 40.093,
+     "end": 40.244
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": "g",
+     "group": 1,
+     "start": 40.244,
+     "end": 40.39
+    }
+   ],
+   "spoken": "[excited] Die Jobs gibt's wirklich – folg mir und zieh ein!",
+   "start": 37.4,
+   "end": 40.39
+  }
+ ]
+}

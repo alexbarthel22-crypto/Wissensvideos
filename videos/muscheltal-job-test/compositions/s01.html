@@ -1,0 +1,164 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }
+    .fl { position:absolute; inset:0; background:#fff; opacity:0; }
+    .dk { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(0,0,0,0), rgba(0,0,0,.75)); opacity:0; }
+    .hv { position:absolute; left:0; right:0; top:0; height:1000px; background:linear-gradient(rgba(5,8,30,.6),rgba(5,8,30,.3) 55%,rgba(5,8,30,0)); opacity:0; }
+    .cw { position:absolute; left:40px; right:40px; top:300px; text-align:center; }
+    .cw .ph { position:absolute; left:0; right:0; top:0; opacity:0; }
+    .cw .w { position:relative; display:inline-block; margin:10px 7px; padding:6px 26px 16px; border-radius:26px; background:rgba(12,10,28,.85); font:900 122px/1.05 Inter,Arial,sans-serif; letter-spacing:-.02em; color:#fff; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; }
+    .cw .w.r { background:#fe2c55; box-shadow:0 0 0 7px #fff, 0 0 70px rgba(254,44,85,.9), 0 12px 34px rgba(0,0,0,.35); }
+    .cw .w.g { background:#3fc35a; box-shadow:0 0 0 7px #fff, 0 0 70px rgba(90,230,110,.9), 0 12px 34px rgba(0,0,0,.35); }
+    .vb { position:absolute; left:830px; top:150px; font-size:120px; opacity:0; filter:drop-shadow(0 8px 16px rgba(0,0,0,.4)); }
+    .pin { position:absolute; left:50%; top:1180px; transform:translateX(-50%); white-space:nowrap; padding:12px 34px 16px; border-radius:40px; background:#fff; color:#2a1b12; font:400 64px "Lilita One",sans-serif; box-shadow:0 0 0 6px #3fc35a, 0 14px 36px rgba(0,0,0,.4); opacity:0; }
+    .sp { position:absolute; left:540px; top:1000px; font-size:80px; opacity:0; }
+    .gr { position:absolute; left:540px; top:1000px; width:1500px; height:1500px; margin:-750px 0 0 -750px; border-radius:50%; background:repeating-conic-gradient(rgba(255,214,70,.55) 0deg 7deg, rgba(255,214,70,0) 7deg 20deg); -webkit-mask:radial-gradient(circle, rgba(0,0,0,0) 12%, #000 24%, rgba(0,0,0,.5) 45%, rgba(0,0,0,0) 68%); mix-blend-mode:screen; opacity:0; }
+    .gh { position:absolute; left:540px; top:1000px; width:620px; height:620px; margin:-310px 0 0 -310px; border-radius:50%; background:radial-gradient(circle, rgba(255,236,140,.55), rgba(255,200,40,.25) 40%, rgba(255,200,40,0) 70%); mix-blend-mode:screen; opacity:0; }
+    .gs { position:absolute; font-size:64px; opacity:0; filter:drop-shadow(0 0 14px #ffe14a); }
+    .gw { position:absolute; inset:0; background:linear-gradient(105deg, rgba(255,240,170,0) 35%, rgba(255,240,170,.5) 50%, rgba(255,240,170,0) 65%); mix-blend-mode:screen; opacity:0; }
+    .lu { position:absolute; width:300px; height:300px; margin:-150px 0 0 -150px; border-radius:50%; border:16px solid #fff; box-shadow:0 0 0 6px #2a1b12, inset 0 0 0 6px #2a1b12, 0 16px 40px rgba(0,0,0,.45), inset 0 0 60px rgba(255,255,255,.35); opacity:0; }
+    .lu::after { content:""; position:absolute; left:250px; top:250px; width:150px; height:44px; border-radius:22px; background:#2a1b12; transform:rotate(45deg); transform-origin:0 50%; }
+    .sl { position:absolute; left:540px; top:960px; width:2600px; height:2600px; margin:-1300px 0 0 -1300px; background:repeating-conic-gradient(rgba(255,255,255,.75) 0deg .8deg, rgba(255,255,255,0) .8deg 9deg); -webkit-mask:radial-gradient(circle, rgba(0,0,0,0) 22%, rgba(0,0,0,.9) 48%); opacity:0; }
+    .rg { position:absolute; left:540px; top:1000px; width:360px; height:360px; margin:-180px 0 0 -180px; border-radius:50%; border:12px solid #ffe14a; box-shadow:0 0 40px #ffe14a, inset 0 0 40px rgba(255,225,74,.6); opacity:0; }
+    .rq { position:absolute; left:700px; top:640px; font:400 190px "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 0 30px rgba(255,225,74,.9), 0 6px 0 rgba(0,0,0,.3); opacity:0; }
+    .lp { position:absolute; left:0; right:0; display:flex; justify-content:center; pointer-events:none; }
+    .nm { white-space:nowrap; padding:14px 44px 18px; border-radius:34px; background:#fff; color:#14305a; font:400 76px "Lilita One",sans-serif; box-shadow:0 0 0 6px rgba(255,255,255,.5), 0 14px 36px rgba(0,0,0,.4); opacity:0; }
+    .nm.p { background:#fe2c55; color:#fff; box-shadow:0 0 0 6px #fff, 0 0 50px rgba(254,44,85,.7), 0 14px 36px rgba(0,0,0,.4); }
+    .nm.y { background:#ffe14a; color:#2a1b12; box-shadow:0 0 0 6px #fff, 0 0 50px rgba(255,225,74,.8), 0 14px 36px rgba(0,0,0,.4); }
+    .big { text-align:center; opacity:0; }
+    .big b { display:block; font:400 210px/0.95 "Lilita One",sans-serif; white-space:nowrap; color:#ffe14a; text-shadow:0 10px 0 rgba(0,0,0,.25), 0 0 60px rgba(255,225,74,.6); }
+    .big i { display:block; font:400 74px "Lilita One",sans-serif; font-style:normal; color:#fff; text-shadow:0 5px 0 rgba(0,0,0,.3), 0 8px 30px rgba(0,0,0,.5); }
+    .stp { position:absolute; left:50%; top:900px; padding:18px 50px 24px; border-radius:28px; border:10px solid #fe2c55; color:#fe2c55; background:rgba(255,255,255,.92); font:400 118px "Lilita One",sans-serif; transform:translateX(-50%) rotate(-8deg); white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.4); opacity:0; }
+    .tag { position:absolute; padding:10px 26px 14px; border-radius:26px; background:#fff; color:#2a1b12; font:400 58px "Lilita One",sans-serif; box-shadow:0 0 0 5px #ffe14a, 0 10px 26px rgba(0,0,0,.35); white-space:nowrap; opacity:0; }
+    .ph2 { position:absolute; left:150px; width:780px; top:640px; height:820px; border-radius:60px; background:#fff; box-shadow:0 0 0 10px #14102a, 0 30px 70px rgba(0,0,0,.5); opacity:0; overflow:hidden; }
+    .ph2 .hd { height:150px; background:linear-gradient(135deg,#2fb3a0,#1b7fc4); color:#fff; font:400 66px/150px "Lilita One",sans-serif; text-align:center; }
+    .ph2 .sb { margin:40px 40px 0; height:110px; border-radius:55px; background:#eef2f6; border:5px solid #cfd8e3; font:700 52px/100px Inter,Arial,sans-serif; color:#14305a; padding-left:40px; white-space:nowrap; overflow:hidden; }
+    .ph2 .cu { display:inline-block; width:5px; height:58px; background:#1b7fc4; vertical-align:middle; margin-left:4px; }
+    .ph2 .rs { margin:36px 40px 0; padding:26px 30px; border-radius:30px; background:#fff7dc; border:5px solid #ffe14a; font:400 54px "Lilita One",sans-serif; color:#2a1b12; opacity:0; }
+    .ph2 .rs small { display:block; font:700 36px Inter,Arial,sans-serif; color:#7a6a50; margin-top:6px; }
+    .ph2 .mpb { margin:36px 40px 0; height:250px; border-radius:30px; background:radial-gradient(circle at 60% 50%, #8fd06a 0 22%, #f3dca0 23% 30%, #46aae6 31%); position:relative; opacity:0; }
+    .ph2 .mpb span { position:absolute; left:52%; top:30%; font-size:80px; }
+    .fb { position:absolute; left:290px; width:500px; top:1150px; height:130px; border-radius:30px; background:#fe2c55; color:#fff; font:400 72px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .fb2 { position:absolute; left:240px; width:600px; top:1150px; height:130px; border-radius:30px; background:#22b35a; color:#fff; font:400 66px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .tap2 { position:absolute; left:620px; top:1230px; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,.85); border:6px solid rgba(0,0,0,.25); opacity:0; }
+    .en { position:absolute; left:60px; right:60px; top:620px; text-align:center; font:400 100px/1.04 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
+    .en .y { color:#ffe14a; }
+    .bar { position:absolute; left:140px; right:140px; top:1110px; height:120px; opacity:0; }
+    .bar .tr { position:absolute; left:0; right:0; top:58px; height:44px; border-radius:22px; background:rgba(10,20,50,.55); border:5px solid #fff; overflow:hidden; }
+    .bar .fl2 { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#2fb3a0,#ffe14a); }
+    .bar .tx { position:absolute; left:0; right:0; top:0; text-align:center; font:400 46px "Lilita One",sans-serif; color:#fff; text-shadow:0 3px 12px rgba(0,0,0,.6); }
+    .fe { position:absolute; left:150px; width:780px; top:1290px; height:120px; border-radius:30px; background:#fe2c55; color:#fff; font:400 58px/120px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+  </style>
+  <style>
+    .bgx { position:absolute; left:0; top:0; width:1080px; height:1920px; background:radial-gradient(circle at 20% 15%,#ffe58a 0,rgba(255,229,138,0) 40%),radial-gradient(circle at 85% 80%,#9be7ff 0,rgba(155,231,255,0) 45%),linear-gradient(160deg,#ff8fb8,#ffb36b 55%,#ffd86b); }
+    .dots { position:absolute; left:0; top:0; width:1080px; height:1920px; background-image:radial-gradient(rgba(255,255,255,.35) 3px,transparent 4px); background-size:60px 60px; }
+    .ti { position:absolute; left:60px; right:60px; top:250px; text-align:center; opacity:0; }
+    .ti em { display:inline-block; padding:8px 30px 12px; border-radius:999px; background:#2a1a5e; color:#ffe14a; font:400 54px "Lilita One",sans-serif; font-style:normal; transform:rotate(-3deg); }
+    .ti h1 { margin:14px 0 0; font:400 96px/1.02 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 #c23a6b, 0 12px 30px rgba(0,0,0,.25); }
+    .hn { position:absolute; left:50%; top:1640px; transform:translateX(-50%); white-space:nowrap; padding:12px 36px 18px; border-radius:999px; background:#fff; color:#2a1a5e; font:400 52px "Lilita One",sans-serif; box-shadow:0 10px 30px rgba(0,0,0,.2); opacity:0; }
+    .jg { position:absolute; left:60px; right:60px; top:690px; height:920px; display:grid; grid-template-columns:1fr 1fr; gap:26px; opacity:0; }
+    .tl { position:relative; border-radius:34px; background-size:cover; background-position:center; box-shadow:0 0 0 7px #fff, 0 16px 40px rgba(0,0,0,.25); overflow:hidden; }
+    .tl .lt2 { position:absolute; left:18px; top:16px; width:84px; height:84px; border-radius:50%; background:#2a1a5e; color:#ffe14a; font:400 60px/84px "Lilita One",sans-serif; text-align:center; opacity:0; }
+    .tl .jn { position:absolute; left:0; right:0; bottom:0; padding:18px 12px 20px; background:linear-gradient(rgba(42,26,94,0),rgba(42,26,94,.92) 35%); color:#fff; text-align:center; opacity:0; }
+    .tl .jn u { display:block; text-decoration:none; font:400 50px/1.05 "Lilita One",sans-serif; }
+    .tl .jn i { display:block; font:400 34px/1.1 "Lilita One",sans-serif; font-style:normal; color:#ffe14a; margin-top:4px; }
+    .tl .qm { position:absolute; inset:0; background:rgba(42,26,94,.55); color:#fff; font:400 200px/1 "Lilita One",sans-serif; display:flex; align-items:center; justify-content:center; }
+    .qc { position:absolute; left:60px; right:60px; top:280px; opacity:0; }
+    .qh { display:inline-block; padding:8px 30px 12px; border-radius:999px; background:#2a1a5e; color:#ffe14a; font:400 50px "Lilita One",sans-serif; transform:rotate(-2deg); }
+    .qt { margin:18px 0 34px; font:400 92px/1.05 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 #c23a6b, 0 12px 30px rgba(0,0,0,.25); }
+    .op { display:flex; align-items:center; gap:28px; height:150px; margin:0 0 26px; padding:0 34px; border-radius:40px; background:#fff; box-shadow:0 10px 0 rgba(42,26,94,.25); font:400 60px "Lilita One",sans-serif; color:#2a1a5e; white-space:nowrap; }
+    .op b { flex:none; width:96px; height:96px; border-radius:50%; background:#ff4f8b; color:#fff; font:400 62px/96px "Lilita One",sans-serif; text-align:center; font-weight:400; }
+    .op:nth-of-type(3) b { background:#7b5cff; } .op:nth-of-type(4) b { background:#1fc46b; } .op:nth-of-type(5) b { background:#ff9f1c; }
+    .tb { height:24px; border-radius:12px; background:rgba(255,255,255,.45); overflow:hidden; margin-top:10px; }
+    .tf { height:100%; width:100%; border-radius:12px; background:#2a1a5e; transform-origin:left center; }
+    .ja { position:absolute; left:60px; right:60px; top:300px; text-align:center; font:400 120px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 8px 0 #c23a6b, 0 14px 36px rgba(0,0,0,.25); opacity:0; }
+    .cmx { position:absolute; left:80px; right:80px; top:1060px; padding:30px 30px 36px; border-radius:40px; background:#2a1a5e; color:#fff; text-align:center; font:400 70px/1.1 "Lilita One",sans-serif; box-shadow:0 0 0 7px #fff, 0 24px 60px rgba(0,0,0,.4); transform:rotate(-2deg); opacity:0; }
+    .cmx em { font-style:normal; color:#ffe14a; }
+    .ctab { position:absolute; left:110px; right:110px; top:1350px; height:150px; border-radius:40px; background:linear-gradient(135deg,#1fc46b,#17b3a3); color:#fff; font:400 70px/150px "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 6px #fff, 0 0 60px rgba(31,196,107,.7), 0 18px 44px rgba(0,0,0,.4); opacity:0; }
+    .pf { position:absolute; left:50%; top:1540px; transform:translateX(-50%); white-space:nowrap; font:400 48px "Lilita One",sans-serif; color:#2a1a5e; background:#fff; padding:12px 34px 18px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.2); opacity:0; }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="41.390" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="41.390" data-track-index="0">
+      <div class="bgx" id="s01-bgx"></div><div class="dots" id="s01-dt"></div>
+      <div id="s01-ti" class="ti"><em>🧠 TEST</em><h1>WELCHER JOB AUF<br>MUSCHEL-TAL PASST<br>ZU DIR?</h1></div>
+      <div id="s01-gr" class="jg"><div class="tl" id="s01-g0" style="background-image:url(assets/img/job_palast.jpg)"><b class="lt2">A</b><div class="jn"><u>👑 Bürgermeister/in</u><i>Muschelpalast</i></div><div class="qm">?</div></div><div class="tl" id="s01-g1" style="background-image:url(assets/img/job_kokos.jpg)"><b class="lt2">B</b><div class="jn"><u>🪩 Türsteher/in</u><i>Nachtclub KOK(O)S</i></div><div class="qm">?</div></div><div class="tl" id="s01-g2" style="background-image:url(assets/img/job_tierheim.jpg)"><b class="lt2">C</b><div class="jn"><u>🐾 Tierheim-Team</u><i>Tierheim Pfotenkuss</i></div><div class="qm">?</div></div><div class="tl" id="s01-g3" style="background-image:url(assets/img/job_doener.jpg)"><b class="lt2">D</b><div class="jn"><u>🥙 Döner-Team</u><i>Dönerbude</i></div><div class="qm">?</div></div></div>
+      <div id="s01-hn" class="hn">✍️ Merk dir deine Antworten!</div>
+      <div id="s01-q0" class="qc"><div class="qh">FRAGE 1/3</div><div class="qt">Freitagabend – was machst du?</div><div class="op" id="s01-q0o0"><b>A</b><span>📋 Ich plane für alle</span></div><div class="op" id="s01-q0o1"><b>B</b><span>🪩 Party bis morgens</span></div><div class="op" id="s01-q0o2"><b>C</b><span>🐶 Kuscheln mit Tieren</span></div><div class="op" id="s01-q0o3"><b>D</b><span>🍕 Essen mit Freunden</span></div><div class="tb"><div class="tf" id="s01-t0"></div></div></div><div id="s01-q1" class="qc"><div class="qh">FRAGE 2/3</div><div class="qt">Deine Superkraft?</div><div class="op" id="s01-q1o0"><b>A</b><span>🗣️ Alle hören auf mich</span></div><div class="op" id="s01-q1o1"><b>B</b><span>😎 Ich bleib immer cool</span></div><div class="op" id="s01-q1o2"><b>C</b><span>💗 Tiere lieben mich</span></div><div class="op" id="s01-q1o3"><b>D</b><span>🔥 Ich mach jeden satt</span></div><div class="tb"><div class="tf" id="s01-t1"></div></div></div><div id="s01-q2" class="qc"><div class="qh">FRAGE 3/3</div><div class="qt">Was nimmst du mit auf die Insel?</div><div class="op" id="s01-q2o0"><b>A</b><span>👑 Eine Krone</span></div><div class="op" id="s01-q2o1"><b>B</b><span>🕶️ Sonnenbrille</span></div><div class="op" id="s01-q2o2"><b>C</b><span>🦴 Leckerlis</span></div><div class="op" id="s01-q2o3"><b>D</b><span>🥙 Einen Dönerspieß</span></div><div class="tb"><div class="tf" id="s01-t2"></div></div></div>
+      <div id="s01-rs" class="ja">AUFLÖSUNG 🥁</div>
+      <div id="s01-cm" class="cmx">Welcher Job bist <em>DU</em>?<br>💬 Schreib's in die Kommentare!</div>
+      <div id="s01-ct" class="ctab">➕ FOLGEN = EINZIEHEN 🏠</div>
+      <div id="s01-pf" class="pf">🎉 Jobs gibt's beim Palast-Fest neu</div>
+      <div id="s01-fl" class="fl"></div>
+      <span class="sp" id="s01-sp0">✨</span><span class="sp" id="s01-sp1">👑</span><span class="sp" id="s01-sp2">✨</span><span class="sp" id="s01-sp3">🪩</span><span class="sp" id="s01-sp4">✨</span><span class="sp" id="s01-sp5">🐾</span><span class="sp" id="s01-sp6">✨</span><span class="sp" id="s01-sp7">🥙</span>
+    </div>
+  </div>
+  <script>
+    (() => {
+      
+      const C = {"__dur": 41.39, "L1": [0.0, 4.5], "L1.words": [["welcher", 0.566, 0.96], ["job", 0.96, 1.153], ["auf", 1.153, 1.346], ["muscheltal", 1.346, 1.933], ["passt", 1.933, 2.14], ["zu", 2.14, 2.327], ["dir", 2.327, 2.52], ["merk", 2.72, 2.983], ["dir", 2.983, 3.238], ["deine", 3.238, 3.737], ["antworten", 3.737, 4.5]], "L2": [5.02, 7.91], "L2.words": [["frage", 5.395, 5.647], ["eins", 5.647, 5.78], ["freitagabend", 5.97, 6.714], ["", 6.714, 6.88], ["was", 7.08, 7.35], ["machst", 7.35, 7.649], ["du", 7.649, 7.91]], "L3": [10.23, 12.86], "L3.words": [["frage", 10.605, 10.857], ["zwei", 10.857, 10.99], ["was", 11.19, 11.429], ["ist", 11.429, 11.667], ["deine", 11.667, 12.136], ["superkraft", 12.136, 12.86]], "L4": [15.18, 18.13], "L4.words": [["frage", 15.654, 15.972], ["drei", 15.972, 16.14], ["was", 16.34, 16.563], ["nimmst", 16.563, 16.809], ["du", 16.809, 17.024], ["mit", 17.024, 17.247], ["auf", 17.247, 17.47], ["die", 17.47, 17.692], ["insel", 17.692, 18.13]], "L5": [20.45, 22.15], "L5.words": [["und", 21.003, 21.192], ["jetzt", 21.192, 21.394], ["die", 21.394, 21.583], ["auflösung", 21.583, 22.15]], "L6": [22.67, 25.94], "L6.words": [["meistens", 23.169, 23.522], ["a", 23.522, 23.68], ["bürgermeister", 23.88, 24.8], ["im", 24.8, 25.02], ["muschelpalast", 25.02, 25.94]], "L7": [26.41, 28.7], "L7.words": [["meistens", 26.84, 27.144], ["b", 27.144, 27.28], ["türsteher", 27.44, 28.063], ["im", 28.063, 28.263], ["nachtclub", 28.263, 28.7]], "L8": [29.17, 31.44], "L8.words": [["meistens", 29.634, 29.963], ["c", 29.963, 30.11], ["team", 30.31, 30.597], ["im", 30.597, 30.865], ["tierheim", 30.865, 31.44]], "L9": [31.91, 33.91], "L9.words": [["meistens", 32.443, 32.821], ["d", 32.821, 32.99], ["dönerbude", 33.19, 33.91]], "L10": [34.48, 36.88], "L10.words": [["welcher", 34.844, 35.097], ["job", 35.097, 35.221], ["bist", 35.221, 35.35], ["du", 35.35, 35.47], ["schreibs", 35.67, 35.872], ["in", 35.872, 36.037], ["die", 36.037, 36.208], ["kommentare", 36.208, 36.88]], "L11": [37.4, 40.39], "L11.words": [["die", 38.093, 38.33], ["jobs", 38.33, 38.575], ["gibts", 38.575, 38.828], ["wirklich", 38.828, 39.319], ["", 39.319, 39.53], ["folg", 39.65, 39.801], ["mir", 39.801, 39.947], ["und", 39.947, 40.093], ["zieh", 40.093, 40.244], ["ein", 40.244, 40.39]]};
+      const line = (id) => C[id];
+      const at = (id, word, which = 0) => {
+        const ws = C[id + ".words"];
+        if (typeof word === "number") return ws[word][1 + which];
+        const key = String(word).toLowerCase().replace(/[^\p{L}\p{N}_]/gu, "");
+        const hit = ws.find((w) => w[0].startsWith(key));
+        if (!hit) throw new Error("cue not found: " + id + " " + word);
+        return hit[1 + which];
+      };
+      // Zähler: schreibt Zahlen im deutschen Format (4.100.000.000) als Funktion der Timeline-Zeit
+      const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const count = (tl, sel, from, to, t, d, pre = "", post = "", ease = "power2.out") => {
+        const el = document.querySelector(sel);
+        const o = { v: from };
+        el.textContent = pre + fmt(from) + post;
+        tl.to(o, { v: to, duration: d, ease, onUpdate: () => { el.textContent = pre + fmt(o.v) + post; } }, t);
+      };
+      // deterministischer Zufall
+      const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+
+      const D = {"L": {"L1": [0.0, 4.5], "L2": [5.02, 7.91], "L3": [10.23, 12.86], "L4": [15.18, 18.13], "L5": [20.45, 22.15], "L6": [22.67, 25.94], "L7": [26.41, 28.7], "L8": [29.17, 31.44], "L9": [31.91, 33.91], "L10": [34.48, 36.88], "L11": [37.4, 40.39]}, "mk": 2.72, "end": 40.39, "ko": 36.208, "f9": 39.65};
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .6, y: 40 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);
+      const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .8, y: -20, duration: .2, ease: "power2.in" }, t - .2);
+      const SLAM = (s, t) => tl.fromTo(s, { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, t);
+      const FLASH = (t, o) => tl.fromTo("#s01-fl", { opacity: o || .35 }, { opacity: 0, duration: .2, immediateRender: false }, t);
+      const SHAKE = t => tl.fromTo("#s01-stage", { x: 0, y: 0 }, { x: 12, y: -8, duration: .04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, t);
+      const PULSE = (s, t, n) => tl.fromTo(s, { scale: 1 }, { scale: 1.08, duration: .25, yoyo: true, repeat: n || 3, ease: "sine.inOut", immediateRender: false }, t);
+      const BURST = (t, y) => [[-330,-140],[300,-170],[-280,110],[340,90],[-40,-240],[60,180],[-180,-30],[200,10]].forEach(([dx, dy], k) => {
+        tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);
+        tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
+      tl.set("#s01-fl", { opacity: 0 }, 0);
+      tl.fromTo("#s01-dt", { backgroundPosition: "0px 0px" }, { backgroundPosition: "240px 480px", duration: D.end + 1, ease: "none" }, 0);
+      // Hook ab Bild 0: Titel + 4 Fragezeichen-Kacheln
+      tl.set("#s01-ti", { opacity: 1 }, 0); tl.fromTo("#s01-ti", { scale: 1.3 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, 0);
+      tl.set("#s01-gr", { opacity: 1 }, 0);
+      [0,1,2,3].forEach(k => { tl.fromTo("#s01-g" + k, { scale: 0, rotation: k % 2 ? 8 : -8 }, { scale: 1, rotation: 0, duration: .3, ease: "back.out(2)" }, .05 + k * .08);
+        tl.fromTo("#s01-g" + k + " .qm", { scale: 1 }, { scale: 1.15, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, .8 + k * .15); });
+      IN("#s01-hn", D.mk - .1); SHAKE(.05);
+      OUT("#s01-ti", D.L.L2[0]); OUT("#s01-gr", D.L.L2[0]); OUT("#s01-hn", D.L.L2[0]);
+      // Fragen
+      const QL = ["L2", "L3", "L4"], NX = ["L3", "L4", "L5"];
+      QL.forEach((id, i) => { const t0 = D.L[id][0], t1 = D.L[NX[i]][0];
+        tl.fromTo("#s01-q" + i, { opacity: 0, x: 300 }, { opacity: 1, x: 0, duration: .25, ease: "power3.out" }, t0 - .05);
+        [0,1,2,3].forEach(k => tl.fromTo("#s01-q" + i + "o" + k, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .22, ease: "back.out(2)" }, t0 + .5 + k * .12));
+        tl.fromTo("#s01-t" + i, { scaleX: 1 }, { scaleX: 0, duration: t1 - D.L[id][1], ease: "none" }, D.L[id][1]);
+        tl.to("#s01-q" + i, { opacity: 0, x: -300, duration: .2, ease: "power2.in" }, t1 - .2); });
+      // Auflösung
+      tl.fromTo("#s01-rs", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2.5)" }, D.L.L5[0] + .3); SHAKE(D.L.L5[0] + .4); FLASH(D.L.L5[0] + .35, .35);
+      tl.set("#s01-gr", { opacity: 1, scale: 1, y: 0 }, D.L.L5[1] - .2);
+      [0,1,2,3].forEach(k => { tl.set("#s01-g" + k, { scale: 1, rotation: 0, opacity: .35 }, D.L.L5[1] - .2); tl.set("#s01-g" + k + " .lt2", { opacity: 1 }, D.L.L5[1] - .2); });
+      ["L6","L7","L8","L9"].forEach((id, k) => { const t = D.L[id][0] + .35;
+        tl.to("#s01-g" + k, { opacity: 1, duration: .1 }, t); tl.to("#s01-g" + k + " .qm", { opacity: 0, duration: .15 }, t);
+        tl.fromTo("#s01-g" + k, { scale: 1 }, { scale: 1.08, duration: .18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+        tl.to("#s01-g" + k + " .jn", { opacity: 1, duration: .15 }, t + .1); FLASH(t, .25); BURST(t + .05, k < 2 ? "1000px" : "1450px"); });
+      // Kommentare + Schluss
+      tl.fromTo("#s01-cm", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, D.L.L10[0]); SHAKE(D.ko);
+      OUT("#s01-cm", D.L.L11[0]); tl.to("#s01-gr", { opacity: .2, duration: .2 }, D.L.L11[0]);
+      SLAM("#s01-ct", D.f9 - .05); FLASH(D.f9, .25); IN("#s01-pf", D.f9 + .3);
+      tl.fromTo("#s01-ct", { scale: 1 }, { scale: 1.07, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, D.f9 + .4);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
