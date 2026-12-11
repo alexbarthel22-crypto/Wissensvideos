@@ -1,0 +1,579 @@
+{
+ "duration": 23.62,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.198
+    },
+    {
+     "display": "nächsten",
+     "spoken": "nächsten",
+     "color": null,
+     "group": 0,
+     "start": 0.198,
+     "end": 0.607
+    },
+    {
+     "display": "20",
+     "spoken": "zwanzig",
+     "color": "y",
+     "group": 0,
+     "start": 0.607,
+     "end": 1.01
+    },
+    {
+     "display": "Follower",
+     "spoken": "Follower",
+     "color": "y",
+     "group": 0,
+     "start": 1.01,
+     "end": 1.596
+    },
+    {
+     "display": "kommen",
+     "spoken": "kommen",
+     "color": null,
+     "group": 1,
+     "start": 1.596,
+     "end": 1.991
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": null,
+     "group": 1,
+     "start": 1.991,
+     "end": 2.189
+    },
+    {
+     "display": "nächste",
+     "spoken": "nächste",
+     "color": "p",
+     "group": 1,
+     "start": 2.189,
+     "end": 2.592
+    },
+    {
+     "display": "Video!",
+     "spoken": "Video!",
+     "color": "p",
+     "group": 1,
+     "start": 2.592,
+     "end": 2.98
+    }
+   ],
+   "spoken": "Die nächsten zwanzig Follower kommen ins nächste Video!",
+   "start": 0.0,
+   "end": 2.98
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 3.45,
+     "end": 3.647
+    },
+    {
+     "display": "zwar",
+     "spoken": "zwar",
+     "color": null,
+     "group": 0,
+     "start": 3.647,
+     "end": 3.851
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 3.851,
+     "end": 4.049
+    },
+    {
+     "display": "ihrer",
+     "spoken": "ihrer",
+     "color": null,
+     "group": 0,
+     "start": 4.049,
+     "end": 4.436
+    },
+    {
+     "display": "eigenen",
+     "spoken": "eigenen",
+     "color": "y",
+     "group": 0,
+     "start": 4.436,
+     "end": 5.013
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": "y",
+     "group": 0,
+     "start": 5.013,
+     "end": 5.401
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 5.401,
+     "end": 5.577
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 5.577,
+     "end": 5.774
+    },
+    {
+     "display": "ihrem",
+     "spoken": "ihrem",
+     "color": null,
+     "group": 1,
+     "start": 5.774,
+     "end": 6.161
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": "y",
+     "group": 1,
+     "start": 6.161,
+     "end": 6.549
+    },
+    {
+     "display": "drauf!",
+     "spoken": "drauf!",
+     "color": "y",
+     "group": 1,
+     "start": 6.549,
+     "end": 6.76
+    }
+   ],
+   "spoken": "Und zwar mit ihrer eigenen Hütte – und ihrem Namen drauf!",
+   "start": 3.45,
+   "end": 6.76
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "So",
+     "spoken": "So",
+     "color": null,
+     "group": 0,
+     "start": 7.23,
+     "end": 7.543
+    },
+    {
+     "display": "geht's:",
+     "spoken": "geht's:",
+     "color": null,
+     "group": 0,
+     "start": 7.543,
+     "end": 7.89
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 1,
+     "start": 8.14,
+     "end": 8.305
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": "p",
+     "group": 1,
+     "start": 8.305,
+     "end": 8.465
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 8.465,
+     "end": 8.624
+    },
+    {
+     "display": "schreib",
+     "spoken": "schreib",
+     "color": null,
+     "group": 2,
+     "start": 8.624,
+     "end": 8.807
+    },
+    {
+     "display": "deinen",
+     "spoken": "deinen",
+     "color": null,
+     "group": 2,
+     "start": 8.807,
+     "end": 9.126
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": "y",
+     "group": 2,
+     "start": 9.126,
+     "end": 9.44
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 2,
+     "start": 9.44,
+     "end": 9.593
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 9.593,
+     "end": 9.753
+    },
+    {
+     "display": "Kommentare.",
+     "spoken": "Kommentare.",
+     "color": "p",
+     "group": 2,
+     "start": 9.753,
+     "end": 10.38
+    }
+   ],
+   "spoken": "So geht's: Folg mir und schreib deinen Namen in die Kommentare.",
+   "start": 7.23,
+   "end": 10.38
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 10.85,
+     "end": 11.028
+    },
+    {
+     "display": "fliege",
+     "spoken": "fliege",
+     "color": null,
+     "group": 0,
+     "start": 11.028,
+     "end": 11.372
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 0,
+     "start": 11.372,
+     "end": 11.544
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 11.544,
+     "end": 11.71
+    },
+    {
+     "display": "nächsten",
+     "spoken": "nächsten",
+     "color": null,
+     "group": 0,
+     "start": 11.71,
+     "end": 12.067
+    },
+    {
+     "display": "Video",
+     "spoken": "Video",
+     "color": null,
+     "group": 0,
+     "start": 12.067,
+     "end": 12.404
+    },
+    {
+     "display": "direkt",
+     "spoken": "direkt",
+     "color": "g",
+     "group": 1,
+     "start": 12.404,
+     "end": 12.749
+    },
+    {
+     "display": "zu",
+     "spoken": "zu",
+     "color": "g",
+     "group": 1,
+     "start": 12.749,
+     "end": 12.914
+    },
+    {
+     "display": "deiner",
+     "spoken": "deiner",
+     "color": "g",
+     "group": 1,
+     "start": 12.914,
+     "end": 13.258
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": "g",
+     "group": 1,
+     "start": 13.258,
+     "end": 13.596
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 13.596,
+     "end": 13.75
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 13.91,
+     "end": 14.081
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": "g",
+     "group": 2,
+     "start": 14.081,
+     "end": 14.412
+    },
+    {
+     "display": "sehen",
+     "spoken": "sehen",
+     "color": null,
+     "group": 2,
+     "start": 14.412,
+     "end": 14.749
+    },
+    {
+     "display": "sie!",
+     "spoken": "sie!",
+     "color": null,
+     "group": 2,
+     "start": 14.749,
+     "end": 14.92
+    }
+   ],
+   "spoken": "Dann fliege ich im nächsten Video direkt zu deiner Hütte – und alle sehen sie!",
+   "start": 10.85,
+   "end": 14.92
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Wir",
+     "spoken": "Wir",
+     "color": null,
+     "group": 0,
+     "start": 15.39,
+     "end": 15.578
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 15.578,
+     "end": 15.772
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 15.772,
+     "end": 15.973
+    },
+    {
+     "display": "935",
+     "spoken": "neunhundertfünfunddreißig",
+     "color": "y",
+     "group": 0,
+     "start": 15.973,
+     "end": 17.313
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 17.313,
+     "end": 17.48
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 1,
+     "start": 17.73,
+     "end": 17.961
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "g",
+     "group": 1,
+     "start": 17.961,
+     "end": 18.431
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 18.431,
+     "end": 18.67
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 1,
+     "start": 18.67,
+     "end": 19.372
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 19.372,
+     "end": 19.603
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "p",
+     "group": 1,
+     "start": 19.603,
+     "end": 19.85
+    }
+   ],
+   "spoken": "Wir sind schon neunhundertfünfunddreißig – bei tausend wird Muschel-Tal ein Spiel!",
+   "start": 15.39,
+   "end": 19.85
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 20.32,
+     "end": 20.645
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 0,
+     "start": 20.645,
+     "end": 20.814
+    },
+    {
+     "display": "20",
+     "spoken": "zwanzig",
+     "color": "r",
+     "group": 0,
+     "start": 20.814,
+     "end": 21.158
+    },
+    {
+     "display": "Plätze",
+     "spoken": "Plätze",
+     "color": "r",
+     "group": 0,
+     "start": 21.158,
+     "end": 21.495
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 21.495,
+     "end": 21.658
+    },
+    {
+     "display": "Video",
+     "spoken": "Video",
+     "color": null,
+     "group": 0,
+     "start": 21.658,
+     "end": 21.989
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 21.989,
+     "end": 22.14
+    },
+    {
+     "display": "also",
+     "spoken": "also",
+     "color": null,
+     "group": 1,
+     "start": 22.25,
+     "end": 22.796
+    },
+    {
+     "display": "schnell!",
+     "spoken": "schnell!",
+     "color": "p",
+     "group": 1,
+     "start": 22.796,
+     "end": 23.12
+    }
+   ],
+   "spoken": "Aber nur zwanzig Plätze im Video – also schnell!",
+   "start": 20.32,
+   "end": 23.12
+  }
+ ]
+}

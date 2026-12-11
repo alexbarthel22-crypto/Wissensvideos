@@ -885,3 +885,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Ich hab einen Fehler gemacht – 65 Hütten zu viel“ (11.12., `videos/muscheltal-fehler/`, 26 s)
 - Knappheit als Geschichte: „65 Hütten zu viel gebaut“ = die 65 freien Plätze bis 1.000 (Zahl vom Nutzer; `einwohner.csv` 932 → eigentlich 68). Wer folgt, bekommt eine mit Namen; bei 1.000 Spiel, erste 1.000 Vorteile.
 - Einstieg mit der 3D-Nahaufnahme der freien Hütte („@???“), danach echte Homepage-Karte (freie Bauplätze Kokos-Küste, goldene Hütte).
+
+## Video „Die nächsten 20 Follower kommen ins nächste Video“ (11.12.)
+- Versprechen: Die nächsten 20 Follower, die ihren Namen kommentieren, werden im nächsten Video mit ihrer echten Hütte gezeigt (Kamera fliegt hin). **Muss eingelöst werden.**
+- 935 Bewohner = Nutzerangabe; `einwohner.csv` steht auf 932.
