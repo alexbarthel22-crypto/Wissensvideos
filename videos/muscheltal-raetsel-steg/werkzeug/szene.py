@@ -41,11 +41,11 @@ __CSS__
     .dark { position:absolute; left:0; top:0; width:1080px; height:1920px; background:rgba(2,4,20,.28); }
     .glow { position:absolute; left:0; top:0; width:420px; height:420px; margin:-210px 0 0 -210px; border-radius:50%; background:radial-gradient(circle,rgba(255,214,110,.55),rgba(255,190,60,.18) 45%,rgba(255,190,60,0) 70%); mix-blend-mode:screen; }
     .lan { position:absolute; left:0; top:0; width:40px; height:56px; margin:-28px 0 0 -20px; }
-    .ch { position:absolute; left:0; top:984px; transform-origin:50% 100%; }
-    .ch svg { transform:scale(1.45); transform-origin:50% 100%; }
-    .ch.hi .nm2 { top:-150px; }
-    .ch .nm2 { top:-100px; font-size:30px; }
-    .ch.t { top:986px; }
+    .ch { position:absolute; left:0; top:914px; transform-origin:50% 100%; }
+    .ch .nm2 { top:-44px; font-size:30px; }
+    .ch.hi .nm2 { top:-88px; }
+    .qb { position:absolute; left:50%; top:-150px; margin-left:-30px; width:60px; height:60px; border-radius:50%; background:#fff; color:#7b2ff7; font:400 50px/60px "Lilita One",sans-serif; text-align:center; box-shadow:0 6px 14px rgba(0,0,0,.35); opacity:0; }
+    .ch.t { top:914px; }
     .nm2 { position:absolute; left:50%; top:-46px; transform:translateX(-50%); white-space:nowrap; padding:4px 12px 7px; border-radius:14px; background:#fff; color:#2a1a5e; font:400 26px "Lilita One",sans-serif; box-shadow:0 4px 10px rgba(0,0,0,.35); }
     .nm2 b { color:#e8143f; font-weight:400; }
     .tm { position:absolute; left:60px; top:250px; padding:14px 30px 20px; border-radius:30px; background:rgba(255,255,255,.95); color:#2a1a5e; font:400 70px "Lilita One",sans-serif; box-shadow:0 0 0 6px #ffe14a,0 12px 30px rgba(0,0,0,.4); opacity:0; }
@@ -56,12 +56,12 @@ __CSS__
     .rq2 span { color:#ffe14a; }
     .rc { position:absolute; left:90px; right:90px; padding:20px 30px 26px; border-radius:30px; background:rgba(255,255,255,.95); color:#2a1a5e; font:400 60px/1.1 "Lilita One",sans-serif; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,.4); opacity:0; }
     .rc small { display:block; font-size:44px; color:#7b2ff7; }
-    .pz { position:absolute; left:0; top:0; width:1080px; height:1920px; background:rgba(4,6,24,.78); opacity:0; }
+    .pz { position:absolute; left:0; top:0; width:1080px; height:1920px; background:linear-gradient(rgba(4,6,24,.85) 0,rgba(4,6,24,.7) 40%,rgba(4,6,24,0) 47%,rgba(4,6,24,0) 64%,rgba(4,6,24,.7) 70%); opacity:0; }
     .pzt { position:absolute; left:60px; right:60px; top:420px; text-align:center; opacity:0; }
     .pzt em { display:inline-block; font-style:normal; padding:16px 44px 24px; border-radius:30px; background:#ffd23f; color:#2a1a5e; font:400 92px "Lilita One",sans-serif; box-shadow:0 0 0 8px #fff; transform:rotate(-3deg); }
     .pzt p { margin:50px 0 0; padding:24px 30px 30px; border-radius:30px; background:#fff; color:#2a1a5e; font:400 62px/1.15 "Lilita One",sans-serif; }
     .pzt p b { color:#1fa35a; font-weight:400; }
-    .cd { position:absolute; left:0; right:0; top:1000px; text-align:center; font:400 300px "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 0 60px rgba(255,225,74,.8); opacity:0; }
+    .cd { position:absolute; left:0; right:0; top:1330px; text-align:center; font:400 300px "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 0 60px rgba(255,225,74,.8); opacity:0; }
     .xx { position:absolute; left:50%; top:620px; transform:translateX(-50%) rotate(-6deg); white-space:nowrap; padding:16px 50px 24px; border-radius:28px; border:10px solid #e8143f; background:rgba(255,255,255,.95); color:#e8143f; font:400 96px "Lilita One",sans-serif; box-shadow:0 14px 40px rgba(0,0,0,.45); opacity:0; }
     .lg { position:absolute; left:90px; right:90px; top:400px; padding:18px 30px 14px; border-radius:30px; background:rgba(255,255,255,.95); box-shadow:0 12px 30px rgba(0,0,0,.4); opacity:0; }
     .lg div { display:flex; justify-content:space-between; padding:8px 0 10px; border-bottom:3px dashed #e3dcf5; font:400 46px "Lilita One",sans-serif; color:#2a1a5e; opacity:0; }
@@ -74,14 +74,16 @@ __CSS__
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
+      <div id="s01-cam" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
       __BG__
       <div id="s01-dk" class="dark"></div>
       <div id="s01-gw" class="glow"></div>
-      <div id="s01-cT" class="ch t">__TI__<span class="nm2">Tilda · <b>10</b></span></div>
-      <div id="s01-cO" class="ch hi">__OP__<span class="nm2">Opa Kurt · <b>5</b></span></div>
-      <div id="s01-cK" class="ch">__KA__<span class="nm2">Kai · <b>2</b></span></div>
-      <div id="s01-cS" class="ch hi">__SH__<span class="nm2">Shelly · <b>1</b></span></div>
+      <div id="s01-cT" class="ch t">__FIG_T__<span class="qb" id="s01-qT">?</span><span class="nm2">Tilda · <b>10</b></span></div>
+      <div id="s01-cO" class="ch hi">__FIG_O__<span class="qb" id="s01-qO">?</span><span class="nm2">Opa Kurt · <b>5</b></span></div>
+      <div id="s01-cK" class="ch">__FIG_K__<span class="qb" id="s01-qK">?</span><span class="nm2">Kai · <b>2</b></span></div>
+      <div id="s01-cS" class="ch hi">__FIG_S__<span class="qb" id="s01-qS">?</span><span class="nm2">Shelly · <b>1</b></span></div>
       <svg id="s01-ln" class="lan" viewBox="0 0 40 56"><path d="M12 10 Q20 0 28 10" stroke="#3a2a1a" stroke-width="3" fill="none"/><rect x="8" y="10" width="24" height="6" rx="2" fill="#3a2a1a"/><rect x="10" y="16" width="20" height="30" rx="6" fill="#ffd76a" stroke="#3a2a1a" stroke-width="3"/><circle cx="20" cy="31" r="6" fill="#fff6c8"/><rect x="8" y="46" width="24" height="6" rx="2" fill="#3a2a1a"/></svg>
+      </div>
       <div id="s01-tm" class="tm">⏱️ <span id="s01-tn">0</span> Min</div>
       <div id="s01-gl" class="gl">🎉 Party: 17 Min</div>
       <div id="s01-rt" class="rt">RÄTSEL</div>
@@ -107,16 +109,17 @@ __CSS__
 __HELPERS__
       tl.set("#s01-fl", { opacity: 0 }, 0);
 __ENVJS__
+__FIGJS__
       // Positionen: links Strand, rechts Strandbar
-      const LX = { S: 320, K: 225, O: 130, T: 15 }, RX = { S: 930, K: 840, O: 750, T: 630 };
+      const LX = { S: 330, K: 235, O: 140, T: -10 }, RX = { S: 950, K: 860, O: 770, T: 615 };
       const CH = k => "#s01-c" + k;
       const pos = { S: "L", K: "L", O: "L", T: "L" };
       Object.keys(LX).forEach(k => tl.set(CH(k), { x: LX[k] }, 0));
-      const LAN = (x, t, d) => { tl.to("#s01-ln", { x: x + 60, duration: d, ease: "none" }, t); tl.to("#s01-gw", { x: x + 40, duration: d, ease: "none" }, t); };
-      tl.set("#s01-ln", { x: LX.S + 60, y: 1040 }, 0); tl.set("#s01-gw", { x: LX.S + 40, y: 1060 }, 0);
-      const BOB = (k, t, d) => { const n = Math.max(1, Math.round(d / .14) - 1); tl.fromTo(CH(k), { y: 0 }, { y: -9, duration: .14, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t); tl.fromTo(CH(k), { rotation: -6 }, { rotation: 6, duration: .14, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t); tl.set(CH(k), { rotation: 0, y: 0 }, t + d + .01); };
+      const LAN = (x, t, d) => { tl.to("#s01-ln", { x: x + 100, duration: d, ease: "power1.inOut" }, t); tl.to("#s01-gw", { x: x + 90, duration: d, ease: "power1.inOut" }, t); };
+      tl.set("#s01-ln", { x: LX.S + 100, y: 1082 }, 0); tl.set("#s01-gw", { x: LX.S + 90, y: 1060 }, 0);
+      const BOB = (k, t, d) => WALK(k, t, d);
       const GO = (ks, side, t, d) => { const X = side === "R" ? RX : LX; ks.forEach(k => { tl.to(CH(k), { x: X[k], duration: d, ease: "power1.inOut" }, t); BOB(k, t, d); }); LAN(X[ks[0]], t, d); };
-      const SETALL = t => { Object.keys(LX).forEach(k => tl.set(CH(k), { x: LX[k], y: 0 }, t)); tl.set("#s01-ln", { x: LX.S + 60 }, t); tl.set("#s01-gw", { x: LX.S + 40 }, t); };
+      const SETALL = t => { Object.keys(LX).forEach(k => tl.set(CH(k), { x: LX[k], y: 0 }, t)); tl.set("#s01-ln", { x: LX.S + 100 }, t); tl.set("#s01-gw", { x: LX.S + 90 }, t); };
       const TM = (v, t, bad) => { tl.call(() => { document.querySelector("#s01-tn").textContent = v; }, null, t); tl.fromTo("#s01-tm", { scale: 1 }, { scale: 1.18, duration: .12, yoyo: true, repeat: 1, immediateRender: false }, t); };
       // Hook ab Bild 0
       tl.set("#s01-rt", { opacity: 1 }, 0); tl.fromTo("#s01-rt", { scale: 1.6, rotation: -14 }, { scale: 1, rotation: -5, duration: .3, ease: "back.out(2.5)" }, 0); SHAKE(.05); FLASH(0, .5);
@@ -132,7 +135,7 @@ __ENVJS__
       IN("#s01-r2", D.zw - .15);
       OUT("#s01-r1", D.L.L5[0]); OUT("#s01-r2", D.L.L5[0]);
       // Tempi
-      [["S", D.s1], ["K", D.k2], ["O", D.o5], ["T", D.t10]].forEach(([k, t]) => { tl.fromTo(CH(k) + " .nm2", { scale: 1 }, { scale: 1.5, duration: .15, yoyo: true, repeat: 1, immediateRender: false }, t); BOB(k, t, .5); });
+      [["S", D.s1], ["K", D.k2], ["O", D.o5], ["T", D.t10]].forEach(([k, t]) => { tl.fromTo(CH(k) + " .nm2", { scale: 1 }, { scale: 1.5, duration: .15, yoyo: true, repeat: 1, immediateRender: false }, t); });
       IN("#s01-tm", D.be - .2); IN("#s01-r3", D.sc - .1); OUT("#s01-r3", D.L.L7[0]);
       // Pause
       tl.to("#s01-pz", { opacity: 1, duration: .25 }, D.ps - .1); IN("#s01-pt", D.ps - .05);
@@ -160,6 +163,13 @@ __ENVJS__
       OUT("#s01-lg", D.ge); tl.to(".nm2", { opacity: 0, duration: .2 }, D.L.L12[0]); OUT("#s01-ok", D.L.L12[0]); OUT("#s01-tm", D.L.L12[0]); OUT("#s01-gl", D.L.L12[0]);
       // Schluss
       IN("#s01-fi", D.gw - .2, { y: 80 }); SLAM("#s01-fi .fb3", D.fo - .05); FLASH(D.fo, .25); PULSE("#s01-fi .fb3", D.fo + .3, 3);
+      tl.to(".ch .nm2", { opacity: 0, duration: .3 }, D.L.L9[0]);
+      // Kamera
+      const CAM = (t, sc, ox, oy, d) => tl.to("#s01-cam", { scale: sc, transformOrigin: ox + "px " + oy + "px", duration: d || 1.2, ease: "power2.inOut" }, t);
+      tl.set("#s01-cam", { scale: 1, transformOrigin: "540px 1100px" }, 0);
+      CAM(D.L.L2[0], 1.22, 260, 1110, 2.2); CAM(D.L.L6[0] - .3, 1.0, 540, 1110, 1.0);
+      CAM(D.ps - .2, 1.12, 400, 1110, .8); CAM(D.L.L8[0] - .3, 1.0, 540, 1110, .4);
+      CAM(D.ge - .1, 1.15, 1000, 1110, .6); CAM(D.L.L12[0], 1.0, 540, 1110, .8);
       window.__timelines["s01"] = tl;
     })();
   </script>
@@ -171,6 +181,8 @@ STARS=''.join(f'<i class="st" style="left:{random.randint(10,1060)}px;top:{rando
 POSTS=''.join(f'<div class="post" style="left:{x}px"></div>' for x in range(420,660,80))
 SP=''.join(f'<span class="sp" id="s01-sp{k}">{e}</span>' for k,e in enumerate('✨🎉✨🏮✨🎊✨⭐'))
 import sys; sys.path.insert(0,str(P/'werkzeug')); import umgebung
-html=html.replace('__BG__',umgebung.build()).replace('__ENVJS__',umgebung.JS).replace('__CSS__',CSS).replace('__HELPERS__',HELPERS).replace('__SP__',SP).replace('__STARS__',STARS).replace('__POSTS__',POSTS).replace('__SH__',SH).replace('__KA__',KA).replace('__OP__',OP).replace('__TI__',TI).replace('__DATA__',json.dumps(D,ensure_ascii=False))
+import figuren
+for _k,_v in figuren.SVG.items(): html=html.replace('__FIG_'+_k+'__',_v)
+html=html.replace('__FIGJS__',figuren.JS).replace('__BG__',umgebung.build()).replace('__ENVJS__',umgebung.JS).replace('__CSS__',CSS).replace('__HELPERS__',HELPERS).replace('__SP__',SP).replace('__STARS__',STARS).replace('__POSTS__',POSTS).replace('__SH__',SH).replace('__KA__',KA).replace('__OP__',OP).replace('__TI__',TI).replace('__DATA__',json.dumps(D,ensure_ascii=False))
 (P/'scenes/s01.html').write_text(html)
 print('Szene ok',round(D['end'],2))
