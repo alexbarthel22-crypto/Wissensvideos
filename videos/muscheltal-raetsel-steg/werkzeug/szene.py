@@ -38,7 +38,7 @@ __CSS__
     .bar .lt2 { position:absolute; left:10px; top:62px; width:260px; height:20px; background:radial-gradient(circle,#ff6fae 0 5px,transparent 6px) 0 0/26px 20px,radial-gradient(circle,#ffe14a 0 5px,transparent 6px) 13px 6px/26px 20px; }
     .steg { position:absolute; left:400px; top:1128px; width:260px; height:30px; background:repeating-linear-gradient(90deg,#9b6f43 0 34px,#7d5533 34px 38px); border-top:6px solid #b98c5c; }
     .post { position:absolute; top:1158px; width:14px; height:90px; background:#5c3d22; }
-    .dark { position:absolute; left:0; top:0; width:1080px; height:1920px; background:rgba(2,4,20,.55); }
+    .dark { position:absolute; left:0; top:0; width:1080px; height:1920px; background:rgba(2,4,20,.28); }
     .glow { position:absolute; left:0; top:0; width:420px; height:420px; margin:-210px 0 0 -210px; border-radius:50%; background:radial-gradient(circle,rgba(255,214,110,.55),rgba(255,190,60,.18) 45%,rgba(255,190,60,0) 70%); mix-blend-mode:screen; }
     .lan { position:absolute; left:0; top:0; width:40px; height:56px; margin:-28px 0 0 -20px; }
     .ch { position:absolute; left:0; top:984px; transform-origin:50% 100%; }
@@ -74,11 +74,7 @@ __CSS__
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
-      <div class="sky"></div>__STARS__<div class="moon"></div>
-      <div class="sea"><div class="wv" id="s01-w1" style="top:80px"></div><div class="wv" id="s01-w2" style="top:260px;left:-80px"></div><div class="wv" id="s01-w3" style="top:520px"></div></div>
-      <div class="beach"></div><div style="position:absolute;left:30px;top:900px;font-size:150px">🌴</div>
-      __POSTS__<div class="steg"></div><div class="plat"></div>
-      <div class="bar"><div class="rf"></div><div class="bd"></div><div class="sg">🍹 STRANDBAR</div><div class="lt2" id="s01-bl"></div></div>
+      __BG__
       <div id="s01-dk" class="dark"></div>
       <div id="s01-gw" class="glow"></div>
       <div id="s01-cT" class="ch t">__TI__<span class="nm2">Tilda · <b>10</b></span></div>
@@ -110,9 +106,7 @@ __CSS__
       const D = __DATA__;
 __HELPERS__
       tl.set("#s01-fl", { opacity: 0 }, 0);
-      ["#s01-w1", "#s01-w3"].forEach(s => tl.fromTo(s, { x: 0 }, { x: -320, duration: D.end + 1, ease: "none" }, 0));
-      tl.fromTo("#s01-w2", { x: 0 }, { x: 320, duration: D.end + 1, ease: "none" }, 0);
-      tl.fromTo("#s01-bl", { opacity: .5 }, { opacity: 1, duration: .5, yoyo: true, repeat: Math.ceil(D.end / .5), ease: "none" }, 0);
+__ENVJS__
       // Positionen: links Strand, rechts Strandbar
       const LX = { S: 320, K: 225, O: 130, T: 15 }, RX = { S: 930, K: 840, O: 750, T: 630 };
       const CH = k => "#s01-c" + k;
@@ -120,7 +114,7 @@ __HELPERS__
       Object.keys(LX).forEach(k => tl.set(CH(k), { x: LX[k] }, 0));
       const LAN = (x, t, d) => { tl.to("#s01-ln", { x: x + 60, duration: d, ease: "none" }, t); tl.to("#s01-gw", { x: x + 40, duration: d, ease: "none" }, t); };
       tl.set("#s01-ln", { x: LX.S + 60, y: 1040 }, 0); tl.set("#s01-gw", { x: LX.S + 40, y: 1060 }, 0);
-      const BOB = (k, t, d) => tl.fromTo(CH(k), { y: 0 }, { y: -10, duration: .15, yoyo: true, repeat: Math.max(1, Math.round(d / .15) - 1), ease: "sine.inOut", immediateRender: false }, t);
+      const BOB = (k, t, d) => { const n = Math.max(1, Math.round(d / .14) - 1); tl.fromTo(CH(k), { y: 0 }, { y: -9, duration: .14, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t); tl.fromTo(CH(k), { rotation: -6 }, { rotation: 6, duration: .14, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t); tl.set(CH(k), { rotation: 0, y: 0 }, t + d + .01); };
       const GO = (ks, side, t, d) => { const X = side === "R" ? RX : LX; ks.forEach(k => { tl.to(CH(k), { x: X[k], duration: d, ease: "power1.inOut" }, t); BOB(k, t, d); }); LAN(X[ks[0]], t, d); };
       const SETALL = t => { Object.keys(LX).forEach(k => tl.set(CH(k), { x: LX[k], y: 0 }, t)); tl.set("#s01-ln", { x: LX.S + 60 }, t); tl.set("#s01-gw", { x: LX.S + 40 }, t); };
       const TM = (v, t, bad) => { tl.call(() => { document.querySelector("#s01-tn").textContent = v; }, null, t); tl.fromTo("#s01-tm", { scale: 1 }, { scale: 1.18, duration: .12, yoyo: true, repeat: 1, immediateRender: false }, t); };
@@ -176,6 +170,7 @@ random.seed(7)
 STARS=''.join(f'<i class="st" style="left:{random.randint(10,1060)}px;top:{random.randint(120,980)}px;opacity:{random.choice([.4,.6,.9])}"></i>' for _ in range(60))
 POSTS=''.join(f'<div class="post" style="left:{x}px"></div>' for x in range(420,660,80))
 SP=''.join(f'<span class="sp" id="s01-sp{k}">{e}</span>' for k,e in enumerate('✨🎉✨🏮✨🎊✨⭐'))
-html=html.replace('__CSS__',CSS).replace('__HELPERS__',HELPERS).replace('__SP__',SP).replace('__STARS__',STARS).replace('__POSTS__',POSTS).replace('__SH__',SH).replace('__KA__',KA).replace('__OP__',OP).replace('__TI__',TI).replace('__DATA__',json.dumps(D,ensure_ascii=False))
+import sys; sys.path.insert(0,str(P/'werkzeug')); import umgebung
+html=html.replace('__BG__',umgebung.build()).replace('__ENVJS__',umgebung.JS).replace('__CSS__',CSS).replace('__HELPERS__',HELPERS).replace('__SP__',SP).replace('__STARS__',STARS).replace('__POSTS__',POSTS).replace('__SH__',SH).replace('__KA__',KA).replace('__OP__',OP).replace('__TI__',TI).replace('__DATA__',json.dumps(D,ensure_ascii=False))
 (P/'scenes/s01.html').write_text(html)
 print('Szene ok',round(D['end'],2))
