@@ -1,0 +1,1295 @@
+{
+ "duration": 50.7,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Ich",
+     "spoken": "Ich",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.222
+    },
+    {
+     "display": "habe",
+     "spoken": "habe",
+     "color": null,
+     "group": 0,
+     "start": 0.222,
+     "end": 0.651
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 0,
+     "start": 0.651,
+     "end": 0.882
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 0.882,
+     "end": 1.31
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": "y",
+     "group": 0,
+     "start": 1.31,
+     "end": 1.747
+    },
+    {
+     "display": "gekauft!",
+     "spoken": "gekauft!",
+     "color": "y",
+     "group": 0,
+     "start": 1.747,
+     "end": 2.2
+    },
+    {
+     "display": "Am",
+     "spoken": "Am",
+     "color": null,
+     "group": 1,
+     "start": 2.59,
+     "end": 2.839
+    },
+    {
+     "display": "Anfang",
+     "spoken": "Anfang",
+     "color": null,
+     "group": 1,
+     "start": 2.839,
+     "end": 3.356
+    },
+    {
+     "display": "war",
+     "spoken": "war",
+     "color": null,
+     "group": 1,
+     "start": 3.356,
+     "end": 3.614
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 1,
+     "start": 3.614,
+     "end": 3.873
+    },
+    {
+     "display": "ganz",
+     "spoken": "ganz",
+     "color": "r",
+     "group": 1,
+     "start": 3.873,
+     "end": 4.14
+    },
+    {
+     "display": "alleine",
+     "spoken": "alleine",
+     "color": "r",
+     "group": 1,
+     "start": 4.14,
+     "end": 4.897
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 2,
+     "start": 4.897,
+     "end": 5.155
+    },
+    {
+     "display": "meiner",
+     "spoken": "meiner",
+     "color": null,
+     "group": 2,
+     "start": 5.155,
+     "end": 5.672
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 2,
+     "start": 5.672,
+     "end": 6.179
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 6.179,
+     "end": 6.41
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 3,
+     "start": 6.53,
+     "end": 6.605
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 3,
+     "start": 6.605,
+     "end": 6.684
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 3,
+     "start": 6.684,
+     "end": 6.762
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 3,
+     "start": 6.762,
+     "end": 6.836
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 3,
+     "start": 6.836,
+     "end": 6.916
+    },
+    {
+     "display": "935",
+     "spoken": "neunhundertfünfunddreißig",
+     "color": "g",
+     "group": 4,
+     "start": 6.916,
+     "end": 7.449
+    },
+    {
+     "display": "Bewohner!",
+     "spoken": "Bewohner!",
+     "color": "g",
+     "group": 4,
+     "start": 7.449,
+     "end": 7.67
+    }
+   ],
+   "spoken": "Ich habe euch eine Insel gekauft! Am Anfang war ich ganz alleine auf meiner Insel – und jetzt sind wir schon neunhundertfünfunddreißig Bewohner!",
+   "start": 0.0,
+   "end": 7.67
+  },
+  {
+   "scene": "s02",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 0,
+     "start": 8.55,
+     "end": 9.058
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 9.058,
+     "end": 9.225
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 9.225,
+     "end": 9.392
+    },
+    {
+     "display": "größte",
+     "spoken": "größte",
+     "color": "y",
+     "group": 0,
+     "start": 9.392,
+     "end": 9.727
+    },
+    {
+     "display": "Insel-Welt",
+     "spoken": "Insel-Welt",
+     "color": "y",
+     "group": 0,
+     "start": 9.727,
+     "end": 10.229
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 10.229,
+     "end": 10.396
+    },
+    {
+     "display": "TikTok",
+     "spoken": "TikTok",
+     "color": "b",
+     "group": 0,
+     "start": 10.396,
+     "end": 10.731
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 10.731,
+     "end": 10.88
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 11.21,
+     "end": 11.281
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 1,
+     "start": 11.281,
+     "end": 11.355
+    },
+    {
+     "display": "entscheidet",
+     "spoken": "entscheidet",
+     "color": null,
+     "group": 1,
+     "start": 11.355,
+     "end": 11.573
+    },
+    {
+     "display": "ganz",
+     "spoken": "ganz",
+     "color": "g",
+     "group": 2,
+     "start": 11.573,
+     "end": 11.647
+    },
+    {
+     "display": "allein",
+     "spoken": "allein",
+     "color": "g",
+     "group": 2,
+     "start": 11.647,
+     "end": 11.789
+    },
+    {
+     "display": "ihr,",
+     "spoken": "ihr,",
+     "color": "g",
+     "group": 2,
+     "start": 11.789,
+     "end": 11.86
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 2,
+     "start": 12.0,
+     "end": 12.423
+    },
+    {
+     "display": "passiert!",
+     "spoken": "passiert!",
+     "color": null,
+     "group": 2,
+     "start": 12.423,
+     "end": 13.3
+    }
+   ],
+   "spoken": "Muschel-Tal ist die größte Insel-Welt auf TikTok – und hier entscheidet ganz allein ihr, was passiert!",
+   "start": 8.55,
+   "end": 13.3
+  },
+  {
+   "scene": "s0a",
+   "id": "L2b",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 14.18,
+     "end": 14.369
+    },
+    {
+     "display": "so",
+     "spoken": "so",
+     "color": null,
+     "group": 0,
+     "start": 14.369,
+     "end": 14.552
+    },
+    {
+     "display": "einfach",
+     "spoken": "einfach",
+     "color": "g",
+     "group": 0,
+     "start": 14.552,
+     "end": 14.937
+    },
+    {
+     "display": "geht’s:",
+     "spoken": "geht’s:",
+     "color": null,
+     "group": 0,
+     "start": 14.937,
+     "end": 15.14
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 1,
+     "start": 15.4,
+     "end": 15.531
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": "p",
+     "group": 1,
+     "start": 15.531,
+     "end": 15.657
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 15.657,
+     "end": 15.77
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 15.88,
+     "end": 16.025
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 2,
+     "start": 16.025,
+     "end": 16.164
+    },
+    {
+     "display": "ziehst",
+     "spoken": "ziehst",
+     "color": null,
+     "group": 2,
+     "start": 16.164,
+     "end": 16.324
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 2,
+     "start": 16.324,
+     "end": 16.464
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 2,
+     "start": 16.464,
+     "end": 16.748
+    },
+    {
+     "display": "eigene",
+     "spoken": "eigene",
+     "color": "y",
+     "group": 2,
+     "start": 16.748,
+     "end": 17.167
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": "y",
+     "group": 2,
+     "start": 17.167,
+     "end": 17.451
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 17.451,
+     "end": 17.58
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": "y",
+     "group": 3,
+     "start": 17.73,
+     "end": 17.863
+    },
+    {
+     "display": "deinem",
+     "spoken": "deinem",
+     "color": "y",
+     "group": 3,
+     "start": 17.863,
+     "end": 18.129
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": "y",
+     "group": 3,
+     "start": 18.129,
+     "end": 18.39
+    }
+   ],
+   "spoken": "Und so einfach geht’s: Folg mir – und du ziehst in deine eigene Hütte – mit deinem Namen!",
+   "start": 14.18,
+   "end": 18.39
+  },
+  {
+   "scene": "s0b",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Ihr",
+     "spoken": "Ihr",
+     "color": null,
+     "group": 0,
+     "start": 19.07,
+     "end": 19.237
+    },
+    {
+     "display": "wolltet",
+     "spoken": "wolltet",
+     "color": null,
+     "group": 0,
+     "start": 19.237,
+     "end": 19.577
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 19.577,
+     "end": 19.9
+    },
+    {
+     "display": "Dönerbude,",
+     "spoken": "Dönerbude,",
+     "color": "b",
+     "group": 0,
+     "start": 19.9,
+     "end": 20.55
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 20.83,
+     "end": 21.27
+    },
+    {
+     "display": "Strandbar,",
+     "spoken": "Strandbar,",
+     "color": "b",
+     "group": 1,
+     "start": 21.27,
+     "end": 21.75
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 21.92,
+     "end": 22.247
+    },
+    {
+     "display": "Bäckerei,",
+     "spoken": "Bäckerei,",
+     "color": "y",
+     "group": 2,
+     "start": 22.247,
+     "end": 22.75
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 3,
+     "start": 22.9,
+     "end": 23.094
+    },
+    {
+     "display": "Tierheim",
+     "spoken": "Tierheim",
+     "color": "p",
+     "group": 3,
+     "start": 23.094,
+     "end": 23.497
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 4,
+     "start": 23.497,
+     "end": 23.691
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 4,
+     "start": 23.691,
+     "end": 24.066
+    },
+    {
+     "display": "zweite",
+     "spoken": "zweite",
+     "color": "y",
+     "group": 4,
+     "start": 24.066,
+     "end": 24.455
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": "y",
+     "group": 4,
+     "start": 24.455,
+     "end": 24.836
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 4,
+     "start": 24.836,
+     "end": 25.01
+    },
+    {
+     "display": "alles",
+     "spoken": "alles",
+     "color": "g",
+     "group": 5,
+     "start": 25.46,
+     "end": 25.965
+    },
+    {
+     "display": "gebaut!",
+     "spoken": "gebaut!",
+     "color": "g",
+     "group": 5,
+     "start": 25.965,
+     "end": 26.48
+    }
+   ],
+   "spoken": "Ihr wolltet eine Dönerbude, eine Strandbar, eine Bäckerei, ein Tierheim und eine zweite Insel – alles gebaut!",
+   "start": 19.07,
+   "end": 26.48
+  },
+  {
+   "scene": "s03",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 26.86,
+     "end": 27.049
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 27.049,
+     "end": 27.251
+    },
+    {
+     "display": "kommt",
+     "spoken": "kommt",
+     "color": null,
+     "group": 0,
+     "start": 27.251,
+     "end": 27.453
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 27.453,
+     "end": 27.642
+    },
+    {
+     "display": "Größte:",
+     "spoken": "Größte:",
+     "color": "g",
+     "group": 0,
+     "start": 27.642,
+     "end": 28.02
+    },
+    {
+     "display": "Bei",
+     "spoken": "Bei",
+     "color": null,
+     "group": 1,
+     "start": 28.34,
+     "end": 28.537
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 1,
+     "start": 28.537,
+     "end": 28.938
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": "y",
+     "group": 1,
+     "start": 28.938,
+     "end": 29.529
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 2,
+     "start": 29.529,
+     "end": 29.734
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 2,
+     "start": 29.734,
+     "end": 30.332
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 2,
+     "start": 30.332,
+     "end": 30.529
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": "p",
+     "group": 2,
+     "start": 30.529,
+     "end": 30.74
+    },
+    {
+     "display": "Du",
+     "spoken": "Du",
+     "color": null,
+     "group": 3,
+     "start": 31.06,
+     "end": 31.213
+    },
+    {
+     "display": "läufst",
+     "spoken": "läufst",
+     "color": null,
+     "group": 3,
+     "start": 31.213,
+     "end": 31.39
+    },
+    {
+     "display": "selbst",
+     "spoken": "selbst",
+     "color": "g",
+     "group": 3,
+     "start": 31.39,
+     "end": 31.566
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 3,
+     "start": 31.566,
+     "end": 31.873
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 3,
+     "start": 31.873,
+     "end": 32.032
+    },
+    {
+     "display": "Inseln!",
+     "spoken": "Inseln!",
+     "color": null,
+     "group": 3,
+     "start": 32.032,
+     "end": 32.35
+    }
+   ],
+   "spoken": "Und jetzt kommt das Größte: Bei tausend Bewohnern wird Muschel-Tal ein Spiel! Du läufst selbst über die Inseln!",
+   "start": 26.86,
+   "end": 32.35
+  },
+  {
+   "scene": "s03",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 32.57,
+     "end": 32.726
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 32.726,
+     "end": 32.881
+    },
+    {
+     "display": "ersten",
+     "spoken": "ersten",
+     "color": "y",
+     "group": 0,
+     "start": 32.881,
+     "end": 33.193
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 33.193,
+     "end": 33.509
+    },
+    {
+     "display": "bekommen",
+     "spoken": "bekommen",
+     "color": null,
+     "group": 1,
+     "start": 33.509,
+     "end": 33.971
+    },
+    {
+     "display": "beim",
+     "spoken": "beim",
+     "color": null,
+     "group": 1,
+     "start": 33.971,
+     "end": 34.132
+    },
+    {
+     "display": "Start",
+     "spoken": "Start",
+     "color": null,
+     "group": 1,
+     "start": 34.132,
+     "end": 34.299
+    },
+    {
+     "display": "Vorteile!",
+     "spoken": "Vorteile!",
+     "color": "g",
+     "group": 1,
+     "start": 34.299,
+     "end": 34.76
+    }
+   ],
+   "spoken": "Und die ersten tausend bekommen beim Start Vorteile!",
+   "start": 32.57,
+   "end": 34.76
+  },
+  {
+   "scene": "s04",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 35.14,
+     "end": 35.454
+    },
+    {
+     "display": "beeil",
+     "spoken": "beeil",
+     "color": "r",
+     "group": 0,
+     "start": 35.454,
+     "end": 35.628
+    },
+    {
+     "display": "dich:",
+     "spoken": "dich:",
+     "color": "r",
+     "group": 0,
+     "start": 35.628,
+     "end": 35.797
+    },
+    {
+     "display": "Es",
+     "spoken": "Es",
+     "color": null,
+     "group": 1,
+     "start": 35.797,
+     "end": 35.954
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 1,
+     "start": 35.954,
+     "end": 36.122
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 1,
+     "start": 36.122,
+     "end": 36.285
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 1,
+     "start": 36.285,
+     "end": 36.453
+    },
+    {
+     "display": "65",
+     "spoken": "fünfundsechzig",
+     "color": "r",
+     "group": 2,
+     "start": 36.453,
+     "end": 37.116
+    },
+    {
+     "display": "Plätze",
+     "spoken": "Plätze",
+     "color": "r",
+     "group": 2,
+     "start": 37.116,
+     "end": 37.441
+    },
+    {
+     "display": "frei!",
+     "spoken": "frei!",
+     "color": "r",
+     "group": 2,
+     "start": 37.441,
+     "end": 37.61
+    }
+   ],
+   "spoken": "Aber beeil dich: Es sind nur noch fünfundsechzig Plätze frei!",
+   "start": 35.14,
+   "end": 37.61
+  },
+  {
+   "scene": "s06",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Ihr",
+     "spoken": "Ihr",
+     "color": "p",
+     "group": 0,
+     "start": 38.52,
+     "end": 38.64
+    },
+    {
+     "display": "entscheidet",
+     "spoken": "entscheidet",
+     "color": "p",
+     "group": 0,
+     "start": 38.64,
+     "end": 39.08
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 39.08,
+     "end": 39.12
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 1,
+     "start": 39.22,
+     "end": 39.344
+    },
+    {
+     "display": "gibt",
+     "spoken": "gibt",
+     "color": null,
+     "group": 1,
+     "start": 39.344,
+     "end": 39.593
+    },
+    {
+     "display": "keine",
+     "spoken": "keine",
+     "color": "r",
+     "group": 1,
+     "start": 39.593,
+     "end": 39.903
+    },
+    {
+     "display": "Grenzen!",
+     "spoken": "Grenzen!",
+     "color": "r",
+     "group": 1,
+     "start": 39.903,
+     "end": 40.4
+    },
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": null,
+     "group": 2,
+     "start": 40.76,
+     "end": 40.892
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 2,
+     "start": 40.892,
+     "end": 41.023
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 41.023,
+     "end": 41.155
+    },
+    {
+     "display": "verrückteste",
+     "spoken": "verrückteste",
+     "color": "p",
+     "group": 2,
+     "start": 41.155,
+     "end": 41.681
+    },
+    {
+     "display": "Idee,",
+     "spoken": "Idee,",
+     "color": "p",
+     "group": 2,
+     "start": 41.681,
+     "end": 41.9
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 3,
+     "start": 41.95,
+     "end": 42.077
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 3,
+     "start": 42.077,
+     "end": 42.203
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 3,
+     "start": 42.203,
+     "end": 42.372
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 3,
+     "start": 42.372,
+     "end": 42.498
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 3,
+     "start": 42.498,
+     "end": 42.962
+    },
+    {
+     "display": "wünscht?",
+     "spoken": "wünscht?",
+     "color": null,
+     "group": 3,
+     "start": 42.962,
+     "end": 43.3
+    }
+   ],
+   "spoken": "Ihr entscheidet – es gibt keine Grenzen! Was ist die verrückteste Idee, die ihr euch für Muschel-Tal wünscht?",
+   "start": 38.49,
+   "end": 43.36
+  },
+  {
+   "scene": "s06",
+   "id": "L10c",
+   "words": [
+    {
+     "display": "Der",
+     "spoken": "Der",
+     "color": null,
+     "group": 0,
+     "start": 43.58,
+     "end": 43.733
+    },
+    {
+     "display": "Kommentar",
+     "spoken": "Kommentar",
+     "color": null,
+     "group": 0,
+     "start": 43.733,
+     "end": 44.193
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 44.193,
+     "end": 44.346
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 0,
+     "start": 44.346,
+     "end": 44.499
+    },
+    {
+     "display": "meisten",
+     "spoken": "meisten",
+     "color": "y",
+     "group": 0,
+     "start": 44.499,
+     "end": 44.811
+    },
+    {
+     "display": "Likes",
+     "spoken": "Likes",
+     "color": "y",
+     "group": 0,
+     "start": 44.811,
+     "end": 45.111
+    },
+    {
+     "display": "gewinnt",
+     "spoken": "gewinnt",
+     "color": null,
+     "group": 0,
+     "start": 45.111,
+     "end": 45.423
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 45.423,
+     "end": 45.56
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 45.7,
+     "end": 45.891
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 45.891,
+     "end": 46.083
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": "g",
+     "group": 1,
+     "start": 46.083,
+     "end": 46.267
+    },
+    {
+     "display": "nächsten",
+     "spoken": "nächsten",
+     "color": "g",
+     "group": 1,
+     "start": 46.267,
+     "end": 46.664
+    },
+    {
+     "display": "Video!",
+     "spoken": "Video!",
+     "color": "g",
+     "group": 1,
+     "start": 46.664,
+     "end": 47.04
+    }
+   ],
+   "spoken": "Der Kommentar mit den meisten Likes gewinnt – und ist im nächsten Video!",
+   "start": 43.58,
+   "end": 47.04
+  },
+  {
+   "scene": "s07",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Markiert",
+     "spoken": "Markiert",
+     "color": "p",
+     "group": 0,
+     "start": 47.92,
+     "end": 48.236
+    },
+    {
+     "display": "eure",
+     "spoken": "eure",
+     "color": null,
+     "group": 0,
+     "start": 48.236,
+     "end": 48.531
+    },
+    {
+     "display": "Freunde",
+     "spoken": "Freunde",
+     "color": "p",
+     "group": 0,
+     "start": 48.531,
+     "end": 48.842
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 48.842,
+     "end": 48.978
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 48.978,
+     "end": 49.131
+    },
+    {
+     "display": "folgt",
+     "spoken": "folgt",
+     "color": "g",
+     "group": 1,
+     "start": 49.131,
+     "end": 49.295
+    },
+    {
+     "display": "mir,",
+     "spoken": "mir,",
+     "color": null,
+     "group": 1,
+     "start": 49.295,
+     "end": 49.447
+    },
+    {
+     "display": "um",
+     "spoken": "um",
+     "color": null,
+     "group": 1,
+     "start": 49.447,
+     "end": 49.595
+    },
+    {
+     "display": "einzuziehen!",
+     "spoken": "einzuziehen!",
+     "color": "g",
+     "group": 1,
+     "start": 49.595,
+     "end": 50.2
+    }
+   ],
+   "spoken": "Markiert eure Freunde – und folgt mir, um einzuziehen!",
+   "start": 47.92,
+   "end": 50.2
+  }
+ ]
+}

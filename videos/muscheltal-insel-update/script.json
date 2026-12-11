@@ -1,0 +1,359 @@
+{
+ "title": "Muschel-Tal – Insel gekauft (Update 11.12.)",
+ "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Stimme Achird), natürlich und emotional, --speed 1.12",
+ "notes": "Neuauflage des Top-Videos Tag 4 mit Stand 11.12.: 935 Bewohner, gebaut, Spiel ab 1.000, erste 1.000 Vorteile, nur noch 65 frei, verrückteste Idee, Freunde markieren.",
+ "lead_in": 0.0,
+ "bg": "#0a5a92",
+ "captions": {
+  "pop": true,
+  "first_at_zero": true,
+  "left": 60,
+  "right": 190,
+  "size": 92,
+  "bars": true,
+  "color": "rgba(255,255,255,.62)",
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner.hook { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 98px; line-height: 1.12; letter-spacing: .01em; top: -560px; }\n    .inner.hook .bar { background: #ff3d7f !important; padding: .02em .3em .08em; border-radius: .5em; }\n    .inner.hook .w { color: #fff; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; }\n    .inner .w { white-space: nowrap; }\n    .inner.hook .w { display: inline-block; transform-origin: 50% 70%; }\n    .inner.hook .bar { background: none !important; box-shadow: none !important; padding: 0; }\n    .inner.hook .w { background: #ff3d7f; border-radius: .3em; padding: .02em .16em .1em; margin: .07em .03em; box-shadow: 0 0 0 0px #2a1b12, 0 8px 0 rgba(0,0,0,.28); position: relative; transform-origin: 50% 55%; }\n    .inner.hook .w.k-y { position: relative; z-index: 2; }\n    #cgi1.inner.hook, #cgi2.inner.hook { top: 0; }\n    .inner.hook { left: 40px; right: 40px; }\n    #cgi1 .w, #cgi2 .w { margin: .1em .12em; }\n    #cg0 { display: none !important; }",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#e8467c",
+   "#ff6a1a",
+   "#7b3fe0",
+   "#e8433c",
+   "#2e9e5b",
+   "#d4469c"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L1",
+     "text": "Ich habe euch eine *y:Insel *y:gekauft! / Am Anfang war ich *r:ganz *r:alleine / auf meiner Insel – / und jetzt sind wir schon / *g:935|neunhundertfünfunddreißig *g:Bewohner!",
+     "speed": 1.1,
+     "style": "Style: a young German guy, around 20, extremely excited and loud, almost shouting with joy, announcing huge news to his followers, explosive energy on 'Insel gekauft', natural German intonation, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact-bass-1",
+     "at": "s01+0.0",
+     "volume": 0.6
+    },
+    {
+     "name": "whoosh",
+     "at": "s01+0.0",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L1:habe",
+     "volume": 0.35
+    },
+    {
+     "name": "pop",
+     "at": "L1:euch",
+     "volume": 0.35
+    },
+    {
+     "name": "pop",
+     "at": "L1:eine",
+     "volume": 0.35
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L1:Insel",
+     "volume": 0.5
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "L1:gekauft",
+     "volume": 0.55
+    },
+    {
+     "name": "jubel",
+     "at": "L1:gekauft",
+     "volume": 0.35
+    },
+    {
+     "name": "sad-trombone",
+     "at": "L1:alleine",
+     "volume": 0.18
+    },
+    {
+     "name": "whoosh",
+     "at": "L1:jetzt",
+     "volume": 0.35
+    },
+    {
+     "name": "ka-ching",
+     "at": "L1:Bewohner",
+     "volume": 0.45
+    },
+    {
+     "name": "yippee",
+     "at": "L1:Bewohner-0.5",
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L2",
+     "text": "Muschel-Tal ist die *y:größte *y:Insel-Welt auf *b:TikTok – / und hier entscheidet / *g:ganz *g:allein *g:ihr, was passiert!",
+     "speed": 1.12,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk. Say the sentence only once.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ping",
+     "at": "L2:größte",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s0a",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L2b",
+     "text": "Und so *g:einfach geht’s: / *p:Folg *p:mir – / und du ziehst in deine *y:eigene *y:Hütte – / *y:mit *y:deinem *y:Namen!",
+     "speed": 1.1,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "L2b:einfach",
+     "volume": 0.4
+    },
+    {
+     "name": "click",
+     "at": "L2b:Folg",
+     "volume": 0.5
+    },
+    {
+     "name": "ka-ching",
+     "at": "L2b:Hütte",
+     "volume": 0.45
+    },
+    {
+     "name": "jubel",
+     "at": "L2b:Hütte",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s0b",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L3",
+     "text": "Ihr wolltet eine *b:Dönerbude, / eine *b:Strandbar, / eine *y:Bäckerei, / ein *p:Tierheim / und eine *y:zweite *y:Insel – / *g:alles *g:gebaut!",
+     "speed": 0.92,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "L3:Dönerbude",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L3:Strandbar",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L3:Bäckerei",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L3:Tierheim",
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "at": "L3:zweite",
+     "volume": 0.4
+    },
+    {
+     "name": "stempel",
+     "at": "L3:alles",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L4",
+     "text": "Und jetzt kommt das *g:Größte: / Bei *y:1.000|tausend *y:Bewohnern / wird Muschel-Tal ein *p:Spiel! / Du läufst *g:selbst über die Inseln!",
+     "speed": 1.1,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    },
+    {
+     "id": "L5",
+     "text": "Und die *y:ersten *y:1.000|tausend / bekommen beim Start *g:Vorteile!",
+     "speed": 1.1,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "L4:1.000",
+     "volume": 0.35
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L4:Spiel",
+     "volume": 0.5
+    },
+    {
+     "name": "jubel",
+     "at": "L4:Spiel",
+     "volume": 0.3
+    },
+    {
+     "name": "pop",
+     "at": "L4:Du",
+     "volume": 0.4
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "L5:ersten",
+     "volume": 0.45
+    },
+    {
+     "name": "ka-ching",
+     "at": "L5:Vorteile",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L6",
+     "text": "Aber *r:beeil *r:dich: / Es sind nur noch / *r:65|fünfundsechzig *r:Plätze *r:frei!",
+     "speed": 1.1,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "L6:beeil",
+     "volume": 0.4
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L6:65",
+     "volume": 0.55
+    },
+    {
+     "name": "stempel",
+     "at": "L6:frei",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "tag": "",
+   "lines": [
+    {
+     "id": "L10",
+     "text": "*p:Ihr *p:entscheidet – / es gibt *r:keine *r:Grenzen! / Was ist die *p:verrückteste *p:Idee, / die ihr euch für Muschel-Tal wünscht?",
+     "speed": 1.1,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.5
+    },
+    {
+     "id": "L10c",
+     "text": "Der Kommentar mit den *y:meisten *y:Likes gewinnt – / und ist *g:im *g:nächsten *g:Video!",
+     "speed": 1.0,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact-bass-2",
+     "at": "L10:keine",
+     "volume": 0.4
+    },
+    {
+     "name": "notification",
+     "at": "L10c:Kommentar",
+     "volume": 0.4
+    },
+    {
+     "name": "ka-ching",
+     "at": "L10c:nächsten",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "tag": "",
+   "hold": 1.4,
+   "lines": [
+    {
+     "id": "L11",
+     "text": "*p:Markiert eure *p:Freunde – / und *g:folgt mir, um *g:einzuziehen!",
+     "speed": 1.1,
+     "style": "Style: a young German guy, around 20, genuinely excited, talking to his followers like friends, energetic and warm, natural German intonation, not an announcer, normal pitch.\nPace: brisk.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "L11:Freunde",
+     "volume": 0.4
+    },
+    {
+     "name": "click",
+     "at": "L11:folgt",
+     "volume": 0.5
+    }
+   ]
+  }
+ ],
+ "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+ "loudness": -5,
+ "pitch": 0,
+ "music": {
+  "src": "assets/music/suedsee.wav",
+  "volume": 0.6,
+  "note": "tools/make_music_tropical.py, im Code erzeugt (lizenzfrei), unter der Stimme automatisch leiser"
+ },
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ },
+ "ambience": {
+  "src": "assets/music/atmo.wav",
+  "volume": 0.6
+ }
+}

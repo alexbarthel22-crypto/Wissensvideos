@@ -877,3 +877,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Shellys Rätsel: Der Steg bei Nacht“ (videos/muscheltal-raetsel-steg, 56 s)
 - Rätsel-Serie nach dem Erfolg des Shelly-Rätsels (26.11.: 2.760 Aufrufe, Ø 19,7 s). Figuren: Shelly (1 Min), Kai (2), Opa Kurt (5), Schildkröte Tilda (10); Lösung 17 Min. Schauplatz: Steg zur Strandbar (Haupt-Insel), Party in 17 Min. Kai, Opa Kurt und Tilda sind reine Rätsel-Figuren, keine Bewohner.
 - Versprochen: „Morgen kommt Shellys nächstes Rätsel“ → nächstes Rätsel einplanen.
+
+## Video „Insel gekauft – Update“ (11.12., `videos/muscheltal-insel-update/`, 51,7 s)
+- Neuauflage des Top-Videos Tag 4 (gleicher Aufbau, Stimme Achird) mit Stand 11.12.: 935 Bewohner (Zahl vom Nutzer; `einwohner.csv` hat 932 – Karte zeigt 506 + 426), gebaut: Dönerbude, Strandbar, Bäckerei, Tierheim, Kokos-Küste; Spiel ab 1.000, erste 1.000 bekommen Vorteile; nur noch 65 frei.
+- Versprechen: Der Kommentar mit den meisten Likes zur „verrücktesten Idee“ kommt **im nächsten Video** vor.
