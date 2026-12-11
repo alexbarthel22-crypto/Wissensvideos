@@ -881,3 +881,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Insel gekauft – Update“ (11.12., `videos/muscheltal-insel-update/`, 51,7 s)
 - Neuauflage des Top-Videos Tag 4 (gleicher Aufbau, Stimme Achird) mit Stand 11.12.: 935 Bewohner (Zahl vom Nutzer; `einwohner.csv` hat 932 – Karte zeigt 506 + 426), gebaut: Dönerbude, Strandbar, Bäckerei, Tierheim, Kokos-Küste; Spiel ab 1.000, erste 1.000 bekommen Vorteile; nur noch 65 frei.
 - Versprechen: Der Kommentar mit den meisten Likes zur „verrücktesten Idee“ kommt **im nächsten Video** vor.
+
+## Video „Ich hab einen Fehler gemacht – 65 Hütten zu viel“ (11.12., `videos/muscheltal-fehler/`, 26 s)
+- Knappheit als Geschichte: „65 Hütten zu viel gebaut“ = die 65 freien Plätze bis 1.000 (Zahl vom Nutzer; `einwohner.csv` 932 → eigentlich 68). Wer folgt, bekommt eine mit Namen; bei 1.000 Spiel, erste 1.000 Vorteile.
+- Einstieg mit der 3D-Nahaufnahme der freien Hütte („@???“), danach echte Homepage-Karte (freie Bauplätze Kokos-Küste, goldene Hütte).
