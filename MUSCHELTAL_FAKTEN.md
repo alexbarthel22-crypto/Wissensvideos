@@ -890,3 +890,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Die nächsten 20 Follower kommen ins nächste Video“ (11.12.)
 - Versprechen: Die nächsten 20 Follower, die ihren Namen kommentieren, werden im nächsten Video mit ihrer echten Hütte gezeigt (Kamera fliegt hin). **Muss eingelöst werden.**
 - 935 Bewohner = Nutzerangabe; `einwohner.csv` steht auf 932.
+
+## Video „Breaking News / Eilmeldung“ (11.12.)
+- Nachrichten-Format („INSEL-NEWS 24“, fiktiver Sender). 937 Bewohner laut `einwohner.csv` (506 Haupt-Insel + 431 Kokos-Küste), also 63 Plätze bis 1.000.
+- Live-Schalte zeigt die Platzhalter-Hütte mit leerem Schild („@???“) neben der Strandvilla, keine echte freie Hausnummer.
