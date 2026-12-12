@@ -88,7 +88,7 @@ button{font:inherit;font-weight:900;font-size:15px;padding:11px 14px;border:2px 
 .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .zt{margin-top:10px;font-weight:800;font-size:15px}.zt b{color:var(--sun)}.zt small{font-weight:700;opacity:.85}
 .btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border:3px solid var(--ink);border-radius:999px;padding:11px 20px;box-shadow:0 4px 0 var(--ink)}
-#pw{margin-top:14px}#pw button{background:var(--sun);color:var(--ink)}.f{color:#c0392b;font-weight:800;margin-top:8px}
+#pw{margin-top:22px;padding-top:14px;border-top:2px dashed rgba(0,0,0,.15)}.pwl{font-size:13px;font-weight:800;opacity:.7;margin-bottom:6px}#pw button{background:var(--sun);color:var(--ink)}.f{color:#c0392b;font-weight:800;margin-top:8px}
 </style></head><body><div class="sonne"></div>${[[8,34,9],[22,22,12],[47,30,7],[71,18,11],[88,40,8]].map(([x,w,d],i)=>`<div class="bl" style="left:${x}%;width:${w}px;height:${w}px;animation-duration:${d}s;animation-delay:-${i*1.7}s"></div>`).join("")}
 <svg class="welle" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="rgba(255,255,255,.18)"/><path d="M0 85 Q150 50 300 85 T600 85 T900 85 T1200 85 V120 H0Z" fill="#f3dca0"/></svg>
 <main class="k"><div class="kopf"><div class="logo" id="lg">🐚</div><h1>MUSCHEL-TAL</h1><div class="by">by @${ACC}</div></div>
@@ -97,8 +97,8 @@ button{font:inherit;font-weight:900;font-size:15px;padding:11px 14px;border:2px 
 <form method="get" action="/"><input name="n" placeholder="Dein TikTok-Name" value="${r ? esc(r.n) : ""}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="41" required><button type="submit">Suchen</button></form>${treffer}</div>
 ${fortschritt()}
 <a class="btn" href="https://www.tiktok.com/@${ACC}" target="_blank" rel="noopener">➕ @${ACC} auf TikTok folgen</a>
-<div id="pw"${fehler ? "" : " hidden"}><form method="post" action="/zugang"><input type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required><button type="submit">→</button></form>${fehler ? '<div class="f">Falsches Passwort</div>' : ""}</div>
-</div><script>(function(){var n=0,t=0,l=document.getElementById('lg');l.addEventListener('click',function(){var j=Date.now();n=j-t<800?n+1:1;t=j;if(n>=3)document.getElementById('pw').hidden=false;});})();</script>
+<div id="pw"><div class="pwl">🔑 Zugang mit Passwort</div><form method="post" action="/zugang"><input type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required><button type="submit">→</button></form>${fehler ? '<div class="f">Falsches Passwort</div>' : ""}</div>
+</div>
 </main></body></html>`;
 }
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...extra } });
