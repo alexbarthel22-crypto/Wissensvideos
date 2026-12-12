@@ -912,3 +912,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Ohne Musik (nur Stimme + Soundeffekte), auf Wunsch des Nutzers.
 - Es geht im Video um Euro (Geldscheine), Muschel-Tal ist nur Kulisse. Rocco (#18) und Kai (#60) sind Story-Figuren. Kein echtes Gewinnspiel, nichts davon auf der Homepage.
 - Stimme: ElevenLabs Markus (Gemini-Tageslimit war erreicht).
+
+## Video „Mission 1.000“ (Neuauflage Top-Video, 12.12.) – Ordner muscheltal-1000-mission
+- Stand: 939 Bewohner (506 Haupt-Insel + 433 Kokos-Küste), 61 fehlen bis 1.000 = Spielstart; erste 1.000 bekommen Vorteile.
+- Aufruf: Freunde in den Kommentaren markieren → Freunde werden Nachbarn (Nachbarn-Wunsch beim nächsten Listen-Update eintragen).
+- Versprochen: Der Kommentar mit den **meisten Markierungen** kommt ins **nächste Video**.
