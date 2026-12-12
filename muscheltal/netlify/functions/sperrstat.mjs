@@ -12,6 +12,7 @@ const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256"
 async function liste(store, prefix) { const out = []; let cursor; do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor); return out; }
 export default async (req) => {
   const store = getStore({ name: "sperrstat", consistency: "strong" });
+  if (!(await store.get("x/reset-1"))) { await store.set("x/reset-1", String(Date.now())); for (const k of await liste(store, "sp/")) await store.delete(k); }// 12.12.: einmal zurücksetzen (mit der Statistik)
   if (req.method === "POST") {
     if ((await sha(req.headers.get("x-sp") || "")) !== TOK_HASH) return json({ fehler: "nein" }, 403);
     let d = {}; try { d = await req.json(); } catch (e) {}
