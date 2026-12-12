@@ -37,7 +37,7 @@ __CSS__
     .rc b { color:#1fa35a; font-weight:400; }
     .fb { position:absolute; left:110px; top:640px; white-space:nowrap; padding:16px 46px 22px; border-radius:26px; background:#fe2c55; color:#fff; font:400 66px "Lilita One",sans-serif; box-shadow:0 12px 30px rgba(0,0,0,.45); opacity:0; }
     .fb.ok { background:#2a2f3a; }
-    .nw { position:absolute; left:50%; top:1180px; transform:translateX(-50%) rotate(-4deg); white-space:nowrap; padding:14px 44px 20px; border-radius:28px; background:#1d1b3a; color:#ff4b6e; font:400 92px "Lilita One",sans-serif; box-shadow:0 0 0 7px #ff4b6e,0 0 60px rgba(255,75,110,.7); opacity:0; }
+    .nw { position:absolute; left:50%; top:560px; transform:translateX(-50%) rotate(-4deg); white-space:nowrap; padding:14px 44px 20px; border-radius:28px; background:#1d1b3a; color:#ff4b6e; font:400 92px "Lilita One",sans-serif; box-shadow:0 0 0 7px #ff4b6e,0 0 60px rgba(255,75,110,.7); opacity:0; }
     .vg { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 35%,rgba(0,0,10,.85) 100%); opacity:0; }
     .pz { position:absolute; inset:0; background:rgba(4,4,20,.72); opacity:0; }
     .fin { position:absolute; left:70px; right:70px; top:250px; text-align:center; opacity:0; }
@@ -82,27 +82,28 @@ __FIGJS__
       const CV = (sc, cx, cy, sy) => [sc, Math.min(0, Math.max(1080 - 1080 * sc, 540 - cx * sc)), Math.min(0, Math.max(1920 - 1920 * sc, (sy || 960) - cy * sc))];
       const CAM = (t, sc, cx, cy, d, sy) => { const c = CV(sc, cx, cy, sy); if (d) tl.to("#s01-cam", { scale: c[0], x: c[1], y: c[2], duration: d, ease: "power2.inOut" }, t); else tl.set("#s01-cam", { scale: c[0], x: c[1], y: c[2] }, t); return c; };
       tl.set("#s01-cam", { transformOrigin: "0px 0px" }, 0);
-      const RC = (t, c, t2) => RING(t, c[1] + 732 * c[0], c[2] + 856 * c[0], 166 * c[0], 72 * c[0], t2);
+      const RC = (t, c, t2) => RING(t, c[1] + 714 * c[0], c[2] + 858 * c[0], 202 * c[0], 72 * c[0], t2);
+      tl.set(S, { scale: .62 }, 0); tl.fromTo(P("S", "bd"), { scaleY: 1 }, { scaleY: 1.015, svgOrigin: "60 210", duration: 1.1, yoyo: true, repeat: 30, ease: "sine.inOut" }, 0);
       const RING = (t, l, tp, w, h, t2) => { tl.set("#s01-ring", { left: l, top: tp, width: w, height: h }, t); tl.fromTo("#s01-ring", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2)" }, t); tl.fromTo("#s01-ring", { scale: 1 }, { scale: 1.08, duration: .2, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, t + .3); tl.to("#s01-ring", { opacity: 0, duration: .2 }, t2); };
       const SHOCK = t => { FACE("S", "mo", t); tl.fromTo("#s01-qS", { opacity: 0, y: 20, scale: .4 }, { opacity: 1, y: 0, scale: 1, duration: .25, ease: "back.out(3)" }, t); tl.fromTo(P("S", "bd"), { y: 0 }, { y: -16, duration: .1, yoyo: true, repeat: 1, immediateRender: false }, t); };
       const UNQ = t => tl.to("#s01-qS", { opacity: 0, duration: .15 }, t);
       // Hook ab Bild 0: Shelly vor der Hütte, fremder Name
       tl.set("#s01-dk", { opacity: 1 }, 0);
-      const C0 = CAM(0, 1.55, 700, 1000, 0, 1000); tl.set(S, { x: 520 }, 0);
+      const C0 = CAM(0, 2.0, 730, 1010, 0, 1020); tl.set(S, { x: 560 }, 0);
       SHOCK(0); tl.set("#s01-qS", { opacity: 1 }, 0);
       tl.set("#s01-hk", { opacity: 1 }, 0); tl.fromTo("#s01-hk", { scale: 1.4, rotation: -6 }, { scale: 1, rotation: -2, duration: .3, ease: "back.out(2.5)" }, 0); SHAKE(.05); FLASH(0, .45);
       tl.set("#s01-ser", { opacity: 1 }, 0);
       RC(.25, C0, D.L.L1[1] + .2); PULSE("#s01-hk span", D.fr, 2);
       // Rückblick
       FLASH(D.L.L1[1] + .3, .8); tl.to(["#s01-hk", "#s01-ser"], { opacity: 0, duration: .2 }, D.L.L1[1] + .2); UNQ(D.L.L1[1] + .3);
-      CAM(D.L.L1[1] + .35, 1, 540, 960, 0);
+      
       tl.fromTo("#s01-stage", { filter: "sepia(.8) blur(2px)" }, { filter: "sepia(0) blur(0px)", duration: .6, immediateRender: false }, D.L.L1[1] + .35);
       tl.set(S, { x: -180 }, D.L.L1[1] + .35); FACE("S", "ms", D.L.L1[1] + .35);
       SLAM("#s01-rw", D.L.L1[1] + .4); OUT("#s01-rw", D.L.L3[0] - .1);
-      tl.to(S, { x: 150, duration: 1.8, ease: "power1.out" }, D.sh2 - .3); WALK("S", D.sh2 - .3, 1.8);
+      tl.to(S, { x: 160, duration: 1.8, ease: "power1.out" }, D.sh2 - .3); WALK("S", D.sh2 - .3, 1.8);
       // Folgen = Haus
       IN("#s01-r1", D.L.L3[0]); PULSE("#s01-r1 b", D.ha, 1); OUT("#s01-r1", D.L.L4[0]);
-      CAM(D.L.L3[0], 1.12, 520, 1080, 1.5, 1080);
+      CAM(D.L.L2[0] + .4, 1.35, 300, 1060, 0, 1080); CAM(D.L.L3[0], 1.45, 380, 1060, 1.5, 1080);
       // Shelly folgt
       IN("#s01-fb", D.ge - .5); tl.set("#s01-fb", { opacity: 0 }, D.ge + .1); tl.set("#s01-fb2", { opacity: 1 }, D.ge + .1); FLASH(D.ge + .1, .25);
       OUT("#s01-fb2", D.n938 - .1); SLAM("#s01-r2", D.n938 - .1); BURST(D.ih, "520px");
@@ -111,18 +112,18 @@ __FIGJS__
       tl.to([P("S", "aL"), P("S", "aR")], { rotation: 0, duration: .2 }, D.L.L4[1] + .2); FACE("S", "ms", D.L.L4[1] + .2);
       OUT("#s01-r2", D.L.L5[0]);
       // Zur Hütte – fremder Name
-      CAM(D.L.L4[1] + .1, 1.0, 540, 960, .5);
-      tl.to(S, { x: 520, duration: 1.5, ease: "power1.inOut" }, D.L.L4[1] + .2); WALK("S", D.L.L4[1] + .2, 1.5);
-      const C5 = CAM(D.ns - .1, 1.9, 760, 950, .7, 900);
+      CAM(D.L.L4[1] + .1, 1.3, 560, 1050, 1.4, 1080);
+      tl.to(S, { x: 560, duration: 1.5, ease: "power1.inOut" }, D.L.L4[1] + .2); WALK("S", D.L.L4[1] + .2, 1.5);
+      const C5 = CAM(D.ns - .1, 2.5, 780, 930, .7, 900);
       SHOCK(D.nw); RC(D.nw, C5, D.L.L6[0]); SLAM("#s01-nw", D.nw + .1); FLASH(D.nw, .3); SHAKE(D.nw + .05);
       OUT("#s01-nw", D.L.L6[0]); UNQ(D.L.L6[0]);
       // Licht geht an
-      CAM(D.L.L6[0], 1.5, 720, 1040, .8, 1000); tl.to("#s01-vg", { opacity: .7, duration: 1 }, D.L.L6[0]); tl.to("#s01-dk", { opacity: 1.6, duration: 1 }, D.L.L6[0]);
+      CAM(D.L.L6[0], 1.9, 730, 1050, .8, 1000); tl.to("#s01-vg", { opacity: .7, duration: 1 }, D.L.L6[0]); tl.to("#s01-dk", { opacity: 1.6, duration: 1 }, D.L.L6[0]);
       tl.fromTo("#s01-win", { opacity: 0 }, { keyframes: [{ opacity: .9, duration: .05 }, { opacity: .2, duration: .06 }, { opacity: .95, duration: .1 }] }, D.li);
       tl.to("#s01-bg", { opacity: .9, duration: .2 }, D.li); FLASH(D.li, .2); SHOCK(D.li + .05);
-      tl.to(S, { x: 460, duration: .3, ease: "power2.out" }, D.li + .1);
+      tl.to(S, { x: 520, duration: .3, ease: "power2.out" }, D.li + .1);
       // Tür öffnet sich
-      CAM(D.L.L7[0], 1.85, 690, 1060, 1.2, 1050);
+      CAM(D.L.L7[0], 2.3, 730, 1070, 1.2, 1050);
       tl.to("#s01-dlt", { opacity: .85, duration: .4 }, D.of);
       tl.fromTo("#s01-door", { scaleX: 1 }, { scaleX: .12, svgOrigin: "773 1075", duration: 1.6, ease: "power1.inOut" }, D.of);
       tl.set("#s01-sil", { opacity: 1 }, D.gl); tl.set("#s01-dlt", { opacity: .55 }, D.gl);

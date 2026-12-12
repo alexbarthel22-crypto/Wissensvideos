@@ -57,18 +57,45 @@ def build():
     # Strandbar-Deck rechts
     o.append('<rect x="640" y="1134" width="460" height="20" fill="#8a5a32"/><rect x="640" y="1128" width="460" height="8" fill="#b07a46"/>'+''.join(f'<rect x="{x}" y="1154" width="14" height="120" fill="#4f331b"/>' for x in (660,760,860,960,1060)))
     o.append('<circle cx="810" cy="1000" r="260" fill="url(#gwarm)" id="s01-bg"/>')
+    R=random.Random(11)
+    straw=''.join(f'<path d="M{x:.0f},{y:.0f} l{R.uniform(-3,3):.1f},{R.uniform(10,22):.1f}" stroke="{R.choice(["#f2d58c","#d9ad55","#b8873a","#e8c470","#9c6e2c"])}" stroke-width="{R.choice([1.5,2,2.5])}" opacity="{R.uniform(.5,.95):.2f}"/>' for x,y in [(lambda yy:(R.uniform(935-(yy-800)*1.05+8,935+(yy-800)*1.05-8),yy))(R.uniform(812,945)) for _ in range(520)])
+    rows=''.join(f'<path d="M{935-(y-800)*1.05:.0f},{y} '+' '.join(f'L{935-(y-800)*1.05+i*(2*(y-800)*1.05)/n:.0f},{y+(9 if i%2 else 0)+R.randint(0,5)}' for i in range(1,n+1))+f' L{935+(y-800)*1.05:.0f},{y-14} L935,{y-60}Z" fill="{c}" opacity=".9"/>' for y,c,n in [(860,"#d9ad55",14),(900,"#c99a45",20),(935,"#b8873a",26),(962,"#a87a2e",30)])
+    fringe=''.join(f'<path d="M{770+i*9.5:.1f},958 l{R.uniform(-2,2):.1f},{R.uniform(14,30):.1f}" stroke="{R.choice(["#c99a45","#a87a2e","#8a6224","#d9ad55"])}" stroke-width="3" stroke-linecap="round"/>' for i in range(35))
+    planks=''.join(f'<rect x="{x}" y="944" width="17" height="190" fill="url(#gwood{i%3})"/><line x1="{x+17}" y1="944" x2="{x+17}" y2="1134" stroke="#3e2310" stroke-width="1.5" opacity=".7"/>'+''.join(f'<path d="M{x+R.uniform(3,14):.0f},{R.uniform(950,1120):.0f} q{R.uniform(-2,2):.1f},{R.uniform(8,16):.0f} 0,{R.uniform(18,30):.0f}" stroke="#4a2a12" stroke-width="1" fill="none" opacity=".45"/>' for _ in range(3)) for i,x in enumerate(range(812,1062,17)))
+    o.append('<defs>'+''.join(f'<linearGradient id="gwood{k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{a}"/><stop offset=".5" stop-color="{b}"/><stop offset="1" stop-color="{a}"/></linearGradient>' for k,(a,b) in enumerate([("#7a4a24","#946036"),("#6e4220","#8a5830"),("#84522a","#a06a3c")]))+
+      '<linearGradient id="gao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+      '<linearGradient id="gglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a7a"/><stop offset="1" stop-color="#0e1430"/></linearGradient>'
+      '<linearGradient id="gthatch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d080"/><stop offset=".6" stop-color="#c99a45"/><stop offset="1" stop-color="#8a6224"/></linearGradient>'
+      '<radialGradient id="glamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs>')
     o.append('<g id="s01-hut" transform="translate(-120,0)">'
-      '<rect x="812" y="950" width="250" height="184" fill="#8a5a32"/>'+''.join(f'<rect x="{x}" y="950" width="14" height="184" fill="{"#a06a3c" if i%2 else "#7a4b28"}"/><line x1="{x}" y1="{990+(i%3)*40}" x2="{x+14}" y2="{990+(i%3)*40}" stroke="#5a3418" stroke-width="2"/>' for i,x in enumerate(range(812,1062,16)))+
-      '<rect x="893" y="1018" width="78" height="116" fill="#120a1c"/>'
-      '<rect id="s01-dlt" x="893" y="1018" width="78" height="116" fill="#ffcf6b" opacity="0"/>'
-      '<g id="s01-sil" opacity="0"><path d="M932,1134 L906,1134 Q902,1080 916,1066 Q908,1052 912,1040 Q918,1026 932,1026 Q946,1026 952,1040 Q956,1052 948,1066 Q962,1080 958,1134Z" fill="#05030c"/><circle id="s01-se0" cx="924" cy="1046" r="3.5" fill="#ffe14a"/><circle id="s01-se1" cx="940" cy="1046" r="3.5" fill="#ffe14a"/></g>'
-      '<g id="s01-door"><rect x="893" y="1018" width="78" height="116" fill="#6a3f20" stroke="#3a2210" stroke-width="4"/><rect x="903" y="1030" width="58" height="40" fill="none" stroke="#4a2a12" stroke-width="3"/><rect x="903" y="1080" width="58" height="44" fill="none" stroke="#4a2a12" stroke-width="3"/><circle cx="960" cy="1080" r="5" fill="#ffd23f"/></g>'
-      '<rect x="994" y="992" width="56" height="54" fill="#1a1530" stroke="#3a2210" stroke-width="5"/><rect id="s01-win" x="994" y="992" width="56" height="54" fill="#ffcf6b" opacity="0"/><line x1="1022" y1="992" x2="1022" y2="1046" stroke="#3a2210" stroke-width="4"/><line x1="994" y1="1019" x2="1050" y2="1019" stroke="#3a2210" stroke-width="4"/>'
-      '<rect x="822" y="992" width="56" height="54" fill="#1a1530" stroke="#3a2210" stroke-width="5"/><line x1="850" y1="992" x2="850" y2="1046" stroke="#3a2210" stroke-width="4"/><line x1="822" y1="1019" x2="878" y2="1019" stroke="#3a2210" stroke-width="4"/>'
-      '<path d="M770,958 L935,800 L1100,958Z" fill="url(#groof)"/>'+''.join(f'<path d="M{935-i*8},{808+i*7} L{935+i*8},{808+i*7}" stroke="#c99a45" stroke-width="2" opacity=".6"/>' for i in range(2,20,2))+''.join(f'<path d="M{770+i*15},956 l7,{16+(i%3)*6} l7,-{16+(i%3)*6}" fill="#a87a2e"/>' for i in range(22))+
-      '<circle cx="935" cy="806" r="9" fill="#ff9cc8" stroke="#a0406a" stroke-width="2"/>'
-      '<rect x="868" y="872" width="134" height="40" rx="9" fill="#f4ead2" stroke="#5a2b10" stroke-width="3"/><text x="935" y="900" text-anchor="middle" font-family="Lilita One" font-size="25" fill="#3a1a5e">@nachtwind</text>'
-      '<rect x="905" y="914" width="54" height="22" rx="6" fill="#5a2b10"/><text x="932" y="931" text-anchor="middle" font-family="Lilita One" font-size="17" fill="#ffe14a">938</text>'
+      '<rect x="800" y="1130" width="274" height="10" fill="#000" opacity=".35"/>'
+      +planks+
+      '<rect x="812" y="944" width="250" height="46" fill="url(#gao)"/>'
+      '<rect x="812" y="1120" width="250" height="14" fill="#3e2310" opacity=".5"/>'
+      # Tür (höher, mit Rahmen)
+      '<rect x="885" y="992" width="94" height="146" fill="#3e2310"/>'
+      '<rect x="893" y="1000" width="78" height="134" fill="#120a1c"/>'
+      '<rect id="s01-dlt" x="893" y="1000" width="78" height="134" fill="#ffcf6b" opacity="0"/>'
+      '<g id="s01-sil" opacity="0"><path d="M932,1134 L910,1134 Q906,1088 918,1074 Q911,1062 914,1050 Q920,1036 932,1036 Q944,1036 950,1050 Q953,1062 946,1074 Q958,1088 954,1134Z" fill="#05030c"/><circle id="s01-se0" cx="925" cy="1054" r="3" fill="#ffe14a"/><circle id="s01-se1" cx="939" cy="1054" r="3" fill="#ffe14a"/></g>'
+      '<g id="s01-door">'+''.join(f'<rect x="{893+i*19.5:.1f}" y="1000" width="19.5" height="134" fill="{["#6a3f20","#5e371b","#734625","#64391d"][i]}" stroke="#3a2210" stroke-width="1.5"/>' for i in range(4))+
+      '<rect x="893" y="1018" width="78" height="9" fill="#3a2210"/><rect x="893" y="1104" width="78" height="9" fill="#3a2210"/><path d="M897,1110 L967,1027" stroke="#3a2210" stroke-width="7"/><circle cx="961" cy="1070" r="4.5" fill="#ffd23f" stroke="#8a6224" stroke-width="1.5"/></g>'
+      # Fenster mit Vorhängen
+      +''.join(f'<rect x="{x-5}" y="985" width="66" height="66" fill="#3e2310"/><rect x="{x}" y="990" width="56" height="56" fill="url(#gglass)"/><path d="M{x+6},996 l14,0 l-14,14Z" fill="#fff" opacity=".18"/>'
+        +(f'<rect id="s01-win" x="{x}" y="990" width="56" height="56" fill="#ffcf6b" opacity="0"/>' if win else '')+
+        f'<path d="M{x},990 q10,26 2,56 l-2,0Z M{x+56},990 q-10,26 -2,56 l2,0Z" fill="#e86a9a" opacity=".85"/><line x1="{x+28}" y1="990" x2="{x+28}" y2="1046" stroke="#3e2310" stroke-width="4"/><line x1="{x}" y1="1018" x2="{x+56}" y2="1018" stroke="#3e2310" stroke-width="4"/><rect x="{x-9}" y="1050" width="74" height="8" rx="2" fill="#5a3418"/>' for x,win in ((826,False),(996,True)))+
+      # Laterne + Pflanze + Matte
+      '<circle id="s01-lmg" cx="874" cy="1030" r="40" fill="url(#glamp)" opacity=".5"/><path d="M874,1006 l0,8" stroke="#2a1a0a" stroke-width="2"/><rect x="866" y="1014" width="16" height="24" rx="4" fill="#ffd76a" stroke="#2a1a0a" stroke-width="2.5"/><rect x="864" y="1010" width="20" height="5" rx="2" fill="#2a1a0a"/>'
+      '<path d="M1030,1134 l-6,-26 l36,0 l-6,26Z" fill="#c0603a"/><path d="M1042,1108 q-18,-30 -6,-44 M1042,1108 q4,-40 18,-46 M1042,1108 q20,-20 26,-34" stroke="#2f8a4a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      '<rect x="896" y="1130" width="72" height="6" rx="3" fill="#c94a6a"/>'
+      # Dach
+      '<path d="M766,960 L935,796 L1104,960Z" fill="url(#gthatch)"/>'+rows+straw+fringe+
+      '<path d="M766,960 L1104,960" stroke="#6e4a1a" stroke-width="3" opacity=".6"/><path d="M935,796 L766,960 M935,796 L1104,960" stroke="#8a6224" stroke-width="5" stroke-linecap="round"/>'
+      '<circle cx="935" cy="800" r="10" fill="#ff9cc8" stroke="#a0406a" stroke-width="2.5"/><path d="M929,796 q6,-10 12,0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>'
+      # Schild an Seilen
+      '<path d="M868,858 L870,874 M1000,858 L998,874" stroke="#d8c08a" stroke-width="3"/>'
+      '<rect x="846" y="872" width="178" height="44" rx="10" fill="#3e2310"/><rect x="850" y="875" width="170" height="38" rx="8" fill="#f4ead2"/>'
+      '<text x="935" y="902" text-anchor="middle" font-family="Lilita One" font-size="24" fill="#3a1a5e" textLength="150" lengthAdjust="spacingAndGlyphs">@nachtwind</text>'
+      '<rect x="912" y="920" width="46" height="20" rx="5" fill="#5a2b10"/><text x="935" y="936" text-anchor="middle" font-family="Lilita One" font-size="16" fill="#ffe14a">938</text>'
       '</g>')
     o.append('<g id="s01-ff">'+''.join(f'<circle id="s01-f{i}" cx="{random.randint(30,420)}" cy="{random.randint(950,1110)}" r="4" fill="#fff59a"/>' for i in range(8))+'</g>')
     o.append('</svg>')
