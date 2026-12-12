@@ -717,7 +717,10 @@ function shellyBild(r) {
   g.fillStyle = '#ffd9c2'; g.fillRect(-r * .13, r * .45, r * .26, r * .35); g.beginPath(); g.ellipse(0, r * .78, r * .2, r * .09, 0, 0, Math.PI); g.fill();
   // Gesicht mit Ohren
   g.fillStyle = '#ffd9c2'; for (const x of [-r * .44, r * .44]) { g.beginPath(); g.ellipse(x, r * .08, r * .08, r * .12, 0, 0, 7); g.fill(); }
-  g.beginPath(); g.ellipse(0, r * .05, r * .44, r * .5, 0, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(0, -r * .46); g.bezierCurveTo(r * .3, -r * .46, r * .44, -r * .25, r * .43, r * .05); g.bezierCurveTo(r * .42, r * .3, r * .22, r * .52, 0, r * .54);
+  g.bezierCurveTo(-r * .22, r * .52, -r * .42, r * .3, -r * .43, r * .05); g.bezierCurveTo(-r * .44, -r * .25, -r * .3, -r * .46, 0, -r * .46); g.fill();
+  g.strokeStyle = 'rgba(200,130,100,.45)'; g.lineWidth = r * .022; g.lineCap = 'round'; g.beginPath(); g.moveTo(r * .015, r * .1); g.quadraticCurveTo(r * .045, r * .17, -r * .01, r * .18); g.stroke();   // Nase
+  g.fillStyle = '#fff'; for (const x of [-r * .45, r * .45]) { g.beginPath(); g.arc(x, r * .2, r * .035, 0, 7); g.fill(); }   // Perlenohrringe
   // Haare vorne: Seitenscheitel, Stirn bleibt frei
   g.fillStyle = '#f0c95f';
   g.beginPath(); g.moveTo(-r * .12, -r * .5); g.bezierCurveTo(-r * .45, -r * .5, -r * .55, -r * .15, -r * .47, r * .2);       // linke Strähne bis zur Wange
@@ -731,7 +734,7 @@ function shellyBild(r) {
   g.strokeStyle = 'rgba(170,120,40,.35)'; g.lineWidth = r * .02;                                                          // feine Strähnen-Linien
   for (const [a, b2, c2, d] of [[-r * .5, r * .3, -r * .58, r * .85], [r * .5, r * .3, r * .58, r * .85], [-r * .02, -r * .4, r * .3, -r * .1]]) { g.beginPath(); g.moveTo(a, b2); g.quadraticCurveTo((a + c2) / 2, (b2 + d) / 2, c2, d); g.stroke(); }
   // Wangen (fröhlich gerötet)
-  g.fillStyle = 'rgba(255,110,140,.38)'; for (const x of [-r * .26, r * .26]) { g.beginPath(); g.ellipse(x, r * .2, r * .09, r * .055, 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(255,120,150,.28)'; for (const x of [-r * .25, r * .25]) { g.beginPath(); g.ellipse(x, r * .2, r * .085, r * .05, 0, 0, 7); g.fill(); }
   // kleines goldenes Diadem mit rosa Muschel (Prinzessin von Muschel-Tal)
   g.fillStyle = '#ffd23f'; g.strokeStyle = '#c99a12'; g.lineWidth = r * .025;
   g.beginPath(); g.moveTo(-r * .3, -r * .4); g.lineTo(-r * .24, -r * .56); g.lineTo(-r * .12, -r * .46); g.lineTo(0, -r * .64); g.lineTo(r * .12, -r * .46); g.lineTo(r * .24, -r * .56); g.lineTo(r * .3, -r * .4); g.quadraticCurveTo(0, -r * .48, -r * .3, -r * .4); g.fill(); g.stroke();
@@ -751,20 +754,28 @@ function shellyZeichnen(t) {
   const r = 50; if (!SHELLY) SHELLY = shellyBild(r);
   X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.translate(SL, OBEN); X.rotate(-2 * Math.PI / 180); X.translate(46, 46);
   X.drawImage(SHELLY.c, -SHELLY.h, -SHELLY.h, SHELLY.h * 2, SHELLY.h * 2);
-  const blink = (t % 4300) < 130 ? .15 : 1;                          // Augen (blinzeln alle ~4 s)
-  X.strokeStyle = '#a0753a'; X.lineWidth = r * .035; X.lineCap = 'round';
-  for (const ex of [-r * .17, r * .17]) {
-    X.beginPath(); X.arc(ex, -r * .1, r * .1, Math.PI * 1.2, Math.PI * 1.8); X.stroke();                       // fröhlich gehobene Brauen
-    X.fillStyle = '#3a2416'; X.beginPath(); X.ellipse(ex, r * .03, r * .06, r * .075 * blink, 0, 0, 7); X.fill();
-    if (blink > .5) { X.fillStyle = '#fff'; X.beginPath(); X.arc(ex + r * .022, r * .005, r * .022, 0, 7); X.fill();
-      X.strokeStyle = '#3a2416'; X.lineWidth = r * .022; X.beginPath(); X.moveTo(ex + (ex > 0 ? r * .05 : -r * .05), -r * .02); X.lineTo(ex + (ex > 0 ? r * .09 : -r * .09), -r * .05); X.stroke(); }   // Wimper
+  const blink = (t % 4300) < 130 ? .12 : 1;                          // Augen (blinzeln alle ~4 s)
+  X.lineCap = 'round';
+  for (const sd of [-1, 1]) {
+    const ex = sd * r * .17, ey = r * .02;
+    X.strokeStyle = '#b08440'; X.lineWidth = r * .028; X.beginPath(); X.moveTo(ex - sd * r * .1, -r * .1); X.quadraticCurveTo(ex, -r * .16, ex + sd * r * .1, -r * .11); X.stroke();   // schmale, geschwungene Brauen
+    X.save(); X.beginPath(); X.ellipse(ex, ey, r * .085, r * .065 * blink, 0, 0, 7); X.clip();
+    X.fillStyle = '#fff'; X.fillRect(ex - r * .1, ey - r * .08, r * .2, r * .16);
+    X.fillStyle = '#3f8fd0'; X.beginPath(); X.arc(ex, ey + r * .005, r * .05, 0, 7); X.fill();                    // blaue Iris
+    X.fillStyle = '#1d2a3a'; X.beginPath(); X.arc(ex, ey + r * .005, r * .026, 0, 7); X.fill();
+    X.fillStyle = '#fff'; X.beginPath(); X.arc(ex + r * .02, ey - r * .015, r * .014, 0, 7); X.fill();
+    X.restore();
+    X.strokeStyle = '#2a1b12'; X.lineWidth = r * .03; X.beginPath(); X.ellipse(ex, ey, r * .088, r * .068 * blink, 0, Math.PI * 1.05, Math.PI * 1.95); X.stroke();   // Lidstrich
+    X.lineWidth = r * .02; for (const k of [0, 1, 2]) { const a = Math.PI * (1.6 + k * .14) + (sd < 0 ? -Math.PI * .3 : 0), ax = ex + Math.cos(a) * r * .088 * (sd > 0 ? 1 : 1), ay = ey + Math.sin(a) * r * .068 * blink;
+      X.beginPath(); X.moveTo(ax, ay); X.lineTo(ax + sd * r * .035, ay - r * .035); X.stroke(); }                   // Wimpern nach außen
   }
-  // Mund: immer ein breites Lächeln; beim Sprechen öffnet er sich im Rhythmus der Stimme
-  const m = shellyMund(t), offen = m < 0 ? .25 : .25 + .75 * Math.min(1, m), mw = r * .19, my = r * .27, mh = r * (.06 + .16 * offen);
-  X.fillStyle = '#a3364a'; X.beginPath(); X.moveTo(-mw, my); X.quadraticCurveTo(0, my + mh * 2, mw, my); X.quadraticCurveTo(0, my + mh * .25, -mw, my); X.fill();   // D-förmiges Lachen
-  X.fillStyle = '#fff'; X.beginPath(); X.moveTo(-mw * .8, my + mh * .1); X.quadraticCurveTo(0, my + mh * .55, mw * .8, my + mh * .1); X.quadraticCurveTo(0, my + mh * .2, -mw * .8, my + mh * .1); X.fill();   // Zähne
-  if (offen > .45) { X.fillStyle = '#ff8a9a'; X.beginPath(); X.ellipse(0, my + mh * 1.2, mw * .45, mh * .3, 0, 0, 7); X.fill(); }   // Zunge
-  X.strokeStyle = 'rgba(160,60,70,.6)'; X.lineWidth = r * .02; for (const s2 of [-1, 1]) { X.beginPath(); X.arc(s2 * mw * 1.05, my - r * .02, r * .03, s2 > 0 ? -.5 : Math.PI - .4, s2 > 0 ? .9 : Math.PI + .5); X.stroke(); }   // Lachgrübchen
+  // Mund: Lächeln mit Lippenstift; beim Sprechen öffnet er sich im Rhythmus der Stimme (bleibt immer innerhalb der Lippen)
+  const m = shellyMund(t), offen = m < 0 ? 0 : Math.min(1, m), mw = r * .16, my = r * .28, mh = r * (.03 + .09 * offen);
+  const ec = r * .04;                                                 // hochgezogene Mundwinkel = Lächeln
+  X.fillStyle = '#e2566f'; X.beginPath(); X.moveTo(-mw * 1.1, my - ec); X.quadraticCurveTo(0, my - r * .01, mw * 1.1, my - ec); X.quadraticCurveTo(0, my + mh + r * .07, -mw * 1.1, my - ec); X.fill();   // Lippen
+  X.fillStyle = '#7a2438'; X.beginPath(); X.moveTo(-mw * .9, my - ec * .7); X.quadraticCurveTo(0, my + r * .01, mw * .9, my - ec * .7); X.quadraticCurveTo(0, my + mh + r * .035, -mw * .9, my - ec * .7); X.fill();   // Mundinneres
+  X.fillStyle = '#fff'; X.beginPath(); X.moveTo(-mw * .75, my - ec * .55); X.quadraticCurveTo(0, my + r * .015, mw * .75, my - ec * .55); X.quadraticCurveTo(0, my + r * .04 + mh * .3, -mw * .75, my - ec * .55); X.fill();   // obere Zähne
+  X.fillStyle = 'rgba(255,255,255,.45)'; X.beginPath(); X.ellipse(r * .02, my + mh * .55 + r * .05, r * .04, r * .01, 0, 0, 7); X.fill();   // Glanz auf der Unterlippe
   X.restore();
 }
 
