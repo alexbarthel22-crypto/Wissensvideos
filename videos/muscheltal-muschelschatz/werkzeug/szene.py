@@ -32,11 +32,12 @@ SHELL = ('<svg viewBox="0 0 60 84" width="84" height="118"><rect x="2" y="2" wid
          '<rect x="7" y="9" width="46" height="62" rx="3" fill="#ff6fae"/><rect x="7" y="9" width="46" height="12" fill="#e0508e"/>'
          + ''.join(f'<rect x="{10+c*14}" y="{25+r*15}" width="11" height="11" rx="2" fill="#fff"/>' for r in range(3) for c in range(3)) +
          '<circle cx="30" cy="77" r="2.5" fill="#555"/><path d="M12,12 L24,12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>')
-HAND = ('<svg viewBox="0 0 400 520" width="400" height="520"><path d="M120,40 L150,30 L322,450 L292,462Z" fill="#20212e" stroke="#0c0c14" stroke-width="6"/>'
-        '<path d="M292,462 L322,450 L330,480 L312,488Z" fill="#ff2d6a" stroke="#0c0c14" stroke-width="5"/><path d="M128,60 L150,52 L186,140 L164,148Z" fill="#ff2d6a"/>'
-        '<rect x="170" y="250" width="200" height="300" rx="60" fill="#ff6fae" stroke="#2a1a2e" stroke-width="7" transform="rotate(-24 270 400)"/>'
-        '<ellipse cx="200" cy="230" rx="78" ry="70" fill="#ffd9b8" stroke="#2a1a2e" stroke-width="7"/>'
-        '<path d="M140,200 Q120,170 150,160 M150,240 Q118,226 130,208" stroke="#2a1a2e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>')
+HAND = ('<svg viewBox="0 0 400 520" width="400" height="520" overflow="visible">'
+        '<rect x="85" y="185" width="130" height="400" rx="55" fill="#ff6fae" stroke="#2a1a2e" stroke-width="7" transform="rotate(-35 150 185)"/>'
+        '<g transform="rotate(-45 20 300)"><rect x="20" y="286" width="300" height="28" rx="6" fill="#20212e" stroke="#0c0c14" stroke-width="5"/>'
+        '<path d="M20,288 L-4,295 L-6,305 L20,312Z" fill="#ff2d6a" stroke="#0c0c14" stroke-width="4"/><rect x="262" y="284" width="62" height="32" rx="7" fill="#ff2d6a" stroke="#0c0c14" stroke-width="5"/></g>'
+        '<ellipse cx="150" cy="185" rx="70" ry="62" fill="#ffd9b8" stroke="#2a1a2e" stroke-width="7"/>'
+        '<path d="M96,160 Q82,186 104,200 M110,196 Q96,222 120,230 M128,222 Q120,246 142,246" stroke="#2a1a2e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>')
 
 CSS = r'''  <style>
     /*__COMMON_CSS__*/
@@ -222,8 +223,28 @@ def html():
       BLUR(D.L.L5[0], 0); DIM(D.L.L5[0], 0); CAM("#s01-cam", D.L.L5[0], 1.9, 600, 1010, 0, 980); CAM("#s01-cam", D.L.L5[0], 1.7, 600, 1030, D.kein - D.L.L5[0], 980, "sine.out");
       SLAM("#s01-win", D.n99 - .1); PULSE("#s01-win b", D.n99 + .3, 2); OUT("#s01-win", D.kein);
       CAM("#s01-cam", D.kein, 1.0, 540, 960, .5, 960);
-      tl.set("#s01-flood", {{ attr: {{ opacity: 1 }} }}, D.flut - .35); tl.fromTo("#s01-flood", {{ attr: {{ transform: "translate(0,1950)" }} }}, {{ attr: {{ transform: "translate(-300,1020)" }}, duration: 1.3, ease: "power2.out", immediateRender: false }}, D.flut - .35);
+      tl.set("#s01-flood", {{ attr: {{ opacity: 1 }} }}, D.kein + .3); tl.fromTo("#s01-flood", {{ attr: {{ transform: "translate(0,1950)" }} }}, {{ attr: {{ transform: "translate(-300,1020)" }}, duration: 1.4, ease: "power2.out", immediateRender: false }}, D.kein + .3);
       SLAM("#s01-fw", D.flut); SHAKE(D.flut); FLASH(D.flut, .3);
+
+      // Flut: alles schwimmt weg
+      const FL = D.kein + .3;
+      document.querySelectorAll(".s01-cw").forEach((el, i) => {{
+        const x = +el.dataset.x, y = +el.dataset.y, r = ((i * 37) % 70) - 35, dx = (x < 540 ? -1 : 1) * (260 + (i * 53) % 420), dy = 985 - y;
+        const t0 = FL + .8 + Math.max(0, (1430 - y) / 380) * .35, T = a => `translate(${{a[0]}},${{a[1]}}) rotate(${{a[2]}} ${{x}} ${{y}})`;
+        tl.fromTo(el, {{ attr: {{ transform: T([0, 0, 0]) }} }}, {{ attr: {{ transform: T([dx * .2, dy, r * .4]) }}, duration: .6, ease: "power2.out", immediateRender: false }}, t0);
+        tl.to(el, {{ attr: {{ transform: T([dx, dy + 25, r]) }}, duration: 1.0, ease: "sine.inOut" }}, t0 + .6);
+        tl.set(el, {{ attr: {{ transform: T([0, 0, 0]) }} }}, D.L.L6[0]);
+      }});
+      document.querySelectorAll(".s01-fn").forEach((el, i) => {{
+        const x = +el.dataset.x + 29, y = +el.dataset.y + 13, r = ((i * 41) % 160) - 80, dx = (x < 590 ? -1 : 1) * (200 + (i * 67) % 520), dy = 975 - y - (i % 5) * 14;
+        const t0 = FL + 1.0 + (i % 7) * .05, T = a => `translate(${{a[0]}},${{a[1]}}) rotate(${{a[2]}} ${{x}} ${{y}})`;
+        tl.set(el, {{ attr: {{ opacity: 1 }} }}, t0);
+        tl.fromTo(el, {{ attr: {{ transform: T([0, 0, 0]) }} }}, {{ attr: {{ transform: T([dx * .25, dy, r * .5]) }}, duration: .55, ease: "power2.out", immediateRender: false }}, t0);
+        tl.to(el, {{ attr: {{ transform: T([dx, dy + 15, r]) }}, duration: 1.0, ease: "sine.inOut" }}, t0 + .55);
+        tl.set(el, {{ attr: {{ opacity: 0, transform: T([0, 0, 0]) }} }}, D.L.L6[0]);
+      }});
+      tl.fromTo("#s01-cash", {{ attr: {{ opacity: 1 }} }}, {{ attr: {{ opacity: 0 }}, duration: .5, immediateRender: false }}, FL + 1.0);
+      tl.set("#s01-cash", {{ attr: {{ opacity: 1 }} }}, D.L.L6[0]);
       OUT("#s01-fw", D.L.L6[0]); tl.set("#s01-flood", {{ attr: {{ opacity: 0 }} }}, D.L.L6[0]);
       // ---------- L6/L7: Gier – Rocco & Kai ----------
       BLUR(D.L.L6[0], 1); CAM("#s01-cam", D.L.L6[0], 1.5, 540, 1000, 0, 1000);
@@ -299,9 +320,9 @@ def html():
       SHOT("#s01-sand", D.schreibt - .1); DIM(D.schreibt - .1, 0);
       tl.fromTo("#s01-dcam", {{ scale: 1.1, x: -54, y: -96 }}, {{ scale: 1.0, x: 0, y: 0, duration: D.ploetz - D.schreibt, ease: "sine.out" }}, D.schreibt - .1);
       const drawD = Math.max(.8, D.ploetz - D.schreibt - .25);
-      tl.fromTo("#s01-scr", {{ attr: {{ "stroke-dashoffset": 2200 }} }}, {{ attr: {{ "stroke-dashoffset": 0 }}, duration: drawD, ease: "none", immediateRender: false }}, D.schreibt);
-      tl.fromTo("#s01-hand", {{ x: 30, y: 400 }}, {{ x: 700, y: 400, duration: drawD, ease: "none", immediateRender: false }}, D.schreibt);
-      tl.fromTo("#s01-hand", {{ rotation: -3 }}, {{ rotation: 3, y: "-=26", duration: .12, yoyo: true, repeat: Math.floor(drawD / .12), ease: "sine.inOut", immediateRender: false, transformOrigin: "30% 10%" }}, D.schreibt);
+      tl.fromTo("#s01-scr", {{ attr: {{ "stroke-dashoffset": 1000 }} }}, {{ attr: {{ "stroke-dashoffset": 0 }}, duration: drawD, ease: "none", immediateRender: false }}, D.schreibt);
+      tl.fromTo("#s01-hand", {{ x: 148, y: 560 }}, {{ x: 768, y: 560, duration: drawD, ease: "none", immediateRender: false }}, D.schreibt);
+      tl.fromTo("#s01-hand", {{ rotation: -2 }}, {{ rotation: 2, y: "+=34", duration: .14, yoyo: true, repeat: Math.floor(drawD / .14), ease: "sine.inOut", immediateRender: false, transformOrigin: "0% 60%" }}, D.schreibt);
       SHOT("#s01-world", D.ploetz - .05); BLUR(D.ploetz - .05, 0); CAM("#s01-cam", D.ploetz - .05, 1.0, 540, 960, 0, 960); CAM("#s01-cam", D.ploetz - .05, 1.15, 560, 1050, 2.2, 960, "sine.inOut");
       IN("#s01-vc", D.ploetz - .05);
       COUNT("#s01-vcd", 0, 99, D.ploetz + .1, Math.max(1.2, D.alle + .55 - D.ploetz));

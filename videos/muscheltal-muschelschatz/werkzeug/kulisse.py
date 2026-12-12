@@ -33,8 +33,12 @@ def cash(cx, base, w, h):
         x0 = cx - n * (bw - 2) / 2 + (r % 2) * 6
         for i in range(n):
             o.append(f'<use href="#s01-bk" x="{x0 + i*(bw-2):.0f}" y="{base - (r+1)*(bh-2):.0f}" width="{bw}" height="{bh}"/>')
-    for i in range(7):
-        o.append(f'<use href="#s01-bn" x="{cx - 170 + i*48:.0f}" y="{base - rows*(bh-2) - 30 - (i%3)*8:.0f}" width="84" height="40" transform="rotate({(-12+i*5)} {cx - 128 + i*48:.0f} {base - rows*(bh-2) - 10:.0f})"/>')
+    rnd = random.Random(8); ytop = base - rows * (bh - 2)
+    for i in range(10):
+        x = cx - w / 2 + 30 + i * (w - 80) / 9 + rnd.uniform(-6, 6); y = ytop - 22 + rnd.uniform(-4, 3)
+        o.append(f'<use href="#s01-bn" x="{x:.0f}" y="{y:.0f}" width="58" height="27" transform="rotate({rnd.uniform(-9,9):.1f} {x+29:.0f} {y+13:.0f})"/>')
+    o.append(f'<rect x="{cx-w/2:.0f}" y="{ytop:.0f}" width="{w:.0f}" height="{base-ytop:.0f}" fill="url(#s01-cshade)"/>')
+    o.append('<linearGradient id="s01-cshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#001a10" stop-opacity=".35"/></linearGradient>')
     return ''.join(o)
 
 def cube(cx=540, base=1200, W=360, H=360, D=70, flood=False):
@@ -44,7 +48,7 @@ def cube(cx=540, base=1200, W=360, H=360, D=70, flood=False):
          f'<ellipse cx="{cx}" cy="{base+16}" rx="{W*.75:.0f}" ry="40" fill="#5fe08a" opacity=".22" filter="url(#s01-glow)"/>',
          f'<path d="M{x0},{base} L{x0+D},{base-D*.55} L{x1+D},{base-D*.55} L{x1},{base}Z" fill="#2a3170"/>',
          f'<rect x="{x0-14}" y="{base}" width="{W+D+28}" height="34" rx="6" fill="#151a48" stroke="#4ce0ff" stroke-width="3"/>',
-         cash(cx + D / 2, base - 4, W + D - 30, H * .9),
+         '<g id="s01-cash" opacity="1">' + cash(cx + D / 2, base - 4, W + D - 30, H * .9) + '</g>',
          f'<rect x="{x0+D}" y="{top-D*.55}" width="{W}" height="{H}" fill="rgba(160,230,255,.06)" stroke="rgba(190,240,255,.5)" stroke-width="3"/>',
          f'<path d="M{x0},{top} L{x0+D},{top-D*.55} L{x1+D},{top-D*.55} L{x1},{top}Z" fill="rgba(190,240,255,.16)" stroke="rgba(210,245,255,.8)" stroke-width="3"/>',
          f'<path d="M{x1},{top} L{x1+D},{top-D*.55} L{x1+D},{base-D*.55} L{x1},{base}Z" fill="rgba(160,230,255,.1)" stroke="rgba(190,240,255,.6)" stroke-width="3"/>',
@@ -106,6 +110,7 @@ def crowd():
         s = 1.25 + .9 * (y - 1050) / 380
         g = (f'<g transform="translate({x:.0f},{y-40*s:.0f}) scale({s:.2f})"><rect x="-22" y="40" width="44" height="14" rx="4" fill="#232a6e" stroke="#4ce0ff" stroke-width="1.5"/>'
              + mini(rnd.choice(skins), rnd.choice(shirts), rnd.choice(hairs), nums[i]) + '</g>')
+        g = f'<g class="s01-cw" data-x="{x:.0f}" data-y="{y:.0f}" transform="translate(0,0) rotate(0 {x:.0f} {y:.0f})">' + g + '</g>'
         (back if y < 1240 else front).append((y, g))
     f = lambda L: ''.join(g for _, g in sorted(L))
     return f(back), f(front)
@@ -116,6 +121,8 @@ def world():
             + b + cube() +
             '<g id="s01-flood" opacity="0"><path d="M-200,0 Q0,-40 200,0 T600,0 T1000,0 T1400,0 L1400,1400 L-200,1400Z" fill="#1fa0ff" opacity=".78"/>'
             '<path d="M-200,0 Q0,-40 200,0 T600,0 T1000,0 T1400,0" stroke="#c9f1ff" stroke-width="10" fill="none"/></g>'
+            + ''.join(f'<use class="s01-fn" href="#s01-{"bnp" if i % 4 == 0 else "bn"}" data-x="{380 + (i * 47) % 420}" data-y="{900 + (i * 61) % 300}" x="{380 + (i * 47) % 420}" y="{900 + (i * 61) % 300}" width="58" height="27" opacity="0" transform="translate(0,0) rotate(0 {409 + (i * 47) % 420} {913 + (i * 61) % 300})"/>' for i in range(34)) +
+            ''
             + f + '</svg>')
 
 def goldwall():
@@ -171,7 +178,7 @@ def sand():
     o.append('<path d="M-40,0 L260,0 L-40,700Z" fill="#fff" opacity=".10"/><path d="M700,1920 L1080,1100 L1080,1300 L820,1920Z" fill="#fff" opacity=".07"/>')
     o.append('<rect x="0" y="0" width="1080" height="34" fill="url(#s01-gpost)"/><rect x="0" y="1886" width="1080" height="34" fill="url(#s01-gpost)"/>')
     o.append('<rect width="1080" height="1920" fill="url(#s01-gv2)"/>')
-    o.append('<path id="s01-scr" d="M150,900 q20,-60 40,0 t40,0 q15,-80 30,-10 t30,10 q20,-40 40,0 q10,-70 25,-5 t35,5 q25,-50 45,0 t40,0 q15,-60 30,-5 t35,5 q20,-45 40,0 t45,0 q15,-70 30,-10 t35,10 q20,-40 40,0 t40,0" '
-             'stroke="#ff2d6a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2200" stroke-dashoffset="2200" style="filter:drop-shadow(0 0 10px rgba(255,45,106,.8))"/>')
+    o.append('<path id="s01-scr" pathLength="1000" d="M150,900 q20,-60 40,0 t40,0 q15,-80 30,-10 t30,10 q20,-40 40,0 q10,-70 25,-5 t35,5 q25,-50 45,0 t40,0 q15,-60 30,-5 t35,5 q20,-45 40,0 t45,0 q15,-70 30,-10 t35,10 q20,-40 40,0 t40,0" '
+             'stroke="#ff2d6a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1000" stroke-dashoffset="1000" style="filter:drop-shadow(0 0 10px rgba(255,45,106,.8))"/>')
     o.append('</svg>')
     return ''.join(o)
