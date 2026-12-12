@@ -895,3 +895,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Breaking News / Eilmeldung“ (11.12.)
 - Nachrichten-Format („INSEL-NEWS 24“, fiktiver Sender). 937 Bewohner laut `einwohner.csv` (506 Haupt-Insel + 431 Kokos-Küste), also 63 Plätze bis 1.000.
 - Live-Schalte zeigt die Platzhalter-Hütte mit leerem Schild („@???“) neben der Strandvilla, keine echte freie Hausnummer.
+
+## Story-Serie „Shelly zieht ein“ – Teil 1 (12.12.)
+- Fiktive Cartoon-Geschichte: Shelly folgt, bekommt Hütte Nr. 938, aber auf dem Schild steht „@nachtwind“; drinnen geht Licht an, eine Gestalt erscheint. Cliffhanger.
+- @nachtwind ist eine erfundene Figur, kein echter Bewohner. Hütte 938 ist Teil der Geschichte (Liste: 937 Bewohner).
+- Versprochen: **Teil 2 „morgen“** (Auflösung, wer @nachtwind ist).
