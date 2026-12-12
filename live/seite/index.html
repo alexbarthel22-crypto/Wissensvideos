@@ -707,7 +707,11 @@ function shellyBild(r) {
   g.save(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#9fe6f0'; g.fill(); g.clip();
   g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(-r * .55, -r * .55, r * .5, 0, 7); g.fill();       // Lichtschein
   // lange Haare hinter Kopf und Schultern (warmes Braun)
-  g.fillStyle = '#7a4a2a'; g.beginPath(); g.moveTo(-r * .55, -r * .2); g.quadraticCurveTo(-r * .75, r * .55, -r * .62, r * 1.1); g.lineTo(r * .62, r * 1.1); g.quadraticCurveTo(r * .75, r * .55, r * .55, -r * .2); g.closePath(); g.fill();
+  const blond = g.createLinearGradient(0, -r * .6, 0, r * 1.1); blond.addColorStop(0, '#f6d77e'); blond.addColorStop(1, '#d4a64a');
+  g.fillStyle = blond; g.beginPath(); g.moveTo(0, -r * .58);
+  g.bezierCurveTo(-r * .62, -r * .6, -r * .66, -r * .05, -r * .6, r * .3); g.bezierCurveTo(-r * .55, r * .6, -r * .78, r * .75, -r * .6, r * .98);   // linke Welle
+  g.quadraticCurveTo(-r * .3, r * .9, -r * .28, r * .62); g.lineTo(r * .28, r * .62); g.quadraticCurveTo(r * .3, r * .9, r * .6, r * .98);
+  g.bezierCurveTo(r * .78, r * .75, r * .55, r * .6, r * .6, r * .3); g.bezierCurveTo(r * .66, -r * .05, r * .62, -r * .6, 0, -r * .58); g.fill();
   // Schultern mit türkisem Oberteil + Hals
   g.fillStyle = '#2fb3a0'; g.beginPath(); g.ellipse(0, r * 1.12, r * .82, r * .42, 0, 0, 7); g.fill();
   g.fillStyle = '#ffd9c2'; g.fillRect(-r * .13, r * .45, r * .26, r * .35); g.beginPath(); g.ellipse(0, r * .78, r * .2, r * .09, 0, 0, Math.PI); g.fill();
@@ -715,9 +719,17 @@ function shellyBild(r) {
   g.fillStyle = '#ffd9c2'; for (const x of [-r * .44, r * .44]) { g.beginPath(); g.ellipse(x, r * .08, r * .08, r * .12, 0, 0, 7); g.fill(); }
   g.beginPath(); g.ellipse(0, r * .05, r * .44, r * .5, 0, 0, 7); g.fill();
   // Haare vorne: Seitenscheitel, Stirn bleibt frei
-  g.fillStyle = '#8b5632'; g.beginPath(); g.moveTo(-r * .48, r * .1); g.quadraticCurveTo(-r * .55, -r * .5, -r * .05, -r * .5); g.quadraticCurveTo(r * .45, -r * .52, r * .5, r * .05);
-  g.quadraticCurveTo(r * .4, -r * .25, r * .1, -r * .3); g.quadraticCurveTo(-r * .2, -r * .2, -r * .34, -r * .02); g.quadraticCurveTo(-r * .42, r * .05, -r * .48, r * .1); g.fill();
-  g.strokeStyle = 'rgba(255,220,170,.45)'; g.lineWidth = r * .05; g.beginPath(); g.moveTo(-r * .3, -r * .38); g.quadraticCurveTo(0, -r * .48, r * .25, -r * .38); g.stroke();
+  g.fillStyle = '#f0c95f';
+  g.beginPath(); g.moveTo(-r * .12, -r * .5); g.bezierCurveTo(-r * .45, -r * .5, -r * .55, -r * .15, -r * .47, r * .2);       // linke Strähne bis zur Wange
+  g.bezierCurveTo(-r * .44, r * .38, -r * .5, r * .5, -r * .42, r * .58); g.quadraticCurveTo(-r * .38, r * .2, -r * .36, -r * .05);
+  g.quadraticCurveTo(-r * .3, -r * .28, -r * .12, -r * .34); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-r * .14, -r * .5); g.bezierCurveTo(r * .2, -r * .58, r * .5, -r * .4, r * .48, r * .05);               // Pony, zur Seite gekämmt
+  g.bezierCurveTo(r * .47, r * .3, r * .52, r * .48, r * .44, r * .56); g.quadraticCurveTo(r * .38, r * .2, r * .38, -r * .02);
+  g.quadraticCurveTo(r * .2, -r * .2, -r * .02, -r * .22); g.quadraticCurveTo(-r * .12, -r * .3, -r * .14, -r * .5); g.fill();
+  g.strokeStyle = 'rgba(255,245,200,.7)'; g.lineWidth = r * .035; g.lineCap = 'round';                                    // Glanzlichter
+  for (const [a, b2, c2, d] of [[-r * .3, -r * .38, -r * .42, r * .1], [r * .05, -r * .44, r * .38, -r * .2], [r * .2, -r * .44, r * .44, r * .1]]) { g.beginPath(); g.moveTo(a, b2); g.quadraticCurveTo((a + c2) / 2 + r * .05, (b2 + d) / 2 - r * .08, c2, d); g.stroke(); }
+  g.strokeStyle = 'rgba(170,120,40,.35)'; g.lineWidth = r * .02;                                                          // feine Strähnen-Linien
+  for (const [a, b2, c2, d] of [[-r * .5, r * .3, -r * .58, r * .85], [r * .5, r * .3, r * .58, r * .85], [-r * .02, -r * .4, r * .3, -r * .1]]) { g.beginPath(); g.moveTo(a, b2); g.quadraticCurveTo((a + c2) / 2, (b2 + d) / 2, c2, d); g.stroke(); }
   // Wangen (fröhlich gerötet)
   g.fillStyle = 'rgba(255,110,140,.38)'; for (const x of [-r * .26, r * .26]) { g.beginPath(); g.ellipse(x, r * .2, r * .09, r * .055, 0, 0, 7); g.fill(); }
   // kleines goldenes Diadem mit rosa Muschel (Prinzessin von Muschel-Tal)
@@ -740,7 +752,7 @@ function shellyZeichnen(t) {
   X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.translate(SL, OBEN); X.rotate(-2 * Math.PI / 180); X.translate(46, 46);
   X.drawImage(SHELLY.c, -SHELLY.h, -SHELLY.h, SHELLY.h * 2, SHELLY.h * 2);
   const blink = (t % 4300) < 130 ? .15 : 1;                          // Augen (blinzeln alle ~4 s)
-  X.strokeStyle = '#5a3420'; X.lineWidth = r * .035; X.lineCap = 'round';
+  X.strokeStyle = '#a0753a'; X.lineWidth = r * .035; X.lineCap = 'round';
   for (const ex of [-r * .17, r * .17]) {
     X.beginPath(); X.arc(ex, -r * .1, r * .1, Math.PI * 1.2, Math.PI * 1.8); X.stroke();                       // fröhlich gehobene Brauen
     X.fillStyle = '#3a2416'; X.beginPath(); X.ellipse(ex, r * .03, r * .06, r * .075 * blink, 0, 0, 7); X.fill();
