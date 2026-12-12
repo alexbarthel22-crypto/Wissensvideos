@@ -65,6 +65,8 @@
     .cmp i { display:block; font:400 62px "Lilita One",sans-serif; font-style:normal; color:#5a2f0c; }
     .pill { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; padding:12px 40px 18px; border-radius:999px; font:400 60px "Lilita One",sans-serif; color:#fff; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.45); opacity:0; }
     .pin { position:absolute; left:50%; top:280px; transform:translateX(-50%); white-space:nowrap; padding:14px 40px 20px 34px; border-radius:20px; background:#fbeec9; border:6px dashed #a0521a; color:#5a2f0c; font:400 74px "Lilita One",sans-serif; box-shadow:0 0 0 6px #fbeec9, 0 18px 40px rgba(0,0,0,.45); opacity:0; }
+    .rl { position:absolute; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; padding:12px 34px 14px; border-radius:18px; background:rgba(255,248,230,.96); border:5px solid #a0521a; color:#5a2f0c; font:400 52px "Lilita One",sans-serif; box-shadow:0 14px 30px rgba(0,0,0,.4); opacity:0; }
+    .rl b { font-weight:400; color:#e8590c; }
     .pin.w { background:#e8f6ff; border-color:#3b82c4; color:#16406e; box-shadow:0 0 0 6px #e8f6ff, 0 18px 40px rgba(0,0,0,.45); }
     .fbtn { position:absolute; left:50%; top:420px; width:520px; margin-left:-260px; height:140px; border-radius:30px; background:#fe2c55; color:#fff; font:700 66px/140px "Inter",sans-serif; text-align:center; box-shadow:0 0 0 6px #fff, 0 16px 40px rgba(0,0,0,.45); opacity:0; }
     .fbtn .ok { position:absolute; inset:0; border-radius:30px; background:#f1f1f2; color:#161823; opacity:0; }
@@ -83,8 +85,8 @@
     .cm .cu { display:inline-block; width:4px; height:40px; background:#ff8a1f; vertical-align:-6px; margin-left:3px; }
     .cta { position:absolute; left:80px; right:80px; top:900px; height:170px; border-radius:44px; background:linear-gradient(135deg,#ff8a1f,#e11d48); color:#fff; font:400 72px/170px "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 0 80px rgba(255,120,40,.75), 0 20px 50px rgba(0,0,0,.45); opacity:0; }
   </style>
-  <div id="root" data-composition-id="s01" data-start="0" data-duration="41.480" data-width="1080" data-height="1920">
-    <div id="s01-stage" class="clip stage" data-start="0" data-duration="41.480" data-track-index="0">
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="42.920" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="42.920" data-track-index="0">
       <div class="grade"></div><div class="glow2"></div><div class="vig"></div>
       <div id="s01-fl" class="fl"></div>
       <svg id="s01-bino" class="bino" viewBox="0 0 1080 1920" width="1080" height="1920"><defs><mask id="s01-bm"><rect width="1080" height="1920" fill="#fff"/><circle cx="345" cy="980" r="360" fill="#000"/><circle cx="735" cy="980" r="360" fill="#000"/></mask>
@@ -96,10 +98,11 @@
       <div id="s01-sc" class="scroll"><small>🔭 MITTEN IM MEER …</small><b>GEHEIME INSEL</b><i>🧭 ENTDECKT!</i></div>
       <div id="s01-cp" class="cmp"><div class="nd"></div><b id="s01-cn">0</b><i>🏠 MENSCHEN</i></div>
       <div id="s01-hn" class="pill" style="top:920px;background:#ff8a1f">🏠 Jedes Haus = 1 Name</div>
-      <div id="s01-p0" class="pin">📍 MUSCHELPALAST</div>
-      <div id="s01-p1" class="pin">🥥 NACHTCLUB KOK(O)S</div>
-      <div id="s01-p2" class="pin">🏖️ STRANDVILLA</div>
-      <div id="s01-p3" class="pin w">❄️ WINTER-HERZ</div>
+      <div id="s01-sh" class="pin">🎮 SO GEHT'S:</div>
+      <div id="s01-p0" class="rl" style="top:420px">🧍 Du bist eine <b>Spielfigur</b></div>
+      <div id="s01-p1" class="rl" style="top:540px">🚶 Lauf über die <b>Inseln</b></div>
+      <div id="s01-p2" class="rl" style="top:660px">👋 Triff andere <b>Follower</b></div>
+      <div id="s01-p3" class="rl" style="top:780px">💼 Hol dir einen <b>Job</b></div>
       <div id="s01-bs" class="pill" style="top:280px;background:#16a34a">✨ DAS BESTE:</div>
       <div id="s01-fb" class="fbtn">+ Folgen<div class="ok" id="s01-fok">✓ Gefolgt</div></div>
       <div id="s01-hd" class="hand">👆</div>
@@ -117,7 +120,7 @@
   </div>
   <script>
     (() => {
-      const D = {"L": {"L1": [0.0, 2.86], "L2": [3.08, 9.37], "L3": [9.59, 16.42], "L4": [16.64, 21.76], "L5": [21.98, 27.15], "L6": [27.37, 29.48], "L7": [29.7, 36.53], "L8": [36.75, 39.88]}, "ent": 2.353, "meer": 1.008, "men": 5.841, "haus": 7.684, "nam": 8.999, "pal": 10.274, "nc": 11.599, "vil": 13.697, "win": 15.637, "bes": 17.069, "fol": 18.291, "hau4": 19.437, "nam4": 21.309, "t1k": 22.169, "spi": 24.068, "vor": 26.553, "feh": 27.595, "n61": 28.538, "mar": 30.07, "nach": 32.352, "kom": 33.318, "vid": 36.161, "fo8": 36.75, "ent8": 37.857, "end": 39.88};
+      const D = {"L": {"L1": [0.0, 2.86], "L2": [3.08, 9.37], "L3": [9.59, 17.95], "L4": [18.17, 23.29], "L5": [23.51, 28.59], "L6": [28.81, 30.92], "L7": [31.14, 37.97], "L8": [38.19, 41.32]}, "ent": 2.353, "meer": 1.008, "men": 5.841, "haus": 7.684, "nam": 8.999, "geht": 10.036, "pal": 12.19, "nc": 13.206, "vil": 14.93, "win": 17.246, "bes": 18.599, "fol": 19.32, "hau4": 21.473, "nam4": 22.89, "t1k": 23.7, "spi": 25.607, "vor": 28.018, "feh": 29.035, "n61": 29.978, "mar": 31.51, "nach": 33.792, "kom": 34.758, "vid": 37.601, "fo8": 38.19, "ent8": 39.297, "end": 41.32};
       const tl = gsap.timeline({ paused: true });
       const IN = (s, t) => tl.fromTo(s, { opacity: 0, scale: .6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);
       const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .85, y: -20, duration: .2, ease: "power2.in" }, t - .2);
@@ -132,11 +135,10 @@
       tl.set("#s01-fl", { opacity: 0 }, 0);
       // L1: Fernglas-Hook
       tl.set("#s01-bino", { opacity: 1 }, 0);
-      tl.fromTo("#s01-bino", { x: -30, y: 10 }, { x: 30, y: -10, duration: .9, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
       tl.set("#s01-sc", { opacity: 1 }, 0); tl.fromTo("#s01-sc", { scale: 1.5, rotation: -6 }, { scale: 1, rotation: -2, duration: .35, ease: "back.out(2.4)" }, 0); FLASH(0, .5);
       tl.fromTo("#s01-sc b", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .5);
       tl.to("#s01-bino", { scale: 4, opacity: 0, duration: .7, ease: "power2.in", transformOrigin: "50% 51%" }, D.ent - .1);
-      FLASH(D.ent + .3, .5); BURST(D.ent + .3, "700px"); SHAKE(D.ent + .3);
+      FLASH(D.ent + .3, .5); BURST(D.ent + .3, "700px");
       OUT("#s01-sc", D.L.L2[0]);
       // L2: 939 Menschen
       SLAM("#s01-cp", D.L.L2[0] - .05); CNT("#s01-cn", 0, 939, D.L.L2[0] + .1, D.men - D.L.L2[0] + .2);
@@ -144,8 +146,9 @@
       FLASH(D.men + .3, .3); BURST(D.men + .3, "560px"); OUT("#s01-cp", D.haus - .1);
       IN("#s01-hn", D.haus - .1); PULSE("#s01-hn", D.nam, 1); OUT("#s01-hn", D.L.L3[0]);
       // L3: Orte
-      [D.pal, D.nc, D.vil, D.win].forEach((t, k) => { SLAM("#s01-p" + k, t - .1); const nx = [D.nc, D.vil, D.win, D.L.L4[0]][k]; OUT("#s01-p" + k, nx - .05); });
-      FLASH(D.win, .45); BURST(D.win, "640px");
+      SLAM("#s01-sh", D.geht - .15); OUT("#s01-sh", D.L.L4[0]);
+      [D.pal, D.nc, D.vil, D.win].forEach((t, k) => { tl.fromTo("#s01-p" + k, { opacity: 0, x: -140 }, { opacity: 1, x: 0, duration: .3, ease: "back.out(1.8)" }, t - .15); PULSE("#s01-p" + k, t + .2, 1); OUT("#s01-p" + k, D.L.L4[0]); });
+      FLASH(D.win, .3); BURST(D.win, "1250px");
       // L4: Folgen = Haus
       IN("#s01-bs", D.bes - .2); OUT("#s01-bs", D.fol - .1);
       SLAM("#s01-fb", D.fol - .25);

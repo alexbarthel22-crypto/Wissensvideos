@@ -923,5 +923,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „Neue Insel entdeckt“ (videos/muscheltal-insel-entdeckt, 12.12.2026)
 - Variante des Top-Videos als Entdeckungs-Story („geheime Insel entdeckt“), Stimme ElevenLabs Markus, Fernglas-Hook, Sonnenuntergangs-Look.
-- Zahlen: 939 Bewohner, 61 fehlen bis 1.000 (Stand einwohner.csv). Zeigt Muschelpalast, Nachtclub KOK(O)S, Strandvilla, Winter-Herz, Kokos-Küste.
+- Zahlen: 939 Bewohner, 61 fehlen bis 1.000 (Stand einwohner.csv). Erklärt das Spielprinzip (jeder Follower = Spielfigur, als du selbst über die Inseln laufen, andere Follower treffen, Job bekommen) statt Gebäude-Tour.
 - Versprechen (wie Mission 1.000): markierte Freunde, die folgen, werden Nachbarn; Kommentar mit den meisten Markierungen kommt ins nächste Video.
