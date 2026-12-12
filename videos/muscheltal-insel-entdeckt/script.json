@@ -47,15 +47,15 @@
     },
     {
      "id": "L3",
-     "text": "Es gibt einen *p:Muschelpalast, / einen *p:Nachtclub in einer Kokosnuss, / eine *y:Strandvilla – / und sogar eine *b:Winter-Insel!"
+     "text": "Und so geht's: / Jeder Follower ist hier eine *y:Spielfigur. / Du *p:läufst als *p:du *p:selbst über die Inseln, / *b:triffst *b:andere *b:Follower / und kannst sogar einen *g:Job bekommen!"
     },
     {
      "id": "L4",
-     "text": "Und das *g:Beste: / *p:Wer *p:mir *p:folgt, / bekommt hier sein *y:eigenes *y:Haus – / mit *y:seinem *y:Namen!"
+     "text": "Und das *g:Beste: / *p:Folg *p:mir – / und du bekommst hier dein *y:eigenes *y:Haus / mit *y:deinem *y:Namen!"
     },
     {
      "id": "L5",
-     "text": "Bei *y:1.000|tausend Bewohnern / wird die Insel ein *p:Spiel – / und die *g:ersten *g:1.000|tausend bekommen *g:Vorteile!"
+     "text": "Bei *y:1.000|tausend Bewohnern / startet das *p:echte *p:Spiel – / und die *g:ersten *g:1.000|tausend bekommen *g:Vorteile!"
     },
     {
      "id": "L6",
@@ -103,27 +103,27 @@
     },
     {
      "name": "whoosh-short",
-     "at": "L3:Muschelpalast",
+     "at": "L3:Spielfigur",
      "volume": 0.35
     },
     {
      "name": "whoosh-short",
-     "at": "L3:Nachtclub",
+     "at": "L3:läufst",
      "volume": 0.35
     },
     {
      "name": "whoosh-short",
-     "at": "L3:Strandvilla",
+     "at": "L3:triffst",
      "volume": 0.35
     },
     {
      "name": "bell",
-     "at": "L3:Winter",
+     "at": "L3:Job",
      "volume": 0.4
     },
     {
      "name": "fs_pop",
-     "at": "L4:folgt",
+     "at": "L4:Folg",
      "volume": 0.5
     },
     {

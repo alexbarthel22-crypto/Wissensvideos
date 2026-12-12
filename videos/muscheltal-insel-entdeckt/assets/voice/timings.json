@@ -1,5 +1,5 @@
 {
- "duration": 40.38,
+ "duration": 41.82,
  "lines": [
   {
    "scene": "s01",
@@ -232,137 +232,217 @@
    "id": "L3",
    "words": [
     {
-     "display": "Es",
-     "spoken": "Es",
+     "display": "Und",
+     "spoken": "Und",
      "color": null,
      "group": 0,
      "start": 9.59,
-     "end": 9.756
+     "end": 9.817
     },
     {
-     "display": "gibt",
-     "spoken": "gibt",
+     "display": "so",
+     "spoken": "so",
      "color": null,
      "group": 0,
-     "start": 9.756,
-     "end": 9.935
+     "start": 9.817,
+     "end": 10.036
     },
     {
-     "display": "einen",
-     "spoken": "einen",
+     "display": "geht's:",
+     "spoken": "geht's:",
      "color": null,
      "group": 0,
-     "start": 9.935,
-     "end": 10.274
+     "start": 10.036,
+     "end": 10.28
     },
     {
-     "display": "Muschelpalast,",
-     "spoken": "Muschelpalast,",
-     "color": "p",
-     "group": 0,
-     "start": 10.274,
-     "end": 10.97
-    },
-    {
-     "display": "einen",
-     "spoken": "einen",
+     "display": "Jeder",
+     "spoken": "Jeder",
      "color": null,
      "group": 1,
-     "start": 11.24,
-     "end": 11.599
+     "start": 10.58,
+     "end": 10.936
     },
     {
-     "display": "Nachtclub",
-     "spoken": "Nachtclub",
-     "color": "p",
-     "group": 1,
-     "start": 11.599,
-     "end": 11.985
-    },
-    {
-     "display": "in",
-     "spoken": "in",
+     "display": "Follower",
+     "spoken": "Follower",
      "color": null,
      "group": 1,
-     "start": 11.985,
-     "end": 12.162
+     "start": 10.936,
+     "end": 11.472
     },
     {
-     "display": "einer",
-     "spoken": "einer",
+     "display": "ist",
+     "spoken": "ist",
      "color": null,
      "group": 1,
-     "start": 12.162,
-     "end": 12.521
+     "start": 11.472,
+     "end": 11.654
     },
     {
-     "display": "Kokosnuss,",
-     "spoken": "Kokosnuss,",
+     "display": "hier",
+     "spoken": "hier",
      "color": null,
      "group": 1,
-     "start": 12.521,
-     "end": 13.07
+     "start": 11.654,
+     "end": 11.841
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
-     "group": 2,
-     "start": 13.37,
-     "end": 13.697
+     "group": 1,
+     "start": 11.841,
+     "end": 12.19
     },
     {
-     "display": "Strandvilla",
-     "spoken": "Strandvilla",
+     "display": "Spielfigur.",
+     "spoken": "Spielfigur.",
      "color": "y",
-     "group": 2,
-     "start": 13.697,
-     "end": 14.218
+     "group": 1,
+     "start": 12.19,
+     "end": 12.74
     },
     {
-     "display": "–",
-     "spoken": "–",
+     "display": "Du",
+     "spoken": "Du",
      "color": null,
      "group": 2,
-     "start": 14.218,
-     "end": 14.37
+     "start": 13.04,
+     "end": 13.206
+    },
+    {
+     "display": "läufst",
+     "spoken": "läufst",
+     "color": "p",
+     "group": 2,
+     "start": 13.206,
+     "end": 13.396
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 2,
+     "start": 13.396,
+     "end": 13.568
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": "p",
+     "group": 2,
+     "start": 13.568,
+     "end": 13.733
+    },
+    {
+     "display": "selbst",
+     "spoken": "selbst",
+     "color": "p",
+     "group": 2,
+     "start": 13.733,
+     "end": 13.923
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 2,
+     "start": 13.923,
+     "end": 14.255
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 14.255,
+     "end": 14.426
+    },
+    {
+     "display": "Inseln,",
+     "spoken": "Inseln,",
+     "color": null,
+     "group": 2,
+     "start": 14.426,
+     "end": 14.77
+    },
+    {
+     "display": "triffst",
+     "spoken": "triffst",
+     "color": "b",
+     "group": 3,
+     "start": 14.93,
+     "end": 15.133
+    },
+    {
+     "display": "andere",
+     "spoken": "andere",
+     "color": "b",
+     "group": 3,
+     "start": 15.133,
+     "end": 15.647
+    },
+    {
+     "display": "Follower",
+     "spoken": "Follower",
+     "color": "b",
+     "group": 3,
+     "start": 15.647,
+     "end": 16.174
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
-     "group": 3,
-     "start": 14.67,
-     "end": 14.868
+     "group": 4,
+     "start": 16.174,
+     "end": 16.351
+    },
+    {
+     "display": "kannst",
+     "spoken": "kannst",
+     "color": null,
+     "group": 4,
+     "start": 16.351,
+     "end": 16.548
     },
     {
      "display": "sogar",
      "spoken": "sogar",
      "color": null,
-     "group": 3,
-     "start": 14.868,
-     "end": 15.256
+     "group": 4,
+     "start": 16.548,
+     "end": 16.897
     },
     {
-     "display": "eine",
-     "spoken": "eine",
+     "display": "einen",
+     "spoken": "einen",
      "color": null,
-     "group": 3,
-     "start": 15.256,
-     "end": 15.637
+     "group": 4,
+     "start": 16.897,
+     "end": 17.246
     },
     {
-     "display": "Winter-Insel!",
-     "spoken": "Winter-Insel!",
-     "color": "b",
-     "group": 3,
-     "start": 15.637,
-     "end": 16.42
+     "display": "Job",
+     "spoken": "Job",
+     "color": "g",
+     "group": 4,
+     "start": 17.246,
+     "end": 17.423
+    },
+    {
+     "display": "bekommen!",
+     "spoken": "bekommen!",
+     "color": null,
+     "group": 4,
+     "start": 17.423,
+     "end": 17.95
     }
    ],
-   "spoken": "Es gibt einen Muschelpalast, einen Nachtclub in einer Kokosnuss, eine Strandvilla – und sogar eine Winter-Insel!",
+   "spoken": "Und so geht's: Jeder Follower ist hier eine Spielfigur. Du läufst als du selbst über die Inseln, triffst andere Follower und kannst sogar einen Job bekommen!",
    "start": 9.59,
-   "end": 16.42
+   "end": 17.95
   },
   {
    "scene": "s01",
@@ -373,125 +453,133 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 16.64,
-     "end": 16.854
+     "start": 18.17,
+     "end": 18.384
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 0,
-     "start": 16.854,
-     "end": 17.069
+     "start": 18.384,
+     "end": 18.599
     },
     {
      "display": "Beste:",
      "spoken": "Beste:",
      "color": "g",
      "group": 0,
-     "start": 17.069,
-     "end": 17.49
+     "start": 18.599,
+     "end": 19.02
     },
     {
-     "display": "Wer",
-     "spoken": "Wer",
+     "display": "Folg",
+     "spoken": "Folg",
      "color": "p",
      "group": 1,
-     "start": 17.79,
-     "end": 18.041
+     "start": 19.32,
+     "end": 19.536
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": "p",
      "group": 1,
-     "start": 18.041,
-     "end": 18.291
+     "start": 19.536,
+     "end": 19.744
     },
     {
-     "display": "folgt,",
-     "spoken": "folgt,",
-     "color": "p",
+     "display": "–",
+     "spoken": "–",
+     "color": null,
      "group": 1,
-     "start": 18.291,
-     "end": 18.56
+     "start": 19.744,
+     "end": 19.93
     },
     {
-     "display": "bekommt",
-     "spoken": "bekommt",
+     "display": "und",
+     "spoken": "und",
      "color": null,
      "group": 2,
-     "start": 18.69,
-     "end": 19.06
+     "start": 20.23,
+     "end": 20.434
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 2,
+     "start": 20.434,
+     "end": 20.63
+    },
+    {
+     "display": "bekommst",
+     "spoken": "bekommst",
+     "color": null,
+     "group": 2,
+     "start": 20.63,
+     "end": 21.051
     },
     {
      "display": "hier",
      "spoken": "hier",
      "color": null,
      "group": 2,
-     "start": 19.06,
-     "end": 19.248
+     "start": 21.051,
+     "end": 21.262
     },
     {
-     "display": "sein",
-     "spoken": "sein",
+     "display": "dein",
+     "spoken": "dein",
      "color": null,
      "group": 2,
-     "start": 19.248,
-     "end": 19.437
+     "start": 21.262,
+     "end": 21.473
     },
     {
      "display": "eigenes",
      "spoken": "eigenes",
      "color": "y",
      "group": 2,
-     "start": 19.437,
-     "end": 19.969
+     "start": 21.473,
+     "end": 22.069
     },
     {
      "display": "Haus",
      "spoken": "Haus",
      "color": "y",
      "group": 2,
-     "start": 19.969,
-     "end": 20.158
-    },
-    {
-     "display": "–",
-     "spoken": "–",
-     "color": null,
-     "group": 2,
-     "start": 20.158,
-     "end": 20.32
+     "start": 22.069,
+     "end": 22.28
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 3,
-     "start": 20.62,
-     "end": 20.85
+     "start": 22.28,
+     "end": 22.483
     },
     {
-     "display": "seinem",
-     "spoken": "seinem",
+     "display": "deinem",
+     "spoken": "deinem",
      "color": "y",
      "group": 3,
-     "start": 20.85,
-     "end": 21.309
+     "start": 22.483,
+     "end": 22.89
     },
     {
      "display": "Namen!",
      "spoken": "Namen!",
      "color": "y",
      "group": 3,
-     "start": 21.309,
-     "end": 21.76
+     "start": 22.89,
+     "end": 23.29
     }
    ],
-   "spoken": "Und das Beste: Wer mir folgt, bekommt hier sein eigenes Haus – mit seinem Namen!",
-   "start": 16.64,
-   "end": 21.76
+   "spoken": "Und das Beste: Folg mir – und du bekommst hier dein eigenes Haus mit deinem Namen!",
+   "start": 18.17,
+   "end": 23.29
   },
   {
    "scene": "s01",
@@ -502,125 +590,117 @@
      "spoken": "Bei",
      "color": null,
      "group": 0,
-     "start": 21.98,
-     "end": 22.169
+     "start": 23.51,
+     "end": 23.7
     },
     {
      "display": "1.000",
      "spoken": "tausend",
      "color": "y",
      "group": 0,
-     "start": 22.169,
-     "end": 22.554
+     "start": 23.7,
+     "end": 24.087
     },
     {
      "display": "Bewohnern",
      "spoken": "Bewohnern",
      "color": null,
      "group": 0,
-     "start": 22.554,
-     "end": 23.122
+     "start": 24.087,
+     "end": 24.657
     },
     {
-     "display": "wird",
-     "spoken": "wird",
+     "display": "startet",
+     "spoken": "startet",
      "color": null,
      "group": 1,
-     "start": 23.122,
-     "end": 23.318
+     "start": 24.657,
+     "end": 25.044
     },
     {
-     "display": "die",
-     "spoken": "die",
+     "display": "das",
+     "spoken": "das",
      "color": null,
      "group": 1,
-     "start": 23.318,
-     "end": 23.507
+     "start": 25.044,
+     "end": 25.234
     },
     {
-     "display": "Insel",
-     "spoken": "Insel",
-     "color": null,
+     "display": "echte",
+     "spoken": "echte",
+     "color": "p",
      "group": 1,
-     "start": 23.507,
-     "end": 23.879
-    },
-    {
-     "display": "ein",
-     "spoken": "ein",
-     "color": null,
-     "group": 1,
-     "start": 23.879,
-     "end": 24.068
+     "start": 25.234,
+     "end": 25.607
     },
     {
      "display": "Spiel",
      "spoken": "Spiel",
      "color": "p",
      "group": 1,
-     "start": 24.068,
-     "end": 24.271
+     "start": 25.607,
+     "end": 25.81
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 1,
-     "start": 24.271,
-     "end": 24.44
+     "start": 25.81,
+     "end": 25.98
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 2,
-     "start": 24.74,
-     "end": 24.941
+     "start": 26.28,
+     "end": 26.473
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 2,
-     "start": 24.941,
-     "end": 25.143
+     "start": 26.473,
+     "end": 26.666
     },
     {
      "display": "ersten",
      "spoken": "ersten",
      "color": "g",
      "group": 2,
-     "start": 25.143,
-     "end": 25.546
+     "start": 26.666,
+     "end": 27.052
     },
     {
      "display": "1.000",
      "spoken": "tausend",
      "color": "g",
      "group": 2,
-     "start": 25.546,
-     "end": 25.956
+     "start": 27.052,
+     "end": 27.445
     },
     {
      "display": "bekommen",
      "spoken": "bekommen",
      "color": null,
      "group": 2,
-     "start": 25.956,
-     "end": 26.553
+     "start": 27.445,
+     "end": 28.018
     },
     {
      "display": "Vorteile!",
      "spoken": "Vorteile!",
      "color": "g",
      "group": 2,
-     "start": 26.553,
-     "end": 27.15
+     "start": 28.018,
+     "end": 28.59
     }
    ],
-   "spoken": "Bei tausend Bewohnern wird die Insel ein Spiel – und die ersten tausend bekommen Vorteile!",
-   "start": 21.98,
-   "end": 27.15
+   "spoken": "Bei tausend Bewohnern startet das echte Spiel – und die ersten tausend bekommen Vorteile!",
+   "start": 23.51,
+   "end": 28.59
   },
   {
    "scene": "s01",
@@ -631,45 +711,45 @@
      "spoken": "Es",
      "color": null,
      "group": 0,
-     "start": 27.37,
-     "end": 27.595
+     "start": 28.81,
+     "end": 29.035
     },
     {
      "display": "fehlen",
      "spoken": "fehlen",
      "color": null,
      "group": 0,
-     "start": 27.595,
-     "end": 28.062
+     "start": 29.035,
+     "end": 29.502
     },
     {
      "display": "nur",
      "spoken": "nur",
      "color": null,
      "group": 0,
-     "start": 28.062,
-     "end": 28.296
+     "start": 29.502,
+     "end": 29.736
     },
     {
      "display": "noch",
      "spoken": "noch",
      "color": null,
      "group": 0,
-     "start": 28.296,
-     "end": 28.538
+     "start": 29.736,
+     "end": 29.978
     },
     {
      "display": "61",
      "spoken": "einundsechzig!",
      "color": "r",
      "group": 0,
-     "start": 28.538,
-     "end": 29.48
+     "start": 29.978,
+     "end": 30.92
     }
    ],
    "spoken": "Es fehlen nur noch einundsechzig!",
-   "start": 27.37,
-   "end": 29.48
+   "start": 28.81,
+   "end": 30.92
   },
   {
    "scene": "s01",
@@ -680,149 +760,149 @@
      "spoken": "Also",
      "color": null,
      "group": 0,
-     "start": 29.7,
-     "end": 30.07
+     "start": 31.14,
+     "end": 31.51
     },
     {
      "display": "markier",
      "spoken": "markier",
      "color": "p",
      "group": 0,
-     "start": 30.07,
-     "end": 30.461
+     "start": 31.51,
+     "end": 31.901
     },
     {
      "display": "deine",
      "spoken": "deine",
      "color": "p",
      "group": 0,
-     "start": 30.461,
-     "end": 30.838
+     "start": 31.901,
+     "end": 32.278
     },
     {
      "display": "Freunde",
      "spoken": "Freunde",
      "color": "p",
      "group": 0,
-     "start": 30.838,
-     "end": 31.229
+     "start": 32.278,
+     "end": 32.669
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 31.229,
-     "end": 31.4
+     "start": 32.669,
+     "end": 32.84
     },
     {
      "display": "ihr",
      "spoken": "ihr",
      "color": null,
      "group": 1,
-     "start": 31.66,
-     "end": 31.891
+     "start": 33.1,
+     "end": 33.331
     },
     {
      "display": "werdet",
      "spoken": "werdet",
      "color": null,
      "group": 1,
-     "start": 31.891,
-     "end": 32.352
+     "start": 33.331,
+     "end": 33.792
     },
     {
      "display": "Nachbarn!",
      "spoken": "Nachbarn!",
      "color": "g",
      "group": 1,
-     "start": 32.352,
-     "end": 32.83
+     "start": 33.792,
+     "end": 34.27
     },
     {
      "display": "Der",
      "spoken": "Der",
      "color": null,
      "group": 2,
-     "start": 33.13,
-     "end": 33.318
+     "start": 34.57,
+     "end": 34.758
     },
     {
      "display": "Kommentar",
      "spoken": "Kommentar",
      "color": null,
      "group": 2,
-     "start": 33.318,
-     "end": 33.881
+     "start": 34.758,
+     "end": 35.321
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 2,
-     "start": 33.881,
-     "end": 34.069
+     "start": 35.321,
+     "end": 35.509
     },
     {
      "display": "den",
      "spoken": "den",
      "color": null,
      "group": 2,
-     "start": 34.069,
-     "end": 34.257
+     "start": 35.509,
+     "end": 35.697
     },
     {
      "display": "meisten",
      "spoken": "meisten",
      "color": "y",
      "group": 2,
-     "start": 34.257,
-     "end": 34.639
+     "start": 35.697,
+     "end": 36.079
     },
     {
      "display": "Markierungen",
      "spoken": "Markierungen",
      "color": "y",
      "group": 2,
-     "start": 34.639,
-     "end": 35.39
+     "start": 36.079,
+     "end": 36.83
     },
     {
      "display": "kommt",
      "spoken": "kommt",
      "color": null,
      "group": 3,
-     "start": 35.39,
-     "end": 35.591
+     "start": 36.83,
+     "end": 37.031
     },
     {
      "display": "ins",
      "spoken": "ins",
      "color": null,
      "group": 3,
-     "start": 35.591,
-     "end": 35.779
+     "start": 37.031,
+     "end": 37.219
     },
     {
      "display": "nächste",
      "spoken": "nächste",
      "color": "g",
      "group": 3,
-     "start": 35.779,
-     "end": 36.161
+     "start": 37.219,
+     "end": 37.601
     },
     {
      "display": "Video!",
      "spoken": "Video!",
      "color": "g",
      "group": 3,
-     "start": 36.161,
-     "end": 36.53
+     "start": 37.601,
+     "end": 37.97
     }
    ],
    "spoken": "Also markier deine Freunde – ihr werdet Nachbarn! Der Kommentar mit den meisten Markierungen kommt ins nächste Video!",
-   "start": 29.7,
-   "end": 36.53
+   "start": 31.14,
+   "end": 37.97
   },
   {
    "scene": "s01",
@@ -833,69 +913,69 @@
      "spoken": "Folg",
      "color": "p",
      "group": 0,
-     "start": 36.75,
-     "end": 36.962
+     "start": 38.19,
+     "end": 38.402
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": null,
      "group": 0,
-     "start": 36.962,
-     "end": 37.167
+     "start": 38.402,
+     "end": 38.607
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 37.167,
-     "end": 37.35
+     "start": 38.607,
+     "end": 38.79
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 1,
-     "start": 37.65,
-     "end": 37.857
+     "start": 39.09,
+     "end": 39.297
     },
     {
      "display": "entdecke",
      "spoken": "entdecke",
      "color": "g",
      "group": 1,
-     "start": 37.857,
-     "end": 38.47
+     "start": 39.297,
+     "end": 39.91
     },
     {
      "display": "deine",
      "spoken": "deine",
      "color": null,
      "group": 1,
-     "start": 38.47,
-     "end": 38.876
+     "start": 39.91,
+     "end": 40.316
     },
     {
      "display": "eigene",
      "spoken": "eigene",
      "color": "g",
      "group": 1,
-     "start": 38.876,
-     "end": 39.474
+     "start": 40.316,
+     "end": 40.914
     },
     {
      "display": "Hütte!",
      "spoken": "Hütte!",
      "color": "g",
      "group": 1,
-     "start": 39.474,
-     "end": 39.88
+     "start": 40.914,
+     "end": 41.32
     }
    ],
    "spoken": "Folg mir – und entdecke deine eigene Hütte!",
-   "start": 36.75,
-   "end": 39.88
+   "start": 38.19,
+   "end": 41.32
   }
  ]
 }
