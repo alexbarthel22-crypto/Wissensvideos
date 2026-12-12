@@ -361,7 +361,7 @@ function ereignis(e) {
     case 'ziel': banner.push({ t: 0, oben: '🎉 Bewohner-Ziel erreicht!', unten: e.name + ' wird auf der Haupt-Insel gebaut', farbe: '#9b5de5' }); feuerwerk(); break;
     case 'projekt': { const gp = GP((S.fertig || []).length); if (gp) { funken({ x: gp.x, y: gp.y - 40 }, '🚧', 14); fokus({ x: gp.x, y: gp.y - 10 }, 5000); } break; }
     case 'fertig': { const gp = GP((S.fertig || []).length); GEB_BAU[(S.fertig || []).length] = jetzt; if (gp) { fokus({ x: gp.x, y: gp.y - 10 }, 6500); setTimeout(() => { funken({ x: gp.x, y: gp.y - 60 }, '🎉', 30); feuerwerk(); }, 4300); } break; }
-    case 'ansage': untertitel = { text: e.text, t: jetzt, d: Math.max(2.5, (e.ms || 4000) / 1000 + .5) }; break;
+    case 'ansage': untertitel = { text: e.text, t: jetzt, d: Math.max(2.5, (e.ms || 4000) / 1000 + .5), mund: e.mund || null, ms: e.ms || 0 }; break;
     case 'stimme': if (e.id === meineId) stimmeAbspielen(e.url); break;
     case 'hallo': meineId = e.id; break;
     case 'tonRolle': tonRolle = !VORSCHAU && e.id === meineId; if (tonRolle) tonStarten(); else tonStoppen(); break;
@@ -697,6 +697,64 @@ setInterval(() => { if (tonRolle && (musik.paused || (AC && AC.state !== 'runnin
 addEventListener('click', tonStarten); addEventListener('keydown', tonStarten); addEventListener('touchstart', tonStarten);
 // Meldet dem Programm, ob hier wirklich Ton läuft – sonst übernimmt der Mac (Lautsprecher)
 const tonText = () => `${TONSEITE ? '&tonseite=1' : ''}&an=${tonRolle && ((AC && AC.state === 'running') || (tonAn && !musik.paused)) ? 1 : 0}&ac=${AC ? AC.state : 'kein'}&vorschau=${VORSCHAU ? 1 : 0}`;   // Tonstatus reist mit jeder Abfrage mit
+
+// ================= Shelly – Prinzessin von Muschel-Tal und Moderatorin =================
+// Sitzt immer sichtbar im Logo-Feld oben links. Kopf, Haare und Krone sind einmal vorgezeichnet (ein Bild);
+// pro Bild werden nur Augen und Mund gemalt – der Mund folgt dem echten Lautstärkeverlauf der Stimme.
+let SHELLY = null;
+function shellyBild(r) {
+  const f = 2 * Q0, c = document.createElement('canvas'); c.width = c.height = Math.ceil(r * 2.8 * f); const g = c.getContext('2d'); g.scale(f, f); g.translate(r * 1.4, r * 1.4);
+  g.save(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#9fe6f0'; g.fill(); g.clip();
+  g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(-r * .55, -r * .55, r * .5, 0, 7); g.fill();       // Lichtschein
+  // lange Haare hinter Kopf und Schultern (warmes Braun)
+  g.fillStyle = '#7a4a2a'; g.beginPath(); g.moveTo(-r * .55, -r * .2); g.quadraticCurveTo(-r * .75, r * .55, -r * .62, r * 1.1); g.lineTo(r * .62, r * 1.1); g.quadraticCurveTo(r * .75, r * .55, r * .55, -r * .2); g.closePath(); g.fill();
+  // Schultern mit türkisem Oberteil + Hals
+  g.fillStyle = '#2fb3a0'; g.beginPath(); g.ellipse(0, r * 1.12, r * .82, r * .42, 0, 0, 7); g.fill();
+  g.fillStyle = '#ffd9c2'; g.fillRect(-r * .13, r * .45, r * .26, r * .35); g.beginPath(); g.ellipse(0, r * .78, r * .2, r * .09, 0, 0, Math.PI); g.fill();
+  // Gesicht mit Ohren
+  g.fillStyle = '#ffd9c2'; for (const x of [-r * .44, r * .44]) { g.beginPath(); g.ellipse(x, r * .08, r * .08, r * .12, 0, 0, 7); g.fill(); }
+  g.beginPath(); g.ellipse(0, r * .05, r * .44, r * .5, 0, 0, 7); g.fill();
+  // Haare vorne: Seitenscheitel, Stirn bleibt frei
+  g.fillStyle = '#8b5632'; g.beginPath(); g.moveTo(-r * .48, r * .1); g.quadraticCurveTo(-r * .55, -r * .5, -r * .05, -r * .5); g.quadraticCurveTo(r * .45, -r * .52, r * .5, r * .05);
+  g.quadraticCurveTo(r * .4, -r * .25, r * .1, -r * .3); g.quadraticCurveTo(-r * .2, -r * .2, -r * .34, -r * .02); g.quadraticCurveTo(-r * .42, r * .05, -r * .48, r * .1); g.fill();
+  g.strokeStyle = 'rgba(255,220,170,.45)'; g.lineWidth = r * .05; g.beginPath(); g.moveTo(-r * .3, -r * .38); g.quadraticCurveTo(0, -r * .48, r * .25, -r * .38); g.stroke();
+  // Wangen (fröhlich gerötet)
+  g.fillStyle = 'rgba(255,110,140,.38)'; for (const x of [-r * .26, r * .26]) { g.beginPath(); g.ellipse(x, r * .2, r * .09, r * .055, 0, 0, 7); g.fill(); }
+  // kleines goldenes Diadem mit rosa Muschel (Prinzessin von Muschel-Tal)
+  g.fillStyle = '#ffd23f'; g.strokeStyle = '#c99a12'; g.lineWidth = r * .025;
+  g.beginPath(); g.moveTo(-r * .3, -r * .4); g.lineTo(-r * .24, -r * .56); g.lineTo(-r * .12, -r * .46); g.lineTo(0, -r * .64); g.lineTo(r * .12, -r * .46); g.lineTo(r * .24, -r * .56); g.lineTo(r * .3, -r * .4); g.quadraticCurveTo(0, -r * .48, -r * .3, -r * .4); g.fill(); g.stroke();
+  g.fillStyle = '#ff8fb8'; g.beginPath(); g.moveTo(0, -r * .44); g.arc(0, -r * .44, r * .08, Math.PI * 1.1, Math.PI * 1.9); g.closePath(); g.fill();
+  g.restore();
+  g.strokeStyle = '#fff'; g.lineWidth = r * .09; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke();
+  g.strokeStyle = '#2a1b12'; g.lineWidth = r * .05; g.beginPath(); g.arc(0, 0, r * 1.05, 0, 7); g.stroke();
+  return { c, h: r * 1.4 };
+}
+function shellyMund(t) {                                             // 0 = zu … 1 = weit offen
+  const u = untertitel, a = (t - u.t) / 1000; if (!u.text || a > (u.d || 0)) return -1;
+  if (u.mund) { const i = Math.floor((a - .25) / .05); if (i < 0 || i >= u.mund.length) return i < 0 ? 0 : -1; const v = +u.mund[i] / 9, w = +(u.mund[i + 1] || u.mund[i]) / 9; return v + (w - v) * (((a - .25) / .05) % 1); }
+  return Math.max(0, .35 + .4 * Math.sin(t * .028) + .3 * Math.sin(t * .061 + 1.3));   // ohne Lautstärke-Daten: Silben-Rhythmus
+}
+function shellyZeichnen(t) {
+  if (S.shelly === false) return;
+  const r = 50; if (!SHELLY) SHELLY = shellyBild(r);
+  X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.translate(SL, OBEN); X.rotate(-2 * Math.PI / 180); X.translate(46, 46);
+  X.drawImage(SHELLY.c, -SHELLY.h, -SHELLY.h, SHELLY.h * 2, SHELLY.h * 2);
+  const blink = (t % 4300) < 130 ? .15 : 1;                          // Augen (blinzeln alle ~4 s)
+  X.strokeStyle = '#5a3420'; X.lineWidth = r * .035; X.lineCap = 'round';
+  for (const ex of [-r * .17, r * .17]) {
+    X.beginPath(); X.arc(ex, -r * .1, r * .1, Math.PI * 1.2, Math.PI * 1.8); X.stroke();                       // fröhlich gehobene Brauen
+    X.fillStyle = '#3a2416'; X.beginPath(); X.ellipse(ex, r * .03, r * .06, r * .075 * blink, 0, 0, 7); X.fill();
+    if (blink > .5) { X.fillStyle = '#fff'; X.beginPath(); X.arc(ex + r * .022, r * .005, r * .022, 0, 7); X.fill();
+      X.strokeStyle = '#3a2416'; X.lineWidth = r * .022; X.beginPath(); X.moveTo(ex + (ex > 0 ? r * .05 : -r * .05), -r * .02); X.lineTo(ex + (ex > 0 ? r * .09 : -r * .09), -r * .05); X.stroke(); }   // Wimper
+  }
+  // Mund: immer ein breites Lächeln; beim Sprechen öffnet er sich im Rhythmus der Stimme
+  const m = shellyMund(t), offen = m < 0 ? .25 : .25 + .75 * Math.min(1, m), mw = r * .19, my = r * .27, mh = r * (.06 + .16 * offen);
+  X.fillStyle = '#a3364a'; X.beginPath(); X.moveTo(-mw, my); X.quadraticCurveTo(0, my + mh * 2, mw, my); X.quadraticCurveTo(0, my + mh * .25, -mw, my); X.fill();   // D-förmiges Lachen
+  X.fillStyle = '#fff'; X.beginPath(); X.moveTo(-mw * .8, my + mh * .1); X.quadraticCurveTo(0, my + mh * .55, mw * .8, my + mh * .1); X.quadraticCurveTo(0, my + mh * .2, -mw * .8, my + mh * .1); X.fill();   // Zähne
+  if (offen > .45) { X.fillStyle = '#ff8a9a'; X.beginPath(); X.ellipse(0, my + mh * 1.2, mw * .45, mh * .3, 0, 0, 7); X.fill(); }   // Zunge
+  X.strokeStyle = 'rgba(160,60,70,.6)'; X.lineWidth = r * .02; for (const s2 of [-1, 1]) { X.beginPath(); X.arc(s2 * mw * 1.05, my - r * .02, r * .03, s2 > 0 ? -.5 : Math.PI - .4, s2 > 0 ? .9 : Math.PI + .5); X.stroke(); }   // Lachgrübchen
+  X.restore();
+}
 
 // ================= Zeichen-Hilfen =================
 function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
@@ -1690,9 +1748,10 @@ function kopf(t) {
   // Logo wie auf muscheltal.de
   X.save(); X.translate(SL, OBEN); X.rotate(-2 * Math.PI / 180);
   karte(0, 0, 474, 92, GELB);
-  if (LOGO.complete && LOGO.naturalWidth) X.drawImage(LOGO, 7, 7, 78, 78);
-  text('MUSCHEL-TAL', 96, 36, 42, INK, 'left', 900, 360);
-  X.globalAlpha = .75; text('by @muscheltal', 98, 70, 22, INK, 'left', 800, 360); X.globalAlpha = 1;
+  if (S.shelly === false && LOGO.complete && LOGO.naturalWidth) X.drawImage(LOGO, 7, 7, 78, 78);
+  const lx = S.shelly === false ? 96 : 110;                     // Platz für Shelly links
+  text('MUSCHEL-TAL', lx, 36, 42, INK, 'left', 900, 350);
+  X.globalAlpha = .75; text('by @muscheltal', lx + 2, 70, 22, INK, 'left', 800, 350); X.globalAlpha = 1;
   X.restore();
   // Muschelkasse der Live-Insel
   karte(612, OBEN, SR - 612, 96, '#fff', 999);
@@ -1917,16 +1976,18 @@ function overlay(t) {
     const zeilen = [], max = SB - 50; let z = '';
     untertitel.text.split(' ').forEach(w => { const n = z ? z + ' ' + w : w; if (X.measureText(n).width > max && z) { zeilen.push(z); z = w; } else z = n; });
     if (z) zeilen.push(z);
-    const w = Math.min(SB, Math.max(...zeilen.map(l => X.measureText(l).width)) + 48), h = 20 + zeilen.length * 35, uy = KOPF_UNTEN + 22;
+    // Shelly (die Moderatorin) sitzt links in der Untertitel-Box und spricht mit – nimmt keinen zusätzlichen Platz im Bild ein
+    const sh = false, fw = 0;
+    const w = Math.min(SB, Math.max(...zeilen.map(l => X.measureText(l).width)) + 48 + fw), h = Math.max(sh ? 84 : 0, 20 + zeilen.length * 35), uy = KOPF_UNTEN + 22, mx = 540 + fw / 2;
     X.fillStyle = 'rgba(42,27,18,.85)'; rr(540 - w / 2, uy, w, h, 24); X.fill();
-    zeilen.forEach((l, i) => text(l, 540, uy + 27 + i * 35, 28, '#fff', 'center', 800, max));
+    zeilen.forEach((l, i) => text(l, mx, uy + h / 2 - (zeilen.length - 1) * 17.5 + i * 35, 28, '#fff', 'center', 800, max - fw));
     X.globalAlpha = 1;
   }
   if (S.test) text('TEST-MODUS', SR, OBEN - 18, 18, 'rgba(255,255,255,.8)', 'right', 900);
   // Kleines Schild: Moderation mit KI-Stimme (Kennzeichnung für TikTok), dezent über dem Logo
-  X.font = schrift(800, 16); const kw = X.measureText('🤖 KI-Stimme').width + 20;
+  X.font = schrift(800, 16); const kiText = S.shelly !== false ? '🤖 Shelly · KI-Stimme' : '🤖 KI-Stimme', kw = X.measureText(kiText).width + 20;
   X.fillStyle = 'rgba(42,27,18,.55)'; rr(SL + 6, OBEN - 33, kw, 26, 13); X.fill();
-  text('🤖 KI-Stimme', SL + 16, OBEN - 15, 16, '#fff', 'left', 800);
+  text(kiText, SL + 16, OBEN - 15, 16, '#fff', 'left', 800);
 }
 
 // ---------- Zwischenspeicher (spart viel Rechenleistung) ----------
@@ -2085,6 +2146,7 @@ function bild(t) {
     KOPF_UNTEN = kopf(t); X = echt;
   }
   X.setTransform(1, 0, 0, 1, 0, 0); { const kh = Math.min(KC.height, Math.ceil((KOPF_UNTEN + 90) * Q0)); X.drawImage(KC, 0, 0, KC.width, kh, 0, 0, KC.width, kh); }
+  shellyZeichnen(t);
   overlay(t);
   last.summe += performance.now() - t0; last.n++;
   if (last.n >= 90) { const ms = last.summe / last.n, ziel = MAX_FPS(); FPS = ms > 28 ? Math.min(ziel, 20) : ms > 20 ? Math.min(ziel, 24) : ms < 12 ? ziel : FPS; last.summe = 0; last.n = 0; }

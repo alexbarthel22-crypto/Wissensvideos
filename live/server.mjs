@@ -22,7 +22,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-11-16 zi';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-12 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -553,13 +553,26 @@ setInterval(() => {
   sprichtSeit = Date.now();
   if (sayProzess && sayProzess.exitCode === null) { try { sayProzess.kill(); } catch { fertig(); } } else fertig();
 }, 1000);
+// Lautstärke-Verlauf einer WAV-Datei (alle 50 ms ein Wert 0–9) – damit bewegt Shelly den Mund genau im Rhythmus der Stimme
+function huelle(datei) {
+  try {
+    const b = fs.readFileSync(datei); if (b.toString('ascii', 0, 4) !== 'RIFF') return null;
+    let o = 12, rate = 24000, kan = 1, bits = 16, start = -1, len = 0;
+    while (o + 8 <= b.length) { const id = b.toString('ascii', o, o + 4), gr = b.readUInt32LE(o + 4); if (id === 'fmt ') { kan = b.readUInt16LE(o + 10); rate = b.readUInt32LE(o + 12); bits = b.readUInt16LE(o + 22); } if (id === 'data') { start = o + 8; len = Math.min(gr, b.length - start); break; } o += 8 + gr + (gr & 1); }
+    if (start < 0 || bits !== 16) return null;
+    const schritt = Math.round(rate * .05) * kan, n = Math.floor(len / 2), rms = [];
+    for (let i = 0; i < n; i += schritt) { let q = 0, c = 0; for (let j = i; j < Math.min(n, i + schritt); j += kan * 2) { const v = b.readInt16LE(start + j * 2) / 32768; q += v * v; c++; } rms.push(Math.sqrt(q / Math.max(1, c))); }
+    const max = Math.max(.02, ...rms);
+    return { ms: Math.round(n / kan / rate * 1000), werte: rms.map(v => Math.min(9, Math.round(v / max * 9))).join('') };
+  } catch { return null; }
+}
 function fertig() { ansageNr++; spricht = false; stilleSeit = Date.now(); setTimeout(weiter, 50); }
 function weiter() {
   if (spricht || !warte.length) return;
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
   const { text, prio } = warte.shift(); spricht = true; sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
   let untertitelDa = false;
-  const untertitel = () => { if (!untertitelDa) { untertitelDa = true; sende({ typ: 'ansage', text, ms: dauerMs(text) }); } };
+  const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null }); } };
   if (!(ECHT && LEDA.aktiv())) untertitel();                // bei Leda erst, wenn die Stimme bereit ist (fällt ein Satz weg, kein stummer Untertitel)
   if (!ECHT) { setTimeout(fertig, dauerMs(text)); return; }
   const aufSeite = CFG.stimme.wiedergabe !== 'mac' && seiteHatTon() && Date.now() > stimmeFehlerBis;
@@ -609,7 +622,7 @@ function weiter() {
     fertig();
   };
   const ausSpeicher = fs.existsSync(fertigDatei);
-  if (ausSpeicher) { untertitel(); if (aufSeite) try { fs.copyFileSync(fertigDatei, datei); } catch {} return nachErzeugen(0); }
+  if (ausSpeicher) { untertitel(fertigDatei); if (aufSeite) try { fs.copyFileSync(fertigDatei, datei); } catch {} return nachErzeugen(0); }
   // Nächsten Satz schon vorab bei Leda erzeugen, damit er ohne Wartezeit kommt
   if (warte[0]) LEDA.vorab(warte[0].text, gefuehlVon(warte[0].text), namenIn(warte[0].text), warte[0].prio);
   if (LEDA.aktiv()) {                                      // Leda (Gemini): menschliche Stimme mit Gefühl – nur sie spricht
@@ -617,7 +630,7 @@ function weiter() {
     const nr = ++ansageNr;
     return LEDA.satz(text, gefuehlVon(text), datei, namenIn(text), { prio }).then(ok => {
       if (nr !== ansageNr || !spricht) return;             // inzwischen abgebrochen (Sicherung hat übernommen)
-      if (ok) { untertitel(); return nachErzeugen(0); }
+      if (ok) { untertitel(datei); return nachErzeugen(0); }
       ersatzGesprochen = true;
       // Ersatzstimme nur, wenn in den Einstellungen gewünscht (Standard: keine – dann fällt der Satz weg)
       if (CFG.stimme.ersatz === 'kerstin' && PIPER.bereit) { if (Date.now() - (weiter.kerstinMeldung || 0) > 60000) { weiter.kerstinMeldung = Date.now(); console.log('ℹ️  Gemini und Chirp liefern gerade nichts – Kerstin springt ein (letzter Ersatz).'); } untertitel(); schritt = 'piper'; return PIPER.sprich(sprechText(text), datei, ok2 => nachErzeugen(ok2 ? 0 : 1)); }
@@ -980,7 +993,7 @@ function oeffentlich() {
     villen: S.villen, aufgabe: aufgabe && { text: aufgabe.text, rest: Math.max(0, Math.round((aufgabe.bis - Date.now()) / 1000)), stand: aufgabe.art === 'wort' ? aufgabe.gewinner.length : aufgabe.stand, ziel: aufgabe.art === 'wort' ? 5 : aufgabe.ziel, art: aufgabe.art }, musik: MUSIK_DATEIEN.map(f => path.basename(f)),
     jobs: Object.fromEntries(Object.entries(S.jobs).map(([nr, j]) => [nr, S.spieler[j.id]?.name || ''])),
     bewohner, ziel: zielJetzt(), strassen: CFG.strassen,
-    staedte: TURM_AN ? Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock).slice(0, 60) : [], turmAn: TURM_AN, tiktokName: CFG.tiktokName, test: TEST, ton: CFG.ton, ort: CFG.ort, bildrate: CFG.bildrate || 30,
+    staedte: TURM_AN ? Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock).slice(0, 60) : [], turmAn: TURM_AN, shelly: CFG.shelly !== false, tiktokName: CFG.tiktokName, test: TEST, ton: CFG.ton, ort: CFG.ort, bildrate: CFG.bildrate || 30,
   };
 }
 
