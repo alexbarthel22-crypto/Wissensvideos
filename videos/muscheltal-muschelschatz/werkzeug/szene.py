@@ -18,8 +18,8 @@ D = dict(L={k: [st(k), en(k)] for k in L}, end=en('L14'),
   hundert=w('L1', '100'), einer=w('L1', 'einer'), eing=w('L2', 'eingesperrt'),
   wm=w('L3', 'wahl'), geh=w('L3', 'geheim'), selbst=w('L4', 'selbst'), verb=w('L4', 'verboten'), teil=w('L4', 'teilen'), auch=w('L4', 'auch'),
   n99=w('L5', '99'), kein=w('L5', 'keinen'), flut=w('L5', 'flut'),
-  gier=w('L6', 'gier'), rocco=w('L6', 'rocco'), zehn=w('L6', 'zehntausend'),
-  kai=w('L7', 'kai'), zw=w('L7', 'zwanzigtausend'), teil7=w('L7', 'teilen'), luegt=w('L7', 'lügt'),
+  gier=w('L6', 'gier'), rocco=w('L6', 'rocco'), zehn=w('L6', 'zehn'),
+  kai=w('L7', 'kai'), zw=w('L7', 'zwanzig'), teil7=w('L7', 'teilen'), luegt=w('L7', 'lügt'),
   keiner=w('L8', 'keiner'), drei=w('L8', 'drei'),
   sh9=w('L9', 'shelly'), nimmt=w('L9', 'nimmt'), wirft=w('L9', 'wirft'), meer=w('L9', 'meer'),
   verr=w('L10', 'verrückt'), luecke=w('L10', 'lücke'),
@@ -47,7 +47,7 @@ CSS = r'''  <style>
     .dim { position:absolute; inset:0; background:rgba(4,6,30,.55); opacity:0; }
     .c { position:absolute; opacity:0; font-family:"Lilita One",sans-serif; color:#fff; text-align:center; }
     .big { left:40px; right:40px; top:300px; }
-    .big b { display:block; font-weight:400; font-size:150px; line-height:1; color:#ffe14a; text-shadow:0 0 0 #000, 0 8px 0 #8a5a08, 0 0 40px rgba(255,200,60,.8); -webkit-text-stroke:5px #5a3a06; }
+    .big b { display:block; font-weight:400; font-size:118px; line-height:1; white-space:nowrap; color:#ffe14a; text-shadow:0 8px 0 #8a5a08, 0 0 40px rgba(255,200,60,.8); -webkit-text-stroke:5px #5a3a06; }
     .big span { display:inline-block; margin-top:14px; padding:10px 34px 16px; border-radius:22px; background:#141a52; font-size:62px; box-shadow:0 0 0 5px #ffcf3a; }
     .pill { left:50%; transform:translateX(-50%); white-space:nowrap; padding:12px 40px 18px; border-radius:26px; font-size:70px; box-shadow:0 14px 34px rgba(0,0,0,.5); }
     .panel { left:110px; right:110px; border-radius:34px; background:linear-gradient(#141a52,#0b0f36); border:5px solid #4ce0ff; box-shadow:0 0 50px rgba(76,224,255,.45), 0 20px 50px rgba(0,0,0,.6); padding:26px 30px 34px; }
@@ -105,7 +105,7 @@ CSS = r'''  <style>
     .wn { left:50%; top:900px; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; padding:12px 46px 18px; border-radius:28px; background:#1fa35a; font-size:86px; box-shadow:0 0 0 7px #fff, 0 20px 40px rgba(0,0,0,.5); }
     .qq { left:60px; right:60px; top:270px; font-size:96px; line-height:1.02; color:#fff; text-shadow:0 6px 0 #000, 0 0 30px rgba(0,0,0,.6); -webkit-text-stroke:3px #000; }
     .qq span { color:#ffe14a; }
-    .km { left:50%; top:1250px; transform:translateX(-50%); white-space:nowrap; padding:12px 40px 18px; border-radius:26px; background:#fe2c55; font-size:62px; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.5); }
+    .km { left:50%; top:1250px; font-size:54px !important; transform:translateX(-50%); white-space:nowrap; padding:12px 40px 18px; border-radius:26px; background:#fe2c55; font-size:62px; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.5); }
     .sp { position:absolute; left:540px; font-size:70px; opacity:0; }
   </style>'''
 
@@ -113,7 +113,7 @@ def html():
     actors = ''.join(f'<div id="s01-c{k}" class="act">{F.SVG[k]}</div>' for k in ('R', 'K', 'S'))
     nums = [6, 11, 12, 14, 23, 38, 53, 60, 64]
     tab = ''.join(f'<i id="s01-n{n}"{" class=me" if n == 38 else ""}>{n}</i>' for n in nums)
-    rules = [('1', 'Die Wahl ist geheim'), ('2', 'Für sich selbst stimmen verboten'), ('3', 'Sieg nur mit allen 99 Stimmen'), ('4', 'Schatz teilen verboten'), ('5', 'Kein Sieger → die Flut holt alles')]
+    rules = [('1', 'Die Wahl ist geheim'), ('2', 'Für sich selbst stimmen verboten'), ('3', 'Sieg nur mit allen 99 Stimmen'), ('4', 'Geld teilen verboten'), ('5', 'Kein Sieger → die Flut holt alles')]
     rl = ''.join(f'<li id="s01-r{i}"><i>{i}</i><span>{t}</span></li>' for i, t in rules)
     sp = ''.join(f'<div id="s01-sp{k}" class="sp">{"🐚" if k % 2 else "✨"}</div>' for k in range(8))
     return f'''<template>
@@ -132,17 +132,17 @@ def html():
       <div id="s01-qa" class="qm">?!</div><div id="s01-qb" class="qm">?!</div><div id="s01-qc" class="qm" style="font-size:240px">?</div>
       <div class="vg"></div>
     </div>
-    <div id="s01-big" class="c big"><b>1.000.000</b><span>🐚 GOLDENE MUSCHELN</span></div>
+    <div id="s01-big" class="c big"><b>1.000.000.000 €</b><span>💶 EINE MILLIARDE EURO</span></div>
     <div id="s01-hb" class="c pill" style="top:330px;background:#141a52;box-shadow:0 0 0 6px #4ce0ff,0 14px 34px rgba(0,0,0,.5)">👥 100 BEWOHNER</div>
     <div id="s01-n1" class="c pill" style="top:330px;background:#ffcf3a;color:#2a1a2e">☝️ NUR 1 GEWINNT</div>
     <div id="s01-tm" class="c panel tm" style="top:420px"><h4>NOCH</h4><div class="d" id="s01-tmd">24:00:00</div><small>🔒 IM MUSCHELPALAST EINGESPERRT</small></div>
     <div id="s01-tab" class="c tab"><h4>🐚 GEHEIME WAHL</h4><div class="g">{tab}</div><div class="ft" id="s01-ft">STIMME ABGEBEN</div></div>
     <div id="s01-fg" class="fin">👆</div>
-    <div id="s01-rule" class="c rule"><h4>REGEL</h4><p>SCHATZ TEILEN<br><span>VERBOTEN</span></p></div>
+    <div id="s01-rule" class="c rule"><h4>REGEL</h4><p>GELD TEILEN<br><span>VERBOTEN</span></p></div>
     <div id="s01-win" class="c win"><small>FÜR DEN SIEG</small><b>99 / 99</b><small>STIMMEN</small></div>
     <div id="s01-fw" class="c fw">🌊 KEIN SIEGER =<br>FLUT HOLT ALLES</div>
-    <div id="s01-oR" class="c off"><h4>ANGEBOT</h4><p>JE</p><b>10.000 🐚</b><p>FÜR JEDEN</p><em>WÄHL #18</em></div>
-    <div id="s01-oK" class="c off k"><h4>ANGEBOT</h4><p>JE</p><b>20.000 🐚</b><p>FÜR JEDEN</p><em>WÄHL #60</em></div>
+    <div id="s01-oR" class="c off"><h4>ANGEBOT</h4><p>JE</p><b>10 MIO. €</b><p>FÜR JEDEN</p><em>WÄHL #18</em></div>
+    <div id="s01-oK" class="c off k"><h4>ANGEBOT</h4><p>JE</p><b>20 MIO. €</b><p>FÜR JEDEN</p><em>WÄHL #60</em></div>
     <div id="s01-lg" class="c stamp">LÜGE?!</div>
     <div id="s01-clk" class="c panel clk"><h4>⏳ 18 STUNDEN SPÄTER</h4><div class="row"><div><small>VERGANGEN</small><b>18:00</b></div><div><small>RESTZEIT</small><b class="r">06:00</b></div></div></div>
     <div id="s01-sb" class="c panel sb"><h4>STIMMEN · SPITZENREITER</h4><div class="row"><span>#18<i>3</i></span><span>#60<i>3</i></span><span>#9<i>2</i></span><span>#46<i>2</i></span><span>#71<i>1</i></span><span>#93<i>1</i></span></div><div class="mx" id="s01-mx">MAXIMAL: 3 STIMMEN</div></div>
@@ -150,7 +150,7 @@ def html():
     <div id="s01-rl" class="c panel rl"><h4>REGELN</h4><ul>{rl}</ul></div>
     <div id="s01-c98" class="c cc c98"><small>JEDER ANDERE<br>höchstens</small><b>98/99</b><u>✕</u></div>
     <div id="s01-c99" class="c cc c99"><small>SHELLY #38<br>kann holen</small><b>99/99</b><u>✓</u></div>
-    <div id="s01-fw2" class="c fw" style="top:1150px;font-size:76px">SHELLY 🏆 – ODER 🌊 FLUT</div>
+    <div id="s01-fw2" class="c fw" style="top:300px;left:90px;right:90px;font-size:70px;white-space:nowrap">SHELLY 🏆 ODER 🌊 FLUT</div>
     <div id="s01-f3" class="c panel f3 tm"><h4>⚠️ BIS ZUR FLUT</h4><div class="d" id="s01-f3d">00:03:00</div></div>
     <div id="s01-vc" class="c panel vc"><h4>STIMMEN FÜR SHELLY #38</h4><div class="d" id="s01-vcd">0</div><div class="bar"><i id="s01-vcb"></i></div><small>VON 99</small></div>
     <div id="s01-wn" class="c wn">🏆 SHELLY GEWINNT!</div>
@@ -164,7 +164,7 @@ def html():
     (() => {{
       const D = {json.dumps(D)};
       const tl = gsap.timeline({{ paused: true }});
-      const IN = (s, t, o) => tl.fromTo(s, Object.assign({{ opacity: 0, scale: .6, y: 40 }}, o || {{}}), {{ opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }}, t);
+      const IN = (s, t, o) => tl.fromTo(s, Object.assign({{ opacity: 0, scale: .6, y: 40 }}, o || {{}}), Object.assign({{ opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }}, o && o.x !== undefined ? {{ x: 0 }} : {{}}), t);
       const OUT = (s, t) => tl.to(s, {{ opacity: 0, scale: .85, y: -20, duration: .18, ease: "power2.in" }}, t - .18);
       const CUT = (s, t) => tl.set(s, {{ opacity: 0 }}, t);
       const SLAM = (s, t) => tl.fromTo(s, {{ opacity: 0, scale: 2.6 }}, {{ opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }}, t);
@@ -186,7 +186,7 @@ def html():
       const ACTS = ["S", "R", "K"];
       const ACT = (k, t, x, y, sc, drift) => {{ tl.set("#s01-c" + k, {{ opacity: 1, x, y, scale: sc }}, t); if (drift) tl.to("#s01-c" + k, {{ scale: sc * (1 + drift), x: x - 60 * sc * drift, y: y - 70 * sc * drift, duration: 2.6, ease: "sine.out" }}, t); }};
       const HIDE = (t, ks) => (ks || ACTS).forEach(k => tl.set("#s01-c" + k, {{ opacity: 0 }}, t));
-      const CLOSE = (k, t, drift) => ACT(k, t, 540 - 60 * 6.2, 820 - 62 * 6.2, 6.2, drift === undefined ? .05 : drift);
+      const CLOSE = (k, t, drift) => ACT(k, t, 540 - 60 * 6.2, 820 - 62 * 6.2 + (k === "S" ? 0 : 200), 6.2, drift === undefined ? .05 : drift);
       const SPLIT = (k, side, t) => ACT(k, t, (side ? 780 : 300) - 60 * 4, 800 - 62 * 4, 4, .03);
       {F.JS}
       // ---------- L1: Hook – Goldmuscheln ----------
@@ -219,18 +219,17 @@ def html():
       BLUR(D.L.L5[0], 0); DIM(D.L.L5[0], 0); CAM("#s01-cam", D.L.L5[0], 1.9, 600, 1010, 0, 980); CAM("#s01-cam", D.L.L5[0], 1.7, 600, 1030, D.kein - D.L.L5[0], 980, "sine.out");
       SLAM("#s01-win", D.n99 - .1); PULSE("#s01-win b", D.n99 + .3, 2); OUT("#s01-win", D.kein);
       CAM("#s01-cam", D.kein, 1.0, 540, 960, .5, 960);
-      tl.fromTo("#s01-flood", {{ opacity: 1, y: 1950 }}, {{ y: 1000, duration: 1.1, ease: "power2.out", immediateRender: false }}, D.flut - .35);
-      tl.fromTo("#s01-flood", {{ x: 0 }}, {{ x: -400, duration: 1.2, repeat: 2, ease: "none", immediateRender: false }}, D.flut - .35);
+      tl.set("#s01-flood", {{ attr: {{ opacity: 1 }} }}, D.flut - .35); tl.fromTo("#s01-flood", {{ attr: {{ transform: "translate(0,1950)" }} }}, {{ attr: {{ transform: "translate(-300,1020)" }}, duration: 1.3, ease: "power2.out", immediateRender: false }}, D.flut - .35);
       SLAM("#s01-fw", D.flut); SHAKE(D.flut); FLASH(D.flut, .3);
-      OUT("#s01-fw", D.L.L6[0]); tl.set("#s01-flood", {{ opacity: 0 }}, D.L.L6[0]);
+      OUT("#s01-fw", D.L.L6[0]); tl.set("#s01-flood", {{ attr: {{ opacity: 0 }} }}, D.L.L6[0]);
       // ---------- L6/L7: Gier – Rocco & Kai ----------
       BLUR(D.L.L6[0], 1); CAM("#s01-cam", D.L.L6[0], 1.5, 540, 1000, 0, 1000);
       CLOSE("R", D.L.L6[0]); FACE("R", "mg", D.L.L6[0]); BROW("R", 18, D.L.L6[0]); LOOK("R", 2, 0, D.L.L6[0]);
       tl.fromTo("#s01-cR", {{ rotation: 0 }}, {{ rotation: -2, duration: .3, yoyo: true, repeat: 3, transformOrigin: "50% 100%", immediateRender: false }}, D.gier);
-      tl.to("#s01-cR", {{ y: "+=380", duration: .4, ease: "power2.inOut" }}, D.rocco + .2);
+      
       IN("#s01-oR", D.zehn - .3, {{ x: 300, y: 0, scale: .9 }}); ARM("R", "R", -60, D.zehn);
       OUT("#s01-oR", D.L.L7[0]);
-      HIDE(D.L.L7[0], ["R"]); CLOSE("K", D.L.L7[0]); tl.to("#s01-cK", {{ y: "+=380", duration: .4, ease: "power2.inOut" }}, D.L.L7[0] + .1);
+      HIDE(D.L.L7[0], ["R"]); CLOSE("K", D.L.L7[0]);
       FACE("K", "ms", D.L.L7[0]); BROW("K", -12, D.L.L7[0]); SWEAT("K", D.L.L7[0] + .2, D.teil7);
       IN("#s01-oK", D.zw - .25, {{ x: -300, y: 0, scale: .9 }}); ARM("K", "L", 50, D.zw); OUT("#s01-oK", D.teil7);
       HIDE(D.teil7, ["K"]); SPLIT("R", 0, D.teil7); SPLIT("K", 1, D.teil7); ARM("R", "R", 0, D.teil7, .01); ARM("K", "L", 0, D.teil7, .01);
@@ -275,13 +274,13 @@ def html():
       FACE("R", "mg", D.verr + .5); SHAKEH("R", D.verr + .5, 3);
       HIDE(D.luecke - .05, ["R", "K"]); DIM(D.luecke - .05, .35);
       IN("#s01-rl", D.luecke - .05);
-      [2, 3].forEach((i, n) => {{ tl.to("#s01-r" + i, {{ background: "#ffe14a", color: "#2a1a2e", scale: 1.04, duration: .2 }}, D.luecke + .4 + n * .3); }});
+      [2, 3].forEach((i, n) => {{ tl.to("#s01-r" + i, {{ background: "#ffe14a", scale: 1.04, duration: .2 }}, D.luecke + .4 + n * .3); tl.to(["#s01-r" + i + " span", "#s01-r" + i + " i"], {{ color: "#2a1a2e", duration: .2 }}, D.luecke + .4 + n * .3); }});
       tl.to(["#s01-r1", "#s01-r4", "#s01-r5"], {{ opacity: .35, duration: .2 }}, D.luecke + .4);
       OUT("#s01-rl", D.L.L11[0] + .1);
       // ---------- L11: 98 vs 99 ----------
       DIM(D.L.L11[0], .2);
-      ACT("S", D.L.L11[0], 540 - 60 * 4.2, 1500 - 210 * 4.2 + 120, 4.2); FACE("S", "ms", D.L.L11[0]); BROW("S", 10, D.L.L11[0]); LOOK("S", 0, 0, D.L.L11[0]);
-      tl.from("#s01-cS", {{ y: "+=500", duration: .4, ease: "back.out(1.4)" }}, D.L.L11[0]);
+      ACT("S", D.L.L11[0], 540 - 60 * 3.6, 653, 3.6); FACE("S", "ms", D.L.L11[0]); BROW("S", 10, D.L.L11[0]); LOOK("S", 0, 0, D.L.L11[0]);
+      tl.fromTo("#s01-cS", {{ y: 1150 }}, {{ y: 653, duration: .4, ease: "back.out(1.4)", immediateRender: false }}, D.L.L11[0]);
       SLAM("#s01-c98", D.n98 - .1); SHAKE(D.n98);
       SLAM("#s01-c99", D.n99b - .1); PULSE("#s01-c99", D.n99b + .2, 2); HOP("S", D.sh11); NOD("S", D.n99b, 2);
       OUT("#s01-c98", D.L.L12[0]); OUT("#s01-c99", D.L.L12[0]);

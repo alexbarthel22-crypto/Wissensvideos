@@ -1,0 +1,1451 @@
+{
+ "duration": 75.17,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Eine",
+     "spoken": "Eine",
+     "color": "y",
+     "group": 0,
+     "start": 0.3,
+     "end": 0.683
+    },
+    {
+     "display": "Milliarde",
+     "spoken": "Milliarde",
+     "color": "y",
+     "group": 0,
+     "start": 0.683,
+     "end": 1.278
+    },
+    {
+     "display": "Euro.",
+     "spoken": "Euro.",
+     "color": null,
+     "group": 0,
+     "start": 1.278,
+     "end": 1.66
+    },
+    {
+     "display": "100",
+     "spoken": "100",
+     "color": null,
+     "group": 1,
+     "start": 1.96,
+     "end": 2.146
+    },
+    {
+     "display": "Bewohner",
+     "spoken": "Bewohner",
+     "color": null,
+     "group": 1,
+     "start": 2.146,
+     "end": 2.761
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 1,
+     "start": 2.761,
+     "end": 2.969
+    },
+    {
+     "display": "Muschel-Tal.",
+     "spoken": "Muschel-Tal.",
+     "color": null,
+     "group": 1,
+     "start": 2.969,
+     "end": 3.6
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 2,
+     "start": 3.9,
+     "end": 4.125
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 2,
+     "start": 4.125,
+     "end": 4.351
+    },
+    {
+     "display": "einer",
+     "spoken": "einer",
+     "color": "r",
+     "group": 2,
+     "start": 4.351,
+     "end": 4.793
+    },
+    {
+     "display": "darf",
+     "spoken": "darf",
+     "color": null,
+     "group": 2,
+     "start": 4.793,
+     "end": 5.027
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 2,
+     "start": 5.027,
+     "end": 5.252
+    },
+    {
+     "display": "behalten.",
+     "spoken": "behalten.",
+     "color": null,
+     "group": 2,
+     "start": 5.252,
+     "end": 5.92
+    }
+   ],
+   "spoken": "[dramatic] Eine Milliarde Euro. 100 Bewohner von Muschel-Tal. Und nur einer darf sie behalten.",
+   "start": 0.3,
+   "end": 5.92
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Alle",
+     "spoken": "Alle",
+     "color": null,
+     "group": 0,
+     "start": 6.39,
+     "end": 6.877
+    },
+    {
+     "display": "werden",
+     "spoken": "werden",
+     "color": null,
+     "group": 0,
+     "start": 6.877,
+     "end": 7.382
+    },
+    {
+     "display": "24",
+     "spoken": "24",
+     "color": "r",
+     "group": 0,
+     "start": 7.382,
+     "end": 7.608
+    },
+    {
+     "display": "Stunden",
+     "spoken": "Stunden",
+     "color": "r",
+     "group": 0,
+     "start": 7.608,
+     "end": 8.122
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 8.122,
+     "end": 8.365
+    },
+    {
+     "display": "Muschelpalast",
+     "spoken": "Muschelpalast",
+     "color": null,
+     "group": 1,
+     "start": 8.365,
+     "end": 9.384
+    },
+    {
+     "display": "eingesperrt.",
+     "spoken": "eingesperrt.",
+     "color": null,
+     "group": 1,
+     "start": 9.384,
+     "end": 10.16
+    }
+   ],
+   "spoken": "[tense] Alle werden 24 Stunden im Muschelpalast eingesperrt.",
+   "start": 6.39,
+   "end": 10.16
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 10.58,
+     "end": 10.79
+    },
+    {
+     "display": "Regeln:",
+     "spoken": "Regeln:",
+     "color": null,
+     "group": 0,
+     "start": 10.79,
+     "end": 11.21
+    },
+    {
+     "display": "Jeder",
+     "spoken": "Jeder",
+     "color": null,
+     "group": 1,
+     "start": 11.51,
+     "end": 11.868
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 1,
+     "start": 11.868,
+     "end": 12.239
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": "y",
+     "group": 1,
+     "start": 12.239,
+     "end": 12.59
+    },
+    {
+     "display": "Wahl-Muschel.",
+     "spoken": "Wahl-Muschel.",
+     "color": "y",
+     "group": 1,
+     "start": 12.59,
+     "end": 13.15
+    },
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 2,
+     "start": 13.45,
+     "end": 13.754
+    },
+    {
+     "display": "Wahl",
+     "spoken": "Wahl",
+     "color": null,
+     "group": 2,
+     "start": 13.754,
+     "end": 14.069
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 2,
+     "start": 14.069,
+     "end": 14.372
+    },
+    {
+     "display": "geheim.",
+     "spoken": "geheim.",
+     "color": "p",
+     "group": 2,
+     "start": 14.372,
+     "end": 14.98
+    }
+   ],
+   "spoken": "[tense] Die Regeln: Jeder bekommt eine Wahl-Muschel. Die Wahl ist geheim.",
+   "start": 10.58,
+   "end": 14.98
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Für",
+     "spoken": "Für",
+     "color": null,
+     "group": 0,
+     "start": 15.4,
+     "end": 15.622
+    },
+    {
+     "display": "sich",
+     "spoken": "sich",
+     "color": null,
+     "group": 0,
+     "start": 15.622,
+     "end": 15.852
+    },
+    {
+     "display": "selbst",
+     "spoken": "selbst",
+     "color": null,
+     "group": 0,
+     "start": 15.852,
+     "end": 16.098
+    },
+    {
+     "display": "stimmen?",
+     "spoken": "stimmen?",
+     "color": null,
+     "group": 0,
+     "start": 16.098,
+     "end": 16.55
+    },
+    {
+     "display": "Verboten.",
+     "spoken": "Verboten.",
+     "color": "r",
+     "group": 1,
+     "start": 16.85,
+     "end": 17.46
+    },
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 2,
+     "start": 17.76,
+     "end": 17.971
+    },
+    {
+     "display": "Geld",
+     "spoken": "Geld",
+     "color": null,
+     "group": 2,
+     "start": 17.971,
+     "end": 18.189
+    },
+    {
+     "display": "teilen?",
+     "spoken": "teilen?",
+     "color": null,
+     "group": 2,
+     "start": 18.189,
+     "end": 18.61
+    },
+    {
+     "display": "Auch",
+     "spoken": "Auch",
+     "color": "r",
+     "group": 3,
+     "start": 18.91,
+     "end": 19.14
+    },
+    {
+     "display": "verboten.",
+     "spoken": "verboten.",
+     "color": "r",
+     "group": 3,
+     "start": 19.14,
+     "end": 19.8
+    }
+   ],
+   "spoken": "[tense] Für sich selbst stimmen? Verboten. Das Geld teilen? Auch verboten.",
+   "start": 15.4,
+   "end": 19.8
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 0,
+     "start": 20.37,
+     "end": 20.653
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": null,
+     "group": 0,
+     "start": 20.653,
+     "end": 21.197
+    },
+    {
+     "display": "99",
+     "spoken": "99",
+     "color": "y",
+     "group": 0,
+     "start": 21.197,
+     "end": 21.45
+    },
+    {
+     "display": "Stimmen",
+     "spoken": "Stimmen",
+     "color": null,
+     "group": 0,
+     "start": 21.45,
+     "end": 22.025
+    },
+    {
+     "display": "bekommt,",
+     "spoken": "bekommt,",
+     "color": null,
+     "group": 0,
+     "start": 22.025,
+     "end": 22.6
+    },
+    {
+     "display": "gewinnt",
+     "spoken": "gewinnt",
+     "color": null,
+     "group": 1,
+     "start": 22.9,
+     "end": 23.399
+    },
+    {
+     "display": "alles.",
+     "spoken": "alles.",
+     "color": null,
+     "group": 1,
+     "start": 23.399,
+     "end": 23.88
+    },
+    {
+     "display": "Gibt",
+     "spoken": "Gibt",
+     "color": null,
+     "group": 2,
+     "start": 24.18,
+     "end": 24.397
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 2,
+     "start": 24.397,
+     "end": 24.6
+    },
+    {
+     "display": "keinen",
+     "spoken": "keinen",
+     "color": null,
+     "group": 2,
+     "start": 24.6,
+     "end": 25.02
+    },
+    {
+     "display": "Sieger,",
+     "spoken": "Sieger,",
+     "color": null,
+     "group": 2,
+     "start": 25.02,
+     "end": 25.44
+    },
+    {
+     "display": "holt",
+     "spoken": "holt",
+     "color": null,
+     "group": 3,
+     "start": 25.74,
+     "end": 26.055
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 3,
+     "start": 26.055,
+     "end": 26.359
+    },
+    {
+     "display": "Flut",
+     "spoken": "Flut",
+     "color": "r",
+     "group": 3,
+     "start": 26.359,
+     "end": 26.674
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 3,
+     "start": 26.674,
+     "end": 26.978
+    },
+    {
+     "display": "ganze",
+     "spoken": "ganze",
+     "color": null,
+     "group": 3,
+     "start": 26.978,
+     "end": 27.575
+    },
+    {
+     "display": "Geld.",
+     "spoken": "Geld.",
+     "color": null,
+     "group": 3,
+     "start": 27.575,
+     "end": 27.89
+    }
+   ],
+   "spoken": "[tense] Wer alle 99 Stimmen bekommt, gewinnt alles. Gibt es keinen Sieger, holt die Flut das ganze Geld.",
+   "start": 20.37,
+   "end": 27.89
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Sofort",
+     "spoken": "Sofort",
+     "color": null,
+     "group": 0,
+     "start": 28.31,
+     "end": 28.761
+    },
+    {
+     "display": "beginnt",
+     "spoken": "beginnt",
+     "color": null,
+     "group": 0,
+     "start": 28.761,
+     "end": 29.221
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 29.221,
+     "end": 29.446
+    },
+    {
+     "display": "Gier.",
+     "spoken": "Gier.",
+     "color": "r",
+     "group": 0,
+     "start": 29.446,
+     "end": 29.68
+    },
+    {
+     "display": "Rocco",
+     "spoken": "Rocco",
+     "color": null,
+     "group": 1,
+     "start": 29.98,
+     "end": 30.419
+    },
+    {
+     "display": "verspricht",
+     "spoken": "verspricht",
+     "color": null,
+     "group": 1,
+     "start": 30.419,
+     "end": 30.898
+    },
+    {
+     "display": "jedem",
+     "spoken": "jedem",
+     "color": null,
+     "group": 1,
+     "start": 30.898,
+     "end": 31.337
+    },
+    {
+     "display": "zehn",
+     "spoken": "zehn",
+     "color": "y",
+     "group": 2,
+     "start": 31.337,
+     "end": 31.568
+    },
+    {
+     "display": "Millionen",
+     "spoken": "Millionen",
+     "color": "y",
+     "group": 2,
+     "start": 31.568,
+     "end": 32.239
+    },
+    {
+     "display": "Euro.",
+     "spoken": "Euro.",
+     "color": null,
+     "group": 2,
+     "start": 32.239,
+     "end": 32.67
+    }
+   ],
+   "spoken": "[mischievously] Sofort beginnt die Gier. Rocco verspricht jedem zehn Millionen Euro.",
+   "start": 28.31,
+   "end": 32.67
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Kai",
+     "spoken": "Kai",
+     "color": null,
+     "group": 0,
+     "start": 33.24,
+     "end": 33.478
+    },
+    {
+     "display": "verspricht",
+     "spoken": "verspricht",
+     "color": null,
+     "group": 0,
+     "start": 33.478,
+     "end": 33.989
+    },
+    {
+     "display": "zwanzig",
+     "spoken": "zwanzig",
+     "color": "y",
+     "group": 0,
+     "start": 33.989,
+     "end": 34.475
+    },
+    {
+     "display": "Millionen.",
+     "spoken": "Millionen.",
+     "color": "y",
+     "group": 0,
+     "start": 34.475,
+     "end": 35.19
+    },
+    {
+     "display": "Doch",
+     "spoken": "Doch",
+     "color": null,
+     "group": 1,
+     "start": 35.49,
+     "end": 35.654
+    },
+    {
+     "display": "Teilen",
+     "spoken": "Teilen",
+     "color": null,
+     "group": 1,
+     "start": 35.654,
+     "end": 35.971
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 1,
+     "start": 35.971,
+     "end": 36.129
+    },
+    {
+     "display": "verboten",
+     "spoken": "verboten",
+     "color": null,
+     "group": 1,
+     "start": 36.129,
+     "end": 36.599
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 36.599,
+     "end": 36.74
+    },
+    {
+     "display": "einer",
+     "spoken": "einer",
+     "color": null,
+     "group": 2,
+     "start": 37.04,
+     "end": 37.449
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 2,
+     "start": 37.449,
+     "end": 37.658
+    },
+    {
+     "display": "beiden",
+     "spoken": "beiden",
+     "color": null,
+     "group": 2,
+     "start": 37.658,
+     "end": 38.074
+    },
+    {
+     "display": "lügt.",
+     "spoken": "lügt.",
+     "color": "r",
+     "group": 2,
+     "start": 38.074,
+     "end": 38.29
+    }
+   ],
+   "spoken": "[tense] Kai verspricht zwanzig Millionen. Doch Teilen ist verboten – einer von beiden lügt.",
+   "start": 33.24,
+   "end": 38.29
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Achtzehn",
+     "spoken": "Achtzehn",
+     "color": "p",
+     "group": 0,
+     "start": 38.86,
+     "end": 39.291
+    },
+    {
+     "display": "Stunden",
+     "spoken": "Stunden",
+     "color": "p",
+     "group": 0,
+     "start": 39.291,
+     "end": 39.714
+    },
+    {
+     "display": "später:",
+     "spoken": "später:",
+     "color": null,
+     "group": 0,
+     "start": 39.714,
+     "end": 40.13
+    },
+    {
+     "display": "Keiner",
+     "spoken": "Keiner",
+     "color": null,
+     "group": 1,
+     "start": 40.43,
+     "end": 40.847
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 1,
+     "start": 40.847,
+     "end": 41.055
+    },
+    {
+     "display": "mehr",
+     "spoken": "mehr",
+     "color": null,
+     "group": 1,
+     "start": 41.055,
+     "end": 41.271
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 1,
+     "start": 41.271,
+     "end": 41.48
+    },
+    {
+     "display": "drei",
+     "spoken": "drei",
+     "color": "r",
+     "group": 1,
+     "start": 41.48,
+     "end": 41.696
+    },
+    {
+     "display": "Stimmen.",
+     "spoken": "Stimmen.",
+     "color": null,
+     "group": 1,
+     "start": 41.696,
+     "end": 42.12
+    }
+   ],
+   "spoken": "[tense] Achtzehn Stunden später: Keiner hat mehr als drei Stimmen.",
+   "start": 38.86,
+   "end": 42.12
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 42.64,
+     "end": 42.843
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 0,
+     "start": 42.843,
+     "end": 43.053
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 0,
+     "start": 43.053,
+     "end": 43.444
+    },
+    {
+     "display": "auf.",
+     "spoken": "auf.",
+     "color": null,
+     "group": 0,
+     "start": 43.444,
+     "end": 43.64
+    },
+    {
+     "display": "Sie",
+     "spoken": "Sie",
+     "color": null,
+     "group": 1,
+     "start": 43.94,
+     "end": 44.118
+    },
+    {
+     "display": "nimmt",
+     "spoken": "nimmt",
+     "color": null,
+     "group": 1,
+     "start": 44.118,
+     "end": 44.309
+    },
+    {
+     "display": "ihre",
+     "spoken": "ihre",
+     "color": null,
+     "group": 1,
+     "start": 44.309,
+     "end": 44.653
+    },
+    {
+     "display": "Wahl-Muschel",
+     "spoken": "Wahl-Muschel",
+     "color": null,
+     "group": 1,
+     "start": 44.653,
+     "end": 45.201
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 1,
+     "start": 45.201,
+     "end": 45.36
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 45.66,
+     "end": 45.905
+    },
+    {
+     "display": "wirft",
+     "spoken": "wirft",
+     "color": "r",
+     "group": 2,
+     "start": 45.905,
+     "end": 46.167
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": "r",
+     "group": 2,
+     "start": 46.167,
+     "end": 46.412
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": "r",
+     "group": 2,
+     "start": 46.412,
+     "end": 46.656
+    },
+    {
+     "display": "Meer.",
+     "spoken": "Meer.",
+     "color": "r",
+     "group": 2,
+     "start": 46.656,
+     "end": 46.91
+    }
+   ],
+   "spoken": "[serious] Dann steht Shelly auf. Sie nimmt ihre Wahl-Muschel … und wirft sie ins Meer.",
+   "start": 42.64,
+   "end": 46.91
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Alle",
+     "spoken": "Alle",
+     "color": null,
+     "group": 0,
+     "start": 47.38,
+     "end": 47.689
+    },
+    {
+     "display": "halten",
+     "spoken": "halten",
+     "color": null,
+     "group": 0,
+     "start": 47.689,
+     "end": 48.009
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 0,
+     "start": 48.009,
+     "end": 48.169
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 48.169,
+     "end": 48.329
+    },
+    {
+     "display": "verrückt.",
+     "spoken": "verrückt.",
+     "color": "r",
+     "group": 0,
+     "start": 48.329,
+     "end": 48.66
+    },
+    {
+     "display": "Doch",
+     "spoken": "Doch",
+     "color": null,
+     "group": 1,
+     "start": 48.96,
+     "end": 49.165
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": null,
+     "group": 1,
+     "start": 49.165,
+     "end": 49.562
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 1,
+     "start": 49.562,
+     "end": 49.76
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 49.76,
+     "end": 50.143
+    },
+    {
+     "display": "Lücke",
+     "spoken": "Lücke",
+     "color": "y",
+     "group": 1,
+     "start": 50.143,
+     "end": 50.532
+    },
+    {
+     "display": "gefunden.",
+     "spoken": "gefunden.",
+     "color": null,
+     "group": 1,
+     "start": 50.532,
+     "end": 51.12
+    }
+   ],
+   "spoken": "[intrigued] Alle halten sie für verrückt. Doch Shelly hat eine Lücke gefunden.",
+   "start": 47.38,
+   "end": 51.12
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Ohne",
+     "spoken": "Ohne",
+     "color": null,
+     "group": 0,
+     "start": 51.59,
+     "end": 52.028
+    },
+    {
+     "display": "ihre",
+     "spoken": "ihre",
+     "color": null,
+     "group": 0,
+     "start": 52.028,
+     "end": 52.465
+    },
+    {
+     "display": "Muschel",
+     "spoken": "Muschel",
+     "color": null,
+     "group": 0,
+     "start": 52.465,
+     "end": 52.927
+    },
+    {
+     "display": "kann",
+     "spoken": "kann",
+     "color": null,
+     "group": 1,
+     "start": 52.927,
+     "end": 53.162
+    },
+    {
+     "display": "jeder",
+     "spoken": "jeder",
+     "color": null,
+     "group": 1,
+     "start": 53.162,
+     "end": 53.608
+    },
+    {
+     "display": "andere",
+     "spoken": "andere",
+     "color": null,
+     "group": 1,
+     "start": 53.608,
+     "end": 54.265
+    },
+    {
+     "display": "höchstens",
+     "spoken": "höchstens",
+     "color": null,
+     "group": 1,
+     "start": 54.265,
+     "end": 54.743
+    },
+    {
+     "display": "98",
+     "spoken": "98",
+     "color": "r",
+     "group": 1,
+     "start": 54.743,
+     "end": 54.945
+    },
+    {
+     "display": "Stimmen",
+     "spoken": "Stimmen",
+     "color": null,
+     "group": 1,
+     "start": 54.945,
+     "end": 55.407
+    },
+    {
+     "display": "bekommen.",
+     "spoken": "bekommen.",
+     "color": null,
+     "group": 1,
+     "start": 55.407,
+     "end": 56.08
+    },
+    {
+     "display": "Nur",
+     "spoken": "Nur",
+     "color": null,
+     "group": 2,
+     "start": 56.38,
+     "end": 56.673
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 2,
+     "start": 56.673,
+     "end": 57.26
+    },
+    {
+     "display": "kann",
+     "spoken": "kann",
+     "color": null,
+     "group": 2,
+     "start": 57.26,
+     "end": 57.563
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 2,
+     "start": 57.563,
+     "end": 57.867
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": null,
+     "group": 2,
+     "start": 57.867,
+     "end": 58.432
+    },
+    {
+     "display": "99",
+     "spoken": "99",
+     "color": "y",
+     "group": 2,
+     "start": 58.432,
+     "end": 58.694
+    },
+    {
+     "display": "holen.",
+     "spoken": "holen.",
+     "color": null,
+     "group": 2,
+     "start": 58.694,
+     "end": 59.27
+    }
+   ],
+   "spoken": "[tense] Ohne ihre Muschel kann jeder andere höchstens 98 Stimmen bekommen. Nur Shelly kann noch alle 99 holen.",
+   "start": 51.59,
+   "end": 59.27
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Heißt:",
+     "spoken": "Heißt:",
+     "color": null,
+     "group": 0,
+     "start": 59.84,
+     "end": 60.28
+    },
+    {
+     "display": "Entweder",
+     "spoken": "Entweder",
+     "color": null,
+     "group": 0,
+     "start": 60.58,
+     "end": 61.361
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": null,
+     "group": 0,
+     "start": 61.361,
+     "end": 61.888
+    },
+    {
+     "display": "gewinnt",
+     "spoken": "gewinnt",
+     "color": null,
+     "group": 0,
+     "start": 61.888,
+     "end": 62.425
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 62.425,
+     "end": 62.66
+    },
+    {
+     "display": "oder",
+     "spoken": "oder",
+     "color": null,
+     "group": 1,
+     "start": 62.84,
+     "end": 63.305
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 63.305,
+     "end": 63.546
+    },
+    {
+     "display": "Flut",
+     "spoken": "Flut",
+     "color": "r",
+     "group": 1,
+     "start": 63.546,
+     "end": 63.796
+    },
+    {
+     "display": "holt",
+     "spoken": "holt",
+     "color": null,
+     "group": 1,
+     "start": 63.796,
+     "end": 64.046
+    },
+    {
+     "display": "alles.",
+     "spoken": "alles.",
+     "color": null,
+     "group": 1,
+     "start": 64.046,
+     "end": 64.52
+    }
+   ],
+   "spoken": "[tense] Heißt: Entweder Shelly gewinnt – oder die Flut holt alles.",
+   "start": 59.84,
+   "end": 64.52
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 65.09,
+     "end": 65.355
+    },
+    {
+     "display": "drei",
+     "spoken": "drei",
+     "color": "r",
+     "group": 0,
+     "start": 65.355,
+     "end": 65.62
+    },
+    {
+     "display": "Minuten.",
+     "spoken": "Minuten.",
+     "color": "r",
+     "group": 0,
+     "start": 65.62,
+     "end": 66.37
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": null,
+     "group": 1,
+     "start": 66.67,
+     "end": 67.023
+    },
+    {
+     "display": "schreibt",
+     "spoken": "schreibt",
+     "color": null,
+     "group": 1,
+     "start": 67.023,
+     "end": 67.231
+    },
+    {
+     "display": "einen",
+     "spoken": "einen",
+     "color": "y",
+     "group": 1,
+     "start": 67.231,
+     "end": 67.578
+    },
+    {
+     "display": "Satz",
+     "spoken": "Satz",
+     "color": "y",
+     "group": 1,
+     "start": 67.578,
+     "end": 67.761
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 67.761,
+     "end": 67.931
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 1,
+     "start": 67.931,
+     "end": 68.107
+    },
+    {
+     "display": "Sand.",
+     "spoken": "Sand.",
+     "color": null,
+     "group": 1,
+     "start": 68.107,
+     "end": 68.29
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 2,
+     "start": 68.59,
+     "end": 68.841
+    },
+    {
+     "display": "plötzlich",
+     "spoken": "plötzlich",
+     "color": null,
+     "group": 2,
+     "start": 68.841,
+     "end": 69.371
+    },
+    {
+     "display": "stimmen",
+     "spoken": "stimmen",
+     "color": null,
+     "group": 2,
+     "start": 69.371,
+     "end": 69.883
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": "p",
+     "group": 2,
+     "start": 69.883,
+     "end": 70.367
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 2,
+     "start": 70.367,
+     "end": 70.619
+    },
+    {
+     "display": "sie.",
+     "spoken": "sie.",
+     "color": null,
+     "group": 2,
+     "start": 70.619,
+     "end": 70.87
+    }
+   ],
+   "spoken": "[excited] Noch drei Minuten. Shelly schreibt einen Satz in den Sand. Und plötzlich stimmen alle für sie.",
+   "start": 65.09,
+   "end": 70.87
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "Was",
+     "spoken": "Was",
+     "color": "y",
+     "group": 0,
+     "start": 71.09,
+     "end": 71.429
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": "y",
+     "group": 0,
+     "start": 71.429,
+     "end": 71.769
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": "y",
+     "group": 0,
+     "start": 71.769,
+     "end": 72.108
+    },
+    {
+     "display": "geschrieben?",
+     "spoken": "geschrieben?",
+     "color": "y",
+     "group": 0,
+     "start": 72.108,
+     "end": 73.15
+    },
+    {
+     "display": "Schreib's",
+     "spoken": "Schreib's",
+     "color": null,
+     "group": 1,
+     "start": 73.45,
+     "end": 73.653
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 73.653,
+     "end": 73.82
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 73.82,
+     "end": 73.992
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": "p",
+     "group": 1,
+     "start": 73.992,
+     "end": 74.67
+    }
+   ],
+   "spoken": "[curious] Was hat sie geschrieben? Schreib's in die Kommentare!",
+   "start": 71.09,
+   "end": 74.67
+  }
+ ]
+}

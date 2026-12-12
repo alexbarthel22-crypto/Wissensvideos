@@ -900,3 +900,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Fiktive Cartoon-Geschichte: Shelly folgt, bekommt Hütte Nr. 938, aber auf dem Schild steht „@carla.e45“; drinnen geht Licht an, eine Gestalt erscheint. Cliffhanger.
 - @carla.e45 ist ein echter Bewohner (zufällig aus einwohner.csv gewählt), im Video als „fremder Name“ auf Shellys Hütte. Hütte 938 ist Teil der Geschichte (Liste: 937 Bewohner).
 - Versprochen: **Teil 2 „morgen“** (Auflösung, wer @carla.e45 ist).
+
+## Video „Die Milliarde“ (Shelly, 12.12.) – Ordner muscheltal-muschelschatz
+- Fiktive Cartoon-Geschichte im Muschelpalast: 100 Bewohner, 1 Milliarde Euro in einer Glasvitrine, geheime Wahl mit Wahl-Muscheln, Selbstwahl und Teilen verboten, Sieg nur mit allen 99 Stimmen, sonst holt die Flut das Geld.
+- Shelly (#38 im Spiel) wirft ihre Wahl-Muschel ins Meer → nur sie kann noch 99 Stimmen bekommen; sie schreibt einen Satz in den Sand, alle stimmen für sie. Offenes Ende „Was hat sie geschrieben?“ (Kommentare).
+- Es geht im Video um Euro (Geldscheine), Muschel-Tal ist nur Kulisse. Rocco (#18) und Kai (#60) sind Story-Figuren. Kein echtes Gewinnspiel, nichts davon auf der Homepage.
+- Stimme: ElevenLabs Markus (Gemini-Tageslimit war erreicht).

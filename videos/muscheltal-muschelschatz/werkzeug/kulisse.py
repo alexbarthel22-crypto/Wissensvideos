@@ -10,6 +10,7 @@ DEFS = ('<svg width="0" height="0" style="position:absolute"><defs>'
   '<symbol id="s01-gs" viewBox="-22 -22 44 40" overflow="visible"><path d="M0,16 L-19,-4 Q-14,-20 0,-20 Q14,-20 19,-4 Z" fill="url(#s01-gg)" stroke="#8a5a08" stroke-width="2"/>'
   '<path d="M0,16 L-11,-17 M0,16 L-4,-19.5 M0,16 L4,-19.5 M0,16 L11,-17 M0,16 L-17,-9 M0,16 L17,-9" stroke="#b07a10" stroke-width="1.6"/>'
   '<path d="M-6,12 L6,12 L4,18 L-4,18Z" fill="#e0a520" stroke="#8a5a08" stroke-width="1.5"/><path d="M-9,-14 Q-4,-18 2,-17" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8" stroke-linecap="round"/></symbol>'
+  '<symbol id="s01-bn" viewBox="0 0 120 56" overflow="visible"><rect x="2" y="2" width="116" height="52" rx="3" fill="#8fd19e" stroke="#2f6b45" stroke-width="2.5"/><rect x="8" y="7" width="104" height="42" rx="2" fill="none" stroke="#4f9a68" stroke-width="1.5"/><circle cx="34" cy="28" r="12" fill="#bfe8c8" stroke="#4f9a68" stroke-width="1.5"/><text x="34" y="33" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#2f6b45">€</text><text x="98" y="22" text-anchor="middle" font-family="Lilita One" font-size="14" fill="#2f6b45">100</text><path d="M70,36 l8,-14 l8,14 l8,-14" stroke="#4f9a68" stroke-width="1.5" fill="none"/><rect x="52" y="0" width="14" height="56" fill="#f4ead2" stroke="#b9a77a" stroke-width="1.5"/></symbol><symbol id="s01-bnp" viewBox="0 0 120 56" overflow="visible"><rect x="2" y="2" width="116" height="52" rx="3" fill="#c7a6e8" stroke="#5a3a8a" stroke-width="2.5"/><rect x="8" y="7" width="104" height="42" rx="2" fill="none" stroke="#7d5bb0" stroke-width="1.5"/><circle cx="34" cy="28" r="12" fill="#e2d2f4" stroke="#7d5bb0" stroke-width="1.5"/><text x="34" y="33" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#5a3a8a">€</text><text x="98" y="22" text-anchor="middle" font-family="Lilita One" font-size="14" fill="#5a3a8a">500</text><rect x="52" y="0" width="14" height="56" fill="#f4ead2" stroke="#b9a77a" stroke-width="1.5"/></symbol><symbol id="s01-bk" viewBox="0 0 64 26" overflow="visible"><rect x="1" y="1" width="62" height="24" rx="2" fill="#a9dcb5" stroke="#2f6b45" stroke-width="2"/><path d="M3,7 H61 M3,12 H61 M3,17 H61 M3,21 H61" stroke="#e8f6ea" stroke-width="1.4"/><rect x="26" y="0" width="12" height="26" fill="#f4ead2" stroke="#b9a77a" stroke-width="1.4"/></symbol>'
   '<filter id="s01-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
   '</defs></svg>')
 
@@ -25,14 +26,25 @@ def pile(cx, base, w, h, n, seed):
         o.append((y, gs(x, y, rnd.uniform(.8, 1.15), rnd.uniform(-35, 35))))
     return ''.join(s for _, s in sorted(o))
 
+def cash(cx, base, w, h):
+    o = []; bw, bh = 64, 26; rows = int(h // (bh - 2))
+    for r in range(rows):
+        n = max(1, int((w - r * 9) // (bw - 2)))
+        x0 = cx - n * (bw - 2) / 2 + (r % 2) * 6
+        for i in range(n):
+            o.append(f'<use href="#s01-bk" x="{x0 + i*(bw-2):.0f}" y="{base - (r+1)*(bh-2):.0f}" width="{bw}" height="{bh}"/>')
+    for i in range(7):
+        o.append(f'<use href="#s01-bn" x="{cx - 170 + i*48:.0f}" y="{base - rows*(bh-2) - 30 - (i%3)*8:.0f}" width="84" height="40" transform="rotate({(-12+i*5)} {cx - 128 + i*48:.0f} {base - rows*(bh-2) - 10:.0f})"/>')
+    return ''.join(o)
+
 def cube(cx=540, base=1200, W=360, H=360, D=70, flood=False):
     """Glasvitrine (Front + Oberseite angedeutet) mit Goldberg."""
     x0, x1, top = cx - W / 2, cx + W / 2, base - H
     o = [f'<g id="s01-cube">',
-         f'<ellipse cx="{cx}" cy="{base+16}" rx="{W*.75:.0f}" ry="40" fill="#ffcf3a" opacity=".22" filter="url(#s01-glow)"/>',
+         f'<ellipse cx="{cx}" cy="{base+16}" rx="{W*.75:.0f}" ry="40" fill="#5fe08a" opacity=".22" filter="url(#s01-glow)"/>',
          f'<path d="M{x0},{base} L{x0+D},{base-D*.55} L{x1+D},{base-D*.55} L{x1},{base}Z" fill="#2a3170"/>',
          f'<rect x="{x0-14}" y="{base}" width="{W+D+28}" height="34" rx="6" fill="#151a48" stroke="#4ce0ff" stroke-width="3"/>',
-         pile(cx + D / 2, base - 4, W + D - 30, H * .78, 260, 7),
+         cash(cx + D / 2, base - 4, W + D - 40, H * .8),
          f'<rect x="{x0+D}" y="{top-D*.55}" width="{W}" height="{H}" fill="rgba(160,230,255,.06)" stroke="rgba(190,240,255,.5)" stroke-width="3"/>',
          f'<path d="M{x0},{top} L{x0+D},{top-D*.55} L{x1+D},{top-D*.55} L{x1},{top}Z" fill="rgba(190,240,255,.16)" stroke="rgba(210,245,255,.8)" stroke-width="3"/>',
          f'<path d="M{x1},{top} L{x1+D},{top-D*.55} L{x1+D},{base-D*.55} L{x1},{base}Z" fill="rgba(160,230,255,.1)" stroke="rgba(190,240,255,.6)" stroke-width="3"/>',
@@ -103,14 +115,15 @@ def world():
             + f + '</svg>')
 
 def goldwall():
-    rnd = random.Random(5); o = ['<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"><rect width="1080" height="1920" fill="#5a3a06"/>']
-    for r in range(-1, 44):
-        for c in range(-1, 17):
-            x = c * 70 + (35 if r % 2 else 0) + rnd.uniform(-6, 6); y = r * 46 + rnd.uniform(-5, 5)
-            o.append(gs(x, y, 1.7, rnd.uniform(-25, 25)))
+    rnd = random.Random(5); o = ['<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"><rect width="1080" height="1920" fill="#1f4a30"/>']
+    for r in range(-1, 38):
+        for c in range(-1, 10):
+            x = c * 122 + (61 if r % 2 else 0) + rnd.uniform(-4, 4); y = r * 54 + rnd.uniform(-3, 3)
+            sym = '#s01-bnp' if rnd.random() < .22 else '#s01-bn'
+            o.append(f'<use href="{sym}" x="{x:.0f}" y="{y:.0f}" width="120" height="56" transform="rotate({rnd.uniform(-4,4):.1f} {x+60:.0f} {y+28:.0f})"/>')
     for i in range(16):
         o.append(f'<g class="tw" transform="translate({rnd.uniform(60,1020):.0f},{rnd.uniform(100,1820):.0f})"><path d="M0,-22 L5,-5 L22,0 L5,5 L0,22 L-5,5 L-22,0 L-5,-5Z" fill="#fff"/></g>')
-    o.append('<rect width="1080" height="1920" fill="url(#s01-gv)"/><defs><radialGradient id="s01-gv" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs></svg>')
+    o.append('<rect width="1080" height="1920" fill="url(#s01-gv)"/><defs><radialGradient id="s01-gv" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs></svg>')
     return ''.join(o)
 
 def sea():
