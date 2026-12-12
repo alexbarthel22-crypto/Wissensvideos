@@ -1,0 +1,88 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
+    #s01-stage { position: absolute; inset: 0; overflow: hidden; background: #070814; }
+    .c { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; text-align: center; }
+    .glow1 { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; filter: blur(60px); opacity: .55; }
+    .grid { position: absolute; left: -200px; right: -200px; bottom: -120px; height: 760px; transform: perspective(700px) rotateX(62deg); transform-origin: 50% 100%;
+      background-image: linear-gradient(rgba(140,90,255,.55) 2px, transparent 2px), linear-gradient(90deg, rgba(140,90,255,.55) 2px, transparent 2px); background-size: 90px 90px; mask-image: linear-gradient(transparent, #000 35%); -webkit-mask-image: linear-gradient(transparent, #000 35%); }
+    .pill { top: 210px; padding: 12px 30px 14px; border-radius: 999px; border: 3px solid #ff3d6e; color: #ff6b8e; font: 800 34px/1 system-ui, sans-serif; letter-spacing: .14em; background: rgba(255,61,110,.12); box-shadow: 0 0 30px rgba(255,61,110,.55), inset 0 0 20px rgba(255,61,110,.25); }
+    .ttl { top: 290px; font: 400 205px/.9 "Anton", sans-serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 40px rgba(160,110,255,.7); }
+    .ttl b { font-weight: 400; display: block; background: linear-gradient(90deg,#7cf3ff,#b78cff 50%,#ff6bd6); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 26px rgba(183,140,255,.8)); }
+    .sub { top: 680px; font: 700 38px system-ui, sans-serif; color: #c9c6ff; letter-spacing: .04em; }
+    .ph { position: absolute; left: 345px; top: 760px; width: 390px; height: 560px; border-radius: 48px; padding: 10px; background: linear-gradient(140deg,#7cf3ff,#b78cff,#ff6bd6); box-shadow: 0 0 60px rgba(183,140,255,.6); }
+    .ph .in { position: absolute; inset: 10px; border-radius: 40px; overflow: hidden; background: #000; }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ring { position: absolute; left: 540px; top: 1040px; width: 600px; height: 600px; margin: -300px 0 0 -300px; border-radius: 50%; border: 3px solid rgba(124,243,255,.6); }
+    .lab { top: 1370px; font: 700 36px system-ui, sans-serif; color: #c9c6ff; }
+    .msg { top: 1428px; padding: 22px 46px 26px; border-radius: 40px 40px 10px 40px; background: linear-gradient(135deg,#8b5cff,#ff4fae); color: #fff; font: 900 72px/1 system-ui, sans-serif; box-shadow: 0 0 40px rgba(255,79,174,.55); }
+    .dots { top: 1445px; padding: 26px 34px; border-radius: 40px 40px 10px 40px; background: rgba(255,255,255,.12); display: flex; gap: 12px; border: 2px solid rgba(255,255,255,.25); }
+    .dots i { width: 20px; height: 20px; border-radius: 50%; background: #c9c6ff; display: block; }
+    .rew { top: 1590px; display: flex; align-items: center; gap: 22px; padding: 18px 30px 18px 22px; border-radius: 28px; background: rgba(20,18,48,.85); border: 2px solid rgba(255,214,90,.7); box-shadow: 0 0 40px rgba(255,214,90,.35); overflow: hidden; }
+    .rew .ic { position: relative; width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(140deg,#ffd65a,#ff9d3c); display: grid; place-items: center; font-size: 50px; box-shadow: 0 0 26px rgba(255,214,90,.7); }
+    .rew .tx { text-align: left; color: #fff; font: 900 42px/1.1 system-ui, sans-serif; }
+    .rew .tx small { display: block; font: 700 26px system-ui, sans-serif; color: #ffd65a; margin-top: 4px; letter-spacing: .02em; }
+    .rew::after { content: ""; position: absolute; top: 0; left: 0; width: 30%; height: 100%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); transform: translateX(var(--gl,-200%)) skewX(-20deg); }
+    .pt { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #b78cff; box-shadow: 0 0 12px #b78cff; }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip" data-start="0" data-duration="9" data-track-index="0">
+      <div id="s01-g1" class="glow1" style="left:-400px;top:-300px;background:#5b2bd6"></div>
+      <div id="s01-g2" class="glow1" style="left:420px;top:900px;background:#c2187f"></div>
+      <div class="grid" id="s01-grid"></div>
+      <div id="s01-pts"></div>
+      <div id="s01-pill" class="c pill">⚠️ DRINGEND</div>
+      <div id="s01-t" class="c ttl">TESTER<b>GESUCHT</b></div>
+      <div id="s01-sub" class="c sub">Letzter Test vor dem Release 🚀</div>
+      <div id="s01-ring" class="ring"></div>
+      <div id="s01-ph" class="ph"><div class="in"><img id="s01-img" src="assets/img/a001.jpg"></div></div>
+      <div id="s01-lab" class="c lab">💬 Schreib mir privat:</div>
+      <div id="s01-dots" class="c dots"><i></i><i></i><i></i></div>
+      <div id="s01-msg" class="c msg">Ich will testen</div>
+      <div id="s01-rew" class="c rew"><div class="ic" id="s01-ic">🔒</div><div class="tx">Geheimer Erfolg<small>nur für Tester · zum Spielstart</small></div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true }), D = 9;
+      const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+      // Hintergrund: wandernde Lichtflecken, laufendes Gitter, aufsteigende Lichtpunkte
+      tl.fromTo("#s01-g1", { x: 0, y: 0 }, { x: 260, y: 220, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s01-g2", { x: 0, y: 0 }, { x: -300, y: -160, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s01-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 450px", duration: D, ease: "none" }, 0);
+      const pts = document.querySelector("#s01-pts"), r = rng(7);
+      for (let i = 0; i < 26; i++) { const e = document.createElement("div"); e.className = "pt"; e.style.left = (r() * 1080) + "px"; e.style.top = (600 + r() * 1300) + "px"; e.style.opacity = .3 + r() * .6; pts.appendChild(e);
+        tl.fromTo(e, { y: 0 }, { y: -500 - r() * 500, duration: D, ease: "none" }, 0); }
+      // Bild im Handy: echtes Spiel, 20 Bilder/s
+      const img = document.querySelector("#s01-img");
+      for (let k = 0, t = 0; t < D; k++, t += 0.05) tl.set(img, { attr: { src: "assets/img/a" + String((k % 56) + 1).padStart(3, "0") + ".jpg" } }, t);
+      // 1) „DRINGEND“ blinkt, Titel mit Glitch
+      tl.fromTo("#s01-pill", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: .3 }, 0.05);
+      tl.to("#s01-pill", { opacity: .45, duration: .35, yoyo: true, repeat: 23, ease: "steps(1)" }, 0.5);
+      tl.fromTo("#s01-t", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .5, ease: "expo.out" }, 0.15);
+      for (const t0 of [0.7, 2.9, 5.6]) { tl.to("#s01-t", { x: -14, skewX: 8, duration: .05 }, t0); tl.to("#s01-t", { x: 10, skewX: -6, duration: .05 }, t0 + .05); tl.to("#s01-t", { x: 0, skewX: 0, duration: .06 }, t0 + .1); }
+      tl.fromTo("#s01-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35 }, 0.55);
+      // 2) Handy schwebt hoch, Ring pulsiert
+      tl.fromTo("#s01-ph", { y: 500, opacity: 0, rotationY: 30 }, { y: 0, opacity: 1, rotationY: 0, duration: .8, ease: "expo.out" }, 0.6);
+      tl.to("#s01-ph", { y: -16, rotation: 1.5, duration: 1.5, yoyo: true, repeat: 4, ease: "sine.inOut" }, 1.4);
+      for (const t0 of [1.0, 2.6, 4.2, 5.8, 7.4]) tl.fromTo("#s01-ring", { scale: .6, opacity: .9 }, { scale: 1.35, opacity: 0, duration: 1.4, ease: "power2.out", immediateRender: false }, t0);
+      tl.set("#s01-ring", { opacity: 0 }, 0);
+      // 3) Chat: Tipp-Punkte, dann Nachricht
+      tl.fromTo("#s01-lab", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .3 }, 2.2);
+      tl.fromTo("#s01-dots", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2)" }, 2.5);
+      document.querySelectorAll("#s01-dots i").forEach((d, k) => tl.fromTo(d, { y: 0 }, { y: -10, duration: .17, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.6 + k * .1));
+      tl.to("#s01-dots", { opacity: 0, scale: .6, duration: .15 }, 3.25);
+      tl.fromTo("#s01-msg", { opacity: 0, scale: .4, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .4, ease: "back.out(2.4)" }, 3.3);
+      tl.to("#s01-msg", { scale: 1.05, duration: .5, yoyo: true, repeat: 9, ease: "sine.inOut" }, 3.9);
+      // 4) Belohnung: Karte gleitet rein, Schloss springt auf, Glanz
+      tl.fromTo("#s01-rew", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .45, ease: "expo.out" }, 4.8);
+      const ic = document.querySelector("#s01-ic");
+      tl.to(ic, { rotation: -15, duration: .1, yoyo: true, repeat: 3 }, 5.4);
+      tl.set(ic, { textContent: "🏆" }, 5.8);
+      tl.fromTo(ic, { scale: .3 }, { scale: 1, duration: .45, ease: "back.out(3)", immediateRender: false }, 5.8);
+      const rw = document.querySelector("#s01-rew");
+      for (const t0 of [6.1, 7.4]) tl.fromTo(rw, { "--gl": "-200%" }, { "--gl": "500%", duration: .8, ease: "power2.inOut", immediateRender: false }, t0);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
