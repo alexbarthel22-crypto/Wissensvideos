@@ -1,10 +1,10 @@
 # Die Milliarde – Beschreibung
 
-1 Milliarde Euro 💶 100 Leute. Nur einer darf sie behalten.
+1 Milliarde Euro 💶 99 gierige Bewohner – und Shelly. Nur einer darf das Geld behalten.
 
 Für sich selbst stimmen? Verboten. Teilen? Verboten. Dann wirft Shelly ihr Tablet ins Meer … 🌊
 
-Was hat sie in den Sand geschrieben? 👇
+Was hat sie auf die Glasvitrine geschrieben? 👇
 
 #storytime #spieltheorie #rätsel #muscheltal #fyp
 

@@ -4,8 +4,11 @@ from figuren import O, eyes, mouths, arm, leg
 
 def extras(k, brow='#2a1a2e', w=6):
     # Grinsen mit Zähnen, Brauen, Schweißtropfen
-    return (f'<g id="s01-{k}-mg" opacity="0"><path d="M44,82 Q60,100 76,82 Z" fill="#fff" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>'
-            f'<path d="M50,84 L50,90 M56,85 L56,93 M62,85 L62,93 M68,84 L68,90" stroke="{O}" stroke-width="1.6"/></g>'
+    return (f'<g id="s01-{k}-mg" opacity="0"><clipPath id="s01-{k}-mc"><path d="M44,82 Q60,100 76,82 Z"/></clipPath>'
+            f'<path d="M44,82 Q60,100 76,82 Z" fill="#7a1f35"/>'
+            f'<g clip-path="url(#s01-{k}-mc)"><rect x="40" y="80" width="40" height="8.5" fill="#fff"/><ellipse cx="60" cy="97" rx="9" ry="5" fill="#ff7a8a"/>'
+            f'<path d="M50,81 L50,88.5 M55,81 L55,88.5 M60,81 L60,88.5 M65,81 L65,88.5 M70,81 L70,88.5" stroke="#c9c9d6" stroke-width="1.2"/></g>'
+            f'<path d="M44,82 Q60,100 76,82 Z" fill="none" stroke="{O}" stroke-width="3" stroke-linejoin="round"/></g>'
             f'<path id="s01-{k}-bl" d="M38,46 Q46,41 54,45" stroke="{brow}" stroke-width="{w}" stroke-linecap="round" fill="none"/>'
             f'<path id="s01-{k}-br" d="M66,45 Q74,41 82,46" stroke="{brow}" stroke-width="{w}" stroke-linecap="round" fill="none"/>'
             f'<path id="s01-{k}-sw" d="M92,40 Q100,54 96,60 Q90,64 87,58 Q86,50 92,40Z" fill="#8fd8ff" stroke="{O}" stroke-width="2" opacity="0"/>')

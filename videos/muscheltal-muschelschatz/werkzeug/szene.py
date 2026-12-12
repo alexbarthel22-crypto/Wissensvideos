@@ -15,7 +15,7 @@ def w(lid, word, k=0):
     return round(r[min(k, len(r)-1)] if r else L[lid]['start'], 3)
 
 D = dict(L={k: [st(k), en(k)] for k in L}, end=en('L14'),
-  hundert=w('L1', '100'), einer=w('L1', 'einer'), eing=w('L2', 'eingesperrt'),
+  hundert=w('L1', '99'), einer=w('L1', 'einer'), eing=w('L2', 'eingesperrt'),
   wm=w('L3', 'tablet'), geh=w('L3', 'geheim'), selbst=w('L4', 'selbst'), verb=w('L4', 'verboten'), teil=w('L4', 'teilen'), auch=w('L4', 'auch'),
   n99=w('L5', '99'), kein=w('L5', 'keinen'), flut=w('L5', 'flut'),
   gier=w('L6', 'gier'), rocco=w('L6', 'rocco'), zehn=w('L6', 'zehn'),
@@ -32,7 +32,8 @@ SHELL = ('<svg viewBox="0 0 60 84" width="84" height="118"><rect x="2" y="2" wid
          '<rect x="7" y="9" width="46" height="62" rx="3" fill="#ff6fae"/><rect x="7" y="9" width="46" height="12" fill="#e0508e"/>'
          + ''.join(f'<rect x="{10+c*14}" y="{25+r*15}" width="11" height="11" rx="2" fill="#fff"/>' for r in range(3) for c in range(3)) +
          '<circle cx="30" cy="77" r="2.5" fill="#555"/><path d="M12,12 L24,12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>')
-HAND = ('<svg viewBox="0 0 400 520" width="400" height="520"><path d="M120,40 L150,30 L330,470 L300,482Z" fill="#9c6a3a" stroke="#4a2c14" stroke-width="6"/>'
+HAND = ('<svg viewBox="0 0 400 520" width="400" height="520"><path d="M120,40 L150,30 L322,450 L292,462Z" fill="#20212e" stroke="#0c0c14" stroke-width="6"/>'
+        '<path d="M292,462 L322,450 L330,480 L312,488Z" fill="#ff2d6a" stroke="#0c0c14" stroke-width="5"/><path d="M128,60 L150,52 L186,140 L164,148Z" fill="#ff2d6a"/>'
         '<rect x="170" y="250" width="200" height="300" rx="60" fill="#ff6fae" stroke="#2a1a2e" stroke-width="7" transform="rotate(-24 270 400)"/>'
         '<ellipse cx="200" cy="230" rx="78" ry="70" fill="#ffd9b8" stroke="#2a1a2e" stroke-width="7"/>'
         '<path d="M140,200 Q120,170 150,160 M150,240 Q118,226 130,208" stroke="#2a1a2e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>')
@@ -47,7 +48,7 @@ CSS = r'''  <style>
     .vg { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,10,.6)); }
     .dim { position:absolute; inset:0; background:rgba(4,6,30,.55); opacity:0; }
     .c { position:absolute; opacity:0; font-family:"Lilita One",sans-serif; color:#fff; text-align:center; }
-    .big { left:60px; right:60px; top:640px; padding:34px 20px 40px; border-radius:40px; background:rgba(10,14,50,.82); box-shadow:0 0 0 6px #ffcf3a, 0 0 80px rgba(255,200,60,.55), 0 24px 60px rgba(0,0,0,.6); }
+    .big { left:60px; right:60px; top:250px; padding:34px 20px 40px; border-radius:40px; background:rgba(10,14,50,.82); box-shadow:0 0 0 6px #ffcf3a, 0 0 80px rgba(255,200,60,.55), 0 24px 60px rgba(0,0,0,.6); }
     .big i { display:block; font-style:normal; font-size:200px; line-height:.95; color:#ffe14a; text-shadow:0 10px 0 #8a5a08, 0 0 50px rgba(255,200,60,.9); -webkit-text-stroke:6px #5a3a06; }
     .big b { display:block; font-weight:400; font-size:122px; line-height:1; white-space:nowrap; color:#ffe14a; text-shadow:0 8px 0 #8a5a08, 0 0 40px rgba(255,200,60,.8); -webkit-text-stroke:5px #5a3a06; }
     .big span { display:inline-block; margin-top:14px; padding:10px 34px 16px; border-radius:22px; background:#e8143f; font-size:60px; box-shadow:0 0 0 5px #ffcf3a; }
@@ -104,10 +105,10 @@ CSS = r'''  <style>
     .vc .d { font-size:170px; line-height:1; font-variant-numeric:tabular-nums; }
     .vc .bar { margin:16px 20px 6px; height:30px; border-radius:15px; background:#2c357e; overflow:hidden; } .vc .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#ffcf3a,#3dfa95); }
     .vc small { font-size:38px; color:#9fb4ff; }
-    .wn { left:50%; top:900px; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; padding:12px 46px 18px; border-radius:28px; background:#1fa35a; font-size:86px; box-shadow:0 0 0 7px #fff, 0 20px 40px rgba(0,0,0,.5); }
+    .wn { left:50%; top:900px; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; padding:12px 46px 18px; border-radius:28px; background:#1fa35a; font-size:72px; box-shadow:0 0 0 7px #fff, 0 20px 40px rgba(0,0,0,.5); }
     .qq { left:60px; right:60px; top:270px; font-size:96px; line-height:1.02; color:#fff; text-shadow:0 6px 0 #000, 0 0 30px rgba(0,0,0,.6); -webkit-text-stroke:3px #000; }
     .qq span { color:#ffe14a; }
-    .km { left:50%; top:1150px; font-size:44px !important; transform:translateX(-50%); white-space:nowrap; padding:14px 36px 18px; border-radius:26px; background:#fe2c55; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.5); }
+    .km { display:none; left:50%; top:1150px; font-size:44px !important; transform:translateX(-50%); white-space:nowrap; padding:14px 36px 18px; border-radius:26px; background:#fe2c55; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.5); }
     .sp { position:absolute; left:540px; font-size:70px; opacity:0; }
   </style>'''
 
@@ -135,7 +136,7 @@ def html():
       <div class="vg"></div>
     </div>
     <div id="s01-big" class="c big"><b>1.000.000.000</b><i>EURO</i><span>💶 EINE MILLIARDE</span></div>
-    <div id="s01-hb" class="c pill" style="top:330px;background:#141a52;box-shadow:0 0 0 6px #4ce0ff,0 14px 34px rgba(0,0,0,.5)">👥 100 BEWOHNER</div>
+    <div id="s01-hb" class="c pill" style="top:330px;background:#141a52;box-shadow:0 0 0 6px #4ce0ff,0 14px 34px rgba(0,0,0,.5)">😈 99 GIERIGE BEWOHNER</div>
     <div id="s01-n1" class="c pill" style="top:330px;background:#ffcf3a;color:#2a1a2e">☝️ NUR 1 GEWINNT</div>
     <div id="s01-tm" class="c panel tm" style="top:420px"><h4>NOCH</h4><div class="d" id="s01-tmd">24:00:00</div><small>🔒 IM MUSCHELPALAST EINGESPERRT</small></div>
     <div id="s01-tab" class="c tab"><h4>📱 GEHEIME WAHL</h4><div class="g">{tab}</div><div class="ft" id="s01-ft">STIMME ABGEBEN</div></div>
@@ -192,11 +193,11 @@ def html():
       const SPLIT = (k, side, t) => ACT(k, t, (side ? 780 : 300) - 60 * 4, 800 - 62 * 4, 4, .03);
       {F.JS}
       // ---------- L1: Hook – Goldmuscheln ----------
-      SHOT("#s01-gold", 0); tl.fromTo("#s01-gcam", {{ scale: 1.25, x: -135, y: -240 }}, {{ scale: 1.05, x: -27, y: -48, duration: D.hundert, ease: "power1.out" }}, 0);
-      tl.fromTo(".tw", {{ scale: 0, rotation: 0 }}, {{ scale: 1, rotation: 90, duration: .35, yoyo: true, repeat: 1, stagger: {{ each: .22, repeat: -1, repeatDelay: 1.2 }}, svgOrigin: "0 0" }}, 0);
+      SHOT("#s01-world", 0); CAM("#s01-cam", 0, 1.75, 575, 1020, 0, 1300); CAM("#s01-cam", 0, 1.55, 575, 1020, D.hundert, 1300, "sine.out");
+      tl.fromTo("#s01-glint", {{ attr: {{ transform: "translate(-300,0) skewX(-20)" }} }}, {{ attr: {{ transform: "translate(700,0) skewX(-20)" }}, duration: 1.4, ease: "power2.inOut", repeat: 30, repeatDelay: 2.2, immediateRender: false }}, .3);
       SLAM("#s01-big", 0); FLASH(0, .6); SHAKE(.05); PULSE("#s01-big b", .5, 3);
       OUT("#s01-big", D.hundert);
-      SHOT("#s01-world", D.hundert); CAM("#s01-cam", D.hundert, 1.12, 540, 1050, 0, 960); CAM("#s01-cam", D.hundert, 1.0, 540, 960, D.einer - D.hundert, 960, "sine.out");
+      CAM("#s01-cam", D.hundert, 1.0, 540, 960, .7, 960, "power2.inOut");
       IN("#s01-hb", D.hundert + .05); OUT("#s01-hb", D.einer);
       CAM("#s01-cam", D.einer, 2.3, 620, 1000, .45, 1000, "power3.in"); SLAM("#s01-n1", D.einer + .1); FLASH(D.einer + .4, .3);
       OUT("#s01-n1", D.L.L2[0]);
@@ -291,7 +292,7 @@ def html():
       SPLIT("R", 0, D.L.L12[0]); SPLIT("K", 1, D.L.L12[0]); FACE("R", "mf", D.L.L12[0]); FACE("K", "mf", D.L.L12[0]); BROW("R", 22, D.L.L12[0]); BROW("K", 22, D.L.L12[0]);
       LOOK("R", 0, 0, D.L.L12[0]); LOOK("K", 0, 0, D.L.L12[0]); SWEAT("R", D.entw, D.L.L13[0]);
       SLAM("#s01-fw2", D.flut12 - .1); SHAKE(D.flut12); OUT("#s01-fw2", D.L.L13[0]);
-      // ---------- L13: 3 Minuten / Sand / Abstimmung ----------
+      // ---------- L13: 3 Minuten / Glasvitrine / Abstimmung ----------
       HIDE(D.L.L13[0], ["R", "K"]); DIM(D.L.L13[0], .4);
       SLAM("#s01-f3", D.L.L13[0]); COUNT("#s01-f3d", 180, 176, D.L.L13[0] + .2, 4, v => "00:0" + Math.floor(Math.round(v) / 60) + ":" + String(Math.round(v) % 60).padStart(2, "0"));
       OUT("#s01-f3", D.schreibt - .1);

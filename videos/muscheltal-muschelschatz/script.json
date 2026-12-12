@@ -33,114 +33,100 @@
    "lines": [
     {
      "id": "L1",
-     "text": "*y:Eine *y:Milliarde Euro. / 100 Bewohner von Muschel-Tal. / Und nur *r:einer darf sie behalten.",
+     "text": "*y:Eine *y:Milliarde Euro. / *r:99 gierige Bewohner – und Shelly. / Doch nur *r:einer darf das Geld behalten.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.3,
-     "tag": "[dramatic]"
+     "pause": 0.3
     },
     {
      "id": "L2",
      "text": "Alle werden *r:24 *r:Stunden / im Muschelpalast eingesperrt.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.25,
-     "tag": "[tense]"
+     "pause": 0.25
     },
     {
      "id": "L3",
      "text": "Die Regeln: / Jeder bekommt *y:ein *y:Tablet. / Die Wahl ist *p:geheim.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.2,
-     "tag": "[tense]"
+     "pause": 0.2
     },
     {
      "id": "L4",
      "text": "Für sich selbst stimmen? / *r:Verboten. / Das Geld teilen? / *r:Auch *r:verboten.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.2,
-     "tag": "[tense]"
+     "pause": 0.2
     },
     {
      "id": "L5",
      "text": "Wer alle *y:99 Stimmen bekommt, / gewinnt alles. / Gibt es keinen Sieger, / holt die *r:Flut das ganze Geld.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.35,
-     "tag": "[tense]"
+     "pause": 0.35
     },
     {
      "id": "L6",
      "text": "Sofort beginnt die *r:Gier. / Rocco verspricht jedem / *y:zehn *y:Millionen Euro.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.2,
-     "tag": "[mischievously]"
+     "pause": 0.2
     },
     {
      "id": "L7",
      "text": "Kai verspricht *y:zwanzig *y:Millionen. / Doch Teilen ist verboten – / einer von beiden *r:lügt.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.35,
-     "tag": "[tense]"
+     "pause": 0.35
     },
     {
      "id": "L8",
      "text": "*p:Achtzehn *p:Stunden später: / Keiner hat mehr als *r:drei Stimmen.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.35,
-     "tag": "[tense]"
+     "pause": 0.35
     },
     {
      "id": "L9",
      "text": "Dann steht *p:Shelly auf. / Sie nimmt ihr Tablet … / und *r:wirft *r:es *r:ins *r:Meer.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.3,
-     "tag": "[serious]"
+     "pause": 0.3
     },
     {
      "id": "L10",
      "text": "Alle halten sie für *r:verrückt. / Doch Shelly hat eine *y:Lücke gefunden.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.25,
-     "tag": "[intrigued]"
+     "pause": 0.25
     },
     {
      "id": "L11",
      "text": "Ohne ihr Tablet / kann jeder andere höchstens *r:98 Stimmen bekommen. / Nur *p:Shelly kann noch alle *y:99 holen.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.25,
-     "tag": "[tense]"
+     "pause": 0.25
     },
     {
      "id": "L12",
      "text": "Heißt: Entweder Shelly gewinnt – / oder die *r:Flut holt alles.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.35,
-     "tag": "[tense]"
+     "pause": 0.35
     },
     {
      "id": "L13",
-     "text": "Noch *r:drei *r:Minuten. / Shelly schreibt *y:einen *y:Satz in den Sand. / Und plötzlich stimmen *p:alle für sie.",
+     "text": "Noch *r:drei *r:Minuten. / Shelly schreibt *y:einen *y:Satz auf die Glasvitrine. / Und plötzlich stimmen *p:alle für sie.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "pause": 0.35,
-     "tag": "[excited]"
+     "pause": 0.35
     },
     {
      "id": "L14",
      "text": "*y:Was *y:hat *y:sie *y:geschrieben? / Schreib's in die *p:Kommentare!",
      "speed": 1.1,
-     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
-     "tag": "[curious]"
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
     }
    ],
    "sfx": [
@@ -161,7 +147,7 @@
     },
     {
      "name": "whoosh-short",
-     "at": "L1:100",
+     "at": "L1:99",
      "volume": 0.4
     },
     {
@@ -217,7 +203,7 @@
     {
      "name": "amb_wellen",
      "at": "L5:keinen",
-     "volume": 0.5
+     "volume": 0.15
     },
     {
      "name": "impact-bass-1",
@@ -272,7 +258,7 @@
     {
      "name": "amb_wellen",
      "at": "L9:wirft",
-     "volume": 0.45
+     "volume": 0.15
     },
     {
      "name": "impact-bass-1",
@@ -315,11 +301,6 @@
      "volume": 0.45
     },
     {
-     "name": "amb_strand",
-     "at": "L13:schreibt",
-     "volume": 0.3
-    },
-    {
      "name": "whoosh-short",
      "at": "L13:plötzlich",
      "volume": 0.35
@@ -348,6 +329,11 @@
      "name": "fs_pop",
      "at": "L14:Kommentare!",
      "volume": 0.4
+    },
+    {
+     "name": "whoosh-short",
+     "at": "L13:schreibt",
+     "volume": 0.3
     }
    ]
   }

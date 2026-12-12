@@ -44,12 +44,16 @@ def cube(cx=540, base=1200, W=360, H=360, D=70, flood=False):
          f'<ellipse cx="{cx}" cy="{base+16}" rx="{W*.75:.0f}" ry="40" fill="#5fe08a" opacity=".22" filter="url(#s01-glow)"/>',
          f'<path d="M{x0},{base} L{x0+D},{base-D*.55} L{x1+D},{base-D*.55} L{x1},{base}Z" fill="#2a3170"/>',
          f'<rect x="{x0-14}" y="{base}" width="{W+D+28}" height="34" rx="6" fill="#151a48" stroke="#4ce0ff" stroke-width="3"/>',
-         cash(cx + D / 2, base - 4, W + D - 40, H * .8),
+         cash(cx + D / 2, base - 4, W + D - 30, H * .9),
          f'<rect x="{x0+D}" y="{top-D*.55}" width="{W}" height="{H}" fill="rgba(160,230,255,.06)" stroke="rgba(190,240,255,.5)" stroke-width="3"/>',
          f'<path d="M{x0},{top} L{x0+D},{top-D*.55} L{x1+D},{top-D*.55} L{x1},{top}Z" fill="rgba(190,240,255,.16)" stroke="rgba(210,245,255,.8)" stroke-width="3"/>',
          f'<path d="M{x1},{top} L{x1+D},{top-D*.55} L{x1+D},{base-D*.55} L{x1},{base}Z" fill="rgba(160,230,255,.1)" stroke="rgba(190,240,255,.6)" stroke-width="3"/>',
          f'<rect id="s01-glass" x="{x0}" y="{top}" width="{W}" height="{H}" fill="rgba(170,235,255,.12)" stroke="rgba(220,250,255,.95)" stroke-width="4"/>',
          f'<path d="M{x0+30},{top+20} L{x0+90},{top+20} L{x0+20},{base-40}Z" fill="#fff" opacity=".12"/>',
+         f'<clipPath id="s01-gc"><rect x="{x0}" y="{top}" width="{W}" height="{H}"/></clipPath><g clip-path="url(#s01-gc)"><rect id="s01-glint" x="{x0-160}" y="{top-60}" width="70" height="{H+120}" fill="#fff" opacity=".35" transform="translate(-300,0) skewX(-20)"/></g>',
+         ''.join(f'<rect x="{px-7}" y="{top-6}" width="14" height="{H+8}" rx="4" fill="url(#s01-gpost)" stroke="#5a3a06" stroke-width="2"/>' for px in (x0, x1)),
+         f'<rect x="{x0-12}" y="{top-14}" width="{W+24}" height="16" rx="5" fill="url(#s01-gpost)" stroke="#5a3a06" stroke-width="2"/>',
+         f'<linearGradient id="s01-gpost" x1="0" x2="1"><stop offset="0" stop-color="#8a5a08"/><stop offset=".45" stop-color="#ffe9a0"/><stop offset="1" stop-color="#b07a14"/></linearGradient>',
          f'<path d="M{x1-70},{top+30} L{x1-50},{top+30} L{x1-130},{base-20} L{x1-150},{base-20}Z" fill="#fff" opacity=".08"/>',
          '</g>']
     return ''.join(o)
@@ -153,17 +157,21 @@ def sea():
     return ''.join(o)
 
 def sand():
+    """Nahaufnahme der Glasvitrine (voller Geld) – Shelly schreibt mit Marker aufs Glas."""
     rnd = random.Random(4)
     o = ['<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"><defs>'
-         '<radialGradient id="s01-sd" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#f3d9a0"/><stop offset="1" stop-color="#b8925a"/></radialGradient></defs>'
-         '<rect width="1080" height="1920" fill="url(#s01-sd)"/>']
-    for i in range(900):
-        o.append(f'<circle cx="{rnd.uniform(0,1080):.0f}" cy="{rnd.uniform(0,1920):.0f}" r="{rnd.uniform(1,3):.1f}" fill="{rnd.choice(["#d4b277","#fff2cc","#a8834c"])}" opacity=".7"/>')
-    for x, y, r in [(170, 380, 20), (880, 1560, -30), (250, 1450, 50)]:
-        o.append(gs(x, y, 2.2, r, .9))
-    # Kritzel (unleserlich), wird per stroke-dashoffset gezeichnet
+         '<linearGradient id="s01-gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0ff" stop-opacity=".22"/><stop offset=".5" stop-color="#bff0ff" stop-opacity=".06"/><stop offset="1" stop-color="#bff0ff" stop-opacity=".18"/></linearGradient>'
+         '<radialGradient id="s01-gv2" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient></defs>'
+         '<rect width="1080" height="1920" fill="#16301f"/>']
+    for r in range(-1, 24):
+        for c in range(-1, 6):
+            x = c * 210 + (105 if r % 2 else 0) + rnd.uniform(-6, 6); y = r * 84 + rnd.uniform(-4, 4)
+            o.append(f'<use href="#s01-bk" x="{x:.0f}" y="{y:.0f}" width="212" height="86"/>')
+    o.append('<rect width="1080" height="1920" fill="#0a1430" opacity=".28"/><rect width="1080" height="1920" fill="url(#s01-gl)"/>')
+    o.append('<path d="M-40,0 L260,0 L-40,700Z" fill="#fff" opacity=".10"/><path d="M700,1920 L1080,1100 L1080,1300 L820,1920Z" fill="#fff" opacity=".07"/>')
+    o.append('<rect x="0" y="0" width="1080" height="34" fill="url(#s01-gpost)"/><rect x="0" y="1886" width="1080" height="34" fill="url(#s01-gpost)"/>')
+    o.append('<rect width="1080" height="1920" fill="url(#s01-gv2)"/>')
     o.append('<path id="s01-scr" d="M150,900 q20,-60 40,0 t40,0 q15,-80 30,-10 t30,10 q20,-40 40,0 q10,-70 25,-5 t35,5 q25,-50 45,0 t40,0 q15,-60 30,-5 t35,5 q20,-45 40,0 t45,0 q15,-70 30,-10 t35,10 q20,-40 40,0 t40,0" '
-             'stroke="#7a5a2c" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2200" stroke-dashoffset="2200"/>')
-    o.append('<path d="M150,906 q20,-60 40,0 t40,0" stroke="#fff2cc" stroke-width="4" fill="none" opacity="0"/>')
+             'stroke="#ff2d6a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2200" stroke-dashoffset="2200" style="filter:drop-shadow(0 0 10px rgba(255,45,106,.8))"/>')
     o.append('</svg>')
     return ''.join(o)
