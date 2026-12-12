@@ -896,6 +896,10 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Nachrichten-Format („INSEL-NEWS 24“, fiktiver Sender). 937 Bewohner laut `einwohner.csv` (506 Haupt-Insel + 431 Kokos-Küste), also 63 Plätze bis 1.000.
 - Live-Schalte zeigt die Platzhalter-Hütte mit leerem Schild („@???“) neben der Strandvilla, keine echte freie Hausnummer.
 
+## Story „Letzter Test – Tester gesucht“ (12.12., `videos/muscheltal-story-letzter-test/`)
+- Aussagen: „🚨 LETZTER TEST! Tester gesucht!“ – bevor Muschel-Tal bei 1.000 Bewohnern online geht, wird ein letztes Mal getestet. Mitmachen: privat „Ich will testen“ an @muscheltal schreiben. **Bonus: ein geheimer Erfolg nur für Tester, für immer im Muschelpass.**
+- ⚠️ **Homepage:** Diesen Tester-Erfolg gibt es noch NICHT im Spiel – muss vor/zum Test eingebaut werden (geheim, vom Server an die Tester-Namen vergeben, bleibt dauerhaft – auch bei späteren Resets).
+
 ## Story-Serie „Shelly zieht ein“ – Teil 1 (12.12.)
 - Fiktive Cartoon-Geschichte: Shelly folgt, bekommt Hütte Nr. 938, aber auf dem Schild steht „@carla.e45“; drinnen geht Licht an, eine Gestalt erscheint. Cliffhanger.
 - @carla.e45 ist ein echter Bewohner (zufällig aus einwohner.csv gewählt), im Video als „fremder Name“ auf Shellys Hütte. Hütte 938 ist Teil der Geschichte (Liste: 937 Bewohner).
