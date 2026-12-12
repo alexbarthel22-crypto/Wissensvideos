@@ -1,0 +1,139 @@
+{
+ "voice": "Gemini TTS (gemini-3.1-flash-tts-preview, Stimme Achird), --speed 1.12",
+ "lead_in": 0.0,
+ "bg": "#ffd9e8",
+ "captions": {
+  "pop": true,
+  "left": 60,
+  "right": 190,
+  "size": 80,
+  "bars": true,
+  "color": "#ffffff",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#e8467c",
+   "#2fb3a0"
+  ],
+  "top": 1470,
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }",
+  "off_scenes": [],
+  "off_until": 0
+ },
+ "loudness": -11,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/suedsee-xmas.wav",
+  "volume": 1
+ },
+ "title": "Muschel-Tal – Der Muschelschatz (Shelly)",
+ "notes": "12.12.: Story-Serie mit Shelly, Teil 1 mit Cliffhanger (Wer ist @carla.e45? – echte Bewohnerin, zufällig gewählt). Teil 2 muss folgen.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.2,
+   "lines": [
+    {
+     "id": "L1",
+     "text": "*y:Eine *y:Million goldene Muscheln. / 100 Bewohner von Muschel-Tal. / Und nur *r:einer darf sie behalten.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.3
+    },
+    {
+     "id": "L2",
+     "text": "Alle werden *r:24 *r:Stunden / im Muschelpalast eingesperrt.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.25
+    },
+    {
+     "id": "L3",
+     "text": "Die Regeln: / Jeder bekommt *y:eine *y:Wahl-Muschel. / Die Wahl ist *p:geheim.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.2
+    },
+    {
+     "id": "L4",
+     "text": "Für sich selbst stimmen? / *r:Verboten. / Den Schatz teilen? / *r:Auch *r:verboten.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.2
+    },
+    {
+     "id": "L5",
+     "text": "Wer alle *y:99 Stimmen bekommt, / gewinnt alles. / Gibt es keinen Sieger, / holt die *r:Flut den Schatz.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.35
+    },
+    {
+     "id": "L6",
+     "text": "Sofort beginnt die *r:Gier. / Rocco verspricht jedem / *y:zehntausend Muscheln.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.2
+    },
+    {
+     "id": "L7",
+     "text": "Kai verspricht *y:zwanzigtausend. / Doch Teilen ist verboten – / einer von beiden *r:lügt.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.35
+    },
+    {
+     "id": "L8",
+     "text": "*p:Achtzehn *p:Stunden später: / Keiner hat mehr als *r:drei Stimmen.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.35
+    },
+    {
+     "id": "L9",
+     "text": "Dann steht *p:Shelly auf. / Sie nimmt ihre Wahl-Muschel … / und *r:wirft *r:sie *r:ins *r:Meer.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.3
+    },
+    {
+     "id": "L10",
+     "text": "Alle halten sie für *r:verrückt. / Doch Shelly hat eine *y:Lücke gefunden.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.25
+    },
+    {
+     "id": "L11",
+     "text": "Ohne ihre Muschel / kann jeder andere höchstens *r:98 Stimmen bekommen. / Nur *p:Shelly kann noch alle *y:99 holen.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.25
+    },
+    {
+     "id": "L12",
+     "text": "Heißt: Entweder Shelly gewinnt – / oder die *r:Flut holt alles.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.35
+    },
+    {
+     "id": "L13",
+     "text": "Noch *r:drei *r:Minuten. / Shelly schreibt *y:einen *y:Satz in den Sand. / Und plötzlich stimmen *p:alle für sie.",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
+     "pause": 0.35
+    },
+    {
+     "id": "L14",
+     "text": "*y:Was *y:hat *y:sie *y:geschrieben? / Schreib's in die *p:Kommentare!",
+     "speed": 1.1,
+     "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations."
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}
