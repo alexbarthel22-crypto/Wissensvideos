@@ -897,6 +897,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Live-Schalte zeigt die Platzhalter-Hütte mit leerem Schild („@???“) neben der Strandvilla, keine echte freie Hausnummer.
 
 ## Story „Letzter Test – Tester gesucht“ (12.12., `videos/muscheltal-story-letzter-test/`)
+- **Animierte Fassung (12.12., `videos/muscheltal-story-testen/`, 9 s, ohne Sprecher):** „TESTER GESUCHT!“ · „🎮 fürs Browser-Spiel“ · Handy mit echter Spielszene · „💬 Schreib mir privat: Ich will testen“ · „🤫 Geheimer Erfolg für alle Tester“. Möglichst wenig Text (Nutzerwunsch).
 - Aussagen: „🚨 LETZTER TEST! Tester gesucht!“ – bevor Muschel-Tal bei 1.000 Bewohnern online geht, wird ein letztes Mal getestet. Mitmachen: privat „Ich will testen“ an @muscheltal schreiben. **Bonus: ein geheimer Erfolg nur für Tester, für immer im Muschelpass.**
 - ⚠️ **Homepage:** Diesen Tester-Erfolg gibt es noch NICHT im Spiel – muss vor/zum Test eingebaut werden (geheim, vom Server an die Tester-Namen vergeben, bleibt dauerhaft – auch bei späteren Resets).
 

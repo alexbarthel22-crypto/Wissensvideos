@@ -1,0 +1,64 @@
+<template>
+  <style>
+    @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }
+    #s01-stage { position: absolute; inset: 0; overflow: hidden; }
+    .c { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; text-align: center; }
+    .ttl { font-family: "Lilita One", sans-serif; color: #fff; line-height: .95; -webkit-text-stroke: 16px #1d2147; paint-order: stroke fill; filter: drop-shadow(0 10px 0 rgba(0,0,0,.25)); }
+    .ttl b { font-weight: 400; color: #ffe14d; }
+    .ph { position: absolute; left: 345px; top: 610px; width: 390px; height: 560px; border-radius: 56px; border: 14px solid #1d2147; background: #000; overflow: hidden; box-shadow: 0 0 0 6px #fff, 0 30px 70px rgba(0,0,0,.45); }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ph .bar { position: absolute; left: 0; right: 0; top: 0; height: 54px; background: rgba(255,255,255,.92); font: 800 22px system-ui, sans-serif; color: #1d2147; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .msg { top: 1285px; padding: 20px 42px 26px; border-radius: 46px 46px 12px 46px; background: linear-gradient(135deg,#ff2e7e,#ff7a3c); color: #fff; font: 400 70px/1 "Lilita One", sans-serif; box-shadow: 0 0 0 6px #1d2147, 0 12px 0 rgba(0,0,0,.25); }
+    .lab { top: 1222px; font: 900 34px system-ui, sans-serif; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
+    .dots { top: 1297px; padding: 26px 36px; border-radius: 46px 46px 12px 46px; background: #fff; display: flex; gap: 12px; box-shadow: 0 0 0 6px #1d2147; }
+    .dots i { width: 22px; height: 22px; border-radius: 50%; background: #8a8fb0; display: block; }
+    .bon { top: 1475px; padding: 16px 34px 20px; border-radius: 999px; background: #ffe14d; color: #1d2147; font: 900 40px system-ui, sans-serif; box-shadow: 0 0 0 6px #1d2147, 0 10px 0 rgba(0,0,0,.25); overflow: hidden; }
+    .bon::after { content: ""; position: absolute; top: 0; left: 0; width: 30%; height: 100%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent); transform: translateX(var(--gl,-150%)) skewX(-20deg); }
+    .flt { position: absolute; }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip" data-start="0" data-duration="9" data-track-index="0">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0b5f9e 0%,#1590c8 45%,#33c3d8 75%,#ffe0a3 75.3%,#f6c97a 100%)"></div>
+      <div id="s01-rays" style="position:absolute;left:540px;top:880px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;background:repeating-conic-gradient(rgba(255,255,255,.08) 0deg 10deg,rgba(255,255,255,0) 10deg 20deg);border-radius:50%"></div>
+      <div id="s01-wv" style="position:absolute;left:-200px;right:-200px;top:1400px;height:60px;background:repeating-radial-gradient(circle at 50% -30px,rgba(255,255,255,.35) 0 10px,rgba(255,255,255,0) 10px 40px)"></div>
+      <span class="flt" style="left:70px;top:380px;font-size:60px;opacity:.6">🫧</span><span class="flt" style="left:930px;top:470px;font-size:52px;opacity:.6">🫧</span><span class="flt" style="left:110px;top:1000px;font-size:70px">🐚</span><span class="flt" style="left:880px;top:1060px;font-size:66px">🐠</span><span class="flt" style="left:150px;top:1620px;font-size:60px">🦀</span><span class="flt" style="left:860px;top:1640px;font-size:58px">⭐</span>
+      <div id="s01-t" class="c ttl" style="top:230px;font-size:150px">TESTER<br><b>GESUCHT!</b></div>
+      <div id="s01-sub" class="c" style="top:530px;padding:8px 26px 12px;border-radius:999px;background:#fff;color:#1d2147;font:900 34px system-ui,sans-serif;box-shadow:0 0 0 5px #1d2147">🎮 fürs Browser-Spiel</div>
+      <div id="s01-ph" class="ph"><img id="s01-img" src="assets/img/a001.jpg"><div class="bar">🎮 muscheltal.de</div></div>
+      <div id="s01-lab" class="c lab">💬 Schreib mir privat:</div>
+      <div id="s01-dots" class="c dots"><i></i><i></i><i></i></div>
+      <div id="s01-msg" class="c msg">Ich will testen</div>
+      <div id="s01-bon" class="c bon">🤫 Geheimer Erfolg für alle Tester</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true }), D = 9;
+      // echtes Spiel im Handy: 56 Bilder mit 20 Bildern/s, läuft in Schleife
+      const img = document.querySelector("#s01-img");
+      for (let k = 0, t = 0; t < D; k++, t += 0.05) { const n = (k % 56) + 1; tl.set(img, { attr: { src: "assets/img/a" + String(n).padStart(3, "0") + ".jpg" } }, t); }
+      tl.fromTo("#s01-rays", { rotation: 0 }, { rotation: 30, duration: D, ease: "none" }, 0);
+      tl.fromTo("#s01-wv", { x: 0 }, { x: 80, duration: D, ease: "none" }, 0);
+      document.querySelectorAll("#s01-stage .flt").forEach((el, k) => tl.fromTo(el, { y: 0, rotation: -8 }, { y: -30 - (k % 3) * 14, rotation: 8, duration: 1.3 + (k % 4) * .25, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0));
+      // 1) Überschrift knallt rein
+      tl.fromTo("#s01-t", { scale: 2.2, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: .45, ease: "back.out(2)" }, 0.1);
+      tl.to("#s01-t", { scale: 1.05, duration: .5, yoyo: true, repeat: 15, ease: "sine.inOut" }, 0.7);
+      tl.fromTo("#s01-sub", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: .3, ease: "back.out(2)" }, 0.45);
+      // 2) Handy mit dem echten Spiel fliegt hoch
+      tl.fromTo("#s01-ph", { y: 700, rotation: 8 }, { y: 0, rotation: -2, duration: .7, ease: "back.out(1.4)" }, 0.5);
+      tl.to("#s01-ph", { rotation: 2, y: -14, duration: 1.4, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.2);
+      // 3) Nachricht: erst Tipp-Punkte, dann die Blase
+      tl.fromTo("#s01-lab", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3 }, 2.2);
+      tl.fromTo("#s01-dots", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2)" }, 2.6);
+      document.querySelectorAll("#s01-dots i").forEach((d, k) => tl.fromTo(d, { y: 0 }, { y: -10, duration: .18, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.7 + k * .1));
+      tl.to("#s01-dots", { opacity: 0, scale: .6, duration: .15 }, 3.35);
+      tl.fromTo("#s01-msg", { opacity: 0, scale: .4, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .4, ease: "back.out(2.4)" }, 3.4);
+      tl.to("#s01-msg", { scale: 1.06, duration: .45, yoyo: true, repeat: 9, ease: "sine.inOut" }, 4.0);
+      // 4) Bonus mit Glanz
+      tl.fromTo("#s01-bon", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: "back.out(2)" }, 5.0);
+      const gl = document.querySelector("#s01-bon");
+      for (const t0 of [5.3, 6.6, 7.9]) tl.fromTo(gl, { "--gl": "-150%" }, { "--gl": "400%", duration: .8, ease: "power2.inOut", immediateRender: false }, t0);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
