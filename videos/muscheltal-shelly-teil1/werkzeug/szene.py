@@ -16,7 +16,7 @@ CSS='  <style>\n    /*__COMMON_CSS__*/\n@font-face { font-family: "Lilita One"; 
 HELPERS='      const tl = gsap.timeline({ paused: true });\n      const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .6, y: 40 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);\n      const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .8, y: -20, duration: .2, ease: "power2.in" }, t - .2);\n      const SLAM = (s, t) => tl.fromTo(s, { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, t);\n      const FLASH = (t, o) => tl.fromTo("#s01-fl", { opacity: o || .35 }, { opacity: 0, duration: .2, immediateRender: false }, t);\n      const SHAKE = t => tl.fromTo("#s01-stage", { x: 0, y: 0 }, { x: 12, y: -8, duration: .04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, t);\n      const PULSE = (s, t, n) => tl.fromTo(s, { scale: 1 }, { scale: 1.08, duration: .25, yoyo: true, repeat: n || 3, ease: "sine.inOut", immediateRender: false }, t);\n      const BURST = (t, y) => [[-330,-140],[300,-170],[-280,110],[340,90],[-40,-240],[60,180],[-180,-30],[200,10]].forEach(([dx, dy], k) => {\n        tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);\n        tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });\n'
 HELPERS='      const tl = gsap.timeline({ paused: true });\n      const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .6, y: 40 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);\n      const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .8, y: -20, duration: .2, ease: "power2.in" }, t - .2);\n      const SLAM = (s, t) => tl.fromTo(s, { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, t);\n      const FLASH = (t, o) => tl.fromTo("#s01-fl", { opacity: o || .35 }, { opacity: 0, duration: .2, immediateRender: false }, t);\n      const SHAKE = t => tl.fromTo("#s01-stage", { x: 0, y: 0 }, { x: 12, y: -8, duration: .04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, t);\n      const PULSE = (s, t, n) => tl.fromTo(s, { scale: 1 }, { scale: 1.08, duration: .25, yoyo: true, repeat: n || 3, ease: "sine.inOut", immediateRender: false }, t);\n      const BURST = (t, y) => [[-330,-140],[300,-170],[-280,110],[340,90],[-40,-240],[60,180],[-180,-30],[200,10]].forEach(([dx, dy], k) => {\n        tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);\n        tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });\n'
 D=dict(L={k:[st(k),en(k)] for k in L},hu=w('L1','hütte'),fr=w('L1','fremder'),sh2=w('L2','shelly'),bo=w('L2','boot'),ha=w('L3','haus'),na=w('L3','namen'),ge=w('L4','gefolgt'),n938=w('L4','938'),ih=w('L4','ihr'),
- sch=w('L5','schild'),ns=w('L5','shelly'),so=w('L5','sondern'),nw=w('L5','nachtwind'),li=w('L6','licht'),tu=w('L7','tür'),of=w('L7','öffnet'),gl=w('L7','ganz'),wer=w('L8','wer'),t2=w('L8','teil'),fo=w('L8','folg'),end=en('L8'))
+ sch=w('L5','schild'),ns=w('L5','shelly'),so=w('L5','sondern'),nw=w('L5','anderer'),li=w('L6','licht'),tu=w('L7','tür'),of=w('L7','öffnet'),gl=w('L7','ganz'),wer=w('L8','wer'),t2=w('L8','teil'),fo=w('L8','folg'),end=en('L8'))
 SH='<svg viewBox="0 0 70 150" width="70" height="150"><path d="M14 40 Q35 4 56 40 Z" fill="#ff8fc4" stroke="#e05a9c" stroke-width="3"/><path d="M22 38 L35 14 M35 38 L35 12 M48 38 L35 14" stroke="#e05a9c" stroke-width="2"/><circle cx="35" cy="54" r="17" fill="#ffd9b8"/><path d="M18 52 Q20 36 35 37 Q50 36 52 52 Q46 44 35 45 Q24 44 18 52Z" fill="#7a4a2a"/><circle cx="29" cy="55" r="2.4" fill="#2a1a2e"/><circle cx="41" cy="55" r="2.4" fill="#2a1a2e"/><path d="M30 62 Q35 66 40 62" stroke="#c0466e" stroke-width="2.4" fill="none"/><path d="M20 72 L50 72 L60 122 L10 122 Z" fill="#ff6fae"/><path d="M14 104 L56 104" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="22" y="122" width="8" height="22" fill="#ffd9b8"/><rect x="40" y="122" width="8" height="22" fill="#ffd9b8"/><rect x="19" y="141" width="13" height="7" rx="3" fill="#e05a9c"/><rect x="38" y="141" width="13" height="7" rx="3" fill="#e05a9c"/></svg>'
 KA='<svg viewBox="0 0 70 150" width="70" height="150"><circle cx="35" cy="48" r="18" fill="#e8b48a"/><path d="M16 46 Q18 26 36 28 Q54 28 54 46 Q48 36 36 38 Q22 38 16 46Z" fill="#1d1d2b"/><circle cx="29" cy="50" r="2.4" fill="#1d1d2b"/><circle cx="41" cy="50" r="2.4" fill="#1d1d2b"/><path d="M29 58 Q35 63 41 58" stroke="#8a3d22" stroke-width="2.4" fill="none"/><rect x="15" y="68" width="40" height="44" rx="10" fill="#2f8cff"/><text x="35" y="97" font-size="20" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="900">K</text><rect x="17" y="108" width="36" height="16" fill="#26324a"/><rect x="20" y="122" width="10" height="22" fill="#e8b48a"/><rect x="40" y="122" width="10" height="22" fill="#e8b48a"/><rect x="17" y="141" width="15" height="7" rx="3" fill="#fff"/><rect x="38" y="141" width="15" height="7" rx="3" fill="#fff"/></svg>'
 OP='<svg viewBox="0 0 70 150" width="70" height="150"><circle cx="33" cy="48" r="18" fill="#f2c9a6"/><path d="M15 44 Q17 28 33 29 Q49 28 51 44 Q46 38 33 38 Q20 38 15 44Z" fill="#d9dde3"/><path d="M19 56 Q33 78 47 56 Q40 62 33 62 Q26 62 19 56Z" fill="#e9edf2"/><circle cx="27" cy="49" r="2.2" fill="#2a2a2a"/><circle cx="39" cy="49" r="2.2" fill="#2a2a2a"/><rect x="21" y="45" width="10" height="7" rx="3" fill="none" stroke="#555" stroke-width="1.6"/><rect x="35" y="45" width="10" height="7" rx="3" fill="none" stroke="#555" stroke-width="1.6"/><rect x="13" y="70" width="40" height="50" rx="10" fill="#3f9b5e"/><circle cx="33" cy="84" r="2" fill="#fff"/><circle cx="33" cy="96" r="2" fill="#fff"/><rect x="18" y="118" width="10" height="26" fill="#5a4636"/><rect x="38" y="118" width="10" height="26" fill="#5a4636"/><rect x="15" y="141" width="15" height="7" rx="3" fill="#2a1f18"/><rect x="36" y="141" width="15" height="7" rx="3" fill="#2a1f18"/><path d="M60 92 L60 148 M60 92 Q60 84 53 86" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'
@@ -51,8 +51,11 @@ __CSS__
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div id="s01-cam" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
       __BG__
+      <div id="s01-dw" style="position:absolute;left:773px;top:1000px;width:78px;height:134px;perspective:380px"><div id="s01-dd" style="position:absolute;inset:0;transform-origin:0% 50%"><svg width="78" height="134" viewBox="893 1000 78 134"><rect x="893.0" y="1000" width="19.5" height="134" fill="#6a3f20" stroke="#3a2210" stroke-width="1.5"/><rect x="912.5" y="1000" width="19.5" height="134" fill="#5e371b" stroke="#3a2210" stroke-width="1.5"/><rect x="932.0" y="1000" width="19.5" height="134" fill="#734625" stroke="#3a2210" stroke-width="1.5"/><rect x="951.5" y="1000" width="19.5" height="134" fill="#64391d" stroke="#3a2210" stroke-width="1.5"/><rect x="893" y="1018" width="78" height="9" fill="#3a2210"/><rect x="893" y="1104" width="78" height="9" fill="#3a2210"/><path d="M897,1110 L967,1027" stroke="#3a2210" stroke-width="7"/><circle cx="961" cy="1070" r="4.5" fill="#ffd23f" stroke="#8a6224" stroke-width="1.5"/></svg></div></div>
+      <div id="s01-flg" style="position:absolute;left:730px;top:1120px;width:170px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,120,.85),rgba(255,180,80,0) 70%);opacity:0"></div>
       <div id="s01-dk" class="dark"></div>
       <div id="s01-cS" class="ch">__FIG_S__<span class="qb" id="s01-qS">?!</span></div>
+      <div id="s01-bt" style="position:absolute;left:0;top:1198px"><svg width="230" height="84" viewBox="0 0 230 84" overflow="visible"><ellipse cx="115" cy="76" rx="128" ry="9" fill="#9fc3ff" opacity=".3"/><path d="M4,24 L226,24 Q208,72 120,74 Q30,72 4,24Z" fill="#8a5a32" stroke="#3e2310" stroke-width="4"/><path d="M14,40 Q115,54 216,40 M24,56 Q115,66 206,56" stroke="#6a3f20" stroke-width="3" fill="none"/><path d="M4,24 L226,24" stroke="#c9945a" stroke-width="9" stroke-linecap="round"/><text x="115" y="50" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#f4ead2" opacity=".8">MUSCHEL-TAL</text><line x1="160" y1="4" x2="226" y2="80" stroke="#5a3418" stroke-width="6" stroke-linecap="round"/><path d="M216,66 l18,22 l-10,4 l-14,-20Z" fill="#5a3418"/></svg></div>
       </div>
       <div id="s01-vg" class="vg"></div>
       <div id="s01-ring" class="ring"></div>
@@ -63,9 +66,9 @@ __CSS__
       <div id="s01-fb" class="fb">+ Folgen</div>
       <div id="s01-fb2" class="fb ok">Gefolgt ✓</div>
       <div id="s01-r2" class="rc">Hütte Nr. <b>938</b> ✅<small>gehört jetzt @shelly</small></div>
-      <div id="s01-nw" class="nw">@nachtwind ?!</div>
+      <div id="s01-nw" class="nw">@carla.e45 ?!</div>
       <div id="s01-pz" class="pz"></div>
-      <div id="s01-fi" class="fin"><p>Wer ist<br><span>@nachtwind</span>? 👀</p><span class="t2">📺 TEIL 2 KOMMT MORGEN</span><br><span class="fb3">➕ FOLG MIR!</span><small>Übrigens: Jeder Follower hat hier echt eine Hütte 🏠</small></div>
+      <div id="s01-fi" class="fin"><p>Wer ist<br><span>@carla.e45</span>? 👀</p><span class="t2">📺 TEIL 2 KOMMT MORGEN</span><br><span class="fb3">➕ FOLG MIR!</span><small>Übrigens: Jeder Follower hat hier echt eine Hütte 🏠</small></div>
       <div id="s01-fl" class="fl"></div>
       __SP__
     </div>
@@ -94,41 +97,69 @@ __FIGJS__
       tl.set("#s01-hk", { opacity: 1 }, 0); tl.fromTo("#s01-hk", { scale: 1.4, rotation: -6 }, { scale: 1, rotation: -2, duration: .3, ease: "back.out(2.5)" }, 0); SHAKE(.05); FLASH(0, .45);
       tl.set("#s01-ser", { opacity: 1 }, 0);
       RC(.25, C0, D.L.L1[1] + .2); PULSE("#s01-hk span", D.fr, 2);
-      // Rückblick
+      // Rückblick: Boot kommt an
+      tl.set("#s01-door", { opacity: 0 }, 0); tl.set("#s01-bt", { x: -340 }, 0);
+      const T0 = D.L.L1[1] + .35;
       FLASH(D.L.L1[1] + .3, .8); tl.to(["#s01-hk", "#s01-ser"], { opacity: 0, duration: .2 }, D.L.L1[1] + .2); UNQ(D.L.L1[1] + .3);
-      
-      tl.fromTo("#s01-stage", { filter: "sepia(.8) blur(2px)" }, { filter: "sepia(0) blur(0px)", duration: .6, immediateRender: false }, D.L.L1[1] + .35);
-      tl.set(S, { x: -180 }, D.L.L1[1] + .35); FACE("S", "ms", D.L.L1[1] + .35);
-      SLAM("#s01-rw", D.L.L1[1] + .4); OUT("#s01-rw", D.L.L3[0] - .1);
-      tl.to(S, { x: 160, duration: 1.8, ease: "power1.out" }, D.sh2 - .3); WALK("S", D.sh2 - .3, 1.8);
-      // Folgen = Haus
+      tl.fromTo("#s01-stage", { filter: "sepia(.8) blur(2px)" }, { filter: "sepia(0) blur(0px)", duration: .6, immediateRender: false }, T0);
+      CAM(T0, 1.5, 220, 1120, 0, 1050);
+      SLAM("#s01-rw", T0 + .05); OUT("#s01-rw", D.L.L3[0] - .1);
+      tl.set(S, { x: -285, y: 105 }, T0); FACE("S", "ms", T0);
+      const TA = D.bo + .1;
+      tl.to("#s01-bt", { x: 40, duration: TA - T0, ease: "power2.out" }, T0); tl.to(S, { x: 95, duration: TA - T0, ease: "power2.out" }, T0);
+      tl.fromTo(["#s01-bt"], { rotation: -2 }, { rotation: 2, transformOrigin: "50% 80%", duration: .7, yoyo: true, repeat: 30, ease: "sine.inOut" }, T0);
+      tl.fromTo(P("S", "aR"), { rotation: 0 }, { rotation: -150, svgOrigin: "84 102", duration: .25, ease: "back.out(2)", immediateRender: false }, T0 + .4);
+      tl.fromTo(P("S", "aR"), { rotation: -150 }, { rotation: -115, svgOrigin: "84 102", duration: .16, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, T0 + .65);
+      tl.to(P("S", "aR"), { rotation: 0, svgOrigin: "84 102", duration: .2 }, TA);
+      // Sprung an Land
+      FACE("S", "mo", TA + .1); tl.to(S, { x: 175, duration: .5, ease: "none" }, TA + .15);
+      tl.to(S, { keyframes: [{ y: -25, duration: .25, ease: "power2.out" }, { y: 40, duration: .25, ease: "power2.in" }] }, TA + .15);
+      tl.to(P("S", "aL"), { rotation: 70, svgOrigin: "36 102", duration: .2, yoyo: true, repeat: 1 }, TA + .15); tl.to(P("S", "aR"), { rotation: -70, svgOrigin: "84 102", duration: .2, yoyo: true, repeat: 1 }, TA + .15);
+      tl.fromTo(P("S", "bd"), { scaleY: 1 }, { keyframes: [{ scaleY: .9, duration: .07 }, { scaleY: 1, duration: .12 }], svgOrigin: "60 210", immediateRender: false }, TA + .65);
+      FACE("S", "ms", TA + .8); tl.to("#s01-bt", { x: -60, duration: 4, ease: "sine.inOut" }, TA + .8);
+      // Folgen = Haus: sie läuft über den Strand und schaut sich um
       IN("#s01-r1", D.L.L3[0]); PULSE("#s01-r1 b", D.ha, 1); OUT("#s01-r1", D.L.L4[0]);
-      CAM(D.L.L2[0] + .4, 1.35, 300, 1060, 0, 1080); CAM(D.L.L3[0], 1.45, 380, 1060, 1.5, 1080);
+      CAM(D.L.L3[0], 1.45, 380, 1060, 1.5, 1080);
+      tl.to(S, { x: 330, duration: 2.2, ease: "none" }, D.L.L3[0] + .1); WALK("S", D.L.L3[0] + .1, 2.2);
+      LOOK(-3, D.L.L3[0] + .3); LOOK(3, D.L.L3[0] + 1.2); LOOK(0, D.L.L3[0] + 2.4);
+      tl.to(P("S", "hd"), { rotation: -8, svgOrigin: "60 96", duration: .4, yoyo: true, repeat: 1 }, D.na);
       // Shelly folgt
       IN("#s01-fb", D.ge - .5); tl.set("#s01-fb", { opacity: 0 }, D.ge + .1); tl.set("#s01-fb2", { opacity: 1 }, D.ge + .1); FLASH(D.ge + .1, .25);
+      tl.to(P("S", "hd"), { rotation: 6, svgOrigin: "60 96", duration: .15, yoyo: true, repeat: 3 }, D.ge + .1);
       OUT("#s01-fb2", D.n938 - .1); SLAM("#s01-r2", D.n938 - .1); BURST(D.ih, "520px");
       FACE("S", "mo", D.ih); tl.to(P("S", "aL"), { rotation: 160, svgOrigin: "36 102", duration: .2, ease: "back.out(2)" }, D.ih); tl.to(P("S", "aR"), { rotation: -160, svgOrigin: "84 102", duration: .2, ease: "back.out(2)" }, D.ih);
-      tl.fromTo(S, { y: 0 }, { y: -40, duration: .16, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, D.ih);
+      tl.fromTo(S, { y: 40 }, { y: 0, duration: .16, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, D.ih);
       tl.to([P("S", "aL"), P("S", "aR")], { rotation: 0, duration: .2 }, D.L.L4[1] + .2); FACE("S", "ms", D.L.L4[1] + .2);
       OUT("#s01-r2", D.L.L5[0]);
-      // Zur Hütte – fremder Name
+      // Zur Hütte (Schritt vom Strand auf den Steg)
       CAM(D.L.L4[1] + .1, 1.3, 560, 1050, 1.4, 1080);
-      tl.to(S, { x: 560, duration: 1.5, ease: "power1.inOut" }, D.L.L4[1] + .2); WALK("S", D.L.L4[1] + .2, 1.5);
+      tl.to(S, { x: 560, duration: 1.6, ease: "power1.inOut" }, D.L.L4[1] + .2); WALK("S", D.L.L4[1] + .2, 1.6);
+      tl.to(S, { y: 0, duration: .3, ease: "power1.out" }, D.L.L4[1] + .45);
       const C5 = CAM(D.ns - .1, 2.5, 780, 930, .7, 900);
+      LOOK(0, D.ns); tl.to(".iri", { y: -3, duration: .2 }, D.ns);
+      // Schock: Hände an die Wangen, Rücklage
       SHOCK(D.nw); RC(D.nw, C5, D.L.L6[0]); SLAM("#s01-nw", D.nw + .1); FLASH(D.nw, .3); SHAKE(D.nw + .05);
+      tl.to(P("S", "aL"), { rotation: 142, svgOrigin: "36 102", duration: .18, ease: "back.out(2)" }, D.nw); tl.to(P("S", "aR"), { rotation: -142, svgOrigin: "84 102", duration: .18, ease: "back.out(2)" }, D.nw);
+      tl.to(S, { rotation: -5, transformOrigin: "50% 100%", duration: .2 }, D.nw);
       OUT("#s01-nw", D.L.L6[0]); UNQ(D.L.L6[0]);
-      // Licht geht an
+      tl.to([P("S", "aL"), P("S", "aR")], { rotation: 0, duration: .3 }, D.L.L6[0]); tl.to(S, { rotation: 0, duration: .3 }, D.L.L6[0]); FACE("S", "mf", D.L.L6[0]); tl.to(".iri", { y: 0, duration: .2 }, D.L.L6[0]);
+      // Licht geht an: zusammenzucken, Arme schützend hoch
       CAM(D.L.L6[0], 1.9, 730, 1050, .8, 1000); tl.to("#s01-vg", { opacity: .7, duration: 1 }, D.L.L6[0]); tl.to("#s01-dk", { opacity: 1.6, duration: 1 }, D.L.L6[0]);
       tl.fromTo("#s01-win", { opacity: 0 }, { keyframes: [{ opacity: .9, duration: .05 }, { opacity: .2, duration: .06 }, { opacity: .95, duration: .1 }] }, D.li);
       tl.to("#s01-bg", { opacity: .9, duration: .2 }, D.li); FLASH(D.li, .2); SHOCK(D.li + .05);
-      tl.to(S, { x: 520, duration: .3, ease: "power2.out" }, D.li + .1);
-      // Tür öffnet sich
+      tl.to(S, { x: 510, duration: .3, ease: "power2.out" }, D.li + .1);
+      tl.to(P("S", "aL"), { rotation: 110, svgOrigin: "36 102", duration: .15 }, D.li + .05); tl.to(P("S", "aR"), { rotation: -110, svgOrigin: "84 102", duration: .15 }, D.li + .05);
+      // Tür öffnet sich realistisch (3D-Drehung an der Angel, Lichtspalt, Lichtkegel)
       CAM(D.L.L7[0], 2.3, 730, 1070, 1.2, 1050);
-      tl.to("#s01-dlt", { opacity: .85, duration: .4 }, D.of);
-      tl.fromTo("#s01-door", { scaleX: 1 }, { scaleX: .12, svgOrigin: "773 1075", duration: 1.6, ease: "power1.inOut" }, D.of);
-      tl.set("#s01-sil", { opacity: 1 }, D.gl); tl.set("#s01-dlt", { opacity: .55 }, D.gl);
-      tl.fromTo(["#s01-se0", "#s01-se1"], { opacity: 0 }, { opacity: 1, duration: .1, yoyo: true, repeat: 3, ease: "steps(1)" }, D.gl + .3);
       UNQ(D.L.L7[0]); FACE("S", "mo", D.L.L7[0]);
+      tl.to([P("S", "aL"), P("S", "aR")], { rotation: 0, duration: .3 }, D.L.L7[0]); tl.to(P("S", "aL"), { rotation: 55, svgOrigin: "36 102", duration: .3 }, D.L.L7[0] + .3); tl.to(P("S", "aR"), { rotation: -55, svgOrigin: "84 102", duration: .3 }, D.L.L7[0] + .3);
+      tl.fromTo(S, { x: 510 }, { x: 513, duration: .05, yoyo: true, repeat: 40, ease: "none", immediateRender: false }, D.L.L7[0] + .4);
+      tl.to("#s01-dd", { keyframes: [{ rotationY: -10, duration: .35, ease: "power2.out" }, { rotationY: -12, duration: .5, ease: "none" }, { rotationY: -82, duration: 1.7, ease: "power1.inOut" }] }, D.of - .1);
+      tl.to("#s01-dd", { filter: "brightness(.55)", duration: 2.4 }, D.of - .1);
+      tl.to("#s01-dlt", { keyframes: [{ opacity: .35, duration: .35 }, { opacity: .4, duration: .5 }, { opacity: .9, duration: 1.7 }] }, D.of - .1);
+      tl.to("#s01-flg", { keyframes: [{ opacity: .3, duration: .35 }, { opacity: .35, duration: .5 }, { opacity: 1, duration: 1.7 }] }, D.of - .1);
+      tl.to("#s01-sil", { opacity: 1, duration: .8 }, D.of + 1.0);
+      tl.fromTo(["#s01-se0", "#s01-se1"], { opacity: 0 }, { opacity: 1, duration: .1, yoyo: true, repeat: 3, ease: "steps(1)" }, D.of + 1.8);
       // Cliffhanger
       tl.to("#s01-pz", { opacity: 1, duration: .3 }, D.L.L8[0] - .1); FLASH(D.L.L8[0] - .1, .5);
       tl.fromTo("#s01-fi", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .35, ease: "back.out(2)" }, D.L.L8[0]);

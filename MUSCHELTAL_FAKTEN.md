@@ -897,6 +897,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Live-Schalte zeigt die Platzhalter-Hütte mit leerem Schild („@???“) neben der Strandvilla, keine echte freie Hausnummer.
 
 ## Story-Serie „Shelly zieht ein“ – Teil 1 (12.12.)
-- Fiktive Cartoon-Geschichte: Shelly folgt, bekommt Hütte Nr. 938, aber auf dem Schild steht „@nachtwind“; drinnen geht Licht an, eine Gestalt erscheint. Cliffhanger.
-- @nachtwind ist eine erfundene Figur, kein echter Bewohner. Hütte 938 ist Teil der Geschichte (Liste: 937 Bewohner).
-- Versprochen: **Teil 2 „morgen“** (Auflösung, wer @nachtwind ist).
+- Fiktive Cartoon-Geschichte: Shelly folgt, bekommt Hütte Nr. 938, aber auf dem Schild steht „@carla.e45“; drinnen geht Licht an, eine Gestalt erscheint. Cliffhanger.
+- @carla.e45 ist eine erfundene Figur, kein echter Bewohner. Hütte 938 ist Teil der Geschichte (Liste: 937 Bewohner).
+- Versprochen: **Teil 2 „morgen“** (Auflösung, wer @carla.e45 ist).

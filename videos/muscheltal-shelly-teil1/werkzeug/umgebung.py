@@ -94,7 +94,7 @@ def build():
       # Schild an Seilen
       '<path d="M868,858 L870,874 M1000,858 L998,874" stroke="#d8c08a" stroke-width="3"/>'
       '<rect x="846" y="872" width="178" height="44" rx="10" fill="#3e2310"/><rect x="850" y="875" width="170" height="38" rx="8" fill="#f4ead2"/>'
-      '<text x="935" y="902" text-anchor="middle" font-family="Lilita One" font-size="24" fill="#3a1a5e" textLength="150" lengthAdjust="spacingAndGlyphs">@nachtwind</text>'
+      '<text x="935" y="902" text-anchor="middle" font-family="Lilita One" font-size="24" fill="#3a1a5e" textLength="140" lengthAdjust="spacingAndGlyphs">@carla.e45</text>'
       '<rect x="912" y="920" width="46" height="20" rx="5" fill="#5a2b10"/><text x="935" y="936" text-anchor="middle" font-family="Lilita One" font-size="16" fill="#ffe14a">938</text>'
       '</g>')
     o.append('<g id="s01-ff">'+''.join(f'<circle id="s01-f{i}" cx="{random.randint(30,420)}" cy="{random.randint(950,1110)}" r="4" fill="#fff59a"/>' for i in range(8))+'</g>')
