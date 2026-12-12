@@ -1,0 +1,797 @@
+{
+ "duration": 29.51,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "display": "zieht",
+     "spoken": "zieht",
+     "color": null,
+     "group": 0,
+     "start": 0.3,
+     "end": 0.461
+    },
+    {
+     "display": "heute",
+     "spoken": "heute",
+     "color": null,
+     "group": 0,
+     "start": 0.461,
+     "end": 0.755
+    },
+    {
+     "display": "nach",
+     "spoken": "nach",
+     "color": null,
+     "group": 0,
+     "start": 0.755,
+     "end": 0.911
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 0,
+     "start": 0.911,
+     "end": 1.366
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 1.366,
+     "end": 1.5
+    },
+    {
+     "display": "doch",
+     "spoken": "doch",
+     "color": null,
+     "group": 1,
+     "start": 1.8,
+     "end": 1.963
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 1,
+     "start": 1.963,
+     "end": 2.121
+    },
+    {
+     "display": "ihrer",
+     "spoken": "ihrer",
+     "color": null,
+     "group": 1,
+     "start": 2.121,
+     "end": 2.43
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 1,
+     "start": 2.43,
+     "end": 2.739
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 2,
+     "start": 2.739,
+     "end": 2.908
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 2,
+     "start": 2.908,
+     "end": 3.066
+    },
+    {
+     "display": "fremder",
+     "spoken": "fremder",
+     "color": "r",
+     "group": 2,
+     "start": 3.066,
+     "end": 3.386
+    },
+    {
+     "display": "Name!",
+     "spoken": "Name!",
+     "color": "r",
+     "group": 2,
+     "start": 3.386,
+     "end": 3.69
+    }
+   ],
+   "spoken": "Shelly zieht heute nach Muschel-Tal – doch auf ihrer Hütte steht ein fremder Name!",
+   "start": 0.0,
+   "end": 3.69
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 4.26,
+     "end": 4.498
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 0,
+     "start": 4.498,
+     "end": 4.622
+    },
+    {
+     "display": "vorn.",
+     "spoken": "vorn.",
+     "color": "y",
+     "group": 0,
+     "start": 4.622,
+     "end": 4.75
+    },
+    {
+     "display": "Am",
+     "spoken": "Am",
+     "color": null,
+     "group": 1,
+     "start": 5.05,
+     "end": 5.225
+    },
+    {
+     "display": "Abend",
+     "spoken": "Abend",
+     "color": null,
+     "group": 1,
+     "start": 5.225,
+     "end": 5.58
+    },
+    {
+     "display": "kommt",
+     "spoken": "kommt",
+     "color": null,
+     "group": 1,
+     "start": 5.58,
+     "end": 5.774
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 1,
+     "start": 5.774,
+     "end": 6.136
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 6.136,
+     "end": 6.317
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 2,
+     "start": 6.317,
+     "end": 6.498
+    },
+    {
+     "display": "Boot",
+     "spoken": "Boot",
+     "color": null,
+     "group": 2,
+     "start": 6.498,
+     "end": 6.685
+    },
+    {
+     "display": "an.",
+     "spoken": "an.",
+     "color": null,
+     "group": 2,
+     "start": 6.685,
+     "end": 6.86
+    }
+   ],
+   "spoken": "Aber von vorn. Am Abend kommt Shelly mit dem Boot an.",
+   "start": 4.26,
+   "end": 6.86
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Hier",
+     "spoken": "Hier",
+     "color": null,
+     "group": 0,
+     "start": 7.38,
+     "end": 7.614
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 0,
+     "start": 7.614,
+     "end": 8.075
+    },
+    {
+     "display": "jeder,",
+     "spoken": "jeder,",
+     "color": null,
+     "group": 0,
+     "start": 8.075,
+     "end": 8.52
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 8.65,
+     "end": 8.718
+    },
+    {
+     "display": "folgt,",
+     "spoken": "folgt,",
+     "color": null,
+     "group": 0,
+     "start": 8.718,
+     "end": 8.79
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 8.93,
+     "end": 9.101
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": "y",
+     "group": 1,
+     "start": 9.101,
+     "end": 9.601
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": "y",
+     "group": 1,
+     "start": 9.601,
+     "end": 9.778
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 9.778,
+     "end": 9.93
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 10.19,
+     "end": 10.33
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 2,
+     "start": 10.33,
+     "end": 10.61
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": "y",
+     "group": 2,
+     "start": 10.61,
+     "end": 10.885
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 2,
+     "start": 10.885,
+     "end": 11.025
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 2,
+     "start": 11.025,
+     "end": 11.165
+    },
+    {
+     "display": "Schild.",
+     "spoken": "Schild.",
+     "color": null,
+     "group": 2,
+     "start": 11.165,
+     "end": 11.32
+    }
+   ],
+   "spoken": "Hier bekommt jeder, der folgt, ein eigenes Haus – mit seinem Namen auf dem Schild.",
+   "start": 7.38,
+   "end": 11.32
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": null,
+     "group": 0,
+     "start": 11.84,
+     "end": 12.217
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 12.217,
+     "end": 12.406
+    },
+    {
+     "display": "gefolgt.",
+     "spoken": "gefolgt.",
+     "color": null,
+     "group": 0,
+     "start": 12.406,
+     "end": 12.79
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 1,
+     "start": 13.09,
+     "end": 13.448
+    },
+    {
+     "display": "938",
+     "spoken": "neunhundertachtunddreißig",
+     "color": "y",
+     "group": 1,
+     "start": 13.448,
+     "end": 14.749
+    },
+    {
+     "display": "gehört",
+     "spoken": "gehört",
+     "color": null,
+     "group": 2,
+     "start": 14.749,
+     "end": 15.113
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 2,
+     "start": 15.113,
+     "end": 15.308
+    },
+    {
+     "display": "ihr!",
+     "spoken": "ihr!",
+     "color": "p",
+     "group": 2,
+     "start": 15.308,
+     "end": 15.49
+    }
+   ],
+   "spoken": "Shelly hat gefolgt. Hütte neunhundertachtunddreißig gehört jetzt ihr!",
+   "start": 11.84,
+   "end": 15.49
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Doch",
+     "spoken": "Doch",
+     "color": null,
+     "group": 0,
+     "start": 16.11,
+     "end": 16.282
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 16.282,
+     "end": 16.447
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 0,
+     "start": 16.447,
+     "end": 16.613
+    },
+    {
+     "display": "Schild",
+     "spoken": "Schild",
+     "color": null,
+     "group": 0,
+     "start": 16.613,
+     "end": 16.796
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 1,
+     "start": 16.796,
+     "end": 16.974
+    },
+    {
+     "display": "nicht",
+     "spoken": "nicht",
+     "color": null,
+     "group": 1,
+     "start": 16.974,
+     "end": 17.151
+    },
+    {
+     "display": "Shelly",
+     "spoken": "Shelly",
+     "color": "p",
+     "group": 1,
+     "start": 17.151,
+     "end": 17.482
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 1,
+     "start": 17.482,
+     "end": 17.63
+    },
+    {
+     "display": "sondern",
+     "spoken": "sondern",
+     "color": null,
+     "group": 2,
+     "start": 17.93,
+     "end": 18.29
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 2,
+     "start": 18.29,
+     "end": 18.467
+    },
+    {
+     "display": "ganz",
+     "spoken": "ganz",
+     "color": "r",
+     "group": 2,
+     "start": 18.467,
+     "end": 18.65
+    },
+    {
+     "display": "anderer",
+     "spoken": "anderer",
+     "color": "r",
+     "group": 2,
+     "start": 18.65,
+     "end": 19.169
+    },
+    {
+     "display": "Name!",
+     "spoken": "Name!",
+     "color": "r",
+     "group": 2,
+     "start": 19.169,
+     "end": 19.51
+    }
+   ],
+   "spoken": "Doch auf dem Schild steht nicht Shelly … sondern ein ganz anderer Name!",
+   "start": 16.11,
+   "end": 19.51
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 20.18,
+     "end": 20.368
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 0,
+     "start": 20.368,
+     "end": 20.562
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 20.562,
+     "end": 20.73
+    },
+    {
+     "display": "geht",
+     "spoken": "geht",
+     "color": null,
+     "group": 1,
+     "start": 20.95,
+     "end": 21.172
+    },
+    {
+     "display": "drinnen",
+     "spoken": "drinnen",
+     "color": null,
+     "group": 1,
+     "start": 21.172,
+     "end": 21.609
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 2,
+     "start": 21.609,
+     "end": 21.823
+    },
+    {
+     "display": "Licht",
+     "spoken": "Licht",
+     "color": "y",
+     "group": 2,
+     "start": 21.823,
+     "end": 22.053
+    },
+    {
+     "display": "an.",
+     "spoken": "an.",
+     "color": null,
+     "group": 2,
+     "start": 22.053,
+     "end": 22.26
+    }
+   ],
+   "spoken": "Und dann … geht drinnen das Licht an.",
+   "start": 20.18,
+   "end": 22.26
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 22.93,
+     "end": 23.15
+    },
+    {
+     "display": "Tür",
+     "spoken": "Tür",
+     "color": null,
+     "group": 0,
+     "start": 23.15,
+     "end": 23.37
+    },
+    {
+     "display": "öffnet",
+     "spoken": "öffnet",
+     "color": null,
+     "group": 0,
+     "start": 23.37,
+     "end": 23.81
+    },
+    {
+     "display": "sich",
+     "spoken": "sich",
+     "color": null,
+     "group": 0,
+     "start": 23.81,
+     "end": 24.038
+    },
+    {
+     "display": "ganz",
+     "spoken": "ganz",
+     "color": "r",
+     "group": 1,
+     "start": 24.038,
+     "end": 24.266
+    },
+    {
+     "display": "langsam",
+     "spoken": "langsam",
+     "color": "r",
+     "group": 1,
+     "start": 24.266,
+     "end": 24.714
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 1,
+     "start": 24.714,
+     "end": 24.91
+    }
+   ],
+   "spoken": "Die Tür öffnet sich ganz langsam …",
+   "start": 22.93,
+   "end": 24.91
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 0,
+     "start": 25.63,
+     "end": 25.828
+    },
+    {
+     "display": "wohnt",
+     "spoken": "wohnt",
+     "color": "r",
+     "group": 0,
+     "start": 25.828,
+     "end": 26.04
+    },
+    {
+     "display": "da?",
+     "spoken": "da?",
+     "color": null,
+     "group": 0,
+     "start": 26.04,
+     "end": 26.231
+    },
+    {
+     "display": "Teil",
+     "spoken": "Teil",
+     "color": "y",
+     "group": 1,
+     "start": 26.231,
+     "end": 26.436
+    },
+    {
+     "display": "2",
+     "spoken": "2",
+     "color": "y",
+     "group": 1,
+     "start": 26.436,
+     "end": 26.613
+    },
+    {
+     "display": "kommt",
+     "spoken": "kommt",
+     "color": null,
+     "group": 1,
+     "start": 26.613,
+     "end": 26.825
+    },
+    {
+     "display": "morgen",
+     "spoken": "morgen",
+     "color": null,
+     "group": 1,
+     "start": 26.825,
+     "end": 27.221
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 27.221,
+     "end": 27.398
+    },
+    {
+     "display": "folg",
+     "spoken": "folg",
+     "color": null,
+     "group": 2,
+     "start": 27.398,
+     "end": 27.603
+    },
+    {
+     "display": "mir,",
+     "spoken": "mir,",
+     "color": null,
+     "group": 2,
+     "start": 27.603,
+     "end": 27.801
+    },
+    {
+     "display": "damit",
+     "spoken": "damit",
+     "color": null,
+     "group": 2,
+     "start": 27.801,
+     "end": 28.19
+    },
+    {
+     "display": "du's",
+     "spoken": "du's",
+     "color": null,
+     "group": 2,
+     "start": 28.19,
+     "end": 28.388
+    },
+    {
+     "display": "nicht",
+     "spoken": "nicht",
+     "color": null,
+     "group": 2,
+     "start": 28.388,
+     "end": 28.6
+    },
+    {
+     "display": "verpasst!",
+     "spoken": "verpasst!",
+     "color": null,
+     "group": 2,
+     "start": 28.6,
+     "end": 29.01
+    }
+   ],
+   "spoken": "Wer wohnt da? Teil 2 kommt morgen – folg mir, damit du's nicht verpasst!",
+   "start": 25.63,
+   "end": 29.01
+  }
+ ]
+}

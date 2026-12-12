@@ -900,3 +900,14 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Aussagen: „🚨 LETZTER TEST! Tester gesucht!“ – bevor Muschel-Tal bei 1.000 Bewohnern online geht, wird ein letztes Mal getestet. Mitmachen: privat „Ich will testen“ an @muscheltal schreiben. **Bonus: ein geheimer Erfolg nur für Tester, für immer im Muschelpass.**
 - ⚠️ **Homepage:** Diesen Tester-Erfolg gibt es noch NICHT im Spiel – muss vor/zum Test eingebaut werden (geheim, vom Server an die Tester-Namen vergeben, bleibt dauerhaft – auch bei späteren Resets).
 
+## Story-Serie „Shelly zieht ein“ – Teil 1 (12.12.)
+- Fiktive Cartoon-Geschichte: Shelly folgt, bekommt Hütte Nr. 938, aber auf dem Schild steht „@carla.e45“; drinnen geht Licht an, eine Gestalt erscheint. Cliffhanger.
+- @carla.e45 ist ein echter Bewohner (zufällig aus einwohner.csv gewählt), im Video als „fremder Name“ auf Shellys Hütte. Hütte 938 ist Teil der Geschichte (Liste: 937 Bewohner).
+- Versprochen: **Teil 2 „morgen“** (Auflösung, wer @carla.e45 ist).
+
+## Video „Die Milliarde“ (Shelly, 12.12.) – Ordner muscheltal-muschelschatz
+- Fiktive Cartoon-Geschichte im Muschelpalast: 100 Bewohner, 1 Milliarde Euro in einer Glasvitrine, geheime Wahl per Tablet, Selbstwahl und Teilen verboten, Sieg nur mit allen 99 Stimmen, sonst holt die Flut das Geld.
+- Shelly (#38 im Spiel) wirft ihr Tablet ins Meer → nur sie kann noch 99 Stimmen bekommen; sie schreibt einen Satz in den Sand, alle stimmen für sie. Offenes Ende „Was hat sie geschrieben?“ (Kommentare).
+- Ohne Musik (nur Stimme + Soundeffekte), auf Wunsch des Nutzers.
+- Es geht im Video um Euro (Geldscheine), Muschel-Tal ist nur Kulisse. Rocco (#18) und Kai (#60) sind Story-Figuren. Kein echtes Gewinnspiel, nichts davon auf der Homepage.
+- Stimme: ElevenLabs Markus (Gemini-Tageslimit war erreicht).
