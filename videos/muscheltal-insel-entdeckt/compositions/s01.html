@@ -1,0 +1,180 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }
+    .fl { position:absolute; inset:0; background:#fff; opacity:0; }
+    .dk { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(0,0,0,0), rgba(0,0,0,.75)); opacity:0; }
+    .hv { position:absolute; left:0; right:0; top:0; height:1000px; background:linear-gradient(rgba(5,8,30,.6),rgba(5,8,30,.3) 55%,rgba(5,8,30,0)); opacity:0; }
+    .cw { position:absolute; left:40px; right:40px; top:300px; text-align:center; }
+    .cw .ph { position:absolute; left:0; right:0; top:0; opacity:0; }
+    .cw .w { position:relative; display:inline-block; margin:10px 7px; padding:6px 26px 16px; border-radius:26px; background:rgba(12,10,28,.85); font:900 122px/1.05 Inter,Arial,sans-serif; letter-spacing:-.02em; color:#fff; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; }
+    .cw .w.r { background:#fe2c55; box-shadow:0 0 0 7px #fff, 0 0 70px rgba(254,44,85,.9), 0 12px 34px rgba(0,0,0,.35); }
+    .cw .w.g { background:#3fc35a; box-shadow:0 0 0 7px #fff, 0 0 70px rgba(90,230,110,.9), 0 12px 34px rgba(0,0,0,.35); }
+    .vb { position:absolute; left:830px; top:150px; font-size:120px; opacity:0; filter:drop-shadow(0 8px 16px rgba(0,0,0,.4)); }
+    .pin { position:absolute; left:50%; top:1180px; transform:translateX(-50%); white-space:nowrap; padding:12px 34px 16px; border-radius:40px; background:#fff; color:#2a1b12; font:400 64px "Lilita One",sans-serif; box-shadow:0 0 0 6px #3fc35a, 0 14px 36px rgba(0,0,0,.4); opacity:0; }
+    .sp { position:absolute; left:540px; top:1000px; font-size:80px; opacity:0; }
+    .gr { position:absolute; left:540px; top:1000px; width:1500px; height:1500px; margin:-750px 0 0 -750px; border-radius:50%; background:repeating-conic-gradient(rgba(255,214,70,.55) 0deg 7deg, rgba(255,214,70,0) 7deg 20deg); -webkit-mask:radial-gradient(circle, rgba(0,0,0,0) 12%, #000 24%, rgba(0,0,0,.5) 45%, rgba(0,0,0,0) 68%); mix-blend-mode:screen; opacity:0; }
+    .gh { position:absolute; left:540px; top:1000px; width:620px; height:620px; margin:-310px 0 0 -310px; border-radius:50%; background:radial-gradient(circle, rgba(255,236,140,.55), rgba(255,200,40,.25) 40%, rgba(255,200,40,0) 70%); mix-blend-mode:screen; opacity:0; }
+    .gs { position:absolute; font-size:64px; opacity:0; filter:drop-shadow(0 0 14px #ffe14a); }
+    .gw { position:absolute; inset:0; background:linear-gradient(105deg, rgba(255,240,170,0) 35%, rgba(255,240,170,.5) 50%, rgba(255,240,170,0) 65%); mix-blend-mode:screen; opacity:0; }
+    .lu { position:absolute; width:300px; height:300px; margin:-150px 0 0 -150px; border-radius:50%; border:16px solid #fff; box-shadow:0 0 0 6px #2a1b12, inset 0 0 0 6px #2a1b12, 0 16px 40px rgba(0,0,0,.45), inset 0 0 60px rgba(255,255,255,.35); opacity:0; }
+    .lu::after { content:""; position:absolute; left:250px; top:250px; width:150px; height:44px; border-radius:22px; background:#2a1b12; transform:rotate(45deg); transform-origin:0 50%; }
+    .sl { position:absolute; left:540px; top:960px; width:2600px; height:2600px; margin:-1300px 0 0 -1300px; background:repeating-conic-gradient(rgba(255,255,255,.75) 0deg .8deg, rgba(255,255,255,0) .8deg 9deg); -webkit-mask:radial-gradient(circle, rgba(0,0,0,0) 22%, rgba(0,0,0,.9) 48%); opacity:0; }
+    .rg { position:absolute; left:540px; top:1000px; width:360px; height:360px; margin:-180px 0 0 -180px; border-radius:50%; border:12px solid #ffe14a; box-shadow:0 0 40px #ffe14a, inset 0 0 40px rgba(255,225,74,.6); opacity:0; }
+    .rq { position:absolute; left:700px; top:640px; font:400 190px "Lilita One",sans-serif; color:#ffe14a; text-shadow:0 0 30px rgba(255,225,74,.9), 0 6px 0 rgba(0,0,0,.3); opacity:0; }
+    .lp { position:absolute; left:0; right:0; display:flex; justify-content:center; pointer-events:none; }
+    .nm { white-space:nowrap; padding:14px 44px 18px; border-radius:34px; background:#fff; color:#14305a; font:400 76px "Lilita One",sans-serif; box-shadow:0 0 0 6px rgba(255,255,255,.5), 0 14px 36px rgba(0,0,0,.4); opacity:0; }
+    .nm.p { background:#fe2c55; color:#fff; box-shadow:0 0 0 6px #fff, 0 0 50px rgba(254,44,85,.7), 0 14px 36px rgba(0,0,0,.4); }
+    .nm.y { background:#ffe14a; color:#2a1b12; box-shadow:0 0 0 6px #fff, 0 0 50px rgba(255,225,74,.8), 0 14px 36px rgba(0,0,0,.4); }
+    .big { text-align:center; opacity:0; }
+    .big b { display:block; font:400 210px/0.95 "Lilita One",sans-serif; white-space:nowrap; color:#ffe14a; text-shadow:0 10px 0 rgba(0,0,0,.25), 0 0 60px rgba(255,225,74,.6); }
+    .big i { display:block; font:400 74px "Lilita One",sans-serif; font-style:normal; color:#fff; text-shadow:0 5px 0 rgba(0,0,0,.3), 0 8px 30px rgba(0,0,0,.5); }
+    .stx { position:absolute; left:50%; top:900px; padding:18px 50px 24px; border-radius:28px; border:10px solid #fe2c55; color:#fe2c55; background:rgba(255,255,255,.92); font:400 118px "Lilita One",sans-serif; transform:translateX(-50%) rotate(-8deg); white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.4); opacity:0; }
+    .tag { position:absolute; padding:10px 26px 14px; border-radius:26px; background:#fff; color:#2a1b12; font:400 58px "Lilita One",sans-serif; box-shadow:0 0 0 5px #ffe14a, 0 10px 26px rgba(0,0,0,.35); white-space:nowrap; opacity:0; }
+    .ph2 { position:absolute; left:150px; width:780px; top:640px; height:820px; border-radius:60px; background:#fff; box-shadow:0 0 0 10px #14102a, 0 30px 70px rgba(0,0,0,.5); opacity:0; overflow:hidden; }
+    .ph2 .hd { height:150px; background:linear-gradient(135deg,#2fb3a0,#1b7fc4); color:#fff; font:400 66px/150px "Lilita One",sans-serif; text-align:center; }
+    .ph2 .sb { margin:40px 40px 0; height:110px; border-radius:55px; background:#eef2f6; border:5px solid #cfd8e3; font:700 52px/100px Inter,Arial,sans-serif; color:#14305a; padding-left:40px; white-space:nowrap; overflow:hidden; }
+    .ph2 .cu { display:inline-block; width:5px; height:58px; background:#1b7fc4; vertical-align:middle; margin-left:4px; }
+    .ph2 .rs { margin:36px 40px 0; padding:26px 30px; border-radius:30px; background:#fff7dc; border:5px solid #ffe14a; font:400 54px "Lilita One",sans-serif; color:#2a1b12; opacity:0; }
+    .ph2 .rs small { display:block; font:700 36px Inter,Arial,sans-serif; color:#7a6a50; margin-top:6px; }
+    .ph2 .mpb { margin:36px 40px 0; height:250px; border-radius:30px; background:radial-gradient(circle at 60% 50%, #8fd06a 0 22%, #f3dca0 23% 30%, #46aae6 31%); position:relative; opacity:0; }
+    .ph2 .mpb span { position:absolute; left:52%; top:30%; font-size:80px; }
+    .fb { position:absolute; left:290px; width:500px; top:1150px; height:130px; border-radius:30px; background:#fe2c55; color:#fff; font:400 72px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .fb2 { position:absolute; left:240px; width:600px; top:1150px; height:130px; border-radius:30px; background:#22b35a; color:#fff; font:400 66px/130px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+    .tap2 { position:absolute; left:620px; top:1230px; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,.85); border:6px solid rgba(0,0,0,.25); opacity:0; }
+    .en { position:absolute; left:60px; right:60px; top:620px; text-align:center; font:400 100px/1.04 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 34px rgba(0,0,0,.45); opacity:0; }
+    .en .y { color:#ffe14a; }
+    .bar { position:absolute; left:140px; right:140px; top:1110px; height:120px; opacity:0; }
+    .bar .tr { position:absolute; left:0; right:0; top:58px; height:44px; border-radius:22px; background:rgba(10,20,50,.55); border:5px solid #fff; overflow:hidden; }
+    .bar .fl2 { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#2fb3a0,#ffe14a); }
+    .bar .tx { position:absolute; left:0; right:0; top:0; text-align:center; font:400 46px "Lilita One",sans-serif; color:#fff; text-shadow:0 3px 12px rgba(0,0,0,.6); }
+    .fe { position:absolute; left:150px; width:780px; top:1290px; height:120px; border-radius:30px; background:#fe2c55; color:#fff; font:400 58px/120px "Lilita One",sans-serif; text-align:center; opacity:0; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+  </style>
+  <style>
+    .grade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,110,40,.30) 0%,rgba(255,170,70,.10) 40%,rgba(255,150,60,.06) 65%,rgba(70,20,110,.34) 100%); mix-blend-mode:multiply; }
+    .glow2 { position:absolute; inset:0; background:radial-gradient(circle at 80% 8%,rgba(255,200,120,.45),rgba(255,200,120,0) 45%); }
+    .vig { position:absolute; inset:0; background:radial-gradient(circle at 50% 48%,rgba(0,0,0,0) 55%,rgba(20,5,30,.55) 100%); }
+    .bino { position:absolute; inset:0; }
+    .scroll { position:absolute; left:70px; right:70px; top:250px; padding:26px 30px 32px; text-align:center; background:linear-gradient(180deg,#fbeec9,#efd59a); border-radius:22px; border:6px solid #7a4a1c; box-shadow:0 0 0 4px #f6e3b4, 0 20px 50px rgba(0,0,0,.5); color:#5a2f0c; opacity:0; }
+    .scroll small { display:block; font:400 46px "Lilita One",sans-serif; color:#a0521a; letter-spacing:.06em; }
+    .scroll b { display:block; font:400 112px/1 "Anton",sans-serif; letter-spacing:.02em; color:#c2410c; text-shadow:0 5px 0 #7a4a1c; margin-top:6px; }
+    .scroll i { display:block; font:400 52px "Lilita One",sans-serif; font-style:normal; margin-top:10px; }
+    .cmp { position:absolute; left:50%; top:300px; width:560px; height:560px; margin-left:-280px; border-radius:50%; background:radial-gradient(circle,#fff7e0 0 58%,#f0d595 59% 100%); border:10px solid #7a4a1c; box-shadow:0 0 0 8px #f6e3b4, 0 24px 60px rgba(0,0,0,.5); text-align:center; opacity:0; }
+    .cmp .nd { position:absolute; left:50%; top:30px; width:0; height:0; margin-left:-24px; border-left:24px solid transparent; border-right:24px solid transparent; border-bottom:60px solid #e11d48; }
+    .cmp b { display:block; margin-top:150px; font:400 190px/1 "Anton",sans-serif; color:#c2410c; text-shadow:0 7px 0 #7a4a1c; }
+    .cmp i { display:block; font:400 62px "Lilita One",sans-serif; font-style:normal; color:#5a2f0c; }
+    .pill { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; padding:12px 40px 18px; border-radius:999px; font:400 60px "Lilita One",sans-serif; color:#fff; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.45); opacity:0; }
+    .pin { position:absolute; left:50%; top:280px; transform:translateX(-50%); white-space:nowrap; padding:14px 40px 20px 34px; border-radius:20px; background:#fbeec9; border:6px dashed #a0521a; color:#5a2f0c; font:400 74px "Lilita One",sans-serif; box-shadow:0 0 0 6px #fbeec9, 0 18px 40px rgba(0,0,0,.45); opacity:0; }
+    .pin.w { background:#e8f6ff; border-color:#3b82c4; color:#16406e; box-shadow:0 0 0 6px #e8f6ff, 0 18px 40px rgba(0,0,0,.45); }
+    .fbtn { position:absolute; left:50%; top:420px; width:520px; margin-left:-260px; height:140px; border-radius:30px; background:#fe2c55; color:#fff; font:700 66px/140px "Inter",sans-serif; text-align:center; box-shadow:0 0 0 6px #fff, 0 16px 40px rgba(0,0,0,.45); opacity:0; }
+    .fbtn .ok { position:absolute; inset:0; border-radius:30px; background:#f1f1f2; color:#161823; opacity:0; }
+    .hand { position:absolute; left:640px; top:500px; font-size:130px; opacity:0; }
+    .sign { position:absolute; left:50%; top:640px; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; padding:20px 50px 28px; border-radius:24px; background:linear-gradient(180deg,#c98a4b,#8a5526); border:8px solid #5a3412; color:#fff7e0; font:400 96px "Lilita One",sans-serif; text-shadow:0 5px 0 #5a3412; box-shadow:0 20px 50px rgba(0,0,0,.5); opacity:0; }
+    .bar { position:absolute; left:90px; right:90px; top:430px; height:120px; border-radius:60px; background:rgba(20,10,40,.85); box-shadow:0 0 0 7px #fff, 0 16px 40px rgba(0,0,0,.5); overflow:hidden; opacity:0; }
+    .bar .f { position:absolute; left:0; top:0; bottom:0; width:0%; background:linear-gradient(90deg,#ff8a1f,#ffd23f,#3dd68c); }
+    .bar .t { position:absolute; inset:0; text-align:center; font:400 72px/120px "Lilita One",sans-serif; color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.45); }
+    .x61 { position:absolute; left:50%; top:330px; width:640px; margin-left:-320px; text-align:center; opacity:0; }
+    .x61 .c { margin:0 auto; width:520px; height:520px; border-radius:50%; border:16px solid #e11d48; background:rgba(255,248,230,.94); box-shadow:0 0 0 8px #fff, 0 0 90px rgba(225,29,72,.7); }
+    .x61 small { display:block; padding-top:82px; font:400 46px "Lilita One",sans-serif; color:#7a4a1c; }
+    .x61 b { display:block; font:400 250px/1 "Anton",sans-serif; color:#e11d48; text-shadow:0 8px 0 #7a1020; }
+    .cm { position:absolute; left:70px; right:70px; top:300px; padding:24px 28px 28px; border-radius:30px; background:#1f1f1f; box-shadow:0 0 0 5px #000, 0 16px 36px rgba(0,0,0,.5); font-family:"Inter",sans-serif; color:#fff; display:flex; gap:20px; opacity:0; }
+    .cm .av { width:76px; height:76px; flex:none; border-radius:50%; background:linear-gradient(135deg,#ffd23f,#ff8a1f); display:grid; place-items:center; font-size:42px; }
+    .cm .nm { font-size:28px; color:#a8a8a8; font-weight:600; } .cm .tx { font-size:40px; font-weight:600; margin-top:4px; min-height:100px; line-height:1.25; }
+    .cm .cu { display:inline-block; width:4px; height:40px; background:#ff8a1f; vertical-align:-6px; margin-left:3px; }
+    .cta { position:absolute; left:80px; right:80px; top:900px; height:170px; border-radius:44px; background:linear-gradient(135deg,#ff8a1f,#e11d48); color:#fff; font:400 72px/170px "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 8px #fff, 0 0 80px rgba(255,120,40,.75), 0 20px 50px rgba(0,0,0,.45); opacity:0; }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="41.480" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip stage" data-start="0" data-duration="41.480" data-track-index="0">
+      <div class="grade"></div><div class="glow2"></div><div class="vig"></div>
+      <div id="s01-fl" class="fl"></div>
+      <svg id="s01-bino" class="bino" viewBox="0 0 1080 1920" width="1080" height="1920"><defs><mask id="s01-bm"><rect width="1080" height="1920" fill="#fff"/><circle cx="345" cy="980" r="360" fill="#000"/><circle cx="735" cy="980" r="360" fill="#000"/></mask>
+        <radialGradient id="s01-bg2" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient></defs>
+        <circle cx="345" cy="980" r="360" fill="url(#s01-bg2)"/><circle cx="735" cy="980" r="360" fill="url(#s01-bg2)"/>
+        <rect width="1080" height="1920" fill="#0b0712" mask="url(#s01-bm)"/>
+        <circle cx="345" cy="980" r="360" fill="none" stroke="#2a2030" stroke-width="18"/><circle cx="735" cy="980" r="360" fill="none" stroke="#2a2030" stroke-width="18"/>
+        <path d="M540,940 L540,1020" stroke="#fff" stroke-opacity=".5" stroke-width="4"/><path d="M500,980 L580,980" stroke="#fff" stroke-opacity=".5" stroke-width="4"/></svg>
+      <div id="s01-sc" class="scroll"><small>🔭 MITTEN IM MEER …</small><b>GEHEIME INSEL</b><i>🧭 ENTDECKT!</i></div>
+      <div id="s01-cp" class="cmp"><div class="nd"></div><b id="s01-cn">0</b><i>🏠 MENSCHEN</i></div>
+      <div id="s01-hn" class="pill" style="top:920px;background:#ff8a1f">🏠 Jedes Haus = 1 Name</div>
+      <div id="s01-p0" class="pin">📍 MUSCHELPALAST</div>
+      <div id="s01-p1" class="pin">🥥 NACHTCLUB KOK(O)S</div>
+      <div id="s01-p2" class="pin">🏖️ STRANDVILLA</div>
+      <div id="s01-p3" class="pin w">❄️ WINTER-HERZ</div>
+      <div id="s01-bs" class="pill" style="top:280px;background:#16a34a">✨ DAS BESTE:</div>
+      <div id="s01-fb" class="fbtn">+ Folgen<div class="ok" id="s01-fok">✓ Gefolgt</div></div>
+      <div id="s01-hd" class="hand">👆</div>
+      <div id="s01-sg" class="sign">🏠 @dein.name</div>
+      <div id="s01-br" class="bar"><div class="f" id="s01-bf"></div><div class="t"><span id="s01-bn">939</span> / 1.000</div></div>
+      <div id="s01-gm" class="pill" style="top:620px;background:linear-gradient(135deg,#7b2ff7,#e11d48);font-size:76px">🎮 DANN = SPIEL!</div>
+      <div id="s01-vt" class="pill" style="top:780px;background:#16a34a">🏆 Erste 1.000 = Vorteile</div>
+      <div id="s01-x" class="x61"><div class="c"><small>⚠️ ES FEHLEN NUR</small><b id="s01-xn">100</b></div></div>
+      <div id="s01-cm" class="cm"><div class="av">🐚</div><div><div class="nm">Du</div><div class="tx"><span id="s01-ty"></span><span class="cu" id="s01-cu"></span></div></div></div>
+      <div id="s01-nb" class="pill" style="top:600px;background:#16a34a">🤝 Freunde = Nachbarn!</div>
+      <div id="s01-mk" class="pill" style="top:760px;background:#e11d48;font-size:48px">🏷️ Meiste Markierungen = nächstes Video</div>
+      <div id="s01-ct" class="cta">🧭 FOLG MIR = DEINE HÜTTE</div>
+      <span class="sp" id="s01-sp0">✨</span><span class="sp" id="s01-sp1">🏝</span><span class="sp" id="s01-sp2">️</span><span class="sp" id="s01-sp3">🧭</span><span class="sp" id="s01-sp4">✨</span><span class="sp" id="s01-sp5">🐚</span><span class="sp" id="s01-sp6">🥥</span><span class="sp" id="s01-sp7">✨</span><span class="sp" id="s01-sp8">🔥</span>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const D = {"L": {"L1": [0.0, 2.86], "L2": [3.08, 9.37], "L3": [9.59, 16.42], "L4": [16.64, 21.76], "L5": [21.98, 27.15], "L6": [27.37, 29.48], "L7": [29.7, 36.53], "L8": [36.75, 39.88]}, "ent": 2.353, "meer": 1.008, "men": 5.841, "haus": 7.684, "nam": 8.999, "pal": 10.274, "nc": 11.599, "vil": 13.697, "win": 15.637, "bes": 17.069, "fol": 18.291, "hau4": 19.437, "nam4": 21.309, "t1k": 22.169, "spi": 24.068, "vor": 26.553, "feh": 27.595, "n61": 28.538, "mar": 30.07, "nach": 32.352, "kom": 33.318, "vid": 36.161, "fo8": 36.75, "ent8": 37.857, "end": 39.88};
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t) => tl.fromTo(s, { opacity: 0, scale: .6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);
+      const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .85, y: -20, duration: .2, ease: "power2.in" }, t - .2);
+      const SLAM = (s, t) => tl.fromTo(s, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, t);
+      const FLASH = (t, o) => tl.fromTo("#s01-fl", { opacity: o || .35 }, { opacity: 0, duration: .25, immediateRender: false }, t);
+      const SHAKE = t => tl.fromTo("#s01-stage", { x: 0, y: 0 }, { x: 10, y: -6, duration: .04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, t);
+      const PULSE = (s, t, n) => tl.fromTo(s, { scale: 1 }, { scale: 1.07, duration: .25, yoyo: true, repeat: n || 3, ease: "sine.inOut", immediateRender: false }, t);
+      const BURST = (t, y) => [[-330,-140],[300,-170],[-280,110],[340,90],[-40,-240],[60,180],[-180,-30],[200,10]].forEach(([dx, dy], k) => {
+        tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);
+        tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });
+      const CNT = (sel, a, b, t, d, e) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: e || "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v).toLocaleString("de-DE"); } }, t); };
+      tl.set("#s01-fl", { opacity: 0 }, 0);
+      // L1: Fernglas-Hook
+      tl.set("#s01-bino", { opacity: 1 }, 0);
+      tl.fromTo("#s01-bino", { x: -30, y: 10 }, { x: 30, y: -10, duration: .9, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+      tl.set("#s01-sc", { opacity: 1 }, 0); tl.fromTo("#s01-sc", { scale: 1.5, rotation: -6 }, { scale: 1, rotation: -2, duration: .35, ease: "back.out(2.4)" }, 0); FLASH(0, .5);
+      tl.fromTo("#s01-sc b", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, .5);
+      tl.to("#s01-bino", { scale: 4, opacity: 0, duration: .7, ease: "power2.in", transformOrigin: "50% 51%" }, D.ent - .1);
+      FLASH(D.ent + .3, .5); BURST(D.ent + .3, "700px"); SHAKE(D.ent + .3);
+      OUT("#s01-sc", D.L.L2[0]);
+      // L2: 939 Menschen
+      SLAM("#s01-cp", D.L.L2[0] - .05); CNT("#s01-cn", 0, 939, D.L.L2[0] + .1, D.men - D.L.L2[0] + .2);
+      tl.fromTo("#s01-cp .nd", { rotation: -160 }, { rotation: 20, duration: D.men - D.L.L2[0] + .4, ease: "elastic.out(1,.4)", transformOrigin: "50% 250px" }, D.L.L2[0]);
+      FLASH(D.men + .3, .3); BURST(D.men + .3, "560px"); OUT("#s01-cp", D.haus - .1);
+      IN("#s01-hn", D.haus - .1); PULSE("#s01-hn", D.nam, 1); OUT("#s01-hn", D.L.L3[0]);
+      // L3: Orte
+      [D.pal, D.nc, D.vil, D.win].forEach((t, k) => { SLAM("#s01-p" + k, t - .1); const nx = [D.nc, D.vil, D.win, D.L.L4[0]][k]; OUT("#s01-p" + k, nx - .05); });
+      FLASH(D.win, .45); BURST(D.win, "640px");
+      // L4: Folgen = Haus
+      IN("#s01-bs", D.bes - .2); OUT("#s01-bs", D.fol - .1);
+      SLAM("#s01-fb", D.fol - .25);
+      tl.fromTo("#s01-hd", { opacity: 0, x: 140, y: 140 }, { opacity: 1, x: 0, y: 0, duration: .25, ease: "power3.out" }, D.fol - .1);
+      tl.to("#s01-hd", { y: -26, scale: .9, duration: .1, yoyo: true, repeat: 1 }, D.fol + .2);
+      tl.to("#s01-fok", { opacity: 1, duration: .05 }, D.fol + .3); tl.to("#s01-hd", { opacity: 0, duration: .2 }, D.fol + .8);
+      SLAM("#s01-sg", D.hau4 - .1); FLASH(D.nam4, .35); BURST(D.nam4, "700px"); PULSE("#s01-sg", D.nam4 + .2, 2);
+      OUT("#s01-fb", D.L.L5[0]); OUT("#s01-sg", D.L.L5[0]);
+      // L5: Spiel ab 1.000
+      IN("#s01-br", D.L.L5[0] - .05); tl.fromTo("#s01-bf", { width: "0%" }, { width: "93.9%", duration: .8, ease: "power2.out" }, D.L.L5[0] + .1); CNT("#s01-bn", 0, 939, D.L.L5[0] + .1, .8);
+      tl.to("#s01-bf", { width: "100%", duration: .4, ease: "power2.in" }, D.spi - .45); CNT("#s01-bn", 939, 1000, D.spi - .45, .4, "power2.in");
+      SLAM("#s01-gm", D.spi - .05); FLASH(D.spi, .4); SHAKE(D.spi); IN("#s01-vt", D.vor - .3); PULSE("#s01-vt", D.vor + .2, 1);
+      OUT("#s01-br", D.L.L6[0]); OUT("#s01-gm", D.L.L6[0]); OUT("#s01-vt", D.L.L6[0]);
+      // L6: 61 fehlen
+      SLAM("#s01-x", D.L.L6[0] - .05); CNT("#s01-xn", 100, 61, D.feh, D.n61 - D.feh + .2, "power1.out");
+      tl.fromTo("#s01-xn", { scale: 1 }, { scale: 1.2, duration: .12, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, D.n61 + .2); SHAKE(D.n61 + .2); FLASH(D.n61 + .2, .3);
+      OUT("#s01-x", D.L.L7[0]);
+      // L7: Freunde markieren
+      IN("#s01-cm", D.mar - .2);
+      const TXT = "@bestie @meinbruder @lena kommt mit auf die Insel 🏝️🏠", ty = document.getElementById("s01-ty"), o = { n: 0 };
+      tl.to(o, { n: Array.from(TXT).length, duration: 2.0, ease: "none", onUpdate: () => { ty.textContent = Array.from(TXT).slice(0, Math.round(o.n)).join(""); } }, D.mar);
+      tl.to("#s01-cu", { opacity: 0, duration: .25, yoyo: true, repeat: 15, ease: "steps(1)" }, D.mar);
+      IN("#s01-nb", D.nach - .2); PULSE("#s01-nb", D.nach + .2, 1);
+      IN("#s01-mk", D.kom - .1); PULSE("#s01-mk", D.vid, 2);
+      OUT("#s01-cm", D.L.L8[0]); OUT("#s01-nb", D.L.L8[0]); OUT("#s01-mk", D.L.L8[0]);
+      // L8: CTA
+      SLAM("#s01-ct", D.fo8 - .1); FLASH(D.fo8, .3); BURST(D.ent8 + .3, "1320px");
+      tl.fromTo("#s01-ct", { scale: 1 }, { scale: 1.07, duration: .3, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, D.fo8 + .4);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

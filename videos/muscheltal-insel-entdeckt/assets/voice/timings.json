@@ -1,0 +1,901 @@
+{
+ "duration": 40.38,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Ich",
+     "spoken": "Ich",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.171
+    },
+    {
+     "display": "habe",
+     "spoken": "habe",
+     "color": null,
+     "group": 0,
+     "start": 0.171,
+     "end": 0.501
+    },
+    {
+     "display": "mitten",
+     "spoken": "mitten",
+     "color": null,
+     "group": 0,
+     "start": 0.501,
+     "end": 0.843
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 0.843,
+     "end": 1.008
+    },
+    {
+     "display": "Meer",
+     "spoken": "Meer",
+     "color": null,
+     "group": 0,
+     "start": 1.008,
+     "end": 1.186
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 1,
+     "start": 1.186,
+     "end": 1.516
+    },
+    {
+     "display": "geheime",
+     "spoken": "geheime",
+     "color": "y",
+     "group": 1,
+     "start": 1.516,
+     "end": 2.017
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": "y",
+     "group": 1,
+     "start": 2.017,
+     "end": 2.353
+    },
+    {
+     "display": "entdeckt",
+     "spoken": "entdeckt",
+     "color": "y",
+     "group": 1,
+     "start": 2.353,
+     "end": 2.707
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 1,
+     "start": 2.707,
+     "end": 2.86
+    }
+   ],
+   "spoken": "Ich habe mitten im Meer eine geheime Insel entdeckt …",
+   "start": 0.0,
+   "end": 2.86
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 3.08,
+     "end": 3.289
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 3.289,
+     "end": 3.498
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 3.498,
+     "end": 3.707
+    },
+    {
+     "display": "wohnen",
+     "spoken": "wohnen",
+     "color": null,
+     "group": 0,
+     "start": 3.707,
+     "end": 4.125
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 4.125,
+     "end": 4.348
+    },
+    {
+     "display": "939",
+     "spoken": "neunhundertneununddreißig",
+     "color": "g",
+     "group": 1,
+     "start": 4.348,
+     "end": 5.841
+    },
+    {
+     "display": "Menschen",
+     "spoken": "Menschen",
+     "color": "g",
+     "group": 1,
+     "start": 5.841,
+     "end": 6.273
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 6.273,
+     "end": 6.46
+    },
+    {
+     "display": "jeder",
+     "spoken": "jeder",
+     "color": null,
+     "group": 2,
+     "start": 6.76,
+     "end": 7.131
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 2,
+     "start": 7.131,
+     "end": 7.313
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 2,
+     "start": 7.313,
+     "end": 7.684
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": "y",
+     "group": 2,
+     "start": 7.684,
+     "end": 7.88
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 7.88,
+     "end": 8.068
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 2,
+     "start": 8.068,
+     "end": 8.446
+    },
+    {
+     "display": "eigenen",
+     "spoken": "eigenen",
+     "color": "y",
+     "group": 2,
+     "start": 8.446,
+     "end": 8.999
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": "y",
+     "group": 2,
+     "start": 8.999,
+     "end": 9.37
+    }
+   ],
+   "spoken": "Und auf ihr wohnen schon neunhundertneununddreißig Menschen – jeder in einem Haus mit seinem eigenen Namen!",
+   "start": 3.08,
+   "end": 9.37
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Es",
+     "spoken": "Es",
+     "color": null,
+     "group": 0,
+     "start": 9.59,
+     "end": 9.756
+    },
+    {
+     "display": "gibt",
+     "spoken": "gibt",
+     "color": null,
+     "group": 0,
+     "start": 9.756,
+     "end": 9.935
+    },
+    {
+     "display": "einen",
+     "spoken": "einen",
+     "color": null,
+     "group": 0,
+     "start": 9.935,
+     "end": 10.274
+    },
+    {
+     "display": "Muschelpalast,",
+     "spoken": "Muschelpalast,",
+     "color": "p",
+     "group": 0,
+     "start": 10.274,
+     "end": 10.97
+    },
+    {
+     "display": "einen",
+     "spoken": "einen",
+     "color": null,
+     "group": 1,
+     "start": 11.24,
+     "end": 11.599
+    },
+    {
+     "display": "Nachtclub",
+     "spoken": "Nachtclub",
+     "color": "p",
+     "group": 1,
+     "start": 11.599,
+     "end": 11.985
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 1,
+     "start": 11.985,
+     "end": 12.162
+    },
+    {
+     "display": "einer",
+     "spoken": "einer",
+     "color": null,
+     "group": 1,
+     "start": 12.162,
+     "end": 12.521
+    },
+    {
+     "display": "Kokosnuss,",
+     "spoken": "Kokosnuss,",
+     "color": null,
+     "group": 1,
+     "start": 12.521,
+     "end": 13.07
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 2,
+     "start": 13.37,
+     "end": 13.697
+    },
+    {
+     "display": "Strandvilla",
+     "spoken": "Strandvilla",
+     "color": "y",
+     "group": 2,
+     "start": 13.697,
+     "end": 14.218
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 14.218,
+     "end": 14.37
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 3,
+     "start": 14.67,
+     "end": 14.868
+    },
+    {
+     "display": "sogar",
+     "spoken": "sogar",
+     "color": null,
+     "group": 3,
+     "start": 14.868,
+     "end": 15.256
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 3,
+     "start": 15.256,
+     "end": 15.637
+    },
+    {
+     "display": "Winter-Insel!",
+     "spoken": "Winter-Insel!",
+     "color": "b",
+     "group": 3,
+     "start": 15.637,
+     "end": 16.42
+    }
+   ],
+   "spoken": "Es gibt einen Muschelpalast, einen Nachtclub in einer Kokosnuss, eine Strandvilla – und sogar eine Winter-Insel!",
+   "start": 9.59,
+   "end": 16.42
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 16.64,
+     "end": 16.854
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 16.854,
+     "end": 17.069
+    },
+    {
+     "display": "Beste:",
+     "spoken": "Beste:",
+     "color": "g",
+     "group": 0,
+     "start": 17.069,
+     "end": 17.49
+    },
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": "p",
+     "group": 1,
+     "start": 17.79,
+     "end": 18.041
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": "p",
+     "group": 1,
+     "start": 18.041,
+     "end": 18.291
+    },
+    {
+     "display": "folgt,",
+     "spoken": "folgt,",
+     "color": "p",
+     "group": 1,
+     "start": 18.291,
+     "end": 18.56
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 2,
+     "start": 18.69,
+     "end": 19.06
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 2,
+     "start": 19.06,
+     "end": 19.248
+    },
+    {
+     "display": "sein",
+     "spoken": "sein",
+     "color": null,
+     "group": 2,
+     "start": 19.248,
+     "end": 19.437
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": "y",
+     "group": 2,
+     "start": 19.437,
+     "end": 19.969
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": "y",
+     "group": 2,
+     "start": 19.969,
+     "end": 20.158
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 2,
+     "start": 20.158,
+     "end": 20.32
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 3,
+     "start": 20.62,
+     "end": 20.85
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": "y",
+     "group": 3,
+     "start": 20.85,
+     "end": 21.309
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": "y",
+     "group": 3,
+     "start": 21.309,
+     "end": 21.76
+    }
+   ],
+   "spoken": "Und das Beste: Wer mir folgt, bekommt hier sein eigenes Haus – mit seinem Namen!",
+   "start": 16.64,
+   "end": 21.76
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Bei",
+     "spoken": "Bei",
+     "color": null,
+     "group": 0,
+     "start": 21.98,
+     "end": 22.169
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "y",
+     "group": 0,
+     "start": 22.169,
+     "end": 22.554
+    },
+    {
+     "display": "Bewohnern",
+     "spoken": "Bewohnern",
+     "color": null,
+     "group": 0,
+     "start": 22.554,
+     "end": 23.122
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 1,
+     "start": 23.122,
+     "end": 23.318
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 23.318,
+     "end": 23.507
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 1,
+     "start": 23.507,
+     "end": 23.879
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 23.879,
+     "end": 24.068
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": "p",
+     "group": 1,
+     "start": 24.068,
+     "end": 24.271
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 1,
+     "start": 24.271,
+     "end": 24.44
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 2,
+     "start": 24.74,
+     "end": 24.941
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 2,
+     "start": 24.941,
+     "end": 25.143
+    },
+    {
+     "display": "ersten",
+     "spoken": "ersten",
+     "color": "g",
+     "group": 2,
+     "start": 25.143,
+     "end": 25.546
+    },
+    {
+     "display": "1.000",
+     "spoken": "tausend",
+     "color": "g",
+     "group": 2,
+     "start": 25.546,
+     "end": 25.956
+    },
+    {
+     "display": "bekommen",
+     "spoken": "bekommen",
+     "color": null,
+     "group": 2,
+     "start": 25.956,
+     "end": 26.553
+    },
+    {
+     "display": "Vorteile!",
+     "spoken": "Vorteile!",
+     "color": "g",
+     "group": 2,
+     "start": 26.553,
+     "end": 27.15
+    }
+   ],
+   "spoken": "Bei tausend Bewohnern wird die Insel ein Spiel – und die ersten tausend bekommen Vorteile!",
+   "start": 21.98,
+   "end": 27.15
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Es",
+     "spoken": "Es",
+     "color": null,
+     "group": 0,
+     "start": 27.37,
+     "end": 27.595
+    },
+    {
+     "display": "fehlen",
+     "spoken": "fehlen",
+     "color": null,
+     "group": 0,
+     "start": 27.595,
+     "end": 28.062
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 0,
+     "start": 28.062,
+     "end": 28.296
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 28.296,
+     "end": 28.538
+    },
+    {
+     "display": "61",
+     "spoken": "einundsechzig!",
+     "color": "r",
+     "group": 0,
+     "start": 28.538,
+     "end": 29.48
+    }
+   ],
+   "spoken": "Es fehlen nur noch einundsechzig!",
+   "start": 27.37,
+   "end": 29.48
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Also",
+     "spoken": "Also",
+     "color": null,
+     "group": 0,
+     "start": 29.7,
+     "end": 30.07
+    },
+    {
+     "display": "markier",
+     "spoken": "markier",
+     "color": "p",
+     "group": 0,
+     "start": 30.07,
+     "end": 30.461
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": "p",
+     "group": 0,
+     "start": 30.461,
+     "end": 30.838
+    },
+    {
+     "display": "Freunde",
+     "spoken": "Freunde",
+     "color": "p",
+     "group": 0,
+     "start": 30.838,
+     "end": 31.229
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 31.229,
+     "end": 31.4
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 1,
+     "start": 31.66,
+     "end": 31.891
+    },
+    {
+     "display": "werdet",
+     "spoken": "werdet",
+     "color": null,
+     "group": 1,
+     "start": 31.891,
+     "end": 32.352
+    },
+    {
+     "display": "Nachbarn!",
+     "spoken": "Nachbarn!",
+     "color": "g",
+     "group": 1,
+     "start": 32.352,
+     "end": 32.83
+    },
+    {
+     "display": "Der",
+     "spoken": "Der",
+     "color": null,
+     "group": 2,
+     "start": 33.13,
+     "end": 33.318
+    },
+    {
+     "display": "Kommentar",
+     "spoken": "Kommentar",
+     "color": null,
+     "group": 2,
+     "start": 33.318,
+     "end": 33.881
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 2,
+     "start": 33.881,
+     "end": 34.069
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 2,
+     "start": 34.069,
+     "end": 34.257
+    },
+    {
+     "display": "meisten",
+     "spoken": "meisten",
+     "color": "y",
+     "group": 2,
+     "start": 34.257,
+     "end": 34.639
+    },
+    {
+     "display": "Markierungen",
+     "spoken": "Markierungen",
+     "color": "y",
+     "group": 2,
+     "start": 34.639,
+     "end": 35.39
+    },
+    {
+     "display": "kommt",
+     "spoken": "kommt",
+     "color": null,
+     "group": 3,
+     "start": 35.39,
+     "end": 35.591
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": null,
+     "group": 3,
+     "start": 35.591,
+     "end": 35.779
+    },
+    {
+     "display": "nächste",
+     "spoken": "nächste",
+     "color": "g",
+     "group": 3,
+     "start": 35.779,
+     "end": 36.161
+    },
+    {
+     "display": "Video!",
+     "spoken": "Video!",
+     "color": "g",
+     "group": 3,
+     "start": 36.161,
+     "end": 36.53
+    }
+   ],
+   "spoken": "Also markier deine Freunde – ihr werdet Nachbarn! Der Kommentar mit den meisten Markierungen kommt ins nächste Video!",
+   "start": 29.7,
+   "end": 36.53
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": "p",
+     "group": 0,
+     "start": 36.75,
+     "end": 36.962
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 36.962,
+     "end": 37.167
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 37.167,
+     "end": 37.35
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 1,
+     "start": 37.65,
+     "end": 37.857
+    },
+    {
+     "display": "entdecke",
+     "spoken": "entdecke",
+     "color": "g",
+     "group": 1,
+     "start": 37.857,
+     "end": 38.47
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 1,
+     "start": 38.47,
+     "end": 38.876
+    },
+    {
+     "display": "eigene",
+     "spoken": "eigene",
+     "color": "g",
+     "group": 1,
+     "start": 38.876,
+     "end": 39.474
+    },
+    {
+     "display": "Hütte!",
+     "spoken": "Hütte!",
+     "color": "g",
+     "group": 1,
+     "start": 39.474,
+     "end": 39.88
+    }
+   ],
+   "spoken": "Folg mir – und entdecke deine eigene Hütte!",
+   "start": 36.75,
+   "end": 39.88
+  }
+ ]
+}

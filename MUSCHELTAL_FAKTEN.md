@@ -919,3 +919,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Stand: 939 Bewohner (506 Haupt-Insel + 433 Kokos-Küste), 61 fehlen bis 1.000 = Spielstart; erste 1.000 bekommen Vorteile.
 - Aufruf: Freunde in den Kommentaren markieren → Freunde werden Nachbarn (Nachbarn-Wunsch beim nächsten Listen-Update eintragen).
 - Versprochen: Der Kommentar mit den **meisten Markierungen** kommt ins **nächste Video**.
+
+## Video „Neue Insel entdeckt“ (videos/muscheltal-insel-entdeckt, 12.12.2026)
+- Variante des Top-Videos als Entdeckungs-Story („geheime Insel entdeckt“), Stimme ElevenLabs Markus, Fernglas-Hook, Sonnenuntergangs-Look.
+- Zahlen: 939 Bewohner, 61 fehlen bis 1.000 (Stand einwohner.csv). Zeigt Muschelpalast, Nachtclub KOK(O)S, Strandvilla, Winter-Herz, Kokos-Küste.
+- Versprechen (wie Mission 1.000): markierte Freunde, die folgen, werden Nachbarn; Kommentar mit den meisten Markierungen kommt ins nächste Video.
