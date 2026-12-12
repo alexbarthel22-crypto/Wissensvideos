@@ -23,10 +23,6 @@
  "loudness": -11,
  "pitch": 0,
  "style": "Style: a real, natural-sounding young man telling his friends something he is genuinely excited about. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
- "music": {
-  "src": "assets/music/suedsee-xmas.wav",
-  "volume": 1
- },
  "title": "Muschel-Tal – Der Muschelschatz (Shelly)",
  "notes": "12.12.: Story-Serie mit Shelly, Teil 1 mit Cliffhanger (Wer ist @carla.e45? – echte Bewohnerin, zufällig gewählt). Teil 2 muss folgen.",
  "scenes": [
@@ -53,7 +49,7 @@
     },
     {
      "id": "L3",
-     "text": "Die Regeln: / Jeder bekommt *y:eine *y:Wahl-Muschel. / Die Wahl ist *p:geheim.",
+     "text": "Die Regeln: / Jeder bekommt *y:ein *y:Tablet. / Die Wahl ist *p:geheim.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
      "pause": 0.2,
@@ -101,7 +97,7 @@
     },
     {
      "id": "L9",
-     "text": "Dann steht *p:Shelly auf. / Sie nimmt ihre Wahl-Muschel … / und *r:wirft *r:sie *r:ins *r:Meer.",
+     "text": "Dann steht *p:Shelly auf. / Sie nimmt ihr Tablet … / und *r:wirft *r:es *r:ins *r:Meer.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
      "pause": 0.3,
@@ -117,7 +113,7 @@
     },
     {
      "id": "L11",
-     "text": "Ohne ihre Muschel / kann jeder andere höchstens *r:98 Stimmen bekommen. / Nur *p:Shelly kann noch alle *y:99 holen.",
+     "text": "Ohne ihr Tablet / kann jeder andere höchstens *r:98 Stimmen bekommen. / Nur *p:Shelly kann noch alle *y:99 holen.",
      "speed": 1.1,
      "style": "Style: a gripping German storyteller narrating a short thriller story on TikTok, tense and dramatic but natural, building suspense, with a hint of awe at the twist. Not like an advertisement.\nPace: brisk, with tension.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.",
      "pause": 0.25,
@@ -190,7 +186,7 @@
     },
     {
      "name": "fs_pop",
-     "at": "L3:Wahl-Muschel.",
+     "at": "L3:Tablet.",
      "volume": 0.35
     },
     {

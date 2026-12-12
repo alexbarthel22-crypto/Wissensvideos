@@ -2,7 +2,7 @@
 
 1 Milliarde Euro 💶 100 Leute. Nur einer darf sie behalten.
 
-Für sich selbst stimmen? Verboten. Teilen? Verboten. Dann wirft Shelly ihre Wahl-Muschel ins Meer … 🌊
+Für sich selbst stimmen? Verboten. Teilen? Verboten. Dann wirft Shelly ihr Tablet ins Meer … 🌊
 
 Was hat sie in den Sand geschrieben? 👇
 

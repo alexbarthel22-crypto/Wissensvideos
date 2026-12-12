@@ -16,7 +16,7 @@ def w(lid, word, k=0):
 
 D = dict(L={k: [st(k), en(k)] for k in L}, end=en('L14'),
   hundert=w('L1', '100'), einer=w('L1', 'einer'), eing=w('L2', 'eingesperrt'),
-  wm=w('L3', 'wahl'), geh=w('L3', 'geheim'), selbst=w('L4', 'selbst'), verb=w('L4', 'verboten'), teil=w('L4', 'teilen'), auch=w('L4', 'auch'),
+  wm=w('L3', 'tablet'), geh=w('L3', 'geheim'), selbst=w('L4', 'selbst'), verb=w('L4', 'verboten'), teil=w('L4', 'teilen'), auch=w('L4', 'auch'),
   n99=w('L5', '99'), kein=w('L5', 'keinen'), flut=w('L5', 'flut'),
   gier=w('L6', 'gier'), rocco=w('L6', 'rocco'), zehn=w('L6', 'zehn'),
   kai=w('L7', 'kai'), zw=w('L7', 'zwanzig'), teil7=w('L7', 'teilen'), luegt=w('L7', 'lügt'),
@@ -28,9 +28,10 @@ D = dict(L={k: [st(k), en(k)] for k in L}, end=en('L14'),
   schreibt=w('L13', 'schreibt'), ploetz=w('L13', 'plötzlich'), alle=w('L13', 'alle'),
   komm=w('L14', 'kommentare'))
 
-SHELL = ('<svg viewBox="-24 -24 48 44" width="96" height="88"><path d="M0,16 L-19,-4 Q-14,-20 0,-20 Q14,-20 19,-4 Z" fill="#ffb3d6" stroke="#8a2a5a" stroke-width="2.4"/>'
-         '<path d="M0,16 L-11,-17 M0,16 L-4,-19.5 M0,16 L4,-19.5 M0,16 L11,-17 M0,16 L-17,-9 M0,16 L17,-9" stroke="#e0508e" stroke-width="1.8"/>'
-         '<path d="M-6,12 L6,12 L4,18 L-4,18Z" fill="#ff8fc4" stroke="#8a2a5a" stroke-width="1.6"/><text x="0" y="5" text-anchor="middle" font-family="Lilita One" font-size="10" fill="#8a2a5a">WAHL</text></svg>')
+SHELL = ('<svg viewBox="0 0 60 84" width="84" height="118"><rect x="2" y="2" width="56" height="80" rx="8" fill="#1d1b3a" stroke="#0a0a14" stroke-width="3"/>'
+         '<rect x="7" y="9" width="46" height="62" rx="3" fill="#ff6fae"/><rect x="7" y="9" width="46" height="12" fill="#e0508e"/>'
+         + ''.join(f'<rect x="{10+c*14}" y="{25+r*15}" width="11" height="11" rx="2" fill="#fff"/>' for r in range(3) for c in range(3)) +
+         '<circle cx="30" cy="77" r="2.5" fill="#555"/><path d="M12,12 L24,12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>')
 HAND = ('<svg viewBox="0 0 400 520" width="400" height="520"><path d="M120,40 L150,30 L330,470 L300,482Z" fill="#9c6a3a" stroke="#4a2c14" stroke-width="6"/>'
         '<rect x="170" y="250" width="200" height="300" rx="60" fill="#ff6fae" stroke="#2a1a2e" stroke-width="7" transform="rotate(-24 270 400)"/>'
         '<ellipse cx="200" cy="230" rx="78" ry="70" fill="#ffd9b8" stroke="#2a1a2e" stroke-width="7"/>'
@@ -47,7 +48,7 @@ CSS = r'''  <style>
     .dim { position:absolute; inset:0; background:rgba(4,6,30,.55); opacity:0; }
     .c { position:absolute; opacity:0; font-family:"Lilita One",sans-serif; color:#fff; text-align:center; }
     .big { left:40px; right:40px; top:300px; }
-    .big b { display:block; font-weight:400; font-size:118px; line-height:1; white-space:nowrap; color:#ffe14a; text-shadow:0 8px 0 #8a5a08, 0 0 40px rgba(255,200,60,.8); -webkit-text-stroke:5px #5a3a06; }
+    .big b { display:block; font-weight:400; font-size:104px; line-height:1; white-space:nowrap; color:#ffe14a; text-shadow:0 8px 0 #8a5a08, 0 0 40px rgba(255,200,60,.8); -webkit-text-stroke:5px #5a3a06; }
     .big span { display:inline-block; margin-top:14px; padding:10px 34px 16px; border-radius:22px; background:#141a52; font-size:62px; box-shadow:0 0 0 5px #ffcf3a; }
     .pill { left:50%; transform:translateX(-50%); white-space:nowrap; padding:12px 40px 18px; border-radius:26px; font-size:70px; box-shadow:0 14px 34px rgba(0,0,0,.5); }
     .panel { left:110px; right:110px; border-radius:34px; background:linear-gradient(#141a52,#0b0f36); border:5px solid #4ce0ff; box-shadow:0 0 50px rgba(76,224,255,.45), 0 20px 50px rgba(0,0,0,.6); padding:26px 30px 34px; }
@@ -97,7 +98,7 @@ CSS = r'''  <style>
     .c99 { right:70px; border:6px solid #1fd17a; box-shadow:0 0 40px rgba(31,209,122,.6); } .c99 small, .c99 b, .c99 u { color:#3dfa95; }
     .fw { left:150px; right:150px; top:420px; border-radius:30px; background:#e8143f; padding:18px 10px 26px; font-size:84px; line-height:1.05; box-shadow:0 0 60px rgba(232,20,63,.8); }
     .f3 { left:200px; right:200px; top:380px; border-color:#e8143f; box-shadow:0 0 60px rgba(232,20,63,.6); }
-    .f3 h4 { color:#ff4b6e; } .f3 .d { color:#ff4b6e; text-shadow:0 0 30px rgba(255,75,110,.9); font-size:160px; }
+    .f3 h4 { color:#ff4b6e; } .f3 .d { color:#ff4b6e; text-shadow:0 0 30px rgba(255,75,110,.9); font-size:124px; }
     .vc { left:150px; right:150px; top:360px; }
     .vc .d { font-size:170px; line-height:1; font-variant-numeric:tabular-nums; }
     .vc .bar { margin:16px 20px 6px; height:30px; border-radius:15px; background:#2c357e; overflow:hidden; } .vc .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#ffcf3a,#3dfa95); }
@@ -105,7 +106,7 @@ CSS = r'''  <style>
     .wn { left:50%; top:900px; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; padding:12px 46px 18px; border-radius:28px; background:#1fa35a; font-size:86px; box-shadow:0 0 0 7px #fff, 0 20px 40px rgba(0,0,0,.5); }
     .qq { left:60px; right:60px; top:270px; font-size:96px; line-height:1.02; color:#fff; text-shadow:0 6px 0 #000, 0 0 30px rgba(0,0,0,.6); -webkit-text-stroke:3px #000; }
     .qq span { color:#ffe14a; }
-    .km { left:50%; top:1250px; font-size:54px !important; transform:translateX(-50%); white-space:nowrap; padding:12px 40px 18px; border-radius:26px; background:#fe2c55; font-size:62px; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.5); }
+    .km { left:50%; top:1150px; font-size:44px !important; transform:translateX(-50%); white-space:nowrap; padding:14px 36px 18px; border-radius:26px; background:#fe2c55; box-shadow:0 0 0 6px #fff, 0 16px 36px rgba(0,0,0,.5); }
     .sp { position:absolute; left:540px; font-size:70px; opacity:0; }
   </style>'''
 
@@ -136,7 +137,7 @@ def html():
     <div id="s01-hb" class="c pill" style="top:330px;background:#141a52;box-shadow:0 0 0 6px #4ce0ff,0 14px 34px rgba(0,0,0,.5)">👥 100 BEWOHNER</div>
     <div id="s01-n1" class="c pill" style="top:330px;background:#ffcf3a;color:#2a1a2e">☝️ NUR 1 GEWINNT</div>
     <div id="s01-tm" class="c panel tm" style="top:420px"><h4>NOCH</h4><div class="d" id="s01-tmd">24:00:00</div><small>🔒 IM MUSCHELPALAST EINGESPERRT</small></div>
-    <div id="s01-tab" class="c tab"><h4>🐚 GEHEIME WAHL</h4><div class="g">{tab}</div><div class="ft" id="s01-ft">STIMME ABGEBEN</div></div>
+    <div id="s01-tab" class="c tab"><h4>📱 GEHEIME WAHL</h4><div class="g">{tab}</div><div class="ft" id="s01-ft">STIMME ABGEBEN</div></div>
     <div id="s01-fg" class="fin">👆</div>
     <div id="s01-rule" class="c rule"><h4>REGEL</h4><p>GELD TEILEN<br><span>VERBOTEN</span></p></div>
     <div id="s01-win" class="c win"><small>FÜR DEN SIEG</small><b>99 / 99</b><small>STIMMEN</small></div>
@@ -225,13 +226,13 @@ def html():
       // ---------- L6/L7: Gier – Rocco & Kai ----------
       BLUR(D.L.L6[0], 1); CAM("#s01-cam", D.L.L6[0], 1.5, 540, 1000, 0, 1000);
       CLOSE("R", D.L.L6[0]); FACE("R", "mg", D.L.L6[0]); BROW("R", 18, D.L.L6[0]); LOOK("R", 2, 0, D.L.L6[0]);
-      tl.fromTo("#s01-cR", {{ rotation: 0 }}, {{ rotation: -2, duration: .3, yoyo: true, repeat: 3, transformOrigin: "50% 100%", immediateRender: false }}, D.gier);
+      tl.fromTo("#s01-cR svg", {{ rotation: 0 }}, {{ rotation: -2, duration: .3, yoyo: true, repeat: 3, transformOrigin: "50% 100%", immediateRender: false }}, D.gier);
       
-      IN("#s01-oR", D.zehn - .3, {{ x: 300, y: 0, scale: .9 }}); ARM("R", "R", -60, D.zehn);
+      IN("#s01-oR", D.zehn - .3); ARM("R", "R", -60, D.zehn);
       OUT("#s01-oR", D.L.L7[0]);
       HIDE(D.L.L7[0], ["R"]); CLOSE("K", D.L.L7[0]);
       FACE("K", "ms", D.L.L7[0]); BROW("K", -12, D.L.L7[0]); SWEAT("K", D.L.L7[0] + .2, D.teil7);
-      IN("#s01-oK", D.zw - .25, {{ x: -300, y: 0, scale: .9 }}); ARM("K", "L", 50, D.zw); OUT("#s01-oK", D.teil7);
+      IN("#s01-oK", D.zw - .25); ARM("K", "L", 50, D.zw); OUT("#s01-oK", D.teil7);
       HIDE(D.teil7, ["K"]); SPLIT("R", 0, D.teil7); SPLIT("K", 1, D.teil7); ARM("R", "R", 0, D.teil7, .01); ARM("K", "L", 0, D.teil7, .01);
       FACE("R", "ms", D.teil7); BROW("R", 0, D.teil7); LOOK("R", 4, 0, D.teil7); LOOK("K", -4, 0, D.teil7); FACE("K", "mf", D.teil7);
       SLAM("#s01-lg", D.luegt); SHAKE(D.luegt); FACE("R", "mg", D.luegt); BROW("R", 18, D.luegt); BROW("K", 15, D.luegt); SWEAT("K", D.luegt, D.L.L8[0]);
@@ -249,7 +250,7 @@ def html():
       ARM("S", "R", -150, D.nimmt, .3);
       const hx = () => 540 - 60 * 3.6 + 109 * 3.6 - 48, hy = () => 1460 - 210 * 3.6 + 58 * 3.6 - 44;
       tl.fromTo("#s01-shell", {{ opacity: 0, x: hx(), y: hy(), scale: .3, rotation: 0 }}, {{ opacity: 1, scale: 1.2, duration: .3, ease: "back.out(2)" }}, D.nimmt + .25);
-      tl.fromTo("#s01-shell", {{ rotation: -8 }}, {{ rotation: 8, duration: .2, yoyo: true, repeat: 5, immediateRender: false }}, D.nimmt + .55);
+      tl.fromTo("#s01-shell", {{ rotation: -6 }}, {{ rotation: 6, duration: .2, yoyo: true, repeat: 5, immediateRender: false }}, D.nimmt + .55);
       CAM("#s01-cam", D.nimmt + .3, 1.7, 540, 1000, 1.0, 1000);
       tl.to("#s01-cS", {{ scale: 4.4, x: 540 - 60 * 4.4, y: 1500 - 210 * 4.4, duration: 1.0, ease: "power2.inOut" }}, D.nimmt + .3);
       tl.to("#s01-shell", {{ x: 540 - 60 * 4.4 + 109 * 4.4 - 48, y: 1500 - 210 * 4.4 + 58 * 4.4 - 44, scale: 1.45, duration: 1.0, ease: "power2.inOut" }}, D.nimmt + .3);

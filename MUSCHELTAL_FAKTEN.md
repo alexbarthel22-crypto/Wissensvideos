@@ -902,7 +902,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Versprochen: **Teil 2 „morgen“** (Auflösung, wer @carla.e45 ist).
 
 ## Video „Die Milliarde“ (Shelly, 12.12.) – Ordner muscheltal-muschelschatz
-- Fiktive Cartoon-Geschichte im Muschelpalast: 100 Bewohner, 1 Milliarde Euro in einer Glasvitrine, geheime Wahl mit Wahl-Muscheln, Selbstwahl und Teilen verboten, Sieg nur mit allen 99 Stimmen, sonst holt die Flut das Geld.
-- Shelly (#38 im Spiel) wirft ihre Wahl-Muschel ins Meer → nur sie kann noch 99 Stimmen bekommen; sie schreibt einen Satz in den Sand, alle stimmen für sie. Offenes Ende „Was hat sie geschrieben?“ (Kommentare).
+- Fiktive Cartoon-Geschichte im Muschelpalast: 100 Bewohner, 1 Milliarde Euro in einer Glasvitrine, geheime Wahl per Tablet, Selbstwahl und Teilen verboten, Sieg nur mit allen 99 Stimmen, sonst holt die Flut das Geld.
+- Shelly (#38 im Spiel) wirft ihr Tablet ins Meer → nur sie kann noch 99 Stimmen bekommen; sie schreibt einen Satz in den Sand, alle stimmen für sie. Offenes Ende „Was hat sie geschrieben?“ (Kommentare).
+- Ohne Musik (nur Stimme + Soundeffekte), auf Wunsch des Nutzers.
 - Es geht im Video um Euro (Geldscheine), Muschel-Tal ist nur Kulisse. Rocco (#18) und Kai (#60) sind Story-Figuren. Kein echtes Gewinnspiel, nichts davon auf der Homepage.
 - Stimme: ElevenLabs Markus (Gemini-Tageslimit war erreicht).
