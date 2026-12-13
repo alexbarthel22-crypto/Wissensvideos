@@ -1,8 +1,8 @@
 {
- "stand": "12. Dezember 2026, 20:43 Uhr",
+ "stand": "13. Dezember 2026, 02:15 Uhr",
  "tag": 9,
- "einwohner": 938,
- "muscheln": 4690,
+ "einwohner": 941,
+ "muscheln": 4705,
  "aemter": [
   [
    "Bürgermeister/in",
@@ -4918,7 +4918,7 @@
   },
   {
    "nr": 697,
-   "name": "@s_oso3046",
+   "name": "@a.nonym014",
    "insel": "Kokos-Küste",
    "seit": "16.11.2026",
    "markierung": ""
@@ -6606,6 +6606,27 @@
   {
    "nr": 938,
    "name": "@yxmxn09",
+   "insel": "Kokos-Küste",
+   "seit": "12.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 939,
+   "name": "@yobyg",
+   "insel": "Kokos-Küste",
+   "seit": "12.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 940,
+   "name": "@lukas_.602",
+   "insel": "Kokos-Küste",
+   "seit": "12.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 941,
+   "name": "@emiii.dk1",
    "insel": "Kokos-Küste",
    "seit": "12.12.2026",
    "markierung": ""
