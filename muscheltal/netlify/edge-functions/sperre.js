@@ -52,10 +52,10 @@ function seite(fehler, q) {
   const r = suche(q);
   const treffer = !r ? "" : r.da
     ? `<div class="erg"><div class="wohnt">🎉 Du wohnst schon in Muschel-Tal!</div>${huette(r)}<div class="chips"><span>🏝️ ${esc(r.insel)}</span><span>🪪 Einwohner Nr. ${r.nr}</span>${r.seit ? `<span>📅 seit ${datum(r.seit)}</span>` : ""}</div>
-<div class="lock">🔒 Mitspielen bald!</div></div>`
+<div class="lock">🔒 Mitspielen ab Sonntag, 20.12. um 15 Uhr!</div></div>`
     : `<div class="erg nein"><div class="wohnt">🏗️ @${esc(r.n)} wohnt hier noch nicht</div><p>Folge <span style="font-weight:900">@${ACC}</span> – dann bekommst du deine Hütte.</p></div>`;
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muschel-Tal – bald verfügbar</title><meta name="robots" content="noindex">
+<title>Muschel-Tal – Spielstart 20.12. um 15 Uhr</title><meta name="robots" content="noindex">
 <style>
 :root{--ink:#2a1b12;--sun:#ffd23f;--pink:#e8467c;--mint:#2fb3a0;--sky:#5fe8ff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -87,19 +87,24 @@ button{font:inherit;font-weight:900;font-size:15px;padding:11px 14px;border:2px 
 .bar{position:relative;height:22px;background:rgba(255,255,255,.18);border:2px solid #fff;border-radius:999px;overflow:hidden}.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7ed957,#2fb3a0,#5fe8ff);border-radius:999px;box-shadow:0 0 14px rgba(126,217,87,.8)}
 .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .zt{margin-top:10px;font-weight:800;font-size:15px}.zt b{color:var(--sun)}.zt small{font-weight:700;opacity:.85}
+.start{margin:-34px 0 16px;position:relative;z-index:2;padding:16px 14px 14px;border-radius:24px;background:linear-gradient(135deg,#2a1b5a,#5b2d8f);color:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.sk{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 14px;font-weight:900;font-size:14px;letter-spacing:.12em}
+.sd{margin-top:8px;font-weight:900;font-size:34px;line-height:1.05;color:var(--sun);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.su{font-weight:900;font-size:26px;margin-top:2px}
+.cd{margin-top:10px;font-weight:800;font-size:15px;background:rgba(255,255,255,.14);border-radius:12px;padding:7px 10px}
 .btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border:3px solid var(--ink);border-radius:999px;padding:11px 20px;box-shadow:0 4px 0 var(--ink)}
 #pw{margin-top:22px;padding-top:14px;border-top:2px dashed rgba(0,0,0,.15)}.pwl{font-size:13px;font-weight:800;opacity:.7;margin-bottom:6px}#pw button{background:var(--sun);color:var(--ink)}.f{color:#c0392b;font-weight:800;margin-top:8px}
 </style></head><body><div class="sonne"></div>${[[8,34,9],[22,22,12],[47,30,7],[71,18,11],[88,40,8]].map(([x,w,d],i)=>`<div class="bl" style="left:${x}%;width:${w}px;height:${w}px;animation-duration:${d}s;animation-delay:-${i*1.7}s"></div>`).join("")}
 <svg class="welle" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="rgba(255,255,255,.18)"/><path d="M0 85 Q150 50 300 85 T600 85 T900 85 T1200 85 V120 H0Z" fill="#f3dca0"/></svg>
 <main class="k"><div class="kopf"><div class="logo" id="lg">🐚</div><h1>MUSCHEL-TAL</h1><div class="by">by @${ACC}</div></div>
-<div class="inhalt"><div class="bald">✨ Bald geht's los</div>
+<div class="inhalt"><div class="start"><div class="sk">🎮 SPIELSTART</div><div class="sd">Sonntag, 20.12.</div><div class="su">um 15:00 Uhr</div><div class="cd" id="cd">⏳ Bald geht's los!</div></div>
 <div class="suche"><b>🔎 Finde deine Hütte</b>
 <form method="get" action="/"><input name="n" placeholder="Dein TikTok-Name" value="${r ? esc(r.n) : ""}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="41" required><button type="submit">Suchen</button></form>${treffer}</div>
 ${fortschritt()}
 <a class="btn" href="https://www.tiktok.com/@${ACC}" target="_blank" rel="noopener">➕ @${ACC} auf TikTok folgen</a>
 <div id="pw"><div class="pwl">🔑 Zugang mit Passwort</div><form method="post" action="/zugang"><input type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required><button type="submit">→</button></form>${fehler ? '<div class="f">Falsches Passwort</div>' : ""}</div>
 </div>
-</main></body></html>`;
+</main><script>(function(){var z=Date.parse("2026-12-20T15:00:00+01:00"),e=document.getElementById("cd");function f(){var m=Math.max(0,Math.floor((z-Date.now())/60000));if(!m){e.textContent="🎉 Jetzt geht's los!";return;}var d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;e.textContent="⏳ Noch "+(d?d+(d==1?" Tag ":" Tage "):"")+h+" Std. "+n+" Min.";}f();setInterval(f,30000);})();</script></body></html>`;
 }
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...extra } });
 

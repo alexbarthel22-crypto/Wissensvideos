@@ -6,6 +6,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Spielstart
 - **Release: Sonntag, 20.12.2026, 15:00 Uhr** (Info vom Nutzer, 13.12.). Dann: SPERRE=false in `sperre.js` + Start des Events „Anglerfieber“ (insel.json → wochenziele → start). Achtung: Sperrseite sagt noch „Bei 1.000 wird das Spiel freigeschaltet“ – Termin statt Zahl ist eine inhaltliche Abweichung, Texte ggf. anpassen.
+- **Sperrseite (13.12.):** großer Kasten „🎮 SPIELSTART · Sonntag, 20.12. · um 15:00 Uhr“ ganz oben mit Live-Countdown; Hütten-Treffer zeigen „🔒 Mitspielen ab Sonntag, 20.12. um 15 Uhr!“.
 
 ## Begriffe
 - **Muschel-Tal** = die ganze Region (Inselgruppe), Account @muscheltal.
