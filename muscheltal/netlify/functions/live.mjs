@@ -32,9 +32,9 @@ export default async (req) => {
   if (!soll || soll.length < 16 || !gleich(ist, soll)) return json({ fehler: "Schlüssel" }, 403);
   let d = {};
   try { d = await req.json(); } catch (e) {}
-  // Rangliste aus dem LIVE speichern (nur Name, Muscheln, Haus-Stufe – je höchstens 10)
+  // Rangliste aus dem LIVE speichern (nur Name, Muscheln, Haus-Stufe – je höchstens 50; angezeigt werden die Top 10 der Bewohner)
   if (d.rang && typeof d.rang === "object") {
-    const L = a => (Array.isArray(a) ? a : []).slice(0, 10).map(r => ({ n: String(r.n || "").slice(0, 42), id: NAME.test(String(r.id || "")) ? String(r.id) : null, m: Math.max(0, Math.round(Number(r.m) || 0)), s: String(r.s || "").slice(0, 30) }));
+    const L = a => (Array.isArray(a) ? a : []).slice(0, 50).map(r => ({ n: String(r.n || "").slice(0, 42), id: NAME.test(String(r.id || "")) ? String(r.id) : null, m: Math.max(0, Math.round(Number(r.m) || 0)), s: String(r.s || "").slice(0, 30) }));
     const st = d.rang.stream && typeof d.rang.stream === "object" ? { start: Number(d.rang.stream.start) || 0, ende: Number(d.rang.stream.ende) || 0, top: L(d.rang.stream.top) } : null;
     await store.set("liverang", JSON.stringify({ gesamt: L(d.rang.gesamt), stream: st, live: !!d.rang.live, ts: Date.now() }));
     if (!Array.isArray(d.namen)) return json({ ok: true, rang: true });

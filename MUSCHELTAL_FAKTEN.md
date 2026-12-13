@@ -10,6 +10,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **🧪 Tester & 🥇 Erster Follower (13.12., Nutzer):** feste Abzeichen, erscheinen automatisch ab **20.12.2026 15:00** (nach dem Reset), zählen **nie** für die Rangliste (wie Gründer). **Tester** (türkises Sechseck mit Reagenzglas): wilma.bchmn, lucy.kwl9, _bxsti7, swg.seliii, miav.l.09, lxnny065, ju1e_smt, sinabvfyeh5, mimposible, arikk.xxn, laura.ngynn, priv.greto.2 – „War vor dem Spielstart am 20.12.2026 als Tester dabei – danke! 💙“. **Erster Follower** (pinke Rosette mit „1“, einzigartig): @sophia_e065. Beide auf Muschelpass und Teilen-Bild; Gründer, Tester und Erster Follower stehen NICHT auf der Erfolge-Seite (Nutzer, 13.12.).
 
+- **13.12. spät:** Ranglisten-Kasten zeigt Top 3 als animiertes Podest (Profilbilder, Krone, Glanz, Hochzählen, „führt mit +X Vorsprung“); Teilen-Bild mit Lichtstrahlen und Einwohner-Siegel. LIVE-Rangliste: Live-App (Branch claude/serene-dijkstra-z5qm94, Version 2026-12-13 a) sendet 50 statt 10 Namen, Server speichert 50 und zeigt nach Bewohner-Filter immer die Top 10 – **Nutzer muss auf dem Mac „Update einspielen“**. Startseite für Gäste: Karte so hoch, dass der Einleitungstext gerade noch zu sehen ist; Zoom-Knöpfe immer unterhalb des Suchfelds.
+
 - **🕹️ Joystick (13.12.):** Nur auf Tablets (Touch + Bildschirm ≥ 600 px) beim Erkunden, rechts unten unter dem Kompass: schlichter Ring mit 4 Pfeilen und weißem Knopf zum Ziehen. Tippen/Halten auf der Karte geht weiter. Handy und Computer: kein Joystick.
 
 ## Spielstart
