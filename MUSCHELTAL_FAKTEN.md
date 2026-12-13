@@ -6,6 +6,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **13.12. Fixes:** Weltenbaum-Insel war vom Steg nicht betretbar (Lücke zwischen Steg-Ende und begehbarer Insel-Fläche, Insel-Rand 13 → 8). Ohne verknüpften Namen zeigt die Knopfleiste bei angetippter Hütte „🪪 Muschelpass“ (Pass der angetippten Hütte) + Alle Inseln + Zufall.
 
+- **13.12. abends:** Hotel Sandkorn: Platz hinter den Hecken (Hecken kürzer, Durchgang am Turm) und Streifen bei den Liegen unter dem Pool jetzt erreichbar. Erfolge-Seite: grüner Knopf „🏝️ Jetzt Muschel-Tal spielen“ oben + unten. Golden Pearl: nach dem Spiel ist „⚔️ Freund herausfordern“ der Hauptknopf („Schick deinen Rekord – wer schlägt dich?“). Ohne Namen/Verknüpfung zeigt die Startseite „🚶 Insel erkunden – lauf selbst herum!“ → öffnet „Hurra, du bist da!“ (Verknüpfen); nach dem Verknüpfen startet das Erkunden automatisch als eigene Figur.
+
 - **🕹️ Joystick (13.12.):** Nur auf Tablets (Touch + Bildschirm ≥ 600 px) beim Erkunden, rechts unten unter dem Kompass: schlichter Ring mit 4 Pfeilen und weißem Knopf zum Ziehen. Tippen/Halten auf der Karte geht weiter. Handy und Computer: kein Joystick.
 
 ## Spielstart
