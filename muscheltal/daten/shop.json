@@ -2604,6 +2604,296 @@
       "wert": "lichterbogen|#ffd23f",
       "icon": "✨",
       "preis": 0
+    },
+    {
+      "id": "frisur_kurz",
+      "name": "Kurzhaar",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 1,
+      "wert": "kurz|eigen",
+      "icon": "💇",
+      "preis": 25
+    },
+    {
+      "id": "frisur_pony",
+      "name": "Pony",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 1,
+      "wert": "pony|eigen",
+      "icon": "💇",
+      "preis": 25
+    },
+    {
+      "id": "frisur_bob",
+      "name": "Bob",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 1,
+      "wert": "bob|eigen",
+      "icon": "💇",
+      "preis": 25
+    },
+    {
+      "id": "frisur_zopf",
+      "name": "Pferdeschwanz",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 1,
+      "wert": "zopf|eigen",
+      "icon": "💇",
+      "preis": 25
+    },
+    {
+      "id": "frisur_lang",
+      "name": "Lange Haare",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "lang|eigen",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_dutt",
+      "name": "Dutt",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "dutt|eigen",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_undercut",
+      "name": "Undercut",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "undercut|eigen",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_scheitel",
+      "name": "Seitenscheitel",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "seitenscheitel|eigen",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_locken",
+      "name": "Locken",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "locken|eigen",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_zoepfe",
+      "name": "Zwei Zöpfe",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "zoepfe|eigen",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_stachel",
+      "name": "Stachelfrisur",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "stachel|eigen",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_wellen",
+      "name": "Beach-Wellen",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "wellen|eigen",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_afro",
+      "name": "Afro",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 4,
+      "wert": "afro|eigen",
+      "icon": "💇",
+      "preis": 175
+    },
+    {
+      "id": "frisur_spacebuns",
+      "name": "Space-Buns",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 4,
+      "wert": "spacebuns|eigen",
+      "icon": "💇",
+      "preis": 175
+    },
+    {
+      "id": "frisur_flecht",
+      "name": "Flechtzopf",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 4,
+      "wert": "flecht|eigen",
+      "icon": "💇",
+      "preis": 175
+    },
+    {
+      "id": "frisur_iro",
+      "name": "Iro",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 4,
+      "wert": "iro|eigen",
+      "icon": "💇",
+      "preis": 175
+    },
+    {
+      "id": "frisur_zuckerwatte",
+      "name": "Zuckerwatte",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 5,
+      "wert": "lang|#ff9fd0|blume",
+      "icon": "💇",
+      "preis": 290
+    },
+    {
+      "id": "frisur_ozean",
+      "name": "Ozean-Locken",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 5,
+      "wert": "locken|#3fa8e8",
+      "icon": "💇",
+      "preis": 290
+    },
+    {
+      "id": "frisur_afromuschel",
+      "name": "Afro mit Muschel-Spange",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 5,
+      "wert": "afro|eigen|muschel",
+      "icon": "💇",
+      "preis": 290
+    },
+    {
+      "id": "frisur_neoniro",
+      "name": "Neon-Iro",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 5,
+      "wert": "iro|#5ff07a",
+      "icon": "💇",
+      "preis": 290
+    },
+    {
+      "id": "frisur_silberwellen",
+      "name": "Silberwellen",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 6,
+      "wert": "wellen|silber",
+      "icon": "💇",
+      "preis": 520
+    },
+    {
+      "id": "frisur_perlendutt",
+      "name": "Perlen-Dutt",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 6,
+      "wert": "dutt|gold|perlen",
+      "icon": "💇",
+      "preis": 520
+    },
+    {
+      "id": "frisur_pastellbuns",
+      "name": "Pastell-Buns",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 6,
+      "wert": "spacebuns|pastell",
+      "icon": "💇",
+      "preis": 520
+    },
+    {
+      "id": "frisur_eisprinzessin",
+      "name": "Eisprinzessin",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 7,
+      "wert": "lang|eis",
+      "icon": "💇",
+      "preis": 850
+    },
+    {
+      "id": "frisur_roseflecht",
+      "name": "Rosé-Flechtzopf",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 7,
+      "wert": "flecht|#ff8fb8|blume",
+      "icon": "💇",
+      "preis": 850
+    },
+    {
+      "id": "frisur_kokospalme",
+      "name": "Kokos-Palme",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 8,
+      "wert": "palme|#5a3418",
+      "icon": "💇",
+      "preis": 1500
+    },
+    {
+      "id": "frisur_regenbogen",
+      "name": "Regenbogen-Mähne",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 8,
+      "wert": "wellen|regenbogen",
+      "icon": "💇",
+      "preis": 1500
+    },
+    {
+      "id": "frisur_galaxie",
+      "name": "Galaxie-Locken",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 9,
+      "wert": "locken|galaxy",
+      "icon": "💇",
+      "preis": 2400
+    },
+    {
+      "id": "frisur_galaxieafro",
+      "name": "Galaxie-Afro",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 9,
+      "wert": "afro|galaxy",
+      "icon": "💇",
+      "preis": 2400
     }
   ]
 }

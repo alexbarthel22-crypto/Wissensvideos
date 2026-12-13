@@ -1223,7 +1223,7 @@ export default async (req) => {
     const id = String(d.id || ""), it = SHOP.items[id];
     if (!it) return json({ ok: false, grund: "item" });
     if (it[0] === "tier" && !tierheimOffen()) return json({ ok: false, grund: "angebot" });// Tiere nur im Tierheim
-    const [L, B] = await Promise.all([it[0] === "tier" ? tierAngebot(store, heute) : angebot(store, heute), buch(store, nm)]);// gleichzeitig laden (schneller)
+    const [L, B] = await Promise.all([it[0] === "tier" ? tierAngebot(store, heute) : it[0] === "frisur" ? Promise.resolve([id]) : angebot(store, heute), buch(store, nm)]);// 💇 Frisuren: alle immer beim Friseur kaufbar// gleichzeitig laden (schneller)
     if (!L.includes(id)) return json({ ok: false, grund: "angebot" });
     const stand = B.reduce((s, e) => s + e.a, 0);
     if (besitz(B).includes(id)) return json({ ok: false, grund: "schon", stand });
