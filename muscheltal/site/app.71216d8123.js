@@ -6024,7 +6024,7 @@ $('nTag').textContent=(()=>{if(I.tag_aktuell)return I.tag_aktuell;if(!I.start)re
 {const next=ISL.find(v=>!v.open);const row=(e,t,s,pct,col,tag,tc)=>'<div class="r"><span class="e">'+e+'</span><div><b>'+t+'</b><small>'+s+'</small><div class="m"><i style="width:'+Math.min(100,pct*100)+'%;background:'+col+'"></i></div></div><span class="tag" style="background:'+tc+'">'+tag+'</span></div>';
  $('isl').innerHTML=ISL.map(v=>{if(v.open){const n=v.people.length,cap=v.plaetze,full=cap&&n>=cap;return row(v.emoji,esc(v.name),fmt(einwVon(v))+' Einwohner · '+fmt(n)+(cap?' von '+fmt(cap)+' Hütten':' Hütten'),cap?n/cap:1,v.farbe,full?'VOLL':'OFFEN',full?'var(--hib);color:#fff':'var(--sun)');}
   return row('🔒','???','öffnet ab '+fmt(v.ab+1)+' Followern'+(v===next?' · noch '+fmt(v.ab+1-N):''),N/(v.ab+1),'#c9b59a','BALD','#fff');}).join('')
-  +(XM.open?row(esc(I.geheim.emoji||'🎁'),esc(I.geheim.name),'geöffnet!',1,'#ccc','OFFEN','var(--sun)'):'<div class="r"><span class="e"></span><div><b>???</b></div><span></span></div>')
+  +(XM.open?row(esc(I.geheim.emoji||'🎁'),esc(I.geheim.name),'🎅 Weihnachts-Insel · im Dezember geöffnet!',1,'#d6303f','OFFEN','var(--sun)'):'<div class="r"><span class="e"></span><div><b>???</b></div><span></span></div>')
   +(WAIT.length?'<p class="sub" style="margin-top:4px">⛴️ <b>'+fmt(WAIT.length)+'</b> neue Einwohner warten am Steg auf die Fähre zur nächsten Insel.</p>':'');}
 if(PJ){$('pjname').textContent=PJ.emoji+' Wir bauen: '+PJ.name;$('pjnum').textContent=fmt(PJ.stand)+' / '+fmt(PJ.ziel)+' '+PJ.einheit;$('pjbar').style.width=Math.min(100,PJ.stand/PJ.ziel*100)+'%';$('pjtext').textContent=PJ.text;}else $('proj').hidden=true;
 $('news').hidden=true;
