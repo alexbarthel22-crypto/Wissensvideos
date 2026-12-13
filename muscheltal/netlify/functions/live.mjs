@@ -3,6 +3,9 @@
 // Merker je Name: "live/<name>" im Store "muscheln". Wer schon beansprucht ist, bekommt den Erfolg sofort (+10 Muscheln),
 // alle anderen beim Beanspruchen / nächsten Besuch (siehe muscheln.mjs → liveErf).
 import { getStore } from "@netlify/blobs";
+import { BEWOHNER } from "../lib/bewohner.mjs";
+// 13.12.: In den LIVE-Ranglisten stehen nur aktuelle Bewohner (wer entfolgt/auszieht, verschwindet überall)
+const nurBew = L => (Array.isArray(L) ? L : []).filter(r => BEWOHNER.has(String((r && (r.id || r.n)) || "").toLowerCase().replace(/^@/, ""))).slice(0, 10);
 
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type, x-live-schluessel" };
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS } });
@@ -22,7 +25,7 @@ export default async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   const store = getStore({ name: "muscheln", consistency: "strong" });
   // öffentlich: LIVE-Rangliste (insgesamt + letzter Stream), von der Live-App gemeldet
-  if (req.method === "GET") return json(JSON.parse((await store.get("liverang")) || "null") || { gesamt: [], stream: null, ts: 0 });
+  if (req.method === "GET") { const d = JSON.parse((await store.get("liverang")) || "null") || { gesamt: [], stream: null, ts: 0 }; d.gesamt = nurBew(d.gesamt); if (d.stream) d.stream.top = nurBew(d.stream.top); return json(d); }
   if (req.method !== "POST") return json({ fehler: "Methode" }, 405);
   const soll = (typeof Netlify !== "undefined" && Netlify.env.get("LIVE_SCHLUESSEL")) || process.env.LIVE_SCHLUESSEL || "";
   const ist = req.headers.get("x-live-schluessel") || "";
