@@ -4,6 +4,8 @@ Diese Datei ist die eine Quelle der Wahrheit. Videos (`videos/muscheltal-*`) und
 Wer etwas Inhaltliches ändert (Video oder Homepage), passt zuerst diese Datei an und weist den Nutzer auf Abweichungen hin.
 Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Homepage werden evtl. in getrennten Chats bearbeitet).
 
+- **13.12. Fixes:** Weltenbaum-Insel war vom Steg nicht betretbar (Lücke zwischen Steg-Ende und begehbarer Insel-Fläche, Insel-Rand 13 → 8). Ohne verknüpften Namen zeigt die Knopfleiste bei angetippter Hütte „🪪 Muschelpass“ (Pass der angetippten Hütte) + Alle Inseln + Zufall.
+
 ## Spielstart
 - **⚠️ LETZTES UPDATE VOR DEM START: 20.12.2026 ca. 12–14 Uhr (Nutzer, 13.12.).** Wenn der Nutzer an diesem Tag „jetzt veröffentlichen“ schreibt: **vorher erinnern**, dass mit diesem Deploy der **Komplett-Reset aller Spieler** läuft – alle Muscheln, Erfolge, Kontobewegungen, Käufe/Inventar (inkl. Frisuren), Sticker, Aufgaben, Spielstände, Verknüpfungen, Aktivität/Statistik – „als hätte nie jemand gespielt“; alles davor war nur Test. Danach Sperre aus + Anglerfieber starten (Start 15:00) und Tester-Erfolg (falls Namen vorliegen).
 - **Regel Ranglisten (Nutzer, 13.12.): Ranglisten werden bei einem Reset NIE gelöscht**, außer der Nutzer sagt es ausdrücklich. Insbesondere bleibt die **LIVE-Rangliste** (`liverang`) erhalten. (Muschel- und Erfolge-Rangliste werden aus den Konten berechnet und sind nach einem Konto-Reset automatisch leer.)

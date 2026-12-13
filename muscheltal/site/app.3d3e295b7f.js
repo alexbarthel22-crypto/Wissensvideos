@@ -1247,7 +1247,7 @@ function wbBaum(c){const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=WB
  c.restore();}
 /* Baum vor der Figur, wenn sie dahinter steht */
 function wbVorne(c,x,y){const d=wbD(),st=d?d.stufe|0:0;if(st<2)return;const f=y+4.4,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,w=[0,0,9,18,26][Math.min(4,st)];if(Math.abs(x-X)<w&&f<Y&&f>Y-[0,0,26,58,84][Math.min(4,st)])wbBaum(c);}
-function wbWalk(x,y){const f=y+4.4;if(Math.hypot(x-WBI.X,(f-WBI.Y)/.8)>WBI.RX+30)return null;if(!wbIn(x,f,13))return null;
+function wbWalk(x,y){const f=y+4.4;if(Math.hypot(x-WBI.X,(f-WBI.Y)/.8)>WBI.RX+30)return null;if(!wbIn(x,f,8))return null;/* 13.12.: Rand 8 statt 13 – vorher lag zwischen Steg-Ende (Küste −11) und Insel (Küste −13) eine Lücke, man kam nicht vom Steg auf die Insel */
  const d=wbD(),st=d?Math.min(4,d.stufe|0):0;if(Math.hypot(x-(WBI.X+WBB.x),(f-(WBI.Y+WBB.y))*1.6)<[3,3,3.5,5,7][st])return false;return true;}
 const wbAt=(wx,wy)=>{const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,H=[3,7,22,48,76][st],W=[7,7,9,17,25][st];return cam.z*S>2.5&&Math.abs(wx-X)<W&&wy>Y-H&&wy<Y+5;};
 const wbNah=()=>WK.on&&Math.hypot(WK.x-(WBI.X+WBB.x),WK.y+4.4-(WBI.Y+WBB.y+6))<26;
@@ -5693,7 +5693,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 let hintT=0;cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoomAt(Math.exp(-e.deltaY*0.0022),e.offsetX,e.offsetY);}else{$('hint').classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>$('hint').classList.remove('on'),1100);}},{passive:false});
 // Knopfleiste: ohne Auswahl Alle Inseln + Zufall (wischen: Wachsen sehen), mit Auswahl Meine Hütte + Muschelpass (wischen: Alle Inseln)
 const CHIP={};for(const id of ['mine','passbtn','allbtn','rnd','growbtn'])CHIP[id]=$(id);
-function setDock(on){/* 13.12.: ohne verknüpften Namen bleiben Alle Inseln + Zufall, auch wenn eine Hütte angetippt ist */try{if(on&&typeof mkClaim==='function'&&!mkClaim())on=false;}catch(e){}const a=on?['mine','passbtn']:['allbtn','rnd'],b=on?['allbtn']:['growbtn'];$('pg1').replaceChildren(...a.map(k=>CHIP[k]));$('pg2').replaceChildren(...b.map(k=>CHIP[k]));$('swipe').scrollLeft=0;dotsUpd();}
+function setDock(on){/* 13.12.: ohne verknüpften Namen bleiben Alle Inseln + Zufall, auch wenn eine Hütte angetippt ist */try{if(on&&typeof mkClaim==='function'&&!mkClaim())on=false;}catch(e){}const g=!on&&typeof sel!=='undefined'&&sel&&typeof mkClaim==='function'&&!mkClaim(),a=on?['mine','passbtn']:g?['passbtn','allbtn']:['allbtn','rnd'],b=on?['allbtn']:g?['rnd']:['growbtn'];$('pg1').replaceChildren(...a.map(k=>CHIP[k]));$('pg2').replaceChildren(...b.map(k=>CHIP[k]));$('swipe').scrollLeft=0;dotsUpd();}
 function dotsUpd(){const k=$('swipe').scrollLeft>$('swipe').clientWidth/2?1:0;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===k));}
 $('swipe').addEventListener('scroll',dotsUpd,{passive:true});setDock(false);
 const unsel=()=>{sel=null;ROAM.sel=null;$('join').hidden=!!mkClaim();/* „Jetzt einziehen“ nur ohne verknüpften Namen */$('pop').hidden=true;$('s-pass').hidden=true;setDock(false);};$('allbtn').onclick=()=>{unsel();flyTo(fitAll(freeY()),1100);};
@@ -6156,7 +6156,7 @@ $('mpalt').textContent=third?'Meinen eigenen Namen suchen':'Anderen Namen suchen
 document.addEventListener('click',e=>{const b=e.target.closest('.mpshi');if(b){const p=byName.get((b.dataset.n||'').toLowerCase());if(p){mpP=p;$('mpshare').click();}return;}
  const o=e.target.closest('.ortl');if(o&&WK.on&&!$('mp').hidden&&mpWalk){e.preventDefault();return;}if(o){e.preventDefault();const t=ortPos(o.dataset.ort);$('mp').hidden=true;window.scrollTo({top:0,behavior:'smooth'});if(t)flyTo(t,1000);}});
 function suchePass(){$('mp').hidden=false;$('mpf').hidden=false;$('mpp').hidden=true;$('mpq').value='';$('mps').hidden=true;$('mpm').hidden=true;setTimeout(()=>$('mpq').focus(),50);}
-$('passbtn').onclick=()=>{let me=null;try{me=byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}me?zeigePass(me):suchePass();};
+$('passbtn').onclick=()=>{/* 13.12.: ohne verknüpften Namen zeigt der Muschelpass die angetippte Hütte */try{if(sel&&typeof mkClaim==='function'&&!mkClaim()){zeigePass(sel);return;}}catch(e){}let me=null;try{me=byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}me?zeigePass(me):suchePass();};
 $('mpx').onclick=()=>{$('mp').hidden=true;};$('mp').onclick=e=>{if(e.target===$('mp'))$('mp').hidden=true;};
 $('mpalt').onclick=suchePass;
 // Story-Bild (1080×1920) für TikTok-/Instagram-Story und WhatsApp-Status
