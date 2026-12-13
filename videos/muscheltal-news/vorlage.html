@@ -64,6 +64,23 @@ body.d1 #d1,body.d2 #d2,body.d3 #d3{display:block}
 .zentriert #d2 .bar{top:1250px;text-align:center;border-radius:26px;padding:30px 36px 34px}
 .zentriert #d2 .bar:before{display:none}
 .zentriert #d2 .info{top:1560px;text-align:center}
+/* Timeline-Modus */
+.tl #d2 .panel{height:1050px}
+.tl #d2 .icon,.tl #d2 .pz,.tl #d2 .balken,.tl #d2 .ring{display:none}
+.tl #d2 .strahl{top:880px;opacity:.6}
+#d2 .tlist{position:absolute;left:60px;right:60px;top:135px;bottom:36px;display:flex;flex-direction:column;justify-content:space-between}
+#d2 .tlist:before{content:"";position:absolute;left:58px;top:40px;bottom:60px;width:8px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.25),#ffd84d)}
+#d2 .ti{position:relative;display:flex;align-items:center;gap:30px}
+#d2 .ti .pk{position:relative;flex:none;width:124px;height:124px;border-radius:50%;background:#14306b;border:5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:62px;box-shadow:0 0 0 8px #0e2556}
+#d2 .ti h3{font:400 58px/1 A,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+#d2 .ti p{margin-top:8px;font:600 34px/1.2 system-ui;color:#c9d6ff}
+#d2 .ti.ziel .pk{width:150px;height:150px;margin-left:-13px;margin-right:-13px;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84d 45%,#ff9a3d);border-color:#fff;font-size:80px;box-shadow:0 0 0 8px rgba(255,216,77,.25),0 0 60px rgba(255,190,70,.7)}
+#d2 .ti.ziel h3{font-size:84px;color:#ffd84d;text-shadow:0 0 30px rgba(255,216,77,.5)}
+#d2 .ti.ziel p{color:#fff;font-weight:800;font-size:38px}
+.tl #d2 .eil{top:1345px}
+.tl #d2 .bar{top:1423px}
+.tl #d2 .titel{font-size:112px;line-height:1.02}
+.tl #d2 .info{top:1600px}
 #d2 .live{position:absolute;left:96px;top:282px;display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:12px;background:#e8336f;font:900 30px/1 system-ui;letter-spacing:.12em;box-shadow:0 0 30px rgba(232,51,111,.7)}
 #d2 .live i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.3)}
 #d2 .eil{position:absolute;left:66px;top:1040px;display:flex;align-items:center;gap:14px;padding:14px 30px 12px;background:linear-gradient(90deg,#e8336f,#ff4f6d);font:400 52px/1 A,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:skew(-10deg);box-shadow:8px 8px 0 #ffd84d}
@@ -124,5 +141,6 @@ if(N.konfetti){const P=document.querySelector('#d2 .panel'),C=['#ffd84d','#e8336
 document.fonts.ready.then(()=>{const t=document.querySelector('#d2 .info'),k=document.querySelector('#d2 .ticker');if(t&&k){const b=t.offsetTop+t.offsetHeight+34;if(b>k.offsetTop)k.style.top=b+'px';}});
 if(!N.cta)document.querySelectorAll('.ticker').forEach(e=>e.setAttribute('data-leer',''));
 if(!N.balken)document.body.classList.add('ohnebalken');if(N.zentriert)document.body.classList.add('zentriert');
+if(N.timeline){document.body.classList.add('tl');const L=document.createElement('div');L.className='tlist';L.innerHTML=N.timeline.map(t=>'<div class="ti'+(t.ziel?' ziel':'')+'"><div class="pk">'+t.icon+'</div><div><h3>'+t.titel+'</h3>'+(t.text?'<p>'+t.text+'</p>':'')+'</div></div>').join('');document.querySelector('#d2 .panel').appendChild(L);}
 document.querySelectorAll('[data-z]').forEach(e=>{if(!N.zahl)e.setAttribute('data-leer','')});
 </script></body></html>
