@@ -59,8 +59,9 @@ body.d1 #d1,body.d2 #d2,body.d3 #d3{display:block}
 #d2 .zahl{width:250px;flex:none;text-align:center;border-radius:26px;padding:20px 0 18px;background:linear-gradient(160deg,rgba(255,216,77,.22),rgba(255,216,77,.06));border:3px solid #ffd84d;box-shadow:0 0 40px rgba(255,216,77,.25)}
 #d2 .zahl b{display:block;font:400 120px/1 A,sans-serif;color:#ffd84d;text-shadow:0 0 24px rgba(255,216,77,.5)}
 #d2 .zahl i{display:block;margin-top:6px;font:900 24px/1 system-ui;font-style:normal;text-transform:uppercase;letter-spacing:.1em}
-#d2 .ticker{position:absolute;left:0;right:0;top:1680px;height:84px;background:#ffd84d;color:#081631;display:flex;align-items:center;font:900 38px/1 system-ui;white-space:nowrap;overflow:hidden;box-shadow:0 -6px 30px rgba(255,216,77,.3)}
+#d2 .ticker{position:absolute;left:66px;right:66px;top:1610px;height:84px;border-radius:18px;background:#ffd84d;color:#081631;display:flex;align-items:center;font:900 38px/1 system-ui;white-space:nowrap;overflow:hidden;box-shadow:0 -6px 30px rgba(255,216,77,.3)}
 #d2 .ticker em{font-style:normal;background:#081631;color:#ffd84d;height:100%;display:flex;align-items:center;padding:0 28px;margin-right:26px;font-weight:900}
+#d2 .tk{flex:1;padding-right:24px;text-align:center}
 #d2 .ticker u{text-decoration:none;opacity:.45;margin:0 22px}
 /* ===== Design 3: Strand-Karte ===== */
 #d3{background:linear-gradient(175deg,#6fd6ff 0%,#9fe7f5 40%,#ffe7a8 78%,#ffd27a 100%)}
@@ -92,7 +93,7 @@ body.d1 #d1,body.d2 #d2,body.d3 #d3{display:block}
  <div class="eil">⚡ <span data-f="rubrik"></span></div>
  <div class="bar"><div class="titel" data-f="titel"></div><div class="unter" data-f="unterzeile"></div></div>
  <div class="info"><div class="text" data-f="text"></div></div>
- <div class="ticker"><em>🐚 EILMELDUNG</em><span data-f="cta"></span><u>•</u><span>muscheltal.de</span><u>•</u></div></div>
+ <div class="ticker"><em>🐚 NEWS</em><span class="tk" data-f="cta"></span></div></div>
 <div class="d" id="d3"><div class="wl"></div><div class="badge">🐚 <span data-f="rubrik"></span></div>
  <div class="karte"><div class="foto" data-bild></div><div class="in"><div class="datum" data-f="datum"></div><div class="titel" data-f="titel"></div><div class="unter" data-f="unterzeile"></div><div class="text" data-f="text"></div></div></div>
  <div class="zahl" data-z><b data-f="zahl"></b><i data-f="zahlText"></i></div><div class="cta" data-f="cta"></div></div>
@@ -100,6 +101,7 @@ body.d1 #d1,body.d2 #d2,body.d3 #d3{display:block}
 const N=window.NEWS||{},d=new URLSearchParams(location.search).get('d')||'2';document.body.className='d'+d;
 document.querySelectorAll('[data-f]').forEach(e=>{const v=N[e.dataset.f];if(v)e.textContent=v;else e.setAttribute('data-leer','')});
 document.querySelectorAll('[data-bild]').forEach(e=>{if(N.bild)e.style.backgroundImage='url('+N.bild+')';else e.setAttribute('data-leer','')});
+document.fonts.ready.then(()=>document.querySelectorAll('.ticker').forEach(t=>{const k=t.querySelector('.tk');let f=38;while(k&&t.scrollWidth>t.clientWidth&&f>24){f--;k.style.fontSize=f+'px';}}));
 document.querySelectorAll('[data-balken]').forEach(e=>{const b=N.balken;if(!b||!b[1]){e.setAttribute('data-leer','');return;}e.querySelector('.bf').style.width=Math.min(100,b[0]/b[1]*100)+'%';});
 document.querySelectorAll('[data-z]').forEach(e=>{if(!N.zahl)e.setAttribute('data-leer','')});
 </script></body></html>
