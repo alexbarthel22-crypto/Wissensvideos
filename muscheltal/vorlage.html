@@ -263,6 +263,11 @@ a.step span{color:var(--hib);font-weight:900}
 .chat details{margin:0 0 12px}.chat .faqlink{display:inline-block;margin:8px 0 0;background:var(--sun,#ffd23f);color:#2a1b12;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .chat summary{list-style:none;cursor:pointer;margin-left:auto;max-width:88%;width:fit-content;background:var(--deep);color:#fff;border:3px solid var(--ink);border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:800}
 .chat summary::-webkit-details-marker{display:none}
+.chat details.faqz{margin:0}
+.chat details.faqz>summary{margin:0;max-width:none;width:100%;display:flex;align-items:center;justify-content:space-between;background:#fff8e7;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:14px 18px;font-weight:900;font-size:20px;box-shadow:0 4px 0 var(--ink)}
+.chat details.faqz>summary i{font-style:normal;transition:transform .2s}
+.chat details.faqz[open]>summary{margin-bottom:14px}
+.chat details.faqz[open]>summary i{transform:rotate(180deg)}
 .chat p{max-width:88%;width:fit-content;background:#fff;border:3px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 14px;margin:8px 0 0;font-weight:600}
 footer{padding:30px 16px 14px;text-align:center;color:var(--soft);font-size:14px}
 footer a{color:var(--soft)}
@@ -520,8 +525,7 @@ footer a{color:var(--soft)}
  </section>
 
  <section class="chat">
-  <h2>Fragen?</h2>
-  <div id="faq"></div>
+  <details class="faqz"><summary><span>❓ Fragen &amp; Antworten</span><i>▾</i></summary><div id="faq"></div></details>
  </section>
 </main>
 <footer id="foot"></footer><style>.legal-fuss{font-size:13px;margin-top:8px;opacity:.8}.legal-fuss a{color:inherit}</style>
@@ -7373,8 +7377,9 @@ const rangAv=n=>{const p=byName.get(String(n).toLowerCase());return p?avatarURL(
 const rangPfeil=d=>d==='neu'?' <span class="rup">neu</span>':d>0?' <span class="rup">▲'+d+'</span>':d<0?' <span class="rdn">▼'+(-d)+'</span>':'';
 // Kasten auf der Startseite (unter „Gerade auf den Inseln“)
 async function rangKasten(){const box=$('rangbox');if(!box)return;const d=RANG.d&&Date.now()-RANG.t<60000?RANG.d:(RANG.d&&rangLaden().then(()=>{if(Date.now()-RANG.t<60000)rangKasten();}),RANG.d||await rangLaden());if(!d||!d.top||!d.top.length){box.hidden=true;return;}box.hidden=false;
+ const E=RANGE.d||await rangLadenE();
  const c=mkClaim();box.innerHTML='<h3>🏆 Reichste Muschelsammler</h3>'+d.top.slice(0,3).map((r,i)=>'<div class="trow">'+['🥇','🥈','🥉'][i]+' <span>'+esc(r.n)+'</span><b>'+fmt(r.stand)+'&nbsp;🐚</b></div>').join('')
-  +(c&&d.platz&&d.platz>3?'<div class="trow me">#'+d.platz+' <span>'+esc(c.n)+' (du)</span><b>'+fmt(d.stand)+'&nbsp;🐚</b></div>':'')+(c?'':'<a class="tlink" href="#" data-mk="verkn">🔐 Mitmachen: TikTok-Namen verknüpfen</a>')+'<a class="tlink" href="#rangliste">Ganze Rangliste (Top 10) →</a><p class="rnote">Nur erspielte Muscheln zählen – gekaufte nicht.</p>';}
+  +(c&&d.platz&&d.platz>3?'<div class="trow me">#'+d.platz+' <span>'+esc(c.n)+' (du)</span><b>'+fmt(d.stand)+'&nbsp;🐚</b></div>':'')+'<a class="tlink" href="#rangliste" onclick="RANGART=\'m\'">Ganze Muschel-Rangliste (Top 10) →</a>'+(E&&E.top&&E.top.length?'<h3 style="margin-top:14px">🏅 Meiste Erfolge</h3>'+E.top.slice(0,3).map((r,i)=>'<div class="trow">'+['🥇','🥈','🥉'][i]+' <span>'+esc(r.n)+'</span><b>'+fmt(r.stand)+'&nbsp;🏅</b></div>').join('')+(c&&E.platz&&E.platz>3?'<div class="trow me">#'+E.platz+' <span>'+esc(c.n)+' (du)</span><b>'+fmt(E.stand)+'&nbsp;🏅</b></div>':'')+'<a class="tlink" href="#rangliste" onclick="RANGART=\'e\'">Ganze Erfolge-Rangliste (Top 10) →</a>':'')+(c?'':'<a class="tlink" href="#" data-mk="verkn">🔐 Mitmachen: TikTok-Namen verknüpfen</a>')+'<p class="rnote">Nur erspielte Muscheln zählen – gekaufte nicht.</p>';}
 // eigene Seite
 async function rangSeite(){const E=RANGART==='e',U=E?'&nbsp;🏅':'&nbsp;🐚',RG=E?RANGE:RANG,LD=E?rangLadenE:rangLaden,H1=E?'🏅 Erfolge-Rangliste':'🏆 Muschel-Rangliste',TABS='<div class="rtabs"><button type="button" data-rang="m"'+(E?'':' class="on"')+'>🐚 Muscheln</button><button type="button" data-rang="e"'+(E?' class="on"':'')+'>🏅 Erfolge</button></div>';let e=$('rangpage');if(!e){e=document.createElement('div');e.id='rangpage';e.className='mkpage rpage';document.body.appendChild(e);}e.hidden=false;document.body.style.overflow='hidden';
  e.innerHTML='<a class="mkback" href="#" data-rang="zu">← Zur Karte</a><h1>'+H1+'</h1>'+TABS+'<div class="mktag">'+(E?'Wer hat die meisten Erfolge gesammelt?':'Die 10 reichsten Muschelsammler von Muschel-Tal · nur erspielte Muscheln (gekaufte zählen nicht)')+'</div><div class="mkbox">⏳ Lade …</div>';
