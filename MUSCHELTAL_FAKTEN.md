@@ -942,3 +942,10 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Variante des Top-Videos als Entdeckungs-Story („geheime Insel entdeckt“), Stimme ElevenLabs Markus, Fernglas-Hook, Sonnenuntergangs-Look.
 - Zahlen: 939 Bewohner, 61 fehlen bis 1.000 (Stand einwohner.csv). Erklärt das Spielprinzip (jeder Follower = Spielfigur, als du selbst über die Inseln laufen, andere Follower treffen, Job bekommen) statt Gebäude-Tour.
 - Versprechen (wie Mission 1.000): markierte Freunde, die folgen, werden Nachbarn; Kommentar mit den meisten Markierungen kommt ins nächste Video.
+
+## Video „Wir haben es geschafft“ (videos/muscheltal-1000-geschafft, 13.12.2026, ca. 41 s)
+- Feier 1.000: 1.084 Bewohner (einwohner.csv 13.12. nachmittags). Spielstart **Sonntag, 20.12., 15 Uhr**. Gezeigt: Hotel Sandkorn (Pool, Sandburg-Brunnen) und Friseur „Föhn & Flut“ (neue Frisuren für die Figur).
+- **Job-Verlosung** (Python `secrets`, Lostopf 1.025 Bewohner ohne Job/Amt/Gebäude-Wohnort/Sonder-Bewohner; Game Lagoon aus Kokos-Küste (558), Strandbar + Hotel aus Haupt-Insel (467), Golden Pearl aus allen):
+  🕹️ Team Game Lagoon **@yehor.brm** (1:307) · 💎 Team Golden Pearl **@a.nonym014** (1:219) · 🍹 Team Strandbar **@jan.kieler47** (0:239) · 🏨 Team Hotel Sandkorn **@lorena_veith** (0:188), **@her.name.is.laura** (0:467), **@just.elina57** (0:307).
+  ⚠️ Homepage: Jobs noch NICHT eingetragen (insel.json → jobs) – Nutzer entscheidet.
+- Versprechen: **Nächstes Video = Verlosung der Tierheim-Leitung.**
