@@ -6943,6 +6943,7 @@ function walkTick(n){if(!WK.on)return;let dt=(n-WK.last)/1000;dt=Number.isFinite
  if(BOOT&&(BOOT.phase==='hin'||BOOT.phase==='aus')){bootSchritt(n);/* Kamera klebt am Boot (Boot immer in der Bildmitte) */if(!BOOT||n-BOOT.t0>600){cam.x=WK.x;cam.y=WK.y;}else{cam.x+=(WK.x-cam.x)*Math.min(1,dt*8);cam.y+=(WK.y-cam.y)*Math.min(1,dt*8);}cam.z+=(1.8-cam.z)*Math.min(1,dt*2);if(REDUCED)draw();requestAnimationFrame(walkTick);return;}
  if(BOOT)bootSchritt(n);
  const K=WK.keys;if(K.has('ArrowLeft')||K.has('a'))vx-=1;if(K.has('ArrowRight')||K.has('d'))vx+=1;if(K.has('ArrowUp')||K.has('w'))vy-=1;if(K.has('ArrowDown')||K.has('s'))vy+=1;
+ if(WK.joy&&!WK.pt){vx=WK.joy[0];vy=WK.joy[1];}/* 🕹️ 13.12.: Joystick (Tablet) */
  if(!WK.pt)WK.au=null;let wt=null;
  if(WK.pt){const sx=(WK.x-cam.x)*cam.z+W/2,sy=(WK.y-cam.y)*cam.z+H/2,dx=WK.pt[0]-sx,dy=WK.pt[1]-sy;wt=[WK.x+dx/cam.z,WK.y+dy/cam.z];if(Math.hypot(dx,dy)>14){vx=dx;vy=dy;}
   /* festgefahren (Tisch, Geländer, Wasser): automatisch um das Hindernis herum laufen */
@@ -7057,6 +7058,17 @@ function fzLabel(){const id=MK.d&&MK.d.aus&&MK.d.aus.fahrzeug,it=id&&SIT[id];con
 function wmText(){const b=$('walkmode');if(b)b.textContent=WK.mode==='walk'?fzLabel():'🚶 Zu Fuß';}
 $('walkmode').onclick=()=>{WK.autoFuss=false;WK.mode=WK.mode==='walk'?'moped':'walk';wmText();};
 addEventListener('keydown',e=>{if(!WK.on)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d'].includes(k)){WK.keys.add(k);e.preventDefault();}if(k==='Escape'){if(!$('pg').hidden){$('pgx').click();return;}walkEnd();}});
+/* 🕹️ 13.12.: Joystick fürs Tablet – erscheint nur beim Erkunden auf Touch-Geräten mit großem Bildschirm; Tippen/Halten auf der Karte geht weiter */
+{const tab=()=>{try{const t=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1;return t&&Math.min(screen.width,screen.height)>=600;}catch(e){return false;}};
+ const j=document.createElement('div');j.id='joy';j.hidden=true;j.setAttribute('aria-label','Steuerung');j.innerHTML='<i class="ja ju"></i><i class="ja jd"></i><i class="ja jl"></i><i class="ja jr"></i><b></b>';
+ const st=document.createElement('style');st.textContent='#joy{position:absolute;right:24px;bottom:104px;width:140px;height:140px;border-radius:50%;background:rgba(20,40,60,.28);border:2.5px solid rgba(255,255,255,.8);box-shadow:0 6px 18px rgba(0,30,60,.25);z-index:40;touch-action:none;-webkit-user-select:none;user-select:none}#joy[hidden]{display:none}#joy b{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .12s}#joy.on b{transition:none}#joy .ja{position:absolute;width:0;height:0;border:9px solid transparent}#joy .ju{left:61px;top:8px;border-bottom:12px solid rgba(255,255,255,.9);border-top:0}#joy .jd{left:61px;bottom:8px;border-top:12px solid rgba(255,255,255,.9);border-bottom:0}#joy .jl{top:61px;left:8px;border-right:12px solid rgba(255,255,255,.9);border-left:0}#joy .jr{top:61px;right:8px;border-left:12px solid rgba(255,255,255,.9);border-right:0}';
+ document.head.appendChild(st);const hero=$('hero');hero.appendChild(j);const k=j.querySelector('b');let id=null;
+ const mv=e=>{const r=j.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const R=r.width/2-20,l=Math.hypot(dx,dy);if(l>R){dx=dx/l*R;dy=dy/l*R;}k.style.transform='translate('+dx+'px,'+dy+'px)';WK.joy=Math.hypot(dx,dy)>8?[dx,dy]:null;};
+ const ende=()=>{id=null;WK.joy=null;j.classList.remove('on');k.style.transform='';};
+ j.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();id=e.pointerId;try{j.setPointerCapture(id);}catch(_){}j.classList.add('on');mv(e);});
+ j.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;e.preventDefault();e.stopPropagation();mv(e);});
+ for(const t of['pointerup','pointercancel','lostpointercapture'])j.addEventListener(t,e=>{if(e.pointerId===id)ende();});
+ setInterval(()=>{const z=!(WK.on&&tab());if(j.hidden!==z){j.hidden=z;if(z)ende();}},300);}
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;WK.keys.delete(k);});
 {const hero=$('hero'),pos=e=>{const r=cv.getBoundingClientRect(),fx=r.width?W/r.width:1,fy=r.height?H/r.height:1;return[(e.clientX-r.left)*fx,(e.clientY-r.top)*fy];}/* auch richtig, falls die Karte gerade anders groß angezeigt wird */,onMap=e=>e.target===cv;
  /* 21.11.: zwei Finger = Zoomen auch beim Erkunden (Figur bleibt dabei stehen) */const WP=new Map();let wpin=0;const wpd=()=>{const [a,b]=[...WP.values()];return Math.hypot(a[0]-b[0],a[1]-b[1]);};
