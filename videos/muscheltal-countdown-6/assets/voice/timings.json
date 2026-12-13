@@ -1,0 +1,1084 @@
+{
+ "duration": 48.87,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.257
+    },
+    {
+     "display": "6",
+     "spoken": "6",
+     "color": null,
+     "group": 0,
+     "start": 0.257,
+     "end": 0.479
+    },
+    {
+     "display": "Tage!",
+     "spoken": "Tage!",
+     "color": null,
+     "group": 0,
+     "start": 0.479,
+     "end": 0.959
+    },
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 0.959,
+     "end": 1.216
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 0,
+     "start": 1.216,
+     "end": 1.722
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 1.722,
+     "end": 1.971
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": null,
+     "group": 0,
+     "start": 1.971,
+     "end": 2.237
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 2.237,
+     "end": 2.485
+    },
+    {
+     "display": "Muschel-Tal!",
+     "spoken": "Muschel-Tal!",
+     "color": null,
+     "group": 0,
+     "start": 2.485,
+     "end": 3.24
+    }
+   ],
+   "spoken": "Noch 6 Tage! Dann startet das Spiel auf Muschel-Tal!",
+   "start": 0.0,
+   "end": 3.24
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Aber",
+     "spoken": "Aber",
+     "color": null,
+     "group": 0,
+     "start": 3.46,
+     "end": 3.962
+    },
+    {
+     "display": "vorher",
+     "spoken": "vorher",
+     "color": null,
+     "group": 0,
+     "start": 3.962,
+     "end": 4.482
+    },
+    {
+     "display": "werden",
+     "spoken": "werden",
+     "color": null,
+     "group": 0,
+     "start": 4.482,
+     "end": 5.002
+    },
+    {
+     "display": "zwei",
+     "spoken": "zwei",
+     "color": null,
+     "group": 0,
+     "start": 5.002,
+     "end": 5.271
+    },
+    {
+     "display": "Jobs",
+     "spoken": "Jobs",
+     "color": null,
+     "group": 0,
+     "start": 5.271,
+     "end": 5.541
+    },
+    {
+     "display": "verlost!",
+     "spoken": "verlost!",
+     "color": null,
+     "group": 0,
+     "start": 5.541,
+     "end": 6.07
+    }
+   ],
+   "spoken": "Aber vorher werden zwei Jobs verlost!",
+   "start": 3.46,
+   "end": 6.07
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Zuerst:",
+     "spoken": "Zuerst:",
+     "color": null,
+     "group": 0,
+     "start": 6.49,
+     "end": 6.99
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 1,
+     "start": 7.29,
+     "end": 7.497
+    },
+    {
+     "display": "Leitung",
+     "spoken": "Leitung",
+     "color": "p",
+     "group": 1,
+     "start": 7.497,
+     "end": 7.918
+    },
+    {
+     "display": "vom",
+     "spoken": "vom",
+     "color": null,
+     "group": 1,
+     "start": 7.918,
+     "end": 8.124
+    },
+    {
+     "display": "Tierheim",
+     "spoken": "Tierheim",
+     "color": "p",
+     "group": 1,
+     "start": 8.124,
+     "end": 8.552
+    },
+    {
+     "display": "Pfotenkuss!",
+     "spoken": "Pfotenkuss!",
+     "color": "p",
+     "group": 1,
+     "start": 8.552,
+     "end": 9.18
+    }
+   ],
+   "spoken": "Zuerst: die Leitung vom Tierheim Pfotenkuss!",
+   "start": 6.49,
+   "end": 9.18
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 10.3,
+     "end": 10.524
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 10.524,
+     "end": 10.748
+    },
+    {
+     "display": "neue",
+     "spoken": "neue",
+     "color": null,
+     "group": 0,
+     "start": 10.748,
+     "end": 10.98
+    },
+    {
+     "display": "Leitung",
+     "spoken": "Leitung",
+     "color": null,
+     "group": 0,
+     "start": 10.98,
+     "end": 11.436
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 11.436,
+     "end": 11.66
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 11.66,
+     "end": 11.86
+    }
+   ],
+   "spoken": "Und die neue Leitung ist …",
+   "start": 10.3,
+   "end": 11.86
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": "g",
+     "group": 0,
+     "start": 12.48,
+     "end": 13.11
+    }
+   ],
+   "spoken": "Glückwunsch!",
+   "start": 12.48,
+   "end": 13.11
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 13.53,
+     "end": 13.81
+    },
+    {
+     "display": "jetzt:",
+     "spoken": "jetzt:",
+     "color": null,
+     "group": 0,
+     "start": 13.81,
+     "end": 14.11
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 1,
+     "start": 14.41,
+     "end": 14.61
+    },
+    {
+     "display": "Platz",
+     "spoken": "Platz",
+     "color": null,
+     "group": 1,
+     "start": 14.61,
+     "end": 14.824
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 1,
+     "start": 14.824,
+     "end": 15.016
+    },
+    {
+     "display": "Team",
+     "spoken": "Team",
+     "color": "y",
+     "group": 1,
+     "start": 15.016,
+     "end": 15.223
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 1,
+     "start": 15.223,
+     "end": 15.423
+    },
+    {
+     "display": "Dönerbude!",
+     "spoken": "Dönerbude!",
+     "color": "y",
+     "group": 1,
+     "start": 15.423,
+     "end": 16.2
+    }
+   ],
+   "spoken": "Und jetzt: ein Platz im Team der Dönerbude!",
+   "start": 13.53,
+   "end": 16.2
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Gewonnen",
+     "spoken": "Gewonnen",
+     "color": null,
+     "group": 0,
+     "start": 17.32,
+     "end": 17.912
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 17.912,
+     "end": 18.112
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 18.112,
+     "end": 18.29
+    }
+   ],
+   "spoken": "Gewonnen hat …",
+   "start": 17.32,
+   "end": 18.29
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": "g",
+     "group": 0,
+     "start": 18.91,
+     "end": 19.54
+    }
+   ],
+   "spoken": "Glückwunsch!",
+   "start": 18.91,
+   "end": 19.54
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 19.76,
+     "end": 19.933
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 0,
+     "start": 19.933,
+     "end": 20.105
+    },
+    {
+     "display": "passiert",
+     "spoken": "passiert",
+     "color": null,
+     "group": 0,
+     "start": 20.105,
+     "end": 20.462
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 0,
+     "start": 20.462,
+     "end": 20.629
+    },
+    {
+     "display": "Sonntag?",
+     "spoken": "Sonntag?",
+     "color": null,
+     "group": 0,
+     "start": 20.629,
+     "end": 20.98
+    },
+    {
+     "display": "Ich",
+     "spoken": "Ich",
+     "color": null,
+     "group": 0,
+     "start": 21.28,
+     "end": 21.473
+    },
+    {
+     "display": "zeig",
+     "spoken": "zeig",
+     "color": null,
+     "group": 0,
+     "start": 21.473,
+     "end": 21.672
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 21.672,
+     "end": 21.865
+    },
+    {
+     "display": "fünf",
+     "spoken": "fünf",
+     "color": null,
+     "group": 0,
+     "start": 21.865,
+     "end": 22.064
+    },
+    {
+     "display": "Geheimnisse",
+     "spoken": "Geheimnisse",
+     "color": null,
+     "group": 0,
+     "start": 22.064,
+     "end": 22.828
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 22.828,
+     "end": 23.0
+    }
+   ],
+   "spoken": "Und was passiert am Sonntag? Ich zeig dir fünf Geheimnisse …",
+   "start": 19.76,
+   "end": 23.0
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Eins:",
+     "spoken": "Eins:",
+     "color": null,
+     "group": 0,
+     "start": 23.22,
+     "end": 23.67
+    },
+    {
+     "display": "Du",
+     "spoken": "Du",
+     "color": null,
+     "group": 0,
+     "start": 23.97,
+     "end": 24.145
+    },
+    {
+     "display": "angelst",
+     "spoken": "angelst",
+     "color": null,
+     "group": 0,
+     "start": 24.145,
+     "end": 24.514
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 0,
+     "start": 24.514,
+     "end": 24.689
+    },
+    {
+     "display": "echten",
+     "spoken": "echten",
+     "color": null,
+     "group": 0,
+     "start": 24.689,
+     "end": 25.052
+    },
+    {
+     "display": "Angelstellen",
+     "spoken": "Angelstellen",
+     "color": null,
+     "group": 0,
+     "start": 25.052,
+     "end": 25.778
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 25.778,
+     "end": 25.94
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 26.23,
+     "end": 26.484
+    },
+    {
+     "display": "sammelst",
+     "spoken": "sammelst",
+     "color": null,
+     "group": 0,
+     "start": 26.484,
+     "end": 27.011
+    },
+    {
+     "display": "Fische!",
+     "spoken": "Fische!",
+     "color": null,
+     "group": 0,
+     "start": 27.011,
+     "end": 27.52
+    }
+   ],
+   "spoken": "Eins: Du angelst an echten Angelstellen – und sammelst Fische!",
+   "start": 23.22,
+   "end": 27.52
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Zwei:",
+     "spoken": "Zwei:",
+     "color": null,
+     "group": 0,
+     "start": 27.74,
+     "end": 28.2
+    },
+    {
+     "display": "In",
+     "spoken": "In",
+     "color": null,
+     "group": 0,
+     "start": 28.5,
+     "end": 28.672
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 28.672,
+     "end": 28.85
+    },
+    {
+     "display": "Bäckerei",
+     "spoken": "Bäckerei",
+     "color": null,
+     "group": 0,
+     "start": 28.85,
+     "end": 29.378
+    },
+    {
+     "display": "backst",
+     "spoken": "backst",
+     "color": null,
+     "group": 0,
+     "start": 29.378,
+     "end": 29.575
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 29.575,
+     "end": 29.747
+    },
+    {
+     "display": "Muffins,",
+     "spoken": "Muffins,",
+     "color": null,
+     "group": 0,
+     "start": 29.747,
+     "end": 30.11
+    },
+    {
+     "display": "Kuchen",
+     "spoken": "Kuchen",
+     "color": null,
+     "group": 0,
+     "start": 30.22,
+     "end": 30.684
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 30.684,
+     "end": 30.916
+    },
+    {
+     "display": "Torten!",
+     "spoken": "Torten!",
+     "color": null,
+     "group": 0,
+     "start": 30.916,
+     "end": 31.38
+    }
+   ],
+   "spoken": "Zwei: In der Bäckerei backst du Muffins, Kuchen und Torten!",
+   "start": 27.74,
+   "end": 31.38
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Drei:",
+     "spoken": "Drei:",
+     "color": null,
+     "group": 0,
+     "start": 31.6,
+     "end": 32.01
+    },
+    {
+     "display": "Beim",
+     "spoken": "Beim",
+     "color": null,
+     "group": 0,
+     "start": 32.31,
+     "end": 32.543
+    },
+    {
+     "display": "Friseur",
+     "spoken": "Friseur",
+     "color": null,
+     "group": 0,
+     "start": 32.543,
+     "end": 33.001
+    },
+    {
+     "display": "gibt's",
+     "spoken": "gibt's",
+     "color": null,
+     "group": 0,
+     "start": 33.001,
+     "end": 33.242
+    },
+    {
+     "display": "neue",
+     "spoken": "neue",
+     "color": null,
+     "group": 0,
+     "start": 33.242,
+     "end": 33.475
+    },
+    {
+     "display": "Frisuren",
+     "spoken": "Frisuren",
+     "color": null,
+     "group": 0,
+     "start": 33.475,
+     "end": 34.141
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 34.141,
+     "end": 34.366
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 34.366,
+     "end": 34.808
+    },
+    {
+     "display": "Figur!",
+     "spoken": "Figur!",
+     "color": null,
+     "group": 0,
+     "start": 34.808,
+     "end": 35.25
+    }
+   ],
+   "spoken": "Drei: Beim Friseur gibt's neue Frisuren für deine Figur!",
+   "start": 31.6,
+   "end": 35.25
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Vier:",
+     "spoken": "Vier:",
+     "color": null,
+     "group": 0,
+     "start": 35.47,
+     "end": 35.87
+    },
+    {
+     "display": "Ein",
+     "spoken": "Ein",
+     "color": null,
+     "group": 0,
+     "start": 36.17,
+     "end": 36.341
+    },
+    {
+     "display": "Event",
+     "spoken": "Event",
+     "color": null,
+     "group": 0,
+     "start": 36.341,
+     "end": 36.678
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 0,
+     "start": 36.678,
+     "end": 37.027
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 37.027,
+     "end": 37.18
+    },
+    {
+     "display": "schafft",
+     "spoken": "schafft",
+     "color": null,
+     "group": 0,
+     "start": 37.48,
+     "end": 37.678
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 37.678,
+     "end": 37.851
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 0,
+     "start": 37.851,
+     "end": 38.017
+    },
+    {
+     "display": "zusammen,",
+     "spoken": "zusammen,",
+     "color": null,
+     "group": 0,
+     "start": 38.017,
+     "end": 38.53
+    },
+    {
+     "display": "gibt's",
+     "spoken": "gibt's",
+     "color": null,
+     "group": 0,
+     "start": 38.82,
+     "end": 38.979
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 38.979,
+     "end": 39.128
+    },
+    {
+     "display": "Geschenk",
+     "spoken": "Geschenk",
+     "color": null,
+     "group": 0,
+     "start": 39.128,
+     "end": 39.435
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 39.435,
+     "end": 39.584
+    },
+    {
+     "display": "alle!",
+     "spoken": "alle!",
+     "color": null,
+     "group": 0,
+     "start": 39.584,
+     "end": 39.87
+    }
+   ],
+   "spoken": "Vier: Ein Event startet – schafft ihr es zusammen, gibt's ein Geschenk für alle!",
+   "start": 35.47,
+   "end": 39.87
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 40.59,
+     "end": 40.805
+    },
+    {
+     "display": "fünf",
+     "spoken": "fünf",
+     "color": null,
+     "group": 0,
+     "start": 40.805,
+     "end": 41.028
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 41.028,
+     "end": 41.22
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 41.52,
+     "end": 41.691
+    },
+    {
+     "display": "verrate",
+     "spoken": "verrate",
+     "color": null,
+     "group": 0,
+     "start": 41.691,
+     "end": 42.191
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 0,
+     "start": 42.191,
+     "end": 42.361
+    },
+    {
+     "display": "erst",
+     "spoken": "erst",
+     "color": null,
+     "group": 0,
+     "start": 42.361,
+     "end": 42.538
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 0,
+     "start": 42.538,
+     "end": 42.703
+    },
+    {
+     "display": "Sonntag!",
+     "spoken": "Sonntag!",
+     "color": null,
+     "group": 0,
+     "start": 42.703,
+     "end": 43.05
+    }
+   ],
+   "spoken": "Und fünf … das verrate ich erst am Sonntag!",
+   "start": 40.59,
+   "end": 43.05
+  },
+  {
+   "scene": "s01",
+   "id": "L15",
+   "words": [
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 0,
+     "start": 43.27,
+     "end": 43.433
+    },
+    {
+     "display": "soll",
+     "spoken": "soll",
+     "color": null,
+     "group": 0,
+     "start": 43.433,
+     "end": 43.602
+    },
+    {
+     "display": "neben",
+     "spoken": "neben",
+     "color": null,
+     "group": 0,
+     "start": 43.602,
+     "end": 43.921
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 43.921,
+     "end": 44.084
+    },
+    {
+     "display": "wohnen?",
+     "spoken": "wohnen?",
+     "color": null,
+     "group": 0,
+     "start": 44.084,
+     "end": 44.41
+    },
+    {
+     "display": "Markier",
+     "spoken": "Markier",
+     "color": null,
+     "group": 0,
+     "start": 44.71,
+     "end": 45.042
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 45.042,
+     "end": 45.362
+    },
+    {
+     "display": "Freunde",
+     "spoken": "Freunde",
+     "color": null,
+     "group": 0,
+     "start": 45.362,
+     "end": 45.694
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 45.694,
+     "end": 45.84
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 45.98,
+     "end": 46.239
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 46.239,
+     "end": 46.499
+    },
+    {
+     "display": "werdet",
+     "spoken": "werdet",
+     "color": null,
+     "group": 0,
+     "start": 46.499,
+     "end": 47.018
+    },
+    {
+     "display": "zum",
+     "spoken": "zum",
+     "color": null,
+     "group": 0,
+     "start": 47.018,
+     "end": 47.277
+    },
+    {
+     "display": "Spielstart",
+     "spoken": "Spielstart",
+     "color": null,
+     "group": 0,
+     "start": 47.277,
+     "end": 47.833
+    },
+    {
+     "display": "Nachbarn!",
+     "spoken": "Nachbarn!",
+     "color": null,
+     "group": 0,
+     "start": 47.833,
+     "end": 48.37
+    }
+   ],
+   "spoken": "Wer soll neben dir wohnen? Markier deine Freunde – und ihr werdet zum Spielstart Nachbarn!",
+   "start": 43.27,
+   "end": 48.37
+  }
+ ]
+}

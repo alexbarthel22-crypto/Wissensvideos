@@ -1,0 +1,242 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#1a0f3d",
+ "captions": {
+  "pop": true,
+  "left": 60,
+  "right": 190,
+  "size": 88,
+  "bars": true,
+  "color": "#ffffff",
+  "vary": true,
+  "pop_scale": 1.2,
+  "bar_colors": [
+   "#e8467c",
+   "#2fb3a0"
+  ],
+  "top": 262,
+  "css": "@font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne-Regular.woff2') format('woff2'); font-weight: 400; }\n    .inner { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.12; letter-spacing: .01em; }\n    .inner .bar .w { margin: 0 .07em; }\n    .inner .bar { border-radius: .55em; padding: .04em .36em .1em; box-shadow: 0 8px 0 rgba(0,0,0,.25); }\n    .inner .w { white-space: nowrap; color: #fff; }\n    .inner .w.k-y, .inner .w.k-g, .inner .w.k-p { color: #ffe14a; }",
+  "off_scenes": [
+   "s01"
+  ],
+  "off_until": 0
+ },
+ "loudness": -11,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/spannung.wav",
+  "volume": 1
+ },
+ "title": "Muschel-Tal – Countdown: Noch 7 Tage (Verlosung Tierheim-Leitung + Dönerbude, Teaser)",
+ "notes": "13.12.: Countdown Tag 7 bis Spielstart So 20.12. 15 Uhr. Verlosung (Python secrets, 463 Haupt-Insel-Bewohner ohne Job): Tierheim-Leitung @sxlin.a (0:449), Team Dönerbude @annikakkinge (0:386). Teaser: Event Anglerfieber (gemeinsames Ziel = Geschenk für alle), erste 1.000 Vorteile, Job = Vorsprung, eigene Figur.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.0,
+   "lines": [
+    {
+     "id": "L1",
+     "text": "Noch 6 Tage! Dann startet das Spiel auf Muschel-Tal!"
+    },
+    {
+     "id": "L2",
+     "text": "Aber vorher werden zwei Jobs verlost!"
+    },
+    {
+     "id": "L3",
+     "text": "Zuerst: / die *p:Leitung vom *p:Tierheim *p:Pfotenkuss!",
+     "pause": 0.2
+    },
+    {
+     "id": "L4",
+     "text": "Und die neue Leitung ist …",
+     "pause": 0.9
+    },
+    {
+     "id": "L5",
+     "text": "*g:Glückwunsch!",
+     "pause": 0.4
+    },
+    {
+     "id": "L6",
+     "text": "Und jetzt: / ein Platz im *y:Team der *y:Dönerbude!",
+     "pause": 0.2
+    },
+    {
+     "id": "L7",
+     "text": "Gewonnen hat …",
+     "pause": 0.9
+    },
+    {
+     "id": "L8",
+     "text": "*g:Glückwunsch!",
+     "pause": 0.4
+    },
+    {
+     "id": "L9",
+     "text": "Und was passiert am Sonntag? Ich zeig dir fünf Geheimnisse …"
+    },
+    {
+     "id": "L10",
+     "text": "Eins: Du angelst an echten Angelstellen – und sammelst Fische!"
+    },
+    {
+     "id": "L11",
+     "text": "Zwei: In der Bäckerei backst du Muffins, Kuchen und Torten!"
+    },
+    {
+     "id": "L12",
+     "text": "Drei: Beim Friseur gibt's neue Frisuren für deine Figur!"
+    },
+    {
+     "id": "L13",
+     "text": "Vier: Ein Event startet – schafft ihr es zusammen, gibt's ein Geschenk für alle!"
+    },
+    {
+     "id": "L14",
+     "text": "Und fünf … das verrate ich erst am Sonntag!",
+     "pause": 0.5
+    },
+    {
+     "id": "L15",
+     "text": "Wer soll neben dir wohnen? Markier deine Freunde – und ihr werdet zum Spielstart Nachbarn!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact-bass-1",
+     "at": "L1:Tage",
+     "volume": 0.6
+    },
+    {
+     "name": "tick",
+     "at": "L1:Dann",
+     "volume": 0.3
+    },
+    {
+     "name": "zap-sting",
+     "at": "L1:Spiel",
+     "volume": 0.35
+    },
+    {
+     "name": "whoosh-short",
+     "at": "L2:zwei",
+     "volume": 0.35
+    },
+    {
+     "name": "whoosh-short",
+     "at": "L3:Leitung",
+     "volume": 0.35
+    },
+    {
+     "name": "verlosung",
+     "at": "L4:Und",
+     "volume": 0.45
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L5:Glückwunsch",
+     "volume": 0.55
+    },
+    {
+     "name": "chime",
+     "at": "L5:Glückwunsch",
+     "volume": 0.45
+    },
+    {
+     "name": "whoosh-short",
+     "at": "L6:Team",
+     "volume": 0.35
+    },
+    {
+     "name": "verlosung",
+     "at": "L7:Gewonnen",
+     "volume": 0.45
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L8:Glückwunsch",
+     "volume": 0.55
+    },
+    {
+     "name": "chime",
+     "at": "L8:Glückwunsch",
+     "volume": 0.45
+    },
+    {
+     "name": "magic-kurz",
+     "at": "L9:Geheimnisse",
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": "L10:Eins",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L10:Du",
+     "volume": 0.45
+    },
+    {
+     "name": "tick",
+     "at": "L11:Zwei",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L11:In",
+     "volume": 0.45
+    },
+    {
+     "name": "tick",
+     "at": "L12:Drei",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L12:Beim",
+     "volume": 0.45
+    },
+    {
+     "name": "tick",
+     "at": "L13:Vier",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L13:Ein",
+     "volume": 0.45
+    },
+    {
+     "name": "sparkle",
+     "at": "L13:Geschenk",
+     "volume": 0.35
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "L14:verrate",
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh-short",
+     "at": "L15:Wer",
+     "volume": 0.35
+    },
+    {
+     "name": "chime",
+     "at": "L15:Nachbarn",
+     "volume": 0.45
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L15:Nachbarn",
+     "volume": 0.45
+    }
+   ]
+  }
+ ]
+}
