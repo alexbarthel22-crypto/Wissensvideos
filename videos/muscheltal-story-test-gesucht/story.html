@@ -1,21 +1,24 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><style>
 @font-face{font-family:A;src:url(Anton.woff2)}@font-face{font-family:L;src:url(LilitaOne-Regular.woff2)}
 *{margin:0;box-sizing:border-box}
-body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#f6f0e4;font-family:system-ui,sans-serif;color:#1d2b3a;text-align:center}
-.glow{position:absolute;left:50%;top:1010px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(circle,rgba(26,143,138,.12),transparent 65%)}
-.label{position:absolute;left:0;right:0;top:330px;font:800 34px/1 system-ui;letter-spacing:.2em;color:#1a8f8a}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 85% 8%,rgba(64,156,255,.35),transparent 45%),radial-gradient(ellipse at 0% 80%,rgba(232,51,111,.28),transparent 50%),linear-gradient(180deg,#0c2150 0%,#081631 60%,#050d20 100%);font-family:system-ui,sans-serif;color:#fff;text-align:center}
+.top{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#e8336f,#ff7a59,#ffd84d)}
+.grid{position:absolute;inset:0;opacity:.06;background:repeating-linear-gradient(0deg,#fff 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 60px)}
+.glow{position:absolute;left:50%;top:1010px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.13),transparent 62%)}
+.label{position:absolute;left:50%;top:320px;transform:translateX(-50%);padding:12px 22px 11px;border-radius:10px;background:#e8336f;font:900 32px/1 system-ui;letter-spacing:.16em;white-space:nowrap}
 h1{position:absolute;left:0;right:0;top:400px;font:400 170px/.92 A,sans-serif;text-transform:uppercase}
-.sub{position:absolute;left:0;right:0;top:740px;font:600 46px/1.2 system-ui;color:#5b6876}
+h1 b{font-weight:400;color:#ffd84d;text-shadow:0 0 40px rgba(255,216,77,.45)}
+.sub{position:absolute;left:0;right:0;top:740px;font:600 46px/1.2 system-ui;color:#c9d6ff}
 .hint{position:absolute;left:0;right:0;top:900px;font:400 56px/1 L,sans-serif}
-.blase{position:absolute;left:50%;top:990px;transform:translateX(-50%);background:#1d2b3a;color:#fff;border-radius:70px 70px 70px 18px;padding:34px 90px 40px;font:400 190px/1 A,sans-serif;letter-spacing:.05em}
+.blase{position:absolute;left:50%;top:990px;transform:translateX(-50%);background:#fff;color:#081631;border-radius:70px 70px 70px 18px;padding:34px 90px 40px;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.45);font:400 190px/1 A,sans-serif;letter-spacing:.05em}
 .fakten{position:absolute;left:100px;right:100px;top:1370px;display:flex;flex-direction:column;gap:22px}
 .f{display:flex;align-items:center;justify-content:center;gap:18px;font:700 42px/1.2 system-ui}
-.f b{font-weight:900;color:#1a8f8a}
-.linie{position:absolute;left:340px;right:340px;top:1320px;height:3px;border-radius:2px;background:rgba(29,43,58,.15)}
+.f b{font-weight:900;color:#ffd84d}
+.linie{position:absolute;left:340px;right:340px;top:1320px;height:3px;border-radius:2px;background:rgba(255,255,255,.2)}
 </style></head><body>
-<div class="glow"></div>
+<div class="grid"></div><div class="top"></div><div class="glow"></div>
 <div class="label">🐚 MUSCHEL-TAL</div>
-<h1>Spiel-Tester<br>gesucht</h1>
+<h1>Spiel-Tester<br><b>gesucht</b></h1>
 <div class="sub">Finaler Test vor dem Start</div>
 <div class="hint">Schreib mir privat:</div>
 <div class="blase">TEST</div>
