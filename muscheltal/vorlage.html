@@ -5995,7 +5995,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 let hintT=0;cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoomAt(Math.exp(-e.deltaY*0.0022),e.offsetX,e.offsetY);}else{$('hint').classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>$('hint').classList.remove('on'),1100);}},{passive:false});
 // Knopfleiste: ohne Auswahl Alle Inseln + Zufall (wischen: Wachsen sehen), mit Auswahl Meine Hütte + Muschelpass (wischen: Alle Inseln)
 const CHIP={};for(const id of ['mine','passbtn','allbtn','rnd','growbtn'])CHIP[id]=$(id);
-function setDock(on){const a=on?['mine','passbtn']:['allbtn','rnd'],b=on?['allbtn']:['growbtn'];$('pg1').replaceChildren(...a.map(k=>CHIP[k]));$('pg2').replaceChildren(...b.map(k=>CHIP[k]));$('swipe').scrollLeft=0;dotsUpd();}
+function setDock(on){/* 13.12.: ohne verknüpften Namen bleiben Alle Inseln + Zufall, auch wenn eine Hütte angetippt ist */try{if(on&&typeof mkClaim==='function'&&!mkClaim())on=false;}catch(e){}const a=on?['mine','passbtn']:['allbtn','rnd'],b=on?['allbtn']:['growbtn'];$('pg1').replaceChildren(...a.map(k=>CHIP[k]));$('pg2').replaceChildren(...b.map(k=>CHIP[k]));$('swipe').scrollLeft=0;dotsUpd();}
 function dotsUpd(){const k=$('swipe').scrollLeft>$('swipe').clientWidth/2?1:0;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===k));}
 $('swipe').addEventListener('scroll',dotsUpd,{passive:true});setDock(false);
 const unsel=()=>{sel=null;ROAM.sel=null;$('join').hidden=!!mkClaim();/* „Jetzt einziehen“ nur ohne verknüpften Namen */$('pop').hidden=true;$('s-pass').hidden=true;setDock(false);};$('allbtn').onclick=()=>{unsel();flyTo(fitAll(freeY()),1100);};
