@@ -4,6 +4,9 @@ Diese Datei ist die eine Quelle der Wahrheit. Videos (`videos/muscheltal-*`) und
 Wer etwas Inhaltliches ändert (Video oder Homepage), passt zuerst diese Datei an und weist den Nutzer auf Abweichungen hin.
 Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Homepage werden evtl. in getrennten Chats bearbeitet).
 
+## Spielstart
+- **Release: Sonntag, 20.12.2026, 15:00 Uhr** (Info vom Nutzer, 13.12.). Dann: SPERRE=false in `sperre.js` + Start des Events „Anglerfieber“ (insel.json → wochenziele → start). Achtung: Sperrseite sagt noch „Bei 1.000 wird das Spiel freigeschaltet“ – Termin statt Zahl ist eine inhaltliche Abweichung, Texte ggf. anpassen.
+
 ## Begriffe
 - **Muschel-Tal** = die ganze Region (Inselgruppe), Account @muscheltal.
 - **Haupt-Insel** (mit Bindestrich) = die erste Insel (500 Plätze) mit dem **Muschelpalast** in der Mitte: großer Palast mit zwei Seitenflügeln, zwei Brunnen vor dem Sockel (links/rechts der Treppe) und zwei echten Blumenbeeten (Steinkante, Blumenreihen) schräg vor dem Palast auf dem Platz (nicht auf dem Weg), auf einem großen runden Muschelplatz.
