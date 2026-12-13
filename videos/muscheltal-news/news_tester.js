@@ -6,7 +6,7 @@ window.NEWS = {
   zahl: "Schreib mir\n„TEST“",
   zahlText: "",
   titel: "Finaler Test!",
-  unterzeile: "Spiel-Tester vor dem Start gesucht",
+  unterzeile: "Nur 10 Plätze frei – sei schnell!",
   text: "Teste Muschel-Tal vor allen anderen – mit exklusivem Erfolg als Belohnung! 🏆",
   cta: ""
 };
