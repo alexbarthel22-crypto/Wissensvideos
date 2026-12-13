@@ -129,6 +129,12 @@
   "ereignisse": [
     [
       "13.12.2026",
+      "💇",
+      "Neu: Friseur „Föhn & Flut“",
+      "An der Westküste der Kokos-Küste hat der Friseur Föhn & Flut eröffnet – mit Frisierstühlen, Trockenhaube, drehenden Friseur-Säulen und einem goldenen Stand-Spiegel auf der Terrasse."
+    ],
+    [
+      "13.12.2026",
       "🏨",
       "Hotel Sandkorn ist fertig!",
       "Das Hotel Sandkorn im Norden der Haupt-Insel hat eröffnet – mit Sandburg-Türmen, Pool, Sandburg-Brunnen und rotem Teppich. Wer über den Teppich zur Drehtür geht, kann an der Rezeption klingeln."
@@ -890,6 +896,17 @@
       [
         2,
         2
+      ]
+    ],
+    [
+      1,
+      [
+        -2,
+        4
+      ],
+      [
+        -7,
+        -2
       ]
     ]
   ],
