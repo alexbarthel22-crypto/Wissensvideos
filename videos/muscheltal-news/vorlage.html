@@ -59,6 +59,8 @@ body.d1 #d1,body.d2 #d2,body.d3 #d3{display:block}
 .zentriert #d2 .r1,.zentriert #d2 .r2,.zentriert #d2 .r3,.zentriert #d2 .strahl{top:140px}
 .zentriert #d2 .r1{width:250px;height:250px}.zentriert #d2 .r2{width:400px;height:400px}
 .zentriert #d2 .pz{top:250px}
+.kurz #d2 .pz{top:340px}
+.kurz #d2 .icon,.kurz #d2 .r1,.kurz #d2 .r2,.kurz #d2 .r3,.kurz #d2 .strahl{top:200px}
 .zentriert #d2 .pz b,.zentriert #d2 .pz i{display:block;font:400 178px/.98 A,sans-serif;letter-spacing:.02em;color:#ffd84d;text-transform:uppercase;white-space:pre-line;text-shadow:0 0 40px rgba(255,216,77,.5);margin:0}
 .zentriert #d2 .eil{left:50%;top:1220px;transform:translateX(-50%) skew(-10deg)}
 .zentriert #d2 .bar{top:1298px;text-align:center;border-radius:26px;padding:30px 36px 34px}
@@ -140,7 +142,7 @@ document.querySelectorAll('[data-balken]').forEach(e=>{const b=N.balken;if(!b||!
 if(N.konfetti){const P=document.querySelector('#d2 .panel'),C=['#ffd84d','#e8336f','#4fd1ff','#7cf29a','#ff8a3d','#fff'];let r=7;const R=()=>(r=(r*9301+49297)%233280)/233280;for(let k=0;k<(N.konfetti===true?70:N.konfetti);k++){const e=document.createElement('i');e.className='konf';const x=20+R()*900,y=10+R()*470;if(Math.hypot(x-474,y-250)<200||(x<260&&y<110)||(y>260&&x>100&&x<860))continue;e.style.cssText+='left:'+x+'px;top:'+y+'px;background:'+C[k%6]+';transform:rotate('+(R()*360)+'deg) scale('+(.6+R()*.7)+')';P.appendChild(e);}}
 document.fonts.ready.then(()=>{const t=document.querySelector('#d2 .info'),k=document.querySelector('#d2 .ticker');if(t&&k){const b=t.offsetTop+t.offsetHeight+34;if(b>k.offsetTop)k.style.top=b+'px';}});
 if(!N.cta)document.querySelectorAll('.ticker').forEach(e=>e.setAttribute('data-leer',''));
-if(!N.balken)document.body.classList.add('ohnebalken');if(N.zentriert)document.body.classList.add('zentriert');
+if(!N.balken)document.body.classList.add('ohnebalken');if(N.zentriert)document.body.classList.add('zentriert');if(N.zentriert&&!N.zahlText)document.body.classList.add('kurz');
 if(N.timeline){document.body.classList.add('tl');const L=document.createElement('div');L.className='tlist';L.innerHTML=N.timeline.map(t=>'<div class="ti'+(t.ziel?' ziel':'')+'"><div class="pk">'+t.icon+'</div><div><h3>'+t.titel+'</h3>'+(t.text?'<p>'+t.text+'</p>':'')+'</div></div>').join('');document.querySelector('#d2 .panel').appendChild(L);}
 document.querySelectorAll('[data-z]').forEach(e=>{if(!N.zahl)e.setAttribute('data-leer','')});
 </script></body></html>
