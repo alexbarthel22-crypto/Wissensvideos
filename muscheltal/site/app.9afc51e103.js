@@ -6008,7 +6008,7 @@ q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(hits.lengt
 sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(hits[+b.dataset.i]);});
 function pick(p){q.value=p.name;$('qx').hidden=false;sg.hidden=true;$('miss').hidden=true;q.blur();window.scrollTo({top:0,behavior:'smooth'});select(p);}
 $('rnd').onclick=()=>{if(N)pick(PEOPLE[Math.random()*N|0]);};
-$('mine').onclick=()=>{let p=sel;try{p=byName.get((localStorage.getItem('mt-me')||'').toLowerCase())||sel;}catch(e){}if(p)pick(p);};
+$('mine').onclick=()=>{try{if(typeof mkClaim==='function'&&!mkClaim()){verknuepfenStart();return;}}catch(e){}let p=sel;try{p=byName.get((localStorage.getItem('mt-me')||'').toLowerCase())||sel;}catch(e){}if(p)pick(p);};
 const qxUpd=()=>{$('qx').hidden=!q.value;qFit();};q.addEventListener('input',()=>{qxUpd();if(!q.value.trim()&&sel)unsel();});
 $('qx').onclick=()=>{q.value='';qxUpd();sg.hidden=true;$('miss').hidden=true;unsel();if(meinName())q.focus();else q.blur();};
 // Verknüpfter Username steht immer in der Suchleiste und ist ausgewählt: wer ihn löscht, kann einen anderen suchen –
