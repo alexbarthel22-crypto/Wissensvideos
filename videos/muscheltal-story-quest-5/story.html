@@ -2,44 +2,38 @@
 @font-face{font-family:A;src:url(Anton.woff2)}@font-face{font-family:L;src:url(LilitaOne-Regular.woff2)}
 *{margin:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:system-ui,sans-serif;color:#2a1b12;
- background:radial-gradient(circle at 50% 30%,#3fd0c9 0%,#1d8fb0 38%,#243f8f 72%,#2a1f63 100%)}
-.str{position:absolute;left:50%;top:560px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 8deg,transparent 8deg 16deg)}
-.st{position:absolute;color:#fff;font-size:34px;opacity:.85}
+ background:radial-gradient(circle at 50% 38%,#ff7a3c 0%,#e8343f 42%,#a8123a 78%,#6e0a2e 100%)}
+.str{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 40px,transparent 40px 80px)}
+.ring{position:absolute;left:50%;top:860px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.18),transparent 60%)}
 .chip{position:absolute;left:50%;top:250px;transform:translateX(-50%);background:#fff;border:5px solid #2a1b12;border-radius:999px;padding:10px 28px 8px;font:400 40px/1 L,sans-serif;box-shadow:0 7px 0 #2a1b12;white-space:nowrap}
-.band{position:absolute;left:50%;top:345px;transform:translateX(-50%) rotate(-3deg);background:#ffd23f;border:6px solid #2a1b12;border-radius:26px;padding:16px 40px 10px;box-shadow:0 12px 0 #2a1b12;white-space:nowrap;text-align:center}
-.band b{display:block;font:400 86px/1 L,sans-serif;color:#2a1b12;letter-spacing:.01em}.band u{text-decoration:none;color:#e8467c;font-size:1.3em;display:inline-block;transform:translateY(6px)}
-.band:before,.band:after{content:"✦";position:absolute;top:-34px;font-size:56px;color:#fff;text-shadow:0 4px 0 #2a1b12}.band:before{left:-26px}.band:after{right:-26px}
-.card{position:absolute;left:70px;right:70px;top:600px;background:#fff8ea;border:7px solid #2a1b12;border-radius:46px;box-shadow:0 16px 0 #2a1b12;padding:46px 54px 44px}
-.card h1{font:400 92px/.98 L,sans-serif;text-align:center}
-.card h1 span{color:#e8467c}
-.sub{margin-top:12px;text-align:center;font:800 38px/1.2 system-ui;color:#6b5a4a}
-.lbl{display:inline-block;margin-top:24px;background:#2a1b12;color:#fff;font:900 28px/1 system-ui;letter-spacing:.14em;padding:10px 18px 9px;border-radius:12px}
-.ziel{margin-top:16px;display:flex;flex-direction:column;gap:14px}
-.z{display:flex;align-items:center;gap:20px;font:800 44px/1.1 system-ui}
-.z i{flex:none;width:58px;height:58px;border:5px solid #2a1b12;border-radius:14px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:34px}
-.lohn{margin-top:20px;display:flex;align-items:center;gap:26px;background:linear-gradient(135deg,#fff3b0,#ffd23f);border:6px solid #2a1b12;border-radius:30px;padding:22px 30px;box-shadow:inset 0 -8px 0 rgba(200,140,0,.25)}
-.lohn .p{flex:none;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe58a 45%,#ffb52e);border:5px solid #2a1b12;display:grid;place-items:center;font-size:76px;box-shadow:0 0 0 10px rgba(255,255,255,.55),0 0 50px rgba(255,220,80,.9)}
-.lohn h2{font:400 58px/1 L,sans-serif}
-.lohn p{margin-top:8px;font:800 34px/1.2 system-ui;color:#7a5a10}
-.btn{position:absolute;left:110px;right:110px;top:1512px;background:#3fd16f;border:7px solid #2a1b12;border-radius:999px;box-shadow:0 14px 0 #1e7a3d,0 14px 0 7px #2a1b12;text-align:center;padding:26px 20px 22px}
-.btn b{display:block;font:400 64px/1 L,sans-serif;color:#fff;text-shadow:0 4px 0 #1e7a3d}
-.btn small{display:block;margin-top:8px;font:900 32px/1 system-ui;color:#0f4a24}
-.hand{position:absolute;right:118px;top:1594px;font-size:96px;transform:rotate(-14deg)}
-.knapp{position:absolute;right:52px;top:560px;transform:rotate(9deg);background:#e8467c;color:#fff;border:5px solid #2a1b12;border-radius:20px;padding:12px 20px 10px;font:900 30px/1.1 system-ui;text-align:center;box-shadow:0 7px 0 #2a1b12;z-index:2}
+.alarm{position:absolute;left:50%;top:345px;transform:translateX(-50%) rotate(-2deg);background:#ffd23f;border:6px solid #2a1b12;border-radius:20px;padding:14px 46px 8px;box-shadow:0 12px 0 #2a1b12;white-space:nowrap;font:400 90px/1 L,sans-serif}
+.gross{position:absolute;left:0;right:0;top:530px;text-align:center;color:#fff;text-shadow:0 8px 0 rgba(80,0,20,.45)}
+.gross small{display:block;font:900 48px/1 system-ui;letter-spacing:.08em}
+.gross b{display:block;margin-top:14px;font:400 300px/.95 A,sans-serif;color:#ffd23f;-webkit-text-stroke:8px #2a1b12;paint-order:stroke fill;text-shadow:0 0 60px rgba(255,210,63,.7)}
+.gross span{display:block;margin-top:2px;font:400 92px/1 L,sans-serif}
+.sitze{position:absolute;left:90px;right:90px;top:1050px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px 22px}
+.s{height:120px;border-radius:26px;border:6px solid #2a1b12;display:grid;place-items:center;font:400 64px/1 L,sans-serif;box-shadow:0 8px 0 #2a1b12}
+.s.weg{background:#7a5560;color:#2a1b12;opacity:.75}
+.s.frei{background:#ffd23f;color:#2a1b12;box-shadow:0 8px 0 #2a1b12,0 0 40px rgba(255,220,80,.9)}
+.legende{position:absolute;left:0;right:0;top:1340px;text-align:center;font:900 36px/1 system-ui;color:#fff}
+.legende i{font-style:normal;display:inline-block;padding:6px 14px;border-radius:10px;margin:0 8px}
+.lohn{position:absolute;left:90px;right:90px;top:1405px;display:flex;align-items:center;gap:22px;background:#fff8ea;border:6px solid #2a1b12;border-radius:28px;padding:16px 26px;box-shadow:0 10px 0 #2a1b12}
+.lohn .p{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe58a 45%,#ffb52e);border:5px solid #2a1b12;display:grid;place-items:center;font-size:54px}
+.lohn h2{font:400 50px/1 L,sans-serif}.lohn p{margin-top:6px;font:800 30px/1.15 system-ui;color:#7a5a10}
+.btn{position:absolute;left:110px;right:110px;top:1560px;background:#fff;border:7px solid #2a1b12;border-radius:999px;box-shadow:0 12px 0 #2a1b12;text-align:center;padding:22px 20px 20px}
+.btn b{display:block;font:400 58px/1 L,sans-serif;color:#e8343f}
+.hand{position:absolute;right:112px;top:1625px;font-size:90px;transform:rotate(-14deg)}
 </style></head><body>
-<div class="str"></div>
-<span class="st" style="left:110px;top:520px">✦</span><span class="st" style="right:120px;top:560px;font-size:26px">✦</span><span class="st" style="left:70px;top:1360px;font-size:28px">✦</span><span class="st" style="right:80px;top:1350px">✦</span>
-<div class="chip">🐚 Muschel-Tal</div>
-<div class="band"><b>NUR NOCH <u>5</u> PLÄTZE!</b></div>
-<div class="card">
- <h1>Spiel-Tester<br><span>gesucht</span></h1>
- <div class="sub">Sichere dir jetzt noch schnell<br>den exklusiven Erfolg!</div>
- <div class="lbl">DEINE AUFGABE</div>
- <div class="ziel"><div class="z"><i>🎮</i>Spiel vorab spielen</div><div class="z"><i>🐞</i>Fehler finden &amp; melden</div></div>
- <div class="lbl">BELOHNUNG</div>
- <div class="lohn"><div class="p">🏆</div><div><h2>Exklusiver Erfolg</h2><p>Den bekommt sonst niemand!</p></div></div>
+<div class="str"></div><div class="ring"></div>
+<div class="chip">🐚 Muschel-Tal · Spiel-Test</div>
+<div class="alarm">⏰ LETZTE CHANCE!</div>
+<div class="gross"><small>NUR NOCH</small><b>5</b><span>Plätze frei!</span></div>
+<div class="sitze">
+ <div class="s weg">✕</div><div class="s weg">✕</div><div class="s weg">✕</div><div class="s weg">✕</div><div class="s weg">✕</div>
+ <div class="s frei">✓</div><div class="s frei">✓</div><div class="s frei">✓</div><div class="s frei">✓</div><div class="s frei">✓</div>
 </div>
-<div class="btn"><b>✉️ Jetzt melden!</b><small>Einfach „TEST“ per Nachricht</small></div>
+<div class="legende"><i style="background:#7a5560">✕ vergeben</i><i style="background:#ffd23f;color:#2a1b12">✓ noch frei</i></div>
+<div class="lohn"><div class="p">🏆</div><div><h2>Exklusiver Erfolg</h2><p>Nur für Spiel-Tester – sonst nie wieder!</p></div></div>
+<div class="btn"><b>✉️ Jetzt „TEST“ schreiben!</b></div>
 <div class="hand">👆</div>
-<div class="knapp">⚡ Schnell<br>sein!</div>
 </body></html>
