@@ -957,3 +957,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
   🕹️ Team Game Lagoon **@yehor.brm** (1:307) · 💎 Team Golden Pearl **@a.nonym014** (1:219) · 🍹 Team Strandbar **@jan.kieler47** (0:239) · 🏨 Team Hotel Sandkorn **@lorena_veith** (0:188), **@her.name.is.laura** (0:467), **@just.elina57** (0:307).
   ⚠️ Homepage: Jobs noch NICHT eingetragen (insel.json → jobs) – Nutzer entscheidet.
 - Versprechen: **Nächstes Video = Verlosung der Tierheim-Leitung.**
+
+## Video „Countdown – noch 7 Tage“ (13.12.)
+- Start der täglichen Countdown-Serie bis Spielstart So 20.12., 15 Uhr. Versprochen: morgen Video „noch 6 Tage“.
+- Verlost (Python `secrets`, unter Haupt-Insel-Bewohnern ohne Job/Amt/Gebäude-Wohnort): Tierheim-Leitung @sxlin.a, Team Dönerbude @annikakkinge.
+- Teaser: Event „Anglerfieber“ (gemeinsam schaffen = Geschenk für alle), die ersten 1.000 bekommen Vorteile, Job = Vorsprung.
+- Homepage NOCH NICHT aktualisiert: Gewinner (auch die 6 aus „Wir haben es geschafft“) fehlen in `insel.json`.
