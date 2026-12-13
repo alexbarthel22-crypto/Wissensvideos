@@ -46,7 +46,7 @@ function fortschritt() {
   const n = BEWOHNER.size, pr = Math.min(100, Math.round(n / ZIEL * 1000) / 10), fehlt = Math.max(0, ZIEL - n);
   return `<div class="ziel"><div class="zk">🎯 ZIEL</div><div class="zz"><b>${n.toLocaleString("de-DE")}</b> / ${ZIEL.toLocaleString("de-DE")} Bewohner</div>
 <div class="bar"><i style="width:${pr}%"></i><span>${Math.floor(pr)} %</span></div>
-<div class="zt">🔓 Bei <b>1.000</b> wird das Spiel <b>freigeschaltet</b>!${fehlt ? `<br><small>Noch ${fehlt.toLocaleString("de-DE")} – hol deine Freunde dazu!</small>` : ""}</div></div>`;
+<div class="zt">${fehlt ? `🔓 Bei <b>1.000</b> wird das Spiel <b>freigeschaltet</b>!<br><small>Noch ${fehlt.toLocaleString("de-DE")} – hol deine Freunde dazu!</small>` : `🎉 <b>Ziel erreicht!</b> Spielstart: <b>Sonntag, 20.12. um 15 Uhr</b>`}</div></div>`;
 }
 function seite(fehler, q) {
   const r = suche(q);
