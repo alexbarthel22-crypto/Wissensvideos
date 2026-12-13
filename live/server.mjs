@@ -22,7 +22,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-12 b';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-13 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -48,8 +48,8 @@ async function rangMelden(sofort) {
   if (TEST || !LIVE_KEY) return;
   const eintrag = (p, m) => ({ n: p.name, id: String(p.name || '').startsWith('@') ? p.id : null, m, s: CFG.stufen[p.stufe]?.name || '' });
   const alle = Object.values(S.spieler).filter(p => !p.gesperrt && !gesperrt(p.id));
-  const gesamt = alle.sort(rangFolge).slice(0, 10).map(p => eintrag(p, p.muscheln));
-  const st = S.stream ? { start: S.stream.start, ende: S.stream.ende || 0, top: Object.entries(S.stream.m).map(([id, m]) => [S.spieler[id], m]).filter(([p]) => p && !p.gesperrt && !gesperrt(p.id)).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([p, m]) => eintrag(p, m)) } : null;
+  const gesamt = alle.sort(rangFolge).slice(0, 50).map(p => eintrag(p, p.muscheln));
+  const st = S.stream ? { start: S.stream.start, ende: S.stream.ende || 0, top: Object.entries(S.stream.m).map(([id, m]) => [S.spieler[id], m]).filter(([p]) => p && !p.gesperrt && !gesperrt(p.id)).sort((a, b) => b[1] - a[1]).slice(0, 50).map(([p, m]) => eintrag(p, m)) } : null;
   const rang = { gesamt, stream: st, live: tiktokStatus === 'verbunden' && !(S.stream && S.stream.ende) };
   const k = JSON.stringify(rang); if (!sofort && k === rangLetzt) return;
   try { const r = await fetch('https://muscheltal.de/api/live', { method: 'POST', headers: { 'content-type': 'application/json', 'x-live-schluessel': LIVE_KEY }, body: JSON.stringify({ rang }) }); if (r.ok) rangLetzt = k; } catch {}
