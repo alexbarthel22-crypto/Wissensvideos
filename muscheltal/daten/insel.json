@@ -128,6 +128,12 @@
   },
   "ereignisse": [
     [
+      "13.12.2026",
+      "🏨",
+      "Hotel Sandkorn ist fertig!",
+      "Das Hotel Sandkorn im Norden der Haupt-Insel hat eröffnet – mit Sandburg-Türmen, Pool, Sandburg-Brunnen und rotem Teppich. Wer über den Teppich zur Drehtür geht, kann an der Rezeption klingeln."
+    ],
+    [
       "30.11.2026",
       "🎖️",
       "Neue Ämter: @.rindayo2 & @t1i059",
@@ -446,6 +452,12 @@
       "typ": "tierheim",
       "name": "Tierheim Pfotenkuss",
       "emoji": "🐾"
+    },
+    {
+      "key": "0:0,-3",
+      "typ": "hotel",
+      "name": "Hotel Sandkorn",
+      "emoji": "🏨"
     }
   ],
   "jobs": {
@@ -693,7 +705,7 @@
   ],
   "vermoegen_start": 0,
   "vermoegen": {},
-  "kasse_korrektur": -2925,
+  "kasse_korrektur": -4675,
   "erfolg_entzug": {
     "76._vivi": {
       "SCOOT": 1794178644192
@@ -774,13 +786,6 @@
     }
   },
   "baustellen": [
-    {
-      "key": "0:0,-3",
-      "name": "Hotel Sandkorn",
-      "emoji": "🏨",
-      "preis": 1750,
-      "bewohner": 1000
-    },
     {
       "key": "1:2,-3",
       "name": "Möbel & Möwen",
