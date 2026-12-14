@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton.woff2") format("woff2"); }
+    #s01-stage { position: absolute; inset: 0; overflow: hidden; background: #070814; }
+    .c { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; text-align: center; }
+    .glow1 { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; filter: blur(60px); opacity: .55; }
+    .grid { position: absolute; left: -200px; right: -200px; bottom: -120px; height: 760px; transform: perspective(700px) rotateX(62deg); transform-origin: 50% 100%;
+      background-image: linear-gradient(rgba(140,90,255,.5) 2px, transparent 2px), linear-gradient(90deg, rgba(140,90,255,.5) 2px, transparent 2px); background-size: 90px 90px; mask-image: linear-gradient(transparent, #000 35%); -webkit-mask-image: linear-gradient(transparent, #000 35%); }
+    .pill { top: 175px; padding: 10px 28px 12px; border-radius: 999px; border: 3px solid #ff3d6e; color: #ff6b8e; font: 900 32px/1 system-ui, sans-serif; letter-spacing: .16em; background: rgba(255,61,110,.12); box-shadow: 0 0 30px rgba(255,61,110,.55); }
+    .ttl { top: 245px; font: 400 250px/.9 "Anton", sans-serif; color: #fff; text-shadow: 0 0 30px rgba(160,110,255,.6); }
+    .ttl i { font-style: normal; display: block; font-size: 172px; }
+    .ttl b { font-weight: 400; display: block; font-size: 225px; margin-top: 28px; color: #ffe14d; text-shadow: 0 0 2px #fff, 0 0 22px rgba(255,225,77,.6); }
+    .sub { top: 660px; font: 900 46px/1.2 system-ui, sans-serif; color: #fff; }
+    .sub span { color: #7cf3ff; }
+    .ph { position: absolute; left: 60px; top: 800px; width: 400px; height: 560px; border-radius: 50px; padding: 10px; background: linear-gradient(140deg,#7cf3ff,#b78cff,#ff6bd6); box-shadow: 0 0 60px rgba(183,140,255,.6); }
+    .ph .in { position: absolute; inset: 10px; border-radius: 42px; overflow: hidden; background: #000; }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ph .tag { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); white-space: nowrap; padding: 8px 20px 10px; border-radius: 999px; background: #0b0a1e; border: 2px solid #7cf3ff; color: #7cf3ff; font: 900 26px system-ui, sans-serif; }
+    .rew { position: absolute; left: 495px; top: 800px; width: 525px; height: 560px; border-radius: 40px; background: linear-gradient(160deg,rgba(60,40,10,.9),rgba(25,18,48,.95)); border: 4px solid #ffd65a; box-shadow: 0 0 60px rgba(255,214,90,.45); text-align: center; overflow: hidden; }
+    .rew .ic { margin: 36px auto 0; width: 190px; height: 190px; border-radius: 48px; background: linear-gradient(140deg,#ffe98a,#ff9d3c); display: grid; place-items: center; font-size: 120px; box-shadow: 0 0 50px rgba(255,214,90,.8); }
+    .rew .k { margin-top: 26px; font: 400 60px/1 "Anton", sans-serif; color: #ffd65a; letter-spacing: .02em; }
+    .rew .e { font: 400 84px/1 "Anton", sans-serif; color: #fff; margin-top: 4px; }
+    .rew .n { margin: 22px auto 0; width: fit-content; padding: 10px 22px 12px; border-radius: 16px; background: #ff3d6e; color: #fff; font: 900 34px/1.1 system-ui, sans-serif; box-shadow: 0 0 26px rgba(255,61,110,.7); }
+    .rew::after { content: ""; position: absolute; top: 0; left: 0; width: 35%; height: 100%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent); transform: translateX(var(--gl,-200%)) skewX(-20deg); }
+    .lab { top: 1420px; font: 900 40px system-ui, sans-serif; color: #c9c6ff; }
+    .msg { top: 1480px; padding: 22px 60px 28px; border-radius: 50px 50px 12px 50px; background: linear-gradient(135deg,#8b5cff,#ff4fae); color: #fff; font: 900 100px/1 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 0 50px rgba(255,79,174,.6); }
+    .dots { top: 1500px; padding: 34px 44px; border-radius: 50px 50px 12px 50px; background: rgba(255,255,255,.12); display: flex; gap: 16px; border: 2px solid rgba(255,255,255,.25); }
+    .dots i { width: 26px; height: 26px; border-radius: 50%; background: #c9c6ff; display: block; }
+    .rew .big { font: 400 230px/1 "Anton", sans-serif; color: #fff; margin-top: 6px; text-shadow: 0 0 40px rgba(255,214,90,.9); }
+    .seats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 420px; margin: 4px auto 0; }
+    .seats i { width: 36px; height: 36px; border-radius: 10px; background: #4a3f66; border: 2px solid #6d5f94; display: block; position: relative; }
+    .seats i.v::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; color: #9b90c0; font: 900 22px system-ui; }
+    .seats i.f { background: #ffd65a; border-color: #fff; box-shadow: 0 0 18px #ffd65a; }
+    .pt { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #b78cff; box-shadow: 0 0 12px #b78cff; }
+  </style>
+  <div id="root" data-composition-id="s01" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+    <div id="s01-stage" class="clip" data-start="0" data-duration="12" data-track-index="0">
+      <div id="s01-g1" class="glow1" style="left:-400px;top:-300px;background:#5b2bd6"></div>
+      <div id="s01-g2" class="glow1" style="left:420px;top:900px;background:#c2187f"></div>
+      <div class="grid" id="s01-grid"></div>
+      <div id="s01-pts"></div>
+      <div id="s01-pill" class="c pill">⏳ FAST VOLL</div>
+      <div id="s01-t" class="c ttl"><i>NUR NOCH</i><b>2 PLÄTZE</b></div>
+      <div id="s01-sub" class="c sub">zum <span>Testen</span> frei –<br>meld dich, aber beeil dich! 🏃</div>
+      <div id="s01-ph" class="ph"><div class="in"><img id="s01-img" src="assets/img/a001.jpg"></div><div class="tag">muscheltal.de</div></div>
+      <div id="s01-rew" class="rew"><div class="k" style="margin-top:34px">FREIE PLÄTZE</div><div class="big" id="s01-big">9</div><div class="seats" id="s01-seats"></div><div class="n" id="s01-nie">+ exklusiver<br>Tester-Erfolg 🧪</div></div>
+      <div id="s01-lab" class="c lab">💬 Schreib mir privat:</div>
+      <div id="s01-dots" class="c dots"><i></i><i></i><i></i></div>
+      <div id="s01-msg" class="c msg">Ich will testen</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true }), D = 12;
+      const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+      tl.fromTo("#s01-g1", { x: 0, y: 0 }, { x: 260, y: 220, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s01-g2", { x: 0, y: 0 }, { x: -300, y: -160, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s01-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 450px", duration: D, ease: "none" }, 0);
+      const pts = document.querySelector("#s01-pts"), r = rng(7);
+      for (let i = 0; i < 26; i++) { const e = document.createElement("div"); e.className = "pt"; e.style.left = (r() * 1080) + "px"; e.style.top = (600 + r() * 1300) + "px"; e.style.opacity = .3 + r() * .6; pts.appendChild(e);
+        tl.fromTo(e, { y: 0 }, { y: -500 - r() * 500, duration: D, ease: "none" }, 0); }
+      const img = document.querySelector("#s01-img");
+      for (let k = 0, t = 0; t < D; k++, t += 0.05) tl.set(img, { attr: { src: "assets/img/a" + String((k % 56) + 1).padStart(3, "0") + ".jpg" } }, t);
+      // 1) Kopf
+      tl.fromTo("#s01-pill", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: .3 }, 0.05);
+      tl.to("#s01-pill", { opacity: .45, duration: .35, yoyo: true, repeat: 31, ease: "steps(1)" }, 0.5);
+      tl.fromTo("#s01-t", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .5, ease: "expo.out" }, 0.15);
+      for (const t0 of [0.7, 2.9, 5.6, 8.4, 10.6]) { tl.to("#s01-t", { x: -14, skewX: 8, duration: .05 }, t0); tl.to("#s01-t", { x: 10, skewX: -6, duration: .05 }, t0 + .05); tl.to("#s01-t", { x: 0, skewX: 0, duration: .06 }, t0 + .1); }
+      tl.fromTo("#s01-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35 }, 0.55);
+      // 2) Handy von links, Erfolg von rechts
+      tl.fromTo("#s01-ph", { x: -500, opacity: 0, rotation: -8 }, { x: 0, opacity: 1, rotation: -2, duration: .7, ease: "expo.out" }, 0.8);
+      tl.to("#s01-ph", { y: -14, rotation: 1, duration: 1.5, yoyo: true, repeat: 6, ease: "sine.inOut" }, 1.5);
+      tl.fromTo("#s01-rew", { x: 560, opacity: 0, rotation: 8 }, { x: 0, opacity: 1, rotation: 2, duration: .7, ease: "expo.out" }, 1.2);
+      const big = document.querySelector("#s01-big"), se = document.querySelector("#s01-seats"), seats = [];
+      for (let i = 0; i < 14; i++) { const e = document.createElement("i"); e.className = "f"; se.appendChild(e); seats.push(e); }
+      // Zähler läuft runter: 9 → 2, Plätze werden belegt
+      [9, 8, 7, 6, 5, 4, 3, 2].forEach((v, k) => { const t0 = 1.9 + k * .22; tl.set(big, { textContent: v }, t0); tl.fromTo(big, { scale: 1.25 }, { scale: 1, duration: .18, immediateRender: false }, t0); });
+      seats.forEach((e, k) => { if (k < 12) tl.set(e, { className: k < 5 ? "v" : "f" }, 0); });
+      seats.forEach((e, k) => { if (k >= 5 && k < 12) tl.set(e, { className: "v" }, 1.9 + (k - 4) * .22); });
+      tl.to(big, { color: "#ff3d6e", textShadow: "0 0 50px rgba(255,61,110,1)", duration: .2 }, 3.5);
+      tl.to(big, { scale: 1.12, duration: .4, yoyo: true, repeat: 19, ease: "sine.inOut" }, 3.7);
+      tl.to([seats[12], seats[13]], { scale: 1.25, duration: .35, yoyo: true, repeat: 23, ease: "sine.inOut" }, 3.7);
+      tl.fromTo("#s01-nie", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: "back.out(2.5)" }, 3.9);
+      tl.to("#s01-nie", { scale: 1.06, duration: .3, yoyo: true, repeat: 23, ease: "sine.inOut" }, 4.4);
+      const rw = document.querySelector("#s01-rew");
+      for (const t0 of [3.6, 5.8, 8, 10.2]) tl.fromTo(rw, { "--gl": "-200%" }, { "--gl": "500%", duration: .9, ease: "power2.inOut", immediateRender: false }, t0);
+      // 3) Chat
+      tl.fromTo("#s01-lab", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .3 }, 3.6);
+      tl.fromTo("#s01-dots", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2)" }, 3.9);
+      document.querySelectorAll("#s01-dots i").forEach((d, k) => tl.fromTo(d, { y: 0 }, { y: -12, duration: .17, yoyo: true, repeat: 3, ease: "sine.inOut" }, 4.0 + k * .1));
+      tl.to("#s01-dots", { opacity: 0, scale: .6, duration: .15 }, 4.65);
+      tl.fromTo("#s01-msg", { opacity: 0, scale: .4, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .45, ease: "back.out(2.4)" }, 4.7);
+      tl.to("#s01-msg", { scale: 1.05, duration: .5, yoyo: true, repeat: 13, ease: "sine.inOut" }, 5.3);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
