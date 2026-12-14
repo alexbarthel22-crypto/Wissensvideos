@@ -17,7 +17,7 @@ R=[r['name'] for r in csv.DictReader(open(P.parent.parent/'muscheltal/daten/einw
 rnd=random.Random(23)
 HELP='const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .6, y: 40 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);\n      const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .85, y: -20, duration: .2, ease: "power2.in" }, t - .2);\n      const SLAM = (s, t) => tl.fromTo(s, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .24, ease: "back.out(2.5)" }, t);\n      const FLASH = (t, o) => tl.fromTo("#s01-fl", { opacity: o || .35 }, { opacity: 0, duration: .25, immediateRender: false }, t);\n      const PULSE = (s, t, n) => tl.fromTo(s, { scale: 1 }, { scale: 1.06, duration: .25, yoyo: true, repeat: n || 3, ease: "sine.inOut", immediateRender: false }, t);\n      const BURST = (t, y) => [[-330,-140],[300,-170],[-280,110],[340,90],[-40,-240],[60,180],[-180,-30],[200,10]].forEach(([dx, dy], k) => {\n        tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);\n        tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });\n      const FIRE = (f, t) => { for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2, r = 200 + (k % 3) * 45;\n        tl.fromTo("#s01-fw" + f + "_" + k, { opacity: 1, x: 0, y: 0, scale: 1.2 }, { x: Math.cos(a) * r, y: Math.sin(a) * r + 40, scale: .3, opacity: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, t); } };\n      const CNT = (sel, a, b, t, d) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", immediateRender: false, onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v).toLocaleString("de-DE"); } }, t); };\n      const REEL = (id, t0, t1) => { const n = document.querySelectorAll("#" + id + " div").length; tl.fromTo("#" + id, { y: 0 }, { y: -(n - 1) * 74, duration: t1 - t0, ease: "power3.out" }, t0); };\n      '
 BASE='    .bgx { position:absolute; inset:0; background:radial-gradient(circle at 50% 38%,#5b2bb5 0,#2a1366 45%,#120a33 100%); }\n    .ray { position:absolute; left:-460px; top:-40px; width:2000px; height:2000px; background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.13) 0 9deg,rgba(255,215,90,0) 9deg 22deg); border-radius:50%; }\n    .stars { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.55) 2px,transparent 3px),radial-gradient(rgba(255,230,150,.4) 1.5px,transparent 3px); background-size:90px 110px,140px 70px; background-position:0 0,40px 30px; }\n    .cf { position:absolute; top:-60px; border-radius:3px; opacity:.95; }\n    .fw { position:absolute; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; opacity:0; }\n    .bn { position:absolute; left:0; right:0; margin:0 auto; top:270px; width:fit-content; max-width:960px; padding:18px 44px 24px; border-radius:30px; background:linear-gradient(135deg,#ff4f8b,#ff9f1c); color:#fff; font:400 64px/1.05 "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 7px #fff,0 18px 50px rgba(0,0,0,.45); opacity:0; }\n    .bn.g { background:linear-gradient(135deg,#1fc46b,#17b3a3); } .bn.p { background:linear-gradient(135deg,#7b5cff,#e8467c); } .bn.y { background:linear-gradient(135deg,#ffb300,#ff6a00); }\n'
-D=dict(L={k:[st(k),en(k)] for k in L},vt=w('L2','vorteile'),spl=w('L2','spiel'),vl=w('L2','verlose'),tage=w('L1','tage'),spiel=w('L1','spiel'),zwei=w('L2','drei'),leit=w('L3','leitung'),
+D=dict(L={k:[st(k),en(k)] for k in L},vt=w('L2','vorteile'),dom=w('L1','muscheltal.de'),spl=w('L2','spiel'),vl=w('L2','verlose'),tage=w('L1','tage'),spiel=w('L1','spiel'),zwei=w('L2','drei'),leit=w('L3','leitung'),
  g1=w('L5','glückwunsch'),team=w('L6','team'),g2=w('L8','glückwunsch'),g3=w('L11','glückwunsch'),
  gurk=w('L12','gurkensalat'),darf=w('L12','darf'),was=w('L12','was'),stimm=w('L12','stimmt'),
  son=w('L13','sonntag'),fuenf=w('L13','fünf'),
@@ -42,7 +42,7 @@ for i in range(56):
     side=i%2;c=rnd.choice(COLS);wd=rnd.choice([14,18,22]);ht=rnd.choice([10,14,30])
     CN+=f'<i class="cf" id="s01-cn{i}" style="left:{40 if side==0 else 1020}px;top:1900px;width:{wd}px;height:{ht}px;background:{c};opacity:0"></i>'
     CNJ.append([side,rnd.randint(250,780) if side==0 else -rnd.randint(250,780),-rnd.randint(1250,1800),rnd.randint(-720,720),round(rnd.uniform(0,.25),2)])
-PE=''.join(f'<span class="pe" id="s01-pe{k}" style="left:{x}px;top:{y}px">{e}</span>' for k,(e,x,y) in enumerate([('🥳',60,520),('🎉',880,480),('🎊',70,1120),('🎈',900,1060),('🪩',470,1530),('🍾',120,1500),('🎆',840,1480)]))
+PE=''.join(f'<span class="pe" id="s01-pe{k}" style="left:{x}px;top:{y}px">{e}</span>' for k,(e,x,y) in enumerate([('🥳',60,520),('🎉',880,480),('🎊',70,1120),('🎈',900,1060),('🪩',470,1700),('🍾',120,1500),('🎆',840,1480)]))
 FW='';FWS=[[300,640,'#ffd43b'],[790,560,'#ff4f8b'],[540,1300,'#4fd1ff'],[230,1150,'#7bff7a'],[860,1250,'#b98cff'],[180,380,'#ff9f1c']]
 for f,(x,y,c) in enumerate(FWS):
     FW+=''.join(f'<i class="fw" id="s01-fw{f}_{k}" style="left:{x}px;top:{y}px;background:{c};box-shadow:0 0 14px {c}"></i>' for k in range(18))
@@ -100,6 +100,7 @@ __BASE__
       <div id="s01-fc" class="fc"><b id="s01-fn">6</b></div>
       <div id="s01-ft" class="ft">TAGE</div>
       <div id="s01-fs" class="fs">🎮 Sonntag, 20.12. · 15 Uhr</div>
+      <div id="s01-fw" class="fs" style="top:1530px;background:#ffd43b;box-shadow:0 0 0 6px #fff,0 14px 36px rgba(0,0,0,.45)">🌐 muscheltal.de</div>
       <div id="s01-jv" class="jv"><i>💼</i><b>JOB</b><u>=</u><i>🚀</i><b>VORTEIL<br>IM SPIEL</b></div>
       <div id="s01-b2" class="bn g">🎰 3 JOBS WERDEN VERLOST!</div>
       __DRAW__
@@ -148,8 +149,8 @@ __BASE__
         tl.fromTo("#s01-pe" + k, { y: 0 }, { y: -30, rotation: k % 2 ? 12 : -12, duration: .28, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, .45 + k * .05);
         tl.to("#s01-pe" + k, { opacity: 0, scale: .5, duration: .2 }, D.L.L2[0] - .2); });
       tl.fromTo("#s01-fc", { rotation: 0 }, { rotation: 3, duration: .14, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, .4);
-      IN("#s01-fs", D.spiel - .2); PULSE("#s01-fc", D.spiel, 2);
-      ["#s01-b1","#s01-fc","#s01-ft","#s01-fs"].forEach(s => OUT(s, D.L.L2[0]));
+      IN("#s01-fs", D.spiel - .2); IN("#s01-fw", D.dom - .1); tl.fromTo("#s01-fw", { scale: 1 }, { scale: 1.1, duration: .2, yoyo: true, repeat: 3, immediateRender: false }, D.dom + .25); PULSE("#s01-fc", D.spiel, 2);
+      ["#s01-b1","#s01-fc","#s01-ft","#s01-fs","#s01-fw"].forEach(s => OUT(s, D.L.L2[0]));
       const BOB = (sel, t0, t1) => { const n = Math.floor((t1 - t0 - .3) / .45); if (n > 0) tl.fromTo(sel, { scale: 1 }, { scale: 1.05, duration: .45, yoyo: true, repeat: n - (n % 2 ? 0 : 1), ease: "sine.inOut", immediateRender: false }, t0); };
       BOB("#s01-b1", .4, D.L.L2[0]);
       tl.fromTo("#s01-jv", { opacity: 0, scale: .4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: .4, ease: "back.out(2)" }, D.L.L2[0] + .05);
