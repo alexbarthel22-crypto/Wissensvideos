@@ -20,7 +20,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Rache ist süß 😈** (`RACHE`): Duell gegen jemanden gewonnen, gegen den man vorher verloren hat (auch: dessen Herausforderung wurde von dir geschlagen zählt als Niederlage für ihn).
 - **Jahres-Muschel 👑** (`TAG365`): 365 Tage am Stück eingeloggt.
 - **Cozy ☕** (`COZY`): bei echtem Regen 30 s auf dem Gelände vom Café Miau (nächstes Gebäude = Café Miau, < 70 entfernt – wie die Heatmap; Server prüft Wetter wie Regenspaziergang).
-- Erfolge-Seite jetzt 52 Erfolge, **in 9 Kategorien** (Entdecken & Geheimnisse, Wetter & Tageszeit, Unterwegs, Angeln, Golden Pearl, Gemeinschaft, Aufgaben & Wissen, Treue, Besonderes); innerhalb jeder Kategorie live absteigend nach Anteil der Bewohner sortiert.
+- Erfolge-Seite jetzt 52 Erfolge, **in 6 Kategorien** (Entdecken & Natur, Unterwegs & Angeln, Golden Pearl, Gemeinschaft, Fleiß & Treue, Besonderes); innerhalb jeder Kategorie live absteigend nach Anteil der Bewohner sortiert.
 
 ## 📅 Ab Spielstart 20.12.2026 (automatisch, schon eingebaut 14.12.)
 - **Tag-Zähler:** ab 20.12.2026 (Berliner Datum) gilt **20.12. = Tag 1**, zählt dann täglich hoch; `tag_aktuell` wird ab dann ignoriert (Startseite `nTag` + bau.py).
