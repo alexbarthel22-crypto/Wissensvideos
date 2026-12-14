@@ -72,3 +72,28 @@ A={
 'FREUND':S('<rect x="8" y="30" width="48" height="28" rx="5" fill="#c9773a"/><path d="M24 30v-4h16v4" fill="none"/><rect x="26" y="38" width="12" height="4" rx="2" fill="#2a1b12"/>'+HEART(32,8,1.5)),
 'SILVESTER':S('<rect x="0" y="0" width="64" height="64" rx="12" fill="#1b2340" stroke="none"/><path d="M32 30V8M32 30l16-14M32 30l20 4M32 30l14 16M32 30L16 46M32 30L12 32M32 30L16 14" stroke="#ffd23f" stroke-width="3"/><path d="M32 30v28" stroke="#ff5c8a" stroke-width="3" stroke-dasharray="2 4"/><circle cx="32" cy="30" r="4" fill="#fff"/>'),
 }
+
+# ---------- Medaille wie die Gründer-Münze: Metallrand je Kategorie, heller Innenkreis, Glanz + Funkeln ----------
+KAT = {
+ 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY STURM NACHT MITTERNACHT'),
+ 'blau':   ('#3a8ee0','#d4e8ff','#164f8a', 'SEEBAER PENDLER PIZZA BRUCH PETRI FRUEHANGEL STURMFANG DEJAVU MEISTERANGLER ANGELMARA RIESENFANG'),
+ 'lila':   ('#9b4dca','#eedcff','#4f1f78', 'ALLROUNDER REKORD DUELLANT DUELLSERIE RACHE WOCHENSIEGER'),
+ 'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'NACHBAR FREUNDE7 FREUNDE30 SPENDABEL KLOPF DETEKTIV HERZ BOTSCHAFTER LIVE TIERFREUND FREUND GROSSHERZ'),
+ 'orange': ('#ff8a2f','#ffe4c8','#a34a0a', 'TAGWERK AUFG10 AUFG100 AUFG500 KLUG TAG7 TAG30 TAG100 TAG365'),
+}
+def _farbe(k):
+    for b, l, d, ks in KAT.values():
+        if k in ks.split(): return b, l, d
+    return '#ffd23f', '#fff6c4', '#a86a00'  # Besonderes/geheim: Gold
+def medaille(k, art):
+    b, l, d = _farbe(k)
+    inner = art.replace('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">', '<svg x="19" y="19" width="62" height="62" viewBox="0 0 64 64">', 1)
+    return ('<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>'
+      f'<radialGradient id="a" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="{l}"/><stop offset=".5" stop-color="{b}"/><stop offset="1" stop-color="{d}"/></radialGradient>'
+      f'<radialGradient id="b" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="{l}"/></radialGradient></defs>'
+      f'<circle cx="50" cy="50" r="47" fill="url(#a)" stroke="{d}" stroke-width="3"/>'
+      f'<circle cx="50" cy="50" r="42" fill="none" stroke="{d}" stroke-width="3" stroke-dasharray="1.6 2.2" opacity=".55"/>'
+      f'<circle cx="50" cy="50" r="37" fill="url(#b)" stroke="{d}" stroke-width="2"/>' + inner +
+      '<path d="M22 34 A32 32 0 0 1 46 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>'
+      '<path d="M78 20 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff"/></svg>')
+A = {k: medaille(k, v) for k, v in A.items()}
