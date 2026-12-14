@@ -19,7 +19,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Duell-Serie 🔥** (`DUELLSERIE`): 3 Duelle hintereinander gewonnen (nur erster Versuch je Duell zählt; Niederlage setzt auf 0).
 - **Rache ist süß 😈** (`RACHE`): Duell gegen jemanden gewonnen, gegen den man vorher verloren hat (auch: dessen Herausforderung wurde von dir geschlagen zählt als Niederlage für ihn).
 - **Jahres-Muschel 👑** (`TAG365`): 365 Tage am Stück eingeloggt.
-- **Cozy ☕** (`COZY`): bei echtem Regen 30 s im Café Miau (Umkreis 50 um das Café; Server prüft Wetter wie Regenspaziergang).
+- **Cozy ☕** (`COZY`): bei echtem Regen 30 s auf dem Gelände vom Café Miau (nächstes Gebäude = Café Miau, < 70 entfernt – wie die Heatmap; Server prüft Wetter wie Regenspaziergang).
 - Erfolge-Seite jetzt 52 Erfolge.
 
 ## 📅 Ab Spielstart 20.12.2026 (automatisch, schon eingebaut 14.12.)
