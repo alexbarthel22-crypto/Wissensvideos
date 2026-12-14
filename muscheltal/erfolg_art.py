@@ -96,4 +96,4 @@ def medaille(k, art):
       f'<circle cx="50" cy="50" r="37" fill="url(#b)" stroke="{d}" stroke-width="2"/>' + inner +
       '<path d="M22 34 A32 32 0 0 1 46 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>'
       '<path d="M78 20 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff"/></svg>')
-A = {k: medaille(k, v) for k, v in A.items()}
+# (Medaillen-Rand abgelehnt – Artworks bleiben frei, nur animiert)

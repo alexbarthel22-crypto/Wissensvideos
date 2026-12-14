@@ -901,7 +901,7 @@ def baue(rows, out):
                 from erfolg_art import A as ERFART
                 def _ic(m):
                     k = {"livedabei": "LIVE"}.get(m[1], m[1].upper())
-                    return m[0] if k not in ERFART else m[0][:m[0].rfind(">", 0, len(m[0]) - len(m[2])) + 1] + '<img class="med" style="animation-delay:-%.1fs" alt="" src="data:image/svg+xml;charset=utf-8,' % (sum(map(ord, k)) % 35 / 10) + urllib.parse.quote(ERFART[k]) + '">'
+                    return m[0] if k not in ERFART else m[0][:m[0].rfind(">", 0, len(m[0]) - len(m[2])) + 1] + '<img class="med" style="animation-delay:-%.1fs" alt="" src="data:image/svg+xml;charset=utf-8,' % (sum(map(ord, k)) % 40 / 10) + urllib.parse.quote(ERFART[k]) + '">'
                 txt = re.sub(r'class="e[^"]*" id="([^"]*)"><div class="ic">([^<]*)', _ic, txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
                 txt = (txt.replace("/*BEW*/[]", json.dumps([r[0].lower().lstrip("@") for r in sauber], ensure_ascii=False))
