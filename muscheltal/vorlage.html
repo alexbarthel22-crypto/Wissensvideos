@@ -5859,7 +5859,17 @@ function bestPath(mk,who,g,na){let first=null;for(let alt=0;alt<(na||4);alt++){c
 function campPath(f){const v=f.v,q=f.q,c0=Math.round((q.p.x-v.x)/(5*S)),cx=v.x+(c0||(f.fx<v.x?-1:1))*5*S,y0=v.y-2.6,sd=Math.sign(cx-v.x);
  return bestPath(alt=>{const H0=homeExit(q,cx,alt),P=[...H0.pts,[cx,H0.row],[cx,y0],[v.x+sd*50,y0]];const a0=sd>0?0:Math.PI;let da=Math.atan2((f.fy-v.y)/31,(f.fx-v.x)/36)-a0;da=Math.atan2(Math.sin(da),Math.cos(da));const n=Math.max(1,Math.ceil(Math.abs(da)/.25));for(let i=0;i<=n;i++){const a=a0+da*i/n;P.push([v.x+Math.cos(a)*44,v.y+Math.sin(a)*38]);}P.push([f.fx,f.fy]);return mkPath(P);},q,null);}
 function gPath(who,g,ex,ey,sx2,sy2,ortho){const v=who.isl,c0=v.x+Math.round((ex-v.x)/(5*S))*5*S,rowE=v.y+Math.round((ey-v.y)/(4*S*.9))*4*S*.9-2.6;
- return bestPath(alt=>{const cx1=c0+[0,-1,1,-2,2][alt>>2]*5*S,H0=homeExit(who,cx1,alt);return mkPath([...H0.pts,[cx1,H0.row],[cx1,rowE],[ex,rowE],[ex,ey],...(ortho?[[ex,ey-ortho],[sx2,ey-ortho]]:[]),[sx2,sy2]]);},who,g,20);}
+ return bestPath(alt=>{const cx1=c0+[0,-1,1,-2,2][alt>>2]*5*S,H0=homeExit(who,cx1,alt);return mkPath([...H0.pts,[cx1,H0.row],[cx1,rowE],[ex,rowE],[ex,ey],...(ortho&&gFrei(ex,ey,ex,ey-ortho)&&gFrei(ex,ey-ortho,sx2,ey-ortho)&&gFrei(sx2,ey-ortho,sx2,sy2,1)?[[ex,ey-ortho],[sx2,ey-ortho]]:gUmweg(ex,ey,sx2,sy2)),[sx2,sy2]]);},who,g,20);}
+/* Gäste nie quer durch Gebäude/Theken: ist der direkte Weg zum Platz versperrt, über einen freien Querweg darüber/darunter ausweichen */
+function gFrei(x1,y1,x2,y2,end){const n=Math.ceil(Math.hypot(x2-x1,y2-y1)),m=end?n-2:n;for(let i=0;i<=m;i++){const t=n?i/n:0;if(!canWalk(x1+(x2-x1)*t,y1+(y2-y1)*t))return false;}return true;}
+const GUW=new Map();function gUmweg(ex,ey,sx,sy){if(gFrei(ex,ey,sx,sy,1))return[];const key=[ex,ey,sx,sy].map(Math.round).join(',');if(GUW.has(key))return GUW.get(key);
+ /* kleine Gitter-Suche (Schritt 2) um Eingang und Platz herum; Ergebnis wird je Platz gemerkt */
+ const st=2,x0=Math.min(ex,sx)-40,y0=Math.min(ey,sy)-50,W=Math.ceil((Math.abs(ex-sx)+80)/st),H=Math.ceil((Math.abs(ey-sy)+100)/st),ok=new Map(),C=(i,j)=>{const k=i*H+j;if(!ok.has(k))ok.set(k,canWalk(x0+i*st,y0+j*st));return ok.get(k);};
+ const si=Math.round((ex-x0)/st),sj=Math.round((ey-y0)/st),prev=new Int32Array(W*H).fill(-2),q=[si*H+sj];prev[si*H+sj]=-1;let hit=-1;
+ for(let h=0;h<q.length&&hit<0;h++){const k=q[h],i=(k/H)|0,j=k%H;for(const [di,dj] of[[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=W||b>=H)continue;const n=a*H+b;if(prev[n]!==-2||!C(a,b))continue;prev[n]=k;q.push(n);if(Math.hypot(x0+a*st-sx,y0+b*st-sy)<3&&gFrei(x0+a*st,y0+b*st,sx,sy,1)){hit=n;break;}}}
+ let r=[];if(hit>=0){const P=[];for(let k=hit;k>=0;k=prev[k])P.unshift([x0+((k/H)|0)*st,y0+(k%H)*st]);P[0]=[ex,ey];
+  /* glätten: so weit wie möglich geradeaus */let a=0;while(a<P.length-1){let b=P.length-1;while(b>a+1&&!(gFrei(P[a][0]-1.2,P[a][1],P[b][0]-1.2,P[b][1])&&gFrei(P[a][0]+1.2,P[a][1],P[b][0]+1.2,P[b][1])&&gFrei(P[a][0],P[a][1]+1,P[b][0],P[b][1]+1)))b--;r.push(P[b]);a=b;}}
+ GUW.set(key,r);return r;}
 function along(pt,d){const {P,L}=pt;d=Math.max(0,Math.min(pt.len,d));let i=1;while(i<L.length-1&&L[i]<d)i++;const a=P[i-1],b=P[i],t=(d-L[i-1])/Math.max(.001,L[i]-L[i-1]);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,b[0]-a[0],b[1]-a[1]];}
 const GV=5;// Gehtempo wie alle Passanten
 // feste Gäste-Gruppe je Lokal: ohne Passanten, Jogger, Lagerfeuer-Besucher und ohne Gäste anderer Lokale (sonst würden Personen plötzlich wechseln)
