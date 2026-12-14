@@ -17,11 +17,11 @@ R=[r['name'] for r in csv.DictReader(open(P.parent.parent/'muscheltal/daten/einw
 rnd=random.Random(23)
 HELP='const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .6, y: 40 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);\n      const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .85, y: -20, duration: .2, ease: "power2.in" }, t - .2);\n      const SLAM = (s, t) => tl.fromTo(s, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .24, ease: "back.out(2.5)" }, t);\n      const FLASH = (t, o) => tl.fromTo("#s01-fl", { opacity: o || .35 }, { opacity: 0, duration: .25, immediateRender: false }, t);\n      const PULSE = (s, t, n) => tl.fromTo(s, { scale: 1 }, { scale: 1.06, duration: .25, yoyo: true, repeat: n || 3, ease: "sine.inOut", immediateRender: false }, t);\n      const BURST = (t, y) => [[-330,-140],[300,-170],[-280,110],[340,90],[-40,-240],[60,180],[-180,-30],[200,10]].forEach(([dx, dy], k) => {\n        tl.fromTo("#s01-sp" + k, { opacity: 0, x: 0, y: 0, top: y, scale: .3, rotation: 0 }, { opacity: 1, x: dx, y: dy, scale: 1.1, rotation: k * 45, duration: .35, ease: "power3.out" }, t);\n        tl.to("#s01-sp" + k, { opacity: 0, scale: .4, duration: .25 }, t + .45); });\n      const FIRE = (f, t) => { for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2, r = 200 + (k % 3) * 45;\n        tl.fromTo("#s01-fw" + f + "_" + k, { opacity: 1, x: 0, y: 0, scale: 1.2 }, { x: Math.cos(a) * r, y: Math.sin(a) * r + 40, scale: .3, opacity: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, t); } };\n      const CNT = (sel, a, b, t, d) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", immediateRender: false, onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v).toLocaleString("de-DE"); } }, t); };\n      const REEL = (id, t0, t1) => { const n = document.querySelectorAll("#" + id + " div").length; tl.fromTo("#" + id, { y: 0 }, { y: -(n - 1) * 74, duration: t1 - t0, ease: "power3.out" }, t0); };\n      '
 BASE='    .bgx { position:absolute; inset:0; background:radial-gradient(circle at 50% 38%,#5b2bb5 0,#2a1366 45%,#120a33 100%); }\n    .ray { position:absolute; left:-460px; top:-40px; width:2000px; height:2000px; background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.13) 0 9deg,rgba(255,215,90,0) 9deg 22deg); border-radius:50%; }\n    .stars { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.55) 2px,transparent 3px),radial-gradient(rgba(255,230,150,.4) 1.5px,transparent 3px); background-size:90px 110px,140px 70px; background-position:0 0,40px 30px; }\n    .cf { position:absolute; top:-60px; border-radius:3px; opacity:.95; }\n    .fw { position:absolute; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; opacity:0; }\n    .bn { position:absolute; left:0; right:0; margin:0 auto; top:270px; width:fit-content; max-width:960px; padding:18px 44px 24px; border-radius:30px; background:linear-gradient(135deg,#ff4f8b,#ff9f1c); color:#fff; font:400 64px/1.05 "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 7px #fff,0 18px 50px rgba(0,0,0,.45); opacity:0; }\n    .bn.g { background:linear-gradient(135deg,#1fc46b,#17b3a3); } .bn.p { background:linear-gradient(135deg,#7b5cff,#e8467c); } .bn.y { background:linear-gradient(135deg,#ffb300,#ff6a00); }\n'
-D=dict(L={k:[st(k),en(k)] for k in L},tage=w('L1','tage'),spiel=w('L1','spiel'),zwei=w('L2','drei'),leit=w('L3','leitung'),
+D=dict(L={k:[st(k),en(k)] for k in L},vt=w('L2','vorteile'),spl=w('L2','spiel'),vl=w('L2','verlose'),tage=w('L1','tage'),spiel=w('L1','spiel'),zwei=w('L2','drei'),leit=w('L3','leitung'),
  g1=w('L5','glückwunsch'),team=w('L6','team'),g2=w('L8','glückwunsch'),g3=w('L11','glückwunsch'),
  gurk=w('L12','gurkensalat'),darf=w('L12','darf'),was=w('L12','was'),stimm=w('L12','stimmt'),
  son=w('L13','sonntag'),fuenf=w('L13','fünf'),
- t0=st('L14'),t1=st('L15'),t2=st('L16'),t3=st('L17'),t4=st('L18'),ges=w('L17','geschenk'),ver=w('L18','verrate'),
+ t0=w('L14','angeln'),t1=w('L15','backen'),t2=w('L16','neue'),t3=w('L17','ein'),t4=st('L18'),ges=w('L17','geschenk'),ver=w('L18','verrate'),
  wohn=w('L19','wohnen'),sog=w('L19','so'),mark=w('L19','markier'),flg=w('L19','folgen'),ihr=w('L19','ihr'),nach=w('L19','nachbarn'),end=en('L19'))
 def reel(rid,win):
     names=[n for n in rnd.sample(R,20) if n!=win][:18]+[win]
@@ -81,28 +81,32 @@ __BASE__
     .st3 { position:absolute; left:70px; right:70px; height:118px; border-radius:30px; background:#fff; color:#2a1366; display:flex; align-items:center; gap:22px; padding:0 30px; font:400 54px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #ffd43b,0 14px 36px rgba(0,0,0,.45); opacity:0; }
     .st3 em { flex:none; width:74px; height:74px; border-radius:50%; background:#ff4f8b; color:#fff; font:400 50px/76px "Lilita One",sans-serif; font-style:normal; text-align:center; }
     .st3.fin { background:linear-gradient(135deg,#1fc46b,#17b3a3); color:#fff; box-shadow:0 0 0 7px #fff,0 0 60px rgba(31,196,107,.8); }
-    .cm { position:absolute; left:60px; right:60px; top:440px; display:flex; gap:28px; padding:36px 36px 40px; border-radius:34px; background:#1f1f1f; box-shadow:0 0 0 6px #ffd43b,0 26px 60px rgba(0,0,0,.55); opacity:0; }
-    .cma { flex:none; width:120px; height:120px; border-radius:50%; background:#2f5d2a; font-size:76px; line-height:120px; text-align:center; }
-    .cmn { font:600 44px "Helvetica Neue",Arial,sans-serif; color:#a8a8a8; margin-bottom:10px; }
-    .cmt { font:500 56px/1.22 "Helvetica Neue",Arial,sans-serif; color:#fff; border-radius:12px; }
-    .cmt span { color:#6fb3ff; }
-    .vt { position:absolute; top:1040px; width:420px; height:190px; border-radius:40px; color:#fff; font:400 92px/190px "Lilita One",sans-serif; text-align:center; box-shadow:0 0 0 7px #fff,0 18px 44px rgba(0,0,0,.45); opacity:0; }
+    .cm { position:absolute; left:30px; right:30px; top:520px; border-radius:26px; overflow:hidden; box-shadow:0 0 0 6px #ffd43b,0 0 60px rgba(255,212,59,.45),0 26px 60px rgba(0,0,0,.55); opacity:0; }
+    .cm img { display:block; width:100%; }
+    .jv { position:absolute; left:70px; right:70px; top:620px; height:520px; border-radius:44px; background:linear-gradient(135deg,#7b5cff,#e8467c); box-shadow:0 0 0 8px #ffd43b,0 0 90px rgba(255,212,59,.5),0 26px 60px rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; padding:40px; text-align:center; opacity:0; }
+    .jv i { font-size:150px; font-style:normal; line-height:1; }
+    .jv b { font:400 84px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.3); }
+    .jv u { text-decoration:none; font:400 110px/1 "Lilita One",sans-serif; color:#ffe14a; }
+    .alarm { position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 0 16px #ff1e3c, inset 0 0 180px 60px rgba(255,20,50,.85); opacity:0; }
+    .vt { position:absolute; top:960px; width:420px; height:190px; border-radius:40px; color:#fff; font:400 92px/190px "Lilita One",sans-serif; text-align:center; box-shadow:0 0 0 7px #fff,0 18px 44px rgba(0,0,0,.45); opacity:0; }
     .vf { position:absolute; left:0; right:0; top:1540px; text-align:center; font-size:120px; opacity:0; }
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div class="bgx"></div><div class="ray" id="s01-ray"></div><div class="stars" id="s01-st"></div>
       __FW__
+      <div id="s01-al" class="alarm"></div>
       <div id="s01-b1" class="bn y">⏳ SPIELSTART IN</div>
       <div id="s01-fc" class="fc"><b id="s01-fn">6</b></div>
       <div id="s01-ft" class="ft">TAGE</div>
       <div id="s01-fs" class="fs">🎮 Sonntag, 20.12. · 15 Uhr</div>
+      <div id="s01-jv" class="jv"><i>💼</i><b>JOB</b><u>=</u><i>🚀</i><b>VORTEIL<br>IM SPIEL</b></div>
       <div id="s01-b2" class="bn g">🎰 3 JOBS WERDEN VERLOST!</div>
       __DRAW__
       <div id="s01-b5" class="bn p">🗳️ ABSTIMMUNG!</div>
-      <div id="s01-cm" class="cm"><div class="cma">🥒</div><div><div class="cmn">GURKENSALAT🥒🥗</div><div id="s01-cmh" class="cmt">Dürfte ich auch rein und einen <span>Bubble Tea</span> Laden betreiben (ich habe auch gefolgt)</div></div></div>
+      <div id="s01-cm" class="cm"><img src="assets/img/kommentar.jpg"></div>
       <div id="s01-vj" class="vt" style="left:90px;background:linear-gradient(135deg,#1fc46b,#17b3a3)">✅ JA</div><div id="s01-vn" class="vt" style="left:570px;background:linear-gradient(135deg,#ff4f6d,#e8467c)">❌ NEIN</div>
-      <div id="s01-vc" class="nb" style="top:1420px">💬 Stimmt in den Kommentaren ab!</div><div id="s01-vf" class="vf">👇</div>
+      <div id="s01-vc" class="nb" style="top:1250px">💬 Stimmt in den Kommentaren ab!</div><div id="s01-vf" class="vf" style="top:1370px">👇</div>
       <div id="s01-b3" class="bn p">🤫 5 GEHEIMNISSE</div>
       __TZ__
       <div id="s01-b4" class="bn y" style="font-size:54px">👫 WER SOLL NEBEN DIR WOHNEN?</div>
@@ -132,6 +136,8 @@ __BASE__
       tl.fromTo("#s01-fc", { scale: 1.15, rotationX: 0 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 0);
       tl.fromTo("#s01-fn", { rotationX: -35, opacity: 1 }, { rotationX: 0, opacity: 1, duration: .4, ease: "back.out(1.8)" }, 0);
       tl.fromTo("#s01-ft", { scale: .6 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, D.tage - .1);
+      tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .25, duration: .28, yoyo: true, repeat: Math.floor((D.L.L2[0] - .3) / .28), ease: "sine.inOut", immediateRender: false }, 0);
+      tl.set("#s01-al", { opacity: 1 }, 0); tl.to("#s01-al", { opacity: 0, duration: .3 }, D.L.L2[0] - .2);
       FLASH(0, .3); FIRE(0, 0); FIRE(1, .15); FIRE(5, .3); FIRE(4, .45); FIRE(2, .7); FIRE(3, .9); FIRE(0, 1.4); FIRE(1, 1.7); FIRE(4, 2.1); FIRE(5, 2.5);
       BURST(.05, "860px"); BURST(D.tage, "860px"); BURST(D.spiel, "860px");
       CNJ.forEach((c, i) => { const [side, dx, dy, rot, dl] = c; const t = dl + (i % 4 < 2 ? 0 : 1.0);
@@ -144,6 +150,12 @@ __BASE__
       tl.fromTo("#s01-fc", { rotation: 0 }, { rotation: 3, duration: .14, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, .4);
       IN("#s01-fs", D.spiel - .2); PULSE("#s01-fc", D.spiel, 2);
       ["#s01-b1","#s01-fc","#s01-ft","#s01-fs"].forEach(s => OUT(s, D.L.L2[0]));
+      const BOB = (sel, t0, t1) => { const n = Math.floor((t1 - t0 - .3) / .45); if (n > 0) tl.fromTo(sel, { scale: 1 }, { scale: 1.05, duration: .45, yoyo: true, repeat: n - (n % 2 ? 0 : 1), ease: "sine.inOut", immediateRender: false }, t0); };
+      BOB("#s01-b1", .4, D.L.L2[0]);
+      tl.fromTo("#s01-jv", { opacity: 0, scale: .4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: .4, ease: "back.out(2)" }, D.L.L2[0] + .05);
+      tl.fromTo("#s01-jv i", { y: 0 }, { y: -26, duration: .25, yoyo: true, repeat: 7, stagger: .12, ease: "sine.inOut", immediateRender: false }, D.L.L2[0] + .4);
+      tl.fromTo("#s01-jv", { scale: 1 }, { scale: 1.08, duration: .18, yoyo: true, repeat: 1, immediateRender: false }, D.vt); FLASH(D.vt, .2); FIRE(4, D.vt); BURST(D.vt, "880px");
+      OUT("#s01-jv", D.zwei);
       // Verlosungen
       SLAM("#s01-b2", D.zwei - .1); FLASH(D.zwei, .25);
       const DRAWS = [[0, D.L.L3[0], D.g1], [1, D.L.L6[0], D.g2], [2, D.L.L9[0], D.g3]];
@@ -151,14 +163,15 @@ __BASE__
         tl.fromTo("#s01-d" + k, { opacity: 0, y: 200, rotation: 5 }, { opacity: 1, y: 0, rotation: -1, duration: .45, ease: "back.out(1.5)" }, t0);
         tl.fromTo("#s01-d" + k + " img", { scale: 1 }, { scale: 1.1, duration: tg - t0 + 1, ease: "none" }, t0);
         REEL2("s01-rl" + k, t0 + 1.4, tg);
+        tl.fromTo("#s01-d" + k, { rotation: -1 }, { rotation: 1.5, duration: .35, yoyo: true, repeat: Math.max(1, Math.floor((tg - t0 - .6) / .35)), ease: "sine.inOut", immediateRender: false }, t0 + .5);
         tl.fromTo("#s01-d" + k, { scale: 1 }, { scale: 1.05, duration: .15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, tg);
         SLAM("#s01-gw" + k, tg + .05); FLASH(tg, .4); FIRE(2, tg); FIRE(3, tg + .15); FIRE(0, tg + .3); BURST(tg + .1, "1100px");
         const nx = [D.L.L6[0], D.L.L9[0], D.L.L12[0]][k]; OUT("#s01-d" + k, nx); OUT("#s01-gw" + k, nx); });
-      OUT("#s01-b2", D.L.L12[0]);
+      BOB("#s01-b2", D.zwei + .3, D.L.L12[0]); OUT("#s01-b2", D.L.L12[0]);
       // Kommentar + Abstimmung
-      SLAM("#s01-b5", D.L.L12[0] + .05); FLASH(D.L.L12[0] + .05, .25);
+      SLAM("#s01-b5", D.L.L12[0] + .05); BOB("#s01-b5", D.L.L12[0] + .4, D.L.L13[0]); FLASH(D.L.L12[0] + .05, .25);
       tl.fromTo("#s01-cm", { opacity: 0, y: 160, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: "back.out(1.7)" }, D.gurk - .1);
-      tl.fromTo("#s01-cmh", { backgroundColor: "rgba(255,212,59,0)" }, { backgroundColor: "rgba(255,212,59,.28)", duration: .25, yoyo: true, repeat: 1, immediateRender: false }, D.darf);
+      tl.fromTo("#s01-cm", { rotation: 0 }, { rotation: -1.5, duration: .5, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, D.gurk + .3);
       tl.fromTo("#s01-vj", { opacity: 0, x: -260 }, { opacity: 1, x: 0, duration: .3, ease: "back.out(1.8)" }, D.was - .05);
       tl.fromTo("#s01-vn", { opacity: 0, x: 260 }, { opacity: 1, x: 0, duration: .3, ease: "back.out(1.8)" }, D.was + .1);
       IN("#s01-vc", D.stimm - .1); tl.fromTo("#s01-vf", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .25, immediateRender: false }, D.stimm);
@@ -167,8 +180,12 @@ __BASE__
       ["#s01-b5","#s01-cm","#s01-vj","#s01-vn","#s01-vc","#s01-vf"].forEach(s => OUT(s, D.L.L13[0]));
       // Teaser: 5 Geheimnisse
       SLAM("#s01-b3", D.L.L13[0] + .02); FLASH(D.L.L13[0] + .02, .25);
-      [0,1,2,3,4].forEach(k => tl.fromTo("#s01-z" + k, { opacity: 0, x: k % 2 ? 320 : -320 }, { opacity: 1, x: 0, duration: .28, ease: "back.out(1.8)" }, D.L.L13[0] + .25 + k * .12));
-      [0,1,2,3].forEach(k => tl.fromTo("#s01-lk" + k, { x: 0 }, { x: 8, duration: .05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, [D.t0, D.t1, D.t2, D.t3][k] - .35));
+      [0,1,2,3,4].forEach(k => tl.fromTo("#s01-z" + k, { opacity: 0, x: k % 2 ? 320 : -320 }, { opacity: 1, x: 0, duration: .22, ease: "back.out(1.8)" }, D.L.L13[0] + .15 + k * .08));
+      [0,1,2,3].forEach(k => tl.fromTo("#s01-lk" + k, { x: 0 }, { x: 10, duration: .04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, [D.t0, D.t1, D.t2, D.t3][k] - .3));
+      [D.t0, D.t1, D.t2, D.t3, D.ver].forEach(t => tl.fromTo("#s01-stage", { x: 0, y: 0 }, { x: 14, y: -8, duration: .05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, t));
+      [[0, D.t0], [1, D.t1], [2, D.t2], [3, D.t3]].forEach(([k, t]) => { FIRE(k % 6, t + .05); BURST(t + .05, (480 + k * 235) + "px"); });
+      tl.fromTo("#s01-z4", { scale: 1 }, { scale: 1.04, duration: .3, yoyo: true, repeat: Math.floor((D.t4 - D.L.L13[0]) / .3), ease: "sine.inOut", immediateRender: false }, D.L.L13[0] + .6);
+      BOB("#s01-b3", D.L.L13[0] + .4, D.L.L19[0]);
       [[0, D.t0], [1, D.t1], [2, D.t2], [3, D.t3]].forEach(([k, t]) => {
         tl.to("#s01-lk" + k, { opacity: 0, duration: .12 }, t);
         tl.fromTo("#s01-op" + k, { opacity: 0, rotationX: -90 }, { opacity: 1, rotationX: 0, duration: .35, ease: "back.out(1.8)" }, t);
@@ -179,7 +196,7 @@ __BASE__
       PULSE("#s01-z4", D.ver + .3, 2); FLASH(D.ver, .3);
       ["#s01-b3","#s01-z0","#s01-z1","#s01-z2","#s01-z3","#s01-z4"].forEach(s => OUT(s, D.L.L19[0]));
       // Schluss: Nachbarn
-      SLAM("#s01-b4", D.L.L19[0] + .05); FLASH(D.L.L19[0] + .05, .3);
+      SLAM("#s01-b4", D.L.L19[0] + .05); BOB("#s01-b4", D.L.L19[0] + .4, D.end + .5); FLASH(D.L.L19[0] + .05, .3);
       tl.fromTo("#s01-h0", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: .4, ease: "back.out(1.6)" }, D.wohn);
       tl.fromTo("#s01-h1", { opacity: 0, x: 400 }, { opacity: 1, x: 0, duration: .4, ease: "back.out(1.6)" }, D.wohn + .2);
       [[0, D.mark], [1, D.flg], [2, D.ihr]].forEach(([k, t]) => { tl.fromTo("#s01-s" + k, { opacity: 0, x: k % 2 ? 300 : -300 }, { opacity: 1, x: 0, duration: .3, ease: "back.out(1.8)" }, t - .1); FLASH(t, .15); });

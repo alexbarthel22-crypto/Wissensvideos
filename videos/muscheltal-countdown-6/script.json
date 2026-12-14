@@ -43,7 +43,7 @@
     },
     {
      "id": "L2",
-     "text": "Aber vorher: drei Jobs werden verlost!"
+     "text": "Jobs bringen dir Vorteile im Spiel – darum verlose ich noch drei unter allen Followern!"
     },
     {
      "id": "L3",
@@ -57,7 +57,7 @@
     },
     {
      "id": "L5",
-     "text": "Glückwunsch!",
+     "text": "Glückwunsch, Selina!",
      "pause": 0.15
     },
     {
@@ -71,7 +71,7 @@
     },
     {
      "id": "L8",
-     "text": "Glückwunsch!",
+     "text": "Glückwunsch, Annika!",
      "pause": 0.15
     },
     {
@@ -85,7 +85,7 @@
     },
     {
      "id": "L11",
-     "text": "Glückwunsch!",
+     "text": "Glückwunsch, Maxim!",
      "pause": 0.15
     },
     {
@@ -94,28 +94,28 @@
     },
     {
      "id": "L13",
-     "text": "Und am Sonntag? Ich zeig dir fünf Geheimnisse …"
+     "text": "Und am Sonntag? Fünf Geheimnisse!"
     },
     {
      "id": "L14",
-     "text": "Eins: Angeln – Fische fangen und sammeln!"
+     "text": "Eins: Angeln!"
     },
     {
      "id": "L15",
-     "text": "Zwei: Backen – Muffins, Kuchen und Torten!"
+     "text": "Zwei: Backen!"
     },
     {
      "id": "L16",
-     "text": "Drei: neue Frisuren beim Friseur!"
+     "text": "Drei: neue Frisuren!"
     },
     {
      "id": "L17",
-     "text": "Vier: Ein Event – schafft ihr's zusammen, gibt's ein Geschenk für alle!"
+     "text": "Vier: ein Event – mit Geschenk für alle!"
     },
     {
      "id": "L18",
      "text": "Und fünf … verrate ich erst am Sonntag!",
-     "pause": 0.25
+     "pause": 0.2
     },
     {
      "id": "L19",
@@ -135,7 +135,7 @@
     },
     {
      "name": "whoosh-short",
-     "at": "L2:drei",
+     "at": "L2:Jobs",
      "volume": 0.35
     },
     {
@@ -250,7 +250,7 @@
     },
     {
      "name": "fs_pop",
-     "at": "L17:Ein",
+     "at": "L17:ein",
      "volume": 0.45
     },
     {
@@ -287,6 +287,16 @@
      "name": "impact-bass-2",
      "at": "L19:Nachbarn",
      "volume": 0.45
+    },
+    {
+     "name": "zap-sting",
+     "at": "L2:verlose",
+     "volume": 0.35
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "L13:Fünf",
+     "volume": 0.5
     }
    ]
   }
