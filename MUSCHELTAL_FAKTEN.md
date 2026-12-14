@@ -14,6 +14,10 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **🕹️ Joystick (13.12.):** Nur auf Tablets (Touch + Bildschirm ≥ 600 px) beim Erkunden, rechts unten unter dem Kompass: schlichter Ring mit 4 Pfeilen und weißem Knopf zum Ziehen. Tippen/Halten auf der Karte geht weiter. Handy und Computer: kein Joystick.
 
+## 📅 Ab Spielstart 20.12.2026 (automatisch, schon eingebaut 14.12.)
+- **Tag-Zähler:** ab 20.12.2026 (Berliner Datum) gilt **20.12. = Tag 1**, zählt dann täglich hoch; `tag_aktuell` wird ab dann ignoriert (Startseite `nTag` + bau.py).
+- **News-Seite:** Wird ab dem 20.12. gebaut, landen alle Einträge vor dem 20.12. (mit Datum, ohne alte Tag-Zahl) im aufklappbaren Block **„🕰️ Vor Spielstart (bis 19.12.2026)“**; neue Einträge ab 20.12. erscheinen normal mit „Tag N“. Gebaut wird statisch → greift mit dem Update am 20.12.
+
 ## Spielstart
 - **⚠️ LETZTES UPDATE VOR DEM START: 20.12.2026 ca. 12–14 Uhr (Nutzer, 13.12.).** Wenn der Nutzer an diesem Tag „jetzt veröffentlichen“ schreibt: **vorher erinnern**, dass mit diesem Deploy der **Komplett-Reset aller Spieler** läuft – alle Muscheln, Erfolge, Kontobewegungen, Käufe/Inventar (inkl. Frisuren), Sticker, Aufgaben, Spielstände, Verknüpfungen, Aktivität/Statistik – „als hätte nie jemand gespielt“; alles davor war nur Test. Danach Sperre aus + Angel Fieber starten (Start 15:00) und Tester-Erfolg (falls Namen vorliegen).
 - **Regel Ranglisten (Nutzer, 13.12.): Ranglisten werden bei einem Reset NIE gelöscht**, außer der Nutzer sagt es ausdrücklich. Insbesondere bleibt die **LIVE-Rangliste** (`liverang`) erhalten. (Muschel- und Erfolge-Rangliste werden aus den Konten berechnet und sind nach einem Konto-Reset automatisch leer.)

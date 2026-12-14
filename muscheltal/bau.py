@@ -470,6 +470,9 @@ document.querySelectorAll('section').forEach(s=>s.hidden=![...s.querySelectorAll
     open(os.path.join(out, "einwohner.html"), "w", encoding="utf-8").write(seite)
 
 
+SPIELSTART = dt.date(2026, 12, 20)  # offizieller Spielstart: ab hier Tag 1
+
+
 def nachrichten(insel, out):
     """news.html: alles, was in Muschel-Tal passiert ist – neueste zuerst, nach Datum."""
     import html as H
@@ -482,13 +485,21 @@ def nachrichten(insel, out):
     gruppen = {}
     for e in insel.get("ereignisse", []):
         gruppen.setdefault(e[0], []).append(e)
-    teile = []
+    teile, vorher = [], []
+    try:
+        from zoneinfo import ZoneInfo
+        heute = dt.datetime.now(ZoneInfo("Europe/Berlin")).date()
+    except Exception:
+        heute = dt.date.today()
+    gestartet = heute >= SPIELSTART  # ab 20.12.2026: alte News unter „Vor Spielstart“, Tage zählen neu
     for datum, liste in gruppen.items():
         t, m, j = (int(x) for x in datum.split("."))
-        tag = (dt.date(j, m, t) - start).days + 1 if start else 0
-        kopf = f"{t}. {MONATE[m - 1]} {j}" + (f" <span>Tag {tag}</span>" if tag >= 1 else "")
+        d = dt.date(j, m, t)
+        alt = gestartet and d < SPIELSTART
+        tag = (d - SPIELSTART).days + 1 if gestartet else ((d - start).days + 1 if start else 0)
+        kopf = f"{t}. {MONATE[m - 1]} {j}" + (f" <span>Tag {tag}</span>" if tag >= 1 and not alt else "")
         karten = "".join(f'<div class="n"><div class="em">{H.escape(e[1])}</div><div><h3>{H.escape(e[2])}</h3><p>{H.escape(e[3])}</p></div></div>' for e in liste)
-        teile.append(f"<section><h2>{kopf}</h2>{karten}</section>")
+        (vorher if alt else teile).append(f"<section><h2>{kopf}</h2>{karten}</section>")
     seite = head + "\n" + keep + """
 section h2{font-size:18px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
 section h2 span{background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:14px}
@@ -503,7 +514,7 @@ section h2 span{background:var(--sun);border:2px solid var(--ink);border-radius:
 <header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>📰 News</h1><p>Alles, was auf den Inseln passiert ist – neue Inseln, Gebäude, Events, Jobs und Bürgermeister.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
-""" + "\n".join(teile[:3]) + (f'''<details class="alt"><summary>📂 Ältere News</summary>{"".join(teile[3:])}</details>''' if len(teile) > 3 else "") + """
+""" + "\n".join(teile[:3]) + (f'''<details class="alt"><summary>📂 Ältere News</summary>{"".join(teile[3:])}</details>''' if len(teile) > 3 else "") + (f'''<details class="alt"{" open" if not teile else ""}><summary>🕰️ Vor Spielstart (bis 19.12.2026)</summary>{"".join(vorher)}</details>''' if vorher else "") + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">➕ @muscheltal folgen und einziehen</a>
 </main>
 </body>
@@ -805,6 +816,8 @@ def baue(rows, out):
         insel["tag"] = max(0, (jetzt.date() - dt.date.fromisoformat(insel["start"])).days + 1)
     if insel.get("tag_aktuell"):  # Tag des neuesten Videos (von Hand), hat Vorrang vor dem Kalender
         insel["tag"] = int(insel["tag_aktuell"])
+    if jetzt.date() >= SPIELSTART:  # ab Spielstart zählt der Tag neu: 20.12.2026 = Tag 1
+        insel["tag"] = (jetzt.date() - SPIELSTART).days + 1
     if insel.get("ereignisse"):  # „Neu:“-Kasten auf der Startseite = neuestes Ereignis
         e = insel["ereignisse"][0]
         insel["news"] = [f"{e[1]} {e[2]} – {e[3]}"]
