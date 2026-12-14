@@ -14,6 +14,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **🕹️ Joystick (13.12.):** Nur auf Tablets (Touch + Bildschirm ≥ 600 px) beim Erkunden, rechts unten unter dem Kompass: schlichter Ring mit 4 Pfeilen und weißem Knopf zum Ziehen. Tippen/Halten auf der Karte geht weiter. Handy und Computer: kein Joystick.
 
+- **Erfolgs-Bilder (14.12.):** nie Emojis – jeder Erfolg hat ein eigenes flaches SVG-Artwork (muscheltal/erfolg_art.py, 64×64, ohne Filter; bau.py setzt sie in App (ERFART) und erfolge.html ein). Neue Erfolge brauchen immer ein Artwork dort.
+
 ## 🏅 Erfolge 14.12. (Teil 2) – Erfolge-Seite jetzt 59
 - **Angel-Marathon 🎣** (`ANGELMARA`): 100 Fänge an der Angel.
 - **Meister-Angler 🏅** (`MEISTERANGLER`): alle Fänge einer Insel im Fisch-Album (auch über Sturm-Treibgut-Fund).

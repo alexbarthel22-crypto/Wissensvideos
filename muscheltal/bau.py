@@ -11,7 +11,7 @@ aus der Liste gelöscht (Name taucht nirgends mehr auf); alle danach rücken ein
 gewordenes Haus). Spalte „platz“ (Insel:Platz) merkt sich das Haus, damit sonst niemand umziehen muss.
 Spalte „gruender“ = 1: hat den Erfolg Gründer (die ersten 500 Follower + Ausnahmen).
 """
-import argparse, csv, datetime as dt, json, os, random, re, sys
+import argparse, csv, datetime as dt, json, os, random, re, sys, urllib.parse
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 CSV = os.path.join(HIER, "daten", "einwohner.csv")
@@ -876,6 +876,8 @@ def baue(rows, out):
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*__DATEN__*/null", js)
+    from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
+    html = html.replace("/*ERFART*/{}", json.dumps(ERFART, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(out, exist_ok=True)
     for datei in ("CNAME",):
         quelle = os.path.join(HIER, "site", datei)
@@ -895,6 +897,12 @@ def baue(rows, out):
                 emo = dict(re.findall(r"(\w+):'([^']{1,4})'", me[1])) if me else {}
                 namen = {k: (emo[k] + " " if k in emo else "") + n for k, n in re.findall(r"(\w+):\['([^']+)'", md[1])} if md else {}
                 txt = txt.replace("/*ERFN*/{}", json.dumps(namen, ensure_ascii=False))
+            if datei == "erfolge.html":  # Erfolgs-Artworks statt Emojis
+                from erfolg_art import A as ERFART
+                def _ic(m):
+                    k = {"livedabei": "LIVE"}.get(m[1], m[1].upper())
+                    return m[0] if k not in ERFART else m[0][:m[0].rfind(">", 0, len(m[0]) - len(m[2])) + 1] + '<img alt="" src="data:image/svg+xml;charset=utf-8,' + urllib.parse.quote(ERFART[k]) + '">'
+                txt = re.sub(r'class="e[^"]*" id="([^"]*)"><div class="ic">([^<]*)', _ic, txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
                 txt = (txt.replace("/*BEW*/[]", json.dumps([r[0].lower().lstrip("@") for r in sauber], ensure_ascii=False))
                        .replace("/*GRUEND*/0", str(sum(1 for r in sauber if r[4])))
