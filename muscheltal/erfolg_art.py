@@ -73,6 +73,41 @@ A={
 'SILVESTER':S('<rect x="0" y="0" width="64" height="64" rx="12" fill="#1b2340" stroke="none"/><path d="M32 30V8M32 30l16-14M32 30l20 4M32 30l14 16M32 30L16 46M32 30L12 32M32 30L16 14" stroke="#ffd23f" stroke-width="3"/><path d="M32 30v28" stroke="#ff5c8a" stroke-width="3" stroke-dasharray="2 4"/><circle cx="32" cy="30" r="4" fill="#fff"/>'),
 }
 
+# ---------- Zusatz-Details je Erfolg (werden vor dem Veredeln eingefügt) ----------
+W_='#ffffff'
+EXTRA = {
+ 'LEBKUCHEN': '<path d="M26 30l3 2 3-2 3 2 3-2M24 48l3-2 3 2M34 48l3-2 3 2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="32" cy="44" r="1.6" fill="#ff5c8a" stroke="none"/>',
+ 'SEEBAER': '<circle cx="27" cy="23" r="1.6" fill="#fff" stroke="none"/><path d="M27 18v-6" /><path d="M27 12l6 2-6 2z" fill="#ff5c5c" stroke-width="1"/>',
+ 'PIZZA': '<circle cx="24" cy="18" r="2" fill="#57b85a" stroke="none"/><circle cx="34" cy="20" r="1.6" fill="#57b85a" stroke="none"/><circle cx="34" cy="46" r="1.6" fill="#57b85a" stroke="none"/><path d="M40 20q2 3 0 6" fill="none" stroke="#ffe9a8" stroke-width="1.5"/>',
+ 'RACHE': '<path d="M26 44l2 3 2-3M34 44l2 3 2-3" fill="#fff" stroke-width="1"/><circle cx="18" cy="40" r="3" fill="#ff8fb8" stroke="none" opacity=".7"/><circle cx="46" cy="40" r="3" fill="#ff8fb8" stroke="none" opacity=".7"/>',
+ 'KLOPF': '<circle cx="19" cy="36" r="3" fill="#ffb3c8" stroke="none"/><circle cx="45" cy="36" r="3" fill="#ffb3c8" stroke="none"/><path d="M54 20l4-2M55 27h5" stroke-width="2"/>',
+ 'STURM': '<path d="M50 8q8 2 4 8M44 22q6 2 2 6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8" cy="40" r="2.5" fill="#8fd18f"/><path d="M50 40l6-2-2 6z" fill="#8fd18f"/>',
+ 'REKORD': '<rect x="14" y="44" width="6" height="12" fill="#ffd23f"/><rect x="26" y="38" width="6" height="18" fill="#ffd23f"/><rect x="38" y="30" width="6" height="26" fill="#ffd23f"/>',
+ 'TIEFSEE': '<path d="M38 46q6-6 12 0q-6 6-12 0zM50 46l5-4v8z" fill="#ffd23f" stroke-width="1.5"/><path d="M14 58q2-8 0-14M20 58q-2-6 2-10" fill="none" stroke="#2f9a4a" stroke-width="2"/>',
+ 'WOCHENSIEGER': '<path d="M23 3l6 13M41 3l-6 13" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="40" r="13" fill="none" stroke="#c89a1a" stroke-width="1.5"/>',
+ 'AUFG500': '<path d="M32 13l2 4.5 5 .5-3.7 3.3 1 5L32 24l-4.3 2.3 1-5L25 18l5-.5z" fill="#fff" stroke-width="1"/><rect x="22" y="49" width="20" height="4" rx="1" fill="#ffd23f" stroke-width="1"/>',
+ 'DETEKTIV': '<path d="M10 30q22-8 44 0" fill="none" stroke="#5a3a1a" stroke-width="3"/><circle cx="33" cy="41" r="3" fill="#fff" stroke="none" opacity=".8"/>',
+ 'SCHOEPFER': '<path d="M28 30v8M36 28v10M44 30v8" fill="none" stroke-width="1.5" opacity=".6"/>',
+ 'FAULPELZ': '<path d="M22 30q2-2 4 0M28 30q2-2 4 0" fill="none" stroke-width="1.5"/><path d="M8 34q24 14 48 0" fill="none" stroke="#c97a1a" stroke-width="1.5" stroke-dasharray="3 3"/>',
+ 'MOND': '<circle cx="52" cy="10" r="1.5" fill="#fff3b0"/><circle cx="8" cy="52" r="1.2" fill="#fff3b0"/><circle cx="20" cy="40" r="2" fill="#e8d27a"/>',
+ 'NACHT': '<path d="M24 44h16M24 48h16M26 52h12" stroke="#c9a37a" stroke-width="1.5"/><path d="M8 54h48" stroke="#8a5a2b" stroke-width="3"/>',
+ 'TIERFREUND': '<ellipse cx="29" cy="39" rx="3" ry="2" fill="#fff" stroke="none" opacity=".35"/>',
+ 'MARATHON': '<path d="M34 34h20" stroke="#fff" stroke-width="2"/><path d="M2 30h6M0 36h6M4 42h4" stroke="#9aa4ad" stroke-width="2"/>',
+ 'WAL': '<path d="M44 40q4 4 8 2" fill="none" stroke-width="1.5"/><path d="M26 46q6 6 12 2" fill="none" stroke="#fff" stroke-width="1.5"/>',
+ 'SCHILD': '<circle cx="58" cy="32" r="1.3" fill="#2a1b12" stroke="none"/><path d="M18 36h4M42 36h4" stroke="#8fd18f" stroke-width="1.5"/>',
+ 'HEILIG': '<path d="M20 20h6M30 32h8M18 44h10M36 48h10" stroke="#ffd23f" stroke-width="1.5"/><circle cx="40" cy="26" r="2.5" fill="#ff5c8a"/>',
+ 'SPENDABEL': '<path d="M14 34h36" stroke="#fff" stroke-width="1.5" opacity=".6"/><circle cx="20" cy="46" r="2" fill="#fff" stroke="none" opacity=".6"/><circle cx="44" cy="44" r="2" fill="#fff" stroke="none" opacity=".6"/>',
+ 'TAG100': '<path d="M14 18l3 3M48 46l3 3" stroke="#fff" stroke-width="2"/>',
+ 'NACHBAR': '<rect x="6" y="34" width="6" height="6" fill="#cfe8ff"/><rect x="50" y="34" width="6" height="6" fill="#cfe8ff"/><path d="M0 58h64" stroke="#57b85a" stroke-width="3"/>',
+ 'AHNEN': '<circle cx="54" cy="16" r="3" fill="#cfe8ff"/><path d="M20 26l20-9" stroke="#8a5a2b" stroke-width="1.5"/>',
+ 'TUER': '<path d="M12 16a8 8 0 0 1 8-4" fill="none" stroke="#fff" stroke-width="2"/>',
+ 'OG': '<path d="M20 14l2 4M44 14l-2 4" stroke="#ffd23f" stroke-width="2"/>',
+ 'FREUND': '<path d="M14 36h36" stroke="#8a4a1a" stroke-width="1.5"/><circle cx="16" cy="50" r="1.5" fill="#ffd23f" stroke="none"/><circle cx="48" cy="50" r="1.5" fill="#ffd23f" stroke="none"/>',
+ 'GROSSHERZ': '<path d="M20 22q-4 6 0 12" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>',
+}
+for _k, _x in EXTRA.items():
+    A[_k] = A[_k].replace('</g></svg>', _x + '</g></svg>', 1)
+
 # ---------- Medaille wie die Gründer-Münze: Metallrand je Kategorie, heller Innenkreis, Glanz + Funkeln ----------
 KAT = {
  'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY STURM NACHT MITTERNACHT'),
@@ -111,5 +146,15 @@ def veredeln(svg):
             svg = svg.replace(f'fill="{c}"', f'fill="url(#v{c[1:]})"')
     svg = svg.replace('<g stroke=', '<defs>' + defs + '<radialGradient id="vsh"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>'
                       '<ellipse cx="32" cy="60" rx="22" ry="3.5" fill="url(#vsh)"/><g stroke=', 1)
+    # Glanzlichter: über jede farbige Fläche eine weiße Spiegelung (oben kräftig, zur Mitte auslaufend) + kleiner Lichtpunkt
+    def _glanz(m):
+        el = m.group(0)
+        if 'url(#v' not in el or 'stroke-dasharray' in el: return el
+        g = _re.sub(r'fill="url\(#v[0-9a-fA-F]+\)"', 'fill="url(#vgl)"', el)
+        g = g.replace('/>', ' stroke="none"/>', 1) if 'stroke="' not in g else _re.sub(r'stroke="[^"]*"', 'stroke="none"', g)
+        return el + g
+    svg = _re.sub(r'<(?:path|circle|ellipse|rect)\b[^>]*/>', _glanz, svg)
+    svg = svg.replace('<radialGradient id="vsh">', '<linearGradient id="vgl" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/>'
+                      '<stop offset=".22" stop-color="#fff" stop-opacity=".35"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="vsh">', 1)
     return svg.replace('stroke-width="2.5"', 'stroke-width="2.2"', 1)
 A = {k: veredeln(v) for k, v in A.items()}
