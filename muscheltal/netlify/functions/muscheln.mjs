@@ -461,6 +461,12 @@ function vorarbeit(store) {
 }
 // Erfolg „Nachbarn“: nur für beanspruchte Namen, die in der Nachbarn-Liste stehen (+10 Muscheln, einmalig)
 // 👯 14.12.: Freundschafts-Serie – Tage am Stück, an denen beide Nachbarn eingeloggt waren
+// 🎣 14.12.: „Meister-Angler“ – alle Fänge einer Insel im Album
+async function meisterAngler(store, nm) {
+  const hab = new Set((await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]));
+  const proInsel = {}; for (const [id, [, i]] of Object.entries(FISCHE)) (proInsel[i] = proInsel[i] || []).push(id);
+  return Object.values(proInsel).some(L => L.every(id => hab.has(id)));
+}
 async function freundSerien(store, nm, heute) {
   const out = [], frd = [...new Set((NACHBAR_GRUPPEN || []).filter(g => g.includes(nm)).flat())].filter(f => f !== nm);
   if (!frd.length) return out;
@@ -1011,7 +1017,9 @@ export default async (req) => {
     const erfNeu = [];
     if (ok) { const B1 = await buch(store, nm); if ([0, 1, 2].every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
       if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
-      if (gr && gr.stufe >= 3 && (await erfGib("RIESENFANG"))) erfNeu.push("RIESENFANG");// 📏 14.12.: „Riesenfang“ – Stufe Riesig oder Rekordverdächtig
+      if (gr && gr.stufe >= 3 && (await erfGib("RIESENFANG"))) erfNeu.push("RIESENFANG");
+      if (B1.filter(e => e.art === "angeln").length >= 100 && (await erfGib("ANGELMARA"))) erfNeu.push("ANGELMARA");// 14.12.: „Angel-Marathon“ – 100 Fänge
+      if (await meisterAngler(store, nm) && (await erfGib("MEISTERANGLER"))) erfNeu.push("MEISTERANGLER");// 14.12.: alle Fänge einer Insel// 📏 14.12.: „Riesenfang“ – Stufe Riesig oder Rekordverdächtig
       { const F = B1.filter(e => e.art === "angeln").map(e => { const u = e.id.indexOf("_"), [ff, ms] = e.id.slice(u + 1).split("~"); return { f: ff, t: ms ? Number(ms) : (Date.parse(e.id.slice(0, 10) + "T00:00:00+01:00") || 0) + Number(e.id.slice(11, u)) }; }).sort((a, b) => b.t - a.t);/* alte Fänge ohne Zeit: Mitternacht + Stellen-Nr. (eindeutige Reihenfolge) */
         if (F.length >= 2 && F[0].f === f && F[1].f === f && (await erfGib("DEJAVU"))) erfNeu.push("DEJAVU"); }// 1.12.: „Déjà-vu“ – zweimal hintereinander derselbe Fisch
       { const hh = berlinStunde(); if (hh >= 6 && hh < 8 && (await erfGib("FRUEHANGEL"))) erfNeu.push("FRUEHANGEL"); } }// 1.12.: „Frühe Angel“ – zwischen 6 und 8 Uhr gefangen
@@ -1032,7 +1040,7 @@ export default async (req) => {
     if (z < 0.1) {
       const F = ins === 1 ? ["treibholz", "anker", "muenze", "kokosnuss"] : ["stiefel", "kompass", "schluessel", "amphore"];
       const hab = new Set((await liste(store, "x/fisch/" + nm + "/")).map(q => q.split("/")[3])), frei = F.filter(f => !hab.has(f));
-      if (frei.length) { fund = frei[Math.floor(zz() * frei.length)]; art = "fund"; await store.set("x/fisch/" + nm + "/" + fund, String(Date.now())); } else { art = "muscheln"; betrag = 3; }
+      if (frei.length) { fund = frei[Math.floor(zz() * frei.length)]; art = "fund"; await store.set("x/fisch/" + nm + "/" + fund, String(Date.now())); try { if (await meisterAngler(store, nm)) await erfGib("MEISTERANGLER"); } catch (e) {} } else { art = "muscheln"; betrag = 3; }
     } else if (z < 0.5) { art = "muscheln"; betrag = 1 + Math.floor(zz() * 3); }
     await store.set(xk, art + (fund ? ":" + fund : "") + (betrag ? ":" + betrag : ""));
     if (betrag) await setze("treibgut", heute + "-" + id, betrag);
@@ -1126,7 +1134,8 @@ export default async (req) => {
     if (!(await setze("schenken", heute, -betrag))) return json({ ok: false, grund: "heute" });
     await store.set("b/" + an + "/geschenk_in/" + heute + "-" + nm + "/" + betrag, String(Date.now()));
     await store.set("x/geschenkt/" + an + "/" + Date.now() + "-" + nm, JSON.stringify({ von: nm, m: betrag }));
-    return json({ ok: true, stand: st - betrag });
+    const erfNeu = []; try { if ((await buch(store, nm)).filter(e => e.art === "schenken").length >= 10 && (await erfGib("SPENDABEL"))) erfNeu.push("SPENDABEL"); } catch (e) {}// 14.12.: „Spendabel“ – 10× verschenkt
+    return json({ ok: true, stand: st - betrag, erfNeu });
   }
   if (act === "klopf") {
     const an = String(d.an || "").toLowerCase().replace(/^@/, "");
@@ -1316,7 +1325,10 @@ export default async (req) => {
     for (const k of await liste(store, "x/erfmeld/" + nm + "/")) { erfNeu.push(k.split("/").pop()); await store.delete(k); }
     { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
       if (Number(p.hour) === 0 && Number(p.minute) < 5 && (await erfGib("MITTERNACHT"))) erfNeu.push("MITTERNACHT"); }// 1.12.: „Mitternachtsmuschel“ – zwischen 0:00 und 0:05 Uhr da
-    let freunde = []; try { freunde = await freundSerien(store, nm, heute); if (freunde.some(f => f.tage >= 7) && (await erfGib("FREUNDE7"))) erfNeu.push("FREUNDE7"); } catch (e) {}// 👯 14.12.
+    try {// ⭐ 14.12.: „OG-Spieler“ – am Release-Tag (20.12.2026) eingeloggt; vergeben 24 h nach diesem ersten Login
+      const og = await liste(store, "b/" + nm + "/login/2026-12-20_");
+      if (og.length) { const t0 = Number(await store.get(og[0])) || 0; if (t0 && Date.now() >= t0 + 24 * 3600e3 && (await erfGib("OG"))) erfNeu.push("OG"); } } catch (e) {}
+    let freunde = []; try { freunde = await freundSerien(store, nm, heute); if (freunde.some(f => f.tage >= 7) && (await erfGib("FREUNDE7"))) erfNeu.push("FREUNDE7"); if (freunde.some(f => f.tage >= 30) && (await erfGib("FREUNDE30"))) erfNeu.push("FREUNDE30"); } catch (e) {}// 👯 14.12.
     const B = await buch(store, nm), s = await serie(B);// nach Nachbar-/LIVE-Erfolg, damit deren Buchungen schon drin sind
     const XI = await Promise.all([reuseInfo(store, nm, B), wbInfo(store, nm), ofenInfo(store, nm, true)]);// 3.12. (Tempo): gleichzeitig laden
     const posten = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }))

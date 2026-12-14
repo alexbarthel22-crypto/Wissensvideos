@@ -1089,7 +1089,7 @@
       "titel": "Angel Fieber",
       "text": "Das große Angel-Event zum Spielstart: Fangt in 7 Tagen zusammen {ziel} Fische – am Angelsteg oder mit der Reuse. Jeder Fang zählt!",
       "einheit": "Fische",
-      "ziel": 500,
+      "ziel": 333,
       "belohnung": 10,
       "start": null,
       "tage": 7
