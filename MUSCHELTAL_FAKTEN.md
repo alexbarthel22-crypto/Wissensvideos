@@ -18,7 +18,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Typveränderung 💇** (`TYPWECHSEL`): 5 verschiedene Frisuren getragen (Server, beim Anlegen).
 - **Duell-Serie 🔥** (`DUELLSERIE`): 3 Duelle hintereinander gewonnen (nur erster Versuch je Duell zählt; Niederlage setzt auf 0).
 - **Rache ist süß 😈** (`RACHE`): Duell gegen jemanden gewonnen, gegen den man vorher verloren hat (auch: dessen Herausforderung wurde von dir geschlagen zählt als Niederlage für ihn).
-- Erfolge-Seite jetzt 50 Erfolge.
+- **Jahres-Muschel 👑** (`TAG365`): 365 Tage am Stück eingeloggt.
+- **Cozy ☕** (`COZY`): bei echtem Regen 30 s im Café Miau (Umkreis 50 um das Café; Server prüft Wetter wie Regenspaziergang).
+- Erfolge-Seite jetzt 52 Erfolge.
 
 ## 📅 Ab Spielstart 20.12.2026 (automatisch, schon eingebaut 14.12.)
 - **Tag-Zähler:** ab 20.12.2026 (Berliner Datum) gilt **20.12. = Tag 1**, zählt dann täglich hoch; `tag_aktuell` wird ab dann ignoriert (Startseite `nTag` + bau.py).
