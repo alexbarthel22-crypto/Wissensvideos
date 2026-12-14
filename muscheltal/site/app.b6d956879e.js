@@ -2336,6 +2336,16 @@ function schenkKnopf(p){const b=$('mpschenk');if(!b)return;const me=mkClaim()&&m
    const G={heute:'Du hast heute schon etwas verschenkt – morgen wieder! 🎁',wenig:'Du hast nicht genug Muscheln. 🐚',frei:p.name+' hat Muschel-Tal noch nicht verknüpft – noch kein Konto.',wer:'Das geht leider nicht.'};
    if(r&&r.ok){try{localStorage.setItem('mt-schenk',berlinTagStr());}catch(e){}popup('<div class="big">💝</div><h2>Verschenkt!</h2><p><b>'+esc(p.name)+'</b> bekommt <b>'+n+'&nbsp;🐚</b> von dir – beim nächsten Besuch ist es da! 💛</p>');try{statEv('geschenk_vergeben');}catch(e){}try{mkStand();}catch(e){}schenkKnopf(p);}
    else{if(r&&r.grund==='heute')try{localStorage.setItem('mt-schenk',berlinTagStr());}catch(e){}popup('<div class="big">🎁</div><h2>Hat nicht geklappt</h2><p>'+(G[r&&r.grund]||'Bitte später nochmal versuchen.')+'</p>');schenkKnopf(p);}});};}
+/* 🔗 14.12.: Jeder @Name, der irgendwo angezeigt wird (Ranglisten, Pop-ups, Duelle, Meldungen …), öffnet per Antippen den Muschelpass */
+(()=>{const RX=/@[a-z0-9._]{2,40}/gi,SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','A','BUTTON','SELECT','OPTION','LABEL','svg','CANVAS']);
+ const link=()=>{if(typeof byName==='undefined'||!byName.size)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(t){if(t.nodeValue.indexOf('@')<0)return 2;for(let e=t.parentElement;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.classList.contains('plink')||e.isContentEditable)return 2;}return 1;}});const L=[];while(w.nextNode())L.push(w.currentNode);
+  for(const t of L){const v=t.nodeValue;RX.lastIndex=0;let m,last=0,f=null;while((m=RX.exec(v))){const nm=m[0].replace(/\.+$/,'');if(!byName.get(nm.toLowerCase()))continue;f=f||document.createDocumentFragment();f.append(v.slice(last,m.index));const x=document.createElement('span');x.className='plink';x.dataset.pass=nm;x.setAttribute('role','link');x.tabIndex=0;x.textContent=nm;f.append(x);last=m.index+nm.length;}if(f){f.append(v.slice(last));t.replaceWith(f);}}};
+ let T=0;const plan=()=>{if(!T)T=setTimeout(()=>{T=0;try{link();}catch(e){}},200);};
+ new MutationObserver(plan).observe(document.body,{childList:true,subtree:true,characterData:true});plan();
+ const auf=e=>{const a=e.target.closest&&e.target.closest('.plink');if(!a)return;if(e.type==='keydown'&&e.key!=='Enter')return;e.preventDefault();e.stopPropagation();const p=byName.get(a.dataset.pass.toLowerCase());if(!p)return;
+  try{if(!$('pg').hidden)$('pg').hidden=true;}catch(x){}try{if(location.hash==='#rangliste'||location.hash==='#liverang')history.replaceState(null,'',location.pathname+location.search);}catch(x){}
+  try{statEv('name_link');}catch(x){}zeigePass(p,true);};
+ document.addEventListener('click',auf,true);document.addEventListener('keydown',auf,true);})();
 function klopfMeldung(L,n=0){const frei=$('pg').hidden&&(!MK.d||!MK.d.serie||MK.d.serie.abgeholt||(()=>{try{return !!sessionStorage.getItem('mt-login-pop-'+mkTag());}catch(e){return true;}})());/* erst nach dem Login-Pop-up */if(!frei&&n<300){setTimeout(()=>klopfMeldung(L,n+1),1000);return;}popup('<div class="big klopfan">✊</div><h2>Es hat geklopft! 👋</h2><p>'+L.slice(0,5).map(n=>'<b>@'+esc(n)+'</b>').join(', ')+(L.length>5?' und '+(L.length-5)+' weitere':'')+(L.length>1?' haben':' hat')+' bei deiner Hütte angeklopft.</p>');}
 
 

@@ -473,6 +473,19 @@ document.querySelectorAll('section').forEach(s=>s.hidden=![...s.querySelectorAll
 SPIELSTART = dt.date(2026, 12, 20)  # offizieller Spielstart: ab hier Tag 1
 
 
+def namen_verlinken(out, bewohner):
+    """🔗 14.12.: @Namen auf den Zusatzseiten antippbar machen → Muschelpass (./?n=%40name)."""
+    js = ("<script>(()=>{const B=new Set(" + json.dumps(sorted(bewohner), ensure_ascii=False) + "),RX=/@[a-z0-9._]{2,40}/gi,S=new Set(['SCRIPT','STYLE','A','BUTTON','INPUT','TEXTAREA','svg']);"
+          "const w=document.createTreeWalker(document.body,4,{acceptNode(t){if(t.nodeValue.indexOf('@')<0)return 2;for(let e=t.parentElement;e;e=e.parentElement)if(S.has(e.tagName))return 2;return 1;}}),L=[];while(w.nextNode())L.push(w.currentNode);"
+          "for(const t of L){const v=t.nodeValue;let m,l=0,f=null;RX.lastIndex=0;while((m=RX.exec(v))){const n=m[0].replace(/\\.+$/,'');if(!B.has(n.slice(1).toLowerCase()))continue;f=f||document.createDocumentFragment();f.append(v.slice(l,m.index));const a=document.createElement('a');a.href='./?n='+encodeURIComponent(n);a.textContent=n;a.style.color='inherit';f.append(a);l=m.index+n.length;}if(f){f.append(v.slice(l));t.replaceWith(f);}}})();</script>")
+    for datei in ("news.html", "einwohner.html", "berufe.html", "bau.html", "erfolge.html", "regeln.html"):
+        p = os.path.join(out, datei)
+        if os.path.exists(p):
+            t = open(p, encoding="utf-8").read()
+            if "</body>" in t and "namen_verlinken" not in t:
+                open(p, "w", encoding="utf-8").write(t.replace("</body>", "<!-- namen_verlinken -->" + js + "\n</body>", 1))
+
+
 def nachrichten(insel, out):
     """news.html: alles, was in Muschel-Tal passiert ist – neueste zuerst, nach Datum."""
     import html as H
@@ -891,6 +904,7 @@ def baue(rows, out):
     uebersicht(sauber, insel, out)
     nachrichten(insel, out)
     berufe(sauber, insel, out)
+    namen_verlinken(out, {r[0].lower().lstrip("@") for r in sauber})
     fest_pruefen(insel)
     bauprojekte(sauber, insel, out)
     schnell(out)
