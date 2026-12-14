@@ -967,5 +967,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Countdown – noch 6 Tage“ (Ordner muscheltal-countdown-6, Posting 14.12.)
 - Ersetzt die 7-Tage-Version (Nutzer postet erst am 14.12.). Gleiche Verlosung: Tierheim-Leitung @sxlin.a, Team Dönerbude @annikakkinge (Python `secrets`, Haupt-Insel-Bewohner ohne Job/Amt/Gebäude-Wohnort).
 - 5 Geheimnisse: Angeln (Fische sammeln), Backen in der Bäckerei (Muffin/Kuchen/Torte), Friseur (neue Frisuren), Event (gemeinsam = Geschenk für alle), Nr. 5 „streng geheim – Sonntag 15 Uhr“ → **Versprechen: am Spielstart etwas Neues enthüllen.**
-- Aufruf: „Wer soll neben dir wohnen? Markier deine Freunde – ihr werdet zum Spielstart Nachbarn“ → markierte Paare vor dem Spielstart als Nachbarn eintragen.
+- Aufruf (v2, kürzere Pausen, Party-Hook): „Wer soll neben dir wohnen? So geht’s: Markier deine Freunde, sie folgen mir – und ihr werdet zum Spielstart Nachbarn“ (3 Schritte im Bild) → markierte Paare vor dem Spielstart als Nachbarn eintragen.
 - Homepage NOCH NICHT aktualisiert (Job-Gewinner fehlen in `insel.json`).

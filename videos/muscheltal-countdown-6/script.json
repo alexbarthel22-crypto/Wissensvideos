@@ -35,7 +35,7 @@
   {
    "id": "s01",
    "tag": "",
-   "hold": 1.0,
+   "hold": 0.6,
    "lines": [
     {
      "id": "L1",
@@ -48,17 +48,17 @@
     {
      "id": "L3",
      "text": "Zuerst: / die *p:Leitung vom *p:Tierheim *p:Pfotenkuss!",
-     "pause": 0.2
+     "pause": 0.1
     },
     {
      "id": "L4",
      "text": "Und die neue Leitung ist …",
-     "pause": 0.9
+     "pause": 0.5
     },
     {
      "id": "L5",
      "text": "*g:Glückwunsch!",
-     "pause": 0.4
+     "pause": 0.2
     },
     {
      "id": "L6",
@@ -68,12 +68,12 @@
     {
      "id": "L7",
      "text": "Gewonnen hat …",
-     "pause": 0.9
+     "pause": 0.5
     },
     {
      "id": "L8",
      "text": "*g:Glückwunsch!",
-     "pause": 0.4
+     "pause": 0.2
     },
     {
      "id": "L9",
@@ -98,11 +98,11 @@
     {
      "id": "L14",
      "text": "Und fünf … das verrate ich erst am Sonntag!",
-     "pause": 0.5
+     "pause": 0.3
     },
     {
      "id": "L15",
-     "text": "Wer soll neben dir wohnen? Markier deine Freunde – und ihr werdet zum Spielstart Nachbarn!"
+     "text": "Wer soll neben dir wohnen? So geht's: Markier deine Freunde, sie folgen mir – und ihr werdet zum Spielstart Nachbarn!"
     }
    ],
    "sfx": [
@@ -225,6 +225,16 @@
      "name": "whoosh-short",
      "at": "L15:Wer",
      "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L15:Markier",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "L15:folgen",
+     "volume": 0.45
     },
     {
      "name": "chime",

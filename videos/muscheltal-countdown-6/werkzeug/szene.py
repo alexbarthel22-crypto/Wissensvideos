@@ -20,7 +20,7 @@ BASE='    .bgx { position:absolute; inset:0; background:radial-gradient(circle a
 D=dict(L={k:[st(k),en(k)] for k in L},tage=w('L1','tage'),spiel=w('L1','spiel'),zwei=w('L2','zwei'),leit=w('L3','leitung'),
  g1=w('L5','glückwunsch'),team=w('L6','team'),g2=w('L8','glückwunsch'),son=w('L9','sonntag'),fuenf=w('L9','fünf'),
  t0=st('L10'),t1=st('L11'),t2=st('L12'),t3=st('L13'),t4=st('L14'),ges=w('L13','geschenk'),ver=w('L14','verrate'),
- wohn=w('L15','wohnen'),mark=w('L15','markier'),nach=w('L15','nachbarn'),end=en('L15'))
+ wohn=w('L15','wohnen'),sog=w('L15','so'),mark=w('L15','markier'),flg=w('L15','folgen'),ihr=w('L15','ihr'),nach=w('L15','nachbarn'),end=en('L15'))
 def reel(rid,win):
     names=[n for n in rnd.sample(R,20) if n!=win][:18]+[win]
     return f'<div class="rw"><div class="rc" id="{rid}">'+''.join(f'<div>@{n}</div>' for n in names)+'</div></div>'
@@ -35,7 +35,13 @@ CF='';CFJ=[]
 for i in range(30):
     x=rnd.randint(0,1060);d=rnd.uniform(3.5,6);dl=rnd.uniform(0,5);c=rnd.choice(COLS);wd=rnd.choice([14,18]);ht=rnd.choice([8,10,26])
     CF+=f'<i class="cf" id="s01-cf{i}" style="left:{x}px;width:{wd}px;height:{ht}px;background:{c}"></i>';CFJ.append([round(d,2),round(dl,2),rnd.choice([-1,1])*rnd.randint(180,720),rnd.randint(-120,120)])
-FW='';FWS=[[300,640,'#ffd43b'],[790,560,'#ff4f8b'],[540,1300,'#4fd1ff'],[230,1150,'#7bff7a']]
+CN='';CNJ=[]
+for i in range(56):
+    side=i%2;c=rnd.choice(COLS);wd=rnd.choice([14,18,22]);ht=rnd.choice([10,14,30])
+    CN+=f'<i class="cf" id="s01-cn{i}" style="left:{40 if side==0 else 1020}px;top:1900px;width:{wd}px;height:{ht}px;background:{c};opacity:0"></i>'
+    CNJ.append([side,rnd.randint(250,780) if side==0 else -rnd.randint(250,780),-rnd.randint(1250,1800),rnd.randint(-720,720),round(rnd.uniform(0,.25),2)])
+PE=''.join(f'<span class="pe" id="s01-pe{k}" style="left:{x}px;top:{y}px">{e}</span>' for k,(e,x,y) in enumerate([('🥳',60,520),('🎉',880,480),('🎊',70,1120),('🎈',900,1060),('🪩',470,1530),('🍾',120,1500),('🎆',840,1480)]))
+FW='';FWS=[[300,640,'#ffd43b'],[790,560,'#ff4f8b'],[540,1300,'#4fd1ff'],[230,1150,'#7bff7a'],[860,1250,'#b98cff'],[180,380,'#ff9f1c']]
 for f,(x,y,c) in enumerate(FWS):
     FW+=''.join(f'<i class="fw" id="s01-fw{f}_{k}" style="left:{x}px;top:{y}px;background:{c};box-shadow:0 0 14px {c}"></i>' for k in range(18))
 html=r"""<template>
@@ -69,6 +75,10 @@ __BASE__
     .hu b { display:inline-block; margin-top:6px; padding:8px 24px 12px; border-radius:16px; background:#fff; color:#2a1366; font:400 50px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 5px #ffd43b; }
     .hs { position:absolute; left:0; right:0; top:720px; text-align:center; font-size:150px; opacity:0; }
     .nb { position:absolute; left:0; right:0; margin:0 auto; top:1100px; width:fit-content; padding:14px 44px 20px; border-radius:999px; background:#ffd43b; color:#2a1366; font:400 60px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #fff,0 14px 36px rgba(0,0,0,.45); opacity:0; }
+    .pe { position:absolute; font-size:120px; line-height:1; opacity:0; }
+    .st3 { position:absolute; left:70px; right:70px; height:118px; border-radius:30px; background:#fff; color:#2a1366; display:flex; align-items:center; gap:22px; padding:0 30px; font:400 54px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 6px #ffd43b,0 14px 36px rgba(0,0,0,.45); opacity:0; }
+    .st3 em { flex:none; width:74px; height:74px; border-radius:50%; background:#ff4f8b; color:#fff; font:400 50px/76px "Lilita One",sans-serif; font-style:normal; text-align:center; }
+    .st3.fin { background:linear-gradient(135deg,#1fc46b,#17b3a3); color:#fff; box-shadow:0 0 0 7px #fff,0 0 60px rgba(31,196,107,.8); }
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
@@ -84,9 +94,10 @@ __BASE__
       __TZ__
       <div id="s01-b4" class="bn y" style="font-size:54px">👫 WER SOLL NEBEN DIR WOHNEN?</div>
       <div id="s01-h0" class="hu" style="left:60px"><i>🏠</i><b>@du</b></div><div id="s01-hs" class="hs">🤝</div><div id="s01-h1" class="hu" style="left:620px"><i>🏠</i><b>@dein.freund</b></div>
-      <div id="s01-nb" class="nb">🎮 Nachbarn zum Spielstart!</div>
-      <div id="s01-ct" class="ctab">💬 MARKIER DEINE FREUNDE!</div>
+      <div id="s01-s0" class="st3" style="top:1120px"><em>1</em>💬 Markier deine Freunde</div><div id="s01-s1" class="st3" style="top:1270px"><em>2</em>➕ Sie folgen mir</div><div id="s01-s2" class="st3 fin" style="top:1420px"><em>3</em>🏠🤝🏠 Ihr werdet Nachbarn!</div>
       __CF__
+      __CN__
+      __PE__
       <div id="s01-fl" class="fl"></div>
       __SP__
     </div>
@@ -94,7 +105,7 @@ __BASE__
   <script>
     (() => {
       /*__CUE_HELPERS__*/
-      const D = __DATA__; const CFJ = __CFJ__;
+      const D = __DATA__; const CFJ = __CFJ__; const CNJ = __CNJ__;
       const tl = gsap.timeline({ paused: true });
       __HELP__
       const REEL2 = (id, t0, t1) => { const n = document.querySelectorAll("#" + id + " div").length; tl.fromTo("#" + id, { y: 0 }, { y: -(n - 1) * 120, duration: t1 - t0, ease: "power3.out" }, t0); };
@@ -108,7 +119,16 @@ __BASE__
       tl.fromTo("#s01-fc", { scale: 1.15, rotationX: 0 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 0);
       tl.fromTo("#s01-fn", { rotationX: -35, opacity: 1 }, { rotationX: 0, opacity: 1, duration: .4, ease: "back.out(1.8)" }, 0);
       tl.fromTo("#s01-ft", { scale: .6 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, D.tage - .1);
-      FLASH(D.tage, .35); FIRE(0, D.tage); FIRE(1, D.tage + .2);
+      FLASH(0, .3); FIRE(0, 0); FIRE(1, .15); FIRE(5, .3); FIRE(4, .45); FIRE(2, .7); FIRE(3, .9); FIRE(0, 1.4); FIRE(1, 1.7); FIRE(4, 2.1); FIRE(5, 2.5);
+      BURST(.05, "860px"); BURST(D.tage, "860px"); BURST(D.spiel, "860px");
+      CNJ.forEach((c, i) => { const [side, dx, dy, rot, dl] = c; const t = dl + (i % 4 < 2 ? 0 : 1.0);
+        tl.fromTo("#s01-cn" + i, { opacity: 1, x: 0, y: 0, rotation: 0 }, { x: dx, y: dy, rotation: rot, duration: .8, ease: "power2.out", immediateRender: false }, t);
+        tl.to("#s01-cn" + i, { y: dy + 900, x: dx * 1.2, rotation: rot * 2, duration: 1.6, ease: "power1.in" }, t + .8);
+        tl.to("#s01-cn" + i, { opacity: 0, duration: .2 }, t + 2.2); });
+      [0,1,2,3,4,5,6].forEach(k => { tl.fromTo("#s01-pe" + k, { opacity: 0, scale: 0, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: .35, ease: "back.out(3)" }, .05 + k * .12);
+        tl.fromTo("#s01-pe" + k, { y: 0 }, { y: -30, rotation: k % 2 ? 12 : -12, duration: .28, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, .45 + k * .05);
+        tl.to("#s01-pe" + k, { opacity: 0, scale: .5, duration: .2 }, D.L.L2[0] - .2); });
+      tl.fromTo("#s01-fc", { rotation: 0 }, { rotation: 3, duration: .14, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, .4);
       IN("#s01-fs", D.spiel - .2); PULSE("#s01-fc", D.spiel, 2);
       ["#s01-b1","#s01-fc","#s01-ft","#s01-fs"].forEach(s => OUT(s, D.L.L2[0]));
       // Verlosungen
@@ -138,19 +158,19 @@ __BASE__
       // Schluss: Nachbarn
       SLAM("#s01-b4", D.L.L15[0] + .05); FLASH(D.L.L15[0] + .05, .3);
       tl.fromTo("#s01-h0", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: .4, ease: "back.out(1.6)" }, D.wohn);
-      tl.fromTo("#s01-h1", { opacity: 0, x: 400 }, { opacity: 1, x: 0, duration: .4, ease: "back.out(1.6)" }, D.mark - .2);
-      IN("#s01-ct", D.mark - .1);
+      tl.fromTo("#s01-h1", { opacity: 0, x: 400 }, { opacity: 1, x: 0, duration: .4, ease: "back.out(1.6)" }, D.wohn + .2);
+      [[0, D.mark], [1, D.flg], [2, D.ihr]].forEach(([k, t]) => { tl.fromTo("#s01-s" + k, { opacity: 0, x: k % 2 ? 300 : -300 }, { opacity: 1, x: 0, duration: .3, ease: "back.out(1.8)" }, t - .1); FLASH(t, .15); });
       tl.fromTo("#s01-hs", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(3)" }, D.nach - .1);
-      IN("#s01-nb", D.nach); FIRE(1, D.nach); FIRE(3, D.nach + .2); BURST(D.nach, "760px");
-      tl.fromTo(["#s01-h0","#s01-h1"], { y: 0 }, { y: -30, duration: .25, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.nach + .3);
-      tl.fromTo("#s01-ct", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, D.nach + .4);
+      tl.to("#s01-h0", { x: 35, duration: .35, ease: "back.out(2)" }, D.nach - .1); tl.to("#s01-h1", { x: -35, duration: .35, ease: "back.out(2)" }, D.nach - .1);
+      FIRE(1, D.nach); FIRE(3, D.nach + .2); FIRE(4, D.nach + .35); BURST(D.nach, "760px");
+      tl.fromTo("#s01-s2", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, D.nach + .3);
       window.__timelines["s01"] = tl;
     })();
   </script>
 </template>
 """
 SP=''.join(f'<span class="sp" id="s01-sp{k}">{e}</span>' for k,e in enumerate('✨🎉✨🥳✨🎊✨⭐'))
-html=(html.replace('__CSS__',CSS).replace('__BASE__',BASE).replace('__HELP__',HELP).replace('__DRAW__',DR).replace('__TZ__',TH).replace('__SP__',SP).replace('__CF__',CF).replace('__FW__',FW)
- .replace('__DATA__',json.dumps(D,ensure_ascii=False)).replace('__CFJ__',json.dumps(CFJ)))
+html=(html.replace('__CSS__',CSS).replace('__BASE__',BASE).replace('__HELP__',HELP).replace('__DRAW__',DR).replace('__TZ__',TH).replace('__SP__',SP).replace('__CF__',CF).replace('__CN__',CN).replace('__PE__',PE).replace('__FW__',FW)
+ .replace('__DATA__',json.dumps(D,ensure_ascii=False)).replace('__CFJ__',json.dumps(CFJ)).replace('__CNJ__',json.dumps(CNJ)))
 (P/'scenes/s01.html').write_text(html)
 print('Szene ok',round(D['end'],2))
