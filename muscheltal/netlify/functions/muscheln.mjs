@@ -1068,7 +1068,11 @@ export default async (req) => {
     try { await store.set("x/spielt/" + nm + "/" + k, "1"); if ((await liste(store, "x/spielt/" + nm + "/")).length >= Object.keys(SPIELE).length && (await erfGib("ALLROUNDER"))) erfNeu.push("ALLROUNDER");
       const ak = "x/spielbest/" + nm + "/" + k, ab = await store.get(ak), aw = ab === null ? null : Number(ab);
       if (aw === null || (k === "memory" ? s < aw : s > aw)) { await store.set(ak, String(s)); if (aw !== null) { const rk = "x/rekorde/" + nm, rn = (Number(await store.get(rk)) || 0) + 1; await store.set(rk, String(rn)); if (rn >= 5 && (await erfGib("REKORD"))) erfNeu.push("REKORD"); } } } catch (e) {}
-    try { if (duell && duell.gewonnen && (await erfGib("DUELLANT"))) erfNeu.push("DUELLANT"); } catch (e) {}// 1.12.: erstes gewonnenes Duell
+    try { if (duell && duell.gewonnen && (await erfGib("DUELLANT"))) erfNeu.push("DUELLANT"); } catch (e) {}
+    try { if (duell && L.duell) { const D1 = JSON.parse((await store.get("x/duell/" + L.duell)) || "null"), gegner = D1 && D1.von;// 14.12.: Duell-Serie + Rache ist süß
+      const ersterVersuch = (await store.get("x/duellzaehlt/" + nm + "/" + L.duell)) === null; await store.set("x/duellzaehlt/" + nm + "/" + L.duell, "1");
+      if (ersterVersuch) { const sk = "x/duellserie/" + nm, sn = duell.gewonnen ? (Number(await store.get(sk)) || 0) + 1 : 0; await store.set(sk, String(sn)); if (sn >= 3 && (await erfGib("DUELLSERIE"))) erfNeu.push("DUELLSERIE"); }
+      if (gegner) { if (duell.gewonnen) { if ((await store.get("x/duellverl/" + nm + "/" + gegner)) !== null && (await erfGib("RACHE"))) erfNeu.push("RACHE"); } else await store.set("x/duellverl/" + nm + "/" + gegner, "1"); if (duell.gewonnen) await store.set("x/duellverl/" + gegner + "/" + nm, "1"); } } } catch (e) {}// 1.12.: erstes gewonnenes Duell
     try { await forschDazu(store, nm, heute, 1); } catch (e) {}// 🔬 1 Punkt je beendetem Golden-Pearl-Spiel
     return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: platz || null, duell });
   }
@@ -1249,7 +1253,9 @@ export default async (req) => {
     const alle = await ausruestungAlle(store);
     if (Object.keys(a).length) alle[nm] = a; else delete alle[nm];
     await store.set("x/ausruestung", JSON.stringify(alle));
-    return json({ ok: true, aus: a });
+    const erfNeu = [];// 14.12.: „Typveränderung“ – 5 verschiedene Frisuren getragen
+    try { if (id && SHOP.items[id][0] === "frisur") { await store.set("x/frisurtrug/" + nm + "/" + id, "1"); if ((await liste(store, "x/frisurtrug/" + nm + "/")).length >= 5 && (await erfGib("TYPWECHSEL"))) erfNeu.push("TYPWECHSEL"); } } catch (e) {}
+    return json({ ok: true, aus: a, erfNeu });
   }
   if (act === "stand") {
     // Alles Unabhängige gleichzeitig laden (deutlich schneller als nacheinander)
