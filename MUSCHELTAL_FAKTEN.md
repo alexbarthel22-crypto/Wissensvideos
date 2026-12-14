@@ -995,3 +995,17 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
   🕹️ Team Game Lagoon **@yehor.brm** (1:307) · 💎 Team Golden Pearl **@a.nonym014** (1:219) · 🍹 Team Strandbar **@jan.kieler47** (0:239) · 🏨 Team Hotel Sandkorn **@lorena_veith** (0:188), **@her.name.is.laura** (0:467), **@just.elina57** (0:307).
   ⚠️ Homepage: Jobs noch NICHT eingetragen (insel.json → jobs) – Nutzer entscheidet.
 - Versprechen: **Nächstes Video = Verlosung der Tierheim-Leitung.**
+
+## Video „Countdown – noch 7 Tage“ (13.12.)
+- Start der täglichen Countdown-Serie bis Spielstart So 20.12., 15 Uhr. Versprochen: morgen Video „noch 6 Tage“.
+- Verlost (Python `secrets`, unter Haupt-Insel-Bewohnern ohne Job/Amt/Gebäude-Wohnort): Tierheim-Leitung @sxlin.a, Team Dönerbude @annikakkinge.
+- Teaser: Event „Anglerfieber“ (gemeinsam schaffen = Geschenk für alle), die ersten 1.000 bekommen Vorteile, Job = Vorsprung.
+- Homepage NOCH NICHT aktualisiert: Gewinner (auch die 6 aus „Wir haben es geschafft“) fehlen in `insel.json`.
+
+## Video „Countdown – noch 6 Tage“ (Ordner muscheltal-countdown-6, Posting 14.12.)
+- Ersetzt die 7-Tage-Version (Nutzer postet erst am 14.12.). Gleiche Verlosung: Tierheim-Leitung @sxlin.a, Team Dönerbude @annikakkinge (Python `secrets`, Haupt-Insel-Bewohner ohne Job/Amt/Gebäude-Wohnort).
+- 5 Geheimnisse: Angeln (Fische sammeln), Backen in der Bäckerei (Muffin/Kuchen/Torte), Friseur (neue Frisuren), Event (gemeinsam = Geschenk für alle), Nr. 5 „streng geheim – Sonntag 15 Uhr“ → **Versprechen: am Spielstart etwas Neues enthüllen.**
+- Aufruf (v2, kürzere Pausen, Party-Hook): „Wer soll neben dir wohnen? So geht’s: Markier deine Freunde, sie folgen mir – und ihr werdet zum Spielstart Nachbarn“ (3 Schritte im Bild) → markierte Paare vor dem Spielstart als Nachbarn eintragen.
+- Homepage NOCH NICHT aktualisiert (Job-Gewinner fehlen in `insel.json`).
+- v3 (14.12.): zusätzlich verlost **Friseur-Leitung (Föhn & Flut): @maxim_muc7** (0:295, gleiche Methode). Abstimmung im Video: Kommentar von „GURKENSALAT🥒🥗“ („Dürfte ich auch rein und einen Bubble Tea Laden betreiben“) → Ja/Nein in den Kommentaren. Hinweis: Boba Beach (Bubble Tea) gibt es schon – Ergebnis der Abstimmung danach umsetzen (eigener Laden oder Job im Team Boba Beach). Stimme 12 % schneller.
+- v4 (14.12.): Übergang „Jobs bringen dir Vorteile im Spiel – darum verlose ich noch drei unter allen Followern“; Gewinner mit Vornamen angesagt (Selina, Annika, Maxim – Vornamen vom Nutzer); Original-Kommentar-Screenshot (unverändert) bei der Abstimmung; roter Alarm-Rand im Hook; Geheimnisse kürzer/schneller.
