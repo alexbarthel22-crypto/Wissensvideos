@@ -21,6 +21,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Unzertrennlich 🫂** (`FREUNDE30`): 30 Tage Freundschafts-Serie.
 - **OG-Spieler ⭐** (`OG`): am Release-Tag 20.12.2026 eingeloggt; wird **24 h nach dem ersten Login an diesem Tag** vergeben und angezeigt (Prüfung beim nächsten Besuch ab dann). Kategorie Besonderes.
 - **Angel Fieber:** Ziel jetzt **333 Fische** (statt 500).
+- **Ahnenforscher 🔭** (`AHNEN`, geheim wie Palastgeheimnis – nicht auf der Erfolge-Seite): einmal durchs Fernrohr auf Sunken Pearl geschaut. Im Fernrohr-Fenster jetzt Hinweis „🧭 Richtung Süd-Südwest – weit hinter allen Inseln, ganz unten links am Rand der Karte“ (Schlossinsel liegt von Sunken Pearl aus Süd-Südwest).
 
 ## 📏 Fisch-Größen (14.12.)
 - 25 lebende Fänge bekommen beim Angeln eine Größe in cm (Server `FGR`/`fischGroesse`, Client `FGR` – beide gleich halten!). Bereiche [min, max] cm: Eichelkrebs 1–5, Schnecke 1–12, Garnele 2–15, Glühwürmchen-Fisch 2–10, Laternenfisch 3–15, Strandkrabbe 4–20, Clownfisch 5–14, Seestern 6–40, Falterfisch 8–22, Sardine 8–25, Qualle 5–60, Schwamm 5–50, Auster 5–30, Koralle 5–40, Kugelfisch 10–50, Moosschildkröte 10–60, Sternenfisch 10–80, Seedrache 20–45, Hummer 20–65, Tintenfisch 15–90, Wurzelaal 20–120, Kronen-Karpfen 30–110, Oktopus 30–200, Baby-Hai 40–120, Mondfisch 80–330, Baby-Pottwal 300–600. Bis 20 cm mit einer Nachkommastelle.
