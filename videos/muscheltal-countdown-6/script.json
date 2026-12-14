@@ -43,65 +43,82 @@
     },
     {
      "id": "L2",
-     "text": "Aber vorher werden zwei Jobs verlost!"
+     "text": "Aber vorher: drei Jobs werden verlost!"
     },
     {
      "id": "L3",
-     "text": "Zuerst: / die *p:Leitung vom *p:Tierheim *p:Pfotenkuss!",
+     "text": "Zuerst: die Leitung vom Tierheim Pfotenkuss!",
      "pause": 0.1
     },
     {
      "id": "L4",
      "text": "Und die neue Leitung ist …",
-     "pause": 0.5
+     "pause": 0.4
     },
     {
      "id": "L5",
-     "text": "*g:Glückwunsch!",
-     "pause": 0.2
+     "text": "Glückwunsch!",
+     "pause": 0.15
     },
     {
      "id": "L6",
-     "text": "Und jetzt: / ein Platz im *y:Team der *y:Dönerbude!",
-     "pause": 0.2
+     "text": "Dann: ein Platz im Team der Dönerbude!"
     },
     {
      "id": "L7",
      "text": "Gewonnen hat …",
-     "pause": 0.5
+     "pause": 0.4
     },
     {
      "id": "L8",
-     "text": "*g:Glückwunsch!",
-     "pause": 0.2
+     "text": "Glückwunsch!",
+     "pause": 0.15
     },
     {
      "id": "L9",
-     "text": "Und was passiert am Sonntag? Ich zeig dir fünf Geheimnisse …"
+     "text": "Und neu: die Leitung vom Friseur Föhn und Flut!"
     },
     {
      "id": "L10",
-     "text": "Eins: Du angelst an echten Angelstellen – und sammelst Fische!"
+     "text": "Und das ist …",
+     "pause": 0.4
     },
     {
      "id": "L11",
-     "text": "Zwei: In der Bäckerei backst du Muffins, Kuchen und Torten!"
+     "text": "Glückwunsch!",
+     "pause": 0.15
     },
     {
      "id": "L12",
-     "text": "Drei: Beim Friseur gibt's neue Frisuren für deine Figur!"
+     "text": "Und Gurkensalat fragt: Darf ich einen Bubble-Tea-Laden betreiben? Was meint ihr? Stimmt in den Kommentaren ab!"
     },
     {
      "id": "L13",
-     "text": "Vier: Ein Event startet – schafft ihr es zusammen, gibt's ein Geschenk für alle!"
+     "text": "Und am Sonntag? Ich zeig dir fünf Geheimnisse …"
     },
     {
      "id": "L14",
-     "text": "Und fünf … das verrate ich erst am Sonntag!",
-     "pause": 0.3
+     "text": "Eins: Angeln – Fische fangen und sammeln!"
     },
     {
      "id": "L15",
+     "text": "Zwei: Backen – Muffins, Kuchen und Torten!"
+    },
+    {
+     "id": "L16",
+     "text": "Drei: neue Frisuren beim Friseur!"
+    },
+    {
+     "id": "L17",
+     "text": "Vier: Ein Event – schafft ihr's zusammen, gibt's ein Geschenk für alle!"
+    },
+    {
+     "id": "L18",
+     "text": "Und fünf … verrate ich erst am Sonntag!",
+     "pause": 0.25
+    },
+    {
+     "id": "L19",
      "text": "Wer soll neben dir wohnen? So geht's: Markier deine Freunde, sie folgen mir – und ihr werdet zum Spielstart Nachbarn!"
     }
    ],
@@ -112,18 +129,13 @@
      "volume": 0.6
     },
     {
-     "name": "tick",
-     "at": "L1:Dann",
-     "volume": 0.3
-    },
-    {
      "name": "zap-sting",
      "at": "L1:Spiel",
      "volume": 0.35
     },
     {
      "name": "whoosh-short",
-     "at": "L2:zwei",
+     "at": "L2:drei",
      "volume": 0.35
     },
     {
@@ -167,83 +179,113 @@
      "volume": 0.45
     },
     {
-     "name": "magic-kurz",
-     "at": "L9:Geheimnisse",
-     "volume": 0.4
-    },
-    {
-     "name": "tick",
-     "at": "L10:Eins",
-     "volume": 0.35
-    },
-    {
-     "name": "fs_pop",
-     "at": "L10:Du",
-     "volume": 0.45
-    },
-    {
-     "name": "tick",
-     "at": "L11:Zwei",
-     "volume": 0.35
-    },
-    {
-     "name": "fs_pop",
-     "at": "L11:In",
-     "volume": 0.45
-    },
-    {
-     "name": "tick",
-     "at": "L12:Drei",
-     "volume": 0.35
-    },
-    {
-     "name": "fs_pop",
-     "at": "L12:Beim",
-     "volume": 0.45
-    },
-    {
-     "name": "tick",
-     "at": "L13:Vier",
-     "volume": 0.35
-    },
-    {
-     "name": "fs_pop",
-     "at": "L13:Ein",
-     "volume": 0.45
-    },
-    {
-     "name": "sparkle",
-     "at": "L13:Geschenk",
-     "volume": 0.35
-    },
-    {
-     "name": "impact-bass-1",
-     "at": "L14:verrate",
-     "volume": 0.5
-    },
-    {
      "name": "whoosh-short",
-     "at": "L15:Wer",
+     "at": "L9:Leitung",
      "volume": 0.35
     },
     {
-     "name": "fs_pop",
-     "at": "L15:Markier",
-     "volume": 0.45
-    },
-    {
-     "name": "fs_pop",
-     "at": "L15:folgen",
-     "volume": 0.45
-    },
-    {
-     "name": "chime",
-     "at": "L15:Nachbarn",
+     "name": "verlosung",
+     "at": "L10:Und",
      "volume": 0.45
     },
     {
      "name": "impact-bass-2",
-     "at": "L15:Nachbarn",
+     "at": "L11:Glückwunsch",
+     "volume": 0.55
+    },
+    {
+     "name": "chime",
+     "at": "L11:Glückwunsch",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "L12:Gurkensalat",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "L12:Stimmt",
+     "volume": 0.45
+    },
+    {
+     "name": "magic-kurz",
+     "at": "L13:Geheimnisse",
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": "L14:Eins",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L14:Angeln",
+     "volume": 0.45
+    },
+    {
+     "name": "tick",
+     "at": "L15:Zwei",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L15:Backen",
+     "volume": 0.45
+    },
+    {
+     "name": "tick",
+     "at": "L16:Drei",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L16:neue",
+     "volume": 0.45
+    },
+    {
+     "name": "tick",
+     "at": "L17:Vier",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L17:Ein",
+     "volume": 0.45
+    },
+    {
+     "name": "sparkle",
+     "at": "L17:Geschenk",
+     "volume": 0.35
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "L18:verrate",
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh-short",
+     "at": "L19:Wer",
+     "volume": 0.35
+    },
+    {
+     "name": "fs_pop",
+     "at": "L19:Markier",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "L19:folgen",
+     "volume": 0.45
+    },
+    {
+     "name": "chime",
+     "at": "L19:Nachbarn",
+     "volume": 0.45
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L19:Nachbarn",
      "volume": 0.45
     }
    ]
