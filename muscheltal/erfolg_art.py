@@ -63,13 +63,13 @@ A={
 'AUFG500':S('<path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#ffd23f"/><path d="M18 12H8q0 14 12 14M46 12h10q0 14-12 14" fill="none"/><path d="M28 36h8v10h-8z" fill="#ffd23f"/><rect x="18" y="46" width="28" height="10" rx="2" fill="#8a6a4a"/>'),
 'BOTSCHAFTER':S('<path d="M4 30L60 6 46 56 30 40z" fill="#fff"/><path d="M60 6L30 40v18l8-12" fill="#cfe8ff"/>'),
 'LIVE':S('<rect x="4" y="12" width="56" height="38" rx="6" fill="#3a3f55"/><rect x="10" y="20" width="44" height="24" rx="3" fill="#ff2d55"/>'+T(32,37,'LIVE',13)+'<path d="M24 58h16M32 50v8"/>'),
-'NACHBAR':S('<path d="M2 32l14-14 14 14v24H2z" fill="#ffb35c"/><path d="M34 32l14-14 14 14v24H34z" fill="#7aa7ff"/><rect x="11" y="42" width="10" height="14" fill="#8a6a4a"/><rect x="43" y="42" width="10" height="14" fill="#8a6a4a"/>'+HEART(32,8,1,'#ff5c8a')),
+'NACHBAR':S('<path d="M2 32l14-14 14 14v24H2z" fill="#ffb35c"/><path d="M34 32l14-14 14 14v24H34z" fill="#7aa7ff"/><rect x="11" y="42" width="10" height="14" fill="#8a6a4a"/><rect x="43" y="42" width="10" height="14" fill="#8a6a4a"/>'+HEART(32,11,.8,'#ff5c8a')),
 'SCHOEPFER':S('<path d="M20 58V30q0-4 4-4t4 4V14q0-4 4-4t4 4v-2q0-4 4-4t4 4v4q0-4 4-4t4 4v26q0 16-16 16z" fill="#ffd2a8"/><path d="M20 34l-6-6q-4-2-6 2l12 18" fill="#ffd2a8"/><path d="M6 10l4 4M2 22h6" stroke="#ffd23f" stroke-width="3"/>'),
 'TAG7':S('<path d="M32 4q18 16 16 34a16 16 0 0 1-32 0q0-12 8-18 0 8 6 10 0-14 2-26z" fill="#ff7a2f"/>'+T(32,52,'7',18)),
 'TAG30':S(CAL('','30','#4a7bd5')),
 'TAG100':S('<circle cx="32" cy="32" r="26" fill="#e8433c"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-dasharray="3 4"/>'+T(32,40,'100',20)),
 'HEILIG':S('<path d="M32 6l14 18h-6l12 16h-8l12 14H8l12-14h-8l12-16h-6z" fill="#2f9a4a"/><rect x="28" y="54" width="8" height="8" fill="#8a6a4a"/><circle cx="26" cy="30" r="2.5" fill="#e8433c"/><circle cx="38" cy="42" r="2.5" fill="#ffd23f"/><circle cx="24" cy="46" r="2.5" fill="#4fb3e8"/><path d="M32 2l2 4h-4z" fill="#ffd23f"/>'),
-'FREUND':S('<rect x="8" y="30" width="48" height="28" rx="5" fill="#c9773a"/><path d="M24 30v-4h16v4" fill="none"/><rect x="26" y="38" width="12" height="4" rx="2" fill="#2a1b12"/>'+HEART(32,8,1.5)),
+'FREUND':S('<rect x="8" y="30" width="48" height="28" rx="5" fill="#c9773a"/><path d="M24 30v-4h16v4" fill="none"/><rect x="26" y="38" width="12" height="4" rx="2" fill="#2a1b12"/>'+HEART(32,16,1.1)),
 'SILVESTER':S('<rect x="0" y="0" width="64" height="64" rx="12" fill="#1b2340" stroke="none"/><path d="M32 30V8M32 30l16-14M32 30l20 4M32 30l14 16M32 30L16 46M32 30L12 32M32 30L16 14" stroke="#ffd23f" stroke-width="3"/><path d="M32 30v28" stroke="#ff5c8a" stroke-width="3" stroke-dasharray="2 4"/><circle cx="32" cy="30" r="4" fill="#fff"/>'),
 }
 
@@ -96,4 +96,20 @@ def medaille(k, art):
       f'<circle cx="50" cy="50" r="37" fill="url(#b)" stroke="{d}" stroke-width="2"/>' + inner +
       '<path d="M22 34 A32 32 0 0 1 46 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>'
       '<path d="M78 20 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff"/></svg>')
-# (Medaillen-Rand abgelehnt – Artworks bleiben frei, nur animiert)
+# ---------- Veredelung: jede Füllfarbe als weicher Verlauf (oben hell, unten dunkler), Glanzlicht und Bodenschatten ----------
+import re as _re
+def _mix(c, t, f):
+    c = [int(c[i:i+2], 16) for i in (1, 3, 5)]; t = [int(t[i:i+2], 16) for i in (1, 3, 5)]
+    return '#%02x%02x%02x' % tuple(round(a + (b - a) * f) for a, b in zip(c, t))
+def veredeln(svg):
+    cols = sorted(set(_re.findall(r'fill="(#[0-9a-fA-F]{6})"', svg)))
+    defs = ''.join(f'<linearGradient id="v{c[1:]}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{_mix(c,"#ffffff",.38)}"/>'
+                   f'<stop offset=".55" stop-color="{c}"/><stop offset="1" stop-color="{_mix(c,"#000000",.22)}"/></linearGradient>' for c in cols
+                   if c.lower() not in ('#ffffff', '#2a1b12'))
+    for c in cols:
+        if c.lower() not in ('#ffffff', '#2a1b12'):
+            svg = svg.replace(f'fill="{c}"', f'fill="url(#v{c[1:]})"')
+    svg = svg.replace('<g stroke=', '<defs>' + defs + '<radialGradient id="vsh"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>'
+                      '<ellipse cx="32" cy="60" rx="22" ry="3.5" fill="url(#vsh)"/><g stroke=', 1)
+    return svg.replace('stroke-width="2.5"', 'stroke-width="2.2"', 1)
+A = {k: veredeln(v) for k, v in A.items()}
