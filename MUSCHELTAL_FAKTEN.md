@@ -16,7 +16,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## 🤝 Miteinander (14.12.)
 - **🎁 Muscheln verschenken:** Knopf „🎁 <Name> Muscheln schenken“ im fremden Muschelpass (nur verknüpft). 1× am Tag 1, 5 oder 10 🐚; Empfänger muss verknüpft sein; eigener Kontostand muss reichen. Empfänger sieht beim nächsten Besuch das Geschenk-Fenster (wie Echtgeld-Geschenke). Server `act: "schenken"`, Buchungen `schenken` (−) / `geschenk_in` (+).
-- **👯 Freundschafts-Serie:** für Nachbarn-Gruppen (insel.json `nachbarn`): Tage am Stück, an denen beide eingeloggt waren. 1× am Tag Hinweis beim Öffnen. Ab 7 Tagen Erfolg **„Beste Freunde“ 👯** (`FREUNDE7`, Kategorie Gemeinschaft). Erfolge-Seite: 53 Erfolge.
+- **👯 Freundschafts-Serie:** für Nachbarn-Gruppen (insel.json `nachbarn`): Tage am Stück, an denen beide eingeloggt waren. 1× am Tag Hinweis beim Öffnen. Ab 7 Tagen Erfolg **„Beste Freunde“ 🫶** (`FREUNDE7`, Kategorie Gemeinschaft). Erfolge-Seite: 53 Erfolge.
 
 ## 🏅 Neue Erfolge (14.12.)
 - **Typveränderung 💇** (`TYPWECHSEL`): 5 verschiedene Frisuren getragen (Server, beim Anlegen).
