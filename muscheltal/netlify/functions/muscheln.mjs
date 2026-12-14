@@ -33,6 +33,14 @@ const SERIE = [3, 5, 8, 12, 17, 23, 32];
 const WETTERFANG = new Set(["regen", "sturm", "sonne"]);
 const GUETE = [30, 22, 15, 11, 8, 6, 4, 2.4, 1.2, 0.4];
 export const FISCHE = {stiefel: [0, 0, ""], sardine: [0, 0, ""], qualle: [0, 0, ""], krabbe: [1, 0, ""], seestern: [1, 0, ""], kugel: [2, 0, ""], tinte: [2, 0, "nacht"], hummer: [3, 0, ""], kompass: [3, 0, "regen"], hai: [4, 0, ""], schluessel: [4, 0, "morgen"], ring: [5, 0, ""], amphore: [5, 0, "sturm"], geist: [6, 0, "nacht"], krone: [7, 0, "morgen"], mondfisch: [8, 0, "klarnacht"], treibholz: [0, 1, ""], garnele: [0, 1, ""], seegras: [0, 1, ""], schnecke: [1, 1, ""], schwamm: [1, 1, ""], clown: [2, 1, ""], kokosnuss: [2, 1, "sonne"], okto: [3, 1, ""], koralle: [3, 1, "sonne"], anker: [4, 1, ""], auster: [4, 1, "regen"], dreizack: [5, 1, ""], muenze: [5, 1, "abend"], drache: [6, 1, "sturm"], diamant: [7, 1, "nacht"], sternfisch: [8, 1, "klarnacht"], sp_falter: [0, 2, ""], sp_pottwal: [2, 2, ""], sp_laterne: [4, 2, "nacht"], sp_kiste: [5, 2, "regen"], sp_sturmperle: [6, 2, "sturm"], wb_blatt: [0, 3, ""], wb_wurzelaal: [1, 3, ""], wb_eichel: [2, 3, ""], wb_moos: [3, 3, ""], wb_tropfen: [4, 3, "regen"], wb_sonne: [4, 3, "sonne"], wb_gluehw: [6, 3, "nacht"], wb_karpfen: [7, 3, "fest"]};
+// 📏 14.12.: Größen in cm für alles Lebende, das man angeln kann [min, max]. Stufe nach Zufalls-Perzentil p:
+// p < 5 % Winzling · 5–80 % Normal · 80–95 % Groß · 95–99 % Riesig · ab 99 % Rekordverdächtig. Größe = Dreiecksverteilung (Spitze bei 40 %).
+export const FGR = { wb_eichel:[1,5],schnecke:[1,12],garnele:[2,15],wb_gluehw:[2,10],sp_laterne:[3,15],krabbe:[4,20],clown:[5,14],seestern:[6,40],sp_falter:[8,22],sardine:[8,25],qualle:[5,60],schwamm:[5,50],auster:[5,30],koralle:[5,40],kugel:[10,50],wb_moos:[10,60],sternfisch:[10,80],drache:[20,45],hummer:[20,65],tinte:[15,90],wb_wurzelaal:[20,120],wb_karpfen:[30,110],okto:[30,200],hai:[40,120],mondfisch:[80,330],sp_pottwal:[300,600] };
+function fischGroesse(f, p) {
+  const g = FGR[f]; if (!g) return null;
+  const c = 0.4, q = p < c ? Math.sqrt(p * c) : 1 - Math.sqrt((1 - p) * (1 - c)), roh = g[0] + (g[1] - g[0]) * q;
+  return { cm: g[1] <= 20 ? Math.round(roh * 10) / 10 : Math.round(roh), stufe: p < 0.05 ? 0 : p < 0.8 ? 1 : p < 0.95 ? 2 : p < 0.99 ? 3 : 4 };
+}
 const zz = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 const PRO = {}; for (const [t, i] of Object.values(FISCHE)) PRO[i + "/" + t] = (PRO[i + "/" + t] || 0) + 1;// Fänge je Insel und Güteklasse
 let WJ = { t: 0, code: 0, wind: 0 };
@@ -996,6 +1004,10 @@ export default async (req) => {
     if (ab0 > Date.now()) return json({ ok: false, grund: "schon", ab: ab0 });
     const f = await fischZiehen(insel), betrag = zz() < 0.15 ? 1 + Math.floor(zz() * 3) : 0, ok = await setze("angeln", tagId + f + "~" + Date.now(), betrag);
     if (ok) { const neuArt = (await store.get("x/fisch/" + nm + "/" + f)) === null; await store.set("x/fisch/" + nm + "/" + f, String(Date.now())); try { await forschDazu(store, nm, heute, 1 + (neuArt ? 5 : 0)); } catch (e) {} try { await wzDazu(store, nm, heute, "fisch"); } catch (e) {} }// 🔬 1 Punkt je Fang, +5 für eine neue Art
+    let gr = null;// 📏 Größe würfeln, nur die größte je Art merken (Schlüssel x/fischcm/<name>/<fisch>/<cm>)
+    if (ok && FGR[f]) { try { gr = fischGroesse(f, zz()); const pre = "x/fischcm/" + nm + "/" + f + "/", alt = (await liste(store, pre)).map(k => Number(k.split("/").pop())).filter(x => x > 0);
+      gr.best = alt.length ? Math.max(...alt) : null; gr.rekord = gr.best !== null && gr.cm > gr.best;
+      if (gr.best === null || gr.cm > gr.best) { await Promise.all((await liste(store, pre)).map(k => store.delete(k))); await store.set(pre + gr.cm, String(Date.now())); } } catch (e) { gr = null; } }
     const erfNeu = [];
     if (ok) { const B1 = await buch(store, nm); if ([0, 1, 2].every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
       if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
@@ -1003,7 +1015,7 @@ export default async (req) => {
         if (F.length >= 2 && F[0].f === f && F[1].f === f && (await erfGib("DEJAVU"))) erfNeu.push("DEJAVU"); }// 1.12.: „Déjà-vu“ – zweimal hintereinander derselbe Fisch
       { const hh = berlinStunde(); if (hh >= 6 && hh < 8 && (await erfGib("FRUEHANGEL"))) erfNeu.push("FRUEHANGEL"); } }// 1.12.: „Frühe Angel“ – zwischen 6 und 8 Uhr gefangen
     const B = await buch(store, nm);
-    return json({ ok, erfNeu, grund: ok ? null : "schon", ab: angelAb(B, insel), fisch: ok ? f : null, betrag: ok ? betrag : 0, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]) });
+    return json({ ok, erfNeu, grund: ok ? null : "schon", ab: angelAb(B, insel), fisch: ok ? f : null, betrag: ok ? betrag : 0, gr, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]) });
   }
   // 🌪️ Sturm-Treibgut: nur bei echtem Sturm (Gewitter oder Wind ab 35 km/h); Kiste = Stunde*100 + Insel*10 + Nr (aktuelle/letzte Stunde), je Kiste einmal, höchstens 6 pro Tag.
   // Inhalt wird hier gezogen: 50 % leer, 40 % 1–3 🐚, 10 % Fundstück fürs Fisch-Album (falls alle schon da: 3 🐚). 5 an einem Tag = Erfolg „Sturmjäger“.
@@ -1285,10 +1297,10 @@ export default async (req) => {
   }
   if (act === "stand") {
     // Alles Unabhängige gleichzeitig laden (deutlich schneller als nacheinander)
-    const [einlL, live, likeL, klopfL, geschL, nachbar, premRoh, startRoh, stkL, fisL, sandRoh, ausRoh] = await Promise.all([
+    const [einlL, live, likeL, klopfL, geschL, nachbar, premRoh, startRoh, stkL, fisL, sandRoh, ausRoh, fcmL] = await Promise.all([
       liste(store, "b/" + nm + "/einladung/"), liveErf(store, nm), liste(store, "x/like/" + nm + "/"), liste(store, "x/klopfan/" + nm + "/"),
       liste(store, "x/geschenkt/" + nm + "/"), nachbarErf(store, nm), store.get("x/premium/" + nm), store.get("x/start/" + nm),
-      liste(store, "x/sticker/" + nm + "/"), liste(store, "x/fisch/" + nm + "/"), store.get("x/sand/" + woche(heute) + "/" + nm + "/" + heute), store.get("a/" + nm)]);
+      liste(store, "x/sticker/" + nm + "/"), liste(store, "x/fisch/" + nm + "/"), store.get("x/sand/" + woche(heute) + "/" + nm + "/" + heute), store.get("a/" + nm), liste(store, "x/fischcm/" + nm + "/")]);
     // neue angerechnete Einladungen einmal melden
     const eingeladen = [];
     await Promise.all(einlL.map(async k => { const n = k.split("/")[3], mk = "x/einlmeld/" + nm + "/" + n; if (!(await store.get(mk))) { await store.set(mk, "1"); eingeladen.push(n); } }));
@@ -1309,7 +1321,7 @@ export default async (req) => {
     const posten = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }))
       .sort((x, y) => (y.id > x.id ? 1 : -1)).slice(0, 60);
     return mitCookie(json({
-      ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
+      ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
