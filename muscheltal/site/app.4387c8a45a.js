@@ -1260,6 +1260,24 @@ function wbTap(){if(!mitmachen('🌳','Weltenbaum'))return;if(!wbNah()){hinGehen
 /* 15.12.: Angeln – Fenster öffnet sich automatisch an der Angelrute am Steg-Ende */
 let ANAUTO=-1;setInterval(()=>{let hit=-1;if(WK.on)for(let ai=0;ai<ANGELN.length;ai++){const g=ANGELN[ai];if(!g||!g.v.open)continue;const fx=WK.x-g.s[0],fy=WK.y+4.4-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u>g.L-9&&u<g.L+2&&Math.abs(w)<g.hw+6){hit=ai;break;}}if(hit>=0&&ANAUTO!==hit&&$('pg').hidden&&!document.hidden){ANAUTO=hit;angelTap(hit);}else if(hit<0)ANAUTO=-1;},400);
 let OFAUTO=false;setInterval(()=>{const n=ofenNah();if(n&&!OFAUTO&&$('pg').hidden&&!document.hidden){OFAUTO=true;ofenTap();}else if(!n)OFAUTO=false;},400);
+
+/* 15.12.: Navi – Ort wählen, Linie wie bei Aufgaben (kein Auto-Laufen) */
+const NAVX={weltenbaum:['🌳','Weltenbaum',()=>({x:WBI.X+WBB.x,y:WBI.Y+WBB.y+2,r:10})],backen:['🔥','Bäckerei-Ofen']};
+function naviZiele(){const L=[],seen=new Set();const add=(id,ic,nm,fz)=>{if(seen.has(nm))return;let z=null;try{z=fz?fz():mkZiel2(id);}catch(e){}if(!z||!isFinite(z.x))return;seen.add(nm);L.push({id,ic,nm,z});};
+ for(const [id,ic,nm] of STK){if(/^ev_|^seestern$|^geheimtuer$|^advent$/.test(id))continue;add(id,ic,nm);}
+ for(const id in NAVX){const v=NAVX[id];add(id,v[0],v[1],v[2]);}return L;}
+function naviOeffnen(){if(!WK.on)return;const fx=WK.x,fy=WK.y+4.4*((WK.L||{}).h||1),hier=inselVon(fx,fy),G={};
+ for(const o of naviZiele()){const i=inselVon(o.z.x,o.z.y);(G[i]=G[i]||[]).push(o);o.d=Math.hypot(o.z.x-fx,o.z.y-fy);}
+ const ord=Object.keys(G).sort((a,b)=>(b==hier)-(a==hier)||a-b);
+ const html=ord.map(i=>'<h4>'+((ISL[i]&&ISL[i].name)||'Insel')+(i==hier?' · hier':'')+'</h4>'+G[i].sort((a,b)=>a.d-b.d).map(o=>'<button class="cbtn" type="button" data-nv="'+o.id+'">'+o.ic+' '+esc(o.nm)+'<small>'+(i==hier?Math.round(o.d)+' m':'⛴️')+'</small></button>').join('')).join('');
+ popup('<div class="big">🧭</div><h2>Wohin möchtest du?</h2><input id="navq" type="search" placeholder="Ort suchen …" style="width:100%;font-size:16px;padding:8px;border-radius:10px;border:2px solid #2a1b12"><div class="navl">'+html+'</div>'+(MK.hin&&MK.hin.i===-1?'<button class="cbtn" type="button" id="navaus">✕ Navigation beenden</button>':''));
+ const pg=$('pg'),q=$('navq');q.oninput=()=>{const t=q.value.trim().toLowerCase();pg.querySelectorAll('[data-nv]').forEach(b=>b.hidden=!!t&&!b.textContent.toLowerCase().includes(t));pg.querySelectorAll('.navl h4').forEach(h=>{let n=h.nextElementSibling,v=false;while(n&&n.tagName!=='H4'){if(!n.hidden)v=true;n=n.nextElementSibling;}h.hidden=!v;});};
+ pg.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>naviStart(b.dataset.nv));const a=$('navaus');if(a)a.onclick=()=>{naviAus();pg.hidden=true;};try{statEv('navi_auf');}catch(e){}}
+function naviStart(id){const o=naviZiele().find(o=>o.id===id);if(!o)return;$('pg').hidden=true;MK.hin={i:-1,z:o.z,z0:o.z,nm:o.nm,ic:o.ic,t:0};mkHinUpd(true);$('navi').classList.add('an');
+ const L=WK.L||{h:1},u=mkUeber(o.z,WK.x,WK.y+4.4*(L.h||1));mkToast(u&&u.ueber!=null?'⛴️ Folge der Linie zur Anlegestelle – dann mit der Fähre zu '+o.nm:o.ic+' Folge der Linie zu '+o.nm);try{statEv('navi_ziel');}catch(e){}}
+function naviAus(){if(MK.hin&&MK.hin.i===-1)MK.hin=null;$('navi').classList.remove('an');}
+$('navi').onclick=naviOeffnen;
+setInterval(()=>{const b=$('navi');if(!b)return;if(b.hidden===!!WK.on)b.hidden=!WK.on;const h=MK.hin;if(h&&h.i===-1){if(!WK.on){naviAus();return;}const fy=WK.y+4.4*((WK.L||{}).h||1);if(Math.hypot(WK.x-h.z0.x,fy-h.z0.y)<(h.z0.r||6)+5){naviAus();mkToast('📍 Angekommen: '+h.nm);}}else b.classList.remove('an');},400);
 let WBAUTO=false;setInterval(()=>{const n=wbNah();if(n&&!WBAUTO&&$('pg').hidden&&!document.hidden){WBAUTO=true;wbTap();}else if(!n)WBAUTO=false;},400);
 async function wbPop(){let d=wbD();if(!d){await new Promise(r=>setTimeout(r,400));d=wbD();}const g=d||{gesamt:0,ab:0,ziel:100,heute:0,ich:false},von=g.gesamt-(g.ab||0),bis=g.ziel?g.ziel-(g.ab||0):0,pr=bis?Math.max(3,Math.min(100,von/bis*100)):100;
  const NAM=['ein kleiner Samen','ein Keimling','ein Setzling','ein junger Baum','ein blühender Baum'][Math.min(4,g.stufe|0)];
@@ -7106,7 +7124,7 @@ function mkHin(i){const id=(MK.quests||[])[i];const z=id&&mkZiel2(id);if(!z)retu
 /* Auf welcher Insel liegt ein Punkt? (nächste Küste, relativ zur Inselgröße; Stege/Golden Pearl zählen zu ihrer Insel) */function inselVon(x,y){if(Math.hypot(x-SPL.X,(y-SPL.Y)/.9)<230)return SPV.i;if(Math.hypot(x-WBI.X,(y-WBI.Y)/.8)<WBI.RX+70)return WBV.i;if(ADV.open&&Math.hypot(x-ADV.x,(y-ADV.y)/.92)<ADV.RW+60)return ADVV.i;for(const g of STEGE){const fx=x-g.s[0],fy=y-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u>-5&&u<g.L+40&&Math.abs(w)<g.hw+30)return g.v.i;}if(x>GP.x0-60&&x<GP.x1+20&&y>GP.y0-20&&y<GP.y1+20)return GP.v.i;let b=0,bd=1e9;for(const v of ISL){const dx=x-v.x,dy=(y-v.y)/.92,r=Math.hypot(dx,dy)/(coastAt(v,Math.atan2(dy,dx))||1);if(r<bd){bd=r;b=v.i;}}return b;}
 /* Ziel auf einer anderen Insel: erst zur Anlegestelle der Insel, auf der man gerade ist (dort mit der Fähre rüber) */function mkUeber(z,fx,fy){if(!z)return z;const a=inselVon(fx,fy),b=inselVon(z.x,z.y);if(a===b)return z;const g=STEGE.find(q=>q.v.i===a&&q.v.open),zi=ISL[b];if(!g||!zi||!zi.open)return z;const [x,y]=stegKopf(g);return{...z,g:null,x,y,r:Math.max(z.r||0,4),ueber:b};}
 function mkHinUpd(force){const h=MK.hin;if(!h||!WK.on||BOOT)return;const t=performance.now(),L=WK.L||{h:1},fx=WK.x,fy=WK.y+4.4*(L.h||1);
- const z=mkUeber(mkZiel2(MK.quests[h.i])||h.z,fx,fy);h.z=z;
+ const z=mkUeber((h.i>=0?mkZiel2(MK.quests[h.i]):h.z0)||h.z,fx,fy);h.z=z;
  const neu=()=>{h.full=mkRouteS(fx,fy,z.x,z.y);h.zp=[z.x,z.y];h.bi=0;h.t=t;};
  if(force||!h.full||Math.hypot(z.x-h.zp[0],z.y-h.zp[1])>10||(h.full.length<=2&&t-h.t>2000))neu();// sehr weit weg: erst grobe Richtung, sobald möglich echter Weg
  // nächsten Punkt auf dem restlichen Weg suchen (nur vorwärts, damit der Weg nicht zurückspringt)

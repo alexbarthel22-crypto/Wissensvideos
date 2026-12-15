@@ -1018,3 +1018,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Story-Bild „Eine der größten Nachbarschaften“ (14.12.) – Ordner muscheltal-story-nachbarschaft
 - Bild vom Nutzer: Nachbarn-Gruppe @millakhler · @fridabrrr0 · @nelee_4011 · @gretadewitz (4 Hütten). Laut insel.json ist die größte Gruppe die 6er-Gruppe um @vikaaaa_kopp → Text daher „Eine der größten Nachbarschaften“ (Nutzer-Entscheidung).
 - Anleitung: 1 Markier sie bei mir im Kommentar · 2 Sie folgen mir · 3 Ihr werdet Nachbarn. Spielstart So, 20.12., 15 Uhr.
+- **Navi (15.12.):** Beim Erkunden blauer Navi-Pfeil-Knopf über dem Kompass (rechts). Antippen → „Wohin möchtest du?“ mit Suche, Orte nach Inseln (eigene zuerst, Entfernung in m, andere Insel ⛴️). Auswahl → gelbe Linie wie bei Aufgaben (inkl. Fähre-Hinweis), **kein Auto-Laufen**. Knopf gelb solange aktiv; „✕ Navigation beenden“ im Fenster; endet bei Ankunft („📍 Angekommen“) oder Erkunden-Ende. Statistik: navi_auf, navi_ziel.
