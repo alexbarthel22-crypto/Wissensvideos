@@ -128,6 +128,12 @@
   },
   "ereignisse": [
     [
+      "15.12.2026",
+      "🍵",
+      "Neu: Matcha Café",
+      "Im Süden der Kokos-Küste hat das Matcha Café eröffnet – ein grünes Teehaus mit Bambuszaun, Papierlaternen, Teetischen mit Sitzkissen, Kirschbäumchen und Steinlaterne. Das Team: @laura.ngynn und @anton.van11."
+    ],
+    [
       "13.12.2026",
       "💇",
       "Neu: Friseur „Föhn & Flut“",
@@ -731,6 +737,14 @@
     "t.hnvr00": [
       "Team",
       "Meerkauf"
+    ],
+    "laura.ngynn": [
+      "Team",
+      "Matcha Café"
+    ],
+    "anton.van11": [
+      "Team",
+      "Matcha Café"
     ]
   },
   "wohnorte": {
