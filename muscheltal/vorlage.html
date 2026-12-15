@@ -1599,6 +1599,7 @@ function drawMat(c,nl){const t=REDUCED?0:T,X=KMAT.cx,Y=KMAT.cy,day=nl<.5,M=MGC;c
  for(const s of[-1,1]){c.fillStyle=M.wd2;c.beginPath();c.roundRect(s*40.6-2.2,26,4.4,3.2,.6);c.fill();for(const [dx,dy,r,col] of[[-1,-1,2,M.g1],[1,-1.4,2,M.g2],[0,-2.4,1.8,'#9fd470'],[.6,-.4,1.2,M.pk]]){c.fillStyle=col;c.beginPath();c.arc(s*40.6+dx,26+dy,r,0,TAU);c.fill();}}
  // Mitarbeiter am Eingang + Namensschild
  ksTeam(KMAT).forEach((p,k)=>ksFigur(c,p,12.4+k*6,-3,M.g2,.3+Math.abs(Math.sin(t*2+k))*.5,X,Y));
+ matSchild(c);
  c.save();c.translate(0,-42.6);ksPlak(c,KMAT,0,M.g2);c.restore();
  // fallende Kirschblüten-Blätter
  if(!REDUCED)for(let j=0;j<7;j++){const ph=((t*.16+j*.143)%1),x=-38+Math.sin(ph*5+j*2)*7+ph*18,y=4+ph*22;c.fillStyle='rgba(247,182,200,'+(.9*(1-ph*.6))+')';c.beginPath();c.ellipse(x,y,.42,.26,ph*7+j,0,TAU);c.fill();}
