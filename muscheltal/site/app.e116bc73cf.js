@@ -2895,9 +2895,13 @@ function advBude(c,bx,by,nm,col){const nl=nightLevel(),TW=TAU;c.fillStyle='rgba(
   for(const s2 of[-1,1]){c.strokeStyle='#2f8a4a';c.lineWidth=.7;c.beginPath();c.arc(bx+s2*10.1,by-8,1.3,0,TW);c.stroke();c.fillStyle='#e8433c';c.beginPath();c.arc(bx+s2*10.1,by-6.9,.4,0,TW);c.fill();}
   c.fillStyle='#8a5a2b';c.beginPath();c.roundRect(bx+12,by-3.6,3.2,3.6,1);c.fill();c.strokeStyle='#5a3418';c.lineWidth=.3;c.beginPath();c.moveTo(bx+12,by-2.6);c.lineTo(bx+15.2,by-2.6);c.moveTo(bx+12,by-1);c.lineTo(bx+15.2,by-1);c.stroke();c.fillStyle='#fff';c.fillRect(bx+12.9,by-4.6,1.4,1.2);}
 /* 🏠 Gebäude auf dem Winter-Herz vor der Figur nachzeichnen, wenn sie dahinter steht (Rechteck = Bild des Gebäudes, Fuß = Grundlinie) */
+/* 15.12.: Karussell als Vordergrund-Objekt – steht die Figur dahinter, wird es vor sie gezeichnet */
+function advKarF(c){const t=REDUCED?0:T,TW=TAU;{const [x,y]=ADVKAR;c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(x,y+1,15,5,0,0,TW);c.fill();c.fillStyle='#ffe9f0';c.beginPath();c.ellipse(x,y,14,4.6,0,0,TW);c.fill();c.strokeStyle='#e8467c';c.lineWidth=.8;c.stroke();c.fillStyle='#ffd23f';c.fillRect(x-.8,y-18,1.6,18);}{const [x,y]=ADVKAR,a0=t*.8;for(let k=0;k<6;k++){const a=a0+k/6*TAU,hx=x+Math.cos(a)*11,hy=y+Math.sin(a)*3.4,up=Math.sin(t*3+k)*1.2;c.strokeStyle='#ffd23f';c.lineWidth=.3;c.beginPath();c.moveTo(hx,y-17);c.lineTo(hx,hy-3+up);c.stroke();c.fillStyle=['#fff','#ffb3cf','#bfe6f7'][k%3];c.beginPath();c.ellipse(hx,hy-4+up,2.2,1.2,0,0,TAU);c.fill();c.beginPath();c.arc(hx+(Math.cos(a)>0?-1.6:1.6),hy-5.6+up,.9,0,TAU);c.fill();}
+  c.fillStyle='#e8467c';c.beginPath();c.moveTo(x-15,y-17);c.lineTo(x,y-26);c.lineTo(x+15,y-17);c.closePath();c.fill();for(let k=0;k<6;k++){c.fillStyle=k%2?'#fff':'#ffd23f';c.beginPath();c.arc(x-12.5+k*5,y-17,1.2,0,Math.PI);c.fill();}c.fillStyle='#ffd23f';c.beginPath();c.arc(x,y-26.6,1.2,0,TAU);c.fill();
+  for(let k=0;k<8;k++)xmB(Math.sin(t*5+k)>0?'#fff6a8':'rgba(255,255,255,.3)',x-14+k*4,y-17.8,.45);xmFlush(c);}}
 function advVorne(c,x,y){if(!ADV.open)return;const K=ADV.K,lx=(x-ADV.x)/K,ly=(y+4.4-ADV.y)/K;if(Math.hypot(lx,ly)>ADV.RW/K+20)return;const kopf=ly-11/K*1.5;
  const L=[];for(const [bx,by,nm,col] of ADVBUD)L.push([bx-13,bx+16,by-22,by,()=>advBude(c,bx,by,nm,col)]);for(const [hx,hy] of ADVH)L.push([hx-16,hx+16,hy-27,hy,()=>advHaus(c,hx,hy)]);
- L.push([-78,-24,52,90,()=>advStall(c)]);L.push([-51,51,-141,-77,()=>advWerk(c)]);L.push([-20,20,ADVTOR-36,ADVTOR,()=>advTor(c)]);
+ L.push([-78,-24,52,90,()=>advStall(c)]);L.push([-51,51,-141,-77,()=>advWerk(c)]);L.push([-20,20,ADVTOR-36,ADVTOR,()=>advTor(c)]);L.push([ADVKAR[0]-17,ADVKAR[0]+17,ADVKAR[1]-28,ADVKAR[1]+3,()=>advKarF(c)]);
  const hit=L.filter(([x0,x1,y0,y1])=>lx>x0-3&&lx<x1+3&&ly<y1&&kopf<y1&&ly>y0-2);if(!hit.length)return;
  c.save();c.translate(ADV.x,ADV.y);c.scale(K,K);for(const h of hit)h[4]();c.restore();}
 function advMehr0(c){const nl=nightLevel(),TW=TAU;
