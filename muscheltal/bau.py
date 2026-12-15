@@ -871,11 +871,18 @@ def baue(rows, out):
     for j, r in enumerate(sauber):
         r.append(isl_l[j])
     # Server (Bootsfahrt): Heimat-Insel je Bewohner + ab wie vielen Einwohnern eine Insel offen ist
+    import re as _re
+    _vt = open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read().split("const ERFD={", 1)[1].split("};", 1)[0]
+    _erfd_ids = sorted(set(_re.findall(r"(?:^|,)([A-Z0-9_]+):\['", _vt)))
     with open(os.path.join(HIER, "netlify", "lib", "bewohner.mjs"), "a", encoding="utf-8") as f:
         sp_wohnt = {k.lower().lstrip("@") for k, o in (insel.get("wohnorte") or {}).items() if (o[0] if isinstance(o, list) else o) == "Sunken Pearl"}  # Bewohner von Sunken Pearl: Heimat = 99 (Heimfahrt kostenlos)
         f.write("export const INSEL = " + json.dumps({r[0].lower().lstrip("@"): (99 if r[0].lower().lstrip("@") in sp_wohnt else isl_l[j]) for j, r in enumerate(sauber)}, ensure_ascii=False) + ";\n"
                 + "export const INSEL_AB = " + json.dumps([v["ab"] for v in insel["inseln"]]) + ";\n"
-                + "export const UMBENANNT = " + json.dumps([[u[0], u[1]] for u in insel.get("umbenannt") or []], ensure_ascii=False) + ";\n")
+                + "export const UMBENANNT = " + json.dumps([[u[0], u[1]] for u in insel.get("umbenannt") or []], ensure_ascii=False) + ";\n"
+                + "// 15.12.: Erfolge-Rangliste zählt wie der Muschelpass: nur echte Erfolge (ERFD) und ohne entzogene (erfolg_entzug / erfolg_entzug_alle)\n"
+                + "export const ERF_GUELTIG = new Set(" + json.dumps(_erfd_ids) + ");\n"
+                + "export const ENTZUG = " + json.dumps({k.lower().lstrip("@"): v for k, v in (insel.get("erfolg_entzug") or {}).items()}, ensure_ascii=False) + ";\n"
+                + "export const ENTZUG_ALLE = " + json.dumps(insel.get("erfolg_entzug_alle") or {}, ensure_ascii=False) + ";\n")
     import copy
     pop = len(sauber)
     web = copy.deepcopy(insel)  # öffentliche Fassung: gesperrte/geheime Inseln ohne echten Namen

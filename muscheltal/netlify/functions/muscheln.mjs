@@ -7,7 +7,7 @@ import { JOBS, PALASTFEST, WOCHENZIELE } from "../lib/jobs.mjs";
 const berlinMs = (t) => { const g = Date.parse(t + ":00Z"); if (!isFinite(g)) return NaN; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(g)).map(x => [x.type, x.value])); const als = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); return g - (als - g); };
 function festStartStr(P,n){if(P.start)return P.start;const w=P.woechentlich;if(!w)return null;const ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date(n)),b=Date.parse(ymd+'T00:00:00Z');for(let d=-1;d<8;d++){const t=new Date(b+d*864e5);if(t.getUTCDay()!==w.tag)continue;const s=t.toISOString().slice(0,10)+'T'+w.zeit;if(berlinMs(s)+(P.dauer||60)*60000>n)return s;}return null;}/* 7.12.: wöchentlich (insel.json → palastfest.woechentlich {tag: 0=So…1=Mo, zeit}) */
 const festJetzt = () => { const P = PALASTFEST || {}, n = Date.now(), st = festStartStr(P, n); if (!st) return false; const s = berlinMs(st); return n >= s && n < s + (P.dauer || 60) * 60000; };
-import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, UMBENANNT } from "../lib/bewohner.mjs";
+import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, UMBENANNT, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
 import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
 import { SHOP } from "../lib/shop.mjs";
@@ -499,8 +499,13 @@ let ERFC = { t: 0, d: null };
 async function erfDaten(store) {
   if (ERFC.d && Date.now() - ERFC.t < 60000) return ERFC.d;
   const claimed = new Set((await liste(store, "c/")).map(k => k.slice(2))), E = {};
-  for (const k of await liste(store, "b/")) { const [, n, art, id] = k.split("/"); if (art === "erf" && claimed.has(n) && !NICHT_RANG.has(id)) (E[n] = E[n] || new Set()).add(id); }
-  for (const k of await liste(getStore("erfolge"), "e/")) { const [, n, K] = k.split("/"); if (claimed.has(n) && !NICHT_RANG.has(K)) (E[n] = E[n] || new Set()).add(K); }
+  const TS = {};// Zeitpunkt je Name+Erfolg (aus den Erfolge-Einträgen), um entzogene Erfolge wie im Muschelpass auszuschließen
+  const entzogen = (n, id) => { const t = TS[n + "|" + id]; if (t == null) return false; const e = (ENTZUG[n] || {})[id]; if (e != null && (Array.isArray(e) ? t >= e[0] && t <= e[1] : t <= e)) return true; const v = ENTZUG_ALLE[id]; if (v) { const Z = Array.isArray(v[0]) ? v : [v]; if (Z.some(([a, b]) => t >= a && t <= b)) return true; } return false; };
+  const el = await liste(getStore("erfolge"), "e/");
+  for (const k of el) { const [, n, K, ts] = k.split("/"); const t = Number(ts); if (t && (TS[n + "|" + K] == null || t < TS[n + "|" + K])) TS[n + "|" + K] = t; }
+  const ok = (n, id) => claimed.has(n) && !NICHT_RANG.has(id) && ERF_GUELTIG.has(id) && !entzogen(n, id);
+  for (const k of await liste(store, "b/")) { const [, n, art, id] = k.split("/"); if (art === "erf" && ok(n, id)) (E[n] = E[n] || new Set()).add(id); }
+  for (const k of el) { const [, n, K] = k.split("/"); if (ok(n, K)) (E[n] = E[n] || new Set()).add(K); }
   const order = Object.entries(E).map(([n, s]) => [n, s.size]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   ERFC = { t: Date.now(), d: order }; return order;
 }
