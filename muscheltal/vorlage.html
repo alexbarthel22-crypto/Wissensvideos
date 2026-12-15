@@ -2443,10 +2443,10 @@ function palace(c,T,label){
  if(pA(2)){const tw=Math.pow(Math.max(0,Math.sin(T*2.1)),6);if(tw>.05){c.fillStyle=`rgba(255,255,255,${tw})`;c.beginPath();for(let k=0;k<8;k++){const r=k%2?1:5,a=k/8*TW;c.lineTo(4+Math.cos(a)*r,-45+Math.sin(a)*r);}c.closePath();c.fill();}}
  if(pS(2)&&label){c.fillStyle='#7a5a2b';c.font='900 4.6px '+label;c.textAlign='center';c.fillText('MUSCHELPALAST',0,19.6);}
  // Wappen über dem Tor: blauer Schild mit Muschel und kleiner Krone
- if(pS(2)){const y=-13.6;c.fillStyle=gold;c.beginPath();c.moveTo(-2.1,y-1.9);c.lineTo(2.1,y-1.9);c.lineTo(2.1,y+.4);c.quadraticCurveTo(2.1,y+2,0,y+2.6);c.quadraticCurveTo(-2.1,y+2,-2.1,y+.4);c.closePath();c.fill();
+ if(pS(2)){const y=-13.6;c.save();c.translate(0,y-.3);c.scale(1.6,1.6);c.translate(0,-(y-.3));/* 15.12.: größer, damit man es gut antippen kann */c.fillStyle=gold;c.beginPath();c.moveTo(-2.1,y-1.9);c.lineTo(2.1,y-1.9);c.lineTo(2.1,y+.4);c.quadraticCurveTo(2.1,y+2,0,y+2.6);c.quadraticCurveTo(-2.1,y+2,-2.1,y+.4);c.closePath();c.fill();
   c.fillStyle='#2b4a9c';c.beginPath();c.moveTo(-1.6,y-1.4);c.lineTo(1.6,y-1.4);c.lineTo(1.6,y+.3);c.quadraticCurveTo(1.6,y+1.6,0,y+2);c.quadraticCurveTo(-1.6,y+1.6,-1.6,y+.3);c.closePath();c.fill();
   c.fillStyle='#fff';c.beginPath();c.moveTo(0,y+1);for(let k=0;k<=5;k++){const a=Math.PI+k/5*Math.PI;c.lineTo(Math.cos(a)*1.05,y+.6+Math.sin(a)*1.2);}c.closePath();c.fill();c.strokeStyle='#2b4a9c';c.lineWidth=.12;c.beginPath();for(let k=1;k<5;k++){const a=Math.PI+k/5*Math.PI;c.moveTo(0,y+1);c.lineTo(Math.cos(a)*1.05,y+.6+Math.sin(a)*1.2);}c.stroke();
-  c.fillStyle=gold;c.beginPath();c.moveTo(-1,y-1.9);c.lineTo(-1,y-2.8);c.lineTo(-.5,y-2.3);c.lineTo(0,y-3.1);c.lineTo(.5,y-2.3);c.lineTo(1,y-2.8);c.lineTo(1,y-1.9);c.closePath();c.fill();}
+  c.fillStyle=gold;c.beginPath();c.moveTo(-1,y-1.9);c.lineTo(-1,y-2.8);c.lineTo(-.5,y-2.3);c.lineTo(0,y-3.1);c.lineTo(.5,y-2.3);c.lineTo(1,y-2.8);c.lineTo(1,y-1.9);c.closePath();c.fill();c.restore();}
  // königliche Banner an den Türmchen (Purpur mit goldener Krone)
  if(pA(2))for(const s of[-1,1]){const tx=s*39,sw=Math.sin(T*1.4+s)*.25;c.fillStyle='#6b2d8c';c.beginPath();c.moveTo(tx-2.6,-2.2);c.lineTo(tx+2.6,-2.2);c.lineTo(tx+2.6+sw,7.4);c.lineTo(tx+sw,5.8);c.lineTo(tx-2.6+sw,7.4);c.closePath();c.fill();c.strokeStyle=gold;c.lineWidth=.35;c.stroke();
   c.fillStyle=gold;c.fillRect(tx-2.9,-2.6,5.8,.6);c.beginPath();c.moveTo(tx-1.3,2.4);c.lineTo(tx-1.3,.6);c.lineTo(tx-.65,1.4);c.lineTo(tx,.2);c.lineTo(tx+.65,1.4);c.lineTo(tx+1.3,.6);c.lineTo(tx+1.3,2.4);c.closePath();c.fill();}
@@ -2733,7 +2733,7 @@ const ptOffen=()=>{try{return localStorage.getItem('mt-tuer')==='1';}catch(e){re
 function ptAt(wx,wy){if(!WK.on||cam.z<1.3||Math.abs(wx)>130||wy<-90||wy>90)return false;const r=Math.max(4.5,12/cam.z),nah=p=>{const [x,y]=ptW(p);return Math.hypot(wx-x,wy-y)<r;};
   if(nah(PT.taf)){PTLES=Date.now();popup('<div class="big">📜</div><h2>Eine alte Inschrift</h2><p>In den Stein am Brunnen sind drei Zeichen geritzt:</p><p style="font-size:34px;letter-spacing:4px;margin:6px 0">🐚 → 🌊 → 👑</p><p><i>Was sie wohl bedeuten?</i></p>');return true;}
  if((ptOffen()||PTOFFEN)&&nah(PT.tuer)){ptKammer();return true;}
- const wq=PT.w.find(nah),k=nah(PT.m)?'m':wq?'w':nah(PT.k)?'k':null;if(!k)return false;
+ const wq=PT.w.find(nah),k=(nah(PT.m)||(()=>{const [x,y]=ptW(PT.m);return Math.hypot(wx-x,wy-y)<Math.max(r,8);})())?'m':wq?'w':nah(PT.k)?'k':null;if(!k)return false;
  const [fx,fy]=ptW(k==='w'?wq:PT[k]);PTFX.push({x:fx,y:fy,t:performance.now()});if(PTFX.length>6)PTFX.shift();
  if(ptOffen()||PTOFFEN)return true;
  PTSEQ.push(k);if(PTSEQ.join('')!=='mwk'.slice(0,PTSEQ.length))PTSEQ=k==='m'?['m']:[];
