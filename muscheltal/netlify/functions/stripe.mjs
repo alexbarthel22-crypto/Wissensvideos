@@ -130,6 +130,7 @@ export default async (req) => {
   const setD = d.item ? (SHOP.bundles || {})[String(d.item)] : null;
   const itm = setD ? ["set", "", 10, 0, setD.cent, setD.name] : d.item ? SHOP.items[String(d.item)] : null, itId = itm ? String(d.item) : "";
   if (d.item && (!itm || !itm[4])) return json({ fehler: "Item" }, 400);
+  if (itm && SHOP.bis && Date.now() > Date.parse(SHOP.bis)) return json({ fehler: "abgelaufen" }, 410); // Sonderangebote nur bis zum Datum in daten/shop.json → sonder_bis
   const p = itm ? { cent: itm[4], muscheln: 0, item: itId } : PAKETE[d.paket];
   if (!p) return json({ fehler: "Paket" }, 400);
   // Beanspruchung, Startangebot und Steuersatz gleichzeitig prüfen/laden (schneller zur Bezahlseite)

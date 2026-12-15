@@ -827,7 +827,7 @@ def baue(rows, out):
     # Muschel-Shop: Katalog für Server (Tagesangebot, Kauf) und Seite (DATA.shop)
     shop = json.load(open(os.path.join(HIER, "daten", "shop.json"), encoding="utf-8"))
     with open(os.path.join(lib, "shop.mjs"), "w", encoding="utf-8") as f:
-        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {})}, ensure_ascii=False) + ";\n")
+        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}, ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "codes.mjs"), "w", encoding="utf-8") as f:
         f.write("// automatisch aus daten/codes.json erzeugt (bau.py) – nicht von Hand ändern\nexport const CODES = " + json.dumps(codes, ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "bewohner.mjs"), "w", encoding="utf-8") as f:
@@ -895,7 +895,7 @@ def baue(rows, out):
     web["grenzen"] = [g if g != float("inf") else None for g in inselgrenzen(sauber, insel, mit_h)]
     weg = {sauber[j][0].lower().lstrip("@") for j in mit_h}
     web["wohnorte"] = {k: o for k, o in (web.get("wohnorte") or {}).items() if k.lower().lstrip("@") not in weg}
-    data = {"r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {})}}
+    data = {"r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*__DATEN__*/null", js)
