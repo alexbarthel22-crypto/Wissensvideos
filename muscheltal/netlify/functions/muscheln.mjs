@@ -1150,8 +1150,10 @@ export default async (req) => {
   if (act === "klopf") {
     const an = String(d.an || "").toLowerCase().replace(/^@/, "");
     if (!BEWOHNER.has(an) || an === nm) return json({ ok: false, grund: "wer" });
-    const k = "x/klopft/" + nm + "/" + heute;
+    // 15.12.: bei jeder Hütte 1× am Tag anklopfen (höchstens 20 verschiedene pro Tag)
+    const k = "x/klopft/" + nm + "/" + heute + "/" + an;
     if (await store.get(k)) return json({ ok: false, grund: "heute" });
+    if ((await liste(store, "x/klopft/" + nm + "/" + heute + "/")).length >= 20) return json({ ok: false, grund: "genug" });
     await store.set(k, an); await store.set("x/klopfan/" + an + "/" + Date.now() + "-" + nm, "1");
     const verschieden = new Set(); for (const kk of await liste(store, "x/klopft/" + nm + "/")) verschieden.add(await store.get(kk));
     return json({ ok: true, neu: verschieden.size >= 20 && (await erfGib("KLOPF")) ? ["KLOPF"] : [] });

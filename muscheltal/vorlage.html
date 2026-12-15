@@ -2867,8 +2867,8 @@ async function gsTap(){const r=await mk('geschenk');GSL=berlinTagStr();try{local
 
 // ---------- 👋 Anklopfen: 1× pro Tag bei einer fremden Hütte; der Bewohner sieht es beim nächsten Besuch ----------
 async function klopfen(p){if(!mitmachen('👋','Anklopfen'))return;
- const r=await mk('klopf',{an:p.name});if(r&&r.neu)setTimeout(()=>r.neu.forEach(mkNeuErf),2200);try{if(r&&(r.ok||r.grund==='heute'))localStorage.setItem('mt-klopf',berlinTagStr());}catch(e){}klopfKnopf(p);
- popup(r&&r.ok?'<div class="big klopfan">✊</div><h2>Klopf, klopf! 👋</h2><p>Du hast bei <b>'+esc(p.name)+'</b> angeklopft. Beim nächsten Besuch sieht '+esc(p.name)+', dass du da warst.</p>':'<div class="big">👋</div><h2>'+(r&&r.grund==='heute'?'Heute schon geklopft':'Hat nicht geklappt')+'</h2><p>'+(r&&r.grund==='heute'?'Du kannst einmal am Tag irgendwo anklopfen. Morgen wieder!':'Bitte gleich nochmal versuchen.')+'</p>');}
+ const r=await mk('klopf',{an:p.name});if(r&&r.neu)setTimeout(()=>r.neu.forEach(mkNeuErf),2200);try{if(r&&(r.ok||r.grund==='heute')){let o=JSON.parse(localStorage.getItem('mt-klopf2')||'{}');if(o.t!==berlinTagStr())o={t:berlinTagStr(),n:[]};o.n.push(p.name.toLowerCase());localStorage.setItem('mt-klopf2',JSON.stringify(o));}}catch(e){}klopfKnopf(p);
+ popup(r&&r.ok?'<div class="big klopfan">✊</div><h2>Klopf, klopf! 👋</h2><p>Du hast bei <b>'+esc(p.name)+'</b> angeklopft. Beim nächsten Besuch sieht '+esc(p.name)+', dass du da warst.</p>':'<div class="big">👋</div><h2>'+(r&&r.grund==='heute'?'Heute schon geklopft':r&&r.grund==='genug'?'Genug geklopft für heute':'Hat nicht geklappt')+'</h2><p>'+(r&&r.grund==='heute'?'Bei '+esc(p.name)+' hast du heute schon angeklopft. Morgen wieder!':r&&r.grund==='genug'?'Du kannst an 20 Hütten am Tag anklopfen. Morgen wieder!':'Bitte gleich nochmal versuchen.')+'</p>');}
 // ❤️ Likes: fremder Pass → liken/zurücknehmen; eigener Pass → erhaltene Likes ansehen
 const LIKEH=new Map();
 // Like-Symbol: rote Muschel in Herzform (Rillen strahlen vom Muschelschloss unten aus); voll = geliked, leer = noch nicht
@@ -2890,7 +2890,7 @@ function likeKnopf(p){const box=$('mpcardbox'),card=box&&box.querySelector('.mpc
  if(!mkClaim())fetch('/api/muscheln?likes='+encodeURIComponent(k)).then(r=>r.ok?r.json():null).then(r=>{if(r&&mpP===p&&el.isConnected)zeig(0,r.n);}).catch(()=>{});
  el.onclick=async ev=>{ev.stopPropagation();if(!mitmachen(MSHERZ(1,56),'Pass liken'))return;const a=LIKEH.get(k)||{hab:false,n:0},neu={hab:!a.hab,n:Math.max(0,a.n+(a.hab?-1:1))};LIKEH.set(k,neu);zeig(neu.hab,neu.n);if(neu.hab){el.classList.remove('lkpop');void el.offsetWidth;el.classList.add('lkpop');}
   const r=await mk('like',{an:p.name});if(r&&r.ok){LIKEH.set(k,r);zeig(r.hab,r.n);}else{LIKEH.set(k,a);zeig(a.hab,a.n);}};}
-function klopfKnopf(p){const b=$('mpklopf');if(!b)return;const me=mkClaim()&&mkMe();let heute=false;try{heute=localStorage.getItem('mt-klopf')===berlinTagStr();}catch(e){}
+function klopfKnopf(p){const b=$('mpklopf');if(!b)return;const me=mkClaim()&&mkMe();let heute=false;try{const o=JSON.parse(localStorage.getItem('mt-klopf2')||'{}');heute=!!p&&o.t===berlinTagStr()&&(o.n||[]).includes(p.name.toLowerCase());}catch(e){}
  b.hidden=!p||p.gb===SCH||!!(me&&me===p);/* bei jedem fremden Pass (Karte, Suche, Erkunden) */b.disabled=heute;b.textContent=heute?'👋 Heute schon angeklopft':'👋 Bei '+p.name+' anklopfen';b.onclick=()=>klopfen(p);}
 /* 🎁 14.12.: Muscheln verschenken – 1× am Tag 1, 5 oder 10 🐚 an einen Bewohner */
 function schenkKnopf(p){const b=$('mpschenk');if(!b)return;const me=mkClaim()&&mkMe();let heute=false;try{heute=localStorage.getItem('mt-schenk')===berlinTagStr();}catch(e){}
