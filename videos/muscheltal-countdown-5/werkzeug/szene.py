@@ -19,7 +19,7 @@ HELP='const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .6
 BASE='    .bgx { position:absolute; inset:0; background:radial-gradient(circle at 50% 30%,#1aa3a8 0,#0b6f86 40%,#07405e 75%,#052a44 100%); }\n    .tpalm { position:absolute; font-size:620px; line-height:1; filter:brightness(0); opacity:.16; }\n    .twv { position:absolute; left:-200px; right:-200px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }\n    .tsun { position:absolute; left:50%; top:330px; width:900px; height:900px; margin-left:-450px; border-radius:50%; background:radial-gradient(rgba(255,214,120,.22),rgba(255,214,120,0) 65%); }\n    .ray { position:absolute; left:-460px; top:-40px; width:2000px; height:2000px; background:repeating-conic-gradient(from 0deg,rgba(255,240,190,.06) 0 9deg,rgba(255,240,190,0) 9deg 22deg); border-radius:50%; }\n    .stars { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.28) 3px,transparent 4px),radial-gradient(rgba(190,255,250,.22) 2px,transparent 3px); background-size:120px 150px,170px 90px; background-position:0 0,40px 30px; }\n    .cf { position:absolute; top:-60px; border-radius:3px; opacity:.95; }\n    .fw { position:absolute; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; opacity:0; }\n    .bn { position:absolute; left:0; right:0; margin:0 auto; top:270px; width:fit-content; max-width:960px; padding:18px 44px 24px; border-radius:30px; background:linear-gradient(135deg,#ff4f8b,#ff9f1c); color:#fff; font:400 64px/1.05 "Lilita One",sans-serif; text-align:center; white-space:nowrap; box-shadow:0 0 0 7px #fff,0 18px 50px rgba(0,0,0,.45); opacity:0; }\n    .bn.g { background:linear-gradient(135deg,#1fc46b,#17b3a3); } .bn.p { background:linear-gradient(135deg,#7b5cff,#e8467c); } .bn.y { background:linear-gradient(135deg,#ffb300,#ff6a00); }\n'
 D=dict(L={k:[st(k),en(k)] for k in L},nacht=w('L1','über'),geb=w('L1','gebaut'),ja=w('L1','ja'),hanna=st('L2'),bub=w('L2','bubble'),
  noch=w('L3','noch'),tage=w('L3','tage'),spiel=w('L3','spiel'),dom=w('L3','muscheltal'),vt=w('L4','vorteile'),drei=w('L4','drei'),
- g1=st('L6'),g2=st('L8'),g3=st('L10'),samm=w('L11','gesammelt'),stk=st('L12'),fis=st('L13'),erf=w('L14','fünfzig'),erf2=w('L14','erfolge'),wer=st('L15'),
+ g1=st('L6'),g2=st('L8'),g3=st('L10'),samm=w('L11','gesammelt'),stk=st('L12'),fis=st('L13'),erf=w('L14','fünfzig'),erf2=w('L14','erfolge'),rang=st('L15'),rl=w('L15','ranglisten'),wer=w('L15','wer'),nr=w('L15','nummer'),
  nv=st('L16'),hot=w('L16','hotel'),lei=w('L16','leitung'),ster=w('L17','sterne'),schr=w('L17','schreib'),komm=w('L17','kommentare'),end=en('L17'))
 def reel(rid,win):
     names=[n for n in rnd.sample(R,20) if n!=win][:18]+[win]
@@ -35,7 +35,10 @@ FSH=['🐟','🐠','🐡','🦀','🦑','🐙']
 MED=['🏆','🥇','🎖️','🏅','⭐','👑']
 COLL=('<div id="s01-p0" class="pn" style="top:420px"><b>🧩 STICKER-ALBUM</b><div class="row">'+''.join(f'<span class="stk" id="s01-k{k}" style="transform:rotate({(-8,6,-4,9,-6,5,-9,7,-3)[k]}deg)">{e}</span>' for k,e in enumerate(STK[:6]))+'</div></div>'
  +'<div id="s01-p1" class="pn" style="top:780px"><b>🎣 FISCH-ALBUM</b><div class="row">'+''.join(f'<span class="fsh" id="s01-f{k}">{e}</span>' for k,e in enumerate(FSH))+'</div></div>'
- +'<div id="s01-p2" class="pn" style="top:1140px"><b>🏅 <span id="s01-cnt">0</span>+ ERFOLGE</b><div class="row">'+''.join(f'<span class="med" id="s01-m{k}">{e}</span>' for k,e in enumerate(MED))+'</div></div>')
+ +'<div id="s01-p2" class="pn" style="top:1140px"><b>🏅 <span id="s01-cnt">0</span>+ ERFOLGE</b><div class="row">'+''.join(f'<span class="med" id="s01-m{k}">{e}</span>' for k,e in enumerate(MED))+'</div></div>'
+ +'<div id="s01-rk" class="rk"><div class="tabs"><span id="s01-t0">🐚 Muscheln</span><span id="s01-t1">🏅 Erfolge</span><span id="s01-t2">🔴 LIVE</span></div>'
+ +''.join(f'<div class="pod" id="s01-po{k}" style="left:{x}px;height:{h}px;background:{c}"><div class="av" id="s01-av{k}">❓<em>{m}</em></div><b>{n}</b></div>' for k,(x,h,c,m,n) in enumerate([(30,250,'linear-gradient(#d7dde8,#9aa6b8)','🥈','2'),(330,380,'linear-gradient(#ffe26b,#f4a81d)','🥇','1'),(630,180,'linear-gradient(#f0b27a,#c47a3a)','🥉','3')]))
+ +'<div class="krone" id="s01-kr">👑</div></div>')
 COLS=['#ffd43b','#ff4f8b','#4fd1ff','#7bff7a','#b98cff','#ff9f1c','#ffffff']
 CF='';CFJ=[]
 for i in range(30):
@@ -96,8 +99,16 @@ __BASE__
     .stk { display:inline-block; width:128px; height:128px; border-radius:24px; background:#fff; font-size:84px; line-height:128px; box-shadow:0 0 0 5px #ff4f8b,0 8px 0 rgba(0,0,0,.3); opacity:0; }
     .fsh { display:inline-block; width:128px; height:128px; border-radius:50%; background:radial-gradient(#5fd8ff,#1a7bd6); font-size:84px; line-height:128px; box-shadow:0 0 0 5px #fff; opacity:0; }
     .med { display:inline-block; width:128px; height:128px; border-radius:50%; background:radial-gradient(#ffe98a,#f4a81d); font-size:80px; line-height:128px; box-shadow:0 0 0 5px #fff,0 0 30px rgba(255,212,59,.8); opacity:0; }
+    .rk { position:absolute; left:70px; right:70px; top:420px; height:1030px; border-radius:40px; background:#1b0f47; box-shadow:0 0 0 6px #ffd43b,0 0 60px rgba(123,92,255,.6),0 18px 40px rgba(0,0,0,.5); opacity:0; overflow:hidden; }
+    .rk .tabs { position:absolute; left:0; right:0; top:34px; display:flex; justify-content:center; gap:16px; }
+    .rk .tabs span { padding:10px 26px 16px; border-radius:999px; background:rgba(255,255,255,.12); color:#fff; font:400 44px "Lilita One",sans-serif; white-space:nowrap; }
+    .pod { position:absolute; bottom:0; width:280px; border-radius:24px 24px 0 0; text-align:center; transform-origin:50% 100%; }
+    .pod b { display:block; margin-top:60px; font:400 130px/1 "Lilita One",sans-serif; color:rgba(255,255,255,.9); text-shadow:0 6px 0 rgba(0,0,0,.2); }
+    .av { position:absolute; left:50%; top:-220px; width:180px; height:180px; margin-left:-90px; border-radius:50%; background:#fff; font-size:100px; line-height:180px; box-shadow:0 0 0 7px #ffd43b; }
+    .av em { position:absolute; right:-20px; bottom:-14px; font-size:70px; line-height:1; font-style:normal; }
+    .krone { position:absolute; left:50%; top:225px; margin-left:-60px; font-size:120px; line-height:1; opacity:0; }
     .rod { position:absolute; right:110px; top:740px; font-size:120px; line-height:1; opacity:0; }
-    .wsa { position:absolute; left:50%; top:1500px; padding:14px 46px 22px; border-radius:30px; background:linear-gradient(135deg,#ff4f8b,#ff9f1c); color:#fff; font:400 80px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff,0 18px 44px rgba(0,0,0,.45); opacity:0; }
+    .wsa { position:absolute; left:50%; top:1530px; padding:14px 46px 22px; border-radius:30px; background:linear-gradient(135deg,#ff4f8b,#ff9f1c); color:#fff; font:400 80px "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 7px #fff,0 18px 44px rgba(0,0,0,.45); opacity:0; }
     .htc { position:absolute; left:90px; right:90px; top:440px; height:640px; border-radius:44px; overflow:hidden; background:linear-gradient(135deg,#1f8f9a,#38c6c0); box-shadow:0 0 0 8px #ffd43b,0 0 90px rgba(255,212,59,.45),0 26px 60px rgba(0,0,0,.55); text-align:center; opacity:0; }
     .htc i { display:block; margin-top:50px; font-size:250px; line-height:1; font-style:normal; }
     .htc b { display:block; margin-top:20px; font:400 84px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.25); white-space:nowrap; }
@@ -134,8 +145,9 @@ __BASE__
       __DRAW__
       <div id="s01-b3" class="bn p">🏅 AB SONNTAG: SAMMELN!</div>
       __COL__
+      <div id="s01-b7" class="bn y">🏆 RANGLISTEN!</div>
       <div id="s01-rod" class="rod">🎣</div>
-      <div id="s01-wsa" class="wsa">🤔 WER SCHAFFT ALLE?</div>
+      <div id="s01-wsa" class="wsa">🥇 WER WIRD NR. 1?</div>
       <div id="s01-b4" class="bn y">📺 NÄCHSTES VIDEO</div>
       <div id="s01-htc" class="htc"><i>🏨</i><b>HOTEL SANDKORN</b><span>🎰 Verlosung: 👑 LEITUNG</span></div>
       <div class="sx" id="s01-sx"><s>⭐</s><s>⭐</s><s>⭐</s><s>⭐</s><s>⭐</s></div>
@@ -226,7 +238,7 @@ __BASE__
         OUT("#s01-d" + k, nx); OUT("#s01-gw" + k, nx); });
       BOB("#s01-b2", D.drei + .3, D.L.L11[0]); OUT("#s01-b2", D.L.L11[0]);
       // Sammeln
-      SLAM("#s01-b3", D.L.L11[0] + .03); FLASH(D.L.L11[0], .25); BOB("#s01-b3", D.L.L11[0] + .4, D.nv);
+      SLAM("#s01-b3", D.L.L11[0] + .03); FLASH(D.L.L11[0], .25); BOB("#s01-b3", D.L.L11[0] + .4, D.rang); OUT("#s01-b3", D.rang); SLAM("#s01-b7", D.rang + .03); BOB("#s01-b7", D.rang + .4, D.nv); FLASH(D.rang, .2);
       [0,1,2].forEach(k => tl.fromTo("#s01-p" + k, { opacity: 0, x: k % 2 ? 300 : -300 }, { opacity: 1, x: 0, duration: .3, ease: "back.out(1.8)" }, [D.samm - .1, D.fis - .15, D.L.L14[0] - .05][k]));
       [0,1,2,3,4,5].forEach(k => { tl.fromTo("#s01-k" + k, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .18, ease: "back.out(2.5)" }, D.stk + k * .2);
         tl.fromTo("#s01-k" + k, { y: 0 }, { y: -12, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.fis + k * .06); });
@@ -239,9 +251,17 @@ __BASE__
         tl.fromTo("#s01-m" + k, { scale: 1 }, { scale: 1.12, duration: .25, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, D.erf2 + k * .05); });
       const ERFZ = { v: 0 }; tl.fromTo(ERFZ, { v: 0 }, { v: 50, duration: D.erf2 - D.L.L14[0] + .2, ease: "power2.out", onUpdate: () => { const e = document.getElementById("s01-cnt"); if (e) e.textContent = Math.round(ERFZ.v); } }, D.L.L14[0] + .1);
       FLASH(D.erf2, .25); FIRE(5, D.erf2); BURST(D.erf2, "1300px");
+      ["#s01-p0","#s01-p1","#s01-p2"].forEach(s => OUT(s, D.rang));
+      tl.fromTo("#s01-rk", { opacity: 0, scale: .85, y: 120 }, { opacity: 1, scale: 1, y: 0, duration: .35, ease: "back.out(1.7)" }, D.rang);
+      [0,1,2].forEach(k => { tl.fromTo("#s01-t" + k, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .25, ease: "back.out(2)" }, D.rang + .15 + k * .1);
+        tl.fromTo("#s01-t" + k, { background: "rgba(255,255,255,.12)" }, { background: "rgba(255,79,139,.9)", duration: .15, yoyo: true, repeat: 1, immediateRender: false }, D.rl + k * .3); });
+      [[2,.0],[0,.15],[1,.3]].forEach(([k, d]) => { tl.fromTo("#s01-po" + k, { scaleY: 0 }, { scaleY: 1, duration: .45, ease: "back.out(1.6)" }, D.rl + d);
+        tl.fromTo("#s01-av" + k, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(3)" }, D.rl + d + .3);
+        tl.fromTo("#s01-av" + k, { rotation: 0 }, { rotation: 10, duration: .2, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, D.wer + k * .05); });
+      tl.fromTo("#s01-kr", { opacity: 0, y: -120, rotation: -30 }, { opacity: 1, y: 0, rotation: 0, duration: .35, ease: "bounce.out" }, D.nr - .1); FIRE(1, D.nr); BURST(D.nr, "700px");
       tl.fromTo("#s01-wsa", { opacity: 0, xPercent: -50, scale: 2.2, rotation: -5 }, { opacity: 1, xPercent: -50, scale: 1, rotation: -5, duration: .25, ease: "back.out(2.5)" }, D.wer);
       SHAKE(D.wer); FLASH(D.wer, .3); tl.fromTo("#s01-wsa", { scale: 1 }, { scale: 1.07, duration: .2, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, D.wer + .3);
-      ["#s01-b3","#s01-p0","#s01-p1","#s01-p2","#s01-wsa"].forEach(s => OUT(s, D.nv));
+      ["#s01-b7","#s01-rk","#s01-wsa"].forEach(s => OUT(s, D.nv));
       // Nächstes Video: Hotel-Leitung + Bewertung
       SLAM("#s01-b4", D.nv + .03); FLASH(D.nv, .25); BOB("#s01-b4", D.nv + .4, D.end + .5);
       tl.fromTo("#s01-htc", { opacity: 0, y: 200, rotation: 4 }, { opacity: 1, y: 0, rotation: 0, duration: .4, ease: "back.out(1.6)" }, D.hot - .3);

@@ -8,7 +8,7 @@
 🛒 Team Meerkauf: @t.hnvr00
 Glückwunsch! 🥳
 
-🏅 Ab Sonntag wird gesammelt: Sticker von jedem Ort 🧩 Fische beim Angeln 🎣 und über 50 Erfolge 🏆 Wer schafft alle?
+🏅 Ab Sonntag wird gesammelt: Sticker von jedem Ort 🧩 Fische beim Angeln 🎣 und über 50 Erfolge 🏅 Dazu Ranglisten 🏆 Wer wird die Nummer 1?
 
 📺 Im nächsten Video: Verlosung der Leitung vom Hotel Sandkorn 🏨
 ⭐ Wie viele Sterne gibst du dem Hotel? Schreib deine Bewertung in die Kommentare 👇

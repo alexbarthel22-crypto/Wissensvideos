@@ -1,5 +1,5 @@
 {
- "duration": 42.08,
+ "duration": 44.179,
  "lines": [
   {
    "scene": "s01",
@@ -748,33 +748,73 @@
    "id": "L15",
    "words": [
     {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 33.562,
+     "end": 33.796
+    },
+    {
+     "display": "dazu",
+     "spoken": "dazu",
+     "color": null,
+     "group": 0,
+     "start": 33.796,
+     "end": 34.246
+    },
+    {
+     "display": "Ranglisten:",
+     "spoken": "Ranglisten:",
+     "color": null,
+     "group": 0,
+     "start": 34.246,
+     "end": 34.955
+    },
+    {
      "display": "Wer",
      "spoken": "Wer",
      "color": null,
      "group": 0,
-     "start": 33.562,
-     "end": 33.764
+     "start": 35.089,
+     "end": 35.319
     },
     {
-     "display": "schafft",
-     "spoken": "schafft",
+     "display": "wird",
+     "spoken": "wird",
      "color": null,
      "group": 0,
-     "start": 33.764,
-     "end": 33.995
+     "start": 35.319,
+     "end": 35.556
     },
     {
-     "display": "alle?",
-     "spoken": "alle?",
+     "display": "die",
+     "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 33.995,
-     "end": 34.384
+     "start": 35.556,
+     "end": 35.786
+    },
+    {
+     "display": "Nummer",
+     "spoken": "Nummer",
+     "color": null,
+     "group": 0,
+     "start": 35.786,
+     "end": 36.245
+    },
+    {
+     "display": "eins?",
+     "spoken": "eins?",
+     "color": null,
+     "group": 0,
+     "start": 36.245,
+     "end": 36.482
     }
    ],
-   "spoken": "Wer schafft alle?",
+   "spoken": "Und dazu Ranglisten: Wer wird die Nummer eins?",
    "start": 33.562,
-   "end": 34.384
+   "end": 36.482
   },
   {
    "scene": "s01",
@@ -785,85 +825,85 @@
      "spoken": "Im",
      "color": null,
      "group": 0,
-     "start": 34.58,
-     "end": 34.77
+     "start": 36.679,
+     "end": 36.868
     },
     {
      "display": "nächsten",
      "spoken": "nächsten",
      "color": null,
      "group": 0,
-     "start": 34.77,
-     "end": 35.177
+     "start": 36.868,
+     "end": 37.275
     },
     {
      "display": "Video",
      "spoken": "Video",
      "color": null,
      "group": 0,
-     "start": 35.177,
-     "end": 35.562
+     "start": 37.275,
+     "end": 37.661
     },
     {
      "display": "verlose",
      "spoken": "verlose",
      "color": null,
      "group": 0,
-     "start": 35.562,
-     "end": 36.137
+     "start": 37.661,
+     "end": 38.236
     },
     {
      "display": "ich",
      "spoken": "ich",
      "color": null,
      "group": 0,
-     "start": 36.137,
-     "end": 36.334
+     "start": 38.236,
+     "end": 38.432
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 36.334,
-     "end": 36.53
+     "start": 38.432,
+     "end": 38.629
     },
     {
      "display": "Leitung",
      "spoken": "Leitung",
      "color": null,
      "group": 0,
-     "start": 36.53,
-     "end": 36.93
+     "start": 38.629,
+     "end": 39.029
     },
     {
      "display": "vom",
      "spoken": "vom",
      "color": null,
      "group": 0,
-     "start": 36.93,
-     "end": 37.127
+     "start": 39.029,
+     "end": 39.225
     },
     {
      "display": "Hotel",
      "spoken": "Hotel",
      "color": null,
      "group": 0,
-     "start": 37.127,
-     "end": 37.512
+     "start": 39.225,
+     "end": 39.611
     },
     {
      "display": "Sandkorn!",
      "spoken": "Sandkorn!",
      "color": null,
      "group": 0,
-     "start": 37.512,
-     "end": 37.92
+     "start": 39.611,
+     "end": 40.018
     }
    ],
    "spoken": "Im nächsten Video verlose ich die Leitung vom Hotel Sandkorn!",
-   "start": 34.58,
-   "end": 37.92
+   "start": 36.679,
+   "end": 40.018
   },
   {
    "scene": "s01",
@@ -874,109 +914,109 @@
      "spoken": "Wie",
      "color": null,
      "group": 0,
-     "start": 38.116,
-     "end": 38.267
+     "start": 40.214,
+     "end": 40.365
     },
     {
      "display": "viele",
      "spoken": "viele",
      "color": null,
      "group": 0,
-     "start": 38.267,
-     "end": 38.562
+     "start": 40.365,
+     "end": 40.661
     },
     {
      "display": "Sterne",
      "spoken": "Sterne",
      "color": null,
      "group": 0,
-     "start": 38.562,
-     "end": 38.863
+     "start": 40.661,
+     "end": 40.962
     },
     {
      "display": "gibst",
      "spoken": "gibst",
      "color": null,
      "group": 0,
-     "start": 38.863,
-     "end": 39.025
+     "start": 40.962,
+     "end": 41.123
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 0,
-     "start": 39.025,
-     "end": 39.17
+     "start": 41.123,
+     "end": 41.268
     },
     {
      "display": "dem",
      "spoken": "dem",
      "color": null,
      "group": 0,
-     "start": 39.17,
-     "end": 39.321
+     "start": 41.268,
+     "end": 41.419
     },
     {
      "display": "Hotel?",
      "spoken": "Hotel?",
      "color": null,
      "group": 0,
-     "start": 39.321,
-     "end": 39.616
+     "start": 41.419,
+     "end": 41.714
     },
     {
      "display": "Schreib",
      "spoken": "Schreib",
      "color": null,
      "group": 0,
-     "start": 39.75,
-     "end": 39.929
+     "start": 41.848,
+     "end": 42.028
     },
     {
      "display": "deine",
      "spoken": "deine",
      "color": null,
      "group": 0,
-     "start": 39.929,
-     "end": 40.237
+     "start": 42.028,
+     "end": 42.336
     },
     {
      "display": "Bewertung",
      "spoken": "Bewertung",
      "color": null,
      "group": 0,
-     "start": 40.237,
-     "end": 40.709
+     "start": 42.336,
+     "end": 42.807
     },
     {
      "display": "in",
      "spoken": "in",
      "color": null,
      "group": 0,
-     "start": 40.709,
-     "end": 40.86
+     "start": 42.807,
+     "end": 42.958
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 40.86,
-     "end": 41.017
+     "start": 42.958,
+     "end": 43.115
     },
     {
      "display": "Kommentare!",
      "spoken": "Kommentare!",
      "color": null,
      "group": 0,
-     "start": 41.017,
-     "end": 41.634
+     "start": 43.115,
+     "end": 43.732
     }
    ],
    "spoken": "Wie viele Sterne gibst du dem Hotel? Schreib deine Bewertung in die Kommentare!",
-   "start": 38.116,
-   "end": 41.634
+   "start": 40.214,
+   "end": 43.732
   }
  ]
 }

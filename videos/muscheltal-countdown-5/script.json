@@ -101,7 +101,7 @@
     },
     {
      "id": "L15",
-     "text": "Wer schafft alle?",
+     "text": "Und dazu Ranglisten: Wer wird die Nummer eins?",
      "pause": 0.1
     },
     {
@@ -221,7 +221,7 @@
     },
     {
      "name": "zap-sting",
-     "at": "L15:Wer",
+     "at": "L15:Ranglisten:",
      "volume": 0.35
     },
     {
@@ -238,6 +238,11 @@
      "name": "fs_pop",
      "at": "L17:Kommentare",
      "volume": 0.35
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L15:Nummer",
+     "volume": 0.45
     }
    ]
   }
