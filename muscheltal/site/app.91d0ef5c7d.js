@@ -2384,8 +2384,8 @@ document.addEventListener('visibilitychange',()=>{const t=$('stktoast');if(t&&!d
 const STKK=()=>({kokosbad:KBAD,coast:KMODE,kokos:KCLUB,cococare:KDROG,gaming:KGAME,katzencafe:KCAT,friseur:KFRIS}),STKKI={kiosk:'ko',boba:'bo',pizza:'po'};
 const STKZC=new Map();/* ⚡ Zielpunkte der Orte ändern sich nicht – 30 s merken statt alle 0,7 s neu suchen */
 function stkDrin(id){const x=WK.x,y=WK.y;let z=null;const zc=STKZC.get(id),jetzt=performance.now();if(zc&&jetzt-zc.t<30000)z=zc.z;else{try{z=mkZiel2(id);}catch(e){}STKZC.set(id,{z,t:jetzt});}
- const g=(z&&z.g)||GEB.find(q=>q.typ===id);if(g&&g.x0!=null)return x>g.x0-3&&x<g.x1+3&&y>g.y0-6&&y<g.y1+4;
- {let o=null;try{o=STKK()[id];}catch(e){}if(o&&exDa(o))return Math.abs(x-o.cx)<=o.hw+2&&y>=o.cy-o.hh-6&&y<=o.cy+o.hh+4;}
+ const g=(z&&z.g)||GEB.find(q=>q.typ===id);if(g&&g.x0!=null)return x>g.x0&&x<g.x1&&y>g.y0+4&&y<g.y1+4;/* 15.12.: nur auf dem Gelände – nicht vom Weg hinter oder neben dem Grundstück */
+ {let o=null;try{o=STKK()[id];}catch(e){}if(o&&exDa(o))return Math.abs(x-o.cx)<=o.hw&&y>=o.cy-o.hh+4&&y<=o.cy+o.hh+4;}
  if(id==='cocobay'&&typeof KBAR!=='undefined'){const ly=y-KBAR.cy;return Math.abs(x-KBAR.cx)<=KBAR.hw+2&&ly>-6&&ly+4.4<KBAR.dep+2;}
  if(STKKI[id])return Math.abs(x-(KI.x+KI[STKKI[id]]))<20&&Math.abs(y-KI.cy)<KI.H+2;
  return !!z&&Math.hypot(x-z.x,y-z.y)<=(z.r||5)*2+8;}
