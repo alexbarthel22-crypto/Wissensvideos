@@ -494,6 +494,8 @@ async function liveErf(store, nm) { return (await store.get("live/" + nm)) ? awa
 // die Rangliste soll aber sofort da sein
 let RANGC = { t: 0, d: null };
 // 🏅 Erfolge-Rangliste: verschiedene Erfolge je beanspruchtem Namen (Server- und Browser-Erfolge, jeder einmal), 60 s zwischengespeichert
+// alle Angelstellen (0 Haupt-Insel, 1 Kokos-Küste, 2 Sunken Pearl, 3 Weltenbaum) – für „Petri Heil"; bei neuer Angelstelle hier ergänzen
+const ANGELSTELLEN = [0, 1, 2, 3];
 const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
 let ERFC = { t: 0, d: null };
 async function erfDaten(store) {
@@ -1024,7 +1026,7 @@ export default async (req) => {
       gr.best = alt.length ? Math.max(...alt) : null; gr.rekord = gr.best !== null && gr.cm > gr.best;
       if (gr.best === null || gr.cm > gr.best) { await Promise.all((await liste(store, pre)).map(k => store.delete(k))); await store.set(pre + gr.cm, String(Date.now())); } } catch (e) { gr = null; } }
     const erfNeu = [];
-    if (ok) { const B1 = await buch(store, nm); if ([0, 1, 2].every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
+    if (ok) { const B1 = await buch(store, nm); if (ANGELSTELLEN.every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
       if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
       if (gr && gr.stufe >= 3 && (await erfGib("RIESENFANG"))) erfNeu.push("RIESENFANG");
       if (B1.filter(e => e.art === "angeln").length >= 100 && (await erfGib("ANGELMARA"))) erfNeu.push("ANGELMARA");// 14.12.: „Angel-Marathon“ – 100 Fänge
