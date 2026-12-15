@@ -2,7 +2,8 @@
 // Ein Eintrag je Erfolg: Schlüssel "e/<name>/<ERFOLG>/<zeitstempel>" (kein Überschreiben, keine Wettläufe).
 import { getStore } from "@netlify/blobs";
 
-const ERLAUBT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT"]);
+// 15.12.: alle im Browser vergebenen Erfolge (wie ERF_CLIENT in muscheln.mjs) – sonst löscht der Abgleich sie wieder und sie kommen erneut
+const ERLAUBT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN"]);
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
 export default async (req) => {

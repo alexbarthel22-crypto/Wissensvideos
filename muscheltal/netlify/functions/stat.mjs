@@ -24,12 +24,12 @@ function sauber(d) {
     t0: zahl(d.t0, 4e12), dauer: zahl(d.dauer, 86400), sicht: zahl(d.sicht, 86400), geraet: ["handy", "tablet", "computer"].includes(d.geraet) ? d.geraet : "?",
     quelle: W.test(String(d.quelle || "")) ? String(d.quelle) : "?", seite: W.test(String(d.seite || "")) ? String(d.seite) : "?",
     bereiche: map(d.bereiche, 86400, 20), ereignisse: map(d.ereignisse, 1e4, 60), orte: map(d.orte, 86400, 60), heat: map(d.heat, 86400, 400),
-    ende: W.test(String(d.ende || "")) ? String(d.ende) : "", laden: zahl(d.laden, 6e4), fps: zahl(d.fps, 240), zoom: map(d.zoom, 86400, 10), konto: d.konto ? 1 : 0, neu: d.neu === 0 ? 0 : 1
+    ende: W.test(String(d.ende || "")) ? String(d.ende) : "", letzt: W.test(String(d.letzt || "")) ? String(d.letzt).slice(0, 40) : "", laden: zahl(d.laden, 6e4), fps: zahl(d.fps, 240), zoom: map(d.zoom, 86400, 10), konto: d.konto ? 1 : 0, neu: d.neu === 0 ? 0 : 1
   };
 }
 const add = (a, b) => { for (const [k, v] of Object.entries(b || {})) a[k] = (a[k] || 0) + v; return a; };
 function auswerten(S) {
-  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, trichter: {}, premium: {} };
+  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {} };
   const T = ["besuch", "suche", "pass_auf", "konto_auf", "erkunden", "aufgabe", "kauf"];
   for (const s of S) {
     // Neu geladen (gleicher Tab, F5/Neuladen) zählt nicht als neuer Besuch: Zeit, Bereiche, Orte usw. zählen mit, Besuch/Gerät/Quelle nicht
@@ -38,7 +38,11 @@ function auswerten(S) {
     if (!neu) continue;
     A.sitzungen++; add(A.seiten, { [s.seite || "start"]: 1 });
     A.dauer.push(s.sicht || s.dauer); add(A.geraet, { [s.geraet]: 1 }); add(A.quelle, { [s.quelle]: 1 });
-    if (s.ende) add(A.ende, { [s.ende]: 1 }); A.stunden[stunde(s.t0 || Date.now())]++; if (s.laden) A.laden.push(s.laden); A.konto += s.konto;
+    if (s.ende) add(A.ende, { [s.ende]: 1 }); A.stunden[stunde(s.t0 || Date.now())]++;
+    // 15.12.: Verlassen genauer – nach wie langer Zeit, letzte Aktion, Uhrzeit des Verlassens
+    { const dd = s.sicht || s.dauer, b = dd < 10 ? "unter 10 s" : dd < 30 ? "10–30 s" : dd < 60 ? "30–60 s" : dd < 180 ? "1–3 Min." : dd < 600 ? "3–10 Min." : "über 10 Min."; add(A.endeNach, { [b]: 1 }); add(A.endeLetzt, { [s.letzt || "(keine Aktion)"]: 1 }); A.endeStunde[stunde((s.t0 || Date.now()) + (s.dauer || 0) * 1000)]++; }
+    // Aktiv = mindestens eine echte Aktion (mehr als nur Seite geöffnet)
+    if (Object.keys(s.ereignisse || {}).some(k => k !== "besuch" && !k.startsWith("fehler"))) A.aktiv++; if (s.laden) A.laden.push(s.laden); A.konto += s.konto;
     if ((s.seite || "start") !== "start") continue;// Weg der Besucher und Premium-Weg nur für die Startseite
     const e = s.ereignisse || {}, hat = { besuch: 1, suche: e.suche, pass_auf: e.pass_auf, konto_auf: e.konto_auf, erkunden: e.erkunden_start || e.erkunden, aufgabe: e.aufgabe, kauf: e.kauf };
     for (const k of T) if (hat[k]) A.trichter[k] = (A.trichter[k] || 0) + 1;
@@ -77,7 +81,8 @@ async function echtgeld(tageN) {
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
   // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen
   if (!(await st.get("x/bereinigt/premium-1"))) { for (const k of await liste(st, "x/premium/")) await st.delete(k); await st.set("x/bereinigt/premium-1", String(Date.now())); }
-  E.entsperrt = (await liste(st, "x/premium/")).length;
+  // 15.12.: nur Entsperrungen im gewählten Zeitraum (vorher alle seit Beginn)
+  { const ks = await liste(st, "x/premium/"), v = await Promise.all(ks.map(k => st.get(k))); E.entsperrt = v.filter(t => (Number(t) || 0) >= ab).length; }
   E.liste.sort((a, b) => b.zeit - a.zeit); E.liste = E.liste.slice(0, 100);
   return E;
 }
@@ -132,7 +137,7 @@ export default async (req) => {
     }
     await store.set("x/bereinigt/testkauf-1", String(Date.now()));
   }
-  const u = new URL(req.url), tageN = Math.max(1, Math.min(60, Number(u.searchParams.get("tage")) || 7)), heute = tag();
+  const u = new URL(req.url), tageN = Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
   const alle = [];
   const tagListe = []; for (let i = tageN - 1; i >= 0; i--) tagListe.push(tag(Date.now() - i * 864e5));
@@ -147,8 +152,8 @@ export default async (req) => {
   }));
   tagListe.forEach((d, i) => { out.tage.push({ tag: d, ...ergeb[i] }); alle.push(ergeb[i]); });
   // Summe über den Zeitraum
-  const G = { sitzungen: 0, seiten: {}, sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, stunden: Array(24).fill(0), zoom: {}, konto: 0, trichter: {}, premium: {}, kurz: 0, lang: 0 };
-  for (const A of alle) { G.sitzungen += A.sitzungen; G.sicht += A.sicht; G.kurz += A.kurz; G.lang += A.lang; G.konto += A.konto; for (const k of ["geraet", "quelle", "bereiche", "ereignisse", "orte", "heat", "ende", "zoom", "trichter", "premium", "seiten"]) add(G[k], A[k] || {}); A.stunden.forEach((v, i) => G.stunden[i] += v); }
+  const G = { sitzungen: 0, seiten: {}, sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, kurz: 0, lang: 0 };
+  for (const A of alle) { G.sitzungen += A.sitzungen; G.sicht += A.sicht; G.kurz += A.kurz; G.lang += A.lang; G.konto += A.konto; G.aktiv += A.aktiv || 0; for (const k of ["geraet", "quelle", "bereiche", "ereignisse", "orte", "heat", "ende", "endeNach", "endeLetzt", "zoom", "trichter", "premium", "seiten"]) add(G[k], A[k] || {}); A.stunden.forEach((v, i) => G.stunden[i] += v); (A.endeStunde || []).forEach((v, i) => G.endeStunde[i] += v); }
   G.dauerSchnitt = G.sitzungen ? Math.round(G.sicht / G.sitzungen) : 0;
   out.gesamt = G;
   if (sp) { const [a, b] = await sp; out.spieler = a; out.echtgeld = b; }

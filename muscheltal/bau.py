@@ -729,12 +729,28 @@ def berufe(sauber, insel, out):
         if n.lower() in nr and bis_ok(bis):
             orte.setdefault("Muschelpalast" if beruf in ("Bürgermeisterin", "Bürgermeister", "Bürgermeister/in", "Palast-Leitung") else ort, []).append((beruf, n, bis))  # Ämter immer ganz oben (Palast)
     rang = {"Bürgermeisterin": 0, "Bürgermeister": 0, "Bürgermeister/in": 0, "Leitung": 1, "Palast-Leitung": 1}
-    teile = []
+    KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Golden Pearl"}
+    INSELN = [("Haupt-Insel", "🏝️"), ("Kokos-Küste", "🥥"), ("Sunken Pearl", "🫧"), ("Weltenbaum-Insel", "🌳")]
+    insel_von = lambda o: "Kokos-Küste" if o in KOKOS_ORTE else "Sunken Pearl" if o == "Sunken Pearl" else "Haupt-Insel"
+    gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
         li = "".join(f'<a class="p{" chef" if x[0] in rang else ""}" data-s="{H.escape((x[1] + " " + x[0]).lower())}" href="./?n={quote("@" + x[1])}"{f' data-bis="{x[2]}"' if x[2] else ""}><b>{H.escape("👑 " if x[0] == "Palast-Leitung" else "⭐ " if rang.get(x[0]) == 1 else "🎖️ " if rang.get(x[0]) == 0 else "")}@{H.escape(x[1])}</b><span>{H.escape(x[0])}{H.escape(" · bis Mo " + ".".join(str(int(t)) for t in reversed(x[2][:10].split("-")[1:])) + "." + (", " + str(int(x[2][11:13])) + " Uhr" if len(x[2]) > 10 else "")) if x[2] else ""}</span>{'<small class="zus">📜 Zu jedem Wochenanfang eine Amtshandlung</small>' if rang.get(x[0]) == 0 else ""}</a>' for x in leute)
-        teile.append(f'<section data-ort="{H.escape(ort.lower())}"><a class="ort" href="./?ort={quote(ort)}">{emo.get(ort, "📍")} {H.escape(ort)} <small>auf der Karte ansehen →</small></a><div class="pl">{li}</div></section>')
+        gruppen.setdefault(insel_von(ort), []).append(f'<section data-ort="{H.escape(ort.lower())}"><a class="ort" href="./?ort={quote(ort)}">{emo.get(ort, "📍")} {H.escape(ort)} <small>auf der Karte ansehen →</small></a><div class="pl">{li}</div></section>')
+    teile = []
+    for iname, iemo in INSELN:
+        if iname in gruppen:
+            n = sum(x.count('class="p') for x in gruppen[iname])
+            teile.append(f'<details class="ins"><summary>{iemo} {iname} <small>{len(gruppen[iname])} Orte · {n} Jobs</small></summary>' + "\n".join(gruppen[iname]) + '</details>')
     seite = head + "\n" + keep + """
+details.ins{margin-bottom:14px}
+details.ins>summary{list-style:none;cursor:pointer;background:var(--hib);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;font-size:22px;font-weight:900;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+details.ins>summary::-webkit-details-marker{display:none}
+details.ins>summary:after{content:"▾";margin-left:auto}
+details.ins[open]>summary:after{content:"▴"}
+details.ins>summary small{font-size:14px;opacity:.9}
+details.ins[open]>summary{margin-bottom:14px}
+details.ins[hidden]{display:none}
 .hint{background:#fff;border:3px dashed var(--ink);border-radius:18px;padding:14px;margin:4px 0 18px;font-weight:800;text-align:center}
 .hint a{color:var(--hib)}
 section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink)}
@@ -770,7 +786,7 @@ document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=
 <script>/* Suche: Berufe, Orte und Mitarbeiter (ohne @, Groß-/Kleinschreibung egal) */
 (()=>{const i=document.getElementById('bs'),x=document.getElementById('bx'),l=document.getElementById('bl');
  const f=()=>{const q=i.value.trim().toLowerCase().replace(/^@/,'');x.hidden=!q;let n=0;
-  document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.hidden=!k;n+=k;});l.hidden=n>0;};
+  document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q)g.open=k;});l.hidden=n>0;};
  i.addEventListener('input',f);x.onclick=()=>{i.value='';f();i.focus();};})();</script>
 </body>
 </html>
