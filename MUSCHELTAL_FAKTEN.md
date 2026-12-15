@@ -1024,7 +1024,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „Countdown – noch 5 Tage“ (15.12.)
 - Abstimmung (Umfrage-Kommentar, 100 % Ja): **@hanna_1233143 bekommt einen Bubble-Tea-Laden** – im Video „über Nacht gebaut“. ⚠️ Homepage-Aufgabe: Laden muss bis zum Posten/Spielstart wirklich existieren (sie arbeitet bisher im Team Boba Beach).
-- Verlosung (Python `secrets`, nur Bewohner ohne Job/Amt/Gebäude-Wohnort, ohne frühere Gewinner): **Team Kiosk Kunterbunt @n0t.antoniaa** (0:346), **Team Kokos-Bad @ophel_iaa** (1:564), **Team Meerkauf @t.hnvr00** (0:97). Noch nicht in `insel.json`.
+- Verlosung (Python `secrets`, nur Bewohner ohne Job/Amt/Gebäude-Wohnort, ohne frühere Gewinner): **Team Kiosk Kunterbunt @n0t.antoniaa** (0:346), **Team Kokos-Bad @ophel_iaa** (1:564), **Team Meerkauf @t.hnvr00** (0:97). ✅ Am 15.12. in insel.json eingetragen (Team).
 - Sammeln-Teaser: Sticker-Album (ein Sticker pro Ort), Fisch-Album (Angeln), „über 50 Erfolge“, danach Ranglisten (Muscheln, Erfolge, LIVE; Podest mit Fragezeichen, „Wer wird Nr. 1?“).
 - Versprochen fürs nächste Video: **Verlosung Leitung Hotel Sandkorn**; Zuschauer sollen Hotel-Bewertungen (Sterne) in die Kommentare schreiben.
 - Ohne Homepage-Aufnahmen (nur Grafiken), Musik: weihnachtliche Muschel-Tal-Musik (`winterherz_lang.mp3`), Hintergrund tropisch-türkis.
