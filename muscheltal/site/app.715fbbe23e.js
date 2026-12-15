@@ -1257,6 +1257,8 @@ const wbAt=(wx,wy)=>{const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=
 const wbNah=()=>WK.on&&Math.hypot(WK.x-(WBI.X+WBB.x),WK.y+4.4-(WBI.Y+WBB.y+6))<26;
 function wbTap(){if(!mitmachen('🌳','Weltenbaum'))return;if(!wbNah()){hinGehen('🌳','Der Weltenbaum','mit der Fähre zur Weltenbaum-Insel (ganz im Osten) und dort vor den Baum');return;}wbPop();}
 /* 15.12.: Beim Erkunden öffnet sich das Gieß-Fenster automatisch, sobald man vor dem Baum steht (1× pro Annäherung) */
+/* 15.12.: Angeln – Fenster öffnet sich automatisch an der Angelrute am Steg-Ende */
+let ANAUTO=-1;setInterval(()=>{let hit=-1;if(WK.on)for(let ai=0;ai<ANGELN.length;ai++){const g=ANGELN[ai];if(!g||!g.v.open)continue;const fx=WK.x-g.s[0],fy=WK.y+4.4-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u>g.L-9&&u<g.L+2&&Math.abs(w)<g.hw+6){hit=ai;break;}}if(hit>=0&&ANAUTO!==hit&&$('pg').hidden&&!document.hidden){ANAUTO=hit;angelTap(hit);}else if(hit<0)ANAUTO=-1;},400);
 let WBAUTO=false;setInterval(()=>{const n=wbNah();if(n&&!WBAUTO&&$('pg').hidden&&!document.hidden){WBAUTO=true;wbTap();}else if(!n)WBAUTO=false;},400);
 async function wbPop(){let d=wbD();if(!d){await new Promise(r=>setTimeout(r,400));d=wbD();}const g=d||{gesamt:0,ab:0,ziel:100,heute:0,ich:false},von=g.gesamt-(g.ab||0),bis=g.ziel?g.ziel-(g.ab||0):0,pr=bis?Math.max(3,Math.min(100,von/bis*100)):100;
  const NAM=['ein kleiner Samen','ein Keimling','ein Setzling','ein junger Baum','ein blühender Baum'][Math.min(4,g.stufe|0)];
