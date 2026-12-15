@@ -6046,7 +6046,10 @@ function guests(c,g,nl,z,OUT){const S2=SEATS[g.typ];if(!S2||z*S<=8)return;const 
 const imSpiel=p=>WK.on&&WK.me===p;
 const teamOf=g=>PEOPLE.filter(p=>p.ort===g.name&&!imSpiel(p)&&(p.gb===g||(p.p&&!p.home&&!p.wait)));
 function teamPos(g,p){if(g.typ==='nagel')return{x:g.cx+NAX[NAGEL_HAND[p.name.toLowerCase()]==='✋'?1:0],y:g.cy-2.2};const T2=teamOf(g),k=Math.max(0,T2.indexOf(p)),n=T2.length;if(g.typ==='doener')return{x:g.cx+[-21.5,-8.5,-1.5][k%3],y:g.cy-6};if(g.typ==='strandbar')return{x:g.sea-30*g.dir+(k-(n-1)/2)*9*g.dir,y:g.cy-3};if(g.typ==='werkstatt')return{x:g.cx-4.6+k*10.6,y:g.cy+6};return kioPos(g,k);}
-function crew(c,g,z,d){if(z*S<=8)return;const col=g.typ==='doener'?'#e8433c':g.typ==='strandbar'?'#0fa3a8':(TEAMCOL[g.typ]||'#0fa3a8');for(const p of teamOf(g)){const tp=teamPos(g,p),L=p.LC||(p.LC={...look(p.k),shirt:col});c.save();c.translate((tp.x-g.cx)*d,tp.y-g.cy);person(c,L,0,true,0);c.scale(L.h,L.h);c.fillStyle='#fff';c.beginPath();c.roundRect(-1.2,-1.6,2.4,2.8,.5);c.fill();c.fillStyle=col;c.fillRect(-.5,-1.1,1,.25);c.restore();TAPS.push([tp.x,tp.y,p]);}}/* antippbar (Pass öffnen) */
+function crew(c,g,z,d){if(z*S<=8)return;const col=g.typ==='doener'?'#e8433c':g.typ==='strandbar'?'#0fa3a8':(TEAMCOL[g.typ]||'#0fa3a8');for(const p of teamOf(g)){const tp=teamPos(g,p);crewOne(c,g,p,tp,col,d);TAPS.push([tp.x,tp.y,p]);}}
+function crewOne(c,g,p,tp,col,d){const L=p.LC||(p.LC={...look(p.k),shirt:col});c.save();c.translate((tp.x-g.cx)*d,tp.y-g.cy);person(c,L,0,true,0);c.scale(L.h,L.h);c.fillStyle='#fff';c.beginPath();c.roundRect(-1.2,-1.6,2.4,2.8,.5);c.fill();c.fillStyle=col;c.fillRect(-.5,-1.1,1,.25);c.restore();}
+/* Perspektive: Team-Figuren, die weiter vorne stehen als die eigene Figur, wieder davor zeichnen (Tierheim, Hotel) */
+function crewFront(c,x,y,tn){if(S*cam.z<=8)return;for(const g of GEB){if(g.typ!=='tierheim'&&g.typ!=='hotel')continue;if(Math.abs(x-g.cx)>45||Math.abs(y-g.cy)>40)continue;const col=TEAMCOL[g.typ]||'#0fa3a8';for(const p of teamOf(g)){const tp=teamPos(g,p);if(tp.y<=y+.3||tp.y-y>16||Math.abs(tp.x-x)>12)continue;tintDraw(c,tn,tp.x-7,tp.y-15,tp.x+7,tp.y+6.5,o=>{o.save();o.translate(g.cx,g.cy);crewOne(o,g,p,tp,col,1);o.restore();});}}}/* antippbar (Pass öffnen) */
 function boatS(c,x,y){c.fillStyle='#8a5a2b';c.beginPath();c.moveTo(x-6,y-2);c.lineTo(x+5,y-2);c.lineTo(x+7,y);c.lineTo(x+5,y+2);c.lineTo(x-6,y+2);c.closePath();c.fill();c.fillStyle='#fff';c.fillRect(x-4,y-1,7,.6);}
 function litShape(c,q,win){const x=q.p.x,y=q.p.y;c.beginPath();
  if(q.isl.i===1){c.moveTo(x-1.4,y+6.6);c.lineTo(x-1.4,y+3.4);c.arc(x,y+3.4,1.4,Math.PI,0);c.lineTo(x+1.4,y+6.6);c.closePath();if(win&&q.win){c.moveTo(x+5.65,y+.4);c.arc(x+4.6,y+.4,1.05,0,TAU);}}
@@ -7249,6 +7252,7 @@ function drawWalker(c,z){if(!WK.on)return;const L=WK.L,x=WK.x,y=WK.y;
  signOver(c,x,y,nightLevel());
  /* Perspektive: Passanten, die weiter vorne stehen (Füße tiefer) und die eigene Figur überlappen, wieder davor zeichnen */
  if(FIGS.length){const tn=nightLevel();drawMover.re=1;try{for(const [w,fx,fy,dir,vert,mode] of FIGS){if(fy<=y+.3||fy-y>16||Math.abs(fx-x)>12)continue;tintDraw(c,tn,fx-7,fy-15,fx+7,fy+6.5,o=>drawMover(o,{...w,noOcc:1},fx,fy,dir,vert,mode));}}finally{drawMover.re=0;}}
+ try{crewFront(c,x,y,nightLevel());}catch(e){}
  // vor einer Theke: eigenes Namensschild unter die Füße, damit es keine Gesichter des Teams dahinter verdeckt
  const vorTheke=TAPS.some(t=>t[2]&&t[2].ort&&t[2]!==WK.me&&Math.abs(t[0]-x)<13&&t[1]<y-1&&t[1]>y-18);
  NAMES.push([(WK.me?WK.me.name:'Du')+' (du)',x,vorTheke?y+8.5:y-(WK.mode==='moped'?13:12)*L.h,'#e8467c']);}
