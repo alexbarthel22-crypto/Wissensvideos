@@ -2904,7 +2904,7 @@
       "wert": "polarlicht",
       "icon": "🏠",
       "preis": 0,
-      "cent": 499,
+      "cent": 399,
       "sonder": true
     },
     {
@@ -2916,7 +2916,7 @@
       "wert": "scooter|polarlicht",
       "icon": "🛴",
       "preis": 0,
-      "cent": 499,
+      "cent": 399,
       "sonder": true
     },
     {
@@ -2928,7 +2928,7 @@
       "wert": "kristallkrone|polarlicht",
       "icon": "👑",
       "preis": 0,
-      "cent": 499,
+      "cent": 399,
       "sonder": true
     },
     {
@@ -2940,7 +2940,7 @@
       "wert": "polarlicht",
       "icon": "🖼️",
       "preis": 0,
-      "cent": 499,
+      "cent": 399,
       "sonder": true
     },
     {
@@ -2952,7 +2952,7 @@
       "wert": "wellen|polarlicht",
       "icon": "💇",
       "preis": 0,
-      "cent": 499,
+      "cent": 399,
       "sonder": true
     },
     {
@@ -2964,7 +2964,7 @@
       "wert": "robbe|11",
       "icon": "🦭",
       "preis": 0,
-      "cent": 499,
+      "cent": 399,
       "sonder": true
     }
   ]

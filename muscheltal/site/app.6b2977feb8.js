@@ -6976,11 +6976,10 @@ function thZeig(){const e=$('thpage');if(!e||e.hidden)return;const d=MK.d,ids=(T
  let h='<a class="mkback" href="#" id="thback">← Zur Karte</a><div class="thkopf"><div class="thlogo">🐾</div><div><h1>Tierheim Pfotenkuss</h1><div class="mktag">Gib einem Tier ein Zuhause – es läuft beim Erkunden hinter dir her</div></div></div>';
  if(mkClaim()&&d)h+='<div class="mkbox thhero"><span>Dein Vermögen</span><b>'+fmt(d.stand||0)+'&nbsp;🐚</b></div>';
  if(!THD)h+='<div class="mkbox">Gerade keine Verbindung – bitte gleich nochmal versuchen.</div>';
- else if(!THD.offen)h+='<div class="mkbox thzu"><div class="big">🏗️</div><b>Das Tierheim öffnet bei '+fmt(THD.ab)+' Einwohnern</b><span>Dann kannst du hier Tiere adoptieren.</span></div>';
  else h+=(thVorOrt()?'':'<div class="mkbox thort">📍 <b>Adoptieren geht nur vor Ort:</b> Geh beim Erkunden in den Hof vom Tierheim Pfotenkuss und tippe dort auf „🐾 Tiere adoptieren“. Von hier aus kannst du dir die Tiere anschauen.</div>')+'<div class="mkbox" id="thshop"><h3>🏡 Heute zu adoptieren</h3><div class="shtm"><span>Jeden Tag um 0:00&nbsp;Uhr neue Tiere</span><b id="thuhr">🔄 '+thUhr()+'</b></div>'
   +Object.keys(TART).map(art=>{const L=ids.filter(id=>SIT[id]&&String(SIT[id].wert).startsWith(art+'|')).sort((x,y)=>SIT[x].st-SIT[y].st);return L.length?'<div class="shk">'+TEMO[art]+' '+TPLUR[art]+'</div><div class="shg">'+L.map(id=>shopKarte(id)).join('')+'</div>':'';}).join('')
   +'<div class="shleg">'+SHPD.st.slice(0,9).map(([n,f],i)=>'<span style="background:'+f+(i===0||i===7?';color:#2a1b12;text-shadow:none':'')+'">'+n+'</span>').join('')+'</div></div>'
-  +(THD&&THD.offen?'<div class="mkbox" style="padding:0;background:none;border:0;box-shadow:none">'+sonderBlock(['tier'])+'</div>':'')
+  +(THD?'<div class="mkbox" style="padding:0;background:none;border:0;box-shadow:none">'+sonderBlock(['tier'])+'</div>':'')
   +'<div class="mkbox thinfo"><h3>💛 So funktioniert’s</h3><p>Tiere gibt es nur hier im Tierheim. Nach dem Adoptieren findest du dein Tier unter <a href="#" data-mk="inv" class="thlnk"><b>„Meine Muscheln“ → Inventar</b></a>. Wählst du es dort aus, läuft es beim Erkunden hinter dir her.</p></div>';
  e.innerHTML=h;$('thback').onclick=ev=>{ev.preventDefault();thZu();};}
 {const _sz=shopZeig;shopZeig=function(){_sz();thZeig();};}
