@@ -1042,3 +1042,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Art: neue Farbe `polarlicht` (FX, animiert grün→violett), Dach-Verlauf, CSS `.rh-polarlicht`, Robbe-Variante 11; Vorschau mit Nachthimmel + Polarlicht-Bändern. Bei Reset am 20.12. wird `x/sonder` mit gelöscht.
 - AGB § 4 (6b) beschreibt Sonderangebote; Rechtstext selbst prüfen lassen.
 - Sonderangebote (15.12.): gekauft → Button „Ausverkauft“ (disabled), Anlegen nur über Inventar (Sonder-Frisur dort erlaubt). Polarlicht-Glanz: polHalo/polStern/polAura (Dach, Krone, Frisur, Scooter-Spur, Robbe), Karten mit Funkeln + Lichtreflex.
+- Sonderangebote gesperrt wie Premium-Shop (15.12.): verschwommen + „🔒 Sonderangebote entsperren“; ein Entsperren gilt für Premium-Shop UND alle Sonderangebote (gleiches premOffen). Gegenstände bleiben fest (keine Rotation), nur per daten/shop.json änderbar.
