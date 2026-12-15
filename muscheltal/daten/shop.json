@@ -2967,5 +2967,17 @@
       "cent": 399,
       "sonder": true
     }
-  ]
+  ],
+  "sets": {
+    "set_polarlicht": {
+      "name": "Polarlicht-Komplettset",
+      "cent": 1299,
+      "items": [
+        "dach_polarlicht",
+        "fz_scooter_polarlicht",
+        "kopf_kristallkrone_polarlicht",
+        "rahmen_polarlicht"
+      ]
+    }
+  }
 }

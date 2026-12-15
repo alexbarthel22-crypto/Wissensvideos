@@ -70,7 +70,17 @@ export default async (req) => {
     if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && o.payment_status === "paid") {
       const nm = String((o.metadata && o.metadata.name) || "").toLowerCase();
       // 💎 Sonderangebot (Seltenheit Einzigartig, je Person 1×): Item statt Muscheln gutschreiben
-      const itId = o.metadata && o.metadata.item, itm = itId && SHOP.items[itId];
+      const itId = o.metadata && o.metadata.item, itm = itId && SHOP.items[itId], setD = itId && (SHOP.bundles || {})[itId];
+      if (setD) {// 🎁 Komplettset: alle Gegenstände auf einmal (je Person nur, was noch fehlt)
+        if (!nm || !setD.cent || o.amount_total !== setD.cent) return json({ ok: false, grund: "daten" });
+        const ks = (await store.list({ prefix: "b/" + nm + "/kauf/" })).blobs.map(b => b.key), n = setD.items.length;
+        const heute = heuteBerlin(); let i = 0, rest = setD.cent;
+        for (const id of setD.items) { const teil = i === 0 ? setD.cent - Math.floor(setD.cent / n) * (n - 1) : Math.floor(setD.cent / n); i++;
+          if (!ks.some(k => k.includes("-" + id + "/"))) await buchen(store, nm, "kauf", heute + "-" + id, 0);
+          await store.set("x/sonder/" + id + "/" + nm, JSON.stringify({ nm, cent: teil, t: Date.now(), set: itId, first: i === 1 })); rest -= teil; }
+        if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: setD.cent, sid: o.id, von: nm, item: itId }));
+        return json({ ok: true });
+      }
       if (itId) {
         if (!nm || !itm || !itm[4] || o.amount_total !== itm[4]) return json({ ok: false, grund: "daten" });
         if ((await store.list({ prefix: "b/" + nm + "/kauf/" })).blobs.some(b => b.key.includes("-" + itId + "/"))) return json({ ok: true, grund: "schon" });// jeder Gegenstand nur 1× je Person
@@ -94,11 +104,14 @@ export default async (req) => {
       const k = pi && JSON.parse((await store.get("x/euro/" + pi)) || "null");
       if (!k) return json({ ok: true, grund: "unbekannt" });
       const anteil = ev.type === "charge.refunded" ? Math.min(1, (o.amount_refunded || 0) / k.cent) : 1;
-      if (k.item) {// 💎 Sonderangebot zurück: Item entziehen, Ausrüstung abnehmen
+      if (k.item) {// 💎 Sonderangebot/Komplettset zurück: Items entziehen, Ausrüstung abnehmen
         if (anteil >= .99) {
-          await store.delete("x/sonder/" + k.item + "/" + k.nm).catch(() => {});
-          for (const b of (await store.list({ prefix: "b/" + k.nm + "/kauf/" })).blobs) if (b.key.includes("-" + k.item + "/")) await store.delete(b.key);
-          try { const a = JSON.parse((await store.get("a/" + k.nm)) || "{}"), sl = SHOP.items[k.item] && SHOP.items[k.item][1]; if (sl && a[sl] === k.item) { delete a[sl]; await store.set("a/" + k.nm, JSON.stringify(a)); const al = JSON.parse((await store.get("x/ausruestung")) || "{}"); if (Object.keys(a).length) al[k.nm] = a; else delete al[k.nm]; await store.set("x/ausruestung", JSON.stringify(al)); } } catch (e) {}
+          const ids = ((SHOP.bundles || {})[k.item] || {}).items || [k.item];
+          for (const id of ids) {
+          await store.delete("x/sonder/" + id + "/" + k.nm).catch(() => {});
+          for (const b of (await store.list({ prefix: "b/" + k.nm + "/kauf/" })).blobs) if (b.key.includes("-" + id + "/")) await store.delete(b.key);
+          try { const a = JSON.parse((await store.get("a/" + k.nm)) || "{}"), sl = SHOP.items[id] && SHOP.items[id][1]; if (sl && a[sl] === id) { delete a[sl]; await store.set("a/" + k.nm, JSON.stringify(a)); const al = JSON.parse((await store.get("x/ausruestung")) || "{}"); if (Object.keys(a).length) al[k.nm] = a; else delete al[k.nm]; await store.set("x/ausruestung", JSON.stringify(al)); } } catch (e) {}
+          }
         }
         return json({ ok: true, item: true });
       }
@@ -114,7 +127,8 @@ export default async (req) => {
   if (d.act !== "checkout") return json({ fehler: "Aktion" }, 400);
   const name = String(d.name || "").trim().toLowerCase(), nm = name.replace(/^@/, "");
   if (!/^@[a-z0-9._]{1,40}$/.test(name) || !BEWOHNER.has(nm)) return json({ fehler: "Name" }, 400);
-  const itm = d.item ? SHOP.items[String(d.item)] : null, itId = itm ? String(d.item) : "";
+  const setD = d.item ? (SHOP.bundles || {})[String(d.item)] : null;
+  const itm = setD ? ["set", "", 10, 0, setD.cent, setD.name] : d.item ? SHOP.items[String(d.item)] : null, itId = itm ? String(d.item) : "";
   if (d.item && (!itm || !itm[4])) return json({ fehler: "Item" }, 400);
   const p = itm ? { cent: itm[4], muscheln: 0, item: itId } : PAKETE[d.paket];
   if (!p) return json({ fehler: "Paket" }, 400);
@@ -126,7 +140,7 @@ export default async (req) => {
   // 🎁 Geschenk: Käufer zahlt, ein anderer Bewohner bekommt die Muscheln (nicht beim Startangebot)
   const an = String(d.an || "").trim().toLowerCase().replace(/^@/, "");
   if (itm && an) return json({ fehler: "Sonderangebot nur für dich selbst" }, 400);
-  if (itm && (await store.list({ prefix: "b/" + nm + "/kauf/" })).blobs.some(b => b.key.includes("-" + itId + "/"))) return json({ fehler: "Schon im Besitz" }, 409);// jeder Gegenstand nur 1× je Person
+  if (itm && (await store.list({ prefix: "b/" + nm + "/kauf/" })).blobs.some(b => (setD ? setD.items.some(id => b.key.includes("-" + id + "/")) : b.key.includes("-" + itId + "/")))) return json({ fehler: "Schon im Besitz" }, 409);// jeder Gegenstand nur 1× je Person
   if (an) { if (p.einmal) return json({ fehler: "Startangebot nur für dich selbst" }, 400); if (an === nm || !/^[a-z0-9._]{1,40}$/.test(an) || !BEWOHNER.has(an)) return json({ fehler: "Empfänger" }, 400); }
   const ziel = an || nm, zielName = "@" + ziel;
   // Zustimmung zur sofortigen Ausführung + Kenntnis vom Verlust des Widerrufsrechts (§ 356 Abs. 5 BGB) ist Pflicht
@@ -138,8 +152,8 @@ export default async (req) => {
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(p.cent),
-    "line_items[0][price_data][product_data][name]": itm ? itm[5] + " (Einzigartig) – Muschel-Tal" : p.muscheln.toLocaleString("de-DE") + " Muscheln – Muschel-Tal",
-    "line_items[0][price_data][product_data][description]": itm ? "Digitaler Gegenstand der Seltenheit Einzigartig für " + name + " (sofort freigeschaltet, ohne Geldwert, nicht übertragbar)" : an ? "🎁 Geschenk: virtuelle Muscheln für " + zielName + " von " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)" : "Virtuelle Muscheln für " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)",
+    "line_items[0][price_data][product_data][name]": itm ? itm[5] + (setD ? " – Komplettset (" + setD.items.length + " Einzigartig-Gegenstände)" : " (Einzigartig)") + " – Muschel-Tal" : p.muscheln.toLocaleString("de-DE") + " Muscheln – Muschel-Tal",
+    "line_items[0][price_data][product_data][description]": itm ? (setD ? "Digitale Gegenstände der Seltenheit Einzigartig für " : "Digitaler Gegenstand der Seltenheit Einzigartig für ") + name + " (sofort freigeschaltet, ohne Geldwert, nicht übertragbar)" : an ? "🎁 Geschenk: virtuelle Muscheln für " + zielName + " von " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)" : "Virtuelle Muscheln für " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)",
     client_reference_id: ziel,
     "metadata[name]": ziel, "metadata[paket]": itm ? "" : d.paket, "metadata[kaeufer]": nm,
     "payment_intent_data[metadata][name]": ziel, "payment_intent_data[metadata][paket]": itm ? "" : d.paket, "payment_intent_data[metadata][kaeufer]": nm,

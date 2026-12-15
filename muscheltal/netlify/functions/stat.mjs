@@ -82,13 +82,15 @@ async function echtgeld(tageN) {
   // 💎 Sonderangebote (Einzigartig): x/sonder/<Item> = {nm, cent, t}
   for (const k of await liste(st, "x/sonder/")) {
     let v = null; try { v = JSON.parse(await st.get(k)); } catch (e) {} if (!v) continue;
-    const nme = "@" + v.nm; proKunde[nme] = (proKunde[nme] || 0) + 1;
+    const nme = "@" + v.nm, zaehl = !v.set || v.first; if (zaehl) proKunde[nme] = (proKunde[nme] || 0) + 1;
     if (v.t && v.t < ab) continue;
-    E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; P.n++; P.cent += v.cent;
+    if (zaehl) E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; if (zaehl) P.n++; P.cent += v.cent;
     const itId = k.slice(8).split("/")[0], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || "Sonstiger Shop";
-    const SS = E.shops = E.shops || {}; const SA = SS[shN] = SS[shN] || { n: 0, cent: 0, items: {} }; SA.n++; SA.cent += v.cent; const SI = SA.items[itId] = SA.items[itId] || { name: itD ? itD[5] : itId, n: 0, cent: 0 }; SI.n++; SI.cent += v.cent;
+    const SS = E.shops = E.shops || {}; const SA = SS[shN] = SS[shN] || { n: 0, cent: 0, items: {} }; if (zaehl) SA.n++; SA.cent += v.cent; const SI = SA.items[itId] = SA.items[itId] || { name: itD ? itD[5] : itId, n: 0, cent: 0 }; SI.n++; SI.cent += v.cent;
     const tg = v.t ? tag(v.t) : ""; if (tg) E.tage[tg] = (E.tage[tg] || 0) + v.cent; if (v.t) E.stunden[stunde(v.t)]++;
-    E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + itId, paketName: "💎 " + (itD ? itD[5] : itId) + " · " + shN, cent: v.cent, muscheln: 0 });
+    if (v.set && v.first) { const ST = E.sets = E.sets || {}; const SD = ST[v.set] = ST[v.set] || { n: 0, cent: 0 }; SD.n++; SD.cent += ((SHOP.bundles || {})[v.set] || {}).cent || 0; }
+    if (!v.set) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + itId, paketName: "💎 " + (itD ? itD[5] : itId) + " · " + shN, cent: v.cent, muscheln: 0 });
+    else if (v.first) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + v.set, paketName: "🎁 " + ((SHOP.bundles || {})[v.set] || {}).name + " (Set) · " + shN, cent: ((SHOP.bundles || {})[v.set] || {}).cent || v.cent, muscheln: 0 });
   }
   E.kaeufer = Object.keys(proKunde).length; E.wiederkaeufer = Object.values(proKunde).filter(v => v > 1).length;
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
