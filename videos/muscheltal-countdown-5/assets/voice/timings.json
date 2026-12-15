@@ -1,0 +1,982 @@
+{
+ "duration": 42.08,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Hundert",
+     "spoken": "Hundert",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "display": "Prozent",
+     "spoken": "Prozent",
+     "color": null,
+     "group": 0,
+     "start": 0.32,
+     "end": 0.639
+    },
+    {
+     "display": "haben",
+     "spoken": "haben",
+     "color": null,
+     "group": 0,
+     "start": 0.639,
+     "end": 0.948
+    },
+    {
+     "display": "Ja",
+     "spoken": "Ja",
+     "color": null,
+     "group": 0,
+     "start": 0.948,
+     "end": 1.099
+    },
+    {
+     "display": "gesagt",
+     "spoken": "gesagt",
+     "color": null,
+     "group": 0,
+     "start": 1.099,
+     "end": 1.413
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 1.413,
+     "end": 1.554
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 1.687,
+     "end": 1.907
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 1.907,
+     "end": 2.33
+    },
+    {
+     "display": "Nacht",
+     "spoken": "Nacht",
+     "color": null,
+     "group": 0,
+     "start": 2.33,
+     "end": 2.566
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 2.566,
+     "end": 2.793
+    },
+    {
+     "display": "gebaut!",
+     "spoken": "gebaut!",
+     "color": null,
+     "group": 0,
+     "start": 2.793,
+     "end": 3.232
+    }
+   ],
+   "spoken": "Hundert Prozent haben Ja gesagt – und über Nacht wird gebaut!",
+   "start": 0.0,
+   "end": 3.232
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Hanna",
+     "spoken": "Hanna",
+     "color": null,
+     "group": 0,
+     "start": 3.429,
+     "end": 3.687
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 0,
+     "start": 3.687,
+     "end": 3.954
+    },
+    {
+     "display": "ihren",
+     "spoken": "ihren",
+     "color": null,
+     "group": 0,
+     "start": 3.954,
+     "end": 4.212
+    },
+    {
+     "display": "eigenen",
+     "spoken": "eigenen",
+     "color": null,
+     "group": 0,
+     "start": 4.212,
+     "end": 4.597
+    },
+    {
+     "display": "Bubble-Tea-Laden!",
+     "spoken": "Bubble-Tea-Laden!",
+     "color": null,
+     "group": 0,
+     "start": 4.597,
+     "end": 5.25
+    }
+   ],
+   "spoken": "Hanna bekommt ihren eigenen Bubble-Tea-Laden!",
+   "start": 3.429,
+   "end": 5.25
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Und:",
+     "spoken": "Und:",
+     "color": null,
+     "group": 0,
+     "start": 5.446,
+     "end": 5.929
+    },
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 6.062,
+     "end": 6.307
+    },
+    {
+     "display": "5",
+     "spoken": "5",
+     "color": null,
+     "group": 0,
+     "start": 6.307,
+     "end": 6.518
+    },
+    {
+     "display": "Tage!",
+     "spoken": "Tage!",
+     "color": null,
+     "group": 0,
+     "start": 6.518,
+     "end": 6.973
+    },
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 7.107,
+     "end": 7.354
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 0,
+     "start": 7.354,
+     "end": 7.841
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 7.841,
+     "end": 8.079
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": null,
+     "group": 0,
+     "start": 8.079,
+     "end": 8.336
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 8.336,
+     "end": 8.574
+    },
+    {
+     "display": "muscheltal.de!",
+     "spoken": "Muscheltal Punkt D E!",
+     "color": null,
+     "group": 0,
+     "start": 8.574,
+     "end": 9.786
+    }
+   ],
+   "spoken": "Und: Noch 5 Tage! Dann startet das Spiel auf Muscheltal Punkt D E!",
+   "start": 5.446,
+   "end": 9.786
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Jobs",
+     "spoken": "Jobs",
+     "color": null,
+     "group": 0,
+     "start": 9.982,
+     "end": 10.16
+    },
+    {
+     "display": "bringen",
+     "spoken": "bringen",
+     "color": null,
+     "group": 0,
+     "start": 10.16,
+     "end": 10.508
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 10.508,
+     "end": 10.679
+    },
+    {
+     "display": "Vorteile",
+     "spoken": "Vorteile",
+     "color": null,
+     "group": 0,
+     "start": 10.679,
+     "end": 11.187
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 11.187,
+     "end": 11.339
+    },
+    {
+     "display": "darum",
+     "spoken": "darum",
+     "color": null,
+     "group": 0,
+     "start": 11.473,
+     "end": 11.811
+    },
+    {
+     "display": "verlose",
+     "spoken": "verlose",
+     "color": null,
+     "group": 0,
+     "start": 11.811,
+     "end": 12.313
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 0,
+     "start": 12.313,
+     "end": 12.486
+    },
+    {
+     "display": "heute",
+     "spoken": "heute",
+     "color": null,
+     "group": 0,
+     "start": 12.486,
+     "end": 12.822
+    },
+    {
+     "display": "drei",
+     "spoken": "drei",
+     "color": null,
+     "group": 0,
+     "start": 12.822,
+     "end": 13.001
+    },
+    {
+     "display": "Plätze",
+     "spoken": "Plätze",
+     "color": null,
+     "group": 0,
+     "start": 13.001,
+     "end": 13.344
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 13.344,
+     "end": 13.51
+    },
+    {
+     "display": "Team!",
+     "spoken": "Team!",
+     "color": null,
+     "group": 0,
+     "start": 13.51,
+     "end": 13.687
+    }
+   ],
+   "spoken": "Jobs bringen dir Vorteile – darum verlose ich heute drei Plätze im Team!",
+   "start": 9.982,
+   "end": 13.687
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Team",
+     "spoken": "Team",
+     "color": null,
+     "group": 0,
+     "start": 14.152,
+     "end": 14.434
+    },
+    {
+     "display": "Kiosk",
+     "spoken": "Kiosk",
+     "color": null,
+     "group": 0,
+     "start": 14.434,
+     "end": 14.726
+    },
+    {
+     "display": "Kunterbunt!",
+     "spoken": "Kunterbunt!",
+     "color": null,
+     "group": 0,
+     "start": 14.726,
+     "end": 15.554
+    },
+    {
+     "display": "Gewonnen",
+     "spoken": "Gewonnen",
+     "color": null,
+     "group": 0,
+     "start": 15.687,
+     "end": 16.146
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 16.146,
+     "end": 16.3
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 16.3,
+     "end": 16.438
+    }
+   ],
+   "spoken": "Team Kiosk Kunterbunt! Gewonnen hat …",
+   "start": 14.152,
+   "end": 16.438
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Antonia!",
+     "spoken": "Antonia!",
+     "color": null,
+     "group": 0,
+     "start": 16.723,
+     "end": 17.482
+    },
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": null,
+     "group": 0,
+     "start": 17.616,
+     "end": 18.304
+    }
+   ],
+   "spoken": "Antonia! Glückwunsch!",
+   "start": 16.723,
+   "end": 18.304
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Team",
+     "spoken": "Team",
+     "color": null,
+     "group": 0,
+     "start": 18.768,
+     "end": 19.015
+    },
+    {
+     "display": "Kokos-Bad!",
+     "spoken": "Kokos-Bad!",
+     "color": null,
+     "group": 0,
+     "start": 19.015,
+     "end": 19.723
+    },
+    {
+     "display": "Gewonnen",
+     "spoken": "Gewonnen",
+     "color": null,
+     "group": 0,
+     "start": 19.857,
+     "end": 20.353
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 20.353,
+     "end": 20.521
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 20.521,
+     "end": 20.67
+    }
+   ],
+   "spoken": "Team Kokos-Bad! Gewonnen hat …",
+   "start": 18.768,
+   "end": 20.67
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Ophelia!",
+     "spoken": "Ophelia!",
+     "color": null,
+     "group": 0,
+     "start": 20.955,
+     "end": 21.687
+    },
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": null,
+     "group": 0,
+     "start": 21.821,
+     "end": 22.589
+    }
+   ],
+   "spoken": "Ophelia! Glückwunsch!",
+   "start": 20.955,
+   "end": 22.589
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Team",
+     "spoken": "Team",
+     "color": null,
+     "group": 0,
+     "start": 23.054,
+     "end": 23.363
+    },
+    {
+     "display": "Meerkauf!",
+     "spoken": "Meerkauf!",
+     "color": null,
+     "group": 0,
+     "start": 23.363,
+     "end": 23.982
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 24.116,
+     "end": 24.276
+    },
+    {
+     "display": "gewonnen",
+     "spoken": "gewonnen",
+     "color": null,
+     "group": 0,
+     "start": 24.276,
+     "end": 24.751
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 24.751,
+     "end": 24.911
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 24.911,
+     "end": 25.054
+    }
+   ],
+   "spoken": "Team Meerkauf! Und gewonnen hat …",
+   "start": 23.054,
+   "end": 25.054
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": null,
+     "group": 0,
+     "start": 25.339,
+     "end": 25.991
+    }
+   ],
+   "spoken": "Glückwunsch!",
+   "start": 25.339,
+   "end": 25.991
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 26.187,
+     "end": 26.366
+    },
+    {
+     "display": "ab",
+     "spoken": "ab",
+     "color": null,
+     "group": 0,
+     "start": 26.366,
+     "end": 26.539
+    },
+    {
+     "display": "Sonntag",
+     "spoken": "Sonntag",
+     "color": null,
+     "group": 0,
+     "start": 26.539,
+     "end": 26.903
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 26.903,
+     "end": 27.088
+    },
+    {
+     "display": "gesammelt!",
+     "spoken": "gesammelt!",
+     "color": null,
+     "group": 0,
+     "start": 27.088,
+     "end": 27.625
+    }
+   ],
+   "spoken": "Und ab Sonntag wird gesammelt!",
+   "start": 26.187,
+   "end": 27.625
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Sticker",
+     "spoken": "Sticker",
+     "color": null,
+     "group": 0,
+     "start": 27.821,
+     "end": 28.309
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 0,
+     "start": 28.309,
+     "end": 28.549
+    },
+    {
+     "display": "jedem",
+     "spoken": "jedem",
+     "color": null,
+     "group": 0,
+     "start": 28.549,
+     "end": 29.02
+    },
+    {
+     "display": "Ort!",
+     "spoken": "Ort!",
+     "color": null,
+     "group": 0,
+     "start": 29.02,
+     "end": 29.259
+    }
+   ],
+   "spoken": "Sticker von jedem Ort!",
+   "start": 27.821,
+   "end": 29.259
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Fische",
+     "spoken": "Fische",
+     "color": null,
+     "group": 0,
+     "start": 29.455,
+     "end": 30.016
+    },
+    {
+     "display": "beim",
+     "spoken": "beim",
+     "color": null,
+     "group": 0,
+     "start": 30.016,
+     "end": 30.305
+    },
+    {
+     "display": "Angeln!",
+     "spoken": "Angeln!",
+     "color": null,
+     "group": 0,
+     "start": 30.305,
+     "end": 30.866
+    }
+   ],
+   "spoken": "Fische beim Angeln!",
+   "start": 29.455,
+   "end": 30.866
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 31.062,
+     "end": 31.343
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 31.343,
+     "end": 31.884
+    },
+    {
+     "display": "fünfzig",
+     "spoken": "fünfzig",
+     "color": null,
+     "group": 0,
+     "start": 31.884,
+     "end": 32.455
+    },
+    {
+     "display": "Erfolge!",
+     "spoken": "Erfolge!",
+     "color": null,
+     "group": 0,
+     "start": 32.455,
+     "end": 33.277
+    }
+   ],
+   "spoken": "Und über fünfzig Erfolge!",
+   "start": 31.062,
+   "end": 33.277
+  },
+  {
+   "scene": "s01",
+   "id": "L15",
+   "words": [
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 0,
+     "start": 33.562,
+     "end": 33.764
+    },
+    {
+     "display": "schafft",
+     "spoken": "schafft",
+     "color": null,
+     "group": 0,
+     "start": 33.764,
+     "end": 33.995
+    },
+    {
+     "display": "alle?",
+     "spoken": "alle?",
+     "color": null,
+     "group": 0,
+     "start": 33.995,
+     "end": 34.384
+    }
+   ],
+   "spoken": "Wer schafft alle?",
+   "start": 33.562,
+   "end": 34.384
+  },
+  {
+   "scene": "s01",
+   "id": "L16",
+   "words": [
+    {
+     "display": "Im",
+     "spoken": "Im",
+     "color": null,
+     "group": 0,
+     "start": 34.58,
+     "end": 34.77
+    },
+    {
+     "display": "nächsten",
+     "spoken": "nächsten",
+     "color": null,
+     "group": 0,
+     "start": 34.77,
+     "end": 35.177
+    },
+    {
+     "display": "Video",
+     "spoken": "Video",
+     "color": null,
+     "group": 0,
+     "start": 35.177,
+     "end": 35.562
+    },
+    {
+     "display": "verlose",
+     "spoken": "verlose",
+     "color": null,
+     "group": 0,
+     "start": 35.562,
+     "end": 36.137
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 0,
+     "start": 36.137,
+     "end": 36.334
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 36.334,
+     "end": 36.53
+    },
+    {
+     "display": "Leitung",
+     "spoken": "Leitung",
+     "color": null,
+     "group": 0,
+     "start": 36.53,
+     "end": 36.93
+    },
+    {
+     "display": "vom",
+     "spoken": "vom",
+     "color": null,
+     "group": 0,
+     "start": 36.93,
+     "end": 37.127
+    },
+    {
+     "display": "Hotel",
+     "spoken": "Hotel",
+     "color": null,
+     "group": 0,
+     "start": 37.127,
+     "end": 37.512
+    },
+    {
+     "display": "Sandkorn!",
+     "spoken": "Sandkorn!",
+     "color": null,
+     "group": 0,
+     "start": 37.512,
+     "end": 37.92
+    }
+   ],
+   "spoken": "Im nächsten Video verlose ich die Leitung vom Hotel Sandkorn!",
+   "start": 34.58,
+   "end": 37.92
+  },
+  {
+   "scene": "s01",
+   "id": "L17",
+   "words": [
+    {
+     "display": "Wie",
+     "spoken": "Wie",
+     "color": null,
+     "group": 0,
+     "start": 38.116,
+     "end": 38.267
+    },
+    {
+     "display": "viele",
+     "spoken": "viele",
+     "color": null,
+     "group": 0,
+     "start": 38.267,
+     "end": 38.562
+    },
+    {
+     "display": "Sterne",
+     "spoken": "Sterne",
+     "color": null,
+     "group": 0,
+     "start": 38.562,
+     "end": 38.863
+    },
+    {
+     "display": "gibst",
+     "spoken": "gibst",
+     "color": null,
+     "group": 0,
+     "start": 38.863,
+     "end": 39.025
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 39.025,
+     "end": 39.17
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 0,
+     "start": 39.17,
+     "end": 39.321
+    },
+    {
+     "display": "Hotel?",
+     "spoken": "Hotel?",
+     "color": null,
+     "group": 0,
+     "start": 39.321,
+     "end": 39.616
+    },
+    {
+     "display": "Schreib",
+     "spoken": "Schreib",
+     "color": null,
+     "group": 0,
+     "start": 39.75,
+     "end": 39.929
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 39.929,
+     "end": 40.237
+    },
+    {
+     "display": "Bewertung",
+     "spoken": "Bewertung",
+     "color": null,
+     "group": 0,
+     "start": 40.237,
+     "end": 40.709
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 40.709,
+     "end": 40.86
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 40.86,
+     "end": 41.017
+    },
+    {
+     "display": "Kommentare!",
+     "spoken": "Kommentare!",
+     "color": null,
+     "group": 0,
+     "start": 41.017,
+     "end": 41.634
+    }
+   ],
+   "spoken": "Wie viele Sterne gibst du dem Hotel? Schreib deine Bewertung in die Kommentare!",
+   "start": 38.116,
+   "end": 41.634
+  }
+ ]
+}

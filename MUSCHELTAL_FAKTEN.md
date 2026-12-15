@@ -1015,3 +1015,10 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Story-Bild „Eine der größten Nachbarschaften“ (14.12.) – Ordner muscheltal-story-nachbarschaft
 - Bild vom Nutzer: Nachbarn-Gruppe @millakhler · @fridabrrr0 · @nelee_4011 · @gretadewitz (4 Hütten). Laut insel.json ist die größte Gruppe die 6er-Gruppe um @vikaaaa_kopp → Text daher „Eine der größten Nachbarschaften“ (Nutzer-Entscheidung).
 - Anleitung: 1 Markier sie bei mir im Kommentar · 2 Sie folgen mir · 3 Ihr werdet Nachbarn. Spielstart So, 20.12., 15 Uhr.
+
+## Video „Countdown – noch 5 Tage“ (15.12.)
+- Abstimmung (Umfrage-Kommentar, 100 % Ja): **@hanna_1233143 bekommt einen Bubble-Tea-Laden** – im Video „über Nacht gebaut“. ⚠️ Homepage-Aufgabe: Laden muss bis zum Posten/Spielstart wirklich existieren (sie arbeitet bisher im Team Boba Beach).
+- Verlosung (Python `secrets`, nur Bewohner ohne Job/Amt/Gebäude-Wohnort, ohne frühere Gewinner): **Team Kiosk Kunterbunt @n0t.antoniaa** (0:346), **Team Kokos-Bad @ophel_iaa** (1:564), **Team Meerkauf @t.hnvr00** (0:97). Noch nicht in `insel.json`.
+- Sammeln-Teaser: Sticker-Album (ein Sticker pro Ort), Fisch-Album (Angeln), „über 50 Erfolge“.
+- Versprochen fürs nächste Video: **Verlosung Leitung Hotel Sandkorn**; Zuschauer sollen Hotel-Bewertungen (Sterne) in die Kommentare schreiben.
+- Ohne Homepage-Aufnahmen (nur Grafiken), Musik: weihnachtliche Muschel-Tal-Musik (`winterherz_lang.mp3`), Hintergrund tropisch-türkis.
