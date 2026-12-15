@@ -1011,3 +1011,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Homepage NOCH NICHT aktualisiert (Job-Gewinner fehlen in `insel.json`).
 - v3 (14.12.): zusätzlich verlost **Friseur-Leitung (Föhn & Flut): @maxim_muc7** (0:295, gleiche Methode). Abstimmung im Video: Kommentar von „GURKENSALAT🥒🥗“ („Dürfte ich auch rein und einen Bubble Tea Laden betreiben“) → Ja/Nein in den Kommentaren. Hinweis: Boba Beach (Bubble Tea) gibt es schon – Ergebnis der Abstimmung danach umsetzen (eigener Laden oder Job im Team Boba Beach). Stimme 12 % schneller.
 - v4 (14.12.): Übergang „Jobs bringen dir Vorteile im Spiel – darum verlose ich noch drei unter allen Followern“; Gewinner mit Vornamen angesagt (Selina, Annika, Maxim – Vornamen vom Nutzer); Original-Kommentar-Screenshot (unverändert) bei der Abstimmung; roter Alarm-Rand im Hook; Geheimnisse kürzer/schneller.
+
+## Story-Bild „Eine der größten Nachbarschaften“ (14.12.) – Ordner muscheltal-story-nachbarschaft
+- Bild vom Nutzer: Nachbarn-Gruppe @millakhler · @fridabrrr0 · @nelee_4011 · @gretadewitz (4 Hütten). Laut insel.json ist die größte Gruppe die 6er-Gruppe um @vikaaaa_kopp → Text daher „Eine der größten Nachbarschaften“ (Nutzer-Entscheidung).
+- Anleitung: 1 Markier sie bei mir im Kommentar · 2 Sie folgen mir · 3 Ihr werdet Nachbarn. Spielstart So, 20.12., 15 Uhr.
