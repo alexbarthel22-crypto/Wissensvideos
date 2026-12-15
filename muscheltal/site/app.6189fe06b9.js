@@ -132,6 +132,10 @@ function ausL(L){const A=ausA(L);if(!A||L._a||!(A.shirt||A.hose))return L;const 
 const FXN={gold:'#f0b92e',silber:'#c9d2dc',rose:'#f2b4a0',eis:'#bff4ff',galaxy:'#5a3fd0',bunt:'#ff6fa3',pastell:'#f7c6d9'},BUNT=['#ff6fa3','#ffd23f','#3fc8ff','#7dd87a','#9b5de5'],PAST=['#f7c6d9','#fff3b0','#c6ecf7','#d4f5d0','#e2d4f7'];
 function FX(v,k){if(!v||v[0]==='#')return v;if(v==='regenbogen')return`hsl(${((REDUCED?0:T)*90+(k||0)*55|0)%360},90%,58%)`;if(v==='polarlicht')return`hsl(${(165+(Math.sin((REDUCED?0:T)*.9+(k||0)*.8)+1)/2*125)|0},85%,62%)`;return FXN[v]||v;}
 const FXM=(v,i)=>v==='bunt'?BUNT[i%5]:v==='pastell'?PAST[i%5]:(v==='regenbogen'||v==='polarlicht')?FX(v,i):FX(v),dk=c=>c&&c[0]==='#'?shade(c,-.35):'rgba(0,0,0,.35)',teil=s=>{s=String(s||'');const i=s.indexOf('|');return i<0?[s,'']:[s.slice(0,i),s.slice(i+1)];};
+// ✨ Polarlicht-Glanz (Sonderangebote „Einzigartig“): weicher Farb-Schein + funkelnde Sterne – bewusst viel edler als alle anderen Gegenstände
+function polHalo(c,x,y,r,k,al){const col=FX('polarlicht',k),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('hsl(','hsla(').replace(')',','+al+')'));g.addColorStop(1,col.replace('hsl(','hsla(').replace(')',',0)'));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+function polStern(c,x,y,r,k){const a=REDUCED?.7:Math.sin(((T*.65+k*.371)%1)*Math.PI);if(a<.06)return;c.fillStyle='rgba(255,255,255,'+Math.min(1,a*1.1)+')';c.beginPath();for(let i=0;i<8;i++){const an=i/8*TAU,rr=i%2?r*.2:r*(.4+.6*a);c.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr);}c.closePath();c.fill();}
+function polAura(c,x,y,r){polHalo(c,x,y,r*1.9,0,.3);const t=REDUCED?0:T;for(let k=0;k<5;k++){const a=k/5*TAU+t*.5;polStern(c,x+Math.cos(a)*r*1.25,y+Math.sin(a)*r*.95,r*.42,k+1);}}
 const glaenzt=v=>['gold','silber','rose','eis','regenbogen','galaxy','polarlicht'].includes(v);
 function funkel(c,x,y,r,k){if(REDUCED)return;const ph=((T*.6+k*.37)%1);c.fillStyle=`rgba(255,255,255,${Math.sin(ph*Math.PI)*.95})`;c.beginPath();for(let i=0;i<8;i++){const a=i/8*TAU,rr=i%2?r*.25:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}c.closePath();c.fill();}
 // Kopf-Accessoire + Brille, gezeichnet um den Kopf (Mitte hx,hy; Radius 1.45); v: front | side | back
@@ -142,7 +146,7 @@ function kopfDeko(c,L,hx,hy,v){const A=ausA(L);if(!A||!(A.kopf||A.brille))return
    else if(b==='pilot'){c.fillStyle='rgba(40,30,20,.82)';c.beginPath();c.moveTo(x-.45,ey-.28);c.lineTo(x+.45,ey-.28);c.quadraticCurveTo(x+.5,ey+.45,x,ey+.45);c.quadraticCurveTo(x-.5,ey+.45,x-.45,ey-.28);c.fill();c.strokeStyle=C;c.lineWidth=.13;c.stroke();}
    else{c.fillStyle='#14141c';c.beginPath();c.roundRect(x-.42,ey-.3,.84,.6,.22);c.fill();if(bc!=='#222'){c.strokeStyle=C;c.lineWidth=.17;c.stroke();}}}
   c.strokeStyle=b==='sonne'&&bc==='#222'?'#14141c':C;c.lineWidth=.14;c.beginPath();if(sd){c.moveTo(hx+.45,ey);c.lineTo(hx-.4,ey-.1);}else{c.moveTo(hx-.1,ey);c.lineTo(hx+.1,ey);}c.stroke();}
- if(A.kopf){const [k,kc]=teil(A.kopf),C=FX(kc),D=dk(C),top=hy-1.35;
+ if(A.kopf){const [k,kc]=teil(A.kopf),C=FX(kc),D=dk(C),top=hy-1.35;if(kc==='polarlicht')polAura(c,hx,hy-1.3,1.7);
  if(k==='cap'){c.fillStyle=C;c.beginPath();c.arc(hx,hy-.35,1.55,Math.PI,0);c.fill();c.fillStyle=D;c.beginPath();if(sd)c.ellipse(hx+1.5,hy-.4,1.2,.32,0,0,TAU);else if(v==='front')c.ellipse(hx,hy-.35,1.75,.4,0,0,TAU);c.fill();c.fillStyle=kc==='gold'?'#fff':'#f4f4f4';c.beginPath();c.arc(hx,hy-1.85,.22,0,TAU);c.fill();if(glaenzt(kc))funkel(c,hx-.6,hy-1.2,.5,hx);}
  else if(k==='bandana'){c.fillStyle=C;c.fillRect(hx-1.5,hy-1.05,3,.6);c.fillStyle=kc==='#222'?'#ddd':'#fff';for(const dx of[-.9,0,.9]){c.beginPath();c.arc(hx+dx,hy-.75,.1,0,TAU);c.fill();}if(v!=='front'){c.fillStyle=C;c.beginPath();c.moveTo(hx-1.4,hy-.8);c.lineTo(hx-2.3,hy-.2);c.lineTo(hx-2.1,hy-1.1);c.fill();}}
  else if(k==='sonnenhut'){c.fillStyle=C;c.beginPath();c.ellipse(hx,hy-.9,2.7,.65,0,0,TAU);c.fill();c.beginPath();c.arc(hx,hy-.95,1.35,Math.PI,0);c.fill();c.fillStyle=kc==='#ff8fb8'?'#fff':'#e8467c';c.fillRect(hx-1.35,hy-1.3,2.7,.36);}
@@ -203,7 +207,7 @@ const FRISUREN=[
  ['galaxie','Galaxie-Locken','locken|galaxy',9],['galaxieafro','Galaxie-Afro','afro|galaxy',9]
 ].map(([id,name,wert,stufe])=>({id:'frisur_'+id,name,wert,stufe,preis:[0,25,50,100,175,290,520,850,1500,2400][stufe]}));
 function frisA(L){const A=ausA(L);if(!A||!A.frisur)return null;const [typ,farbe,extra]=String(A.frisur).split('|');return{typ,farbe:farbe||'eigen',extra:extra||''};}
-function frisurZ(c,L,F,hx,hy,v,eb){const t=REDUCED?0:T,col=F.farbe==='eigen'?L.hair:FX(F.farbe,Math.round(hx*3)),dk2=typeof dk==='function'?dk(col):col,ty=F.typ,sw=Math.sin(t*1.6+hx)*.12;
+function frisurZ(c,L,F,hx,hy,v,eb){if(F.farbe==='polarlicht')polAura(c,hx,hy-.6,2.3);const t=REDUCED?0:T,col=F.farbe==='eigen'?L.hair:FX(F.farbe,Math.round(hx*3)),dk2=typeof dk==='function'?dk(col):col,ty=F.typ,sw=Math.sin(t*1.6+hx)*.12;
  const kappe=(r=1.5)=>{c.fillStyle=col;c.beginPath();if(v==='back')c.arc(hx,hy-.1,1.55,0,TAU);else{c.arc(hx,hy-.3,r,Math.PI*1.02,-.02);}c.fill();if(v==='side'){c.beginPath();c.arc(hx-.5,hy-.1,1.15,Math.PI*.55,Math.PI*1.5);c.fill();}};
  const lang=(bis,breit,welle,lock)=>{c.fillStyle=col;c.beginPath();/* Seitenansicht: Haare hängen hinter dem Kopf (nicht vor dem Gesicht/Oberkörper) */const x0=v==='side'?hx-1.75:hx-breit/2,x1=v==='side'?hx+.35:hx+breit/2,y0=hy-.9,y1=hy+bis;if(lock){for(let y=y0;y<=y1;y+=.75)for(const x of[x0+.3,(x0+x1)/2,x1-.3]){c.moveTo(x+.55,y);c.arc(x,y,.55,0,TAU);}}else if(welle){c.moveTo(x0,y0);for(let y=y0;y<=y1;y+=.4)c.lineTo(x0+Math.sin(y*3+t*1.4)*.18,y);c.lineTo(x1,y1);for(let y=y1;y>=y0;y-=.4)c.lineTo(x1+Math.sin(y*3+t*1.4+1)*.18,y);}else c.roundRect(x0,y0,x1-x0,y1-y0,[.6,.6,.9,.9]);c.fill();};
  const zopf=(ax,ay,bis,dx,flecht)=>{c.strokeStyle=col;c.lineCap='round';if(flecht){c.fillStyle=col;for(let k=0;k<6;k++){const u=k/5,x=ax+dx*u+sw*u*3,y=ay+u*bis;c.beginPath();c.ellipse(x,y,.42,.32,.4*(k%2?1:-1),0,TAU);c.fill();}}else{c.lineWidth=.75;c.beginPath();c.moveTo(ax,ay);c.quadraticCurveTo(ax+dx*.4,ay+bis*.5,ax+dx+sw*3,ay+bis);c.stroke();}c.fillStyle='#ff6fa3';c.beginPath();c.arc(ax+dx*.1,ay+.25,.26,0,TAU);c.fill();};
@@ -3516,8 +3520,9 @@ const hutA=q=>q.A||(q.name&&AUS[q.name.toLowerCase().replace(/^@/,'')]&&ausH(q.n
 function ausH(n){const a=AUS[n.toLowerCase().replace(/^@/,'')],w={};for(const [sl,id] of Object.entries(a||{}))if(SIT[id]&&(sl!=='xmas'||XMASZEIT))w[sl]=SIT[id].wert;return w;}
 /* 🎄 Eigener Weihnachts-Platz (Slot „xmas“): steht vom 1.12. bis 6.1. rechts neben der Hütte, danach nur noch im Inventar */
 const DACHX={perlmutt:['#fbe3ef','#e6f4ff','#f6d9ff'],gold:['#fff6b8','#ffc21a','#c98400'],sterne:['#2a3a7a','#1a2350','#101838'],diamant:['#e8fbff','#9ff0ff','#c9e8ff'],polarlicht:['#3ef0b0','#7a6cf0','#c870f0']};
-function dachFarbe(c,d,x,y){const g=DACHX[d];if(!g)return d;const G=c.createLinearGradient(x-9,y-12,x+9,y+2);G.addColorStop(0,g[0]);G.addColorStop(.5,g[1]);G.addColorStop(1,g[2]);return G;}
-function dachGlanz(c,d,x,y){if(d==='sterne'){c.fillStyle='#fff6c0';for(let k=0;k<7;k++){c.beginPath();c.arc(x-6+hash(k,7)*12,y-8+hash(k,9)*8*(1-Math.abs(hash(k,7)-.5)),.32,0,TAU);c.fill();}}
+function dachFarbe(c,d,x,y){const g=d==='polarlicht'?[FX('polarlicht',0),FX('polarlicht',1.6),FX('polarlicht',3.2)]:DACHX[d];if(!g)return d;const G=c.createLinearGradient(x-9,y-12,x+9,y+2);G.addColorStop(0,g[0]);G.addColorStop(.5,g[1]);G.addColorStop(1,g[2]);return G;}
+function dachGlanz(c,d,x,y){if(d==='polarlicht'){polHalo(c,x,y-5,14,.5,.38);for(let k=0;k<7;k++)polStern(c,x-8+hash(k,3)*16,y-12+hash(k,5)*12,1.5,k);}
+ if(d==='sterne'){c.fillStyle='#fff6c0';for(let k=0;k<7;k++){c.beginPath();c.arc(x-6+hash(k,7)*12,y-8+hash(k,9)*8*(1-Math.abs(hash(k,7)-.5)),.32,0,TAU);c.fill();}}
  else if((d==='diamant'||d==='gold'||d==='perlmutt'||d==='polarlicht')&&!REDUCED){const ph=(T*.35+x*.01)%1;c.fillStyle=`rgba(255,255,255,${Math.sin(ph*Math.PI)*.9})`;c.beginPath();const sx=x-4+ph*6,sy=y-7+ph*3;c.moveTo(sx,sy-1.2);c.lineTo(sx+.3,sy-.3);c.lineTo(sx+1.2,sy);c.lineTo(sx+.3,sy+.3);c.lineTo(sx,sy+1.2);c.lineTo(sx-.3,sy+.3);c.lineTo(sx-1.2,sy);c.lineTo(sx-.3,sy-.3);c.fill();}}
 /* ⚡ 1.12.: Lichter gebündelt zeichnen – je Farbe ein einziger Pfad statt einer Füllung pro Birne (schneller auf dem Handy) */
 const XMBUF=new Map();function xmB(col,x,y,r){let a=XMBUF.get(col);if(!a){a=[];XMBUF.set(col,a);}a.push(x,y,r);}
@@ -4068,7 +4073,7 @@ function tierZ(c,a){const s=(a.sz||1)*TGR[a.art],t=a.t||0;
  if(V.glow)tGlow(c,-2.5*s,5*s,V.b==='gold'?'255,210,60':V.b==='galaxy'?'160,120,255':V.b==='polarlicht'?'90,255,200':'255,255,255',t);
  c.scale(s,s);if(vw==='side')c.scale(a.dir||1,1);
  const gal=V.b==='galaxy',fl=(x,y,rx,ry,n,sd)=>{if(V.pat==='flecken')tFlecken(c,x,y,rx,ry,n,D,sd);if(gal||V.b==='polarlicht')tSterne(c,x,y,rx,ry,n*2,sd);if(V.b==='regenbogen')for(let i=0;i<5;i++)tFlecken(c,x,y,rx,ry,2,BUNT[i],sd+i*7);};
- const T_=tierTeile[a.art];T_(c,{V,B,D,W,ink,mv,w,t,vw,fl,gal});c.restore();}
+ const T_=tierTeile[a.art];T_(c,{V,B,D,W,ink,mv,w,t,vw,fl,gal});if(V.b==='polarlicht'){polHalo(c,0,-2.4,5.2,1,.28);for(let k=0;k<5;k++)polStern(c,-3.6+k*1.8,-5.4+Math.sin(k*2+(REDUCED?0:t))*1,.85,k+3);}c.restore();}
 const tierTeile={
  // 🐧 Pinguin: aufrecht, watschelt (Körper kippt), Flügel, orange Füße
  pinguin(c,{V,B,D,W,ink,mv,w,t,vw,fl}){const wob=mv?Math.sin(t*9)*.16:Math.sin(t*1.5)*.03;tSchatten(c,1.6,.5);
@@ -4435,7 +4440,7 @@ const MOV_LOD=16;function moverLOD(c,w,x,y,dir,vert,mode){const h=w.h||1,fz=mode
 function begleitTier(c,wert,x,y,dir,vert,w){const [art,st]=String(wert).split('|');if(!art||!TGR[art])return;const t=(REDUCED?0:T)*1.6+(w.ph||0),d=dir<0?-1:1;
  const px=vert?x+3.4:x-d*6.2,py=vert?y-d*5.5:y+.6;try{tierZ(c,{x:px,y:py,art,st:+st,view:vert?(d>0?'front':'back'):'side',dir:d,mv:!w.idle,t,sz:.85});}catch(e){}}
 function drawMover(c,w,x,y,dir,vert,mode){if(c===ctx&&!drawMover.re)FIGS.push([w,x,y,dir,vert,mode]);
-  w=ausL(w);{const A=ausA(w);if(A&&A.fahrzeug&&mode==='moped'){const [f,fc]=teil(A.fahrzeug),cc=FX(fc);if(f==='scooter'||f==='skate'){mode=f;w={...w,mode:f,bikec:cc,lackS:cc};}}}// Shop-Fahrzeug: gleiche Regeln wie das Moped, nur anders gezeichnet
+  w=ausL(w);{const A=ausA(w);if(A&&A.fahrzeug&&mode==='moped'){const [f,fc]=teil(A.fahrzeug),cc=FX(fc);if(f==='scooter'||f==='skate'){mode=f;w={...w,mode:f,bikec:cc,lackS:cc,pol:fc==='polarlicht'};}}}// Shop-Fahrzeug: gleiche Regeln wie das Moped, nur anders gezeichnet
   if(c===ctx&&cam.z*S<MOV_LOD&&!w.noOcc){moverLOD(c,w,x,y,dir,vert,mode);return;}// Überblick: nur wenige Pixel groß → vereinfachte Figur
   if(c===ctx&&!w.noOcc){const A2=ausA(w);if(A2&&A2.tier)begleitTier(c,A2.tier,x,y,dir,vert,w);}// Haustier anderer Spieler läuft neben ihnen her
   c.save();c.translate(x,y);if(!vert)c.scale(dir,1);
@@ -4452,7 +4457,7 @@ function drawMover(c,w,x,y,dir,vert,mode){if(c===ctx&&!drawMover.re)FIGS.push([w
    const pd=Math.sin(T*10+w.ph)*.9;c.strokeStyle=w.pants;c.lineWidth=.95;c.beginPath();c.moveTo(-.6,-.5);c.lineTo(.2+pd,2.5);c.stroke();
    if(w.hs===1&&!frisA(w)){c.fillStyle=w.hair;c.beginPath();c.roundRect(-1.05,-5.45,3.1,3.4,1.2);c.fill();}c.fillStyle=w.shirt;c.beginPath();c.roundRect(-1.6,-3.6,3,3.6,1.1);c.fill();rHead(c,{...w,hs:w.hs===1?0:w.hs},.5,-5,'side');}
   else if(mode==='scooter'){c.scale(w.h,w.h);c.strokeStyle=w.lackS||'#2a1b12';c.lineWidth=.8;c.beginPath();c.moveTo(-2.6,3.6);c.lineTo(2.4,3.6);c.moveTo(2.4,3.6);c.lineTo(2.8,-2.4);c.stroke();c.strokeStyle='#2a1b12';c.beginPath();c.moveTo(2,-2.4);c.lineTo(3.6,-2.4);c.stroke();
-   c.fillStyle='#2a1b12';for(const wx of [-2.4,2.6]){c.beginPath();c.arc(wx,4.1,.85,0,TAU);c.fill();}c.fillStyle=w.lackS||'#4ef0ff';c.fillRect(-1.4,3.1,2.8,.5);
+   c.fillStyle='#2a1b12';for(const wx of [-2.4,2.6]){c.beginPath();c.arc(wx,4.1,.85,0,TAU);c.fill();}c.fillStyle=w.lackS||'#4ef0ff';c.fillRect(-1.4,3.1,2.8,.5);if(w.pol){polHalo(c,0,4,6.5,2,.5);c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=.22;c.beginPath();c.moveTo(-2.4,3.1);c.lineTo(2.6,3.1);c.stroke();for(let k=0;k<5;k++)polStern(c,-3.6-k*1.7,3.4+Math.sin((REDUCED?0:T)*3+k)*.9,.75,k+2);}
    c.strokeStyle=w.pants;c.lineWidth=.95;c.beginPath();c.moveTo(-.5,1);c.lineTo(-.8,3.3);c.moveTo(.5,1);c.lineTo(.6,3.3);c.stroke();
    if(w.hs===1&&!frisA(w)){c.fillStyle=w.hair;c.beginPath();c.roundRect(-1.35,-4.65,3.1,3.4,1.2);c.fill();}c.fillStyle=w.shirt;c.beginPath();c.roundRect(-1.6,-2.8,3.2,4,1.1);c.fill();rHead(c,{...w,hs:w.hs===1?0:w.hs},.2,-4.2,'side');}
   else{// Moped (Seitenansicht): Fahrer sitzt, Haare wie zu Fuß
@@ -6860,7 +6865,7 @@ function shopVorschau(id){const it=SIT[id],me=mkMe();if(!it)return'';
  const cv=document.createElement('canvas');cv.width=cv.height=160;const c=cv.getContext('2d'),A={...meinA(),[it.slot]:it.wert};c.scale(160/120,160/120);
  const g=c.createRadialGradient(60,62,8,60,62,62);const SD=SHPD.sonder&&SHPD.sonder[id];if(SD){g.addColorStop(0,'#1d2f5c');g.addColorStop(1,'#0a1a33');}else{g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#f3e3c0');}c.fillStyle=g;c.beginPath();c.arc(60,60,58,0,TAU);c.fill();
  if(SD){c.save();c.beginPath();c.arc(60,60,58,0,TAU);c.clip();for(const [y0,col] of[[34,'rgba(62,240,176,.55)'],[50,'rgba(122,108,240,.5)'],[64,'rgba(224,112,255,.38)']]){const q=c.createLinearGradient(0,y0-16,0,y0+16);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.5,col);q.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=q;c.beginPath();c.moveTo(0,y0);for(let x=0;x<=120;x+=6)c.lineTo(x,y0+Math.sin(x*.07+y0)*7);c.lineTo(120,y0+18);c.lineTo(0,y0+18);c.closePath();c.fill();}
-  for(let k=0;k<22;k++){c.fillStyle='rgba(255,255,255,'+(.35+hash(k,5)*.65)+')';c.beginPath();c.arc(hash(k,11)*120,hash(k,13)*120,.5+hash(k,17)*1.1,0,TAU);c.fill();}c.restore();}
+  for(let k=0;k<22;k++){c.fillStyle='rgba(255,255,255,'+(.35+hash(k,5)*.65)+')';c.beginPath();c.arc(hash(k,11)*120,hash(k,13)*120,.5+hash(k,17)*1.1,0,TAU);c.fill();}for(let k=0;k<6;k++){const x=14+hash(k,21)*92,y=12+hash(k,23)*70,r=3+hash(k,25)*3.2;c.shadowColor='#8affde';c.shadowBlur=6;c.fillStyle='#fff';c.beginPath();for(let i=0;i<8;i++){const an=i/8*TAU,rr=i%2?r*.22:r;c.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr);}c.closePath();c.fill();}c.shadowBlur=0;c.restore();}
  const L={...(me?(me.L||(me.L=look(me.k))):look(7)),h:1,ph:0,noOcc:1,A,bikec:MOPEDC};
  try{if(it.kat==='huette'||it.kat==='weihnacht'){c.translate(60,76);c.scale(3.5,3.5);hutBody(c,{i:me&&me.isl&&me.isl.i===1?1:0},{p:{x:0,y:0},nr:me?me.nr:1,wall:me&&me.wall||'#f4e3c3',round:!!(me&&me.round),win:true,name:'',vorschau:1,A},40,false,false);}
   else if(it.kat==='outfit'){c.translate(60,80);c.scale(8,8);person(c,L,0,true,0);}
@@ -6877,8 +6882,8 @@ let SOND={weg:[],t:0},SONDL=false;
 function sonderLaden(){return;if(SONDL||(SOND&&Date.now()-SOND.t<45000))return;SONDL=true;fetch('/api/muscheln?sonder=1').then(r=>r.ok?r.json():null).then(j=>{SOND={weg:(j&&j.weg)||[],t:Date.now()};SONDL=false;sonderFrisch();}).catch(()=>{SONDL=false;SOND=SOND||{weg:[],t:Date.now()-30000};});}
 const sonderIds=k=>Object.keys(SHPD.sonder||{}).filter(id=>SIT[id]&&k.includes(SIT[id].kat));
 function sonderKarte(id){const it=SIT[id],c=(SHPD.sonder||{})[id],hab=((MK.d||{}).inv||[]).includes(id),weg=SOND&&(SOND.weg||[]).includes(id)&&!hab;
- const an=hab&&((MK.d||{}).aus||{})[it.slot]===id,btn=hab?'<button class="sbt'+(an?' on':'')+'" type="button" data-sonan="'+id+'">'+(an?'✓ Angelegt':'✨ Anlegen')+'</button>':weg?'<button class="sbt no" type="button" disabled>Vergeben</button>':'<button class="sbt eur" type="button" data-sonder="'+id+'">'+eur(c)+'</button>';
- return'<div class="sit st10 sond"><span class="srar">💎 Einzigartig</span>'+shopVorschau(id)+'<b class="snm">'+esc(it.name)+'</b>'+btn+'</div>';}
+ const btn=hab?'<button class="sbt no" type="button" disabled>Ausverkauft</button>':weg?'<button class="sbt no" type="button" disabled>Vergeben</button>':'<button class="sbt eur" type="button" data-sonder="'+id+'">'+eur(c)+'</button>';
+ return'<div class="sit st10 sond"><span class="srar">💎 Einzigartig</span><i class="gl g1">✦</i><i class="gl g2">✧</i><i class="gl g3">✦</i><i class="gl g4">✧</i>'+shopVorschau(id)+'<b class="snm">'+esc(it.name)+'</b>'+btn+'</div>';}
 function sonderInner(k){const L=sonderIds(k);if(!L.length)return'';return'<div class="sondbox"><div class="sondkopf">💎 Sonderangebot<span>Seltenheit Einzigartig · mit Echtgeld</span></div><div class="shg">'+L.map(sonderKarte).join('')+'</div><p class="sondfuss">Virtueller Gegenstand ohne Geldwert, nicht übertragbar. Jeder kann jeden Gegenstand 1× kaufen. Unter 18? Frag vorher deine Eltern.</p></div>';}
 function sonderBlock(k){sonderLaden();return'<div class="sondwrap" data-k="'+k.join(',')+'">'+sonderInner(k)+'</div>';}
 function sonderFrisch(){document.querySelectorAll('.sondwrap').forEach(w=>{w.innerHTML=sonderInner(w.dataset.k.split(','));});}
@@ -6952,7 +6957,7 @@ function shopZeig(){const box=$('mkshop'),ib=$('mkinv');if(!box)return;const si=
  else si.innerHTML='<div class="shtm"><span>Jeden Tag um 0:00&nbsp;Uhr neue Items</span><b id="shuhr">🔄 '+shopUhr()+'</b></div>'
   +Object.keys(SHOPK).map(k=>{const ids=SHD.ids.filter(id=>SIT[id]&&SIT[id].kat===k);return ids.length?'<div class="shk">'+SHOPK[k]+'</div><div class="shg">'+ids.map(id=>shopKarte(id)).join('')+'</div>':'';}).join('')
   +'<div class="shleg">'+SHPD.st.map(([n,f],i)=>'<span'+(i===9?' class="silb"':'')+' style="background:'+f+(i===0||i===7||i===9?';color:#2a1b12;text-shadow:none':'')+'">'+n+'</span>').join('')+'</div>'+sonderBlock(['huette','fahrt','outfit','pass']);
- if(!ib)return;const inv=((MK.d&&MK.d.inv)||[]).filter(id=>SIT[id]&&SIT[id].kat!=='frisur'/* 💇 Frisuren nur beim Friseur */),ii=ib.querySelector('.inin'),GB=(OFN()&&OFN().vorrat)||[];
+ if(!ib)return;const inv=((MK.d&&MK.d.inv)||[]).filter(id=>SIT[id]&&(SIT[id].kat!=='frisur'||(SHPD.sonder&&SHPD.sonder[id]))/* 💇 Frisuren nur beim Friseur, außer Sonderangebot */),ii=ib.querySelector('.inin'),GB=(OFN()&&OFN().vorrat)||[];
  if(!inv.length&&!GB.length){ii.innerHTML='<div class="empty"><div class="bx">🎒</div><b>Noch leer</b><span class="inv1">Kauf dir oben dein erstes Item!</span></div>';return;}
  const ks=Object.keys(SHOPK).filter(k=>inv.some(id=>SIT[id].kat===k));if(GB.length)ks.push('gebaeck');/* 🧁 Gebäck immer als letzter Reiter */if(INVF!=='alle'&&!ks.includes(INVF))INVF='alle';
  ii.innerHTML='<div class="invf"><button type="button" data-invf="alle" class="'+(INVF==='alle'?'on':'')+'">Alle '+(inv.length+GB.length)+'</button>'+ks.map(k=>'<button type="button" data-invf="'+k+'" class="'+(INVF===k?'on':'')+'">'+(k==='gebaeck'?'🧁 Gebäck':SHOPK[k])+'</button>').join('')+'</div>'
