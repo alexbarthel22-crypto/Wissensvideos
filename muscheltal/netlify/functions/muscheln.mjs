@@ -402,7 +402,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { schenken: "Muscheln verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
+const TEXT = { schenken: "Muscheln verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Muschel-Paket gekauft/geschenkt 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -496,7 +496,7 @@ let RANGC = { t: 0, d: null };
 // 🏅 Erfolge-Rangliste: verschiedene Erfolge je beanspruchtem Namen (Server- und Browser-Erfolge, jeder einmal), 60 s zwischengespeichert
 // alle Angelstellen (0 Haupt-Insel, 1 Kokos-Küste, 2 Sunken Pearl, 3 Weltenbaum) – für „Petri Heil"; bei neuer Angelstelle hier ergänzen
 const ANGELSTELLEN = [0, 1, 2, 3];
-const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
+const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
 let ERFC = { t: 0, d: null };
 async function erfDaten(store) {
   if (ERFC.d && Date.now() - ERFC.t < 60000) return ERFC.d;
@@ -841,7 +841,11 @@ export default async (req) => {
     const vk = "x/codeversuch/" + nm + "/" + heute, vers = Number(await store.get(vk)) || 0;
     if (vers >= 10) return json({ ok: false, grund: "versuche" });
     const c = CODES.find(c => c.code === k && heute >= c.von && heute <= c.bis);
-    if (!c) { await store.set(vk, String(vers + 1)); return json({ ok: false, grund: "falsch" }); }
+    if (!c) {
+      await store.set(vk, String(vers + 1));
+      const c2 = CODES.find(c => c.code === k);// 15.12.: abgelaufen / noch nicht gültig / unbekannt unterscheiden
+      return json({ ok: false, grund: c2 ? (heute > c2.bis ? "abgelaufen" : "frueh") : "falsch" });
+    }
     const betrag = 10;// Geheimcode aus dem Video: immer 10 Muscheln
     const ok = await setze("code", k, betrag);
     return json({ ok, grund: ok ? null : "schon", betrag });
@@ -1354,8 +1358,14 @@ export default async (req) => {
     let freunde = []; try { freunde = await freundSerien(store, nm, heute); if (freunde.some(f => f.tage >= 7) && (await erfGib("FREUNDE7"))) erfNeu.push("FREUNDE7"); if (freunde.some(f => f.tage >= 30) && (await erfGib("FREUNDE30"))) erfNeu.push("FREUNDE30"); } catch (e) {}// 👯 14.12.
     const B = await buch(store, nm), s = await serie(B);// nach Nachbar-/LIVE-Erfolg, damit deren Buchungen schon drin sind
     const XI = await Promise.all([reuseInfo(store, nm, B), wbInfo(store, nm), ofenInfo(store, nm, true)]);// 3.12. (Tempo): gleichzeitig laden
-    const posten = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }))
-      .sort((x, y) => (y.id > x.id ? 1 : -1)).slice(0, 60);
+    // 15.12.: Kontoauszug wirklich nach Zeit (neueste oben) – Buchungen ohne Datum in der ID (z. B. Erfolge) holen ihren Zeitpunkt aus dem Eintrag
+    const posten0 = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }));
+    await Promise.all(posten0.map(async x => {
+      const m = String(x.id).match(/(\d{4}-\d\d-\d\d)/), t0 = +String(x.id).split("-")[0];
+      x.z = m ? Date.parse(m[1] + "T12:00:00+01:00") : t0 > 1e12 ? t0 : 0;
+      if (!x.z) { try { x.z = Number(await store.get("b/" + nm + "/" + x.art + "/" + x.id + "/" + x.a)) || 0; } catch (e) {} }
+    }));
+    const posten = posten0.sort((x, y) => (y.z - x.z) || (y.id > x.id ? 1 : -1)).slice(0, 60);
     return mitCookie(json({
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
