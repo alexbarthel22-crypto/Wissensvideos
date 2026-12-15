@@ -971,7 +971,7 @@ function auMat(c){const ax=-12,ay=11.6;c.strokeStyle=MGC.wd2;c.lineWidth=.4;c.be
 function matGlow(glow,nl){const X=KMAT.cx,Y=KMAT.cy;for(const wx of[-27,27])glow(X+wx,Y-12,12,'255,240,180',.3*nl);glow(X,Y-9,7,'255,235,170',.3*nl);for(const s of[-1,1])glow(X+s*11,Y-16,4.4,'230,255,150',.4*nl);glow(X,Y-34,10,'200,255,170',.3*nl);}
 function matWalk(lx,f){if(Math.hypot(Math.abs(lx)-40.6,f-27.6)<3)return false;if(Math.abs(f-30.6)<1.3&&Math.abs(lx)>12.6)return false;if(Math.abs(Math.abs(lx)-44.8)<1.2&&f<31.9&&f>1)return false;
  if(f<2.2&&Math.abs(lx)<44)return false;// Teehaus
- if(inRect(lx,f,-29.6,-20.4,10.8,14.6)||inRect(lx,f,20.4,29.6,10.8,14.6)||inRect(lx,f,-15,-9,10.6,15)||inRect(lx,f,-39.4,-36.6,9,12.4)||inRect(lx,f,36.8,39.4,12,16)||Math.hypot(lx+34,f-22)<1.9)return false;// Tische, Aufsteller, Kirschbäumchen, Bambus, Wasserbecken
+ if(inRect(lx,f,-29.4,-20.6,11.2,15.2)||inRect(lx,f,20.6,29.4,11.2,15.2)||inRect(lx,f,-14,-10,13.4,15.2)||inRect(lx,f,-39.8,-35.8,10.8,13.2)||inRect(lx,f,36.4,40,13.8,16.8)||inRect(lx,f,-36.2,-31.8,20.9,23.1))return false;// Tische, Aufsteller, Kirschbäumchen, Bambus, Wasserbecken
  return true;}
 function drawMat(c,nl){const t=REDUCED?0:T,X=KMAT.cx,Y=KMAT.cy,day=nl<.5,M=MGC;c.save();c.translate(X,Y);
  // Moos-Wiese + Holzdeck + Trittsteine
