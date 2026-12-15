@@ -494,7 +494,7 @@ async function liveErf(store, nm) { return (await store.get("live/" + nm)) ? awa
 // die Rangliste soll aber sofort da sein
 let RANGC = { t: 0, d: null };
 // 🏅 Erfolge-Rangliste: verschiedene Erfolge je beanspruchtem Namen (Server- und Browser-Erfolge, jeder einmal), 60 s zwischengespeichert
-const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
+const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
 let ERFC = { t: 0, d: null };
 async function erfDaten(store) {
   if (ERFC.d && Date.now() - ERFC.t < 60000) return ERFC.d;

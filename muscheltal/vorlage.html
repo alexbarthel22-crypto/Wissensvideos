@@ -7095,7 +7095,7 @@ const erfIcon=k=>k==='TESTER'?TESTER_SVG:k==='ERSTFOL'?FOLG1_SVG:k==='ERSTER'?ER
 function zeigeErfolge(p){$('mp').hidden=true;const o=ERFS[p.name.toLowerCase()]||{},e=ERF(p).reverse();
  const li=e.map(k=>{const d=ERFD[k]||[k,''],ts=o[k]>1?new Date(o[k]).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'numeric'}):(k==='GRUENDER'?esc(p.seit||''):'');
   return '<div class="el el-'+k.toLowerCase()+'"><div class="eli">'+erfIcon(k)+'</div><div><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span>'+(ts?'<small>erhalten am '+ts+'</small>':'')+'</div></div>';}).join('');
- popup('<div class="big">🏅</div><h2>Alle Erfolge von '+esc(p.name)+'</h2><p class="elc">'+(e.length?e.length+(e.length===1?' Erfolg':' Erfolge'):'Noch keine Erfolge – erkunde Muschel-Tal, es gibt viel zu entdecken!')+'</p><div class="ell">'+li+'</div><a class="btn" href="erfolge.html">🏅 Alle Erfolge, die es gibt</a>');}
+ popup('<div class="big">🏅</div><h2>Alle Erfolge von '+esc(p.name)+'</h2><p class="elc">'+(e.length?(()=>{const z=e.filter(x=>!['ERSTER','GRUENDER','TESTER','ERSTFOL','OG'].includes(x)).length,sp=e.length-z;return z+(z===1?' Erfolg':' Erfolge')+(sp?' <small>(+ '+sp+' Abzeichen, zählen nicht für die Rangliste)</small>':'');})():'Noch keine Erfolge – erkunde Muschel-Tal, es gibt viel zu entdecken!')+'</p><div class="ell">'+li+'</div><a class="btn" href="erfolge.html">🏅 Alle Erfolge, die es gibt</a>');}
 const zuMeinenErfolgen=p=>{$('pg').hidden=true;zeigeErfolge(p);};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-erf]');if(!a)return;e.preventDefault();const p=byName.get(a.dataset.erf.toLowerCase());if(p)zeigeErfolge(p);});
 // ---------- Selbst durch Muschel-Tal laufen (zu Fuß oder mit dem Moped, 4× so schnell) ----------
