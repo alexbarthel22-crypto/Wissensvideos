@@ -84,7 +84,7 @@ async function echtgeld(tageN) {
     if (v.t && v.t < ab) continue;
     E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; P.n++; P.cent += v.cent;
     const tg = v.t ? tag(v.t) : ""; if (tg) E.tage[tg] = (E.tage[tg] || 0) + v.cent; if (v.t) E.stunden[stunde(v.t)]++;
-    E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + k.slice(8), cent: v.cent, muscheln: 0 });
+    E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + k.slice(8).split("/")[0], cent: v.cent, muscheln: 0 });
   }
   E.kaeufer = Object.keys(proKunde).length; E.wiederkaeufer = Object.values(proKunde).filter(v => v > 1).length;
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);

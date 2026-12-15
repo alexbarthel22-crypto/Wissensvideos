@@ -1037,7 +1037,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Team: @laura.ngynn, @anton.van11 (beide „Team“). Sticker `matcha` 🍵 (auch in muscheln.mjs STICKER), Aufgabe „Matcha trinken“ am Teetisch (links), News-Eintrag 15.12., Name in bau.py (`orte`, `KOKOS_ORTE`).
 
 ### 💎 Sonderangebote „Einzigartig“ (Echtgeld, 15.12.2026)
-- Je Shop ganz unten ein **Polarlicht-Gegenstand** (Stufe 10 = Einzigartig, nur 1× auf der Welt, nie im Muschel-Shop): Tierheim → Polarlicht-Robbe (`robbe|11`); Friseur → Polarlicht-Wellen; Konto-Shop (unten) → Polarlicht-Dach, -Scooter, -Krone, -Rahmen. Definiert in `daten/shop.json` (`sonder:true`, `cent` = Preis in Cent, aktuell 399 = 3,99 €).
-- Kauf nur über Stripe (`stripe.mjs`, Feld `item`): Reservierung 32 Min. (`x/einzig-res/<id>`), Webhook schreibt `x/einzig/<id>` + Kauf-Buchung (Betrag 0) + `x/sonder/<id>` (Statistik). Wer zu spät zahlt, bekommt automatisch Erstattung. Erstattung/Rückbuchung gibt das Item wieder frei.
-- Art: neue Farbe `polarlicht` (FX, animiert grün→violett), Dach-Verlauf, CSS `.rh-polarlicht`, Robbe-Variante 11; Vorschau mit Nachthimmel + Polarlicht-Bändern. Bei Reset am 20.12. werden `x/sonder`, `x/einzig-res` mit gelöscht.
-- ⚠️ AGB/Widerruf (agb.html) erwähnen bisher nur Muscheln – müssen um digitale Gegenstände ergänzt werden (Rechtstext selbst prüfen lassen).
+- Je Shop ganz unten ein **Polarlicht-Gegenstand** mit Seltenheit „Einzigartig“ (Stufe 10, nie im Muschel-Shop). **Jeder User kann jeden Gegenstand 1× kaufen** (nicht mehr „nur 1× auf der Welt“). Tierheim (immer offen) → Polarlicht-Robbe (`robbe|11`); Friseur → Polarlicht-Wellen; Konto-Shop (unten) → Polarlicht-Dach, -Scooter, -Krone, -Rahmen. Definiert in `daten/shop.json` (`sonder:true`, `cent` = Preis in Cent, aktuell 399 = 3,99 €).
+- Kauf nur über Stripe (`stripe.mjs`, Feld `item`): Webhook schreibt Kauf-Buchung (Betrag 0) + `x/sonder/<id>/<name>` (Statistik). Doppelkauf wird abgelehnt. Erstattung/Rückbuchung entzieht das Item wieder.
+- Art: neue Farbe `polarlicht` (FX, animiert grün→violett), Dach-Verlauf, CSS `.rh-polarlicht`, Robbe-Variante 11; Vorschau mit Nachthimmel + Polarlicht-Bändern. Bei Reset am 20.12. wird `x/sonder` mit gelöscht.
+- AGB § 4 (6b) beschreibt Sonderangebote; Rechtstext selbst prüfen lassen.
