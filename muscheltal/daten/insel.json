@@ -768,7 +768,7 @@
     "lucy.osw": "Moped-Werkstatt"
   },
   "pool": [
-    "sophia_e065",
+    "so.so_403",
     "luisedbr.11"
   ],
   "vermoegen_start": 0,
@@ -823,7 +823,7 @@
     "berkay.yms": {
       "UNTER": 1794411003665
     },
-    "sophia_e065": {
+    "so.so_403": {
       "UNTER": 1794411068425
     },
     "gretadewitz": {
@@ -1141,6 +1141,11 @@
       "sophia26539",
       "s26539",
       "2026-12-13"
+    ],
+    [
+      "sophia_e065",
+      "so.so_403",
+      "2026-12-15"
     ]
   ],
   "wochenziele": [
