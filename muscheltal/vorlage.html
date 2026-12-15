@@ -2747,6 +2747,8 @@ function ptZeichnen(c){if(Math.abs(cam.x)>400||Math.abs(cam.y)>400)return;const 
    if(auf<1){c.fillStyle='rgba(200,180,150,.6)';for(let k=0;k<6;k++){const a=k/6*TW+now/300,rr=1+auf*3;c.beginPath();c.arc(x0+w*auf+Math.cos(a)*rr*.5,y0+h-.3+Math.sin(a)*.6,.45*(1-auf)+.15,0,TW);c.fill();}}}
   if(auf>0){c.fillStyle='#e6d6b2';c.fillRect(x0-w*auf,y0,w,h);}c.strokeStyle='rgba(90,70,40,'+(auf>0?.7:.16)+')';c.lineWidth=auf>0?.18:.12;c.strokeRect(x0-w*auf,y0,w,h);c.beginPath();c.moveTo(x0-w*auf,y0+h*.5);c.lineTo(x0-w*auf+w,y0+h*.5);c.stroke();}
  c.restore();
+ /* 15.12.: steht die eigene Figur vor der Tür (Füße weiter vorne), wird sie wieder davor gezeichnet */
+ if(WK.on){const [tx,ty]=ptW(PT.tuer),fb=(PT.tuer[1]+3.5)*PAL_S;if(Math.abs(WK.x-tx)<3.6*PAL_S/2+6&&WK.y+4.4>=fb-1&&WK.y<fb+14)try{walkerFig(c,1);}catch(e){}}
  for(const f of PTFX){const a=(now-f.t)/800;if(a>1)continue;c.fillStyle=`rgba(255,240,160,${1-a})`;c.beginPath();for(let k=0;k<8;k++){const r=(k%2?.8:3.2)*(1+a),an=k/8*TW+a;c.lineTo(f.x+Math.cos(an)*r,f.y-a*3+Math.sin(an)*r);}c.closePath();c.fill();}
  if(PTOFFEN&&now-PTOFFEN>1600){PTOFFEN=0;}}
 const PTSVG='<svg viewBox="0 0 300 158" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:14px;display:block"><defs><radialGradient id="ptl" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#7a5a34"/><stop offset="1" stop-color="#2a1a0e"/></radialGradient><radialGradient id="ptf" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient><linearGradient id="pts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#d8f2fb"/></linearGradient></defs>'
