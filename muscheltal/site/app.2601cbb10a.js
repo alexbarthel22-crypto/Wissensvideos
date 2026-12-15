@@ -7331,7 +7331,7 @@ else if(!REDUCED)setTimeout(()=>flyTo(fitMain(freeY()),2600),700);}
 const ST={sid:(crypto.randomUUID?crypto.randomUUID():String(Math.random())).replace(/[^a-z0-9]/gi,'').slice(0,32).toLowerCase(),t0:Date.now(),dauer:0,sicht:0,bereiche:{},ereignisse:{besuch:1},orte:{},heat:{},zoom:{},ende:'',laden:Math.round(performance.now()),fps:0,konto:0,seite:'start',neu:(()=>{try{const n=performance.getEntriesByType('navigation')[0];return n&&n.type==='reload'?0:1;}catch(e){return 1;}})()};// Neuladen = kein neuer Besuch
  const ua=navigator.userAgent;ST.geraet=/iPad|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'handy':'computer';
  {const q=new URLSearchParams(location.search),r=(document.referrer||'').toLowerCase();const ua=navigator.userAgent||'';ST.quelle=q.get('von')?'einladung':q.get('n')?'personen_link':q.get('ort')?'orts_link':/musical_ly|bytedancewebview|tiktok|trill_/i.test(ua)?'tiktok_app':/tiktok/.test(r)?'tiktok':/instagram/i.test(ua)?'instagram':/instagram/.test(r)?'instagram':/whatsapp|wa\.me/.test(r)?'whatsapp':/snapchat/.test(r)?'snapchat':/google|bing|duckduckgo|ecosia/.test(r)?'suchmaschine':r&&!r.includes(location.host)?'andere_seite':'direkt';}
- const ev=k=>{ST.ereignisse[k]=(ST.ereignisse[k]||0)+1;};window.statEv=ev;
+ let IA=0;const ev=k=>{ST.ereignisse[k]=(ST.ereignisse[k]||0)+1;if(!String(k).startsWith('fehler')){ST.letzt=String(k).slice(0,40);IA=Date.now();}};window.statEv=ev;addEventListener('pointerdown',()=>{IA=Date.now();},true);
  // Programmfehler im Browser der Spieler mitzählen (nur kurze Fehlermeldung, anonym) – hilft, Fehler wie „Erkunden startet nicht“ zu finden
  {const fx=m=>{try{ev('fehler: '+String(m||'?').replace(/[^\p{L}\p{N}_:.\- &()]/gu,' ').replace(/\s+/g,' ').trim().slice(0,32));}catch(e){}};addEventListener('error',e=>fx(e.error?fehlerKurz(e.error):e.message));addEventListener('unhandledrejection',e=>fx(e.reason&&(e.reason.message||e.reason)));}
  // Ereignisse: bekannte Funktionen umhüllen (zählt nur, dass etwas passiert ist)
@@ -7341,12 +7341,13 @@ const ST={sid:(crypto.randomUUID?crypto.randomUUID():String(Math.random())).repl
  const ORTE=()=>{const L=[];try{for(const g of GEB)L.push([g.name,g.cx,g.cy]);for(const s of KSHOPS)L.push([s.name,s.cx,s.cy]);L.push(['Golden Pearl',GP.X,GP.Y]);L.push(['Meerkauf',MKT.cx,MKT.cy],['Muschelpalast',0,0],['Schlossinsel',SCH.x,SCH.y]);if(typeof YACHT!=='undefined')L.push(['Yacht White Pearl',YACHT.cx,YACHT.cy]);if(typeof KI!=='undefined')L.push(['Kiosk-Steg',KI.x,KI.cy]);}catch(e){}return L;};let OL=null;
  const bereich=()=>{try{/* 23.11.: nur echte Seiten zählen – Fenster/Pop-ups zählen zur Seite darunter */const offen=id=>{const e=$(id);return !!(e&&!e.hidden);};
   if(offen('hinnen'))return'huette_innen';if(typeof SPIELT!=='undefined'&&SPIELT)return'golden_pearl_spiel';if(offen('sphalle'))return'golden_pearl';
-  for(const [id,n] of [['mkpage','muschel_konto'],['rangpage','rangliste'],['lrpage','live_rangliste']])if(offen(id))return n;
+  for(const [id,n] of [['mkpage','muschel_konto'],['rangpage','rangliste'],['lrpage','live_rangliste'],['thpage','tierheim'],['frispage','friseur']])if(offen(id))return n;
   return WK.on?'erkunden':'startseite';}catch(e){return'?';}};
  setInterval(()=>{if(document.hidden)return;ST.sicht++;const b=bereich();ST.bereiche[b]=(ST.bereiche[b]||0)+1;ST.ende=b;
   if((b==='startseite'&&onScreen)||b==='erkunden'){const x=WK.on?WK.x:cam.x,y=WK.on?WK.y:cam.y,zs=cam.z*S;const zb=zs<3?'weit':zs<9?'mittel':'nah';ST.zoom[zb]=(ST.zoom[zb]||0)+1;
    /* 🔥 1.12.: Heatmap nur beim Erkunden (wo die Figur wirklich ist), feineres Raster (30), Schlüssel „Insel:x:y:Ort“ (der Server erlaubt kein „|“) */
-   if(WK.on){OL=OL||ORTE();let on='',od=1e9;for(const [n,ox,oy] of OL){const d=Math.hypot(ox-WK.x,oy-WK.y);if(d<od){od=d;on=n;}}on=od<70?String(on).replace(/[^\p{L}\p{N}_.\- &()]/gu,'').slice(0,22).trim():'';
+   /* 15.12.: nur zählen, wenn die Figur läuft oder gerade etwas angetippt wurde – Herumstehen zählt nicht */
+   if(WK.on&&(WK.moving||Date.now()-IA<5000)){OL=OL||ORTE();let on='',od=1e9;for(const [n,ox,oy] of OL){const d=Math.hypot(ox-WK.x,oy-WK.y);if(d<od){od=d;on=n;}}on=od<70?String(on).replace(/[^\p{L}\p{N}_.\- &()]/gu,'').slice(0,22).trim():'';
     const hk=(typeof inselVon==='function'?inselVon(WK.x,WK.y+4.4):0)+':'+Math.round(WK.x/30)+':'+Math.round(WK.y/30)+(on?':'+on:'');if(ST.heat[hk]||Object.keys(ST.heat).length<380)ST.heat[hk]=(ST.heat[hk]||0)+1;}
    if(zs>=3){OL=OL||ORTE();let best=null,bd=1e9;for(const [n,ox,oy] of OL){const d=Math.hypot(ox-x,oy-y);if(d<bd){bd=d;best=n;}}let n=bd<90?best:null;/* nur Gebäude/Orte, keine ganzen Inseln */if(n){n=n.replace(/[^\p{L}\p{N}_:.\- &()]/gu,'').slice(0,40);ST.orte[n]=(ST.orte[n]||0)+1;}}}
   try{ST.fps=Math.round(1000/Math.max(8,FR.gap));}catch(e){}},1000);
