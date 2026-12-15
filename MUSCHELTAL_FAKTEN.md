@@ -1043,3 +1043,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - AGB § 4 (6b) beschreibt Sonderangebote; Rechtstext selbst prüfen lassen.
 - Sonderangebote (15.12.): gekauft → Button „Ausverkauft“ (disabled), Anlegen nur über Inventar (Sonder-Frisur dort erlaubt). Polarlicht-Glanz: polHalo/polStern/polAura (Dach, Krone, Frisur, Scooter-Spur, Robbe), Karten mit Funkeln + Lichtreflex.
 - Sonderangebote gesperrt wie Premium-Shop (15.12.): verschwommen + „🔒 Sonderangebote entsperren“; ein Entsperren gilt für Premium-Shop UND alle Sonderangebote (gleiches premOffen). Gegenstände bleiben fest (keine Rotation), nur per daten/shop.json änderbar.
+- Team-/Inhaber-Plaketten (15.12.): bei ALLEN Gebäuden (Bar, Bad, Mode, Club, Cat, Matcha, Friseur, Drogerie, Game Lagoon) direkt UNTER dem Schild auf dem Gelände (ksPlak, y ≈ Schild-Unterkante); Kioske/Markt/Golden Pearl hatten sie schon dort. Neue Gebäude: Plakette immer unter das Schild, nie darüber.
