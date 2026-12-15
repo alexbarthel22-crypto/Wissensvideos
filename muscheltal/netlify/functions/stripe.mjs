@@ -4,6 +4,8 @@
 // Geheime Schlüssel nur in Netlify (Umgebungsvariablen): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET – nie im Code.
 import { getStore } from "@netlify/blobs";
 import { BEWOHNER } from "../lib/bewohner.mjs";
+import { SHOP } from "../lib/shop.mjs";
+const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
 export const PAKETE = {
   p150: { cent: 199, muscheln: 100 },
@@ -66,7 +68,24 @@ export default async (req) => {
     if (!(await signaturOk(roh, sig, process.env.STRIPE_WEBHOOK_SECRET))) return json({ fehler: "Signatur" }, 400);
     const ev = JSON.parse(roh), o = ev.data && ev.data.object || {};
     if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && o.payment_status === "paid") {
-      const nm = String((o.metadata && o.metadata.name) || "").toLowerCase(), p = PAKETE[o.metadata && o.metadata.paket];
+      const nm = String((o.metadata && o.metadata.name) || "").toLowerCase();
+      // 💎 Sonderangebot (Einzigartig, nur 1× auf der Welt): Item statt Muscheln gutschreiben
+      const itId = o.metadata && o.metadata.item, itm = itId && SHOP.items[itId];
+      if (itId) {
+        if (!nm || !itm || !itm[4] || o.amount_total !== itm[4]) return json({ ok: false, grund: "daten" });
+        const ek = "x/einzig/" + itId, cur = await store.get(ek);
+        if (cur && cur !== nm) {// jemand war schneller: Geld zurück
+          if (o.payment_intent && process.env.STRIPE_SECRET_KEY) await fetch(API() + "/v1/refunds", { method: "POST", headers: { authorization: "Bearer " + process.env.STRIPE_SECRET_KEY, "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ payment_intent: o.payment_intent }) }).catch(() => {});
+          return json({ ok: true, grund: "vergeben-erstattet" });
+        }
+        await store.set(ek, nm);
+        await buchen(store, nm, "kauf", heuteBerlin() + "-" + itId, 0);
+        await store.delete("x/einzig-res/" + itId).catch(() => {});
+        if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: itm[4], sid: o.id, von: nm, item: itId }));
+        await store.set("x/sonder/" + itId, JSON.stringify({ nm, cent: itm[4], t: Date.now() }));// für die Statistik
+        return json({ ok: true });
+      }
+      const p = PAKETE[o.metadata && o.metadata.paket];
       if (!nm || !p || o.amount_total !== p.cent) return json({ ok: false, grund: "daten" });
       const neu = await buchen(store, nm, "euro", o.id, p.muscheln);
       const von = String((o.metadata && o.metadata.kaeufer) || "").toLowerCase();
@@ -81,6 +100,15 @@ export default async (req) => {
       const k = pi && JSON.parse((await store.get("x/euro/" + pi)) || "null");
       if (!k) return json({ ok: true, grund: "unbekannt" });
       const anteil = ev.type === "charge.refunded" ? Math.min(1, (o.amount_refunded || 0) / k.cent) : 1;
+      if (k.item) {// 💎 Sonderangebot zurück: Item wieder frei, Ausrüstung abnehmen
+        if (anteil >= .99) {
+          if ((await store.get("x/einzig/" + k.item)) === k.nm) await store.delete("x/einzig/" + k.item);
+          await store.delete("x/sonder/" + k.item).catch(() => {});
+          for (const b of (await store.list({ prefix: "b/" + k.nm + "/kauf/" })).blobs) if (b.key.includes("-" + k.item + "/")) await store.delete(b.key);
+          try { const a = JSON.parse((await store.get("a/" + k.nm)) || "{}"), sl = SHOP.items[k.item] && SHOP.items[k.item][1]; if (sl && a[sl] === k.item) { delete a[sl]; await store.set("a/" + k.nm, JSON.stringify(a)); const al = JSON.parse((await store.get("x/ausruestung")) || "{}"); if (Object.keys(a).length) al[k.nm] = a; else delete al[k.nm]; await store.set("x/ausruestung", JSON.stringify(al)); } } catch (e) {}
+        }
+        return json({ ok: true, item: true });
+      }
       const m = Math.round(k.m * anteil);
       if (m > 0) await buchen(store, k.nm, "euro-zurueck", pi, -m);
       return json({ ok: true });
@@ -93,7 +121,9 @@ export default async (req) => {
   if (d.act !== "checkout") return json({ fehler: "Aktion" }, 400);
   const name = String(d.name || "").trim().toLowerCase(), nm = name.replace(/^@/, "");
   if (!/^@[a-z0-9._]{1,40}$/.test(name) || !BEWOHNER.has(nm)) return json({ fehler: "Name" }, 400);
-  const p = PAKETE[d.paket];
+  const itm = d.item ? SHOP.items[String(d.item)] : null, itId = itm ? String(d.item) : "";
+  if (d.item && (!itm || !itm[4])) return json({ fehler: "Item" }, 400);
+  const p = itm ? { cent: itm[4], muscheln: 0, item: itId } : PAKETE[d.paket];
   if (!p) return json({ fehler: "Paket" }, 400);
   // Beanspruchung, Startangebot und Steuersatz gleichzeitig prüfen/laden (schneller zur Bezahlseite)
   const [cRoh, schonStart, hash, ustVorab] = await Promise.all([store.get("c/" + nm), p.einmal ? store.get("x/start/" + nm) : null, sha(String(d.token || "")), process.env.STRIPE_SECRET_KEY ? ustSatz(store) : null]);
@@ -102,39 +132,50 @@ export default async (req) => {
   if (p.einmal && schonStart) return json({ fehler: "Startangebot schon genutzt" }, 409);
   // 🎁 Geschenk: Käufer zahlt, ein anderer Bewohner bekommt die Muscheln (nicht beim Startangebot)
   const an = String(d.an || "").trim().toLowerCase().replace(/^@/, "");
+  if (itm && an) return json({ fehler: "Sonderangebot nur für dich selbst" }, 400);
+  if (itm) {// 💎 Einzigartig: nur eine Person weltweit – vergeben/reserviert prüfen (Reservierung 32 Min. = Bezahl-Frist)
+    const [vergeben, resRoh, hatSchon] = await Promise.all([store.get("x/einzig/" + itId), store.get("x/einzig-res/" + itId), store.list({ prefix: "b/" + nm + "/kauf/" })]);
+    if (vergeben) return json({ fehler: "Schon vergeben" }, 409);
+    if (hatSchon.blobs.some(b => b.key.includes("-" + itId + "/"))) return json({ fehler: "Schon im Besitz" }, 409);
+    const res = JSON.parse(resRoh || "null");
+    if (res && res.nm !== nm && Date.now() - res.t < 32 * 60 * 1000) return json({ fehler: "Gerade reserviert" }, 409);
+  }
   if (an) { if (p.einmal) return json({ fehler: "Startangebot nur für dich selbst" }, 400); if (an === nm || !/^[a-z0-9._]{1,40}$/.test(an) || !BEWOHNER.has(an)) return json({ fehler: "Empfänger" }, 400); }
   const ziel = an || nm, zielName = "@" + ziel;
   // Zustimmung zur sofortigen Ausführung + Kenntnis vom Verlust des Widerrufsrechts (§ 356 Abs. 5 BGB) ist Pflicht
   if (d.zustimmung !== true) return json({ fehler: "Zustimmung fehlt" }, 400);
   const zeit = new Date().toISOString();
   if (!process.env.STRIPE_SECRET_KEY) return json({ fehler: "Bezahlung noch nicht eingerichtet" }, 503);
+  if (itm) await store.set("x/einzig-res/" + itId, JSON.stringify({ nm, t: Date.now() }));// Reservierung erst, wenn die Bezahlseite wirklich geöffnet wird
   const f = new URLSearchParams({
     mode: "payment", locale: "de", submit_type: "pay",
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(p.cent),
-    "line_items[0][price_data][product_data][name]": p.muscheln.toLocaleString("de-DE") + " Muscheln – Muschel-Tal",
-    "line_items[0][price_data][product_data][description]": an ? "🎁 Geschenk: virtuelle Muscheln für " + zielName + " von " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)" : "Virtuelle Muscheln für " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)",
+    "line_items[0][price_data][product_data][name]": itm ? itm[5] + " (Einzigartig) – Muschel-Tal" : p.muscheln.toLocaleString("de-DE") + " Muscheln – Muschel-Tal",
+    "line_items[0][price_data][product_data][description]": itm ? "Einzigartiger digitaler Gegenstand für " + name + " – nur 1× auf der Welt (sofort freigeschaltet, ohne Geldwert, nicht übertragbar)" : an ? "🎁 Geschenk: virtuelle Muscheln für " + zielName + " von " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)" : "Virtuelle Muscheln für " + name + " (sofort gutgeschrieben, ohne Geldwert, nicht übertragbar)",
     client_reference_id: ziel,
-    "metadata[name]": ziel, "metadata[paket]": d.paket, "metadata[kaeufer]": nm,
-    "payment_intent_data[metadata][name]": ziel, "payment_intent_data[metadata][paket]": d.paket, "payment_intent_data[metadata][kaeufer]": nm,
+    "metadata[name]": ziel, "metadata[paket]": itm ? "" : d.paket, "metadata[kaeufer]": nm,
+    "payment_intent_data[metadata][name]": ziel, "payment_intent_data[metadata][paket]": itm ? "" : d.paket, "payment_intent_data[metadata][kaeufer]": nm,
+    ...(itm ? { "metadata[item]": itId, "payment_intent_data[metadata][item]": itId, expires_at: String(Math.floor(Date.now() / 1000) + 31 * 60 + 30) } : {}),
     "metadata[zustimmung]": zeit, "payment_intent_data[metadata][zustimmung]": zeit,
-    "custom_text[submit][message]": "Du hast ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung beginnen (sofortige Gutschrift), und bestätigt, dass du dadurch dein Widerrufsrecht verlierst. Es gelten unsere AGB: muscheltal.de/agb.html",
+    "custom_text[submit][message]": "Du hast ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung beginnen (sofortige Gutschrift bzw. Freischaltung), und bestätigt, dass du dadurch dein Widerrufsrecht verlierst. Es gelten unsere AGB: muscheltal.de/agb.html",
     // Bestätigung auf dauerhaftem Datenträger: Rechnung per E-Mail mit Vertragsinhalt und Zustimmung (§ 312f Abs. 3 BGB)
     "invoice_creation[enabled]": "true",
-    "invoice_creation[invoice_data][description]": p.muscheln.toLocaleString("de-DE") + " Muscheln (virtuelle Spielwährung) für das Muschel-Konto " + zielName + (an ? " (Geschenk von " + name + ")" : "") + " auf muscheltal.de – sofort gutgeschrieben.",
+    "invoice_creation[invoice_data][description]": itm ? itm[5] + " (einzigartiger digitaler Gegenstand, nur 1× auf der Welt) für das Muschel-Konto " + zielName + " auf muscheltal.de – sofort freigeschaltet." : p.muscheln.toLocaleString("de-DE") + " Muscheln (virtuelle Spielwährung) für das Muschel-Konto " + zielName + (an ? " (Geschenk von " + name + ")" : "") + " auf muscheltal.de – sofort gutgeschrieben.",
     "invoice_creation[invoice_data][custom_fields][0][name]": "Muschel-Konto",
     "invoice_creation[invoice_data][custom_fields][0][value]": an ? zielName + " (Geschenk)" : name,
     "invoice_creation[invoice_data][custom_fields][1][name]": "Umsatzsteuer",
     "invoice_creation[invoice_data][custom_fields][1][value]": "Preis inkl. 19 % USt",
-    "invoice_creation[invoice_data][footer]": "Bestätigung: Du hast am " + zeit.slice(0, 10) + " ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung des Vertrags beginnen (sofortige Gutschrift der Muscheln), und bestätigt, dass du dadurch mit Beginn der Ausführung dein Widerrufsrecht verlierst. Das Widerrufsrecht ist mit der Gutschrift erloschen (§ 356 Abs. 5 BGB). Muscheln haben keinen Geldwert und sind nicht übertragbar. Es gelten die AGB mit Widerrufsbelehrung: https://muscheltal.de/agb.html – Alcaba UG (haftungsbeschränkt), Grelckstr. 23a, 22529 Hamburg, HRB 180374, USt-IdNr. DE351239794.",
-    success_url: SEITE + "/?kauf=ok&sid={CHECKOUT_SESSION_ID}",// Stripe setzt die Kauf-Nummer ein (für die Feier nach der Gutschrift)
+    "invoice_creation[invoice_data][footer]": "Bestätigung: Du hast am " + zeit.slice(0, 10) + " ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung des Vertrags beginnen (sofortige Gutschrift der Muscheln bzw. Freischaltung des digitalen Gegenstands), und bestätigt, dass du dadurch mit Beginn der Ausführung dein Widerrufsrecht verlierst. Das Widerrufsrecht ist mit der Gutschrift bzw. Freischaltung erloschen (§ 356 Abs. 5 BGB). Muscheln und Gegenstände haben keinen Geldwert und sind nicht übertragbar. Es gelten die AGB mit Widerrufsbelehrung: https://muscheltal.de/agb.html – Alcaba UG (haftungsbeschränkt), Grelckstr. 23a, 22529 Hamburg, HRB 180374, USt-IdNr. DE351239794.",
+    success_url: SEITE + "/?kauf=ok&sid={CHECKOUT_SESSION_ID}" + (itm ? "&item=" + itId : ""),// Stripe setzt die Kauf-Nummer ein (für die Feier nach der Gutschrift)
     cancel_url: SEITE + "/?kauf=abbruch",
   });
   const ust = ustVorab;
   if (ust) f.set("line_items[0][tax_rates][0]", ust);
   const r = await fetch(API() + "/v1/checkout/sessions", { method: "POST", headers: { authorization: "Bearer " + process.env.STRIPE_SECRET_KEY, "content-type": "application/x-www-form-urlencoded" }, body: f });
   const s = await r.json().catch(() => ({}));
+  if ((!r.ok || !s.url) && itm) await store.delete("x/einzig-res/" + itId).catch(() => {});
   if (!r.ok || !s.url) return json({ fehler: "Stripe", info: s.error && s.error.message }, 502);
   return json({ ok: true, url: s.url });
 };

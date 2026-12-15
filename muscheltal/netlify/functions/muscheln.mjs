@@ -337,7 +337,7 @@ async function allesZurueck(store) {
   const L = (await liste(store, "")).filter(k => !k.startsWith("x/zurueck-alle/"));
   await jeParallel(L, async k => {
     const t = k.split("/"), d = datum(k);
-    if (t[0] === "x" && ["reset", "zurueck", "nullung", "aufraeumen", "start", "euro", "shop", "tierheim", "bereinigt", "einzig", "ausruestung", "gesehen", "strecke", "fstreak", "einlmeld"].includes(t[1])) return;
+    if (t[0] === "x" && ["reset", "zurueck", "nullung", "aufraeumen", "start", "euro", "shop", "tierheim", "bereinigt", "einzig", "einzig-res", "sonder", "ausruestung", "gesehen", "strecke", "fstreak", "einlmeld"].includes(t[1])) return;
     if (d && d < T) return;// alles vor dem 18.11. bleibt sicher
     let w = false;
     if (t[0] === "c") { const c = js(await store.get(k)); w = !!c && drin(num(c.ts)); }
@@ -621,6 +621,10 @@ export default async (req) => {
     const ids = await angebot(store, tag());
     const weg = []; for (const id of ids) if (SHOP.items[id][2] === 10 && await store.get("x/einzig/" + id)) weg.push(id);
     return json({ tag: tag(), ids, weg, bis: bisMitternacht() });
+  }
+  if (req.method === "GET" && url.searchParams.get("sonder")) {// 💎 Sonderangebote (Einzigartig, Echtgeld): welche sind schon vergeben?
+    const weg = []; for (const id of Object.keys(SHOP.items)) if (SHOP.items[id][4] && await store.get("x/einzig/" + id)) weg.push(id);
+    return json({ ok: true, weg });
   }
   // öffentlich: nur die Anzahl der Likes eines Passes (für Besucher ohne beanspruchten Namen)
   if (req.method === "GET" && url.searchParams.get("likes")) {

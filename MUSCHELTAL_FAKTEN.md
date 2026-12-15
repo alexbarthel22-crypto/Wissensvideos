@@ -1035,3 +1035,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ### 🍵 Matcha Café (15.12.2026)
 - Kokos-Küste, Bauplatz (−1,3) im Süden (`KMAT` in vorlage.html, Code-Block „Matcha Café“ vor dem Friseur). Grünes Teehaus: Pagoden-Dach, Shoji-Fenster, Noren-Vorhang, Papierlaternen, Bambuszaun mit Tor, Holzdeck, 2 Teetische mit Sitzkissen (Dampf), Kirschbäumchen, Bambus, Wasserbecken, Steinlaterne. ~85 % des Geländes begehbar.
 - Team: @laura.ngynn, @anton.van11 (beide „Team“). Sticker `matcha` 🍵 (auch in muscheln.mjs STICKER), Aufgabe „Matcha trinken“ am Teetisch (links), News-Eintrag 15.12., Name in bau.py (`orte`, `KOKOS_ORTE`).
+
+### 💎 Sonderangebote „Einzigartig“ (Echtgeld, 15.12.2026)
+- Je Shop ganz unten ein **Polarlicht-Gegenstand** (Stufe 10 = Einzigartig, nur 1× auf der Welt, nie im Muschel-Shop): Tierheim → Polarlicht-Robbe (`robbe|11`); Friseur → Polarlicht-Wellen; Konto-Shop (unten) → Polarlicht-Dach, -Scooter, -Krone, -Rahmen. Definiert in `daten/shop.json` (`sonder:true`, `cent` = Preis in Cent, aktuell 499 = 4,99 €).
+- Kauf nur über Stripe (`stripe.mjs`, Feld `item`): Reservierung 32 Min. (`x/einzig-res/<id>`), Webhook schreibt `x/einzig/<id>` + Kauf-Buchung (Betrag 0) + `x/sonder/<id>` (Statistik). Wer zu spät zahlt, bekommt automatisch Erstattung. Erstattung/Rückbuchung gibt das Item wieder frei.
+- Art: neue Farbe `polarlicht` (FX, animiert grün→violett), Dach-Verlauf, CSS `.rh-polarlicht`, Robbe-Variante 11; Vorschau mit Nachthimmel + Polarlicht-Bändern. Bei Reset am 20.12. werden `x/sonder`, `x/einzig-res` mit gelöscht.
+- ⚠️ AGB/Widerruf (agb.html) erwähnen bisher nur Muscheln – müssen um digitale Gegenstände ergänzt werden (Rechtstext selbst prüfen lassen).

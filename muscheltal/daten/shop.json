@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Muschel-Shop: Items (wird in Seite + Server gebaut). stufe 1–10, preis in Muscheln. Täglicher Shop: 2 je Kategorie, Stufe nach Gewicht.",
+  "_hinweis": "Muschel-Shop: Items (wird in Seite + Server gebaut). stufe 1–10, preis in Muscheln. Täglicher Shop: 2 je Kategorie, Stufe nach Gewicht. | Sonderangebote (sonder:true): Echtgeld über Stripe (cent = Preis in Cent), Stufe 10 = Einzigartig, nur 1× auf der Welt, nie im Muschel-Shop.",
   "stufen": [
     {
       "name": "Gewöhnlich",
@@ -2894,6 +2894,78 @@
       "wert": "afro|galaxy",
       "icon": "💇",
       "preis": 2400
+    },
+    {
+      "id": "dach_polarlicht",
+      "name": "Polarlicht-Dach",
+      "kat": "huette",
+      "slot": "dach",
+      "stufe": 10,
+      "wert": "polarlicht",
+      "icon": "🏠",
+      "preis": 0,
+      "cent": 499,
+      "sonder": true
+    },
+    {
+      "id": "fz_scooter_polarlicht",
+      "name": "Polarlicht-Scooter",
+      "kat": "fahrt",
+      "slot": "fahrzeug",
+      "stufe": 10,
+      "wert": "scooter|polarlicht",
+      "icon": "🛴",
+      "preis": 0,
+      "cent": 499,
+      "sonder": true
+    },
+    {
+      "id": "kopf_kristallkrone_polarlicht",
+      "name": "Polarlicht-Krone",
+      "kat": "outfit",
+      "slot": "kopf",
+      "stufe": 10,
+      "wert": "kristallkrone|polarlicht",
+      "icon": "👑",
+      "preis": 0,
+      "cent": 499,
+      "sonder": true
+    },
+    {
+      "id": "rahmen_polarlicht",
+      "name": "Polarlicht-Rahmen",
+      "kat": "pass",
+      "slot": "rahmen",
+      "stufe": 10,
+      "wert": "polarlicht",
+      "icon": "🖼️",
+      "preis": 0,
+      "cent": 499,
+      "sonder": true
+    },
+    {
+      "id": "frisur_polarlicht",
+      "name": "Polarlicht-Wellen",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 10,
+      "wert": "wellen|polarlicht",
+      "icon": "💇",
+      "preis": 0,
+      "cent": 499,
+      "sonder": true
+    },
+    {
+      "id": "tier_robbe_11",
+      "name": "Polarlicht-Robbe",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 10,
+      "wert": "robbe|11",
+      "icon": "🦭",
+      "preis": 0,
+      "cent": 499,
+      "sonder": true
     }
   ]
 }

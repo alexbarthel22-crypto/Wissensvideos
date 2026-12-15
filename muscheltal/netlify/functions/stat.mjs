@@ -77,6 +77,15 @@ async function echtgeld(tageN) {
     if (x.tag) E.tage[x.tag] = (E.tage[x.tag] || 0) + p.cent; if (x.zeit) E.stunden[stunde(x.zeit)]++;
     E.liste.push({ name: x.name, tag: x.tag, zeit: x.zeit, paket: p.id, cent: p.cent, muscheln: x.muscheln });
   }
+  // 💎 Sonderangebote (Einzigartig): x/sonder/<Item> = {nm, cent, t}
+  for (const k of await liste(st, "x/sonder/")) {
+    let v = null; try { v = JSON.parse(await st.get(k)); } catch (e) {} if (!v) continue;
+    const nme = "@" + v.nm; proKunde[nme] = (proKunde[nme] || 0) + 1;
+    if (v.t && v.t < ab) continue;
+    E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; P.n++; P.cent += v.cent;
+    const tg = v.t ? tag(v.t) : ""; if (tg) E.tage[tg] = (E.tage[tg] || 0) + v.cent; if (v.t) E.stunden[stunde(v.t)]++;
+    E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + k.slice(8), cent: v.cent, muscheln: 0 });
+  }
   E.kaeufer = Object.keys(proKunde).length; E.wiederkaeufer = Object.values(proKunde).filter(v => v > 1).length;
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
   // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen
