@@ -6000,7 +6000,10 @@ function bootStrecke(g,h){/* seitlich ablegen (weg vom Ankunfts-Platz) und seitl
  let M=[A[2],Z[0]];if(gefunden){const L=[];for(let k=zid;k!==-1;k=von[k])L.push(pos(k%NX,k/NX|0));L.reverse();L[0]=A[2];L[L.length-1]=Z[0];
   const sicht=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/10);for(let q=1;q<n;q++)if(imWeg(a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n))return false;return true;};
   M=[L[0]];let k=0;while(k<L.length-1){let m=L.length-1;while(m>k+1&&!sicht(L[k],L[m]))m--;M.push(L[m]);k=m;}}
- const best={Q:glatt([...A.slice(0,2),...M,...Z.slice(1)])};
+ let best={Q:glatt([...A.slice(0,2),...M,...Z.slice(1)])};
+ /* 15.12.: Glättung darf nie über Land schneiden – sonst ohne Abkürzungen (volle Rasterroute) neu glätten */
+ const anLand=Q=>Q.some(([x,y],k)=>k>24&&k<Q.length-24&&ISL.some(v=>{const dx=x-v.x,dy=(y-v.y)/.92;return Math.hypot(dx,dy)<coastAt(v,Math.atan2(dy,dx))+14;}));
+ if(gefunden&&anLand(best.Q)){const L=[];for(let k=zid;k!==-1;k=von[k])L.push(pos(k%NX,k/NX|0));L.reverse();L[0]=A[2];L[L.length-1]=Z[0];best={Q:glatt([...A.slice(0,2),...L,...Z.slice(1)])};}
  const Q=best.Q,D=[0];for(let k=1;k<Q.length;k++)D.push(D[k-1]+Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]));return{Q,D,len:D[D.length-1]};}
 function bootAuf(S2,d){const {Q,D}=S2;d=Math.max(0,Math.min(D[D.length-1],d));let k=1;while(k<D.length-1&&D[k]<d)k++;const u=(d-D[k-1])/((D[k]-D[k-1])||1),x=Q[k-1][0]+(Q[k][0]-Q[k-1][0])*u,y=Q[k-1][1]+(Q[k][1]-Q[k-1][1])*u;return{x,y,ang:Math.atan2(Q[k][1]-Q[k-1][1],Q[k][0]-Q[k-1][0])};}
 /* Fährrouten (24.11.): einmal berechnen und merken; am Anleger schon vorab im Leerlauf, damit das Ablegen nicht hakt */
