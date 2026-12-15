@@ -5,6 +5,8 @@
 // beanspruchten Spieler aus den Spieldaten (Muscheln, Serie, Aufgaben, Käufe, Erfolge).
 import { getStore } from "@netlify/blobs";
 import { PAKETE } from "./stripe.mjs";
+import { SHOP } from "../lib/shop.mjs";
+const SHOPNAME = { huette: "Muschel-Shop (Meine Muscheln)", fahrt: "Muschel-Shop (Meine Muscheln)", outfit: "Muschel-Shop (Meine Muscheln)", pass: "Muschel-Shop (Meine Muscheln)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
 const TZ = "Europe/Berlin";
 const tag = (t = Date.now()) => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(new Date(t));
@@ -83,8 +85,10 @@ async function echtgeld(tageN) {
     const nme = "@" + v.nm; proKunde[nme] = (proKunde[nme] || 0) + 1;
     if (v.t && v.t < ab) continue;
     E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; P.n++; P.cent += v.cent;
+    const itId = k.slice(8).split("/")[0], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || "Sonstiger Shop";
+    const SS = E.shops = E.shops || {}; const SA = SS[shN] = SS[shN] || { n: 0, cent: 0, items: {} }; SA.n++; SA.cent += v.cent; const SI = SA.items[itId] = SA.items[itId] || { name: itD ? itD[5] : itId, n: 0, cent: 0 }; SI.n++; SI.cent += v.cent;
     const tg = v.t ? tag(v.t) : ""; if (tg) E.tage[tg] = (E.tage[tg] || 0) + v.cent; if (v.t) E.stunden[stunde(v.t)]++;
-    E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + k.slice(8).split("/")[0], cent: v.cent, muscheln: 0 });
+    E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + itId, paketName: "💎 " + (itD ? itD[5] : itId) + " · " + shN, cent: v.cent, muscheln: 0 });
   }
   E.kaeufer = Object.keys(proKunde).length; E.wiederkaeufer = Object.values(proKunde).filter(v => v > 1).length;
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
