@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script><style>
+@font-face{font-family:L;src:url(assets/LilitaOne-Regular.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:L,sans-serif;background:#07405e}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 32%,#1aa3a8 0,#0b6f86 42%,#07405e 76%,#052a44 100%)}
+.ray{position:absolute;left:-460px;top:-60px;width:2000px;height:2000px;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,190,.07) 0 9deg,rgba(255,240,190,0) 9deg 22deg)}
+.palm{position:absolute;font-size:640px;line-height:1;filter:brightness(0);opacity:.15}
+.sn{position:absolute;top:-60px;color:#fff;opacity:.8}
+.cf{position:absolute;top:-40px;border-radius:3px}
+.q{position:absolute;left:70px;right:70px;top:300px;padding:44px 40px 54px;border-radius:50px;background:#fff;text-align:center;box-shadow:0 0 0 10px #ffd43b,0 30px 70px rgba(0,0,0,.45);opacity:0}
+.q b{display:block;font-size:112px;line-height:1.05;color:#1d2a5c}
+.q b span{color:#e8467c}
+.em{position:absolute;font-size:130px;line-height:1;opacity:0}
+.sd{position:absolute;left:0;right:0;margin:0 auto;top:880px;width:fit-content;padding:18px 54px 28px;border-radius:30px;background:linear-gradient(135deg,#ff4f8b,#ff9f1c);color:#fff;font-size:96px;white-space:nowrap;box-shadow:0 0 0 8px #fff,0 18px 50px rgba(0,0,0,.45);opacity:0}
+.cal{position:absolute;left:290px;top:1060px;width:500px;height:470px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 0 0 10px #ffd43b,0 0 90px rgba(255,212,59,.5),0 30px 70px rgba(0,0,0,.5);text-align:center;opacity:0;transform-origin:50% 0}
+.cal .hd{height:120px;background:#e8364f;color:#fff;font-size:76px;line-height:116px}
+.cal .d{font-size:250px;line-height:1;color:#1d2a5c;margin-top:12px}
+.cal .w{font-size:60px;color:#e8364f;margin-top:-6px}
+.ri{position:absolute;top:-18px;width:34px;height:60px;border-radius:17px;background:#c9ced8;box-shadow:inset 0 -8px 0 #9aa3b3}
+.tm{position:absolute;left:0;right:0;margin:0 auto;top:1580px;width:fit-content;padding:14px 48px 22px;border-radius:999px;background:#1d2a5c;color:#ffd43b;font-size:84px;white-space:nowrap;box-shadow:0 0 0 7px #fff,0 16px 40px rgba(0,0,0,.4);opacity:0}
+.dom{position:absolute;left:0;right:0;margin:0 auto;top:1730px;width:fit-content;padding:10px 38px 16px;border-radius:999px;background:#fff;color:#0b6f86;font-size:56px;white-space:nowrap;opacity:0}
+.hat{position:absolute;left:640px;top:1020px;font-size:130px;line-height:1;opacity:0;transform:rotate(18deg)}
+.fl{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div class="bg"></div><div class="ray" id="ray"></div>
+<div class="palm" id="pl" style="left:-260px;top:1330px;transform:rotate(12deg)">🌴</div><div class="palm" id="pr" style="right:-270px;top:1290px;transform:scaleX(-1) rotate(10deg)">🌴</div>
+<div id="snow"></div><div id="conf"></div>
+<div class="q" id="q"><b>Freut ihr euch auf den <span>Spielstart?</span> 🎮</b></div>
+<div class="em" id="e0" style="left:40px;top:150px">🥳</div><div class="em" id="e1" style="left:900px;top:160px">🎄</div><div class="em" id="e2" style="left:30px;top:720px">🐚</div><div class="em" id="e3" style="left:910px;top:700px">🎁</div>
+<div class="sd" id="sd">📅 SAVE THE DATE</div>
+<div class="cal" id="cal"><div class="hd">DEZEMBER</div><div class="d">20</div><div class="w">SONNTAG</div><i class="ri" style="left:110px"></i><i class="ri" style="right:110px"></i></div>
+<div class="hat" id="hat">🎅</div>
+<div class="tm" id="tm">⏰ 15:00 UHR</div>
+<div class="dom" id="dom">🌐 muscheltal.de</div>
+<div class="fl" id="fl"></div>
+<script>
+const R=(a,b)=>a+Math.random()*(b-a);let seed=7;Math.random=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const tl=gsap.timeline({paused:true});const END=10;
+const sn=document.getElementById('snow');for(let i=0;i<40;i++){const e=document.createElement('i');e.className='sn';e.textContent=i%3?'•':'❄';e.style.left=R(0,1060)+'px';e.style.fontSize=(i%3?R(14,26):R(34,54))+'px';sn.appendChild(e);const d=R(5,9);tl.fromTo(e,{y:R(-1900,0)},{y:'+=2100',x:R(-80,80),duration:d*1.6,ease:'none'},0)}
+const cf=document.getElementById('conf');const C=['#ffd43b','#ff4f8b','#4fd1ff','#7bff7a','#fff','#ff9f1c'];for(let i=0;i<60;i++){const e=document.createElement('i');e.className='cf';e.style.cssText+=`left:${R(0,1060)}px;width:${R(12,20)}px;height:${R(8,26)}px;background:${C[i%6]}`;cf.appendChild(e);const t0=i<30?R(0,.6):R(3.6,4.4);tl.fromTo(e,{y:-60,rotation:0,opacity:1},{y:2000,rotation:R(-600,600),x:R(-150,150),duration:R(2.5,4),ease:'power1.in'},t0)}
+tl.fromTo('#ray',{rotation:0},{rotation:40,duration:END,ease:'none'},0);
+tl.fromTo('#pl',{rotation:12},{rotation:16,duration:2.5,yoyo:true,repeat:3,ease:'sine.inOut'},0);tl.fromTo('#pr',{rotation:10},{rotation:6,duration:2.5,yoyo:true,repeat:3,ease:'sine.inOut'},0);
+tl.fromTo('#q',{opacity:1,scale:1.35,rotation:-4},{scale:1,rotation:-2,duration:.45,ease:'back.out(2.4)'},0);
+tl.fromTo('#q',{scale:1},{scale:1.05,duration:.35,yoyo:true,repeat:7,ease:'sine.inOut',immediateRender:false},.5);
+[0,1,2,3].forEach(k=>{tl.fromTo('#e'+k,{opacity:0,scale:0,rotation:-30},{opacity:1,scale:1,rotation:0,duration:.35,ease:'back.out(3)'},.2+k*.15);tl.fromTo('#e'+k,{y:0},{y:-28,rotation:k%2?12:-12,duration:.3,yoyo:true,repeat:25,ease:'sine.inOut',immediateRender:false},.6+k*.07)});
+tl.fromTo('#fl',{opacity:.5},{opacity:0,duration:.3},0);
+tl.fromTo('#sd',{opacity:0,scale:2.4,rotation:-6},{opacity:1,scale:1,rotation:-3,duration:.3,ease:'back.out(2.5)'},2.6);tl.fromTo('#fl',{opacity:.4},{opacity:0,duration:.25,immediateRender:false},2.6);
+tl.fromTo('#cal',{opacity:0,rotationX:-90,y:-40},{opacity:1,rotationX:0,y:0,duration:.6,ease:'back.out(1.7)'},3.3);
+tl.fromTo('#cal',{rotation:0},{rotation:2.5,duration:.4,yoyo:true,repeat:11,ease:'sine.inOut',immediateRender:false},4);
+tl.fromTo('#hat',{opacity:0,y:-200,rotation:-30},{opacity:1,y:0,rotation:18,duration:.45,ease:'bounce.out'},4.1);
+tl.fromTo('#tm',{opacity:0,x:-400},{opacity:1,x:0,duration:.4,ease:'back.out(1.8)'},4.7);tl.fromTo('#tm',{scale:1},{scale:1.08,duration:.3,yoyo:true,repeat:9,ease:'sine.inOut',immediateRender:false},5.3);
+tl.fromTo('#dom',{opacity:0,y:40},{opacity:1,y:0,duration:.3},5.6);
+tl.fromTo('#sd',{scale:1},{scale:1.06,duration:.35,yoyo:true,repeat:11,ease:'sine.inOut',immediateRender:false},3.2);
+tl.to({},{duration:END},0);window.tl=tl;
+</script></body></html>
