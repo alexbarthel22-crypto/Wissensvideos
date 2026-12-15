@@ -1818,6 +1818,7 @@ function wbTap(){if(!mitmachen('🌳','Weltenbaum'))return;if(!wbNah()){hinGehen
 /* 15.12.: Beim Erkunden öffnet sich das Gieß-Fenster automatisch, sobald man vor dem Baum steht (1× pro Annäherung) */
 /* 15.12.: Angeln – Fenster öffnet sich automatisch an der Angelrute am Steg-Ende */
 let ANAUTO=-1;setInterval(()=>{let hit=-1;if(WK.on)for(let ai=0;ai<ANGELN.length;ai++){const g=ANGELN[ai];if(!g||!g.v.open)continue;const fx=WK.x-g.s[0],fy=WK.y+4.4-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u>g.L-9&&u<g.L+2&&Math.abs(w)<g.hw+6){hit=ai;break;}}if(hit>=0&&ANAUTO!==hit&&$('pg').hidden&&!document.hidden){ANAUTO=hit;angelTap(hit);}else if(hit<0)ANAUTO=-1;},400);
+let OFAUTO=false;setInterval(()=>{const n=ofenNah();if(n&&!OFAUTO&&$('pg').hidden&&!document.hidden){OFAUTO=true;ofenTap();}else if(!n)OFAUTO=false;},400);
 let WBAUTO=false;setInterval(()=>{const n=wbNah();if(n&&!WBAUTO&&$('pg').hidden&&!document.hidden){WBAUTO=true;wbTap();}else if(!n)WBAUTO=false;},400);
 async function wbPop(){let d=wbD();if(!d){await new Promise(r=>setTimeout(r,400));d=wbD();}const g=d||{gesamt:0,ab:0,ziel:100,heute:0,ich:false},von=g.gesamt-(g.ab||0),bis=g.ziel?g.ziel-(g.ab||0):0,pr=bis?Math.max(3,Math.min(100,von/bis*100)):100;
  const NAM=['ein kleiner Samen','ein Keimling','ein Setzling','ein junger Baum','ein blühender Baum'][Math.min(4,g.stufe|0)];
@@ -3128,7 +3129,7 @@ function fernrohr(){try{statEv('fernrohr');}catch(e){}const sv={x:cam.x,y:cam.y,
  popup('<h2>🔭 Durchs Fernrohr</h2><div id="fernbox"></div><p>Ganz weit draußen auf dem Meer … eine Insel mit einem Schloss? Und da winkt doch jemand! 👀</p><p class="cft">🧭 Richtung <b>Süd-Südwest</b> – weit hinter allen Inseln, ganz unten links am Rand der Karte.</p>');const b=$('fernbox');if(b)b.appendChild(o);if(neu)setTimeout(()=>{try{erfToast('AHNEN');}catch(e){}},1200);}
 function spWalk(x,y){const f=y+4.4,lx=x-SPL.X,ly=f-SPL.Y,e=(lx/(SPL.PRX-3))**2+((ly-SPL.PY)/(SPL.PRY-3))**2;if(e>=1)return null;
  if(Math.abs(lx)<32&&ly<1.2)return false;/* Eingangshalle */for(const s of[-1,1]){if(Math.hypot(lx-s*34,ly+2)<2.6)return false;if(Math.hypot(lx-s*(SPL.PRX-8),ly-(SPL.PY-6))<3.4)return false;}/* Palmen */
- if(Math.hypot(lx+14,ly-(SPL.PY+SPL.PRY-3))<1.6)return false;/* Fernrohr */return true;}
+ if(Math.hypot(lx+14,ly-(SPL.PY+SPL.PRY-3))<1.6)return false;/* Fernrohr */if((lx/27)**2+((ly-(SPL.PY+14))/11.5)**2<1)return false;/* 15.12.: Glas-Atrium (dunkelblaues Rund) nicht begehbar */return true;}
 const amSP=()=>{if(!WK.on)return false;const L=WK.L||{h:1},fy=WK.y+4.4*(L.h||1);return Math.abs(WK.x-SPL.X)<9&&fy>SPL.Y&&fy<SPL.Y+9;};
 /* Aufgabe „Besuche X in Sunken Pearl“: an der Tür klingeln = Muschelpass von X (zählt wie ein Hüttenbesuch) */
 function spQ(){try{const me=WK.me;if(!me||!mkOwn(me))return null;const qd=MK.d&&MK.d.questsDone||[],id=(MK.quests||[]).find((id,i)=>!qd.includes(i)&&id.startsWith('hut:')&&(byName.get(id.slice(4).toLowerCase())||{}).gb===SPG);return id?byName.get(id.slice(4).toLowerCase()):null;}catch(e){return null;}}
@@ -7385,7 +7386,11 @@ async function thLaden(){try{const r=await fetch('/api/muscheln?tierheim=1');THD
 const thUhr=()=>{if(!THD)return'';const ms=Math.max(0,THD.bis-(Date.now()-THD.t)),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h+'&nbsp;Std. '+m+'&nbsp;Min.';};
 async function tierheimSeite(){if(!thVorOrt()){/* 20.11.: Tiere anschauen und adoptieren nur vor Ort */popup('<div class="big">🐾</div><h2>Tierheim Pfotenkuss</h2><p>Die Tiere kannst du dir nur <b>vor Ort</b> anschauen und adoptieren. Geh beim Erkunden in den Hof vom Tierheim und tippe dort auf „🐾 Tiere adoptieren“.</p>');return;}let e=$('thpage');if(!e){e=document.createElement('div');e.id='thpage';e.className='mkpage thpage';document.body.appendChild(e);}
  e.hidden=false;document.body.style.overflow='hidden';e.scrollTop=0;e.innerHTML='<a class="mkback" href="#" id="thback">← Zur Karte</a><h1>🐾 Tierheim Pfotenkuss</h1><div class="mkbox">⏳ Lade …</div>';$('thback').onclick=ev=>{ev.preventDefault();thZu();};
- await Promise.all([mkClaim()?mkStand():null,thLaden()]);thZeig();}
+ /* 15.12.: sofort anzeigen, wenn Daten schon da sind (vorab geladen beim Erkunden), dann im Hintergrund auffrischen */
+ const thFrisch=THD&&Date.now()-THD.t<THD.bis&&Date.now()-THD.t<6e5;if(thFrisch&&(!mkClaim()||MK.d)){thZeig();Promise.all([mkClaim()?mkStand():null,thLaden()]).then(thZeig);return;}
+ if(thFrisch)await (mkClaim()?mkStand():null);else await Promise.all([mkClaim()?mkStand():null,thLaden()]);thZeig();}
+/* Tierheim-Angebot vorab laden, sobald man beim Erkunden in die Nähe kommt */
+setInterval(()=>{if(!WK.on||document.hidden)return;const g=GEB.find(q=>q.typ==='tierheim');if(!g)return;if(Math.hypot(WK.x-g.cx,WK.y-g.cy)<90&&!(THD&&Date.now()-THD.t<3e5)&&Date.now()-(window.THTRY||0)>6e4){window.THTRY=Date.now();thLaden();}},3000);
 function thZu(){const e=$('thpage');if(e)e.hidden=true;document.body.style.overflow='';}
 function thZeig(){const e=$('thpage');if(!e||e.hidden)return;const d=MK.d,ids=(THD&&THD.ids)||[];
  let h='<a class="mkback" href="#" id="thback">← Zur Karte</a><div class="thkopf"><div class="thlogo">🐾</div><div><h1>Tierheim Pfotenkuss</h1><div class="mktag">Gib einem Tier ein Zuhause – es läuft beim Erkunden hinter dir her</div></div></div>';
