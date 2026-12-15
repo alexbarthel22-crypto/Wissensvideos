@@ -598,18 +598,18 @@ export default async (req) => {
   if (req.method === "GET" && url.searchParams.get("spielrang")) { try { await spPreise(store); } catch (e) {} return json(await spRang(store, null)); }
   if (req.method === "GET" && url.searchParams.get("erftop")) {
     const order = await erfDaten(store), me = (url.searchParams.get("name") || "").trim().toLowerCase().replace(/^@/, "");
-    const top = order.slice(0, 10).map(([n, v]) => ({ n: "@" + n, stand: v }));
+    const top = order.slice(0, 20).map(([n, v]) => ({ n: "@" + n, stand: v }));
     let platz = null, stand = null; if (me) { const i = order.findIndex(x => x[0] === me); if (i >= 0) { platz = i + 1; stand = order[i][1]; } }
-    return json({ top, platz, stand, bis10: platz && platz > 10 && top[9] ? top[9].stand - stand + 1 : null, anzahl: order.length });
+    return json({ top, platz, stand, bis10: platz && platz > 20 && top[19] ? top[19].stand - stand + 1 : null, anzahl: order.length });
   }
   if (req.method === "GET" && url.searchParams.get("top")) {
     // Muschel-Rangliste: Top 10 der beanspruchten Namen nach Kontostand, Pfeile im Vergleich zu gestern, optional eigener Platz
     const { order, vor, beansprucht } = await rangDaten(store);
-    const top = order.slice(0, 10).map(([n, v], i) => { const j = vor ? vor.indexOf(n) : -1; return { n: "@" + n, stand: v, d: vor ? (j < 0 ? "neu" : j - i) : null }; });
+    const top = order.slice(0, 20).map(([n, v], i) => { const j = vor ? vor.indexOf(n) : -1; return { n: "@" + n, stand: v, d: vor ? (j < 0 ? "neu" : j - i) : null }; });
     const me = (url.searchParams.get("name") || "").trim().toLowerCase().replace(/^@/, "");
     let platz = null, stand = null;
     if (me) { const i = order.findIndex(x => x[0] === me); if (i >= 0) { platz = i + 1; stand = order[i][1]; } }
-    const bis10 = platz && platz > 10 && top[9] ? top[9].stand - stand + 1 : null;
+    const bis10 = platz && platz > 20 && top[19] ? top[19].stand - stand + 1 : null;
     return json({ top, platz, stand, bis10, anzahl: order.length, beansprucht: beansprucht ?? null, einwohner: BEWOHNER.size });
   }
   if (req.method === "GET" && url.searchParams.get("shop")) {

@@ -5,7 +5,7 @@
 import { getStore } from "@netlify/blobs";
 import { BEWOHNER } from "../lib/bewohner.mjs";
 // 13.12.: In den LIVE-Ranglisten stehen nur aktuelle Bewohner (wer entfolgt/auszieht, verschwindet überall)
-const nurBew = L => (Array.isArray(L) ? L : []).filter(r => BEWOHNER.has(String((r && (r.id || r.n)) || "").toLowerCase().replace(/^@/, ""))).slice(0, 10);
+const nurBew = L => (Array.isArray(L) ? L : []).filter(r => BEWOHNER.has(String((r && (r.id || r.n)) || "").toLowerCase().replace(/^@/, ""))).slice(0, 20);
 
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type, x-live-schluessel" };
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS } });
@@ -32,7 +32,7 @@ export default async (req) => {
   if (!soll || soll.length < 16 || !gleich(ist, soll)) return json({ fehler: "Schlüssel" }, 403);
   let d = {};
   try { d = await req.json(); } catch (e) {}
-  // Rangliste aus dem LIVE speichern (nur Name, Muscheln, Haus-Stufe – je höchstens 50; angezeigt werden die Top 10 der Bewohner)
+  // Rangliste aus dem LIVE speichern (nur Name, Muscheln, Haus-Stufe – je höchstens 50; angezeigt werden die Top 20 der Bewohner)
   if (d.rang && typeof d.rang === "object") {
     const L = a => (Array.isArray(a) ? a : []).slice(0, 50).map(r => ({ n: String(r.n || "").slice(0, 42), id: NAME.test(String(r.id || "")) ? String(r.id) : null, m: Math.max(0, Math.round(Number(r.m) || 0)), s: String(r.s || "").slice(0, 30) }));
     const st = d.rang.stream && typeof d.rang.stream === "object" ? { start: Number(d.rang.stream.start) || 0, ende: Number(d.rang.stream.ende) || 0, top: L(d.rang.stream.top) } : null;

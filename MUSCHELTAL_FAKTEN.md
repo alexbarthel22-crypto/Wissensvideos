@@ -1028,3 +1028,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Sammeln-Teaser: Sticker-Album (ein Sticker pro Ort), Fisch-Album (Angeln), „über 50 Erfolge“, danach Ranglisten (Muscheln, Erfolge, LIVE; Podest mit Fragezeichen, „Wer wird Nr. 1?“).
 - Versprochen fürs nächste Video: **Verlosung Leitung Hotel Sandkorn**; Zuschauer sollen Hotel-Bewertungen (Sterne) in die Kommentare schreiben.
 - Ohne Homepage-Aufnahmen (nur Grafiken), Musik: weihnachtliche Muschel-Tal-Musik (`winterherz_lang.mp3`), Hintergrund tropisch-türkis.
+- **Ranglisten Top 20 (15.12.):** Muschel-, Erfolge- und LIVE-Rangliste zeigen auf der Homepage jetzt Platz 1–20 (Server: muscheln.mjs top/erftop slice 20, „bis Platz 20“; live.mjs nurBew slice 20). Das **Teilen-Bild bleibt Top 10** (Layout). ⚠️ Die Live-App auf dem Mac sendet bisher nur die Top 10 – für 20 LIVE-Namen dort „Update einspielen“ und mehr Namen senden lassen (live.mjs speichert bis 50).
