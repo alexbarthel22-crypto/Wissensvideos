@@ -16,6 +16,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **Erfolgs-Bilder (14.12.):** nie Emojis – jeder Erfolg hat ein eigenes flaches SVG-Artwork ohne Rand, ohne Animation, mit Verläufen, Glanzlichtern, Bodenschatten und Zusatz-Details (EXTRA + veredeln() in erfolg_art.py) (muscheltal/erfolg_art.py, 64×64, ohne Filter; bau.py setzt sie in App (ERFART) und erfolge.html ein). Neue Erfolge brauchen immer ein Artwork dort.
 
+- **Duelle (15.12.):** nach dem Spiel „⚔️ Freund herausfordern“ → @Name eingeben → Duell geht direkt an diesen Bewohner (act duellAn, Key x/duellein/<an>/<id>); Empfänger bekommt beim nächsten Besuch das Duell-Fenster. Kein Teilen-Link mehr nach dem Spiel.
+
 ## 🏅 Erfolge 14.12. (Teil 2) – Erfolge-Seite jetzt 59
 - **Angel-Marathon 🎣** (`ANGELMARA`): 100 Fänge an der Angel.
 - **Meister-Angler 🏅** (`MEISTERANGLER`): alle Fänge einer Insel im Fisch-Album (auch über Sturm-Treibgut-Fund).
