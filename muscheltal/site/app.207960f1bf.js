@@ -1256,6 +1256,8 @@ function wbWalk(x,y){const f=y+4.4;if(Math.hypot(x-WBI.X,(f-WBI.Y)/.8)>WBI.RX+30
 const wbAt=(wx,wy)=>{const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,H=[3,7,22,48,76][st],W=[7,7,9,17,25][st];return cam.z*S>2.5&&Math.abs(wx-X)<W&&wy>Y-H&&wy<Y+5;};
 const wbNah=()=>WK.on&&Math.hypot(WK.x-(WBI.X+WBB.x),WK.y+4.4-(WBI.Y+WBB.y+6))<26;
 function wbTap(){if(!mitmachen('🌳','Weltenbaum'))return;if(!wbNah()){hinGehen('🌳','Der Weltenbaum','mit der Fähre zur Weltenbaum-Insel (ganz im Osten) und dort vor den Baum');return;}wbPop();}
+/* 15.12.: Beim Erkunden öffnet sich das Gieß-Fenster automatisch, sobald man vor dem Baum steht (1× pro Annäherung) */
+let WBAUTO=false;setInterval(()=>{const n=wbNah();if(n&&!WBAUTO&&$('pg').hidden&&!document.hidden){WBAUTO=true;wbTap();}else if(!n)WBAUTO=false;},400);
 async function wbPop(){let d=wbD();if(!d){await new Promise(r=>setTimeout(r,400));d=wbD();}const g=d||{gesamt:0,ab:0,ziel:100,heute:0,ich:false},von=g.gesamt-(g.ab||0),bis=g.ziel?g.ziel-(g.ab||0):0,pr=bis?Math.max(3,Math.min(100,von/bis*100)):100;
  const NAM=['ein kleiner Samen','ein Keimling','ein Setzling','ein junger Baum','ein blühender Baum'][Math.min(4,g.stufe|0)];
  popup('<div class="wbbild">'+'<div class="wbtropf"><i></i><i></i><i></i></div><span>'+['🌰','🌱','🪴','🌳','🌸'][Math.min(4,g.stufe|0)]+'</span></div><h2>🌳 Der Weltenbaum</h2><p>Hier wächst gerade <b>'+NAM+'</b>. Alle Bewohner gießen ihn gemeinsam.</p>'
