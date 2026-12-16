@@ -1220,7 +1220,7 @@ export default async (req) => {
     if (preis) {
       const id = Date.now() + "-" + Math.random().toString(36).slice(2, 6);
       await store.set("b/" + nm + "/boot/" + id + "/" + (-preis), String(Date.now()));
-      await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "-boot/" + preis, "1");
+      await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "-boot/1", "1");/* 16.12.: nur 1 der 2 Muscheln der Fähre geht in die Inselkasse */
     }
     // 1.12.: Erfolge „Seebär“ (10 Fahrten) und „Inselhüpfer“ (an einem Tag auf allen offenen Inseln – zählt künftige Inseln automatisch mit)
     const erfNeu = [];

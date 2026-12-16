@@ -1,7 +1,7 @@
 {
   "tag": 1,
   "account": "@muscheltal",
-  "muscheln_pro_einwohner": 5,
+  "muscheln_pro_einwohner": 0,
   "fest_nr": {
     "mitzirikanroji": 1000
   },
@@ -773,7 +773,7 @@
   ],
   "vermoegen_start": 0,
   "vermoegen": {},
-  "kasse_korrektur": -4675,
+  "kasse_korrektur": 680,
   "erfolg_entzug": {
     "76._vivi": {
       "SCOOT": 1794178644192

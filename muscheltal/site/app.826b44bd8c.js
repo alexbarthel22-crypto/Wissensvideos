@@ -60,7 +60,7 @@ for(const v of ISL){const ppl=PEOPLE.filter(p=>p.isl===v&&!p.wait&&!p.home&&!(v.
  const inGold=pl=>!!(v.gold&&v.gold.block&&pl.gx>5*v.gold.block[0]&&pl.gx<5*v.gold.block[0]+5&&pl.gy>4*v.gold.block[1]&&pl.gy<4*v.gold.block[1]+4);v.plots=(v.open&&v.plaetze)?plaetze(v.plaetze,v.plaza,v.resvPlots||v.resv,v.i):(need?plaetze(need,v.plaza,v.resvPlots||v.resv,v.i):[]);
  if(v.tausch){const [[a,b],[c,d]]=v.tausch,inB=(pl,k,m)=>pl.gx>5*k&&pl.gx<5*k+5&&pl.gy>4*m&&pl.gy<4*m+4,frei=[];for(let gy=4*b+1;gy<4*b+4;gy++)for(let gx=5*a+1;gx<5*a+5;gx++)frei.push({gx,gy,x:gx*S,y:gy*S*0.9});
   frei.sort((p,q)=>hash(p.gx,p.gy)-hash(q.gx,q.gy));v.plots=v.plots.map(pl=>inB(pl,c,d)&&frei.length?frei.shift():pl);}
- if(v.neuB&&v.plots.length){const inN=pl=>v.neuB.some(([k,m])=>pl.gx>5*k&&pl.gx<5*k+5&&pl.gy>4*m&&pl.gy<4*m+4),have=new Set(v.plots.map(pl=>pl.gx+','+pl.gy)),extra=plaetze(v.plots.length+80,v.plaza,v.resv,v.i).filter(pl=>!inGold(pl)&&!have.has(pl.gx+','+pl.gy)&&!inN(pl));v.plots=v.plots.map(pl=>inN(pl)&&extra.length?extra.shift():pl);}/* ✨ Goldblock bleibt frei (seine Plätze liegen weit hinter allen belegten – niemand rückt dadurch um) */if(v.gold&&v.gold.block)v.plots=v.plots.filter(pl=>!inGold(pl));v.keys=new Set(v.plots.map(pl=>pl.gx+','+pl.gy));
+ if(v.neuB&&v.plots.length){const inN=pl=>v.neuB.some(([k,m])=>pl.gx>5*k&&pl.gx<5*k+5&&pl.gy>4*m&&pl.gy<4*m+4);/* 16.12.: Hütten auf neu bebauten Blöcken ziehen nicht mehr an den fernen Inselrand, sondern auf die nächsten freien Plätze direkt hinter der bewohnten Fläche (immer von innen nach außen) */const fr=Math.min(need,v.plots.length),tail=v.plots.slice(fr).filter(pl=>!inGold(pl)&&!inN(pl));v.plots=v.plots.slice(0,fr).map(pl=>inN(pl)&&tail.length?tail.shift():pl).concat(tail);}/* ✨ Goldblock bleibt frei (seine Plätze liegen weit hinter allen belegten – niemand rückt dadurch um) */if(v.gold&&v.gold.block)v.plots=v.plots.filter(pl=>!inGold(pl));v.keys=new Set(v.plots.map(pl=>pl.gx+','+pl.gy));
  const used=new Set();ppl.forEach((p,k)=>{let si=p.slot!=null&&p.slot<v.plots.length&&!used.has(p.slot)?p.slot:k;while(used.has(si))si++;used.add(si);p.hut=si+1;const pl=v.plots[si],h=hash(pl.gx+7+v.i*31,pl.gy-3);p.p={x:v.x+pl.x,y:v.y+pl.y,gx:pl.gx,gy:pl.gy};p.round=h<.28;p.wall=WALLS[(h*97|0)%4];p.roof=ROOFS[(h*631|0)%ROOFS.length];p.win=hash(pl.gx,pl.gy+11)<.55;v.cell.set(pl.gx+','+pl.gy,p);});
  // Nachbarn-Wünsche (insel.json → nachbarn): sind beide eingezogen, wohnt der Spätere direkt neben dem Früheren (freie Nachbarhütte)
  const setz=(p,si)=>{if(p.p)v.cell.delete(p.p.gx+','+p.p.gy);used.delete(p.hut-1);used.add(si);p.hut=si+1;const pl=v.plots[si],h=hash(pl.gx+7+v.i*31,pl.gy-3);p.p={x:v.x+pl.x,y:v.y+pl.y,gx:pl.gx,gy:pl.gy};p.round=h<.28;p.wall=WALLS[(h*97|0)%4];p.roof=ROOFS[(h*631|0)%ROOFS.length];p.win=hash(pl.gx,pl.gy+11)<.55;v.cell.set(pl.gx+','+pl.gy,p);};
@@ -386,7 +386,7 @@ const GEB=(I.gebaeude||[]).map(g=>{const [i,km]=g.key.split(':'),[k,m]=km.split(
  return{...g,v,k,m,x0,x1,y0,y1,cx:(x0+x1)/2,cy,sea,dir:k>0?1:-1};});
 // Baustellen (nicht begehbar): auf einem Bauplatz oder am Steg; fertig bei Ziel-Einwohnerzahl
 var KASSE=0;/* Inselkasse-Bonus vom Server (Story-Boni + Spenden) */
-// Bauprojekte mit Muschel-Preis: werden der Reihe nach aus der Inselkasse bezahlt (Kasse = 5 pro Einwohner + Boni/Spenden + Korrektur)
+// Bauprojekte mit Muschel-Preis: werden der Reihe nach aus der Inselkasse bezahlt (Kasse = Spenden + 1 🐚 je Fährfahrt + Boni + Korrektur; seit 16.12. keine 5 pro Einwohner mehr)
 const kasseStand=()=>Math.max(0,N*I.muscheln_pro_einwohner+KASSE+(I.kasse_korrektur||0));
 /* 26.11.: gezielte Spenden (KZIEL je Projekt) gehen zuerst an ihr Projekt; der Rest der Kasse füllt die Projekte der Reihe nach. Zu viel Gezieltes fließt in die Kasse zurück. */
 var KZIEL={};const zielKey=b=>String(b.key||b.name).replace(':','_').replace(',','_').replace(/[^0-9a-z_-]/gi,'');
@@ -6530,7 +6530,7 @@ function passBild(p,o){o=o||{};const W2=1080,H2=1920,cv=document.createElement('
  c.textAlign='center';c.fillStyle='#e8467c';rr(c,110,1690,860,140,70);c.fill();c.lineWidth=7;c.strokeStyle='#2a1b12';c.stroke();c.fillStyle='#fff';c.font='900 56px '+F;c.fillText('Zieh auch ein! 🐚',W2/2,1752);c.font='800 34px '+F;c.fillText('Folg '+ACC+' auf TikTok',W2/2,1802);
  c.fillStyle='#2a1b12';c.font='900 40px '+F;c.fillText('muscheltal.de',W2/2,1880);
  return cv;}
-// Inselkasse: Grundbetrag (5 pro Einwohner) + Bonus aus geteilten Storys (Server, Netlify-Funktion)
+// Inselkasse: Grundbetrag (seit 16.12. 0 pro Einwohner) + Bonus aus geteilten Storys (Server, Netlify-Funktion)
 const WOCHE=7*864e5;
 const kasseZeigen=()=>{$('nMu').textContent=fmt(kasseStand());};
 nachStart(()=>fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.bonus>=0){KASSE=d.bonus;KZIEL=d.ziel||{};kasseZeigen();}}).catch(()=>{}));
