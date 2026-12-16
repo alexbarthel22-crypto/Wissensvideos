@@ -1085,3 +1085,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Segelboote weichen Fähren aus (16.12.):** gezeichnete Segelboote (BOATS) werden im Radius 60 um die fahrende Fähre „Seestern“ und um die Fähre am Haupt-Anleger weggeschoben, fahren also nie darüber. Nur Optik (Zeichenschleife).
 
 - **Einzelnes Sonderangebot volle Breite (16.12.):** gibt es in einem Shop nur 1 Karte im Sonderangebot, füllt sie die ganze Breite (CSS `.sondzu .shg>:only-child{grid-column:1/-1}`), statt rechts Platz zu lassen.
+
+- **Erfolge „Gebäckbote I–V“ (16.12.):** 1/3/5/10/25 Mal Gebäck (Paket vor der Hütte) an andere Bewohner verschenkt, je Stufe ein eigener Erfolg (GEBBOTE1/3/5/10/25, je 10 🐚, Server vergibt beim Verschenken; gezählt werden alle `x/paketlog`-Einträge, also je Empfänger und Tag). Artwork: Gebäck-Box mit Zahl, Kategorie rosa. Muss beim Rangliste-/Erfolge-Zählen wie jeder normale Erfolg mitzählen.

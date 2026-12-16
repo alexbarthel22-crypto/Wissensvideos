@@ -954,7 +954,9 @@ export default async (req) => {
         V.splice(i, 1); await store.set(vk, JSON.stringify(V));
         await store.set("x/paketlog/" + nm + "/" + heute + "/" + an, "1");
         await store.set("x/paket/" + an + "/" + Date.now() + "-" + nm, JSON.stringify({ s: it.s, von: nm, t: Date.now() }));
-        return ok({ an: "@" + an, s: it.s });
+        /* 16.12.: Erfolge „Gebäckbote I–V“ – 1/3/5/10/25 Mal Gebäck verschenkt */
+        const erfNeu = []; try { const n = (await liste(store, "x/paketlog/" + nm + "/")).length; for (const [g, id] of [[1, "GEBBOTE1"], [3, "GEBBOTE3"], [5, "GEBBOTE5"], [10, "GEBBOTE10"], [25, "GEBBOTE25"]]) if (n >= g && (await erfGib(id))) erfNeu.push(id); } catch (e) {}
+        return ok({ an: "@" + an, s: it.s, erfNeu });
       }
       V.splice(i, 1); await store.set(vk, JSON.stringify(V)); return ok({ s: it.s });// naschen
     }
