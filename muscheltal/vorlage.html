@@ -1091,7 +1091,7 @@ function drawBau(c,b,nl,z){const ruhe=bauRuhe(),ink='#2a1b12',t=REDUCED||ruhe?0:
  // Bauarbeiter mit Helm und Warnweste (nur tagsüber)
  if(day&&!ruhe&&z*S>12){const wk=(i,x,y,dir,act)=>{const L=b['W'+i]||(b['W'+i]={...look(900+i*7+(b.preis|0)),shirt:'#ff7a1a',pants:'#2a3a5a'});c.save();c.translate(x,y);c.scale(dir,1);
    person(c,L,act==='walk'?Math.sin(t*7+i)*1:0,false,act==='work'?.4+Math.abs(Math.sin(t*5+i))*1.2:0);c.scale(L.h,L.h);c.fillStyle='#fff';c.fillRect(-1.6,-1.3,3.2,.35);c.fillStyle='#ffd23f';c.beginPath();c.arc(0,-4.75,1.62,Math.PI,0);c.fill();c.fillRect(-1.2,-4.85,3.4,.45);c.restore();};
-  const fy=gy-(fl-1)*5-.4;wk(1,bx0+6,fy-4.4,1,'work');
+  const fy=gy-(fl-1)*5-.4;if(isMus)wk(1,bx0+5,gy+9.6,1,'work');else wk(1,bx0+6,fy-4.4,1,'work');
   const u=(t*.12+(b.preis%7)/7)%1,wx=-14+(u<.5?u*2:2-u*2)*26,dr=u<.5?1:-1;c.save();c.translate(wx+dr*3.4,H2-9.6);c.scale(dr,1);c.fillStyle='#4a6a8a';c.beginPath();c.moveTo(-1.6,-.6);c.lineTo(1.8,-.6);c.lineTo(1.2,1.2);c.lineTo(-1.2,1.2);c.closePath();c.fill();c.fillStyle='#c9a868';c.beginPath();c.ellipse(0,-.7,1.6,.5,0,0,TAU);c.fill();c.fillStyle='#2a2a2a';c.beginPath();c.arc(1.9,1.6,.6,0,TAU);c.fill();c.strokeStyle='#555';c.lineWidth=.3;c.beginPath();c.moveTo(-1.4,.2);c.lineTo(-3.4,-.6);c.stroke();c.restore();
   wk(2,wx,H2-13.8,dr,'walk');wk(3,-W2+16.5,H2-12.4,-1,'work');}
  if(ph>=5){for(let k=0;k<6;k++){const x=bx0+3+k*(bw-6)/5,y=gy+H2*.75+1.6;c.fillStyle='#3f9b45';c.beginPath();c.arc(x,y,1.5,0,TAU);c.fill();c.fillStyle='#57b85a';c.beginPath();c.arc(x-.4,y-.5,.8,0,TAU);c.fill();if(ph>=6){c.fillStyle=['#ff6fa3','#ffd23f','#fff'][k%3];c.beginPath();c.arc(x+.5,y-.6,.4,0,TAU);c.fill();}}}
