@@ -1095,3 +1095,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Sonderangebot-Schaufenster korrigiert (16.12., Wunsch des Nutzers):** Bei nur 1 Angebot bleibt die Mitte wie die normale Karte (Vorschau, Name, Preisknopf nur mit Preis); links/rechts davon je ein weiteres Vorschaubild („Beim Erkunden“, „Verzaubert“). Keine Vorteilsliste, kein Extra-Text.
 
 - **Sonderangebot rechts: Vorderansicht (16.12.):** rechtes Vorschaubild zeigt Tiere von vorne (`view:'front'`), andere Artikel leicht herangezoomt; Titel je Kategorie: Tier „Sag Hallo! 🐾“, Outfit „Zeig dich! ✨“, Hütte „Willkommen daheim 🏡“, sonst „Einfach süß 💖“.
+
+- **Sonderangebot-Vorschauen detaillierter (16.12.):** „Beim Erkunden“ = Strand mit Palme, Sonnenstrahlen, Wellen mit Schaum, Möwen, Muschel/Krebs; „Vorderansicht“ = Bühne mit Spotlight, Herzen, Sternchen, Tier mittig in der runden Form (größer); alle Sonderangebot-Vorschauen mit goldenem Ring.
