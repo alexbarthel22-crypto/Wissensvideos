@@ -1008,6 +1008,29 @@ function towerCrane(c,kx,ky,kh,t,day){c.fillStyle='#9a948a';c.fillRect(kx-3,ky-.
  if(!day&&Math.sin(T*3)>0){c.fillStyle='#ff3030';c.beginPath();c.arc(0,-5.3,.7,0,TAU);c.fill();}c.restore();}
 // Nachtruhe auf den Baustellen: 22:00–06:00 (Berliner Zeit) wird nicht gearbeitet – keine Arbeiter, Kran/Ramme/Mischer stehen still
 let RUHE_T=0,RUHE=false;function bauRuhe(){const z=QP.get('zeit');if(z==='nacht')return true;if(z)return false;const n=Date.now();if(n-RUHE_T>20000){RUHE_T=n;const h=berlin().getHours();RUHE=h>=22||h<6;}return RUHE;}
+// 🏛️ Insel-Museum (Baustelle, 16.12.): Säulen wachsen, Treppe, Kuppel mit Muschel-Fähnchen, Giebel mit Muschel-Wappen, Banner, Kisten, Statue unter Plane, Ammonit
+function museumVorn(c,ph,W2,H2,t){const ink='#2a1b12';
+ if(ph<6){const bx=-6,by=H2-7.2;c.fillStyle='#fff7e0';c.strokeStyle=ink;c.lineWidth=.3;c.beginPath();c.roundRect(bx-15,by,30,4.8,.8);c.fill();c.stroke();c.fillStyle='#2fa39b';c.fillRect(bx-15,by,30,1);c.fillStyle=ink;c.font='900 1.45px '+FONT;c.textAlign='center';c.fillText('HIER ENTSTEHT DAS',bx,by+2.55);c.fillStyle='#e8467c';c.font='900 1.9px '+FONT;c.fillText('INSEL-MUSEUM',bx,by+4.35);
+  const cols=['#e8467c','#ffd23f','#2fa39b','#ff7a1a','#9b6bff'];c.strokeStyle='rgba(60,40,20,.6)';c.lineWidth=.2;c.beginPath();c.moveTo(-W2+3,H2-18);c.quadraticCurveTo(0,H2-13,W2-3,H2-18);c.stroke();for(let k=0;k<9;k++){const u=(k+.5)/9,x=-W2+3+u*(2*W2-6),y=H2-18+(1-Math.pow(2*u-1,2))*2.55;c.fillStyle=cols[k%5];c.beginPath();c.moveTo(x-.8,y);c.lineTo(x+.8,y);c.lineTo(x,y+1.8+(REDUCED?0:Math.sin(t*2+k)*.15));c.closePath();c.fill();}
+  {const x=-W2+22,y=H2-11;c.fillStyle='rgba(40,30,10,.22)';c.beginPath();c.ellipse(x,y+.2,3.8,.9,0,0,TAU);c.fill();c.fillStyle='#9fc7e6';c.strokeStyle=ink;c.lineWidth=.25;c.beginPath();c.moveTo(x-3.4,y);c.quadraticCurveTo(x-3.6,y-5,x-1,y-8);c.quadraticCurveTo(x,y-9.6,x+1,y-8);c.quadraticCurveTo(x+3.6,y-5,x+3.4,y);c.closePath();c.fill();c.stroke();
+   c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.2;c.beginPath();for(const a of[-1.8,-.5,.9,2.1]){c.moveTo(x+a*.3,y-7.4);c.quadraticCurveTo(x+a,y-4,x+a*1.2,y);}c.stroke();c.strokeStyle='#b07a45';c.lineWidth=.35;c.beginPath();c.moveTo(x-3.5,y-2.6);c.quadraticCurveTo(x,y-1.4,x+3.5,y-2.6);c.stroke();
+   c.fillStyle='#fff';c.fillRect(x-1.4,y-6.6,2.8,1.4);c.fillStyle='#e8467c';c.font='900 .95px '+FONT;c.textAlign='center';c.fillText('Pssst!',x,y-5.55);}
+  {const x=W2-30,y=H2-9.6;c.fillStyle='rgba(40,30,10,.22)';c.fillRect(x-4.4,y+3.4,9.2,.9);c.fillStyle='#c79a5e';c.strokeStyle=ink;c.lineWidth=.25;c.fillRect(x-4.2,y,8.4,3.6);c.strokeRect(x-4.2,y,8.4,3.6);c.strokeStyle='rgba(90,52,24,.6)';c.lineWidth=.18;c.beginPath();c.moveTo(x-4.2,y+1.8);c.lineTo(x+4.2,y+1.8);c.moveTo(x-2,y);c.lineTo(x+2,y+3.6);c.moveTo(x+2,y);c.lineTo(x-2,y+3.6);c.stroke();c.fillStyle=ink;c.font='900 .8px '+FONT;c.textAlign='center';c.fillText('ZERBRECHLICH',x,y-.35);
+   c.strokeStyle='#8a5a30';c.lineWidth=.4;c.beginPath();for(let a=0;a<9;a+=.25){const r=.15+a*.22;c.lineTo(x-1.5+Math.cos(a)*r,y-1.6-Math.sin(a)*r);}c.stroke();
+   c.fillStyle='#c4683a';c.beginPath();c.ellipse(x+2.6,y-2,1.1,1.8,0,0,TAU);c.fill();c.fillStyle='#a8542a';c.fillRect(x+2.1,y-4.4,1,1);}}
+}
+function museumBau(c,ph,W2,H2,bx0,bw,gy,top,nl,t){const ink='#2a1b12',st='#f7efdb',sh='#d9ccae',gold='#e9b730';
+ if(ph>=5){c.fillStyle='#2fa39b';c.beginPath();c.arc(0,top-3,8,Math.PI,0);c.closePath();c.fill();c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=.3;c.beginPath();for(const a of[-.55,-.2,.2,.55]){c.moveTo(0,top-11);c.quadraticCurveTo(a*14,top-8,a*20,top-3);}c.stroke();c.fillStyle=gold;c.fillRect(-8.4,top-3.6,16.8,.8);c.fillRect(-.35,top-15.5,.7,4.6);c.beginPath();c.arc(0,top-15.7,.9,0,TAU);c.fill();
+  c.fillStyle='#e8467c';const fw=REDUCED?0:Math.sin(t*2)*.5;c.beginPath();c.moveTo(.4,top-15.4);c.lineTo(4,top-14.6+fw);c.lineTo(.4,top-13.8);c.closePath();c.fill();
+  c.fillStyle='#f2e3bf';c.strokeStyle=ink;c.lineWidth=.35;c.beginPath();c.moveTo(bx0-2.4,top+.2);c.lineTo(0,top-7.2);c.lineTo(bx0+bw+2.4,top+.2);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#e6d4a8';c.beginPath();c.moveTo(bx0+2,top-.5);c.lineTo(0,top-5.6);c.lineTo(bx0+bw-2,top-.5);c.closePath();c.fill();
+  c.fillStyle='#2fa39b';c.beginPath();c.arc(0,top-2.6,1.9,0,TAU);c.fill();c.strokeStyle='#fff';c.lineWidth=.25;c.beginPath();for(let k=-3;k<=3;k++){c.moveTo(0,top-1.9);c.lineTo(k*.55,top-3.9);}c.stroke();
+  c.fillStyle=gold;for(const x of[bx0-2.2,bx0+bw+2.2]){c.beginPath();c.arc(x,top-.3,.8,0,TAU);c.fill();}c.beginPath();c.arc(0,top-7.4,.8,0,TAU);c.fill();}
+ const ord=[0,5,2,3,1,4],n=[0,0,2,4,6,6,6][ph];for(let q=0;q<n;q++){const x=bx0+3+ord[q]*(bw-6)/5,y0=top+1.2,y1=gy-.3;c.fillStyle=st;c.fillRect(x-.85,y0,1.7,y1-y0);c.fillStyle=sh;c.fillRect(x+.3,y0,.55,y1-y0);c.fillStyle=st;c.fillRect(x-1.3,y0-.7,2.6,.8);c.fillRect(x-1.2,y1-.3,2.4,.7);c.strokeStyle='rgba(42,27,18,.3)';c.lineWidth=.15;c.beginPath();c.moveTo(x-.25,y0+.8);c.lineTo(x-.25,y1-.4);c.moveTo(x+.25,y0+.8);c.lineTo(x+.25,y1-.4);c.stroke();}
+ if(ph>=6){c.fillStyle=gold;c.fillRect(-bw*.34,top+.9,bw*.68,1.5);c.fillStyle=ink;c.font='900 1.15px '+FONT;c.textAlign='center';c.fillText('INSEL-MUSEUM',0,top+2.05);}
+ if(ph>=3){for(let i=0;i<3;i++){c.fillStyle=i%2?'#eadfc6':'#f4ead2';c.fillRect(-9-i*2,gy+i*1.5,18+i*4,1.5);c.strokeStyle='rgba(42,27,18,.35)';c.lineWidth=.2;c.strokeRect(-9-i*2,gy+i*1.5,18+i*4,1.5);}}
+
+}
 function drawBau(c,b,nl,z){const ruhe=bauRuhe(),ink='#2a1b12',t=REDUCED||ruhe?0:T,ph=bauPhase(b),pr=[.25,.4,.55,.7,.8,.9,1][ph],q=pr;
  const fence=(x0,y0,x1,y1)=>{c.lineWidth=1.1;c.setLineDash([2.2,2.2]);c.strokeStyle='#e8433c';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.lineDashOffset=2.2;c.strokeStyle='#fff';c.stroke();c.setLineDash([]);c.lineDashOffset=0;};
  if(b.steg){// Boots-Anlegestelle: langer Steg weit ins Meer (für größere Schiffe), Pfähle, Pontons, Kran-Ponton
@@ -1041,15 +1064,16 @@ function drawBau(c,b,nl,z){const ruhe=bauRuhe(),ink='#2a1b12',t=REDUCED||ruhe?0:
  {const x0=W2-9,y0=-H2+3;c.fillStyle='#2f8fd0';c.beginPath();c.roundRect(x0,y0,4,7,[1.4,1.4,0,0]);c.fill();c.fillStyle='#1d5f90';c.fillRect(x0+.6,y0+1.6,2.8,5.2);c.fillStyle='#fff';c.fillRect(x0+1.4,y0+2.2,1.2,.5);}
  // Rohbau: Bodenplatte mit Bewehrung, wachsende Etagen
  const mF=b.etagen||5,fl=1+Math.round((mF-1)*[0,.5,.75,1,1,1,1][ph]),scafFrom=ph>=6?99:ph>=5?Math.floor(fl/2):0,bx0=-W2*.5,bw=W2,gy=-H2*.3,top=gy-6-(fl-1)*5;
- const roof=ph>=5,glass=ph>=3?99:0,paint=ph>=4?99:0,fac=b.name.startsWith('Tierheim')?'#f3d9b0':'#f6e7c8';
+ const roof=ph>=5,glass=ph>=3?99:0,paint=ph>=4?99:0,isMus=b.name.startsWith('Insel-Museum'),fac=b.name.startsWith('Tierheim')?'#f3d9b0':isMus?'#f2e3bf':'#f6e7c8';
  c.fillStyle=ph>=2?'#cfc8b8':'#bdb6aa';c.fillRect(-W2*.55,gy,W2*1.1,H2*.75);if(ph>=2){c.strokeStyle='rgba(120,110,95,.35)';c.lineWidth=.25;c.beginPath();for(let x=-W2*.55+3;x<W2*.55;x+=3){c.moveTo(x,gy+5);c.lineTo(x,gy+H2*.75);}for(let y=gy+6.5;y<gy+H2*.75;y+=3){c.moveTo(-W2*.55,y);c.lineTo(W2*.55,y);}c.stroke();}
  else{c.strokeStyle='rgba(140,70,35,.45)';c.lineWidth=.22;c.beginPath();for(let x=-W2*.55+2;x<W2*.55;x+=2.2){c.moveTo(x,gy+5);c.lineTo(x,gy+H2*.75-1);}for(let y=gy+6;y<gy+H2*.75;y+=2.2){c.moveTo(-W2*.55+1,y);c.lineTo(W2*.55-1,y);}c.stroke();}
  c.fillStyle='#a9a294';for(let x=bx0+2;x<=bx0+bw-2;x+=bw/5){c.fillRect(x-.6,gy+1,1.2,4);}
  for(let e2=0;e2<fl;e2++){const y=gy-6-e2*5,last=e2===fl-1&&!roof;c.fillStyle=e2<paint?fac:last?'#d6d0c4':'#c9c2b5';c.fillRect(bx0,y,bw,5);c.strokeStyle='rgba(42,27,18,.35)';c.lineWidth=.3;c.strokeRect(bx0,y,bw,5);
   for(let w=0;w<5;w++){const wx=bx0+W2*.08+w*W2*.2;c.fillStyle=e2<glass?(nl>.5&&hash(w,e2+7)<.4?'#ffe08a':'#8fc9e8'):last?'#9a948a':'#6f7680';c.fillRect(wx,y+1,2.2,2.6);if(e2<glass){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(wx+.3,y+1.3,.5,1.4);}}}
- if(roof){c.fillStyle=b.name.startsWith('Tierheim')?'#c2643a':'#8f8a80';if(b.name.startsWith('Tierheim')){c.beginPath();c.moveTo(bx0-2,top+1);c.lineTo(bx0+bw/2,top-6);c.lineTo(bx0+bw+2,top+1);c.closePath();c.fill();}else{c.fillRect(bx0-1,top-.6,bw+2,1.6);c.strokeStyle='#5b636b';c.lineWidth=.25;c.beginPath();c.moveTo(bx0,top-2.2);c.lineTo(bx0+bw,top-2.2);for(let x=bx0;x<=bx0+bw;x+=2.5){c.moveTo(x,top-.6);c.lineTo(x,top-2.2);}c.stroke();}}
+ if(roof&&!isMus){c.fillStyle=b.name.startsWith('Tierheim')?'#c2643a':'#8f8a80';if(b.name.startsWith('Tierheim')){c.beginPath();c.moveTo(bx0-2,top+1);c.lineTo(bx0+bw/2,top-6);c.lineTo(bx0+bw+2,top+1);c.closePath();c.fill();}else{c.fillRect(bx0-1,top-.6,bw+2,1.6);c.strokeStyle='#5b636b';c.lineWidth=.25;c.beginPath();c.moveTo(bx0,top-2.2);c.lineTo(bx0+bw,top-2.2);for(let x=bx0;x<=bx0+bw;x+=2.5){c.moveTo(x,top-.6);c.lineTo(x,top-2.2);}c.stroke();}}
  else{c.strokeStyle='#8a4a2a';c.lineWidth=.25;c.beginPath();for(let x=bx0+1.5;x<bx0+bw;x+=3){c.moveTo(x,top);c.lineTo(x,top-2.6);}c.stroke();}
  if(ph>=6){c.fillStyle='#5a3418';c.fillRect(-1.6,gy-3.4,3.2,3.4);c.fillStyle='#ffd23f';c.fillRect(-4,gy-5.6,8,1.4);}
+  if(isMus)museumBau(c,ph,W2,H2,bx0,bw,gy,top,nl,t);
  // Gerüst vor der Fassade: Stangen, Bretter, Diagonalen, Schutznetz rechts
  if(scafFrom<fl){const sx0=bx0-1.6,sx1=bx0+bw+1.6,sb=gy-scafFrom*5;c.strokeStyle='#8f969e';c.lineWidth=.35;c.beginPath();for(let x=sx0;x<=sx1+.1;x+=(sx1-sx0)/6){c.moveTo(x,sb+.6);c.lineTo(x,top-1.4);}
   for(let e2=scafFrom;e2<fl;e2++){const y=gy-e2*5-1;c.moveTo(sx0,y-2.5);c.lineTo(sx1,y-2.5);}c.stroke();
@@ -1072,7 +1096,8 @@ function drawBau(c,b,nl,z){const ruhe=bauRuhe(),ink='#2a1b12',t=REDUCED||ruhe?0:
   wk(2,wx,H2-13.8,dr,'walk');wk(3,-W2+16.5,H2-12.4,-1,'work');}
  if(ph>=5){for(let k=0;k<6;k++){const x=bx0+3+k*(bw-6)/5,y=gy+H2*.75+1.6;c.fillStyle='#3f9b45';c.beginPath();c.arc(x,y,1.5,0,TAU);c.fill();c.fillStyle='#57b85a';c.beginPath();c.arc(x-.4,y-.5,.8,0,TAU);c.fill();if(ph>=6){c.fillStyle=['#ff6fa3','#ffd23f','#fff'][k%3];c.beginPath();c.arc(x+.5,y-.6,.4,0,TAU);c.fill();}}}
  for(const [x,y] of[[-W2+5,H2-4],[W2-5,H2-4],[-W2+6,-H2+15]]){c.fillStyle='#ff7a1a';c.beginPath();c.moveTo(x-1.4,y+1);c.lineTo(x,y-2.6);c.lineTo(x+1.4,y+1);c.closePath();c.fill();c.fillStyle='#fff';c.fillRect(x-.8,y-1,1.6,.5);}
- // seitliche + vordere Absperrung (vor dem Rohbau), nachts mit blinkenden Warnleuchten
+ if(isMus)museumVorn(c,ph,W2,H2,t);
+  // seitliche + vordere Absperrung (vor dem Rohbau), nachts mit blinkenden Warnleuchten
  fence(-W2+1,-H2+1,-W2+1,H2-1);fence(W2-1,-H2+1,W2-1,H2-1);fence(-W2+1,H2-1,W2-1,H2-1);
  if(!day){const on=Math.sin(T*4)>0;for(const [x,y] of[[-W2+1,H2-1],[W2-1,H2-1],[-W2+1,-H2+1],[W2-1,-H2+1],[0,H2-1]]){c.fillStyle=on?'#ffb020':'#7a5a20';c.beginPath();c.arc(x,y-1.2,.8,0,TAU);c.fill();if(on){c.fillStyle='rgba(255,176,32,.25)';c.beginPath();c.arc(x,y-1.2,2.6,0,TAU);c.fill();}}}
  c.restore();}

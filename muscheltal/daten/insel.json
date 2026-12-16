@@ -132,6 +132,12 @@
   },
   "ereignisse": [
     [
+      "16.12.2026",
+      "🏛️",
+      "Neue Baustelle: Insel-Museum",
+      "Im Osten der Haupt-Insel beginnt der Bau des Insel-Museums – mit Säulen, Giebel und Kuppel. Es kostet 2.000 Muscheln und wird aus der Inselkasse bezahlt, nach Möbel & Möwen. Spenden gezielt auf der Bauprojekte-Seite."
+    ],
+    [
       "15.12.2026",
       "🍵",
       "Neu: Matcha Café",
@@ -859,6 +865,13 @@
       "name": "Möbel & Möwen",
       "emoji": "🛋️",
       "preis": 1650
+    },
+    {
+      "key": "0:2,-1",
+      "name": "Insel-Museum",
+      "emoji": "🏛️",
+      "preis": 2000,
+      "etagen": 3
     }
   ],
   "erfolg_entzug_alle": {
