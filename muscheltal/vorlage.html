@@ -2388,6 +2388,7 @@ function kioskGlow(glow,nl){const PX=KI.x,X=KI.x+KI.ko,Y=KI.cy;glow(X,Y-10,18,'2
 const YACHT=(()=>{const a=Math.PI+.3,[x,y]=polar(MAIN,a,coastAt(MAIN,a)+BEX+150);return{typ:'yacht',name:'Yacht',cx:x,cy:y,x0:x-55,x1:x+55,y0:y-34,y1:y+16,v:MAIN,
  // Plätze an Deck (lokal): Achterdeck, Bug-Sonnenliege, Flybridge, Badeplattform
  spots:[[18.6,-8.6],[-23,-8.6],[-10.6,-8.4],[32.2,-3.2]]};})();
+const YACHT_RM=Math.hypot(YACHT.x1-YACHT.x0,YACHT.y1-YACHT.y0)/2+50;/* Sperrradius für Fähren/Boote */
 // Länge der Yacht (Rumpf wird in x gestreckt); Bewohnerin läuft an Deck zwischen Bug und Heck hin und her
 const YL=1.32;
 function yachtPos(k,t){const Y=YACHT;if(k>0){const [sx,sy]=Y.spots[[3,1,0,2][k%4]];return{x:sx*YL,y:sy,mv:false,dir:1};}
@@ -3280,7 +3281,7 @@ const ADVPI={x:ADV.R+36,y:34};// Pinguin-Eisscholle (im Wasser östlich)
 let ADVOB=null;const ADVOBS=12;
 function advObsBau(){const L=[],C=(x,y,r,ky=1)=>L.push({c:1,x,y,r,ky,x0:x-r,x1:x+r,y0:y-r*ky,y1:y+r*ky}),Q=(x0,x1,y0,y1)=>L.push({c:0,x0,x1,y0,y1});
  for(const [x,y] of ADVLAT)C(x,y,1.4);for(const [bx,by] of ADVBUD){Q(bx-11,bx+11,by-7,by+2);C(bx+13.6,by-1.4,2);}C(ADVKAR[0],ADVKAR[1],15,.7);Q(ADVSL[0]-36,ADVSL[0]+14,ADVSL[1]-6,ADVSL[1]+2);for(const [x,y] of ADVSM)C(x,y,4.5);C(ADVBK[0],ADVBK[1],2.2);for(const s2 of[-1,1])C(s2*13,ADVTOR,1.8);
- C(0,-2,6,.7);for(const [x,y] of ADVKUE)C(x,y,2.4);for(const [x,y] of ADVSK)C(x,y,4.5);C(ADVKUG[0],ADVKUG[1],7.6);C(ADVBERG[0],ADVBERG[1],8.5,.7);C(ADVPYR[0],ADVPYR[1],6.4,.6);C(ADVFEU[0],ADVFEU[1],5.4,.6);for(const s2 of[-1,1])Q(ADVFEU[0]+s2*10-4.6,ADVFEU[0]+s2*10+4.6,ADVFEU[1]-1.6,ADVFEU[1]+1.6);Q(ADVBANK[0]-7.4,ADVBANK[0]+7.4,ADVBANK[1]-3.6,ADVBANK[1]+.8);
+ Q(-30,30,-8,4);/* 15.12.: Weihnachtsbaum samt Geschenken gesperrt, dahinter kann man laufen */for(const [x,y] of ADVKUE)C(x,y,2.4);for(const [x,y] of ADVSK)C(x,y,4.5);C(ADVKUG[0],ADVKUG[1],7.6);C(ADVBERG[0],ADVBERG[1],8.5,.7);C(ADVPYR[0],ADVPYR[1],6.4,.6);C(ADVFEU[0],ADVFEU[1],5.4,.6);for(const s2 of[-1,1])Q(ADVFEU[0]+s2*10-4.6,ADVFEU[0]+s2*10+4.6,ADVFEU[1]-1.6,ADVFEU[1]+1.6);Q(ADVBANK[0]-7.4,ADVBANK[0]+7.4,ADVBANK[1]-3.6,ADVBANK[1]+.8);
  Q(-48,48,-128,-84);Q(-38,38,-83,-77);for(const [hx,hy] of ADVH)Q(hx-14,hx+14,hy-8,hy+3);for(const [zx,zy] of ADVZ)C(zx,zy,1.8);Q(-74,-28,58,90);C(-78,85,3.2);C(-75,81.6,3);C(-24,85,3.2);Q(-82,-18,90,118);
  const G=new Map();for(const o of L){for(let i=Math.floor(o.x0/ADVOBS);i<=Math.floor(o.x1/ADVOBS);i++)for(let j=Math.floor(o.y0/ADVOBS);j<=Math.floor(o.y1/ADVOBS);j++){const k=i*1000+j;let a=G.get(k);if(!a){a=[];G.set(k,a);}a.push(o);}}
  const RL=new Float32Array(720);for(let i=0;i<720;i++)RL[i]=ADVR(i/720*TAU-Math.PI);ADVOB={G,RL};}
@@ -3370,9 +3371,7 @@ function advBasis0(c){const X=0,Y=0,nl=nightLevel(),TW=TAU;
  // Schneemann + Geschenke am Platz
  advSchneemann(c,X+30,Y+18,1);
  // Weihnachtsbaum in der Mitte
- {const x=X,y=Y;c.fillStyle='rgba(0,0,0,.14)';c.beginPath();c.ellipse(x+3,y+2,16,4,0,0,TW);c.fill();c.fillStyle='#6b3f1d';c.fillRect(x-2.4,y-6,4.8,8);
-  for(let k=0;k<4;k++){const yy=y-6-k*14,w=28-k*6;c.fillStyle=k%2?'#2f8a4a':'#237a3e';c.beginPath();c.moveTo(x-w,yy);c.lineTo(x,yy-22);c.lineTo(x+w,yy);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();for(let j=0;j<=6;j++){c.lineTo(x-w+j*w/3,yy+(j%2?1.4:0));}c.lineTo(x+w,yy-1.4);c.lineTo(x-w,yy-1.4);c.fill();}
-  for(const [gx,col,rb] of[[-12,'#e8433c','#ffd23f'],[-3,'#2fb3a0','#fff'],[7,'#9b6bff','#ffd23f'],[14,'#ffd23f','#e8433c']]){c.fillStyle=col;c.fillRect(x+gx-3,y-3,6,5);c.fillStyle=rb;c.fillRect(x+gx-.5,y-3,1,5);c.fillRect(x+gx-3,y-1,6,1);}advBaumDeko(c,x,y);}
+ advBaumF(c);
  // Pinguin-Eisscholle
  {const x=X+ADVPI.x,y=Y+ADVPI.y;c.fillStyle='rgba(190,235,250,.7)';c.beginPath();c.ellipse(x,y+1,26,11,0,0,TW);c.fill();c.fillStyle='#f4fbff';c.beginPath();c.moveTo(x-22,y);c.lineTo(x-14,y-7);c.lineTo(x+6,y-8);c.lineTo(x+22,y-2);c.lineTo(x+16,y+5);c.lineTo(x-16,y+5);c.closePath();c.fill();c.strokeStyle='#bfe6f7';c.lineWidth=.8;c.stroke();}
 }
@@ -3405,6 +3404,10 @@ function advBaumDeko(c,x,y){const TW=Math.PI*2;
  {const px=x,py=y-72;c.strokeStyle='rgba(255,236,160,.75)';c.lineWidth=.4;for(let k=0;k<8;k++){const a=k/8*TW;c.beginPath();c.moveTo(px+Math.cos(a)*5,py+Math.sin(a)*5);c.lineTo(px+Math.cos(a)*8,py+Math.sin(a)*8);c.stroke();}c.fillStyle='#ffd23f';c.beginPath();for(let k=0;k<10;k++){const r=k%2?2.2:5,a=k/10*TW-Math.PI/2;c.lineTo(px+Math.cos(a)*r,py+Math.sin(a)*r);}c.closePath();c.fill();c.fillStyle='#fff6a8';c.beginPath();c.arc(px,py,1.3,0,TW);c.fill();}}
 /* Lichter an den Girlanden blinken (live) */
 function advBaumLive(c,t){for(const [yb,hw] of ADVGIR){for(let i=0;i<=6;i++){const u=i/6,px=(1-u)*(1-u)*-hw+2*(1-u)*u*0+u*u*hw,py=(1-u)*(1-u)*(yb-1)+2*(1-u)*u*(yb+4)+u*u*(yb-1);xmB(Math.sin(t*3+i*1.7+yb)>-.1?['#ff5a5a','#ffe36a','#6ad0ff','#9bff8a'][(i+Math.abs(yb))%4]:'rgba(255,255,255,.25)',px,py,.7);}}xmFlush(c);}
+/* Weihnachtsbaum als eigene Zeichnung (auch als Vordergrund, wenn man dahinter läuft) */
+function advBaumF(c){const X=0,Y=0,TW=Math.PI*2;const x=X,y=Y;c.fillStyle='rgba(0,0,0,.14)';c.beginPath();c.ellipse(x+3,y+2,16,4,0,0,TW);c.fill();c.fillStyle='#6b3f1d';c.fillRect(x-2.4,y-6,4.8,8);
+  for(let k=0;k<4;k++){const yy=y-6-k*14,w=28-k*6;c.fillStyle=k%2?'#2f8a4a':'#237a3e';c.beginPath();c.moveTo(x-w,yy);c.lineTo(x,yy-22);c.lineTo(x+w,yy);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();for(let j=0;j<=6;j++){c.lineTo(x-w+j*w/3,yy+(j%2?1.4:0));}c.lineTo(x+w,yy-1.4);c.lineTo(x-w,yy-1.4);c.fill();}
+  for(const [gx,col,rb] of[[-12,'#e8433c','#ffd23f'],[-3,'#2fb3a0','#fff'],[7,'#9b6bff','#ffd23f'],[14,'#ffd23f','#e8433c']]){c.fillStyle=col;c.fillRect(x+gx-3,y-3,6,5);c.fillStyle=rb;c.fillRect(x+gx-.5,y-3,1,5);c.fillRect(x+gx-3,y-1,6,1);}advBaumDeko(c,x,y);}
 function advLive0(c){const X=0,Y=0,t=REDUCED?0:T,now=performance.now(),nl=nightLevel();
  // Lichterkette am Baum + Stern
  {const cols=['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a','#ff8ad8'];for(let k=0;k<26;k++){const lvl=k%4,yy=Y-8-lvl*14-hash(k,921)*8,w=(24-lvl*6)*(.3+.6*hash(k,922)),x=X+(hash(k,923)<.5?-w:w)*.8;const on=Math.sin(t*3+k*1.7)>-.2;if(on&&nl>.3)xmB('rgba(255,240,180,.25)',x,yy,2.6);xmB(on?cols[k%5]:'rgba(80,80,80,.5)',x,yy,1);}xmFlush(c);
@@ -3507,7 +3510,7 @@ function advKarF(c){const t=REDUCED?0:T,TW=TAU;{const [x,y]=ADVKAR;c.fillStyle='
   for(let k=0;k<8;k++)xmB(Math.sin(t*5+k)>0?'#fff6a8':'rgba(255,255,255,.3)',x-14+k*4,y-17.8,.45);xmFlush(c);}}
 function advVorne(c,x,y){if(!ADV.open)return;const K=ADV.K,lx=(x-ADV.x)/K,ly=(y+4.4-ADV.y)/K;if(Math.hypot(lx,ly)>ADV.RW/K+20)return;const kopf=ly-11/K*1.5;
  const L=[];for(const [bx,by,nm,col] of ADVBUD)L.push([bx-13,bx+16,by-22,by,()=>advBude(c,bx,by,nm,col)]);for(const [hx,hy] of ADVH)L.push([hx-16,hx+16,hy-27,hy,()=>advHaus(c,hx,hy)]);
- L.push([-78,-24,52,90,()=>advStall(c)]);L.push([-51,51,-141,-77,()=>advWerk(c)]);L.push([-20,20,ADVTOR-36,ADVTOR,()=>advTor(c)]);L.push([ADVKAR[0]-17,ADVKAR[0]+17,ADVKAR[1]-28,ADVKAR[1]+3,()=>advKarF(c)]);
+ L.push([-78,-24,52,90,()=>advStall(c)]);L.push([-51,51,-141,-77,()=>advWerk(c)]);L.push([-20,20,ADVTOR-36,ADVTOR,()=>advTor(c)]);L.push([ADVKAR[0]-17,ADVKAR[0]+17,ADVKAR[1]-28,ADVKAR[1]+3,()=>advKarF(c)]);L.push([-30,30,-78,2,()=>advBaumF(c)]);
  const hit=L.filter(([x0,x1,y0,y1])=>lx>x0-3&&lx<x1+3&&ly<y1&&kopf<y1&&ly>y0-2);if(!hit.length)return;
  c.save();c.translate(ADV.x,ADV.y);c.scale(K,K);for(const h of hit)h[4]();c.restore();}
 function advMehr0(c){const nl=nightLevel(),TW=TAU;
@@ -6715,7 +6718,7 @@ function bootFrag(){const g=amSteg();if(!g)return;if(!mkOwn(WK.me)){mitmachen('�
 // Strecke übers Wasser: Anleger raus → (Umweg um Inseln) → Ziel-Anleger rein, weich geglättet
 function bootStrecke(g,h){/* seitlich ablegen (weg vom Ankunfts-Platz) und seitlich anlegen (weg vom Abfahrts-Platz) – nie vor der anderen Fähre vorbei */
  const o1=g.hw+BOOTSB+3,o2=-(h.hw+BOOTSB+3),A=[g.pt(g.L-BOOTSL-2,o1),g.pt(g.L+30,o1),g.pt(g.L+95,o1+35)],Z=[h.pt(h.L+95,o2-35),h.pt(h.L+30,o2),h.pt(h.L-BOOTSL-2,o2)];
- const HIND=[...ISL.map(v=>{let m=0;for(let a=0;a<TAU;a+=.1)m=Math.max(m,coastAt(v,a));return{x:v.x,y:v.y,rm:m+60,r:a=>coastAt(v,a)+40};}),{x:GP.X-40,y:GP.Y,rm:200,r:()=>200},{x:SPL.X,y:SPL.Y+SPL.PY,rm:150,r:()=>150},{x:WBI.X,y:WBI.Y,rm:WBI.RX+70,r:()=>WBI.RX+60},...(ADV.open?[{x:ADV.x,y:ADV.y,rm:ADV.RW+50,r:()=>ADV.RW+40}]:[]),...ANGELN.filter(q=>q.v.open).map(q=>{const [mx,my]=q.pt(q.L*.5,0),r=q.L*.5+q.hw+BOOTSB+24;return{x:mx,y:my,rm:r,r:()=>r};}),{x:SCH.x,y:SCH.y,rm:(SCH.r||150)+30,r:()=>(SCH.r||150)+30},
+ const HIND=[...ISL.map(v=>{let m=0;for(let a=0;a<TAU;a+=.1)m=Math.max(m,coastAt(v,a));return{x:v.x,y:v.y,rm:m+60,r:a=>coastAt(v,a)+40};}),{x:GP.X-40,y:GP.Y,rm:200,r:()=>200},{x:SPL.X,y:SPL.Y+SPL.PY,rm:150,r:()=>150},{x:WBI.X,y:WBI.Y,rm:WBI.RX+70,r:()=>WBI.RX+60},...(ADV.open?[{x:ADV.x,y:ADV.y,rm:ADV.RW+50,r:()=>ADV.RW+40}]:[]),{x:YACHT.cx,y:YACHT.cy,rm:YACHT_RM,r:()=>YACHT_RM},/* 16.12.: Yacht „White Pearl“ – Fähren fahren nie hindurch */...ANGELN.filter(q=>q.v.open).map(q=>{const [mx,my]=q.pt(q.L*.5,0),r=q.L*.5+q.hw+BOOTSB+24;return{x:mx,y:my,rm:r,r:()=>r};}),{x:SCH.x,y:SCH.y,rm:(SCH.r||150)+30,r:()=>(SCH.r||150)+30},
   ...STEGE.map(q=>{const [mx,my]=q.pt(q.L*.6,0),r=q.L*.45+q.hw+2*BOOTSB+22;return{x:mx,y:my,rm:r,r:()=>r};})];
  const imWeg=(x,y)=>HIND.find(o=>{const dx=x-o.x,dy=(y-o.y)/.92,d=Math.hypot(dx,dy);return d<o.rm&&d<o.r(Math.atan2(dy,dx));});/* rm: schnelle Vorprüfung (weit weg = sicher frei), Ergebnis wie vorher */
  const glatt=P=>{/* zentripetale Catmull-Rom: keine Schleifen, kein Überschwingen */const Q=[],d2=(a,b)=>Math.pow(Math.hypot(b[0]-a[0],b[1]-a[1])||1e-6,.5);for(let k=0;k<P.length-1;k++){const p0=P[Math.max(0,k-1)],p1=P[k],p2=P[k+1],p3=P[Math.min(P.length-1,k+2)];const t0=0,t1=t0+(p0===p1?1:d2(p0,p1)),t2=t1+d2(p1,p2),t3=t2+(p2===p3?1:d2(p2,p3));const P0=p0===p1?[2*p1[0]-p2[0],2*p1[1]-p2[1]]:p0,P3=p2===p3?[2*p2[0]-p1[0],2*p2[1]-p1[1]]:p3;
