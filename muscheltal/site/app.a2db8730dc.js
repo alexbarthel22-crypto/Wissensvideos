@@ -2192,7 +2192,7 @@ function nebel(c,v){const R=v.R;c.save();
  c.restore();}
 
 // ---------- 🐢 Babyschildkröte: 3× pro Stunde je Insel krabbelt eine kleine Schildkröte 1 Minute lang vom Strand ins Meer ----------
-const SKDAUER=180,/* 15.12.: 3 Min. statt 1 */SKC=new Map();
+const SKDAUER=300,/* 16.12.: 5 Min., Schildkröte 2× so groß */SKC=new Map();
 function skPlan(v,h){const key=v.i+':'+h;if(SKC.has(key))return SKC.get(key);const L=[];for(let k=0;k<3;k++){const r=i=>hash(h*17+v.i*613+k*29,940+i),start=zeitplan(h)['s'+v.i+'-'+k];
  let ok=false,a=0,r0=0;for(let tr=0;tr<40&&!ok;tr++){a=hash(h*17+v.i*613+k*29+tr*389,950)*TAU;r0=coastAt(v,a)+4;const [x,y]=polar(v,a,r0);ok=canWalk(x,y)&&walHindernisse().every(([hx,hy])=>Math.hypot(x-hx,y-hy)>30);}
  if(ok)L.push({v,start,a,r0});}SKC.set(key,L);if(SKC.size>12)SKC.delete(SKC.keys().next().value);return L;}
@@ -2200,7 +2200,7 @@ function skAktiv(){if(eventSperre())return[];const n=TNOW(),h=Math.floor(n/3600)
 function skZeichnen(c){for(const w of skAktiv()){const ang=Math.atan2(Math.sin(w.a)*.92,Math.cos(w.a)),imW=w.d>coastAt(w.v,w.a)+BEX+11,t=REDUCED?0:T;
  // Spuren im Sand
  for(let k=1;k<9;k++){const dd=w.d-k*1.6;if(dd<w.r0)break;if(dd>coastAt(w.v,w.a)+BEX+10)continue;const [sx,sy]=polar(w.v,w.a,dd);c.fillStyle='rgba(150,110,60,.35)';for(const o of[-.9,.9]){c.beginPath();c.arc(sx-Math.sin(ang)*o,sy+Math.cos(ang)*o,.32,0,TAU);c.fill();}}
- c.save();c.translate(w.x,w.y);c.rotate(ang+Math.PI/2);if(imW)c.globalAlpha=Math.max(0,1-(w.d-coastAt(w.v,w.a)-BEX-11)/4);
+ c.save();c.translate(w.x,w.y);c.rotate(ang+Math.PI/2);c.scale(2,2);if(imW)c.globalAlpha=Math.max(0,1-(w.d-coastAt(w.v,w.a)-BEX-11)/4);
  const fl=Math.sin(t*8)*.5;c.fillStyle='#4f9a5a';for(const [fx,fy,s2] of[[-1.5,-.8,1],[1.5,-.8,-1],[-1.2,1.3,1],[1.2,1.3,-1]]){c.save();c.translate(fx,fy);c.rotate(s2*(.5+fl*(fy<0?1:-1)));c.beginPath();c.ellipse(0,0,1.1,.45,0,0,TAU);c.fill();c.restore();}
  c.fillStyle='#6fbf6a';c.beginPath();c.arc(0,-2.2,.75,0,TAU);c.fill();c.fillStyle='#1a1a1a';c.beginPath();c.arc(-.3,-2.5,.14,0,TAU);c.arc(.3,-2.5,.14,0,TAU);c.fill();
  c.fillStyle='#3f7a3f';c.beginPath();c.ellipse(0,0,1.45,1.75,0,0,TAU);c.fill();c.strokeStyle='#a9d98a';c.lineWidth=.16;c.beginPath();c.moveTo(0,-1.5);c.lineTo(0,1.5);c.moveTo(-1.2,-.4);c.lineTo(1.2,-.4);c.moveTo(-1.1,.6);c.lineTo(1.1,.6);c.stroke();
@@ -5301,7 +5301,7 @@ function gebSign(c,g){const ink='#2a1b12';
   for(const [hx,hy] of[[bx-13,-23.5],[bx+13,-23.5]]){c.fillStyle='#e8467c';for(let k=0;k<5;k++){const a=k/5*TAU;c.beginPath();c.ellipse(hx+Math.cos(a)*.7,hy+Math.sin(a)*.7,.6,.4,a,0,TAU);c.fill();}c.fillStyle='#ffd23f';c.beginPath();c.arc(hx,hy,.3,0,TAU);c.fill();}}
  else if(g.typ==='villa'){const W=(g.x1-g.x0)/2,vx=-W+24;gTxt(c,g,'STRANDVILLA',vx,-16.4,4.4,'#ffd98a',null,40);}}
 // Schild-Rechteck (lokal) je Gebäude, für Verdeckung der eigenen Figur
-function doenerMenu(c){c.fillStyle='#6b3f1d';c.fillRect(14,-13,1,10);c.fillStyle='#2a2a2a';c.fillRect(11,-17,9,9);c.strokeStyle='#8a5a2b';c.lineWidth=.7;c.strokeRect(11,-17,9,9);c.textAlign='center';c.fillStyle='#fff';c.font='900 1.5px '+FONT;c.fillText('DÖNER',15.5,-14.6);c.fillStyle='#ffd23f';c.font='900 3.4px '+FONT;c.fillText('2 €',15.5,-10.9);c.fillStyle='rgba(255,255,255,.75)';c.font='800 .95px '+FONT;c.fillText('mit alles',15.5,-9);}
+function doenerMenu(c){/* 16.12.: Preisschild „2 €“ entfernt */}
 // Erste Amtshandlung der Bürgermeisterin (17.11.): Döner nur noch 2 € – Stern am Ladenschild
 function doenerStern(c){const bx=1.4,by=-32.6,r=4.4;c.save();c.fillStyle='#e8433c';c.beginPath();for(let i=0;i<24;i++){const an=i/24*TAU-Math.PI/2,rr=i%2?r*.78:r;c.lineTo(bx+Math.cos(an)*rr,by+Math.sin(an)*rr);}c.closePath();c.fill();c.strokeStyle='#2a1b12';c.lineWidth=.45;c.stroke();c.fillStyle='#fff';c.textAlign='center';c.font='900 1.05px '+FONT;c.fillText('NUR',bx,by-1.1);c.font='900 2.5px '+FONT;c.fillText('2 €',bx,by+1.6);c.restore();}
 // Figur hinter der Döner-Menütafel: Tafel wird über ihr nachgezeichnet
@@ -5445,7 +5445,6 @@ function drawGeb(c,g,nl,z){const ink='#2a1b12';c.save();c.translate(g.cx,g.cy);
    c.beginPath();c.moveTo(mx+1.6,my+1.2);c.lineTo(mx+2.2,my-2.6);c.lineTo(mx+3,my-2.6);c.lineTo(mx+3.1,my+1.2);c.closePath();c.fill();c.strokeStyle='#2a2a2a';c.lineWidth=.3;c.beginPath();c.moveTo(mx+2.6,my-2.6);c.lineTo(mx+2.2,my-3.4);c.stroke();
    c.fillStyle='#fff';c.fillRect(mx-4,my-4,3.4,3);c.fillStyle='#e8433c';c.font='900 .8px '+FONT;c.textAlign='center';c.fillText('DÖNER',mx-2.3,my-2.2);c.fillStyle='#ffd23f';c.beginPath();c.arc(mx+3.2,my-1.8,.3,0,TAU);c.fill();}
   for(const [x,y] of[[-29.5,4.4],[11.8,4.4]]){c.fillStyle='#c2643a';c.beginPath();c.moveTo(x-1.3,y);c.lineTo(x+1.3,y);c.lineTo(x+1,y+1.8);c.lineTo(x-1,y+1.8);c.closePath();c.fill();c.fillStyle='#3f9b45';c.beginPath();c.arc(x,y-.6,1.2,0,TAU);c.fill();c.fillStyle='#e8433c';for(const [ox,oy] of[[-.6,-1],[.4,-1.3],[.7,-.4]]){c.beginPath();c.arc(x+ox,y+oy,.38,0,TAU);c.fill();}}
-  {const ax=12,ay=19;c.strokeStyle='#8a5a2b';c.lineWidth=.5;c.beginPath();c.moveTo(ax-3,ay+3.4);c.lineTo(ax,ay-3.6);c.lineTo(ax+3,ay+3.4);c.stroke();c.fillStyle='#2a2a2a';c.beginPath();c.roundRect(ax-2.6,ay-2.8,5.2,4.8,.4);c.fill();c.fillStyle='#fff';c.font='900 .85px '+FONT;c.textAlign='center';c.fillText('DÖNER',ax,ay-1.6);c.fillStyle='#ffd23f';c.font='900 1.15px '+FONT;c.fillText('NUR 2 €!',ax,ay-.4);c.fillStyle='#fff';c.font='900 .7px '+FONT;c.fillText('MIT ALLES',ax,ay+.5);c.fillStyle='#f3d27a';c.beginPath();c.moveTo(ax-.8,ay+.9);c.lineTo(ax+.8,ay+.9);c.lineTo(ax,ay+1.9);c.closePath();c.fill();}
   dwall(-W+1.5,-H+1.5,-W+1.5,H-1.5);dwall(W-1.5,-H+1.5,W-1.5,H-1.5);dwall(-W+1.5,H-1.5,-10,H-1.5);dwall(10,H-1.5,W-1.5,H-1.5);
   for(const ex of[-10,10]){c.fillStyle='#f7f1e6';c.fillRect(ex-1.2,H-4.6,2.4,4.4);c.fillStyle='#1d5fbf';c.beginPath();c.arc(ex,H-4.8,1.3,Math.PI,0);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.arc(ex,H-5.6,.4,0,TAU);c.fill();}
   if(nl>.5)for(const [x,y] of[[24,-8],[24,10],[25,21]]){c.fillStyle='#ffd27a';c.beginPath();c.ellipse(x+3,y-.6+(REDUCED?0:Math.sin(T*9+x)*.05),.22,.4,0,0,TAU);c.fill();}

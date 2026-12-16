@@ -1077,3 +1077,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Hütten nie plötzlich weit weg (16.12., Nutzer):** Bisher wurden Hütten auf neu bebauten Blöcken (`neuB`) auf die fernsten Plätze am Inselrand gesetzt (z. B. @liamstechs, @anonym12795 – 200 Einheiten von Nachbarn entfernt). Jetzt rücken sie auf die nächsten freien Plätze direkt hinter der bewohnten Fläche (von innen nach außen). Messung Kokos-Küste: äußerste Hütte vorher r=666, jetzt r=461; die beiden haben Nachbarn in 18–60 Einheiten. **Regel für die Zukunft:** neue/umziehende Hütten immer auf den nächsten freien Platz von innen nach außen, nie an den Rand.
 
 - **Passanten/Wanderer nie auf Anlegestellen (16.12.):** `passable()` schließt über `auffStege()` alle Anleger/Stege (STEGE) aus (Länge + Landeplatz + 5 Einheiten Rand). Test: 297 Messpunkte auf allen Stegen, 0 begehbar.
+
+- **Döner-Preisschilder entfernt, Babyschildkröte größer (16.12.):** „2 €“-Tafel (doenerMenu) und „NUR 2 €!“-Aufsteller am Dönerladen sind weg. Babyschildkröte 2× so groß gezeichnet und 5 Min. sichtbar (SKDAUER 300 statt 180), 3× pro Stunde je Insel.
