@@ -1087,3 +1087,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Einzelnes Sonderangebot volle Breite (16.12.):** gibt es in einem Shop nur 1 Karte im Sonderangebot, füllt sie die ganze Breite (CSS `.sondzu .shg>:only-child{grid-column:1/-1}`), statt rechts Platz zu lassen.
 
 - **Erfolge „Gebäckbote I–V“ (16.12.):** 1/3/5/10/25 Mal Gebäck (Paket vor der Hütte) an andere Bewohner verschenkt, je Stufe ein eigener Erfolg (GEBBOTE1/3/5/10/25, je 10 🐚, Server vergibt beim Verschenken; gezählt werden alle `x/paketlog`-Einträge, also je Empfänger und Tag). Artwork: Gebäck-Box mit Zahl, Kategorie rosa. Muss beim Rangliste-/Erfolge-Zählen wie jeder normale Erfolg mitzählen.
+
+- **Sonderangebot-Schaufenster (16.12.):** Gibt es in einem Shop nur 1 Sonderangebot (ohne Set), zeigt `sonderSchau()` große Hauptvorschau (230 px) + 2 weitere Vorschaubilder („Am Strand“, „Verzaubert“; `shopVorschau(id, variante)`), drei Vorteile (einzigartig, nur bis Datum, sofort anlegbar) und den Kaufknopf „💎 Jetzt für X € sichern“ (wackelt). Mehrere Angebote bleiben 2-spaltig.
