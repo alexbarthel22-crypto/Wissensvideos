@@ -1079,3 +1079,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Passanten/Wanderer nie auf Anlegestellen (16.12.):** `passable()` schließt über `auffStege()` alle Anleger/Stege (STEGE) aus (Länge + Landeplatz + 5 Einheiten Rand). Test: 297 Messpunkte auf allen Stegen, 0 begehbar.
 
 - **Döner-Preisschilder entfernt, Babyschildkröte größer (16.12.):** „2 €“-Tafel (doenerMenu) und „NUR 2 €!“-Aufsteller am Dönerladen sind weg. Babyschildkröte 2× so groß gezeichnet und 5 Min. sichtbar (SKDAUER 300 statt 180), 3× pro Stunde je Insel.
+
+- **Freiluftkino süßer (16.12.):** rote Vorhänge mit Goldkordeln + Volant, Glühbirnenleiste unter der Leinwand (blinkt bei Vorstellung), Clapper-Schild, Blumentöpfe links/rechts, Popcorn-Wagen mit Gesicht, Filmrollen am Projektor, nachts bei Vorstellung Glühwürmchen. Nur Optik, Begehbarkeit unverändert.
