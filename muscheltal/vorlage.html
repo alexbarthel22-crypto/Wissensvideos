@@ -617,7 +617,7 @@ const ISL=[];{let s=0;I.inseln.forEach((v,i)=>{const von=s+1;s=(I.grenzen&&I.gre
 // danach ziehen nur die Hütten im neuen Bauplatz auf den frei gewordenen alten – alle anderen behalten Platz und Hütten-Nummer.
 for(const [i,[a,b],[c,d]] of(I.platz_tausch||[])){const v=ISL[i];if(!v)continue;v.resvPlots=v.resv;v.resv=v.resv.map(([k,m])=>k===a&&m===b?[c,d]:[k,m]);v.tausch=[[a,b],[c,d]];}
 // neue Bauplätze (insel.json „platz_neu“: [Insel,[k,m]]): die Hütten dort ziehen an den Inselrand – die Zahl der Hütten bleibt gleich
-for(const [i,[k,m]] of(I.platz_neu||[])){const v=ISL[i];if(!v)continue;if(!v.resvPlots)v.resvPlots=v.resv.slice();v.resv=v.resv.concat([[k,m]]);(v.neuB=v.neuB||[]).push([k,m]);}
+for(const [i,[k,m],gr] of(I.platz_neu||[])){const v=ISL[i];if(!v)continue;v.extra=(v.extra||0)+12;/* 16.12.: je neuem Bauplatz 12 Zusatzplätze am Rand (Insel wächst an den Küsten), Hütten des Blocks rücken von innen nach außen – Hüttenzahl bleibt gleich */if(!v.resvPlots)v.resvPlots=v.resv.slice();v.resv=v.resv.concat([[k,m]]);(v.neuB=v.neuB||[]).push([k,m]);}
 const MAIN=ISL[0];
 // Einwohner einer Insel: alle, die dort (auch in Gebäuden, Villa) oder davor (Yacht) wohnen – Summe aller Inseln = Einwohnerzahl
 const einwVon=v=>PEOPLE.filter(p=>!p.sonder&&!p.wait&&p.isl===v).length;
@@ -649,7 +649,7 @@ const PEOPLE=R.map((r,i)=>{const nr=i+1,v=r[5]!=null&&ISL[r[5]]?ISL[r[5]]:island
 for(const [n,s] of DATA.s||[])PEOPLE.push({home:WOHN[n.toLowerCase()]||'Schloss',name:n,seit:s,mark:'',slot:null,gr:false,nr:0,sonder:true,isl:MAIN,wait:false,p:null});
 for(const v of ISL){const ppl=PEOPLE.filter(p=>p.isl===v&&!p.wait&&!p.home&&!(v.gold&&p.nr===v.gold.nr));v.people=ppl;
  const need=ppl.length?Math.max(ppl.length,1+Math.max(...ppl.map(p=>p.slot??0))):0;
- const inGold=pl=>!!(v.gold&&v.gold.block&&pl.gx>5*v.gold.block[0]&&pl.gx<5*v.gold.block[0]+5&&pl.gy>4*v.gold.block[1]&&pl.gy<4*v.gold.block[1]+4);v.plots=(v.open&&v.plaetze)?plaetze(v.plaetze,v.plaza,v.resvPlots||v.resv,v.i):(need?plaetze(need,v.plaza,v.resvPlots||v.resv,v.i):[]);
+ const inGold=pl=>!!(v.gold&&v.gold.block&&pl.gx>5*v.gold.block[0]&&pl.gx<5*v.gold.block[0]+5&&pl.gy>4*v.gold.block[1]&&pl.gy<4*v.gold.block[1]+4);v.plots=(v.open&&v.plaetze)?plaetze(v.plaetze+(v.extra||0),v.plaza,v.resvPlots||v.resv,v.i):(need?plaetze(need,v.plaza,v.resvPlots||v.resv,v.i):[]);
  if(v.tausch){const [[a,b],[c,d]]=v.tausch,inB=(pl,k,m)=>pl.gx>5*k&&pl.gx<5*k+5&&pl.gy>4*m&&pl.gy<4*m+4,frei=[];for(let gy=4*b+1;gy<4*b+4;gy++)for(let gx=5*a+1;gx<5*a+5;gx++)frei.push({gx,gy,x:gx*S,y:gy*S*0.9});
   frei.sort((p,q)=>hash(p.gx,p.gy)-hash(q.gx,q.gy));v.plots=v.plots.map(pl=>inB(pl,c,d)&&frei.length?frei.shift():pl);}
  if(v.neuB&&v.plots.length){const inN=pl=>v.neuB.some(([k,m])=>pl.gx>5*k&&pl.gx<5*k+5&&pl.gy>4*m&&pl.gy<4*m+4);/* 16.12.: Hütten auf neu bebauten Blöcken ziehen nicht mehr an den fernen Inselrand, sondern auf die nächsten freien Plätze direkt hinter der bewohnten Fläche (immer von innen nach außen) */const fr=Math.min(need,v.plots.length),tail=v.plots.slice(fr).filter(pl=>!inGold(pl)&&!inN(pl));v.plots=v.plots.slice(0,fr).map(pl=>inN(pl)&&tail.length?tail.shift():pl).concat(tail);}/* ✨ Goldblock bleibt frei (seine Plätze liegen weit hinter allen belegten – niemand rückt dadurch um) */if(v.gold&&v.gold.block)v.plots=v.plots.filter(pl=>!inGold(pl));v.keys=new Set(v.plots.map(pl=>pl.gx+','+pl.gy));
