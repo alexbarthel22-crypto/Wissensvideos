@@ -8188,6 +8188,13 @@ Object.assign(cam,REDUCED?fitMain(freeY()):fitAll(freeY()));draw();
 if(t)setTimeout(()=>flyTo(t,1600),500);
 else if(me){q.value=me.name;$('qx').hidden=false;setTimeout(()=>select(me),REDUCED?0:600);}
 else if(!REDUCED)setTimeout(()=>flyTo(fitMain(freeY()),2600),700);}
+/* 16.12.: Eigene Figur merken + wiederfinden: Position beim Erkunden laufend sichern (auch wenn die Seite einfach geschlossen wird) und beim Zurückkehren
+   (Neuladen, App wieder öffnen) zuerst wieder die eigene Figur zeigen statt der zuletzt angeschauten Person */
+function wkSave(){try{const m=WK.me;if(!WK.on||BOOT||!m||!mkOwn(m)||!isFinite(WK.x)||!isFinite(WK.y))return;WKPOS={n:m.name,x:Math.round(WK.x*10)/10,y:Math.round(WK.y*10)/10,mode:WK.autoFuss?'moped':WK.mode,t:Date.now()};localStorage.setItem('mt-wkpos',JSON.stringify({n:WKPOS.n,x:WKPOS.x,y:WKPOS.y,mode:WKPOS.mode,t:WKPOS.t}));}catch(e){}}
+setInterval(wkSave,4000);addEventListener('pagehide',wkSave);
+let HIDT=0;function zurueckZumIch(){try{const m=meinName();if(!m||WK.on||!$('pg').hidden||!$('mp').hidden)return;q.value=m.name;qxUpd();select(m);}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){wkSave();HIDT=Date.now();}else if(HIDT&&Date.now()-HIDT>120000){HIDT=0;zurueckZumIch();}});
+addEventListener('pageshow',e=>{if(e.persisted)zurueckZumIch();});
 
 // ---------- Anonyme Statistik (ohne Cookies, ohne Speicher auf dem Gerät, ohne Namen) ----------
 // Sammelt nur Summen einer Sitzung (zufällige Nummer im Arbeitsspeicher) und schickt sie gebündelt an /api/stat.
