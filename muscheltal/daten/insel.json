@@ -2,7 +2,9 @@
   "tag": 1,
   "account": "@muscheltal",
   "muscheln_pro_einwohner": 5,
-  "fest_nr": {"mitzirikanroji": 1000},
+  "fest_nr": {
+    "mitzirikanroji": 1000
+  },
   "inseln": [
     {
       "name": "Haupt-Insel",
@@ -169,7 +171,7 @@
       "24.11.2026",
       "🐾",
       "Neues Team im Tierheim Pfotenkuss",
-      "Vier neue Tierpfleger/innen: @swg.seliii, @j7summ3r, @el1naa_13 und @theycallmealeaaa – willkommen im Team!"
+      "Vier neue Tierpfleger/innen: @swg.seliii, @j7summ3r, @el1naa_13 – willkommen im Team!"
     ],
     [
       "24.11.2026",
@@ -499,10 +501,6 @@
       "Tierheim Pfotenkuss"
     ],
     "el1naa_13": [
-      "Team",
-      "Tierheim Pfotenkuss"
-    ],
-    "theycallmealeaaa": [
       "Team",
       "Tierheim Pfotenkuss"
     ],
@@ -1148,6 +1146,11 @@
       "sophia_e065",
       "so.so_403",
       "2026-12-15"
+    ],
+    [
+      ".m1ssed.calls1",
+      "_.myprettydeer",
+      "2026-12-16"
     ]
   ],
   "wochenziele": [
