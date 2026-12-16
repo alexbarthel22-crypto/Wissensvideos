@@ -1,4 +1,4 @@
-// Erfolg „Live dabei“: Die Live-Seite (TikTok-LIVE-Overlay) meldet während des Streams die Usernamen der Zuschauer
+// Erfolg „Live-Fan“: Die Live-Seite (TikTok-LIVE-Overlay) meldet während des Streams die Usernamen der Zuschauer
 // (Beitreten, Kommentar, Like, Folgen, Geschenk). Geschützt mit geheimem Schlüssel (Netlify-Umgebungsvariable LIVE_SCHLUESSEL).
 // Merker je Name: "live/<name>" im Store "muscheln". Wer schon beansprucht ist, bekommt den Erfolg sofort (+10 Muscheln),
 // alle anderen beim Beanspruchen / nächsten Besuch (siehe muscheln.mjs → liveErf).

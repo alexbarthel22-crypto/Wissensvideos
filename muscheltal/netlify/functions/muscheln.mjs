@@ -488,13 +488,13 @@ async function nachbarErf(store, nm) {
   if (!(await store.list({ prefix: bp })).blobs.length) await store.set(bp + "10", String(Date.now()));
   return true;
 }
-// Erfolg „Live dabei“: wer im TikTok-LIVE war (Merker live/<name>) und beansprucht ist
+// Erfolg „Live-Fan“: wer im TikTok-LIVE war (Merker live/<name>) und beansprucht ist
 async function liveErf(store, nm) { return (await store.get("live/" + nm)) ? await liveVergeben(store, nm) : false; }
 // Muschel-Rangliste zwischenspeichern (Server-Speicher + Blob, 45 s): das Durchzählen aller Buchungen dauert,
 // die Rangliste soll aber sofort da sein
 let RANGC = { t: 0, d: null };
 // 🏅 Erfolge-Rangliste: verschiedene Erfolge je beanspruchtem Namen (Server- und Browser-Erfolge, jeder einmal), 60 s zwischengespeichert
-// alle Angelstellen (0 Haupt-Insel, 1 Kokos-Küste, 2 Sunken Pearl, 3 Weltenbaum) – für „Petri Heil"; bei neuer Angelstelle hier ergänzen
+// alle Angelstellen (0 Haupt-Insel, 1 Kokos-Küste, 2 Sunken Pearl, 3 Weltenbaum) – für „Angel-Influencer"; bei neuer Angelstelle hier ergänzen
 const ANGELSTELLEN = [0, 1, 2, 3];
 const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
 let ERFC = { t: 0, d: null };
@@ -828,10 +828,10 @@ export default async (req) => {
     if (!ERF_CLIENT.has(k)) return json({ fehler: "Erfolg" }, 400);
     if (k === "NACHT" && berlinStunde() !== 3) return json({ ok: false, grund: "zeit" });// Nachteule nur zwischen 3 und 4 Uhr
     if (k === "FRUEH" && (berlinStunde() < 6 || berlinStunde() > 9)) return json({ ok: false, grund: "zeit" });// Frühaufsteher: nur rund um den Sonnenaufgang
-    if (k === "TIEFSEE" && berlinStunde() >= 8 && berlinStunde() < 16) return json({ ok: false, grund: "zeit" });// Tiefseeblick: nur abends/nachts
-    if (k === "SCHNAPS") { const st = (await buch(store, nm)).reduce((x, e) => x + e.a, 0); if (!(st >= 111 && st <= 999 && st % 111 === 0)) return json({ ok: false, grund: "stand" }); }// Schnapszahl: Kontostand muss gerade stimmen
+    if (k === "TIEFSEE" && berlinStunde() >= 8 && berlinStunde() < 16) return json({ ok: false, grund: "zeit" });// Deep Talk: nur abends/nachts
+    if (k === "SCHNAPS") { const st = (await buch(store, nm)).reduce((x, e) => x + e.a, 0); if (!(st >= 111 && st <= 999 && st % 111 === 0)) return json({ ok: false, grund: "stand" }); }// Zahlen-Zauber: Kontostand muss gerade stimmen
     if (k === "LEBKUCHEN" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });// Lebkuchen-Finder: nur im Dezember (Winter-Herz)
-    if ((k === "REGENGANG" || k === "COZY") && !(process.env.RB_TEST === "1" && d.test) && !bedingungOk("regen", await wetterJetzt(), 0)) return json({ ok: false, grund: "wetter" });// Regenspaziergang: nur bei echtem Regen
+    if ((k === "REGENGANG" || k === "COZY") && !(process.env.RB_TEST === "1" && d.test) && !bedingungOk("regen", await wetterJetzt(), 0)) return json({ ok: false, grund: "wetter" });// Pfützen-Pirat: nur bei echtem Regen
     return json({ ok: await setze("erf", k, 10) });
   }
   // Tresor des Schöpfers (Schlossinsel): einmalige Verlosung je Name – 3, 5, 7 oder 10 Muscheln (je 25 %)
@@ -935,7 +935,7 @@ export default async (req) => {
       if (Date.now() < o.t + GEBAECK[o.s].h * 3600e3) return nein("frueh");
       if (V.length >= VORRAT_MAX) return nein("voll");
       V.push({ s: o.s }); await store.set(vk, JSON.stringify(V)); await store.delete("x/ofen/" + nm);
-      /* 16.12.: Erfolge „Meisterbäcker I–V“ (1/5/10/20/50 abgeholt) und „Tortenfan“ (alle 3 Sorten) – zählt nach dem Abholen */
+      /* 16.12.: Erfolge „Meisterbäcker I–V“ (1/5/10/20/50 abgeholt) und „Sahne-Schnitte“ (alle 3 Sorten) – zählt nach dem Abholen */
       const erfNeu = []; try { await store.set("x/gebacken/" + nm + "/" + Date.now() + "-" + o.s, "1"); const GL = (await liste(store, "x/gebacken/" + nm + "/")).map(k => k.split("-").pop()), n = GL.length;
         for (const [g, k] of [[1, "BAECKER1"], [5, "BAECKER2"], [10, "BAECKER3"], [20, "BAECKER4"], [50, "BAECKER5"]]) if (n >= g && (await erfGib(k))) erfNeu.push(k);
         if (["muffin", "kuchen", "torte"].every(x => GL.includes(x)) && (await erfGib("TORTENFAN"))) erfNeu.push("TORTENFAN"); } catch (e) {}
@@ -1046,7 +1046,7 @@ export default async (req) => {
       if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
       if (gr && gr.stufe >= 3 && (await erfGib("RIESENFANG"))) erfNeu.push("RIESENFANG");
       if (B1.filter(e => e.art === "angeln").length >= 100 && (await erfGib("ANGELMARA"))) erfNeu.push("ANGELMARA");// 14.12.: „Angel-Marathon“ – 100 Fänge
-      if (await meisterAngler(store, nm) && (await erfGib("MEISTERANGLER"))) erfNeu.push("MEISTERANGLER");// 14.12.: alle Fänge einer Insel// 📏 14.12.: „Riesenfang“ – Stufe Riesig oder Rekordverdächtig
+      if (await meisterAngler(store, nm) && (await erfGib("MEISTERANGLER"))) erfNeu.push("MEISTERANGLER");// 14.12.: alle Fänge einer Insel// 📏 14.12.: „So'n Oschi!“ – Stufe Riesig oder Rekordverdächtig
       { const F = B1.filter(e => e.art === "angeln").map(e => { const u = e.id.indexOf("_"), [ff, ms] = e.id.slice(u + 1).split("~"); return { f: ff, t: ms ? Number(ms) : (Date.parse(e.id.slice(0, 10) + "T00:00:00+01:00") || 0) + Number(e.id.slice(11, u)) }; }).sort((a, b) => b.t - a.t);/* alte Fänge ohne Zeit: Mitternacht + Stellen-Nr. (eindeutige Reihenfolge) */
         if (F.length >= 2 && F[0].f === f && F[1].f === f && (await erfGib("DEJAVU"))) erfNeu.push("DEJAVU"); }// 1.12.: „Déjà-vu“ – zweimal hintereinander derselbe Fisch
       { const hh = berlinStunde(); if (hh >= 6 && hh < 8 && (await erfGib("FRUEHANGEL"))) erfNeu.push("FRUEHANGEL"); } }// 1.12.: „Frühe Angel“ – zwischen 6 und 8 Uhr gefangen
@@ -1195,7 +1195,7 @@ export default async (req) => {
     const n = (await liste(store, "x/gesehen/" + nm + "/")).length;
     return json({ ok: true, n, neu: n >= 50 && (await erfGib("DETEKTIV")) ? ["DETEKTIV"] : [] });
   }
-  // 🏃 Marathon: Strecke beim Erkunden (Meter); höchstens so viel, wie man seit der letzten Meldung schaffen kann (8 m/s)
+  // 🏃 Leg-Day: Strecke beim Erkunden (Meter); höchstens so viel, wie man seit der letzten Meldung schaffen kann (8 m/s)
   if (act === "strecke") {
     const sk = "x/strecke/" + nm, alt = JSON.parse((await store.get(sk)) || '{"m":0,"t":0}'), jetzt = Date.now();
     const dtS = Math.min(120, (jetzt - (alt.t || 0)) / 1000), m = Math.max(0, Math.min(Number(d.m) || 0, dtS * 8));
@@ -1234,7 +1234,7 @@ export default async (req) => {
       await store.set("b/" + nm + "/boot/" + id + "/" + (-preis), String(Date.now()));
       await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "-boot/1", "1");/* 16.12.: nur 1 der 2 Muscheln der Fähre geht in die Inselkasse */
     }
-    // 1.12.: Erfolge „Seebär“ (10 Fahrten) und „Inselhüpfer“ (an einem Tag auf allen offenen Inseln – zählt künftige Inseln automatisch mit)
+    // 1.12.: Erfolge „Boot Camp“ (10 Fahrten) und „Inselhüpfer“ (an einem Tag auf allen offenen Inseln – zählt künftige Inseln automatisch mit)
     const erfNeu = [];
     try {
       await store.set("x/fahrt/" + nm + "/" + Date.now(), String(nach));
@@ -1342,7 +1342,7 @@ export default async (req) => {
     const alle = await ausruestungAlle(store);
     if (Object.keys(a).length) alle[nm] = a; else delete alle[nm];
     await store.set("x/ausruestung", JSON.stringify(alle));
-    const erfNeu = [];// 14.12.: „Typveränderung“ – 5 verschiedene Frisuren getragen
+    const erfNeu = [];// 14.12.: „Glow-Up“ – 5 verschiedene Frisuren getragen
     try { if (id && SHOP.items[id][0] === "frisur") { await store.set("x/frisurtrug/" + nm + "/" + id, "1"); if ((await liste(store, "x/frisurtrug/" + nm + "/")).length >= 5 && (await erfGib("TYPWECHSEL"))) erfNeu.push("TYPWECHSEL"); } } catch (e) {}
     return json({ ok: true, aus: a, erfNeu });
   }
@@ -1365,7 +1365,7 @@ export default async (req) => {
     await Promise.all([["x/duellmeld/", duelle], ["x/preismeld/", spielpreise], ["x/duellein/", duellein]].map(async ([pre, A]) => { for (const k of await liste(store, pre + nm + "/")) { try { A.push(JSON.parse(await store.get(k))); } catch (e) {} await store.delete(k); } }));
     for (const k of await liste(store, "x/erfmeld/" + nm + "/")) { erfNeu.push(k.split("/").pop()); await store.delete(k); }
     { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
-      if (Number(p.hour) === 0 && Number(p.minute) < 5 && (await erfGib("MITTERNACHT"))) erfNeu.push("MITTERNACHT"); }// 1.12.: „Mitternachtsmuschel“ – zwischen 0:00 und 0:05 Uhr da
+      if (Number(p.hour) === 0 && Number(p.minute) < 5 && (await erfGib("MITTERNACHT"))) erfNeu.push("MITTERNACHT"); }// 1.12.: „Cinderella-Moment“ – zwischen 0:00 und 0:05 Uhr da
     try {// ⭐ 14.12.: „OG-Spieler“ – am Release-Tag (20.12.2026) eingeloggt; vergeben 24 h nach diesem ersten Login
       const og = await liste(store, "b/" + nm + "/login/2026-12-20_");
       if (og.length) { const t0 = Number(await store.get(og[0])) || 0; if (t0 && Date.now() >= t0 + 24 * 3600e3 && (await erfGib("OG"))) erfNeu.push("OG"); } } catch (e) {}
