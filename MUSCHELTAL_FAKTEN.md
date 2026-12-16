@@ -1081,3 +1081,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Döner-Preisschilder entfernt, Babyschildkröte größer (16.12.):** „2 €“-Tafel (doenerMenu) und „NUR 2 €!“-Aufsteller am Dönerladen sind weg. Babyschildkröte 2× so groß gezeichnet und 5 Min. sichtbar (SKDAUER 300 statt 180), 3× pro Stunde je Insel.
 
 - **Freiluftkino süßer (16.12.):** rote Vorhänge mit Goldkordeln + Volant, Glühbirnenleiste unter der Leinwand (blinkt bei Vorstellung), Clapper-Schild, Blumentöpfe links/rechts, Popcorn-Wagen mit Gesicht, Filmrollen am Projektor, nachts bei Vorstellung Glühwürmchen. Nur Optik, Begehbarkeit unverändert.
+
+- **Segelboote weichen Fähren aus (16.12.):** gezeichnete Segelboote (BOATS) werden im Radius 60 um die fahrende Fähre „Seestern“ und um die Fähre am Haupt-Anleger weggeschoben, fahren also nie darüber. Nur Optik (Zeichenschleife).

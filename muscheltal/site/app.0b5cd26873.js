@@ -5823,7 +5823,7 @@ function draw(){/* Selbstheilung: ungültige Kamera-/Spielerwerte (NaN) zurücks
  {
   if(WAIT.length){const n=Math.min(WAIT.length,14);for(let k=0;k<n;k++){const t=.25+k/n*.7,x=PIER0[0]+(PIER1[0]-PIER0[0])*t+(k%2?2:-2),y=PIER0[1]+(PIER1[1]-PIER0[1])*t;c.fillStyle=ROOFS[k%ROOFS.length];c.beginPath();c.arc(x,y-2,1.6,0,TAU);c.fill();c.fillStyle='#f3c9a0';c.beginPath();c.arc(x,y-4.4,1.1,0,TAU);c.fill();}}}
  for(const b of BOATS){if(!b.seg)boatRoute(b);const sg=b.seg,A=sg.a1-sg.a0,u0=b.ph/TAU+T*Math.abs(b.sp)*(nl>.5?.4:1)/(sg.loop?TAU:2*A);let a,fw;if(sg.loop){a=sg.a0+((u0%1)+1)%1*A;fw=1;}else{const u=((u0%1)+1)%1;fw=u<.5?1:-1;a=sg.a0+(u<.5?u*2:2-u*2)*A;}if(b.sp<0&&sg.loop){a=sg.a1-(a-sg.a0);fw=-1;}
-  const [x,y]=polar(MAIN,a,sg.r+Math.sin(T*.3+b.ph)*6);if(!vis(x,y))continue;sailboat(c,x,y,-Math.sin(a)*fw>=0?1:-1,b.c,b.ph);}
+  let [x,y]=polar(MAIN,a,sg.r+Math.sin(T*.3+b.ph)*6);/* 16.12.: Segelboote weichen Fähren aus (fahrende Seestern + Fähre am Haupt-Anleger) */{const FO=[];if(BOOT&&BOOT.x!=null&&BOOT.alpha>.05)FO.push([BOOT.x,BOOT.y,60]);for(const g of STEGE){if(g.v&&g.v.i===0){const [fx,fy]=g.pt(g.L+8,0);FO.push([fx,fy,60]);}}for(const [fx,fy,fr] of FO){const dx=x-fx,dy=(y-fy)/.92,d=Math.hypot(dx,dy);if(d<fr){const k=(fr-d)/(d||1);x+=dx*k;y+=dy*k*.92;}}}if(!vis(x,y))continue;sailboat(c,x,y,-Math.sin(a)*fw>=0?1:-1,b.c,b.ph);}
  if(visR(SCH.x,SCH.y,SCH.r+60))sprite(c,'schloss',SCH.x-150,SCH.y-160,SCH.x+150,SCH.y+168,o=>drawSchloss(o,nl));
  if(visR(YACHT.cx,YACHT.cy,60))sprite(c,'yacht',YACHT.cx-150,YACHT.cy-70,YACHT.cx+150,YACHT.cy+45,o=>drawYacht(o,nl,z));
  if(visR(SPL.X,SPL.Y+60,140))sprite(c,'spunter',SPL.X-SPL.PRX-30,SPL.Y-42,SPL.X+SPL.PRX+30,SPL.Y+SPL.PY+SPL.PRY+120,o=>spUnter(o));
