@@ -1097,3 +1097,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Sonderangebot rechts: Vorderansicht (16.12.):** rechtes Vorschaubild zeigt Tiere von vorne (`view:'front'`), andere Artikel leicht herangezoomt; Titel je Kategorie: Tier „Sag Hallo! 🐾“, Outfit „Zeig dich! ✨“, Hütte „Willkommen daheim 🏡“, sonst „Einfach süß 💖“.
 
 - **Sonderangebot-Vorschauen detaillierter (16.12.):** „Beim Erkunden“ = Strand mit Palme, Sonnenstrahlen, Wellen mit Schaum, Möwen, Muschel/Krebs; „Vorderansicht“ = Bühne mit Spotlight, Herzen, Sternchen, Tier mittig in der runden Form (größer); alle Sonderangebot-Vorschauen mit goldenem Ring.
+
+- **Sonderangebot-Vorschau: feste Farbe (16.12.):** Die Polarlicht-Farbe (`FX('polarlicht')`) wandelt sich im Spiel mit der Zeit (türkis → violett). Die Vorschaubilder der Sonderangebote werden deshalb immer im gleichen Moment gerendert (`T=-1` in `shopVorschau`, danach zurück) → alle drei Bilder identisch türkis und bei jedem Laden gleich. Nach dem Kauf wandelt sich die Farbe des Tiers im Spiel weiter (so ist das Item gedacht).

@@ -7031,13 +7031,14 @@ function shopVorschau(id,vv){vv=vv||0;const it=SIT[id],me=mkMe();if(!it)return''
   c.restore();}
  else if(SD){c.save();c.beginPath();c.arc(60,60,58,0,TAU);c.clip();for(const [y0,col] of[[34,'rgba(62,240,176,.55)'],[50,'rgba(122,108,240,.5)'],[64,'rgba(224,112,255,.38)']]){const q=c.createLinearGradient(0,y0-16,0,y0+16);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.5,col);q.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=q;c.beginPath();c.moveTo(0,y0);for(let x=0;x<=120;x+=6)c.lineTo(x,y0+Math.sin(x*.07+y0)*7);c.lineTo(120,y0+18);c.lineTo(0,y0+18);c.closePath();c.fill();}
   for(let k=0;k<22;k++){c.fillStyle='rgba(255,255,255,'+(.35+hash(k,5)*.65)+')';c.beginPath();c.arc(hash(k,11)*120,hash(k,13)*120,.5+hash(k,17)*1.1,0,TAU);c.fill();}for(let k=0;k<6;k++){const x=14+hash(k,21)*92,y=12+hash(k,23)*70,r=3+hash(k,25)*3.2;c.shadowColor='#8affde';c.shadowBlur=6;c.fillStyle='#fff';c.beginPath();for(let i=0;i<8;i++){const an=i/8*TAU,rr=i%2?r*.22:r;c.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr);}c.closePath();c.fill();}c.shadowBlur=0;c.restore();}
+ const _T0=T;if(SD)T=-1;/* 16.12.: Sonderangebote immer im gleichen Farbmoment (Polarlicht = türkis) – alle Vorschauen exakt gleich */
  const L={...(me?(me.L||(me.L=look(me.k))):look(7)),h:1,ph:0,noOcc:1,A,bikec:MOPEDC};
  if(vv===2&&it.kat!=='tier'){c.translate(60,84);c.scale(1.12,1.12);c.translate(-60,-84);}
  try{if(it.kat==='huette'||it.kat==='weihnacht'){c.translate(60,76);c.scale(3.5,3.5);hutBody(c,{i:me&&me.isl&&me.isl.i===1?1:0},{p:{x:0,y:0},nr:me?me.nr:1,wall:me&&me.wall||'#f4e3c3',round:!!(me&&me.round),win:true,name:'',vorschau:1,A},40,false,false);}
   else if(it.kat==='outfit'){c.translate(60,80);c.scale(8,8);person(c,L,0,true,0);}
   else if(it.kat==='tier'){const [art,st]=String(it.wert).split('|'),k=12.5/Math.max(.9,TGR[art]||1);c.translate(vv===2?60:art==='pferd'?54:art==='robbe'||art==='schwein'?52:58,vv===2?80:92);c.scale(vv===2?k*1.28:k,vv===2?k*1.28:k);tierZ(c,{x:0,y:-4.4,art,st:+st,view:vv===2?'front':'side',dir:1,mv:false,t:1.2,sz:1});}
   else{c.translate(56,74);c.scale(6.5,6.5);drawMover(c,L,0,0,1,false,'moped');}}catch(e){}
- if(SD){const rg=c.createLinearGradient(8,8,112,112);rg.addColorStop(0,'#fff1a8');rg.addColorStop(.5,'#e8b84a');rg.addColorStop(1,'#fff1a8');c.strokeStyle=rg;c.lineWidth=2.4;c.beginPath();c.arc(60,60,57,0,TAU);c.stroke();}
+ T=_T0;if(SD){const rg=c.createLinearGradient(8,8,112,112);rg.addColorStop(0,'#fff1a8');rg.addColorStop(.5,'#e8b84a');rg.addColorStop(1,'#fff1a8');c.strokeStyle=rg;c.lineWidth=2.4;c.beginPath();c.arc(60,60,57,0,TAU);c.stroke();}
  const u=cv.toDataURL('image/png');SVW.set(key,u);return'<img class="svw" src="'+u+'" alt="">';}
 function shopKarte(id,inv){const it=SIT[id];if(!it)return'';const d=MK.d||{},hab=(d.inv||[]).includes(id),an=Object.values(meinA()).includes(it.wert)&&(MK.d&&MK.d.aus&&MK.d.aus[it.slot]===id),weg=SHD&&(SHD.weg||[]).includes(id)&&!hab;
  const btn=inv?'<button class="sbt'+(an?' on':'')+'" type="button" data-shan="'+id+'">'+(an?'✓ Angelegt':'Anlegen')+'</button>'
