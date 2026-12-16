@@ -1083,3 +1083,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Freiluftkino süßer (16.12.):** rote Vorhänge mit Goldkordeln + Volant, Glühbirnenleiste unter der Leinwand (blinkt bei Vorstellung), Clapper-Schild, Blumentöpfe links/rechts, Popcorn-Wagen mit Gesicht, Filmrollen am Projektor, nachts bei Vorstellung Glühwürmchen. Nur Optik, Begehbarkeit unverändert.
 
 - **Segelboote weichen Fähren aus (16.12.):** gezeichnete Segelboote (BOATS) werden im Radius 60 um die fahrende Fähre „Seestern“ und um die Fähre am Haupt-Anleger weggeschoben, fahren also nie darüber. Nur Optik (Zeichenschleife).
+
+- **Einzelnes Sonderangebot volle Breite (16.12.):** gibt es in einem Shop nur 1 Karte im Sonderangebot, füllt sie die ganze Breite (CSS `.sondzu .shg>:only-child{grid-column:1/-1}`), statt rechts Platz zu lassen.
