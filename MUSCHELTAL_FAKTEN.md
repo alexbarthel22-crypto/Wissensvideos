@@ -1093,3 +1093,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Gestufte Erfolge – Darstellung (16.12.):** Gebäckbote ist ein Erfolg mit 5 Stufen (1/3/5/10/25). Jede Stufe bleibt intern ein eigener Erfolg (GEBBOTE1…25, je 10 🐚, zählt einzeln für Rangliste/Erfolgezahl), aber im Muschelpass-Popup (`STUFEN` in zeigeErfolge) erscheint nur EINE Zeile mit der höchsten Stufe („Gebäckbote · Stufe 3/5“, nächste Stufe, ●●●○○) und auf erfolge.html eine Kachel „5 Stufen“. Gleiches Muster für Marathon & die anderen gestuften Erfolge verwenden.
 
 - **Sonderangebot-Schaufenster korrigiert (16.12., Wunsch des Nutzers):** Bei nur 1 Angebot bleibt die Mitte wie die normale Karte (Vorschau, Name, Preisknopf nur mit Preis); links/rechts davon je ein weiteres Vorschaubild („Beim Erkunden“, „Verzaubert“). Keine Vorteilsliste, kein Extra-Text.
+
+- **Sonderangebot rechts: Vorderansicht (16.12.):** rechtes Vorschaubild zeigt Tiere von vorne (`view:'front'`), andere Artikel leicht herangezoomt; Titel je Kategorie: Tier „Sag Hallo! 🐾“, Outfit „Zeig dich! ✨“, Hütte „Willkommen daheim 🏡“, sonst „Einfach süß 💖“.
