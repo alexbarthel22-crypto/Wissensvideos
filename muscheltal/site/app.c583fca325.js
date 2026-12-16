@@ -2865,7 +2865,18 @@ function advBasis0(c){const X=0,Y=0,nl=nightLevel(),TW=TAU;
  {const x=X+ADVPI.x,y=Y+ADVPI.y;c.fillStyle='rgba(190,235,250,.7)';c.beginPath();c.ellipse(x,y+1,26,11,0,0,TW);c.fill();c.fillStyle='#f4fbff';c.beginPath();c.moveTo(x-22,y);c.lineTo(x-14,y-7);c.lineTo(x+6,y-8);c.lineTo(x+22,y-2);c.lineTo(x+16,y+5);c.lineTo(x-16,y+5);c.closePath();c.fill();c.strokeStyle='#bfe6f7';c.lineWidth=.8;c.stroke();}
 }
 // Pinguin / Elf / Rentier
-function advPinguin(c,x,y,s,fl){c.fillStyle='#1c2233';c.beginPath();c.ellipse(x,y-4*s,3*s,4.2*s,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(x,y-3.6*s,1.9*s,3.2*s,0,0,TAU);c.fill();c.fillStyle='#ff9a2a';c.beginPath();c.moveTo(x-.8*s,y-6.6*s);c.lineTo(x+.8*s,y-6.6*s);c.lineTo(x,y-5.6*s);c.fill();c.fillRect(x-2*s,y-.4*s,1.6*s,.6*s);c.fillRect(x+.4*s,y-.4*s,1.6*s,.6*s);c.fillStyle='#1c2233';c.beginPath();c.ellipse(x-3*s,y-4*s+fl,.8*s,2.4*s,.4,0,TAU);c.ellipse(x+3*s,y-4*s-fl,.8*s,2.4*s,-.4,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x-.8*s,y-7.2*s,.4*s,0,TAU);c.arc(x+.8*s,y-7.2*s,.4*s,0,TAU);c.fill();}
+/* 16.12.: Pinguin-Rutsche (Antippen) – Watscheln, Bauchrutscher mit Beschleunigung, Sprung, Platsch mit Wellenringen, Untertauchen, Auftauchen, Rausklettern, Zurückwatscheln (7 s) */
+function advPinSlide(a,px,py){const E=(u)=>u*u*(3-2*u),L=(x0,x1,u)=>x0+(x1-x0)*u,yI=py-1,yW=py+6;let x,y,rot=0,vis=true,wet=false,ring=0,rx=px+30,bub=false,fl=Math.sin(a*9)*.6;
+ if(a<.5){const u=a/.5;x=L(px+2,px+8,u);y=yI;rot=Math.sin(a*22)*.12;}
+ else if(a<.8){const u=E((a-.5)/.3);x=px+8;y=yI+u*.8;rot=1.45*u;fl=-.9*u;}
+ else if(a<1.7){const u=(a-.8)/.9;x=L(px+8,px+22,u*u);y=yI+.8+Math.sin(a*30)*.12;rot=1.45;fl=-.9;}
+ else if(a<2.4){const u=(a-1.7)/.7;x=L(px+22,px+30,u);y=L(yI+.8,yW,u*u)-Math.sin(u*Math.PI)*3.2;rot=L(1.45,2.5,u);fl=-.7;}
+ else if(a<4.8){const u=(a-2.4);x=px+30;y=yW+4;rot=2.5;wet=true;vis=u<.18;ring=Math.min(1,u/1.1);bub=u>.3&&u<2.2;}
+ else if(a<5.6){const u=(a-4.8)/.8;x=L(px+30,px+25,u);y=yW+1.2-Math.sin(u*Math.PI)*1.6+Math.sin(a*8)*.25;rot=Math.sin(a*6)*.15;wet=true;ring=Math.max(0,1-u*2)*.4;rx=px+30;fl=Math.sin(a*14)*.9;}
+ else if(a<6.4){const u=(a-5.6)/.8;x=L(px+25,px+17,u);y=L(yW+1.2,yI,u)-Math.sin(u*Math.PI)*5.2;rot=Math.sin(u*Math.PI)*-.3;wet=u<.35;fl=Math.sin(a*16)*1.1;}
+ else{const u=(a-6.4)/.6;x=L(px+17,px+2,u);y=yI;rot=Math.sin(a*22)*.12;}
+ return{x,y,rot,vis,wet,ring,rx,bub,fl};}
+function advPinguin(c,x,y,s,fl,rot){if(rot){c.save();c.translate(x,y-4*s);c.rotate(rot);c.translate(-x,-(y-4*s));}c.fillStyle='#1c2233';c.beginPath();c.ellipse(x,y-4*s,3*s,4.2*s,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(x,y-3.6*s,1.9*s,3.2*s,0,0,TAU);c.fill();c.fillStyle='#ff9a2a';c.beginPath();c.moveTo(x-.8*s,y-6.6*s);c.lineTo(x+.8*s,y-6.6*s);c.lineTo(x,y-5.6*s);c.fill();c.fillRect(x-2*s,y-.4*s,1.6*s,.6*s);c.fillRect(x+.4*s,y-.4*s,1.6*s,.6*s);c.fillStyle='#1c2233';c.beginPath();c.ellipse(x-3*s,y-4*s+fl,.8*s,2.4*s,.4,0,TAU);c.ellipse(x+3*s,y-4*s-fl,.8*s,2.4*s,-.4,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x-.8*s,y-7.2*s,.4*s,0,TAU);c.arc(x+.8*s,y-7.2*s,.4*s,0,TAU);c.fill();if(rot)c.restore();}
 function advElf(c,x,y,hop){y-=hop;c.fillStyle='rgba(0,0,0,.15)';c.beginPath();c.ellipse(x,y+hop,2.4,.7,0,0,TAU);c.fill();c.fillStyle='#2f8a4a';c.fillRect(x-1.8,y-5,3.6,4.4);c.fillStyle='#c0262d';c.fillRect(x-1.8,y-1.4,1.6,1.4);c.fillRect(x+.2,y-1.4,1.6,1.4);c.fillStyle='#f3c9a0';c.beginPath();c.arc(x,y-6.4,1.7,0,TAU);c.fill();c.beginPath();c.moveTo(x-1.7,y-6.6);c.lineTo(x-3,y-7.6);c.lineTo(x-1.4,y-7.2);c.moveTo(x+1.7,y-6.6);c.lineTo(x+3,y-7.6);c.lineTo(x+1.4,y-7.2);c.fill();
  c.fillStyle='#c0262d';c.beginPath();c.moveTo(x-1.9,y-7.4);c.lineTo(x+3.4,y-11);c.lineTo(x+1.9,y-7.4);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x+3.4,y-11,.6,0,TAU);c.fill();c.fillRect(x-2,y-7.8,4,.8);}
 function advRentier(c,x,y,dir,nase){c.fillStyle='rgba(0,0,0,.15)';c.beginPath();c.ellipse(x,y+.4,5,1.2,0,0,TAU);c.fill();c.save();c.translate(x,y);c.scale(dir,1);c.fillStyle='#9a6a3a';c.beginPath();c.ellipse(0,-5,5,2.8,0,0,TAU);c.fill();c.fillRect(-3.6,-3,1,3);c.fillRect(-1.4,-3,1,3);c.fillRect(1.6,-3,1,3);c.fillRect(3.4,-3,1,3);
@@ -2931,9 +2942,12 @@ function advLive0(c){const X=0,Y=0,t=REDUCED?0:T,now=performance.now(),nl=nightL
  // Rentiere (Nase leuchtet nach dem Füttern und nachts)
  ADVRT.forEach(([rx,ry],i)=>{const a=(now-ADVT.rt[i])/1000,nase=a<4?1-a/4:nl>.5?.5+.3*Math.sin(t*3+i):0,dx=Math.sin(t*.4+i*2)*6;advRentier(c,X+rx+dx,Y+ry,Math.cos(t*.4+i*2)>=0?1:-1,nase);
   if(a<2){for(let k=0;k<3;k++){const u=(a*1.2+k*.3)%1;c.fillStyle=`rgba(232,70,124,${1-u})`;c.font='4px system-ui';c.textAlign='center';c.fillText('❤',X+rx+dx+(k-1)*3,Y+ry-12-u*10);}}});
- // Pinguine auf der Eisscholle (einer rutscht ab und zu ins Wasser)
- {const px=X+ADVPI.x,py=Y+ADVPI.y,a=(now-ADVT.pi)/1000;for(let k=0;k<4;k++){let x=px-14+k*8,y=py-1;if(k===2){const u=a<2.4?a/2.4:((t*.25)%1)<.18?((t*.25)%1)/.18:0;if(u>0){x+=u*30;y+=Math.sin(u*Math.PI)*-4+u*6;}if(u>.8){c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.ellipse(px+16,py+6,4+(u-.8)*20,1.4,0,0,TAU);c.fill();continue;}}
-   advPinguin(c,x,y,.9,Math.sin(t*5+k)*.6);}}
+ // Pinguine auf der Eisscholle (einer rutscht ab und zu ins Wasser: Bauchrutscher, Platsch, taucht auf, klettert zurück)
+ {const px=X+ADVPI.x,py=Y+ADVPI.y,a=(now-ADVT.pi)/1000;for(let k=0;k<4;k++){const x=px-14+k*8,y=py-1;if(k!==2){advPinguin(c,x,y,.9,Math.sin(t*5+k)*.6);continue;}
+   const a2=a<7?a:((t%20)<7?(t%20):99);if(a2>=7){advPinguin(c,x,y,.9,Math.sin(t*5+k)*.6);continue;}
+   const S=advPinSlide(a2,px,py);if(S.ring>0){const u=S.ring;c.strokeStyle='rgba(255,255,255,'+(.85*(1-u)).toFixed(2)+')';c.lineWidth=.5;c.beginPath();c.ellipse(S.rx,py+5.8,2+u*9,.7+u*2.2,0,0,TAU);c.stroke();if(u<.6)for(let d=0;d<6;d++){const da=d/6*Math.PI,dy=Math.sin(da)*7*(1-u/.6)-u*2;c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(S.rx+Math.cos(da*2+d)*3*(u+.2)*2.2,py+5.8-Math.abs(dy)*.9,.45,0,TAU);c.fill();}}
+   if(S.bub){for(let b=0;b<3;b++){const u=((a2*.8+b*.33)%1);c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.arc(S.rx+Math.sin(u*6+b)*1.2,py+5.5-u*4,.35,0,TAU);c.fill();}}
+   if(S.vis){c.save();if(S.wet){c.beginPath();c.rect(px-40,py-30,100,py+5.8-(py-30));c.clip();}advPinguin(c,S.x,S.y,.9,S.fl,S.rot);c.restore();}}}
  // Schneefall über der Insel
  if(!REDUCED){for(let k=0;k<70;k++){const sx=hash(k,931)*ADV.R*2.4-ADV.R*1.2,sp=12+hash(k,932)*10,yy=((t*sp+hash(k,933)*300)%300)-160;xmB('rgba(255,255,255,.9)',X+sx+Math.sin(t*.8+k)*3,Y+yy,.5+hash(k,934)*.6);}xmFlush(c);}
 }
