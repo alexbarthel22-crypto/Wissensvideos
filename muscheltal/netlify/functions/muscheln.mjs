@@ -934,7 +934,12 @@ export default async (req) => {
       const o = await jget(store, "x/ofen/" + nm, null); if (!o) return nein("leer");
       if (Date.now() < o.t + GEBAECK[o.s].h * 3600e3) return nein("frueh");
       if (V.length >= VORRAT_MAX) return nein("voll");
-      V.push({ s: o.s }); await store.set(vk, JSON.stringify(V)); await store.delete("x/ofen/" + nm); return ok({ s: o.s });
+      V.push({ s: o.s }); await store.set(vk, JSON.stringify(V)); await store.delete("x/ofen/" + nm);
+      /* 16.12.: Erfolge „Meisterbäcker I–V“ (1/5/10/20/50 abgeholt) und „Tortenfan“ (alle 3 Sorten) – zählt nach dem Abholen */
+      const erfNeu = []; try { await store.set("x/gebacken/" + nm + "/" + Date.now() + "-" + o.s, "1"); const GL = (await liste(store, "x/gebacken/" + nm + "/")).map(k => k.split("-").pop()), n = GL.length;
+        for (const [g, k] of [[1, "BAECKER1"], [5, "BAECKER2"], [10, "BAECKER3"], [20, "BAECKER4"], [50, "BAECKER5"]]) if (n >= g && (await erfGib(k))) erfNeu.push(k);
+        if (["muffin", "kuchen", "torte"].every(x => GL.includes(x)) && (await erfGib("TORTENFAN"))) erfNeu.push("TORTENFAN"); } catch (e) {}
+      return ok({ s: o.s, erfNeu });
     }
     const i = Math.floor(Number(d.i)), it = V[i];
     if (was === "naschen" || was === "verkaufen" || was === "schenken") {
@@ -943,7 +948,8 @@ export default async (req) => {
         if (!marktOffen()) return nein("markt");
         V.splice(i, 1); await store.set(vk, JSON.stringify(V));
         const g = GEBAECK[it.s]; await setze("gebaeck", heute + "-" + Date.now() + "-" + it.s, g.p);
-        const B = await buch(store, nm); return ok({ betrag: g.p, stand: B.reduce((s, e) => s + e.a, 0) });
+        const erfNeu = []; try { if (await erfGib("NASCHDEALER")) erfNeu.push("NASCHDEALER"); } catch (e) {}/* 16.12.: „Nasch-Dealer“ – erstes Gebäck auf dem Wochenmarkt verkauft */
+        const B = await buch(store, nm); return ok({ betrag: g.p, stand: B.reduce((s, e) => s + e.a, 0) + erfNeu.length * 10, erfNeu });
       }
       if (was === "schenken") {
         const an = String(d.an || "").toLowerCase().replace(/^@/, "");
@@ -958,7 +964,9 @@ export default async (req) => {
         const erfNeu = []; try { const n = (await liste(store, "x/paketlog/" + nm + "/")).length; for (const [g, id] of [[1, "GEBBOTE1"], [3, "GEBBOTE3"], [5, "GEBBOTE5"], [10, "GEBBOTE10"], [25, "GEBBOTE25"]]) if (n >= g && (await erfGib(id))) erfNeu.push(id); } catch (e) {}
         return ok({ an: "@" + an, s: it.s, erfNeu });
       }
-      V.splice(i, 1); await store.set(vk, JSON.stringify(V)); return ok({ s: it.s });// naschen
+      V.splice(i, 1); await store.set(vk, JSON.stringify(V));
+      const erfN = []; try { if (await erfGib("NASCHKATZE")) erfN.push("NASCHKATZE"); } catch (e) {}/* 16.12.: „Naschkatze“ – erstes Gebäck vernascht */
+      return ok({ s: it.s, erfNeu: erfN });// naschen
     }
     if (was === "paket" || was === "danke") {
       const id = String(d.id || ""); if (!/^\d+-[a-z0-9._]{1,40}$/.test(id)) return nein("paket");
@@ -970,7 +978,9 @@ export default async (req) => {
       const wie = String(d.wie || "");
       if (wie === "lager") { if (V.length >= VORRAT_MAX) return nein("voll"); V.push({ s: P.s, von: P.von }); await store.set(vk, JSON.stringify(V)); }
       else if (wie !== "naschen") return nein("wie");
-      await store.delete(pk); return ok({ s: P.s });
+      await store.delete(pk);
+      const erfN = []; if (wie === "naschen") { try { if (await erfGib("NASCHKATZE")) erfN.push("NASCHKATZE"); } catch (e) {} }
+      return ok({ s: P.s, erfNeu: erfN });
     }
     if (was === "info") return ok();
     return nein("was");
