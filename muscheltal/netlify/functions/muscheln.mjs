@@ -521,7 +521,7 @@ async function rangDaten(store) {
   const sum = {}, kauf = {}, aus = {};
   for (const k of await liste(store, "b/")) { const [, n, art, , a0] = k.split("/"); if (!claimed.has(n)) continue; const a = Number(a0) || 0;
     sum[n] = (sum[n] || 0) + a;
-    if (art === "euro" || art === "euro-zurueck" || art === "geschenk_in") kauf[n] = (kauf[n] || 0) + a; else if (a < 0 && (art === "kauf" || art === "spende" || art === "schenken")) aus[n] = (aus[n] || 0) - a; }/* 16.12.: geschenkte Muscheln zählen wie gekaufte nicht für die Rangliste (gelten als zuerst ausgegeben, auch beim Verschenken) */
+    if (art === "euro" || art === "euro-zurueck" || art === "geschenk_in" || art === "einladung" || art === "eingeladen") kauf[n] = (kauf[n] || 0) + a; else if (a < 0 && (art === "kauf" || art === "spende" || art === "schenken")) aus[n] = (aus[n] || 0) - a; }/* 16.12.: geschenkte Muscheln zählen wie gekaufte nicht für die Rangliste (gelten als zuerst ausgegeben, auch beim Verschenken) */
   for (const n in kauf) sum[n] -= Math.max(0, kauf[n] - (aus[n] || 0));
   const order = Object.entries(sum).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   const heute = tag(), key = "r/" + heute;
@@ -534,7 +534,7 @@ async function rangDaten(store) {
 }
 // Freunde einladen: Klick auf den Einladungslink wird mit Zeitpunkt beim Server vermerkt (Token). Beim Beanspruchen zählt
 // die Einladung nur, wenn der Neue erst NACH dem Klick eingezogen ist, nicht sich selbst einlädt und noch nie gezählt wurde.
-// Belohnung: je +10 Muscheln für den Einladenden und den Eingeladenen, ab 3 Einladungen Erfolg „Inselbotschafter“ (+10).
+// Belohnung: je +15 Muscheln (seit 17.12., vorher 10; zählen nicht für die Rangliste) für den Einladenden und den Eingeladenen, ab 3 Einladungen Erfolg „Inselbotschafter“ (+10).
 const berlinTag = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ms));
 async function einladungPruefen(store, nm, kt) {
   if (!kt || !/^[0-9a-f-]{36}$/.test(kt)) return null;
@@ -543,8 +543,8 @@ async function einladungPruefen(store, nm, kt) {
   if (!SEIT || !SEIT[nm] || SEIT[nm] < berlinTag(k.ts)) return null;// war schon vor dem Klick Bewohner
   if (await store.get("x/eingeladen/" + nm)) return null;
   await store.set("x/eingeladen/" + nm, JSON.stringify({ von: k.von, ts: Date.now() }));
-  await store.set("b/" + k.von + "/einladung/" + nm + "/10", String(Date.now()));
-  await store.set("b/" + nm + "/eingeladen/" + k.von + "/10", String(Date.now()));// 21.11.: auch der eingeladene Freund bekommt +10
+  await store.set("b/" + k.von + "/einladung/" + nm + "/15", String(Date.now()));
+  await store.set("b/" + nm + "/eingeladen/" + k.von + "/15", String(Date.now()));// 21.11.: auch der eingeladene Freund bekommt Muscheln (seit 17.12. je 15, zählen nicht für die Rangliste)
   const anzahl = (await store.list({ prefix: "b/" + k.von + "/einladung/" })).blobs.length;
   if (anzahl >= 3) {
     const es = getStore("erfolge"), pre = "e/" + k.von + "/BOTSCHAFTER/";
