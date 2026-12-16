@@ -85,7 +85,7 @@ section>h2{font-size:28px;margin-bottom:14px}
 .clm .clmn,.clmn{display:inline-block;vertical-align:middle;line-height:1.25;position:relative;top:-2px;background:#ffd23f;color:#2a1b12!important;font-size:inherit!important;font-weight:900!important;border:2.5px solid #2a1b12;border-radius:10px;padding:1px 8px;margin:2px 1px;box-shadow:0 2px 0 #2a1b12;white-space:nowrap}
 .qok{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 12px;border:3px solid #2a1b12;border-radius:16px;background:linear-gradient(90deg,#e6fbef,#fff);box-shadow:0 3px 0 #2a1b12;font-weight:800;animation:qpop .35s ease-out}.qok span{flex:1;min-width:0}.qok span b{display:block;font-size:15px;color:#059669}.qok small{display:block;font-size:12px;color:#6a5a40;overflow-wrap:anywhere}.qok .pl{white-space:nowrap;font-size:15px;text-align:right}.qok .ck{flex:none;margin:0}
 #s-pass>h2,#ppass{display:none}
-#pg{z-index:70}body:has(#bootov:not([hidden])) #pg{z-index:9600}/* 15.12.: Fenster (z. B. Erfolg „Pendler“) lassen sich auch während der Seefahrt schließen */
+#pg{z-index:90}body:has(#bootov:not([hidden])) #pg{z-index:9600}/* 15.12.: Fenster (z. B. Erfolg „Pendler“) lassen sich auch während der Seefahrt schließen */
 .mb3 a{padding:0 6px;gap:4px}
 .mkglow{position:relative;display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:3px 10px;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ffb02e,#ffd23f);background-size:200% 100%;color:#2a1b12;font-size:12.5px;font-weight:900;text-decoration:none;vertical-align:middle;white-space:nowrap;border:2px solid #2a1b12;animation:mkgl 1.6s ease-in-out infinite,mksh 2.4s linear infinite}
 .mkglow:after,.mkcard.glow:after{content:'✨';position:absolute;right:-8px;top:-10px;font-size:13px;animation:mktw 1.2s ease-in-out infinite}
@@ -274,7 +274,7 @@ footer a{color:var(--soft)}
 .lupebtn{display:block;margin:16px auto 0;width:30px;height:30px;border:0;background:none;padding:0;opacity:.28;animation:lupeblink 6s ease-in-out infinite}
 .lupebtn svg{width:100%;height:100%;display:block}
 @keyframes lupeblink{0%,84%,100%{opacity:.28;filter:none;transform:none}90%{opacity:1;filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #ffb000);transform:scale(1.15) rotate(-8deg)}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;max-width:calc(100% - 32px);width:max-content;background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:95;max-width:calc(100% - 32px);width:max-content;background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
 .toast[hidden]{display:none}
 [hidden]{display:none!important}
 /* ---------- andere Geräte ---------- */
@@ -3018,7 +3018,8 @@ function likeKnopf(p){const box=$('mpcardbox'),card=box&&box.querySelector('.mpc
  el.onclick=async ev=>{ev.stopPropagation();if(!mitmachen(MSHERZ(1,56),'Pass liken'))return;const a=LIKEH.get(k)||{hab:false,n:0},neu={hab:!a.hab,n:Math.max(0,a.n+(a.hab?-1:1))};LIKEH.set(k,neu);zeig(neu.hab,neu.n);if(neu.hab){el.classList.remove('lkpop');void el.offsetWidth;el.classList.add('lkpop');}
   const r=await mk('like',{an:p.name});if(r&&r.ok){LIKEH.set(k,r);zeig(r.hab,r.n);}else{LIKEH.set(k,a);zeig(a.hab,a.n);}};}
 function klopfKnopf(p){const b=$('mpklopf');if(!b)return;const me=mkClaim()&&mkMe();let heute=false;try{const o=JSON.parse(localStorage.getItem('mt-klopf2')||'{}');heute=!!p&&o.t===berlinTagStr()&&(o.n||[]).includes(p.name.toLowerCase());}catch(e){}
- b.hidden=!p||p.gb===SCH||!!(me&&me===p);/* bei jedem fremden Pass (Karte, Suche, Erkunden) */b.disabled=heute;b.textContent=heute?'👋 Heute schon angeklopft':'👋 Bei '+p.name+' anklopfen';b.onclick=()=>klopfen(p);}
+ b.hidden=!p||p.gb===SCH||!!(me&&me===p);/* bei jedem fremden Pass (Karte, Suche, Erkunden) */
+ /* 16.12.: Anklopfen nur direkt vor Ort an der angetippten Hütte (beim Erkunden) */const nah=!!(WK.on&&p&&p.p&&Math.hypot(WK.x-p.p.x,WK.y+4.4-(p.p.y+8))<24);b.disabled=heute||!nah;b.textContent=heute?'👋 Heute schon angeklopft':nah?'👋 Bei '+p.name+' anklopfen':'👋 Anklopfen nur direkt an der Hütte';b.onclick=()=>klopfen(p);}
 /* 🎁 14.12.: Muscheln verschenken – 1× am Tag 1, 5 oder 10 🐚 an einen Bewohner */
 function schenkKnopf(p){const b=$('mpschenk');if(!b)return;const me=mkClaim()&&mkMe();let heute=false;try{heute=localStorage.getItem('mt-schenk')===berlinTagStr();}catch(e){}
  b.hidden=!p||p.gb===SCH||!me||me===p;b.disabled=heute;b.textContent=heute?'🎁 Heute schon verschenkt':'🎁 '+p.name+' Muscheln schenken';

@@ -2439,7 +2439,8 @@ function likeKnopf(p){const box=$('mpcardbox'),card=box&&box.querySelector('.mpc
  el.onclick=async ev=>{ev.stopPropagation();if(!mitmachen(MSHERZ(1,56),'Pass liken'))return;const a=LIKEH.get(k)||{hab:false,n:0},neu={hab:!a.hab,n:Math.max(0,a.n+(a.hab?-1:1))};LIKEH.set(k,neu);zeig(neu.hab,neu.n);if(neu.hab){el.classList.remove('lkpop');void el.offsetWidth;el.classList.add('lkpop');}
   const r=await mk('like',{an:p.name});if(r&&r.ok){LIKEH.set(k,r);zeig(r.hab,r.n);}else{LIKEH.set(k,a);zeig(a.hab,a.n);}};}
 function klopfKnopf(p){const b=$('mpklopf');if(!b)return;const me=mkClaim()&&mkMe();let heute=false;try{const o=JSON.parse(localStorage.getItem('mt-klopf2')||'{}');heute=!!p&&o.t===berlinTagStr()&&(o.n||[]).includes(p.name.toLowerCase());}catch(e){}
- b.hidden=!p||p.gb===SCH||!!(me&&me===p);/* bei jedem fremden Pass (Karte, Suche, Erkunden) */b.disabled=heute;b.textContent=heute?'👋 Heute schon angeklopft':'👋 Bei '+p.name+' anklopfen';b.onclick=()=>klopfen(p);}
+ b.hidden=!p||p.gb===SCH||!!(me&&me===p);/* bei jedem fremden Pass (Karte, Suche, Erkunden) */
+ /* 16.12.: Anklopfen nur direkt vor Ort an der angetippten Hütte (beim Erkunden) */const nah=!!(WK.on&&p&&p.p&&Math.hypot(WK.x-p.p.x,WK.y+4.4-(p.p.y+8))<24);b.disabled=heute||!nah;b.textContent=heute?'👋 Heute schon angeklopft':nah?'👋 Bei '+p.name+' anklopfen':'👋 Anklopfen nur direkt an der Hütte';b.onclick=()=>klopfen(p);}
 /* 🎁 14.12.: Muscheln verschenken – 1× am Tag 1, 5 oder 10 🐚 an einen Bewohner */
 function schenkKnopf(p){const b=$('mpschenk');if(!b)return;const me=mkClaim()&&mkMe();let heute=false;try{heute=localStorage.getItem('mt-schenk')===berlinTagStr();}catch(e){}
  b.hidden=!p||p.gb===SCH||!me||me===p;b.disabled=heute;b.textContent=heute?'🎁 Heute schon verschenkt':'🎁 '+p.name+' Muscheln schenken';
