@@ -3405,9 +3405,30 @@ function advBaumDeko(c,x,y){const TW=Math.PI*2;
 /* Lichter an den Girlanden blinken (live) */
 function advBaumLive(c,t){for(const [yb,hw] of ADVGIR){for(let i=0;i<=6;i++){const u=i/6,px=(1-u)*(1-u)*-hw+2*(1-u)*u*0+u*u*hw,py=(1-u)*(1-u)*(yb-1)+2*(1-u)*u*(yb+4)+u*u*(yb-1);xmB(Math.sin(t*3+i*1.7+yb)>-.1?['#ff5a5a','#ffe36a','#6ad0ff','#9bff8a'][(i+Math.abs(yb))%4]:'rgba(255,255,255,.25)',px,py,.7);}}xmFlush(c);}
 /* Weihnachtsbaum als eigene Zeichnung (auch als Vordergrund, wenn man dahinter läuft) */
-function advBaumF(c){const X=0,Y=0,TW=Math.PI*2;const x=X,y=Y;c.fillStyle='rgba(0,0,0,.14)';c.beginPath();c.ellipse(x+3,y+2,16,4,0,0,TW);c.fill();c.fillStyle='#6b3f1d';c.fillRect(x-2.4,y-6,4.8,8);
-  for(let k=0;k<4;k++){const yy=y-6-k*14,w=28-k*6;c.fillStyle=k%2?'#2f8a4a':'#237a3e';c.beginPath();c.moveTo(x-w,yy);c.lineTo(x,yy-22);c.lineTo(x+w,yy);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();for(let j=0;j<=6;j++){c.lineTo(x-w+j*w/3,yy+(j%2?1.4:0));}c.lineTo(x+w,yy-1.4);c.lineTo(x-w,yy-1.4);c.fill();}
-  for(const [gx,col,rb] of[[-12,'#e8433c','#ffd23f'],[-3,'#2fb3a0','#fff'],[7,'#9b6bff','#ffd23f'],[14,'#ffd23f','#e8433c']]){c.fillStyle=col;c.fillRect(x+gx-3,y-3,6,5);c.fillStyle=rb;c.fillRect(x+gx-.5,y-3,1,5);c.fillRect(x+gx-3,y-1,6,1);}advBaumDeko(c,x,y);}
+function advBaumF(c){const x=0,y=0,TW=Math.PI*2;
+ c.fillStyle='rgba(0,0,0,.14)';c.beginPath();c.ellipse(x+3,y+2,24,5,0,0,TW);c.fill();
+ /* Stamm mit Rinde */
+ c.fillStyle='#6b3f1d';c.beginPath();c.moveTo(x-3.4,y-10);c.lineTo(x-5,y+2.4);c.lineTo(x+5,y+2.4);c.lineTo(x+3.4,y-10);c.closePath();c.fill();c.strokeStyle='#4a2a10';c.lineWidth=.4;for(const o of[-2,0,2]){c.beginPath();c.moveTo(x+o,y-9);c.lineTo(x+o*1.2,y+2);c.stroke();}
+ /* vier Etagen mit hängenden Zweigen, Schatten unten, Licht links, Schnee auf den Spitzen */
+ const TR=[[-6,29],[-20,23],[-34,17],[-48,11]];
+ for(let k=0;k<4;k++){const [yb,w]=TR[k],ya=yb-23,n=6,dx=2*w/n;
+  const g=c.createLinearGradient(0,ya,0,yb+4);g.addColorStop(0,k%2?'#3fa05e':'#34934f');g.addColorStop(.6,'#237a3e');g.addColorStop(1,'#16502b');
+  c.fillStyle=g;c.beginPath();c.moveTo(x,ya);c.quadraticCurveTo(x-w*.42,ya+9,x-w,yb+1);
+  for(let j=0;j<n;j++){const x1=x-w+dx*(j+1),cx=x-w+dx*(j+.5);c.quadraticCurveTo(cx,yb+5.4-(j%2)*1.4,x1,yb+.6);}
+  c.quadraticCurveTo(x+w*.42,ya+9,x,ya);c.closePath();c.fill();c.strokeStyle='rgba(8,50,24,.7)';c.lineWidth=.5;c.stroke();
+  /* Zweig-Linien */
+  c.strokeStyle='rgba(8,50,24,.45)';c.lineWidth=.45;for(let j=0;j<n;j++){const x1=x-w+dx*(j+.5);c.beginPath();c.moveTo(x+(x1-x)*.18,ya+8+(j%2)*2);c.quadraticCurveTo(x+(x1-x)*.6,ya+13,x1,yb+2.4);c.stroke();}
+  /* helle Nadelspitzen links */
+  c.fillStyle='rgba(190,255,200,.16)';c.beginPath();c.moveTo(x,ya);c.quadraticCurveTo(x-w*.42,ya+9,x-w,yb+1);c.lineTo(x-w*.35,yb);c.closePath();c.fill();
+  /* Schnee: Kappe an der Spitze + weiche Häufchen auf den Zweigen */
+  c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.moveTo(x,ya);c.quadraticCurveTo(x-w*.12,ya+4,x-w*.2,ya+7);c.quadraticCurveTo(x-w*.1,ya+6,x-w*.05,ya+8.4);c.quadraticCurveTo(x,ya+6.4,x+w*.06,ya+8.4);c.quadraticCurveTo(x+w*.1,ya+6,x+w*.2,ya+7);c.quadraticCurveTo(x+w*.12,ya+4,x,ya);c.fill();
+  for(let j=0;j<n;j++){const cx=x-w+dx*(j+.5);c.beginPath();c.ellipse(cx,yb+3.2-(j%2)*1.2,dx*.34,1.3,0,0,TW);c.fill();}}
+ for(const [gx,col,rb] of[[-12,'#e8433c','#ffd23f'],[-3,'#2fb3a0','#fff'],[7,'#9b6bff','#ffd23f'],[14,'#ffd23f','#e8433c']]){c.fillStyle=col;c.fillRect(x+gx-3,y-3,6,5);c.fillStyle=rb;c.fillRect(x+gx-.5,y-3,1,5);c.fillRect(x+gx-3,y-1,6,1);}advBaumDeko(c,x,y);}
+/* Schild „Dein Geschenk!“ + Pfeil (wird auch vor dem Baum gezeichnet, wenn die Figur dahinter läuft) */
+function advGeschSchild(c,t){if(MK.d&&MK.d.advHeute)return;const x=0,y=16,TAU=Math.PI*2;
+  const ay=y-30-Math.abs(Math.sin(t*3))*3;c.font='900 4.4px '+FONT;c.textAlign='center';const tw=c.measureText('🎁 DEIN GESCHENK!').width+7;c.fillStyle='#fff';c.strokeStyle='#c0262d';c.lineWidth=.8;c.beginPath();c.roundRect(x-tw/2,ay-12,tw,8.6,4.3);c.fill();c.stroke();c.fillStyle='#c0262d';c.fillText('🎁 DEIN GESCHENK!',x,ay-6.2);
+  c.fillStyle='#ffd23f';c.strokeStyle='#c0262d';c.lineWidth=.6;c.beginPath();c.moveTo(x-3,ay-1.6);c.lineTo(x+3,ay-1.6);c.lineTo(x+3,ay+1.6);c.lineTo(x+5.4,ay+1.6);c.lineTo(x,ay+6);c.lineTo(x-5.4,ay+1.6);c.lineTo(x-3,ay+1.6);c.closePath();c.fill();c.stroke();
+}
 function advLive0(c){const X=0,Y=0,t=REDUCED?0:T,now=performance.now(),nl=nightLevel();
  // Lichterkette am Baum + Stern
  {const cols=['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a','#ff8ad8'];for(let k=0;k<26;k++){const lvl=k%4,yy=Y-8-lvl*14-hash(k,921)*8,w=(24-lvl*6)*(.3+.6*hash(k,922)),x=X+(hash(k,923)<.5?-w:w)*.8;const on=Math.sin(t*3+k*1.7)>-.2;if(on&&nl>.3)xmB('rgba(255,240,180,.25)',x,yy,2.6);xmB(on?cols[k%5]:'rgba(80,80,80,.5)',x,yy,1);}xmFlush(c);
@@ -3510,7 +3531,7 @@ function advKarF(c){const t=REDUCED?0:T,TW=TAU;{const [x,y]=ADVKAR;c.fillStyle='
   for(let k=0;k<8;k++)xmB(Math.sin(t*5+k)>0?'#fff6a8':'rgba(255,255,255,.3)',x-14+k*4,y-17.8,.45);xmFlush(c);}}
 function advVorne(c,x,y){if(!ADV.open)return;const K=ADV.K,lx=(x-ADV.x)/K,ly=(y+4.4-ADV.y)/K;if(Math.hypot(lx,ly)>ADV.RW/K+20)return;const kopf=ly-11/K*1.5;
  const L=[];for(const [bx,by,nm,col] of ADVBUD)L.push([bx-13,bx+16,by-22,by,()=>advBude(c,bx,by,nm,col)]);for(const [hx,hy] of ADVH)L.push([hx-16,hx+16,hy-27,hy,()=>advHaus(c,hx,hy)]);
- L.push([-78,-24,52,90,()=>advStall(c)]);L.push([-51,51,-141,-77,()=>advWerk(c)]);L.push([-20,20,ADVTOR-36,ADVTOR,()=>advTor(c)]);L.push([ADVKAR[0]-17,ADVKAR[0]+17,ADVKAR[1]-28,ADVKAR[1]+3,()=>advKarF(c)]);L.push([-30,30,-78,2,()=>advBaumF(c)]);
+ L.push([-78,-24,52,90,()=>advStall(c)]);L.push([-51,51,-141,-77,()=>advWerk(c)]);L.push([-20,20,ADVTOR-36,ADVTOR,()=>advTor(c)]);L.push([ADVKAR[0]-17,ADVKAR[0]+17,ADVKAR[1]-28,ADVKAR[1]+3,()=>advKarF(c)]);L.push([-30,30,-78,2,()=>{advBaumF(c);advGeschSchild(c,REDUCED?0:T);}]);
  const hit=L.filter(([x0,x1,y0,y1])=>lx>x0-3&&lx<x1+3&&ly<y1&&kopf<y1&&ly>y0-2);if(!hit.length)return;
  c.save();c.translate(ADV.x,ADV.y);c.scale(K,K);for(const h of hit)h[4]();c.restore();}
 function advMehr0(c){const nl=nightLevel(),TW=TAU;
@@ -3557,8 +3578,7 @@ function advMehrLive0(c){const t=REDUCED?0:T,nl=nightLevel(),now=performance.now
   c.fillStyle=`rgba(255,230,120,${.45*p})`;c.beginPath();c.arc(x,y-6-hop,12+p*3,0,TAU);c.fill();
   c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x,y+.6,7,2,0,0,TAU);c.fill();
   const gy=y-hop;c.fillStyle='#e8433c';c.fillRect(x-6,gy-11,12,11);c.fillStyle='#ff6a5a';c.fillRect(x-6,gy-11,12,2);c.fillStyle='#ffd23f';c.fillRect(x-1,gy-11,2,11);c.fillRect(x-6,gy-6.6,12,2);c.beginPath();c.ellipse(x-2.6,gy-12.6,2.8,1.6,-.5,0,TAU);c.ellipse(x+2.6,gy-12.6,2.8,1.6,.5,0,TAU);c.fill();
-  const ay=y-30-Math.abs(Math.sin(t*3))*3;c.font='900 4.4px '+FONT;c.textAlign='center';const tw=c.measureText('🎁 DEIN GESCHENK!').width+7;c.fillStyle='#fff';c.strokeStyle='#c0262d';c.lineWidth=.8;c.beginPath();c.roundRect(x-tw/2,ay-12,tw,8.6,4.3);c.fill();c.stroke();c.fillStyle='#c0262d';c.fillText('🎁 DEIN GESCHENK!',x,ay-6.2);
-  c.fillStyle='#ffd23f';c.strokeStyle='#c0262d';c.lineWidth=.6;c.beginPath();c.moveTo(x-3,ay-1.6);c.lineTo(x+3,ay-1.6);c.lineTo(x+3,ay+1.6);c.lineTo(x+5.4,ay+1.6);c.lineTo(x,ay+6);c.lineTo(x-5.4,ay+1.6);c.lineTo(x-3,ay+1.6);c.closePath();c.fill();c.stroke();
+  advGeschSchild(c,t);
   for(let k=0;k<6;k++){const a=t*1.5+k*1.05,rr=11+Math.sin(t*2+k)*2;xmB(`rgba(255,255,255,${.6+.4*Math.sin(t*4+k)})`,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.6,.7);}xmFlush(c);}
 }
 // 🎄 1.12. (3): weniger leere Schneefläche – flache, begehbare Deko (Mosaik, Lichter im Schnee, Spuren, Teppich) + kleine Hingucker mit wenig Platzbedarf; Küsten-Schmuck direkt am Ufer
