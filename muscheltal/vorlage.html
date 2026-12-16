@@ -7799,7 +7799,7 @@ katzencafe:{ic:'🐱',t:'Kuschel mit der Katze im Körbchen vom <b>Café Miau</b
  coast:{ic:'👗',t:'Probier ein Outfit bei Coast & Cotton an',ort:'Coast & Cotton',hint:'Durch den Eingang zum Spiegel vor Coast & Cotton gehen',btn:'👗 Outfit anprobieren',em:['👗','👙','👒','✨','🛍️']},
  anleger:{ic:'⚓',t:'Schau vom Kokos-Anleger aufs Meer',ort:'',hint:'Bis an die Spitze des Kokos-Anlegers im Süden gehen',btn:'⚓ Aufs Meer schauen',em:['⚓','🌊','⛵','🐟','✨']},
  pearl:{ic:'💎',t:'Lass dich am roten Teppich des Golden Pearl fotografieren',ort:'Golden Pearl',hint:'Über den Steg an der Ostküste der Kokos-Küste zum roten Teppich vor dem Golden Pearl gehen',btn:'📸 Foto am roten Teppich',em:['📸','✨','💎','🥂','✨']},
- goldhuette:{ic:'✨',t:'Bewundere die <b>goldene Hütte</b> – reserviert für Nr. 1.000',ort:'',hint:'Durchs Gartentor bis vor die Tür der goldenen Hütte im Westen der Kokos-Küste gehen',btn:'✨ Goldene Hütte bewundern',em:['✨','🥥','🏆','🌴','✨']},
+ goldhuette:{ic:'✨',t:'Besuche die <b>goldene Hütte</b> von <b>@mitzirikanroji</b> (Nr. 1.000)',ort:'',hint:'Aufs Gelände der goldenen Hütte im Westen der Kokos-Küste gehen – Fähre nicht vergessen',btn:'✨ Goldene Hütte besucht',em:['✨','🥥','🏆','🌴','✨']},
  feuer:{ic:'🔥',t:'Wärm dich am Lagerfeuer',ort:'',hint:'Zum Lagerfeuer in der Mitte der Kokos-Küste gehen',btn:'🔥 Am Feuer sitzen',em:['🔥','✨','🪵','🌙','🔥']},
  kiosk:{ic:'🍦',t:'Hol dir ein Eis beim Kiosk',ort:'Kiosk Kunterbunt',hint:'Über den Steg an der Nordküste zur Theke vom Kiosk Kunterbunt gehen',btn:'🍦 Eis holen',em:['🍦','🍭','🍬','💖','🍦']},
  yacht:{ic:'🛥️',t:'Blicke auf die Yacht',ort:'',hint:'Ans Ufer gegenüber der Yacht „White Pearl“ gehen',btn:'👀 Auf die White Pearl blicken',em:['🛥️','🎉','🪩','🎶','✨']},
@@ -7920,7 +7920,7 @@ const MKIN=(c,g)=>{if(MK.hin&&MK.hin.z&&MK.hin.z.g===g)MKLINE(c,g);};
 // an der Theke: Knopf einblenden
 function mkNahe(){if(!WK.on||!mkOwn(WK.me)||!MK.quests)return;const qd=MK.d&&MK.d.questsDone||[];let hit=-1;
  let hinweis=null;MK.quests.forEach((id,i)=>{if(hit>=0||qd.includes(i)||id==='bm'||id==='pass'||id==='teilen'||id==='gpspiel'||id==='angeln_sp'||id==='backen'||id.startsWith('hut:'))return;const z=mkZiel2(id);if(!z)return;const L=WK.L||{h:1},fy=WK.y+4.4*(L.h||1);
-  if(id==='steg'){const g=z.g,d=g.dir||1,sx=(g.sea-g.cx)*d,lx=(WK.x-g.cx)*d,ly=WK.y-g.cy;if(lx>sx-8&&Math.abs(ly)<27)hit=i;return;}if(Math.hypot(WK.x-z.x,fy-z.y)<z.r){if(id==='werkstatt'&&WK.mode!=='moped'){hinweis='moped';return;}if(id==='bau'&&bauRuhe()){hinweis='bau';return;}hit=i;}});
+  if(id==='steg'){const g=z.g,d=g.dir||1,sx=(g.sea-g.cx)*d,lx=(WK.x-g.cx)*d,ly=WK.y-g.cy;if(lx>sx-8&&Math.abs(ly)<27)hit=i;return;}if(id==='goldhuette'?(GOLD&&WK.x>GOLD.x-13&&WK.x<GOLD.x+13&&WK.y>GOLD.y-14&&WK.y<GOLD.y+12):Math.hypot(WK.x-z.x,fy-z.y)<z.r){if(id==='werkstatt'&&WK.mode!=='moped'){hinweis='moped';return;}if(id==='bau'&&bauRuhe()){hinweis='bau';return;}hit=i;}});
  const mb=$('walkmode');if(mb)mb.classList.toggle('wob',hinweis==='moped');if(hinweis&&MK.hw!==hinweis){MK.hw=hinweis;mkToast(hinweis==='moped'?'🛵 Moped reparieren geht nur mit dem Moped – steig auf!':'🏗️ Die Baustelle ist von 6 bis 22 Uhr geöffnet – komm dann wieder!');}if(!hinweis)MK.hw=null;
  let b=$('mkact');if(hit<0){if(b)b.remove();MK.nahe=-1;return;}if(MK.nahe===hit&&b)return;MK.nahe=hit;const q=mkQDef(MK.quests[hit]);if(b)b.remove();
  b=document.createElement('button');b.id='mkact';b.type='button';b.className='qact';b.innerHTML='<b>'+(MKQ[MK.quests[hit]]||{}).btn+'</b><span>Aufgabe · +5 🐚</span>';$('walkui').prepend(b);b.onclick=()=>mkErledigt(hit);}
