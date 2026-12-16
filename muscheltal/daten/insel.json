@@ -2,6 +2,7 @@
   "tag": 1,
   "account": "@muscheltal",
   "muscheln_pro_einwohner": 5,
+  "fest_nr": {"mitzirikanroji": 1000},
   "inseln": [
     {
       "name": "Haupt-Insel",
@@ -21,7 +22,8 @@
           -4,
           1
         ],
-        "nr": 1000
+        "nr": 1000,
+        "name": "mitzirikanroji"
       },
       "gesperrt": [
         288,

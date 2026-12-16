@@ -863,6 +863,17 @@ def baue(rows, out):
         sauber.append([name, (r.get("datum") or "").strip(), (r.get("markierung") or "").strip(),
                        (r.get("platz") or "").strip(), (1 if gr.strip() == "1" else 0) if gr is not None else (1 if pos < 500 else 0)])
         quelle.append(r)
+    # 16.12.: Goldene Hütte gehört dauerhaft einer festen Person (insel.json → inseln[i].gold.name), nicht der Nummer 1000 –
+    # Auszüge davor verschieben sonst die Nummern. Zieht die Person aus, fällt die Hütte auf die alte Nr. und es gibt eine WARNUNG.
+    for _v in insel["inseln"]:
+        _g = _v.get("gold")
+        if _g and _g.get("name"):
+            _nm = _g["name"].lower().lstrip("@")
+            _ix = [j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") == _nm]
+            if _ix:
+                _g["nr"] = _ix[0] + 1
+            else:
+                print(f"\n⚠️⚠️ ACHTUNG – ALEX INFORMIEREN: @{_nm} (Goldene Hütte, Einwohner 1000) ist AUSGEZOGEN!\n", file=sys.stderr)
     plaetze = verteile(sauber, insel)
     isl_l = insel_je(sauber, insel)
     for j, r in enumerate(sauber):
