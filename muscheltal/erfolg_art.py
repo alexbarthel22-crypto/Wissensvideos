@@ -36,6 +36,11 @@ A={
 'GEBBOTE5':S('<rect x="8" y="34" width="48" height="22" rx="3" fill="#ffb86b"/><path d="M8 34l8-6h32l8 6" fill="#ffd7a0"/><path d="M32 28v28" stroke="#ff5c8a" stroke-width="4"/><path d="M16 28q-2-6 4-8 2-8 12-6 10-2 12 6 6 2 4 8z" fill="#fff3e0"/><path d="M18 22q14 4 28 0" fill="none" stroke="#e0468a" stroke-width="2"/><circle cx="32" cy="13" r="3" fill="#e8433c"/>'+T(32,52,'5',13,'#fff')),
 'GEBBOTE10':S('<rect x="8" y="34" width="48" height="22" rx="3" fill="#ffb86b"/><path d="M8 34l8-6h32l8 6" fill="#ffd7a0"/><path d="M32 28v28" stroke="#ff5c8a" stroke-width="4"/><path d="M16 28q-2-6 4-8 2-8 12-6 10-2 12 6 6 2 4 8z" fill="#fff3e0"/><path d="M18 22q14 4 28 0" fill="none" stroke="#e0468a" stroke-width="2"/><circle cx="32" cy="13" r="3" fill="#e8433c"/>'+T(32,52,'10',13,'#fff')),
 'GEBBOTE25':S('<rect x="8" y="34" width="48" height="22" rx="3" fill="#ffb86b"/><path d="M8 34l8-6h32l8 6" fill="#ffd7a0"/><path d="M32 28v28" stroke="#ff5c8a" stroke-width="4"/><path d="M16 28q-2-6 4-8 2-8 12-6 10-2 12 6 6 2 4 8z" fill="#fff3e0"/><path d="M18 22q14 4 28 0" fill="none" stroke="#e0468a" stroke-width="2"/><circle cx="32" cy="13" r="3" fill="#e8433c"/>'+T(32,52,'25',13,'#fff')),
+'SHOPPER1':S('<path d="M14 26h36l3 30H11z" fill="#ff8fb8"/><path d="M22 26v-6a10 10 0 0 1 20 0v6" fill="none"/><circle cx="32" cy="42" r="10" fill="#fff3e0"/><path d="M32 34q-7 3-7 8t7 8q7-3 7-8t-7-8z" fill="#ffd7a0"/>'+T(32,60,'100',9,'#fff')),
+'SHOPPER2':S('<path d="M14 26h36l3 30H11z" fill="#ff8fb8"/><path d="M22 26v-6a10 10 0 0 1 20 0v6" fill="none"/><circle cx="32" cy="42" r="10" fill="#fff3e0"/><path d="M32 34q-7 3-7 8t7 8q7-3 7-8t-7-8z" fill="#ffd7a0"/>'+T(32,60,'500',9,'#fff')),
+'SHOPPER3':S('<path d="M14 26h36l3 30H11z" fill="#ff8fb8"/><path d="M22 26v-6a10 10 0 0 1 20 0v6" fill="none"/><circle cx="32" cy="42" r="10" fill="#fff3e0"/><path d="M32 34q-7 3-7 8t7 8q7-3 7-8t-7-8z" fill="#ffd7a0"/>'+T(32,60,'1K',9,'#fff')),
+'SHOPPER4':S('<path d="M14 26h36l3 30H11z" fill="#ff8fb8"/><path d="M22 26v-6a10 10 0 0 1 20 0v6" fill="none"/><circle cx="32" cy="42" r="10" fill="#fff3e0"/><path d="M32 34q-7 3-7 8t7 8q7-3 7-8t-7-8z" fill="#ffd7a0"/>'+T(32,60,'2,5K',9,'#fff')),
+'SHOPPER5':S('<path d="M14 26h36l3 30H11z" fill="#ff8fb8"/><path d="M22 26v-6a10 10 0 0 1 20 0v6" fill="none"/><circle cx="32" cy="42" r="10" fill="#fff3e0"/><path d="M32 34q-7 3-7 8t7 8q7-3 7-8t-7-8z" fill="#ffd7a0"/>'+T(32,60,'5K',9,'#fff')),
 'FREUNDE30':S('<circle cx="22" cy="18" r="8" fill="#ffd2a8"/><circle cx="42" cy="18" r="8" fill="#e0a070"/><path d="M8 56q0-26 14-26 8 0 10 8 2-8 10-8 14 0 14 26z" fill="#4fb3e8"/><path d="M14 40q18 10 36 0" fill="none"/>'),
 'OG':S('<path d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z" fill="#ffd23f"/>'+T(32,42,'OG',14,K)),
 'WETTERLEUCHT':S('<path d="M10 40q0-14 14-14 2-10 14-10 12 0 14 12 8 2 8 12z" fill="#59647a"/><path d="M32 36l-7 12h8l-5 12 14-16h-8l5-8z" fill="#ffd23f" stroke="#a86a00" stroke-width="1.2"/><path d="M8 56q8-4 16 0t16 0t16 0" fill="none" stroke="#8fd3ff" stroke-width="2.2"/>'),
@@ -120,7 +125,7 @@ KAT = {
  'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT'),
  'blau':   ('#3a8ee0','#d4e8ff','#164f8a', 'SEEBAER PENDLER PIZZA BRUCH PETRI FRUEHANGEL STURMFANG DEJAVU MEISTERANGLER ANGELMARA RIESENFANG'),
  'lila':   ('#9b4dca','#eedcff','#4f1f78', 'ALLROUNDER REKORD DUELLANT DUELLSERIE RACHE WOCHENSIEGER'),
- 'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'NACHBAR FREUNDE7 FREUNDE30 SPENDABEL GEBBOTE1 GEBBOTE3 GEBBOTE5 GEBBOTE10 GEBBOTE25 KLOPF DETEKTIV HERZ BOTSCHAFTER LIVE TIERFREUND FREUND GROSSHERZ'),
+ 'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'NACHBAR FREUNDE7 FREUNDE30 SPENDABEL GEBBOTE1 GEBBOTE3 GEBBOTE5 GEBBOTE10 GEBBOTE25 SHOPPER1 SHOPPER2 SHOPPER3 SHOPPER4 SHOPPER5 KLOPF DETEKTIV HERZ BOTSCHAFTER LIVE TIERFREUND FREUND GROSSHERZ'),
  'orange': ('#ff8a2f','#ffe4c8','#a34a0a', 'TAGWERK AUFG10 AUFG100 AUFG500 KLUG TAG7 TAG30 TAG100 TAG365'),
 }
 def _farbe(k):
