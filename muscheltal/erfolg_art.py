@@ -33,6 +33,7 @@ A={
 'SPENDABEL':S('<rect x="10" y="26" width="44" height="30" rx="3" fill="#ff5c8a"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#ff8fb8"/><path d="M32 18v38" stroke="#ffd23f" stroke-width="5"/><path d="M32 18q-14-14-14-2zM32 18q14-14 14-2z" fill="#ffd23f"/>'),
 'FREUNDE30':S('<circle cx="22" cy="18" r="8" fill="#ffd2a8"/><circle cx="42" cy="18" r="8" fill="#e0a070"/><path d="M8 56q0-26 14-26 8 0 10 8 2-8 10-8 14 0 14 26z" fill="#4fb3e8"/><path d="M14 40q18 10 36 0" fill="none"/>'),
 'OG':S('<path d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z" fill="#ffd23f"/>'+T(32,42,'OG',14,K)),
+'WETTERLEUCHT':S('<path d="M10 40q0-14 14-14 2-10 14-10 12 0 14 12 8 2 8 12z" fill="#59647a"/><path d="M32 36l-7 12h8l-5 12 14-16h-8l5-8z" fill="#ffd23f" stroke="#a86a00" stroke-width="1.2"/><path d="M8 56q8-4 16 0t16 0t16 0" fill="none" stroke="#8fd3ff" stroke-width="2.2"/>'),
 'AHNEN':S('<path d="M8 30l36-16 6 12-36 16z" fill="#c9773a"/><path d="M44 14l10-4 6 12-10 4z" fill="#ffd23f"/><path d="M24 36l-6 22M28 34l10 24" fill="none"/>'),
 'DUELLANT':S('<path d="M10 8l34 34M54 8L20 42" stroke-width="5" stroke="#9aa4ad"/><path d="M10 8l34 34M54 8L20 42" fill="none" stroke-width="1"/><path d="M38 46l8-8M26 46l-8-8M44 44l8 8M20 44l-8 8" stroke-width="4"/>'),
 'FRUEHANGEL':S('<path d="M4 44a28 28 0 0 1 56 0z" fill="#ffb35c"/><path d="M14 30l-6-4M32 18v-8M50 30l6-4" stroke="#ffb35c"/>'+WAVE.replace('52','44').replace('v8','v16')+'<path d="M40 58L58 20M58 20q4 14-2 24" fill="none"/>'),
@@ -99,6 +100,7 @@ EXTRA = {
  'SPENDABEL': '<path d="M14 34h36" stroke="#fff" stroke-width="1.5" opacity=".6"/><circle cx="20" cy="46" r="2" fill="#fff" stroke="none" opacity=".6"/><circle cx="44" cy="44" r="2" fill="#fff" stroke="none" opacity=".6"/>',
  'TAG100': '<path d="M14 18l3 3M48 46l3 3" stroke="#fff" stroke-width="2"/>',
  'NACHBAR': '<rect x="6" y="34" width="6" height="6" fill="#cfe8ff"/><rect x="50" y="34" width="6" height="6" fill="#cfe8ff"/><path d="M0 58h64" stroke="#57b85a" stroke-width="3"/>',
+ 'WETTERLEUCHT': '<circle cx="52" cy="14" r="2.4" fill="#fff"/><path d="M14 14l3 6M48 30l2 5" stroke="#ffd23f" stroke-width="1.6"/>',
  'AHNEN': '<circle cx="54" cy="16" r="3" fill="#cfe8ff"/><path d="M20 26l20-9" stroke="#8a5a2b" stroke-width="1.5"/>',
  'TUER': '<path d="M12 16a8 8 0 0 1 8-4" fill="none" stroke="#fff" stroke-width="2"/>',
  'OG': '<path d="M20 14l2 4M44 14l-2 4" stroke="#ffd23f" stroke-width="2"/>',
@@ -110,7 +112,7 @@ for _k, _x in EXTRA.items():
 
 # ---------- Medaille wie die Gründer-Münze: Metallrand je Kategorie, heller Innenkreis, Glanz + Funkeln ----------
 KAT = {
- 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY STURM NACHT MITTERNACHT'),
+ 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT'),
  'blau':   ('#3a8ee0','#d4e8ff','#164f8a', 'SEEBAER PENDLER PIZZA BRUCH PETRI FRUEHANGEL STURMFANG DEJAVU MEISTERANGLER ANGELMARA RIESENFANG'),
  'lila':   ('#9b4dca','#eedcff','#4f1f78', 'ALLROUNDER REKORD DUELLANT DUELLSERIE RACHE WOCHENSIEGER'),
  'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'NACHBAR FREUNDE7 FREUNDE30 SPENDABEL KLOPF DETEKTIV HERZ BOTSCHAFTER LIVE TIERFREUND FREUND GROSSHERZ'),
