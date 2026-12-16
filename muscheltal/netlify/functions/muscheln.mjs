@@ -521,7 +521,7 @@ async function rangDaten(store) {
   const sum = {}, kauf = {}, aus = {};
   for (const k of await liste(store, "b/")) { const [, n, art, , a0] = k.split("/"); if (!claimed.has(n)) continue; const a = Number(a0) || 0;
     sum[n] = (sum[n] || 0) + a;
-    if (art === "euro" || art === "euro-zurueck") kauf[n] = (kauf[n] || 0) + a; else if (a < 0 && (art === "kauf" || art === "spende")) aus[n] = (aus[n] || 0) - a; }
+    if (art === "euro" || art === "euro-zurueck" || art === "geschenk_in") kauf[n] = (kauf[n] || 0) + a; else if (a < 0 && (art === "kauf" || art === "spende" || art === "schenken")) aus[n] = (aus[n] || 0) - a; }/* 16.12.: geschenkte Muscheln zählen wie gekaufte nicht für die Rangliste (gelten als zuerst ausgegeben, auch beim Verschenken) */
   for (const n in kauf) sum[n] -= Math.max(0, kauf[n] - (aus[n] || 0));
   const order = Object.entries(sum).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   const heute = tag(), key = "r/" + heute;
