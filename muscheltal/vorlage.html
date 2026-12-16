@@ -5086,7 +5086,8 @@ function roamStep(nl){if(!ROAM.init)roamInit();let dt=T-ROAM.last;ROAM.last=T;if
   const [tx,ty]=rNode(r.v,r.tk,r.tm),dx=tx-r.x,dy=ty-r.y,dd=Math.hypot(dx,dy),sp=r.sp*dt;
   if(Math.random()<dt*.04){r.pause=.6+Math.random()*1.4;if(Math.random()<.35){const ok=r.pk,om=r.pm;r.pk=r.tk;r.pm=r.tm;r.tk=ok;r.tm=om;}continue;}
   r.vert=Math.abs(dy)>Math.abs(dx);r.dir=r.vert?(dy>0?1:-1):(dx>=0?1:-1);if(dd<=sp){r.x=tx;r.y=ty;r.k=r.tk;r.m=r.tm;r.tk=null;}else{r.x+=dx/dd*sp;r.y+=dy/dd*sp;}}}
-function passable(x,y){return canWalk(x,y)&&!inBau(x,y)&&!GEB.some(g=>x>g.x0-3&&x<g.x1+3&&y>g.y0-3&&y<g.y1+3);}
+function auffStege(x,y){for(const g of STEGE){const dx=x-g.s[0],dy=y-g.s[1],u=dx*g.d[0]+dy*g.d[1],w=dx*g.n[0]+dy*g.n[1];if(u>-10&&u<g.L+(g.hl||16)+4&&Math.abs(w)<Math.max(g.pw||5,g.hw||12)+5)return true;}return false;}/* 16.12.: Passanten/Wanderer nie auf oder unter Anlegestellen */
+function passable(x,y){return canWalk(x,y)&&!inBau(x,y)&&!auffStege(x,y)&&!GEB.some(g=>x>g.x0-3&&x<g.x1+3&&y>g.y0-3&&y<g.y1+3);}
 function walkBounds(w){const v=w.q.isl,pt=o=>w.vert?[w.rx,w.y0+o]:[w.x0+o,w.ry-2.6],ok=o=>{const [x,y]=pt(o);return inside(v,x,y,7)&&passable(x,y);};
  const fast=w.mode!=='walk';w.spd=fast?8:GV;w.pause=2.5+hash(w.q.nr,85)*3.5;
  if(!ok(0)){w.lo=w.hi=0;return;}let hi=0,lo=0;const M=w.len*1.6;while(hi<M&&ok(hi+2))hi+=2;while(lo>-M&&ok(lo-2))lo-=2;
