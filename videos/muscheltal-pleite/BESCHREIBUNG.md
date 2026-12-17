@@ -4,8 +4,10 @@ Jeder, der mir folgt, bekommt auf Muschel-Tal ein eigenes Haus mit seinem Namen 
 
 🧺 Es geht ums Sammeln: über 40 Fänge beim Angeln – vom alten Stiefel bis zum kosmischen Sternenfisch 🎣 Manche beißen nur nachts, bei Regen oder Sturm 🌙🌧️⛈️ Dazu über 50 Erfolge von Bronze bis Diamant 🏅
 
-🎰 Verlosung:
-🏨 Leitung Hotel Sandkorn: @user7625525373180
+🎰 Die versprochene Verlosung:
+🏨 Leitung Hotel Sandkorn: @benjiweimerskirc
+
+🎁 Und zwei Überraschungs-Verlosungen:
 🧴 Team CocoCare: @jj8090.30
 💇 Team Föhn & Flut: @litreally_nightwing
 Glückwunsch! 🥳

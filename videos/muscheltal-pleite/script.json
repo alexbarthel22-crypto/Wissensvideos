@@ -30,7 +30,7 @@
   "volume": 1
  },
  "title": "Muschel-Tal – Ich bin pleite! (Countdown Spielstart, Sammeln, Verlosung Hotel Sandkorn/CocoCare/Föhn & Flut)",
- "notes": "17.12.: Hook „Ich bin pleite – Insel gekauft“, Neubewohner gewinnen. Verlosung (secrets, 944 ohne Job/Amt/Wohnort): Leitung Hotel Sandkorn @user7625525373180 (1:320), Team CocoCare @jj8090.30 (1:492), Team Föhn & Flut @litreally_nightwing (0:320).",
+ "notes": "17.12.: Hook „Ich bin pleite – Insel gekauft“, Neubewohner gewinnen. Verlosung (secrets, 944 ohne Job/Amt/Wohnort): Leitung Hotel Sandkorn @benjiweimerskirc (1:523, neu gelost: erster Name mit erkennbarem Vornamen), Team CocoCare @jj8090.30 (1:492), Team Föhn & Flut @litreally_nightwing (0:320).",
  "scenes": [
   {
    "id": "s01",
@@ -71,7 +71,7 @@
     },
     {
      "id": "L9",
-     "text": "Und jetzt die Verlosung!"
+     "text": "Und jetzt die versprochene Verlosung!"
     },
     {
      "id": "L10",
@@ -79,11 +79,11 @@
     },
     {
      "id": "L11",
-     "text": "Glückwunsch!"
+     "text": "Glückwunsch, Benji!"
     },
     {
      "id": "L12",
-     "text": "Team CocoCare geht an …"
+     "text": "Und eine Überraschung: Team CocoCare geht an …"
     },
     {
      "id": "L13",
@@ -91,7 +91,7 @@
     },
     {
      "id": "L14",
-     "text": "Team Föhn und Flut geht an …"
+     "text": "Noch eine Überraschung: Team Föhn und Flut geht an …"
     },
     {
      "id": "L15",
@@ -279,6 +279,16 @@
     {
      "name": "chime",
      "at": "L18:zieh",
+     "volume": 0.4
+    },
+    {
+     "name": "magic-kurz",
+     "at": "L12:Überraschung",
+     "volume": 0.4
+    },
+    {
+     "name": "magic-kurz",
+     "at": "L14:Überraschung",
      "volume": 0.4
     }
    ]

@@ -27,8 +27,8 @@ def reel(rid,win):
     return f'<div class="rw"><div class="rc" id="{rid}">'+''.join(f'<div>@{n.lstrip("@")}</div>' for n in names)+'</div></div>'
 def draw(k,em,deco,bg,title,win):
     return (f'<div id="s01-d{k}" class="dc"><div class="ic" style="background:{bg}"><i id="s01-ie{k}">{em}</i>'
-      +''.join(f'<s style="left:{x}px;top:{y}px">{e}</s>' for e,x,y in deco)+f'</div><u>{title}</u>{reel(f"s01-rl{k}",win)}</div><div id="s01-gw{k}" class="glk">🎉 GLÜCKWUNSCH!</div>')
-DR=(draw(0,'🏨',[('⭐',40,40),('⭐',700,40),('🏊',70,320),('🏖️',690,320),('⭐',370,10)],'linear-gradient(135deg,#ffd43b,#ff9f1c)','👑 Leitung Hotel Sandkorn','user7625525373180')
+      +''.join(f'<s style="left:{x}px;top:{y}px">{e}</s>' for e,x,y in deco)+f'</div><u>{title}</u>{reel(f"s01-rl{k}",win)}</div><div id="s01-gw{k}" class="gwk">🎉 GLÜCKWUNSCH!</div>')
+DR=(draw(0,'🏨',[('⭐',40,40),('⭐',700,40),('🏊',70,320),('🏖️',690,320),('⭐',370,10)],'linear-gradient(135deg,#ffd43b,#ff9f1c)','👑 Leitung Hotel Sandkorn','benjiweimerskirc')
    +draw(1,'🧴',[('🥥',60,40),('🧼',690,50),('🌸',80,320),('💅',690,320)],'linear-gradient(135deg,#7be0c3,#2fb3a0)','🧴 Team CocoCare','jj8090.30')
    +draw(2,'💇',[('✂️',60,50),('💈',690,40),('🪮',80,320),('🌊',690,320)],'linear-gradient(135deg,#ff9ac1,#b07cff)','💇 Team Föhn & Flut','litreally_nightwing'))
 FISH=[('👢','Gewöhnlich','#b8b2a6'),('🦀','Ungewöhnlich','#5fbf6a'),('🐡','Selten','#3f8fe0'),('🦞','Sehr selten','#2fc0c8'),('🦈','Episch','#9b5de5'),('💍','Legendär','#ff9f1c'),('🧞','Mythisch','#e5383b'),('👑','Göttlich','#ffd23f'),('🌟','Kosmisch','#ff4fd8')]
@@ -70,8 +70,8 @@ __BASE__
     .ic s { position:absolute; font-size:90px; text-decoration:none; line-height:1; }
     .dc u { display:block; text-decoration:none; padding:16px 0 12px; font:400 60px "Lilita One",sans-serif; color:#2a1366; white-space:nowrap; }
     .rw { height:120px; overflow:hidden; border-radius:22px; background:#2a1366; box-shadow:inset 0 0 0 6px #ffd43b; }
-    .rc div { height:120px; line-height:116px; padding:0 24px; font:400 66px "Lilita One",sans-serif; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .glk { position:absolute; left:0; right:0; margin:0 auto; top:1300px; width:fit-content; padding:16px 48px 24px; border-radius:28px; background:linear-gradient(135deg,#1fc46b,#17b3a3); color:#fff; font:400 84px "Lilita One",sans-serif; white-space:nowrap; transform:rotate(-4deg); box-shadow:0 0 0 7px #fff,0 18px 44px rgba(0,0,0,.45); opacity:0; }
+    .rc div { height:120px; display:flex; align-items:center; justify-content:center; padding:0 24px 6px; line-height:1; font:400 66px "Lilita One",sans-serif; color:#fff; white-space:nowrap; }
+    .gwk { position:absolute; left:0; right:0; margin:0 auto; top:1300px; width:fit-content; height:auto; line-height:1; padding:22px 52px 28px; border-radius:28px; background:linear-gradient(135deg,#1fc46b,#17b3a3); color:#fff; font:400 84px "Lilita One",sans-serif; white-space:nowrap; transform:rotate(-4deg); box-shadow:0 0 0 7px #fff,0 18px 44px rgba(0,0,0,.45); opacity:0; }
     .alarm { position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 0 18px #ff1e3c, inset 0 0 200px 70px rgba(255,20,50,.9); opacity:0; }
     .plc { position:absolute; left:60px; right:60px; top:250px; padding:24px 20px 34px; border-radius:50px; background:linear-gradient(135deg,#ff2d4f,#c4002b); box-shadow:0 0 0 10px #fff,0 0 120px rgba(255,40,70,.8),0 30px 70px rgba(0,0,0,.5); text-align:center; color:#fff; opacity:0; }
     .plc i { display:block; font:400 80px/1 "Lilita One",sans-serif; font-style:normal; color:#ffe14a; }
@@ -155,7 +155,7 @@ __BASE__
       <div class="cdc"><div id="s01-cd0" class="cd">🌙 Nachts</div><div id="s01-cd1" class="cd">🌧️ Regen</div><div id="s01-cd2" class="cd">⛈️ Sturm</div></div>
       __EP__
       <div id="s01-mpl" class="mpl">🐚 Jede Stufe = +10 Muscheln</div>
-      <div id="s01-b4" class="bn g">🎰 VERLOSUNG!</div>
+      <div id="s01-b4" class="bn g">🎰 VERLOSUNG!</div><div id="s01-b8" class="bn p">🎁 ÜBERRASCHUNG!</div>
       __DRAW__
       <div id="s01-b5" class="bn p">🔥 SPIELSTART RÜCKT NÄHER!</div>
       <div id="s01-b6" class="bn y">⏰ LETZTE CHANCE!</div>
@@ -265,7 +265,7 @@ __BASE__
       IN("#s01-mpl", D.diam - .2); FLASH(D.diam, .3); FIRE(5, D.diam); FIRE(2, D.diam + .15); BURST(D.diam, "640px");
       ["#s01-ep","#s01-mpl"].forEach(s => OUT(s, LL.L9[0]));
       // Verlosung
-      SLAM("#s01-b4", LL.L9[0] + .02); FLASH(LL.L9[0], .35); SHAKE(LL.L9[0]); FIRE(0, LL.L9[0] + .1); FIRE(1, LL.L9[0] + .25); BOB("#s01-b4", LL.L9[0] + .35, LL.L16[0]);
+      SLAM("#s01-b4", LL.L9[0] + .02); FLASH(LL.L9[0], .35); SHAKE(LL.L9[0]); FIRE(0, LL.L9[0] + .1); FIRE(1, LL.L9[0] + .25); BOB("#s01-b4", LL.L9[0] + .35, LL.L12[0]);
       const DRAWS = [[0, LL.L10[0], D.g1, LL.L12[0]], [1, LL.L12[0], D.g2, LL.L14[0]], [2, LL.L14[0], D.g3, LL.L16[0]]];
       DRAWS.forEach(([k, t0, tg, nx]) => {
         tl.fromTo("#s01-d" + k, { opacity: 0, y: 200, rotation: 5 }, { opacity: 1, y: 0, rotation: -1, duration: .35, ease: "back.out(1.5)" }, t0);
@@ -277,7 +277,7 @@ __BASE__
         tl.fromTo("#s01-d" + k, { scale: 1 }, { scale: 1.05, duration: .15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, tg);
         SLAM("#s01-gw" + k, tg + .03); FLASH(tg, .4); SHAKE(tg); FIRE(2, tg); FIRE(3, tg + .12); FIRE(0, tg + .25); BURST(tg + .05, "1100px");
         OUT("#s01-d" + k, nx); OUT("#s01-gw" + k, nx); });
-      OUT("#s01-b4", LL.L16[0]);
+      OUT("#s01-b4", LL.L12[0]); SLAM("#s01-b8", LL.L12[0] + .02); FLASH(LL.L12[0], .3); BOB("#s01-b8", LL.L12[0] + .35, LL.L16[0]); OUT("#s01-b8", LL.L16[0]);
       // Countdown 2: rückt näher
       SLAM("#s01-b5", LL.L16[0] + .02); FLASH(LL.L16[0], .3);
       tl.fromTo("#s01-fc", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false }, LL.L16[0] + .1);
