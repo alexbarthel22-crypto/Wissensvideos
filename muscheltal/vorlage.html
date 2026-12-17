@@ -7445,6 +7445,7 @@ function walkEnd(){if(BOOT&&(BOOT.phase==='hin'||BOOT.phase==='aus'))return;/* w
 function walkTick(n){if(!WK.on)return;/* 15.12.: während eines Golden-Pearl-Spiels ruht das Erkunden (spart Rechenzeit → Spiel reagiert sofort) */if(SPIELT){WK.last=n;requestAnimationFrame(walkTick);return;}let dt=(n-WK.last)/1000;dt=Number.isFinite(dt)?Math.max(0,Math.min(.05,dt)):0;WK.last=n;let vx=0,vy=0;
  if(BOOT&&(BOOT.phase==='hin'||BOOT.phase==='aus')){bootSchritt(n);/* Kamera klebt am Boot (Boot immer in der Bildmitte) */if(!BOOT||n-BOOT.t0>600){cam.x=WK.x;cam.y=WK.y;}else{cam.x+=(WK.x-cam.x)*Math.min(1,dt*8);cam.y+=(WK.y-cam.y)*Math.min(1,dt*8);}cam.z+=(1.8-cam.z)*Math.min(1,dt*2);if(REDUCED)draw();requestAnimationFrame(walkTick);return;}
  if(BOOT)bootSchritt(n);
+  /* 17.12.: Sicherung – steht die Figur (z. B. nach dem Absetzen von der Fähre) im Wasser oder in einer Wand, kurz auf den nächsten begehbaren Punkt setzen */if(!BOOT&&!WK.rodel){if(!canWalk(WK.x,WK.y)){WK.nw=(WK.nw||0)+dt;if(WK.nw>.25){const q=mkNah(WK.x,WK.y,{});if(canWalk(q.x,q.y)){WK.x=q.x;WK.y=q.y;}WK.nw=0;}}else WK.nw=0;}
  const K=WK.keys;if(K.has('ArrowLeft')||K.has('a'))vx-=1;if(K.has('ArrowRight')||K.has('d'))vx+=1;if(K.has('ArrowUp')||K.has('w'))vy-=1;if(K.has('ArrowDown')||K.has('s'))vy+=1;
  if(WK.joy&&!WK.pt){vx=WK.joy[0];vy=WK.joy[1];}/* 🕹️ 13.12.: Joystick (Tablet) */
  if(!WK.pt)WK.au=null;let wt=null;
