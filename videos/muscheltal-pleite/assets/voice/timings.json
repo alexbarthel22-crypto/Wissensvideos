@@ -1,38 +1,38 @@
 {
- "duration": 43.588011819333055,
+ "duration": 43.958333333333336,
  "lines": [
   {
    "scene": "s01",
    "id": "L1",
    "words": [
     {
-     "display": "Ich",
-     "spoken": "Ich",
+     "display": "ICH",
+     "spoken": "ICH",
      "color": null,
      "group": 0,
      "start": 0.0,
-     "end": 0.21105951878429718
+     "end": 0.43333333333333335
     },
     {
-     "display": "bin",
-     "spoken": "bin",
+     "display": "BIN",
+     "spoken": "BIN",
      "color": null,
      "group": 0,
-     "start": 0.21105951878429718,
-     "end": 0.42211903756859437
+     "start": 0.43333333333333335,
+     "end": 0.8666666666666667
     },
     {
-     "display": "pleite!",
-     "spoken": "pleite!",
+     "display": "PLEITE!",
+     "spoken": "PLEITE!",
      "color": null,
      "group": 0,
-     "start": 0.42211903756859437,
-     "end": 0.8442380751371887
+     "start": 0.8666666666666667,
+     "end": 1.7333333333333334
     }
    ],
-   "spoken": "Ich bin pleite!",
+   "spoken": "[shouting] ICH BIN PLEITE!",
    "start": 0.0,
-   "end": 0.8442380751371887
+   "end": 1.7333333333333334
   },
   {
    "scene": "s01",
@@ -43,61 +43,61 @@
      "spoken": "Ich",
      "color": null,
      "group": 0,
-     "start": 1.0299704516673702,
-     "end": 1.2190797804981004
+     "start": 1.9166666666666665,
+     "end": 2.106666666666667
     },
     {
      "display": "hab",
      "spoken": "hab",
      "color": null,
      "group": 0,
-     "start": 1.2190797804981004,
-     "end": 1.4081891093288306
+     "start": 2.106666666666667,
+     "end": 2.2966666666666664
     },
     {
      "display": "euch",
      "spoken": "euch",
      "color": null,
      "group": 0,
-     "start": 1.4081891093288306,
-     "end": 1.6048965808357958
+     "start": 2.2966666666666664,
+     "end": 2.4933333333333336
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 0,
-     "start": 1.6048965808357958,
-     "end": 1.9696074292950616
+     "start": 2.4933333333333336,
+     "end": 2.859166666666667
     },
     {
      "display": "ganze",
      "spoken": "ganze",
      "color": null,
      "group": 0,
-     "start": 1.9696074292950616,
-     "end": 2.3410721823554246
+     "start": 2.859166666666667,
+     "end": 3.2325
     },
     {
      "display": "Insel",
      "spoken": "Insel",
      "color": null,
      "group": 0,
-     "start": 2.3410721823554246,
-     "end": 2.7133811734909243
+     "start": 3.2325,
+     "end": 3.605
     },
     {
      "display": "gekauft!",
      "spoken": "gekauft!",
      "color": null,
      "group": 0,
-     "start": 2.7133811734909243,
-     "end": 3.0983537357534825
+     "start": 3.605,
+     "end": 3.9916666666666667
     }
    ],
-   "spoken": "Ich hab euch eine ganze Insel gekauft!",
-   "start": 1.0299704516673702,
-   "end": 3.0983537357534825
+   "spoken": "[shocked] Ich hab euch eine ganze Insel gekauft!",
+   "start": 1.9166666666666665,
+   "end": 3.9916666666666667
   },
   {
    "scene": "s01",
@@ -108,101 +108,101 @@
      "spoken": "Jeder,",
      "color": null,
      "group": 0,
-     "start": 3.2840861122836644,
-     "end": 3.6158716758125795
+     "start": 4.175,
+     "end": 4.5024999999999995
     },
     {
      "display": "der",
      "spoken": "der",
      "color": null,
      "group": 0,
-     "start": 3.6158716758125795,
-     "end": 3.7847192908400165
+     "start": 4.5024999999999995,
+     "end": 4.6691666666666665
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": null,
      "group": 0,
-     "start": 3.7847192908400165,
-     "end": 3.9535669058674547
+     "start": 4.6691666666666665,
+     "end": 4.835833333333333
     },
     {
      "display": "folgt,",
      "spoken": "folgt,",
      "color": null,
      "group": 0,
-     "start": 3.9535669058674547,
-     "end": 4.13507809202195
+     "start": 4.835833333333333,
+     "end": 5.015
     },
     {
      "display": "bekommt",
      "spoken": "bekommt",
      "color": null,
      "group": 0,
-     "start": 4.13507809202195,
-     "end": 4.4786829886027855
+     "start": 5.015,
+     "end": 5.354166666666667
     },
     {
      "display": "hier",
      "spoken": "hier",
      "color": null,
      "group": 0,
-     "start": 4.4786829886027855,
-     "end": 4.654284508231321
+     "start": 5.354166666666667,
+     "end": 5.5275
     },
     {
      "display": "ein",
      "spoken": "ein",
      "color": null,
      "group": 0,
-     "start": 4.654284508231321,
-     "end": 4.82313212325876
+     "start": 5.5275,
+     "end": 5.694166666666667
     },
     {
      "display": "eigenes",
      "spoken": "eigenes",
      "color": null,
      "group": 0,
-     "start": 4.82313212325876,
-     "end": 5.317855635289152
+     "start": 5.694166666666667,
+     "end": 6.1825
     },
     {
      "display": "Haus",
      "spoken": "Haus",
      "color": null,
      "group": 0,
-     "start": 5.317855635289152,
-     "end": 5.49261291684255
+     "start": 6.1825,
+     "end": 6.355
     },
     {
      "display": "mit",
      "spoken": "mit",
      "color": null,
      "group": 0,
-     "start": 5.49261291684255,
-     "end": 5.662304769945124
+     "start": 6.355,
+     "end": 6.5225
     },
     {
      "display": "seinem",
      "spoken": "seinem",
      "color": null,
      "group": 0,
-     "start": 5.662304769945124,
-     "end": 6.0
+     "start": 6.5225,
+     "end": 6.855833333333334
     },
     {
      "display": "Namen!",
      "spoken": "Namen!",
      "color": null,
      "group": 0,
-     "start": 6.0,
-     "end": 6.331785563528915
+     "start": 6.855833333333334,
+     "end": 7.183333333333333
     }
    ],
    "spoken": "Jeder, der mir folgt, bekommt hier ein eigenes Haus mit seinem Namen!",
-   "start": 3.2840861122836644,
-   "end": 6.331785563528915
+   "start": 4.175,
+   "end": 7.183333333333333
   },
   {
    "scene": "s01",
@@ -213,85 +213,85 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 6.517517940059097,
-     "end": 6.696496411988181
+     "start": 7.366666666666667,
+     "end": 7.543333333333333
     },
     {
      "display": "am",
      "spoken": "am",
      "color": null,
      "group": 0,
-     "start": 6.696496411988181,
-     "end": 6.8687209793161665
+     "start": 7.543333333333333,
+     "end": 7.713333333333334
     },
     {
      "display": "Sonntag",
      "spoken": "Sonntag",
      "color": null,
      "group": 0,
-     "start": 6.8687209793161665,
-     "end": 7.232587589700295
+     "start": 7.713333333333334,
+     "end": 8.0725
     },
     {
      "display": "um",
      "spoken": "um",
      "color": null,
      "group": 0,
-     "start": 7.232587589700295,
-     "end": 7.404812157028283
+     "start": 8.0725,
+     "end": 8.2425
     },
     {
      "display": "fünfzehn",
      "spoken": "fünfzehn",
      "color": null,
      "group": 0,
-     "start": 7.404812157028283,
-     "end": 7.775432672013509
+     "start": 8.2425,
+     "end": 8.608333333333334
     },
     {
      "display": "Uhr",
      "spoken": "Uhr",
      "color": null,
      "group": 0,
-     "start": 7.775432672013509,
-     "end": 7.953566905867453
+     "start": 8.608333333333334,
+     "end": 8.784166666666668
     },
     {
      "display": "startet",
      "spoken": "startet",
      "color": null,
      "group": 0,
-     "start": 7.953566905867453,
-     "end": 8.317433516251583
+     "start": 8.784166666666668,
+     "end": 9.143333333333333
     },
     {
      "display": "hier",
      "spoken": "hier",
      "color": null,
      "group": 0,
-     "start": 8.317433516251583,
-     "end": 8.502321654706629
+     "start": 9.143333333333333,
+     "end": 9.325833333333334
     },
     {
      "display": "das",
      "spoken": "das",
      "color": null,
      "group": 0,
-     "start": 8.502321654706629,
-     "end": 8.681300126635712
+     "start": 9.325833333333334,
+     "end": 9.502500000000001
     },
     {
      "display": "Spiel!",
      "spoken": "Spiel!",
      "color": null,
      "group": 0,
-     "start": 8.681300126635712,
-     "end": 8.872942169691854
+     "start": 9.502500000000001,
+     "end": 9.691666666666668
     }
    ],
    "spoken": "Und am Sonntag um fünfzehn Uhr startet hier das Spiel!",
-   "start": 6.517517940059097,
-   "end": 8.872942169691854
+   "start": 7.366666666666667,
+   "end": 9.691666666666668
   },
   {
    "scene": "s01",
@@ -302,45 +302,45 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 9.058674546222035,
-     "end": 9.350780920219503
+     "start": 9.875,
+     "end": 10.163333333333334
     },
     {
      "display": "da",
      "spoken": "da",
      "color": null,
      "group": 0,
-     "start": 9.350780920219503,
-     "end": 9.631912199240187
+     "start": 10.163333333333334,
+     "end": 10.440833333333334
     },
     {
      "display": "geht's",
      "spoken": "geht's",
      "color": null,
      "group": 0,
-     "start": 9.631912199240187,
-     "end": 9.945124525116082
+     "start": 10.440833333333334,
+     "end": 10.75
     },
     {
      "display": "ums",
      "spoken": "ums",
      "color": null,
      "group": 0,
-     "start": 9.945124525116082,
-     "end": 10.23723089911355
+     "start": 10.75,
+     "end": 11.038333333333334
     },
     {
      "display": "Sammeln!",
      "spoken": "Sammeln!",
      "color": null,
      "group": 0,
-     "start": 10.23723089911355,
-     "end": 10.831574504010133
+     "start": 11.038333333333334,
+     "end": 11.625
     }
    ],
    "spoken": "Und da geht's ums Sammeln!",
-   "start": 9.058674546222035,
-   "end": 10.831574504010133
+   "start": 9.875,
+   "end": 11.625
   },
   {
    "scene": "s01",
@@ -351,117 +351,117 @@
      "spoken": "Beim",
      "color": null,
      "group": 0,
-     "start": 11.017306880540314,
-     "end": 11.179400590966655
+     "start": 11.808333333333334,
+     "end": 11.968333333333334
     },
     {
      "display": "Angeln",
      "spoken": "Angeln",
      "color": null,
      "group": 0,
-     "start": 11.179400590966655,
-     "end": 11.493457154917689
+     "start": 11.968333333333334,
+     "end": 12.278333333333334
     },
     {
      "display": "gibt's",
      "spoken": "gibt's",
      "color": null,
      "group": 0,
-     "start": 11.493457154917689,
-     "end": 11.661460531869988
+     "start": 12.278333333333334,
+     "end": 12.444166666666668
     },
     {
      "display": "über",
      "spoken": "über",
      "color": null,
      "group": 0,
-     "start": 11.661460531869988,
-     "end": 11.963697762769101
+     "start": 12.444166666666668,
+     "end": 12.742500000000001
     },
     {
      "display": "vierzig",
      "spoken": "vierzig",
      "color": null,
      "group": 0,
-     "start": 11.963697762769101,
-     "end": 12.282819755170959
+     "start": 12.742500000000001,
+     "end": 13.057500000000001
     },
     {
      "display": "Fänge",
      "spoken": "Fänge",
      "color": null,
      "group": 0,
-     "start": 12.282819755170959,
-     "end": 12.590966652596032
+     "start": 13.057500000000001,
+     "end": 13.361666666666666
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 12.590966652596032,
-     "end": 12.731110173068807
+     "start": 13.361666666666666,
+     "end": 13.5
     },
     {
      "display": "vom",
      "spoken": "vom",
      "color": null,
      "group": 0,
-     "start": 12.857745884339385,
-     "end": 13.049387927395527
+     "start": 13.625000000000002,
+     "end": 13.814166666666669
     },
     {
      "display": "alten",
      "spoken": "alten",
      "color": null,
      "group": 0,
-     "start": 13.049387927395527,
-     "end": 13.425073870831575
+     "start": 13.814166666666669,
+     "end": 14.184999999999999
     },
     {
      "display": "Stiefel",
      "spoken": "Stiefel",
      "color": null,
      "group": 0,
-     "start": 13.425073870831575,
-     "end": 13.815111861544956
+     "start": 14.184999999999999,
+     "end": 14.570000000000002
     },
     {
      "display": "bis",
      "spoken": "bis",
      "color": null,
      "group": 0,
-     "start": 13.815111861544956,
-     "end": 14.00590966652596
+     "start": 14.570000000000002,
+     "end": 14.758333333333335
     },
     {
      "display": "zum",
      "spoken": "zum",
      "color": null,
      "group": 0,
-     "start": 14.00590966652596,
-     "end": 14.197551709582102
+     "start": 14.758333333333335,
+     "end": 14.947500000000002
     },
     {
      "display": "kosmischen",
      "spoken": "kosmischen",
      "color": null,
      "group": 0,
-     "start": 14.197551709582102,
-     "end": 14.778387505276488
+     "start": 14.947500000000002,
+     "end": 15.520833333333334
     },
     {
      "display": "Sternenfisch!",
      "spoken": "Sternenfisch!",
      "color": null,
      "group": 0,
-     "start": 14.778387505276488,
-     "end": 15.373575348248208
+     "start": 15.520833333333334,
+     "end": 16.108333333333334
     }
    ],
    "spoken": "Beim Angeln gibt's über vierzig Fänge – vom alten Stiefel bis zum kosmischen Sternenfisch!",
-   "start": 11.017306880540314,
-   "end": 15.373575348248208
+   "start": 11.808333333333334,
+   "end": 16.108333333333334
   },
   {
    "scene": "s01",
@@ -472,77 +472,77 @@
      "spoken": "Manche",
      "color": null,
      "group": 0,
-     "start": 15.559307724778389,
-     "end": 15.902068383284087
+     "start": 16.291666666666668,
+     "end": 16.63
     },
     {
      "display": "beißen",
      "spoken": "beißen",
      "color": null,
      "group": 0,
-     "start": 15.902068383284087,
-     "end": 16.244829041789785
+     "start": 16.63,
+     "end": 16.968333333333334
     },
     {
      "display": "nur",
      "spoken": "nur",
      "color": null,
      "group": 0,
-     "start": 16.244829041789785,
-     "end": 16.416209371042637
+     "start": 16.968333333333334,
+     "end": 17.137500000000003
     },
     {
      "display": "nachts,",
      "spoken": "nachts,",
      "color": null,
      "group": 0,
-     "start": 16.416209371042637,
-     "end": 16.6061629379485
+     "start": 17.137500000000003,
+     "end": 17.325
     },
     {
      "display": "bei",
      "spoken": "bei",
      "color": null,
      "group": 0,
-     "start": 16.73279864921908,
-     "end": 16.92275221612495
+     "start": 17.450000000000003,
+     "end": 17.6375
     },
     {
      "display": "Regen",
      "spoken": "Regen",
      "color": null,
      "group": 0,
-     "start": 16.92275221612495,
-     "end": 17.29674968341072
+     "start": 17.6375,
+     "end": 18.006666666666668
     },
     {
      "display": "oder",
      "spoken": "oder",
      "color": null,
      "group": 0,
-     "start": 17.29674968341072,
-     "end": 17.663993246095398
+     "start": 18.006666666666668,
+     "end": 18.36916666666667
     },
     {
      "display": "bei",
      "spoken": "bei",
      "color": null,
      "group": 0,
-     "start": 17.663993246095398,
-     "end": 17.853946813001265
+     "start": 18.36916666666667,
+     "end": 18.55666666666667
     },
     {
      "display": "Sturm!",
      "spoken": "Sturm!",
      "color": null,
      "group": 0,
-     "start": 17.853946813001265,
-     "end": 18.058252427184467
+     "start": 18.55666666666667,
+     "end": 18.758333333333336
     }
    ],
    "spoken": "Manche beißen nur nachts, bei Regen oder bei Sturm!",
-   "start": 15.559307724778389,
-   "end": 18.058252427184467
+   "start": 16.291666666666668,
+   "end": 18.758333333333336
   },
   {
    "scene": "s01",
@@ -553,77 +553,77 @@
      "spoken": "Dazu",
      "color": null,
      "group": 0,
-     "start": 18.24398480371465,
-     "end": 18.548754748839176
+     "start": 18.941666666666666,
+     "end": 19.242500000000003
     },
     {
      "display": "über",
      "spoken": "über",
      "color": null,
      "group": 0,
-     "start": 18.548754748839176,
-     "end": 18.854368932038835
+     "start": 19.242500000000003,
+     "end": 19.544166666666666
     },
     {
      "display": "fünfzig",
      "spoken": "fünfzig",
      "color": null,
      "group": 0,
-     "start": 18.854368932038835,
-     "end": 19.176023638666106
+     "start": 19.544166666666666,
+     "end": 19.861666666666668
     },
     {
      "display": "Erfolge",
      "spoken": "Erfolge",
      "color": null,
      "group": 0,
-     "start": 19.176023638666106,
-     "end": 19.63951034191642
+     "start": 19.861666666666668,
+     "end": 20.319166666666668
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 19.63951034191642,
-     "end": 19.78049810046433
+     "start": 20.319166666666668,
+     "end": 20.458333333333336
     },
     {
      "display": "von",
      "spoken": "von",
      "color": null,
      "group": 0,
-     "start": 19.90713381173491,
-     "end": 20.157872520050656
+     "start": 20.583333333333332,
+     "end": 20.830833333333334
     },
     {
      "display": "Bronze",
      "spoken": "Bronze",
      "color": null,
      "group": 0,
-     "start": 20.157872520050656,
-     "end": 20.65850569860701
+     "start": 20.830833333333334,
+     "end": 21.325
     },
     {
      "display": "bis",
      "spoken": "bis",
      "color": null,
      "group": 0,
-     "start": 20.65850569860701,
-     "end": 20.908400168847614
+     "start": 21.325,
+     "end": 21.571666666666665
     },
     {
      "display": "Diamant!",
      "spoken": "Diamant!",
      "color": null,
      "group": 0,
-     "start": 20.908400168847614,
-     "end": 21.41831996623048
+     "start": 21.571666666666665,
+     "end": 22.075
     }
    ],
    "spoken": "Dazu über fünfzig Erfolge – von Bronze bis Diamant!",
-   "start": 18.24398480371465,
-   "end": 21.41831996623048
+   "start": 18.941666666666666,
+   "end": 22.075
   },
   {
    "scene": "s01",
@@ -634,45 +634,45 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 21.604052342760657,
-     "end": 21.758547910510767
+     "start": 22.258333333333336,
+     "end": 22.410833333333336
     },
     {
      "display": "jetzt",
      "spoken": "jetzt",
      "color": null,
      "group": 0,
-     "start": 21.758547910510767,
-     "end": 21.923174335162518
+     "start": 22.410833333333336,
+     "end": 22.573333333333334
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 21.923174335162518,
-     "end": 22.07766990291262
+     "start": 22.573333333333334,
+     "end": 22.725833333333334
     },
     {
      "display": "versprochene",
      "spoken": "versprochene",
      "color": null,
      "group": 0,
-     "start": 22.07766990291262,
-     "end": 22.694807935837908
+     "start": 22.725833333333334,
+     "end": 23.335
     },
     {
      "display": "Verlosung!",
      "spoken": "Verlosung!",
      "color": null,
      "group": 0,
-     "start": 22.694807935837908,
-     "end": 23.157450401013087
+     "start": 23.335,
+     "end": 23.791666666666668
     }
    ],
    "spoken": "Und jetzt die versprochene Verlosung!",
-   "start": 21.604052342760657,
-   "end": 23.157450401013087
+   "start": 22.258333333333336,
+   "end": 23.791666666666668
   },
   {
    "scene": "s01",
@@ -683,69 +683,69 @@
      "spoken": "Die",
      "color": null,
      "group": 0,
-     "start": 23.343182777543266,
-     "end": 23.532292106373998
+     "start": 23.975,
+     "end": 24.16166666666667
     },
     {
      "display": "Leitung",
      "spoken": "Leitung",
      "color": null,
      "group": 0,
-     "start": 23.532292106373998,
-     "end": 23.918108906711694
+     "start": 24.16166666666667,
+     "end": 24.5425
     },
     {
      "display": "vom",
      "spoken": "vom",
      "color": null,
      "group": 0,
-     "start": 23.918108906711694,
-     "end": 24.107218235542426
+     "start": 24.5425,
+     "end": 24.729166666666668
     },
     {
      "display": "Fünf-Sterne-Hotel",
      "spoken": "Fünf-Sterne-Hotel",
      "color": null,
      "group": 0,
-     "start": 24.107218235542426,
-     "end": 25.054453355846352
+     "start": 24.729166666666668,
+     "end": 25.664166666666667
     },
     {
      "display": "Sandkorn",
      "spoken": "Sandkorn",
      "color": null,
      "group": 0,
-     "start": 25.054453355846352,
-     "end": 25.446179822710004
+     "start": 25.664166666666667,
+     "end": 26.050833333333333
     },
     {
      "display": "geht",
      "spoken": "geht",
      "color": null,
      "group": 0,
-     "start": 25.446179822710004,
-     "end": 25.642043056141834
+     "start": 26.050833333333333,
+     "end": 26.244166666666665
     },
     {
      "display": "an",
      "spoken": "an",
      "color": null,
      "group": 0,
-     "start": 25.642043056141834,
-     "end": 25.825242718446603
+     "start": 26.244166666666665,
+     "end": 26.425
     },
     {
      "display": "…",
      "spoken": "…",
      "color": null,
      "group": 0,
-     "start": 25.825242718446603,
-     "end": 25.99409033347404
+     "start": 26.425,
+     "end": 26.59166666666667
     }
    ],
    "spoken": "Die Leitung vom Fünf-Sterne-Hotel Sandkorn geht an …",
-   "start": 23.343182777543266,
-   "end": 25.99409033347404
+   "start": 23.975,
+   "end": 26.59166666666667
   },
   {
    "scene": "s01",
@@ -756,21 +756,21 @@
      "spoken": "Glückwunsch,",
      "color": null,
      "group": 0,
-     "start": 26.179822710004224,
-     "end": 26.62811312790207
+     "start": 26.775000000000002,
+     "end": 27.2175
     },
     {
      "display": "Benji!",
      "spoken": "Benji!",
      "color": null,
      "group": 0,
-     "start": 26.62811312790207,
-     "end": 27.032503165892788
+     "start": 27.2175,
+     "end": 27.616666666666667
     }
    ],
    "spoken": "Glückwunsch, Benji!",
-   "start": 26.179822710004224,
-   "end": 27.032503165892788
+   "start": 26.775000000000002,
+   "end": 27.616666666666667
   },
   {
    "scene": "s01",
@@ -781,69 +781,69 @@
      "spoken": "Und",
      "color": null,
      "group": 0,
-     "start": 27.218235542422967,
-     "end": 27.352469396369777
+     "start": 27.8,
+     "end": 27.9325
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 0,
-     "start": 27.352469396369777,
-     "end": 27.610806247361754
+     "start": 27.9325,
+     "end": 28.187500000000004
     },
     {
      "display": "Überraschung:",
      "spoken": "Überraschung:",
      "color": null,
      "group": 0,
-     "start": 27.610806247361754,
-     "end": 28.146897425073874
+     "start": 28.187500000000004,
+     "end": 28.71666666666667
     },
     {
      "display": "Team",
      "spoken": "Team",
      "color": null,
      "group": 0,
-     "start": 28.27353313634445,
-     "end": 28.4584212747995
+     "start": 28.84166666666667,
+     "end": 29.02416666666667
     },
     {
      "display": "CocoCare",
      "spoken": "CocoCare",
      "color": null,
      "group": 0,
-     "start": 28.4584212747995,
-     "end": 29.149008020261714
+     "start": 29.02416666666667,
+     "end": 29.705833333333334
     },
     {
      "display": "geht",
      "spoken": "geht",
      "color": null,
      "group": 0,
-     "start": 29.149008020261714,
-     "end": 29.33389615871676
+     "start": 29.705833333333334,
+     "end": 29.888333333333335
     },
     {
      "display": "an",
      "spoken": "an",
      "color": null,
      "group": 0,
-     "start": 29.33389615871676,
-     "end": 29.506964964119884
+     "start": 29.888333333333335,
+     "end": 30.059166666666666
     },
     {
      "display": "…",
      "spoken": "…",
      "color": null,
      "group": 0,
-     "start": 29.506964964119884,
-     "end": 29.666525960320815
+     "start": 30.059166666666666,
+     "end": 30.216666666666665
     }
    ],
    "spoken": "Und eine Überraschung: Team CocoCare geht an …",
-   "start": 27.218235542422967,
-   "end": 29.666525960320815
+   "start": 27.8,
+   "end": 30.216666666666665
   },
   {
    "scene": "s01",
@@ -854,13 +854,13 @@
      "spoken": "Glückwunsch!",
      "color": null,
      "group": 0,
-     "start": 29.85225833685099,
-     "end": 30.468552131701145
+     "start": 30.4,
+     "end": 31.008333333333336
     }
    ],
    "spoken": "Glückwunsch!",
-   "start": 29.85225833685099,
-   "end": 30.468552131701145
+   "start": 30.4,
+   "end": 31.008333333333336
   },
   {
    "scene": "s01",
@@ -871,85 +871,85 @@
      "spoken": "Noch",
      "color": null,
      "group": 0,
-     "start": 30.654284508231324,
-     "end": 30.79358379062896
+     "start": 31.191666666666666,
+     "end": 31.329166666666666
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 0,
-     "start": 30.79358379062896,
-     "end": 31.052764879696074
+     "start": 31.329166666666666,
+     "end": 31.585
     },
     {
      "display": "Überraschung:",
      "spoken": "Überraschung:",
      "color": null,
      "group": 0,
-     "start": 31.052764879696074,
-     "end": 31.591388771633603
+     "start": 31.585,
+     "end": 32.11666666666667
     },
     {
      "display": "Team",
      "spoken": "Team",
      "color": null,
      "group": 0,
-     "start": 31.718024482904184,
-     "end": 31.932460953989022
+     "start": 32.24166666666667,
+     "end": 32.45333333333334
     },
     {
      "display": "Föhn",
      "spoken": "Föhn",
      "color": null,
      "group": 0,
-     "start": 31.932460953989022,
-     "end": 32.14774166314901
+     "start": 32.45333333333334,
+     "end": 32.66583333333333
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 0,
-     "start": 32.14774166314901,
-     "end": 32.35542422963276
+     "start": 32.66583333333333,
+     "end": 32.87083333333334
     },
     {
      "display": "Flut",
      "spoken": "Flut",
      "color": null,
      "group": 0,
-     "start": 32.35542422963276,
-     "end": 32.569860700717605
+     "start": 32.87083333333334,
+     "end": 33.0825
     },
     {
      "display": "geht",
      "spoken": "geht",
      "color": null,
      "group": 0,
-     "start": 32.569860700717605,
-     "end": 32.78514140987759
+     "start": 33.0825,
+     "end": 33.295
     },
     {
      "display": "an",
      "spoken": "an",
      "color": null,
      "group": 0,
-     "start": 32.78514140987759,
-     "end": 32.9852258336851
+     "start": 33.295,
+     "end": 33.49250000000001
     },
     {
      "display": "…",
      "spoken": "…",
      "color": null,
      "group": 0,
-     "start": 32.9852258336851,
-     "end": 33.17011397214015
+     "start": 33.49250000000001,
+     "end": 33.675
     }
    ],
    "spoken": "Noch eine Überraschung: Team Föhn und Flut geht an …",
-   "start": 30.654284508231324,
-   "end": 33.17011397214015
+   "start": 31.191666666666666,
+   "end": 33.675
   },
   {
    "scene": "s01",
@@ -960,13 +960,13 @@
      "spoken": "Glückwunsch!",
      "color": null,
      "group": 0,
-     "start": 33.355846348670326,
-     "end": 33.97214014352048
+     "start": 33.858333333333334,
+     "end": 34.46666666666667
     }
    ],
    "spoken": "Glückwunsch!",
-   "start": 33.355846348670326,
-   "end": 33.97214014352048
+   "start": 33.858333333333334,
+   "end": 34.46666666666667
   },
   {
    "scene": "s01",
@@ -977,45 +977,45 @@
      "spoken": "Der",
      "color": null,
      "group": 0,
-     "start": 34.15787252005066,
-     "end": 34.34529337273111
+     "start": 34.65,
+     "end": 34.835
     },
     {
      "display": "Spielstart",
      "spoken": "Spielstart",
      "color": null,
      "group": 0,
-     "start": 34.34529337273111,
-     "end": 34.74799493457155
+     "start": 34.835,
+     "end": 35.2325
     },
     {
      "display": "rückt",
      "spoken": "rückt",
      "color": null,
      "group": 0,
-     "start": 34.74799493457155,
-     "end": 34.9489235964542
+     "start": 35.2325,
+     "end": 35.43083333333334
     },
     {
      "display": "immer",
      "spoken": "immer",
      "color": null,
      "group": 0,
-     "start": 34.9489235964542,
-     "end": 35.31701139721402
+     "start": 35.43083333333334,
+     "end": 35.79416666666667
     },
     {
      "display": "näher!",
      "spoken": "näher!",
      "color": null,
      "group": 0,
-     "start": 35.31701139721402,
-     "end": 35.68594343604897
+     "start": 35.79416666666667,
+     "end": 36.15833333333334
     }
    ],
    "spoken": "Der Spielstart rückt immer näher!",
-   "start": 34.15787252005066,
-   "end": 35.68594343604897
+   "start": 34.65,
+   "end": 36.15833333333334
   },
   {
    "scene": "s01",
@@ -1026,181 +1026,181 @@
      "spoken": "Das",
      "color": null,
      "group": 0,
-     "start": 35.87167581257915,
-     "end": 36.019417475728154
+     "start": 36.34166666666667,
+     "end": 36.4875
     },
     {
      "display": "ist",
      "spoken": "ist",
      "color": null,
      "group": 0,
-     "start": 36.019417475728154,
-     "end": 36.16631490080202
+     "start": 36.4875,
+     "end": 36.63250000000001
     },
     {
      "display": "deine",
      "spoken": "deine",
      "color": null,
      "group": 0,
-     "start": 36.16631490080202,
-     "end": 36.45588856057409
+     "start": 36.63250000000001,
+     "end": 36.91833333333334
     },
     {
      "display": "letzte",
      "spoken": "letzte",
      "color": null,
      "group": 0,
-     "start": 36.45588856057409,
-     "end": 36.75052764879696
+     "start": 36.91833333333334,
+     "end": 37.20916666666667
     },
     {
      "display": "Chance:",
      "spoken": "Chance:",
      "color": null,
      "group": 0,
-     "start": 36.75052764879696,
-     "end": 37.04516673701984
+     "start": 37.20916666666667,
+     "end": 37.5
     },
     {
      "display": "Welches",
      "spoken": "Welches",
      "color": null,
      "group": 0,
-     "start": 37.17180244829042,
-     "end": 37.489235964542004
+     "start": 37.625,
+     "end": 37.93833333333334
     },
     {
      "display": "Gebäude",
      "spoken": "Gebäude",
      "color": null,
      "group": 0,
-     "start": 37.489235964542004,
-     "end": 37.945968763191225
+     "start": 37.93833333333334,
+     "end": 38.38916666666667
     },
     {
      "display": "oder",
      "spoken": "oder",
      "color": null,
      "group": 0,
-     "start": 37.945968763191225,
-     "end": 38.24651751794006
+     "start": 38.38916666666667,
+     "end": 38.685833333333335
     },
     {
      "display": "welche",
      "spoken": "welche",
      "color": null,
      "group": 0,
-     "start": 38.24651751794006,
-     "end": 38.55804136766568
+     "start": 38.685833333333335,
+     "end": 38.99333333333334
     },
     {
      "display": "Idee",
      "spoken": "Idee",
      "color": null,
      "group": 0,
-     "start": 38.55804136766568,
-     "end": 38.858590122414526
+     "start": 38.99333333333334,
+     "end": 39.290000000000006
     },
     {
      "display": "wünschst",
      "spoken": "wünschst",
      "color": null,
      "group": 0,
-     "start": 38.858590122414526,
-     "end": 39.04263402279443
+     "start": 39.290000000000006,
+     "end": 39.47166666666667
     },
     {
      "display": "du",
      "spoken": "du",
      "color": null,
      "group": 0,
-     "start": 39.04263402279443,
-     "end": 39.192908400168854
+     "start": 39.47166666666667,
+     "end": 39.62
     },
     {
      "display": "dir",
      "spoken": "dir",
      "color": null,
      "group": 0,
-     "start": 39.192908400168854,
-     "end": 39.34909244406923
+     "start": 39.62,
+     "end": 39.774166666666666
     },
     {
      "display": "noch?",
      "spoken": "noch?",
      "color": null,
      "group": 0,
-     "start": 39.34909244406923,
-     "end": 39.51034191642043
+     "start": 39.774166666666666,
+     "end": 39.93333333333334
     },
     {
      "display": "Schreib's",
      "spoken": "Schreib's",
      "color": null,
      "group": 0,
-     "start": 39.63697762769101,
-     "end": 39.79822710004221
+     "start": 40.05833333333334,
+     "end": 40.2175
     },
     {
      "display": "in",
      "spoken": "in",
      "color": null,
      "group": 0,
-     "start": 39.79822710004221,
-     "end": 39.92992823976361
+     "start": 40.2175,
+     "end": 40.347500000000004
     },
     {
      "display": "die",
      "spoken": "die",
      "color": null,
      "group": 0,
-     "start": 39.92992823976361,
-     "end": 40.06669480793584
+     "start": 40.347500000000004,
+     "end": 40.4825
     },
     {
      "display": "Kommentare",
      "spoken": "Kommentare",
      "color": null,
      "group": 0,
-     "start": 40.06669480793584,
-     "end": 40.603630223723094
+     "start": 40.4825,
+     "end": 41.0125
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 40.603630223723094,
-     "end": 40.72604474461799
+     "start": 41.0125,
+     "end": 41.13333333333333
     },
     {
      "display": "bevor",
      "spoken": "bevor",
      "color": null,
      "group": 0,
-     "start": 40.85268045588856,
-     "end": 41.18024482904179
+     "start": 41.25833333333333,
+     "end": 41.58166666666667
     },
     {
      "display": "es",
      "spoken": "es",
      "color": null,
      "group": 0,
-     "start": 41.18024482904179,
-     "end": 41.34065006331786
+     "start": 41.58166666666667,
+     "end": 41.74
     },
     {
      "display": "losgeht!",
      "spoken": "losgeht!",
      "color": null,
      "group": 0,
-     "start": 41.34065006331786,
-     "end": 41.68003376952301
+     "start": 41.74,
+     "end": 42.075
     }
    ],
    "spoken": "Das ist deine letzte Chance: Welches Gebäude oder welche Idee wünschst du dir noch? Schreib's in die Kommentare – bevor es losgeht!",
-   "start": 35.87167581257915,
-   "end": 41.68003376952301
+   "start": 36.34166666666667,
+   "end": 42.075
   },
   {
    "scene": "s01",
@@ -1211,53 +1211,53 @@
      "spoken": "Folg",
      "color": null,
      "group": 0,
-     "start": 41.86576614605319,
-     "end": 42.05403123680879
+     "start": 42.25833333333333,
+     "end": 42.44416666666667
     },
     {
      "display": "mir",
      "spoken": "mir",
      "color": null,
      "group": 0,
-     "start": 42.05403123680879,
-     "end": 42.23554242296328
+     "start": 42.44416666666667,
+     "end": 42.623333333333335
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 42.23554242296328,
-     "end": 42.39763613338962
+     "start": 42.623333333333335,
+     "end": 42.78333333333334
     },
     {
      "display": "und",
      "spoken": "und",
      "color": null,
      "group": 0,
-     "start": 42.5242718446602,
-     "end": 42.73533136344449
+     "start": 42.90833333333334,
+     "end": 43.11666666666667
     },
     {
      "display": "zieh",
      "spoken": "zieh",
      "color": null,
      "group": 0,
-     "start": 42.73533136344449,
-     "end": 42.954833262980166
+     "start": 43.11666666666667,
+     "end": 43.333333333333336
     },
     {
      "display": "ein!",
      "spoken": "ein!",
      "color": null,
      "group": 0,
-     "start": 42.954833262980166,
-     "end": 43.165892781764455
+     "start": 43.333333333333336,
+     "end": 43.54166666666667
     }
    ],
    "spoken": "Folg mir – und zieh ein!",
-   "start": 41.86576614605319,
-   "end": 43.165892781764455
+   "start": 42.25833333333333,
+   "end": 43.54166666666667
   }
  ]
 }

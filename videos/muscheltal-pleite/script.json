@@ -39,11 +39,13 @@
    "lines": [
     {
      "id": "L1",
-     "text": "Ich bin pleite!"
+     "text": "ICH BIN PLEITE!",
+     "tag": "[shouting]"
     },
     {
      "id": "L2",
-     "text": "Ich hab euch eine ganze Insel gekauft!"
+     "text": "Ich hab euch eine ganze Insel gekauft!",
+     "tag": "[shocked]"
     },
     {
      "id": "L3",
