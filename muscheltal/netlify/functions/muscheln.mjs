@@ -141,10 +141,14 @@ async function ofenInfo(store, nm, melden) {
 }
 // 🧺 Reuse (2.12.)
 const REUSE_PREIS = 99, REUSE_DAUER = 8 * 3600e3;
-async function reuseInfo(store, nm, B) {
-  const hat = B.some(e => e.art === "reuse" && e.id === "kauf"); if (!hat) return { hat: false, preis: REUSE_PREIS };
-  let aus = null; try { aus = JSON.parse((await store.get("x/reuse/" + nm)) || "null"); } catch (e) {}
-  return { hat: true, preis: REUSE_PREIS, i: aus ? aus.i : null, fertig: aus ? aus.t + REUSE_DAUER : null };
+async function reuseInfo(store, nm, B) {// 17.12.: jede Angelstelle hat ihre eigene Reuse (einzeln kaufen, einzeln auslegen)
+  const st = [];
+  for (const i of [0, 1, 2, 3]) {
+    const hat = B.some(e => e.art === "reuse" && (e.id === "kauf" + i || (i === 0 && e.id === "kauf")));
+    let aus = null; try { aus = JSON.parse((await store.get("x/reuse/" + nm + "/" + i)) || "null"); } catch (e) {}
+    st.push({ hat, fertig: hat && aus ? aus.t + REUSE_DAUER : null });
+  }
+  return { preis: REUSE_PREIS, st };
 }
 // 🔬 Forschungsstation (1.12.): gemeinsame Forschungspunkte aller Bewohner. Je Person höchstens 25 Punkte am Tag.
 // Tageswerte je Person: x/fpt/<tag>/<name>; vergangene Tage werden zu x/fpday/<tag> = {name: punkte} zusammengefasst.
@@ -1000,19 +1004,19 @@ export default async (req) => {
   // 🧺 Reuse (2.12.): einmal kaufen (99 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
   // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🐚. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
   if (act === "reuse") {
-    const was = String(d.was || ""), rk = "x/reuse/" + nm, B0 = await buch(store, nm), stand0 = B0.reduce((s, e) => s + e.a, 0);
+    const was = String(d.was || ""), i = [0, 1, 2, 3].includes(Number(d.insel)) ? Number(d.insel) : -1;
+    if (i < 0) return json({ ok: false, grund: "stelle" });
+    const rk = "x/reuse/" + nm + "/" + i, B0 = await buch(store, nm), stand0 = B0.reduce((s, e) => s + e.a, 0);
     let aus = null; try { aus = JSON.parse((await store.get(rk)) || "null"); } catch (e) {}
-    const hat = B0.some(e => e.art === "reuse" && e.id === "kauf");
+    const hat = B0.some(e => e.art === "reuse" && (e.id === "kauf" + i || (i === 0 && e.id === "kauf")));
     if (was === "kaufen") {
       if (hat) return json({ ok: false, grund: "schon", reuse: await reuseInfo(store, nm, B0) });
       if (stand0 < REUSE_PREIS) return json({ ok: false, grund: "geld", stand: stand0 });
-      const ok = await setze("reuse", "kauf", -REUSE_PREIS); const B = await buch(store, nm);
+      const ok = await setze("reuse", "kauf" + i, -REUSE_PREIS); const B = await buch(store, nm);
       return json({ ok, stand: B.reduce((s, e) => s + e.a, 0), reuse: await reuseInfo(store, nm, B) });
     }
     if (!hat) return json({ ok: false, grund: "keine" });
     if (was === "auslegen") {
-      const i = [0, 1, 2, 3].includes(Number(d.insel)) ? Number(d.insel) : -1;
-      if (i < 0) return json({ ok: false, grund: "stelle" });
       if (aus) return json({ ok: false, grund: "draussen", reuse: await reuseInfo(store, nm, B0) });
       await store.set(rk, JSON.stringify({ i, t: Date.now() }));
       return json({ ok: true, reuse: await reuseInfo(store, nm, B0) });
