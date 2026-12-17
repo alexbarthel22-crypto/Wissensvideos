@@ -5868,7 +5868,11 @@ function draw(){/* Selbstheilung: ungültige Kamera-/Spielerwerte (NaN) zurücks
   c.globalAlpha=1;if(z*S>30)NAMES.push([q.name,x,y-(w.mode==='bike'?12.2:w.mode==='walk'&&regenschirm(w)?16.6:11.2)]);}
  // Frei umherlaufende Passanten: biegen zufällig ab, bleiben mal stehen, drehen um – wie von einem Menschen gesteuert
  roamStep(nl);if(z*S>9){for(let i=0;i<ROAM.list.length;i++){const r=ROAM.list[i];if(r.st==='home'||r.q.nr>limit||r.q===sel||(WK.on&&r.q===WK.me))continue;OUT.add(r.q);if(!vis(r.x,r.y))continue;
-  drawMover(c,{...r.L,mode:'walk',ph:r.idx,idle:r.pause>0},r.x,r.y,r.dir,r.vert,'walk');TAPS.push([r.x,r.y,r.q]);if(z*S>30)NAMES.push([r.q.name,r.x,r.y-11.2]);}}
+  {const AA=ausA(r.L)||{},fz=AA.fahrzeug?'moped':'walk',tp=AA.tier?String(AA.tier).split('|'):null,hinten=!(r.vert&&r.dir<0);/* 17.12.: Passanten tragen/fahren/führen alles, was sie im Inventar ausgerüstet haben (Kleidung, Fahrzeug, Haustier) */
+  const pet=()=>{if(!tp||!TGR[tp[0]])return;const ox=r.vert?0:-r.dir*7,oy=r.vert?-r.dir*6.5:1.2;tierZ(c,{x:r.x+ox,y:r.y+oy,art:tp[0],st:+tp[1],view:r.vert?(r.dir>0?'front':'back'):'side',dir:r.dir,mv:r.pause<=0,t:T+r.idx,sz:1});};
+  if(hinten)try{pet();}catch(e){}
+  drawMover(c,{...r.L,mode:fz,ph:r.idx,idle:r.pause>0},r.x,r.y,r.dir,r.vert,fz);
+  if(!hinten)try{pet();}catch(e){}}TAPS.push([r.x,r.y,r.q]);if(z*S>30)NAMES.push([r.q.name,r.x,r.y-11.2]);}}
  petsDraw(c,nl,z,vis);
  // Tätigkeiten: auf Bänken sitzen, miteinander reden, am Ufer angeln (wechselnde Einwohner, nachts weniger)
  if(z*S>8&&GROWK==null)for(const a of ACTS){const P=90+hash(a.k,301)*90,cyc=T/P+hash(a.k,302),ci=Math.floor(cyc),u=cyc-ci,lim=nl>.5?.35:.8;if(u>lim)continue;
