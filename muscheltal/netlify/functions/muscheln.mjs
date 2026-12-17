@@ -116,7 +116,8 @@ function angelLetzt(B, i) {
   return best;
 }
 const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
-const TIERFUND_MAX = 3;
+const TIERFUND_MAX = 6;// 17.12.: höchstens 6 Funde pro Stunde (gleitend)
+async function tfStunde(store, nm) { let a = []; try { a = JSON.parse((await store.get("x/tfh/" + nm)) || "[]"); } catch (e) {} const g = Date.now() - 3600e3; return a.filter(t => t > g); }
 // 🌳 Weltenbaum (3.12.): Stufen (im Spiel geheim, man sieht nur den Fortschritt bis zur nächsten)
 const WB_STUFEN = [100, 500, 1500, 3000];
 async function wbInfo(store, nm) {
@@ -994,12 +995,13 @@ export default async (req) => {
   if (act === "tierfund") {
     const B0 = await buch(store, nm); let aus = {}; try { aus = JSON.parse((await store.get("a/" + nm)) || "{}"); } catch (e) {}
     if (!aus.tier || !besitz(B0).includes(aus.tier)) return json({ ok: false, grund: "tier" });
-    const F = B0.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-"));
-    if (F.length >= TIERFUND_MAX) return json({ ok: false, grund: "tag", heute: F.length });
-    const lz = Number((await store.get("x/tfz/" + nm)) || 0); if (Date.now() - lz < 3 * 60e3) return json({ ok: false, grund: "frueh", heute: F.length });
+    const F = B0.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")), H = await tfStunde(store, nm);
+    if (H.length >= TIERFUND_MAX) return json({ ok: false, grund: "tag", heute: H.length, ab: H[0] + 3600e3 });
+    const lz = Number((await store.get("x/tfz/" + nm)) || 0); if (Date.now() - lz < 3 * 60e3) return json({ ok: false, grund: "frueh", heute: H.length });
     await store.set("x/tfz/" + nm, String(Date.now()));
     const ok = await setze("tierfund", heute + "-" + (F.length + 1), 1); const B = await buch(store, nm);
-    return json({ ok, betrag: ok ? 1 : 0, heute: F.length + (ok ? 1 : 0), stand: B.reduce((s, e) => s + e.a, 0) });
+    if (ok) { H.push(Date.now()); await store.set("x/tfh/" + nm, JSON.stringify(H)); }
+    return json({ ok, betrag: ok ? 1 : 0, heute: H.length, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   // 🧺 Reuse (2.12.): einmal kaufen (99 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
   // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🐚. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
@@ -1388,7 +1390,7 @@ export default async (req) => {
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: B.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
+      freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: (await tfStunde(store, nm)).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
     }), nm, String(d.token || ""));
   }
   return json({ fehler: "Aktion" }, 400);
