@@ -116,7 +116,7 @@ function angelLetzt(B, i) {
   return best;
 }
 const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
-const TIERFUND_MAX = 6;// 17.12.: höchstens 6 Funde pro Stunde (gleitend)
+const TIERFUND_MAX = 3, TIERFUND_TAG = 10;// 17.12.: höchstens 3 Funde pro Stunde (gleitend) und 10 pro Tag
 async function tfStunde(store, nm) { let a = []; try { a = JSON.parse((await store.get("x/tfh/" + nm)) || "[]"); } catch (e) {} const g = Date.now() - 3600e3; return a.filter(t => t > g); }
 // 🌳 Weltenbaum (3.12.): Stufen (im Spiel geheim, man sieht nur den Fortschritt bis zur nächsten)
 const WB_STUFEN = [100, 500, 1500, 3000];
@@ -996,7 +996,8 @@ export default async (req) => {
     const B0 = await buch(store, nm); let aus = {}; try { aus = JSON.parse((await store.get("a/" + nm)) || "{}"); } catch (e) {}
     if (!aus.tier || !besitz(B0).includes(aus.tier)) return json({ ok: false, grund: "tier" });
     const F = B0.filter(e => e.art === "tierfund" && e.id.startsWith(heute + "-")), H = await tfStunde(store, nm);
-    if (H.length >= TIERFUND_MAX) return json({ ok: false, grund: "tag", heute: H.length, ab: H[0] + 3600e3 });
+    if (F.length >= TIERFUND_TAG) return json({ ok: false, grund: "tag", heute: 99 });
+    if (H.length >= TIERFUND_MAX) return json({ ok: false, grund: "stunde", heute: H.length, ab: H[0] + 3600e3 });
     const lz = Number((await store.get("x/tfz/" + nm)) || 0); if (Date.now() - lz < 3 * 60e3) return json({ ok: false, grund: "frueh", heute: H.length });
     await store.set("x/tfz/" + nm, String(Date.now()));
     const ok = await setze("tierfund", heute + "-" + (F.length + 1), 1); const B = await buch(store, nm);

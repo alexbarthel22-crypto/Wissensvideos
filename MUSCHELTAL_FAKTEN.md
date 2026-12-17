@@ -1130,4 +1130,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **Reuse je Angelstelle (17.12.):** Jede der 4 Angelstellen hat ihre eigene Reuse – einzeln kaufen (99 🐚, Buchung `reuse/kauf<i>`; altes `kauf` zählt als Haupt-Insel), einzeln auslegen (`x/reuse/<name>/<i>`), 8 h, einholen = 1 Fisch + 1 🐚. Server `reuseInfo` liefert `{preis, st:[{hat,fertig}×4]}`, Client `reuseSt(ai)`.
 
-- **Tier-Fund-Limit (17.12.):** Haustier-Funde beim Erkunden: höchstens 6 pro Stunde (gleitend, Schlüssel `x/tfh/<name>`), weiter mind. 3 Min. Abstand, je 1 🐚. Vorher 3 pro Tag.
+- **Tier-Fund-Limit (17.12.):** Haustier-Funde beim Erkunden: höchstens 3 pro Stunde (gleitend, `x/tfh/<name>`) und 10 pro Tag, nur wenn die Figur sich bewegt; mind. 3 Min. Abstand, je 1 🐚.
