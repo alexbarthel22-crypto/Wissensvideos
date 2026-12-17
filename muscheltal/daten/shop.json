@@ -2966,6 +2966,1218 @@
       "preis": 0,
       "cent": 399,
       "sonder": true
+    },
+    {
+      "id": "mhose_01",
+      "name": "Blaue Jeans",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#3a5a8a",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_02",
+      "name": "Schwarze Chino",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#2b2b2f",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_03",
+      "name": "Khaki-Shorts",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#c9b27c",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_04",
+      "name": "Weiße Leinenhose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#f1ece0",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_05",
+      "name": "Graue Jogger",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#7b8088",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_06",
+      "name": "Marine-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#1f3560",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_07",
+      "name": "Olivgrüne Cargo",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#6b7a3f",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_08",
+      "name": "Sand-Bermudas",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#dcc79a",
+      "icon": "👖",
+      "preis": 25
+    },
+    {
+      "id": "mhose_09",
+      "name": "Rote Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#d8383a",
+      "icon": "👖",
+      "preis": 50
+    },
+    {
+      "id": "mhose_10",
+      "name": "Gelbe Shorts",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#f2c230",
+      "icon": "👖",
+      "preis": 50
+    },
+    {
+      "id": "mhose_11",
+      "name": "Türkise Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#2fb6bd",
+      "icon": "👖",
+      "preis": 50
+    },
+    {
+      "id": "mhose_12",
+      "name": "Rosa Jogger",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#f08cb4",
+      "icon": "👖",
+      "preis": 50
+    },
+    {
+      "id": "mhose_13",
+      "name": "Mintgrüne Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#8fd9b6",
+      "icon": "👖",
+      "preis": 50
+    },
+    {
+      "id": "mhose_14",
+      "name": "Orange Shorts",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#f08a2c",
+      "icon": "👖",
+      "preis": 50
+    },
+    {
+      "id": "mhose_15",
+      "name": "Lila Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#7e58c2",
+      "icon": "👖",
+      "preis": 50
+    },
+    {
+      "id": "mhose_16",
+      "name": "Matrosen-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#ffffff|ringel|#2f5fa8",
+      "icon": "👖",
+      "preis": 100
+    },
+    {
+      "id": "mhose_17",
+      "name": "Punkte-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#e8467c|punkte|#ffffff",
+      "icon": "👖",
+      "preis": 100
+    },
+    {
+      "id": "mhose_18",
+      "name": "Schottenkaro",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#b8312f|karo|#1f3560",
+      "icon": "👖",
+      "preis": 100
+    },
+    {
+      "id": "mhose_19",
+      "name": "Zebra-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#f6f6f6|ringel|#222222",
+      "icon": "👖",
+      "preis": 100
+    },
+    {
+      "id": "mhose_20",
+      "name": "Pastell-Verlauf",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#ffc7ec|verlauf|#b9e4ff",
+      "icon": "👖",
+      "preis": 100
+    },
+    {
+      "id": "mhose_21",
+      "name": "Hawaii-Shorts",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#20b2aa|punkte|#ffd23f",
+      "icon": "👖",
+      "preis": 100
+    },
+    {
+      "id": "mhose_22",
+      "name": "Neon-Pink-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 4,
+      "wert": "#ff3dbe",
+      "icon": "👖",
+      "preis": 175
+    },
+    {
+      "id": "mhose_23",
+      "name": "Neon-Grün-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 4,
+      "wert": "#6dff3a",
+      "icon": "👖",
+      "preis": 175
+    },
+    {
+      "id": "mhose_24",
+      "name": "Sternenhose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 4,
+      "wert": "#1d2250|sterne|#ffd23f",
+      "icon": "👖",
+      "preis": 175
+    },
+    {
+      "id": "mhose_25",
+      "name": "Herzchen-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 4,
+      "wert": "#ff8fb8|herzen|#ffffff",
+      "icon": "👖",
+      "preis": 175
+    },
+    {
+      "id": "mhose_26",
+      "name": "Regenbogen-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 4,
+      "wert": "#ff6b6b|verlauf|#6bd5ff",
+      "icon": "👖",
+      "preis": 175
+    },
+    {
+      "id": "mhose_27",
+      "name": "Goldene Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 5,
+      "wert": "#e0b040|glitzer|#fff1a8",
+      "icon": "👖",
+      "preis": 290
+    },
+    {
+      "id": "mhose_28",
+      "name": "Silber-Glanzhose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 5,
+      "wert": "#c9d0d8|glitzer|#ffffff",
+      "icon": "👖",
+      "preis": 290
+    },
+    {
+      "id": "mhose_29",
+      "name": "Bordeaux-Samt",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 5,
+      "wert": "#6e1430",
+      "icon": "👖",
+      "preis": 290
+    },
+    {
+      "id": "mhose_30",
+      "name": "Nachthimmel-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 5,
+      "wert": "#14183f|sterne|#ffffff",
+      "icon": "👖",
+      "preis": 290
+    },
+    {
+      "id": "mhose_31",
+      "name": "Sonnenuntergang",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 6,
+      "wert": "#ff7a45|verlauf|#ffd23f",
+      "icon": "👖",
+      "preis": 520
+    },
+    {
+      "id": "mhose_32",
+      "name": "Meerjungfrau",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 6,
+      "wert": "#2fc9b0|verlauf|#9b5de5",
+      "icon": "👖",
+      "preis": 520
+    },
+    {
+      "id": "mhose_33",
+      "name": "Diamant-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 6,
+      "wert": "#bfe9ff|glitzer|#ffffff",
+      "icon": "👖",
+      "preis": 520
+    },
+    {
+      "id": "mhose_34",
+      "name": "Galaxie-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 7,
+      "wert": "#1b1050|sterne|#c9a0ff",
+      "icon": "👖",
+      "preis": 850
+    },
+    {
+      "id": "mhose_35",
+      "name": "Roségold-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 7,
+      "wert": "#e8a08a|glitzer|#fff0d8",
+      "icon": "👖",
+      "preis": 850
+    },
+    {
+      "id": "mhose_36",
+      "name": "Kirschblüten-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 7,
+      "wert": "#ffb7d0|herzen|#ff5f9a",
+      "icon": "👖",
+      "preis": 850
+    },
+    {
+      "id": "mhose_37",
+      "name": "Mitternachts-Glanz",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 8,
+      "wert": "#0e1b4d|glitzer|#6ee7ff",
+      "icon": "👖",
+      "preis": 1500
+    },
+    {
+      "id": "mhose_38",
+      "name": "Königs-Karo",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 8,
+      "wert": "#f2c14e|karo|#8a2be2",
+      "icon": "👖",
+      "preis": 1500
+    },
+    {
+      "id": "mhose_39",
+      "name": "Kosmos-Hose",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 9,
+      "wert": "#2a1060|sterne|#ffd0ff",
+      "icon": "👖",
+      "preis": 2400
+    },
+    {
+      "id": "mhose_40",
+      "name": "Funkel-Regenbogen",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 9,
+      "wert": "#ff7aa8|verlauf|#7aa8ff",
+      "icon": "👖",
+      "preis": 2400
+    },
+    {
+      "id": "mshirt_01",
+      "name": "Weißes Basic-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#f4f4f4",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_02",
+      "name": "Schwarzes Basic-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#222222",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_03",
+      "name": "Graues Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#9aa0a8",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_04",
+      "name": "Marine-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#25406e",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_05",
+      "name": "Sand-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#e6d3a8",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_06",
+      "name": "Hellblaues Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#9fd0f0",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_07",
+      "name": "Olivgrünes Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#7d8a4a",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_08",
+      "name": "Creme-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#f6ecd2",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mshirt_09",
+      "name": "Rotes Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#e5383b",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mshirt_10",
+      "name": "Gelbes Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#ffd23f",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mshirt_11",
+      "name": "Türkises Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#2fc0c8",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mshirt_12",
+      "name": "Rosa Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#ff9bc0",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mshirt_13",
+      "name": "Mint-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#8fe0bd",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mshirt_14",
+      "name": "Orange Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#ff9a3c",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mshirt_15",
+      "name": "Lila Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#9b5de5",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mshirt_16",
+      "name": "Streifen-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#ffffff|ringel|#2f5fa8",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mshirt_17",
+      "name": "Pünktchen-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#ff6f9c|punkte|#ffffff",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mshirt_18",
+      "name": "Holzfäller-Karo",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#c0392b|karo|#222222",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mshirt_19",
+      "name": "Zebra-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#f6f6f6|streifen|#222222",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mshirt_20",
+      "name": "Sonnen-Verlauf",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#ffd23f|verlauf|#ff7a45",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mshirt_21",
+      "name": "Ozean-Verlauf",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#3fa0e8|verlauf|#8fe9d0",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mshirt_22",
+      "name": "Neonpinkes Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#ff3dbe",
+      "icon": "👕",
+      "preis": 175
+    },
+    {
+      "id": "mshirt_23",
+      "name": "Neongelbes Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#f3ff3a",
+      "icon": "👕",
+      "preis": 175
+    },
+    {
+      "id": "mshirt_24",
+      "name": "Sternen-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#1d2250|sterne|#ffd23f",
+      "icon": "👕",
+      "preis": 175
+    },
+    {
+      "id": "mshirt_25",
+      "name": "Herzchen-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#ff8fb8|herzen|#ffffff",
+      "icon": "👕",
+      "preis": 175
+    },
+    {
+      "id": "mshirt_26",
+      "name": "Regenbogen-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#ff6b6b|verlauf|#6bd5ff",
+      "icon": "👕",
+      "preis": 175
+    },
+    {
+      "id": "mshirt_27",
+      "name": "Goldenes Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 5,
+      "wert": "#e8b84a|glitzer|#fff1a8",
+      "icon": "👕",
+      "preis": 290
+    },
+    {
+      "id": "mshirt_28",
+      "name": "Silber-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 5,
+      "wert": "#c9d0d8|glitzer|#ffffff",
+      "icon": "👕",
+      "preis": 290
+    },
+    {
+      "id": "mshirt_29",
+      "name": "Bordeaux-Samt-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 5,
+      "wert": "#6e1430",
+      "icon": "👕",
+      "preis": 290
+    },
+    {
+      "id": "mshirt_30",
+      "name": "Nachthimmel-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 5,
+      "wert": "#14183f|sterne|#ffffff",
+      "icon": "👕",
+      "preis": 290
+    },
+    {
+      "id": "mshirt_31",
+      "name": "Sonnenuntergangs-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 6,
+      "wert": "#ff7a45|verlauf|#ffd23f",
+      "icon": "👕",
+      "preis": 520
+    },
+    {
+      "id": "mshirt_32",
+      "name": "Meerjungfrau-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 6,
+      "wert": "#2fc9b0|verlauf|#9b5de5",
+      "icon": "👕",
+      "preis": 520
+    },
+    {
+      "id": "mshirt_33",
+      "name": "Diamant-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 6,
+      "wert": "#bfe9ff|glitzer|#ffffff",
+      "icon": "👕",
+      "preis": 520
+    },
+    {
+      "id": "mshirt_34",
+      "name": "Galaxie-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 7,
+      "wert": "#1b1050|sterne|#c9a0ff",
+      "icon": "👕",
+      "preis": 850
+    },
+    {
+      "id": "mshirt_35",
+      "name": "Roségold-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 7,
+      "wert": "#e8a08a|glitzer|#fff0d8",
+      "icon": "👕",
+      "preis": 850
+    },
+    {
+      "id": "mshirt_36",
+      "name": "Kirschblüten-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 7,
+      "wert": "#ffb7d0|herzen|#ff5f9a",
+      "icon": "👕",
+      "preis": 850
+    },
+    {
+      "id": "mshirt_37",
+      "name": "Mitternachts-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 8,
+      "wert": "#0e1b4d|glitzer|#6ee7ff",
+      "icon": "👕",
+      "preis": 1500
+    },
+    {
+      "id": "mshirt_38",
+      "name": "Königs-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 8,
+      "wert": "#f2c14e|karo|#8a2be2",
+      "icon": "👕",
+      "preis": 1500
+    },
+    {
+      "id": "mshirt_39",
+      "name": "Kosmos-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 9,
+      "wert": "#2a1060|sterne|#ffd0ff",
+      "icon": "👕",
+      "preis": 2400
+    },
+    {
+      "id": "mshirt_40",
+      "name": "Funkel-Regenbogen-Shirt",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 9,
+      "wert": "#ff7aa8|verlauf|#7aa8ff",
+      "icon": "👕",
+      "preis": 2400
+    },
+    {
+      "id": "mschuh_01",
+      "name": "Weiße Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#f4f4f4|sohle|#c9c9c9",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_02",
+      "name": "Schwarze Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#222222|sohle|#f4f4f4",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_03",
+      "name": "Braune Sandalen",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#a8743c",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_04",
+      "name": "Flip-Flops",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#3fb6d8|sohle|#f4f4f4",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_05",
+      "name": "Graue Laufschuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#8a9099|sohle|#f4f4f4",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_06",
+      "name": "Blaue Segelschuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#2f5fa8|sohle|#f4e3c3",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_07",
+      "name": "Beige Mokassins",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#d9bf8e",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_08",
+      "name": "Schwarze Lederschuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 1,
+      "wert": "#1b1b1f",
+      "icon": "👟",
+      "preis": 25
+    },
+    {
+      "id": "mschuh_09",
+      "name": "Rote Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 2,
+      "wert": "#e5383b|sohle|#f4f4f4",
+      "icon": "👟",
+      "preis": 50
+    },
+    {
+      "id": "mschuh_10",
+      "name": "Gelbe Gummistiefel",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 2,
+      "wert": "#ffd23f|sohle|#2a1b12",
+      "icon": "👟",
+      "preis": 50
+    },
+    {
+      "id": "mschuh_11",
+      "name": "Türkise Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 2,
+      "wert": "#2fc0c8|sohle|#f4f4f4",
+      "icon": "👟",
+      "preis": 50
+    },
+    {
+      "id": "mschuh_12",
+      "name": "Rosa Ballerinas",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 2,
+      "wert": "#ff9bc0",
+      "icon": "👟",
+      "preis": 50
+    },
+    {
+      "id": "mschuh_13",
+      "name": "Mintgrüne Slipper",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 2,
+      "wert": "#8fe0bd",
+      "icon": "👟",
+      "preis": 50
+    },
+    {
+      "id": "mschuh_14",
+      "name": "Orange Sandalen",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 2,
+      "wert": "#ff9a3c",
+      "icon": "👟",
+      "preis": 50
+    },
+    {
+      "id": "mschuh_15",
+      "name": "Lila Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 2,
+      "wert": "#9b5de5|sohle|#f4f4f4",
+      "icon": "👟",
+      "preis": 50
+    },
+    {
+      "id": "mschuh_16",
+      "name": "Streifen-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 3,
+      "wert": "#ffffff|sohle|#2f5fa8",
+      "icon": "👟",
+      "preis": 100
+    },
+    {
+      "id": "mschuh_17",
+      "name": "Pünktchen-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 3,
+      "wert": "#ff6f9c|punkte|#ffffff",
+      "icon": "👟",
+      "preis": 100
+    },
+    {
+      "id": "mschuh_18",
+      "name": "Karo-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 3,
+      "wert": "#c0392b|karo|#222222",
+      "icon": "👟",
+      "preis": 100
+    },
+    {
+      "id": "mschuh_19",
+      "name": "Zebra-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 3,
+      "wert": "#f6f6f6|streifen|#222222",
+      "icon": "👟",
+      "preis": 100
+    },
+    {
+      "id": "mschuh_20",
+      "name": "Sonnenuntergangs-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 3,
+      "wert": "#ffd23f|verlauf|#ff7a45",
+      "icon": "👟",
+      "preis": 100
+    },
+    {
+      "id": "mschuh_21",
+      "name": "Ozean-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 3,
+      "wert": "#3fa0e8|verlauf|#8fe9d0",
+      "icon": "👟",
+      "preis": 100
+    },
+    {
+      "id": "mschuh_22",
+      "name": "Neonpinke Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 4,
+      "wert": "#ff3dbe|sohle|#ffffff",
+      "icon": "👟",
+      "preis": 175
+    },
+    {
+      "id": "mschuh_23",
+      "name": "Neongrüne Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 4,
+      "wert": "#6dff3a|sohle|#222222",
+      "icon": "👟",
+      "preis": 175
+    },
+    {
+      "id": "mschuh_24",
+      "name": "Sternen-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 4,
+      "wert": "#1d2250|sterne|#ffd23f",
+      "icon": "👟",
+      "preis": 175
+    },
+    {
+      "id": "mschuh_25",
+      "name": "Herzchen-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 4,
+      "wert": "#ff8fb8|herzen|#ffffff",
+      "icon": "👟",
+      "preis": 175
+    },
+    {
+      "id": "mschuh_26",
+      "name": "Regenbogen-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 4,
+      "wert": "#ff6b6b|verlauf|#6bd5ff",
+      "icon": "👟",
+      "preis": 175
+    },
+    {
+      "id": "mschuh_27",
+      "name": "Goldene Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 5,
+      "wert": "#e8b84a|glitzer|#fff1a8",
+      "icon": "👟",
+      "preis": 290
+    },
+    {
+      "id": "mschuh_28",
+      "name": "Silberne Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 5,
+      "wert": "#c9d0d8|glitzer|#ffffff",
+      "icon": "👟",
+      "preis": 290
+    },
+    {
+      "id": "mschuh_29",
+      "name": "Bordeaux-Samt-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 5,
+      "wert": "#6e1430|sohle|#f2c14e",
+      "icon": "👟",
+      "preis": 290
+    },
+    {
+      "id": "mschuh_30",
+      "name": "Nachthimmel-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 5,
+      "wert": "#14183f|sterne|#ffffff",
+      "icon": "👟",
+      "preis": 290
+    },
+    {
+      "id": "mschuh_31",
+      "name": "Sonnenuntergangs-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 6,
+      "wert": "#ff7a45|verlauf|#ffd23f",
+      "icon": "👟",
+      "preis": 520
+    },
+    {
+      "id": "mschuh_32",
+      "name": "Meerjungfrau-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 6,
+      "wert": "#2fc9b0|verlauf|#9b5de5",
+      "icon": "👟",
+      "preis": 520
+    },
+    {
+      "id": "mschuh_33",
+      "name": "Diamant-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 6,
+      "wert": "#bfe9ff|glitzer|#ffffff",
+      "icon": "👟",
+      "preis": 520
+    },
+    {
+      "id": "mschuh_34",
+      "name": "Galaxie-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 7,
+      "wert": "#1b1050|sterne|#c9a0ff",
+      "icon": "👟",
+      "preis": 850
+    },
+    {
+      "id": "mschuh_35",
+      "name": "Roségold-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 7,
+      "wert": "#e8a08a|glitzer|#fff0d8",
+      "icon": "👟",
+      "preis": 850
+    },
+    {
+      "id": "mschuh_36",
+      "name": "Kirschblüten-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 7,
+      "wert": "#ffb7d0|herzen|#ff5f9a",
+      "icon": "👟",
+      "preis": 850
+    },
+    {
+      "id": "mschuh_37",
+      "name": "Mitternachts-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 8,
+      "wert": "#0e1b4d|glitzer|#6ee7ff",
+      "icon": "👟",
+      "preis": 1500
+    },
+    {
+      "id": "mschuh_38",
+      "name": "Königs-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 8,
+      "wert": "#f2c14e|karo|#8a2be2",
+      "icon": "👟",
+      "preis": 1500
+    },
+    {
+      "id": "mschuh_39",
+      "name": "Kosmos-Sneaker",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 9,
+      "wert": "#2a1060|sterne|#ffd0ff",
+      "icon": "👟",
+      "preis": 2400
+    },
+    {
+      "id": "mschuh_40",
+      "name": "Funkel-Regenbogen-Schuhe",
+      "kat": "mode",
+      "slot": "schuhe",
+      "stufe": 9,
+      "wert": "#ff7aa8|verlauf|#7aa8ff",
+      "icon": "👟",
+      "preis": 2400
+    },
+    {
+      "id": "komplett_polarlicht",
+      "name": "Polarlicht-Outfit",
+      "kat": "mode",
+      "slot": "komplett",
+      "stufe": 10,
+      "wert": "polarlicht",
+      "icon": "👗",
+      "preis": 0,
+      "cent": 399,
+      "sonder": true
     }
   ],
   "sets": {

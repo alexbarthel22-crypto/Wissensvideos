@@ -127,7 +127,29 @@ const AUS={},AUSK={};// Name (ohne @) → {slot:id}; Personen-Schlüssel → Wer
 function ausSetz(n,a){n=String(n).toLowerCase().replace(/^@/,'');if(a&&Object.keys(a).length)AUS[n]=a;else delete AUS[n];const p=typeof byName!=='undefined'&&byName.get('@'+n);if(p){const w={};for(const [sl,id] of Object.entries(AUS[n]||{}))if(SIT[id])w[sl]=SIT[id].wert;if(Object.keys(w).length)AUSK[p.k]=w;else delete AUSK[p.k];p.avURL=null;}try{baseKey='';SPR.clear();}catch(e){}/* Hütten-Ebene neu zeichnen, damit Dach/Wand/Fahne/Deko sofort sichtbar sind (vor dem Start noch nicht vorhanden) */}
 const ausA=L=>L&&(L.A||AUSK[L.k]);
 // Kleidung aus dem Shop (Dienstkleidung bei der Arbeit bleibt)
-function ausL(L){const A=ausA(L);if(!A||L._a||!(A.shirt||A.hose))return L;const o={...L,_a:1};if(A.shirt&&L.shirt===L.s0)o.shirt=A.shirt;if(A.hose&&L.pants===L.p0)o.pants=A.hose;return o;}
+/* 👗 Coast & Cotton (17.12.): Hose/Shirt/Schuhe mit Muster. Wert = farbe|muster|farbe2 (z. B. #fff|ringel|#2f5fa8); „komplett“ = Polarlicht-Outfit */
+function mParse(w){const [f,m,c2]=String(w||'').split('|');return{f,m:m||'',c2:c2||'#ffffff'};}
+function mHerz(c,x,y,r){c.beginPath();c.moveTo(x,y+r*.9);c.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.7,y-r*1.3,x,y-r*.5);c.bezierCurveTo(x+r*.7,y-r*1.3,x+r*1.6,y-r*.2,x,y+r*.9);c.fill();}
+function mStern(c,x,y,r){c.beginPath();for(let i=0;i<8;i++){const a=i/8*TAU,q=i%2?r*.3:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}c.closePath();c.fill();}
+function mMuster(c,P,x,y,w,h){const t=REDUCED?0:T;c.fillStyle=P.c2;
+ if(P.m==='streifen'){for(let xx=x+.2;xx<x+w;xx+=1)c.fillRect(xx,y,.45,h);}
+ else if(P.m==='ringel'){for(let yy=y+.2;yy<y+h;yy+=.95)c.fillRect(x,yy,w,.45);}
+ else if(P.m==='punkte'){for(let yy=y+.5,r=0;yy<y+h;yy+=.9,r++)for(let xx=x+.4+(r%2)*.45;xx<x+w;xx+=.9){c.beginPath();c.arc(xx,yy,.2,0,TAU);c.fill();}}
+ else if(P.m==='karo'){c.globalAlpha=.7;for(let xx=x+.2;xx<x+w;xx+=1.1)c.fillRect(xx,y,.4,h);for(let yy=y+.2;yy<y+h;yy+=1.1)c.fillRect(x,yy,w,.4);c.globalAlpha=1;}
+ else if(P.m==='herzen'){for(let yy=y+.6,r=0;yy<y+h;yy+=1.1,r++)for(let xx=x+.5+(r%2)*.55;xx<x+w;xx+=1.1)mHerz(c,xx,yy,.3);}
+ else if(P.m==='sterne'){for(let yy=y+.6,r=0;yy<y+h;yy+=1.1,r++)for(let xx=x+.5+(r%2)*.55;xx<x+w;xx+=1.1)mStern(c,xx,yy,.33);}
+ else if(P.m==='verlauf'){const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,P.f);g.addColorStop(1,P.c2);c.fillStyle=g;c.fillRect(x,y,w,h);}
+ else if(P.m==='glitzer'){for(let k=0;k<14;k++){const xx=x+hash(k,3)*w,yy=y+hash(k,5)*h,a=.35+.65*Math.abs(Math.sin(t*2.2+k*1.7));c.globalAlpha=a;mStern(c,xx,yy,.3+hash(k,7)*.25);}c.globalAlpha=1;}
+ else if(P.m==='polar'){const g=c.createLinearGradient(x+Math.sin(t*.8)*w*.4,y,x+w+Math.cos(t*.7)*w*.4,y+h);g.addColorStop(0,'#3ef0b0');g.addColorStop(.5,'#7a6cf0');g.addColorStop(1,'#e070ff');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='#fff';for(let k=0;k<6;k++){c.globalAlpha=.4+.6*Math.abs(Math.sin(t*2+k*2.3));mStern(c,x+hash(k,11)*w,y+hash(k,13)*h,.28);}c.globalAlpha=1;}}
+function shirtMu(c,P,bw){c.save();c.beginPath();c.roundRect(-bw,-2.7,bw*2,3.4,1.2);c.clip();mMuster(c,P,-bw,-2.7,bw*2,3.4);c.restore();}
+function legMu(c,P,legs){c.save();c.lineCap='butt';const t=REDUCED?0:T;for(const [x0,y0,x1,y1] of legs){
+ if(P.m==='verlauf'||P.m==='polar'){const g=c.createLinearGradient(x0,y0,x1,y1);if(P.m==='polar'){g.addColorStop(0,'#3ef0b0');g.addColorStop(.55,'#7a6cf0');g.addColorStop(1,'#e070ff');}else{g.addColorStop(0,P.f);g.addColorStop(1,P.c2);}c.strokeStyle=g;c.lineWidth=1.05;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();continue;}
+ c.strokeStyle=P.c2;if(P.m==='ringel'||P.m==='karo'){c.lineWidth=1.05;c.setLineDash([.32,.32]);}else if(P.m==='streifen'){c.lineWidth=.3;c.setLineDash([]);}else{c.lineCap='round';c.lineWidth=.38;c.setLineDash([0,.62]);c.lineDashOffset=P.m==='glitzer'?-t*.8:0;}
+ c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([]);c.lineDashOffset=0;}c.restore();}
+function shoeMu(c,P,fs){for(const [x,y] of fs){c.save();c.beginPath();c.ellipse(x,y,.6,.35,0,0,TAU);c.clip();c.fillStyle=P.c2;if(P.m==='sohle')c.fillRect(x-.7,y+.12,1.4,.3);else if(P.m==='verlauf'||P.m==='polar'){const g=c.createLinearGradient(x-.6,y,x+.6,y);g.addColorStop(0,P.m==='polar'?'#3ef0b0':P.f);g.addColorStop(1,P.m==='polar'?'#e070ff':P.c2);c.fillStyle=g;c.fillRect(x-.7,y-.4,1.4,.8);}else mMuster(c,P,x-.6,y-.35,1.2,.7);c.restore();}}
+function ausL(L){const A=ausA(L);if(!A||L._a||!(A.shirt||A.hose||A.schuhe||A.komplett))return L;const o={...L,_a:1};
+ if(A.komplett==='polarlicht'&&L.shirt===L.s0){o.shirt='#1c2f66';o.shirtP={f:'#1c2f66',m:'polar',c2:'#fff'};o.pants='#142250';o.pantsP={f:'#142250',m:'polar',c2:'#fff'};o.shoe='#2a2f6a';o.shoeP={f:'#2a2f6a',m:'polar',c2:'#fff'};o.polOut=1;return o;}
+ if(A.shirt&&L.shirt===L.s0){const m=mParse(A.shirt);o.shirt=m.f;o.shirtP=m.m?m:null;}if(A.hose&&L.pants===L.p0){const m=mParse(A.hose);o.pants=m.f;o.pantsP=m.m?m:null;}if(A.schuhe){const m=mParse(A.schuhe);o.shoe=m.f;o.shoeP=m.m?m:null;}return o;}
 // Farben aus dem Shop: Hex oder Sonderfarbe (gold, silber, rosé, eis, galaxy, regenbogen = wechselt, bunt/pastell = mehrfarbig)
 const FXN={gold:'#f0b92e',silber:'#c9d2dc',rose:'#f2b4a0',eis:'#bff4ff',galaxy:'#5a3fd0',bunt:'#ff6fa3',pastell:'#f7c6d9'},BUNT=['#ff6fa3','#ffd23f','#3fc8ff','#7dd87a','#9b5de5'],PAST=['#f7c6d9','#fff3b0','#c6ecf7','#d4f5d0','#e2d4f7'];
 function FX(v,k){if(!v||v[0]==='#')return v;if(v==='regenbogen')return`hsl(${((REDUCED?0:T)*90+(k||0)*55|0)%360},90%,58%)`;if(v==='polarlicht')return`hsl(${(165+(Math.sin((REDUCED?0:T)*.9+(k||0)*.8)+1)/2*125)|0},85%,62%)`;return FXN[v]||v;}
@@ -241,12 +263,12 @@ function frisurZ(c,L,F,hx,hy,v,eb){if(F.farbe==='polarlicht')polAura(c,hx,hy-.6,
  if(F.extra==='blume'&&v!=='back'){const bx=v==='front'?hx-1.15:hx+.1,by=hy-1.2;c.fillStyle='#ff8fb8';for(let k=0;k<5;k++){const a=k/5*TAU;c.beginPath();c.arc(bx+Math.cos(a)*.3,by+Math.sin(a)*.3,.2,0,TAU);c.fill();}c.fillStyle='#ffd23f';c.beginPath();c.arc(bx,by,.14,0,TAU);c.fill();}
  funk();}
 function personBack(c,L,st){L=ausL(L);c.save();c.scale(L.h,L.h);const bw=1.6*L.wide;
- c.lineCap='round';c.strokeStyle=L.sport?L.skin:L.pants;c.lineWidth=1.05;c.beginPath();c.moveTo(-.55,1.1);c.lineTo(-.55+st*.5,4);c.moveTo(.55,1.1);c.lineTo(.55-st*.5,4);c.stroke();
+ c.lineCap='round';c.strokeStyle=L.sport?L.skin:L.pants;c.lineWidth=1.05;c.beginPath();c.moveTo(-.55,1.1);c.lineTo(-.55+st*.5,4);c.moveTo(.55,1.1);c.lineTo(.55-st*.5,4);c.stroke();if(L.pantsP&&!L.sport)legMu(c,L.pantsP,[[-.55,1.1,-.55+st*.5,4],[.55,1.1,.55-st*.5,4]]);
  if(L.sport){c.strokeStyle=L.pants;c.lineWidth=1.25;c.beginPath();c.moveTo(-.55,1.1);c.lineTo(-.55,2.2);c.moveTo(.55,1.1);c.lineTo(.55,2.2);c.stroke();}
- c.fillStyle=L.sport?'#f4f4f4':'#2a1b12';c.beginPath();c.ellipse(-.55+st*.5,4.15,.55,.32,0,0,TAU);c.ellipse(.55-st*.5,4.15,.55,.32,0,0,TAU);c.fill();
+ c.fillStyle=L.shoe||(L.sport?'#f4f4f4':'#2a1b12');c.beginPath();c.ellipse(-.55+st*.5,4.15,.55,.32,0,0,TAU);c.ellipse(.55-st*.5,4.15,.55,.32,0,0,TAU);c.fill();if(L.shoeP)shoeMu(c,L.shoeP,[[-.55+st*.5,4.15],[.55-st*.5,4.15]]);
  c.fillStyle=L.pants;c.beginPath();c.roundRect(-bw*.95,.2,bw*1.9,1.4,.5);c.fill();
  c.strokeStyle=L.skin;c.lineWidth=.75;c.beginPath();c.moveTo(-bw,-2);c.lineTo(-bw-.3-st*.4,.6);c.moveTo(bw,-2);c.lineTo(bw+.3+st*.4,.6);c.stroke();
- c.fillStyle=L.shirt;c.beginPath();c.roundRect(-bw,-2.7,bw*2,3.4,1.2);c.fill();c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=.25;c.stroke();
+ c.fillStyle=L.shirt;c.beginPath();c.roundRect(-bw,-2.7,bw*2,3.4,1.2);c.fill();c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=.25;c.stroke();if(L.shirtP)shirtMu(c,L.shirtP,bw);if(L.polOut)polAura(c,0,-.8,2.7);
  c.fillStyle=L.skin;c.fillRect(-.4,-3.1,.8,.6);c.beginPath();c.arc(0,-4.15,1.45,0,TAU);c.fill();
  {const FZ=frisA(L);if(FZ)frisurZ(c,L,FZ,0,-4.15,'back','vorn');else{
  c.fillStyle=L.hair;c.beginPath();c.arc(0,-4.35,1.52,0,TAU);c.fill();c.beginPath();c.ellipse(0,-3.3,1.35,.7,0,0,Math.PI);c.fill();
@@ -255,12 +277,12 @@ function personBack(c,L,st){L=ausL(L);c.save();c.scale(L.h,L.h);const bw=1.6*L.w
   if(L.sport){c.fillStyle=L.band;c.fillRect(-1.5,-5.05,3,.55);}
  kopfDeko(c,L,0,-4.15,'back');c.restore();}
 function person(c,L,st,front,wave){if(front==='back')return personBack(c,L,st);L=ausL(L);c.save();c.scale(L.h,L.h);const bw=1.6*L.wide;
- c.lineCap='round';c.strokeStyle=L.sport?L.skin:L.pants;c.lineWidth=1.05;c.beginPath();c.moveTo(-.55,1.1);c.lineTo(-.55+st,4);c.moveTo(.55,1.1);c.lineTo(.55-st,4);c.stroke();
+ c.lineCap='round';c.strokeStyle=L.sport?L.skin:L.pants;c.lineWidth=1.05;c.beginPath();c.moveTo(-.55,1.1);c.lineTo(-.55+st,4);c.moveTo(.55,1.1);c.lineTo(.55-st,4);c.stroke();if(L.pantsP&&!L.sport)legMu(c,L.pantsP,[[-.55,1.1,-.55+st,4],[.55,1.1,.55-st,4]]);
  if(L.sport){c.strokeStyle=L.pants;c.lineWidth=1.25;c.beginPath();c.moveTo(-.55,1.1);c.lineTo(-.55+st*.35,2.2);c.moveTo(.55,1.1);c.lineTo(.55-st*.35,2.2);c.stroke();}
- c.fillStyle=L.sport?'#f4f4f4':'#2a1b12';c.beginPath();c.ellipse(-.55+st+(front?0:.25),4.25,.6,.35,0,0,TAU);c.ellipse(.55-st+(front?0:.25),4.25,.6,.35,0,0,TAU);c.fill();
+ c.fillStyle=L.shoe||(L.sport?'#f4f4f4':'#2a1b12');c.beginPath();c.ellipse(-.55+st+(front?0:.25),4.25,.6,.35,0,0,TAU);c.ellipse(.55-st+(front?0:.25),4.25,.6,.35,0,0,TAU);c.fill();if(L.shoeP)shoeMu(c,L.shoeP,[[-.55+st+(front?0:.25),4.25],[.55-st+(front?0:.25),4.25]]);
  const FZ=frisA(L);if(FZ)frisurZ(c,L,FZ,0,-4.15,front?'front':'side','hinten');else if(L.hs===1){c.fillStyle=L.hair;c.beginPath();c.roundRect(-1.55,-4.6,3.1,3.4,1.2);c.fill();}
  c.fillStyle=L.pants;c.beginPath();c.roundRect(-bw*.95,.2,bw*1.9,1.4,.5);c.fill();
- c.fillStyle=L.shirt;c.beginPath();c.roundRect(-bw,-2.7,bw*2,3.4,1.2);c.fill();c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=.25;c.stroke();
+ c.fillStyle=L.shirt;c.beginPath();c.roundRect(-bw,-2.7,bw*2,3.4,1.2);c.fill();c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=.25;c.stroke();if(L.shirtP)shirtMu(c,L.shirtP,bw);if(L.polOut)polAura(c,0,-.8,2.7);
  c.strokeStyle=L.skin;c.lineWidth=.75;c.beginPath();if(wave){c.moveTo(bw*.7,-2);c.lineTo(bw+1.2,-3.3-wave);}else{c.moveTo(front?-bw:0,-2);c.lineTo((front?-bw-.3:0)-st*.7,.6);if(front){c.moveTo(bw,-2);c.lineTo(bw+.3+st*.7,.6);}}c.stroke();
  c.fillStyle=L.skin;c.fillRect(-.4,-3.1,.8,.6);c.beginPath();c.arc(0,-4.15,1.45,0,TAU);c.fill();
  if(FZ)frisurZ(c,L,FZ,0,-4.15,front?'front':'side','vorn');else{
@@ -6394,9 +6416,44 @@ let FRSEL=null;function frisKatalog(){if(!frVorOrt()){popup('<div class="big">�
   const erst=!(MK.d.aus&&MK.d.aus.frisur);/* 16.12.: erste Frisur wird direkt angelegt, weitere kommen ins Inventar */const b=$('frkauf');b.disabled=true;const r=await mk('kauf',{id:f.id});b.disabled=false;if(!r||!r.ok){if(r&&r.grund==='geld'){zuWenigPop(f.preis,f.name);return;}mkToast(r&&r.grund==='schon'?'Hast du schon':'😕 Hat nicht geklappt');return;}
   MK.d.stand=r.stand;MK.d.inv=r.inv;try{mkHeroStand();}catch(err){}if(erst){mkToast('🎉 '+f.name+' gekauft – direkt angelegt ✨');await anlegen(f.id);}else mkToast('🎉 '+f.name+' gekauft – du findest sie im Inventar und kannst sie dort ausrüsten 🎒');};
  e.querySelectorAll('.frk').forEach(b=>{frisBild(b.querySelector('canvas'),L,FRISUREN[+b.dataset.i].wert,'front',1,8);b.onclick=()=>{FRSEL=+b.dataset.i;vor();e.scrollTo({top:0,behavior:'smooth'});};});vor();}
+// 👗 Coast & Cotton (17.12.): Hosen, Oberteile, Schuhe – Kaufen und Wechseln nur vor Ort (Eingangsbereich der Boutique)
+const moVorOrt=()=>{if(!WK.on||typeof KMODE==='undefined'||!exDa(KMODE))return false;const lx=WK.x-KMODE.cx,ly=WK.y-KMODE.cy;return Math.abs(lx)<46&&ly>-2&&ly<34;};
+const MOTAB=[['hose','👖 Hosen'],['shirt','👕 Oberteile'],['schuhe','👟 Schuhe']];let MOSEL=null,MOTABI=0;
+function modeBild(cv,L,it,v,d,sk){const c=cv.getContext('2d'),r=devicePixelRatio||1,W=cv.clientWidth||cv.width,H=cv.clientHeight||cv.height;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);
+ const A={...(ausA(L)||{})};if(it)A[it.slot]=it.wert;const L2={...L,A,h:1};const zoom=v==='zoom';sk=zoom?H/5.4:H/11.8;c.save();c.translate(W/2,zoom?H*.04:H*.5);c.scale(sk,sk);if(d<0)c.scale(-1,1);person(c,L2,0,v==='front'||zoom?true:v==='back'?'back':false,0);c.restore();}
+function modeKatalog(){if(!moVorOrt()){popup('<div class="big">👗</div><h2>Coast & Cotton</h2><p>Anprobieren und Shoppen geht nur <b>vor Ort</b>: Geh beim Erkunden zur Boutique Coast & Cotton auf der <b>Kokos-Küste</b> und stell dich vor den Eingang.</p>');return;}
+ const L=WK.L||look('gast');let e=$('modepage');if(!e){e=document.createElement('div');e.id='modepage';e.className='mkpage';document.body.appendChild(e);}e.hidden=false;document.body.style.overflow='hidden';e.scrollTop=0;
+ const zu=()=>{e.hidden=true;document.body.style.overflow='';},MODEIDS=Object.keys(SIT).filter(id=>SIT[id].kat==='mode'&&!(SHPD.sonder&&SHPD.sonder[id])),ids=()=>MODEIDS.filter(id=>SIT[id].slot===MOTAB[MOTABI][0]);
+ e.innerHTML='<a class="mkback" href="#" id="moback">← Zur Karte</a><div style="display:flex;align-items:center;gap:12px;margin:6px 0 4px"><div style="font-size:42px">👗</div><div><h1 style="margin:0">Coast & Cotton</h1><div class="mktag" style="margin:2px 0 0">Kaufen und wechseln geht nur hier vor Ort. Gekauftes bleibt für immer.</div></div></div>'
+  +'<div class="mkbox" style="text-align:center"><b id="moname">Dein Look</b><div style="display:flex;justify-content:space-around;margin-top:6px">'+['front','side','side2','back'].map(v=>'<div><canvas class="mov" data-v="'+v+'" style="width:64px;height:84px"></canvas><div style="font-size:11px;font-weight:800;opacity:.7">'+({front:'vorne',side:'rechts',side2:'links',back:'hinten'})[v]+'</div></div>').join('')+'</div>'
+  +'<button type="button" id="mokauf" class="cbtn hot" style="margin-top:10px">👗 Teil antippen</button><button type="button" id="moab" class="cbtn" style="margin-top:8px;display:none">↩️ Ausziehen</button><div id="mostand" class="cft" style="margin-top:6px"></div></div>'
+  +'<div id="motabs" style="display:flex;gap:8px;margin:12px 0 0">'+MOTAB.map((t,i)=>'<button type="button" class="cbtn" data-t="'+i+'" style="flex:1;margin:0;padding:10px 4px">'+t[1]+'</button>').join('')+'</div>'
+  +'<div id="mogrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 24px"></div>'+sonderBlock(['mode']);
+ $('moback').onclick=ev=>{ev.preventDefault();zu();};
+ const vor=()=>{const f=MOSEL?SIT[MOSEL]:null,sl=MOTAB[MOTABI][0],sk=f&&f.slot==='schuhe'?14:9;$('moname').textContent=f?f.name+' · '+FRST[f.st-1]:'Dein Look';
+  e.querySelectorAll('.mov').forEach(cv=>{const v=cv.dataset.v;modeBild(cv,L,f,f&&f.slot==='schuhe'&&v!=='back'?'zoom':v==='side2'?'side':v,v==='side2'?-1:1,sk);});
+  const d=MK.d||{},inv=d.inv||[],aus=d.aus||{},k=$('mokauf'),ab=$('moab'),an=f?aus[f.slot]:null;$('mostand').textContent=mkClaim()&&d.stand!=null?'Dein Kontostand: '+fmt(d.stand)+' 🐚':'';
+  const slA=aus[sl];ab.style.display=slA&&!f?'':f&&aus[f.slot]?'':'none';ab.textContent=f?'↩️ '+({hose:'Hose',shirt:'Oberteil',schuhe:'Schuhe'})[f.slot]+' ausziehen':'↩️ Ausziehen';
+  if(!mkClaim()){k.textContent='🔐 TikTok-Namen verknüpfen, um einzukaufen';k.dataset.a='verkn';}
+  else if(!f){k.textContent='👗 Teil antippen';k.dataset.a='';}
+  else if(an===f.id){k.textContent='✅ Trägst du gerade';k.dataset.a='';}
+  else if(inv.includes(f.id)){k.textContent='✨ Anziehen';k.dataset.a='an';}
+  else{k.textContent='🛒 Kaufen für '+fmt(f.preis)+' 🐚';k.dataset.a='kauf';}
+  e.querySelectorAll('.frk').forEach(b=>{const id=b.dataset.id;b.style.boxShadow=id===MOSEL?'0 0 0 3px #2a1b12':'none';const m=b.querySelector('.frm');if(m)m.textContent=aus[SIT[id].slot]===id?'✅ trägst du':inv.includes(id)?'✔︎ gekauft':fmt(SIT[id].preis)+' 🐚';});
+  e.querySelectorAll('#motabs button').forEach(b=>{b.style.opacity=+b.dataset.t===MOTABI?1:.55;b.style.outline=+b.dataset.t===MOTABI?'3px solid #2a1b12':'none';});};
+ const grid=()=>{$('mogrid').innerHTML=ids().map(id=>{const f=SIT[id],i=f.st-1;return'<button type="button" class="frk" data-id="'+id+'" style="background:#fff;border:3px solid '+FRSC[i]+';border-radius:16px;padding:6px 4px 8px;cursor:pointer;font:inherit"><canvas style="width:64px;height:74px"></canvas><div style="font-weight:900;font-size:12.5px;line-height:1.15;min-height:29px">'+esc(f.name)+'</div><div style="font-size:10.5px;font-weight:900;color:'+FRSC[i]+'">'+FRST[i]+'</div><div style="font-weight:900;font-size:13px" class="frm">'+fmt(f.preis)+' 🐚</div></button>';}).join('');
+  $('mogrid').querySelectorAll('.frk').forEach(b=>{const f=SIT[b.dataset.id];modeBild(b.querySelector('canvas'),L,f,f.slot==='schuhe'?'zoom':'front',1,f.slot==='schuhe'?11:7.5);b.onclick=()=>{MOSEL=b.dataset.id;vor();e.scrollTo({top:0,behavior:'smooth'});};});vor();};
+ e.querySelectorAll('#motabs button').forEach(b=>b.onclick=()=>{MOTABI=+b.dataset.t;if(MOSEL&&SIT[MOSEL].slot!==MOTAB[MOTABI][0])MOSEL=null;grid();});
+ const anlegen=async(slot,id)=>{const r=await mk('anlegen',{slot,id});if(!r||!r.ok){mkToast('😕 Hat nicht geklappt – bitte nochmal');return;}MK.d.aus=r.aus;const c=mkClaim();if(c)ausSetz(c.n,r.aus);try{SVW.clear();}catch(err){}if(WK.on&&WK.L)WK.L={...WK.L};mkToast(id?'👗 Neu an: '+(SIT[id]||{}).name:'↩️ Ausgezogen');vor();};
+ $('moab').onclick=()=>{const f=MOSEL?SIT[MOSEL]:null;anlegen(f?f.slot:MOTAB[MOTABI][0],null);};
+ $('mokauf').onclick=async()=>{const a=$('mokauf').dataset.a,f=MOSEL?SIT[MOSEL]:null;if(a==='verkn'){zu();verknuepfenStart();return;}if(!f)return;
+  if(a==='an')return anlegen(f.slot,f.id);if(a!=='kauf')return;const st=(MK.d||{}).stand||0;if(st<f.preis){zuWenigPop(f.preis,f.name);return;}
+  const erst=!(MK.d.aus&&MK.d.aus[f.slot]);/* erstes Teil dieser Art wird direkt angezogen, weitere kommen ins Inventar */const b=$('mokauf');b.disabled=true;const r=await mk('kauf',{id:f.id});b.disabled=false;if(!r||!r.ok){if(r&&r.grund==='geld'){zuWenigPop(f.preis,f.name);return;}mkToast(r&&r.grund==='schon'?'Hast du schon':'😕 Hat nicht geklappt');return;}
+  MK.d.stand=r.stand;MK.d.inv=r.inv;try{mkHeroStand();}catch(err){}if(erst){mkToast('🎉 '+f.name+' gekauft – direkt angezogen ✨');await anlegen(f.slot,f.id);}else mkToast('🎉 '+f.name+' gekauft – du findest es im Inventar und kannst es dort anziehen 🎒');};
+ grid();}
 // Knöpfe am Ort (ersetzen die Aufgabe am Gebäude): Golden Pearl am Eingang, Adoptieren im Tierheim
-function ortKnoepfe(){let b=$('ortact');const w=WK.on&&!SPIELT&&!BOOT?(amGP()?'gp':thVorOrt()?'th':frVorOrt()?'fr':amSP()?'sp':amFern()?'fern':amRodel()?'rodel':amSteg()?'boot':null):null;if(!w){if(b)b.remove();return;}if(b&&b.dataset.w===w)return;if(b)b.remove();
- b=document.createElement('button');b.id='ortact';b.type='button';b.className='qact';b.dataset.w=w;b.innerHTML=w==='rodel'?'<b>🛷 Runterrodeln!</b><span>Ab den Hügel hinunter</span>':w==='fern'?'<b>🔭 Durchs Fernrohr schauen</b><span>Was siehst du da draußen?</span>':w==='sp'?(spQ()?'<b>🔔 Bei '+esc(spQ().name)+' klingeln</b><span>Aufgabe: Besuch in Sunken Pearl</span>':'<b>🔑 Sunken Pearl betreten</b><span>Nur für Bewohner</span>'):w==='gp'?'<b>💎 Golden Pearl betreten</b><span>Spiele · Wochen-Rangliste</span>':w==='boot'?'<b>⛵ Boot fahren</b><span>Zu einer anderen Insel</span>':w==='fr'?'<b>💇 Frisur aussuchen</b><span>Friseur Föhn & Flut</span>':'<b>🐾 Tiere adoptieren</b><span>Tierheim Pfotenkuss</span>';$('walkui').prepend(b);b.onclick=()=>w==='rodel'?advRodeln():w==='fern'?fernrohr():w==='sp'?spTuer():w==='gp'?gpBetreten():w==='boot'?bootFrag():w==='fr'?frisKatalog():tierheimSeite();}
+function ortKnoepfe(){let b=$('ortact');const w=WK.on&&!SPIELT&&!BOOT?(amGP()?'gp':thVorOrt()?'th':frVorOrt()?'fr':moVorOrt()?'mo':amSP()?'sp':amFern()?'fern':amRodel()?'rodel':amSteg()?'boot':null):null;if(!w){if(b)b.remove();return;}if(b&&b.dataset.w===w)return;if(b)b.remove();
+ b=document.createElement('button');b.id='ortact';b.type='button';b.className='qact';b.dataset.w=w;b.innerHTML=w==='rodel'?'<b>🛷 Runterrodeln!</b><span>Ab den Hügel hinunter</span>':w==='fern'?'<b>🔭 Durchs Fernrohr schauen</b><span>Was siehst du da draußen?</span>':w==='sp'?(spQ()?'<b>🔔 Bei '+esc(spQ().name)+' klingeln</b><span>Aufgabe: Besuch in Sunken Pearl</span>':'<b>🔑 Sunken Pearl betreten</b><span>Nur für Bewohner</span>'):w==='gp'?'<b>💎 Golden Pearl betreten</b><span>Spiele · Wochen-Rangliste</span>':w==='boot'?'<b>⛵ Boot fahren</b><span>Zu einer anderen Insel</span>':w==='fr'?'<b>💇 Frisur aussuchen</b><span>Friseur Föhn & Flut</span>':w==='mo'?'<b>👗 Anprobieren & shoppen</b><span>Boutique Coast & Cotton</span>':'<b>🐾 Tiere adoptieren</b><span>Tierheim Pfotenkuss</span>';$('walkui').prepend(b);b.onclick=()=>w==='rodel'?advRodeln():w==='fern'?fernrohr():w==='sp'?spTuer():w==='gp'?gpBetreten():w==='boot'?bootFrag():w==='fr'?frisKatalog():w==='mo'?modeKatalog():tierheimSeite();}
 setInterval(()=>{try{ortKnoepfe();}catch(e){}},300);
 // ---------- Golden Pearl: Spiele-Menü + Rangliste ----------
 let SPRANG={};
@@ -7071,7 +7128,7 @@ function kaListe(P){if(!P.length)return'<div><span>Noch keine Buchungen</span></
   return'<details class="kt"><summary><span>'+lbl+' · '+L.length+' Buchung'+(L.length===1?'':'en')+'</span>'+sum(L)+'</summary>'+L.map(x=>row(x,g[0]==='m'?(k=>{const m=(kaTag(x)||'').match(/-(\d\d)-(\d\d)$/);return m?(+m[2])+'.'+(+m[1])+'.':'';})():'')).join('')+'</details>';}).join('');}
 const mkDat=id=>{const m=String(id).match(/(\d{4})-(\d\d)-(\d\d)/);if(m){const h=mkTag();return m[0]===h?'Heute':(+m[3])+'.'+(+m[2])+'.';}const t=+String(id).split('-')[0];return t>1e12?new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'}):'';};
 // ---------- Muschel-Shop + Inventar ----------
-const SHOPK={huette:'🏠 Hütte',fahrt:'🛵 Fortbewegung',outfit:'👕 Outfit',pass:'🪪 Muschelpass',...SHPD.kat,tier:'🐾 Haustiere'},SVW=new Map();let SHD=null;
+const SHOPK={huette:'🏠 Hütte',fahrt:'🛵 Fortbewegung',outfit:'👕 Outfit',pass:'🪪 Muschelpass',...SHPD.kat,tier:'🐾 Haustiere',mode:'👗 Mode'},SVW=new Map();let SHD=null;
 fetch('/api/muscheln?aus=1').then(r=>r.ok?r.json():{}).then(o=>{for(const [n,a] of Object.entries(o||{}))ausSetz(n,a);const c=mkClaim();if(c&&MK.d&&MK.d.aus)ausSetz(c.n,MK.d.aus);}).catch(()=>{});
 const stName=n=>(SHPD.st[n-1]||['?'])[0],stFarbe=n=>(SHPD.st[n-1]||[0,'#999'])[1];
 function meinA(){const me=mkMe();return me?ausH(me.name):{};}
@@ -7105,7 +7162,7 @@ function shopVorschau(id,vv,fr){vv=vv||0;const it=SIT[id],me=mkMe();if(!it)retur
  const L={...(me?(me.L||(me.L=look(me.k))):look(7)),h:1,ph:0,noOcc:1,A,bikec:MOPEDC};
  if(vv===2&&it.kat!=='tier'){c.translate(60,84);c.scale(1.12,1.12);c.translate(-60,-84);}
  try{if(it.kat==='huette'||it.kat==='weihnacht'){c.translate(60,76);c.scale(3.5,3.5);hutBody(c,{i:me&&me.isl&&me.isl.i===1?1:0},{p:{x:0,y:0},nr:me?me.nr:1,wall:me&&me.wall||'#f4e3c3',round:!!(me&&me.round),win:true,name:'',vorschau:1,A},40,false,false);}
-  else if(it.kat==='outfit'){c.translate(60,80);c.scale(8,8);person(c,L,0,true,0);}
+  else if(it.kat==='outfit'||it.kat==='mode'){if(it.slot==='schuhe'){c.translate(60,34);c.scale(13,13);}else{c.translate(60,80);c.scale(8,8);}person(c,L,0,true,0);}
   else if(it.kat==='tier'){const [art,st]=String(it.wert).split('|'),k=12.5/Math.max(.9,TGR[art]||1);c.translate(vv===2?60:art==='pferd'?54:art==='robbe'||art==='schwein'?52:58,vv===2?80:92);c.scale(vv===2?k*1.28:k,vv===2?k*1.28:k);tierZ(c,{x:0,y:-4.4,art,st:+st,view:vv===2?'front':'side',dir:1,mv:false,t:1.2,sz:1});}
   else{c.translate(56,74);c.scale(6.5,6.5);drawMover(c,L,0,0,1,false,'moped');}}catch(e){}
  T=_T0;if(SD){const rg=c.createLinearGradient(8,8,112,112);rg.addColorStop(0,'#fff1a8');rg.addColorStop(.5,'#e8b84a');rg.addColorStop(1,'#fff1a8');c.strokeStyle=rg;c.lineWidth=2.4;c.beginPath();c.arc(60,60,57,0,TAU);c.stroke();}
@@ -7262,6 +7319,8 @@ function itemInfo(it){const [ty]=teil(it.wert),w=it.wert;
   case'xmas':return'Weihnachts-Deko vom Winter-Herz mit eigenem Platz rechts neben deiner Hütte – deine andere Deko bleibt stehen. Steht vom 1.12. bis 6.1., danach bleibt sie in deinem Inventar.';
   case'tier':return'Ein Haustier aus dem Tierheim Pfotenkuss: Wählst du es in deinem Inventar aus, läuft es beim Erkunden immer hinter dir her.';case'fahrzeug':return(ty==='scooter'?'Ein E-Scooter':'Ein Skateboard')+' für dich: Beim Erkunden fährst du damit statt mit dem Moped – genauso schnell, in allen Richtungen.';
   case'shirt':return'Ein neues Shirt für deine Figur – überall auf der Karte und im Muschelpass. Bei der Arbeit trägst du weiter deine Arbeitskleidung.';
+  case'schuhe':return'Neue Schuhe für deine Figur – überall auf der Karte und im Muschelpass.';
+  case'komplett':return'Ein ganzes Outfit in Polarlicht-Farben mit funkelnder Aura – ersetzt Shirt, Hose und Schuhe. Nur 1× auf der Welt.';
   case'hose':return'Eine neue Hose für deine Figur – überall auf der Karte und im Muschelpass. Bei der Arbeit trägst du weiter deine Arbeitskleidung.';
   case'kopf':return'Trägt deine Figur auf dem Kopf – überall auf der Karte, beim Erkunden und im Muschelpass.';
   case'brille':return'Eine Brille für deine Figur – überall auf der Karte, beim Erkunden und im Muschelpass.';
@@ -7414,8 +7473,8 @@ function mkQDef(id){if(id.startsWith('hut:')){const n=id.slice(4),hp=byName.get(
  return{...q,t:q.t+(wer?' <i>bei '+esc(wer)+'</i>':'')};}
 function mkVorschlag(me){const h=mkTag(),r=mkR(mkH(me.name+h));const pick=a=>a[Math.floor(r()*a.length)];const own=me.ort||'',nm=esc(me.name),selbst=k=>{if(k==='yacht'&&me.gb===YACHT)return true;const t=mkQDef(k).t||'';return t.includes('<b>'+nm+'</b>')||t.includes('bei '+nm+'</i>');};
  // 23.11.: Aufgaben von allen offenen Inseln – zur anderen Insel kommt man mit der Fähre (Linie führt erst zur Anlegestelle)
- const KQ=['cocobay','kokosbad','coast','kokos','cococare','katzencafe','gaming','anleger','feuer','goldhuette'],ins=me.isl?me.isl.i:0,bauI=()=>{const b=mkProjekt(),X=b&&BAU.find(x=>x.name===b.name);if(!X)return 0;const d=v=>Math.hypot(X.cx-v.x,X.y1-v.y);return KOKV&&KOKV.open&&d(KOKV)<d(MAIN)?1:0;},hier=k=>{const i=k==='bau'?bauI():KQ.includes(k)?1:0;return i===ins||!!(ISL[i]&&ISL[i].open);};
- const A=['acai','doener','baeckerei','bar','werkstatt','nagel','hotel','kiosk','boba','pizza','markt','cocobay','kokosbad','coast','kokos','cococare','katzencafe','gaming'].filter(/* keine Aufgaben an Orten mit eigener Interaktion (Tierheim, Golden Pearl, Angelsteg, Sandburg) */k=>hier(k)&&(MKQ[k].ort!==own||!own)&&!selbst(k)),B=['villa','bm','anleger','feuer','backen'].concat(GOLD&&GOLD.q?['goldhuette']:[]).concat(PEOPLE.some(p=>p.gb===YACHT)?['yacht']:[]).concat(new Date().getHours()>=6&&new Date().getHours()<22&&mkProjekt()?['bau']:[]).filter(k=>hier(k)&&!(k==='palast'&&/palast/i.test(own))&&!selbst(k));
+ const KQ=['cocobay','kokosbad','kokos','cococare','katzencafe','gaming','anleger','feuer','goldhuette'],ins=me.isl?me.isl.i:0,bauI=()=>{const b=mkProjekt(),X=b&&BAU.find(x=>x.name===b.name);if(!X)return 0;const d=v=>Math.hypot(X.cx-v.x,X.y1-v.y);return KOKV&&KOKV.open&&d(KOKV)<d(MAIN)?1:0;},hier=k=>{const i=k==='bau'?bauI():KQ.includes(k)?1:0;return i===ins||!!(ISL[i]&&ISL[i].open);};
+ const A=['acai','doener','baeckerei','bar','werkstatt','nagel','hotel','kiosk','boba','pizza','markt','cocobay','kokosbad','kokos','cococare','katzencafe','gaming'].filter(/* keine Aufgaben an Orten mit eigener Interaktion (Tierheim, Golden Pearl, Angelsteg, Sandburg) */k=>hier(k)&&(MKQ[k].ort!==own||!own)&&!selbst(k)),B=['villa','bm','anleger','feuer','backen'].concat(GOLD&&GOLD.q?['goldhuette']:[]).concat(PEOPLE.some(p=>p.gb===YACHT)?['yacht']:[]).concat(new Date().getHours()>=6&&new Date().getHours()<22&&mkProjekt()?['bau']:[]).filter(k=>hier(k)&&!(k==='palast'&&/palast/i.test(own))&&!selbst(k));
  const H=PEOPLE.filter(p=>p.p&&(!p.gb||p.gb===SPG)&&p!==me&&p.nr<=limit&&p.isl&&p.isl.open);const hut=H.length?'hut:'+pick(H).name:'pass';/* 🎮 Golden-Pearl-Spiel: höchstens 1× am Tag und nie an zwei Tagen hintereinander (jeder 2. Tag, je Person versetzt) */const tagNr=Math.floor(Date.parse(h+'T12:00:00Z')/864e5),spOk=!!ANGELN[2]&&(tagNr+mkH(me.name+'angel'))%7===0,/* 🎣 Tiefsee-Angeln (25.11.): höchstens 1× pro Woche (fester Wochentag je Person), dann kein Golden-Pearl-Spiel am selben Tag */gpOk=!spOk&&KOKV&&KOKV.open&&(tagNr+mkH(me.name))%2===0&&r()<.6;
  /* 1.12.: Die Laden-Aufgabe liegt immer auf einer anderen Insel als die eigene Hütte (Fähre nehmen!) */const A2=A.filter(k=>(KQ.includes(k)?1:0)!==ins);
  return[A2.length?pick(A2):A.length?pick(A):null,gpOk?'gpspiel':spOk?'angeln_sp':B.length?pick(B):null,pick([hut,'pass','teilen'])].filter(Boolean);}
@@ -7745,7 +7804,7 @@ const ST={sid:(crypto.randomUUID?crypto.randomUUID():String(Math.random())).repl
  const ORTE=()=>{const L=[];try{for(const g of GEB)L.push([g.name,g.cx,g.cy]);for(const s of KSHOPS)L.push([s.name,s.cx,s.cy]);L.push(['Golden Pearl',GP.X,GP.Y]);L.push(['Meerkauf',MKT.cx,MKT.cy],['Muschelpalast',0,0],['Schlossinsel',SCH.x,SCH.y]);if(typeof YACHT!=='undefined')L.push(['Yacht White Pearl',YACHT.cx,YACHT.cy]);if(typeof KI!=='undefined')L.push(['Kiosk-Steg',KI.x,KI.cy]);ANGELN.forEach((g,i)=>{const [x,y]=g.pt(g.L-6,0);L.push([['Angelsteg','Kokos-Angelsteg','Tiefsee-Angelsteg','Weltenbaum-Angelsteg'][i]||'Angelsteg',x,y]);});}catch(e){}return L;};let OL=null;
  const bereich=()=>{try{/* 23.11.: nur echte Seiten zählen – Fenster/Pop-ups zählen zur Seite darunter */const offen=id=>{const e=$(id);return !!(e&&!e.hidden);};
   if(offen('hinnen'))return'huette_innen';if(typeof SPIELT!=='undefined'&&SPIELT)return'golden_pearl_spiel';if(offen('sphalle'))return'golden_pearl';
-  for(const [id,n] of [['mkpage','muschel_konto'],['rangpage','rangliste'],['lrpage','live_rangliste'],['thpage','tierheim'],['frispage','friseur']])if(offen(id))return n;
+  for(const [id,n] of [['mkpage','muschel_konto'],['rangpage','rangliste'],['lrpage','live_rangliste'],['thpage','tierheim'],['frispage','friseur'],['modepage','boutique']])if(offen(id))return n;
   return WK.on?'erkunden':'startseite';}catch(e){return'?';}};
  setInterval(()=>{if(document.hidden)return;ST.sicht++;const b=bereich();ST.bereiche[b]=(ST.bereiche[b]||0)+1;ST.ende=b;
   if((b==='startseite'&&onScreen)||b==='erkunden'){const x=WK.on?WK.x:cam.x,y=WK.on?WK.y:cam.y,zs=cam.z*S;const zb=zs<3?'weit':zs<9?'mittel':'nah';ST.zoom[zb]=(ST.zoom[zb]||0)+1;

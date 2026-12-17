@@ -6,7 +6,7 @@
 import { getStore } from "@netlify/blobs";
 import { PAKETE } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
-const SHOPNAME = { huette: "Muschel-Shop (Meine Muscheln)", fahrt: "Muschel-Shop (Meine Muscheln)", outfit: "Muschel-Shop (Meine Muscheln)", pass: "Muschel-Shop (Meine Muscheln)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut" };
+const SHOPNAME = { huette: "Muschel-Shop (Meine Muscheln)", fahrt: "Muschel-Shop (Meine Muscheln)", outfit: "Muschel-Shop (Meine Muscheln)", pass: "Muschel-Shop (Meine Muscheln)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
 const TZ = "Europe/Berlin";
 const tag = (t = Date.now()) => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(new Date(t));
