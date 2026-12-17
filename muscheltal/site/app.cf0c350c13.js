@@ -4662,7 +4662,7 @@ const MOPEDC='#ff3d7f';
 // Vereinfachte Figur für kleine Zoomstufen (gleiche Farben und Maße, ohne Gesicht/Details)
 const MOV_LOD=16;function moverLOD(c,w,x,y,dir,vert,mode){const h=w.h||1,fz=mode&&mode!=='walk'&&mode!=='jog';c.save();c.translate(x,y);c.fillStyle='rgba(0,0,0,.16)';c.beginPath();c.ellipse(0,4.4,fz?3.4:2,.6,0,0,TAU);c.fill();c.scale(h,h);
  if(fz){c.fillStyle='#2a1b12';const r=mode==='skate'?.45:.9;for(const s of vert?[0]:[-2.8,2.8]){c.beginPath();c.arc(s*(dir||1),4.4/h-r,r,0,TAU);c.fill();}c.fillStyle=w.bikec||w.lackS||'#e8467c';c.fillRect(-3,4.4/h-2.2,6,.9);}
- c.fillStyle=w.pants||'#2a3a5a';c.fillRect(-1.05,.6,2.1,4.4/h-.6-(fz?1.6:0));c.fillStyle=w.shirt||'#3fa0e8';c.beginPath();c.roundRect(-1.6,-2.6,3.2,3.8,.9);c.fill();
+ c.fillStyle=w.pants||'#2a3a5a';c.fillRect(-1.05,.6,2.1,4.4/h-.6-(fz?1.6:0));c.fillStyle=w.shirt||'#3fa0e8';c.beginPath();c.save();c.translate(0,-2.6);c.scale(1,3.8/3.4);c.translate(0,2.7);mTorso(c,1.6);c.restore();c.fill();
  c.fillStyle=w.skin||'#e0b08a';c.beginPath();c.arc(0,-4.3,1.75,0,TAU);c.fill();c.fillStyle=w.hair||'#5a3a24';c.beginPath();c.arc(0,-4.6,1.8,Math.PI*1.05,Math.PI*1.95);c.fill();c.restore();}
 // Haustier aus dem Tierheim begleitet auch andere Spieler, wenn sie über die Insel laufen/fahren (eigene Figur: tierZeichnen)
 function begleitTier(c,wert,x,y,dir,vert,w){const [art,st]=String(wert).split('|');if(!art||!TGR[art])return;const t=(REDUCED?0:T)*1.6+(w.ph||0),d=dir<0?-1:1;
@@ -4712,7 +4712,7 @@ function riderV(c,w,down){const pd=Math.sin(T*10+w.ph)*.7,bike=w.mode==='bike';
   c.strokeStyle=w.pants;c.lineWidth=.9;c.beginPath();c.moveTo(-.5,.8);c.lineTo(-.6,3);c.moveTo(.5,.8);c.lineTo(.6,3);c.stroke();}
  else{c.fillStyle='#2a1b12';c.beginPath();c.ellipse(0,4.3,.5,.9,0,0,TAU);c.fill();c.fillStyle=w.lackS||'#4ef0ff';c.fillRect(-.6,2.6,1.2,1.4);
   c.strokeStyle=w.pants;c.lineWidth=.9;c.beginPath();c.moveTo(-.5,.8);c.lineTo(-.6,3);c.moveTo(.5,.8);c.lineTo(.6,3);c.stroke();}
- const bar=()=>{c.strokeStyle='#2a1b12';c.lineWidth=.6;c.beginPath();if(bike){c.moveTo(-2.4,-.6);c.lineTo(2.4,-.6);}else{c.moveTo(-2,-2.2);c.lineTo(2,-2.2);}c.stroke();if(!bike){c.strokeStyle=w.lackS||'#2a1b12';c.lineWidth=.6;c.beginPath();c.moveTo(0,4);c.lineTo(0,-2.2);c.stroke();}},body=()=>{c.fillStyle=w.shirt;c.beginPath();c.roundRect(-1.7,-3.4,3.4,4.4,1.2);c.fill();};
+ const bar=()=>{c.strokeStyle='#2a1b12';c.lineWidth=.6;c.beginPath();if(bike){c.moveTo(-2.4,-.6);c.lineTo(2.4,-.6);}else{c.moveTo(-2,-2.2);c.lineTo(2,-2.2);}c.stroke();if(!bike){c.strokeStyle=w.lackS||'#2a1b12';c.lineWidth=.6;c.beginPath();c.moveTo(0,4);c.lineTo(0,-2.2);c.stroke();}},body=()=>{c.fillStyle=w.shirt;c.beginPath();c.save();c.translate(0,-3.4);c.scale(3.4/3.2,4.4/3.4);c.translate(0,2.7);mTorso(c,1.6);c.restore();c.fill();};
  if(down){body();bar();}else{bar();body();}
  c.fillStyle=w.skin;c.beginPath();c.arc(-2.2,bike?-.6:-2.2,.55,0,TAU);c.arc(2.2,bike?-.6:-2.2,.55,0,TAU);c.fill();
  if(!down&&w.hs===1&&!frisA(w)){rHead(c,w,0,-4.8,'back');c.fillStyle=w.hair;c.beginPath();c.roundRect(-1.55,-5.2,3.1,3.4,1.2);c.fill();}else rHead(c,w,0,-4.8,down?'front':'back');}
