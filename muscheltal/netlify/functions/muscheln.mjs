@@ -1172,14 +1172,14 @@ export default async (req) => {
     const an = String(d.an || "").toLowerCase().replace(/^@/, ""), betrag = Math.floor(Number(d.betrag));
     if (!BEWOHNER.has(an) || an === nm) return json({ ok: false, grund: "wer" });
     if (![1, 5, 10].includes(betrag)) return json({ ok: false, grund: "betrag" });
-    if (!(await store.get("c/" + an))) return json({ ok: false, grund: "frei" });
+    const frei = !(await store.get("c/" + an));// 17.12.: auch an noch nicht verknüpfte Bewohner – die Muscheln liegen bereit, bis sie verknüpfen
     const st = (await buch(store, nm)).reduce((s, e) => s + e.a, 0);
     if (st < betrag) return json({ ok: false, grund: "wenig" });
     if (!(await setze("schenken", heute, -betrag))) return json({ ok: false, grund: "heute" });
     await store.set("b/" + an + "/geschenk_in/" + heute + "-" + nm + "/" + betrag, String(Date.now()));
     await store.set("x/geschenkt/" + an + "/" + Date.now() + "-" + nm, JSON.stringify({ von: nm, m: betrag }));
     const erfNeu = []; try { if ((await buch(store, nm)).filter(e => e.art === "schenken").length >= 10 && (await erfGib("SPENDABEL"))) erfNeu.push("SPENDABEL"); } catch (e) {}// 14.12.: „Spendabel“ – 10× verschenkt
-    return json({ ok: true, stand: st - betrag, erfNeu });
+    return json({ ok: true, stand: st - betrag, erfNeu, frei });
   }
   if (act === "klopf") {
     const an = String(d.an || "").toLowerCase().replace(/^@/, "");
