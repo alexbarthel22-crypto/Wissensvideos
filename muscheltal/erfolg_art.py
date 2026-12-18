@@ -139,12 +139,26 @@ def _farbe(k):
     for b, l, d, ks in KAT.values():
         if k in ks.split(): return b, l, d
     return '#ffd23f', '#fff6c4', '#a86a00'  # Besonderes/geheim: Gold
+# 19.12.: thematische Innenfarben (statt fast weißem Innenkreis): (hell, dunkler, Schlüsselwörter)
+THEMA = [
+ ('#bfe9ff', '#5fb8ec', 'TIEFSEE SEEBAER PENDLER PETRI FRUEHANGEL STURMFANG MEISTERANGLER ANGELMARA RIESENFANG WAL REGENBOGEN REUSE PETRIALLE'),
+ ('#a9b4f0', '#4a58b8', 'MOND NACHT MITTERNACHT NACHTEULE'),
+ ('#c9f0c0', '#6bc46a', 'SCHILD TIERFREUND REGENGANG GIESSEN BAUM WELTENBAUM LEBKUCHEN COZY'),
+ ('#ffe0a8', '#ffa24a', 'MARATHON HUEPFER BAECKER1 BAECKER2 BAECKER3 BAECKER4 BAECKER5 TORTENFAN NASCHKATZE NASCHDEALER PIZZA BRUCH'),
+ ('#d3c4ee', '#8d6cc4', 'STURM WETTERLEUCHT DUELLANT DUELLSERIE RACHE REKORD ALLROUNDER'),
+ ('#ffc9d9', '#ff86a8', 'NACHBAR FREUNDE7 FREUNDE30 SPENDABEL KLOPF HERZ BOTSCHAFTER LIVE GROSSHERZ FREUND DETEKTIV'),
+]
+def _thema(k, l, b):
+    for h, d, ks in THEMA:
+        if k in ks.split(): return h, d
+    return l, _mix(b, l, .5)
 def medaille(k, art):
     b, l, d = _farbe(k)
+    th, td = _thema(k, l, b)
     inner = art.replace('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">', '<svg x="19" y="19" width="62" height="62" viewBox="0 0 64 64">', 1)
     return ('<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>'
       f'<radialGradient id="a" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="{l}"/><stop offset=".5" stop-color="{b}"/><stop offset="1" stop-color="{d}"/></radialGradient>'
-      f'<radialGradient id="b" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="{l}"/></radialGradient></defs>'
+      f'<radialGradient id="b" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="{th}"/><stop offset="1" stop-color="{td}"/></radialGradient></defs>'
       f'<circle cx="50" cy="50" r="47" fill="url(#a)" stroke="{d}" stroke-width="3"/>'
       f'<circle cx="50" cy="50" r="42" fill="none" stroke="{d}" stroke-width="3" stroke-dasharray="1.6 2.2" opacity=".55"/>'
       f'<circle cx="50" cy="50" r="37" fill="url(#b)" stroke="{d}" stroke-width="2"/>' + inner +
