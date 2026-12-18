@@ -3021,6 +3021,7 @@ function advSilvLive(c,t,nl){const cols=['#ff3d5a','#ffd23f','#3ff0ff','#7dff5a'
  /* Feuerwerk: 5 Raketen versetzt, je 3,2 s Zyklus */for(let r=0;r<5;r++){const ph=((t/3.2)+r*.21)%1,cx=-60+r*30,cy=-105-(r%2)*14,col=cols[r%6];
   if(ph<.35){const u=ph/.35;c.strokeStyle=col;c.lineWidth=.8;c.beginPath();c.moveTo(cx,-18-(u-.06)*(-cy-18)*1);c.lineTo(cx,-18-u*(-cy-18));c.stroke();}
   else{const u=(ph-.35)/.65,R=6+u*30,al=Math.max(0,1-u);for(let k=0;k<18;k++){const a=k/18*Math.PI*2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R+u*u*14;c.fillStyle=col;c.globalAlpha=al;c.beginPath();c.arc(x,y,1.1*(1-u*.5),0,Math.PI*2);c.fill();}c.globalAlpha=1;}}
+ /* Funkenfontäne an der Stelle der früheren Pyramide */{const [fx,fy]=ADVPYR;for(let k=0;k<22;k++){const ph=(t*.9+k*.19)%1,a=-Math.PI/2+(hash(k,33)-.5)*1.5;c.fillStyle=['#ffd23f','#fff','#ff8ad8','#3ff0ff'][k%4];c.globalAlpha=1-ph;c.beginPath();c.arc(fx+Math.cos(a)*ph*14,fy-4+Math.sin(a)*ph*22+ph*ph*12,1,0,Math.PI*2);c.fill();}c.globalAlpha=1;c.fillStyle='#2a2f4a';c.fillRect(fx-3,fy-4,6,4);}
  /* Konfetti */for(let k=0;k<26;k++){const ph=(t*.25+k*.137)%1,x=-48+hash(k,71)*96+Math.sin(t+k)*3,y=-120+ph*130;c.fillStyle=cols[k%6];c.save();c.translate(x,y);c.rotate(t*3+k);c.fillRect(-.9,-.45,1.8,.9);c.restore();}}
 function advLive0(c){const X=0,Y=0,t=REDUCED?0:T,now=performance.now(),nl=nightLevel();
  if(SILV){advSilvLive(c,t,nl);return;}
@@ -3068,7 +3069,7 @@ const ADVKAR=[40,-46],ADVSL=[84,-103]/* 3.12.: weiter rechts – Rentiere stande
 /* Text passend in eine Box: füllt ca. 80 % der Breite, nie bis an den Rand */
 function advFit(c,t,x,y,w,px,col,max){c.font='900 '+px+'px '+FONT;const m=c.measureText(t).width||1;const f=Math.min((max||1.3),w*.8/m);c.font='900 '+(px*f).toFixed(2)+'px '+FONT;c.textAlign='center';c.textBaseline='middle';if(col)c.fillStyle=col;c.fillText(t,x,y);c.textBaseline='alphabetic';}
 /* Zuckerstangen-Tor mit Willkommens-Schild (lokale Koordinaten) – auch über der Figur nachgezeichnet, wenn sie dahinter steht */
-function advTor(c){const TW=TAU;{const y=ADVTOR;for(const s2 of[-1,1]){c.lineCap='round';c.lineWidth=3;c.strokeStyle='#fff';c.beginPath();c.moveTo(s2*13,y);c.lineTo(s2*13,y-22);c.stroke();c.strokeStyle='#e8433c';c.lineWidth=1.4;for(let k=0;k<6;k++){c.beginPath();c.moveTo(s2*13-1.4,y-k*3.6-.6);c.lineTo(s2*13+1.4,y-k*3.6-2.4);c.stroke();}}
+function advTor(c){const TW=TAU;{const y=ADVTOR;for(const s2 of[-1,1]){c.lineCap='round';c.lineWidth=3;c.strokeStyle=SILV?'#ffd23f':'#fff';c.beginPath();c.moveTo(s2*13,y);c.lineTo(s2*13,y-22);c.stroke();c.strokeStyle=SILV?'#ff5c8a':'#e8433c';c.lineWidth=1.4;for(let k=0;k<6;k++){c.beginPath();c.moveTo(s2*13-1.4,y-k*3.6-.6);c.lineTo(s2*13+1.4,y-k*3.6-2.4);c.stroke();}}
   c.fillStyle='#fff';c.beginPath();c.roundRect(-18,y-32,36,12,4);c.fill();c.strokeStyle='#e8433c';c.lineWidth=1;c.stroke();advFit(c,'WILLKOMMEN',0,y-27.6,34,4.2,'#c0262d');advFit(c,'AUF WINTER-HERZ',0,y-23.4,28,3,'#2f8a4a');
   c.fillStyle='#2f8a4a';for(let k=0;k<11;k++){c.beginPath();c.arc(-17.5+k*3.5,y-33+Math.sin(k)*.6,1.6,0,TW);c.fill();}for(let k=0;k<11;k+=2){c.fillStyle=XMB[k%5];c.beginPath();c.arc(-17.5+k*3.5,y-32.4,.6,0,TW);c.fill();}c.fillStyle='#e8433c';c.beginPath();c.arc(0,y-34,1.8,0,TW);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.arc(0,y-34,.7,0,TW);c.fill();c.lineCap='butt';}}
 function advWerk(c){const X=0,Y=0,nl=nightLevel(),TW=TAU;{const x0=X-46,y0=Y-126,w=92,h=40;c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x0+3,y0+h-2,w,6);c.fillStyle='#c0262d';c.fillRect(x0,y0+10,w,h-10);c.fillStyle='#fff';for(let k=0;k<9;k++)c.fillRect(x0+4+k*10,y0+10,2,h-10);
@@ -3103,7 +3104,7 @@ function advStall(c){const X=0,Y=0,nl=nightLevel(),TW=TAU;{const x0=X-74,y0=Y+58
   for(const [hx,hy] of[[x0-4,y0+28],[x0-1,y0+24.6],[x0+50,y0+28]]){c.fillStyle='#e0b94a';c.beginPath();c.roundRect(hx-3,hy-2.6,6,3.6,.8);c.fill();c.strokeStyle='#b8902a';c.lineWidth=.3;c.beginPath();c.moveTo(hx-3,hy-1);c.lineTo(hx+3,hy-1);c.stroke();c.fillStyle='#fff';c.fillRect(hx-3,hy-2.8,6,.7);}
   c.fillStyle='#2a1b12';c.fillRect(x0+46.6,y0+14,.6,8);c.fillStyle=nl>.4?'#ffe08a':'#fff6d8';c.fillRect(x0+45.8,y0+12.4,2.2,2);
   c.strokeStyle='#7a4a24';c.lineWidth=1;c.strokeRect(X-82,Y+90,64,28);for(let k=0;k<=8;k++){c.fillStyle='#7a4a24';c.fillRect(X-82+k*8-.4,Y+88,.8,4);}c.fillStyle='#d8b07a';c.fillRect(X-30,Y+108,8,5);c.fillStyle='#8a5a2b';c.beginPath();c.roundRect(X-31,Y+107,10,2,.6);c.fill();c.fillStyle='#e0b94a';for(let k=0;k<4;k++){c.beginPath();c.arc(X-29+k*2,Y+107,.9,Math.PI,0);c.fill();}c.fillStyle='#e8433c';c.beginPath();c.arc(X-28,Y+110.6,.5,0,TW);c.fill();}}
-function advBude(c,bx,by,nm,col){const nl=nightLevel(),TW=TAU;c.fillStyle='rgba(0,0,0,.12)';c.fillRect(bx-11,by,24,3);
+function advBude(c,bx,by,nm,col){if(SILV)nm=({'GLÜHPUNSCH':'SEKT','HEISSER KAKAO':'KRAPFEN'})[nm]||nm;const nl=nightLevel(),TW=TAU;c.fillStyle='rgba(0,0,0,.12)';c.fillRect(bx-11,by,24,3);
   c.fillStyle='#b07a45';c.fillRect(bx-10,by-10,20,10);c.strokeStyle='rgba(90,52,24,.45)';c.lineWidth=.25;for(let k=1;k<5;k++){c.beginPath();c.moveTo(bx-10+k*4,by-10);c.lineTo(bx-10+k*4,by);c.stroke();}
   c.fillStyle=nl>.4?'#ffcf7a':'#6b4420';c.fillRect(bx-8.4,by-9.4,16.8,5);
   c.fillStyle='#8a5a2b';c.fillRect(bx-8.4,by-7.4,16.8,.4);for(let k=0;k<4;k++){const mx=bx-7.6+k*2.6;c.fillStyle=k%2?'#fff':col;c.fillRect(mx,by-9,1.4,1.5);}
@@ -3143,7 +3144,7 @@ function advMehr0(c){const nl=nightLevel(),TW=TAU;
  // weitere Schneemänner
  for(const [x,y] of ADVSM.slice(1))advSchneemann(c,x,y,.9);
  // Schlitten des Weihnachtsmanns mit Rentieren neben der Werkstatt
- {const [x,y]=ADVSL;c.fillStyle='#c0262d';c.beginPath();c.moveTo(x-6,y);c.lineTo(x+10,y);c.quadraticCurveTo(x+14,y,x+12,y-8);c.lineTo(x+8,y-8);c.lineTo(x+8,y-4);c.lineTo(x-6,y-4);c.closePath();c.fill();c.strokeStyle='#ffd23f';c.lineWidth=.8;c.beginPath();c.moveTo(x-8,y+1.4);c.lineTo(x+12,y+1.4);c.quadraticCurveTo(x+15,y+1.4,x+14,y-1);c.stroke();
+ if(!SILV){const [x,y]=ADVSL;c.fillStyle='#c0262d';c.beginPath();c.moveTo(x-6,y);c.lineTo(x+10,y);c.quadraticCurveTo(x+14,y,x+12,y-8);c.lineTo(x+8,y-8);c.lineTo(x+8,y-4);c.lineTo(x-6,y-4);c.closePath();c.fill();c.strokeStyle='#ffd23f';c.lineWidth=.8;c.beginPath();c.moveTo(x-8,y+1.4);c.lineTo(x+12,y+1.4);c.quadraticCurveTo(x+15,y+1.4,x+14,y-1);c.stroke();
   for(const [gx,col] of[[-3,'#2fb3a0'],[1,'#ffd23f'],[5,'#9b6bff']]){c.fillStyle=col;c.fillRect(x+gx-1.6,y-8,3.2,4);}c.fillStyle='#e8433c';c.fillRect(x-.6,y-11,3,3);
   c.strokeStyle='#7a4a24';c.lineWidth=.3;c.beginPath();c.moveTo(x-6,y-2.4);c.lineTo(x-12.5,y-5.4);c.moveTo(x-6,y-2.4);c.lineTo(x-24.5,y-5.4);c.stroke();for(const k of[1,0])advRentier(c,x-13-k*12,y+1,-1,0);/* Zügel hinter den Tieren, Tiere mit Abstand hintereinander */}
  // Eiszapfen an der Werkstatt
@@ -3225,7 +3226,7 @@ function advMehrLive2(c){const t=REDUCED?0:T,nl=nightLevel();
  for(const [x,y,t2] of ADVKUE)if(t2===0)for(let k=0;k<3;k++)xmB(Math.sin(t*3+x+k)>-.2?XMB[(k+Math.round(y))%5]:'rgba(90,90,90,.5)',x+(k-1)*2,y-3-k*2.6,.45);
  xmFlush(c);
  // Weihnachtspyramide dreht sich
- {const [x,y]=ADVPYR,a=t*.9;c.fillStyle='#b07a45';for(const [yy,w] of[[-2,6],[-7,5],[-12,4]]){c.fillRect(x-w,y+yy-.6,w*2,1.2);}c.fillRect(x-.4,y-18,.8,18);
+ if(!SILV){const [x,y]=ADVPYR,a=t*.9;c.fillStyle='#b07a45';for(const [yy,w] of[[-2,6],[-7,5],[-12,4]]){c.fillRect(x-w,y+yy-.6,w*2,1.2);}c.fillRect(x-.4,y-18,.8,18);
   for(let k=0;k<4;k++){const b=a+k/4*TAU,dx=Math.cos(b)*4.4,front=Math.sin(b)>0;c.fillStyle=front?['#c0262d','#2f8a4a','#ffd23f','#3fa0e8'][k]:'rgba(120,80,40,.5)';c.fillRect(x+dx-1,y-6.4,2,4);c.fillStyle=front?'#fff':'rgba(200,200,200,.5)';c.beginPath();c.arc(x+dx*.8,y-9.4,.9,0,TAU);c.fill();}
   c.fillStyle='#8a4f22';for(let k=0;k<5;k++){const b=a*1.6+k/5*TAU;c.save();c.translate(x,y-18.6);c.rotate(b);c.fillRect(-.3,0,5,.8);c.restore();}
   for(const s2 of[-6,-2,2,6]){c.fillStyle='#fff6d8';c.fillRect(x+s2-.4,y-2.6,.8,1.8);c.fillStyle=Math.sin(t*9+s2)>0?'#ffd23f':'#ff9a2a';c.beginPath();c.ellipse(x+s2,y-3.2,.4,.7,0,0,TAU);c.fill();}}
