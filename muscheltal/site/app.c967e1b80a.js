@@ -7783,6 +7783,8 @@ heroPass();addEventListener('resize',heroPass);setInterval(heroPass,800);
 beiSicht('lrbox',()=>{lrKasten();setInterval(()=>{if(!document.hidden)lrKasten();},120000);});
 beiSicht('rangbox',()=>{rangKasten();setInterval(()=>{if(!document.hidden)rangKasten();},120000);});
 
+/* 19.12.: einmal pro neuem Tag nach dem Laden kurz melden, wenn etwas vor der eigenen Hütte liegt (Tagesgeschenk, Pakete) */
+{let n=0;const iv=setInterval(()=>{if(++n>40){clearInterval(iv);return;}try{if(!mkClaim()||!MK.d||!mkMe())return;clearInterval(iv);const d=berlin(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(localStorage.getItem('mt-hinweis-huette')===k)return;if(gsPos()||paketPos()){localStorage.setItem('mt-hinweis-huette',k);mkToast('🎁 Vor deiner Hütte liegt etwas für dich!');}}catch(e){}},1500);}
 liveText();loadWx();setInterval(liveText,15000);setInterval(loadWx,15*60e3);
 addEventListener('resize',()=>{resize();});resize(1);// erstes Bild erst, wenn die Kamera steht (unten) – spart beim Start eine komplette Karte
 // Kartenfläche ändert ihre Größe auch ohne Fenster-Resize (Schriften, Leisten, Safari/macOS) → sonst wird das Bild verzerrt/gestreckt
