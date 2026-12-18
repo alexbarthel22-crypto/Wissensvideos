@@ -98,6 +98,7 @@ section>h2{font-size:28px;margin-bottom:14px}
 .mpx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:30px;font-weight:900;line-height:1;cursor:pointer}
 /* 12.12.: Das × überlappt nie Inhalt – oben eine eigene Zeile fürs ×, Überschriften neben einem × lassen rechts/links Platz */
 .mpc{padding-top:46px}.sugg:empty{display:none}.mpx{top:7px;right:9px;width:34px;height:34px;display:grid;place-items:center}
+/* 18.12.: Schließen-X bleibt oben rechts sichtbar, auch wenn man im Fenster weit runtergescrollt hat */.mpc>.mpx{position:sticky;top:-42px;right:auto;float:right;margin:-39px -9px 0 0;z-index:30;background:var(--sand);border-radius:50%;box-shadow:0 0 0 2px var(--ink)}
 .mkx~h2,.mkx~h3,.mkx+.grip+h3{padding-left:44px;padding-right:44px}
 .mpc input{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-radius:14px;padding:12px 14px;font:800 17px inherit;font-family:inherit}
 .mpcard{position:relative;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#fffaf0;box-shadow:5px 5px 0 var(--ink)}
