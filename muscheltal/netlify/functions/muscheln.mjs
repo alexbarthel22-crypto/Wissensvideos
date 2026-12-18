@@ -839,7 +839,7 @@ export default async (req) => {
     if ((k === "REGENGANG" || k === "COZY") && !(process.env.RB_TEST === "1" && d.test) && !bedingungOk("regen", await wetterJetzt(), 0)) return json({ ok: false, grund: "wetter" });// Pfützen-Pirat: nur bei echtem Regen
     return json({ ok: await setze("erf", k, 10) });
   }
-  // Tresor des Schöpfers (Schlossinsel): einmalige Verlosung je Name – 3, 5, 7 oder 10 Muscheln (je 25 %)
+  // Tresor des Schöpfers (Schlossinsel): einmalige Verlosung je Name – 1 bis 12 Muscheln (10–12 mit halber Wahrscheinlichkeit)
   // Geheimcode aus einem TikTok-Video: gilt nur an den angegebenen Tagen, je Name einmal; höchstens 10 Versuche pro Tag
   if (act === "code") {
     const k = String(d.code || "").toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, "").slice(0, 30);
@@ -859,7 +859,7 @@ export default async (req) => {
     const pre = "b/" + nm + "/tresor/einmal/";
     const L = (await store.list({ prefix: pre })).blobs;
     if (L.length) return json({ ok: false, betrag: Number(L[0].key.slice(pre.length)) || 0 });
-    const betrag = [3, 5, 7, 10][crypto.getRandomValues(new Uint32Array(1))[0] % 4];
+    /* 18.12.: 1–12 Muscheln; 10–12 seltener (halbe Chance) */ const W = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(v => [v, v >= 10 ? 1 : 2]), SW = W.reduce((x, y) => x + y[1], 0); let rz = crypto.getRandomValues(new Uint32Array(1))[0] % SW, betrag = 1; for (const [v, w] of W) { if (rz < w) { betrag = v; break; } rz -= w; }
     await store.set(pre + betrag, String(Date.now()));
     return json({ ok: true, betrag });
   }

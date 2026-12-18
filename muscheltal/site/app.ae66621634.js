@@ -6200,7 +6200,7 @@ function tresorAt(wx,wy){if(cam.z*S<=6)return false;const x=SCH.x+62,y=SCH.y+52;
 async function tresorTap(){if(!mkClaim()){mkSperre();return;}const c=mkClaim(),TK='mt-tresor-'+c.n;let alt=null;try{alt=localStorage.getItem(TK);}catch(e){}
  if(alt){popup('<div class="big">🔒</div><h2>Tresor schon geöffnet</h2><p>Du hast dich bereits am Tresor des Schöpfers bedient'+(+alt?' und <b>'+alt+' 🐚</b> gewonnen':'')+'. Das geht nur ein einziges Mal.</p>');return;}
  popup('<div class="trs"><div class="trsb">🔐</div><h2>Der Tresor des Schöpfers</h2><p>Ein einziges Mal darfst du dir etwas aus dem Tresor des Schöpfers nehmen. Viel Glück! 🍀</p><div class="trsw" id="trsw"><span>?</span></div><button class="cbtn hot" type="button" id="trsgo">🎲 Tresor öffnen</button></div>');
- $('trsgo').onclick=async()=>{const b=$('trsgo');b.disabled=true;b.textContent='🎲 Der Tresor dreht …';const w=$('trsw'),V=[3,5,7,10],t0=performance.now(),D=5000;let res=null,fertig=false;
+ $('trsgo').onclick=async()=>{const b=$('trsgo');b.disabled=true;b.textContent='🎲 Der Tresor dreht …';const w=$('trsw'),V=[1,2,3,4,5,6,7,8,9,10,11,12],t0=performance.now(),D=5000;let res=null,fertig=false;
   let got=false;mk('tresor').then(d=>{res=d;got=true;}).catch(()=>{got=true;});let i=0,last=0;
   const tick=n=>{const k=(n-t0)/D,iv=60+Math.pow(Math.min(1,k),2.2)*520;if(n-last>=iv){last=n;i++;w.innerHTML='<span>'+V[i%4]+' 🐚</span>';w.classList.remove('trsp');void w.offsetWidth;w.classList.add('trsp');}
    if(k<1||!got)return requestAnimationFrame(tick);fertig=true;
