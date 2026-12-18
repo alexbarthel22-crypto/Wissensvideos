@@ -102,6 +102,11 @@ async function echtgeld(tageN) {
   return E;
 }
 let AKTR = null;
+/* 19.12.: Golden-Pearl-Ranglisten (aktuelle Wertung, je Spiel Top 10) */
+async function gpRang() { const st = getStore({ name: "muscheln", consistency: "strong" }), K = await liste(st, "x/spiel/"), W = [...new Set(K.map(k => k.split("/")[2]))].sort(), w = W.pop(), out = { woche: w || "", spiele: {} }; if (!w) return out;
+  for (const sp of ["taucher", "turm", "memory", "krebs"]) { const L = []; for (const k of K.filter(k => k.startsWith("x/spiel/" + w + "/" + sp + "/"))) { try { const v = JSON.parse((await st.get(k)) || "null"); if (v) L.push({ n: "@" + k.split("/").pop(), s: v.s, t: v.t }); } catch (e) {} } L.sort((a, b) => (sp === "memory" ? a.s - b.s : b.s - a.s) || a.t - b.t); out.spiele[sp] = L.slice(0, 10).map(({ n, s }) => ({ n, s })); }
+  return out; }
+
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
   const claimed = new Map(); for (const k of await liste(st, "c/")) claimed.set(k.slice(2), null);
@@ -158,7 +163,7 @@ export default async (req) => {
   const out = { tage: [], gesamt: null };
   const alle = [];
   const tagListe = []; for (let i = tageN - 1; i >= 0; i--) tagListe.push(tag(Date.now() - i * 864e5));
-  const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN)]) : null;// läuft gleichzeitig mit den Tagen
+  const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN), gpRang()]) : null;// läuft gleichzeitig mit den Tagen
   const ergeb = await Promise.all(tagListe.map(async d => {
     if (d !== heute) { const c = await store.get("agg/" + d); if (c) return JSON.parse(c); }
     else if (HEUTE.d === d && Date.now() - HEUTE.t < 60000) return HEUTE.A;// heutige Summe 60 s wiederverwenden
@@ -173,7 +178,7 @@ export default async (req) => {
   for (const A of alle) { G.sitzungen += A.sitzungen; G.sicht += A.sicht; G.kurz += A.kurz; G.lang += A.lang; G.konto += A.konto; G.aktiv += A.aktiv || 0; for (const k of ["geraet", "quelle", "bereiche", "ereignisse", "orte", "heat", "ende", "endeNach", "endeLetzt", "zoom", "trichter", "premium", "seiten"]) add(G[k], A[k] || {}); A.stunden.forEach((v, i) => G.stunden[i] += v); (A.endeStunde || []).forEach((v, i) => G.endeStunde[i] += v); }
   G.dauerSchnitt = G.sitzungen ? Math.round(G.sicht / G.sitzungen) : 0;
   out.gesamt = G;
-  if (sp) { const [a, b] = await sp; out.spieler = a; out.echtgeld = b; out.aktivReihe = AKTR; }
+  if (sp) { const [a, b, gp] = await sp; out.spieler = a; out.echtgeld = b; out.gpRang = gp; out.aktivReihe = AKTR; }
   // Aufräumen laut Datenschutzerklärung: Einzelwerte älter als 14 Monate löschen (Tagessummen "agg/" bleiben)
   if (AUFR !== heute) { AUFR = heute; const mk = "x/aufgeraeumt/" + heute; if (!(await store.get(mk))) { await store.set(mk, "1"); for (let i = 425; i < 455; i++) for (const k of await liste(store, "s/" + tag(Date.now() - i * 864e5) + "/")) await store.delete(k); } }// 10.12.: nur 1× am Tag statt bei jedem Aufruf
   return json(out);
