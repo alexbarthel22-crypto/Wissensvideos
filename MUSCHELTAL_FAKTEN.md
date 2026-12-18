@@ -1142,3 +1142,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Sammeln: Fisch-Album mit 9 Seltenheiten (Gewöhnlich → Kosmisch: Stiefel … Sternenfisch), „über 40 Fänge“, manche nur nachts/Regen/Sturm; Erfolge „50+“, Stufen Bronze–Diamant, je Stufe +10 🐚 (Beispiele Seebär, Angel-Marathon, Meisterbäcker, Tierfreund).
 - Verlosung (Python `secrets`, 944 Bewohner ohne Job/Amt/Wohnort und ohne frühere Gewinner): **Leitung Hotel Sandkorn @benjiweimerskirc** („Benji“, 1:523; neu gelost am 17.12., weil @user7625525373180 keinen Namen hat – @user7625525373180 hat damit KEINEN Job), Überraschungs-Verlosungen **Team CocoCare @jj8090.30** (1:492), **Team Föhn & Flut @litreally_nightwing** (0:320). → Homepage: in `insel.json` eintragen (noch offen).
 - Aufruf: Gebäude-/Ideenwünsche vor dem Spielstart in die Kommentare.
+
+- **Wettervorhersage (18.12.):** Antippen der Live-Anzeige oben rechts öffnet 3-Tage-Vorhersage (heute + 2 Tage, echte Open-Meteo-Daten über `/api/wetter`, Ort wird nicht genannt, „★ besonders“ bei Gewitter/Schnee/Nebel/Starkregen/Eisregen).
+- **Golden-Pearl-Wertung zum Start (18.12.):** `spWoche` liefert vom 20.12. 00:00 bis So 27.12. 20:00 (Berlin) einen festen Wochenschlüssel → erste Wertung läuft 1 Woche länger, danach wöchentlich (So 20 Uhr). Hinweistext im Spiel-Menü ist bis dahin ergänzt.
+- **Nebel (18.12.):** Nebelschleier wird nach Figuren/Vordergrund-Gebäuden gezeichnet und ist dezenter (kein Aufleuchten hinter Gebäuden).
