@@ -7556,7 +7556,7 @@ function mkZiel2(id){const geb=t=>GEB.find(g=>g.typ===t);
  if(id==='goldhuette'){if(!GOLD||!GOLD.v.open)return null;return mkNah(GOLD.x,GOLD.y+5.6,{r:6});}/* direkt vor der Tür (Füße +10) */
  if(id==='anleger'){const g=STEGE.find(g=>g.th==='kokos');if(!g)return null;const [x,y]=g.pt(g.L-7,0);return mkNah(x,y-4.4,{r:6});}
  if(id==='feuer')return mkNah(KOKV.x,KOKV.y+20,{r:7});
- if(id==='gpearl')return KOKV.open?{x:GP.X,y:GP.Y+20,r:18}:null;
+ if(id==='gpearl'){if(!KOKV.open)return null;const e=gpEingang();return{x:e.x,y:e.y,r:5};}/* 19.12.: Navi endet direkt vor der Tür */
  if(id==='pearl')return KOKV.open?{x:GP.X,y:GP.Y+34,r:7}:null;
  if(id==='yacht'){if(!mkZiel2.yt){const Y=YACHT,a=Math.atan2(Y.cy-MAIN.y,Y.cx-MAIN.x);let d=Math.hypot(Y.cx-MAIN.x,Y.cy-MAIN.y),x=Y.cx,y=Y.cy;while(d>0&&!canWalk(x,y)){d-=2;x=MAIN.x+Math.cos(a)*d;y=MAIN.y+Math.sin(a)*d;}mkZiel2.yt={x,y,r:9};}return mkZiel2.yt;}
  if(id==='villa'){const g=geb('villa');return g&&mkNah(g.cx,g.y1+3,{r:8,g});}

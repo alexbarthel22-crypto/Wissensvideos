@@ -80,6 +80,7 @@ section>h2{font-size:28px;margin-bottom:14px}
 .chip.sun{background:var(--sun)}
 .chip.mpb{background:var(--lagoon);color:#fff}
 .mp{position:fixed;inset:0;z-index:85;background:rgba(8,40,60,.55);display:grid;place-items:center;padding:16px}
+/* 19.12.: iPhone/Safari – 100vh ist dort höher als der sichtbare Bereich (Adressleiste) → dvh/-webkit-fill-available, Fenster samt X bleibt komplett sichtbar */@supports (height:100dvh){.mp{height:100dvh;inset:0 0 auto 0}.mpc{max-height:calc(100dvh - 32px)!important}}@supports not (height:100dvh){.mp{height:-webkit-fill-available}.mpc{max-height:calc(100% - 8px)!important}}
 .mp[hidden]{display:none}
 .findbar input.qblink{animation:qblink .8s ease-in-out 3}@keyframes qblink{50%{box-shadow:0 0 0 5px #ffd23f}}
 .clm .clmn,.clmn{display:inline-block;vertical-align:middle;line-height:1.25;position:relative;top:-2px;background:#ffd23f;color:#2a1b12!important;font-size:inherit!important;font-weight:900!important;border:2.5px solid #2a1b12;border-radius:10px;padding:1px 8px;margin:2px 1px;box-shadow:0 2px 0 #2a1b12;white-space:nowrap}
@@ -8149,7 +8150,7 @@ function mkZiel2(id){const geb=t=>GEB.find(g=>g.typ===t);
  if(id==='goldhuette'){if(!GOLD||!GOLD.v.open)return null;return mkNah(GOLD.x,GOLD.y+5.6,{r:6});}/* direkt vor der Tür (Füße +10) */
  if(id==='anleger'){const g=STEGE.find(g=>g.th==='kokos');if(!g)return null;const [x,y]=g.pt(g.L-7,0);return mkNah(x,y-4.4,{r:6});}
  if(id==='feuer')return mkNah(KOKV.x,KOKV.y+20,{r:7});
- if(id==='gpearl')return KOKV.open?{x:GP.X,y:GP.Y+20,r:18}:null;
+ if(id==='gpearl'){if(!KOKV.open)return null;const e=gpEingang();return{x:e.x,y:e.y,r:5};}/* 19.12.: Navi endet direkt vor der Tür */
  if(id==='pearl')return KOKV.open?{x:GP.X,y:GP.Y+34,r:7}:null;
  if(id==='yacht'){if(!mkZiel2.yt){const Y=YACHT,a=Math.atan2(Y.cy-MAIN.y,Y.cx-MAIN.x);let d=Math.hypot(Y.cx-MAIN.x,Y.cy-MAIN.y),x=Y.cx,y=Y.cy;while(d>0&&!canWalk(x,y)){d-=2;x=MAIN.x+Math.cos(a)*d;y=MAIN.y+Math.sin(a)*d;}mkZiel2.yt={x,y,r:9};}return mkZiel2.yt;}
  if(id==='villa'){const g=geb('villa');return g&&mkNah(g.cx,g.y1+3,{r:8,g});}
