@@ -1,0 +1,1263 @@
+{
+ "duration": 43.958333333333336,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "ICH",
+     "spoken": "ICH",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.43333333333333335
+    },
+    {
+     "display": "BIN",
+     "spoken": "BIN",
+     "color": null,
+     "group": 0,
+     "start": 0.43333333333333335,
+     "end": 0.8666666666666667
+    },
+    {
+     "display": "PLEITE!",
+     "spoken": "PLEITE!",
+     "color": null,
+     "group": 0,
+     "start": 0.8666666666666667,
+     "end": 1.7333333333333334
+    }
+   ],
+   "spoken": "[shouting] ICH BIN PLEITE!",
+   "start": 0.0,
+   "end": 1.7333333333333334
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Ich",
+     "spoken": "Ich",
+     "color": null,
+     "group": 0,
+     "start": 1.9166666666666665,
+     "end": 2.106666666666667
+    },
+    {
+     "display": "hab",
+     "spoken": "hab",
+     "color": null,
+     "group": 0,
+     "start": 2.106666666666667,
+     "end": 2.2966666666666664
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 0,
+     "start": 2.2966666666666664,
+     "end": 2.4933333333333336
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 2.4933333333333336,
+     "end": 2.859166666666667
+    },
+    {
+     "display": "ganze",
+     "spoken": "ganze",
+     "color": null,
+     "group": 0,
+     "start": 2.859166666666667,
+     "end": 3.2325
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 3.2325,
+     "end": 3.605
+    },
+    {
+     "display": "gekauft!",
+     "spoken": "gekauft!",
+     "color": null,
+     "group": 0,
+     "start": 3.605,
+     "end": 3.9916666666666667
+    }
+   ],
+   "spoken": "[shocked] Ich hab euch eine ganze Insel gekauft!",
+   "start": 1.9166666666666665,
+   "end": 3.9916666666666667
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Jeder,",
+     "spoken": "Jeder,",
+     "color": null,
+     "group": 0,
+     "start": 4.175,
+     "end": 4.5024999999999995
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 4.5024999999999995,
+     "end": 4.6691666666666665
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 4.6691666666666665,
+     "end": 4.835833333333333
+    },
+    {
+     "display": "folgt,",
+     "spoken": "folgt,",
+     "color": null,
+     "group": 0,
+     "start": 4.835833333333333,
+     "end": 5.015
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 0,
+     "start": 5.015,
+     "end": 5.354166666666667
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 5.354166666666667,
+     "end": 5.5275
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 5.5275,
+     "end": 5.694166666666667
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": null,
+     "group": 0,
+     "start": 5.694166666666667,
+     "end": 6.1825
+    },
+    {
+     "display": "Haus",
+     "spoken": "Haus",
+     "color": null,
+     "group": 0,
+     "start": 6.1825,
+     "end": 6.355
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 6.355,
+     "end": 6.5225
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 0,
+     "start": 6.5225,
+     "end": 6.855833333333334
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": null,
+     "group": 0,
+     "start": 6.855833333333334,
+     "end": 7.183333333333333
+    }
+   ],
+   "spoken": "Jeder, der mir folgt, bekommt hier ein eigenes Haus mit seinem Namen!",
+   "start": 4.175,
+   "end": 7.183333333333333
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 7.366666666666667,
+     "end": 7.543333333333333
+    },
+    {
+     "display": "am",
+     "spoken": "am",
+     "color": null,
+     "group": 0,
+     "start": 7.543333333333333,
+     "end": 7.713333333333334
+    },
+    {
+     "display": "Sonntag",
+     "spoken": "Sonntag",
+     "color": null,
+     "group": 0,
+     "start": 7.713333333333334,
+     "end": 8.0725
+    },
+    {
+     "display": "um",
+     "spoken": "um",
+     "color": null,
+     "group": 0,
+     "start": 8.0725,
+     "end": 8.2425
+    },
+    {
+     "display": "fünfzehn",
+     "spoken": "fünfzehn",
+     "color": null,
+     "group": 0,
+     "start": 8.2425,
+     "end": 8.608333333333334
+    },
+    {
+     "display": "Uhr",
+     "spoken": "Uhr",
+     "color": null,
+     "group": 0,
+     "start": 8.608333333333334,
+     "end": 8.784166666666668
+    },
+    {
+     "display": "startet",
+     "spoken": "startet",
+     "color": null,
+     "group": 0,
+     "start": 8.784166666666668,
+     "end": 9.143333333333333
+    },
+    {
+     "display": "hier",
+     "spoken": "hier",
+     "color": null,
+     "group": 0,
+     "start": 9.143333333333333,
+     "end": 9.325833333333334
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 9.325833333333334,
+     "end": 9.502500000000001
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": null,
+     "group": 0,
+     "start": 9.502500000000001,
+     "end": 9.691666666666668
+    }
+   ],
+   "spoken": "Und am Sonntag um fünfzehn Uhr startet hier das Spiel!",
+   "start": 7.366666666666667,
+   "end": 9.691666666666668
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 9.875,
+     "end": 10.163333333333334
+    },
+    {
+     "display": "da",
+     "spoken": "da",
+     "color": null,
+     "group": 0,
+     "start": 10.163333333333334,
+     "end": 10.440833333333334
+    },
+    {
+     "display": "geht's",
+     "spoken": "geht's",
+     "color": null,
+     "group": 0,
+     "start": 10.440833333333334,
+     "end": 10.75
+    },
+    {
+     "display": "ums",
+     "spoken": "ums",
+     "color": null,
+     "group": 0,
+     "start": 10.75,
+     "end": 11.038333333333334
+    },
+    {
+     "display": "Sammeln!",
+     "spoken": "Sammeln!",
+     "color": null,
+     "group": 0,
+     "start": 11.038333333333334,
+     "end": 11.625
+    }
+   ],
+   "spoken": "Und da geht's ums Sammeln!",
+   "start": 9.875,
+   "end": 11.625
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Beim",
+     "spoken": "Beim",
+     "color": null,
+     "group": 0,
+     "start": 11.808333333333334,
+     "end": 11.968333333333334
+    },
+    {
+     "display": "Angeln",
+     "spoken": "Angeln",
+     "color": null,
+     "group": 0,
+     "start": 11.968333333333334,
+     "end": 12.278333333333334
+    },
+    {
+     "display": "gibt's",
+     "spoken": "gibt's",
+     "color": null,
+     "group": 0,
+     "start": 12.278333333333334,
+     "end": 12.444166666666668
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 12.444166666666668,
+     "end": 12.742500000000001
+    },
+    {
+     "display": "vierzig",
+     "spoken": "vierzig",
+     "color": null,
+     "group": 0,
+     "start": 12.742500000000001,
+     "end": 13.057500000000001
+    },
+    {
+     "display": "Fänge",
+     "spoken": "Fänge",
+     "color": null,
+     "group": 0,
+     "start": 13.057500000000001,
+     "end": 13.361666666666666
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 13.361666666666666,
+     "end": 13.5
+    },
+    {
+     "display": "vom",
+     "spoken": "vom",
+     "color": null,
+     "group": 0,
+     "start": 13.625000000000002,
+     "end": 13.814166666666669
+    },
+    {
+     "display": "alten",
+     "spoken": "alten",
+     "color": null,
+     "group": 0,
+     "start": 13.814166666666669,
+     "end": 14.184999999999999
+    },
+    {
+     "display": "Stiefel",
+     "spoken": "Stiefel",
+     "color": null,
+     "group": 0,
+     "start": 14.184999999999999,
+     "end": 14.570000000000002
+    },
+    {
+     "display": "bis",
+     "spoken": "bis",
+     "color": null,
+     "group": 0,
+     "start": 14.570000000000002,
+     "end": 14.758333333333335
+    },
+    {
+     "display": "zum",
+     "spoken": "zum",
+     "color": null,
+     "group": 0,
+     "start": 14.758333333333335,
+     "end": 14.947500000000002
+    },
+    {
+     "display": "kosmischen",
+     "spoken": "kosmischen",
+     "color": null,
+     "group": 0,
+     "start": 14.947500000000002,
+     "end": 15.520833333333334
+    },
+    {
+     "display": "Sternenfisch!",
+     "spoken": "Sternenfisch!",
+     "color": null,
+     "group": 0,
+     "start": 15.520833333333334,
+     "end": 16.108333333333334
+    }
+   ],
+   "spoken": "Beim Angeln gibt's über vierzig Fänge – vom alten Stiefel bis zum kosmischen Sternenfisch!",
+   "start": 11.808333333333334,
+   "end": 16.108333333333334
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Manche",
+     "spoken": "Manche",
+     "color": null,
+     "group": 0,
+     "start": 16.291666666666668,
+     "end": 16.63
+    },
+    {
+     "display": "beißen",
+     "spoken": "beißen",
+     "color": null,
+     "group": 0,
+     "start": 16.63,
+     "end": 16.968333333333334
+    },
+    {
+     "display": "nur",
+     "spoken": "nur",
+     "color": null,
+     "group": 0,
+     "start": 16.968333333333334,
+     "end": 17.137500000000003
+    },
+    {
+     "display": "nachts,",
+     "spoken": "nachts,",
+     "color": null,
+     "group": 0,
+     "start": 17.137500000000003,
+     "end": 17.325
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 17.450000000000003,
+     "end": 17.6375
+    },
+    {
+     "display": "Regen",
+     "spoken": "Regen",
+     "color": null,
+     "group": 0,
+     "start": 17.6375,
+     "end": 18.006666666666668
+    },
+    {
+     "display": "oder",
+     "spoken": "oder",
+     "color": null,
+     "group": 0,
+     "start": 18.006666666666668,
+     "end": 18.36916666666667
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 18.36916666666667,
+     "end": 18.55666666666667
+    },
+    {
+     "display": "Sturm!",
+     "spoken": "Sturm!",
+     "color": null,
+     "group": 0,
+     "start": 18.55666666666667,
+     "end": 18.758333333333336
+    }
+   ],
+   "spoken": "Manche beißen nur nachts, bei Regen oder bei Sturm!",
+   "start": 16.291666666666668,
+   "end": 18.758333333333336
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Dazu",
+     "spoken": "Dazu",
+     "color": null,
+     "group": 0,
+     "start": 18.941666666666666,
+     "end": 19.242500000000003
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 19.242500000000003,
+     "end": 19.544166666666666
+    },
+    {
+     "display": "fünfzig",
+     "spoken": "fünfzig",
+     "color": null,
+     "group": 0,
+     "start": 19.544166666666666,
+     "end": 19.861666666666668
+    },
+    {
+     "display": "Erfolge",
+     "spoken": "Erfolge",
+     "color": null,
+     "group": 0,
+     "start": 19.861666666666668,
+     "end": 20.319166666666668
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 20.319166666666668,
+     "end": 20.458333333333336
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 0,
+     "start": 20.583333333333332,
+     "end": 20.830833333333334
+    },
+    {
+     "display": "Bronze",
+     "spoken": "Bronze",
+     "color": null,
+     "group": 0,
+     "start": 20.830833333333334,
+     "end": 21.325
+    },
+    {
+     "display": "bis",
+     "spoken": "bis",
+     "color": null,
+     "group": 0,
+     "start": 21.325,
+     "end": 21.571666666666665
+    },
+    {
+     "display": "Diamant!",
+     "spoken": "Diamant!",
+     "color": null,
+     "group": 0,
+     "start": 21.571666666666665,
+     "end": 22.075
+    }
+   ],
+   "spoken": "Dazu über fünfzig Erfolge – von Bronze bis Diamant!",
+   "start": 18.941666666666666,
+   "end": 22.075
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 22.258333333333336,
+     "end": 22.410833333333336
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 22.410833333333336,
+     "end": 22.573333333333334
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 22.573333333333334,
+     "end": 22.725833333333334
+    },
+    {
+     "display": "versprochene",
+     "spoken": "versprochene",
+     "color": null,
+     "group": 0,
+     "start": 22.725833333333334,
+     "end": 23.335
+    },
+    {
+     "display": "Verlosung!",
+     "spoken": "Verlosung!",
+     "color": null,
+     "group": 0,
+     "start": 23.335,
+     "end": 23.791666666666668
+    }
+   ],
+   "spoken": "Und jetzt die versprochene Verlosung!",
+   "start": 22.258333333333336,
+   "end": 23.791666666666668
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 23.975,
+     "end": 24.16166666666667
+    },
+    {
+     "display": "Leitung",
+     "spoken": "Leitung",
+     "color": null,
+     "group": 0,
+     "start": 24.16166666666667,
+     "end": 24.5425
+    },
+    {
+     "display": "vom",
+     "spoken": "vom",
+     "color": null,
+     "group": 0,
+     "start": 24.5425,
+     "end": 24.729166666666668
+    },
+    {
+     "display": "Fünf-Sterne-Hotel",
+     "spoken": "Fünf-Sterne-Hotel",
+     "color": null,
+     "group": 0,
+     "start": 24.729166666666668,
+     "end": 25.664166666666667
+    },
+    {
+     "display": "Sandkorn",
+     "spoken": "Sandkorn",
+     "color": null,
+     "group": 0,
+     "start": 25.664166666666667,
+     "end": 26.050833333333333
+    },
+    {
+     "display": "geht",
+     "spoken": "geht",
+     "color": null,
+     "group": 0,
+     "start": 26.050833333333333,
+     "end": 26.244166666666665
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 0,
+     "start": 26.244166666666665,
+     "end": 26.425
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 26.425,
+     "end": 26.59166666666667
+    }
+   ],
+   "spoken": "Die Leitung vom Fünf-Sterne-Hotel Sandkorn geht an …",
+   "start": 23.975,
+   "end": 26.59166666666667
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Glückwunsch,",
+     "spoken": "Glückwunsch,",
+     "color": null,
+     "group": 0,
+     "start": 26.775000000000002,
+     "end": 27.2175
+    },
+    {
+     "display": "Benji!",
+     "spoken": "Benji!",
+     "color": null,
+     "group": 0,
+     "start": 27.2175,
+     "end": 27.616666666666667
+    }
+   ],
+   "spoken": "Glückwunsch, Benji!",
+   "start": 26.775000000000002,
+   "end": 27.616666666666667
+  },
+  {
+   "scene": "s01",
+   "id": "L12",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 27.8,
+     "end": 27.9325
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 27.9325,
+     "end": 28.187500000000004
+    },
+    {
+     "display": "Überraschung:",
+     "spoken": "Überraschung:",
+     "color": null,
+     "group": 0,
+     "start": 28.187500000000004,
+     "end": 28.71666666666667
+    },
+    {
+     "display": "Team",
+     "spoken": "Team",
+     "color": null,
+     "group": 0,
+     "start": 28.84166666666667,
+     "end": 29.02416666666667
+    },
+    {
+     "display": "CocoCare",
+     "spoken": "CocoCare",
+     "color": null,
+     "group": 0,
+     "start": 29.02416666666667,
+     "end": 29.705833333333334
+    },
+    {
+     "display": "geht",
+     "spoken": "geht",
+     "color": null,
+     "group": 0,
+     "start": 29.705833333333334,
+     "end": 29.888333333333335
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 0,
+     "start": 29.888333333333335,
+     "end": 30.059166666666666
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 30.059166666666666,
+     "end": 30.216666666666665
+    }
+   ],
+   "spoken": "Und eine Überraschung: Team CocoCare geht an …",
+   "start": 27.8,
+   "end": 30.216666666666665
+  },
+  {
+   "scene": "s01",
+   "id": "L13",
+   "words": [
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": null,
+     "group": 0,
+     "start": 30.4,
+     "end": 31.008333333333336
+    }
+   ],
+   "spoken": "Glückwunsch!",
+   "start": 30.4,
+   "end": 31.008333333333336
+  },
+  {
+   "scene": "s01",
+   "id": "L14",
+   "words": [
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 31.191666666666666,
+     "end": 31.329166666666666
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 31.329166666666666,
+     "end": 31.585
+    },
+    {
+     "display": "Überraschung:",
+     "spoken": "Überraschung:",
+     "color": null,
+     "group": 0,
+     "start": 31.585,
+     "end": 32.11666666666667
+    },
+    {
+     "display": "Team",
+     "spoken": "Team",
+     "color": null,
+     "group": 0,
+     "start": 32.24166666666667,
+     "end": 32.45333333333334
+    },
+    {
+     "display": "Föhn",
+     "spoken": "Föhn",
+     "color": null,
+     "group": 0,
+     "start": 32.45333333333334,
+     "end": 32.66583333333333
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 32.66583333333333,
+     "end": 32.87083333333334
+    },
+    {
+     "display": "Flut",
+     "spoken": "Flut",
+     "color": null,
+     "group": 0,
+     "start": 32.87083333333334,
+     "end": 33.0825
+    },
+    {
+     "display": "geht",
+     "spoken": "geht",
+     "color": null,
+     "group": 0,
+     "start": 33.0825,
+     "end": 33.295
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 0,
+     "start": 33.295,
+     "end": 33.49250000000001
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 33.49250000000001,
+     "end": 33.675
+    }
+   ],
+   "spoken": "Noch eine Überraschung: Team Föhn und Flut geht an …",
+   "start": 31.191666666666666,
+   "end": 33.675
+  },
+  {
+   "scene": "s01",
+   "id": "L15",
+   "words": [
+    {
+     "display": "Glückwunsch!",
+     "spoken": "Glückwunsch!",
+     "color": null,
+     "group": 0,
+     "start": 33.858333333333334,
+     "end": 34.46666666666667
+    }
+   ],
+   "spoken": "Glückwunsch!",
+   "start": 33.858333333333334,
+   "end": 34.46666666666667
+  },
+  {
+   "scene": "s01",
+   "id": "L16",
+   "words": [
+    {
+     "display": "Der",
+     "spoken": "Der",
+     "color": null,
+     "group": 0,
+     "start": 34.65,
+     "end": 34.835
+    },
+    {
+     "display": "Spielstart",
+     "spoken": "Spielstart",
+     "color": null,
+     "group": 0,
+     "start": 34.835,
+     "end": 35.2325
+    },
+    {
+     "display": "rückt",
+     "spoken": "rückt",
+     "color": null,
+     "group": 0,
+     "start": 35.2325,
+     "end": 35.43083333333334
+    },
+    {
+     "display": "immer",
+     "spoken": "immer",
+     "color": null,
+     "group": 0,
+     "start": 35.43083333333334,
+     "end": 35.79416666666667
+    },
+    {
+     "display": "näher!",
+     "spoken": "näher!",
+     "color": null,
+     "group": 0,
+     "start": 35.79416666666667,
+     "end": 36.15833333333334
+    }
+   ],
+   "spoken": "Der Spielstart rückt immer näher!",
+   "start": 34.65,
+   "end": 36.15833333333334
+  },
+  {
+   "scene": "s01",
+   "id": "L17",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 36.34166666666667,
+     "end": 36.4875
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 36.4875,
+     "end": 36.63250000000001
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 36.63250000000001,
+     "end": 36.91833333333334
+    },
+    {
+     "display": "letzte",
+     "spoken": "letzte",
+     "color": null,
+     "group": 0,
+     "start": 36.91833333333334,
+     "end": 37.20916666666667
+    },
+    {
+     "display": "Chance:",
+     "spoken": "Chance:",
+     "color": null,
+     "group": 0,
+     "start": 37.20916666666667,
+     "end": 37.5
+    },
+    {
+     "display": "Welches",
+     "spoken": "Welches",
+     "color": null,
+     "group": 0,
+     "start": 37.625,
+     "end": 37.93833333333334
+    },
+    {
+     "display": "Gebäude",
+     "spoken": "Gebäude",
+     "color": null,
+     "group": 0,
+     "start": 37.93833333333334,
+     "end": 38.38916666666667
+    },
+    {
+     "display": "oder",
+     "spoken": "oder",
+     "color": null,
+     "group": 0,
+     "start": 38.38916666666667,
+     "end": 38.685833333333335
+    },
+    {
+     "display": "welche",
+     "spoken": "welche",
+     "color": null,
+     "group": 0,
+     "start": 38.685833333333335,
+     "end": 38.99333333333334
+    },
+    {
+     "display": "Idee",
+     "spoken": "Idee",
+     "color": null,
+     "group": 0,
+     "start": 38.99333333333334,
+     "end": 39.290000000000006
+    },
+    {
+     "display": "wünschst",
+     "spoken": "wünschst",
+     "color": null,
+     "group": 0,
+     "start": 39.290000000000006,
+     "end": 39.47166666666667
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 39.47166666666667,
+     "end": 39.62
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 39.62,
+     "end": 39.774166666666666
+    },
+    {
+     "display": "noch?",
+     "spoken": "noch?",
+     "color": null,
+     "group": 0,
+     "start": 39.774166666666666,
+     "end": 39.93333333333334
+    },
+    {
+     "display": "Schreib's",
+     "spoken": "Schreib's",
+     "color": null,
+     "group": 0,
+     "start": 40.05833333333334,
+     "end": 40.2175
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 40.2175,
+     "end": 40.347500000000004
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 40.347500000000004,
+     "end": 40.4825
+    },
+    {
+     "display": "Kommentare",
+     "spoken": "Kommentare",
+     "color": null,
+     "group": 0,
+     "start": 40.4825,
+     "end": 41.0125
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 41.0125,
+     "end": 41.13333333333333
+    },
+    {
+     "display": "bevor",
+     "spoken": "bevor",
+     "color": null,
+     "group": 0,
+     "start": 41.25833333333333,
+     "end": 41.58166666666667
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 0,
+     "start": 41.58166666666667,
+     "end": 41.74
+    },
+    {
+     "display": "losgeht!",
+     "spoken": "losgeht!",
+     "color": null,
+     "group": 0,
+     "start": 41.74,
+     "end": 42.075
+    }
+   ],
+   "spoken": "Das ist deine letzte Chance: Welches Gebäude oder welche Idee wünschst du dir noch? Schreib's in die Kommentare – bevor es losgeht!",
+   "start": 36.34166666666667,
+   "end": 42.075
+  },
+  {
+   "scene": "s01",
+   "id": "L18",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 0,
+     "start": 42.25833333333333,
+     "end": 42.44416666666667
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 42.44416666666667,
+     "end": 42.623333333333335
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 42.623333333333335,
+     "end": 42.78333333333334
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 42.90833333333334,
+     "end": 43.11666666666667
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": null,
+     "group": 0,
+     "start": 43.11666666666667,
+     "end": 43.333333333333336
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": null,
+     "group": 0,
+     "start": 43.333333333333336,
+     "end": 43.54166666666667
+    }
+   ],
+   "spoken": "Folg mir – und zieh ein!",
+   "start": 42.25833333333333,
+   "end": 43.54166666666667
+  }
+ ]
+}
