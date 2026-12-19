@@ -49,7 +49,7 @@ def slide(n,badge,title,sub,body,subtop=None,cls=''):
 F=[]
 F.append(slide(0,'🏆 TIKTOK-SENSATION','Das gab es auf<br>TikTok noch <em>NIE!</em>','Über <b>1.000 Follower</b> bauen zusammen<br>eine eigene Welt. Und <b>DU</b> bist Teil<br>von etwas <b>ganz Großem!</b> 🌍',
   phone('karte.png',(0,0,1170,1980),760,760,760)+'<div class="nx" style="top:1600px"><span>⚡ Tutorial starten 👉</span></div>',520,'hero'))
-SL=[('Folge <em>@muscheltal</em>','Nur so bekommst du eine Hütte<br>mit <b>deinem Namen</b> 🏠',phone('folgen.png',(0,0,1170,1250),640,920,1050,['stepf'])),
+SL=[('Folge <em>@muscheltal</em>','Nur so bekommst du eine Hütte<br>mit <b>deinem Namen</b> 🏠<br>Mit Likes, Kommentaren & Abstimmungen<br>gestaltet ihr die Insel <b>selbst!</b> 💬',phone('folgen.png',(0,0,1170,1250),700,920,1000,['stepf',[784,605,338,442]])),
  ('Gib deinen<br><em>TikTok-Namen</em> ein','Öffne <b>muscheltal.de</b> und tippe<br>deinen Namen an',phone('name.png',(0,520,1170,1990),670,920,1020,['name'])),
  ('Wähle deine <em>PIN</em> 🔑','Damit <b>nur du</b> in dein Konto kommst –<br>auf jedem Handy. Haken setzen, 4 Ziffern<br>ausdenken. <b>Niemandem verraten!</b>',phone('pin.png',(0,330,1170,2200),650,920,1060,['chk','pin'])),
  ('Tippe auf<br><em>„Insel erkunden“</em>','Jetzt läufst du selbst herum 🚶',phone('karte.png',(0,0,1170,2000),640,920,1060,['walkbtn'])),
@@ -62,7 +62,7 @@ SL=[('Folge <em>@muscheltal</em>','Nur so bekommst du eine Hütte<br>mit <b>dein
 for i,(t,s,b) in enumerate(SL,1):
     F.append(slide(i,f'SCHRITT {i}',t,s,b,430 if '<br>' not in t else 520))
 F.append(slide(9,'🎉 FERTIG!','Wir sehen uns<br>auf der <em>Insel</em>!','Markier deine Freunde<br>unter meinen Videos –<br>dann werdet ihr <b>Nachbarn</b> 🏡❤️🏡',
-  '<div class="big" style="top:830px">🏝️</div><div class="ch" style="top:1080px"><span>🌐 muscheltal.de</span><span>➕ @muscheltal</span></div><div class="nx" style="top:1300px"><span>Viel Spaß beim Spielen! 🐚</span></div>'))
+  '<div class="big" style="top:780px">🏝️</div><div class="ch" style="top:1010px"><span>🌐 muscheltal.de</span><span>➕ @muscheltal</span></div><div class="s" style="top:1150px">Wie die Insel wächst, entscheidet ihr:<br><b>Likes, Kommentare & Abstimmungen</b><br>auf TikTok 💬❤️</div><div class="nx" style="top:1420px"><span>Viel Spaß beim Spielen! 🐚</span></div>'))
 import glob,os
 for f in glob.glob(str(P/'folien/*')):os.remove(f)
 for i,h in enumerate(F):(P/f'folien/{i+1:02d}.html').write_text(h)
