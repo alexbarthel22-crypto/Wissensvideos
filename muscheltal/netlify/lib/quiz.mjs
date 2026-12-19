@@ -14,7 +14,7 @@ export const QUIZ = [
   { q: "Wie heißt die Party-Yacht vor der Haupt-Insel?", a: ["White Pearl", "Sea Queen", "Blue Lagoon"], r: 0 },
   { q: "Welches Hotel steht auf der Haupt-Insel?", a: ["Hotel Sandkorn", "Hotel Seestern", "Hotel Kokosnuss"], r: 0 },
   { q: "Was steht vor dem Hotel Sandkorn?", a: ["Ein Sandburg-Brunnen", "Ein Leuchtturm", "Eine Achterbahn"], r: 0 },
-  { q: "Wie heißt das Tierheim, das gebaut wird?", a: ["Pfotenkuss", "Pfotenglück", "Schnauzenhaus"], r: 0 },
+  { q: "Wie heißt das Tierheim?", a: ["Pfotenkuss", "Pfotenglück", "Schnauzenhaus"], r: 0 },
   { q: "Wie heißt das Nagelstudio?", a: ["Ocean Nails", "Nail Beach", "Muschel Nails"], r: 0 },
   { q: "Wie heißt der Kiosk am Nordsteg?", a: ["Kiosk Kunterbunt", "Kiosk Sonnenschein", "Strandkiosk"], r: 0 },
   { q: "Wie heißt der Supermarkt?", a: ["Meerkauf", "Inselkauf", "Strandmarkt"], r: 0 },
