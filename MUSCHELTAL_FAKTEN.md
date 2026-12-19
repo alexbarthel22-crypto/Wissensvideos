@@ -1154,6 +1154,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Entscheidungen für den Komplett-Reset am 20.12. (Alex, 19.12.):** Echtgeld-Muscheln werden **gelöscht** (alles auf 0), Golden-Pearl-Bestenlisten werden **gelöscht**. LIVE-Rangliste bleibt (nie löschen). Rest wie bisher: Sperre aus, Anglerfieber 15 Uhr, Tester-Erfolg (Namen stehen aus).
 - **Silvester-Layout Rest (19.12.):** Ab 28.12. entfallen auch Schlitten und Weihnachtspyramide (statt Pyramide: Funkenfontäne), Buden heißen SEKT/KRAPFEN, Zuckerstangen-Tor in Gold/Pink. Weihnachtswerkstatt-Gebäude und Rentier-Stall stehen noch (Gebäude).
 
+<<<<<<< HEAD
 - **@minuscha99 behält ihre Polarlicht-Robbe (19.12.):** `tier_robbe_11` (Echtgeld) wird nach ihrem Reset (Nr. 2) einmalig wieder ins Inventar gebucht (`x/gab/…`) und als einzigartig markiert. **Beim Komplett-Reset am 20.12. muss sie diese Robbe ebenfalls behalten** (Buchung `b/minuscha99/kauf/…-tier_robbe_11/0` + `x/einzig/tier_robbe_11` = minuscha99 nach dem Reset neu setzen; Marker `x/gab/minuscha99/tier_robbe_11/…` zum Wiederholen löschen). Ausrüstung muss sie ggf. neu anlegen.
 
 - **Update 19.12. (spät):** Haustiere sammeln gefundene Muscheln nach ca. 2,6 s selbst ein (Limits 3/Std., 10/Tag bleiben). Navi-Linie endet bei Zielen auf Geländen schon am Grundstückseingang (`mkEingang`). Aktives Navi-Ziel ist in der Navi-Liste gelb markiert („● Ziel“, gleiche Farbe wie die Linie). Fähre: Einsteigen jetzt als weiche Phase `ein` (0,7 s vom Steg an Deck), Wippen des Schiffs wird beim Ablegen/Anlegen weich angeglichen (kein Ruck mehr).
@@ -1204,3 +1205,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **🛟 Rettungsschwimmerin entfernt (19.12., Nutzer):** Die Läuferin am Strand (Zeichnung, Name, Blinklicht, Stand-Platz) ist komplett aus dem Spiel gestrichen; auch News-Eintrag „Neuer Beruf: Rettungsschwimmerin“ (12.11.) und die Quizfrage dazu sind weg (neue Frage: Währung). Rettungsringe als Deko bleiben. Ältere Einträge in dieser Datei zur Rettungsschwimmerin sind überholt.
 
 - **Neulinge verstehen das Spiel (19.12., Nutzer):** FAQ dem Willkommens-Popup angepasst („Wie spiele ich mit?“), neue FAQs „Wann ist meine Hütte fertig?“ (wird über Nacht gebaut, bis dahin erkunden) und „Was bedeuten die ganzen Begriffe?“ (Muschel-Taler, Muschelpass, Aufgaben, Erfolge, Sticker, Events/Forschung, Golden Pearl, Sunken Pearl, Navi). „Kostet das etwas?“: kostenlos; Echtgeld ist freiwillig und hat keinen Einfluss auf Ranglisten/Sonstiges (gekaufte Taler zählen nicht für die Rangliste); unter 18 Eltern fragen. Popup: „Hütte wird über Nacht gebaut … Erkunde bis dahin schon die Insel!“. Erkunden-Hinweis: „Zoomen: ➕ ➖ oder mit 2 Fingern“.
+=======
+## Video „Spielstart morgen – der Knopf“ (19.12.)
+- Hook: „Über tausend Leute warten auf diesen einen Knopf“ (verschlossener Knopf „SPIEL STARTEN“, Zähler 1.124 = Einträge in einwohner.csv). Morgen, Sonntag 20.12., 15:00 Uhr Spielstart.
+- Gezeigt: Karte → Spiel, 5 Inseln (Haupt-Insel, Kokos-Küste, Sunken Pearl, Weltenbaum, Winter-Herz), Geheim-Karten Flaschenpost/Wal-Sichtung/Geheimer Tresor/Versteckte Insel (Schlossinsel, nicht namentlich genannt), Hütten mit Namen, „einzigartig auf TikTok“, Aufruf folgen & einziehen. Keine Verlosung.
+>>>>>>> origin/claude/sweet-hamilton-2bxep9
