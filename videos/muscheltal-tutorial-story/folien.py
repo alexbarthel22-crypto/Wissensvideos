@@ -65,8 +65,8 @@ SL=[('Folge <em>@muscheltal</em>','Nur so bekommst du eine Hütte<br>mit <b>dein
   '<div class="ch" style="top:560px"><span>🏝️ 5 Inseln</span><span>🏅 Über 50 Erfolge</span><span>🐟 Fische</span><span>🧩 Sticker</span><span>🏆 Ranglisten</span></div>'+phone('samm.png',(0,560,1170,2060),800,920,880))]
 for i,(t,s,b) in enumerate(SL,1):
     F.append(slide(i,f'SCHRITT {i}',t,s,b,430 if '<br>' not in t else 520))
-F.append(slide(9,'🎉 FERTIG!','Wir sehen uns<br>auf den <em>Inseln</em>!','Markier deine Freunde<br>unter meinen Videos –<br>dann werdet ihr <b>Nachbarn</b> 🏡❤️🏡',
-  '<div class="big" style="top:720px;font-size:130px">🏝️🏝️🏝️</div><div class="s" style="top:890px">Wie die Inseln wachsen, entscheidet ihr:<br><b>Likes, Kommentare & Abstimmungen</b> 💬</div><div class="s" style="top:1040px">Und nach und nach werden<br><b>neue Inseln</b> erschlossen 🔓</div><div class="nx" style="top:1200px"><span>Viel Spaß beim Spielen! 🐚</span></div><div class="ch" style="top:1340px"><span>➕ @muscheltal</span></div>'))
+F.append(slide(9,'🎉 FERTIG!','Wir sehen uns<br>auf den <em>Inseln</em>!','',
+  '<div class="big" style="top:600px;font-size:130px">🏝️🏝️🏝️</div><div class="s" style="top:790px">Wie die Inseln wachsen, entscheidet ihr:<br><b>Likes, Kommentare & Abstimmungen</b> 💬</div><div class="s" style="top:950px">Und nach und nach werden<br><b>neue Inseln</b> erschlossen 🔓</div><div class="nx" style="top:1120px"><span>Viel Spaß beim Spielen! 🐚</span></div><div class="ch" style="top:1260px"><span>➕ @muscheltal</span></div>'))
 import glob,os
 for f in glob.glob(str(P/'folien/*')):os.remove(f)
 for i,h in enumerate(F):(P/f'folien/{i+1:02d}.html').write_text(h)
