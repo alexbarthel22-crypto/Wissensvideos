@@ -1162,3 +1162,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Erfolge-Seite (19.12., Korrektur):** Mit verknüpftem Namen sind NICHT geschaffte Erfolge ausgegraut, geschaffte farbig mit „✓ Geschafft“; Stufen-Erfolge zeigen „Stufe n von 5 geschafft“ (orange) bzw. „✓ Alle 5 Stufen geschafft“ (grün).
 
 - **Design-Schicht (19.12.):** Menüs/Fenster im schlichten Strand-Look: Fenster (`.mpc`) mit türkiser Wellenkante oben, zarten Muschel-/Sonnen-Mustern auf Sand-Verlauf; Hintergrund Meer-Verlauf; Buttons `.cbtn` türkis-Verlauf, `.cbtn.hot` Sonnenuntergang (Orange→Pink), `.btn` Sonnengelb; Vollseiten (`.mkpage`) mit Wellenband oben. CSS-Block am Ende des ersten `<style>` in `vorlage.html`.
+
+- **Shop für alle sichtbar, oben (19.12.):** In „Meine Muscheln“ stehen Premium-Shop und Muschel-Shop jetzt direkt unter dem Kontostand (vor Serie/Aufgaben). Gäste (nicht verknüpft) öffnen mit „Muschel-Shop“ eine Ansicht (`shopGast`) mit allen Angeboten; Kaufen und Premium-Entsperren (`shopKaufFrag`, `data-pakauf`) führen nur verknüpft zum Ziel, sonst Verknüpfen-Hinweis. Server prüft weiterhin selbst.
