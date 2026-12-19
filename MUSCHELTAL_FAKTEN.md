@@ -1160,3 +1160,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **Erfolge-Seite (19.12.):** Ist ein Name verknüpft (`mt-claim`), werden in `erfolge.html` die eigenen Erfolge ausgegraut und mit „✓ Geschafft“ gekennzeichnet (Stufen-Erfolge ab Stufe 1).
 - **Erfolge-Seite (19.12., Korrektur):** Mit verknüpftem Namen sind NICHT geschaffte Erfolge ausgegraut, geschaffte farbig mit „✓ Geschafft“; Stufen-Erfolge zeigen „Stufe n von 5 geschafft“ (orange) bzw. „✓ Alle 5 Stufen geschafft“ (grün).
+
+- **Design-Schicht (19.12.):** Menüs/Fenster im schlichten Strand-Look: Fenster (`.mpc`) mit türkiser Wellenkante oben, zarten Muschel-/Sonnen-Mustern auf Sand-Verlauf; Hintergrund Meer-Verlauf; Buttons `.cbtn` türkis-Verlauf, `.cbtn.hot` Sonnenuntergang (Orange→Pink), `.btn` Sonnengelb; Vollseiten (`.mkpage`) mit Wellenband oben. CSS-Block am Ende des ersten `<style>` in `vorlage.html`.
