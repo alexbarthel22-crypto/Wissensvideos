@@ -831,7 +831,7 @@ export default async (req) => {
     return json({ ok, bonus, neu, anz });
   }
   if (act === "shell") {
-    // 20.11.: 10 schwebende Muschel-Taler pro Stunde und Insel (je 1 🐚), pro Spieler höchstens 10 pro Stunde über alle Inseln.
+    // 20.11.: 10 schwebende Muschel-Taler pro Stunde und Insel (je 1 🪙), pro Spieler höchstens 10 pro Stunde über alle Inseln.
     // Kennung „Stunde-Insel-Nr.“, gilt nur in der aktuellen (oder gerade vergangenen) Stunde
     const m = /^(\d{1,2})-(\d)-(\d)$/.exec(String(d.i || "")), h = berlinStunde();
     if (!m || !(Number(m[1]) === h || Number(m[1]) === h - 1)) return json({ fehler: "Muschel" }, 400);
@@ -932,7 +932,7 @@ export default async (req) => {
     await store.set(k, String(Date.now()));// keine Muschel-Taler – nur gemeinsamer Fortschritt
     return json({ ok: true, n: (await liste(store, "x/sand/" + wo + "/")).length });
   }
-  // 🌳 Weltenbaum (3.12.): jede Person gießt 1× am Tag (+4 🐚); alle Güsse zählen gemeinsam für das Wachstum
+  // 🌳 Weltenbaum (3.12.): jede Person gießt 1× am Tag (+4 🪙); alle Güsse zählen gemeinsam für das Wachstum
   if (act === "giessen") {
     const ok = await setze("giessen", heute, 4);
     if (ok) await store.set("x/giess/" + heute + "/" + nm, String(Date.now()));
@@ -1005,7 +1005,7 @@ export default async (req) => {
     return nein("was");
   }
   // 🐾 Tier-Fund (3.12.): Das Haustier, das beim Erkunden hinterherläuft, findet ab und zu Muschel-Taler – höchstens 3 Funde am Tag
-  // (je 1 🐚), mindestens 3 Minuten Abstand. Nur mit einem eigenen, gerade mitgenommenen Tier.
+  // (je 1 🪙), mindestens 3 Minuten Abstand. Nur mit einem eigenen, gerade mitgenommenen Tier.
   if (act === "tierfund") {
     const B0 = await buch(store, nm); let aus = {}; try { aus = JSON.parse((await store.get("a/" + nm)) || "{}"); } catch (e) {}
     if (!aus.tier || !besitz(B0).includes(aus.tier)) return json({ ok: false, grund: "tier" });
@@ -1018,8 +1018,8 @@ export default async (req) => {
     if (ok) { H.push(Date.now()); await store.set("x/tfh/" + nm, JSON.stringify(H)); }
     return json({ ok, betrag: ok ? 1 : 0, heute: H.length, stand: B.reduce((s, e) => s + e.a, 0) });
   }
-  // 🧺 Reuse (2.12.): einmal kaufen (99 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
-  // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🐚. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
+  // 🧺 Reuse (2.12.): einmal kaufen (99 🪙, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
+  // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🪙. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
   if (act === "reuse") {
     const was = String(d.was || ""), i = [0, 1, 2, 3].includes(Number(d.insel)) ? Number(d.insel) : -1;
     if (i < 0) return json({ ok: false, grund: "stelle" });
@@ -1075,7 +1075,7 @@ export default async (req) => {
     return json({ ok, erfNeu, grund: ok ? null : "schon", ab: angelAb(B, insel), fisch: ok ? f : null, betrag: ok ? betrag : 0, gr, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]) });
   }
   // 🌪️ Sturm-Treibgut: nur bei echtem Sturm (Gewitter oder Wind ab 35 km/h); Kiste = Stunde*100 + Insel*10 + Nr (aktuelle/letzte Stunde), je Kiste einmal, höchstens 6 pro Tag.
-  // Inhalt wird hier gezogen: 50 % leer, 40 % 1–3 🐚, 10 % Fundstück fürs Fisch-Album (falls alle schon da: 3 🐚). 5 an einem Tag = Erfolg „Sturmjäger“.
+  // Inhalt wird hier gezogen: 50 % leer, 40 % 1–3 🪙, 10 % Fundstück fürs Fisch-Album (falls alle schon da: 3 🪙). 5 an einem Tag = Erfolg „Sturmjäger“.
   if (act === "treibgut") {
     const id = Math.floor(Number(d.id)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6), hh = Math.floor(id / 100), ins = Math.floor(id / 10) % 10, k = id % 10;
     if (!(id >= 0) || hh < hJetzt - 1 || hh > hJetzt || ins > 1 || k > 2) return json({ ok: false, grund: "weg" });
@@ -1182,7 +1182,7 @@ export default async (req) => {
     if (act === "like") { if (hab) await store.delete(k); else await store.set(k, String(Date.now())); hab = !hab; }
     return json({ ok: true, hab, n: (await liste(store, "x/like/" + an + "/")).length });
   }
-  if (act === "schenken") {// 🎁 14.12.: Muschel-Taler an einen Bewohner verschenken – 1× am Tag, 1, 5 oder 10 🐚
+  if (act === "schenken") {// 🎁 14.12.: Muschel-Taler an einen Bewohner verschenken – 1× am Tag, 1, 5 oder 10 🪙
     const an = String(d.an || "").toLowerCase().replace(/^@/, ""), betrag = Math.floor(Number(d.betrag));
     if (!BEWOHNER.has(an) || an === nm) return json({ ok: false, grund: "wer" });
     if (![1, 5, 10].includes(betrag)) return json({ ok: false, grund: "betrag" });
@@ -1240,12 +1240,12 @@ export default async (req) => {
     { const neuS = (await store.get("x/sticker/" + nm + "/" + id)) === null; await store.set("x/sticker/" + nm + "/" + id, String(Date.now())); if (neuS) try { await forschDazu(store, nm, heute, 2); } catch (e) {} }// 🔬 2 Punkte je neuem Sticker
     return json({ ok: true, sticker: (await liste(store, "x/sticker/" + nm + "/")).map(k => k.split("/")[3]) });
   }
-  if (act === "story") { // 20.11.: Muschelpass teilen = 1× pro Woche +10 🐚 aufs Konto (bis 3.12. zusätzlich +10 🐚 Inselkasse)
+  if (act === "story") { // 20.11.: Muschelpass teilen = 1× pro Woche +10 🪙 aufs Konto (bis 3.12. zusätzlich +10 🪙 Inselkasse)
     const w = woche(heute), ok = await setze("story", w, 10);
-    // 3.12.: keine +10 mehr für die Inselkasse – nur noch +10 🐚 aufs eigene Konto (weiterhin höchstens 1× pro Woche)
+    // 3.12.: keine +10 mehr für die Inselkasse – nur noch +10 🪙 aufs eigene Konto (weiterhin höchstens 1× pro Woche)
     return json({ ok, kasse: 0 });
   }
-  // ⛵ Bootsfahrt zwischen den Anlegern: zu einer fremden Insel 2 🐚 (gehen in die Inselkasse), nach Hause kostenlos
+  // ⛵ Bootsfahrt zwischen den Anlegern: zu einer fremden Insel 2 🪙 (gehen in die Inselkasse), nach Hause kostenlos
   if (act === "boot") {
     const nach = Math.floor(Number(d.nach)), ab = INSEL_AB || [];
     if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Winter-Herz (nur im Dezember)
@@ -1351,7 +1351,7 @@ export default async (req) => {
     }
     await store.set("b/" + nm + "/kauf/" + heute + "-" + id + "/" + (-it[3]), String(Date.now()));
     const erfNeu = it[0] === "tier" && (await erfGib("TIERFREUND")) ? ["TIERFREUND"] : [];
-    /* 16.12.: Erfolge „Muschel-Shopper I–V“ – insgesamt 100/500/1.000/2.500/5.000 🐚 im Shop ausgegeben */
+    /* 16.12.: Erfolge „Muschel-Shopper I–V“ – insgesamt 100/500/1.000/2.500/5.000 🪙 im Shop ausgegeben */
     try { const ausg = it[3] - B.filter(e => e.art === "kauf").reduce((s2, e) => s2 + e.a, 0); for (const [g, k] of [[100, "SHOPPER1"], [500, "SHOPPER2"], [1000, "SHOPPER3"], [2500, "SHOPPER4"], [5000, "SHOPPER5"]]) if (ausg >= g && (await erfGib(k))) erfNeu.push(k); } catch (e) {}
     return json({ ok: true, erfNeu, stand: stand - it[3] + erfNeu.length * 10, inv: [...besitz(B), id] });
   }

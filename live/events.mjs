@@ -34,7 +34,7 @@ export function macheEvents(api) {
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel) e.frueh = true; },
       anzeige: e => ({ text: `Liked gemeinsam – der Deich muss halten!`, balken: [{ name: '🧱 Deich', wert: e.stand, max: e.ziel, farbe: '#3fa0e8' }] }),
       ende(e) {
-        if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: `Der Deich hält! 🌈 Alle Helfer bekommen 20 🐚`, sag: `Geschafft! Der Deich hält! Alle Helfer bekommen 20 Muschel-Taler.`, gut: true }; }
+        if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: `Der Deich hält! 🌈 Alle Helfer bekommen 20 🪙`, sag: `Geschafft! Der Deich hält! Alle Helfer bekommen 20 Muschel-Taler.`, gut: true }; }
         return { text: `Die Flut war zu stark … nächstes Mal schaffen wir das!`, sag: `Oh nein, die Flut war zu stark. Nächstes Mal schaffen wir das!` };
       },
     },
@@ -60,7 +60,7 @@ export function macheEvents(api) {
         if (!w) return { text: 'Keine Krabbe ist losgelaufen …', sag: 'Die Krabben haben sich nicht bewegt. Nächstes Mal!' };
         const fans = Object.entries(e.wahl).filter(([, t]) => t === sieger).map(([id]) => api.spieler(id)); fans.forEach(p => api.belohne(p, 25));
         const nm = { rot: 'Rot', blau: 'Blau', gelb: 'Gelb', gruen: 'Grün' }[sieger];
-        return { text: `Team ${nm} gewinnt! ${anz(fans.length, 'Fan bekommt', 'Fans bekommen')} 25 🐚`, sag: `Team ${nm} gewinnt das Krabbenrennen!`, gut: true };
+        return { text: `Team ${nm} gewinnt! ${anz(fans.length, 'Fan bekommt', 'Fans bekommen')} 25 🪙`, sag: `Team ${nm} gewinnt das Krabbenrennen!`, gut: true };
       },
     },
     teamduell: {
@@ -72,7 +72,7 @@ export function macheEvents(api) {
       ende(e) {
         if (e.t.muschel === e.t.kokos) return { text: 'Unentschieden!', sag: 'Unentschieden! Was für ein Duell.' };
         const s = e.t.muschel > e.t.kokos ? 'muschel' : 'kokos'; const fans = Object.entries(e.wahl).filter(([, t]) => t === s).map(([id]) => api.spieler(id)); fans.forEach(p => api.belohne(p, 30));
-        return { text: `Team ${s === 'muschel' ? '🐚 Muschel' : '🥥 Kokos'} gewinnt! Jeder im Team bekommt 30 🐚`, sag: `Team ${s === 'muschel' ? 'Muschel' : 'Kokos'} gewinnt das Duell!`, gut: true };
+        return { text: `Team ${s === 'muschel' ? '🐚 Muschel' : '🥥 Kokos'} gewinnt! Jeder im Team bekommt 30 🪙`, sag: `Team ${s === 'muschel' ? 'Muschel' : 'Kokos'} gewinnt das Duell!`, gut: true };
       },
     },
     hausbesuch: {
@@ -80,7 +80,7 @@ export function macheEvents(api) {
       start(e) { e.p = zufall(api.aktive(15)); api.belohne(e.p, 25); api.sende({ typ: 'kamera', id: e.p.id, ms: 20000 });
         const st = CFG.stufen[e.p.stufe].name, an = e.p.anbauten.map(a => CFG.anbauten[a]?.name).filter(Boolean);
         return `Hausbesuch! Wir schauen bei ${api.name(e.p)} vorbei. ${api.artikel(st)}${an.length ? ' mit ' + an.join(' und ') : ''}. Schön hier! Dafür gibt's 25 Muschel-Taler.`; },
-      anzeige: e => ({ text: `Zu Besuch bei ${e.p.name} · +25 🐚` }),
+      anzeige: e => ({ text: `Zu Besuch bei ${e.p.name} · +25 🪙` }),
       ende: e => ({ text: `Danke für den Besuch bei ${e.p.name}!` }),
     },
     muschelregen: {
@@ -95,10 +95,10 @@ export function macheEvents(api) {
       kommentar(e, p, t) { if (/^\d{1,3}$/.test(t)) { const z = +t; if (z < 1 || z > 100) return true; if (!e.tipps.has(p.id)) e.tipps.set(p.id, z); if (z === e.zahl && !e.treffer) { e.treffer = p; e.frueh = true; } else e.hinweis = z < e.zahl ? `${z} ist zu klein ⬆️` : `${z} ist zu groß ⬇️`; return true; } },
       anzeige: e => ({ text: `Zahl zwischen 1 und 100 schreiben!${e.hinweis ? '  ' + e.hinweis : ''}` }),
       ende(e) {
-        if (e.treffer) { api.belohne(e.treffer, 100); return { text: `${e.treffer.name} hat die ${e.zahl} erraten! +100 🐚`, sag: `${api.name(e.treffer)} hat die ${e.zahl} erraten!`, gut: true, id: e.treffer.id }; }
+        if (e.treffer) { api.belohne(e.treffer, 100); return { text: `${e.treffer.name} hat die ${e.zahl} erraten! +100 🪙`, sag: `${api.name(e.treffer)} hat die ${e.zahl} erraten!`, gut: true, id: e.treffer.id }; }
         let best = null, d = 1e9; e.tipps.forEach((z, id) => { if (Math.abs(z - e.zahl) < d) { d = Math.abs(z - e.zahl); best = id; } });
         if (!best) return { text: `Die Zahl war ${e.zahl}.`, sag: `Die Zahl war ${e.zahl}.` };
-        const p = api.spieler(best); api.belohne(p, 50); return { text: `Die Zahl war ${e.zahl} – am nächsten dran: ${p.name} (+50 🐚)`, sag: `Die Zahl war ${e.zahl}. Am nächsten dran war ${api.name(p)}!`, gut: true, id: p.id };
+        const p = api.spieler(best); api.belohne(p, 50); return { text: `Die Zahl war ${e.zahl} – am nächsten dran: ${p.name} (+50 🪙)`, sag: `Die Zahl war ${e.zahl}. Am nächsten dran war ${api.name(p)}!`, gut: true, id: p.id };
       },
     },
     strandparty: {
@@ -106,7 +106,7 @@ export function macheEvents(api) {
       start(e) { e.ziel = likeZiel(api.likeRate(), 60, 100); e.stand = 0; e.dabei = new Set(); return `Strandparty! Liked die Stimmung auf ${zahl(e.ziel)}, dann gibt's ein Feuerwerk!`; },
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel && !e.boom) { e.boom = true; api.sende({ typ: 'feuerwerk' }); api.sag('Die Party kocht! Feuerwerk!', 0); } },
       anzeige: e => ({ text: 'Liken = Stimmung! Bei vollem Balken: Feuerwerk', balken: [{ name: '🔊 Stimmung', wert: e.stand, max: e.ziel, farbe: '#ff6fa3' }], extra: { party: true } }),
-      ende(e) { if (e.boom) { e.dabei.forEach(p => api.belohne(p, 15)); return { text: `Mega Party! Alle Feiernden bekommen 15 🐚`, sag: 'Was für eine Party! Alle Feiernden bekommen 15 Muschel-Taler.', gut: true }; } return { text: 'Die Party war ein bisschen ruhig …', sag: 'Die Party war heute eher gemütlich.' }; },
+      ende(e) { if (e.boom) { e.dabei.forEach(p => api.belohne(p, 15)); return { text: `Mega Party! Alle Feiernden bekommen 15 🪙`, sag: 'Was für eine Party! Alle Feiernden bekommen 15 Muschel-Taler.', gut: true }; } return { text: 'Die Party war ein bisschen ruhig …', sag: 'Die Party war heute eher gemütlich.' }; },
     },
     moewenalarm: {
       titel: 'Möwenalarm!', icon: '🐦', dauer: 45,
@@ -150,7 +150,7 @@ export function macheEvents(api) {
       ende(e) { const z = { mango: 0, kokos: 0, ananas: 0 }; Object.values(e.w).forEach(x => z[x]++); const s = Object.keys(z).sort((a, b) => z[b] - z[a])[0];
         if (!z[s]) return { text: 'Der Cocktail bleibt leer …' };
         const fans = Object.entries(e.w).filter(([, x]) => x === s).map(([id]) => api.spieler(id)); fans.forEach(p => api.belohne(p, 15));
-        const n = { mango: 'Mango', kokos: 'Kokos', ananas: 'Ananas' }[s]; return { text: `Heute gibt's ${n}-Cocktail! ${anz(fans.length, 'Fan bekommt', 'Fans bekommen')} 15 🐚`, sag: `Der Insel-Cocktail wird mit ${n} gemixt! Prost!`, gut: true }; },
+        const n = { mango: 'Mango', kokos: 'Kokos', ananas: 'Ananas' }[s]; return { text: `Heute gibt's ${n}-Cocktail! ${anz(fans.length, 'Fan bekommt', 'Fans bekommen')} 15 🪙`, sag: `Der Insel-Cocktail wird mit ${n} gemixt! Prost!`, gut: true }; },
     },
     ballons: {
       titel: 'Ballon-Platzen', icon: '🎈', dauer: 60,
@@ -164,7 +164,7 @@ export function macheEvents(api) {
       start(e) { e.p = new Set(); e.ziel = 25; return 'Wir pflanzen eine Blumenwiese! Jeder, der blume schreibt, pflanzt eine Blume. Bei 25 Blumen gibt es Muschel-Taler für alle!'; },
       kommentar(e, p, t) { if (/blum/.test(t)) { e.p.add(p); return true; } },
       anzeige: e => ({ text: 'Schreib „blume“ und pflanze eine Blume!', balken: [{ name: '🌺 Blumen', wert: e.p.size, max: e.ziel, farbe: '#ff8fb8' }], extra: { blumen: e.p.size } }),
-      ende(e) { if (e.p.size >= e.ziel) { e.p.forEach(p => api.belohne(p, 15)); return { text: `${e.p.size} Blumen! Alle Gärtner bekommen 15 🐚`, sag: 'Was für eine schöne Blumenwiese!', gut: true }; } e.p.forEach(p => api.belohne(p, 5, { trost: true })); return { text: `${e.p.size} Blumen gepflanzt · je 5 🐚`, sag: `${e.p.size} Blumen sind gewachsen.`, gut: e.p.size > 0 }; },
+      ende(e) { if (e.p.size >= e.ziel) { e.p.forEach(p => api.belohne(p, 15)); return { text: `${e.p.size} Blumen! Alle Gärtner bekommen 15 🪙`, sag: 'Was für eine schöne Blumenwiese!', gut: true }; } e.p.forEach(p => api.belohne(p, 5, { trost: true })); return { text: `${e.p.size} Blumen gepflanzt · je 5 🪙`, sag: `${e.p.size} Blumen sind gewachsen.`, gut: e.p.size > 0 }; },
     },
     emojiraetsel: {
       titel: 'Emoji-Rätsel', icon: '🧩', dauer: 60,
@@ -172,7 +172,7 @@ export function macheEvents(api) {
         e.bild = r[0]; e.loesung = r[1]; e.anzeigeLoesung = r[2]; return `Emoji-Rätsel! Welches Wort ist gemeint? Schreibt die Lösung in den Chat!`; },
       kommentar(e, p, t) { if (!e.sieger && wortGleich(t, e.loesung)) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
       anzeige: e => ({ text: `Was ist das?   ${e.bild}   → Lösung in den Chat schreiben!` }),
-      ende: e => e.sieger ? { text: `${e.sieger.name} hat's: ${e.anzeigeLoesung}! +50 🐚`, sag: `Richtig! ${e.anzeigeLoesung}! ${api.name(e.sieger)} war am schnellsten.`, gut: true, id: e.sieger.id } : { text: `Die Lösung war: ${e.anzeigeLoesung}`, sag: `Die Lösung war ${e.anzeigeLoesung}.` },
+      ende: e => e.sieger ? { text: `${e.sieger.name} hat's: ${e.anzeigeLoesung}! +50 🪙`, sag: `Richtig! ${e.anzeigeLoesung}! ${api.name(e.sieger)} war am schnellsten.`, gut: true, id: e.sieger.id } : { text: `Die Lösung war: ${e.anzeigeLoesung}`, sag: `Die Lösung war ${e.anzeigeLoesung}.` },
     },
     volleyball: {
       titel: 'Beachvolleyball', icon: '🏐', dauer: 70,
@@ -180,21 +180,21 @@ export function macheEvents(api) {
       kommentar(e, p, t) { if (t.includes('links') || t.includes('rechts')) { e.wahl[p.id] = t.includes('links') ? 'links' : 'rechts'; return true; } },
       like(e, p, n) { const tm = e.wahl[p.id] || (e.wahl[p.id] = kleinstes(e.wahl, ['links', 'rechts'])); e.t[tm] += n; },
       anzeige: e => { const m = Math.max(10, e.t.links + e.t.rechts); return { text: '„links“ oder „rechts“ schreiben – oder einfach liken!', balken: [{ name: '⬅️ Team Links', wert: e.t.links, max: m, farbe: '#3fa0e8' }, { name: '➡️ Team Rechts', wert: e.t.rechts, max: m, farbe: '#ff8a2a' }] }; },
-      ende(e) { if (e.t.links === e.t.rechts) return { text: 'Unentschieden – Satzball vertagt!', sag: 'Unentschieden!' }; const s = e.t.links > e.t.rechts ? 'links' : 'rechts'; const fans = Object.entries(e.wahl).filter(([, x]) => x === s).map(([id]) => api.spieler(id)); fans.forEach(p => api.belohne(p, 25)); return { text: `Team ${s === 'links' ? 'Links' : 'Rechts'} gewinnt! Je 25 🐚`, sag: `Punkt für Team ${s === 'links' ? 'Links' : 'Rechts'}!`, gut: true }; },
+      ende(e) { if (e.t.links === e.t.rechts) return { text: 'Unentschieden – Satzball vertagt!', sag: 'Unentschieden!' }; const s = e.t.links > e.t.rechts ? 'links' : 'rechts'; const fans = Object.entries(e.wahl).filter(([, x]) => x === s).map(([id]) => api.spieler(id)); fans.forEach(p => api.belohne(p, 25)); return { text: `Team ${s === 'links' ? 'Links' : 'Rechts'} gewinnt! Je 25 🪙`, sag: `Punkt für Team ${s === 'links' ? 'Links' : 'Rechts'}!`, gut: true }; },
     },
     eiswagen: {
       titel: 'Eiswagen', icon: '🍦', dauer: 55,
       start(e) { e.ziel = likeZiel(api.likeRate(), 55, 90); e.stand = 0; e.dabei = new Set(); return `Hitzewelle! Der Eiswagen kommt, wenn ihr ${zahl(e.ziel)} mal liked. Dann gibt's Eis für alle!`; },
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel) e.frueh = true; },
       anzeige: e => ({ text: 'Liken holt den Eiswagen!', balken: [{ name: '🍦 Eiswagen', wert: e.stand, max: e.ziel, farbe: '#ffb3d1' }] }),
-      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 15)); return { text: 'Eis für alle! 15 🐚 für jeden, der geliked hat', sag: 'Der Eiswagen ist da! Eis für alle!', gut: true }; } return { text: 'Der Eiswagen ist woanders hingefahren …', sag: 'Schade, der Eiswagen ist weitergefahren.' }; },
+      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 15)); return { text: 'Eis für alle! 15 🪙 für jeden, der geliked hat', sag: 'Der Eiswagen ist da! Eis für alle!', gut: true }; } return { text: 'Der Eiswagen ist woanders hingefahren …', sag: 'Schade, der Eiswagen ist weitergefahren.' }; },
     },
     glueckszahl: {
       titel: 'Glückszahl', icon: '🍀', dauer: 45,
       start(e) { e.zahl = 1 + Math.floor(Math.random() * 10); e.tipps = {}; return 'Glückszahl! Schreibt eine Zahl von eins bis zehn. Alle mit der richtigen Zahl gewinnen!'; },
       kommentar(e, p, t) { if (/^(10|[1-9])$/.test(t)) { e.tipps[p.id] = +t; return true; } },
       anzeige: e => ({ text: `Schreib eine Zahl von 1 bis 10!  (${Object.keys(e.tipps).length} Tipps)` }),
-      ende(e) { const ok = Object.entries(e.tipps).filter(([, z]) => z === e.zahl).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 30)); return { text: `Die Glückszahl war ${e.zahl}! ${anz(ok.length, 'Gewinner bekommt', 'Gewinner bekommen')} 30 🐚`, sag: `Die Glückszahl war die ${e.zahl}!`, gut: ok.length > 0 }; },
+      ende(e) { const ok = Object.entries(e.tipps).filter(([, z]) => z === e.zahl).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 30)); return { text: `Die Glückszahl war ${e.zahl}! ${anz(ok.length, 'Gewinner bekommt', 'Gewinner bekommen')} 30 🪙`, sag: `Die Glückszahl war die ${e.zahl}!`, gut: ok.length > 0 }; },
     },
     strandquiz: {
       titel: 'Strand-Quiz', icon: '❓', dauer: 50,
@@ -202,7 +202,7 @@ export function macheEvents(api) {
         e.a = {}; return `Strand-Quiz! ${e.f[0]} Schreibt A, B oder C!`; },
       kommentar(e, p, t) { const i = 'abc'.indexOf(t); if (t.length === 1 && i >= 0) { e.a[p.id] = i; return true; } },
       anzeige: e => { const z = [0, 0, 0]; Object.values(e.a).forEach(i => z[i]++); const m = Math.max(1, ...z); return { text: e.f[0] + '  Schreib A, B oder C!', balken: e.f[1].map((o, i) => ({ name: 'ABC'[i] + '  ' + o, wert: z[i], max: m, farbe: ['#ffd23f', '#7fe0c8', '#ff8fb8'][i] })) }; },
-      ende(e) { const ok = Object.entries(e.a).filter(([, i]) => i === e.f[2]).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 20)); return { text: `Richtig: ${'ABC'[e.f[2]]} – ${e.f[1][e.f[2]]}! ${anz(ok.length, 'richtige Antwort', 'richtige Antworten')} (+20 🐚)`, sag: `Richtig ist ${'ABC'[e.f[2]]}, ${e.f[1][e.f[2]]}!`, gut: ok.length > 0 }; },
+      ende(e) { const ok = Object.entries(e.a).filter(([, i]) => i === e.f[2]).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 20)); return { text: `Richtig: ${'ABC'[e.f[2]]} – ${e.f[1][e.f[2]]}! ${anz(ok.length, 'richtige Antwort', 'richtige Antworten')} (+20 🪙)`, sag: `Richtig ist ${'ABC'[e.f[2]]}, ${e.f[1][e.f[2]]}!`, gut: ok.length > 0 }; },
     },
     surfcontest: {
       titel: 'Surf-Contest', icon: '🏄', dauer: 60,
@@ -210,14 +210,14 @@ export function macheEvents(api) {
       kommentar(e, p, t) { if (/surf/.test(t)) { if (!(p.id in e.punkte)) e.punkte[p.id] = 0; return true; } },
       like(e, p, n) { if (p.id in e.punkte) e.punkte[p.id] += n; },
       anzeige: e => { const top = Object.entries(e.punkte).sort((a, b) => b[1] - a[1]).slice(0, 3); const m = Math.max(1, ...top.map(x => x[1])); return { text: `„surf“ schreiben, dann liken! (${Object.keys(e.punkte).length} Surfer)`, balken: top.map(([id, v], i) => ({ name: '🏄 ' + api.spieler(id).name, wert: v, max: m, farbe: ['#3fa0e8', '#7fe0c8', '#b58ad0'][i] })) }; },
-      ende(e) { const top = Object.entries(e.punkte).sort((a, b) => b[1] - a[1]); if (!top.length || !top[0][1]) return { text: 'Keine Welle erwischt …', sag: 'Heute keine Welle erwischt.' }; const p = api.spieler(top[0][0]); api.belohne(p, 60); return { text: `${p.name} ist Surf-Champion! +60 🐚`, sag: `${api.name(p)} reitet die größte Welle!`, gut: true, id: p.id }; },
+      ende(e) { const top = Object.entries(e.punkte).sort((a, b) => b[1] - a[1]); if (!top.length || !top[0][1]) return { text: 'Keine Welle erwischt …', sag: 'Heute keine Welle erwischt.' }; const p = api.spieler(top[0][0]); api.belohne(p, 60); return { text: `${p.name} ist Surf-Champion! +60 🪙`, sag: `${api.name(p)} reitet die größte Welle!`, gut: true, id: p.id }; },
     },
     kokoswurf: {
       titel: 'Kokosnuss-Weitwurf', icon: '🥥', dauer: 45,
       start(e) { e.w = {}; return 'Kokosnuss-Weitwurf! Schreibt wurf, und eure Kokosnuss fliegt. Der weiteste Wurf gewinnt!'; },
       kommentar(e, p, t) { if (/wurf|wirf/.test(t) && !(p.id in e.w)) { e.w[p.id] = Math.round(5 + Math.random() * 45); return true; } },
       anzeige: e => { const top = Object.entries(e.w).sort((a, b) => b[1] - a[1]).slice(0, 3); return { text: `Schreib „wurf“! (${Object.keys(e.w).length} Würfe)`, balken: top.map(([id, v], i) => ({ name: `🥥 ${api.spieler(id).name}`, wert: v, max: 50, farbe: ['#ffd23f', '#c9d1d9', '#d9a66a'][i] })) }; },
-      ende(e) { const top = Object.entries(e.w).sort((a, b) => b[1] - a[1]); if (!top.length) return { text: 'Keine Kokosnuss geflogen …' }; const p = api.spieler(top[0][0]); api.belohne(p, 40); Object.keys(e.w).forEach(id => id !== p.id && api.belohne(api.spieler(id), 5, { trost: true })); return { text: `${p.name} wirft ${top[0][1]} Meter! +40 🐚`, sag: `${top[0][1]} Meter! ${api.name(p)} gewinnt den Weitwurf!`, gut: true, id: p.id }; },
+      ende(e) { const top = Object.entries(e.w).sort((a, b) => b[1] - a[1]); if (!top.length) return { text: 'Keine Kokosnuss geflogen …' }; const p = api.spieler(top[0][0]); api.belohne(p, 40); Object.keys(e.w).forEach(id => id !== p.id && api.belohne(api.spieler(id), 5, { trost: true })); return { text: `${p.name} wirft ${top[0][1]} Meter! +40 🪙`, sag: `${top[0][1]} Meter! ${api.name(p)} gewinnt den Weitwurf!`, gut: true, id: p.id }; },
     },
     inselfoto: {
       titel: 'Inselfoto', icon: '📸', dauer: 40,
@@ -233,7 +233,7 @@ export function macheEvents(api) {
       kommentar(e, p, t) { const m = t.includes('seestern') ? 'seestern' : t.includes('muschel') ? 'muschel' : null; if (m) { e.wahl[p.id] = m; return true; } },
       like(e, p, n) { const tm = e.wahl[p.id] || (e.wahl[p.id] = kleinstes(e.wahl, ['muschel', 'seestern'])); e.t[tm] += n; },
       anzeige: e => { const sum = Math.max(1, e.t.muschel + e.t.seestern); return { text: '„muschel“ oder „seestern“ schreiben – oder einfach liken!', seil: (e.t.muschel - e.t.seestern) / sum, balken: [{ name: '🐚 Team Muschel', wert: e.t.muschel, max: sum, farbe: '#ff8fb8' }, { name: '⭐ Team Seestern', wert: e.t.seestern, max: sum, farbe: '#ff8a2a' }] }; },
-      ende(e) { if (e.t.muschel === e.t.seestern) return { text: 'Unentschieden – das Seil hält!', sag: 'Unentschieden!' }; const s = e.t.muschel > e.t.seestern ? 'muschel' : 'seestern'; Object.entries(e.wahl).filter(([, x]) => x === s).forEach(([id]) => api.belohne(api.spieler(id), 25)); return { text: `Team ${s === 'muschel' ? 'Muschel' : 'Seestern'} zieht am stärksten! Je 25 🐚`, sag: `Team ${s === 'muschel' ? 'Muschel' : 'Seestern'} gewinnt das Tauziehen!`, gut: true }; },
+      ende(e) { if (e.t.muschel === e.t.seestern) return { text: 'Unentschieden – das Seil hält!', sag: 'Unentschieden!' }; const s = e.t.muschel > e.t.seestern ? 'muschel' : 'seestern'; Object.entries(e.wahl).filter(([, x]) => x === s).forEach(([id]) => api.belohne(api.spieler(id), 25)); return { text: `Team ${s === 'muschel' ? 'Muschel' : 'Seestern'} zieht am stärksten! Je 25 🪙`, sag: `Team ${s === 'muschel' ? 'Muschel' : 'Seestern'} gewinnt das Tauziehen!`, gut: true }; },
     },
     buchstabensalat: {
       titel: 'Buchstabensalat', icon: '🔤', dauer: 60,
@@ -241,14 +241,14 @@ export function macheEvents(api) {
         return 'Buchstabensalat! Die Buchstaben sind durcheinander. Wer zuerst das richtige Wort schreibt, gewinnt!'; },
       kommentar(e, p, t) { if (!e.sieger && wortGleich(t, e.wort)) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
       anzeige: e => ({ text: `Welches Wort ist das?   ${e.salat.split('').join(' ')}   → in den Chat schreiben!` }),
-      ende: e => e.sieger ? { text: `${e.sieger.name} hat's: ${e.wort}! +50 🐚`, sag: `Richtig! ${e.wort.toLowerCase()}!`, gut: true, id: e.sieger.id } : { text: `Das Wort war: ${e.wort}`, sag: `Das Wort war ${e.wort.toLowerCase()}.` },
+      ende: e => e.sieger ? { text: `${e.sieger.name} hat's: ${e.wort}! +50 🪙`, sag: `Richtig! ${e.wort.toLowerCase()}!`, gut: true, id: e.sieger.id } : { text: `Das Wort war: ${e.wort}`, sag: `Das Wort war ${e.wort.toLowerCase()}.` },
     },
     wuerfeln: {
       titel: 'Muschel-Würfeln', icon: '🎲', dauer: 45,
       start(e) { e.w = {}; return 'Muschel-Würfeln! Schreibt würfel, und ihr würfelt einmal. Wer eine Sechs würfelt, gewinnt!'; },
       kommentar(e, p, t) { if (/w(ue|ü|u)rf/.test(t) && !(p.id in e.w)) { e.w[p.id] = 1 + Math.floor(Math.random() * 6); return true; } },
       anzeige: e => { const z = [0, 0, 0, 0, 0, 0]; Object.values(e.w).forEach(v => z[v - 1]++); const m = Math.max(1, ...z); return { text: `Schreib „würfel“! (${Object.keys(e.w).length} gewürfelt)`, balken: [{ name: '🎲 Sechsen', wert: z[5], max: Math.max(1, Object.keys(e.w).length), farbe: '#ffd23f' }] }; },
-      ende(e) { const ok = Object.entries(e.w).filter(([, v]) => v === 6).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 30)); Object.entries(e.w).filter(([, v]) => v !== 6).forEach(([id]) => api.belohne(api.spieler(id), 3, { trost: true })); return { text: ok.length ? `${anz(ok.length, 'Sechs', 'Sechsen')} gewürfelt! Je 30 🐚` : 'Keine Sechs dabei … Trostpreis: 3 🐚', sag: ok.length ? 'Sechs! Glückwunsch!' : 'Keine Sechs dabei. Alle bekommen einen kleinen Trostpreis.', gut: Object.keys(e.w).length > 0 }; },
+      ende(e) { const ok = Object.entries(e.w).filter(([, v]) => v === 6).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 30)); Object.entries(e.w).filter(([, v]) => v !== 6).forEach(([id]) => api.belohne(api.spieler(id), 3, { trost: true })); return { text: ok.length ? `${anz(ok.length, 'Sechs', 'Sechsen')} gewürfelt! Je 30 🪙` : 'Keine Sechs dabei … Trostpreis: 3 🪙', sag: ok.length ? 'Sechs! Glückwunsch!' : 'Keine Sechs dabei. Alle bekommen einen kleinen Trostpreis.', gut: Object.keys(e.w).length > 0 }; },
     },
     papagei: {
       titel: 'Papagei', icon: '🦜', dauer: 45,
@@ -262,21 +262,21 @@ export function macheEvents(api) {
       start(e) { e.f = {}; return 'Wir malen einen Regenbogen! Schreibt die Farben rot, orange, gelb, grün, blau und lila. Sind alle sechs da, bekommen alle Maler Muschel-Taler!'; },
       kommentar(e, p, t) { const f = ['rot', 'orange', 'gelb', 'grün', 'gruen', 'blau', 'lila'].find(x => t.includes(x)); if (f) { const k = f === 'gruen' ? 'grün' : f; (e.f[k] ||= new Set()).add(p); if (Object.keys(e.f).length >= 6) e.frueh = true; return true; } },
       anzeige: e => ({ text: 'Schreib eine Farbe: rot · orange · gelb · grün · blau · lila', regenbogen: ['rot', 'orange', 'gelb', 'grün', 'blau', 'lila'].map(f => !!e.f[f]) }),
-      ende(e) { const maler = new Set(); Object.values(e.f).forEach(s => s.forEach(p => maler.add(p))); const voll = Object.keys(e.f).length >= 6; maler.forEach(p => api.belohne(p, voll ? 20 : 5, voll ? null : { trost: true })); return { text: voll ? `Der Regenbogen ist komplett! ${maler.size} Maler bekommen 20 🐚` : `${Object.keys(e.f).length} von 6 Farben … je 5 🐚`, sag: voll ? 'Was für ein Regenbogen!' : 'Fast! Ein paar Farben haben gefehlt.', gut: maler.size > 0 }; },
+      ende(e) { const maler = new Set(); Object.values(e.f).forEach(s => s.forEach(p => maler.add(p))); const voll = Object.keys(e.f).length >= 6; maler.forEach(p => api.belohne(p, voll ? 20 : 5, voll ? null : { trost: true })); return { text: voll ? `Der Regenbogen ist komplett! ${maler.size} Maler bekommen 20 🪙` : `${Object.keys(e.f).length} von 6 Farben … je 5 🪙`, sag: voll ? 'Was für ein Regenbogen!' : 'Fast! Ein paar Farben haben gefehlt.', gut: maler.size > 0 }; },
     },
     likerekord: {
       titel: 'Like-Rekord', icon: '🏆', dauer: 30,
       start(e) { e.stand = 0; e.dabei = new Set(); e.rekord = api.rekord(); return `Like-Rekord! Schafft ihr in dreißig Sekunden mehr als ${zahl(e.rekord)} Likes? Los!`; },
       like(e, p, n) { e.stand += n; e.dabei.add(p); },
       anzeige: e => ({ text: `30 Sekunden: Rekord brechen!`, balken: [{ name: '🏆 Rekord', wert: e.stand, max: Math.max(e.rekord, 1), farbe: '#ffd23f' }] }),
-      ende(e) { if (e.stand > e.rekord) { api.rekord(e.stand); e.dabei.forEach(p => api.belohne(p, 25)); return { text: `Neuer Rekord: ${zahl(e.stand)} Likes! Je 25 🐚`, sag: `Neuer Rekord! ${zahl(e.stand)} Likes!`, gut: true }; } e.dabei.forEach(p => api.belohne(p, 5, { trost: true })); return { text: `${zahl(e.stand)} Likes – der Rekord bleibt bei ${zahl(e.rekord)}`, sag: 'Knapp! Der Rekord hält noch.' }; },
+      ende(e) { if (e.stand > e.rekord) { api.rekord(e.stand); e.dabei.forEach(p => api.belohne(p, 25)); return { text: `Neuer Rekord: ${zahl(e.stand)} Likes! Je 25 🪙`, sag: `Neuer Rekord! ${zahl(e.stand)} Likes!`, gut: true }; } e.dabei.forEach(p => api.belohne(p, 5, { trost: true })); return { text: `${zahl(e.stand)} Likes – der Rekord bleibt bei ${zahl(e.rekord)}`, sag: 'Knapp! Der Rekord hält noch.' }; },
     },
     motto: {
       titel: 'Motto des Tages', icon: '🎭', dauer: 60,
       start(e) { e.wahl = zufall([['Piratentag', 'Hawaii-Party', 'Muschel-Tag'], ['Strandgala', 'Surfertag', 'Tropennacht'], ['Insel-Disko', 'Picknicktag', 'Sandburgen-Tag']]); e.st = {}; return `Motto des Tages! Schreibt 1 für ${e.wahl[0]}, 2 für ${e.wahl[1]} oder 3 für ${e.wahl[2]}!`; },
       kommentar(e, p, t) { if (/^[123]$/.test(t)) { e.st[p.id] = +t - 1; return true; } },
       anzeige: e => { const z = [0, 0, 0]; Object.values(e.st).forEach(i => z[i]++); const m = Math.max(1, ...z); return { text: 'Welches Motto? Schreib 1, 2 oder 3', balken: e.wahl.map((w, i) => ({ name: `${i + 1}  ${w}`, wert: z[i], max: m, farbe: ['#ffd23f', '#7fe0c8', '#ff8fb8'][i] })) }; },
-      ende(e) { const z = [0, 0, 0]; Object.values(e.st).forEach(i => z[i]++); const m = z.indexOf(Math.max(...z)); if (!z[m]) return { text: 'Kein Motto heute …' }; Object.entries(e.st).filter(([, i]) => i === m).forEach(([id]) => api.belohne(api.spieler(id), 10)); return { text: `Heute ist ${e.wahl[m]}! Je 10 🐚 für alle, die es gewählt haben`, sag: `Das Motto heute: ${e.wahl[m]}!`, gut: true }; },
+      ende(e) { const z = [0, 0, 0]; Object.values(e.st).forEach(i => z[i]++); const m = z.indexOf(Math.max(...z)); if (!z[m]) return { text: 'Kein Motto heute …' }; Object.entries(e.st).filter(([, i]) => i === m).forEach(([id]) => api.belohne(api.spieler(id), 10)); return { text: `Heute ist ${e.wahl[m]}! Je 10 🪙 für alle, die es gewählt haben`, sag: `Das Motto heute: ${e.wahl[m]}!`, gut: true }; },
     },
     mysterybox: {
       titel: 'Mystery-Box', icon: '🎁', dauer: 40,
@@ -291,7 +291,7 @@ export function macheEvents(api) {
         e.t0 = Date.now(); return `Wer bin ich? Ich gebe euch drei Hinweise. Erster Hinweis: ${e.r[2][0]}`; },
       kommentar(e, p, t) { if (!e.sieger && (normal(t).includes(normal(e.r[0])) || wortGleich(t, e.r[1]))) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
       anzeige: e => { const n = Math.min(3, 1 + Math.floor((Date.now() - e.t0) / 20000)); return { text: `Hinweis: ${e.r[2].slice(0, n).join('  ·  ')}  → Antwort in den Chat!` }; },
-      ende: e => e.sieger ? { text: `${e.sieger.name} hat's erraten: ${e.r[1]}! +50 🐚`, sag: `Richtig, ich bin ${e.r[1] === 'Delfin' || e.r[1] === 'Seestern' ? 'ein' : 'eine'} ${e.r[1]}!`, gut: true, id: e.sieger.id } : { text: `Gesucht war: ${e.r[1]}`, sag: `Ich war ${e.r[1] === 'Delfin' || e.r[1] === 'Seestern' ? 'ein' : 'eine'} ${e.r[1]}!` },
+      ende: e => e.sieger ? { text: `${e.sieger.name} hat's erraten: ${e.r[1]}! +50 🪙`, sag: `Richtig, ich bin ${e.r[1] === 'Delfin' || e.r[1] === 'Seestern' ? 'ein' : 'eine'} ${e.r[1]}!`, gut: true, id: e.sieger.id } : { text: `Gesucht war: ${e.r[1]}`, sag: `Ich war ${e.r[1] === 'Delfin' || e.r[1] === 'Seestern' ? 'ein' : 'eine'} ${e.r[1]}!` },
     },
     hausparty: {
       titel: 'Hausparty!', icon: '🎉', dauer: 45, moeglich: () => api.aktive(15).length > 0,
@@ -307,7 +307,7 @@ export function macheEvents(api) {
         return `Es wird dunkel auf dem Meer! Liked zusammen ${zahl(e.ziel)} mal, damit der Leuchtturm leuchtet!`; },
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel) e.frueh = true; },
       anzeige: e => ({ text: 'Liked gemeinsam – der Leuchtturm braucht Strom!', balken: [{ name: '💡 Licht', wert: e.stand, max: e.ziel, farbe: '#ffd23f' }] }),
-      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: 'Der Leuchtturm leuchtet! 💡 Alle Helfer bekommen 20 🐚', sag: 'Der Leuchtturm leuchtet! Alle Helfer bekommen zwanzig Muschel-Taler.', gut: true }; }
+      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: 'Der Leuchtturm leuchtet! 💡 Alle Helfer bekommen 20 🪙', sag: 'Der Leuchtturm leuchtet! Alle Helfer bekommen zwanzig Muschel-Taler.', gut: true }; }
         return { text: 'Noch zu dunkel … nächstes Mal!', sag: 'Fast! Nächstes Mal leuchtet er.' }; },
     },
     nachbarhilfe: {
@@ -317,14 +317,14 @@ export function macheEvents(api) {
       like(e, p, n) { if (p === e.p || e.summe >= 300) return; const m = Math.min(n, 300 - e.summe); e.summe += m; e.h[p.id] = (e.h[p.id] || 0) + m; api.belohne(e.p, m, { trost: true }); },
       anzeige: e => ({ text: `Liken hilft ${e.p.name} beim Bauen!`, balken: [{ name: '🔨 Hilfe', wert: e.summe, max: 300, farbe: '#7fe0c8' }] }),
       ende(e) { const t = Object.entries(e.h).sort((a, b) => b[1] - a[1])[0]; if (!t) return { text: `${e.p.name} baut allein weiter …` }; const h = api.spieler(t[0]); api.belohne(h, 30);
-        return { text: `${e.summe} Muschel-Taler für ${e.p.name}! Fleißigster Helfer: ${h.name} (+30 🐚)`, sag: `Danke! Am meisten geholfen hat ${api.name(h)}.`, gut: true, id: e.p.id }; },
+        return { text: `${e.summe} Muschel-Taler für ${e.p.name}! Fleißigster Helfer: ${h.name} (+30 🪙)`, sag: `Danke! Am meisten geholfen hat ${api.name(h)}.`, gut: true, id: e.p.id }; },
     },
     inselgruss: {
       titel: 'Inselgruß', icon: '👋', dauer: 40,
       start(e) { e.g = new Set(); return 'Inselgruß! Schreibt moin oder hallo – jeder Gruß bringt zehn Muschel-Taler!'; },
       kommentar(e, p, t) { if (/^(moin|hallo|hi|hey|servus|hallöchen|ahoi)\b/.test(t) && !e.g.has(p.id)) { e.g.add(p.id); api.belohne(p, 10); return true; } },
       anzeige: e => ({ text: `Schreib „moin“ oder „hallo“! (${e.g.size} Grüße)` }),
-      ende(e) { const n = e.g.size; return { gut: n > 0, text: n ? `${anz(n, 'Gruß', 'Grüße')} – je 10 🐚` : 'Heute grüßt keiner …', sag: n ? `Moin zurück an alle ${n === 1 ? '' : n + ' '}!`.replace(' !', '!') : 'Na gut, dann eben später!' }; },
+      ende(e) { const n = e.g.size; return { gut: n > 0, text: n ? `${anz(n, 'Gruß', 'Grüße')} – je 10 🪙` : 'Heute grüßt keiner …', sag: n ? `Moin zurück an alle ${n === 1 ? '' : n + ' '}!`.replace(' !', '!') : 'Na gut, dann eben später!' }; },
     },
     schatzkiste: {
       titel: 'Schatzkiste', icon: '🧰', dauer: 45,
@@ -332,7 +332,7 @@ export function macheEvents(api) {
       kommentar(e, p, t) { if (/^[123]$/.test(t)) { e.w[p.id] = +t - 1; return true; } },
       anzeige: e => { const z = [0, 0, 0]; Object.values(e.w).forEach(i => z[i]++); const m = Math.max(1, ...z); return { text: 'Welche Kiste? Schreib 1, 2 oder 3', balken: [0, 1, 2].map(i => ({ name: `🧰 Kiste ${i + 1}`, wert: z[i], max: m, farbe: ['#ffd23f', '#7fe0c8', '#ff8fb8'][i] })) }; },
       ende(e) { const ok = Object.entries(e.w).filter(([, i]) => i === e.los).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 30));
-        return { text: `Das Gold lag in Kiste ${e.los + 1}! ${ok.length ? anz(ok.length, 'Gewinner', 'Gewinner') + ' (+30 🐚)' : 'Diesmal hat keiner richtig getippt.'}`, sag: `Das Gold lag in Kiste ${e.los + 1}!`, gut: ok.length > 0 }; },
+        return { text: `Das Gold lag in Kiste ${e.los + 1}! ${ok.length ? anz(ok.length, 'Gewinner', 'Gewinner') + ' (+30 🪙)' : 'Diesmal hat keiner richtig getippt.'}`, sag: `Das Gold lag in Kiste ${e.los + 1}!`, gut: ok.length > 0 }; },
     },
     wahrfalsch: {
       titel: 'Wahr oder falsch?', icon: '🤔', dauer: 45,
@@ -341,7 +341,7 @@ export function macheEvents(api) {
       kommentar(e, p, t) { if (/^(wahr|stimmt|ja)\b/.test(t)) { e.a[p.id] = true; return true; } if (/^(falsch|nein|stimmt nicht)\b/.test(t)) { e.a[p.id] = false; return true; } },
       anzeige: e => { const w = Object.values(e.a).filter(Boolean).length, f = Object.values(e.a).length - w, m = Math.max(1, w, f); return { text: `${e.f[0]}  Schreib „wahr“ oder „falsch“`, balken: [{ name: '✅ wahr', wert: w, max: m, farbe: '#7fe0c8' }, { name: '❌ falsch', wert: f, max: m, farbe: '#ff8fb8' }] }; },
       ende(e) { const ok = Object.entries(e.a).filter(([, v]) => v === e.f[1]).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 20));
-        return { text: `Das ist ${e.f[1] ? 'wahr' : 'falsch'}! ${ok.length ? anz(ok.length, 'richtige Antwort', 'richtige Antworten') + ' (+20 🐚)' : 'Diesmal lag keiner richtig.'}`, sag: `Das ist ${e.f[1] ? 'wahr' : 'falsch'}!`, gut: ok.length > 0 }; },
+        return { text: `Das ist ${e.f[1] ? 'wahr' : 'falsch'}! ${ok.length ? anz(ok.length, 'richtige Antwort', 'richtige Antworten') + ' (+20 🪙)' : 'Diesmal lag keiner richtig.'}`, sag: `Das ist ${e.f[1] ? 'wahr' : 'falsch'}!`, gut: ok.length > 0 }; },
     },
     inselkoenig: {
       titel: 'Inselkönig', icon: '👑', dauer: 60,
@@ -349,7 +349,7 @@ export function macheEvents(api) {
       like(e, p, n) { e.l[p.id] = (e.l[p.id] || 0) + n; },
       anzeige: e => { const t = Object.entries(e.l).sort((a, b) => b[1] - a[1]).slice(0, 3), m = Math.max(1, ...t.map(x => x[1])); return { text: 'Am meisten Likes = Krone! 👑', balken: t.length ? t.map(([id, v], i) => ({ name: `${i + 1}. ${api.spieler(id)?.name || ''}`, wert: v, max: m, farbe: ['#ffd23f', '#d9d9d9', '#e0a070'][i] })) : [{ name: 'Noch keiner …', wert: 0, max: 1, farbe: '#ffd23f' }] }; },
       ende(e) { const t = Object.entries(e.l).sort((a, b) => b[1] - a[1])[0]; if (!t) return { text: 'Der Thron bleibt leer …' }; const k = api.spieler(t[0]); api.belohne(k, 60);
-        return { text: `👑 ${k.name} ist Inselkönig! +60 🐚`, sag: `Neuer Inselkönig: ${api.name(k)}!`, gut: true, id: k.id }; },
+        return { text: `👑 ${k.name} ist Inselkönig! +60 🪙`, sag: `Neuer Inselkönig: ${api.name(k)}!`, gut: true, id: k.id }; },
     },
     inselfarbe: {
       titel: 'Inselfarbe', icon: '🎨', dauer: 50,
@@ -357,14 +357,14 @@ export function macheEvents(api) {
       kommentar(e, p, t) { const f = ['rot', 'blau', 'grün', 'gruen'].find(x => t === x); if (f) { e.w[p.id] = f === 'gruen' ? 'grün' : f; return true; } },
       anzeige: e => { const z = ['rot', 'blau', 'grün'].map(f => Object.values(e.w).filter(x => x === f).length), m = Math.max(1, ...z); return { text: 'Schreib „rot“, „blau“ oder „grün“', balken: ['rot', 'blau', 'grün'].map((f, i) => ({ name: ['🔴', '🔵', '🟢'][i] + ' ' + f, wert: z[i], max: m, farbe: ['#e8433c', '#3fa0e8', '#57b85a'][i] })) }; },
       ende(e) { const z = ['rot', 'blau', 'grün'].map(f => Object.values(e.w).filter(x => x === f).length), i = z.indexOf(Math.max(...z)); if (!z[i]) return { text: 'Keine Farbe gewählt …' }; const f = ['rot', 'blau', 'grün'][i];
-        Object.entries(e.w).filter(([, x]) => x === f).forEach(([id]) => api.belohne(api.spieler(id), 10)); return { text: `Die Fahnen werden ${f}! Je 10 🐚 für alle, die ${f} gewählt haben`, sag: `Die Fahnen werden ${f}!`, gut: true }; },
+        Object.entries(e.w).filter(([, x]) => x === f).forEach(([id]) => api.belohne(api.spieler(id), 10)); return { text: `Die Fahnen werden ${f}! Je 10 🪙 für alle, die ${f} gewählt haben`, sag: `Die Fahnen werden ${f}!`, gut: true }; },
     },
     sonnencreme: {
       titel: 'Sonnencreme!', icon: '🧴', dauer: 40,
       start(e) { e.l = []; return 'Die Sonne brennt! Die ersten zehn, die creme schreiben, bekommen fünfzehn Muschel-Taler!'; },
       kommentar(e, p, t) { if (/crem/.test(t) && !e.l.includes(p) && e.l.length < 10) { e.l.push(p); api.belohne(p, 15); if (e.l.length >= 10) e.frueh = true; return true; } },
       anzeige: e => ({ text: `Schreib „creme“! (${e.l.length}/10 eingecremt)` }),
-      ende: e => ({ text: e.l.length ? `${anz(e.l.length, 'Bewohner', 'Bewohner')} eingecremt! Je 15 🐚` : 'Keiner hat sich eingecremt …', sag: e.l.length ? 'Alle gut geschützt!' : 'Oh je, Sonnenbrand!', gut: e.l.length > 0 }),
+      ende: e => ({ text: e.l.length ? `${anz(e.l.length, 'Bewohner', 'Bewohner')} eingecremt! Je 15 🪙` : 'Keiner hat sich eingecremt …', sag: e.l.length ? 'Alle gut geschützt!' : 'Oh je, Sonnenbrand!', gut: e.l.length > 0 }),
     },
     eisbestellung: {
       titel: 'Eis-Bestellung', icon: '🍨', dauer: 50,
@@ -372,20 +372,20 @@ export function macheEvents(api) {
       kommentar(e, p, t) { if (/^[123]$/.test(t)) { e.w[p.id] = +t - 1; return true; } },
       anzeige: e => { const z = [0, 0, 0]; Object.values(e.w).forEach(i => z[i]++); const m = Math.max(1, ...z); return { text: 'Welche Sorte? Schreib 1, 2 oder 3', balken: ['🍦 1 Vanille', '🍫 2 Schoko', '🍓 3 Erdbeere'].map((n, i) => ({ name: n, wert: z[i], max: m, farbe: ['#fff3c4', '#b07a45', '#ff8fb8'][i] })) }; },
       ende(e) { const z = [0, 0, 0]; Object.values(e.w).forEach(i => z[i]++); const i = z.indexOf(Math.max(...z)); if (!z[i]) return { text: 'Keiner wollte Eis …' }; const n = ['Vanille', 'Schoko', 'Erdbeere'][i];
-        Object.entries(e.w).filter(([, x]) => x === i).forEach(([id]) => api.belohne(api.spieler(id), 15)); return { text: `${n} gewinnt! Je 15 🐚 für alle ${n}-Fans`, sag: `${n} gewinnt!`, gut: true }; },
+        Object.entries(e.w).filter(([, x]) => x === i).forEach(([id]) => api.belohne(api.spieler(id), 15)); return { text: `${n} gewinnt! Je 15 🪙 für alle ${n}-Fans`, sag: `${n} gewinnt!`, gut: true }; },
     },
     piratenschatz: {
       titel: 'Piratenschatz', icon: '🏴‍☠️', dauer: 60,
       start(e) { e.ziel = likeZiel(api.likeRate(), 60, 100); e.stand = 0; e.dabei = new Set(); return `Eine Schatzkiste ist verschlossen! Liked zusammen ${zahl(e.ziel)} mal, dann springt sie auf!`; },
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel) e.frueh = true; },
       anzeige: e => ({ text: 'Liked gemeinsam – die Kiste geht auf!', balken: [{ name: '🔐 Schloss', wert: e.stand, max: e.ziel, farbe: '#ffd23f' }] }),
-      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 25)); return { text: 'Die Kiste ist offen! 💰 Je 25 🐚 für alle Helfer', sag: 'Die Kiste ist offen! Gold für alle!', gut: true }; } return { text: 'Das Schloss hält noch …', sag: 'Fast! Das Schloss hält noch.' }; },
+      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 25)); return { text: 'Die Kiste ist offen! 💰 Je 25 🪙 für alle Helfer', sag: 'Die Kiste ist offen! Gold für alle!', gut: true }; } return { text: 'Das Schloss hält noch …', sag: 'Fast! Das Schloss hält noch.' }; },
     },
     gluecksmuschel: {
       titel: 'Glücksmuschel', icon: '🐚', dauer: 45,
       start(e) { e.l = new Map(); return 'Glücksmuschel! Schreibt muschel, am Ende gewinnt einer achtzig Muschel-Taler!'; },
       kommentar(e, p, t) { if (/musch/.test(t) && !e.l.has(p.id)) { e.l.set(p.id, p); return true; } },
-      anzeige: e => ({ text: `Schreib „muschel“ – einer gewinnt 80 🐚! (${e.l.size} im Topf)` }),
+      anzeige: e => ({ text: `Schreib „muschel“ – einer gewinnt 80 🪙! (${e.l.size} im Topf)` }),
       ende(e) { const a = [...e.l.values()]; if (!a.length) return { text: 'Keiner im Lostopf …' }; const g = zufall(a); api.belohne(g, 80); return { text: `🐚 ${g.name} gewinnt 80 Muschel-Taler!`, sag: `Gewonnen hat ${api.name(g)}!`, gut: true, id: g.id }; },
     },
     happyhour: {
@@ -400,7 +400,7 @@ export function macheEvents(api) {
         return `Reim-Zeit! Was reimt sich auf ${e.r[0]}? Die ersten zehn Reime bringen zehn Muschel-Taler!`; },
       kommentar(e, p, t) { const w = normal(t); if (!e.g.has(p.id) && e.g.size < 10 && e.r[1].some(r => w === normal(r))) { e.g.set(p.id, p); api.belohne(p, 10); if (e.g.size >= 10) e.frueh = true; return true; } },
       anzeige: e => ({ text: `Was reimt sich auf „${e.r[0]}“? (${e.g.size}/10)` }),
-      ende: e => ({ text: e.g.size ? `${anz(e.g.size, 'Reim', 'Reime')} gefunden! Je 10 🐚` : `Zum Beispiel: ${e.r[1].slice(0, 2).join(', ')}`, sag: e.g.size ? 'Tolle Reime!' : `Zum Beispiel ${e.r[1][0]}!`, gut: e.g.size > 0 }),
+      ende: e => ({ text: e.g.size ? `${anz(e.g.size, 'Reim', 'Reime')} gefunden! Je 10 🪙` : `Zum Beispiel: ${e.r[1].slice(0, 2).join(', ')}`, sag: e.g.size ? 'Tolle Reime!' : `Zum Beispiel ${e.r[1][0]}!`, gut: e.g.size > 0 }),
     },
     bootsrennen: {
       titel: 'Bootsrennen', icon: '⛵', dauer: 70,
@@ -409,7 +409,7 @@ export function macheEvents(api) {
       like(e, p, n) { const tm = e.wahl[p.id] || (e.wahl[p.id] = kleinstes(e.wahl, ['segel', 'motor'])); e.t[tm] += n; },
       anzeige: e => { const m = Math.max(10, e.t.segel + e.t.motor); return { text: '„segel“ oder „motor“ – dann liken!', balken: [{ name: '⛵ Segelboot', wert: e.t.segel, max: m, farbe: '#7fe0c8' }, { name: '🚤 Motorboot', wert: e.t.motor, max: m, farbe: '#3fa0e8' }] }; },
       ende(e) { if (e.t.segel === e.t.motor) return { text: 'Kopf an Kopf – unentschieden!', sag: 'Unentschieden!' }; const s = e.t.segel > e.t.motor ? 'segel' : 'motor';
-        Object.entries(e.wahl).filter(([, t]) => t === s).forEach(([id]) => api.belohne(api.spieler(id), 25)); return { text: `Das ${s === 'segel' ? '⛵ Segelboot' : '🚤 Motorboot'} gewinnt! Je 25 🐚`, sag: `Das ${s === 'segel' ? 'Segelboot' : 'Motorboot'} gewinnt!`, gut: true }; },
+        Object.entries(e.wahl).filter(([, t]) => t === s).forEach(([id]) => api.belohne(api.spieler(id), 25)); return { text: `Das ${s === 'segel' ? '⛵ Segelboot' : '🚤 Motorboot'} gewinnt! Je 25 🪙`, sag: `Das ${s === 'segel' ? 'Segelboot' : 'Motorboot'} gewinnt!`, gut: true }; },
     },
     urlaubsziel: {
       titel: 'Traumurlaub', icon: '✈️', dauer: 50,
@@ -417,14 +417,14 @@ export function macheEvents(api) {
       kommentar(e, p, t) { if (/^[123]$/.test(t)) { e.w[p.id] = +t - 1; return true; } },
       anzeige: e => { const z = [0, 0, 0]; Object.values(e.w).forEach(i => z[i]++); const m = Math.max(1, ...z); return { text: 'Schreib 1, 2 oder 3', balken: ['🏖️ 1 Strand', '🏔️ 2 Berge', '🏙️ 3 Stadt'].map((n, i) => ({ name: n, wert: z[i], max: m, farbe: ['#ffd23f', '#7fe0c8', '#b58ad0'][i] })) }; },
       ende(e) { const z = [0, 0, 0]; Object.values(e.w).forEach(i => z[i]++); const i = z.indexOf(Math.max(...z)); if (!z[i]) return { text: 'Keiner will verreisen …' }; const n = ['Strand', 'Berge', 'Stadt'][i];
-        Object.entries(e.w).filter(([, x]) => x === i).forEach(([id]) => api.belohne(api.spieler(id), 10)); return { text: `${n} gewinnt! Je 10 🐚`, sag: `Ab in ${['den Urlaub am Strand', 'die Berge', 'die Stadt'][i]}!`, gut: true }; },
+        Object.entries(e.w).filter(([, x]) => x === i).forEach(([id]) => api.belohne(api.spieler(id), 10)); return { text: `${n} gewinnt! Je 10 🪙`, sag: `Ab in ${['den Urlaub am Strand', 'die Berge', 'die Stadt'][i]}!`, gut: true }; },
     },
     kompliment: {
       titel: 'Komplimente', icon: '💖', dauer: 45,
       start(e) { e.g = new Set(); return 'Sagt der Insel was Nettes! Schreibt schön oder toll, jedes Kompliment bringt fünf Muschel-Taler!'; },
       kommentar(e, p, t) { if (/(schoen|schön|toll|super|cool|mega|süß|suess|lieb)/.test(t) && !e.g.has(p.id)) { e.g.add(p.id); api.belohne(p, 5); return true; } },
       anzeige: e => ({ text: `Schreib „schön“ oder „toll“! (${e.g.size} Komplimente)` }),
-      ende(e) { const n = e.g.size; if (n >= 10) [...e.g].forEach(id => api.belohne(api.spieler(id), 10)); return { text: n ? `${anz(n, 'Kompliment', 'Komplimente')}!${n >= 10 ? ' Bonus: je 10 🐚' : ''}` : 'Keine Komplimente heute …', sag: n ? 'Danke, ihr seid so lieb!' : 'Na gut.', gut: n > 0 }; },
+      ende(e) { const n = e.g.size; if (n >= 10) [...e.g].forEach(id => api.belohne(api.spieler(id), 10)); return { text: n ? `${anz(n, 'Kompliment', 'Komplimente')}!${n >= 10 ? ' Bonus: je 10 🪙' : ''}` : 'Keine Komplimente heute …', sag: n ? 'Danke, ihr seid so lieb!' : 'Na gut.', gut: n > 0 }; },
     },
     abstimmung: {
       titel: 'Abstimmung', icon: '🗳️', dauer: 90, moeglich: () => !api.hatProjekt() && api.offeneProjekte().length >= 2,
