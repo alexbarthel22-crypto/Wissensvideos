@@ -51,7 +51,7 @@ F.append(slide(0,'🏆 TIKTOK-SENSATION','Das gab es auf<br>TikTok noch <em>NIE!
   phone('karte.png',(0,0,1170,1980),760,760,760)+'<div class="nx" style="top:1600px"><span>⚡ Tutorial starten 👉</span></div>',520,'hero'))
 SL=[('Folge <em>@muscheltal</em>','Nur so bekommst du eine Hütte<br>mit <b>deinem Namen</b> 🏠',phone('folgen.png',(0,0,1170,1250),640,920,1050,['stepf'])),
  ('Gib deinen<br><em>TikTok-Namen</em> ein','Öffne <b>muscheltal.de</b> und tippe<br>deinen Namen an',phone('name.png',(0,520,1170,1990),670,920,1020,['name'])),
- ('Wähle deine <em>PIN</em> 🔑','Haken setzen, 4 Ziffern ausdenken.<br><b>Merk sie dir – verrate sie niemandem!</b>',phone('pin.png',(0,330,1170,2200),600,920,1100,['chk','pin'])),
+ ('Wähle deine <em>PIN</em> 🔑','Damit <b>nur du</b> in dein Konto kommst –<br>auf jedem Handy. Haken setzen, 4 Ziffern<br>ausdenken. <b>Niemandem verraten!</b>',phone('pin.png',(0,330,1170,2200),650,920,1060,['chk','pin'])),
  ('Tippe auf<br><em>„Insel erkunden“</em>','Jetzt läufst du selbst herum 🚶',phone('karte.png',(0,0,1170,2000),640,920,1060,['walkbtn'])),
  ('So <em>läufst</em> du','Finger auf die Karte <b>halten</b> –<br>deine Figur läuft dorthin.<br>Zoomen mit 2 Fingern 🤏',phone('laufen.png',(0,450,1170,2450),640,920,1080,['hint'],[(760,620)]),
   ),
