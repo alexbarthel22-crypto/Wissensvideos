@@ -1172,3 +1172,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **Willkommens-Fenster neuer Nutzer (19.12.):** Stark gekürzt – „Hurra, du bist da!“, „Wie heißt du auf TikTok?“, großes Eingabefeld (Tastatur öffnet sich gleich), Vorschläge beim Tippen wie in der Startseiten-Suche (`find()`, mit Inselname), darunter PIN-Anmeldung, kleiner Follow-Hinweis und „Erst mal nur umschauen“. Die Stichwort-Knöpfe (Erfolge/Shop …) sind entfernt.
 - **Willkommens-Fenster (19.12., 2):** Unten „Nur umschauen“, darüber „💛 Du bist einer der ersten Spieler:innen – danke!“; Vorschläge ohne Inselnamen.
+- **Willkommens-Fenster (19.12., 3):** Oben zusätzlich „Herzlich willkommen in Muschel-Tal 🌴“.

@@ -6787,7 +6787,7 @@ $('foot').innerHTML='<a href="'+ACCURL+'" target="_blank" rel="noopener">'+esc(A
 let PGCB=null,WKLOCK=false,WKWEG=null;function popup(html,zu){if(WKLOCK&&!$('pg').hidden)return;/* Willkommen-Fenster bleibt, bis man es schließt oder den Namen verknüpft */$('pgb').innerHTML=html;$('pg').hidden=false;PGCB=zu||null;/* Tastatur: Fokus ins Fenster (nur wenn zuletzt die Tastatur benutzt wurde – sonst kein Rahmen am ×) */if(window.KBDNAV)try{$('pgx').focus({preventScroll:true});}catch(e){}}
 addEventListener('keydown',()=>{window.KBDNAV=1;},true);addEventListener('pointerdown',()=>{window.KBDNAV=0;},true);
 // Willkommen (erster Besuch): Namen direkt im Fenster eingeben und verknüpfen
-function willkommenPop(fest){WKLOCK=false;if(fest!==false)try{konfetti(2600);}catch(e){}popup('<div class="wk wkfest"><div class="wkhero"><span class="wks s1">✨</span><span class="wks s2">🎉</span><span class="wks s3">✨</span><div class="big">🐚</div></div><h2>Hurra, du bist da! 🎉</h2>'
+function willkommenPop(fest){WKLOCK=false;if(fest!==false)try{konfetti(2600);}catch(e){}popup('<div class="wk wkfest"><div class="wkhero"><span class="wks s1">✨</span><span class="wks s2">🎉</span><span class="wks s3">✨</span><div class="big">🐚</div></div><div class="wkherz">Herzlich willkommen in Muschel-Tal 🌴</div><h2>Hurra, du bist da! 🎉</h2>'
  +'<p class="wklead"><b>Wie heißt du auf TikTok?</b></p>'
  +'<input id="wkq" class="wkq" placeholder="Dein TikTok-Name tippen …" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">'
  +'<div id="wkhits" class="wkhits"></div><p class="wkpin"><a href="#" id="wkpin">🔑 Ich hab meinen Namen schon – mit PIN anmelden</a></p>'
