@@ -6792,11 +6792,11 @@ function willkommenPop(fest){WKLOCK=false;if(fest!==false)try{konfetti(2600);}ca
  +'<input id="wkq" class="wkq" placeholder="Dein TikTok-Name tippen …" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">'
  +'<div id="wkhits" class="wkhits"></div><p class="wkpin"><a href="#" id="wkpin">🔑 Ich hab meinen Namen schon – mit PIN anmelden</a></p>'
  +'<p class="wkwarum">Noch nicht dabei? <a href="'+ACCURL+'" target="_blank" rel="noopener"><b>➕ Folge '+esc(ACC)+'</b></a> – morgen hast du deine Hütte.</p>'
- +'<p class="cft"><a href="#" id="wkzu">Erst mal nur umschauen</a></p></div>');
+ +'<p class="wkdank">💛 Du bist einer der ersten Spieler:innen – danke!</p><p class="cft"><a href="#" id="wkzu">Nur umschauen</a></p></div>');
  WKLOCK=true;const q=$('wkq'),H=$('wkhits');const weg=()=>{try{localStorage.setItem('mt-willkommen','1');}catch(_){}};$('wkzu').onclick=e=>{e.preventDefault();weg();WKLOCK=false;$('pg').hidden=true;};$('wkpin').onclick=e=>{e.preventDefault();WKLOCK=false;pinLoginPop('',true);};WKWEG=weg;
  const norm=t=>String(t||'').trim().toLowerCase().replace(/^@+/,'').replace(/\s+/g,'');
  const zeig=()=>{const n=norm(q.value);if(!n){H.innerHTML='';return;}const L=find(n).filter(p=>p.gb!==SCH&&p.p&&!p.sonder).slice(0,6);
-  H.innerHTML=L.length?L.map(p=>'<button type="button" class="cbtn hot" data-wkn="'+esc(p.name)+'">🔐 '+esc(p.name)+'<small style="font-weight:700;opacity:.85">'+esc((p.isl&&p.isl.name)||'')+'</small></button>').join(''):(n.length>=3?'<p class="wknix">Nicht gefunden. Folgst du '+esc(ACC)+' schon? Neue Bewohner ziehen am nächsten Tag ein.</p>':'');
+  H.innerHTML=L.length?L.map(p=>'<button type="button" class="cbtn hot" data-wkn="'+esc(p.name)+'">🔐 '+esc(p.name)+'</button>').join(''):(n.length>=3?'<p class="wknix">Nicht gefunden. Folgst du '+esc(ACC)+' schon? Neue Bewohner ziehen am nächsten Tag ein.</p>':'');
   H.querySelectorAll('[data-wkn]').forEach(b=>b.onclick=async()=>{const p=byName.get(b.dataset.wkn.toLowerCase());if(!p)return;b.disabled=true;b.textContent='⏳ Einen Moment …';
    if(await mkBea(p.name)){WKLOCK=false;pinLoginPop(p.name,true);return;}/* schon verknüpft → ist es meiner? mit PIN anmelden */WKLOCK=false;mkClaimFrag(p,true);});};
  q.oninput=zeig;q.onkeydown=e=>{if(e.key==='Enter'){const b=H.querySelector('[data-wkn]');if(b)b.click();}};setTimeout(()=>{try{q.focus({preventScroll:true});}catch(e){}},350);}
