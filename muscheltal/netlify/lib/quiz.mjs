@@ -20,7 +20,7 @@ export const QUIZ = [
   { q: "Wie heißt der Supermarkt?", a: ["Meerkauf", "Inselkauf", "Strandmarkt"], r: 0 },
   { q: "Was gibt es bei Boba Beach?", a: ["Bubble Tea", "Pizza", "Döner"], r: 0 },
   { q: "Was wird in der Werkstatt repariert?", a: ["Mopeds", "Boote", "Uhren"], r: 0 },
-  { q: "Wer passt am Strand der Haupt-Insel auf?", a: ["Eine Rettungsschwimmerin", "Ein Pirat", "Ein Leuchtturmwärter"], r: 0 },
+  { q: "Wie heißt die Währung in Muschel-Tal?", a: ["Muschel-Taler", "Perlen-Euro", "Sand-Dollar"], r: 0 },
   { q: "Wie heißt die Bar auf der Kokos-Küste?", a: ["Coco Bay", "Coco Loco", "Kokos Lounge"], r: 0 },
   { q: "Was ist das Kokos-Bad?", a: ["Ein Freibad", "Ein Friseur", "Eine Sauna"], r: 0 },
   { q: "Was verkauft Coast & Cotton?", a: ["Mode", "Eis", "Fahrräder"], r: 0 },
