@@ -285,7 +285,7 @@
       "14.11.2026",
       "🔧",
       "Neu im Werkstatt-Team: @lucy.osw",
-      "@lucy.osw schraubt ab jetzt in der Moped-Werkstatt mit – zusammen mit @bruecke.2803 (Leitung) und @anti.teamtoxic."
+      "@lucy.osw schraubt ab jetzt in der Werkstatt mit – zusammen mit @bruecke.2803 (Leitung) und @anti.teamtoxic."
     ],
     [
       "14.11.2026",
@@ -374,7 +374,7 @@
     [
       "9.11.2026",
       "🔧",
-      "Neu: die Moped-Werkstatt",
+      "Neu: die Werkstatt",
       "Auf der Haupt-Insel gibt es jetzt eine kleine Werkstatt: vor allem für Mopeds, aber auch Fahrräder, E-Scooter, Inliner und Skateboards werden hier repariert. Leitung: @bruecke.2803, im Team: @anti.teamtoxic."
     ],
     [
@@ -460,7 +460,7 @@
     {
       "key": "0:-3,-1",
       "typ": "werkstatt",
-      "name": "Moped-Werkstatt",
+      "name": "Werkstatt",
       "emoji": "🔧"
     },
     {
@@ -567,11 +567,11 @@
     ],
     "bruecke.2803": [
       "Leitung",
-      "Moped-Werkstatt"
+      "Werkstatt"
     ],
     "anti.teamtoxic": [
       "Team",
-      "Moped-Werkstatt"
+      "Werkstatt"
     ],
     "lona.js": [
       "Leitung",
@@ -619,7 +619,7 @@
     ],
     "lucy.osw": [
       "Team",
-      "Moped-Werkstatt"
+      "Werkstatt"
     ],
     "ami652396": [
       "Leitung",
@@ -768,8 +768,8 @@
       "2026-11-16T12:00"
     ],
     "borbie20": "Açaí-Stand",
-    "bruecke.2803": "Moped-Werkstatt",
-    "anti.teamtoxic": "Moped-Werkstatt",
+    "bruecke.2803": "Werkstatt",
+    "anti.teamtoxic": "Werkstatt",
     "emiliamarie155": "Strandvilla",
     "lea.3818730": "Strandvilla",
     "marie18034": "Yacht",
@@ -777,7 +777,7 @@
     "k.lil3001": "Strandvilla",
     "liese975": "Yacht",
     "pia._.nbg": "Yacht",
-    "lucy.osw": "Moped-Werkstatt"
+    "lucy.osw": "Werkstatt"
   },
   "pool": [
     "so.so_403",
