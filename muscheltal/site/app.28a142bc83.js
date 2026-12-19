@@ -7150,7 +7150,7 @@ function coach(items,fertig,frei){const alt=$('coach');if(alt)alt.remove();const
  platz();const f=()=>{if(!an)return;platz();requestAnimationFrame(f);};requestAnimationFrame(f);
  const zu=()=>{an=false;o.remove();document.removeEventListener('pointerdown',zu,true);if(fertig)try{fertig();}catch(e){}};if(frei)document.addEventListener('pointerdown',zu,true);else o.onclick=zu;setTimeout(()=>{if(o.isConnected)zu();},frei?60000:20000);}
 function coachKarte(){try{if(localStorage.getItem('mt-coach-k'))return;localStorage.setItem('mt-coach-k','1');}catch(e){}coach([{sel:'#walkbtn',side:'top',txt:'🚶 Tippe hier und erkunde Muschel-Tal selbst!'}],null,true);}
-function coachWalk(){try{if(localStorage.getItem('mt-coach-w'))return;localStorage.setItem('mt-coach-w','1');}catch(e){}coach([{sel:'#navi',txt:'🧭 Navi – führt dich zu jedem Ort'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#mkchip',side:'bottom',txt:'📋 Aufgaben für heute'},{sel:'#walkmode',side:'top',txt:'🛵 Moped ⇄ 🚶 zu Fuß'},{sel:'#walkend',side:'top',txt:'✕ Beenden'}]);}
+function coachWalk(){try{if(localStorage.getItem('mt-coach-w'))return;localStorage.setItem('mt-coach-w','1');}catch(e){}coach([{sel:'#mpchip',side:'bottom',txt:'🪪 Dein Muschelpass'},{sel:'#navi',txt:'🧭 Navi – führt dich zu jedem Ort'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#mkchip',side:'bottom',txt:'📋 Aufgaben für heute'},{sel:'#walkmode',side:'top',txt:'🛵 Moped ⇄ 🚶 zu Fuß'},{sel:'#walkend',side:'top',txt:'✕ Beenden'}]);}
 {const _ws=walkStart;walkStart=function(){const was=WK.on;_ws.apply(this,arguments);if(!was&&WK.on)setTimeout(coachWalk,1200);};}
 // Muschel-Funktionen nur mit verknüpftem Namen: Hinweis + direkter Weg zum Verknüpfen (Name aus der Suchleiste)
 function mkWer(){let p=byName.get(($('q').value||'').trim().toLowerCase().replace(/^@?/,'@'))||sel;if(!p)try{p=byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}return p&&p.name?p:null;}
@@ -7603,6 +7603,11 @@ function mkChip(){let c=$('mkchip');const who=WK.on?WK.me:sel;if(who&&mkOwn(who)
  // beim Erkunden einmal am Tag kurz wackeln, solange noch Aufgaben offen sind
  if(WK.on&&!alle&&!MK.wack){MK.wack=1;let k='mt-qwack-'+mkTag(),schon=false;try{schon=!!localStorage.getItem(k);localStorage.setItem(k,'1');}catch(e){}if(!schon){c.classList.remove('wackel');void c.offsetWidth;c.classList.add('wackel');setTimeout(()=>c.classList.remove('wackel'),2600);}}}
 // Suchleiste neben dem Aufgaben-Knopf kürzen, langer Name wird kleiner geschrieben
+/* 19.12.: Muschel-Chip beim Erkunden (oben links): Kontostand + ein Tipp öffnet den Muschelpass */
+function mpChip(){let c=$('mpchip');const ok=WK.on&&WK.me&&mkOwn(WK.me);if(!ok){if(c)c.hidden=true;return;}
+ if(!c){c=document.createElement('button');c.id='mpchip';c.type='button';c.className='mpchip';c.setAttribute('aria-label','Muschelpass öffnen');$('hero').appendChild(c);c.onclick=()=>{try{zeigePass(WK.me);}catch(e){}};}
+ const st=MK.d&&MK.d.stand!=null?fmt(MK.d.stand):'–',h='🪪 <b>'+st+'</b>&nbsp;🐚';if(c.innerHTML!==h)c.innerHTML=h;c.hidden=false;}
+setInterval(()=>{try{mpChip();}catch(e){}},700);
 function qFit(){const c=$('mkchip'),fb=document.querySelector('.findbar'),q=$('q');if(!fb||!q)return;requestAnimationFrame(()=>{const on=c&&!c.hidden;fb.style.right=on?(c.offsetWidth+22)+'px':'';const cs=getComputedStyle(q),av=q.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4,cx=qFit.cx||(qFit.cx=document.createElement('canvas').getContext('2d'));let fs=17;cx.font='800 '+fs+'px '+cs.fontFamily;const w=cx.measureText(q.value||q.placeholder).width;if(w>av&&av>0)fs=Math.max(11,17*av/w);q.style.fontSize=fs+'px';});}
 addEventListener('resize',qFit);
 /* Aufgabe „Muschelpass teilen“: Wort Muschelpass öffnet direkt den eigenen Pass */
