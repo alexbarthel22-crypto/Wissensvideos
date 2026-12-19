@@ -6955,6 +6955,7 @@ function tierFolge(){const tm=tierMit();if(!tm)return null;const tr=TF_.trail,p=
 /* 🐾 3.12.: Tier-Fund – das Haustier schnüffelt ab und zu und buddelt eine Muschel aus (höchstens 3 am Tag, Server prüft); antippen → einsammeln */
 const TFD={weg:0,ziel:160+Math.random()*180,fund:null,schnupp:0,flug:null,hop:0,letzt:0,busy:0,lx:null,ly:null,tipp:0};
 function tfSchritt(tm){if(TFD.lx!=null&&TF_.mv)TFD.weg+=Math.min(3,Math.hypot(TF_.x-TFD.lx,TF_.y-TFD.ly));TFD.lx=TF_.x;TFD.ly=TF_.y;
+ if(TFD.fund&&!TFD.busy&&T-TFD.fund.t0>2.6)tfTap();/* 19.12.: Tier sammelt den Fund selbst ein */
  if(TFD.fund&&(Date.now()-TFD.fund.ms>15*60e3||Math.hypot(WK.x-TFD.fund.x,WK.y-TFD.fund.y)>160))TFD.fund=null;
  if(TFD.schnupp&&T-TFD.schnupp>1.5){TFD.schnupp=0;TFD.fund={x:TF_.x-(TF_.view==='side'?TF_.dir*5:-3.5),/* hinter dem Tier, nicht unter der Figur */y:TF_.y+4.6,t0:T,ms:Date.now()};TFD.weg=0;TFD.ziel=160+Math.random()*180;TFD.letzt=Date.now();
   if(!TFD.tipp){TFD.tipp=1;try{mkToast('🐾 Dein Tier hat etwas ausgebuddelt – tipp auf die Muschel!');}catch(e){}}}
