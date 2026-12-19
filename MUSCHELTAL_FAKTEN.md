@@ -1207,3 +1207,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Spielstart morgen – der Knopf“ (19.12.)
 - Hook: „Über tausend Leute warten auf diesen einen Knopf“ (verschlossener Knopf „SPIEL STARTEN“, Zähler 1.124 = Einträge in einwohner.csv). Morgen, Sonntag 20.12., 15:00 Uhr Spielstart.
 - Gezeigt: Karte → Spiel, 5 Inseln (Haupt-Insel, Kokos-Küste, Sunken Pearl, Weltenbaum, Winter-Herz), Geheim-Karten Flaschenpost/Wal-Sichtung/Geheimer Tresor/Versteckte Insel (Schlossinsel, nicht namentlich genannt), Hütten mit Namen, „einzigartig auf TikTok“, Aufruf folgen & einziehen. Keine Verlosung.
+
+## Highlight-Story „Tutorial – Erste Schritte“ (19.12.)
+- 10 Bilder (`videos/muscheltal-tutorial-story/folien/`), echte Handy-Screenshots der Seite mit Beispielname @dein.name: Titel · 1 Folgen · 2 Namen eingeben · 3 Haken + PIN (geheim halten) · 4 „Insel erkunden“ · 5 Laufen (Finger halten, Zoom 2 Finger) · 6 Knöpfe (Erklär-Blasen) · 7 Hütte suchen (über Nacht gebaut) · 8 Ziel (5 Inseln, über 50 Erfolge, Fische, Sticker, Ranglisten) · Fertig (Freunde markieren = Nachbarn).
+- Erkunden geht nur mit verknüpftem Namen (Gäste bekommen das Willkommens-Fenster).
