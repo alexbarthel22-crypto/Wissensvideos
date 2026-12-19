@@ -1180,3 +1180,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Muschel-Chip beim Erkunden (19.12.):** Oben links unter dem Kopf steht „🪪 <Kontostand> 🐚“ (`mpChip`, nur beim Erkunden mit verknüpftem Namen). Ein Tipp öffnet den Muschelpass als Popup, das Erkunden läuft weiter. Wird in der Erst-Erklärung mit erklärt.
 
 - **Muschel-Chip (19.12.):** sitzt oben rechts klein unter LIVE/Uhrzeit/Wetter; Aufgaben-Chip rutscht dann tiefer (Klasse mpc-an). Navi-Suche: Synonyme für alle Gebäude (Klamotten → Coast & Cotton, Friseur → Föhn & Flut …), Umlaut-tolerant, Mehrwort-Suche.
+- **Muschel-Chip live (19.12.):** Kontostand zählt bei Änderung animiert hoch/runter, Chip „poppt“, grünes +N bzw. rotes −N links daneben (1,4 s).
