@@ -32,10 +32,14 @@ CSS='''@font-face{font-family:L;src:url(../LilitaOne-Regular.woff2)}
 .hero .s b{color:#ffe14a}
 .hero .ph{border-color:#ffd43b;box-shadow:0 0 0 8px rgba(255,255,255,.5),0 0 90px 20px rgba(255,212,59,.7)}
 .hero .pn{background:#ffd43b;color:#3a1150}
+.cw{position:absolute;left:0;top:80px;width:1080px;height:1920px}
+.ft{position:absolute;left:0;right:0;top:1600px;text-align:center;font-size:40px;color:rgba(18,58,92,.5);letter-spacing:.03em}
+.hero .ft{color:rgba(255,255,255,.85)}
 .big{position:absolute;left:0;right:0;text-align:center;font-size:170px;line-height:1}
 '''
 LEAF='<div class="bg"></div><div class="leaf" style="left:-230px;top:-120px;transform:rotate(130deg)">🌿</div><div class="leaf" style="right:-240px;top:-60px;transform:scaleX(-1) rotate(130deg)">🌴</div><div class="leaf" style="left:-270px;bottom:-240px;transform:rotate(20deg)">🌴</div><div class="leaf" style="right:-260px;bottom:-260px;transform:scaleX(-1) rotate(20deg)">🌴</div>'
 def phone(img,crop,top,maxw,maxh,rings=(),fingers=()):
+    maxh=min(maxh,1470-top-20)
     x0,y0,x1,y1=crop;cw,ch=x1-x0,y1-y0;k=min(maxw/cw,maxh/ch);W,H=round(cw*k),round(ch*k)
     o=f'<div class="ph" style="top:{top}px;width:{W+20}px;height:{H+20}px"><img src="../bilder/{img}" style="left:{-x0*k:.1f}px;top:{-y0*k:.1f}px;width:{1170*k:.1f}px">'
     for r in rings:
@@ -45,10 +49,10 @@ def phone(img,crop,top,maxw,maxh,rings=(),fingers=()):
     return o+'</div>'
 def slide(n,badge,title,sub,body,subtop=None,cls=''):
     st=subtop or (430 if '<br>' not in title else 520)
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{cls}">{'<div class=bg></div><div class=ray></div>'+LEAF[len('<div class="bg"></div>'):] if cls else LEAF}<div class="bd"><span>{badge}</span></div><div class="t">{title}</div><div class="s" style="top:{st}px">{sub}</div>{body}<div class="pn">{n+1}/10</div></body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{cls}">{'<div class=bg></div><div class=ray></div>'+LEAF[len('<div class="bg"></div>'):] if cls else LEAF}<div class="cw"><div class="bd"><span>{badge}</span></div><div class="t">{title}</div><div class="s" style="top:{st}px">{sub}</div>{body}<div class="pn">{n+1}/10</div></div><div class="ft">🌐 muscheltal.de</div></body></html>'
 F=[]
 F.append(slide(0,'🏆 TIKTOK-SENSATION','Das gab es auf<br>TikTok noch <em>NIE!</em>','Über <b>1.000 Follower</b> bauen zusammen<br>eine eigene Welt. Und <b>DU</b> bist Teil<br>von etwas <b>ganz Großem!</b> 🌍',
-  phone('karte.png',(0,0,1170,1980),760,760,760)+'<div class="nx" style="top:1600px"><span>⚡ Tutorial starten 👉</span></div>',520,'hero'))
+  phone('karte.png',(0,0,1170,1980),740,760,700)+'<div class="nx" style="top:1380px"><span>⚡ Tutorial starten 👉</span></div>',520,'hero'))
 SL=[('Folge <em>@muscheltal</em>','Nur so bekommst du eine Hütte<br>mit <b>deinem Namen</b> 🏠<br>Mit Likes, Kommentaren & Abstimmungen<br>gestaltet ihr die Insel <b>selbst!</b> 💬',phone('folgen.png',(0,0,1170,1250),700,920,1000,['stepf',[784,605,338,442]])),
  ('Gib deinen<br><em>TikTok-Namen</em> ein','Öffne <b>muscheltal.de</b> und tippe<br>deinen Namen an',phone('name.png',(0,520,1170,1990),670,920,1020,['name'])),
  ('Wähle deine <em>PIN</em> 🔑','Damit <b>nur du</b> in dein Konto kommst –<br>auf jedem Handy. Haken setzen, 4 Ziffern<br>ausdenken. <b>Niemandem verraten!</b>',phone('pin.png',(0,330,1170,2200),650,920,1060,['chk','pin'])),
@@ -61,8 +65,8 @@ SL=[('Folge <em>@muscheltal</em>','Nur so bekommst du eine Hütte<br>mit <b>dein
   '<div class="ch" style="top:560px"><span>🏝️ 5 Inseln</span><span>🏅 Über 50 Erfolge</span><span>🐟 Fische</span><span>🧩 Sticker</span><span>🏆 Ranglisten</span></div>'+phone('samm.png',(0,560,1170,2060),800,920,880))]
 for i,(t,s,b) in enumerate(SL,1):
     F.append(slide(i,f'SCHRITT {i}',t,s,b,430 if '<br>' not in t else 520))
-F.append(slide(9,'🎉 FERTIG!','Wir sehen uns<br>auf der <em>Insel</em>!','Markier deine Freunde<br>unter meinen Videos –<br>dann werdet ihr <b>Nachbarn</b> 🏡❤️🏡',
-  '<div class="big" style="top:780px">🏝️</div><div class="ch" style="top:1010px"><span>🌐 muscheltal.de</span><span>➕ @muscheltal</span></div><div class="s" style="top:1150px">Wie die Insel wächst, entscheidet ihr:<br><b>Likes, Kommentare & Abstimmungen</b><br>auf TikTok 💬❤️</div><div class="nx" style="top:1420px"><span>Viel Spaß beim Spielen! 🐚</span></div>'))
+F.append(slide(9,'🎉 FERTIG!','Wir sehen uns<br>auf den <em>Inseln</em>!','Markier deine Freunde<br>unter meinen Videos –<br>dann werdet ihr <b>Nachbarn</b> 🏡❤️🏡',
+  '<div class="big" style="top:720px;font-size:130px">🏝️🏝️🏝️</div><div class="s" style="top:890px">Wie die Inseln wachsen, entscheidet ihr:<br><b>Likes, Kommentare & Abstimmungen</b> 💬</div><div class="s" style="top:1040px">Und nach und nach werden<br><b>neue Inseln</b> erschlossen 🔓</div><div class="nx" style="top:1200px"><span>Viel Spaß beim Spielen! 🐚</span></div><div class="ch" style="top:1340px"><span>➕ @muscheltal</span></div>'))
 import glob,os
 for f in glob.glob(str(P/'folien/*')):os.remove(f)
 for i,h in enumerate(F):(P/f'folien/{i+1:02d}.html').write_text(h)
