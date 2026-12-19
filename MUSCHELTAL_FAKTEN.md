@@ -1159,3 +1159,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Update 19.12. (spät):** Haustiere sammeln gefundene Muscheln nach ca. 2,6 s selbst ein (Limits 3/Std., 10/Tag bleiben). Navi-Linie endet bei Zielen auf Geländen schon am Grundstückseingang (`mkEingang`). Aktives Navi-Ziel ist in der Navi-Liste gelb markiert („● Ziel“, gleiche Farbe wie die Linie). Fähre: Einsteigen jetzt als weiche Phase `ein` (0,7 s vom Steg an Deck), Wippen des Schiffs wird beim Ablegen/Anlegen weich angeglichen (kein Ruck mehr).
 
 - **Erfolge-Seite (19.12.):** Ist ein Name verknüpft (`mt-claim`), werden in `erfolge.html` die eigenen Erfolge ausgegraut und mit „✓ Geschafft“ gekennzeichnet (Stufen-Erfolge ab Stufe 1).
+- **Erfolge-Seite (19.12., Korrektur):** Mit verknüpftem Namen sind NICHT geschaffte Erfolge ausgegraut, geschaffte farbig mit „✓ Geschafft“; Stufen-Erfolge zeigen „Stufe n von 5 geschafft“ (orange) bzw. „✓ Alle 5 Stufen geschafft“ (grün).
