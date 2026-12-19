@@ -1153,3 +1153,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **Entscheidungen für den Komplett-Reset am 20.12. (Alex, 19.12.):** Echtgeld-Muscheln werden **gelöscht** (alles auf 0), Golden-Pearl-Bestenlisten werden **gelöscht**. LIVE-Rangliste bleibt (nie löschen). Rest wie bisher: Sperre aus, Anglerfieber 15 Uhr, Tester-Erfolg (Namen stehen aus).
 - **Silvester-Layout Rest (19.12.):** Ab 28.12. entfallen auch Schlitten und Weihnachtspyramide (statt Pyramide: Funkenfontäne), Buden heißen SEKT/KRAPFEN, Zuckerstangen-Tor in Gold/Pink. Weihnachtswerkstatt-Gebäude und Rentier-Stall stehen noch (Gebäude).
+
+- **@minuscha99 behält ihre Polarlicht-Robbe (19.12.):** `tier_robbe_11` (Echtgeld) wird nach ihrem Reset (Nr. 2) einmalig wieder ins Inventar gebucht (`x/gab/…`) und als einzigartig markiert. **Beim Komplett-Reset am 20.12. muss sie diese Robbe ebenfalls behalten** (Buchung `b/minuscha99/kauf/…-tier_robbe_11/0` + `x/einzig/tier_robbe_11` = minuscha99 nach dem Reset neu setzen; Marker `x/gab/minuscha99/tier_robbe_11/…` zum Wiederholen löschen). Ausrüstung muss sie ggf. neu anlegen.

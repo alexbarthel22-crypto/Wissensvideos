@@ -293,6 +293,11 @@ async function zuruecksetzen(store) {
       for (const k of await liste(kasse, "b/" + n + "/")) if (Number(String(k.split("/").pop()).split("-")[0]) >= ab) await kasse.delete(k);
     }
   }
+  /* 19.12.: @minuscha99 behält ihre gekaufte Polarlicht-Robbe (Echtgeld) – nach jedem Reset einmalig wieder ins Inventar (und als einzigartig markiert) */
+  for (const [n, id] of [["minuscha99", "tier_robbe_11"]]) {
+    const m = "x/gab/" + n + "/" + id + "/" + (await store.get("x/reset/" + n + "/2") ? "2" : "0"); if (await store.get(m)) continue; if (!(await store.get("x/reset/" + n + "/2"))) continue;
+    await store.set(m, String(Date.now())); await store.set("b/" + n + "/kauf/2026-12-19-" + id + "/0", String(Date.now())); await store.set("x/einzig/" + id, n);
+  }
 }
 // Teil-Zurücksetzen auf einen Zeitpunkt: alles, was ab „ab“ (ms) passiert ist, wird gelöscht (Buchungen, Spenden,
 // Erfolge, Story, Aufgabenliste von heute; Beanspruchung nur, wenn sie erst danach erfolgte). Läuft je Eintrag genau einmal.
