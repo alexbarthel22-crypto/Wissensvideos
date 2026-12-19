@@ -43,6 +43,7 @@ function fischGroesse(f, p) {
 }
 const zz = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 const PRO = {}; for (const [t, i] of Object.values(FISCHE)) PRO[i + "/" + t] = (PRO[i + "/" + t] || 0) + 1;// Fänge je Insel und Güteklasse
+const ERKC = new Map();// letzte Erkunden-Prüfung je Person
 let WJ = { t: 0, code: 0, wind: 0 };
 async function wetterJetzt() {
   if (Date.now() - WJ.t < 6e5) return WJ;
@@ -157,7 +158,7 @@ const FORSCH_STUFEN = [15000, 40000, 90000, 180000], FORSCH_MAX = 25;
 async function forschDazu(store, nm, heute, p) {
   p = Math.floor(p); if (!(p > 0) || !nm) return 0;
   const k = "x/fpt/" + heute + "/" + nm, cur = Number(await store.get(k)) || 0, add = Math.min(p, FORSCH_MAX - cur);
-  if (add > 0) await store.set(k, String(cur + add));
+  if (add > 0) { await store.set(k, String(cur + add)); try { await store.set("x/fday/" + nm + "/" + heute, "1"); } catch (e) {} }
   return Math.max(0, add);
 }
 let FORSCHC = { t: 0, d: null };
@@ -743,6 +744,16 @@ export default async (req) => {
   };
   const berlinStunde = () => Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
   const J = job(nm);
+  // 🐦🐀🌦️ 19.12.: Early Bird (5–6 Uhr erkunden), Labor-Ratte (7 Tage in Folge Forschungspunkte), Wetter-Nerd (Sonne, Regen, Sturm, Gewitter erlebt) – Prüfung beim Erkunden, höchstens alle 5 Minuten je Person
+  const erkundErf = async () => {
+    const neu = [], jetzt = Date.now(); if ((ERKC.get(nm) || 0) > jetzt - 3e5) return neu; ERKC.set(nm, jetzt);
+    try { if (berlinStunde() === 5 && (await erfGib("FRUEHVOGEL"))) neu.push("FRUEHVOGEL"); } catch (e) {}
+    try { const ds = new Set((await liste(store, "x/fday/" + nm + "/")).map(k => k.split("/").pop())); let t = ds.has(heute) ? heute : gestern(heute), n = 0; while (ds.has(t) && n < 7) { n++; t = gestern(t); } if (n >= 7 && (await erfGib("LABORRATTE"))) neu.push("LABORRATTE"); } catch (e) {}
+    try { const w = await wetterJetzt(), c = w.code, h = berlinStunde(), arten = []; if (c >= 95) arten.push("gewitter"); if (c >= 95 || w.wind >= 35) arten.push("sturm"); if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) arten.push("regen"); if (c <= 2 && h >= 8 && h < 18) arten.push("sonne");
+      const pre = "x/wetter/" + nm + "/"; for (const x of arten) if ((await store.get(pre + x)) === null) await store.set(pre + x, String(jetzt));
+      if (arten.length) { const hab = await liste(store, pre); if (["sonne", "regen", "sturm", "gewitter"].every(x => hab.some(k => k.endsWith("/" + x))) && (await erfGib("WETTERNERD"))) neu.push("WETTERNERD"); } } catch (e) {}
+    return neu;
+  };
 
   // heutiger Login-Bonus: Serien-Tag aus dem gestrigen Eintrag (sonst Tag 1)
   const serie = async (B) => {
@@ -1195,7 +1206,9 @@ export default async (req) => {
     if ((await liste(store, "x/klopft/" + nm + "/" + heute + "/")).length >= 20) return json({ ok: false, grund: "genug" });
     await store.set(k, an); await store.set("x/klopfan/" + an + "/" + Date.now() + "-" + nm, "1");
     const verschieden = new Set(); for (const kk of await liste(store, "x/klopft/" + nm + "/")) verschieden.add(await store.get(kk));
-    return json({ ok: true, neu: verschieden.size >= 20 && (await erfGib("KLOPF")) ? ["KLOPF"] : [] });
+    const kn = verschieden.size >= 20 && (await erfGib("KLOPF")) ? ["KLOPF"] : [];
+    try { const gr = NACHBAR_GRUPPEN.find(g => g.map(x => String(x).toLowerCase()).includes(nm)); if (gr) { const ander = gr.map(x => String(x).toLowerCase()).filter(x => x !== nm); if (ander.length && ander.every(x => verschieden.has(x)) && (await erfGib("NACHBARCHECK"))) kn.push("NACHBARCHECK"); } } catch (e) {}
+    return json({ ok: true, neu: kn });
   }
   // 💎 Premium-Shop einmal entsperrt → für immer offen
   if (act === "premium") { await store.set("x/premium/" + nm, String(Date.now())); return json({ ok: true }); }
@@ -1213,7 +1226,8 @@ export default async (req) => {
     const dtS = Math.min(120, (jetzt - (alt.t || 0)) / 1000), m = Math.max(0, Math.min(Number(d.m) || 0, dtS * 8));
     if (dtS < 15) return json({ ok: false, m: alt.m });
     const neuM = alt.m + m; await store.set(sk, JSON.stringify({ m: neuM, t: jetzt }));
-    return json({ ok: true, m: Math.round(neuM), neu: neuM >= 42195 && (await erfGib("MARATHON")) ? ["MARATHON"] : [] });
+    const sn = neuM >= 42195 && (await erfGib("MARATHON")) ? ["MARATHON"] : []; sn.push(...await erkundErf());
+    return json({ ok: true, m: Math.round(neuM), neu: sn });
   }
   // 🧩 Sticker-Album: Ort besucht → Sticker (je Ort einmal)
   if (act === "sticker") {

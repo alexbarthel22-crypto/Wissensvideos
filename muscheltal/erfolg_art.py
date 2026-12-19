@@ -51,6 +51,10 @@ A={
 'NASCHDEALER':S('<path d="M8 22h48l-4-12H12z" fill="#e8467c"/><path d="M16 10l-2 12M24 10l0 12M32 10l0 12M40 10l0 12M48 10l2 12" stroke="#fff" stroke-width="3"/><rect x="12" y="22" width="40" height="30" rx="2" fill="#ffd7a0"/><rect x="8" y="42" width="48" height="12" rx="2" fill="#b07a45"/><circle cx="24" cy="38" r="5" fill="#ffb86b"/><circle cx="38" cy="38" r="5" fill="#ff9ec8"/><circle cx="48" cy="30" r="5" fill="#ffd23f"/>'+T(48,33,'1',7,'#a86a00')),
 'FREUNDE30':S('<circle cx="22" cy="18" r="8" fill="#ffd2a8"/><circle cx="42" cy="18" r="8" fill="#e0a070"/><path d="M8 56q0-26 14-26 8 0 10 8 2-8 10-8 14 0 14 26z" fill="#4fb3e8"/><path d="M14 40q18 10 36 0" fill="none"/>'),
 'OG':S('<path d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z" fill="#ffd23f"/>'+T(32,42,'OG',14,K)),
+'FRUEHVOGEL':S('<path d="M4 46a28 28 0 0 1 56 0z" fill="#ffd23f"/><path d="M32 12v-6M12 22l-5-4M52 22l5-4" stroke="#ffb35c"/><ellipse cx="30" cy="38" rx="13" ry="9" fill="#ff8a3d"/><circle cx="43" cy="31" r="7" fill="#ff8a3d"/><path d="M49 30l8 3-8 3z" fill="#ffd23f"/><circle cx="44" cy="29" r="1.6" fill="'+K+'" stroke="none"/><path d="M18 38l-9-5 2 9z" fill="#e8672a"/><path d="M26 46v7M33 46v7" stroke-width="2"/><path d="M4 54h56" stroke="#4fb3e8"/>'),
+'LABORRATTE':S('<path d="M8 20h12l-3 10a8 8 0 1 0 4 0l-3-10" fill="#c8f5ec"/><path d="M12 26h8" stroke-width="1.6"/><ellipse cx="34" cy="44" rx="17" ry="10" fill="#b8b8c8"/><circle cx="50" cy="40" r="8" fill="#b8b8c8"/><circle cx="47" cy="32" r="4.5" fill="#ffb3c8"/><path d="M56 41l5 1-5 2z" fill="#ff86a8"/><circle cx="52" cy="38" r="1.5" fill="'+K+'" stroke="none"/><path d="M18 46q-10 4-12-6" fill="none" stroke="#ff86a8"/><path d="M28 53v4M40 53v4" stroke-width="2"/>'),
+'NACHBARCHECK':S('<path d="M4 34l14-14 14 14v20H4z" fill="#ffe0a8"/><path d="M30 38l14-14 14 14v16H30z" fill="#c9f0c0"/><path d="M11 54V44h8v10M38 54V46h8v8" fill="#fff"/><circle cx="48" cy="14" r="10" fill="#2fb36a"/><path d="M43 14l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.2"/>'),
+'WETTERNERD':S('<circle cx="22" cy="20" r="9" fill="#ffd23f"/><path d="M22 4v4M6 20h4M10 8l3 3M34 8l-3 3" stroke="#ffb35c"/><path d="M14 46q-6 0-6-7t8-7q2-8 12-8 11 0 12 9 8 0 8 7t-8 6z" fill="#e6edf7"/><path d="M36 36l-6 10h7l-4 10 12-13h-7l4-7z" fill="#ffd23f" stroke="#a86a00" stroke-width="1.2"/><path d="M14 52l-2 5M22 52l-2 5" stroke="#4fb3e8" stroke-width="2"/>'),
 'WETTERLEUCHT':S('<path d="M10 40q0-14 14-14 2-10 14-10 12 0 14 12 8 2 8 12z" fill="#59647a"/><path d="M32 36l-7 12h8l-5 12 14-16h-8l5-8z" fill="#ffd23f" stroke="#a86a00" stroke-width="1.2"/><path d="M8 56q8-4 16 0t16 0t16 0" fill="none" stroke="#8fd3ff" stroke-width="2.2"/>'),
 'AHNEN':S('<path d="M8 30l36-16 6 12-36 16z" fill="#c9773a"/><path d="M44 14l10-4 6 12-10 4z" fill="#ffd23f"/><path d="M24 36l-6 22M28 34l10 24" fill="none"/>'),
 'DUELLANT':S('<path d="M10 8l34 34M54 8L20 42" stroke-width="5" stroke="#9aa4ad"/><path d="M10 8l34 34M54 8L20 42" fill="none" stroke-width="1"/><path d="M38 46l8-8M26 46l-8-8M44 44l8 8M20 44l-8 8" stroke-width="4"/>'),
@@ -129,10 +133,10 @@ for _k, _x in EXTRA.items():
 
 # ---------- Medaille wie die Gründer-Münze: Metallrand je Kategorie, heller Innenkreis, Glanz + Funkeln ----------
 KAT = {
- 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT'),
+ 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT WETTERNERD FRUEHVOGEL LABORRATTE'),
  'blau':   ('#3a8ee0','#d4e8ff','#164f8a', 'SEEBAER PENDLER PIZZA BRUCH PETRI FRUEHANGEL STURMFANG DEJAVU MEISTERANGLER ANGELMARA RIESENFANG'),
  'lila':   ('#9b4dca','#eedcff','#4f1f78', 'ALLROUNDER REKORD DUELLANT DUELLSERIE RACHE WOCHENSIEGER'),
- 'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'NACHBAR FREUNDE7 FREUNDE30 SPENDABEL GEBBOTE1 GEBBOTE3 GEBBOTE5 GEBBOTE10 GEBBOTE25 SHOPPER1 SHOPPER2 SHOPPER3 SHOPPER4 SHOPPER5 KLOPF DETEKTIV HERZ BOTSCHAFTER LIVE TIERFREUND FREUND GROSSHERZ'),
+ 'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'NACHBAR NACHBARCHECK FREUNDE7 FREUNDE30 SPENDABEL GEBBOTE1 GEBBOTE3 GEBBOTE5 GEBBOTE10 GEBBOTE25 SHOPPER1 SHOPPER2 SHOPPER3 SHOPPER4 SHOPPER5 KLOPF DETEKTIV HERZ BOTSCHAFTER LIVE TIERFREUND FREUND GROSSHERZ'),
  'orange': ('#ff8a2f','#ffe4c8','#a34a0a', 'BAECKER1 BAECKER2 BAECKER3 BAECKER4 BAECKER5 TORTENFAN NASCHKATZE NASCHDEALER TAGWERK AUFG10 AUFG100 AUFG500 KLUG TAG7 TAG30 TAG100 TAG365'),
 }
 def _farbe(k):
@@ -142,11 +146,11 @@ def _farbe(k):
 # 19.12.: thematische Innenfarben (statt fast weißem Innenkreis): (hell, dunkler, Schlüsselwörter)
 THEMA = [
  ('#bfe9ff', '#5fb8ec', 'TIEFSEE SEEBAER PENDLER PETRI FRUEHANGEL STURMFANG MEISTERANGLER ANGELMARA RIESENFANG WAL REGENBOGEN REUSE PETRIALLE'),
- ('#a9b4f0', '#4a58b8', 'MOND NACHT MITTERNACHT NACHTEULE'),
+ ('#a9b4f0', '#4a58b8', 'MOND NACHT MITTERNACHT NACHTEULE FRUEHVOGEL'),
  ('#c9f0c0', '#6bc46a', 'SCHILD TIERFREUND REGENGANG GIESSEN BAUM WELTENBAUM LEBKUCHEN COZY'),
  ('#ffe0a8', '#ffa24a', 'MARATHON HUEPFER BAECKER1 BAECKER2 BAECKER3 BAECKER4 BAECKER5 TORTENFAN NASCHKATZE NASCHDEALER PIZZA BRUCH'),
- ('#d3c4ee', '#8d6cc4', 'STURM WETTERLEUCHT DUELLANT DUELLSERIE RACHE REKORD ALLROUNDER'),
- ('#ffc9d9', '#ff86a8', 'NACHBAR FREUNDE7 FREUNDE30 SPENDABEL KLOPF HERZ BOTSCHAFTER LIVE GROSSHERZ FREUND DETEKTIV'),
+ ('#d3c4ee', '#8d6cc4', 'STURM WETTERLEUCHT WETTERNERD LABORRATTE DUELLANT DUELLSERIE RACHE REKORD ALLROUNDER'),
+ ('#ffc9d9', '#ff86a8', 'NACHBAR NACHBARCHECK FREUNDE7 FREUNDE30 SPENDABEL KLOPF HERZ BOTSCHAFTER LIVE GROSSHERZ FREUND DETEKTIV'),
 ]
 def _thema(k, l, b):
     for h, d, ks in THEMA:
