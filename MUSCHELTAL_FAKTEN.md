@@ -1207,3 +1207,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Spielstart morgen – der Knopf“ (19.12.)
 - Hook: „Über tausend Leute warten auf diesen einen Knopf“ (verschlossener Knopf „SPIEL STARTEN“, Zähler 1.124 = Einträge in einwohner.csv). Morgen, Sonntag 20.12., 15:00 Uhr Spielstart.
 - Gezeigt: Karte → Spiel, 5 Inseln (Haupt-Insel, Kokos-Küste, Sunken Pearl, Weltenbaum, Winter-Herz), Geheim-Karten Flaschenpost/Wal-Sichtung/Geheimer Tresor/Versteckte Insel (Schlossinsel, nicht namentlich genannt), Hütten mit Namen, „einzigartig auf TikTok“, Aufruf folgen & einziehen. Keine Verlosung.
+
+- Login-Serie: ein verpasster Tag setzt nur eine Stufe zurück (statt Tag 1). Erfolge zahlen gestaffelt 5/10/15/25 Muschel-Taler (ERFW in muscheln.mjs + vorlage.html; Standard 10). Wunschliste: Konzept abgestimmt, noch nicht gebaut.
