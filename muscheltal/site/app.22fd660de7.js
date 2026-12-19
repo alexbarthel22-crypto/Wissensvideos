@@ -6497,7 +6497,8 @@ setInterval(()=>{try{ortKnoepfe();}catch(e){}},300);
 // ---------- Golden Pearl: Spiele-Menü + Rangliste ----------
 let SPRANG={};
 async function spRangLaden(){duellLaden();if(mkClaim())mk('meineDuelle',{}).then(r=>{if(r&&r.ok){MDU=r.duelle;spHalleZeig();}});try{const c=mkClaim();if(c){const r=await mk('spielRang',{});if(r&&r.ok){SPRANG=r;return r;}}const r=await fetch('/api/muscheln?spielrang=1',{cache:'no-store'});if(r.ok){SPRANG=await r.json();return SPRANG;}}catch(e){}return null;}
-async function gpBetreten(){if(!amGP()){mkToast('💎 Ins Golden Pearl kommst du nur direkt am Eingang');return;}let e=$('sphalle');if(!e){e=document.createElement('div');e.id='sphalle';e.className='mkpage sphalle';document.body.appendChild(e);}
+/* 19.12.: Anfragen an den eigenen Server brechen nach 15 s ab, damit nichts ewig „Lade …“ zeigt */{const _f=window.fetch.bind(window);window.fetch=(u,o)=>{try{if(/^\/api\/(muscheln|stat)/.test(String(u))&&!(o&&o.signal)&&typeof AbortController==='function'){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);return _f(u,{...(o||{}),signal:c.signal}).finally(()=>clearTimeout(t));}}catch(e){}return _f(u,o);};}
+let GPBUSY=0;async function gpBetreten(){if(!amGP()){mkToast('💎 Ins Golden Pearl kommst du nur direkt am Eingang');return;}if(GPBUSY&&Date.now()-GPBUSY<1500)return;GPBUSY=Date.now();/* 19.12.: Ranglisten-Seiten schließen, damit beim erneuten Betreten nichts darüber liegt */try{rangZu();}catch(er){}try{lrZu();}catch(er){}let e=$('sphalle');if(!e){e=document.createElement('div');e.id='sphalle';e.className='mkpage sphalle';document.body.appendChild(e);}
  e.hidden=false;document.body.style.overflow='hidden';spHalleZeig();await spRangLaden();spHalleZeig();}
 function spHalleZu(){const e=$('sphalle');if(e)e.hidden=true;document.body.style.overflow='';}
 function spHalleZeig(){const e=$('sphalle');if(!e||e.hidden)return;const R=SPRANG||{},gast=!mkClaim();
@@ -7003,7 +7004,7 @@ function walkLabel(){if(typeof mkChip==='function')try{mkChip();const e=$('mkcar
 walkLabel();setInterval(walkLabel,800);
 var ERKNACH=0;$('walkbtn').onclick=()=>{if($('walkbtn').dataset.gast==='1'){try{statEv('erkunden_gast');}catch(e){}ERKNACH=1;willkommenPop(false);return;}walkStart();};$('walkend').onclick=walkEnd;
 // Auf Laden-/Gebäude-Geländen (außer Werkstatt) automatisch zu Fuß; beim Verlassen wieder aufs Moped, wenn man mit dem Moped kam
-const aufGelaende=(x,y)=>GEB.some(g=>g.typ!=='werkstatt'&&x>g.x0&&x<g.x1&&y>g.y0&&y<g.y1);
+const aufGelaende=(x,y)=>GEB.some(g=>g.typ!=='werkstatt'&&x>g.x0&&x<g.x1&&y>g.y0&&y<g.y1)||/* 19.12.: auch Läden der Kokos-Küste (Game Lagoon, Boutique, Friseur …), Golden Pearl und Kiosk-Steg: nur zu Fuß */KSHOPS.some(s=>Math.abs(x-s.cx)<=s.hw&&y>=s.cy-s.hh-5.5&&y<=s.cy+s.hh)||(typeof GP!=='undefined'&&x>GP.x0&&x<GP.x1&&y>GP.y0&&y<GP.y1)||(Math.abs(x-KI.x)<=KI.W&&Math.abs(y-KI.cy)<=KI.H);
 function walkGelaende(){const inG=aufGelaende(WK.x,WK.y+4);if(inG&&WK.mode==='moped'){WK.mode='walk';WK.autoFuss=true;mkToast('🚶 Auf dem Gelände geht’s zu Fuß weiter');}else if(!inG&&WK.autoFuss){WK.mode='moped';WK.autoFuss=false;}else return;wmText();}
 // Fortbewegung: Knopf zeigt das im Inventar gewählte Fahrzeug (ohne Auswahl: Moped)
 function fzLabel(){const id=MK.d&&MK.d.aus&&MK.d.aus.fahrzeug,it=id&&SIT[id];const f=it?teil(it.wert)[0]:'';return f==='scooter'?'🛴 E-Scooter':f==='skate'?'🛹 Skateboard':'🛵 Moped';}
