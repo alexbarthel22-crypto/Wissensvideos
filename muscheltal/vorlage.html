@@ -5266,12 +5266,12 @@ function jogPos(j){const {sg}=j,v=sg.v,A=sg.a1-sg.a0,len=A*v.R,P=(sg.loop?1:2)*l
 function rNode(v,k,m){return[v.x+k*5*S,v.y+m*4*S*.9-2.6];}
 function rValid(v,k,m){const [x,y]=rNode(v,k,m);return inside(v,x,y,9)&&passable(x,y);}
 function rEdge(v,k1,m1,k2,m2){const [a,b]=rNode(v,k1,m1),[c2,d]=rNode(v,k2,m2);for(let t=.02;t<1;t+=.025){const x=a+(c2-a)*t,y=b+(d-b)*t;if(!inside(v,x,y,7)||!passable(x,y))return false;}return true;}
-function roamInit(){ROAM.init=true;const busy=new Set([...WALKERS.map(w=>w.q),...CAMP.map(f=>f.q)]),pick=FREE.filter(q=>!busy.has(q));
- for(let i=0;i<12&&pick.length;i++){const q=pick[(hash(i,501)*pick.length)|0],v=q.isl;let best=null;const k0=Math.round((q.p.x-v.x)/(5*S)),m0=Math.round((q.p.y-v.y)/(4*S*.9));
+function roamInit(){ROAM.init=true;const busy=new Set([...WALKERS.map(w=>w.q),...CAMP.map(f=>f.q)]),pick=FREE.filter(q=>!busy.has(q)),used=new Set();
+ for(let i=0;i<120&&ROAM.list.length<26&&pick.length;i++){const q=pick[(hash(i,501)*pick.length)|0],v=q.isl;if(used.has(q))continue;used.add(q);let best=null;const k0=Math.round((q.p.x-v.x)/(5*S)),m0=Math.round((q.p.y-v.y)/(4*S*.9));
   for(let r=0;r<4&&!best;r++)for(let dk=-r;dk<=r&&!best;dk++)for(let dm=-r;dm<=r&&!best;dm++)if(rValid(v,k0+dk,m0+dm))best=[k0+dk,m0+dm];if(!best)continue;
   const [x,y]=rNode(v,best[0],best[1]);ROAM.list.push({q,v,k:best[0],m:best[1],x,y,tk:null,tm:null,pause:hash(i,502)*3,sp:GV,dir:1,vert:false,L:look(q.k),idx:i,pk:null,pm:null});}}
 // Passanten kommen aus ihrer Hütte und gehen wieder nach Hause (Anzahl wechselt mit der Tageszeit) – niemand verschwindet mitten auf dem Weg
-const roamAct=nl=>nl>.5?5+(Math.floor(T/45)%4):8+(Math.floor(T/45)%5);
+const roamAct=nl=>nl>.5?9+(Math.floor(T/45)%5):17+(Math.floor(T/45)%8);/* 19.12.: mehr Passanten – nachts 9–13, tagsüber 17–24 */
 function rKey(k,m){return k+','+m;}
 function rEdgeC(v,k1,m1,k2,m2){const E=v.rE||(v.rE=new Map()),key=k1<k2||(k1===k2&&m1<m2)?k1+','+m1+'|'+k2+','+m2:k2+','+m2+'|'+k1+','+m1;let o=E.get(key);if(o==null){o=rValid(v,k2,m2)&&rValid(v,k1,m1)&&rEdge(v,k1,m1,k2,m2);E.set(key,o);}return o;}
 function rRoute(v,k0,m0,k1,m1){if(k0===k1&&m0===m1)return[];const prev=new Map([[rKey(k0,m0),null]]),Q=[[k0,m0]];for(let h=0;h<Q.length&&h<3000;h++){const [k,m]=Q[h];if(k===k1&&m===m1){const out=[];let c=rKey(k,m);while(c&&c!==rKey(k0,m0)){const [a,b]=c.split(',').map(Number);out.unshift([a,b]);c=prev.get(c);}return out;}

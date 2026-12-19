@@ -1198,3 +1198,5 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Münze überall gleich:** Canvas (Schilder, Tresor, Taler-Fund) und SVG zeichnen dieselbe goldene Münze als Bild (`mtFill`, `MTURI`); Statistik/Erfolge haben den DOM-Wächter ebenfalls; in reinen Texten (LIVE-App, Server) bleibt 🐚.
 
 - **Shop-Hinweis (19.12.):** Im Muschel-Shop (Menü) steht unter dem Shop eine Box „🧭 Mehr Läden auf der Insel“ (Föhn & Flut = Frisuren, Coast & Cotton = Mode, Tierheim Pfotenkuss = Haustiere) mit Knopf „🧭 Hinführen“ → schließt das Menü und startet die Navigation (`data-navshop`, `naviStart`). Neue Läden dort in die Liste eintragen. Nageldesigns (Ocean Nails) wurden verworfen (Nutzer: „das machen wir nicht“) – nicht bauen.
+
+- **Mehr Passanten (19.12.):** Bis zu 26 Passanten (vorher 12, eindeutige Hütten, kein Doppelgänger): tagsüber laufen 17–24, nachts 9–13 gleichzeitig (`roamAct`, `roamInit`). Sie tragen/fahren/führen alles Ausgerüstete (Kleidung, Frisur, Fahrzeug, Haustier – aus `x/ausruestung`); Hütten-Gegenstände (Dach, Wand, Fahne, Deko) sieht man an der Hütte, Pass-Gegenstände (Hintergrund, Schild, Titel, Rahmen) nur im Muschelpass.
