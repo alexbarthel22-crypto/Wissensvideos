@@ -13,7 +13,7 @@ export const QUIZ = [
   { q: "Wie viele Plätze hat die Kokos-Küste?", a: ["1.500", "500", "3.000"], r: 0 },
   { q: "Wie heißt die Party-Yacht vor der Haupt-Insel?", a: ["White Pearl", "Sea Queen", "Blue Lagoon"], r: 0 },
   { q: "Wie heißt das Hotel auf der Haupt-Insel?", a: ["Hotel Sandkorn", "Hotel Seestern", "Hotel Kokosnuss"], r: 0 },
-  { q: "Bei wie vielen Einwohnern ist das Hotel Sandkorn fertig?", a: ["1.000", "800", "2.000"], r: 0 },
+  { q: "Was ist das Hotel Sandkorn?", a: ["Ein Hotel zum Übernachten", "Ein Freibad", "Ein Leuchtturm"], r: 0 },
   { q: "Wie heißt das Tierheim?", a: ["Pfotenkuss", "Pfotenglück", "Schnauzenhaus"], r: 0 },
   { q: "Wie heißt das Nagelstudio?", a: ["Ocean Nails", "Nail Beach", "Muschel Nails"], r: 0 },
   { q: "Wie heißt der Kiosk am Nordsteg?", a: ["Kiosk Kunterbunt", "Kiosk Sonnenschein", "Strandkiosk"], r: 0 },
