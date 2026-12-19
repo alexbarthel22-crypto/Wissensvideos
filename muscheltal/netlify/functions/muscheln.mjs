@@ -736,11 +736,11 @@ export default async (req) => {
     return true;
   };
   // vom Server vergebener Erfolg (nur einmal; +10 Muschel-Taler; auch in der Erfolgsliste für alle sichtbar)
-  const ERFW={GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:15,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:25,MITTERNACHT:25,BOTSCHAFTER5:25};
+  const ERFW={TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:15,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:25,MITTERNACHT:25,BOTSCHAFTER5:25};
   const erfGib = async (k) => {
     const es = getStore("erfolge"), pre = "e/" + nm + "/" + k + "/";
     if ((await es.list({ prefix: pre })).blobs.length) return false;
-    await es.set(pre + Date.now(), "1"); await setze("erf", k, ERFW[k] || 10); return true;
+    await es.set(pre + Date.now(), "1"); await setze("erf", k, ERFW[k] ?? 10); return true;
   };
   const berlinStunde = () => Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
   const J = job(nm);
@@ -793,7 +793,7 @@ export default async (req) => {
         const pre = "e/" + nm + "/" + k + "/";
         if ((await es.list({ prefix: pre })).blobs.length) continue;
         await es.set(pre + Date.now(), "1");
-        await setze("erf", k, ERFW[k] || 10);
+        await setze("erf", k, ERFW[k] ?? 10);
         neu.push(k);
       }
     }
@@ -828,7 +828,7 @@ export default async (req) => {
       if (anz < n) continue;
       const pre = "e/" + nm + "/" + k + "/";
       if ((await es.list({ prefix: pre })).blobs.length) continue;
-      await es.set(pre + Date.now(), "1"); await setze("erf", k, ERFW[k] || 10); neu.push(k);
+      await es.set(pre + Date.now(), "1"); await setze("erf", k, ERFW[k] ?? 10); neu.push(k);
     }
     // 1.12.: Erfolg „Tagwerk“ – das erste Mal alle Tages-Aufgaben erledigt
     if (bonus && await erfGib("TAGWERK")) neu.push("TAGWERK");
@@ -855,7 +855,7 @@ export default async (req) => {
     if (k === "SCHNAPS") { const st = (await buch(store, nm)).reduce((x, e) => x + e.a, 0); if (!(st >= 111 && st <= 999 && st % 111 === 0)) return json({ ok: false, grund: "stand" }); }// Zahlen-Zauber: Kontostand muss gerade stimmen
     if (k === "LEBKUCHEN" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });// Lebkuchen-Finder: nur im Dezember (Winter-Herz)
     if ((k === "REGENGANG" || k === "COZY") && !(process.env.RB_TEST === "1" && d.test) && !bedingungOk("regen", await wetterJetzt(), 0)) return json({ ok: false, grund: "wetter" });// Pfützen-Pirat: nur bei echtem Regen
-    return json({ ok: await setze("erf", k, ERFW[k] || 10) });
+    return json({ ok: await setze("erf", k, ERFW[k] ?? 10) });
   }
   // Tresor des Schöpfers (Schlossinsel): einmalige Verlosung je Name – 1 bis 12 Muschel-Taler (10–12 mit halber Wahrscheinlichkeit)
   // Geheimcode aus einem TikTok-Video: gilt nur an den angegebenen Tagen, je Name einmal; höchstens 10 Versuche pro Tag
