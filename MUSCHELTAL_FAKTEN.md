@@ -1181,3 +1181,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **Muschel-Chip (19.12.):** sitzt oben rechts klein unter LIVE/Uhrzeit/Wetter; Aufgaben-Chip rutscht dann tiefer (Klasse mpc-an). Navi-Suche: Synonyme für alle Gebäude (Klamotten → Coast & Cotton, Friseur → Föhn & Flut …), Umlaut-tolerant, Mehrwort-Suche.
 - **Muschel-Chip live (19.12.):** Kontostand zählt bei Änderung animiert hoch/runter, Chip „poppt“, grünes +N bzw. rotes −N links daneben (1,4 s).
+- **Muschel-Chip (19.12.):** Animationen wieder entfernt, Kontostand wechselt nur live (alle 0,7 s Abgleich).

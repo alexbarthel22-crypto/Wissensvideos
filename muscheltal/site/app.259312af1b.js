@@ -7607,15 +7607,7 @@ function mkChip(){let c=$('mkchip');const who=WK.on?WK.me:sel;if(who&&mkOwn(who)
 /* 19.12.: Muschel-Chip beim Erkunden (oben links): Kontostand + ein Tipp öffnet den Muschelpass */
 function mpChip(){let c=$('mpchip');const ok=WK.on&&WK.me&&mkOwn(WK.me);if(!ok){if(c)c.hidden=true;document.documentElement.classList.remove('mpc-an');return;}
  if(!c){c=document.createElement('button');c.id='mpchip';c.type='button';c.className='mpchip';c.setAttribute('aria-label','Muschelpass öffnen');$('hero').appendChild(c);c.onclick=()=>{try{zeigePass(WK.me);}catch(e){}};}
- document.documentElement.classList.add('mpc-an');const v=MK.d&&MK.d.stand!=null?+MK.d.stand:null;
- if(v==null){if(c._v==null)c.innerHTML='🪪 <b>–</b>&nbsp;🐚';c.hidden=false;return;}
- if(c._v==null){c._v=v;c.innerHTML='🪪 <b>'+fmt(v)+'</b>&nbsp;🐚';c.hidden=false;return;}
- c.hidden=false;if(v===c._v)return;
- const von=c._v,d=v-von;c._v=v;c.classList.remove('mpup','mpdn');void c.offsetWidth;c.classList.add(d>0?'mpup':'mpdn');
- let fl=c.querySelector('.mpd');if(fl)fl.remove();fl=document.createElement('i');fl.className='mpd';fl.textContent=(d>0?'+':'−')+fmt(Math.abs(d));c.appendChild(fl);setTimeout(()=>{try{fl.remove();}catch(e){}},1500);
- const t0=performance.now(),dur=Math.min(900,300+Math.abs(d)*8),b=c.querySelector('b');
- (function z(t){const f=Math.min(1,(t-t0)/dur);if(c._v!==v)return;b.textContent=fmt(Math.round(von+d*(1-Math.pow(1-f,3))));if(f<1)requestAnimationFrame(z);})(t0);
- clearTimeout(c._to);c._to=setTimeout(()=>c.classList.remove('mpup','mpdn'),1000);}
+ document.documentElement.classList.add('mpc-an');const st=MK.d&&MK.d.stand!=null?fmt(MK.d.stand):'–',h='🪪 <b>'+st+'</b>&nbsp;🐚';if(c.innerHTML!==h)c.innerHTML=h;c.hidden=false;}
 setInterval(()=>{try{mpChip();}catch(e){}},700);
 function qFit(){const c=$('mkchip'),fb=document.querySelector('.findbar'),q=$('q');if(!fb||!q)return;requestAnimationFrame(()=>{const on=c&&!c.hidden;fb.style.right=on?(c.offsetWidth+22)+'px':'';const cs=getComputedStyle(q),av=q.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4,cx=qFit.cx||(qFit.cx=document.createElement('canvas').getContext('2d'));let fs=17;cx.font='800 '+fs+'px '+cs.fontFamily;const w=cx.measureText(q.value||q.placeholder).width;if(w>av&&av>0)fs=Math.max(11,17*av/w);q.style.fontSize=fs+'px';});}
 addEventListener('resize',qFit);
