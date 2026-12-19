@@ -7138,11 +7138,18 @@ function mkClaimFrag(p,vonWk){popup('<div class="cf"><div class="big">🔐</div>
 
 /* 19.12.: Kurz-Erklärung direkt an den Knöpfen (Sprechblasen), schließt mit Tippen */
 function coach(items,fertig){const alt=$('coach');if(alt)alt.remove();const o=document.createElement('div');o.id='coach';
- const L=[];for(const it of items){const el=document.querySelector(it.sel);if(!el||el.hidden||!el.offsetWidth)continue;const r=el.getBoundingClientRect();L.push([it,r]);}
+ const L=items.map(it=>({it,el:document.querySelector(it.sel)})).filter(x=>x.el&&!x.el.hidden&&x.el.offsetWidth);
  if(!L.length)return;
- o.innerHTML=L.map(([it,r])=>{const side=it.side||'left',cx=r.left+r.width/2,cy=r.top+r.height/2;let st;if(side==='left')st='right:'+Math.round(innerWidth-r.left+10)+'px;top:'+Math.round(cy)+'px;transform:translateY(-50%)';else if(side==='top')st='left:'+Math.round(cx)+'px;bottom:'+Math.round(innerHeight-r.top+10)+'px;transform:translateX(-50%)';else st='left:'+Math.round(cx)+'px;top:'+Math.round(r.bottom+10)+'px;transform:translateX(-50%)';return'<div class="cch '+side+'" style="'+st+'">'+it.txt+'</div>';}).join('')+'<button type="button" class="ccok">Verstanden ✓</button>';
- document.body.appendChild(o);o.querySelectorAll('.cch.top,.cch.bottom').forEach(e=>{const w=e.offsetWidth,l=parseFloat(e.style.left),m=Math.max(8+w/2,Math.min(innerWidth-8-w/2,l));e.style.left=m+'px';});const zu=()=>{o.remove();if(fertig)try{fertig();}catch(e){}};o.onclick=zu;setTimeout(()=>{if(o.isConnected)zu();},16000);}
-function coachKarte(){try{if(localStorage.getItem('mt-coach-k'))return;localStorage.setItem('mt-coach-k','1');}catch(e){}coach([{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'.kompass',txt:'🧭 Kompass'},{sel:'#walkbtn',side:'top',txt:'🚶 Hier erkundest du selbst – mit Navi &amp; Aufgaben'}]);}
+ o.innerHTML=L.map((x,i)=>'<div class="cch '+(x.it.side||'left')+'" data-i="'+i+'">'+x.it.txt+'</div>').join('')+'<button type="button" class="ccok">Verstanden ✓</button>';
+ document.body.appendChild(o);let an=true;
+ /* 19.12.: Position jedes Bild neu aus dem echten Knopf berechnen (Drehen, Zoomen, Scrollen, Tablet/Handy) – Pfeil zeigt immer auf die Knopfmitte */
+ const platz=()=>{if(!an)return;const vw=document.documentElement.clientWidth,vh=innerHeight;L.forEach((x,i)=>{const b=o.children[i],r=x.el.getBoundingClientRect();if(!b)return;if(!x.el.offsetWidth||x.el.hidden){b.style.display='none';return;}b.style.display='';const side=x.it.side||'left',cx=r.left+r.width/2,cy=r.top+r.height/2,w=b.offsetWidth,h=b.offsetHeight,G=12;let l,t;
+   if(side==='left'){l=r.left-G-w;t=cy-h/2;if(l<8){l=8;}}else{l=cx-w/2;l=Math.max(8,Math.min(vw-8-w,l));t=side==='top'?r.top-G-h:r.bottom+G;}
+   t=Math.max(8,Math.min(vh-8-h,t));b.style.left=Math.round(l)+'px';b.style.top=Math.round(t)+'px';
+   if(side==='left')b.style.setProperty('--ay',Math.round(Math.max(12,Math.min(h-12,cy-t)))+'px');else b.style.setProperty('--ax',Math.round(Math.max(14,Math.min(w-14,cx-l)))+'px');});};
+ platz();const f=()=>{if(!an)return;platz();requestAnimationFrame(f);};requestAnimationFrame(f);
+ const zu=()=>{an=false;o.remove();if(fertig)try{fertig();}catch(e){}};o.onclick=zu;setTimeout(()=>{if(o.isConnected)zu();},20000);}
+function coachKarte(){try{if(localStorage.getItem('mt-coach-k'))return;localStorage.setItem('mt-coach-k','1');}catch(e){}coach([{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'#walkbtn',side:'top',txt:'🚶 Hier erkundest du selbst – mit Navi &amp; Aufgaben'}]);}
 function coachWalk(){try{if(localStorage.getItem('mt-coach-w'))return;localStorage.setItem('mt-coach-w','1');}catch(e){}coach([{sel:'#navi',txt:'🧭 Navi – führt dich zu jedem Ort'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#mkchip',side:'bottom',txt:'📋 Aufgaben für heute'},{sel:'#walkmode',side:'top',txt:'🛵 Moped / 🚶 zu Fuß wechseln'},{sel:'#walkend',side:'top',txt:'✕ Erkunden beenden'}]);}
 {const _ws=walkStart;walkStart=function(){const was=WK.on;_ws.apply(this,arguments);if(!was&&WK.on)setTimeout(coachWalk,1200);};}
 // Muschel-Funktionen nur mit verknüpftem Namen: Hinweis + direkter Weg zum Verknüpfen (Name aus der Suchleiste)
