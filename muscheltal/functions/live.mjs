@@ -1,6 +1,6 @@
 // Erfolg „Live dabei“: Die Live-Seite (TikTok-LIVE-Overlay) meldet während des Streams die Usernamen der Zuschauer
 // (Beitreten, Kommentar, Like, Folgen, Geschenk). Geschützt mit geheimem Schlüssel (Netlify-Umgebungsvariable LIVE_SCHLUESSEL).
-// Merker je Name: "live/<name>" im Store "muscheln". Wer schon beansprucht ist, bekommt den Erfolg sofort (+10 Muscheln),
+// Merker je Name: "live/<name>" im Store "muscheln". Wer schon beansprucht ist, bekommt den Erfolg sofort (+10 Muschel-Taler),
 // alle anderen beim Beanspruchen / nächsten Besuch (siehe muscheln.mjs → liveErf).
 import { getStore } from "../blobs.mjs";
 
@@ -29,7 +29,7 @@ export default async (req) => {
   if (!soll || soll.length < 16 || !gleich(ist, soll)) return json({ fehler: "Schlüssel" }, 403);
   let d = {};
   try { d = await req.json(); } catch (e) {}
-  // Rangliste aus dem LIVE speichern (nur Name, Muscheln, Haus-Stufe – je höchstens 10)
+  // Rangliste aus dem LIVE speichern (nur Name, Muschel-Taler, Haus-Stufe – je höchstens 10)
   if (d.rang && typeof d.rang === "object") {
     const L = a => (Array.isArray(a) ? a : []).slice(0, 10).map(r => ({ n: String(r.n || "").slice(0, 42), id: NAME.test(String(r.id || "")) ? String(r.id) : null, m: Math.max(0, Math.round(Number(r.m) || 0)), s: String(r.s || "").slice(0, 30) }));
     const st = d.rang.stream && typeof d.rang.stream === "object" ? { start: Number(d.rang.stream.start) || 0, ende: Number(d.rang.stream.ende) || 0, top: L(d.rang.stream.top) } : null;

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Muschel-Shop: Items (wird in Seite + Server gebaut). stufe 1–10, preis in Muscheln. Täglicher Shop: 2 je Kategorie, Stufe nach Gewicht. | Sonderangebote (sonder:true): Echtgeld über Stripe (cent = Preis in Cent), Stufe 10 = Einzigartig, nur 1× auf der Welt, nie im Muschel-Shop.",
+  "_hinweis": "Muschel-Shop: Items (wird in Seite + Server gebaut). stufe 1–10, preis in Muschel-Taler. Täglicher Shop: 2 je Kategorie, Stufe nach Gewicht. | Sonderangebote (sonder:true): Echtgeld über Stripe (cent = Preis in Cent), Stufe 10 = Einzigartig, nur 1× auf der Welt, nie im Muschel-Shop.",
   "stufen": [
     {
       "name": "Gewöhnlich",

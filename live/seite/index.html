@@ -162,7 +162,7 @@ function basisZeichnen(k) {
     });
   });
   b.restore();
-  // Strand: Palmen, Schirme, Handtücher, Liegen, Sandburgen, Seesterne, Muscheln, Volleyball, Rettungsturm
+  // Strand: Palmen, Schirme, Handtücher, Liegen, Sandburgen, Seesterne, Muschel-Taler, Volleyball, Rettungsturm
   const umfang = Math.round(34 * k);
   for (let i = 0; i < umfang; i++) {
     const a = i / umfang * 6.283 + .07, [x, y] = amRand(a, k * .985);
@@ -1285,7 +1285,7 @@ function eventWelt(t) {
     X.font = `34px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(k % 3 ? '🐠' : '🐟', x, y);
   }
   if (ex.hai) { const a = t * .0008, r = K * 1.16, x = IX + Math.cos(a) * RX * r * rand(a), y = IY + Math.sin(a) * RY * r * rand(a); X.fillStyle = '#5b6b7a'; X.beginPath(); X.moveTo(x - 16, y); X.lineTo(x + 2, y - 30); X.lineTo(x + 14, y); X.closePath(); X.fill(); X.strokeStyle = 'rgba(255,255,255,.7)'; X.lineWidth = 3; X.beginPath(); X.moveTo(x - 30, y + 2); X.lineTo(x + 26, y + 2); X.stroke(); }
-  if (ex.goldmuscheln) for (let k = 0; k < ex.goldmuscheln; k++) {                // goldene Muscheln am Strand
+  if (ex.goldmuscheln) for (let k = 0; k < ex.goldmuscheln; k++) {                // goldene Muschel-Taler am Strand
     const a = k * .31 + .4, r = rand(a) * K * 1.015, x = IX + Math.cos(a) * RX * r, y = IY + Math.sin(a) * RY * r, s = 1 + Math.sin(t * .006 + k) * .1;
     X.save(); X.translate(x, y); X.scale(s, s); X.fillStyle = '#ffd23f'; X.beginPath(); X.arc(0, 0, 9, Math.PI, 0); X.lineTo(0, 5); X.fill(); X.strokeStyle = '#b8862a'; X.lineWidth = 1.5; X.stroke(); X.restore();
   }

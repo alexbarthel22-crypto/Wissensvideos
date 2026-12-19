@@ -13,3 +13,6 @@ Nutzernamen: Der Nutzer schickt TikTok-Namen im Chat ohne „@“ (z. B. `vidafi
 Am Ende jeder Antwort angeben, wie viele lokale Commits für das nächste Website-Update geplant sind (`git log --oneline origin/<branch>..HEAD | wc -l`).
 
 - **Goldene Hütte (Einwohner 1000) gehört @mitzirikanroji:** Bei jeder Followerliste die bau.py-Ausgabe auf „ACHTUNG – ALEX INFORMIEREN“ prüfen – dann ist er ausgezogen und Alex muss sofort informiert werden.
+
+## Währung heißt „Muschel-Taler“ (seit 19.12.2026)
+Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtbaren Texten (Seite, Statistik, AGB, Erfolge, Server-Texte, LIVE-App) wurde „Muscheln“ durch „Muschel-Taler“ ersetzt, Komposita: Taler-Konto, Taler-Pakete, Taler-Rangliste, Taler-Vermögen. Interne Namen (`muscheln`, `/api/muscheln`, Felder wie `muscheln`) bleiben unverändert! Neue Texte immer „Muschel-Taler“ schreiben; echte Strand-Muscheln der Muschel-Sammlung bleiben „Muscheln“.

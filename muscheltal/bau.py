@@ -166,7 +166,7 @@ def importiere_liste(pfad, rows):
     drin = {p[4].lower().lstrip("@") for p in paare}
     heute = dt.date.today()
     # Umbenennungen: wer mit sekundengenau derselben Folge-Zeit wie ein bisheriger Bewohner unter neuem Namen auftaucht,
-    # ist derselbe Mensch → alles bleibt (Hütte, Nummer, Muscheln, Erfolge, Verknüpfung …), nur der Name ändert sich
+    # ist derselbe Mensch → alles bleibt (Hütte, Nummer, Muschel-Taler, Erfolge, Verknüpfung …), nur der Name ändert sich
     fz_pfad = os.path.join(HIER, "daten", "folgezeit.json")
     alt_zeit = json.load(open(fz_pfad, encoding="utf-8")) if os.path.exists(fz_pfad) else {}
     zeit_neu = {}
@@ -579,10 +579,10 @@ def bauprojekte(sauber, insel, out):
 </style>
 </head>
 <body>
-<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird. Die Inselkasse füllt sich durch Spenden und 1 🐚 von jeder Fährfahrt – sie bezahlt zuerst das oberste Projekt, dann das nächste. Mit einer Spende entscheidest du selbst, welches Projekt deine Muscheln bekommt.</p>
+<header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird. Die Inselkasse füllt sich durch Spenden und 1 🐚 von jeder Fährfahrt – sie bezahlt zuerst das oberste Projekt, dann das nächste. Mit einer Spende entscheidest du selbst, welches Projekt deine Muschel-Taler bekommt.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
-""" + ('<p class="shint">Such dir aus, wohin deine Muscheln gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
+""" + ('<p class="shint">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
@@ -810,7 +810,7 @@ def baue(rows, out):
     # Nachbarn-Gruppen: wer schon eingezogen ist, wohnt sofort zusammen; Fehlende kommen beim Einzug dazu (Gruppe ab 2 Anwesenden aktiv)
     _da = {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}
     insel["nachbarn"] = [g2 for g2 in ([n for n in g if str(n).lower().lstrip("@") in _da] for g in (insel.get("nachbarn") or [])) if len(g2) >= 2]
-    # Jobs für die Server-Funktion der Muschel-Konten (Job-Zuschlag beim Login-Bonus)
+    # Jobs für die Server-Funktion der Taler-Konten (Job-Zuschlag beim Login-Bonus)
     lib = os.path.join(HIER, "netlify", "lib")
     os.makedirs(lib, exist_ok=True)
     with open(os.path.join(lib, "jobs.mjs"), "w", encoding="utf-8") as f:

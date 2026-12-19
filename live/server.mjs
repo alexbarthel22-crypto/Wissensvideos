@@ -178,7 +178,7 @@ function inKasse(n) {
   S.kasse += n; geaendert = true;
   finanziere(n * (CFG.kasse.bauAnteil ?? .7));
 }
-// Gebäude werden aus der Muschelkasse bezahlt: läuft ein Bau, fließen die Muscheln aus der Kasse in die Baustelle
+// Gebäude werden aus der Muschelkasse bezahlt: läuft ein Bau, fließen die Muschel-Taler aus der Kasse in die Baustelle
 // Damit die Kasse nie leer ist: beim Baustart fließt die Hälfte des Ersparten, danach 70 % jeder neuen Muschel (einstellbar).
 function finanziere(anteil) {
   if (!S.projekt || S.kasse <= 0) return 0;
@@ -249,7 +249,7 @@ function projektStarten(pr) {
   S.projekt = { id: pr.id, name: pr.name, ziel: pr.ziel, stand: 0 }; geaendert = true;
   sende({ typ: 'projekt', id: pr.id });
   const aus = finanziere(S.kasse * (CFG.kasse.startAnteil ?? .5));   // die Hälfte des Ersparten fließt sofort in den Bau
-  if (aus > 0 && S.projekt) sag(`${aus.toLocaleString('de-DE')} Muscheln aus der Kasse gehen in den Bau!`, 1);
+  if (aus > 0 && S.projekt) sag(`${aus.toLocaleString('de-DE')} Muschel-Taler aus der Kasse gehen in den Bau!`, 1);
   zustand();
 }
 function projektFertig() {
@@ -499,7 +499,7 @@ process.on('exit', () => lokalMusik?.kill());
 // ---------- Dauer-Moderation: Anna redet immer, mit kurzen Pausen dazwischen ----------
 const followDank = [], begruessen = [], begruesst = new Set();
 let letzterLive = 0, letzterRundgang = 0, modNr = 0, eventModNr = 0, countdownGesagt = '', eventZehnGesagt = '';
-// Rangliste: beste Haus-Stufe zuerst, bei Gleichstand entscheiden die Muscheln aus Events
+// Rangliste: beste Haus-Stufe zuerst, bei Gleichstand entscheiden die Muschel-Taler aus Events
 const rangFolge = (a, b) => b.stufe - a.stufe || (b.eventMuscheln || 0) - (a.eventMuscheln || 0) || b.muscheln - a.muscheln;
 const zufallAus = fs => fs[Math.floor(Math.random() * fs.length)]();
 const grossKlein = t => t.charAt(0).toUpperCase() + t.slice(1);

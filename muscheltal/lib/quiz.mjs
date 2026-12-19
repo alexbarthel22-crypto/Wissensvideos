@@ -27,8 +27,8 @@ export const QUIZ = [
   { q: "Wo ist das Wetter in Muschel-Tal echt?", a: ["Hamburg", "Berlin", "München"], r: 0 },
   { q: "An welchem Tag war Tag 1 in Muschel-Tal?", a: ["8. November", "1. November", "11. November"], r: 0 },
   { q: "Wer bekommt den Erfolg „Gründer“?", a: ["Die ersten 500 Follower", "Alle mit Job", "Nur die Bürgermeisterin"], r: 0 },
-  { q: "Wie viele Muscheln gibt es für einen neuen Erfolg?", a: ["10", "5", "50"], r: 0 },
-  { q: "Wie viele Muscheln liegen in der Truhe am Regenbogen?", a: ["5", "1", "20"], r: 0 },
+  { q: "Wie viele Muschel-Taler gibt es für einen neuen Erfolg?", a: ["10", "5", "50"], r: 0 },
+  { q: "Wie viele Muschel-Taler liegen in der Truhe am Regenbogen?", a: ["5", "1", "20"], r: 0 },
   { q: "Wie oft pro Nacht kann man eine Sternschnuppe fangen?", a: ["2×", "1×", "10×"], r: 0 },
-  { q: "Wo sieht man die Muscheln seines Kontos?", a: ["Nur man selbst", "Alle Bewohner", "Nur die Bürgermeisterin"], r: 0 },
+  { q: "Wo sieht man die Muschel-Taler seines Kontos?", a: ["Nur man selbst", "Alle Bewohner", "Nur die Bürgermeisterin"], r: 0 },
 ];

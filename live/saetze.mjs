@@ -47,8 +47,8 @@ const SAETZE = {
     'Folgen heißt: Dein Platz in Muschel-Tal ist reserviert!',
     'Dein erster Like baut deine Hütte.',
     'Mehr Likes vergrößern deine Hütte.',
-    'Sammle Muscheln durch Events!',
-    'Mit Muscheln steigst du in der Rangliste auf.',
+    'Sammle Muschel-Taler durch Events!',
+    'Mit Muschel-Taler steigst du in der Rangliste auf.',
   ],
   likeDank: [
     'Danke für die vielen Likes, {name}!',
@@ -126,7 +126,7 @@ const SAETZE = {
     'Platz zwei: {zweiter}. Wer holt Platz eins?',
   ],
   kasse: [
-    '{kasse} Muscheln in der Kasse!',
+    '{kasse} Muschel-Taler in der Kasse!',
     'Die Muschelkasse wächst: {kasse}!',
   ],
   ziel: [
@@ -181,7 +181,7 @@ const SAETZE = {
     'Willkommen zurück, {namen}!',
   ],
   geschenkInfo: [
-    'Jedes Geschenk bringt Muscheln für dein Haus.',
+    'Jedes Geschenk bringt Muschel-Taler für dein Haus.',
     'Jedes Geschenk bekommt eine eigene Show!',
     'Ein Coin ist eine Muschel.',
   ],

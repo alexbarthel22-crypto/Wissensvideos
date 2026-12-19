@@ -34,7 +34,7 @@ export function macheEvents(api) {
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel) e.frueh = true; },
       anzeige: e => ({ text: `Liked gemeinsam – der Deich muss halten!`, balken: [{ name: '🧱 Deich', wert: e.stand, max: e.ziel, farbe: '#3fa0e8' }] }),
       ende(e) {
-        if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: `Der Deich hält! 🌈 Alle Helfer bekommen 20 🐚`, sag: `Geschafft! Der Deich hält! Alle Helfer bekommen 20 Muscheln.`, gut: true }; }
+        if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: `Der Deich hält! 🌈 Alle Helfer bekommen 20 🐚`, sag: `Geschafft! Der Deich hält! Alle Helfer bekommen 20 Muschel-Taler.`, gut: true }; }
         return { text: `Die Flut war zu stark … nächstes Mal schaffen wir das!`, sag: `Oh nein, die Flut war zu stark. Nächstes Mal schaffen wir das!` };
       },
     },
@@ -42,7 +42,7 @@ export function macheEvents(api) {
       titel: 'Muschel-Glücksrad', icon: '🎡', dauer: 16, moeglich: () => api.aktive(10).length >= 2,
       start(e) {
         const kand = api.aktive(10); e.namen = kand.slice(0, 40).map(p => p.name);
-        e.gewinner = zufall(kand); e.preis = zufall([{ t: '150 Muscheln', m: 150 }, { t: '300 Muscheln', m: 300 }, { t: 'ein goldenes Dach', farbe: '#E0B43A', m: 50 }, { t: 'einen Pool', anbau: 'pool', m: 150 }, { t: '500 Muscheln', m: 500 }]);
+        e.gewinner = zufall(kand); e.preis = zufall([{ t: '150 Muschel-Taler', m: 150 }, { t: '300 Muschel-Taler', m: 300 }, { t: 'ein goldenes Dach', farbe: '#E0B43A', m: 50 }, { t: 'einen Pool', anbau: 'pool', m: 150 }, { t: '500 Muschel-Taler', m: 500 }]);
         return `Das Muschel-Glücksrad dreht sich! Alle, die gerade aktiv sind, sind im Lostopf.`;
       },
       anzeige: e => ({ text: 'Im Lostopf: alle, die in den letzten 10 Min. geliked oder kommentiert haben', rad: { namen: e.namen, gewinner: e.gewinner.name } }),
@@ -79,7 +79,7 @@ export function macheEvents(api) {
       titel: 'Hausbesuch', icon: '🏠', dauer: 22, moeglich: () => api.aktive(15).length > 0,
       start(e) { e.p = zufall(api.aktive(15)); api.belohne(e.p, 25); api.sende({ typ: 'kamera', id: e.p.id, ms: 20000 });
         const st = CFG.stufen[e.p.stufe].name, an = e.p.anbauten.map(a => CFG.anbauten[a]?.name).filter(Boolean);
-        return `Hausbesuch! Wir schauen bei ${api.name(e.p)} vorbei. ${api.artikel(st)}${an.length ? ' mit ' + an.join(' und ') : ''}. Schön hier! Dafür gibt's 25 Muscheln.`; },
+        return `Hausbesuch! Wir schauen bei ${api.name(e.p)} vorbei. ${api.artikel(st)}${an.length ? ' mit ' + an.join(' und ') : ''}. Schön hier! Dafür gibt's 25 Muschel-Taler.`; },
       anzeige: e => ({ text: `Zu Besuch bei ${e.p.name} · +25 🐚` }),
       ende: e => ({ text: `Danke für den Besuch bei ${e.p.name}!` }),
     },
@@ -91,7 +91,7 @@ export function macheEvents(api) {
     },
     zahlenraten: {
       titel: 'Zahlenraten', icon: '🔢', dauer: 60,
-      start(e) { e.zahl = 1 + Math.floor(Math.random() * 100); e.tipps = new Map(); return 'Zahlenraten! Ich denke an eine Zahl zwischen 1 und 100. Wer sie errät, gewinnt 100 Muscheln!'; },
+      start(e) { e.zahl = 1 + Math.floor(Math.random() * 100); e.tipps = new Map(); return 'Zahlenraten! Ich denke an eine Zahl zwischen 1 und 100. Wer sie errät, gewinnt 100 Muschel-Taler!'; },
       kommentar(e, p, t) { if (/^\d{1,3}$/.test(t)) { const z = +t; if (z < 1 || z > 100) return true; if (!e.tipps.has(p.id)) e.tipps.set(p.id, z); if (z === e.zahl && !e.treffer) { e.treffer = p; e.frueh = true; } else e.hinweis = z < e.zahl ? `${z} ist zu klein ⬆️` : `${z} ist zu groß ⬇️`; return true; } },
       anzeige: e => ({ text: `Zahl zwischen 1 und 100 schreiben!${e.hinweis ? '  ' + e.hinweis : ''}` }),
       ende(e) {
@@ -106,14 +106,14 @@ export function macheEvents(api) {
       start(e) { e.ziel = likeZiel(api.likeRate(), 60, 100); e.stand = 0; e.dabei = new Set(); return `Strandparty! Liked die Stimmung auf ${zahl(e.ziel)}, dann gibt's ein Feuerwerk!`; },
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel && !e.boom) { e.boom = true; api.sende({ typ: 'feuerwerk' }); api.sag('Die Party kocht! Feuerwerk!', 0); } },
       anzeige: e => ({ text: 'Liken = Stimmung! Bei vollem Balken: Feuerwerk', balken: [{ name: '🔊 Stimmung', wert: e.stand, max: e.ziel, farbe: '#ff6fa3' }], extra: { party: true } }),
-      ende(e) { if (e.boom) { e.dabei.forEach(p => api.belohne(p, 15)); return { text: `Mega Party! Alle Feiernden bekommen 15 🐚`, sag: 'Was für eine Party! Alle Feiernden bekommen 15 Muscheln.', gut: true }; } return { text: 'Die Party war ein bisschen ruhig …', sag: 'Die Party war heute eher gemütlich.' }; },
+      ende(e) { if (e.boom) { e.dabei.forEach(p => api.belohne(p, 15)); return { text: `Mega Party! Alle Feiernden bekommen 15 🐚`, sag: 'Was für eine Party! Alle Feiernden bekommen 15 Muschel-Taler.', gut: true }; } return { text: 'Die Party war ein bisschen ruhig …', sag: 'Die Party war heute eher gemütlich.' }; },
     },
     moewenalarm: {
       titel: 'Möwenalarm!', icon: '🐦', dauer: 45,
-      start(e) { e.faenger = []; return 'Möwenalarm! Eine Möwe klaut Muscheln vom Strand! Die ersten fünf, die fang schreiben, holen sie zurück!'; },
+      start(e) { e.faenger = []; return 'Möwenalarm! Eine Möwe klaut Muschel-Taler vom Strand! Die ersten fünf, die fang schreiben, holen sie zurück!'; },
       kommentar(e, p, t) { if (/fang/.test(t) && !e.faenger.includes(p) && e.faenger.length < 5) { e.faenger.push(p); api.belohne(p, 20); if (e.faenger.length >= 5) e.frueh = true; return true; } },
       anzeige: e => ({ text: `Schreib „fang“! (${e.faenger.length}/5 gefangen)`, extra: { moewe: true } }),
-      ende: e => ({ text: e.faenger.length ? `Gefangen von ${e.faenger.map(p => p.name).join(', ')}` : 'Die Möwe ist entkommen!', sag: e.faenger.length ? 'Die Muscheln sind zurück!' : 'Die Möwe ist entkommen!', gut: e.faenger.length > 0 }),
+      ende: e => ({ text: e.faenger.length ? `Gefangen von ${e.faenger.map(p => p.name).join(', ')}` : 'Die Möwe ist entkommen!', sag: e.faenger.length ? 'Die Muschel-Taler sind zurück!' : 'Die Möwe ist entkommen!', gut: e.faenger.length > 0 }),
     },
     bauturbo: {
       titel: 'Bau-Turbo', icon: '⚡', dauer: 45, faktor: 3,
@@ -130,7 +130,7 @@ export function macheEvents(api) {
         if (!e.wuensche.size) return { text: 'Niemand hat sich etwas gewünscht …' };
         const p = zufall([...e.wuensche]), frei = Object.keys(CFG.anbauten).filter(a => !p.anbauten.includes(a));
         const a = frei.length ? zufall(frei) : null; api.belohne(p, 60, a ? { anbau: a, frei: true } : null);
-        return { text: `${p.name}s Wunsch geht in Erfüllung: ${a ? CFG.anbauten[a].name : '60 Muscheln'}!`, sag: `Der Wunsch von ${api.name(p)} geht in Erfüllung!`, gut: true, id: p.id };
+        return { text: `${p.name}s Wunsch geht in Erfüllung: ${a ? CFG.anbauten[a].name : '60 Muschel-Taler'}!`, sag: `Der Wunsch von ${api.name(p)} geht in Erfüllung!`, gut: true, id: p.id };
       },
     },
     // ======================= 15 weitere Events =======================
@@ -154,14 +154,14 @@ export function macheEvents(api) {
     },
     ballons: {
       titel: 'Ballon-Platzen', icon: '🎈', dauer: 60,
-      start(e) { e.schritt = Math.max(5, Math.round(likeZiel(api.likeRate(), 60, 60) / 12)); e.stand = 0; e.geplatzt = 0; e.wer = {}; return 'Ballon-Platzen! Jedes Mal, wenn ihr genug liked, platzt ein Ballon. Wer ihn zum Platzen bringt, bekommt 10 Muscheln!'; },
+      start(e) { e.schritt = Math.max(5, Math.round(likeZiel(api.likeRate(), 60, 60) / 12)); e.stand = 0; e.geplatzt = 0; e.wer = {}; return 'Ballon-Platzen! Jedes Mal, wenn ihr genug liked, platzt ein Ballon. Wer ihn zum Platzen bringt, bekommt 10 Muschel-Taler!'; },
       like(e, p, n) { e.stand += n; while (e.stand >= e.schritt && e.geplatzt < 12) { e.stand -= e.schritt; e.geplatzt++; e.wer[p.id] = (e.wer[p.id] || 0) + 1; api.belohne(p, 10); api.sende({ typ: 'ballonPlatzt', name: p.name }); } if (e.geplatzt >= 12) e.frueh = true; },
       anzeige: e => ({ text: `Liken lässt die Ballons platzen! ${e.geplatzt}/12 geplatzt`, balken: [{ name: '🎈 nächster Ballon', wert: e.stand, max: e.schritt, farbe: '#ff6fa3' }], extra: { ballons: 12 - e.geplatzt } }),
       ende: e => ({ text: `${e.geplatzt} Ballons geplatzt!`, sag: e.geplatzt >= 12 ? 'Alle Ballons sind geplatzt! Super!' : `${e.geplatzt} Ballons sind geplatzt.`, gut: e.geplatzt > 0 }),
     },
     blumen: {
       titel: 'Blumenwiese', icon: '🌺', dauer: 50,
-      start(e) { e.p = new Set(); e.ziel = 25; return 'Wir pflanzen eine Blumenwiese! Jeder, der blume schreibt, pflanzt eine Blume. Bei 25 Blumen gibt es Muscheln für alle!'; },
+      start(e) { e.p = new Set(); e.ziel = 25; return 'Wir pflanzen eine Blumenwiese! Jeder, der blume schreibt, pflanzt eine Blume. Bei 25 Blumen gibt es Muschel-Taler für alle!'; },
       kommentar(e, p, t) { if (/blum/.test(t)) { e.p.add(p); return true; } },
       anzeige: e => ({ text: 'Schreib „blume“ und pflanze eine Blume!', balken: [{ name: '🌺 Blumen', wert: e.p.size, max: e.ziel, farbe: '#ff8fb8' }], extra: { blumen: e.p.size } }),
       ende(e) { if (e.p.size >= e.ziel) { e.p.forEach(p => api.belohne(p, 15)); return { text: `${e.p.size} Blumen! Alle Gärtner bekommen 15 🐚`, sag: 'Was für eine schöne Blumenwiese!', gut: true }; } e.p.forEach(p => api.belohne(p, 5, { trost: true })); return { text: `${e.p.size} Blumen gepflanzt · je 5 🐚`, sag: `${e.p.size} Blumen sind gewachsen.`, gut: e.p.size > 0 }; },
@@ -259,7 +259,7 @@ export function macheEvents(api) {
     },
     regenbogen: {
       titel: 'Regenbogen malen', icon: '🌈', dauer: 60,
-      start(e) { e.f = {}; return 'Wir malen einen Regenbogen! Schreibt die Farben rot, orange, gelb, grün, blau und lila. Sind alle sechs da, bekommen alle Maler Muscheln!'; },
+      start(e) { e.f = {}; return 'Wir malen einen Regenbogen! Schreibt die Farben rot, orange, gelb, grün, blau und lila. Sind alle sechs da, bekommen alle Maler Muschel-Taler!'; },
       kommentar(e, p, t) { const f = ['rot', 'orange', 'gelb', 'grün', 'gruen', 'blau', 'lila'].find(x => t.includes(x)); if (f) { const k = f === 'gruen' ? 'grün' : f; (e.f[k] ||= new Set()).add(p); if (Object.keys(e.f).length >= 6) e.frueh = true; return true; } },
       anzeige: e => ({ text: 'Schreib eine Farbe: rot · orange · gelb · grün · blau · lila', regenbogen: ['rot', 'orange', 'gelb', 'grün', 'blau', 'lila'].map(f => !!e.f[f]) }),
       ende(e) { const maler = new Set(); Object.values(e.f).forEach(s => s.forEach(p => maler.add(p))); const voll = Object.keys(e.f).length >= 6; maler.forEach(p => api.belohne(p, voll ? 20 : 5, voll ? null : { trost: true })); return { text: voll ? `Der Regenbogen ist komplett! ${maler.size} Maler bekommen 20 🐚` : `${Object.keys(e.f).length} von 6 Farben … je 5 🐚`, sag: voll ? 'Was für ein Regenbogen!' : 'Fast! Ein paar Farben haben gefehlt.', gut: maler.size > 0 }; },
@@ -280,7 +280,7 @@ export function macheEvents(api) {
     },
     mysterybox: {
       titel: 'Mystery-Box', icon: '🎁', dauer: 40,
-      start(e) { e.b = {}; return 'Mystery-Box! Schreibt box, und jeder bekommt eine Überraschung, zwischen einer und fünfzig Muscheln!'; },
+      start(e) { e.b = {}; return 'Mystery-Box! Schreibt box, und jeder bekommt eine Überraschung, zwischen einer und fünfzig Muschel-Taler!'; },
       kommentar(e, p, t) { if (/box/.test(t) && !(p.id in e.b)) { const r = Math.random(); e.b[p.id] = r < .05 ? 50 : r < .25 ? 20 : r < .6 ? 10 : 3; api.belohne(p, e.b[p.id]); return true; } },
       anzeige: e => ({ text: `Schreib „box“ für eine Überraschung! (${Object.keys(e.b).length} Boxen offen)` }),
       ende(e) { const top = Object.entries(e.b).sort((a, b) => b[1] - a[1])[0]; if (!top) return { text: 'Keine Box wurde geöffnet …' }; const p = api.spieler(top[0]); return { text: `${Object.keys(e.b).length} Boxen geöffnet – den Hauptgewinn (${top[1]} 🐚) hat ${p.name}!`, sag: `Den größten Gewinn hat ${api.name(p)}!`, gut: true, id: p.id }; },
@@ -307,7 +307,7 @@ export function macheEvents(api) {
         return `Es wird dunkel auf dem Meer! Liked zusammen ${zahl(e.ziel)} mal, damit der Leuchtturm leuchtet!`; },
       like(e, p, n) { e.stand += n; e.dabei.add(p); if (e.stand >= e.ziel) e.frueh = true; },
       anzeige: e => ({ text: 'Liked gemeinsam – der Leuchtturm braucht Strom!', balken: [{ name: '💡 Licht', wert: e.stand, max: e.ziel, farbe: '#ffd23f' }] }),
-      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: 'Der Leuchtturm leuchtet! 💡 Alle Helfer bekommen 20 🐚', sag: 'Der Leuchtturm leuchtet! Alle Helfer bekommen zwanzig Muscheln.', gut: true }; }
+      ende(e) { if (e.stand >= e.ziel) { e.dabei.forEach(p => api.belohne(p, 20)); return { text: 'Der Leuchtturm leuchtet! 💡 Alle Helfer bekommen 20 🐚', sag: 'Der Leuchtturm leuchtet! Alle Helfer bekommen zwanzig Muschel-Taler.', gut: true }; }
         return { text: 'Noch zu dunkel … nächstes Mal!', sag: 'Fast! Nächstes Mal leuchtet er.' }; },
     },
     nachbarhilfe: {
@@ -317,11 +317,11 @@ export function macheEvents(api) {
       like(e, p, n) { if (p === e.p || e.summe >= 300) return; const m = Math.min(n, 300 - e.summe); e.summe += m; e.h[p.id] = (e.h[p.id] || 0) + m; api.belohne(e.p, m, { trost: true }); },
       anzeige: e => ({ text: `Liken hilft ${e.p.name} beim Bauen!`, balken: [{ name: '🔨 Hilfe', wert: e.summe, max: 300, farbe: '#7fe0c8' }] }),
       ende(e) { const t = Object.entries(e.h).sort((a, b) => b[1] - a[1])[0]; if (!t) return { text: `${e.p.name} baut allein weiter …` }; const h = api.spieler(t[0]); api.belohne(h, 30);
-        return { text: `${e.summe} Muscheln für ${e.p.name}! Fleißigster Helfer: ${h.name} (+30 🐚)`, sag: `Danke! Am meisten geholfen hat ${api.name(h)}.`, gut: true, id: e.p.id }; },
+        return { text: `${e.summe} Muschel-Taler für ${e.p.name}! Fleißigster Helfer: ${h.name} (+30 🐚)`, sag: `Danke! Am meisten geholfen hat ${api.name(h)}.`, gut: true, id: e.p.id }; },
     },
     inselgruss: {
       titel: 'Inselgruß', icon: '👋', dauer: 40,
-      start(e) { e.g = new Set(); return 'Inselgruß! Schreibt moin oder hallo – jeder Gruß bringt zehn Muscheln!'; },
+      start(e) { e.g = new Set(); return 'Inselgruß! Schreibt moin oder hallo – jeder Gruß bringt zehn Muschel-Taler!'; },
       kommentar(e, p, t) { if (/^(moin|hallo|hi|hey|servus|hallöchen|ahoi)\b/.test(t) && !e.g.has(p.id)) { e.g.add(p.id); api.belohne(p, 10); return true; } },
       anzeige: e => ({ text: `Schreib „moin“ oder „hallo“! (${e.g.size} Grüße)` }),
       ende(e) { const n = e.g.size; return { gut: n > 0, text: n ? `${anz(n, 'Gruß', 'Grüße')} – je 10 🐚` : 'Heute grüßt keiner …', sag: n ? `Moin zurück an alle ${n === 1 ? '' : n + ' '}!`.replace(' !', '!') : 'Na gut, dann eben später!' }; },
@@ -345,7 +345,7 @@ export function macheEvents(api) {
     },
     inselkoenig: {
       titel: 'Inselkönig', icon: '👑', dauer: 60,
-      start(e) { e.l = {}; return 'Wer wird Inselkönig? Wer in einer Minute am meisten liked, bekommt die Krone und sechzig Muscheln!'; },
+      start(e) { e.l = {}; return 'Wer wird Inselkönig? Wer in einer Minute am meisten liked, bekommt die Krone und sechzig Muschel-Taler!'; },
       like(e, p, n) { e.l[p.id] = (e.l[p.id] || 0) + n; },
       anzeige: e => { const t = Object.entries(e.l).sort((a, b) => b[1] - a[1]).slice(0, 3), m = Math.max(1, ...t.map(x => x[1])); return { text: 'Am meisten Likes = Krone! 👑', balken: t.length ? t.map(([id, v], i) => ({ name: `${i + 1}. ${api.spieler(id)?.name || ''}`, wert: v, max: m, farbe: ['#ffd23f', '#d9d9d9', '#e0a070'][i] })) : [{ name: 'Noch keiner …', wert: 0, max: 1, farbe: '#ffd23f' }] }; },
       ende(e) { const t = Object.entries(e.l).sort((a, b) => b[1] - a[1])[0]; if (!t) return { text: 'Der Thron bleibt leer …' }; const k = api.spieler(t[0]); api.belohne(k, 60);
@@ -361,7 +361,7 @@ export function macheEvents(api) {
     },
     sonnencreme: {
       titel: 'Sonnencreme!', icon: '🧴', dauer: 40,
-      start(e) { e.l = []; return 'Die Sonne brennt! Die ersten zehn, die creme schreiben, bekommen fünfzehn Muscheln!'; },
+      start(e) { e.l = []; return 'Die Sonne brennt! Die ersten zehn, die creme schreiben, bekommen fünfzehn Muschel-Taler!'; },
       kommentar(e, p, t) { if (/crem/.test(t) && !e.l.includes(p) && e.l.length < 10) { e.l.push(p); api.belohne(p, 15); if (e.l.length >= 10) e.frueh = true; return true; } },
       anzeige: e => ({ text: `Schreib „creme“! (${e.l.length}/10 eingecremt)` }),
       ende: e => ({ text: e.l.length ? `${anz(e.l.length, 'Bewohner', 'Bewohner')} eingecremt! Je 15 🐚` : 'Keiner hat sich eingecremt …', sag: e.l.length ? 'Alle gut geschützt!' : 'Oh je, Sonnenbrand!', gut: e.l.length > 0 }),
@@ -383,10 +383,10 @@ export function macheEvents(api) {
     },
     gluecksmuschel: {
       titel: 'Glücksmuschel', icon: '🐚', dauer: 45,
-      start(e) { e.l = new Map(); return 'Glücksmuschel! Schreibt muschel, am Ende gewinnt einer achtzig Muscheln!'; },
+      start(e) { e.l = new Map(); return 'Glücksmuschel! Schreibt muschel, am Ende gewinnt einer achtzig Muschel-Taler!'; },
       kommentar(e, p, t) { if (/musch/.test(t) && !e.l.has(p.id)) { e.l.set(p.id, p); return true; } },
       anzeige: e => ({ text: `Schreib „muschel“ – einer gewinnt 80 🐚! (${e.l.size} im Topf)` }),
-      ende(e) { const a = [...e.l.values()]; if (!a.length) return { text: 'Keiner im Lostopf …' }; const g = zufall(a); api.belohne(g, 80); return { text: `🐚 ${g.name} gewinnt 80 Muscheln!`, sag: `Gewonnen hat ${api.name(g)}!`, gut: true, id: g.id }; },
+      ende(e) { const a = [...e.l.values()]; if (!a.length) return { text: 'Keiner im Lostopf …' }; const g = zufall(a); api.belohne(g, 80); return { text: `🐚 ${g.name} gewinnt 80 Muschel-Taler!`, sag: `Gewonnen hat ${api.name(g)}!`, gut: true, id: g.id }; },
     },
     happyhour: {
       titel: 'Happy Hour', icon: '🍹', dauer: 45, faktor: 2,
@@ -397,7 +397,7 @@ export function macheEvents(api) {
     reimzeit: {
       titel: 'Reim-Zeit', icon: '🎤', dauer: 50,
       start(e) { e.r = zufall([['Strand', ['sand', 'hand', 'land', 'band', 'rand', 'wand', 'brand', 'pfand', 'stand']], ['Meer', ['mehr', 'sehr', 'teer', 'leer', 'bär', 'schwer', 'speer', 'heer']], ['Haus', ['maus', 'laus', 'raus', 'klaus', 'schmaus', 'graus', 'pause', 'aus']], ['Sonne', ['wonne', 'tonne', 'nonne', 'kolonne']]]); e.g = new Map();
-        return `Reim-Zeit! Was reimt sich auf ${e.r[0]}? Die ersten zehn Reime bringen zehn Muscheln!`; },
+        return `Reim-Zeit! Was reimt sich auf ${e.r[0]}? Die ersten zehn Reime bringen zehn Muschel-Taler!`; },
       kommentar(e, p, t) { const w = normal(t); if (!e.g.has(p.id) && e.g.size < 10 && e.r[1].some(r => w === normal(r))) { e.g.set(p.id, p); api.belohne(p, 10); if (e.g.size >= 10) e.frueh = true; return true; } },
       anzeige: e => ({ text: `Was reimt sich auf „${e.r[0]}“? (${e.g.size}/10)` }),
       ende: e => ({ text: e.g.size ? `${anz(e.g.size, 'Reim', 'Reime')} gefunden! Je 10 🐚` : `Zum Beispiel: ${e.r[1].slice(0, 2).join(', ')}`, sag: e.g.size ? 'Tolle Reime!' : `Zum Beispiel ${e.r[1][0]}!`, gut: e.g.size > 0 }),
@@ -421,7 +421,7 @@ export function macheEvents(api) {
     },
     kompliment: {
       titel: 'Komplimente', icon: '💖', dauer: 45,
-      start(e) { e.g = new Set(); return 'Sagt der Insel was Nettes! Schreibt schön oder toll, jedes Kompliment bringt fünf Muscheln!'; },
+      start(e) { e.g = new Set(); return 'Sagt der Insel was Nettes! Schreibt schön oder toll, jedes Kompliment bringt fünf Muschel-Taler!'; },
       kommentar(e, p, t) { if (/(schoen|schön|toll|super|cool|mega|süß|suess|lieb)/.test(t) && !e.g.has(p.id)) { e.g.add(p.id); api.belohne(p, 5); return true; } },
       anzeige: e => ({ text: `Schreib „schön“ oder „toll“! (${e.g.size} Komplimente)` }),
       ende(e) { const n = e.g.size; if (n >= 10) [...e.g].forEach(id => api.belohne(api.spieler(id), 10)); return { text: n ? `${anz(n, 'Kompliment', 'Komplimente')}!${n >= 10 ? ' Bonus: je 10 🐚' : ''}` : 'Keine Komplimente heute …', sag: n ? 'Danke, ihr seid so lieb!' : 'Na gut.', gut: n > 0 }; },
@@ -447,8 +447,8 @@ export function macheEvents(api) {
     zahlenraten: e => e.hinweis ? zufall([`${e.hinweis.replace(/ ⬆️| ⬇️/, '')} … weiter raten!`, `Heiß oder kalt? … ${e.hinweis.replace(/ ⬆️| ⬇️/, '')}!`]) : 'Eine Zahl zwischen eins und hundert … wer traut sich?',
     strandparty: e => e.boom ? 'Die Party kocht! … Weiter so!' : `Noch ${zahl(Math.max(0, e.ziel - e.stand))} Likes … bis zum Feuerwerk!`,
     moewenalarm: e => [`Noch ${5 - e.faenger.length} Plätze … schreibt fang!`, 'Die Möwe fliegt Kreise … fangt sie!', e.faenger.length ? `${e.faenger.length} haben schon zugegriffen … wer noch?` : 'Noch hat niemand die Möwe erwischt!'],
-    muschelregen: e => [`Noch ${rest(e)} Sekunden … jedes Like zählt doppelt!`, 'Es regnet Muscheln … jetzt liken lohnt sich doppelt!', 'Die Häuser wachsen gerade doppelt so schnell!'],
-    bauturbo: e => [`Noch ${rest(e)} Sekunden Bau-Turbo … dreifache Muscheln!`, 'Die Krabben bauen im Turbo-Tempo!', 'Jetzt liken … dreifach für euer Haus!'],
+    muschelregen: e => [`Noch ${rest(e)} Sekunden … jedes Like zählt doppelt!`, 'Es regnet Muschel-Taler … jetzt liken lohnt sich doppelt!', 'Die Häuser wachsen gerade doppelt so schnell!'],
+    bauturbo: e => [`Noch ${rest(e)} Sekunden Bau-Turbo … dreifache Muschel-Taler!`, 'Die Krabben bauen im Turbo-Tempo!', 'Jetzt liken … dreifach für euer Haus!'],
     sternschnuppe: e => [`${e.wuensche.size} Wünsche … schnell, schreibt wunsch!`, 'Was wünscht ihr euch? … Schreibt wunsch!', 'Augen zu … und wünschen!'],
     wortjagd: e => [`Das Wort ist ${e.wort.toLowerCase()} … wer ist am schnellsten?`, `Noch ${3 - e.sieger.length} Plätze … schnell tippen!`],
     cocktail: () => ['Mango, Kokos oder Ananas … was kommt in den Cocktail?', 'Lecker … ich bin gespannt, was ihr mixt!'],
@@ -473,8 +473,8 @@ export function macheEvents(api) {
     werbinich: e => { const n = Math.min(3, 1 + Math.floor((Date.now() - e.t0) / 20000)); return [`${['Erster', 'Zweiter', 'Dritter'][n - 1]} Hinweis: ${e.r[2][n - 1]}`]; },
     hausparty: e => [`Schon ${e.g.size} Gäste … schreibt party!`, `Bei ${api.name(e.p)} ist was los!`],
     leuchtturm: e => { const f = e.ziel - e.stand; return f <= 0 ? null : [`Noch ${zahl(f)} Likes … dann leuchtet er!`, 'Es flackert schon … weiter liken!']; },
-    nachbarhilfe: e => [`Schon ${e.summe} Muscheln für ${api.name(e.p)} … liked weiter!`, 'Gemeinsam baut es sich schneller!'],
-    inselgruss: e => [e.g.size ? `Schon ${e.g.size} Grüße … schreibt moin!` : 'Sagt doch mal moin!', 'Jeder Gruß bringt zehn Muscheln!'],
+    nachbarhilfe: e => [`Schon ${e.summe} Muschel-Taler für ${api.name(e.p)} … liked weiter!`, 'Gemeinsam baut es sich schneller!'],
+    inselgruss: e => [e.g.size ? `Schon ${e.g.size} Grüße … schreibt moin!` : 'Sagt doch mal moin!', 'Jeder Gruß bringt zehn Muschel-Taler!'],
     schatzkiste: () => ['Eins, zwei oder drei … wo ist das Gold?', 'Nur eine Kiste ist die richtige!'],
     wahrfalsch: e => [`${e.f[0]} … wahr oder falsch?`, 'Was meint ihr?'],
     inselkoenig: e => { const t = Object.entries(e.l).sort((a, b) => b[1] - a[1])[0]; return [t ? `${api.name(api.spieler(t[0]))} sitzt gerade auf dem Thron!` : 'Der Thron ist noch frei … liked los!', 'Wer holt sich die Krone?']; },
@@ -495,28 +495,28 @@ export function macheEvents(api) {
   };
 
   const PREIS = {
-    sturmflut: 'Hält der Deich, bekommen alle Helfer zwanzig Muscheln.', gluecksrad: 'Der Gewinner bekommt bis zu fünfhundert Muscheln, ein goldenes Dach oder einen Pool.',
-    krabbenrennen: 'Das Siegerteam bekommt fünfundzwanzig Muscheln.', teamduell: 'Jeder im Siegerteam bekommt dreißig Muscheln.',     zahlenraten: 'Wer die Zahl errät, bekommt hundert Muscheln.',
-    strandparty: 'Ist die Stimmung voll, gibt es ein Feuerwerk und fünfzehn Muscheln für alle.', moewenalarm: 'Jeder Fänger bekommt zwanzig Muscheln.',
+    sturmflut: 'Hält der Deich, bekommen alle Helfer zwanzig Muschel-Taler.', gluecksrad: 'Der Gewinner bekommt bis zu fünfhundert Muschel-Taler, ein goldenes Dach oder einen Pool.',
+    krabbenrennen: 'Das Siegerteam bekommt fünfundzwanzig Muschel-Taler.', teamduell: 'Jeder im Siegerteam bekommt dreißig Muschel-Taler.',     zahlenraten: 'Wer die Zahl errät, bekommt hundert Muschel-Taler.',
+    strandparty: 'Ist die Stimmung voll, gibt es ein Feuerwerk und fünfzehn Muschel-Taler für alle.', moewenalarm: 'Jeder Fänger bekommt zwanzig Muschel-Taler.',
     sternschnuppe: 'Einer von euch bekommt einen Anbau geschenkt.', abstimmung: 'Das Gebäude mit den meisten Stimmen wird gebaut.',
-    wortjagd: 'Die Schnellsten bekommen vierzig, fünfundzwanzig und fünfzehn Muscheln.', cocktail: 'Wer die beliebteste Zutat wählt, bekommt fünfzehn Muscheln.',
-    emojiraetsel: 'Die richtige Lösung bringt fünfzig Muscheln.',
-    volleyball: 'Das Siegerteam bekommt fünfundzwanzig Muscheln.', eiswagen: 'Kommt der Eiswagen, gibt es fünfzehn Muscheln für jeden, der geliked hat.',
-    glueckszahl: 'Alle mit der richtigen Zahl bekommen dreißig Muscheln.', strandquiz: 'Jede richtige Antwort bringt zwanzig Muscheln.',     surfcontest: 'Der beste Surfer bekommt sechzig Muscheln.', kokoswurf: 'Der weiteste Wurf bringt vierzig Muscheln.', inselfoto: 'Alle auf dem Foto bekommen acht Muscheln.',
-    tauziehen: 'Das stärkste Team bekommt fünfundzwanzig Muscheln.', buchstabensalat: 'Die richtige Lösung bringt fünfzig Muscheln.', wuerfeln: 'Jede Sechs bringt dreißig Muscheln.',
-    papagei: 'Die ersten fünf bekommen je zwanzig Muscheln.',     likerekord: 'Brecht ihr den Rekord, bekommt jeder fünfundzwanzig Muscheln.', motto: 'Wer das Gewinner-Motto wählt, bekommt zehn Muscheln.', werbinich: 'Wer mich zuerst errät, bekommt fünfzig Muscheln.',
-    hausbesuch: 'Der Besuchte bekommt fünfundzwanzig Muscheln.', muschelregen: 'Eine Minute lang wächst jedes Haus doppelt so schnell.', bauturbo: 'Eine Dreiviertelminute lang wächst jedes Haus dreimal so schnell.',
-    ballons: 'Jeder geplatzte Ballon bringt zehn Muscheln.', blumen: 'Bei fünfundzwanzig Blumen bekommen alle Gärtner fünfzehn Muscheln.', regenbogen: 'Ist der Regenbogen komplett, bekommen alle Maler zwanzig Muscheln.',
-    hausparty: 'Jeder Gast bekommt zehn Muscheln, der Gastgeber fünf pro Gast.', leuchtturm: 'Leuchtet er, bekommen alle Helfer zwanzig Muscheln.',
-    nachbarhilfe: 'Der fleißigste Helfer bekommt dreißig Muscheln.', inselgruss: 'Jeder Gruß bringt zehn Muscheln.', schatzkiste: 'Wer die richtige Kiste wählt, bekommt dreißig Muscheln.',
-    wahrfalsch: 'Jede richtige Antwort bringt zwanzig Muscheln.', inselkoenig: 'Der Inselkönig bekommt sechzig Muscheln.',
-    inselfarbe: 'Wer die Gewinnerfarbe wählt, bekommt zehn Muscheln.', sonnencreme: 'Die ersten zehn bekommen fünfzehn Muscheln.', eisbestellung: 'Die Fans der Gewinnersorte bekommen fünfzehn Muscheln.',
-    piratenschatz: 'Geht die Kiste auf, bekommen alle Helfer fünfundzwanzig Muscheln.', gluecksmuschel: 'Einer gewinnt achtzig Muscheln.', happyhour: 'Jedes Like zählt doppelt.',
-    reimzeit: 'Jeder der ersten zehn Reime bringt zehn Muscheln.', bootsrennen: 'Das Siegerboot bekommt fünfundzwanzig Muscheln.', urlaubsziel: 'Die Mehrheit bekommt zehn Muscheln.',
-    kompliment: 'Jedes Kompliment bringt fünf Muscheln, ab zehn gibt es einen Bonus.',
-    mysterybox: 'In jeder Box stecken zwischen drei und fünfzig Muscheln.',
+    wortjagd: 'Die Schnellsten bekommen vierzig, fünfundzwanzig und fünfzehn Muschel-Taler.', cocktail: 'Wer die beliebteste Zutat wählt, bekommt fünfzehn Muschel-Taler.',
+    emojiraetsel: 'Die richtige Lösung bringt fünfzig Muschel-Taler.',
+    volleyball: 'Das Siegerteam bekommt fünfundzwanzig Muschel-Taler.', eiswagen: 'Kommt der Eiswagen, gibt es fünfzehn Muschel-Taler für jeden, der geliked hat.',
+    glueckszahl: 'Alle mit der richtigen Zahl bekommen dreißig Muschel-Taler.', strandquiz: 'Jede richtige Antwort bringt zwanzig Muschel-Taler.',     surfcontest: 'Der beste Surfer bekommt sechzig Muschel-Taler.', kokoswurf: 'Der weiteste Wurf bringt vierzig Muschel-Taler.', inselfoto: 'Alle auf dem Foto bekommen acht Muschel-Taler.',
+    tauziehen: 'Das stärkste Team bekommt fünfundzwanzig Muschel-Taler.', buchstabensalat: 'Die richtige Lösung bringt fünfzig Muschel-Taler.', wuerfeln: 'Jede Sechs bringt dreißig Muschel-Taler.',
+    papagei: 'Die ersten fünf bekommen je zwanzig Muschel-Taler.',     likerekord: 'Brecht ihr den Rekord, bekommt jeder fünfundzwanzig Muschel-Taler.', motto: 'Wer das Gewinner-Motto wählt, bekommt zehn Muschel-Taler.', werbinich: 'Wer mich zuerst errät, bekommt fünfzig Muschel-Taler.',
+    hausbesuch: 'Der Besuchte bekommt fünfundzwanzig Muschel-Taler.', muschelregen: 'Eine Minute lang wächst jedes Haus doppelt so schnell.', bauturbo: 'Eine Dreiviertelminute lang wächst jedes Haus dreimal so schnell.',
+    ballons: 'Jeder geplatzte Ballon bringt zehn Muschel-Taler.', blumen: 'Bei fünfundzwanzig Blumen bekommen alle Gärtner fünfzehn Muschel-Taler.', regenbogen: 'Ist der Regenbogen komplett, bekommen alle Maler zwanzig Muschel-Taler.',
+    hausparty: 'Jeder Gast bekommt zehn Muschel-Taler, der Gastgeber fünf pro Gast.', leuchtturm: 'Leuchtet er, bekommen alle Helfer zwanzig Muschel-Taler.',
+    nachbarhilfe: 'Der fleißigste Helfer bekommt dreißig Muschel-Taler.', inselgruss: 'Jeder Gruß bringt zehn Muschel-Taler.', schatzkiste: 'Wer die richtige Kiste wählt, bekommt dreißig Muschel-Taler.',
+    wahrfalsch: 'Jede richtige Antwort bringt zwanzig Muschel-Taler.', inselkoenig: 'Der Inselkönig bekommt sechzig Muschel-Taler.',
+    inselfarbe: 'Wer die Gewinnerfarbe wählt, bekommt zehn Muschel-Taler.', sonnencreme: 'Die ersten zehn bekommen fünfzehn Muschel-Taler.', eisbestellung: 'Die Fans der Gewinnersorte bekommen fünfzehn Muschel-Taler.',
+    piratenschatz: 'Geht die Kiste auf, bekommen alle Helfer fünfundzwanzig Muschel-Taler.', gluecksmuschel: 'Einer gewinnt achtzig Muschel-Taler.', happyhour: 'Jedes Like zählt doppelt.',
+    reimzeit: 'Jeder der ersten zehn Reime bringt zehn Muschel-Taler.', bootsrennen: 'Das Siegerboot bekommt fünfundzwanzig Muschel-Taler.', urlaubsziel: 'Die Mehrheit bekommt zehn Muschel-Taler.',
+    kompliment: 'Jedes Kompliment bringt fünf Muschel-Taler, ab zehn gibt es einen Bonus.',
+    mysterybox: 'In jeder Box stecken zwischen drei und fünfzig Muschel-Taler.',
   };
-  // Wer während eines Events Muscheln bekommt, zählt als Gewinner (für die Ansage am Ende)
+  // Wer während eines Events Muschel-Taler bekommt, zählt als Gewinner (für die Ansage am Ende)
   const belohneEcht = api.belohne;
   api.belohne = (p, n, x) => { if (ev && p && !x?.trost) (ev._belohnt ||= new Map()).set(p.id, p); belohneEcht(p, n, x); };
   const namenText = ps => { const n = ps.map(p => api.name(p)); return n.length <= 3 ? n.join(n.length === 2 ? ' und ' : ', ').replace(/, ([^,]*)$/, ' und $1') : `${n.slice(0, 3).join(', ')} und ${n.length - 3} weitere`; };

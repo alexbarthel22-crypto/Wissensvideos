@@ -1,4 +1,4 @@
-// Inselkasse: früher +50 Muscheln je Story-Teilen (seit 12.11. eingestellt – bisherige Buchungen zählen weiter), dazu Spenden aus den Muschel-Konten ("s/<name>/<kennung>/<betrag>").
+// Inselkasse: früher +50 Muschel-Taler je Story-Teilen (seit 12.11. eingestellt – bisherige Buchungen zählen weiter), dazu Spenden aus den Taler-Konten ("s/<name>/<kennung>/<betrag>").
 // Sicher gegen Verluste und Doppelbuchungen: Jede Buchung ist ein eigener, unveränderlicher Eintrag im Kontobuch
 // ("b/<name>/<zeit>-<zufall>"); es wird kein Zähler überschrieben. Der Kassenstand ist die Summe aller gültigen Einträge.
 // Gültig ist pro Name höchstens eine Buchung je 7 Tage (bei gleichzeitigen Anfragen gewinnt die früheste, die andere wird verworfen).
@@ -32,7 +32,7 @@ export default async (req) => {
   // Altbestand: bisheriger Zähler (bleibt unverändert als Sockel) und die alten "zuletzt geteilt"-Zeiten
   const alt = (await store.get("stand", { type: "json" })) || { bonus: 0 };
   const altZeit = async n => Number(await store.get("geteilt/" + n)) || 0;
-  const spenden = async () => (await liste(store, "s/")).reduce((s, k) => s + (Number(k.split("/").pop()) || 0), 0); // Spenden aus den Muschel-Konten
+  const spenden = async () => (await liste(store, "s/")).reduce((s, k) => s + (Number(k.split("/").pop()) || 0), 0); // Spenden aus den Taler-Konten
   const summe = async () => { const ok = gueltig(await liste(store, "b/"), {}); let c = 0; for (const L of Object.values(ok)) c += L.length; return (alt.bonus || 0) + c * BONUS + (await spenden()); };
 
   if (req.method === "GET") {

@@ -407,7 +407,7 @@
     "proFollow": 5,
     "proShare": 2,
     "proCoin": 1,
-    "_hinweis": "1 Muschel = 1 Coin = 0,01 €. Geschenke: jeder ausgegebene Coin = 1 Muschel für die Kasse und fürs eigene Haus.",
+    "_hinweis": "1 Muschel = 1 Coin = 0,01 €. Geschenke: jeder ausgegebene Coin = 1 Muschel-Taler für die Kasse und fürs eigene Haus.",
     "startAnteil": 0.5,
     "bauAnteil": 0.7,
     "_bau": "Gebäude werden aus der Kasse bezahlt: beim Baustart fließt die Hälfte (startAnteil), danach 70 % jeder neuen Muschel (bauAnteil). Die Kasse ist so nie leer."

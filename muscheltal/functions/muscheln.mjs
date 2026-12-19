@@ -1,4 +1,4 @@
-// Muschel-Konten: Namen beanspruchen, Kontobuch, Login-Serie, Aufgaben, schwebende Muscheln, Spenden.
+// Taler-Konten: Namen beanspruchen, Kontobuch, Login-Serie, Aufgaben, schwebende Muschel-Taler, Spenden.
 // Jede Buchung ist ein eigener Eintrag mit festem Schlüssel "b/<name>/<art>/<kennung>/<betrag>" – der Betrag steht im Schlüssel,
 // so ergibt sich der Kontostand aus einer einzigen Liste. Feste Schlüssel (z. B. login/2026-11-10) verhindern Doppelbuchungen.
 import { getStore } from "../blobs.mjs";
@@ -124,7 +124,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", euro: "Muschel-Paket gekauft 💎", "euro-zurueck": "Muschel-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
+const TEXT = { login: "Login-Serie", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", euro: "Taler-Paket gekauft 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -147,7 +147,7 @@ function vorarbeit(store) {
   if (VOR.tag !== t) VOR = { tag: t, p: (async () => { await nullen(store); await zuruecksetzen(store); await zurueckAuf(store); await aufraeumen(store); })().catch(() => { VOR.tag = ""; }) };
   return VOR.p;
 }
-// Erfolg „Nachbarn“: nur für beanspruchte Namen, die in der Nachbarn-Liste stehen (+10 Muscheln, einmalig)
+// Erfolg „Nachbarn“: nur für beanspruchte Namen, die in der Nachbarn-Liste stehen (+10 Muschel-Taler, einmalig)
 async function nachbarErf(store, nm) {
   if (!NACHBARN || !NACHBARN.has(nm)) return false;
   const es = getStore("erfolge"), pre = "e/" + nm + "/NACHBAR/";
@@ -159,7 +159,7 @@ async function nachbarErf(store, nm) {
 }
 // Erfolg „Live dabei“: wer im TikTok-LIVE war (Merker live/<name>) und beansprucht ist
 async function liveErf(store, nm) { return (await store.get("live/" + nm)) ? await liveVergeben(store, nm) : false; }
-// Muschel-Rangliste zwischenspeichern (Server-Speicher + Blob, 45 s): das Durchzählen aller Buchungen dauert,
+// Taler-Rangliste zwischenspeichern (Server-Speicher + Blob, 45 s): das Durchzählen aller Buchungen dauert,
 // die Rangliste soll aber sofort da sein
 let RANGC = { t: 0, d: null };
 async function rangDaten(store) {
@@ -167,8 +167,8 @@ async function rangDaten(store) {
   if (RANGC.d && jetzt - RANGC.t < 45000) return RANGC.d;
   try { const c = JSON.parse((await store.get("x/rangcache")) || "null"); if (c && jetzt - c.t < 45000) { RANGC = { t: c.t, d: c.d }; return c.d; } } catch (e) {}
   const claimed = new Set((await liste(store, "c/")).map(k => k.slice(2)).filter(n => BEWOHNER.has(n)));// Ausgezogene nicht mehr anzeigen
-  // Rangliste zählt nur erspielte Muscheln: Kontostand minus die noch nicht ausgegebenen gekauften Muscheln
-  // (gekaufte gelten als zuerst ausgegeben – wer gekaufte Muscheln im Shop ausgibt, verliert keine erspielten)
+  // Rangliste zählt nur erspielte Muschel-Taler: Kontostand minus die noch nicht ausgegebenen gekauften Muschel-Taler
+  // (gekaufte gelten als zuerst ausgegeben – wer gekaufte Muschel-Taler im Shop ausgibt, verliert keine erspielten)
   const sum = {}, kauf = {}, aus = {};
   for (const k of await liste(store, "b/")) { const [, n, art, , a0] = k.split("/"); if (!claimed.has(n)) continue; const a = Number(a0) || 0;
     sum[n] = (sum[n] || 0) + a;
@@ -185,7 +185,7 @@ async function rangDaten(store) {
 }
 // Freunde einladen: Klick auf den Einladungslink wird mit Zeitpunkt beim Server vermerkt (Token). Beim Beanspruchen zählt
 // die Einladung nur, wenn der Neue erst NACH dem Klick eingezogen ist, nicht sich selbst einlädt und noch nie gezählt wurde.
-// Belohnung: +10 Muscheln für den Einladenden, ab 3 Einladungen Erfolg „Inselbotschafter“ (+10).
+// Belohnung: +10 Muschel-Taler für den Einladenden, ab 3 Einladungen Erfolg „Inselbotschafter“ (+10).
 const berlinTag = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ms));
 async function einladungPruefen(store, nm, kt) {
   if (!kt || !/^[0-9a-f-]{36}$/.test(kt)) return null;
@@ -249,7 +249,7 @@ export default async (req) => {
   await vorarbeit(store);
   const url = new URL(req.url);
   if (req.method === "GET" && url.searchParams.get("top")) {
-    // Muschel-Rangliste: Top 10 der beanspruchten Namen nach Kontostand, Pfeile im Vergleich zu gestern, optional eigener Platz
+    // Taler-Rangliste: Top 10 der beanspruchten Namen nach Kontostand, Pfeile im Vergleich zu gestern, optional eigener Platz
     const { order, vor, beansprucht } = await rangDaten(store);
     const top = order.slice(0, 10).map(([n, v], i) => { const j = vor ? vor.indexOf(n) : -1; return { n: "@" + n, stand: v, d: vor ? (j < 0 ? "neu" : j - i) : null }; });
     const me = (url.searchParams.get("name") || "").trim().toLowerCase().replace(/^@/, "");
@@ -324,7 +324,7 @@ export default async (req) => {
     await store.set(pre + a, String(Date.now()));
     return true;
   };
-  // vom Server vergebener Erfolg (nur einmal; +10 Muscheln; auch in der Erfolgsliste für alle sichtbar)
+  // vom Server vergebener Erfolg (nur einmal; +10 Muschel-Taler; auch in der Erfolgsliste für alle sichtbar)
   const erfGib = async (k) => {
     const es = getStore("erfolge"), pre = "e/" + nm + "/" + k + "/";
     if ((await es.list({ prefix: pre })).blobs.length) return false;
@@ -351,7 +351,7 @@ export default async (req) => {
     if (s.abgeholt) return json({ ok: false, schon: true });
     const sum = s.betrag + s.treue + (J ? J.z : 0);
     const ok = await setze("login", heute + "_" + s.tag, sum);
-    // Geheime Erfolge beim Login: 7/30/100 Tage am Stück, Heiligabend, Silvester (je +10 Muscheln, nur einmal)
+    // Geheime Erfolge beim Login: 7/30/100 Tage am Stück, Heiligabend, Silvester (je +10 Muschel-Taler, nur einmal)
     const neu = [];
     if (ok) {
       const tage = new Set((await buch(store, nm)).filter(e => e.art === "login").map(e => e.id.slice(0, 10)));
@@ -395,7 +395,7 @@ export default async (req) => {
     let bonus = false;
     const B = await buch(store, nm);
     if (B.filter(e => e.art === "quest" && e.id.startsWith(heute)).length >= q.length && q.length === 3) bonus = await setze("qbonus", heute, 5);
-    // Erfolge für erledigte Aufgaben insgesamt: 10, 100, 500 (je +10 Muscheln, nur einmal)
+    // Erfolge für erledigte Aufgaben insgesamt: 10, 100, 500 (je +10 Muschel-Taler, nur einmal)
     const neu = [], anz = B.filter(e => e.art === "quest").length, es = getStore("erfolge");
     for (const [n, k] of [[10, "AUFG10"], [100, "AUFG100"], [500, "AUFG500"]]) {
       if (anz < n) continue;
@@ -412,12 +412,12 @@ export default async (req) => {
   }
   if (act === "erf") {
     const k = String(d.key || "").toUpperCase();
-    // nur Erfolge, die im Browser vergeben werden (alle anderen bucht der Server selbst) – sonst ließen sich mit erfundenen Namen Muscheln erzeugen
+    // nur Erfolge, die im Browser vergeben werden (alle anderen bucht der Server selbst) – sonst ließen sich mit erfundenen Namen Muschel-Taler erzeugen
     if (!ERF_CLIENT.has(k)) return json({ fehler: "Erfolg" }, 400);
     if (k === "NACHT" && berlinStunde() !== 3) return json({ ok: false, grund: "zeit" });// Nachteule nur zwischen 3 und 4 Uhr
     return json({ ok: await setze("erf", k, k === "WELT" ? 30 : 10) });// Weltenbummler (alle Sticker) = 30
   }
-  // Tresor des Schöpfers (Schlossinsel): einmalige Verlosung je Name – 3, 5, 7 oder 10 Muscheln (je 25 %)
+  // Tresor des Schöpfers (Schlossinsel): einmalige Verlosung je Name – 3, 5, 7 oder 10 Muschel-Taler (je 25 %)
   // Geheimcode aus einem TikTok-Video: gilt nur an den angegebenen Tagen, je Name einmal; höchstens 10 Versuche pro Tag
   if (act === "code") {
     const k = String(d.code || "").toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, "").slice(0, 30);
@@ -425,7 +425,7 @@ export default async (req) => {
     if (vers >= 10) return json({ ok: false, grund: "versuche" });
     const c = CODES.find(c => c.code === k && heute >= c.von && heute <= c.bis);
     if (!c) { await store.set(vk, String(vers + 1)); return json({ ok: false, grund: "falsch" }); }
-    const betrag = 10;// Geheimcode aus dem Video: immer 10 Muscheln
+    const betrag = 10;// Geheimcode aus dem Video: immer 10 Muschel-Taler
     const ok = await setze("code", k, betrag);
     return json({ ok, grund: ok ? null : "schon", betrag });
   }
@@ -437,7 +437,7 @@ export default async (req) => {
     await store.set(pre + betrag, String(Date.now()));
     return json({ ok: true, betrag });
   }
-  // Sternschnuppe (nur nachts, 19–6 Uhr Berlin): Rubbellos mit 1–3 Muscheln, höchstens 2× pro Nacht
+  // Sternschnuppe (nur nachts, 19–6 Uhr Berlin): Rubbellos mit 1–3 Muschel-Taler, höchstens 2× pro Nacht
   if (act === "stern") {
     const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
     if (!(h >= 19 || h < 6)) return json({ ok: false, grund: "tag" });
@@ -448,7 +448,7 @@ export default async (req) => {
     if (!(await setze("stern", nacht + "-" + id, betrag))) return json({ ok: false, grund: "genug" });
     return json({ ok: true, betrag, rest: 1 - schon });
   }
-  // Regenbogen: Schatztruhe mit 5 Muscheln, einmalig pro Regen-Ende. Kennung = letzte Regenstunde; der Server prüft sie selbst beim Wetterdienst.
+  // Regenbogen: Schatztruhe mit 5 Muschel-Taler, einmalig pro Regen-Ende. Kennung = letzte Regenstunde; der Server prüft sie selbst beim Wetterdienst.
   if (act === "regenbogen") {
     const id = String(d.id || "");
     if (!(await regenEnde(id))) return json({ ok: false, grund: "kein" });
@@ -470,7 +470,7 @@ export default async (req) => {
     const B = await buch(store, nm);
     return json({ ok: true, richtig, loesung: f.a[f.r], neu: neuF, stand: B.reduce((s, e) => s + e.a, 0) });
   }
-  // 🎁 Tagesgeschenk vor der eigenen Hütte: 1–3 Muscheln, 1× pro Tag
+  // 🎁 Tagesgeschenk vor der eigenen Hütte: 1–3 Muschel-Taler, 1× pro Tag
   if (act === "geschenk") {
     const betrag = 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % 3), ok = await setze("geschenk", heute, betrag), B = await buch(store, nm);
     return json({ ok, grund: ok ? null : "schon", betrag: ok ? betrag : 0, stand: B.reduce((s, e) => s + e.a, 0) });
@@ -531,7 +531,7 @@ export default async (req) => {
     const id = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
     await store.set("b/" + nm + "/spende/" + id + "/" + (-a), String(Date.now()));
     await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "/" + a, "1");
-    // Erfolg „Inselfreund“ ab insgesamt 100 gespendeten Muscheln
+    // Erfolg „Inselfreund“ ab insgesamt 100 gespendeten Muschel-Taler
     const gesp = -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0) + a;
     let freund = false;
     if (gesp >= 100) {

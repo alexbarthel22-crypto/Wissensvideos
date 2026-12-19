@@ -2,11 +2,11 @@
 // Besucher: Die Seite schickt ohne Cookies/ohne Speicher auf dem Gerät gesammelte Werte einer Sitzung (zufällige Sitzungs-Nummer,
 // nur im Arbeitsspeicher) – keine Namen, keine IP-Adressen. Gespeichert als "s/<Tag>/<Sitzung>" (wird bei jeder Meldung überschrieben).
 // Betreiber: GET mit Passwort (eigenes Passwort, nur als SHA-256-Hash hier) → Auswertung + Übersicht der
-// beanspruchten Spieler aus den Spieldaten (Muscheln, Serie, Aufgaben, Käufe, Erfolge).
+// beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
 import { getStore } from "@netlify/blobs";
 import { PAKETE } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
-const SHOPNAME = { huette: "Muschel-Shop (Meine Muscheln)", fahrt: "Muschel-Shop (Meine Muscheln)", outfit: "Muschel-Shop (Meine Muscheln)", pass: "Muschel-Shop (Meine Muscheln)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
+const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
 const TZ = "Europe/Berlin";
 const tag = (t = Date.now()) => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(new Date(t));
@@ -57,8 +57,8 @@ function auswerten(S) {
   A.kurz = A.dauer.filter(x => x < 10).length; A.lang = A.dauer.filter(x => x >= 300).length; A.ladenMedian = med(A.laden); A.fpsMedian = med(A.fps);
   delete A.dauer; delete A.laden; delete A.fps; return A;
 }
-// Echtgeld-Käufe aus den Buchungen (b/<name>/euro/<Sitzung>/<Muscheln>, Rückbuchungen „euro-zurueck“) und x/euro/<Zahlung>
-// 🎁 Eingelöste Video-Codes: Buchungen b/<name>/code/<CODE>/<Muscheln> – Wert = Zeitpunkt der Einlösung
+// Echtgeld-Käufe aus den Buchungen (b/<name>/euro/<Sitzung>/<Muschel-Taler>, Rückbuchungen „euro-zurueck“) und x/euro/<Zahlung>
+// 🎁 Eingelöste Video-Codes: Buchungen b/<name>/code/<CODE>/<Muschel-Taler> – Wert = Zeitpunkt der Einlösung
 async function codeListe() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), K = [];
   for (const k of await buchKeys(st)) { const [, n, art, id] = k.split("/"); if (art === "code") K.push({ k, name: "@" + n, code: id }); }
