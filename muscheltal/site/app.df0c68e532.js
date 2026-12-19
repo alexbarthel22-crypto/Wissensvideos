@@ -7137,20 +7137,20 @@ function mkClaimFrag(p,vonWk){popup('<div class="cf"><div class="big">🔐</div>
   await mkStand();if(!$('mp').hidden&&mpP===p)zeigePass(p,mpThird);};}
 
 /* 19.12.: Kurz-Erklärung direkt an den Knöpfen (Sprechblasen), schließt mit Tippen */
-function coach(items,fertig){const alt=$('coach');if(alt)alt.remove();const o=document.createElement('div');o.id='coach';
+function coach(items,fertig,frei){const alt=$('coach');if(alt)alt.remove();const o=document.createElement('div');o.id='coach';
  const L=items.map(it=>({it,el:document.querySelector(it.sel)})).filter(x=>x.el&&!x.el.hidden&&x.el.offsetWidth);
  if(!L.length)return;
- o.innerHTML=L.map((x,i)=>'<div class="cch '+(x.it.side||'left')+'" data-i="'+i+'">'+x.it.txt+'</div>').join('')+'<button type="button" class="ccok">Verstanden ✓</button>';
- document.body.appendChild(o);let an=true;
+ o.innerHTML=L.map((x,i)=>'<div class="cch '+(x.it.side||'left')+'" data-i="'+i+'">'+x.it.txt+'</div>').join('')+(frei?'':'<button type="button" class="ccok">Verstanden ✓</button>');
+ if(frei)o.classList.add('frei');document.body.appendChild(o);let an=true;
  /* 19.12.: Position jedes Bild neu aus dem echten Knopf berechnen (Drehen, Zoomen, Scrollen, Tablet/Handy) – Pfeil zeigt immer auf die Knopfmitte */
  const platz=()=>{if(!an)return;const vw=document.documentElement.clientWidth,vh=innerHeight;L.forEach((x,i)=>{const b=o.children[i],r=x.el.getBoundingClientRect();if(!b)return;if(!x.el.offsetWidth||x.el.hidden){b.style.display='none';return;}b.style.display='';const side=x.it.side||'left',cx=r.left+r.width/2,cy=r.top+r.height/2,w=b.offsetWidth,h=b.offsetHeight,G=12;let l,t;
    if(side==='left'){l=r.left-G-w;t=cy-h/2;if(l<8){l=8;}}else{l=cx-w/2;l=Math.max(8,Math.min(vw-8-w,l));t=side==='top'?r.top-G-h:r.bottom+G;}
    t=Math.max(8,Math.min(vh-8-h,t));b.style.left=Math.round(l)+'px';b.style.top=Math.round(t)+'px';
    if(side==='left')b.style.setProperty('--ay',Math.round(Math.max(12,Math.min(h-12,cy-t)))+'px');else b.style.setProperty('--ax',Math.round(Math.max(14,Math.min(w-14,cx-l)))+'px');});};
  platz();const f=()=>{if(!an)return;platz();requestAnimationFrame(f);};requestAnimationFrame(f);
- const zu=()=>{an=false;o.remove();if(fertig)try{fertig();}catch(e){}};o.onclick=zu;setTimeout(()=>{if(o.isConnected)zu();},20000);}
-function coachKarte(){try{if(localStorage.getItem('mt-coach-k'))return;localStorage.setItem('mt-coach-k','1');}catch(e){}coach([{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'#walkbtn',side:'top',txt:'🚶 Hier erkundest du selbst – mit Navi &amp; Aufgaben'}]);}
-function coachWalk(){try{if(localStorage.getItem('mt-coach-w'))return;localStorage.setItem('mt-coach-w','1');}catch(e){}coach([{sel:'#navi',txt:'🧭 Navi – führt dich zu jedem Ort'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#mkchip',side:'bottom',txt:'📋 Aufgaben für heute'},{sel:'#walkmode',side:'top',txt:'🛵 Moped / 🚶 zu Fuß wechseln'},{sel:'#walkend',side:'top',txt:'✕ Erkunden beenden'}]);}
+ const zu=()=>{an=false;o.remove();document.removeEventListener('pointerdown',zu,true);if(fertig)try{fertig();}catch(e){}};if(frei)document.addEventListener('pointerdown',zu,true);else o.onclick=zu;setTimeout(()=>{if(o.isConnected)zu();},frei?60000:20000);}
+function coachKarte(){try{if(localStorage.getItem('mt-coach-k'))return;localStorage.setItem('mt-coach-k','1');}catch(e){}coach([{sel:'#walkbtn',side:'top',txt:'🚶 Tippe hier und erkunde Muschel-Tal selbst!'}],null,true);}
+function coachWalk(){try{if(localStorage.getItem('mt-coach-w'))return;localStorage.setItem('mt-coach-w','1');}catch(e){}coach([{sel:'#navi',txt:'🧭 Navi – führt dich zu jedem Ort'},{sel:'#snd',txt:'🔊 Musik an/aus'},{sel:'#zin',txt:'➕ ➖ Zoomen'},{sel:'#mkchip',side:'bottom',txt:'📋 Aufgaben für heute'},{sel:'#walkmode',side:'top',txt:'🛵 Moped ⇄ 🚶 zu Fuß'},{sel:'#walkend',side:'top',txt:'✕ Beenden'}]);}
 {const _ws=walkStart;walkStart=function(){const was=WK.on;_ws.apply(this,arguments);if(!was&&WK.on)setTimeout(coachWalk,1200);};}
 // Muschel-Funktionen nur mit verknüpftem Namen: Hinweis + direkter Weg zum Verknüpfen (Name aus der Suchleiste)
 function mkWer(){let p=byName.get(($('q').value||'').trim().toLowerCase().replace(/^@?/,'@'))||sel;if(!p)try{p=byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}return p&&p.name?p:null;}
