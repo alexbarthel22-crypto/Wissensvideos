@@ -57,7 +57,7 @@
     },
     {
      "id": "L5",
-     "text": "Angeln, sammeln, Jobs, Erfolge – und überall echte Nachbarn."
+     "text": "Flaschenpost, Wale, ein geheimer Tresor – und eine Insel, die fast niemand findet."
     },
     {
      "id": "L6",
@@ -169,31 +169,6 @@
      "volume": 0.4
     },
     {
-     "name": "fs_pop",
-     "at": "L5:Angeln",
-     "volume": 0.5
-    },
-    {
-     "name": "fs_pop",
-     "at": "L5:sammeln",
-     "volume": 0.5
-    },
-    {
-     "name": "fs_pop",
-     "at": "L5:Jobs",
-     "volume": 0.5
-    },
-    {
-     "name": "fs_pop",
-     "at": "L5:Erfolge",
-     "volume": 0.5
-    },
-    {
-     "name": "chime",
-     "at": "L5:Nachbarn-0.2",
-     "volume": 0.35
-    },
-    {
      "name": "whoosh-zoom",
      "at": "L6:Denn-0.2",
      "volume": 0.45
@@ -247,6 +222,31 @@
      "name": "verlosung",
      "at": "L9:dabei",
      "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "L5:Flaschenpost",
+     "volume": 0.5
+    },
+    {
+     "name": "fs_pop",
+     "at": "L5:Wale",
+     "volume": 0.5
+    },
+    {
+     "name": "fs_pop",
+     "at": "L5:geheimer",
+     "volume": 0.5
+    },
+    {
+     "name": "magic-kurz",
+     "at": "L5:Insel",
+     "volume": 0.45
+    },
+    {
+     "name": "zap-sting",
+     "at": "L5:niemand",
+     "volume": 0.3
     }
    ]
   }

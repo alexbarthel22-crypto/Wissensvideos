@@ -21,7 +21,7 @@ D=dict(L={k:[st(k),en(k)] for k in L},
  tau=w('L1','tausend'),knopf=w('L1','knopf'),morg=w('L2','morgen'),fz=w('L2','fünfzehn'),gedr=w('L2','gedrückt'),
  karte=w('L3','karte'),spiel=w('L3','spiel'),laeuft=w('L3','läufst'),
  fuenf=w('L4','fünf'),kok=w('L4','kokos'),sun=w('L4','sunken'),welt=w('L4','weltenbaum'),wint=w('L4','winter'),
- ang=w('L5','angeln'),sam=w('L5','sammeln'),jobs=w('L5','jobs'),erf=w('L5','erfolge'),nach=w('L5','nachbarn'),
+ ang=w('L5','flaschenpost'),sam=w('L5','wale'),jobs=w('L5','geheimer'),erf=w('L5','insel'),nach=w('L5','niemand'),
  huet=w('L6','hütte'),foll=w('L6','follower'),nam=w('L6','namen'),
  gibt=w('L7','gibt'),tt=w('L7','tiktok'),zw=w('L7','zweites'),
  folg=st('L8'),zieh=w('L8','ziehst'),morg2=w('L8','morgen'),eig=w('L8','eigenen'),
@@ -29,7 +29,7 @@ D=dict(L={k:[st(k),en(k)] for k in L},
 NM=[n for n in rnd.sample(R,60) if 5<=len(n.lstrip('@'))<=13][:14]
 PILLS=''.join(f'<div class="np" id="s01-np{k}" style="left:{x}px;top:{y}px">@{n.lstrip("@")}</div>' for k,(n,(x,y)) in enumerate(zip(NM,[(70,1450),(410,1450),(720,1450),(130,1535),(470,1535),(60,560),(700,560),(380,575)])))
 AV=''.join(f'<div class="av" id="s01-av{k}"><i>{e}</i><span>@{n.lstrip("@")[:9]}</span></div>' for k,(e,n) in enumerate(zip('🧑👩🧔👧🧑‍🦱',NM[8:13])))
-CARDS=[('🎣','Angeln','linear-gradient(135deg,#4fd1ff,#2a7bd8)'),('🐚','Sammeln','linear-gradient(135deg,#ff9ac1,#e8467c)'),('💼','Jobs','linear-gradient(135deg,#ffd43b,#ff9f1c)'),('🏆','Erfolge','linear-gradient(135deg,#7bff9a,#17b3a3)')]
+CARDS=[('🍾','Flaschenpost','linear-gradient(135deg,#1f6fd8,#0b2a6e)'),('🐋','Wal-Sichtung','linear-gradient(135deg,#17b3a3,#0b4a5e)'),('🔐','Geheimer Tresor','linear-gradient(135deg,#b07cff,#3a1478)'),('🏰','Versteckte Insel','linear-gradient(135deg,#ff6fa8,#6e1a5c)')]
 CD=''.join(f'<div class="gc" id="s01-gc{k}" style="left:{90+(k%2)*470}px;top:{470+(k//2)*420}px;background:{g}"><i>{e}</i><span>{n}</span></div>' for k,(e,n,g) in enumerate(CARDS))
 CH=''.join(f'<div class="ch" id="s01-ch{k}"><em>{k+1}/5</em>{t}</div>' for k,t in enumerate(['🏝️ Haupt-Insel','🥥 Kokos-Küste','🫧 Sunken Pearl','🌳 Weltenbaum','🎄 Winter-Herz']))
 COLS=['#ffd43b','#ff4f8b','#4fd1ff','#7bff7a','#b98cff','#ff9f1c','#ffffff']
@@ -67,7 +67,8 @@ __BASE__
     .wk { position:absolute; left:470px; top:1170px; font-size:130px; line-height:1; opacity:0; filter:drop-shadow(0 10px 0 rgba(0,0,0,.35)); }
     .gc { position:absolute; width:430px; height:380px; border-radius:46px; box-shadow:0 0 0 8px #fff,0 24px 50px rgba(0,0,0,.4); text-align:center; opacity:0; }
     .gc i { display:block; padding-top:40px; font-size:190px; line-height:1; font-style:normal; filter:drop-shadow(0 12px 0 rgba(0,0,0,.2)); }
-    .gc span { display:block; margin-top:24px; font:400 78px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.25); }
+    .gc:after { content:"?"; position:absolute; right:22px; top:14px; width:70px; height:70px; border-radius:50%; background:#ffd43b; color:#2a1366; font:400 54px/70px "Lilita One",sans-serif; }
+    .gc span { display:block; margin-top:24px; font:400 56px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.25); }
     .nbr { position:absolute; left:60px; right:60px; top:1330px; padding:22px 20px 26px; border-radius:40px; background:#fff; box-shadow:0 0 0 7px #ffd43b,0 20px 50px rgba(0,0,0,.45); text-align:center; opacity:0; }
     .nbr b { display:block; font:400 66px/1 "Lilita One",sans-serif; color:#2a1366; margin-bottom:16px; white-space:nowrap; }
     .nbr .row { display:flex; justify-content:center; gap:14px; }
@@ -104,9 +105,9 @@ __BASE__
       <div id="s01-wk" class="wk">🚶</div><div id="s01-ch9" class="ch">🚶 Du läufst mittendrin!</div>
       <div id="s01-b2" class="bn y">🏝️ 5 INSELN ZU ENTDECKEN</div>
       __CH__
-      <div id="s01-b3" class="bn p">🎮 DAS ERWARTET DICH</div>
+      <div id="s01-b3" class="bn p">🤫 PSST… GEHEIM!</div>
       __CD__
-      <div id="s01-nbr" class="nbr"><b>👋 Überall echte Nachbarn</b><div class="row">__AV__</div></div>
+      <div id="s01-nbr" class="ds" style="top:1350px">🔍 Findest du sie?</div>
       <div id="s01-b4" class="bn g">🏠 JEDE HÜTTE = 1 FOLLOWER</div>
       <div id="s01-rg" class="rg"></div><div id="s01-ch8" class="ch">🏷️ Mit Namen drauf!</div>
       <div id="s01-sr" class="sr"><span id="s01-srt">🔍 Spiel mit echten Followern…</span></div>
@@ -173,8 +174,10 @@ __BASE__
       SLAM("#s01-b3", LL.L5[0]);
       [D.ang, D.sam, D.jobs, D.erf].forEach((t, k) => { tl.fromTo("#s01-gc" + k, { opacity: 0, scale: .3, rotation: k % 2 ? 12 : -12 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: "back.out(2.6)", immediateRender: false }, t);
         tl.fromTo("#s01-gc" + k, { y: 0 }, { y: -14, duration: .4, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, t + .35); });
-      CHIP("#s01-nbr", D.nach - .35);
-      [0,1,2,3,4].forEach(k => tl.fromTo("#s01-av" + k, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(3)", immediateRender: false }, D.nach - .2 + k * .08));
+      CHIP("#s01-nbr", D.nach);
+      tl.fromTo("#s01-gc3", { boxShadow: "0 0 0 8px #fff,0 0 0 0 rgba(255,212,59,0)" }, { boxShadow: "0 0 0 8px #ffd43b,0 0 90px 30px rgba(255,212,59,.85)", duration: .3, yoyo: true, repeat: 3, immediateRender: false }, D.nach);
+      tl.to(["#s01-gc0","#s01-gc1","#s01-gc2"], { opacity: .35, scale: .92, duration: .25 }, D.nach);
+      tl.fromTo("#s01-gc3", { scale: 1 }, { scale: 1.12, duration: .25, immediateRender: false }, D.nach);
       ["#s01-b3","#s01-gc0","#s01-gc1","#s01-gc2","#s01-gc3","#s01-nbr"].forEach(s => OUT(s, LL.L6[0]));
       // L6: Hütten mit Namen (Karte)
       GB(LL.L6[0] - .1, 0); FLASH(LL.L6[0] - .05, .4);

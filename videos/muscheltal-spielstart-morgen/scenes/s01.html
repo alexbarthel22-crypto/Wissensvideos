@@ -84,7 +84,8 @@
     .wk { position:absolute; left:470px; top:1170px; font-size:130px; line-height:1; opacity:0; filter:drop-shadow(0 10px 0 rgba(0,0,0,.35)); }
     .gc { position:absolute; width:430px; height:380px; border-radius:46px; box-shadow:0 0 0 8px #fff,0 24px 50px rgba(0,0,0,.4); text-align:center; opacity:0; }
     .gc i { display:block; padding-top:40px; font-size:190px; line-height:1; font-style:normal; filter:drop-shadow(0 12px 0 rgba(0,0,0,.2)); }
-    .gc span { display:block; margin-top:24px; font:400 78px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.25); }
+    .gc:after { content:"?"; position:absolute; right:22px; top:14px; width:70px; height:70px; border-radius:50%; background:#ffd43b; color:#2a1366; font:400 54px/70px "Lilita One",sans-serif; }
+    .gc span { display:block; margin-top:24px; font:400 56px/1 "Lilita One",sans-serif; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.25); }
     .nbr { position:absolute; left:60px; right:60px; top:1330px; padding:22px 20px 26px; border-radius:40px; background:#fff; box-shadow:0 0 0 7px #ffd43b,0 20px 50px rgba(0,0,0,.45); text-align:center; opacity:0; }
     .nbr b { display:block; font:400 66px/1 "Lilita One",sans-serif; color:#2a1366; margin-bottom:16px; white-space:nowrap; }
     .nbr .row { display:flex; justify-content:center; gap:14px; }
@@ -121,9 +122,9 @@
       <div id="s01-wk" class="wk">🚶</div><div id="s01-ch9" class="ch">🚶 Du läufst mittendrin!</div>
       <div id="s01-b2" class="bn y">🏝️ 5 INSELN ZU ENTDECKEN</div>
       <div class="ch" id="s01-ch0"><em>1/5</em>🏝️ Haupt-Insel</div><div class="ch" id="s01-ch1"><em>2/5</em>🥥 Kokos-Küste</div><div class="ch" id="s01-ch2"><em>3/5</em>🫧 Sunken Pearl</div><div class="ch" id="s01-ch3"><em>4/5</em>🌳 Weltenbaum</div><div class="ch" id="s01-ch4"><em>5/5</em>🎄 Winter-Herz</div>
-      <div id="s01-b3" class="bn p">🎮 DAS ERWARTET DICH</div>
-      <div class="gc" id="s01-gc0" style="left:90px;top:470px;background:linear-gradient(135deg,#4fd1ff,#2a7bd8)"><i>🎣</i><span>Angeln</span></div><div class="gc" id="s01-gc1" style="left:560px;top:470px;background:linear-gradient(135deg,#ff9ac1,#e8467c)"><i>🐚</i><span>Sammeln</span></div><div class="gc" id="s01-gc2" style="left:90px;top:890px;background:linear-gradient(135deg,#ffd43b,#ff9f1c)"><i>💼</i><span>Jobs</span></div><div class="gc" id="s01-gc3" style="left:560px;top:890px;background:linear-gradient(135deg,#7bff9a,#17b3a3)"><i>🏆</i><span>Erfolge</span></div>
-      <div id="s01-nbr" class="nbr"><b>👋 Überall echte Nachbarn</b><div class="row"><div class="av" id="s01-av0"><i>🧑</i><span>@jamie.sgn</span></div><div class="av" id="s01-av1"><i>👩</i><span>@haithem.a</span></div><div class="av" id="s01-av2"><i>🧔</i><span>@ann4.lg</span></div><div class="av" id="s01-av3"><i>👧</i><span>@aras0923</span></div><div class="av" id="s01-av4"><i>🧑</i><span>@m1sq48</span></div></div></div>
+      <div id="s01-b3" class="bn p">🤫 PSST… GEHEIM!</div>
+      <div class="gc" id="s01-gc0" style="left:90px;top:470px;background:linear-gradient(135deg,#1f6fd8,#0b2a6e)"><i>🍾</i><span>Flaschenpost</span></div><div class="gc" id="s01-gc1" style="left:560px;top:470px;background:linear-gradient(135deg,#17b3a3,#0b4a5e)"><i>🐋</i><span>Wal-Sichtung</span></div><div class="gc" id="s01-gc2" style="left:90px;top:890px;background:linear-gradient(135deg,#b07cff,#3a1478)"><i>🔐</i><span>Geheimer Tresor</span></div><div class="gc" id="s01-gc3" style="left:560px;top:890px;background:linear-gradient(135deg,#ff6fa8,#6e1a5c)"><i>🏰</i><span>Versteckte Insel</span></div>
+      <div id="s01-nbr" class="ds" style="top:1350px">🔍 Findest du sie?</div>
       <div id="s01-b4" class="bn g">🏠 JEDE HÜTTE = 1 FOLLOWER</div>
       <div id="s01-rg" class="rg"></div><div id="s01-ch8" class="ch">🏷️ Mit Namen drauf!</div>
       <div id="s01-sr" class="sr"><span id="s01-srt">🔍 Spiel mit echten Followern…</span></div>
@@ -142,7 +143,7 @@
   <script>
     (() => {
       /*__CUE_HELPERS__*/
-      const D = {"L": {"L1": [0.0, 3.116], "L2": [3.312, 6.277], "L3": [6.473, 10.464], "L4": [10.661, 16.036], "L5": [16.232, 20.054], "L6": [20.25, 24.268], "L7": [24.464, 26.857], "L8": [27.054, 31.402], "L9": [31.598, 33.625]}, "tau": 0.43, "knopf": 2.877, "morg": 3.579, "fz": 4.371, "gedr": 5.724, "karte": 7.341, "spiel": 8.191, "laeuft": 9.1, "fuenf": 10.661, "kok": 12.312, "sun": 13.375, "welt": 14.286, "wint": 15.285, "ang": 16.232, "sam": 16.686, "jobs": 17.147, "erf": 17.382, "nach": 19.584, "huet": 20.883, "foll": 22.578, "nam": 23.9, "gibt": 25.048, "tt": 25.646, "zw": 26.252, "folg": 27.054, "zieh": 28.08, "morg2": 29.353, "eig": 30.388, "m3": 31.598, "uhr3": 32.512, "dabei": 33.185, "end": 33.625}; const CFJ = [[5.05, 0.6, 325, 115], [5.86, 0.84, 582, -115], [5.52, 3.44, 275, -32], [5.94, 1.88, 657, 20], [5.39, 2.29, -353, 56], [4.13, 2.11, 349, 109], [3.67, 4.8, 615, -16], [5.43, 2.79, -205, 41], [4.33, 2.8, -260, -34], [4.09, 2.8, 184, -34], [3.56, 4.78, -357, 47], [5.36, 4.77, -718, 16], [4.16, 4.97, 198, 52], [5.01, 1.46, 460, 118], [3.9, 0.21, 464, 56], [4.46, 4.47, 293, 38], [5.97, 1.39, -445, 80], [4.12, 4.91, 261, -50], [4.41, 0.73, 549, -45], [5.06, 3.48, -366, -116], [5.03, 0.7, 228, 90], [5.01, 2.96, 274, -80], [4.02, 2.13, 550, 16], [5.36, 4.63, -545, -23], [5.58, 0.2, -345, -67], [4.52, 0.29, -604, -27], [5.89, 0.18, 556, 27], [5.92, 2.68, -630, -72], [5.95, 2.28, 440, -106], [4.55, 1.75, -327, 34], [5.38, 4.06, 664, 55], [5.95, 3.99, -382, 98], [5.46, 1.56, 482, -34], [4.05, 3.34, -295, 58]];
+      const D = {"L": {"L1": [0.0, 3.116], "L2": [3.312, 6.277], "L3": [6.473, 10.464], "L4": [10.661, 16.036], "L5": [16.232, 21.045], "L6": [21.241, 25.259], "L7": [25.455, 27.848], "L8": [28.045, 32.393], "L9": [32.589, 34.616]}, "tau": 0.43, "knopf": 2.877, "morg": 3.579, "fz": 4.371, "gedr": 5.724, "karte": 7.341, "spiel": 8.191, "laeuft": 9.1, "fuenf": 10.661, "kok": 12.312, "sun": 13.375, "welt": 14.286, "wint": 15.285, "ang": 16.232, "sam": 16.887, "jobs": 17.503, "erf": 19.353, "nach": 20.195, "huet": 21.874, "foll": 23.569, "nam": 24.891, "gibt": 26.039, "tt": 26.637, "zw": 27.243, "folg": 28.045, "zieh": 29.071, "morg2": 30.344, "eig": 31.379, "m3": 32.589, "uhr3": 33.503, "dabei": 34.176, "end": 34.616}; const CFJ = [[5.05, 0.6, 325, 115], [5.86, 0.84, 582, -115], [5.52, 3.44, 275, -32], [5.94, 1.88, 657, 20], [5.39, 2.29, -353, 56], [4.13, 2.11, 349, 109], [3.67, 4.8, 615, -16], [5.43, 2.79, -205, 41], [4.33, 2.8, -260, -34], [4.09, 2.8, 184, -34], [3.56, 4.78, -357, 47], [5.36, 4.77, -718, 16], [4.16, 4.97, 198, 52], [5.01, 1.46, 460, 118], [3.9, 0.21, 464, 56], [4.46, 4.47, 293, 38], [5.97, 1.39, -445, 80], [4.12, 4.91, 261, -50], [4.41, 0.73, 549, -45], [5.06, 3.48, -366, -116], [5.03, 0.7, 228, 90], [5.01, 2.96, 274, -80], [4.02, 2.13, 550, 16], [5.36, 4.63, -545, -23], [5.58, 0.2, -345, -67], [4.52, 0.29, -604, -27], [5.89, 0.18, 556, 27], [5.92, 2.68, -630, -72], [5.95, 2.28, 440, -106], [4.55, 1.75, -327, 34], [5.38, 4.06, 664, 55], [5.95, 3.99, -382, 98], [5.46, 1.56, 482, -34], [4.05, 3.34, -295, 58]];
       const tl = gsap.timeline({ paused: true });
       const IN = (s, t, o) => tl.fromTo(s, Object.assign({ opacity: 0, scale: .6, y: 40 }, o || {}), { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.2)" }, t);
       const OUT = (s, t) => tl.to(s, { opacity: 0, scale: .85, y: -20, duration: .2, ease: "power2.in" }, t - .2);
@@ -202,8 +203,10 @@
       SLAM("#s01-b3", LL.L5[0]);
       [D.ang, D.sam, D.jobs, D.erf].forEach((t, k) => { tl.fromTo("#s01-gc" + k, { opacity: 0, scale: .3, rotation: k % 2 ? 12 : -12 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: "back.out(2.6)", immediateRender: false }, t);
         tl.fromTo("#s01-gc" + k, { y: 0 }, { y: -14, duration: .4, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, t + .35); });
-      CHIP("#s01-nbr", D.nach - .35);
-      [0,1,2,3,4].forEach(k => tl.fromTo("#s01-av" + k, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(3)", immediateRender: false }, D.nach - .2 + k * .08));
+      CHIP("#s01-nbr", D.nach);
+      tl.fromTo("#s01-gc3", { boxShadow: "0 0 0 8px #fff,0 0 0 0 rgba(255,212,59,0)" }, { boxShadow: "0 0 0 8px #ffd43b,0 0 90px 30px rgba(255,212,59,.85)", duration: .3, yoyo: true, repeat: 3, immediateRender: false }, D.nach);
+      tl.to(["#s01-gc0","#s01-gc1","#s01-gc2"], { opacity: .35, scale: .92, duration: .25 }, D.nach);
+      tl.fromTo("#s01-gc3", { scale: 1 }, { scale: 1.12, duration: .25, immediateRender: false }, D.nach);
       ["#s01-b3","#s01-gc0","#s01-gc1","#s01-gc2","#s01-gc3","#s01-nbr"].forEach(s => OUT(s, LL.L6[0]));
       // L6: Hütten mit Namen (Karte)
       GB(LL.L6[0] - .1, 0); FLASH(LL.L6[0] - .05, .4);
