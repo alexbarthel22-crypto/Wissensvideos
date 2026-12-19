@@ -6788,21 +6788,18 @@ let PGCB=null,WKLOCK=false,WKWEG=null;function popup(html,zu){if(WKLOCK&&!$('pg'
 addEventListener('keydown',()=>{window.KBDNAV=1;},true);addEventListener('pointerdown',()=>{window.KBDNAV=0;},true);
 // Willkommen (erster Besuch): Namen direkt im Fenster eingeben und verknüpfen
 function willkommenPop(fest){WKLOCK=false;if(fest!==false)try{konfetti(2600);}catch(e){}popup('<div class="wk wkfest"><div class="wkhero"><span class="wks s1">✨</span><span class="wks s2">🎉</span><span class="wks s3">✨</span><div class="big">🐚</div></div><h2>Hurra, du bist da! 🎉</h2>'
- +'<p class="wklead">Wie schön, dass du auf Muschel-Tal bist! Jetzt nur noch <b>deinen TikTok-Namen verknüpfen</b> – dann spielst du richtig mit:</p>'
- +'<div class="wkvort"><span>🚶 Welt erkunden</span><span>🏅 Erfolge</span><span>🛍️ Shop</span><span>🐚 Muscheln</span><span>📋 Aufgaben</span><span>🏆 Rangliste</span></div>'
- +'<input id="wkq" class="wkq" placeholder="Dein TikTok-Name (ohne @)" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">'
+ +'<p class="wklead"><b>Wie heißt du auf TikTok?</b></p>'
+ +'<input id="wkq" class="wkq" placeholder="Dein TikTok-Name tippen …" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">'
  +'<div id="wkhits" class="wkhits"></div><p class="wkpin"><a href="#" id="wkpin">🔑 Ich hab meinen Namen schon – mit PIN anmelden</a></p>'
- +'<p class="wkwarum">Mit deiner Muschel-PIN gehört der Name nur dir – in jedem Browser. 🔐</p>'
- +'<div class="wkbox"><b>Noch kein Bewohner?</b><span>Folge '+esc(ACC)+' auf TikTok – morgen hast du deine Hütte.</span>'
- +'<a class="cbtn" href="'+ACCURL+'" target="_blank" rel="noopener">➕ Auf TikTok folgen</a></div>'
+ +'<p class="wkwarum">Noch nicht dabei? <a href="'+ACCURL+'" target="_blank" rel="noopener"><b>➕ Folge '+esc(ACC)+'</b></a> – morgen hast du deine Hütte.</p>'
  +'<p class="cft"><a href="#" id="wkzu">Erst mal nur umschauen</a></p></div>');
  WKLOCK=true;const q=$('wkq'),H=$('wkhits');const weg=()=>{try{localStorage.setItem('mt-willkommen','1');}catch(_){}};$('wkzu').onclick=e=>{e.preventDefault();weg();WKLOCK=false;$('pg').hidden=true;};$('wkpin').onclick=e=>{e.preventDefault();WKLOCK=false;pinLoginPop('',true);};WKWEG=weg;
  const norm=t=>String(t||'').trim().toLowerCase().replace(/^@+/,'').replace(/\s+/g,'');
- const zeig=()=>{const n=norm(q.value);if(!n){H.innerHTML='';return;}const L=PEOPLE.filter(p=>p.gb!==SCH&&p.name.toLowerCase().slice(1).startsWith(n)).sort((a,b)=>a.name.length-b.name.length).slice(0,5);
-  H.innerHTML=L.length?L.map(p=>'<button type="button" class="cbtn hot" data-wkn="'+esc(p.name)+'">🔐 '+esc(p.name)+' verknüpfen</button>').join(''):(n.length>=3?'<p class="wknix">Nicht gefunden. Folgst du '+esc(ACC)+' schon? Neue Bewohner ziehen am nächsten Tag ein.</p>':'');
+ const zeig=()=>{const n=norm(q.value);if(!n){H.innerHTML='';return;}const L=find(n).filter(p=>p.gb!==SCH&&p.p&&!p.sonder).slice(0,6);
+  H.innerHTML=L.length?L.map(p=>'<button type="button" class="cbtn hot" data-wkn="'+esc(p.name)+'">🔐 '+esc(p.name)+'<small style="font-weight:700;opacity:.85">'+esc((p.isl&&p.isl.name)||'')+'</small></button>').join(''):(n.length>=3?'<p class="wknix">Nicht gefunden. Folgst du '+esc(ACC)+' schon? Neue Bewohner ziehen am nächsten Tag ein.</p>':'');
   H.querySelectorAll('[data-wkn]').forEach(b=>b.onclick=async()=>{const p=byName.get(b.dataset.wkn.toLowerCase());if(!p)return;b.disabled=true;b.textContent='⏳ Einen Moment …';
    if(await mkBea(p.name)){WKLOCK=false;pinLoginPop(p.name,true);return;}/* schon verknüpft → ist es meiner? mit PIN anmelden */WKLOCK=false;mkClaimFrag(p,true);});};
- q.oninput=zeig;q.onkeydown=e=>{if(e.key==='Enter'){const b=H.querySelector('[data-wkn]');if(b)b.click();}};}
+ q.oninput=zeig;q.onkeydown=e=>{if(e.key==='Enter'){const b=H.querySelector('[data-wkn]');if(b)b.click();}};setTimeout(()=>{try{q.focus({preventScroll:true});}catch(e){}},350);}
 new MutationObserver(()=>{if($('pg').hidden&&PGCB){const f=PGCB;PGCB=null;f();}}).observe($('pg'),{attributes:true,attributeFilter:['hidden']});
 $('pgx').onclick=()=>{if(WKLOCK&&WKWEG)WKWEG();WKLOCK=false;$('pg').hidden=true;};$('pg').onclick=e=>{if(e.target===$('pg')&&!WKLOCK)$('pg').hidden=true;};/* Willkommen: nur über × oder „Erst mal umschauen“ schließen */
 $('myerf').onclick=()=>{if(!mkClaim()&&typeof erfGast==='function'){erfGast();return;}if(sel){zeigeErfolge(sel);return;}location.href='erfolge.html';};
