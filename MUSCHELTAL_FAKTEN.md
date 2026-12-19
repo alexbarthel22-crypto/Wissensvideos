@@ -1153,3 +1153,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 - **Entscheidungen für den Komplett-Reset am 20.12. (Alex, 19.12.):** Echtgeld-Muscheln werden **gelöscht** (alles auf 0), Golden-Pearl-Bestenlisten werden **gelöscht**. LIVE-Rangliste bleibt (nie löschen). Rest wie bisher: Sperre aus, Anglerfieber 15 Uhr, Tester-Erfolg (Namen stehen aus).
 - **Silvester-Layout Rest (19.12.):** Ab 28.12. entfallen auch Schlitten und Weihnachtspyramide (statt Pyramide: Funkenfontäne), Buden heißen SEKT/KRAPFEN, Zuckerstangen-Tor in Gold/Pink. Weihnachtswerkstatt-Gebäude und Rentier-Stall stehen noch (Gebäude).
+
+## Video „Spielstart morgen – der Knopf“ (19.12.)
+- Hook: „Über tausend Leute warten auf diesen einen Knopf“ (verschlossener Knopf „SPIEL STARTEN“, Zähler 1.124 = Einträge in einwohner.csv). Morgen, Sonntag 20.12., 15:00 Uhr Spielstart.
+- Gezeigt: Karte → Spiel, 5 Inseln (Haupt-Insel, Kokos-Küste, Sunken Pearl, Weltenbaum, Winter-Herz), Angeln/Sammeln/Jobs/Erfolge, Hütten mit Namen, „einzigartig auf TikTok“, Aufruf folgen & einziehen. Keine Verlosung.

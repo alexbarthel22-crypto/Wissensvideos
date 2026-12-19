@@ -1,0 +1,814 @@
+{
+ "duration": 34.071,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Über",
+     "spoken": "Über",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.43
+    },
+    {
+     "display": "tausend",
+     "spoken": "tausend",
+     "color": null,
+     "group": 0,
+     "start": 0.43,
+     "end": 0.885
+    },
+    {
+     "display": "Leute",
+     "spoken": "Leute",
+     "color": null,
+     "group": 0,
+     "start": 0.885,
+     "end": 1.323
+    },
+    {
+     "display": "warten",
+     "spoken": "warten",
+     "color": null,
+     "group": 0,
+     "start": 1.323,
+     "end": 1.77
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 1.77,
+     "end": 1.992
+    },
+    {
+     "display": "diesen",
+     "spoken": "diesen",
+     "color": null,
+     "group": 0,
+     "start": 1.992,
+     "end": 2.438
+    },
+    {
+     "display": "einen",
+     "spoken": "einen",
+     "color": null,
+     "group": 0,
+     "start": 2.438,
+     "end": 2.877
+    },
+    {
+     "display": "Knopf.",
+     "spoken": "Knopf.",
+     "color": null,
+     "group": 0,
+     "start": 2.877,
+     "end": 3.116
+    }
+   ],
+   "spoken": "[whispering] Über tausend Leute warten auf diesen einen Knopf.",
+   "start": 0.0,
+   "end": 3.116
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 3.312,
+     "end": 3.579
+    },
+    {
+     "display": "morgen",
+     "spoken": "morgen",
+     "color": null,
+     "group": 0,
+     "start": 3.579,
+     "end": 4.113
+    },
+    {
+     "display": "um",
+     "spoken": "um",
+     "color": null,
+     "group": 0,
+     "start": 4.113,
+     "end": 4.371
+    },
+    {
+     "display": "fünfzehn",
+     "spoken": "fünfzehn",
+     "color": null,
+     "group": 0,
+     "start": 4.371,
+     "end": 4.923
+    },
+    {
+     "display": "Uhr",
+     "spoken": "Uhr",
+     "color": null,
+     "group": 0,
+     "start": 4.923,
+     "end": 5.19
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 5.19,
+     "end": 5.467
+    },
+    {
+     "display": "er",
+     "spoken": "er",
+     "color": null,
+     "group": 0,
+     "start": 5.467,
+     "end": 5.724
+    },
+    {
+     "display": "gedrückt!",
+     "spoken": "gedrückt!",
+     "color": null,
+     "group": 0,
+     "start": 5.724,
+     "end": 6.277
+    }
+   ],
+   "spoken": "[excited] Und morgen um fünfzehn Uhr wird er gedrückt!",
+   "start": 3.312,
+   "end": 6.277
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 6.473,
+     "end": 6.651
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 6.651,
+     "end": 6.828
+    },
+    {
+     "display": "aus",
+     "spoken": "aus",
+     "color": null,
+     "group": 0,
+     "start": 6.828,
+     "end": 6.999
+    },
+    {
+     "display": "dieser",
+     "spoken": "dieser",
+     "color": null,
+     "group": 0,
+     "start": 6.999,
+     "end": 7.341
+    },
+    {
+     "display": "Karte",
+     "spoken": "Karte",
+     "color": null,
+     "group": 0,
+     "start": 7.341,
+     "end": 7.678
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 7.678,
+     "end": 7.848
+    },
+    {
+     "display": "echtes",
+     "spoken": "echtes",
+     "color": null,
+     "group": 0,
+     "start": 7.848,
+     "end": 8.191
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": null,
+     "group": 0,
+     "start": 8.191,
+     "end": 8.374
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 8.374,
+     "end": 8.527
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 8.661,
+     "end": 8.884
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 8.884,
+     "end": 9.1
+    },
+    {
+     "display": "läufst",
+     "spoken": "läufst",
+     "color": null,
+     "group": 0,
+     "start": 9.1,
+     "end": 9.347
+    },
+    {
+     "display": "mittendrin",
+     "spoken": "mittendrin",
+     "color": null,
+     "group": 0,
+     "start": 9.347,
+     "end": 10.025
+    },
+    {
+     "display": "herum.",
+     "spoken": "herum.",
+     "color": null,
+     "group": 0,
+     "start": 10.025,
+     "end": 10.464
+    }
+   ],
+   "spoken": "Dann wird aus dieser Karte ein echtes Spiel – und du läufst mittendrin herum.",
+   "start": 6.473,
+   "end": 10.464
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Fünf",
+     "spoken": "Fünf",
+     "color": null,
+     "group": 0,
+     "start": 10.661,
+     "end": 10.883
+    },
+    {
+     "display": "Inseln",
+     "spoken": "Inseln",
+     "color": null,
+     "group": 0,
+     "start": 10.883,
+     "end": 11.312
+    },
+    {
+     "display": "warten",
+     "spoken": "warten",
+     "color": null,
+     "group": 0,
+     "start": 11.312,
+     "end": 11.742
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 11.742,
+     "end": 11.956
+    },
+    {
+     "display": "dich:",
+     "spoken": "dich:",
+     "color": null,
+     "group": 0,
+     "start": 11.956,
+     "end": 12.179
+    },
+    {
+     "display": "Kokos-Küste,",
+     "spoken": "Kokos-Küste,",
+     "color": null,
+     "group": 0,
+     "start": 12.312,
+     "end": 13.241
+    },
+    {
+     "display": "Sunken",
+     "spoken": "Sunken",
+     "color": null,
+     "group": 0,
+     "start": 13.375,
+     "end": 13.881
+    },
+    {
+     "display": "Pearl,",
+     "spoken": "Pearl,",
+     "color": null,
+     "group": 0,
+     "start": 13.881,
+     "end": 14.152
+    },
+    {
+     "display": "Weltenbaum",
+     "spoken": "Weltenbaum",
+     "color": null,
+     "group": 0,
+     "start": 14.286,
+     "end": 15.037
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 15.037,
+     "end": 15.285
+    },
+    {
+     "display": "Winter-Herz.",
+     "spoken": "Winter-Herz.",
+     "color": null,
+     "group": 0,
+     "start": 15.285,
+     "end": 16.036
+    }
+   ],
+   "spoken": "Fünf Inseln warten auf dich: Kokos-Küste, Sunken Pearl, Weltenbaum und Winter-Herz.",
+   "start": 10.661,
+   "end": 16.036
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Angeln,",
+     "spoken": "Angeln,",
+     "color": null,
+     "group": 0,
+     "start": 16.232,
+     "end": 16.686
+    },
+    {
+     "display": "sammeln,",
+     "spoken": "sammeln,",
+     "color": null,
+     "group": 0,
+     "start": 16.686,
+     "end": 17.147
+    },
+    {
+     "display": "Jobs,",
+     "spoken": "Jobs,",
+     "color": null,
+     "group": 0,
+     "start": 17.147,
+     "end": 17.382
+    },
+    {
+     "display": "Erfolge",
+     "spoken": "Erfolge",
+     "color": null,
+     "group": 0,
+     "start": 17.382,
+     "end": 18.046
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 18.046,
+     "end": 18.248
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 18.248,
+     "end": 18.475
+    },
+    {
+     "display": "überall",
+     "spoken": "überall",
+     "color": null,
+     "group": 0,
+     "start": 18.475,
+     "end": 19.138
+    },
+    {
+     "display": "echte",
+     "spoken": "echte",
+     "color": null,
+     "group": 0,
+     "start": 19.138,
+     "end": 19.584
+    },
+    {
+     "display": "Nachbarn.",
+     "spoken": "Nachbarn.",
+     "color": null,
+     "group": 0,
+     "start": 19.584,
+     "end": 20.054
+    }
+   ],
+   "spoken": "Angeln, sammeln, Jobs, Erfolge – und überall echte Nachbarn.",
+   "start": 16.232,
+   "end": 20.054
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Denn",
+     "spoken": "Denn",
+     "color": null,
+     "group": 0,
+     "start": 20.25,
+     "end": 20.471
+    },
+    {
+     "display": "jede",
+     "spoken": "jede",
+     "color": null,
+     "group": 0,
+     "start": 20.471,
+     "end": 20.883
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 0,
+     "start": 20.883,
+     "end": 21.304
+    },
+    {
+     "display": "gehört",
+     "spoken": "gehört",
+     "color": null,
+     "group": 0,
+     "start": 21.304,
+     "end": 21.73
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 0,
+     "start": 21.73,
+     "end": 22.15
+    },
+    {
+     "display": "echten",
+     "spoken": "echten",
+     "color": null,
+     "group": 0,
+     "start": 22.15,
+     "end": 22.578
+    },
+    {
+     "display": "Follower",
+     "spoken": "Follower",
+     "color": null,
+     "group": 0,
+     "start": 22.578,
+     "end": 23.211
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 23.211,
+     "end": 23.402
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 23.536,
+     "end": 23.657
+    },
+    {
+     "display": "seinem",
+     "spoken": "seinem",
+     "color": null,
+     "group": 0,
+     "start": 23.657,
+     "end": 23.9
+    },
+    {
+     "display": "Namen",
+     "spoken": "Namen",
+     "color": null,
+     "group": 0,
+     "start": 23.9,
+     "end": 24.137
+    },
+    {
+     "display": "drauf.",
+     "spoken": "drauf.",
+     "color": null,
+     "group": 0,
+     "start": 24.137,
+     "end": 24.268
+    }
+   ],
+   "spoken": "Denn jede Hütte gehört einem echten Follower – mit seinem Namen drauf.",
+   "start": 20.25,
+   "end": 24.268
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "So",
+     "spoken": "So",
+     "color": null,
+     "group": 0,
+     "start": 24.464,
+     "end": 24.656
+    },
+    {
+     "display": "etwas",
+     "spoken": "etwas",
+     "color": null,
+     "group": 0,
+     "start": 24.656,
+     "end": 25.048
+    },
+    {
+     "display": "gibt",
+     "spoken": "gibt",
+     "color": null,
+     "group": 0,
+     "start": 25.048,
+     "end": 25.254
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 0,
+     "start": 25.254,
+     "end": 25.447
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 25.447,
+     "end": 25.646
+    },
+    {
+     "display": "TikTok",
+     "spoken": "TikTok",
+     "color": null,
+     "group": 0,
+     "start": 25.646,
+     "end": 26.046
+    },
+    {
+     "display": "kein",
+     "spoken": "kein",
+     "color": null,
+     "group": 0,
+     "start": 26.046,
+     "end": 26.252
+    },
+    {
+     "display": "zweites",
+     "spoken": "zweites",
+     "color": null,
+     "group": 0,
+     "start": 26.252,
+     "end": 26.658
+    },
+    {
+     "display": "Mal.",
+     "spoken": "Mal.",
+     "color": null,
+     "group": 0,
+     "start": 26.658,
+     "end": 26.857
+    }
+   ],
+   "spoken": "So etwas gibt es auf TikTok kein zweites Mal.",
+   "start": 24.464,
+   "end": 26.857
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 0,
+     "start": 27.054,
+     "end": 27.279
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 27.279,
+     "end": 27.498
+    },
+    {
+     "display": "jetzt,",
+     "spoken": "jetzt,",
+     "color": null,
+     "group": 0,
+     "start": 27.498,
+     "end": 27.732
+    },
+    {
+     "display": "dann",
+     "spoken": "dann",
+     "color": null,
+     "group": 0,
+     "start": 27.866,
+     "end": 28.08
+    },
+    {
+     "display": "ziehst",
+     "spoken": "ziehst",
+     "color": null,
+     "group": 0,
+     "start": 28.08,
+     "end": 28.31
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 28.31,
+     "end": 28.51
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 28.51,
+     "end": 28.717
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 28.717,
+     "end": 28.924
+    },
+    {
+     "display": "startest",
+     "spoken": "startest",
+     "color": null,
+     "group": 0,
+     "start": 28.924,
+     "end": 29.353
+    },
+    {
+     "display": "morgen",
+     "spoken": "morgen",
+     "color": null,
+     "group": 0,
+     "start": 29.353,
+     "end": 29.767
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 29.767,
+     "end": 29.974
+    },
+    {
+     "display": "deiner",
+     "spoken": "deiner",
+     "color": null,
+     "group": 0,
+     "start": 29.974,
+     "end": 30.388
+    },
+    {
+     "display": "eigenen",
+     "spoken": "eigenen",
+     "color": null,
+     "group": 0,
+     "start": 30.388,
+     "end": 30.995
+    },
+    {
+     "display": "Hütte!",
+     "spoken": "Hütte!",
+     "color": null,
+     "group": 0,
+     "start": 30.995,
+     "end": 31.402
+    }
+   ],
+   "spoken": "Folg mir jetzt, dann ziehst du ein und startest morgen mit deiner eigenen Hütte!",
+   "start": 27.054,
+   "end": 31.402
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Morgen,",
+     "spoken": "Morgen,",
+     "color": null,
+     "group": 0,
+     "start": 31.598,
+     "end": 32.046
+    },
+    {
+     "display": "fünfzehn",
+     "spoken": "fünfzehn",
+     "color": null,
+     "group": 0,
+     "start": 32.046,
+     "end": 32.512
+    },
+    {
+     "display": "Uhr.",
+     "spoken": "Uhr.",
+     "color": null,
+     "group": 0,
+     "start": 32.512,
+     "end": 32.736
+    },
+    {
+     "display": "Bist",
+     "spoken": "Bist",
+     "color": null,
+     "group": 0,
+     "start": 32.736,
+     "end": 32.968
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 32.968,
+     "end": 33.185
+    },
+    {
+     "display": "dabei?",
+     "spoken": "dabei?",
+     "color": null,
+     "group": 0,
+     "start": 33.185,
+     "end": 33.625
+    }
+   ],
+   "spoken": "[excited] Morgen, fünfzehn Uhr. Bist du dabei?",
+   "start": 31.598,
+   "end": 33.625
+  }
+ ]
+}
