@@ -4178,6 +4178,136 @@
       "preis": 0,
       "cent": 399,
       "sonder": true
+    },
+    {
+      "id": "frisur_stoppel",
+      "name": "Stoppelschnitt",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 1,
+      "wert": "stoppel|eigen",
+      "icon": "💇",
+      "preis": 25
+    },
+    {
+      "id": "frisur_pilz",
+      "name": "Pilzkopf",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "pilz|eigen",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_vorhang",
+      "name": "Vorhang-Haare",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "vorhang|eigen",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_tolle",
+      "name": "Tolle",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "tolle|eigen",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_karamellpony",
+      "name": "Karamell-Pony",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "pony|#c98a4b",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_kupferzopf",
+      "name": "Kupfer-Zopf",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 2,
+      "wert": "zopf|#b8552a",
+      "icon": "💇",
+      "preis": 50
+    },
+    {
+      "id": "frisur_feuerbob",
+      "name": "Feuer-Bob",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "bob|#e8582a",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_platinkurz",
+      "name": "Platin-Kurzhaar",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "kurz|#eee3b8",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_blaustoppel",
+      "name": "Blaue Stoppeln",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 3,
+      "wert": "stoppel|#3f8fe8",
+      "icon": "💇",
+      "preis": 100
+    },
+    {
+      "id": "frisur_lilapilz",
+      "name": "Lila Pilzkopf",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 4,
+      "wert": "pilz|#9b5de5",
+      "icon": "💇",
+      "preis": 175
+    },
+    {
+      "id": "frisur_minttolle",
+      "name": "Mint-Tolle",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 4,
+      "wert": "tolle|#4fe0b6",
+      "icon": "💇",
+      "preis": 175
+    },
+    {
+      "id": "frisur_violettcut",
+      "name": "Violett-Undercut",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 4,
+      "wert": "undercut|#8e4ad6",
+      "icon": "💇",
+      "preis": 175
+    },
+    {
+      "id": "frisur_rosavorhang",
+      "name": "Rosa Vorhang",
+      "kat": "frisur",
+      "slot": "frisur",
+      "stufe": 5,
+      "wert": "vorhang|#ff8fb8",
+      "icon": "💇",
+      "preis": 290
     }
   ],
   "sets": {
