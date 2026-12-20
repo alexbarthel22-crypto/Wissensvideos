@@ -5041,11 +5041,12 @@ const TIERV={
  robbe:TV([['#8e98a3','#6a737d','#c3cad1'],['#f4f4f2','#d9dad6','#ffffff','flausch'],['#9aa1a8','#4c535b','#d0d4d8','flecken'],['#9aa1a8','#4c535b','#d0d4d8','flecken','ball'],['#8fc8f0','#5ea2d4','#d6ecfb'],['#f4a9c6','#d77aa3','#ffe0ec','','krone'],['#3dff9a','#1fb86a','#c9ffe3','','',1],['gold','#b8860b','#fff3c4','','',1],['galaxy','#1a1240','#cfc4ff','sterne','',1],['regenbogen','#555','#fff','','ball',1],['polarlicht','#2a1d5c','#eafff8','sterne','',1]]),
  pferd:TV([['#a0663a','#4a2e1a','#c88a5a'],['#eeeae2','#a9a49a','#ffffff'],['#f2ece2','#7a4a26','#ffffff','flecken'],['#f2ece2','#7a4a26','#ffffff','flecken','schleife'],['#f6b8d2','#a15ed0','#ffe0ee'],['#9fd4f4','#f2a0c8','#e2f3ff','','blumen'],['#c060ff','#ffd23f','#ecc8ff','','',1],['gold','#fff3c4','#ffe9a0','','',1],['galaxy','#c9b8ff','#cfc4ff','sterne','',1],['#ffffff','regenbogen','#ffffff','horn','',1]]),
  hase:TV([['#f6f3ee','#ddd6cc','#ffffff'],['#a77b55','#7a5536','#e9d6c2'],['#f6f3ee','#2c2a2e','#ffffff','flecken'],['#d8b48a','#a8845e','#f3e3cf','widder','schleife'],['#a9d2f2','#7cb0dc','#e3f1fc'],['#f6b8d2','#e08ab0','#ffe6f0','','blumen'],['#d0ff3d','#8fc41f','#f1ffc9','','',1],['gold','#b8860b','#fff3c4','','',1],['galaxy','#1a1240','#cfc4ff','sterne','',1],['regenbogen','#555','#fff','','krone',1]]),
+ capybara:TV([['#a0724a','#6b4628','#d2aa80'],['#7a5236','#4a3020','#b08c6a'],['#c99d62','#8f6a38','#f0d9a8'],['#a0724a','#6b4628','#d2aa80','orange'],['#8fd3c2','#5aa898','#d9f5ed'],['#f29ac0','#c96a96','#ffd3e6','','krone'],['#ff7a1c','#a84a00','#ffd0a0','','',1],['gold','#b8860b','#fff3c4','','',1],['galaxy','#1a1240','#cfc4ff','sterne','',1],['regenbogen','#555','#fff','','krone',1]]),
  schildi:TV([['#5aa04a','#3b6f32','#a8d88a'],['#a77b45','#6b4a26','#c9b58a'],['#4f8f6a','#e8d35a','#a8d88a','waben'],['#4f8f6a','#e8d35a','#a8d88a','waben','blumen'],['#3fc0c8','#228a92','#a8ecef'],['#f29ac0','#c96a96','#ffd3e6','','krone'],['#ff7a1c','#ffd23f','#ffd0a8','','',1],['gold','#b8860b','#fff3c4','waben','',1],['galaxy','#1a1240','#cfc4ff','sterne','',1],['regenbogen','#555','#c9f0c0','waben','krone',1]])};
-const TART={katze:'Katze',hund:'Hund',pinguin:'Pinguin',schwein:'Schwein',robbe:'Robbe',pferd:'Pony',hase:'Hase',schildi:'Schildkröte'};
-const TEMO={katze:'🐈',hund:'🐕',pinguin:'🐧',schwein:'🐖',robbe:'🦭',pferd:'🐴',hase:'🐇',schildi:'🐢'};
+const TART={katze:'Katze',hund:'Hund',pinguin:'Pinguin',schwein:'Schwein',robbe:'Robbe',pferd:'Pony',hase:'Hase',schildi:'Schildkröte',capybara:'Capybara'};
+const TEMO={katze:'🐈',hund:'🐕',pinguin:'🐧',schwein:'🐖',robbe:'🦭',pferd:'🐴',hase:'🐇',schildi:'🐢',capybara:'🦫'};
 // Größe relativ zu den Streunern (Katze = 1): so stimmen die Verhältnisse zur Spielfigur
-const TGR={katze:1,hund:1,pinguin:1.05,schwein:1.05,robbe:1.1,pferd:1.55,hase:.9,schildi:1.05};
+const TGR={katze:1,hund:1,pinguin:1.05,schwein:1.05,robbe:1.1,pferd:1.55,hase:.9,schildi:1.05,capybara:1.2};
 // Farbe auflösen (Sonderfarben: gold, silber, galaxy, regenbogen wechselt)
 const TF=(v,k)=>v==='galaxy'?'#2a1d5c':FX(v,k);
 // Gemeinsame Teile
@@ -5128,6 +5129,38 @@ const tierTeile={
    c.fillStyle=B;c.beginPath();c.arc(0,-2.35,.9,0,TAU);c.fill();ohr(-.4,wid?-2.4:-3,wid?.35:-.15);ohr(.4,wid?-2.4:-3,wid?-.35:.15);c.fillStyle='#f78fa3';c.beginPath();c.arc(0,-2.15,.12,0,TAU);c.fill();tAuge(c,-.35,-2.45,.17);tAuge(c,.35,-2.45,.17);tBacke(c,-.6,-2.05);tBacke(c,.6,-2.05);tAcc(c,V.acc,0,-3.15,.7,1);}
   else{c.fillStyle=B;c.beginPath();c.arc(0,-2.35,.85,0,TAU);c.fill();ohr(-.4,wid?-2.4:-3,wid?.35:-.15);ohr(.4,wid?-2.4:-3,wid?-.35:.15);c.fillStyle=B;c.beginPath();c.ellipse(0,-1.15,1.2,1.1,0,0,TAU);c.fill();fl(0,-1.15,.9,.85,4,343);c.fillStyle='#fff';c.beginPath();c.arc(0,-.8,.45,0,TAU);c.fill();tAcc(c,V.acc,0,-3.15,.7);}},
  // 🐢 Schildkröte: flach, kriecht langsam, Panzer mit Muster
+ capybara(c,{V,B,D,W,ink,mv,w,t,vw,fl,gal}){tSchatten(c,2.5,.6);const sw=mv?Math.sin(t*9)*.28:0,bob=mv?Math.abs(Math.sin(t*9))*.08:Math.sin(t*1.3)*.03;
+  const bein=(x,ph,br)=>{c.fillStyle=D;const o=mv?Math.sin(t*9+ph)*.28:0;c.beginPath();c.roundRect(x-.3+o*.4,-1.05,.6,1.05,.25);c.fill();};
+  const orange=(x,y)=>{if(V.pat!=='orange')return;c.fillStyle='#ff9a1f';c.beginPath();c.arc(x,y,.42,0,TAU);c.fill();c.fillStyle='#ffc766';c.beginPath();c.arc(x-.14,y-.14,.13,0,TAU);c.fill();c.fillStyle='#3f9b45';c.beginPath();c.ellipse(x+.05,y-.45,.2,.1,-.5,0,TAU);c.fill();};
+  if(vw==='side'){bein(-1.35,0);bein(1.15,Math.PI);c.save();c.translate(0,-bob);
+   c.fillStyle=B;c.beginPath();c.ellipse(-.1,-1.95,2.15,1.2,0,0,TAU);c.fill();fl(-.1,-2,1.8,1,6,361);
+   c.fillStyle=W;c.beginPath();c.ellipse(-.05,-1.25,1.55,.4,0,0,TAU);c.fill();
+   c.fillStyle='rgba(255,255,255,.2)';c.beginPath();c.ellipse(-.6,-2.75,1.1,.28,-.08,0,TAU);c.fill();
+   c.fillStyle=B;c.beginPath();c.roundRect(1.35,-3.3,1.25,1.5,.6);c.fill();
+   c.fillStyle=W;c.beginPath();c.roundRect(2.05,-2.75,1.25,1.1,.5);c.fill();
+   c.fillStyle=D;c.beginPath();c.ellipse(3.15,-2.55,.3,.24,.1,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(3.05,-2.65,.07,0,TAU);c.fill();
+   c.beginPath();c.moveTo(2.55,-2.05);c.quadraticCurveTo(2.85,-1.95,3.05,-2.05);c.strokeStyle=D;c.lineWidth=.1;c.stroke();
+   tAuge(c,2.3,-2.95,.16);tBacke(c,2.55,-2.45);
+   c.fillStyle=D;c.beginPath();c.ellipse(1.6,-3.35,.22,.17,.3,0,TAU);c.fill();
+   orange(1.95,-3.55);tAcc(c,V.acc,1.95,V.acc==='krone'?-3.5:-2.2,.85);c.restore();
+   bein(-.65,Math.PI);bein(1.75,0);}
+  else if(vw==='front'){bein(-.95,0);bein(.95,Math.PI);c.save();c.translate(0,-bob);
+   c.fillStyle=B;c.beginPath();c.ellipse(0,-1.7,1.6,1.4,0,0,TAU);c.fill();fl(0,-1.7,1.35,1.1,5,362);
+   c.fillStyle=W;c.beginPath();c.ellipse(0,-1.05,1.0,.45,0,0,TAU);c.fill();
+   c.fillStyle=B;c.beginPath();c.roundRect(-1.05,-3.55,2.1,2.0,.8);c.fill();
+   c.fillStyle=W;c.beginPath();c.roundRect(-.7,-2.45,1.4,1.05,.5);c.fill();
+   c.fillStyle=D;c.beginPath();c.ellipse(0,-2.25,.42,.26,0,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(-.14,-2.33,.07,0,TAU);c.fill();
+   c.beginPath();c.moveTo(0,-2.0);c.lineTo(0,-1.8);c.strokeStyle=D;c.lineWidth=.1;c.stroke();
+   tAuge(c,-.55,-3.0,.16);tAuge(c,.55,-3.0,.16);tBacke(c,-.85,-2.55);tBacke(c,.85,-2.55);
+   c.fillStyle=D;c.beginPath();c.ellipse(-.85,-3.6,.22,.17,-.3,0,TAU);c.ellipse(.85,-3.6,.22,.17,.3,0,TAU);c.fill();
+   orange(0,-3.75);tAcc(c,V.acc,0,V.acc==='krone'?-3.7:-2.2,.85,1);c.restore();}
+  else{bein(-.95,0);bein(.95,Math.PI);c.save();c.translate(0,-bob);
+   c.fillStyle=B;c.beginPath();c.ellipse(0,-1.7,1.6,1.4,0,0,TAU);c.fill();fl(0,-1.7,1.35,1.1,5,363);
+   c.fillStyle='rgba(255,255,255,.18)';c.beginPath();c.ellipse(0,-2.3,1.0,.5,0,0,TAU);c.fill();
+   c.fillStyle=B;c.beginPath();c.roundRect(-.95,-3.4,1.9,1.5,.7);c.fill();
+   c.fillStyle=D;c.beginPath();c.ellipse(-.75,-3.5,.22,.17,-.3,0,TAU);c.ellipse(.75,-3.5,.22,.17,.3,0,TAU);c.fill();
+   c.fillStyle=D;c.beginPath();c.ellipse(0,-.9,.2,.13,0,0,TAU);c.fill();
+   orange(0,-3.6);tAcc(c,V.acc,0,V.acc==='krone'?-3.55:-2.2,.85);c.restore();}},
  schildi(c,{V,B,D,W,ink,mv,w,t,vw,fl,gal}){tSchatten(c,2,.55);const pz=(x,y,rx,ry)=>{c.fillStyle=B;c.beginPath();c.ellipse(x,y,rx,ry,0,Math.PI,TAU);c.closePath();c.fill();c.fillStyle=D;c.fillRect(x-rx,y-.12,rx*2,.24);
    if(V.pat==='waben'){c.strokeStyle=D;c.lineWidth=.12;for(const [hx,hy] of[[0,-ry*.55],[-rx*.5,-ry*.35],[rx*.5,-ry*.35]]){c.beginPath();for(let i=0;i<6;i++){const a=i/6*TAU;c.lineTo(x+hx+Math.cos(a)*rx*.22,y+hy+Math.sin(a)*ry*.2);}c.closePath();c.stroke();}}
    if(gal)tSterne(c,x,y-ry*.45,rx*.8,ry*.4,10,351);c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.ellipse(x-rx*.3,y-ry*.6,rx*.3,ry*.15,-.3,0,TAU);c.fill();};
@@ -5142,6 +5175,7 @@ const TNAME={katze:['Rote Tigerkatze','Graue Tigerkatze','Schwarze Katze','Smoki
  robbe:['Robbe','Heuler-Baby','Seehund','Seehund mit Ball','Himmelblaue Robbe','Rosa Robbe mit Krone','Neon-Robbe','Gold-Robbe','Galaxie-Robbe','Regenbogen-Robbe'],
  pferd:['Braunes Pony','Schimmel-Pony','Schecken-Pony','Schecke mit Schleife','Rosa Pony','Himmelblaues Pony','Neon-Pony','Gold-Pony','Galaxie-Pony','Einhorn'],
  hase:['Weißer Hase','Brauner Hase','Holländer-Hase','Widder mit Schleife','Hellblauer Hase','Rosa Hase mit Blumen','Neon-Hase','Gold-Hase','Galaxie-Hase','Regenbogen-Hase'],
+ capybara:['Braunes Capybara','Dunkles Capybara','Sand-Capybara','Capybara mit Mandarine','Mint-Capybara','Rosa Capybara mit Krone','Neon-Capybara','Gold-Capybara','Galaxie-Capybara','Regenbogen-Capybara'],
  schildi:['Grüne Schildkröte','Landschildkröte','Waben-Schildkröte','Schildkröte mit Blumen','Türkis-Schildkröte','Rosa Schildkröte mit Krone','Neon-Schildkröte','Gold-Schildkröte','Galaxie-Schildkröte','Regenbogen-Schildkröte']};
 // Vorder- und Rückansicht (läuft auf die Kamera zu bzw. von ihr weg)
 function petFB(c,a,back){const s=a.sz,sp=a.sp,mv=a.pause<=0,t=T+a.ph,cat=a.cat,sit=!mv&&a.sit,walk=mv?Math.sin(t*(cat?9:12)):0;
@@ -8125,7 +8159,7 @@ function shopZeig(){const box=$('mkshop'),ib=$('mkinv');if(!box)return;const si=
 setInterval(()=>{const u=$('shuhr');if(u&&!$('mkpage').hidden){if(SHD&&Date.now()-SHD.t>SHD.bis)shopLaden();else u.innerHTML='🔄 '+shopUhr();}},20000);
 
 // ---------- 🐾 Tierheim-Shop (öffnet mit Fertigstellung des Tierheims): nur hier gibt es Tiere; täglich um 0:00 neu, je Art 2 Tiere ----------
-let THD=null;const TPLUR={katze:'Katzen',hund:'Hunde',pinguin:'Pinguine',schwein:'Schweine',robbe:'Robben',pferd:'Ponys',hase:'Hasen',schildi:'Schildkröten'};
+let THD=null;const TPLUR={katze:'Katzen',hund:'Hunde',pinguin:'Pinguine',schwein:'Schweine',robbe:'Robben',pferd:'Ponys',hase:'Hasen',schildi:'Schildkröten',capybara:'Capybaras'};
 async function thLaden(){try{const r=await fetch('/api/muscheln?tierheim=1');THD=r.ok?{...(await r.json()),t:Date.now()}:null;}catch(e){THD=null;}}
 const thUhr=()=>{if(!THD)return'';const ms=Math.max(0,THD.bis-(Date.now()-THD.t)),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h+'&nbsp;Std. '+m+'&nbsp;Min.';};
 async function tierheimSeite(){if(!thVorOrt()){/* 20.11.: Tiere anschauen und adoptieren nur vor Ort */popup('<div class="big">🐾</div><h2>Tierheim Pfotenkuss</h2><p>Die Tiere kannst du dir nur <b>vor Ort</b> anschauen und adoptieren. Geh beim Erkunden in den Hof vom Tierheim und tippe dort auf „🐾 Tiere adoptieren“.</p>');return;}let e=$('thpage');if(!e){e=document.createElement('div');e.id='thpage';e.className='mkpage thpage';document.body.appendChild(e);}

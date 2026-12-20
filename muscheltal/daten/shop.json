@@ -2526,6 +2526,106 @@
       "preis": 1800
     },
     {
+      "id": "tier_capybara_1",
+      "name": "Braunes Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 1,
+      "wert": "capybara|1",
+      "icon": "🦫",
+      "preis": 100
+    },
+    {
+      "id": "tier_capybara_2",
+      "name": "Dunkles Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 2,
+      "wert": "capybara|2",
+      "icon": "🦫",
+      "preis": 150
+    },
+    {
+      "id": "tier_capybara_3",
+      "name": "Sand-Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 3,
+      "wert": "capybara|3",
+      "icon": "🦫",
+      "preis": 190
+    },
+    {
+      "id": "tier_capybara_4",
+      "name": "Capybara mit Mandarine",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 4,
+      "wert": "capybara|4",
+      "icon": "🦫",
+      "preis": 240
+    },
+    {
+      "id": "tier_capybara_5",
+      "name": "Mint-Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 5,
+      "wert": "capybara|5",
+      "icon": "🦫",
+      "preis": 290
+    },
+    {
+      "id": "tier_capybara_6",
+      "name": "Rosa Capybara mit Krone",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 6,
+      "wert": "capybara|6",
+      "icon": "🦫",
+      "preis": 340
+    },
+    {
+      "id": "tier_capybara_7",
+      "name": "Neon-Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 7,
+      "wert": "capybara|7",
+      "icon": "🦫",
+      "preis": 390
+    },
+    {
+      "id": "tier_capybara_8",
+      "name": "Gold-Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 8,
+      "wert": "capybara|8",
+      "icon": "🦫",
+      "preis": 800
+    },
+    {
+      "id": "tier_capybara_9",
+      "name": "Galaxie-Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 9,
+      "wert": "capybara|9",
+      "icon": "🦫",
+      "preis": 1200
+    },
+    {
+      "id": "tier_capybara_10",
+      "name": "Regenbogen-Capybara",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 10,
+      "wert": "capybara|10",
+      "icon": "🦫",
+      "preis": 1800
+    },
+    {
       "id": "xmas_tanne",
       "name": "Mini-Tannenbaum",
       "kat": "weihnacht",
