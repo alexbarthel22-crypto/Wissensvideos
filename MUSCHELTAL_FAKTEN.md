@@ -1214,3 +1214,10 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Highlight-Story „Tutorial – Erste Schritte“ (19.12.)
 - 10 Bilder (`videos/muscheltal-tutorial-story/folien/`), echte Handy-Screenshots der Seite mit Beispielname @dein.name: Titel · 1 Folgen · 2 Namen eingeben · 3 Haken + PIN (geheim halten) · 4 „Insel erkunden“ · 5 Laufen (Finger halten, Zoom 2 Finger) · 6 Knöpfe (Erklär-Blasen) · 7 Hütte suchen (über Nacht gebaut) · 8 Ziel (5 Inseln, über 50 Erfolge, Fische, Sticker, Ranglisten) · Fertig (Freunde markieren = Nachbarn).
 - Erkunden geht nur mit verknüpftem Namen (Gäste bekommen das Willkommens-Fenster).
+
+## Stand 20.12. (Nachträge)
+- Alle starten mit dem **E-Roller**; **Moped** (Shop, Fortbewegung) ist 8 % schneller (62,4 statt 57,8). Skateboard/E-Scooter-Shopteile = Tempo wie E-Roller.
+- Tägliche Aufgaben: immer **Angeln** (zufällige Angelstelle: Haupt-Insel, Kokos-Küste, Sunken Pearl), **Minispiel im Golden Pearl**, **zufälliger Ort besuchen**. Später dazu: **Weltenbaum gießen**. Sondererfolge geben 0 Taler.
+- Während eines Minispiels keine Pop-ups (werden bis zum Spielende zurückgehalten).
+- Wettervorhersage zeigt nur besonderes Wetter (Regen, Gewitter, Schnee, Nebel): die nächsten 5 Zeitpunkte (16 Tage Vorschau) mit Hinweis.
+- Auf jedem 5. freien Hüttenplatz steht ein „Frei“-Schild (antippen → Freunde einladen). Sunken Pearl: Hinweis „bald einziehen“.
