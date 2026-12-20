@@ -811,6 +811,8 @@ export default async (req) => {
       const alt = JSON.parse((await store.get("q/" + nm + "/" + gestern(heute))) || "null");
       const B = await buch(store, nm), gDone = B.some(e => e.art === "quest" && e.id.startsWith(gestern(heute)));
       q = alt && !gDone ? alt : (Array.isArray(d.vorschlag) ? d.vorschlag.slice(0, 3).map(x => String(x).slice(0, 80)) : []);
+      // 20.12.: Am allerersten Tag nach dem Verknüpfen: Angeln, Minispiel im Golden Pearl, zufälliger Ort
+      if (!alt && Array.isArray(d.start) && d.start.length >= 2 && !(await liste(store, "q/" + nm + "/")).length) q = d.start.slice(0, 3).map(x => String(x).slice(0, 80));
       // 1.12.: Die allerersten Aufgaben nach dem Verknüpfen enthalten immer „Minispiel im Golden Pearl“
       if (!alt && q.length >= 2 && !q.includes("gpspiel") && !(await liste(store, "q/" + nm + "/")).length) q[1] = "gpspiel";
       if (q.length) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
