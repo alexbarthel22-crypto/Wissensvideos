@@ -269,18 +269,28 @@ main{max-width:720px}
 const BEW=new Set(/*BEW*/[]),GRUEND=/*GRUEND*/0,ENT=/*ENT*/{},ENTA=/*ENTA*/{};
 const pct=(n)=>{if(!BEW.size)return'';if(!n)return'👥 Noch niemand hat ihn';const p=n/BEW.size*100;return'👥 '+(p<1?'<1':Math.round(p))+' % der Bewohner haben ihn';};
 function zeige(z){document.querySelectorAll('.pct').forEach(s=>{const k=s.dataset.k,n=k==='GRUENDER'?GRUEND:(z[k]||0);s.dataset.lang=pct(n);s.textContent=!BEW.size?'':n?'👥 '+(n/BEW.size*100<1?'<1':Math.round(n/BEW.size*100))+' %':'👥 0 %';});/* 14.12.: je Kategorie absteigend nach Anteil sortieren */document.querySelectorAll('.grid.kat').forEach(g=>{const L=[...g.children];L.forEach((e,i)=>{if(e.dataset.i==null)e.dataset.i=i;});const c=e=>{const s=e.querySelector('.pct');return s?(z[s.dataset.k]||0):0;};L.sort((x,y)=>c(y)-c(x)||x.dataset.i-y.dataset.i).forEach(e=>g.appendChild(e));});}
+const QN=(new URLSearchParams(location.search).get('name')||'').trim().replace(/^@/,'').slice(0,40);
+let CN=null;try{const c=QN?{n:QN}:JSON.parse(localStorage.getItem('mt-claim')||'null');if(c&&c.n)CN=String(c.n).toLowerCase().replace(/^@/,'');}catch(e){}
+const STMAX=b=>b==='STARTHILFE'||b==='GIESSER'?3:5;
+/* 19.12.: nicht geschaffte Erfolge ausgegraut, geschaffte farbig mit Kennzeichnung (bei Stufen „Stufe n von 5“) – mehrfach aufrufbar */
+function wendeAn(mine){if(!CN)return;
+ if(QN&&!document.getElementById('qnban')){const g=document.querySelector('.grid');if(g){const bn=document.createElement('div');bn.id='qnban';bn.style.cssText='margin:10px 0;padding:10px 14px;border:3px solid #2a1b12;border-radius:14px;background:#fff4c9;font-weight:800;text-align:center';bn.textContent='👀 Erfolge von @'+QN+' – farbig = schon geschafft, grau = noch offen';g.parentNode.insertBefore(bn,g);}}
+ document.querySelectorAll('.habtag').forEach(x=>x.remove());
+ const ks=Object.keys(mine);document.querySelectorAll('.grid .e:not(.plan)').forEach(el=>{el.classList.remove('hab','nein');const pc=el.querySelector('.pct');if(!pc)return;const k=pc.dataset.k,st=/\d$/.test(k),base=k.replace(/\d+$/,''),re=new RegExp('^'+base+'\\d*$'),n=st?ks.filter(x=>new RegExp('^'+base+'\\d+$').test(x)).length:(ks.some(x=>re.test(x))?1:0),mx=STMAX(base);
+  const t=document.createElement('div');t.className='habtag';
+  if(!n){el.classList.add('nein');return;}
+  el.classList.add('hab');t.textContent=st?(n>=mx?'✓ '+mx+'/'+mx:'✓ '+n+'/'+mx):'✓';if(st&&n<mx)t.classList.add('teil');pc.appendChild(t);});}
 zeige({});
+/* 20.12.: letzten Stand sofort zeigen (Reihenfolge, Anteile, geschafft/offen) – sonst springt die Seite erst nach dem Laden um */
+try{const C=JSON.parse(localStorage.getItem('mt-erfseite')||'null');if(C&&C.nm===(CN||'')&&Date.now()-C.t<864e5){zeige(C.z);if(CN)wendeAn(C.mine||{});}}catch(e){}
 fetch('/api/erfolge',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.erfolge)return;const z={};
  for(const [n,m] of Object.entries(d.erfolge)){const nm=n.toLowerCase().replace(/^@/,'');if(!BEW.has(nm))continue;const ent=ENT[nm]||{};
   for(const [k,ts] of Object.entries(m)){const x=ent[k];if(x&&(Array.isArray(x)?ts>=x[0]&&ts<=x[1]:ts<=x))continue;const a=ENTA[k];if(a&&(Array.isArray(a[0])?a:[a]).some(z=>ts>=z[0]&&ts<=z[1]))continue;z[k]=(z[k]||0)+1;}}
  zeige(z);
- /* 19.12.: nicht geschaffte Erfolge ausgegraut, geschaffte farbig mit Kennzeichnung (bei Stufen „Stufe n von 5“) */
- try{const QN=(new URLSearchParams(location.search).get('name')||'').trim().replace(/^@/,'').slice(0,40);const c=QN?{n:QN}:JSON.parse(localStorage.getItem('mt-claim')||'null');if(!c||!c.n)return;const nm=String(c.n).toLowerCase().replace(/^@/,'');if(QN){const g=document.querySelector('.grid');if(g){const bn=document.createElement('div');bn.style.cssText='margin:10px 0;padding:10px 14px;border:3px solid #2a1b12;border-radius:14px;background:#fff4c9;font-weight:800;text-align:center';bn.textContent='👀 Erfolge von @'+QN+' – farbig = schon geschafft, grau = noch offen';g.parentNode.insertBefore(bn,g);}}let mine={};for(const [n,m] of Object.entries(d.erfolge))if(n.toLowerCase().replace(/^@/,'')===nm)Object.assign(mine,m);try{if(QN)throw 0;const L=JSON.parse(localStorage.getItem('mt-erf')||'{}');for(const [n,m] of Object.entries(L))if(n.toLowerCase().replace(/^@/,'')===nm)Object.assign(mine,m);}catch(e){}
-  const ks=Object.keys(mine);document.querySelectorAll('.grid .e:not(.plan)').forEach(el=>{const pc=el.querySelector('.pct');if(!pc)return;const k=pc.dataset.k,st=/\d$/.test(k),base=k.replace(/\d+$/,''),re=new RegExp('^'+base+'\\d*$'),n=st?ks.filter(x=>new RegExp('^'+base+'\\d+$').test(x)).length:(ks.some(x=>re.test(x))?1:0);
-   const t=document.createElement('div');t.className='habtag';
-   if(!n){el.classList.add('nein');return;}
-   el.classList.add('hab');t.textContent=st?(n>=5?'✓ 5/5':'✓ '+n+'/5'):'✓';if(st&&n<5)t.classList.add('teil');pc.appendChild(t);});
- }catch(e){}}).catch(()=>{});
+ let mine={};
+ if(CN){for(const [n,m] of Object.entries(d.erfolge))if(n.toLowerCase().replace(/^@/,'')===CN)Object.assign(mine,m);try{if(QN)throw 0;const L=JSON.parse(localStorage.getItem('mt-erf')||'{}');for(const [n,m] of Object.entries(L))if(n.toLowerCase().replace(/^@/,'')===CN)Object.assign(mine,m);}catch(e){}wendeAn(mine);}
+ try{localStorage.setItem('mt-erfseite',JSON.stringify({t:Date.now(),nm:CN||'',z,mine}));}catch(e){}
+}).catch(()=>{});
 </script>
 <div id="ep" role="dialog" aria-modal="true"><div class="box"><button class="zu" aria-label="Schließen">✕</button><div class="inh"></div></div></div>
 <script>
