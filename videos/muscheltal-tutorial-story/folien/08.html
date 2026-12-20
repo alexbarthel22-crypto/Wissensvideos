@@ -1,21 +1,22 @@
 <!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:L;src:url(../LilitaOne-Regular.woff2)}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:L,sans-serif;background:#eafaf7}
-.bg{position:absolute;inset:0;background:linear-gradient(170deg,#dff8f3 0,#fff6e6 60%,#ffe9d6 100%)}
-.leaf{position:absolute;font-size:520px;line-height:1;opacity:.13}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 520px at 50% 88%,rgba(255,236,150,.95) 0,rgba(255,196,120,.55) 45%,rgba(255,196,120,0) 75%),linear-gradient(180deg,#ffd1e1 0,#ffdcc8 28%,#ffecc9 52%,#fff4d8 72%,#ffd9a8 86%,#9fe3dc 100%)}
+.bg::after{content:"";position:absolute;left:50%;top:1640px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,#fff6c2 0,#ffd36b 55%,rgba(255,180,80,0) 72%);opacity:.9}
+.leaf{position:absolute;font-size:520px;line-height:1;opacity:.14;filter:sepia(.5) hue-rotate(-20deg)}
 .bd{position:absolute;left:0;right:0;top:150px;text-align:center}
-.bd span{display:inline-block;padding:10px 36px 16px;border-radius:999px;background:#0e7490;color:#fff;font-size:46px;letter-spacing:.06em}
-.t{position:absolute;left:60px;right:60px;top:245px;text-align:center;font-size:86px;line-height:1.05;color:#123a5c}
+.bd span{display:inline-block;padding:10px 36px 16px;border-radius:999px;background:#0e7490;color:#fff;font-size:46px;letter-spacing:.06em;font-size:50px}
+.t{position:absolute;left:60px;right:60px;top:245px;text-align:center;font-size:96px;line-height:1.05;color:#123a5c}
 .t em{font-style:normal;color:#ff4f7b}
-.s{position:absolute;left:80px;right:80px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:44px;line-height:1.22;color:#2b5674}
+.s{position:absolute;left:44px;right:44px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:50px;line-height:1.22;color:#2b5674}
 .s b{color:#ff4f7b}
 .ph{position:absolute;left:50%;transform:translateX(-50%);border-radius:44px;overflow:hidden;border:10px solid #123a5c;box-shadow:0 26px 60px rgba(18,58,92,.3);background:#fff}
 .ph img{position:absolute;display:block}
 .ring{position:absolute;border:9px solid #ff3b5c;border-radius:26px;box-shadow:0 0 0 6px rgba(255,255,255,.85),0 0 40px 10px rgba(255,59,92,.6)}
 .fi{position:absolute;font-size:130px;line-height:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.25))}
 .ch{position:absolute;left:60px;right:60px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.ch span{padding:12px 28px 18px;border-radius:999px;background:#fff;color:#123a5c;font-size:46px;white-space:nowrap;box-shadow:0 8px 22px rgba(18,58,92,.14)}
+.ch span{padding:12px 28px 18px;border-radius:999px;background:#fff;color:#123a5c;font-size:50px;white-space:nowrap;box-shadow:0 8px 22px rgba(18,58,92,.14)}
 .nx{position:absolute;left:0;right:0;text-align:center}
-.nx span{display:inline-block;padding:16px 50px 24px;border-radius:999px;background:linear-gradient(135deg,#ff4f7b,#ff9f1c);color:#fff;font-size:58px;white-space:nowrap;box-shadow:0 14px 34px rgba(255,79,123,.4)}
+.nx span{display:inline-block;padding:16px 50px 24px;border-radius:999px;background:linear-gradient(135deg,#ff4f7b,#ff9f1c);color:#fff;font-size:62px;white-space:nowrap;box-shadow:0 14px 34px rgba(255,79,123,.4)}
 .pn{position:absolute;left:50px;top:150px;width:140px;height:78px;border-radius:999px;background:#123a5c;color:#fff;font-size:44px;line-height:1;display:flex;align-items:center;justify-content:center;padding-bottom:6px;box-shadow:0 0 0 6px #fff,0 10px 24px rgba(0,0,0,.25)}
 .hero .bg{background:radial-gradient(circle at 50% 42%,#ffe27a 0,#ffb13b 22%,#e8467c 55%,#3a1150 100%)}
 .hero .leaf{filter:brightness(0);opacity:.18}
@@ -28,7 +29,17 @@
 .hero .ph{border-color:#ffd43b;box-shadow:0 0 0 8px rgba(255,255,255,.5),0 0 90px 20px rgba(255,212,59,.7)}
 .hero .pn{background:#ffd43b;color:#3a1150}
 .cw{position:absolute;left:0;top:80px;width:1080px;height:1920px}
-.ft{position:absolute;left:0;right:0;top:1600px;text-align:center;font-size:40px;color:rgba(18,58,92,.5);letter-spacing:.03em}
+.ft{position:absolute;left:0;right:0;top:1600px;text-align:center;font-size:44px;color:rgba(18,58,92,.55);letter-spacing:.03em}
 .hero .ft{color:rgba(255,255,255,.85)}
+.hand{position:absolute;font-size:230px;line-height:1;transform-origin:96px 12px;transform:rotate(-24deg);filter:drop-shadow(0 12px 10px rgba(0,0,0,.3));z-index:5}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid #fff;background:rgba(255,79,123,.35);box-shadow:0 0 0 8px rgba(255,79,123,.5),0 0 30px 8px rgba(255,255,255,.7);z-index:4}
+.cl{position:absolute;left:70px;right:70px;display:flex;flex-direction:column;gap:22px}
+.cc{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.88);border-radius:34px;padding:22px 30px;box-shadow:0 10px 26px rgba(18,58,92,.14)}
+.cc i{font-style:normal;font-size:84px;line-height:1;width:100px;text-align:center}
+.cc b{display:block;font-size:52px;color:#123a5c;line-height:1.05}
+.cc span{display:block;font-family:system-ui,sans-serif;font-weight:800;font-size:36px;line-height:1.2;color:#2b5674;margin-top:6px}
+.wt{position:absolute;right:48px;top:1572px;display:flex;align-items:center;gap:10px;padding:10px 18px 12px 30px;border-radius:999px;background:#123a5c;color:#fff;font-size:42px;box-shadow:0 0 0 5px rgba(255,255,255,.8),0 10px 24px rgba(0,0,0,.25)}
+.wt i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:#ff4f7b;font-size:40px}
+.hero .wt{background:#ffd43b;color:#3a1150}
 .big{position:absolute;left:0;right:0;text-align:center;font-size:170px;line-height:1}
-</style></head><body class=""><div class="bg"></div><div class="leaf" style="left:-230px;top:-120px;transform:rotate(130deg)">🌿</div><div class="leaf" style="right:-240px;top:-60px;transform:scaleX(-1) rotate(130deg)">🌴</div><div class="leaf" style="left:-270px;bottom:-240px;transform:rotate(20deg)">🌴</div><div class="leaf" style="right:-260px;bottom:-260px;transform:scaleX(-1) rotate(20deg)">🌴</div><div class="cw"><div class="bd"><span>SCHRITT 7</span></div><div class="t">Finde deine <em>Hütte</em> 🏡</div><div class="s" style="top:430px">Oben deinen Namen suchen.<br>Neu? Deine Hütte wird <b>über Nacht</b> gebaut!</div><div class="ph" style="top:640px;width:506px;height:830px"><img src="../bilder/huette.png" style="left:0.0px;top:0.0px;width:486.0px"><div class="ring" style="left:1px;top:68px;width:484px;height:100px"></div></div><div class="pn">8/10</div></div><div class="ft">🌐 muscheltal.de</div></body></html>
+</style></head><body class=""><div class="bg"></div><div class="leaf" style="left:-230px;top:-120px;transform:rotate(130deg)">🌿</div><div class="leaf" style="right:-240px;top:-60px;transform:scaleX(-1) rotate(130deg)">🌴</div><div class="leaf" style="left:-270px;bottom:-240px;transform:rotate(20deg)">🌴</div><div class="leaf" style="right:-260px;bottom:-260px;transform:scaleX(-1) rotate(20deg)">🌴</div><div class="cw"><div class="bd"><span>SCHRITT 7</span></div><div class="t">Finde deine <em>Hütte</em> 🏡</div><div class="s" style="top:430px">Oben deinen Namen suchen.<br>Neu? Hütte wird <b>über Nacht</b> gebaut!</div><div class="ph" style="top:640px;width:506px;height:830px"><img src="../bilder/huette.png" style="left:0.0px;top:0.0px;width:486.0px"><div class="ring" style="left:1px;top:68px;width:484px;height:100px"></div></div><div class="pn">8/10</div></div><div class="ft">🌐 muscheltal.de</div><div class="wt">Weiter <i>👉</i></div></body></html>
