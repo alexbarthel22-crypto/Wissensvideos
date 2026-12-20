@@ -435,20 +435,21 @@ async function umbenennen(store) {
 // 24.11.: KOMPLETT-RESET (einmalig bei der nächsten Veröffentlichung): alle Konten, Muschelbewegungen, Erfolge, Sticker,
 // Aufgaben, Käufe/Ausrüstung, Tiere, Spielstände, Duelle, Spenden, Fahrgeld, Verknüpfungen – alles auf 0.
 // Bleibt: mit Echtgeld gekaufte Muschel-Taler (b/<name>/euro…, x/euro/…), System-Merker; „Gründer“ wird aus der Followerliste berechnet.
-const NULL_ALLES = "x/null-alles/2026-11-24b";// 24.11. abends: nochmal alles auf 0 (Tests seit 23.11.)
+const NULL_ALLES = "x/null-alles/2026-12-20";// 20.12.: Komplett-Reset vor dem Spielstart (alles inkl. Echtgeld; Ranglisten „liverang“ + „live/“ bleiben)// 24.11. abends: nochmal alles auf 0 (Tests seit 23.11.)
 async function nullAlles(store) {
   if (await store.get(NULL_ALLES)) return;
   const lk = NULL_ALLES + "-lauf", lv = Number(await store.get(lk)) || 0;
   if (Date.now() - lv < 60000) return;
   await store.set(lk, String(Date.now()));
-  const SYS = ["x/zurueck-alle/", "x/null-alles/", "x/nullung/", "x/reset/", "x/zurueck/", "x/umbenannt/", "x/frei/", "x/bereinigt/", "x/euro/", "x/aufraeumen/"];
+  const SYS = ["x/zurueck-alle/", "x/null-alles/", "x/nullung/", "x/reset/", "x/zurueck/", "x/umbenannt/", "x/frei/", "x/bereinigt/", "x/aufraeumen/"];
   const L = await liste(store, "");
   await jeParallel(L, async k => { const t = k.split("/");
     if (SYS.some(p => k.startsWith(p))) return;
-    if (t[0] === "b" && (t[2] === "euro" || t[2] === "euro-zurueck")) return;
+    if (k === "liverang" || k.startsWith("live/") || k.startsWith(NULL_ALLES)) return;// LIVE-Rangliste bleibt
     await store.delete(k); });
   const es = getStore("erfolge"); await jeParallel(await liste(es, ""), k => es.delete(k));
   const kasse = getStore({ name: "inselkasse", consistency: "strong" }); await jeParallel([...await liste(kasse, "s/"), ...await liste(kasse, "b/")], k => kasse.delete(k));
+  try { const st = getStore({ name: "statistik", consistency: "strong" }); for (const k of [...await liste(st, "s/"), ...await liste(st, "agg/")]) await st.delete(k); } catch (e) {}
   RANGC = { t: 0, d: null };
   await store.set(NULL_ALLES, String(Date.now()));
 }

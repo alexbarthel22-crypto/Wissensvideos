@@ -1214,7 +1214,7 @@
       "einheit": "Fische",
       "ziel": 333,
       "belohnung": 10,
-      "start": null,
+      "start": "2026-12-20T15:00",
       "tage": 7
     }
   ]

@@ -3,6 +3,7 @@
 // Zum Aufheben der Sperre: SPERRE = false setzen (oder den [[edge_functions]]-Eintrag in netlify.toml entfernen).
 import { BEWOHNER, INSEL, SEIT } from "../lib/bewohner.mjs";
 const SPERRE = true;
+const SPERRE_ENDE = Date.parse("2026-12-20T15:00:00+01:00");// ab hier öffnet sich die Seite von selbst (pro Anfrage geprüft)
 const PW_HASH = "89cc150be1d60cac7344f42747358384c8ffa851364ebf6af0b88eeec859fdb4";
 const COOKIE = "mt_zugang";
 const ACC = "muscheltal";
@@ -109,7 +110,7 @@ ${fortschritt()}
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...extra } });
 
 export default async (req, context) => {
-  if (!SPERRE) return context.next();
+  if (!SPERRE || Date.now() >= SPERRE_ENDE) return context.next();
   const token = await sha(PW_HASH + ":zugang");
   const url = new URL(req.url);
   if (url.pathname === "/zugang" && req.method === "POST") {
