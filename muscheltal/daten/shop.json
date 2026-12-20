@@ -4308,6 +4308,36 @@
       "wert": "vorhang|#ff8fb8",
       "icon": "💇",
       "preis": 290
+    },
+    {
+      "id": "fz_moped_gelb",
+      "name": "Moped Gelb",
+      "kat": "fahrt",
+      "slot": "fahrzeug",
+      "stufe": 2,
+      "wert": "moped|#ffd23f",
+      "icon": "🛵",
+      "preis": 120
+    },
+    {
+      "id": "fz_moped_tuerkis",
+      "name": "Moped Türkis",
+      "kat": "fahrt",
+      "slot": "fahrzeug",
+      "stufe": 2,
+      "wert": "moped|#2fc0c8",
+      "icon": "🛵",
+      "preis": 120
+    },
+    {
+      "id": "fz_moped_rot",
+      "name": "Moped Rot",
+      "kat": "fahrt",
+      "slot": "fahrzeug",
+      "stufe": 3,
+      "wert": "moped|#e5383b",
+      "icon": "🛵",
+      "preis": 180
     }
   ],
   "sets": {
