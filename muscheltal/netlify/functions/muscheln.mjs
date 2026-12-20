@@ -154,7 +154,7 @@ async function reuseInfo(store, nm, B) {// 17.12.: jede Angelstelle hat ihre eig
 }
 // 🔬 Forschungsstation (1.12.): gemeinsame Forschungspunkte aller Bewohner. Je Person höchstens 25 Punkte am Tag.
 // Tageswerte je Person: x/fpt/<tag>/<name>; vergangene Tage werden zu x/fpday/<tag> = {name: punkte} zusammengefasst.
-const FORSCH_STUFEN = [15000, 40000, 90000, 180000], FORSCH_MAX = 25;
+const FORSCH_STUFEN = [15000, 40000, 90000, 180000], FORSCH_MAX = 100;
 async function forschDazu(store, nm, heute, p) {
   p = Math.floor(p); if (!(p > 0) || !nm) return 0;
   const k = "x/fpt/" + heute + "/" + nm, cur = Number(await store.get(k)) || 0, add = Math.min(p, FORSCH_MAX - cur);
