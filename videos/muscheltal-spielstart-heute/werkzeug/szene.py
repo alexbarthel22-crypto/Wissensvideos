@@ -23,7 +23,7 @@ D=dict(L={k:[st(k),en(k)] for k in L},
  fuenf=w('L4','fünf'),kok=w('L4','kokos'),sun=w('L4','sunken'),welt=w('L4','weltenbaum'),wint=w('L4','winter'),
  ang=w('L5','angelst'),sti=w('L5','sticker'),erf=w('L5','erfolge'),rang=w('L5','rangliste'),platz=w('L5','platz'),
  morg=w('L6','morgen'),allt=w('L6','alltag'),hera=w('L6','herausforderungen'),
- tt=w('L7','muschel'),sens=w('L7','tiktok'),euch=w('L7','euch'),
+ tt=w('L7','muschel'),sens=w('L0b','tiktok'),alarm=w('L0a','alarm'),sp=w('L0a','spiel'),hz=w('L0a','fünfzehn'),h2=st('L0b'),euch=w('L7','euch'),
  lik=w('L8','liken'),kom=w('L8','kommentieren'),mit=w('L8','mitmachen'),gest=w('L8','gestaltet'),
  folg=w('L9','folg'),zieh=w('L9','zieh'),eig=w('L9','eigenen'),
  heute2=w('L10','heute'),fz2=w('L10','fünfzehn'),oeff=w('L10','öffnet'),wir=w('L10','wir'),end=en('L10'),url2=w('L2','muscheltal'),viel=w('L5','vieles'),geh=w('L5','geheimnisse'),url9=w('L9','muscheltal'),url10=w('L10','muscheltal'))

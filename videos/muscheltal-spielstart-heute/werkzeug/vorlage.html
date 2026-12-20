@@ -55,13 +55,23 @@ __BASE__
     .big { position:absolute; left:0; right:0; margin:0 auto; top:780px; width:fit-content; padding:26px 60px 36px; border-radius:44px; background:linear-gradient(135deg,#ffd43b,#ff9f1c); color:#2a1366; font:400 130px/1 "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 10px #fff,0 0 120px 30px rgba(255,212,59,.7),0 30px 60px rgba(0,0,0,.5); opacity:0; }
     .url { position:absolute; left:0; right:0; margin:0 auto; width:fit-content; padding:16px 48px 24px; border-radius:999px; background:#fff; color:#0b6f86; font:400 80px/1 "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #2fb3a0,0 0 70px 14px rgba(47,179,160,.7),0 20px 40px rgba(0,0,0,.45); opacity:0; }
     #s01-gh { box-shadow:0 0 0 8px #ffd43b,0 0 110px 30px rgba(185,140,255,.8); }
+    .al { position:absolute; left:0; top:0; width:1080px; height:1920px; box-shadow:inset 0 0 0 28px rgba(255,20,50,.95),inset 0 0 220px 80px rgba(255,0,40,.65); opacity:0; }
+    .redf { position:absolute; left:0; top:0; width:1080px; height:1920px; background:radial-gradient(circle at 50% 45%,rgba(255,40,70,.0) 20%,rgba(200,0,30,.55) 100%); opacity:0; }
+    .sir { position:absolute; left:0; right:0; top:520px; text-align:center; font-size:230px; line-height:1; opacity:0; filter:drop-shadow(0 0 40px rgba(255,40,60,.9)); }
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
       <div id="s01-gb" class="gb"><div class="bgx" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%,#1aa3a8 0,#0b6f86 40%,#07405e 75%,#052a44 100%)"></div><div class="tsun"></div><div class="ray" id="s01-ray"></div><div class="twv" style="top:1640px"></div><div class="twv" style="top:1760px;background:rgba(255,255,255,.07)"></div><div class="tpalm" id="s01-pl" style="left:-250px;top:1300px;transform:rotate(12deg)">🌴</div><div class="tpalm" id="s01-pr" style="right:-260px;top:1260px;transform:scaleX(-1) rotate(10deg)">🌴</div><div class="stars" id="s01-st"></div><div class="vg"></div></div>
       __FW__
+      <div id="s01-redf" class="redf"></div>
+      <div id="s01-ha" class="stm" style="font-size:130px">ALARM!</div>
+      <div id="s01-sir" class="sir">🚨</div>
+      <div id="s01-hs" class="big" style="top:820px;font-size:118px">🎮 SPIEL-START</div>
+      <div id="s01-hh" class="stm stm2" style="top:1150px;font-size:104px">HEUTE · 15:00 UHR</div>
+      <div id="s01-hm" class="stm" style="top:560px;background:#e8467c;font-size:80px">🚨 TIKTOK-SENSATION</div>
+      <div id="s01-hq" class="uq" style="top:900px"><i>🏆 NUR HIER</i><b>EINZIGARTIG</b><small>auf ganz TikTok</small></div>
       __PILLS__
-      <div id="s01-cnt" class="cnt"><b><span id="s01-cn">0</span></b><small>👥 echte TikTok-Nutzer</small></div>
+      <div id="s01-cnt" class="cnt" style="opacity:0"><b><span id="s01-cn">0</span></b><small>👥 echte TikTok-Nutzer</small></div>
       <div id="s01-ec" class="ds" style="top:1330px">✅ Jeder davon ist echt!</div>
       <div id="s01-b4" class="bn g">🏠 JEDE HÜTTE = 1 FOLLOWER</div>
       <div id="s01-rg" class="rg"></div><div id="s01-ch8" class="ch">🏷️ Mit Namen drauf!</div>
@@ -94,6 +104,7 @@ __BASE__
       <div id="s01-u10" class="url" style="top:470px">🌐 muscheltal.de</div>
       <div id="s01-bd" class="bd">🐚 WIR SEHEN UNS!</div>
       __CF__
+      <div id="s01-al" class="al"></div>
       <div id="s01-fl" class="fl"></div>
       __SP__
     </div>
@@ -110,11 +121,32 @@ __BASE__
       const CHIP = (s, t0, t1) => { tl.fromTo(s, { opacity: 0, scale: .5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .26, ease: "back.out(2.4)", immediateRender: false }, t0); if (t1) tl.to(s, { opacity: 0, scale: .8, duration: .14 }, t1 - .14); };
       tl.fromTo("#s01-ray", { rotation: 0 }, { rotation: 60, duration: D.end, ease: "none" }, 0);
       tl.fromTo("#s01-pl", { rotation: 12 }, { rotation: 4, duration: 1.6, yoyo: true, repeat: Math.ceil(D.end / 1.6), ease: "sine.inOut" }, 0);
-      tl.set("#s01-gb", { opacity: 0 }, 0);
-      // L1 HOOK: Karte mit echten Namen + Zähler (ab Frame 0)
-      tl.fromTo("#s01-cnt", { scale: 1.25, opacity: 1 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 0);
-      CNT("#s01-cn", 0, 1131, 0, 1.9);
-      [0,1,2,3,4,5,6,7].forEach(k => tl.fromTo("#s01-np" + k, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2.5)" }, .15 + k * .22));
+      // HOOK: ALARM – Spiel-Start heute 15:00 (ab Frame 0 sichtbar)
+      tl.set("#s01-gb", { opacity: 1 }, 0);
+      const NA = Math.floor((LL.L1[0] - .3) / .22);
+      tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .25, duration: .22, yoyo: true, repeat: NA - 1, ease: "none" }, 0);
+      tl.fromTo("#s01-redf", { opacity: .9 }, { opacity: .3, duration: .22, yoyo: true, repeat: NA - 1, ease: "none" }, 0);
+      tl.fromTo(["#s01-al","#s01-redf"], { opacity: .5 }, { opacity: 0, duration: .15, immediateRender: false }, NA * .22 + .02);
+      tl.set(["#s01-al","#s01-redf"], { opacity: 0 }, LL.L1[0]);
+      tl.fromTo("#s01-ha", { opacity: 1, scale: 1.6 }, { scale: 1, duration: .25, ease: "back.out(2.5)" }, 0);
+      tl.fromTo("#s01-sir", { opacity: 1, scale: 1.3 }, { scale: 1, duration: .25, ease: "back.out(2.5)" }, 0);
+      tl.fromTo("#s01-sir", { rotation: -14 }, { rotation: 14, duration: .11, yoyo: true, repeat: Math.ceil(D.h2 / .11), ease: "sine.inOut", immediateRender: false }, 0);
+      SHAKE(0.02, 16); SHAKE(D.sp, 14); FLASH(0, .5);
+      tl.to("#s01-sir", { opacity: 0, scale: .5, duration: .15 }, D.sp - .15);
+      SLAM("#s01-hs", D.sp); FLASH(D.sp, .5);
+      SLAM("#s01-hh", D.hz - .25); SHAKE(D.hz, 12); BURST(D.hz, "1150px");
+      ["#s01-ha","#s01-hs","#s01-hh"].forEach(s => OUT(s, D.h2));
+      // H2: TikTok-Sensation
+      SLAM("#s01-hm", D.h2); FLASH(D.h2, .4); SHAKE(D.h2, 10);
+      SLAM("#s01-hq", D.sens - .1); FLASH(D.sens, .5); SHAKE(D.sens, 14); BURST(D.sens, "980px"); FIRE(0, D.sens); FIRE(1, D.sens + .15); FIRE(2, D.sens + .3);
+      CFJ.slice(14).forEach((c, i) => { const [d, dl, rot, dx] = c; tl.fromTo("#s01-cf" + (i + 14), { opacity: 1, y: -80 - dl * 120, x: 0, rotation: 0 }, { y: 2050, x: dx, rotation: rot, duration: d * .6, ease: "none", immediateRender: false }, D.sens - .1); });
+      CFJ.slice(14).forEach((c, i) => tl.set("#s01-cf" + (i + 14), { opacity: 0 }, LL.L1[0] - .05));
+      ["#s01-hm","#s01-hq"].forEach(s => OUT(s, LL.L1[0]));
+      GB(LL.L1[0] - .1, 0); FLASH(LL.L1[0] - .05, .5);
+      // L1: Karte mit echten Namen + Zähler
+      tl.fromTo("#s01-cnt", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: "back.out(2)", immediateRender: false }, LL.L1[0]);
+      CNT("#s01-cn", 0, 1131, LL.L1[0], 1.9);
+      [0,1,2,3,4,5,6,7].forEach(k => tl.fromTo("#s01-np" + k, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2.5)", immediateRender: false }, LL.L1[0] + .15 + k * .22));
       CHIP("#s01-ec", D.echte, LL.L2[0]);
       tl.fromTo("#s01-cn", { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 1, immediateRender: false }, D.echte);
       OUT("#s01-cnt", LL.L2[0]);
@@ -125,16 +157,15 @@ __BASE__
       CHIP("#s01-ch8", D.nam + .1);
       ["#s01-b4","#s01-rg","#s01-ch8"].forEach(s => OUT(s, D.heute));
       GB(D.heute - .1, 1); FLASH(D.heute - .05, .5);
-      SLAM("#s01-m1", D.heute); SHAKE(D.heute, 10);
-      SLAM("#s01-m2", D.fz); SHAKE(D.fz, 8);
-      SLAM("#s01-sst", D.spiel - .05); FLASH(D.spiel, .6); SHAKE(D.spiel, 14); BURST(D.spiel, "860px");
+      SLAM("#s01-sst", D.heute); SHAKE(D.heute, 10);
+      tl.fromTo("#s01-sst", { scale: 1 }, { scale: 1.06, duration: .2, yoyo: true, repeat: 3, immediateRender: false }, D.heute + .3); FLASH(D.spiel, .6); SHAKE(D.spiel, 14); BURST(D.spiel, "860px");
       FIRE(0, D.spiel); FIRE(1, D.spiel + .15); FIRE(2, D.spiel + .3); FIRE(3, D.spiel + .45);
       tl.fromTo("#s01-sst", { scale: 1 }, { scale: 1.07, duration: .2, yoyo: true, repeat: 1, immediateRender: false }, D.spiel + .3);
       CFJ.slice(0, 20).forEach((c, i) => { const [d, dl, rot, dx] = c; tl.fromTo("#s01-cf" + i, { opacity: 1, y: -80 - dl * 120, x: 0, rotation: 0 }, { y: 2050, x: dx, rotation: rot, duration: d * .7, ease: "none", immediateRender: false }, D.spiel - .1); });
       CFJ.slice(0, 20).forEach((c, i) => tl.set("#s01-cf" + i, { opacity: 0 }, LL.L3[0] - .05));
       tl.fromTo("#s01-u2", { opacity: 0, scale: .4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.6)", immediateRender: false }, D.url2 - .05);
       tl.fromTo("#s01-u2", { scale: 1 }, { scale: 1.08, duration: .18, yoyo: true, repeat: 1, immediateRender: false }, D.url2 + .4);
-      ["#s01-m1","#s01-m2","#s01-sst","#s01-u2"].forEach(s => OUT(s, LL.L3[0]));
+      ["#s01-sst","#s01-u2"].forEach(s => OUT(s, LL.L3[0]));
       // L3: selbst laufen (Karte)
       GB(LL.L3[0] - .1, 0); FLASH(LL.L3[0] - .05, .5);
       SLAM("#s01-b1", LL.L3[0] + .05);
@@ -172,7 +203,6 @@ __BASE__
       ["#s01-am","#s01-hc0","#s01-hc1","#s01-am2"].forEach(s => OUT(s, LL.L7[0]));
       // L7: Einzigartig – lebt von euch
       FLASH(LL.L7[0] - .05, .35);
-      SLAM("#s01-mt", D.sens - .1); SHAKE(D.sens, 12); FLASH(D.sens, .4); FIRE(1, D.sens);
       SLAM("#s01-uq", D.tt - .1); FLASH(D.tt, .35); SHAKE(D.tt, 10); BURST(D.tt, "850px");
       SLAM("#s01-rs", D.euch - .1); tl.fromTo("#s01-rs", { scale: 1 }, { scale: 1.08, duration: .2, yoyo: true, repeat: 3, immediateRender: false }, D.euch + .2);
       ["#s01-mt","#s01-uq","#s01-rs"].forEach(s => OUT(s, LL.L8[0]));
