@@ -3,7 +3,7 @@
 // Zum Aufheben der Sperre: SPERRE = false setzen (oder den [[edge_functions]]-Eintrag in netlify.toml entfernen).
 import { BEWOHNER, INSEL, SEIT } from "../lib/bewohner.mjs";
 const SPERRE = true;
-const SPERRE_ENDE = Date.parse("2026-12-20T15:00:00+01:00");// ab hier öffnet sich die Seite von selbst (pro Anfrage geprüft)
+const SPERRE_ENDE = Date.parse("2026-12-20T14:59:00+01:00");// ab hier öffnet sich die Seite von selbst (pro Anfrage geprüft)
 const PW_HASH = "89cc150be1d60cac7344f42747358384c8ffa851364ebf6af0b88eeec859fdb4";
 const COOKIE = "mt_zugang";
 const ACC = "muscheltal";
@@ -105,7 +105,7 @@ ${fortschritt()}
 <a class="btn" href="https://www.tiktok.com/@${ACC}" target="_blank" rel="noopener">➕ @${ACC} auf TikTok folgen</a>
 <div id="pw"><div class="pwl">🔑 Zugang mit Passwort</div><form method="post" action="/zugang"><input type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required><button type="submit">→</button></form>${fehler ? '<div class="f">Falsches Passwort</div>' : ""}</div>
 </div>
-</main><script>(function(){var z=Date.parse("2026-12-20T15:00:00+01:00"),e=document.getElementById("cd");function f(){var m=Math.max(0,Math.floor((z-Date.now())/60000));if(!m){e.textContent="🎉 Jetzt geht's los!";return;}var d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;e.textContent="⏳ Noch "+(d?d+(d==1?" Tag ":" Tage "):"")+h+" Std. "+n+" Min.";}f();setInterval(f,30000);})();</script></body></html>`;
+</main><script>(function(){var z=Date.parse("2026-12-20T14:59:00+01:00"),e=document.getElementById("cd");function f(){var m=Math.max(0,Math.floor((z-Date.now())/60000));if(!m){e.textContent="🎉 Jetzt geht's los!";return;}var d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;e.textContent="⏳ Noch "+(d?d+(d==1?" Tag ":" Tage "):"")+h+" Std. "+n+" Min.";}f();setInterval(f,30000);})();</script></body></html>`;
 }
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...extra } });
 
