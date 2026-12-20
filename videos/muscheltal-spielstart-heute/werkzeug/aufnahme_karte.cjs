@@ -12,7 +12,7 @@ const G=await p.evaluate(()=>{resize();cancelAnimationFrame(fly);const q=PEOPLE.
 console.error(JSON.stringify(G));
 const m=G.m,hm=G.hm,h2=G.h2,la=G.la,wh=G.wh;
 const K=[[0,hm.x,hm.y,2.7],[at('L1','tausend'),hm.x-10,hm.y,1.2],[L.L1.end,m.x,m.y,.3],[at('L2','hütte'),m.x,m.y,.32],[at('L2','namen'),h2.x,h2.y,3.0],[L.L2.end,h2.x+10,h2.y,3.4],
- [L.L3.start,hm.x,hm.y,2.2],[at('L3','nachbarn'),hm.x+40,hm.y+10,2.8],[L.L3.end+.1,hm.x+90,hm.y+30,2.4],
+ [L.L3.start,hm.x,hm.y,2.2],[at('L3','entdeckst'),hm.x+40,hm.y+10,2.8],[L.L3.end+.1,hm.x+90,hm.y+30,2.4],
  [L.L4.start+.05,300,300,.1],[at('L4','kokos'),1153,930,.3],[at('L4','sunken')-.25,1153,930,.34],[at('L4','sunken')+.05,1300,-480,1.5],[at('L4','der')-.2,1300,-480,1.7],[at('L4','weltenbaum')-.05,2250,-300,1.4],[at('L4','und')-.05,2250,-300,1.55],[at('L4','und')+.12,800,-1400,.12],[at('L4','winter')-.1,wh.x,wh.y,.75],[L.L4.end+.3,wh.x,wh.y,.85],
  [L.L8.start-.05,m.x,m.y,.13],[L.L8.end,m.x,m.y,.2],
  [L.L9.start-.05,la.x,la.y,2.2],[dur,la.x,la.y,3.6]];

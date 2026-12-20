@@ -1219,3 +1219,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Video „Spielstart heute – feierlich“ (20.12.) – Ordner muscheltal-spielstart-heute
 - Hook (aus 10 Ideen gewählt): „Auf dieser Insel wohnen über tausend echte TikTok-Nutzer.“ Zähler 0 → 1.131 (einwohner.csv 20.12.) über Karte mit echten Namen.
 - Ablauf: Jede Hütte = 1 Follower → HEUTE 15:00 SPIELSTART (Feuerwerk) → selbst laufen, Nachbarn besuchen → 5 Inseln → Fische, Sticker, 50+ Erfolge, Rangliste → ab morgen Videos zum Insel-Alltag + Challenges → einzigartig, lebt von euch → liken/kommentieren/mitmachen, ihr gestaltet die Insel → folgen & einziehen → Heute 15 Uhr, Muschel-Tal öffnet. ~46 s.
+- v2 (20.12., Nutzer): feierliche Muschel-Tal-Musik (Südsee-Thema festlich, 126 bpm), muscheltal.de 3× gesprochen + eingeblendet, „…und noch vieles mehr – überall warten Geheimnisse!“, „TikTok-Sensation“. 52,5 s.

@@ -26,7 +26,7 @@
  "pitch": 0,
  "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
  "music": {
-  "src": "assets/music/winterherz.wav",
+  "src": "assets/music/fest.wav",
   "volume": 1
  },
  "title": "Muschel-Tal – Heute 15 Uhr: Spielstart (feierlich)",
@@ -43,11 +43,11 @@
     },
     {
      "id": "L2",
-     "text": "Jede Hütte trägt den Namen eines Followers – und heute um fünfzehn Uhr wird daraus ein echtes Spiel!"
+     "text": "Jede Hütte trägt den Namen eines Followers – und heute um fünfzehn Uhr wird daraus auf muscheltal.de ein echtes Spiel!"
     },
     {
      "id": "L3",
-     "text": "Du läufst selbst über die Insel, besuchst deine Nachbarn und entdeckst jeden Winkel."
+     "text": "Du läufst selbst über die Insel und entdeckst jeden Winkel."
     },
     {
      "id": "L4",
@@ -55,7 +55,7 @@
     },
     {
      "id": "L5",
-     "text": "Du angelst seltene Fische, sammelst Sticker und über fünfzig Erfolge – und kämpfst um Platz eins der Rangliste."
+     "text": "Du angelst seltene Fische, sammelst Sticker und über fünfzig Erfolge, kämpfst um Platz eins der Rangliste – und noch vieles mehr. Und überall warten Geheimnisse!"
     },
     {
      "id": "L6",
@@ -63,7 +63,7 @@
     },
     {
      "id": "L7",
-     "text": "Muschel-Tal gibt es nur hier auf TikTok – und es lebt von euch, den Bewohnern."
+     "text": "Eine echte TikTok-Sensation: Muschel-Tal gibt es nur hier – und es lebt von euch, den Bewohnern."
     },
     {
      "id": "L8",
@@ -71,11 +71,11 @@
     },
     {
      "id": "L9",
-     "text": "Noch nicht dabei? Folg mir und zieh mit deiner eigenen Hütte ein."
+     "text": "Noch nicht dabei? Folg mir, zieh mit deiner eigenen Hütte ein und such dich auf muscheltal.de."
     },
     {
      "id": "L10",
-     "text": "Heute, fünfzehn Uhr: Muschel-Tal öffnet. Wir sehen uns auf der Insel!"
+     "text": "Heute, fünfzehn Uhr, auf muscheltal.de: Muschel-Tal öffnet. Wir sehen uns auf der Insel!"
     }
    ],
    "sfx": [
@@ -161,11 +161,6 @@
     },
     {
      "name": "fs_pop",
-     "at": "L3:besuchst",
-     "volume": 0.45
-    },
-    {
-     "name": "fs_pop",
      "at": "L3:entdeckst",
      "volume": 0.45
     },
@@ -243,16 +238,6 @@
      "name": "whoosh-short",
      "at": "L7:Muschel",
      "volume": 0.4
-    },
-    {
-     "name": "impact-bass-1",
-     "at": "L7:TikTok",
-     "volume": 0.55
-    },
-    {
-     "name": "zap-sting",
-     "at": "L7:TikTok",
-     "volume": 0.3
     },
     {
      "name": "sparkle",
@@ -338,6 +323,61 @@
      "name": "chime",
      "at": "L10:Insel",
      "volume": 0.4
+    },
+    {
+     "name": "sparkle",
+     "at": "L2:muscheltal.de",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "L2:muscheltal.de",
+     "volume": 0.45
+    },
+    {
+     "name": "sparkle",
+     "at": "L5:vieles",
+     "volume": 0.4
+    },
+    {
+     "name": "magic-kurz",
+     "at": "L5:Geheimnisse",
+     "volume": 0.5
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "L5:Geheimnisse",
+     "volume": 0.45
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L7:Eine+0.3",
+     "volume": 0.5
+    },
+    {
+     "name": "zap-sting",
+     "at": "L7:Muschel-Tal",
+     "volume": 0.3
+    },
+    {
+     "name": "sparkle",
+     "at": "L9:muscheltal.de.",
+     "volume": 0.45
+    },
+    {
+     "name": "sparkle",
+     "at": "L10:muscheltal.de:",
+     "volume": 0.45
+    },
+    {
+     "name": "fs_pop",
+     "at": "L10:muscheltal.de:",
+     "volume": 0.5
+    },
+    {
+     "name": "impact-bass-1",
+     "at": "L7:TikTok-Sensation:",
+     "volume": 0.55
     }
    ]
   }

@@ -53,6 +53,8 @@ __BASE__
     .ic i { display:block; font-size:120px; line-height:1; padding-top:30px; font-style:normal; }
     .ic span { display:block; margin-top:6px; font:400 34px/1 "Lilita One",sans-serif; color:#2a1366; white-space:nowrap; }
     .big { position:absolute; left:0; right:0; margin:0 auto; top:780px; width:fit-content; padding:26px 60px 36px; border-radius:44px; background:linear-gradient(135deg,#ffd43b,#ff9f1c); color:#2a1366; font:400 130px/1 "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 10px #fff,0 0 120px 30px rgba(255,212,59,.7),0 30px 60px rgba(0,0,0,.5); opacity:0; }
+    .url { position:absolute; left:0; right:0; margin:0 auto; width:fit-content; padding:16px 48px 24px; border-radius:999px; background:#fff; color:#0b6f86; font:400 80px/1 "Lilita One",sans-serif; white-space:nowrap; box-shadow:0 0 0 8px #2fb3a0,0 0 70px 14px rgba(47,179,160,.7),0 20px 40px rgba(0,0,0,.45); opacity:0; }
+    #s01-gh { box-shadow:0 0 0 8px #ffd43b,0 0 110px 30px rgba(185,140,255,.8); }
   </style>
   <div id="root" data-composition-id="s01" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
     <div id="s01-stage" class="clip stage" data-start="0" data-duration="__DUR__" data-track-index="0">
@@ -64,27 +66,32 @@ __BASE__
       <div id="s01-b4" class="bn g">🏠 JEDE HÜTTE = 1 FOLLOWER</div>
       <div id="s01-rg" class="rg"></div><div id="s01-ch8" class="ch">🏷️ Mit Namen drauf!</div>
       <div id="s01-m1" class="stm">HEUTE</div><div id="s01-m2" class="stm stm2">⏰ 15:00 UHR</div>
+      <div id="s01-u2" class="url" style="top:1100px">🌐 muscheltal.de</div>
       <div id="s01-sst" class="big">🎮 SPIELSTART!</div>
       <div id="s01-b1" class="bn y">🚶 DU LÄUFST SELBST!</div>
-      <div id="s01-wk" class="wk">🚶</div><div id="s01-ch9" class="ch">🏡 Nachbarn besuchen</div><div id="s01-cha" class="ch">🔍 Jeden Winkel entdecken</div>
+      <div id="s01-wk" class="wk">🚶</div><div id="s01-ch9" class="ch">🏝️ Über die ganze Insel</div><div id="s01-cha" class="ch">🔍 Jeden Winkel entdecken</div>
       <div id="s01-b2" class="bn g">🏝️ 5 INSELN ZU ENTDECKEN</div>
       __CH__
       <div id="s01-b3" class="bn p">🎯 DAS ERWARTET DICH</div>
       __CD__
+      <div id="s01-vm" class="ds" style="top:1350px">✨ …und noch vieles mehr!</div>
+      <div id="s01-gq" class="ds" style="top:1120px;background:#b98cff;color:#fff">🤫 Findest du sie alle?</div>
       <div id="s01-p1" class="ds" style="top:1350px">🥇 Wer schafft Platz 1?</div>
       <div id="s01-am" class="stm" style="background:#17b3a3">AB MORGEN</div>
       <div id="s01-am2" class="ds" style="top:1250px">📺 Hier auf meinem Kanal!</div>
-      <div id="s01-mt" class="bn p">🐚 MUSCHEL-TAL</div>
+      <div id="s01-mt" class="stm" style="background:#e8467c;font-size:76px">🚨 TIKTOK-SENSATION</div>
       <div id="s01-uq" class="uq" style="top:700px"><i>🏆 NUR HIER</i><b>EINZIGARTIG</b><small>auf ganz TikTok</small></div>
       <div id="s01-rs" class="rs" style="top:1200px">❤️ Lebt von EUCH!</div>
       <div id="s01-ic0" class="ic" style="left:80px"><i>❤️</i><span>Liken</span></div><div id="s01-ic1" class="ic" style="left:425px"><i>💬</i><span>Kommentieren</span></div><div id="s01-ic2" class="ic" style="left:770px"><i>🙌</i><span>Mitmachen</span></div>
       <div id="s01-b6" class="bn y" style="top:1470px">🎨 IHR GESTALTET DIE INSEL!</div>
       <div id="s01-b5" class="bn p">➕ FOLG MIR & ZIEH EIN!</div>
-      <div id="s01-hu" class="hu"><i id="s01-hui">🏡</i><br><span>@dein.name</span></div>
+      <div id="s01-hu" class="hu" style="top:560px"><i id="s01-hui">🏡</i><br><span>@dein.name</span></div>
       <div id="s01-tp" class="tp">👆</div>
       <div id="s01-fbt" class="fbt">➕ Folgen</div><div id="s01-fbo" class="fbt ok">✓ Gefolgt</div>
+      <div id="s01-u9" class="url" style="top:1075px;font-size:64px">🔍 muscheltal.de</div>
       <div id="s01-ds" class="ds">🏡 Deine eigene Hütte!</div>
       <div id="s01-kb" class="kb" style="opacity:0"><div class="gl" id="s01-gl"></div><div class="c" id="s01-kc"><b>▶</b></div></div>
+      <div id="s01-u10" class="url" style="top:470px">🌐 muscheltal.de</div>
       <div id="s01-bd" class="bd">🐚 WIR SEHEN UNS!</div>
       __CF__
       <div id="s01-fl" class="fl"></div>
@@ -125,13 +132,15 @@ __BASE__
       tl.fromTo("#s01-sst", { scale: 1 }, { scale: 1.07, duration: .2, yoyo: true, repeat: 1, immediateRender: false }, D.spiel + .3);
       CFJ.slice(0, 20).forEach((c, i) => { const [d, dl, rot, dx] = c; tl.fromTo("#s01-cf" + i, { opacity: 1, y: -80 - dl * 120, x: 0, rotation: 0 }, { y: 2050, x: dx, rotation: rot, duration: d * .7, ease: "none", immediateRender: false }, D.spiel - .1); });
       CFJ.slice(0, 20).forEach((c, i) => tl.set("#s01-cf" + i, { opacity: 0 }, LL.L3[0] - .05));
-      ["#s01-m1","#s01-m2","#s01-sst"].forEach(s => OUT(s, LL.L3[0]));
+      tl.fromTo("#s01-u2", { opacity: 0, scale: .4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(2.6)", immediateRender: false }, D.url2 - .05);
+      tl.fromTo("#s01-u2", { scale: 1 }, { scale: 1.08, duration: .18, yoyo: true, repeat: 1, immediateRender: false }, D.url2 + .4);
+      ["#s01-m1","#s01-m2","#s01-sst","#s01-u2"].forEach(s => OUT(s, LL.L3[0]));
       // L3: selbst laufen (Karte)
       GB(LL.L3[0] - .1, 0); FLASH(LL.L3[0] - .05, .5);
       SLAM("#s01-b1", LL.L3[0] + .05);
       tl.fromTo("#s01-wk", { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: .35, immediateRender: false }, LL.L3[0] + .1);
       tl.fromTo("#s01-wk", { y: 0 }, { y: -18, duration: .16, yoyo: true, repeat: 11, ease: "sine.inOut", immediateRender: false }, LL.L3[0] + .4);
-      CHIP("#s01-ch9", D.besu, D.entd); CHIP("#s01-cha", D.entd, LL.L4[0]);
+      CHIP("#s01-ch9", D.besu + .2, D.entd); CHIP("#s01-cha", D.entd, LL.L4[0]);
       OUT("#s01-b1", LL.L4[0]); tl.to("#s01-wk", { opacity: 0, duration: .15 }, LL.L4[0] - .15);
       // L4: 5 Inseln
       SLAM("#s01-b2", LL.L4[0] + .02);
@@ -145,8 +154,15 @@ __BASE__
         tl.fromTo("#s01-gc" + k, { y: 0 }, { y: -14, duration: .4, yoyo: true, repeat: 4, ease: "sine.inOut", immediateRender: false }, t + .35); });
       tl.to(["#s01-gc0","#s01-gc1","#s01-gc2"], { opacity: .35, scale: .92, duration: .25 }, D.platz);
       tl.fromTo("#s01-gc3", { boxShadow: "0 0 0 8px #fff,0 0 0 0 rgba(255,212,59,0)" }, { boxShadow: "0 0 0 8px #ffd43b,0 0 90px 30px rgba(255,212,59,.85)", duration: .3, yoyo: true, repeat: 1, immediateRender: false }, D.platz);
-      CHIP("#s01-p1", D.platz);
-      ["#s01-b3","#s01-gc0","#s01-gc1","#s01-gc2","#s01-gc3","#s01-p1"].forEach(s => OUT(s, LL.L6[0]));
+      CHIP("#s01-p1", D.platz, D.viel);
+      CHIP("#s01-vm", D.viel, D.geh);
+      tl.to(["#s01-gc0","#s01-gc1","#s01-gc2","#s01-gc3"], { opacity: .55, scale: 1, duration: .2 }, D.viel);
+      ["#s01-gc0","#s01-gc1","#s01-gc2","#s01-gc3"].forEach(s => OUT(s, D.geh));
+      tl.fromTo("#s01-gh", { opacity: 0, scale: .2, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .35, ease: "back.out(2.6)", immediateRender: false }, D.geh - .05);
+      tl.fromTo("#s01-gh", { rotation: 0 }, { rotation: 5, duration: .1, yoyo: true, repeat: 5, immediateRender: false }, D.geh + .35);
+      FLASH(D.geh, .35); SHAKE(D.geh, 8);
+      CHIP("#s01-gq", D.geh + .3);
+      ["#s01-b3","#s01-gh","#s01-gq"].forEach(s => OUT(s, LL.L6[0]));
       // L6: Ab morgen Insel-Alltag + Herausforderungen
       SLAM("#s01-am", D.morg - .1); SHAKE(D.morg, 8); FLASH(D.morg, .3);
       tl.fromTo("#s01-hc0", { opacity: 0, scale: .3, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: "back.out(2.6)", immediateRender: false }, D.allt);
@@ -156,7 +172,7 @@ __BASE__
       ["#s01-am","#s01-hc0","#s01-hc1","#s01-am2"].forEach(s => OUT(s, LL.L7[0]));
       // L7: Einzigartig – lebt von euch
       FLASH(LL.L7[0] - .05, .35);
-      SLAM("#s01-mt", LL.L7[0]);
+      SLAM("#s01-mt", D.sens - .1); SHAKE(D.sens, 12); FLASH(D.sens, .4); FIRE(1, D.sens);
       SLAM("#s01-uq", D.tt - .1); FLASH(D.tt, .35); SHAKE(D.tt, 10); BURST(D.tt, "850px");
       SLAM("#s01-rs", D.euch - .1); tl.fromTo("#s01-rs", { scale: 1 }, { scale: 1.08, duration: .2, yoyo: true, repeat: 3, immediateRender: false }, D.euch + .2);
       ["#s01-mt","#s01-uq","#s01-rs"].forEach(s => OUT(s, LL.L8[0]));
@@ -178,11 +194,14 @@ __BASE__
       BURST(D.zieh + .4, "800px"); FIRE(3, D.zieh + .4);
       tl.fromTo("#s01-hui", { scale: 1 }, { scale: 1.07, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, D.zieh + .5);
       CHIP("#s01-ds", D.eig);
-      ["#s01-b5","#s01-hu","#s01-fbo","#s01-ds"].forEach(s => OUT(s, LL.L10[0]));
+      tl.fromTo("#s01-u9", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.6)", immediateRender: false }, D.url9 - .1);
+      ["#s01-b5","#s01-hu","#s01-fbo","#s01-ds","#s01-u9"].forEach(s => OUT(s, LL.L10[0]));
       // L10: Heute 15 Uhr – Muschel-Tal öffnet (Feier)
       GB(LL.L10[0] - .1, 1); FLASH(LL.L10[0] - .05, .5);
       tl.set("#s01-m2", { top: 1290 }, LL.L10[0] - .05);
       SLAM("#s01-m1", D.heute2); SLAM("#s01-m2", D.fz2); SHAKE(D.fz2, 10);
+      tl.fromTo("#s01-u10", { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.6)", immediateRender: false }, D.url10 - .05);
+      tl.fromTo("#s01-u10", { scale: 1 }, { scale: 1.08, duration: .2, yoyo: true, repeat: 7, immediateRender: false }, D.url10 + .35);
       tl.fromTo("#s01-kb", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.2)", immediateRender: false }, D.fz2 + .2);
       tl.fromTo("#s01-gl", { scale: .85, opacity: .6 }, { scale: 1.15, opacity: 1, duration: .3, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, D.fz2 + .2);
       tl.fromTo("#s01-tp", { opacity: 0, left: 760, top: 1150 }, { opacity: 1, left: 560, top: 960, duration: .3, ease: "power2.out", immediateRender: false }, D.oeff - .35);
