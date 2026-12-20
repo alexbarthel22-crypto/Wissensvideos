@@ -423,10 +423,12 @@ async function umbenennen(store) {
     const mk = "x/umbenannt/" + a + "/" + n;
     if (await store.get(mk)) continue;
     const neuWert = v => typeof v !== "string" ? v : v === a ? n : v.split('"' + a + '"').join('"' + n + '"').split("@" + a + '"').join("@" + n + '"');
+    /* 20.12.: nur Schlüssel mit dem alten Namen umziehen (parallel); Werte anderer Schlüssel nur in der Ausrüstungs-Sammelliste ersetzen – früher wurde der GANZE Speicher nacheinander gelesen (Zeitüberschreitung, alle Anfragen hingen) */
     const zieh = async (st, k) => { const t = k.split("/"); if (!t.includes(a)) { const v = await st.get(k); const w = neuWert(v); if (w !== v) await st.set(k, w); return; } const v = await st.get(k); await st.set(t.map(x => x === a ? n : x).join("/"), neuWert(v)); await st.delete(k); };
-    for (const k of await liste(store, "")) if (!k.startsWith("x/umbenannt/")) await zieh(store, k);
-    const es = getStore("erfolge"); for (const k of await liste(es, "e/" + a + "/")) await zieh(es, k);
-    const kasse = getStore({ name: "inselkasse", consistency: "strong" }); for (const pre of ["s/" + a + "/", "b/" + a + "/"]) for (const k of await liste(kasse, pre)) await zieh(kasse, k);
+    const alle = await liste(store, "");
+    await jeParallel(alle.filter(k => !k.startsWith("x/umbenannt/") && (k.split("/").includes(a) || k === "x/ausruestung")), k => zieh(store, k));
+    const es = getStore("erfolge"); await jeParallel(await liste(es, "e/" + a + "/"), k => zieh(es, k));
+    const kasse = getStore({ name: "inselkasse", consistency: "strong" }); for (const pre of ["s/" + a + "/", "b/" + a + "/"]) await jeParallel(await liste(kasse, pre), k => zieh(kasse, k));
     await store.set(mk, String(Date.now()));
   }
 }
@@ -467,7 +469,8 @@ async function nullen(store) {
 function vorarbeit(store) {
   const t = tag();
   if (VOR.tag !== t) VOR = { tag: t, p: (async () => { await umbenennen(store); await nullAlles(store); await nullen(store); await zuruecksetzen(store); await zurueckAuf(store); await freigeben(store); await aufraeumen(store); })().catch(() => { VOR.tag = ""; }) };
-  return VOR.p.then(() => ALLE_OK || allesZurueck(store)).catch(() => {});
+  /* 20.12.: Wartung blockiert Anfragen höchstens 6 s (läuft danach im Hintergrund weiter) */
+  return Promise.race([VOR.p.then(() => ALLE_OK || allesZurueck(store)), new Promise(r => setTimeout(r, 6000))]).catch(() => {});
 }
 // Erfolg „Nachbarn“: nur für beanspruchte Namen, die in der Nachbarn-Liste stehen (+10 Muschel-Taler, einmalig)
 // 👯 14.12.: Freundschafts-Serie – Tage am Stück, an denen beide Nachbarn eingeloggt waren
