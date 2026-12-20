@@ -7102,7 +7102,7 @@ function mkEinladenDanke(L){const t=L.map(n=>'<b>@'+esc(n)+'</b>').join(', ');if
 function mkEinladen(){const me=mkMe();if(!me)return;const url='https://muscheltal.de/?von='+me.name,txt='Zieh zu mir nach Muschel-Tal! 🐚 Folge @muscheltal auf TikTok und hol dir deine eigene Hütte – direkt neben mir: '+url;
  popup('<div class="big">👯</div><h2>Freund einladen</h2><p style="margin:0 0 8px">Schick deinen Link an Freunde. Folgt jemand danach <b>@muscheltal</b>, zieht ein und verknüpft seinen Namen, bekommt <b>ihr beide je +15&nbsp;🐚</b> – und ihr werdet Nachbarn.</p>'
   +'<div class="einllink" id="einllink">'+esc(url)+'</div><div class="einlbtns"><button class="cbtn hot" type="button" id="einlteil">📲 Link teilen</button><button class="cbtn" type="button" id="einlkop">📋 Kopieren</button></div>'
-  +'<p class="cft">Ab 3 eingeladenen Freunden: Erfolg 💌 <b>Inselbotschafter</b> (+10&nbsp;🐚)</p>');
+  +'<p class="cft">Dazu: Erfolg 💌 <b>Inselbotschafter</b> in 5 Stufen (bei 1 · 3 · 5 · 10 · 25 Freunden, 5–25&nbsp;🐚)</p>');
  $('einlkop').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('einlkop').textContent='✓ Kopiert';}catch(e){const r=document.createRange();r.selectNodeContents($('einllink'));getSelection().removeAllRanges();getSelection().addRange(r);}};
  $('einlteil').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Muschel-Tal',text:txt});return;}}catch(e){return;}$('einlkop').click();};}
 // Kontostand überall sofort neu anzeigen (Muschelpass, Muschel-Karte, Chip)
