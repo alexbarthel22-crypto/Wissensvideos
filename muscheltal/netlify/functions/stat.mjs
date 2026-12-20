@@ -4,7 +4,7 @@
 // Betreiber: GET mit Passwort (eigenes Passwort, nur als SHA-256-Hash hier) → Auswertung + Übersicht der
 // beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
 import { getStore } from "@netlify/blobs";
-import { PAKETE } from "./stripe.mjs";
+import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
@@ -67,7 +67,7 @@ async function codeListe() {
 }
 async function echtgeld(tageN) {
   const st = getStore({ name: "muscheln", consistency: "strong" });
-  const proM = {}; for (const [id, p] of Object.entries(PAKETE)) proM[p.muscheln] = { id, cent: p.cent };
+  const proM = {}; for (const [id, p] of Object.entries(PAKETE)) { proM[p.muscheln] = { id, cent: p.cent }; if (PAKETE_ALT[id]) proM[PAKETE_ALT[id]] = { id, cent: p.cent }; }
   const K = [], zur = {};
   for (const k of await buchKeys(st)) {
     const [, n, art, id, a] = k.split("/");
@@ -124,7 +124,7 @@ async function spieler() {
     if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; if (!p.erster || d < p.erster) p.erster = d; }
     else if (art === "quest") p.aufgaben++; else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") p.einladungen++;
     else if (art === "erf" && v > 0 && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(id)) (EK[n] = EK[n] || new Set()).add(id);
-    else if (art === "euro") { const q = Object.values(PAKETE).find(x => x.muscheln === v); p.euro += q ? q.cent : 0; }
+    else if (art === "euro") { const q = Object.entries(PAKETE).map(([i, x]) => ({ ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === v || x.alt === v); p.euro += q ? q.cent : 0; }
   }
   for (const k of await liste(es, "e/")) { const [, n, K] = k.split("/"); if (P[n] && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(K)) (EK[n] = EK[n] || new Set()).add(K); }
   for (const [n, s] of Object.entries(EK)) if (P[n]) { P[n].erfolge = s.size; P[n].erfolgListe = [...s].sort(); }
