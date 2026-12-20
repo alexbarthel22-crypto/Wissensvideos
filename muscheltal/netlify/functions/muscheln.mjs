@@ -553,13 +553,12 @@ async function rangDaten(store) {
   if (RANGC.d && jetzt - RANGC.t < 45000) return RANGC.d;
   try { const c = JSON.parse((await store.get("x/rangcache")) || "null"); if (c && jetzt - c.t < 45000) { RANGC = { t: c.t, d: c.d }; return c.d; } } catch (e) {}
   const claimed = new Set((await liste(store, "c/")).map(k => k.slice(2)).filter(n => BEWOHNER.has(n)));// Ausgezogene nicht mehr anzeigen
-  // Rangliste zählt nur erspielte Muschel-Taler: Kontostand minus die noch nicht ausgegebenen gekauften Muschel-Taler
-  // (gekaufte gelten als zuerst ausgegeben – wer gekaufte Muschel-Taler im Shop ausgibt, verliert keine erspielten)
-  const sum = {}, kauf = {}, aus = {};
+  // 20.12.: Rangliste = alle ERSPIELTEN Muschel-Taler insgesamt (Summe aller Einnahmen). Ausgeben, Spenden und Verschenken ändern nichts.
+  // Nicht gezählt: gekaufte (Echtgeld), erstattete, geschenkte, Einlade-Belohnung und Verkauf aus dem Inventar.
+  const NICHT_ERSPIELT = new Set(["euro", "euro-zurueck", "geschenk_in", "einladung", "eingeladen", "verkauf", "null"]);
+  const sum = {};
   for (const k of await liste(store, "b/")) { const [, n, art, , a0] = k.split("/"); if (!claimed.has(n)) continue; const a = Number(a0) || 0;
-    sum[n] = (sum[n] || 0) + a;
-    if (art === "euro" || art === "euro-zurueck" || art === "geschenk_in" || art === "einladung" || art === "eingeladen" || art === "verkauf") kauf[n] = (kauf[n] || 0) + a; else if (a < 0 && (art === "kauf" || art === "spende" || art === "schenken")) aus[n] = (aus[n] || 0) - a; }/* 16.12.: geschenkte Muschel-Taler zählen wie gekaufte nicht für die Rangliste (gelten als zuerst ausgegeben, auch beim Verschenken) */
-  for (const n in kauf) sum[n] -= Math.max(0, kauf[n] - (aus[n] || 0));
+    if (a > 0 && !NICHT_ERSPIELT.has(art)) sum[n] = (sum[n] || 0) + a; }
   const order = Object.entries(sum).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   const heute = tag(), key = "r/" + heute;
   const [hat, vorRoh] = await Promise.all([store.get(key), store.get("r/" + gestern(heute))]);
