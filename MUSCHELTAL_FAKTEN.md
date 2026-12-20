@@ -1233,3 +1233,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Ablauf: Jede Hütte = 1 Follower → HEUTE 15:00 SPIELSTART (Feuerwerk) → selbst laufen, Nachbarn besuchen → 5 Inseln → Fische, Sticker, 50+ Erfolge, Rangliste → ab morgen Videos zum Insel-Alltag + Challenges → einzigartig, lebt von euch → liken/kommentieren/mitmachen, ihr gestaltet die Insel → folgen & einziehen → Heute 15 Uhr, Muschel-Tal öffnet. ~46 s.
 - v2 (20.12., Nutzer): feierliche Muschel-Tal-Musik (Südsee-Thema festlich, 126 bpm), muscheltal.de 3× gesprochen + eingeblendet, „…und noch vieles mehr – überall warten Geheimnisse!“, „TikTok-Sensation“. 52,5 s.
 - v3 (20.12., Nutzer): Hook neu – geschrien „ALARM! SPIEL-START HEUTE UM FÜNFZEHN UHR!“ mit rot blinkendem Alarm-Rahmen + Sirene, direkt danach „Eine echte TikTok-Sensation!“ (Einzigartig-Karte, Feuerwerk). Party-Musik: Muschel-Tal-Melodie + Party-Beat (Kick, Claps, Hihats, 128 bpm, werkzeug/partymusik.py). 55,5 s.
+
+## Video „Muschel-Tal ist ONLINE“ (20.12.) – Ordner muscheltal-online
+- Kurzes Aufruf-Video (~26 s) nach Spielstart: „Es ist offiziell: Muschel-Tal ist ONLINE!“ (geschrien), muscheltal.de 3× gesprochen, „Link in Bio“ 2×, erste Bewohner sind eingezogen und spielen mit, einzigartig auf TikTok.
+- **Belohnung (Nutzerangabe 20.12.):** Wer heute (20.12.) und morgen (21.12.) mitspielt, bekommt in den nächsten Tagen besondere Belohnungen. → Auf der Homepage noch umsetzen/abgleichen!
+- Schritte: muscheltal.de öffnen → TikTok-Namen verknüpfen → mitspielen. Party-Musik, Karten-Ausschnitte aus „Spielstart heute“.
+
