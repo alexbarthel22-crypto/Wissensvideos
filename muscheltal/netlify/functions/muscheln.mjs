@@ -473,7 +473,7 @@ async function nullAlles(store) {
   const es = getStore("erfolge"); await jeParallel(await liste(es, ""), k => es.delete(k));
   const kasse = getStore({ name: "inselkasse", consistency: "strong" }); await jeParallel([...await liste(kasse, "s/"), ...await liste(kasse, "b/")], k => kasse.delete(k));
   try { const st = getStore({ name: "statistik", consistency: "strong" }); for (const k of [...await liste(st, "s/"), ...await liste(st, "agg/")]) await st.delete(k); } catch (e) {}
-  RANGC = { t: 0, d: null };
+  RANGC = { t: 0, d: null }; FORSCHC = { t: 0, d: null };
   await store.set(NULL_ALLES, String(Date.now()));
 }
 let VOR = { tag: "", p: null };
