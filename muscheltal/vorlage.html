@@ -2059,7 +2059,7 @@ function naviStart(id){let o=null;if(String(id).startsWith('hut:')){const hp=byN
  const L=WK.L||{h:1},u=mkUeber(o.z,WK.x,WK.y+4.4*(L.h||1));mkToast(u&&u.ueber!=null?'⛴️ Folge der Linie zur Anlegestelle – dann mit der Fähre zu '+o.nm:o.ic+' Folge der Linie zu '+o.nm);try{statEv('navi_ziel');}catch(e){}}
 function naviAus(){if(MK.hin&&MK.hin.i===-1)MK.hin=null;$('navi').classList.remove('an');}
 $('navi').onclick=naviOeffnen;
-setInterval(()=>{const b=$('navi');if(!b)return;if(b.hidden===!!WK.on)b.hidden=!WK.on;const h=MK.hin;if(h&&h.i===-1){if(!WK.on){naviAus();return;}const fy=WK.y+4.4*((WK.L||{}).h||1);const g0=h.z0.g,da=g0?(WK.x>g0.x0-4&&WK.x<g0.x1+4&&fy>g0.y0-4&&fy<g0.y1+6):false;/* 16.12.: Navigation endet, sobald man das Gelände betritt oder nahe am Ziel ist (nicht erst auf den Punkt genau) */if(da||Math.hypot(WK.x-h.z0.x,fy-h.z0.y)<Math.max((h.z0.r||6)+5,18)){naviAus();mkToast('📍 Angekommen: '+h.nm);}}else b.classList.remove('an');},400);
+setInterval(()=>{const b=$('navi');if(!b)return;if(b.hidden===!!WK.on)b.hidden=!WK.on;const h=MK.hin;if(h&&h.i===-1){if(!WK.on){naviAus();return;}const fy=WK.y+4.4*((WK.L||{}).h||1);const g0=h.z0.g,da=g0?(WK.x>g0.x0-4&&WK.x<g0.x1+4&&fy>g0.y0-4&&fy<g0.y1+6):false;/* 16.12.: Navigation endet, sobald man das Gelände betritt oder nahe am Ziel ist (nicht erst auf den Punkt genau) */if(da||Math.hypot(WK.x-h.z0.x,fy-h.z0.y)<(h.z0.exakt?(h.z0.r||3)+2:Math.max((h.z0.r||6)+5,18))){naviAus();/* 20.12.: Golden Pearl – Linie führt bis direkt vor die Tür */mkToast('📍 Angekommen: '+h.nm);}}else b.classList.remove('an');},400);
 /* 15.12.: Winter-Herz – Geschenk unterm Baum öffnet sich automatisch, sobald man davor steht (einmal pro Annäherung, nur solange heute noch nicht abgeholt) */
 let ADVAUTO=false;setInterval(()=>{try{const n=ADV.open&&WK.on&&!(MK.d&&MK.d.advHeute)&&Math.hypot(WK.x-ADV.x,WK.y+4.4-(ADV.y+10*ADV.K))<16;if(n&&!ADVAUTO&&$('pg').hidden&&!document.hidden&&!document.querySelector('.pop:not([hidden]),#pop:not([hidden])')){ADVAUTO=true;advGeschenk();}else if(!n&&!(ADV.open&&WK.on&&Math.hypot(WK.x-ADV.x,WK.y+4.4-(ADV.y+10*ADV.K))<26))ADVAUTO=false;}catch(e){}},400);
 let WBAUTO=false;setInterval(()=>{const n=wbNah();if(n&&!WBAUTO&&$('pg').hidden&&!document.hidden){WBAUTO=true;wbTap();}else if(!n)WBAUTO=false;},400);
@@ -8255,7 +8255,7 @@ function mkZiel2(id){const geb=t=>GEB.find(g=>g.typ===t);
  if(id==='goldhuette'){if(!GOLD||!GOLD.v.open)return null;return mkNah(GOLD.x,GOLD.y+5.6,{r:6});}/* direkt vor der Tür (Füße +10) */
  if(id==='anleger'){const g=STEGE.find(g=>g.th==='kokos');if(!g)return null;const [x,y]=g.pt(g.L-7,0);return mkNah(x,y-4.4,{r:6});}
  if(id==='feuer')return mkNah(KOKV.x,KOKV.y+20,{r:7});
- if(id==='gpearl'){if(!KOKV.open)return null;const e=gpEingang();return{x:e.x,y:e.y,r:5};}/* 19.12.: Navi endet direkt vor der Tür */
+ if(id==='gpearl'){if(!KOKV.open)return null;const e=gpEingang();return{x:e.x,y:e.y,r:3,exakt:1};}/* 19.12.: Navi endet direkt vor der Tür */
  if(id==='pearl')return KOKV.open?{x:GP.X,y:GP.Y+34,r:7}:null;
  if(id==='yacht'){if(!mkZiel2.yt){const Y=YACHT,a=Math.atan2(Y.cy-MAIN.y,Y.cx-MAIN.x);let d=Math.hypot(Y.cx-MAIN.x,Y.cy-MAIN.y),x=Y.cx,y=Y.cy;while(d>0&&!canWalk(x,y)){d-=2;x=MAIN.x+Math.cos(a)*d;y=MAIN.y+Math.sin(a)*d;}mkZiel2.yt={x,y,r:9};}return mkZiel2.yt;}
  if(id==='villa'){const g=geb('villa');return g&&mkNah(g.cx,g.y1+3,{r:8,g});}
