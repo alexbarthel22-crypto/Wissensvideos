@@ -1208,11 +1208,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Hook: „Über tausend Leute warten auf diesen einen Knopf“ (verschlossener Knopf „SPIEL STARTEN“, Zähler 1.124 = Einträge in einwohner.csv). Morgen, Sonntag 20.12., 15:00 Uhr Spielstart.
 - Gezeigt: Karte → Spiel, 5 Inseln (Haupt-Insel, Kokos-Küste, Sunken Pearl, Weltenbaum, Winter-Herz), Geheim-Karten Flaschenpost/Wal-Sichtung/Geheimer Tresor/Versteckte Insel (Schlossinsel, nicht namentlich genannt), Hütten mit Namen, „einzigartig auf TikTok“, Aufruf folgen & einziehen. Keine Verlosung.
 
-<<<<<<< HEAD
 - Login-Serie: ein verpasster Tag setzt nur eine Stufe zurück (statt Tag 1). Erfolge zahlen gestaffelt 5/10/15/25 Muschel-Taler (ERFW in muscheln.mjs + vorlage.html; Standard 10). Wunschliste: Konzept abgestimmt, noch nicht gebaut.
 - **Angel Fieber startet mit der Reset-Veröffentlichung (Nutzer, 20.12.):** Beim Deploy „jetzt veröffentlichen“ setze ich in `daten/insel.json` → `wochenziele` → `anglerfieber` → `start` auf die **Veröffentlichungszeit (Berlin, Format `YYYY-MM-DD HH:MM`, z. B. `2026-12-20 13:30`)**, nicht auf 15:00. Gleichzeitig Reset und `SPERRE=false`. Laufzeit 7 Tage, Ziel 333.
-=======
+
 ## Highlight-Story „Tutorial – Erste Schritte“ (19.12.)
 - 10 Bilder (`videos/muscheltal-tutorial-story/folien/`), echte Handy-Screenshots der Seite mit Beispielname @dein.name: Titel · 1 Folgen · 2 Namen eingeben · 3 Haken + PIN (geheim halten) · 4 „Insel erkunden“ · 5 Laufen (Finger halten, Zoom 2 Finger) · 6 Knöpfe (Erklär-Blasen) · 7 Hütte suchen (über Nacht gebaut) · 8 Ziel (5 Inseln, über 50 Erfolge, Fische, Sticker, Ranglisten) · Fertig (Freunde markieren = Nachbarn).
 - Erkunden geht nur mit verknüpftem Namen (Gäste bekommen das Willkommens-Fenster).
->>>>>>> origin/claude/sweet-hamilton-2bxep9
