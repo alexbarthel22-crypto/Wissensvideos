@@ -252,7 +252,7 @@ a.step span{color:var(--hib);font-weight:900}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .nums div{background:var(--sand);border:2px solid var(--ink);border-radius:12px;padding:8px 4px}
 .nums b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}
-.nums small{font-size:12px;color:var(--soft);font-weight:800}
+.nums small{display:block;font-size:clamp(9px,3vw,12px);color:var(--soft);font-weight:800;white-space:nowrap}/* 20.12.: kein Zeilenumbruch bei „Muschel-Taler“ */
 .proj{margin-top:16px}
 .proj .top{display:grid;gap:2px;font-weight:900}
 .proj .top small{color:var(--soft);font-variant-numeric:tabular-nums}
@@ -619,7 +619,7 @@ function mtFill(c,t,x,y,str){t=String(t);if(t.indexOf('🪙')<0||!mtOk()){const 
  <section>
   <h2>Gerade auf den Inseln</h2>
   <div class="st now">
-   <div class="nums"><div><b id="nTag"></b><small>Tag</small></div><div><b id="nEw"></b><small>Einwohner</small></div><div><b id="nMu"></b><small>🐚 Muschel-Taler</small></div></div>
+   <div class="nums"><div><b id="nTag"></b><small>Tag</small></div><div><b id="nEw"></b><small>Einwohner</small></div><div><b id="nMu"></b><small>Muschel&#8209;Taler</small></div></div>
    <div class="isl" id="isl"></div>
    <div class="proj" id="proj"><div class="top"><span id="pjname"></span><small id="pjnum"></small></div><div class="meter"><i id="pjbar"></i></div><p class="sub" id="pjtext"></p></div>
    <p class="news" id="news"></p>
