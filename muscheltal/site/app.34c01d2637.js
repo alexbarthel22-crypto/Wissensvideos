@@ -1015,6 +1015,7 @@ function drawCat(c,nl){const t=REDUCED?0:T,X=KCAT.cx,Y=KCAT.cy;c.save();c.transl
    for(let k=0;k<=10;k++){const x=s2*(14+k*3.08);c.fillStyle=KC_BR;c.fillRect(x-.4,FY-3.2,.8,3.2);c.beginPath();c.moveTo(x-.45,FY-3.2);c.lineTo(x-.3,FY-4);c.lineTo(x,FY-3.5);c.lineTo(x+.3,FY-4);c.lineTo(x+.45,FY-3.2);c.closePath();c.fill();}}}
  tierZ(c,{x:30,y:28.2,art:'katze',st:5,view:'side',dir:-1,mv:false,sitz:1,t:t+5,sz:.6});
  for(const s of[-1,1]){const px=s*40.6,py=25.6;c.fillStyle=KC_KA;c.beginPath();c.arc(px,py,2.6,0,TAU);c.fill();c.strokeStyle=KC_BR;c.lineWidth=.3;c.stroke();c.fillStyle='#4a2e18';c.beginPath();c.arc(px,py,2,0,TAU);c.fill();c.strokeStyle='#3f9b45';c.lineWidth=.55;for(let k=0;k<7;k++){const a=k/7*TAU+t*.2;c.beginPath();c.moveTo(px,py-2);c.quadraticCurveTo(px+Math.cos(a)*2,py-4+Math.sin(a)*1.4,px+Math.cos(a)*4,py-2.6+Math.sin(a)*2);c.stroke();}}
+ auCat(c);/* 20.12.: Aufsteller „Miau-Latte“ immer zeichnen (vorher nur bei Figuren davor) */
  c.restore();}
 function auCat(c){const ax=-12,ay=11.6;c.strokeStyle=KC_BR;c.lineWidth=.4;c.beginPath();c.moveTo(ax-3,ay+3.4);c.lineTo(ax,ay-3.6);c.lineTo(ax+3,ay+3.4);c.stroke();kcKopf(c,ax,ay-1.4,3.2,KC_BR2,KC_PK);c.fillStyle='#3a3a3a';c.beginPath();c.arc(ax,ay-1.2,2.7,0,TAU);c.fill();
  c.fillStyle='#fff';c.font='800 .7px '+FONT;c.textAlign='center';c.fillText('HEUTE',ax,ay-2.4);c.fillStyle='#ffd0e0';c.font='900 .8px '+FONT;c.fillText('Miau-Latte',ax,ay-1.3);c.fillStyle='#fff';c.font='700 .6px '+FONT;c.fillText('+ Pfoten-Keks',ax,ay-.4);c.fillStyle='#ffd0e0';c.fillText('🐾',ax,ay+.6);}
@@ -1165,6 +1166,7 @@ function drawFris(c,nl){const t=REDUCED?0:T,X=KFRIS.cx,Y=KFRIS.cy,day=nl<.5;c.sa
  {const FY=30.6;for(const s2 of[-1,1]){c.strokeStyle='#fff';c.lineWidth=.45;for(const o of[-2.4,-1.1]){c.beginPath();c.moveTo(s2*44.8,3+o);c.lineTo(s2*44.8,FY+o);c.lineTo(s2*14,FY+o);c.stroke();}
    for(let k=0;k<=10;k++){const x=s2*(14+k*3.08);c.fillStyle='#fff';c.fillRect(x-.4,FY-3.2,.8,3.2);c.fillStyle=FRC.mi;c.beginPath();c.arc(x,FY-3.4,.5,0,TAU);c.fill();}}}
  for(const s of[-1,1]){const px=s*40.6,py=25.6;c.fillStyle=FRC.pk;c.beginPath();c.arc(px,py,2.6,0,TAU);c.fill();c.strokeStyle=FRC.pk2;c.lineWidth=.3;c.stroke();c.fillStyle='#4a2e18';c.beginPath();c.arc(px,py,2,0,TAU);c.fill();c.strokeStyle='#3f9b45';c.lineWidth=.55;for(let k=0;k<7;k++){const a=k/7*TAU+t*.2;c.beginPath();c.moveTo(px,py-2);c.quadraticCurveTo(px+Math.cos(a)*2,py-4+Math.sin(a)*1.4,px+Math.cos(a)*4,py-2.6+Math.sin(a)*2);c.stroke();}}
+ auFris(c);
  c.restore();}
 function auFris(c){const ax=-12,ay=11.6;c.strokeStyle=FRC.mi2;c.lineWidth=.4;c.beginPath();c.moveTo(ax-3,ay+3.4);c.lineTo(ax,ay-3.6);c.lineTo(ax+3,ay+3.4);c.stroke();c.fillStyle='#3a3a3a';c.beginPath();c.roundRect(ax-2.9,ay-3.8,5.8,5,.5);c.fill();c.strokeStyle=FRC.pk;c.lineWidth=.3;c.stroke();
  c.textAlign='center';c.fillStyle='#fff';c.font='800 .7px '+FONT;c.fillText('NEU',ax,ay-2.8);c.fillStyle='#ffd0e0';c.font='900 .78px '+FONT;{const w=c.measureText('Frisuren').width;if(w>4.8)c.font='900 '+(.78*4.8/w)+'px '+FONT;}c.fillText('Frisuren',ax,ay-1.8);
