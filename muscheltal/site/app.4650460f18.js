@@ -3368,7 +3368,7 @@ function drawAngelDeko(c,g){const t=REDUCED?0:T,P=(u,w)=>g.pt(u,w);
 function angelAt(wx,wy){if(cam.z*S<=5)return -1;for(const g of ANGELN){if(!g.v.open)continue;const fx=wx-g.s[0],fy=wy-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u>-4&&u<g.L+14&&Math.abs(w)<g.hw+4)return g.i;}return -1;}
 function angelUhr(ab){return ab?new Date(ab).toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'}):'';}
 /* 🎣 1.12.: Hinweis „alle 6 h je Angelstelle“ + nächste freie Stelle vorschlagen – sonst Countdown bis zum nächsten Fang */
-const ANGORT=['am Angelsteg der Haupt-Insel (Ostküste)','am Angelsteg der Kokos-Küste (Westküste)','am Tiefsee-Steg von Sunken Pearl','am Angelsteg der Weltenbaum-Insel'];
+const ANGORT=['am Angelsteg der Haupt-Insel','am Angelsteg der Kokos-Küste','am Tiefsee-Steg von Sunken Pearl','am Angelsteg der Weltenbaum-Insel'];
 function angelWeiter(ai){const AB=(MK.d&&MK.d.angelnAb)||{},jetzt=Date.now(),offen=i=>{const g=ANGELN[i];return !!(g&&g.v&&g.v.open!==false);};
  const frei=[0,1,2,3].filter(i=>i!==ai&&offen(i)&&!(AB[i]>jetzt));let h='<p class="angtip">🎣 An jeder Angelstelle kannst du alle 6 Stunden angeln.</p>';
  if(frei.length)h+='<p class="angnext">👉 Als Nächstes: '+ANGORT[frei[0]]+(frei.length>1?' oder '+ANGORT[frei[1]]:'')+' – dort beißt gerade etwas!</p>';
