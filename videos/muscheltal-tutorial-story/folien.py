@@ -43,6 +43,9 @@ CSS='''@font-face{font-family:L;src:url(../LilitaOne-Regular.woff2)}
 .cc i{font-style:normal;font-size:84px;line-height:1;width:100px;text-align:center}
 .cc b{display:block;font-size:52px;color:#123a5c;line-height:1.05}
 .cc span{display:block;font-family:system-ui,sans-serif;font-weight:800;font-size:36px;line-height:1.2;color:#2b5674;margin-top:6px}
+.wt{position:absolute;right:48px;top:1572px;display:flex;align-items:center;gap:10px;padding:10px 18px 12px 30px;border-radius:999px;background:#123a5c;color:#fff;font-size:42px;box-shadow:0 0 0 5px rgba(255,255,255,.8),0 10px 24px rgba(0,0,0,.25)}
+.wt i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:#ff4f7b;font-size:40px}
+.hero .wt{background:#ffd43b;color:#3a1150}
 .big{position:absolute;left:0;right:0;text-align:center;font-size:170px;line-height:1}
 '''
 LEAF='<div class="bg"></div><div class="leaf" style="left:-230px;top:-120px;transform:rotate(130deg)">🌿</div><div class="leaf" style="right:-240px;top:-60px;transform:scaleX(-1) rotate(130deg)">🌴</div><div class="leaf" style="left:-270px;bottom:-240px;transform:rotate(20deg)">🌴</div><div class="leaf" style="right:-260px;bottom:-260px;transform:scaleX(-1) rotate(20deg)">🌴</div>'
@@ -61,7 +64,7 @@ def phone(img,crop,top,maxw,maxh,rings=(),fingers=(),hands=()):
     return o
 def slide(n,badge,title,sub,body,subtop=None,cls=''):
     st=subtop or (430 if '<br>' not in title else 520)
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{cls}">{'<div class=bg></div><div class=ray></div>'+LEAF[len('<div class="bg"></div>'):] if cls else LEAF}<div class="cw"><div class="bd"><span>{badge}</span></div><div class="t">{title}</div><div class="s" style="top:{st}px">{sub}</div>{body}<div class="pn">{n+1}/10</div></div><div class="ft">🌐 muscheltal.de</div></body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{cls}">{'<div class=bg></div><div class=ray></div>'+LEAF[len('<div class="bg"></div>'):] if cls else LEAF}<div class="cw"><div class="bd"><span>{badge}</span></div><div class="t">{title}</div><div class="s" style="top:{st}px">{sub}</div>{body}<div class="pn">{n+1}/10</div></div><div class="ft">🌐 muscheltal.de</div>{'<div class="wt">Weiter <i>👉</i></div>' if n<9 else ''}</body></html>'
 F=[]
 F.append(slide(0,'🏆 TIKTOK-SENSATION','Das gab es auf<br>TikTok noch <em>NIE!</em>','Über <b>1.000 Follower</b> bauen zusammen<br>eine eigene Welt. Und <b>DU</b> bist Teil<br>von etwas <b>ganz Großem!</b> 🌍',
   phone('karte.png',(0,0,1170,1980),740,760,700)+'<div class="nx" style="top:1380px"><span>⚡ Tutorial starten 👉</span></div>',520,'hero'))
