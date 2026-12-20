@@ -2018,8 +2018,9 @@ const WBR=a=>1+.05*Math.sin(3*a+.7)+.03*Math.sin(5*a+2.1);/* leicht unregelmäß
 const wbIn=(x,y,m)=>{const lx=x-WBI.X,ly=y-WBI.Y,a=Math.atan2(ly/WBI.RY,lx/WBI.RX),r=WBR(a);return (lx/(WBI.RX*r-m))**2+(ly/(WBI.RY*r-m))**2<1;};
 const WBB={x:0,y:-2};/* Fuß des Baums (lokal) – dahinter (oben) bleibt ein freier Streifen für den Stamm */
 const WBP=[[-86,-4],[86,-4],[-58,52],[58,52],[30,40],[-30,40],[-70,-52],[70,-52]];/* Plätze A–H: noch leer, werden Stufe für Stufe freigeschaltet */
-let WBD=null;const wbD=()=>(MK.d&&MK.d.wb)||WBD;
-let WBT=0;function wbLaden(){WBT=Date.now();fetch('/api/muscheln?weltenbaum=1').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok)WBD=d;}).catch(()=>{});}/* 3.12. (Tempo): nur laden, wenn die Insel im Bild ist (höchstens alle 2 Min.) – angemeldete bekommen den Stand ohnehin mit */
+/* 20.12.: zuletzt gesehene Live-Werte (Weltenbaum, Sandburg, Ranglisten, Events, Forschung) auf dem Gerät merken – beim Öffnen sofort zeigen, danach frisch nachladen */const FZC=(()=>{try{return JSON.parse(localStorage.getItem('mt-fz')||'{}')||{};}catch(e){return{};}})();function fzSave(k,d){FZC[k]={t:Date.now(),d};try{localStorage.setItem('mt-fz',JSON.stringify(FZC));}catch(e){}}function fzGet(k){const x=FZC[k];return x&&Date.now()-x.t<864e5?x.d:null;}
+let WBD=fzGet('wb');const wbD=()=>(MK.d&&MK.d.wb)||WBD;
+let WBT=0;function wbLaden(){WBT=Date.now();fetch('/api/muscheln?weltenbaum=1').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok){WBD=d;fzSave('wb',d);}}).catch(()=>{});}/* 3.12. (Tempo): nur laden, wenn die Insel im Bild ist (höchstens alle 2 Min.) – angemeldete bekommen den Stand ohnehin mit */
 function wbBoden(c){const X=WBI.X,Y=WBI.Y,nl=nightLevel(),t=REDUCED?0:T,P=(m)=>{c.beginPath();for(let k=0;k<=72;k++){const a=k/72*TAU,r=WBR(a);c.lineTo(X+Math.cos(a)*(WBI.RX*r-m),Y+Math.sin(a)*(WBI.RY*r-m));}c.closePath();};
  c.save();c.fillStyle='rgba(255,255,255,.35)';P(-10);c.fill();c.fillStyle='#f3dca0';P(0);c.fill();c.fillStyle='#9fd77a';P(11);c.fill();
  c.fillStyle='rgba(60,120,40,.16)';for(let k=0;k<40;k++){const a=hash(k,971)*TAU,r=hash(k,972)*.85;const x=X+Math.cos(a)*WBI.RX*r,y=Y+Math.sin(a)*WBI.RY*r;c.beginPath();c.ellipse(x,y,2.2,1,0,0,TAU);c.fill();}
@@ -3239,10 +3240,11 @@ async function forschSeite(){const alt=FSC;if(alt)forschRender(alt);else popup('
 {const b=document.getElementById('forschbtn');if(b)b.onclick=forschSeite;}
 /* 20.12.: Events & Forschung auf der Startseite sofort zeigen: letzter Stand aus dem Speicher des Geräts, danach (früh, parallel) frisch vom Server */
 function forschMini(F){const m=document.getElementById('forschmini');if(F&&F.ok&&m){const S=F.stufen,i=forschStufe(F);m.textContent='🔬 Forschung: '+(i<S.length?fmt(F.gesamt)+' / '+fmt(S[i])+' Punkte':fmt(F.gesamt)+' Punkte · alles entdeckt!');const fb=document.getElementById('forschbar'),von=i?S[i-1]:0;if(fb)fb.style.width=(i>=S.length?100:Math.max(2,Math.round((F.gesamt-von)/(S[i]-von)*100)))+'%';}}
-(function(){let C=null;try{C=JSON.parse(localStorage.getItem('mt-fz')||'null');}catch(e){}
-const zeig=(W,F)=>{try{if(W&&W.ok)wzMini(W);}catch(e){}try{forschMini(F);}catch(e){}};
-nachStart(()=>{if(C&&Date.now()-(C.t||0)<864e5)zeig(C.W,C.F);
-Promise.all([fetch('/api/muscheln?wochenziele=1').then(r=>r.ok?r.json():null).catch(()=>null),fetch('/api/muscheln?forschung=1').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([W,F])=>{if(W&&W.ok&&!WZC)WZC=W;if(F&&F.ok&&!FSC)FSC=F;if(W&&W.ok||F&&F.ok){zeig(W,F);try{localStorage.setItem('mt-fz',JSON.stringify({t:Date.now(),W:W&&W.ok?W:(C&&C.W),F:F&&F.ok?F:(C&&C.F)}));}catch(e){}}});});})();
+(function(){const zeig=(W,F)=>{try{if(W&&W.ok)wzMini(W);}catch(e){}try{forschMini(F);}catch(e){}};
+nachStart(()=>{zeig(fzGet('W'),fzGet('F'));
+Promise.all([fetch('/api/muscheln?wochenziele=1').then(r=>r.ok?r.json():null).catch(()=>null),fetch('/api/muscheln?forschung=1').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([W,F])=>{if(W&&W.ok&&!WZC)WZC=W;if(F&&F.ok&&!FSC)FSC=F;if(W&&W.ok)fzSave('W',W);if(F&&F.ok)fzSave('F',F);if(W&&W.ok||F&&F.ok)zeig(W,F);});
+/* alles Weitere, was sich live ändert, im Hintergrund schon holen – damit Muschelpass und Ranglisten beim Öffnen sofort da sind */
+setTimeout(()=>{try{if(mkClaim()&&!MK.d)mkStand();}catch(e){}try{rangLaden();rangLadenE();lrLaden();sandLaden();}catch(e){}},900);});})();
 /* 🎯 10.12.: Wochenziele – gemeinsame Ziele für alle (Server zählt; neue Woche ab Montag 0 Uhr). Eigenes Menü, weitere Ziele kommen über insel.json → wochenziele */
 async function wzLaden(abholen){try{if(mkClaim()){const r=await mk('wochenziele',abholen?{abholen:1}:{});if(r&&r.ok)return r;}const r=await fetch('/api/muscheln?wochenziele=1',{cache:'no-store'});return r.ok?await r.json():null;}catch(e){return null;}}
 function wzRest(e){const ms=e-Date.now();if(ms<=0)return'';const h=Math.ceil(ms/36e5);return h>48?'⏳ endet in '+Math.ceil(ms/864e5)+' Tagen':h>1?'⏳ endet in '+h+' Stunden':'⏳ endet in weniger als 1 Stunde!';}
@@ -3288,8 +3290,8 @@ let STKL=0;setInterval(async()=>{if(WK.on&&istGast(WK.me)){for(const s of STK){i
 
 // ---------- 🏰 Sandburg (Strand nördlich der Strandvilla) · 🎣 Angelsteg (Ostküste) · 🎬 Freiluftkino (Kokos-Küste) ----------
 const SANDB=(()=>{const a=-2.95,[x,y]=polar(MAIN,a,coastAt(MAIN,a)+9);return{x,y};})();
-let SAND={n:0,flut:false};
-function sandLaden(){fetch('/api/muscheln?sand=1',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d)SAND={n:d.n|0,flut:!!d.flut};}).catch(()=>{});}
+let SAND=fzGet('sand')||{n:0,flut:false};
+function sandLaden(){fetch('/api/muscheln?sand=1',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){SAND={n:d.n|0,flut:!!d.flut};fzSave('sand',SAND);}}).catch(()=>{});}
 sandLaden();setInterval(()=>{if(!document.hidden)sandLaden();},120000);
 const SANDST=[1,8,20,40,70,110];
 const sandFlut=()=>{if(SAND.flut)return true;const d=berlin();return d.getDay()===0&&d.getHours()>=18;};
@@ -8490,7 +8492,7 @@ if(mkClaim())mkStand();
 
 // ================= Taler-Rangliste (Top 10 der verknüpften Namen nach Taler-Vermögen) =================
 const RANG={d:null,t:0};try{const c=JSON.parse(localStorage.getItem('mt-rang')||'null');if(c&&Date.now()-c.t<864e5){RANG.d=c.d;RANG.t=c.t;}}catch(e){}// zuletzt gesehene Rangliste sofort zeigen
-let RANGART='m';const RANGE={d:null,t:0};async function rangLadenE(){if(RANGE.d&&Date.now()-RANGE.t<60000)return RANGE.d;const c=mkClaim();try{const r=await fetch('/api/muscheln?erftop=1'+(c?'&name='+encodeURIComponent(c.n):''),{cache:'no-store'});if(r.ok){RANGE.d=await r.json();RANGE.t=Date.now();}}catch(e){}return RANGE.d;}
+let RANGART='m';const RANGE={d:fzGet('re'),t:0};async function rangLadenE(){if(RANGE.d&&Date.now()-RANGE.t<60000)return RANGE.d;const c=mkClaim();try{const r=await fetch('/api/muscheln?erftop=1'+(c?'&name='+encodeURIComponent(c.n):''),{cache:'no-store'});if(r.ok){RANGE.d=await r.json();RANGE.t=Date.now();fzSave('re',RANGE.d);}}catch(e){}return RANGE.d;}
 async function rangLaden(){if(RANG.d&&Date.now()-RANG.t<60000)return RANG.d;const c=mkClaim();try{const r=await fetch('/api/muscheln?top=1'+(c?'&name='+encodeURIComponent(c.n):''),{cache:'no-store'});if(r.ok){RANG.d=await r.json();RANG.t=Date.now();try{localStorage.setItem('mt-rang',JSON.stringify({t:RANG.t,d:RANG.d}));}catch(e){}}}catch(e){}return RANG.d;}
 /* 📈 Aufstieg in der Muschel- oder Erfolge-Rangliste → kurze Info (25.11.) */
 async function rangAufstieg(){const c=mkClaim();if(!c||document.hidden)return;let alt={};try{alt=JSON.parse(localStorage.getItem('mt-rangpl')||'{}');}catch(e){}if(alt.n!==c.n)alt={n:c.n};const neu={n:c.n},msg=[];
