@@ -413,6 +413,10 @@ async function allesZurueck(store) {
 // Ausgezogene (nicht mehr in der Bewohnerliste): einmal täglich wird ihr Name überall entfernt.
 // Persönliches (Beanspruchung, Kontobuch, Aufgaben, Erfolge) wird gelöscht; Spenden und Story-Boni der
 // Inselkasse bleiben mit gleichem Betrag erhalten, laufen aber unter einer zufälligen Kennung statt dem Namen.
+async function speerNeu(store) {// 20.12.: einmalig – wer beim Update schon 500 Punkte im Speer hat (ohne Zeit), spielt neu
+  const mk = "x/speerneu/1"; if (await store.get(mk)) return; await store.set(mk, String(Date.now()));
+  const w = spWoche(); for (const key of await liste(store, "x/spiel/" + w + "/schleuder/")) { try { const v = JSON.parse((await store.get(key)) || "null"); if (v && v.s >= 500 && !v.d) await store.delete(key); } catch (e) {} }
+}
 async function aufraeumen(store) {
   const mk = "x/aufraeumen/" + tag();
   if (await store.get(mk)) return;
@@ -492,7 +496,7 @@ async function nullen(store) {
 }
 function vorarbeit(store) {
   const t = tag();
-  if (VOR.tag !== t) VOR = { tag: t, p: (async () => { await umbenennen(store); await nullAlles(store); await nullen(store); await zuruecksetzen(store); await zurueckAuf(store); await freigeben(store); await aufraeumen(store); })().catch(() => { VOR.tag = ""; }) };
+  if (VOR.tag !== t) VOR = { tag: t, p: (async () => { await umbenennen(store); await nullAlles(store); await nullen(store); await zuruecksetzen(store); await zurueckAuf(store); await freigeben(store); await speerNeu(store); await aufraeumen(store); })().catch(() => { VOR.tag = ""; }) };
   /* 20.12.: Wartung blockiert Anfragen höchstens 6 s (läuft danach im Hintergrund weiter) */
   return Promise.race([VOR.p.then(() => ALLE_OK || allesZurueck(store)), new Promise(r => setTimeout(r, 6000))]).catch(() => {});
 }
