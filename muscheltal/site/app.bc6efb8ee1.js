@@ -6406,7 +6406,8 @@ function bootStrecke(g,h){/* seitlich ablegen (weg vom Ankunfts-Platz) und seitl
  const Q=best.Q,D=[0];for(let k=1;k<Q.length;k++)D.push(D[k-1]+Math.hypot(Q[k][0]-Q[k-1][0],Q[k][1]-Q[k-1][1]));return{Q,D,len:D[D.length-1]};}
 function bootAuf(S2,d){const {Q,D}=S2,mx=D[D.length-1];d=Math.max(0,Math.min(mx,d));
  const pt=dd=>{dd=Math.max(0,Math.min(mx,dd));let k=1;while(k<D.length-1&&D[k]<dd)k++;const u=(dd-D[k-1])/((D[k]-D[k-1])||1);return[Q[k-1][0]+(Q[k][0]-Q[k-1][0])*u,Q[k-1][1]+(Q[k][1]-Q[k-1][1])*u];};
- const p=pt(d);/* 17.12.: Kurs aus einem Stück Weg davor und dahinter (weiche Kurven, kein Ruckeln beim Anlegen/Ablegen) */const a=pt(d-14),b=pt(d+14);let ang=Math.atan2(b[1]-a[1],b[0]-a[0]);if(a[0]===b[0]&&a[1]===b[1]){const e=pt(Math.max(0,mx-1)),f=pt(mx);ang=Math.atan2(f[1]-e[1],f[0]-e[0]);}
+ /* 20.12.: Weg zusätzlich „ausgerundet“ (gleitender Mittelwert, an Anfang und Ende Fenster 0 → Liegeplatz bleibt exakt): Kurven wie bei einem echten Schiff, keine plötzliche Drehung */const sm=dd=>{dd=Math.max(0,Math.min(mx,dd));const W=Math.min(95,dd,mx-dd);if(W<1)return pt(dd);let x=0,y=0;for(let k=-8;k<=8;k++){const q=pt(dd+W*k/8);x+=q[0];y+=q[1];}return[x/17,y/17];};
+ const p=sm(d);/* 17.12.: Kurs aus einem Stück Weg davor und dahinter (weiche Kurven, kein Ruckeln beim Anlegen/Ablegen) */const a=sm(d-14),b=sm(d+14);let ang=Math.atan2(b[1]-a[1],b[0]-a[0]);{/* Kurs = Mittel der Fahrtrichtungen über ein langes Wegstück (an den Liegeplätzen Fenster 0 → exakte Richtung) */const H=Math.min(.12*mx,d,mx-d);if(H>=2){let sx=0,sy=0;for(let k=-10;k<=10;k++){const q0=sm(d+H*k/10-6),q1=sm(d+H*k/10+6),l=Math.hypot(q1[0]-q0[0],q1[1]-q0[1])||1;sx+=(q1[0]-q0[0])/l;sy+=(q1[1]-q0[1])/l;}if(sx||sy)ang=Math.atan2(sy,sx);}}if(a[0]===b[0]&&a[1]===b[1]){const e=pt(Math.max(0,mx-1)),f=pt(mx);ang=Math.atan2(f[1]-e[1],f[0]-e[0]);}
  return{x:p[0],y:p[1],ang};}
 /* Fährrouten (24.11.): einmal berechnen und merken; am Anleger schon vorab im Leerlauf, damit das Ablegen nicht hakt */
 const BOOTW=new Map();function bootWeg(g,h){const k=g.th+'>'+h.th;let r=BOOTW.get(k);if(!r){r=bootStrecke(g,h);BOOTW.set(k,r);}return r;}
@@ -6421,7 +6422,8 @@ function bootStart(g,h){const S2=bootWeg(g,h),dur=8000;/* Überfahrt immer ca. 8
 function bootBob(B,w0,w1){/* 19.12.: Wippen wie am Liegeplatz, weich ein-/ausgeblendet – kein Ruck beim Ablegen/Anlegen */const t=REDUCED?0:T;return Math.sin(t*1.1+B.g.a)*.35*w0+Math.sin(t*1.1+B.h.a+1.7)*.35*w1;}
 function bootSchritt(n){const B=BOOT;if(!B||B.blende)return;
  if(B.phase==='ein'){/* 19.12.: erst vom Steg an Deck gehen (ca. 0,7 s), dann ablegen */const u=Math.min(1,(n-B.t2)/700),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,p=bootAuf(B.S,0),r=-10,tx=p.x+Math.cos(p.ang)*r,ty=p.y+Math.sin(p.ang)*r-4.4,dx=tx-B.ax;B.x=p.x;B.y=p.y;B.ang=p.ang;B.bob=bootBob(B,1,0);WK.x=B.ax+dx*e;WK.y=B.ay+(ty-B.ay)*e;WK.moving=u<1;if(Math.abs(dx)>.5)WK.dir=dx>0?1:-1;WK.vert=Math.abs(ty-B.ay)>Math.abs(dx);if(u>=1){B.phase='hin';B.t0=n;}return;}
- if(B.phase==='hin'){const u=Math.min(1,(n-B.t0)/B.dur),e=u*u*u*(u*(u*6-15)+10),p=bootAuf(B.S,e*B.S.len);B.x=p.x;B.y=p.y;B.ang=p.ang;B.bob=bootBob(B,Math.max(0,1-u/.12),Math.max(0,(u-.88)/.12));
+ if(B.phase==='hin'){const u=Math.min(1,(n-B.t0)/B.dur),e=u*u*u*(u*(u*6-15)+10),p=bootAuf(B.S,e*B.S.len);B.x=p.x;B.y=p.y;
+  B.ang=p.ang;B.bob=bootBob(B,Math.max(0,1-u/.12),Math.max(0,(u-.88)/.12));
   const r=-10,dx=Math.cos(B.ang)*r,dy=Math.sin(B.ang)*r;WK.x=B.x+dx;WK.y=B.y+dy-4.4;WK.moving=false;WK.dir=Math.cos(B.ang)>=0?1:-1;WK.vert=false;
   if(u>=1){const [hx,hy]=stegKopf(B.h);const q=mkNah(hx,hy-4.4,{});B.phase='aus';B.t2=n;B.ax=WK.x;B.ay=WK.y;B.q=q;}}
  else if(B.phase==='aus'){B.bob=bootBob(B,0,1);/* vom Deck in ca. 0,7 s auf den Steg gehen (kein Sprung) */const u=Math.min(1,(n-B.t2)/700),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,q=B.q,dx=q.x-B.ax;WK.x=B.ax+dx*e;WK.y=B.ay+(q.y-B.ay)*e;WK.moving=u<1;if(Math.abs(dx)>.5)WK.dir=dx>0?1:-1;WK.vert=Math.abs(q.y-B.ay)>Math.abs(dx);
