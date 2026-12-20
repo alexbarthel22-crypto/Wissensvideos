@@ -7033,7 +7033,7 @@ function drawWalker(c,z){if(!WK.on)return;const L=WK.L,x=WK.x,y=WK.y;
  walkerFig(c,1);if(!tierHinten)tierZeichnen(c);
  signOver(c,x,y,nightLevel());
  /* Perspektive: Passanten, die weiter vorne stehen (Füße tiefer) und die eigene Figur überlappen, wieder davor zeichnen */
- if(FIGS.length){const tn=nightLevel();drawMover.re=1;try{for(const [w,fx,fy,dir,vert,mode] of FIGS){if(fy<=y+.3||fy-y>16||Math.abs(fx-x)>12)continue;tintDraw(c,tn,fx-7,fy-15,fx+7,fy+6.5,o=>drawMover(o,{...w,noOcc:1},fx,fy,dir,vert,mode));}}finally{drawMover.re=0;}}
+ if(FIGS.length){const tn=nightLevel();drawMover.re=1;try{for(const [w,fx,fy,dir,vert,mode] of FIGS){if(fy<=y+.02||fy-y>16||Math.abs(fx-x)>12)continue;tintDraw(c,tn,fx-7,fy-15,fx+7,fy+6.5,o=>drawMover(o,{...w,noOcc:1},fx,fy,dir,vert,mode));}}finally{drawMover.re=0;}}
  try{crewFront(c,x,y,nightLevel());}catch(e){}
  // vor einer Theke: eigenes Namensschild unter die Füße, damit es keine Gesichter des Teams dahinter verdeckt
  const vorTheke=TAPS.some(t=>t[2]&&t[2].ort&&t[2]!==WK.me&&Math.abs(t[0]-x)<13&&t[1]<y-1&&t[1]>y-18);
