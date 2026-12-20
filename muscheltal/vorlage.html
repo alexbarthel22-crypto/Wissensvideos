@@ -93,6 +93,13 @@ section>h2{font-size:28px;margin-bottom:14px}
 @keyframes mkgl{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.0)}50%{box-shadow:0 0 12px 4px rgba(255,200,40,.85)}}@keyframes mksh{to{background-position:-200% 0}}@keyframes mktw{0%,100%{opacity:.2;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
 .mkcard{position:relative}.mkcard.glow{animation:mkgl 1.6s ease-in-out infinite;background:linear-gradient(90deg,#fff,#fff6d6,#fff);}.mkcard.glow small{color:#c47a00}
 .mkcard .mkct b:only-child{font-size:18px}
+.mkcard{background:linear-gradient(135deg,#fffbea 0%,#ffe8a1 55%,#ffd45c 100%)!important;gap:14px!important;padding:10px 16px!important;overflow:hidden}
+.mkcard:before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-120%);animation:mkshine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes mkshine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.mkcard .mkci{font-size:44px;filter:drop-shadow(0 2px 0 #0003);flex:none}
+.mkcard .mkct{position:relative}.mkcard .mkl{display:block;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a5a00}
+.mkcard .mkn{font-size:30px!important;line-height:1.05;letter-spacing:.01em}.mkcard .mkab{display:block;font-size:12px;font-weight:800;color:#a85a00;margin-top:1px}
+@media(prefers-reduced-motion:reduce){.mkcard:before{animation:none}}
 @media(prefers-reduced-motion:reduce){.mkglow,.mkcard.glow,.mkglow:after,.mkcard.glow:after{animation:none}}
 .mpc{position:relative;width:100%;max-width:420px;max-height:92vh;overflow:auto;background:var(--sand);border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:18px}
 .mpc h2{margin:0 0 10px;font-size:24px}
@@ -7818,7 +7825,7 @@ async function mkSperre(){if(mkClaim())return false;const p=mkWer();mkZu();rangZ
 function mkCard(){let e=$('mkcard');const me=mkMe();if(!me||!MK.d||!(WK.on?WK.me===me:sel===me)){if(e)e.hidden=true;return;}
  if(!e){e=document.createElement('a');e.id='mkcard';e.href='#';e.className='mkcard';document.querySelector('.walkbar').after(e);e.onclick=ev=>{ev.preventDefault();mkSeite();};}
  const d=MK.d,offen=MK.quests?MK.quests.length-(d.questsDone||[]).length:null,ab=d.serie&&!d.serie.abgeholt;
- e.hidden=false;e.classList.toggle('glow',!!ab);e.innerHTML='<span class="mkci"><span class="mtc"></span></span><span class="mkct"><b>Deine Muschel-Taler: '+fmt(d.stand)+'&nbsp;🐚</b>'+(ab?'<small>✨ '+(d.serie.betrag+((mkJob(me)||{}).z||0))+'&nbsp;🐚 abholbar</small>':'')+'</span><b class="mkcg">→</b>';}
+ e.hidden=false;e.classList.toggle('glow',!!ab);e.innerHTML='<span class="mkci"><span class="mtc"></span></span><span class="mkct"><small class="mkl">Deine Muschel-Taler</small><b class="mkn">'+fmt(d.stand)+'</b>'+(ab?'<small class="mkab">✨ '+(d.serie.betrag+((mkJob(me)||{}).z||0))+'&nbsp;🐚 abholbar</small>':'')+'</span>';}
 
 /* 19.12.: Gäste (ohne verknüpften Namen) sehen den Shop und alle Angebote – kaufen/entsperren geht erst nach dem Verknüpfen */
 function shopGast(){$('mp').hidden=true;$('pg').hidden=true;let e=$('mkpage');if(!e){e=document.createElement('div');e.id='mkpage';e.className='mkpage';document.body.appendChild(e);}

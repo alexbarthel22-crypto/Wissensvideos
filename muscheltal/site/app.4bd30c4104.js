@@ -7185,7 +7185,7 @@ async function mkSperre(){if(mkClaim())return false;const p=mkWer();mkZu();rangZ
 function mkCard(){let e=$('mkcard');const me=mkMe();if(!me||!MK.d||!(WK.on?WK.me===me:sel===me)){if(e)e.hidden=true;return;}
  if(!e){e=document.createElement('a');e.id='mkcard';e.href='#';e.className='mkcard';document.querySelector('.walkbar').after(e);e.onclick=ev=>{ev.preventDefault();mkSeite();};}
  const d=MK.d,offen=MK.quests?MK.quests.length-(d.questsDone||[]).length:null,ab=d.serie&&!d.serie.abgeholt;
- e.hidden=false;e.classList.toggle('glow',!!ab);e.innerHTML='<span class="mkci"><span class="mtc"></span></span><span class="mkct"><b>Deine Muschel-Taler: '+fmt(d.stand)+'&nbsp;🐚</b>'+(ab?'<small>✨ '+(d.serie.betrag+((mkJob(me)||{}).z||0))+'&nbsp;🐚 abholbar</small>':'')+'</span><b class="mkcg">→</b>';}
+ e.hidden=false;e.classList.toggle('glow',!!ab);e.innerHTML='<span class="mkci"><span class="mtc"></span></span><span class="mkct"><small class="mkl">Deine Muschel-Taler</small><b class="mkn">'+fmt(d.stand)+'</b>'+(ab?'<small class="mkab">✨ '+(d.serie.betrag+((mkJob(me)||{}).z||0))+'&nbsp;🐚 abholbar</small>':'')+'</span>';}
 
 /* 19.12.: Gäste (ohne verknüpften Namen) sehen den Shop und alle Angebote – kaufen/entsperren geht erst nach dem Verknüpfen */
 function shopGast(){$('mp').hidden=true;$('pg').hidden=true;let e=$('mkpage');if(!e){e=document.createElement('div');e.id='mkpage';e.className='mkpage';document.body.appendChild(e);}
