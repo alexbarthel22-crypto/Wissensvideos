@@ -683,7 +683,7 @@ export default async (req) => {
     const offen = tierheimOffen();
     return json({ tag: tag(), offen, ids: offen ? await tierAngebot(store, tag()) : [], weg: [], bis: bisMitternacht(), ab: TIERHEIM_AB });
   }
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify(await ausruestungAlle(store)), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("einladungen")) {
     // Liste der angerechneten Einladungen (für die Nachbarschaft beim nächsten Listen-Update)
     const L = [];
@@ -1424,10 +1424,11 @@ export default async (req) => {
     const id = String(d.id || ""); if (!SHOP.items[id] || SHOP.items[id][0] !== "tier" || !besitz(await buch(store, nm)).includes(id)) return json({ ok: false, grund: "item" });
     const name = String(d.tname || "").normalize("NFC").replace(/\s+/g, " ").trim();
     const tk = "x/tname/" + nm; let T0 = {}; try { T0 = JSON.parse((await store.get(tk)) || "{}"); } catch (e) {}
-    if (!name) { delete T0[id]; await store.set(tk, JSON.stringify(T0)); return json({ ok: true, name: "" }); }
+    const pub = async () => { let G = {}; try { G = JSON.parse((await store.get("x/tnamen")) || "{}"); } catch (e) {} if (Object.keys(T0).length) G[nm] = T0; else delete G[nm]; await store.set("x/tnamen", JSON.stringify(G)); };// öffentlich: andere sehen den Namen beim Haustier von Passanten
+    if (!name) { delete T0[id]; await store.set(tk, JSON.stringify(T0)); await pub(); return json({ ok: true, name: "" }); }
     if (name.length > 16 || !/^[\p{L}\p{N} .'\-!?]+$/u.test(name)) return json({ ok: false, grund: "zeichen" });
     if (unerlaubt(name)) return json({ ok: false, grund: "wort" });
-    T0[id] = name; await store.set(tk, JSON.stringify(T0)); return json({ ok: true, name });
+    T0[id] = name; await store.set(tk, JSON.stringify(T0)); await pub(); return json({ ok: true, name });
   }
   if (act === "anlegen") {
     // Slot belegen (id) oder leeren (id = null); nur eigene Items
