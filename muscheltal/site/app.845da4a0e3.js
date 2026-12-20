@@ -3622,7 +3622,7 @@ function terminTap(r){if(r.tm==='wochenmarkt'){const [em,name,,items,txt]=WMARKT
 const KOKX_F={perlmutt:'#f3d9e8',gold:'#e8b84a',sterne:'#2a3a7a',diamant:'#bfefff'};
 function coco(c,q,x,y,px,wet,snow,A){if(q.gold){cocoGold(c,q,x,y,px,wet,snow);return;}
  c.fillStyle='rgba(30,60,20,.28)';c.beginPath();c.ellipse(x+2,y+7,10,3,0,0,TAU);c.fill();
- const g=c.createRadialGradient(x-3,y-5,1,x,y-1,10);if(A&&A.dach){const f=KOKX_F[A.dach]||A.dach;g.addColorStop(0,shade(f,.18));g.addColorStop(1,shade(f,-.4));}else{g.addColorStop(0,wet?'#7a4c26':'#9a6332');g.addColorStop(1,wet?'#3e2410':'#5a3418');}c.fillStyle=g;
+ const g=c.createRadialGradient(x-3,y-5,1,x,y-1,10);if(A&&A.dach){const f=KOKX_F[A.dach]||(A.dach==='polarlicht'?hsl2hex(polH(0)):DACHX[A.dach]?DACHX[A.dach][1]:A.dach),f2=A.dach==='polarlicht'?hsl2hex(polH(3)):f;g.addColorStop(0,shade(f,.18));g.addColorStop(1,shade(f2,-.4));}else{g.addColorStop(0,wet?'#7a4c26':'#9a6332');g.addColorStop(1,wet?'#3e2410':'#5a3418');}c.fillStyle=g;
  c.beginPath();c.ellipse(x,y-1,9,8.4,0,0,TAU);c.fill();
  if(px>14){c.strokeStyle='rgba(200,150,90,.45)';c.lineWidth=.35;c.beginPath();for(let k=0;k<14;k++){const a=k/14*TAU+q.nr,r0=4+hash(q.nr,k)*4;c.moveTo(x+Math.cos(a)*r0,y-1+Math.sin(a)*r0*.93);c.lineTo(x+Math.cos(a+.25)*(r0+1.6),y-1+Math.sin(a+.25)*(r0+1.6)*.93);}c.stroke();}
  c.fillStyle='#2e1a0c';for(const [dx,dy] of [[-1.6,-6.2],[1.6,-6.2],[0,-4.4]]){c.beginPath();c.arc(x+dx,y+dy,.75,0,TAU);c.fill();}
@@ -4497,6 +4497,7 @@ function petFB(c,a,back){const s=a.sz,sp=a.sp,mv=a.pause<=0,t=T+a.ph,cat=a.cat,s
    c.fillStyle=cat?'#fff':'#1d1410';c.beginPath();c.ellipse(ex,ey,rr,rr*1.12,0,0,TAU);c.fill();c.fillStyle=ec;c.beginPath();c.ellipse(ex,ey+.02,rr*(cat?.85:.72),rr*(cat?.98:.8),0,0,TAU);c.fill();
    c.fillStyle='#0d0d10';c.beginPath();c.ellipse(ex,ey+.04,cat?rr*.32:rr*.48,rr*(cat?.8:.58),0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ex+rr*.32,ey-rr*.4,rr*.32,0,TAU);c.fill();c.beginPath();c.arc(ex-rr*.25,ey+rr*.38,rr*.14,0,TAU);c.fill();}}
  c.restore();c.restore();}
+function polH(k){return(165+(Math.sin((REDUCED?0:T)*.9+k*.8)+1)/2*125)|0;}function hsl2hex(h){const s=.85,l=.62,a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12,v=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(255*v).toString(16).padStart(2,'0');};return'#'+f(0)+f(8)+f(4);}
 function shade(h,f){if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=x=>Math.max(0,Math.min(255,Math.round(f<0?x*(1+f):x+(255-x)*f)));return'#'+((1<<24)|(m(r)<<16)|(m(g)<<8)|m(b)).toString(16).slice(1);}
 // Kindchenschema: großer runder Kopf, große glänzende Augen, kurze Beinchen, runder Körper. Alle Fellmuster werden auf Körper/Kopf/Schwanz begrenzt (Clip), nichts ragt ins Leere.
 // Schlappohr als deutliche Ohrform: oben am Kopf angesetzt, hängt als Lappen herunter, mit Kontur und Innenfalte
