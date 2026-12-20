@@ -8,13 +8,13 @@ import { SHOP } from "../lib/shop.mjs";
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
 export const PAKETE = {
-  p150: { cent: 199, muscheln: 120 },// 20.12.: alle Pakete +20 % Muschel-Taler
-  p250: { cent: 299, muscheln: 192 },
-  p450: { cent: 499, muscheln: 336 },
-  p800: { cent: 799, muscheln: 576 },
-  p1100: { cent: 999, muscheln: 756 },
-  p1750: { cent: 1499, muscheln: 1200 },
-  start: { cent: 399, muscheln: 360, einmal: true },// Startangebot: nur einmal je Name
+  p150: { cent: 199, muscheln: 110 },// 20.12.: alle Pakete +10 % Muschel-Taler (auf volle 10 gerundet)
+  p250: { cent: 299, muscheln: 180 },
+  p450: { cent: 499, muscheln: 310 },
+  p800: { cent: 799, muscheln: 530 },
+  p1100: { cent: 999, muscheln: 690 },
+  p1750: { cent: 1499, muscheln: 1100 },
+  start: { cent: 399, muscheln: 330, einmal: true },// Startangebot: nur einmal je Name
 };
 // alte Mengen (vor dem 20.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
 export const PAKETE_ALT = { p150: 100, p250: 160, p450: 280, p800: 480, p1100: 630, p1750: 1000, start: 300 };
