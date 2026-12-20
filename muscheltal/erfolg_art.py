@@ -136,15 +136,22 @@ EXTRA = {
 }
 for _i,(_k,_r) in enumerate([('BOTSCHAFTER1','I'),('BOTSCHAFTER2','II'),('BOTSCHAFTER3','III'),('BOTSCHAFTER4','IV'),('BOTSCHAFTER5','V')]):
     A[_k] = A['BOTSCHAFTER'].replace('</g></svg>', '<circle cx="51" cy="51" r="11" fill="#1f8a6a"/>' + T(51, 56, _r, 12 if len(_r) < 3 else 10) + '</g></svg>', 1)
+A['STARTHILFE']=S('<circle cx="22" cy="20" r="8" fill="#fff"/><circle cx="44" cy="22" r="7" fill="#ffd7a0"/><path d="M8 52q0-15 14-15t14 15z" fill="#ff86a8"/><path d="M30 54q0-13 14-13t14 13z" fill="#cfe8ff"/><path d="M26 30l6 4 6-4" fill="none"/>')
+A['GIESSER']=S('<path d="M14 26h26v22a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#7fd1ff"/><path d="M40 32l14-8v10l-14 4" fill="#7fd1ff"/><path d="M14 30q-8 0-8 8t8 8" fill="none"/><path d="M50 40v4M54 44v4M46 44v4" stroke="#4fb3e8"/><path d="M20 20h14" fill="none"/>')
+for _i,(_k,_r) in enumerate([('STARTHILFE1','I'),('STARTHILFE2','II'),('STARTHILFE3','III')]):
+    A[_k] = A['STARTHILFE'].replace('</g></svg>', '<circle cx="51" cy="51" r="11" fill="#e0468a"/>' + T(51, 56, _r, 12 if len(_r) < 3 else 10) + '</g></svg>', 1)
+for _i,(_k,_r) in enumerate([('GIESSER1','I'),('GIESSER2','II'),('GIESSER3','III')]):
+    A[_k] = A['GIESSER'].replace('</g></svg>', '<circle cx="51" cy="51" r="11" fill="#2f9a4a"/>' + T(51, 56, _r, 12 if len(_r) < 3 else 10) + '</g></svg>', 1)
+A['FORSCHALL']=S('<circle cx="28" cy="28" r="14" fill="#cfe8ff"/><path d="M38 38l16 16" stroke-width="5" fill="none"/><path d="M28 20l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#ffd23f"/>')
 for _k, _x in EXTRA.items():
     A[_k] = A[_k].replace('</g></svg>', _x + '</g></svg>', 1)
 
 # ---------- Medaille wie die Gründer-Münze: Metallrand je Kategorie, heller Innenkreis, Glanz + Funkeln ----------
 KAT = {
- 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT WETTERNERD FRUEHVOGEL LABORRATTE'),
+ 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'GIESSER GIESSER1 GIESSER2 GIESSER3 TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT WETTERNERD FRUEHVOGEL LABORRATTE'),
  'blau':   ('#3a8ee0','#d4e8ff','#164f8a', 'SEEBAER PENDLER PIZZA BRUCH PETRI FRUEHANGEL STURMFANG DEJAVU MEISTERANGLER ANGELMARA RIESENFANG'),
- 'lila':   ('#9b4dca','#eedcff','#4f1f78', 'ALLROUNDER REKORD DUELLANT DUELLSERIE RACHE WOCHENSIEGER QUIZFUCHS SUNSETFAN STRANDYOGI TURNIERGAST NACHTSCHW EVENTPROFI'),
- 'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'NACHBAR NACHBARCHECK FREUNDE7 FREUNDE30 SPENDABEL GEBBOTE1 GEBBOTE3 GEBBOTE5 GEBBOTE10 GEBBOTE25 SHOPPER1 SHOPPER2 SHOPPER3 SHOPPER4 SHOPPER5 KLOPF DETEKTIV HERZ BOTSCHAFTER BOTSCHAFTER1 BOTSCHAFTER2 BOTSCHAFTER3 BOTSCHAFTER4 BOTSCHAFTER5 LIVE TIERFREUND FREUND GROSSHERZ'),
+ 'lila':   ('#9b4dca','#eedcff','#4f1f78', 'FORSCHALL ALLROUNDER REKORD DUELLANT DUELLSERIE RACHE WOCHENSIEGER QUIZFUCHS SUNSETFAN STRANDYOGI TURNIERGAST NACHTSCHW EVENTPROFI'),
+ 'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'STARTHILFE STARTHILFE1 STARTHILFE2 STARTHILFE3 NACHBAR NACHBARCHECK FREUNDE7 FREUNDE30 SPENDABEL GEBBOTE1 GEBBOTE3 GEBBOTE5 GEBBOTE10 GEBBOTE25 SHOPPER1 SHOPPER2 SHOPPER3 SHOPPER4 SHOPPER5 KLOPF DETEKTIV HERZ BOTSCHAFTER BOTSCHAFTER1 BOTSCHAFTER2 BOTSCHAFTER3 BOTSCHAFTER4 BOTSCHAFTER5 LIVE TIERFREUND FREUND GROSSHERZ'),
  'orange': ('#ff8a2f','#ffe4c8','#a34a0a', 'BAECKER1 BAECKER2 BAECKER3 BAECKER4 BAECKER5 TORTENFAN NASCHKATZE NASCHDEALER TAGWERK AUFG10 AUFG100 AUFG500 KLUG TAG7 TAG30 TAG100 TAG365'),
 }
 def _farbe(k):
