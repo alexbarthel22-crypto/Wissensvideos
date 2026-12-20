@@ -12,6 +12,7 @@ import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
 import { SHOP } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
+import { unerlaubt } from "../lib/wortfilter.mjs";
 
 // Schlüssel gilt: der vom Beanspruchen (h) oder einer aus einer Anmeldung mit Name + PIN (hs, höchstens 5 Geräte)
 const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includes(h)));
@@ -1419,6 +1420,15 @@ export default async (req) => {
     const stand = B.reduce((s2, e) => s2 + e.a, 0) + erloes;
     return json({ ok: true, erloes, stand, inv: besitz([...B, { art: "verkauf", id: "0000000000000-" + id, a: erloes }]), aus: a });
   }
+  if (act === "tiername") {// 🐾 20.12.: Spitzname für ein gekauftes Haustier (mit Schimpfwortfilter)
+    const id = String(d.id || ""); if (!SHOP.items[id] || SHOP.items[id][0] !== "tier" || !besitz(await buch(store, nm)).includes(id)) return json({ ok: false, grund: "item" });
+    const name = String(d.tname || "").normalize("NFC").replace(/\s+/g, " ").trim();
+    const tk = "x/tname/" + nm; let T0 = {}; try { T0 = JSON.parse((await store.get(tk)) || "{}"); } catch (e) {}
+    if (!name) { delete T0[id]; await store.set(tk, JSON.stringify(T0)); return json({ ok: true, name: "" }); }
+    if (name.length > 16 || !/^[\p{L}\p{N} .'\-!?]+$/u.test(name)) return json({ ok: false, grund: "zeichen" });
+    if (unerlaubt(name)) return json({ ok: false, grund: "wort" });
+    T0[id] = name; await store.set(tk, JSON.stringify(T0)); return json({ ok: true, name });
+  }
   if (act === "anlegen") {
     // Slot belegen (id) oder leeren (id = null); nur eigene Items
     const slot = String(d.slot || ""), id = d.id ? String(d.id) : null;
@@ -1473,7 +1483,7 @@ export default async (req) => {
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: (await tfStunde(store, nm)).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}")
+      freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: (await tfStunde(store, nm)).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse((await store.get("x/tname/" + nm)) || "{}")
     }), nm, String(d.token || ""));
   }
   return json({ fehler: "Aktion" }, 400);
