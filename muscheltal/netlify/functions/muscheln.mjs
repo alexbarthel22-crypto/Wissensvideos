@@ -1521,6 +1521,16 @@ export default async (req) => {
     try { if (id && SHOP.items[id][0] === "frisur") { await store.set("x/frisurtrug/" + nm + "/" + id, "1"); if ((await liste(store, "x/frisurtrug/" + nm + "/")).length >= 5 && (await erfGib("TYPWECHSEL"))) erfNeu.push("TYPWECHSEL"); } } catch (e) {}
     return json({ ok: true, aus: a, erfNeu });
   }
+  // 21.12.: Selbstheilung – wer einen Schild-Code eingelöst hat, aber kein gespeichertes Namensschild hat (Code vor dem Update eingelöst), bekommt es nachgetragen
+  if (act === "stand") {
+    try {
+      for (const c of CODES) if (c.schild) {
+        if (!(await store.list({ prefix: "b/" + nm + "/code/" + c.code + "/" })).blobs.length) continue;
+        let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {}
+        if (!G[nm]) { G[nm] = c.schild; await store.set("x/nschild", JSON.stringify(G)); }
+      }
+    } catch (e) {}
+  }
   if (act === "stand") {
     // Alles Unabhängige gleichzeitig laden (deutlich schneller als nacheinander)
     const [einlL, live, likeL, klopfL, geschL, nachbar, premRoh, startRoh, stkL, fisL, sandRoh, ausRoh, fcmL] = await Promise.all([
