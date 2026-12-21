@@ -1,0 +1,7 @@
+{"video":"renders/muscheltal-tag1-ueberrannt.mp4","bg":1.0,"pill":"🏝️ TAG 1 · MUSCHEL-TAL","titel":["DIE INSEL WURDE","ÜBERRANNT!"],
+ "kacheln":[
+  {"t":17.8,"crop":[90,290,900,620],"label":"🏆 Wer führt?"},
+  {"t":28.4,"crop":[200,840,680,520],"label":"🦫 Capybaras!"},
+  {"t":33.0,"crop":[180,950,720,560],"label":"🥐 Job + Gehalt"},
+  {"t":43.6,"crop":[80,640,920,560],"label":"🔑 Geheimcode","blur":true}],
+ "fuss":"🌐 muscheltal.de"}

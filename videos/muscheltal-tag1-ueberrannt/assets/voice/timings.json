@@ -1,0 +1,1386 @@
+{
+ "duration": 56.33,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L0a",
+   "words": [
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.915
+    },
+    {
+     "display": "wurde",
+     "spoken": "wurde",
+     "color": null,
+     "group": 0,
+     "start": 0.915,
+     "end": 1.507
+    },
+    {
+     "display": "ÜBERRANNT!",
+     "spoken": "ÜBERRANNT!",
+     "color": null,
+     "group": 0,
+     "start": 1.507,
+     "end": 2.411
+    }
+   ],
+   "spoken": "[shouting] Muschel-Tal wurde ÜBERRANNT!",
+   "start": 0.0,
+   "end": 2.411
+  },
+  {
+   "scene": "s01",
+   "id": "L0b",
+   "words": [
+    {
+     "display": "Einen",
+     "spoken": "Einen",
+     "color": null,
+     "group": 0,
+     "start": 2.607,
+     "end": 3.03
+    },
+    {
+     "display": "Tag",
+     "spoken": "Tag",
+     "color": null,
+     "group": 0,
+     "start": 3.03,
+     "end": 3.246
+    },
+    {
+     "display": "nach",
+     "spoken": "nach",
+     "color": null,
+     "group": 0,
+     "start": 3.246,
+     "end": 3.469
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 0,
+     "start": 3.469,
+     "end": 3.684
+    },
+    {
+     "display": "Start",
+     "spoken": "Start",
+     "color": null,
+     "group": 0,
+     "start": 3.684,
+     "end": 3.915
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 3.915,
+     "end": 4.107
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 4.241,
+     "end": 4.458
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 4.458,
+     "end": 4.675
+    },
+    {
+     "display": "passiert!",
+     "spoken": "passiert!",
+     "color": null,
+     "group": 0,
+     "start": 4.675,
+     "end": 5.125
+    }
+   ],
+   "spoken": "[excited] Einen Tag nach dem Start – das ist passiert!",
+   "start": 2.607,
+   "end": 5.125
+  },
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 5.321,
+     "end": 5.503
+    },
+    {
+     "display": "allen",
+     "spoken": "allen",
+     "color": null,
+     "group": 0,
+     "start": 5.503,
+     "end": 5.859
+    },
+    {
+     "display": "Inseln",
+     "spoken": "Inseln",
+     "color": null,
+     "group": 0,
+     "start": 5.859,
+     "end": 6.222
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 6.222,
+     "end": 6.41
+    },
+    {
+     "display": "geangelt,",
+     "spoken": "geangelt,",
+     "color": null,
+     "group": 0,
+     "start": 6.41,
+     "end": 6.786
+    },
+    {
+     "display": "gesammelt,",
+     "spoken": "gesammelt,",
+     "color": null,
+     "group": 0,
+     "start": 6.893,
+     "end": 7.393
+    },
+    {
+     "display": "gelaufen",
+     "spoken": "gelaufen",
+     "color": null,
+     "group": 0,
+     "start": 7.527,
+     "end": 8.1
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 8.1,
+     "end": 8.293
+    },
+    {
+     "display": "gefeiert",
+     "spoken": "gefeiert",
+     "color": null,
+     "group": 0,
+     "start": 8.293,
+     "end": 8.694
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 8.694,
+     "end": 8.866
+    },
+    {
+     "display": "überall",
+     "spoken": "überall",
+     "color": null,
+     "group": 0,
+     "start": 9.0,
+     "end": 9.571
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 9.571,
+     "end": 9.766
+    },
+    {
+     "display": "richtig",
+     "spoken": "richtig",
+     "color": null,
+     "group": 0,
+     "start": 9.766,
+     "end": 10.163
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 0,
+     "start": 10.163,
+     "end": 10.359
+    },
+    {
+     "display": "los!",
+     "spoken": "los!",
+     "color": null,
+     "group": 0,
+     "start": 10.359,
+     "end": 10.554
+    }
+   ],
+   "spoken": "Auf allen Inseln wird geangelt, gesammelt, gelaufen und gefeiert – überall ist richtig was los!",
+   "start": 5.321,
+   "end": 10.554
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 10.75,
+     "end": 10.906
+    },
+    {
+     "display": "jeder",
+     "spoken": "jeder",
+     "color": null,
+     "group": 0,
+     "start": 10.906,
+     "end": 11.213
+    },
+    {
+     "display": "will",
+     "spoken": "will",
+     "color": null,
+     "group": 0,
+     "start": 11.213,
+     "end": 11.376
+    },
+    {
+     "display": "nach",
+     "spoken": "nach",
+     "color": null,
+     "group": 0,
+     "start": 11.376,
+     "end": 11.537
+    },
+    {
+     "display": "oben:",
+     "spoken": "oben:",
+     "color": null,
+     "group": 0,
+     "start": 11.537,
+     "end": 11.839
+    },
+    {
+     "display": "In",
+     "spoken": "In",
+     "color": null,
+     "group": 0,
+     "start": 11.973,
+     "end": 12.16
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 12.16,
+     "end": 12.354
+    },
+    {
+     "display": "Taler-Rangliste",
+     "spoken": "Taler-Rangliste",
+     "color": null,
+     "group": 0,
+     "start": 12.354,
+     "end": 13.314
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 13.314,
+     "end": 13.507
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 13.507,
+     "end": 13.701
+    },
+    {
+     "display": "Erfolge-Rangliste",
+     "spoken": "Erfolge-Rangliste",
+     "color": null,
+     "group": 0,
+     "start": 13.701,
+     "end": 14.848
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 14.848,
+     "end": 15.048
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 15.048,
+     "end": 15.256
+    },
+    {
+     "display": "hart",
+     "spoken": "hart",
+     "color": null,
+     "group": 0,
+     "start": 15.256,
+     "end": 15.456
+    },
+    {
+     "display": "gekämpft!",
+     "spoken": "gekämpft!",
+     "color": null,
+     "group": 0,
+     "start": 15.456,
+     "end": 15.857
+    }
+   ],
+   "spoken": "Und jeder will nach oben: In der Taler-Rangliste und der Erfolge-Rangliste wird schon hart gekämpft!",
+   "start": 10.75,
+   "end": 15.857
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Ganz",
+     "spoken": "Ganz",
+     "color": null,
+     "group": 0,
+     "start": 16.054,
+     "end": 16.232
+    },
+    {
+     "display": "vorne",
+     "spoken": "vorne",
+     "color": null,
+     "group": 0,
+     "start": 16.232,
+     "end": 16.57
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 16.57,
+     "end": 16.736
+    },
+    {
+     "display": "beiden:",
+     "spoken": "beiden:",
+     "color": null,
+     "group": 0,
+     "start": 16.736,
+     "end": 17.08
+    },
+    {
+     "display": "buddiesmum91!",
+     "spoken": "Buddiesmum einundneunzig!",
+     "color": "y",
+     "group": 0,
+     "start": 17.214,
+     "end": 18.839
+    },
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 0,
+     "start": 18.973,
+     "end": 19.162
+    },
+    {
+     "display": "überholt",
+     "spoken": "überholt",
+     "color": null,
+     "group": 0,
+     "start": 19.162,
+     "end": 19.723
+    },
+    {
+     "display": "als",
+     "spoken": "als",
+     "color": null,
+     "group": 0,
+     "start": 19.723,
+     "end": 19.912
+    },
+    {
+     "display": "Nächstes?",
+     "spoken": "Nächstes?",
+     "color": null,
+     "group": 0,
+     "start": 19.912,
+     "end": 20.304
+    }
+   ],
+   "spoken": "[excited] Ganz vorne in beiden: Buddiesmum einundneunzig! Wer überholt als Nächstes?",
+   "start": 16.054,
+   "end": 20.304
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 20.5,
+     "end": 20.682
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 20.682,
+     "end": 20.865
+    },
+    {
+     "display": "Beste:",
+     "spoken": "Beste:",
+     "color": null,
+     "group": 0,
+     "start": 20.865,
+     "end": 21.223
+    },
+    {
+     "display": "Eure",
+     "spoken": "Eure",
+     "color": null,
+     "group": 0,
+     "start": 21.357,
+     "end": 21.879
+    },
+    {
+     "display": "Wünsche",
+     "spoken": "Wünsche",
+     "color": null,
+     "group": 0,
+     "start": 21.879,
+     "end": 22.429
+    },
+    {
+     "display": "werden",
+     "spoken": "werden",
+     "color": null,
+     "group": 0,
+     "start": 22.429,
+     "end": 22.97
+    },
+    {
+     "display": "wahr!",
+     "spoken": "wahr!",
+     "color": null,
+     "group": 0,
+     "start": 22.97,
+     "end": 23.25
+    }
+   ],
+   "spoken": "[excited] Und das Beste: Eure Wünsche werden wahr!",
+   "start": 20.5,
+   "end": 23.25
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Jamal",
+     "spoken": "Jamal",
+     "color": null,
+     "group": 0,
+     "start": 23.446,
+     "end": 23.749
+    },
+    {
+     "display": "hat",
+     "spoken": "hat",
+     "color": null,
+     "group": 0,
+     "start": 23.749,
+     "end": 23.904
+    },
+    {
+     "display": "sich",
+     "spoken": "sich",
+     "color": null,
+     "group": 0,
+     "start": 23.904,
+     "end": 24.063
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 24.063,
+     "end": 24.218
+    },
+    {
+     "display": "Haustier",
+     "spoken": "Haustier",
+     "color": null,
+     "group": 0,
+     "start": 24.218,
+     "end": 24.537
+    },
+    {
+     "display": "gewünscht",
+     "spoken": "gewünscht",
+     "color": null,
+     "group": 0,
+     "start": 24.537,
+     "end": 24.862
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 24.862,
+     "end": 25.0
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 25.134,
+     "end": 25.345
+    },
+    {
+     "display": "gibt",
+     "spoken": "gibt",
+     "color": null,
+     "group": 0,
+     "start": 25.345,
+     "end": 25.547
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 0,
+     "start": 25.547,
+     "end": 25.737
+    },
+    {
+     "display": "Capybaras",
+     "spoken": "Capybaras",
+     "color": null,
+     "group": 0,
+     "start": 25.737,
+     "end": 26.501
+    },
+    {
+     "display": "zum",
+     "spoken": "zum",
+     "color": null,
+     "group": 0,
+     "start": 26.501,
+     "end": 26.697
+    },
+    {
+     "display": "Adoptieren",
+     "spoken": "Adoptieren",
+     "color": null,
+     "group": 0,
+     "start": 26.697,
+     "end": 27.469
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 27.469,
+     "end": 27.658
+    },
+    {
+     "display": "Tierheim",
+     "spoken": "Tierheim",
+     "color": null,
+     "group": 0,
+     "start": 27.658,
+     "end": 28.065
+    },
+    {
+     "display": "Pfotenkuss!",
+     "spoken": "Pfotenkuss!",
+     "color": null,
+     "group": 0,
+     "start": 28.065,
+     "end": 28.661
+    }
+   ],
+   "spoken": "Jamal hat sich ein Haustier gewünscht – jetzt gibt es Capybaras zum Adoptieren im Tierheim Pfotenkuss!",
+   "start": 23.446,
+   "end": 28.661
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 28.857,
+     "end": 29.017
+    },
+    {
+     "display": "Lilas",
+     "spoken": "Lilas",
+     "color": null,
+     "group": 0,
+     "start": 29.017,
+     "end": 29.331
+    },
+    {
+     "display": "wollte",
+     "spoken": "wollte",
+     "color": null,
+     "group": 0,
+     "start": 29.331,
+     "end": 29.651
+    },
+    {
+     "display": "arbeiten",
+     "spoken": "arbeiten",
+     "color": null,
+     "group": 0,
+     "start": 29.651,
+     "end": 30.125
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 30.125,
+     "end": 30.268
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 30.402,
+     "end": 30.581
+    },
+    {
+     "display": "arbeitet",
+     "spoken": "arbeitet",
+     "color": null,
+     "group": 0,
+     "start": 30.581,
+     "end": 31.078
+    },
+    {
+     "display": "er",
+     "spoken": "er",
+     "color": null,
+     "group": 0,
+     "start": 31.078,
+     "end": 31.239
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 31.239,
+     "end": 31.401
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 31.401,
+     "end": 31.569
+    },
+    {
+     "display": "Bäckerei",
+     "spoken": "Bäckerei",
+     "color": null,
+     "group": 0,
+     "start": 31.569,
+     "end": 32.065
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 32.065,
+     "end": 32.233
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 0,
+     "start": 32.233,
+     "end": 32.574
+    },
+    {
+     "display": "Gehalt",
+     "spoken": "Gehalt",
+     "color": null,
+     "group": 0,
+     "start": 32.574,
+     "end": 32.909
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 32.909,
+     "end": 33.071
+    },
+    {
+     "display": "Spiel!",
+     "spoken": "Spiel!",
+     "color": null,
+     "group": 0,
+     "start": 33.071,
+     "end": 33.25
+    }
+   ],
+   "spoken": "Und Lilas wollte arbeiten – jetzt arbeitet er in der Bäckerei und bekommt Gehalt im Spiel!",
+   "start": 28.857,
+   "end": 33.25
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Also:",
+     "spoken": "Also:",
+     "color": null,
+     "group": 0,
+     "start": 33.446,
+     "end": 33.796
+    },
+    {
+     "display": "Kommentiert",
+     "spoken": "Kommentiert",
+     "color": null,
+     "group": 0,
+     "start": 33.796,
+     "end": 34.35
+    },
+    {
+     "display": "eure",
+     "spoken": "eure",
+     "color": null,
+     "group": 0,
+     "start": 34.35,
+     "end": 34.699
+    },
+    {
+     "display": "Wünsche",
+     "spoken": "Wünsche",
+     "color": null,
+     "group": 0,
+     "start": 34.699,
+     "end": 35.067
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 35.067,
+     "end": 35.229
+    },
+    {
+     "display": "wir",
+     "spoken": "wir",
+     "color": null,
+     "group": 0,
+     "start": 35.229,
+     "end": 35.41
+    },
+    {
+     "display": "bauen",
+     "spoken": "bauen",
+     "color": null,
+     "group": 0,
+     "start": 35.41,
+     "end": 35.604
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 0,
+     "start": 35.604,
+     "end": 35.784
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": null,
+     "group": 0,
+     "start": 35.784,
+     "end": 35.965
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": null,
+     "group": 0,
+     "start": 35.965,
+     "end": 36.158
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": null,
+     "group": 0,
+     "start": 36.158,
+     "end": 36.339
+    }
+   ],
+   "spoken": "Also: Kommentiert eure Wünsche – wir bauen sie ins Spiel ein!",
+   "start": 33.446,
+   "end": 36.339
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 36.536,
+     "end": 36.751
+    },
+    {
+     "display": "psst:",
+     "spoken": "psst:",
+     "color": null,
+     "group": 0,
+     "start": 36.751,
+     "end": 36.973
+    },
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 37.107,
+     "end": 37.27
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 0,
+     "start": 37.27,
+     "end": 37.433
+    },
+    {
+     "display": "Inseln",
+     "spoken": "Inseln",
+     "color": null,
+     "group": 0,
+     "start": 37.433,
+     "end": 37.759
+    },
+    {
+     "display": "warten",
+     "spoken": "warten",
+     "color": null,
+     "group": 0,
+     "start": 37.759,
+     "end": 38.085
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 38.085,
+     "end": 38.254
+    },
+    {
+     "display": "jede",
+     "spoken": "jede",
+     "color": null,
+     "group": 0,
+     "start": 38.254,
+     "end": 38.567
+    },
+    {
+     "display": "Menge",
+     "spoken": "Menge",
+     "color": null,
+     "group": 0,
+     "start": 38.567,
+     "end": 38.887
+    },
+    {
+     "display": "Geheimnisse",
+     "spoken": "Geheimnisse",
+     "color": null,
+     "group": 0,
+     "start": 38.887,
+     "end": 39.533
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 39.533,
+     "end": 39.679
+    },
+    {
+     "display": "wer",
+     "spoken": "wer",
+     "color": null,
+     "group": 0,
+     "start": 39.812,
+     "end": 40.017
+    },
+    {
+     "display": "findet",
+     "spoken": "findet",
+     "color": null,
+     "group": 0,
+     "start": 40.017,
+     "end": 40.426
+    },
+    {
+     "display": "sie",
+     "spoken": "sie",
+     "color": null,
+     "group": 0,
+     "start": 40.426,
+     "end": 40.63
+    },
+    {
+     "display": "zuerst?",
+     "spoken": "zuerst?",
+     "color": null,
+     "group": 0,
+     "start": 40.63,
+     "end": 40.857
+    }
+   ],
+   "spoken": "Und psst: Auf den Inseln warten noch jede Menge Geheimnisse – wer findet sie zuerst?",
+   "start": 36.536,
+   "end": 40.857
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Hier",
+     "spoken": "Hier",
+     "color": null,
+     "group": 0,
+     "start": 41.054,
+     "end": 41.199
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 41.199,
+     "end": 41.34
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 41.34,
+     "end": 41.481
+    },
+    {
+     "display": "Geheimcode",
+     "spoken": "Geheimcode",
+     "color": null,
+     "group": 0,
+     "start": 41.481,
+     "end": 42.035
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 42.035,
+     "end": 42.176
+    },
+    {
+     "display": "dich:",
+     "spoken": "dich:",
+     "color": null,
+     "group": 0,
+     "start": 42.176,
+     "end": 42.321
+    },
+    {
+     "display": "WEIHNACHT26!",
+     "spoken": "Weihnacht sechsundzwanzig!",
+     "color": "y",
+     "group": 0,
+     "start": 42.455,
+     "end": 44.009
+    }
+   ],
+   "spoken": "[excited] Hier ist ein Geheimcode für dich: Weihnacht sechsundzwanzig!",
+   "start": 41.054,
+   "end": 44.009
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Einlösen",
+     "spoken": "Einlösen",
+     "color": null,
+     "group": 0,
+     "start": 44.205,
+     "end": 44.937
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 44.937,
+     "end": 45.183
+    },
+    {
+     "display": "muscheltal.de:",
+     "spoken": "muscheltal.de:",
+     "color": null,
+     "group": 0,
+     "start": 45.183,
+     "end": 46.17
+    },
+    {
+     "display": "Tipp",
+     "spoken": "Tipp",
+     "color": null,
+     "group": 0,
+     "start": 46.304,
+     "end": 46.473
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 46.473,
+     "end": 46.637
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 46.637,
+     "end": 46.96
+    },
+    {
+     "display": "Muschel-Taler,",
+     "spoken": "Muschel-Taler,",
+     "color": null,
+     "group": 0,
+     "start": 46.96,
+     "end": 47.616
+    },
+    {
+     "display": "scroll",
+     "spoken": "scroll",
+     "color": null,
+     "group": 0,
+     "start": 47.75,
+     "end": 47.903
+    },
+    {
+     "display": "runter",
+     "spoken": "runter",
+     "color": null,
+     "group": 0,
+     "start": 47.903,
+     "end": 48.179
+    },
+    {
+     "display": "zum",
+     "spoken": "zum",
+     "color": null,
+     "group": 0,
+     "start": 48.179,
+     "end": 48.317
+    },
+    {
+     "display": "Geheimcode",
+     "spoken": "Geheimcode",
+     "color": null,
+     "group": 0,
+     "start": 48.317,
+     "end": 48.859
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 48.859,
+     "end": 48.982
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 49.116,
+     "end": 49.272
+    },
+    {
+     "display": "hol",
+     "spoken": "hol",
+     "color": null,
+     "group": 0,
+     "start": 49.272,
+     "end": 49.428
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 49.428,
+     "end": 49.584
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 49.584,
+     "end": 49.885
+    },
+    {
+     "display": "Überraschung!",
+     "spoken": "Überraschung!",
+     "color": null,
+     "group": 0,
+     "start": 49.885,
+     "end": 50.509
+    }
+   ],
+   "spoken": "Einlösen auf muscheltal.de: Tipp auf deine Muschel-Taler, scroll runter zum Geheimcode – und hol dir eine Überraschung!",
+   "start": 44.205,
+   "end": 50.509
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Noch",
+     "spoken": "Noch",
+     "color": null,
+     "group": 0,
+     "start": 50.705,
+     "end": 50.907
+    },
+    {
+     "display": "nicht",
+     "spoken": "nicht",
+     "color": null,
+     "group": 0,
+     "start": 50.907,
+     "end": 51.117
+    },
+    {
+     "display": "dabei?",
+     "spoken": "dabei?",
+     "color": null,
+     "group": 0,
+     "start": 51.117,
+     "end": 51.5
+    },
+    {
+     "display": "Zieh",
+     "spoken": "Zieh",
+     "color": null,
+     "group": 0,
+     "start": 51.634,
+     "end": 51.813
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 51.813,
+     "end": 51.998
+    },
+    {
+     "display": "nach",
+     "spoken": "nach",
+     "color": null,
+     "group": 0,
+     "start": 51.998,
+     "end": 52.178
+    },
+    {
+     "display": "Muschel-Tal",
+     "spoken": "Muschel-Tal",
+     "color": null,
+     "group": 0,
+     "start": 52.178,
+     "end": 52.703
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 52.703,
+     "end": 52.857
+    },
+    {
+     "display": "Link",
+     "spoken": "Link",
+     "color": null,
+     "group": 0,
+     "start": 52.991,
+     "end": 53.225
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 53.225,
+     "end": 53.444
+    },
+    {
+     "display": "Bio,",
+     "spoken": "Bio,",
+     "color": null,
+     "group": 0,
+     "start": 53.444,
+     "end": 53.67
+    },
+    {
+     "display": "muscheltal.de!",
+     "spoken": "muscheltal.de!",
+     "color": null,
+     "group": 0,
+     "start": 53.804,
+     "end": 54.821
+    },
+    {
+     "display": "Wir",
+     "spoken": "Wir",
+     "color": null,
+     "group": 0,
+     "start": 54.955,
+     "end": 55.072
+    },
+    {
+     "display": "sehen",
+     "spoken": "sehen",
+     "color": null,
+     "group": 0,
+     "start": 55.072,
+     "end": 55.303
+    },
+    {
+     "display": "uns",
+     "spoken": "uns",
+     "color": null,
+     "group": 0,
+     "start": 55.303,
+     "end": 55.42
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 55.42,
+     "end": 55.537
+    },
+    {
+     "display": "der",
+     "spoken": "der",
+     "color": null,
+     "group": 0,
+     "start": 55.537,
+     "end": 55.654
+    },
+    {
+     "display": "Insel!",
+     "spoken": "Insel!",
+     "color": null,
+     "group": 0,
+     "start": 55.654,
+     "end": 55.884
+    }
+   ],
+   "spoken": "[excited] Noch nicht dabei? Zieh jetzt nach Muschel-Tal – Link in Bio, muscheltal.de! Wir sehen uns auf der Insel!",
+   "start": 50.705,
+   "end": 55.884
+  }
+ ]
+}

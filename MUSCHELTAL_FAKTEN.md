@@ -1243,3 +1243,10 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Schritte: muscheltal.de öffnen → TikTok-Namen verknüpfen → mitspielen. Party-Musik, Karten-Ausschnitte aus „Spielstart heute“.
 
 - **Einladen (21.12.):** Freunde einladen bringt Einladendem und Eingeladenem je +20 🐚 (vorher 15; Buchungen `.../20`; zählen nicht für die Rangliste).
+## Video „Tag 1 – Muschel-Tal wurde ÜBERRANNT!“ (21.12.) – Ordner muscheltal-tag1-ueberrannt
+- Neue Form: Insel-Feed mit Benachrichtigungs-Flut (echte Erfolge vom 20./21.12. aus /api/erfolge, nur nicht-geheime Erfolge, + echte neue Einzüge), keine genauen Statistik-Zahlen (Nutzerwunsch).
+- Ranglisten (Stand 21.12. mittags, nur Namen gezeigt): Taler 1. @buddiesmum91 · 2. @luana.mus1c · 3. @miolone · 4. @e.l0780 · 5. @lilas_85; Erfolge 1. @buddiesmum91 · 2. @luana.mus1c · 3. @miolone · 4. @miav.l.09 · 5. @swg.seliii.
+- Wünsche umgesetzt (Nutzerangabe): **Capybaras zum Adoptieren im Tierheim Pfotenkuss** (Wunsch @jamalo825 „Jamal“, DM-Screenshot im Video); **@lilas_85 („Lilas“) arbeitet in der Bäckerei und bekommt Gehalt im Spiel** (DM-Screenshot im Video). → Homepage: Capybara im Tierheim ist live; @lilas_85 im Bäckerei-Team prüfen.
+- **Geheimcode WEIHNACHT26** (im Video gezeigt und gesprochen), gültig bis **31.12.** (nicht im Video gesagt), Belohnung „Überraschung“ – programmiert Alex selbst. Eingabe: Karte → „Deine Muschel-Taler“ → Seite „🐚 Meine Muschel-Taler“ → Kasten „🔑 Geheimcode aus dem Video“ (echter Screenshot im Video). ⚠️ codes.json hier noch leer – Code muss serverseitig eingetragen werden.
+- Aufruf: Wünsche kommentieren → werden eingebaut; Geheimnisse-Teaser; Werbung muscheltal.de / Link in Bio / Zieh ein.
+
