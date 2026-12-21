@@ -1,7 +1,7 @@
 {
- "stand": "22. Dezember 2026, 00:25 Uhr",
+ "stand": "22. Dezember 2026, 00:36 Uhr",
  "tag": 3,
- "einwohner": 1125,
+ "einwohner": 1137,
  "muscheln": 0,
  "aemter": [
   [
@@ -7917,6 +7917,90 @@
    "name": "@mia4m43",
    "insel": "Kokos-Küste",
    "seit": "21.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1126,
+   "name": "@ata_toprak",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1127,
+   "name": "@maria_140886",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1128,
+   "name": "@sam5961059",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1129,
+   "name": "@viviana.scotti",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1130,
+   "name": "@just.sophie26",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1131,
+   "name": "@lenaroither",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1132,
+   "name": "@franziskaschillin76",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1133,
+   "name": "@tialjori1",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1134,
+   "name": "@lilatulpe2",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1135,
+   "name": "@sakura_summertop",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1136,
+   "name": "@nurmalgucken24",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1137,
+   "name": "@bsbdkldbkek",
+   "insel": "Kokos-Küste",
+   "seit": "22.12.2026",
    "markierung": ""
   }
  ]

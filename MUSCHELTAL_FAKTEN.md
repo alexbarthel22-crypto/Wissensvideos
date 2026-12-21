@@ -1256,6 +1256,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Job (21.12.):** @lara_lara199 arbeitet als Team bei Ocean Nails (Haupt-Insel). Dort wird kein Personal mehr gesucht.
 - 21.12.: Erfolg „Angekommen“ (+5), beim ersten Tipp auf „Meine Hütte“ (nur verknüpft). Login-Popup zeigt großen Hinweis „Komm morgen wieder“.
 - 21.12.: Vier erfundene Polarlicht-Models (keine Bewohner, Code POL/polarDraw) spazieren auf Haupt-Insel und Kokos-Küste; Antippen → „Gefällt dir das?“ → Sonderangebot. Verschwinden automatisch nach sonder_bis (23.01.).
-- 21.12.: Gym „Bizeps-Bucht“ (Code GYM) auf Steg in der Nordbucht der Kokos-Küste, Inhaber @sam5961059 (noch nicht in der Followerliste – Hütte/Job-Popup erst dann); 2 Trainer + 1× Meerkauf ausgeschrieben; @e.l0780 in der Werkstatt.
+- 21.12.: Gym „Bizeps-Bucht“ (Code GYM) auf Steg in der Nordbucht der Kokos-Küste, Inhaber @sam5961059 (seit 22.12. eingezogen); 2 Trainer + 1× Meerkauf ausgeschrieben; @e.l0780 in der Werkstatt.
 - 21.12.: Am 22.12. bekommt jeder die Aufgabe „gym“ + Popup „Neuer Ort“. Uhren im Spiel zeigen Server-Zeit (uhrZeiger). Canvas-Text in Schildern mit gymText (passt immer).
 - 21.12.: Gym-Geräte sind einzelne Objekte (GYMO, Maßstab .72) mit Tiefe (gymFront) und Hindernis = Standfläche; Sportler sind Deko. Polarlicht-Passanten dürfen nie in Gebäuden laufen/stehen.
