@@ -13,7 +13,7 @@ def w(lid, word, k=0):
 rnd = random.Random(21)
 
 D = dict(L={k: [st(k), en(k)] for k in L},
-  ueb=w('L0a', 'überrannt'), tag=w('L0b', 'tag'), pas=w('L0b', 'passiert'),
+  was=w('L0a', 'was'), dg=w('L0a', 'das'), mt0=w('L0a', 'muschel'), ueb=w('L0a', 'überrannt'), tag=w('L0b', 'tag'), pas=w('L0b', 'passiert'),
   ang=w('L1', 'geangelt'), sam=w('L1', 'gesammelt'), lau=w('L1', 'gelaufen'), fei=w('L1', 'gefeiert'), ueba=w('L1', 'überall'),
   obe=w('L2', 'oben'), tr=w('L2', 'taler'), er=w('L2', 'erfolge'), kae=w('L2', 'gekämpft'),
   bud=w('L3', 'buddies'), wer=w('L3', 'wer'),
@@ -45,7 +45,7 @@ for i in range(1, len(feed)):
     if feed[i][1] == feed[i-1][1]:
         for j in range(i+1, len(feed)):
             if feed[j][1] != feed[i-1][1]: feed[i], feed[j] = feed[j], feed[i]; break
-FEED_T0, FEED_T1, GAP = 0.25, D['L']['L2'][0] - .2, .34
+FEED_T0, FEED_T1, GAP = D['ueb'] - .1, D['L']['L2'][0] - .2, .34
 NF = int((FEED_T1 - FEED_T0) / GAP)
 feed = (feed * 3)[:NF]
 NOT = ''.join(f'<div class="nt" id="s01-nt{k}"><i style="background:{c}">{e}</i><span><b>{n}</b><small>{t}</small></span><em>jetzt</em></div>' for k, (e, n, t, c) in enumerate(feed))
@@ -97,6 +97,11 @@ CSS = '''<style>
 .dc { position:absolute; line-height:1; opacity:.55; filter:drop-shadow(0 8px 0 rgba(0,0,0,.18)); }
 .stripes { position:absolute; inset:0; background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 40px,rgba(255,255,255,0) 40px 110px); }
 .vg { position:absolute; inset:0; background:radial-gradient(circle at 50% 42%,rgba(0,0,0,0) 35%,rgba(30,0,40,.6) 100%); }
+.al { position:absolute; left:0; top:0; width:1080px; height:1920px; box-shadow:inset 0 0 0 30px rgba(255,20,50,.95),inset 0 0 260px 90px rgba(255,0,40,.7); opacity:0; }
+.redf { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%,rgba(255,40,70,0) 15%,rgba(200,0,30,.6) 100%); opacity:0; }
+.sir { position:absolute; top:150px; font-size:150px; line-height:1; opacity:0; filter:drop-shadow(0 0 40px rgba(255,40,60,1)); }
+.was { position:absolute; left:0; right:0; margin:0 auto; top:420px; width:fit-content; padding:10px 60px 30px; border:14px solid #fff; border-radius:40px; background:#ff1744; color:#fff; font:400 230px/1 "Lilita One",sans-serif; white-space:nowrap; text-shadow:0 10px 0 rgba(0,0,0,.25); box-shadow:0 0 0 10px #3b0d6e,0 0 140px rgba(255,23,68,.95),0 24px 60px rgba(0,0,0,.5); opacity:0; }
+.omg { position:absolute; left:0; right:0; top:800px; text-align:center; font-size:330px; line-height:1; opacity:0; filter:drop-shadow(0 20px 0 rgba(0,0,0,.3)); }
 .dim { position:absolute; inset:0; background:rgba(30,6,60,.0); }
 .fl { position:absolute; inset:0; background:#fff; opacity:0; }
 .cf { position:absolute; top:-60px; border-radius:3px; opacity:0; }
@@ -187,6 +192,9 @@ BODY = f'''
   <div class="vg"></div>
   <div id="s01-myst" class="myst"></div>{QM}
   {NOT}
+  <div id="s01-redf" class="redf"></div><div id="s01-al" class="al"></div><span id="s01-si0" class="sir" style="left:40px">🚨</span><span id="s01-si1" class="sir" style="left:890px">🚨</span>
+  <div id="s01-was" class="was">WAS?!</div><div id="s01-omg" class="omg">😱</div>
+  <div id="s01-dg" class="pill" style="top:1200px;font-size:74px;background:#ff1744;color:#fff;box-shadow:0 0 0 7px #fff,0 16px 40px rgba(0,0,0,.4)">🤯 Das gibt’s doch nicht!</div>
   <div id="s01-t1" class="pill" style="top:300px">🏝️ TAG 1 · MUSCHEL-TAL</div>
   <div id="s01-ue" class="stm" style="top:620px;transform:rotate(-6deg)">ÜBERRANNT!</div>
   <div id="s01-24" class="pill" style="top:900px;font-size:64px;box-shadow:0 0 0 7px #1fd1c1,0 16px 40px rgba(0,0,0,.4)">⏱️ 24 Stunden nach dem Start</div>
@@ -267,10 +275,24 @@ JS = '''<script>
  for (let k = 0; k < NF; k++) { const t = FT0 + k * GAP, d = 1.5;
    tl.fromTo("#s01-nt" + k, { opacity: 0, y: 1640, x: 160, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: .22, ease: "back.out(2)", immediateRender: false }, t);
    tl.fromTo("#s01-nt" + k, { y: 1640 }, { y: 1640 - 4.4 * 118, duration: d, ease: "none", immediateRender: false }, t);
-   tl.to("#s01-nt" + k, { opacity: 0, scale: .9, duration: .2 }, t + d - .2); }
+   tl.to("#s01-nt" + k, { opacity: 0, scale: .9, duration: .2 }, Math.min(t + d - .2, LL.L2[0] - .35)); }
  // HOOK
- tl.fromTo("#s01-stage", { scale: 1.18 }, { scale: 1, duration: .5, ease: "power3.out" }, 0);
- IN("#s01-t1", 0); SLAM("#s01-ue", D.ueb - .15, -6); SHAKE(D.ueb, 18); FLASH(D.ueb, .6); FIRE(0, D.ueb); FIRE(1, D.ueb + .15); BURST(D.ueb, "780px");
+ tl.fromTo("#s01-stage", { scale: 1.25 }, { scale: 1, duration: .35, ease: "power3.out" }, 0);
+ // Alarm-Phase: fassungslos
+ tl.fromTo("#s01-al", { opacity: 1 }, { opacity: .25, duration: .18, yoyo: true, repeat: Math.floor((D.ueb - .1) / .18) - 1, ease: "none", immediateRender: false }, 0);
+ tl.fromTo("#s01-redf", { opacity: .9 }, { opacity: .3, duration: .18, yoyo: true, repeat: Math.floor((D.ueb - .1) / .18) - 1, ease: "none", immediateRender: false }, 0);
+ tl.set(["#s01-al","#s01-redf"], { opacity: 0 }, D.ueb - .05);
+ [0,1].forEach(k => { tl.fromTo("#s01-si" + k, { opacity: 1, scale: 1, rotation: -15 }, { rotation: 15, scale: 1.15, duration: .12, yoyo: true, repeat: Math.floor((D.ueb - .1) / .12) - 1, ease: "sine.inOut", immediateRender: false }, 0); tl.to("#s01-si" + k, { opacity: 0, scale: .3, duration: .15 }, D.ueb - .1); });
+ SLAM("#s01-was", D.was); SHAKE(D.was + .02, 22); FLASH(D.was, .7);
+ tl.fromTo("#s01-was", { rotation: -4 }, { rotation: 4, duration: .07, yoyo: true, repeat: 9, ease: "none", immediateRender: false }, D.was + .25);
+ tl.fromTo("#s01-omg", { opacity: 0, scale: .2, y: 100 }, { opacity: 1, scale: 1, y: 0, duration: .3, ease: "back.out(3)", immediateRender: false }, D.dg - .1);
+ tl.fromTo("#s01-omg", { scale: 1 }, { scale: 1.12, duration: .1, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, D.dg + .25);
+ SLAM("#s01-dg", D.dg + .05); SHAKE(D.dg + .1, 12);
+ tl.fromTo("#s01-stage", { scale: 1 }, { scale: 1.08, duration: .09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, D.dg);
+ tl.fromTo("#s01-stage", { scale: 1 }, { scale: 1.1, duration: .09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, D.mt0);
+ SHAKE(D.mt0, 16); FLASH(D.mt0, .4);
+ ["#s01-was","#s01-omg","#s01-dg"].forEach(s => OUT(s, D.ueb - .02));
+ IN("#s01-t1", D.ueb - .1); SLAM("#s01-ue", D.ueb - .15, -6); SHAKE(D.ueb, 24); FLASH(D.ueb, .8); FIRE(0, D.ueb); FIRE(1, D.ueb + .15); FIRE(2, D.ueb + .3); FIRE(3, D.ueb + .45); BURST(D.ueb, "780px"); BURST(D.ueb + .5, "1100px");
  tl.fromTo("#s01-ue", { scale: 1 }, { scale: 1.08, duration: .16, yoyo: true, repeat: 5, immediateRender: false }, D.ueb + .3);
  CONF(D.ueb - .1, .7);
  IN("#s01-24", D.tag - .1); PULSE("#s01-24", D.pas, 1);
