@@ -1259,4 +1259,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - 21.12.: Gym „Bizeps-Bucht“ (Code GYM) auf Steg in der Nordbucht der Kokos-Küste, Inhaber @sam5961059 (seit 22.12. eingezogen); 2 Trainer + 1× Meerkauf ausgeschrieben; @e.l0780 in der Werkstatt.
 - 21.12.: Am 22.12. bekommt jeder die Aufgabe „gym“ + Popup „Neuer Ort“. Uhren im Spiel zeigen Server-Zeit (uhrZeiger). Canvas-Text in Schildern mit gymText (passt immer).
 - 21.12.: Gym-Geräte sind einzelne Objekte (GYMO, Maßstab .72) mit Tiefe (gymFront) und Hindernis = Standfläche; Sportler sind Deko. Polarlicht-Passanten dürfen nie in Gebäuden laufen/stehen.
-- 22.12.: Gymbar-Shake (act „shake“, 3 Muschel-Taler, 24 h zu Fuß +20 %); geheimer Erfolg GYMRAT = an 5 verschiedenen Tagen einen Shake getrunken (+10).
+- 22.12.: Gymbar-Shake (act „shake“, 3 Muschel-Taler, 24 h zu Fuß +20 %); Erfolg Gym-Rat (nicht geheim) Stufen GYMRAT1/3/5/8/10 = Shake-Tage, je +5.

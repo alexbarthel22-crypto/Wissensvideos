@@ -783,7 +783,7 @@ export default async (req) => {
     return true;
   };
   // vom Server vergebener Erfolg (nur einmal; +10 Muschel-Taler; auch in der Erfolgsliste für alle sichtbar)
-  const ERFW={GYMRAT:10,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+  const ERFW={GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
   const erfGib = async (k) => {
     const es = getStore("erfolge"), pre = "e/" + nm + "/" + k + "/";
     if ((await es.list({ prefix: pre })).blobs.length) return false;
@@ -1421,14 +1421,14 @@ export default async (req) => {
     const F = await forschStand(store, heute);
     return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX, ich: Number(await store.get("x/fpt/" + heute + "/" + nm)) || 0 });
   }
-  if (act === "shake") {// 🥤 22.12.: Shake an der Gymbar: 3 Muschel-Taler, 24 h zu Fuß 20 % schneller; an 5 Tagen = geheimer Erfolg „Gym-Rat“
+  if (act === "shake") {// 🥤 22.12.: Shake an der Gymbar: 3 Muschel-Taler, 24 h zu Fuß 20 % schneller; Erfolg „Gym-Rat“ in Stufen 1/3/5/8/10 Tage
     const bis0 = Number((await store.get("x/shake/" + nm)) || 0), B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (bis0 > Date.now()) return json({ ok: false, grund: "schon", bis: bis0, stand });
     if (stand < 3) return json({ ok: false, grund: "geld", stand });
     if (!(await setze("shake", heute + "-" + Date.now(), -3))) return json({ ok: false, stand });
     const bis = Date.now() + 864e5; await store.set("x/shake/" + nm, String(bis));
     const B1 = await buch(store, nm), neu = [], tage = new Set(B1.filter(e => e.art === "shake").map(e => e.id.slice(0, 10)));
-    if (tage.size >= 5 && (await erfGib("GYMRAT"))) neu.push("GYMRAT");
+    for (const g of [1, 3, 5, 8, 10]) if (tage.size >= g && (await erfGib("GYMRAT" + g))) neu.push("GYMRAT" + g);// Stufen nach Tagen
     return json({ ok: true, bis, stand: B1.reduce((s, e) => s + e.a, 0), neu });
   }
   if (act === "spende") {
