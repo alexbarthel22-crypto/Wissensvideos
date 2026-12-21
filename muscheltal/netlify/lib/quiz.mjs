@@ -11,7 +11,6 @@ export const QUIZ = [
   { q: "Wie viele Hütten hat die Haupt-Insel?", a: ["500", "1.000", "250"], r: 0 },
   { q: "Wie heißt die zweite Insel?", a: ["Kokos-Küste", "Palmen-Bucht", "Sonnen-Strand"], r: 0 },
   { q: "Wie viele Plätze hat die Kokos-Küste?", a: ["1.500", "500", "3.000"], r: 0 },
-  { q: "Wie heißt die Party-Yacht vor der Haupt-Insel?", a: ["White Pearl", "Sea Queen", "Blue Lagoon"], r: 0 },
   { q: "Welches Hotel steht auf der Haupt-Insel?", a: ["Hotel Sandkorn", "Hotel Seestern", "Hotel Kokosnuss"], r: 0 },
   { q: "Was steht vor dem Hotel Sandkorn?", a: ["Ein Sandburg-Brunnen", "Ein Leuchtturm", "Eine Achterbahn"], r: 0 },
   { q: "Wie heißt das Tierheim?", a: ["Pfotenkuss", "Pfotenglück", "Schnauzenhaus"], r: 0 },
