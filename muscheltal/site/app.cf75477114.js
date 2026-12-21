@@ -2424,7 +2424,7 @@ function nvPlan(h){if(NVL.has(h))return NVL.get(h);const Z=zeitplan(h),L=[];
  {const a=hash(h*5,985)*TAU,cs=SPV.coast?coastAt(SPV,a):SPV.R,[x,y]=polar(SPV,a,cs+BEX+16);L.push({t:'ti',v:SPV,x,y,start:Z.ti,dauer:25,id:h*10});}
  NVL.set(h,L);if(NVL.size>12)NVL.delete(NVL.keys().next().value);return L;}
 function nvOk(e){const nl=nightLevel(),K=kind();if(e.t==='ti')return nl>.55;if(nl>=.55||K==='storm')return false;if(e.t==='dk')return(WX.wind||0)>=20;if(e.t==='sc')return nl<.3&&(K==='clear'||K==='fair');return true;}
-function nvWin(h){return(h*7+3)%5;}
+function nvWin(h){return Math.floor(hash(h,4242)*5);}/* zufällig je Stunde – gleiche Formel wie im Server */
 function nvAktiv(){if(NVT){const h=Math.floor(TNOW()/3600),o=nvPlan(h).find(e=>e.t===NVT||(NVT==='delfin'&&e.t==='dl')||(NVT==='drache'&&e.t==='dk')||(NVT==='schmett'&&e.t==='sc')||(NVT==='regatta'&&e.t==='rg')||(NVT==='tinte'&&e.t==='ti'));return o?[{...o,tz:QP.get('nvt')!=null?Number(QP.get('nvt')):(performance.now()/1000)%o.dauer}]:[];}
  if(eventSperre())return[];const n=TNOW(),h=Math.floor(n/3600),out=[];for(const hh of[h-1,h])for(const e of nvPlan(hh)){const tz=n-e.start;if(tz>=0&&tz<e.dauer&&nvOk(e))out.push({...e,tz});}return out;}
 function nvDelfin(c,x,y,ang,dir,sz){c.save();c.translate(x,y);c.scale(dir*sz,sz);c.rotate(ang);c.fillStyle='#6f8fb3';c.beginPath();c.moveTo(-7,0);c.bezierCurveTo(-5,-3.2,3,-3.4,7,-1);c.lineTo(10.4,-1.5);c.lineTo(7.6,.3);c.bezierCurveTo(3,2.7,-3,2.7,-7,0);c.fill();

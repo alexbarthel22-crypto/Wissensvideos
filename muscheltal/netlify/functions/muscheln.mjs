@@ -26,6 +26,7 @@ const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, header
 const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => { if (process.env.ADVENT_TEST === "1") return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 12 || (g("month") === 1 && g("day") <= 23); };// 🎄 Winter-Herz nur im Dezember
 const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
+function zufallHash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }// gleiche Formel wie hash() in der App (Regatta-Sieger)
 const ERF_CLIENT = new Set(["DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
@@ -958,11 +959,11 @@ export default async (req) => {
     const B = await buch(store, nm);
     return json({ ok: true, betrag: 2, stand: B.reduce((s, e) => s + e.a, 0) });
   }
-  // ⛵ Regatta: 1× pro Stunde; Tipp auf eines von 5 Booten, Auswertung nach dem Rennen: richtig = +3 Muschel-Taler, höchstens 3 Siege am Tag. Siegerboot = (Stunde*7+3) mod 5 (gleiche Formel wie in der App)
+  // ⛵ Regatta: 1× pro Stunde; Tipp auf eines von 5 Booten, Auswertung nach dem Rennen: richtig = +3 Muschel-Taler, höchstens 3 Siege am Tag. Siegerboot = zufällig je Stunde (hash(Stunde, 4242), gleiche Formel wie in der App)
   if (act === "regatta" || act === "regattaAus") {
     const rg = Math.floor(Number(d.rg)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
     if (!(rg >= 0) || rg < hJetzt - 1 || rg > hJetzt) return json({ ok: false, grund: "weg" });
-    const tk = "x/regatta/" + nm + "/" + rg, win = (rg * 7 + 3) % 5;
+    const tk = "x/regatta/" + nm + "/" + rg, win = Math.floor(zufallHash(rg, 4242) * 5);
     if (act === "regatta") {
       const boot = Math.floor(Number(d.boot));
       if (!(boot >= 0 && boot < 5)) return json({ ok: false, grund: "boot" });
