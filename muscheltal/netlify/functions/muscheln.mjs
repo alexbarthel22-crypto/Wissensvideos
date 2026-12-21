@@ -861,6 +861,12 @@ export default async (req) => {
       if (!alt && q.length >= 2 && !q.includes("gpspiel") && !(await liste(store, "q/" + nm + "/")).length) q[1] = "gpspiel";
       if (q.length) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
+    // 22.12.: alle bekommen die Aufgabe im neuen Gym (ersetzt die erste noch offene)
+    if (heute === "2026-12-22" && q.length && !q.includes("gym")) {
+      const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
+      const i = q.findIndex((x, k) => !fertig.includes(k));
+      if (i >= 0) { q[i] = "gym"; await store.set("q/" + nm + "/" + heute, JSON.stringify(q)); }
+    }
     return json({ ok: true, quests: q });
   }
   if (act === "quest") {
