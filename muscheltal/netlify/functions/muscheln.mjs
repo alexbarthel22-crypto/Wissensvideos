@@ -862,7 +862,7 @@ export default async (req) => {
       if (q.length) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
     // 22.12.: alle bekommen die Aufgabe im neuen Gym (ersetzt die erste noch offene)
-    if (heute === "2026-12-22" && q.length && !q.includes("gym")) {
+    if (heute === "2026-12-22" && q.length && !q.includes("gym") && (await liste(store, "q/" + nm + "/")).some(k => !String(k.key || k).endsWith(heute))) {// nicht am ersten Spieltag
       const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
       const i = q.findIndex((x, k) => !fertig.includes(k));
       if (i >= 0) { q[i] = "gym"; await store.set("q/" + nm + "/" + heute, JSON.stringify(q)); }
