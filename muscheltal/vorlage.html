@@ -7513,6 +7513,7 @@ function hautHinweis(p,third){if(third||!p)return;const w=document.querySelector
 function hautPop(p){const cur=HAUTOV.has(p.k)?HAUTOV.get(p.k):-1;
  popup('<div class="big">🎨</div><h2>Deine Hautfarbe</h2><img class="hfprev" id="hfprev" alt="" src="'+avatarURL(p)+'"><div class="hfgrid">'+SKINS.map((c,i)=>'<button type="button" class="hfsw'+(cur===i?' on':'')+'" data-hf="'+i+'" style="background:'+c+'" aria-label="Hautfarbe '+(i+1)+'"></button>').join('')+'</div><button class="btn hib" type="button" data-hf="-1" style="margin-top:8px">🎲 Wie bisher (Zufall)</button>');
  document.querySelectorAll('[data-hf]').forEach(b=>b.onclick=async()=>{const ix=+b.dataset.hf,r=await mk('haut',{haut:ix});if(!r||!r.ok){mkToast('😕 Hat nicht geklappt – bitte nochmal');return;}
+  try{localStorage.setItem('mt-haut',JSON.stringify({k:p.k,i:ix,t:Date.now()}));}catch(e){}
   if(ix<0)HAUTOV.delete(p.k);else HAUTOV.set(p.k,ix);p.L=null;p.avURL=null;try{if(WK.me===p&&WK.L)WK.L={...look(p.k),bikec:WK.L.bikec,ph:WK.L.ph};}catch(e){}
   const pv=$('hfprev');if(pv)pv.src=avatarURL(p);document.querySelectorAll('.hfsw').forEach(x=>x.classList.toggle('on',+x.dataset.hf===ix));
   const bx=$('mpcardbox');if(bx&&mpP===p)bx.innerHTML=passCard(p);mkToast('🎨 Hautfarbe gespeichert – so sehen dich jetzt alle!');});}
@@ -8105,7 +8106,7 @@ function kaListe(P){if(!P.length)return'<div><span>Noch keine Buchungen</span></
 const mkDat=id=>{const m=String(id).match(/(\d{4})-(\d\d)-(\d\d)/);if(m){const h=mkTag();return m[0]===h?'Heute':(+m[3])+'.'+(+m[2])+'.';}const t=+String(id).split('-')[0];return t>1e12?new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'}):'';};
 // ---------- Muschel-Shop + Inventar ----------
 const SHOPK={huette:'🏠 Hütte',fahrt:'🛵 Fortbewegung',outfit:'👕 Outfit',pass:'🪪 Muschelpass',...SHPD.kat,tier:'🐾 Haustiere',mode:'👗 Mode'},SVW=new Map();let SHD=null;
-fetch('/api/muscheln?aus=1').then(r=>r.ok?r.json():{}).then(o=>{o=o||{};if(o._tn){for(const [k,v] of Object.entries(o._tn))TNAM[k]=v;delete o._tn;}if(o._hf){for(const [k,v] of Object.entries(o._hf)){const q=byName.get(k);if(q&&SKINS[v]){HAUTOV.set(q.k,v);q.L=null;q.avURL=null;}}delete o._hf;}for(const [n,a] of Object.entries(o))ausSetz(n,a);const c=mkClaim();if(c&&MK.d&&MK.d.aus)ausSetz(c.n,MK.d.aus);}).catch(()=>{});
+fetch('/api/muscheln?aus=1').then(r=>r.ok?r.json():{}).then(o=>{o=o||{};if(o._tn){for(const [k,v] of Object.entries(o._tn))TNAM[k]=v;delete o._tn;}if(o._hf){for(const [k,v] of Object.entries(o._hf)){const q=byName.get(k);if(q&&SKINS[v]){HAUTOV.set(q.k,v);q.L=null;q.avURL=null;}}delete o._hf;}for(const [n,a] of Object.entries(o))ausSetz(n,a);const c=mkClaim();if(c&&MK.d&&MK.d.aus)ausSetz(c.n,MK.d.aus);try{const lh=JSON.parse(localStorage.getItem('mt-haut')||'null');if(lh&&Date.now()-lh.t<120000){const q=PEOPLE.find(z=>z.k===lh.k);if(q){if(lh.i<0)HAUTOV.delete(q.k);else HAUTOV.set(q.k,lh.i);q.L=null;q.avURL=null;}}}catch(e){}}).catch(()=>{});
 const stName=n=>(SHPD.st[n-1]||['?'])[0],stFarbe=n=>(SHPD.st[n-1]||[0,'#999'])[1];
 function meinA(){const me=mkMe();return me?ausH(me.name):{};}
 // Vorschaubild: das Item an der eigenen Hütte / Figur / dem eigenen Fahrzeug
