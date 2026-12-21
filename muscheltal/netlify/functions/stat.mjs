@@ -61,7 +61,7 @@ function auswerten(S) {
 // 🎁 Eingelöste Video-Codes: Buchungen b/<name>/code/<CODE>/<Muschel-Taler> – Wert = Zeitpunkt der Einlösung
 async function codeListe() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), K = [];
-  for (const k of await buchKeys(st)) { const [, n, art, id] = k.split("/"); if (art === "code") K.push({ k, name: "@" + n, code: id }); }
+  for (const k of await buchKeys(st)) { const [, n, art, id, bt] = k.split("/"); if (art === "code") K.push({ k, name: "@" + n, code: id, betrag: Number(bt) || 10 }); }
   for (let j = 0; j < K.length; j += 50) { const v = await Promise.all(K.slice(j, j + 50).map(x => st.get(x.k))); v.forEach((t, i) => { K[j + i].zeit = Number(t) || 0; delete K[j + i].k; }); }
   return K.sort((a, b) => b.zeit - a.zeit).slice(0, 500);
 }
