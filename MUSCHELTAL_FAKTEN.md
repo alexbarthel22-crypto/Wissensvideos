@@ -1254,3 +1254,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Job (21.12.):** @buddiesmum91 arbeitet als Team im Coco Bay (Kokos-Küste). Dort wird kein Personal mehr gesucht.
 - **Job (21.12.):** @wilma.bchmn arbeitet als Team in der Dönerbude (Haupt-Insel). Dort wird kein Personal mehr gesucht.
 - **Job (21.12.):** @lara_lara199 arbeitet als Team bei Ocean Nails (Haupt-Insel). Dort wird kein Personal mehr gesucht.
+- 21.12.: Erfolg „Angekommen“ (+5), beim ersten Tipp auf „Meine Hütte“ (nur verknüpft). Login-Popup zeigt großen Hinweis „Komm morgen wieder“.
