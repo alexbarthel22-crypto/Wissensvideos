@@ -4,9 +4,9 @@
  "pill": "🎬 DER FILM · MUSCHEL-TAL",
  "titel": ["MUSCHEL-TAL", "ALS 3D-FILM!"],
  "kacheln": [
-  {"t": 2.0, "crop": [90, 700, 900, 620], "label": "🐬 Delfine"},
+  {"t": 0.67, "crop": [0, 700, 900, 620], "label": "🐬 Delfine"},
   {"t": 11.3, "crop": [0, 700, 1080, 744], "label": "🛖 Hüttendorf"},
-  {"t": 14.0, "crop": [90, 700, 900, 620], "label": "🦫 Capybaras!"},
+  {"t": 14.0, "crop": [0, 520, 1080, 744], "label": "🦫 Capybaras!"},
   {"t": 21.5, "crop": [0, 600, 1080, 744], "label": "🎄 Winter-Herz"}
  ],
  "fuss": "🌐 muscheltal.de"
