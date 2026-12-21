@@ -12,7 +12,7 @@ def mach(p,s,f):
     return (np.clip(a,0,1)*255+.5).astype(np.uint8)
 if len(sys.argv)>3:
     p=sys.argv[2];cv2.imwrite(sys.argv[3],mach(p,os.path.basename(p)[:2],0));sys.exit()
-q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-vf','fps=30','-c:v','libx264','-crf','15','-preset','medium','-pix_fmt','yuv420p','-g','30','-movflags','+faststart','assets/bg.mp4'],stdin=subprocess.PIPE)
+q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','15','-preset','medium','-pix_fmt','yuv420p','-g','24','-movflags','+faststart','assets/bg.mp4'],stdin=subprocess.PIPE)
 for s,n in LEN.items():
     for f in range(n):q.stdin.write(mach(f'{sys.argv[1]}/{s}_{f:04d}.png',s,f).tobytes())
 q.stdin.close();q.wait();print('ok')
