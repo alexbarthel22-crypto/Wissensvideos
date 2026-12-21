@@ -10,6 +10,7 @@ const festJetzt = () => { const P = PALASTFEST || {}, n = Date.now(), st = festS
 import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, UMBENANNT, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
 import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
+import { UMZUG } from "../lib/umzug.mjs";
 import { SHOP } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
@@ -1481,6 +1482,12 @@ export default async (req) => {
     if (a[it[1]] === id) { delete a[it[1]]; await store.set("a/" + nm, JSON.stringify(a)); }
     const stand = B.reduce((s2, e) => s2 + e.a, 0) + erloes;
     return json({ ok: true, erloes, stand, inv: besitz([...B, { art: "verkauf", id: "0000000000000-" + id, a: erloes }]), aus: a });
+  }
+  if (act === "insel") {// 21.12.: Umzugs-Pop-up – merkt sich die letzte bekannte Insel; meldet, wenn sie sich geändert hat
+    const neu = String(d.i || "").slice(0, 30); if (!neu) return json({ ok: false });
+    const k = "x/inselstand/" + nm; let alt = await store.get(k); if (!alt && UMZUG[nm]) alt = UMZUG[nm];
+    if (alt !== neu) await store.set(k, neu);
+    return json({ ok: true, alt: alt && alt !== neu ? alt : null });
   }
   if (act === "haut") {// 🎨 21.12.: eigene Hautfarbe (0–7, -1 = wie bisher/Zufall); öffentlich, damit andere sie sehen
     const ix = Math.floor(Number(d.haut)); if (!(ix >= -1 && ix <= 7)) return json({ ok: false, grund: "wert" });
