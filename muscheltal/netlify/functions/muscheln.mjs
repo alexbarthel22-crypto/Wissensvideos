@@ -465,7 +465,7 @@ async function umbenennen(store) {
     /* 20.12.: nur Schlüssel mit dem alten Namen umziehen (parallel); Werte anderer Schlüssel nur in der Ausrüstungs-Sammelliste ersetzen – früher wurde der GANZE Speicher nacheinander gelesen (Zeitüberschreitung, alle Anfragen hingen) */
     const zieh = async (st, k) => { const t = k.split("/"); if (!t.includes(a)) { const v = await st.get(k); const w = neuWert(v); if (w !== v) await st.set(k, w); return; } const v = await st.get(k); await st.set(t.map(x => x === a ? n : x).join("/"), neuWert(v)); await st.delete(k); };
     const alle = await liste(store, "");
-    await jeParallel(alle.filter(k => !k.startsWith("x/umbenannt/") && (k.split("/").includes(a) || k === "x/ausruestung")), k => zieh(store, k));
+    await jeParallel(alle.filter(k => !k.startsWith("x/umbenannt/") && (k.split("/").includes(a) || ["x/ausruestung", "x/hauttoene", "x/nschild", "x/tnamen"].includes(k))), k => zieh(store, k));
     const es = getStore("erfolge"); await jeParallel(await liste(es, "e/" + a + "/"), k => zieh(es, k));
     const kasse = getStore({ name: "inselkasse", consistency: "strong" }); for (const pre of ["s/" + a + "/", "b/" + a + "/"]) await jeParallel(await liste(kasse, pre), k => zieh(kasse, k));
     await store.set(mk, String(Date.now()));
@@ -1491,9 +1491,14 @@ export default async (req) => {
   }
   if (act === "haut") {// 🎨 21.12.: eigene Hautfarbe (0–7, -1 = wie bisher/Zufall); öffentlich, damit andere sie sehen
     const ix = Math.floor(Number(d.haut)); if (!(ix >= -1 && ix <= 7)) return json({ ok: false, grund: "wert" });
-    let G = {}; try { G = JSON.parse((await store.get("x/hauttoene")) || "{}"); } catch (e) {}
-    if (ix < 0) delete G[nm]; else G[nm] = ix;
-    await store.set("x/hauttoene", JSON.stringify(G)); return json({ ok: true, haut: ix });
+    for (let v = 0; v < 4; v++) {// nach dem Schreiben prüfen: speichern zwei Leute gleichzeitig, geht sonst eine Wahl verloren
+      let G = {}; try { G = JSON.parse((await store.get("x/hauttoene")) || "{}"); } catch (e) {}
+      if (v && (ix < 0 ? !(nm in G) : G[nm] === ix)) return json({ ok: true, haut: ix });
+      if (ix < 0) delete G[nm]; else G[nm] = ix;
+      await store.set("x/hauttoene", JSON.stringify(G));
+      await new Promise(r => setTimeout(r, 60 + Math.random() * 120));
+    }
+    return json({ ok: true, haut: ix });
   }
   if (act === "tiername") {// 🐾 20.12.: Spitzname für ein gekauftes Haustier (mit Schimpfwortfilter)
     const id = String(d.id || ""); if (!SHOP.items[id] || SHOP.items[id][0] !== "tier" || !besitz(await buch(store, nm)).includes(id)) return json({ ok: false, grund: "item" });
