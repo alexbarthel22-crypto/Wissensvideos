@@ -1250,3 +1250,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Geheimcode WEIHNACHT26** (im Video gezeigt und gesprochen), gültig bis **31.12.** (nicht im Video gesagt), Belohnung „Überraschung“ – programmiert Alex selbst. Eingabe: Karte → „Deine Muschel-Taler“ → Seite „🐚 Meine Muschel-Taler“ → Kasten „🔑 Geheimcode aus dem Video“ (echter Screenshot im Video). ⚠️ codes.json hier noch leer – Code muss serverseitig eingetragen werden.
 - Aufruf: Wünsche kommentieren → werden eingebaut; Geheimnisse-Teaser; Werbung muscheltal.de / Link in Bio / Zieh ein.
 
+- **Yacht „White Pearl“ entfernt (21.12.):** nicht mehr im Spiel (Zeichnung, Aufgabe, Sticker, Quizfrage weg). @liese975 und @pia._.nbg haben Hütten auf der Haupt-Insel (Plätze 500/501, über die Grundzahl 500 hinaus – das Raster dafür verschiebt niemanden sonst).
