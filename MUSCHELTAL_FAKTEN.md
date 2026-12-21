@@ -1250,3 +1250,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Geheimcode WEIHNACHT26** (im Video gezeigt und gesprochen), gültig bis **31.12.** (nicht im Video gesagt), Belohnung „Überraschung“ – programmiert Alex selbst. Eingabe: Karte → „Deine Muschel-Taler“ → Seite „🐚 Meine Muschel-Taler“ → Kasten „🔑 Geheimcode aus dem Video“ (echter Screenshot im Video). ⚠️ codes.json hier noch leer – Code muss serverseitig eingetragen werden.
 - Aufruf: Wünsche kommentieren → werden eingebaut; Geheimnisse-Teaser; Werbung muscheltal.de / Link in Bio / Zieh ein.
 
+
+## Video „3D-Film“ (21.12.2026, `videos/muscheltal-3d-film`)
+30-s-Kinotrailer in echtem 3D: Delfine vor der Insel, Hüttendorf mit Muschelpalast, Dorfstraße, Capybara mit Mandarine, Angelsteg, Winter-Herz, Nachtpalast mit Feuerwerk. Aussagen: „über tausend Hütten“, „an jeder Hütte steht ein Name“, seltene Fische, Weihnachten im Schnee, Spiel gestartet auf muscheltal.de. Es sind Filmszenen – das Spiel selbst ist 2D (steht in Video und Beschreibung).

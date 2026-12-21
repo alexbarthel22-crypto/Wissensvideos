@@ -1,0 +1,485 @@
+{
+ "duration": 29.916666666666668,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Stell",
+     "spoken": "Stell",
+     "color": null,
+     "group": 0,
+     "start": 0.55,
+     "end": 0.7290000000000001
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 0.7290000000000001,
+     "end": 0.895
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 0.895,
+     "end": 1.217
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 1.217,
+     "end": 1.544
+    },
+    {
+     "display": "vor",
+     "spoken": "vor",
+     "color": null,
+     "group": 0,
+     "start": 1.544,
+     "end": 1.711
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 1.711,
+     "end": 1.86
+    },
+    {
+     "display": "weit",
+     "spoken": "weit",
+     "color": null,
+     "group": 0,
+     "start": 2.16,
+     "end": 2.419
+    },
+    {
+     "display": "draußen",
+     "spoken": "draußen",
+     "color": null,
+     "group": 0,
+     "start": 2.419,
+     "end": 2.9290000000000003
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 2.9290000000000003,
+     "end": 3.1710000000000003
+    },
+    {
+     "display": "Meer.",
+     "spoken": "Meer.",
+     "color": null,
+     "group": 0,
+     "start": 3.1710000000000003,
+     "end": 3.4299999999999997
+    }
+   ],
+   "spoken": "[calm] [mysterious] Stell dir eine Insel vor … weit draußen im Meer.",
+   "start": 0.55,
+   "end": 3.4299999999999997
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Mit",
+     "spoken": "Mit",
+     "color": null,
+     "group": 0,
+     "start": 4.35,
+     "end": 4.567
+    },
+    {
+     "display": "einem",
+     "spoken": "einem",
+     "color": null,
+     "group": 0,
+     "start": 4.567,
+     "end": 4.994
+    },
+    {
+     "display": "Palast",
+     "spoken": "Palast",
+     "color": null,
+     "group": 0,
+     "start": 4.994,
+     "end": 5.429
+    },
+    {
+     "display": "aus",
+     "spoken": "aus",
+     "color": null,
+     "group": 0,
+     "start": 5.429,
+     "end": 5.645999999999999
+    },
+    {
+     "display": "Muscheln",
+     "spoken": "Muscheln",
+     "color": null,
+     "group": 0,
+     "start": 5.645999999999999,
+     "end": 6.096
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 6.096,
+     "end": 6.314
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 6.314,
+     "end": 6.732999999999999
+    },
+    {
+     "display": "tausend",
+     "spoken": "tausend",
+     "color": null,
+     "group": 0,
+     "start": 6.732999999999999,
+     "end": 7.174999999999999
+    },
+    {
+     "display": "Hütten.",
+     "spoken": "Hütten.",
+     "color": null,
+     "group": 0,
+     "start": 7.174999999999999,
+     "end": 7.609999999999999
+    }
+   ],
+   "spoken": "[in awe] Mit einem Palast aus Muscheln und über tausend Hütten.",
+   "start": 4.35,
+   "end": 7.609999999999999
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 8.5,
+     "end": 8.692
+    },
+    {
+     "display": "an",
+     "spoken": "an",
+     "color": null,
+     "group": 0,
+     "start": 8.692,
+     "end": 8.876999999999999
+    },
+    {
+     "display": "jeder",
+     "spoken": "jeder",
+     "color": null,
+     "group": 0,
+     "start": 8.876999999999999,
+     "end": 9.254999999999999
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 0,
+     "start": 9.254999999999999,
+     "end": 9.632
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 0,
+     "start": 9.632,
+     "end": 9.838000000000001
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 9.838000000000001,
+     "end": 10.03
+    },
+    {
+     "display": "Name.",
+     "spoken": "Name.",
+     "color": null,
+     "group": 0,
+     "start": 10.03,
+     "end": 10.4
+    },
+    {
+     "display": "Vielleicht",
+     "spoken": "Vielleicht",
+     "color": null,
+     "group": 0,
+     "start": 10.7,
+     "end": 11.072
+    },
+    {
+     "display": "deiner?",
+     "spoken": "deiner?",
+     "color": null,
+     "group": 0,
+     "start": 11.072,
+     "end": 11.42
+    }
+   ],
+   "spoken": "[warm] Und an jeder Hütte steht ein Name. Vielleicht deiner?",
+   "start": 8.5,
+   "end": 11.42
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Hier",
+     "spoken": "Hier",
+     "color": null,
+     "group": 0,
+     "start": 12.5,
+     "end": 12.748
+    },
+    {
+     "display": "findest",
+     "spoken": "findest",
+     "color": null,
+     "group": 0,
+     "start": 12.748,
+     "end": 13.237
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 13.237,
+     "end": 13.468
+    },
+    {
+     "display": "tierische",
+     "spoken": "tierische",
+     "color": null,
+     "group": 0,
+     "start": 13.468,
+     "end": 14.187999999999999
+    },
+    {
+     "display": "Freunde",
+     "spoken": "Freunde",
+     "color": null,
+     "group": 0,
+     "start": 14.187999999999999,
+     "end": 14.676
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 14.676,
+     "end": 14.889999999999999
+    }
+   ],
+   "spoken": "[warm] Hier findest du tierische Freunde …",
+   "start": 12.5,
+   "end": 14.889999999999999
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "fängst",
+     "spoken": "fängst",
+     "color": null,
+     "group": 0,
+     "start": 16.1,
+     "end": 16.445
+    },
+    {
+     "display": "seltene",
+     "spoken": "seltene",
+     "color": null,
+     "group": 0,
+     "start": 16.445,
+     "end": 17.358
+    },
+    {
+     "display": "Fische",
+     "spoken": "Fische",
+     "color": null,
+     "group": 0,
+     "start": 17.358,
+     "end": 17.982
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 17.982,
+     "end": 18.26
+    }
+   ],
+   "spoken": "[excited] fängst seltene Fische …",
+   "start": 16.1,
+   "end": 18.26
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 19.9,
+     "end": 20.245999999999995
+    },
+    {
+     "display": "feierst",
+     "spoken": "feierst",
+     "color": null,
+     "group": 0,
+     "start": 20.245999999999995,
+     "end": 20.641
+    },
+    {
+     "display": "Weihnachten",
+     "spoken": "Weihnachten",
+     "color": null,
+     "group": 0,
+     "start": 20.641,
+     "end": 21.703999999999997
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 21.703999999999997,
+     "end": 22.037
+    },
+    {
+     "display": "Schnee.",
+     "spoken": "Schnee.",
+     "color": null,
+     "group": 0,
+     "start": 22.037,
+     "end": 22.419999999999998
+    }
+   ],
+   "spoken": "[in awe] und feierst Weihnachten im Schnee.",
+   "start": 19.9,
+   "end": 22.419999999999998
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 23.55,
+     "end": 23.893
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": null,
+     "group": 0,
+     "start": 23.893,
+     "end": 24.26
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 24.26,
+     "end": 24.602
+    },
+    {
+     "display": "gestartet!",
+     "spoken": "gestartet!",
+     "color": null,
+     "group": 0,
+     "start": 24.602,
+     "end": 25.630000000000003
+    }
+   ],
+   "spoken": "[excited] Das Spiel ist gestartet!",
+   "start": 23.55,
+   "end": 25.630000000000003
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Muschel-Tal!",
+     "spoken": "Muschel-Tal!",
+     "color": null,
+     "group": 0,
+     "start": 25.95,
+     "end": 27.009999999999998
+    },
+    {
+     "display": "Jetzt",
+     "spoken": "Jetzt",
+     "color": null,
+     "group": 0,
+     "start": 27.31,
+     "end": 27.656
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 27.656,
+     "end": 27.979
+    },
+    {
+     "display": "muscheltal.de.",
+     "spoken": "muscheltal.de.",
+     "color": null,
+     "group": 0,
+     "start": 27.979,
+     "end": 29.27
+    }
+   ],
+   "spoken": "[epic] [excited] Muschel-Tal! Jetzt auf muscheltal.de.",
+   "start": 25.95,
+   "end": 29.27
+  }
+ ]
+}
