@@ -1,0 +1,72 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1
+ },
+ "title": "Muschel-Tal – Der 3D-Film",
+ "notes": "21.12.: 3D-Kinotrailer (Blender/Cycles, werkzeug/film.py). Filmszenen, das Spiel selbst ist 2D.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.647,
+   "lines": [
+    {
+     "id": "L1",
+     "text": "Stell dir eine Insel vor … weit draußen im Meer.",
+     "tag": "[calm] [mysterious]"
+    },
+    {
+     "id": "L2",
+     "text": "Mit einem Palast aus Muscheln und über tausend Hütten.",
+     "tag": "[in awe]"
+    },
+    {
+     "id": "L3",
+     "text": "Und an jeder Hütte steht ein Name. Vielleicht deiner?",
+     "tag": "[warm]"
+    },
+    {
+     "id": "L4",
+     "text": "Hier findest du tierische Freunde …",
+     "tag": "[warm]"
+    },
+    {
+     "id": "L5",
+     "text": "fängst seltene Fische …",
+     "tag": "[excited]"
+    },
+    {
+     "id": "L6",
+     "text": "und feierst Weihnachten im Schnee.",
+     "tag": "[in awe]"
+    },
+    {
+     "id": "L7",
+     "text": "Das Spiel ist gestartet!",
+     "tag": "[excited]"
+    },
+    {
+     "id": "L8",
+     "text": "Muschel-Tal! Jetzt auf muscheltal.de.",
+     "tag": "[epic] [excited]"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

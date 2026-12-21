@@ -1260,3 +1260,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - 21.12.: Am 22.12. bekommt jeder die Aufgabe „gym“ + Popup „Neuer Ort“. Uhren im Spiel zeigen Server-Zeit (uhrZeiger). Canvas-Text in Schildern mit gymText (passt immer).
 - 21.12.: Gym-Geräte sind einzelne Objekte (GYMO, Maßstab .72) mit Tiefe (gymFront) und Hindernis = Standfläche; Sportler sind Deko. Polarlicht-Passanten dürfen nie in Gebäuden laufen/stehen.
 - 22.12.: Gymbar-Shake (act „shake“, 3 Muschel-Taler, 24 h zu Fuß +20 %); Erfolg Gym-Rat (nicht geheim) Stufen GYMRAT1/3/5/8/10 = Shake-Tage, je +5.
+
+## Video „3D-Film“ (21.12.2026, `videos/muscheltal-3d-film`)
+30-s-Kinotrailer in echtem 3D: Delfine vor der Insel, Hüttendorf mit Muschelpalast, Dorfstraße, Capybara mit Mandarine, Angelsteg, Winter-Herz, Nachtpalast mit Feuerwerk. Aussagen: „über tausend Hütten“, „an jeder Hütte steht ein Name“, seltene Fische, Weihnachten im Schnee, Spiel gestartet auf muscheltal.de. Es sind Filmszenen – das Spiel selbst ist 2D (steht in Video und Beschreibung).

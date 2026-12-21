@@ -16,3 +16,5 @@ Am Ende jeder Antwort angeben, wie viele lokale Commits für das nächste Websit
 
 ## Währung heißt „Muschel-Taler“ (seit 19.12.2026)
 Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtbaren Texten (Seite, Statistik, AGB, Erfolge, Server-Texte, LIVE-App) wurde „Muscheln“ durch „Muschel-Taler“ ersetzt, Komposita: Taler-Konto, Taler-Pakete, Taler-Rangliste, Taler-Vermögen. Interne Namen (`muscheln`, `/api/muscheln`, Felder wie `muscheln`) bleiben unverändert! Neue Texte immer „Muschel-Taler“ schreiben; echte Strand-Muscheln der Muschel-Sammlung bleiben „Muscheln“.
+
+- **Währungs-Symbol in Grafiken:** Muschel-Taler immer mit dem Münz-Icon der Homepage zeigen (CSS `.mtc` aus `muscheltal/site/index.html` übernehmen), nicht als 🐚-Emoji. 🐚 nur für echte Muscheln/Deko.
