@@ -695,7 +695,7 @@ def fest_pruefen(insel):
 
 # Orte mit offener Stelle (Berufe-Seite + Hinweis im Insel-Infos-Menü); Stelle besetzt -> Eintrag löschen
 SUCHT_ORTE = {"Dönerbude": "Personal gesucht", "Ocean Nails": "Personal gesucht", "Werkstatt": "Personal gesucht",
-              "Coco Bay": "Personal gesucht", "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht", "Matcha Café": "Leitung gesucht"}
+              "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht", "Matcha Café": "Leitung gesucht"}
 
 
 def berufe(sauber, insel, out):
