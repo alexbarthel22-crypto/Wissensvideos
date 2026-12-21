@@ -39,7 +39,7 @@
    "lines": [
     {
      "id": "L0a",
-     "text": "Muschel-Tal wurde ÜBERRANNT!",
+     "text": "WAS?! Das gibt’s doch nicht – Muschel-Tal wurde ÜBERRANNT!",
      "tag": "[shouting]"
     },
     {
@@ -97,6 +97,16 @@
     }
    ],
    "sfx": [
+    {
+     "name": "alarm",
+     "at": "s01+0.0",
+     "volume": 0.55
+    },
+    {
+     "name": "impact-bass-2",
+     "at": "L0a:WAS?!",
+     "volume": 0.7
+    },
     {
      "name": "whoosh-zoom",
      "at": "s01+0.0",
