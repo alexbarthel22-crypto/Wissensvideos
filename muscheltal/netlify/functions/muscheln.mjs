@@ -26,7 +26,7 @@ const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, header
 const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => { if (process.env.ADVENT_TEST === "1") return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 12 || (g("month") === 1 && g("day") <= 23); };// 🎄 Winter-Herz nur im Dezember
 const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
-const ERF_CLIENT = new Set(["LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT"]);
+const ERF_CLIENT = new Set(["DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
 // 🎣 Angelstellen: je Insel 15 eigene Fänge in den Güteklassen 0 Gewöhnlich … 8 Kosmisch (kein Einzigartig). Manche beißen nur zu
@@ -767,7 +767,7 @@ export default async (req) => {
     return true;
   };
   // vom Server vergebener Erfolg (nur einmal; +10 Muschel-Taler; auch in der Erfolgsliste für alle sichtbar)
-  const ERFW={STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:15,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:25,MITTERNACHT:25,BOTSCHAFTER5:25};
+  const ERFW={DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:15,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:25,MITTERNACHT:25,BOTSCHAFTER5:25};
   const erfGib = async (k) => {
     const es = getStore("erfolge"), pre = "e/" + nm + "/" + k + "/";
     if ((await es.list({ prefix: pre })).blobs.length) return false;
@@ -946,6 +946,38 @@ export default async (req) => {
     const betrag = 1 + Math.floor(zz() * 3); await store.set(xk, String(betrag)); await setze("moewe", heute + "-" + mw, betrag);
     const B = await buch(store, nm);
     return json({ ok: true, betrag, stand: B.reduce((s, e) => s + e.a, 0) });
+  }
+  // 🪁 Drachen: bei Wind, antippen = 2 Muschel-Taler, höchstens 3× am Tag (Kennung = Stunde*10)
+  if (act === "drache") {
+    const dk = Math.floor(Number(d.dk)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
+    if (!(dk >= 0) || dk % 10 !== 0 || Math.floor(dk / 10) < hJetzt - 1 || Math.floor(dk / 10) > hJetzt) return json({ ok: false, grund: "weg" });
+    const xk = "x/drache/" + nm + "/" + heute + "/" + dk;
+    if (await store.get(xk)) return json({ ok: false, grund: "schon" });
+    if ((await liste(store, "x/drache/" + nm + "/" + heute + "/")).length >= 3) return json({ ok: false, grund: "genug" });
+    await store.set(xk, "2"); await setze("drache", heute + "-" + dk, 2);
+    const B = await buch(store, nm);
+    return json({ ok: true, betrag: 2, stand: B.reduce((s, e) => s + e.a, 0) });
+  }
+  // ⛵ Regatta: 1× pro Stunde; Tipp auf eines von 5 Booten, Auswertung nach dem Rennen: richtig = +3 Muschel-Taler, höchstens 3 Siege am Tag. Siegerboot = (Stunde*7+3) mod 5 (gleiche Formel wie in der App)
+  if (act === "regatta" || act === "regattaAus") {
+    const rg = Math.floor(Number(d.rg)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
+    if (!(rg >= 0) || rg < hJetzt - 1 || rg > hJetzt) return json({ ok: false, grund: "weg" });
+    const tk = "x/regatta/" + nm + "/" + rg, win = (rg * 7 + 3) % 5;
+    if (act === "regatta") {
+      const boot = Math.floor(Number(d.boot));
+      if (!(boot >= 0 && boot < 5)) return json({ ok: false, grund: "boot" });
+      if (await store.get(tk)) return json({ ok: false, grund: "schon" });
+      await store.set(tk, String(boot)); return json({ ok: true });
+    }
+    const tip = await store.get(tk), ak = "x/regattaaus/" + nm + "/" + rg;
+    if (tip == null) return json({ ok: false, grund: "kein" });
+    if (await store.get(ak)) return json({ ok: false, grund: "schon" });
+    await store.set(ak, "1");
+    const gewinn = Number(tip) === win, siege = (await liste(store, "x/regattaw/" + nm + "/" + heute + "/")).length;
+    let betrag = 0;
+    if (gewinn && siege < 3) { betrag = 3; await store.set("x/regattaw/" + nm + "/" + heute + "/" + rg, "3"); await setze("regatta", heute + "-" + rg, 3); }
+    const B = await buch(store, nm);
+    return json({ ok: true, win: gewinn, winner: win, betrag, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   if (act === "flasche" || act === "flascheAntwort") {
     const fl = Math.floor(Number(d.fl)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
