@@ -1242,3 +1242,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Belohnung (Nutzerangabe 20.12.):** Wer heute (20.12.) und morgen (21.12.) mitspielt, bekommt in den nächsten Tagen besondere Belohnungen. → Auf der Homepage noch umsetzen/abgleichen!
 - Schritte: muscheltal.de öffnen → TikTok-Namen verknüpfen → mitspielen. Party-Musik, Karten-Ausschnitte aus „Spielstart heute“.
 
+- **Einladen (21.12.):** Freunde einladen bringt Einladendem und Eingeladenem je +20 🐚 (vorher 15; Buchungen `.../20`; zählen nicht für die Rangliste).

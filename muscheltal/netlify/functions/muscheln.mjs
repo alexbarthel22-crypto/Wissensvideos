@@ -585,7 +585,7 @@ async function rangDaten(store) {
 }
 // Freunde einladen: Klick auf den Einladungslink wird mit Zeitpunkt beim Server vermerkt (Token). Beim Beanspruchen zählt
 // die Einladung nur, wenn der Neue erst NACH dem Klick eingezogen ist, nicht sich selbst einlädt und noch nie gezählt wurde.
-// Belohnung: je +15 Muschel-Taler (seit 17.12., vorher 10; zählen nicht für die Rangliste) für den Einladenden und den Eingeladenen, Erfolg „Inselbotschafter“ in 5 Stufen: 1 · 3 · 5 · 10 · 25 Einladungen (je +10).
+// Belohnung: je +20 Muschel-Taler (seit 21.12., vorher 15; zählen nicht für die Rangliste) für den Einladenden und den Eingeladenen, Erfolg „Inselbotschafter“ in 5 Stufen: 1 · 3 · 5 · 10 · 25 Einladungen (je +10).
 const berlinTag = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ms));
 async function einladungPruefen(store, nm, kt) {
   if (!kt || !/^[0-9a-f-]{36}$/.test(kt)) return null;
@@ -594,8 +594,8 @@ async function einladungPruefen(store, nm, kt) {
   if (!SEIT || !SEIT[nm] || SEIT[nm] < berlinTag(k.ts)) return null;// war schon vor dem Klick Bewohner
   if (await store.get("x/eingeladen/" + nm)) return null;
   await store.set("x/eingeladen/" + nm, JSON.stringify({ von: k.von, ts: Date.now() }));
-  await store.set("b/" + k.von + "/einladung/" + nm + "/15", String(Date.now()));
-  await store.set("b/" + nm + "/eingeladen/" + k.von + "/15", String(Date.now()));// 21.11.: auch der eingeladene Freund bekommt Muschel-Taler (seit 17.12. je 15, zählen nicht für die Rangliste)
+  await store.set("b/" + k.von + "/einladung/" + nm + "/20", String(Date.now()));
+  await store.set("b/" + nm + "/eingeladen/" + k.von + "/20", String(Date.now()));// 21.11.: auch der eingeladene Freund bekommt Muschel-Taler (seit 21.12. je 20, zählen nicht für die Rangliste)
   const anzahl = (await store.list({ prefix: "b/" + k.von + "/einladung/" })).blobs.length;
   { const es = getStore("erfolge"); for (const [g, id] of [[1, "BOTSCHAFTER1"], [3, "BOTSCHAFTER2"], [5, "BOTSCHAFTER3"], [10, "BOTSCHAFTER4"], [25, "BOTSCHAFTER5"]]) {
     if (anzahl < g) continue; const pre = "e/" + k.von + "/" + id + "/";
