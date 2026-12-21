@@ -131,6 +131,7 @@
     "info": "Neuwahl & Jobwechsel"
   },
   "ereignisse": [
+    ["21.12.2026", "💪", "Neu: Gym „Bizeps-Bucht“", "Auf dem Steg in der Nordbucht der Kokos-Küste wird jetzt trainiert. Inhaber: @sam5961059. Zwei Trainer gesucht!"],
     [
       "17.12.2026",
       "👗",
@@ -735,6 +736,14 @@
     "annikakkinge": [
       "Team",
       "Dönerbude"
+    ],
+    "e.l0780": [
+      "Team",
+      "Werkstatt"
+    ],
+    "sam5961059": [
+      "Leitung",
+      "Bizeps-Bucht"
     ],
     "wilma.bchmn": [
       "Team",

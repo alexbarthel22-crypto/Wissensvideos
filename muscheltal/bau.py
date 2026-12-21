@@ -257,7 +257,7 @@ def _iso(d):
 
 def _kokos_jobs(insel):
     """Wer auf der Kokos-Küste arbeitet (Gebäude mit key 1:… oder Coco Bay, Kokos-Bad, Coast & Cotton) – muss dort wohnen."""
-    orte = {g["name"] for g in insel.get("gebaeude", []) if str(g.get("key", "")).startswith("1:")} | {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Game Lagoon", "Föhn & Flut", "Matcha Café"}
+    orte = {g["name"] for g in insel.get("gebaeude", []) if str(g.get("key", "")).startswith("1:")} | {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Bizeps-Bucht"}
     return {n.lower().lstrip("@") for n, j in (insel.get("jobs") or {}).items() if j and j[1] in orte}
 
 
@@ -694,7 +694,7 @@ def fest_pruefen(insel):
 
 
 # Orte mit offener Stelle (Berufe-Seite + Hinweis im Insel-Infos-Menü); Stelle besetzt -> Eintrag löschen
-SUCHT_ORTE = {"Werkstatt": "Personal gesucht",
+SUCHT_ORTE = {"Bizeps-Bucht": "2 Trainer gesucht", "Meerkauf": "Personal gesucht",
               "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht", "Matcha Café": "Leitung gesucht"}
 
 
@@ -713,6 +713,7 @@ def berufe(sauber, insel, out):
     emo.setdefault("Kiosk Kunterbunt", "🍦")
     emo.setdefault("Boba Beach", "🧋")
     emo.setdefault("Meerkauf", "🛒")
+    emo.setdefault("Bizeps-Bucht", "💪")
     emo.setdefault("Porto Pizza", "🍕")
     emo.setdefault("Coco Bay", "🍹")
     emo.setdefault("Kokos-Bad", "🏊")
@@ -733,8 +734,10 @@ def berufe(sauber, insel, out):
         beruf, ort, bis = (list(job) + [None])[:3]
         if n.lower() in nr and bis_ok(bis):
             orte.setdefault("Muschelpalast" if beruf in ("Bürgermeisterin", "Bürgermeister", "Bürgermeister/in", "Palast-Leitung") else ort, []).append((beruf, n, bis))  # Ämter immer ganz oben (Palast)
+    for o in SUCHT_ORTE:
+        orte.setdefault(o, [])  # offene Stellen auch zeigen, wenn dort noch niemand arbeitet
     rang = {"Bürgermeisterin": 0, "Bürgermeister": 0, "Bürgermeister/in": 0, "Leitung": 1, "Palast-Leitung": 1}
-    KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Golden Pearl"}
+    KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Golden Pearl", "Bizeps-Bucht"}
     INSELN = [("Haupt-Insel", "🏝️"), ("Kokos-Küste", "🥥"), ("Sunken Pearl", "🫧"), ("Weltenbaum-Insel", "🌳")]
     insel_von = lambda o: "Kokos-Küste" if o in KOKOS_ORTE else "Sunken Pearl" if o == "Sunken Pearl" else "Haupt-Insel"
     # 20.12.: „Personal gesucht“-Zeile (Tippen zeigt den Hinweis zum Melden auf TikTok)
@@ -932,7 +935,7 @@ def baue(rows, out):
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*__DATEN__*/null", js)
-    html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {len(SUCHT_ORTE)} Stellen offen</em>" if SUCHT_ORTE else ""))
+    html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(int(t.split()[0]) if t[0].isdigit() else 1 for t in SUCHT_ORTE.values())} Stellen offen</em>" if SUCHT_ORTE else ""))
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
     html = html.replace("/*ERFART*/{}", json.dumps(ERFART, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(out, exist_ok=True)
