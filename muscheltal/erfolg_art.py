@@ -149,13 +149,14 @@ for _i,(_k,_r) in enumerate([('STARTHILFE1','I'),('STARTHILFE2','II'),('STARTHIL
 for _i,(_k,_r) in enumerate([('GIESSER1','I'),('GIESSER2','II'),('GIESSER3','III')]):
     A[_k] = A['GIESSER'].replace('</g></svg>', '<circle cx="51" cy="51" r="11" fill="#2f9a4a"/>' + T(51, 56, _r, 12 if len(_r) < 3 else 10) + '</g></svg>', 1)
 A['FORSCHALL']=S('<circle cx="28" cy="28" r="14" fill="#cfe8ff"/><path d="M38 38l16 16" stroke-width="5" fill="none"/><path d="M28 20l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#ffd23f"/>')
+A['GYMRAT']=S('<path d="M14 32h36" stroke-width="5"/><rect x="8" y="20" width="9" height="24" rx="3" fill="#e8433c"/><rect x="47" y="20" width="9" height="24" rx="3" fill="#e8433c"/><rect x="3" y="25" width="6" height="14" rx="2" fill="#3fa0e8"/><rect x="55" y="25" width="6" height="14" rx="2" fill="#3fa0e8"/>')
 A['ANGEKOMMEN']=S('<path d="M10 30L32 12l22 18z" fill="#e0605a"/><path d="M15 30h34v24H15z" fill="#ffd7a0"/><path d="M27 54V40h10v14z" fill="#8a4a1a"/><path d="M19 35h6v6h-6zM39 35h6v6h-6z" fill="#7fd1ff"/><path d="M6 54h52" stroke-width="3" fill="none"/>')
 for _k, _x in EXTRA.items():
     A[_k] = A[_k].replace('</g></svg>', _x + '</g></svg>', 1)
 
 # ---------- Medaille wie die Gründer-Münze: Metallrand je Kategorie, heller Innenkreis, Glanz + Funkeln ----------
 KAT = {
- 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'ANGEKOMMEN GIESSER GIESSER1 GIESSER2 GIESSER3 TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT WETTERNERD FRUEHVOGEL LABORRATTE'),
+ 'teal':   ('#2fb3a0','#c8f5ec','#0f6b5e', 'GYMRAT ANGEKOMMEN GIESSER GIESSER1 GIESSER2 GIESSER3 TIEFSEE MOND SCHILD WAL REGENBOGEN MARATHON HUEPFER REGENGANG COZY WETTERLEUCHT STURM NACHT MITTERNACHT WETTERNERD FRUEHVOGEL LABORRATTE'),
  'blau':   ('#3a8ee0','#d4e8ff','#164f8a', 'SEEBAER PENDLER PIZZA BRUCH PETRI FRUEHANGEL STURMFANG DEJAVU MEISTERANGLER ANGELMARA RIESENFANG'),
  'lila':   ('#9b4dca','#eedcff','#4f1f78', 'FORSCHALL ALLROUNDER REKORD DUELLANT DUELLSERIE RACHE WOCHENSIEGER QUIZFUCHS SUNSETFAN STRANDYOGI TURNIERGAST NACHTSCHW EVENTPROFI'),
  'pink':   ('#ff5c8a','#ffdbe6','#a3214a', 'STARTHILFE STARTHILFE1 STARTHILFE2 STARTHILFE3 NACHBAR NACHBARCHECK FREUNDE7 FREUNDE30 SPENDABEL GEBBOTE1 GEBBOTE3 GEBBOTE5 GEBBOTE10 GEBBOTE25 SHOPPER1 SHOPPER2 SHOPPER3 SHOPPER4 SHOPPER5 KLOPF DETEKTIV HERZ BOTSCHAFTER BOTSCHAFTER1 BOTSCHAFTER2 BOTSCHAFTER3 BOTSCHAFTER4 BOTSCHAFTER5 LIVE TIERFREUND FREUND GROSSHERZ'),
