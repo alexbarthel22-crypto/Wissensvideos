@@ -65,7 +65,7 @@ async function codeListe() {
   for (let j = 0; j < K.length; j += 50) { const v = await Promise.all(K.slice(j, j + 50).map(x => st.get(x.k))); v.forEach((t, i) => { K[j + i].zeit = Number(t) || 0; delete K[j + i].k; }); }
   return K.sort((a, b) => b.zeit - a.zeit).slice(0, 500);
 }
-async function echtgeld(tageN) {
+async function echtgeld(tageN, bisTag) {
   const st = getStore({ name: "muscheln", consistency: "strong" });
   const proM = {}; for (const [id, p] of Object.entries(PAKETE)) { proM[p.muscheln] = { id, cent: p.cent }; if (PAKETE_ALT[id]) proM[PAKETE_ALT[id]] = { id, cent: p.cent }; }
   const K = [], zur = {};
@@ -81,6 +81,7 @@ async function echtgeld(tageN) {
     const p = proM[x.muscheln] || { id: "?", cent: 0 }; x.paket = p.id; x.cent = p.cent; x.tag = x.zeit ? tag(x.zeit) : "";
     proKunde[x.name] = (proKunde[x.name] || 0) + 1;
     if (x.zeit && x.zeit < ab) continue;
+    if (bisTag && x.tag && x.tag >= bisTag) continue;// „Gestern“: heutige Käufe nicht mitzählen
     E.kaeufe++; E.umsatzCent += p.cent; if (p.id === "start") E.startangebot++;
     const P = E.pakete[p.id] = E.pakete[p.id] || { n: 0, cent: 0 }; P.n++; P.cent += p.cent;
     if (x.tag) E.tage[x.tag] = (E.tage[x.tag] || 0) + p.cent; if (x.zeit) E.stunden[stunde(x.zeit)]++;
@@ -91,6 +92,7 @@ async function echtgeld(tageN) {
     let v = null; try { v = JSON.parse(await st.get(k)); } catch (e) {} if (!v) continue;
     const nme = "@" + v.nm, zaehl = !v.set || v.first; if (zaehl) proKunde[nme] = (proKunde[nme] || 0) + 1;
     if (v.t && v.t < ab) continue;
+    if (bisTag && v.t && tag(v.t) >= bisTag) continue;
     if (zaehl) E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; if (zaehl) P.n++; P.cent += v.cent;
     const itId = k.slice(8).split("/")[0], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || (itD ? itD[5] : itId);
     const SS = E.shops = E.shops || {}; const SA = SS[shN] = SS[shN] || { n: 0, cent: 0, items: {} }; if (zaehl) SA.n++; SA.cent += v.cent; const SI = SA.items[itId] = SA.items[itId] || { name: itD ? itD[5] : itId, n: 0, cent: 0 }; SI.n++; SI.cent += v.cent;
@@ -166,11 +168,11 @@ export default async (req) => {
     }
     await store.set("x/bereinigt/testkauf-1", String(Date.now()));
   }
-  const u = new URL(req.url), tageN = Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
+  const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
   const alle = [];
-  const tagListe = []; for (let i = tageN - 1; i >= 0; i--) tagListe.push(tag(Date.now() - i * 864e5));
-  const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN), gpRang(), codeListe()]) : null;// läuft gleichzeitig mit den Tagen
+  const tagListe = []; for (let i = tageN - 1; i >= (gestern ? 1 : 0); i--) tagListe.push(tag(Date.now() - i * 864e5));
+  const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN, gestern ? heute : ""), gpRang(), codeListe()]) : null;// läuft gleichzeitig mit den Tagen
   const ergeb = await Promise.all(tagListe.map(async d => {
     if (d !== heute) { const c = await store.get("agg/" + d); if (c) return JSON.parse(c); }
     else if (HEUTE.d === d && Date.now() - HEUTE.t < 60000) return HEUTE.A;// heutige Summe 60 s wiederverwenden
