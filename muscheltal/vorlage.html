@@ -6917,7 +6917,7 @@ if(WK.on)try{tfFundZ(c);tfFlugZ(c);wbGussZ(c);}catch(e){}try{paketZ(c);}catch(e)
   const SP=standSpot(sel),onRow=SP.onRow;
   const pz=z*S>8,px=SP.x,py=SP.y;let ny=y+8.4;
   const age=REDUCED?0:T-selT,gtx=gruss(),stay=gtx?Math.max(2,age+.1):2;let gone=false;
-  if(pz&&!sel.gb&&!PW){const L=sel.L||(sel.L=look(sel.k));
+  if(pz&&!sel.gb&&!PW&&!imSpiel(sel)){const L=sel.L||(sel.L=look(sel.k));/* 21.12.: wer gerade selbst erkundet, steht nicht zusätzlich als Passant vor der Hütte */
    if(age<stay){c.save();c.translate(px,py);const hg=c.createRadialGradient(0,-1,0,0,-1,8*L.h);hg.addColorStop(0,'rgba(255,255,255,.75)');hg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=hg;c.beginPath();c.arc(0,-1,8*L.h,0,TAU);c.fill();c.fillStyle='rgba(30,40,20,.25)';c.beginPath();c.ellipse(0,4.4,2.6,.9,0,0,TAU);c.fill();person(c,L,0,true,.5+Math.abs(Math.sin(T*6))*1.2);c.restore();}
    else{// geht ganz normal zu Fuß vorwärts weiter und läuft danach frei über die Wege (wie ein Passant, antippbar)
     let r=ROAM.sel;if(!r||r.q!==sel||r.n!==selN){const v0=sel.isl,dir=hash(sel.nr,selN+7)<.5?-1:1,gyc=Math.round((py-2-v0.y)/(S*.9)),ry=v0.y+Math.ceil((gyc+.01)/4)*4*S*.9-2.6,K=x=>(x-v0.x)/(5*S),M=y=>(y+2.6-v0.y)/(4*S*.9);
