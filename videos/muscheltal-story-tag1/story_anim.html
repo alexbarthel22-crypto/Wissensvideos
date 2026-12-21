@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(LilitaOne-Regular.woff2) format("woff2")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:L,sans-serif}
+.bg{position:absolute;inset:0;background:linear-gradient(165deg,#3b0d6e 0%,#7a1f8f 36%,#e0367a 70%,#ff8a3d 100%)}
+.bl{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.st{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 40px,rgba(255,255,255,0) 40px 110px)}
+.c{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap}
+.new{top:240px;padding:12px 40px 18px;border-radius:999px;background:#ff1744;color:#fff;font-size:58px;box-shadow:0 0 0 7px #fff,0 14px 34px rgba(0,0,0,.4)}
+.t{top:350px;text-align:center;color:#fff;font-size:96px;line-height:1;text-shadow:0 8px 0 rgba(0,0,0,.3)}
+.stamp{top:475px;padding:10px 46px 24px;border:10px solid #fff;border-radius:34px;background:linear-gradient(135deg,#ff3d8b,#ff9f1c);color:#fff;font-size:108px;line-height:1;transform:rotate(-4deg);box-shadow:0 0 0 8px #3b0d6e,0 20px 50px rgba(0,0,0,.5),0 0 100px rgba(255,61,139,.7);text-shadow:0 8px 0 rgba(0,0,0,.2)}
+.vid{position:absolute;left:260px;top:735px;width:560px;height:430px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 9px #fff,0 26px 60px rgba(0,0,0,.5);transform:rotate(2deg)}
+.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.play{position:absolute;right:24px;bottom:96px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.play:after{content:"";position:absolute;left:48px;top:33px;border-left:52px solid #ff3d8b;border-top:32px solid transparent;border-bottom:32px solid transparent}
+.lbl{position:absolute;left:0;right:0;bottom:0;padding:12px 0 18px;background:rgba(59,13,110,.88);color:#fff;text-align:center;font-size:44px}
+.tip{position:absolute;left:80px;right:80px;top:1210px;padding:26px 34px 30px;border-radius:40px;background:#fff;box-shadow:0 0 0 8px #ffd43b,0 20px 50px rgba(0,0,0,.45);text-align:center;color:#3b0d6e}
+.tip b{display:block;font-weight:400;font-size:58px;line-height:1.05;color:#d61f6e}
+.tip p{margin:14px 0 0;font-size:44px;line-height:1.15}
+.tip em{font-style:normal;color:#d61f6e}
+.home{top:1505px;display:flex;align-items:center;gap:22px;padding:16px 36px 20px 18px;border-radius:999px;background:#3b0d6e;color:#fff;font-size:46px;line-height:1.1;box-shadow:0 0 0 7px #1fd1c1,0 16px 40px rgba(0,0,0,.4)}
+.home i{font-style:normal;font-size:70px}
+.home span{display:block}
+.home u{text-decoration:none;color:#ffd43b}
+.dc{position:absolute;font-size:80px;opacity:.6}
+
+@keyframes slam{0%{transform:scale(2.6);opacity:0}60%{transform:scale(.92);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes slamr{0%{transform:rotate(-4deg) scale(2.6);opacity:0}60%{transform:rotate(-4deg) scale(.92);opacity:1}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+@keyframes wob{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-1deg) scale(1.06)}}
+@keyframes drop{0%{transform:translateY(-200px);opacity:0}70%{transform:translateY(12px);opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes up{0%{transform:translateY(500px) rotate(10deg);opacity:0}70%{transform:translateY(-20px) rotate(1deg);opacity:1}100%{transform:translateY(0) rotate(2deg);opacity:1}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 7px #fff,0 0 30px 6px rgba(255,23,68,.6)}50%{box-shadow:0 0 0 7px #ffd43b,0 0 80px 26px rgba(255,23,68,.95)}}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-16px,8px)}40%{transform:translate(14px,-10px)}60%{transform:translate(-10px,6px)}80%{transform:translate(8px,-4px)}}
+@keyframes fall{0%{transform:translateY(-80px) rotate(0);opacity:1}100%{transform:translateY(2050px) rotate(540deg);opacity:1}}
+@keyframes flash{0%{opacity:0}10%{opacity:.5}100%{opacity:0}}
+@keyframes wig{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+@keyframes shine{0%{left:-300px}100%{left:1300px}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.stage{position:absolute;inset:0;animation:shake .35s .05s 1 both}
+.new{animation:slam .35s .05s both,glow .5s .5s infinite}
+.t{animation:drop .45s .45s both}
+.stamp{animation:slamr .35s .9s both,wob .7s 1.3s infinite}
+.vid{animation:up .55s 1.5s both}
+.play{animation:pulse .6s 2.1s infinite}
+.tip{animation:pop .45s 2.6s both}
+.tip .k{display:inline-block;animation:wig .4s 3.1s infinite}
+.tip .g{display:inline-block;animation:pulse .5s 3.1s infinite}
+.home{animation:pop .45s 3.6s both}
+.home i{display:inline-block;animation:flo .8s 4s infinite}
+.home u{animation:blink .6s 4.1s infinite}
+.dc{animation:flo 1.6s infinite}
+.cf{position:absolute;top:-80px;border-radius:3px;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .35s .05s both}
+.fl2{animation-delay:.9s}
+.sh{position:absolute;top:0;width:180px;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg);animation:shine 1.2s 2.2s infinite}
+</style>
+<div class="bg"></div><div class="stage">
+<div class="bl" style="left:-200px;top:150px;width:760px;height:760px;background:#ff3d8b"></div>
+<div class="bl" style="left:560px;top:700px;width:820px;height:820px;background:#1fd1c1"></div>
+<div class="bl" style="left:-120px;top:1250px;width:700px;height:700px;background:#ff9f1c"></div>
+<div class="st"></div>
+<span class="dc" style="left:70px;top:700px">🐚</span><span class="dc" style="left:920px;top:300px">🌺</span><span class="dc" style="left:60px;top:1100px">🎄</span><span class="dc" style="left:930px;top:1180px">🌴</span>
+<div class="c new">🆕 NEUES VIDEO IST DA!</div>
+<div class="c t">Tag 1: Muschel-Tal</div>
+<div class="c stamp">ÜBERRANNT! 😱</div>
+<div class="vid"><img src="vorschau.jpg"><div class="sh"></div><div class="play"></div><div class="lbl">▶ Jetzt auf meinem Profil</div></div>
+<div class="tip"><b>💡 TIPP: Schau bis zum Ende!</b><p>Im Video steckt ein <span class="k">🔑</span> <em>Geheimcode</em> –<br>auf muscheltal.de einlösen =<br><span class="g">🎁</span> <em>Überraschung geschenkt!</em></p></div>
+<div class="c home"><i>🏡</i><div><span>Deine eigene Hütte wartet:</span><span><u>muscheltal.de</u> – zieh jetzt ein!</span></div></div>
+<i class="cf" style="left:487px;width:14px;height:24px;background:#fff;animation-duration:3.36s;animation-delay:2.41s"></i><i class="cf" style="left:26px;width:18px;height:24px;background:#fff;animation-duration:2.97s;animation-delay:3.98s"></i><i class="cf" style="left:963px;width:18px;height:24px;background:#b98cff;animation-duration:3.98s;animation-delay:1.08s"></i><i class="cf" style="left:310px;width:18px;height:10px;background:#b98cff;animation-duration:3.84s;animation-delay:0.81s"></i><i class="cf" style="left:87px;width:18px;height:10px;background:#1fd1c1;animation-duration:3.36s;animation-delay:2.93s"></i><i class="cf" style="left:793px;width:18px;height:24px;background:#b98cff;animation-duration:3.88s;animation-delay:1.89s"></i><i class="cf" style="left:274px;width:18px;height:10px;background:#ffd43b;animation-duration:2.82s;animation-delay:1.02s"></i><i class="cf" style="left:893px;width:18px;height:24px;background:#fff;animation-duration:3.93s;animation-delay:2.38s"></i><i class="cf" style="left:834px;width:14px;height:24px;background:#b98cff;animation-duration:4.07s;animation-delay:0.31s"></i><i class="cf" style="left:572px;width:14px;height:24px;background:#fff;animation-duration:4.05s;animation-delay:2.36s"></i><i class="cf" style="left:432px;width:18px;height:24px;background:#ffd43b;animation-duration:2.70s;animation-delay:3.44s"></i><i class="cf" style="left:990px;width:14px;height:24px;background:#ffd43b;animation-duration:3.26s;animation-delay:0.77s"></i><i class="cf" style="left:601px;width:18px;height:24px;background:#ffd43b;animation-duration:2.67s;animation-delay:2.54s"></i><i class="cf" style="left:92px;width:18px;height:24px;background:#fff;animation-duration:4.01s;animation-delay:3.93s"></i><i class="cf" style="left:1035px;width:14px;height:10px;background:#1fd1c1;animation-duration:2.61s;animation-delay:0.61s"></i><i class="cf" style="left:64px;width:14px;height:24px;background:#1fd1c1;animation-duration:3.58s;animation-delay:0.79s"></i><i class="cf" style="left:86px;width:18px;height:24px;background:#1fd1c1;animation-duration:4.13s;animation-delay:3.61s"></i><i class="cf" style="left:773px;width:18px;height:24px;background:#fff;animation-duration:3.22s;animation-delay:3.49s"></i><i class="cf" style="left:210px;width:18px;height:24px;background:#b98cff;animation-duration:3.75s;animation-delay:1.10s"></i><i class="cf" style="left:616px;width:18px;height:24px;background:#fff;animation-duration:3.08s;animation-delay:1.49s"></i><i class="cf" style="left:850px;width:18px;height:10px;background:#7bff7a;animation-duration:3.59s;animation-delay:2.60s"></i><i class="cf" style="left:123px;width:18px;height:24px;background:#1fd1c1;animation-duration:3.69s;animation-delay:1.54s"></i><i class="cf" style="left:571px;width:18px;height:10px;background:#fff;animation-duration:2.70s;animation-delay:2.77s"></i><i class="cf" style="left:756px;width:18px;height:24px;background:#1fd1c1;animation-duration:3.55s;animation-delay:1.42s"></i><i class="cf" style="left:745px;width:14px;height:24px;background:#1fd1c1;animation-duration:3.95s;animation-delay:1.20s"></i><i class="cf" style="left:772px;width:14px;height:10px;background:#fff;animation-duration:3.69s;animation-delay:0.70s"></i><i class="cf" style="left:1024px;width:14px;height:24px;background:#ff3d8b;animation-duration:3.12s;animation-delay:2.78s"></i><i class="cf" style="left:198px;width:14px;height:24px;background:#1fd1c1;animation-duration:3.68s;animation-delay:1.05s"></i><i class="cf" style="left:346px;width:14px;height:24px;background:#b98cff;animation-duration:3.64s;animation-delay:3.56s"></i><i class="cf" style="left:923px;width:18px;height:10px;background:#ffd43b;animation-duration:2.65s;animation-delay:3.84s"></i><i class="cf" style="left:645px;width:14px;height:24px;background:#1fd1c1;animation-duration:3.89s;animation-delay:2.64s"></i><i class="cf" style="left:707px;width:14px;height:24px;background:#1fd1c1;animation-duration:3.43s;animation-delay:3.43s"></i><i class="cf" style="left:951px;width:18px;height:24px;background:#1fd1c1;animation-duration:3.27s;animation-delay:1.76s"></i><i class="cf" style="left:846px;width:14px;height:10px;background:#ffd43b;animation-duration:3.36s;animation-delay:3.36s"></i><i class="cf" style="left:1044px;width:18px;height:10px;background:#ffd43b;animation-duration:3.79s;animation-delay:3.38s"></i><i class="cf" style="left:591px;width:18px;height:10px;background:#ffd43b;animation-duration:3.97s;animation-delay:3.89s"></i><i class="cf" style="left:245px;width:14px;height:10px;background:#ffd43b;animation-duration:4.05s;animation-delay:2.84s"></i><i class="cf" style="left:406px;width:18px;height:10px;background:#ffd43b;animation-duration:3.37s;animation-delay:0.66s"></i><i class="cf" style="left:1030px;width:18px;height:10px;background:#b98cff;animation-duration:2.63s;animation-delay:2.24s"></i><i class="cf" style="left:109px;width:14px;height:24px;background:#ff3d8b;animation-duration:3.00s;animation-delay:3.47s"></i></div><div class="fl"></div><div class="fl fl2"></div>

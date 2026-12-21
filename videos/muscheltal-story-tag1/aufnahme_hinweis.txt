@@ -1,0 +1,1 @@
+Animierte Story: story_anim.html (CSS-Animationen) → node aufnahme.cjs $PWD/story_anim.html <frames> 30 8.5 → ffmpeg mit Musik (make_music_tropical --xmas, seed 11) + SFX → story.mp4
