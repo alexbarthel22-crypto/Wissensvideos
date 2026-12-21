@@ -295,8 +295,11 @@ async function spPreise(store) {
   const jetzt = spWoche();
   for (let k = 1; k <= 4; k++) { const w = woche(new Date(new Date(jetzt + "T12:00:00Z").getTime() - k * 7 * 864e5).toISOString().slice(0, 10)), mk = "x/spielpreis/" + w;
     if (await store.get(mk)) continue; await store.set(mk, String(Date.now()));
-    for (const sp of Object.keys(SPIELE)) { const L = await spTop(store, w, sp); for (let i = 0; i < 3 && i < L.length; i++) { const nm = L[i].n.slice(1), pre = "b/" + nm + "/spielpreis/" + w + "-" + sp + "-" + (i + 1) + "/"; if (!(await liste(store, pre)).length) { await store.set(pre + SP_PREIS[i], String(Date.now())); await store.set("x/preismeld/" + nm + "/" + w + "-" + sp, JSON.stringify({ sp, platz: i + 1, m: SP_PREIS[i], s: L[i].s })); }
-      if (i === 0) { const es = getStore("erfolge"), ep = "e/" + nm + "/WOCHENSIEGER/"; if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/WOCHENSIEGER/"; if (!(await liste(store, bp)).length) await store.set(bp + "10", String(Date.now())); await store.set("x/erfmeld/" + nm + "/WOCHENSIEGER", "1"); } } } } }
+    const S1 = [];
+    for (const sp of Object.keys(SPIELE)) { const L = await spTop(store, w, sp); if (L.length) S1.push(L[0].n.slice(1)); for (let i = 0; i < 3 && i < L.length; i++) { const nm = L[i].n.slice(1), pre = "b/" + nm + "/spielpreis/" + w + "-" + sp + "-" + (i + 1) + "/"; if (!(await liste(store, pre)).length) { await store.set(pre + SP_PREIS[i], String(Date.now())); await store.set("x/preismeld/" + nm + "/" + w + "-" + sp, JSON.stringify({ sp, platz: i + 1, m: SP_PREIS[i], s: L[i].s })); }
+      if (i === 0) { const es = getStore("erfolge"), ep = "e/" + nm + "/WOCHENSIEGER/"; if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/WOCHENSIEGER/"; if (!(await liste(store, bp)).length) await store.set(bp + "10", String(Date.now())); await store.set("x/erfmeld/" + nm + "/WOCHENSIEGER", "1"); } } } }
+    /* 21.12.: Grand Slam – in derselben Woche in ALLEN Spielen Platz 1 (+25 Muschel-Taler, einmalig) */
+    if (S1.length === Object.keys(SPIELE).length && S1.every(x => x === S1[0])) { const nm = S1[0], es = getStore("erfolge"), ep = "e/" + nm + "/GRANDSLAM/"; if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/GRANDSLAM/"; if (!(await liste(store, bp)).length) await store.set(bp + "25", String(Date.now())); await store.set("x/erfmeld/" + nm + "/GRANDSLAM", "1"); } } }
 }
 // ⚔️ Duelle: Herausforderung mit derselben Strecke (gleicher Startwert); Gegner spielen am Golden Pearl, beide sehen das Ergebnis
 async function duellInfo(store, id) { let D = null; try { D = JSON.parse((await store.get("x/duell/" + id)) || "null"); } catch (e) {} if (!D) return { ok: false, grund: "weg" }; if (!SPIELE[D.k]) return { ok: false, grund: "weg" };
@@ -779,7 +782,7 @@ export default async (req) => {
     return true;
   };
   // vom Server vergebener Erfolg (nur einmal; +10 Muschel-Taler; auch in der Erfolgsliste für alle sichtbar)
-  const ERFW={DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:15,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:25,MITTERNACHT:25,BOTSCHAFTER5:25};
+  const ERFW={REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:15,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:25,MITTERNACHT:25,BOTSCHAFTER5:25};
   const erfGib = async (k) => {
     const es = getStore("erfolge"), pre = "e/" + nm + "/" + k + "/";
     if ((await es.list({ prefix: pre })).blobs.length) return false;
@@ -959,6 +962,16 @@ export default async (req) => {
     const B = await buch(store, nm);
     return json({ ok: true, betrag, stand: B.reduce((s, e) => s + e.a, 0) });
   }
+  // 🦋 Schmetterlings-Sammler: Schwärme an 5 verschiedenen Tagen entdeckt (Kennung = Stunde*10)
+  if (act === "schmett") {
+    const sc = Math.floor(Number(d.sc)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
+    if (!(sc >= 0) || sc % 10 !== 0 || Math.floor(sc / 10) < hJetzt - 1 || Math.floor(sc / 10) > hJetzt) return json({ ok: false, grund: "weg" });
+    const xk = "x/schmett/" + nm + "/" + heute + "/" + sc;
+    if (!(await store.get(xk))) await store.set(xk, "1");
+    const tage = new Set((await liste(store, "x/schmett/" + nm + "/")).map(k => k.split("/")[3])), erfNeu = [];
+    if (tage.size >= 5 && (await erfGib("SCHMETT5"))) erfNeu.push("SCHMETT5");
+    return json({ ok: true, tage: tage.size, erfNeu });
+  }
   // 🪁 Drachen: bei Wind, antippen = 2 Muschel-Taler, höchstens 3× am Tag (Kennung = Stunde*10)
   if (act === "drache") {
     const dk = Math.floor(Number(d.dk)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
@@ -989,9 +1002,11 @@ export default async (req) => {
     await store.set(ak, "1");
     const gewinn = Number(tip) === win, siege = (await liste(store, "x/regattaw/" + nm + "/" + heute + "/")).length;
     let betrag = 0;
-    if (gewinn && siege < 3) { betrag = 3; await store.set("x/regattaw/" + nm + "/" + heute + "/" + rg, "3"); await setze("regatta", heute + "-" + rg, 3); }
+    const erfNeu = [];
+    if (gewinn && siege < 3) { betrag = 3; await store.set("x/regattaw/" + nm + "/" + heute + "/" + rg, "3"); await setze("regatta", heute + "-" + rg, 3);
+      if ((await liste(store, "x/regattaw/" + nm + "/")).length >= 10 && (await erfGib("REGPROFI"))) erfNeu.push("REGPROFI"); }// 21.12.: Regatta-Profi = 10 gezählte Siege
     const B = await buch(store, nm);
-    return json({ ok: true, win: gewinn, winner: win, betrag, stand: B.reduce((s, e) => s + e.a, 0) });
+    return json({ ok: true, win: gewinn, winner: win, betrag, erfNeu, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   if (act === "flasche" || act === "flascheAntwort") {
     const fl = Math.floor(Number(d.fl)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
