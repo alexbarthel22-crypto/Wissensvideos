@@ -1,4 +1,13 @@
 {
   "_hinweis": "Geheimcodes aus den TikTok-Videos. NICHT öffentlich (landet nur im Server, nicht auf der Seite). code: das Wort im Video (Groß/Klein egal), von/bis: gültige Tage (Berliner Datum, JJJJ-MM-TT), video: wofür. Belohnung ist immer 10 Muschel-Taler (fest im Server).",
-  "codes": []
+  "codes": [
+    {
+      "code": "WEIHNACHT26",
+      "von": "2026-12-21",
+      "bis": "2027-01-10",
+      "muscheln": 5,
+      "schild": "weihnacht",
+      "video": "Weihnachts-Video: 5 Muscheln + rot-grünes Namensschild"
+    }
+  ]
 }

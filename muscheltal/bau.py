@@ -693,6 +693,11 @@ def fest_pruefen(insel):
     print("🎉 Palast-Fest " + s.strftime("%d.%m. %H:%M") + "–" + e.strftime("%H:%M") + ": keine Überschneidung mit anderen Terminen am Palast")
 
 
+# Orte mit offener Stelle (Berufe-Seite + Hinweis im Insel-Infos-Menü); Stelle besetzt -> Eintrag löschen
+SUCHT_ORTE = {"Dönerbude": "Personal gesucht", "Ocean Nails": "Personal gesucht", "Werkstatt": "Personal gesucht",
+              "Coco Bay": "Personal gesucht", "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht", "Matcha Café": "Leitung gesucht"}
+
+
 def berufe(sauber, insel, out):
     """berufe.html: alle Einwohner mit Job, nach Arbeitsort; Ort und Name verlinkt auf die Karte."""
     import html as H
@@ -733,8 +738,7 @@ def berufe(sauber, insel, out):
     INSELN = [("Haupt-Insel", "🏝️"), ("Kokos-Küste", "🥥"), ("Sunken Pearl", "🫧"), ("Weltenbaum-Insel", "🌳")]
     insel_von = lambda o: "Kokos-Küste" if o in KOKOS_ORTE else "Sunken Pearl" if o == "Sunken Pearl" else "Haupt-Insel"
     # 20.12.: „Personal gesucht“-Zeile (Tippen zeigt den Hinweis zum Melden auf TikTok)
-    SUCHT = {"Dönerbude": "Personal gesucht", "Ocean Nails": "Personal gesucht", "Werkstatt": "Personal gesucht",
-             "Coco Bay": "Personal gesucht", "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht", "Matcha Café": "Leitung gesucht"}
+    SUCHT = SUCHT_ORTE
     def sucht_zeile(ort):
         t = SUCHT.get(ort)
         if not t:
@@ -841,7 +845,7 @@ def baue(rows, out):
         codes = json.load(open(os.path.join(HIER, "daten", "codes.json"), encoding="utf-8")).get("codes") or []
     except Exception:
         codes = []
-    codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10)} for c in codes if c.get("code")]
+    codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10), "schild": str(c.get("schild") or "")} for c in codes if c.get("code")]
     # Muschel-Shop: Katalog für Server (Tagesangebot, Kauf) und Seite (DATA.shop)
     shop = json.load(open(os.path.join(HIER, "daten", "shop.json"), encoding="utf-8"))
     with open(os.path.join(lib, "shop.mjs"), "w", encoding="utf-8") as f:
@@ -928,6 +932,7 @@ def baue(rows, out):
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*__DATEN__*/null", js)
+    html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {len(SUCHT_ORTE)} Stellen offen</em>" if SUCHT_ORTE else ""))
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
     html = html.replace("/*ERFART*/{}", json.dumps(ERFART, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(out, exist_ok=True)

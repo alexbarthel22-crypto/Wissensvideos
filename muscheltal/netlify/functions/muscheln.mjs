@@ -10,6 +10,7 @@ const festJetzt = () => { const P = PALASTFEST || {}, n = Date.now(), st = festS
 import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, UMBENANNT, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
 import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
+import { UMZUG } from "../lib/umzug.mjs";
 import { SHOP } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
@@ -570,7 +571,7 @@ async function rangDaten(store) {
   const claimed = new Set((await liste(store, "c/")).map(k => k.slice(2)).filter(n => BEWOHNER.has(n)));// Ausgezogene nicht mehr anzeigen
   // 20.12.: Rangliste = alle ERSPIELTEN Muschel-Taler insgesamt (Summe aller Einnahmen). Ausgeben, Spenden und Verschenken ändern nichts.
   // Nicht gezählt: gekaufte (Echtgeld), erstattete, geschenkte, Einlade-Belohnung und Verkauf aus dem Inventar.
-  const NICHT_ERSPIELT = new Set(["euro", "euro-zurueck", "geschenk_in", "einladung", "eingeladen", "verkauf", "null"]);
+  const NICHT_ERSPIELT = new Set(["code", "euro", "euro-zurueck", "geschenk_in", "einladung", "eingeladen", "verkauf", "null"]);
   const sum = {};
   for (const k of await liste(store, "b/")) { const [, n, art, , a0] = k.split("/"); if (!claimed.has(n)) continue; const a = Number(a0) || 0;
     if (a > 0 && !NICHT_ERSPIELT.has(art)) sum[n] = (sum[n] || 0) + a; }
@@ -585,7 +586,7 @@ async function rangDaten(store) {
 }
 // Freunde einladen: Klick auf den Einladungslink wird mit Zeitpunkt beim Server vermerkt (Token). Beim Beanspruchen zählt
 // die Einladung nur, wenn der Neue erst NACH dem Klick eingezogen ist, nicht sich selbst einlädt und noch nie gezählt wurde.
-// Belohnung: je +15 Muschel-Taler (seit 17.12., vorher 10; zählen nicht für die Rangliste) für den Einladenden und den Eingeladenen, Erfolg „Inselbotschafter“ in 5 Stufen: 1 · 3 · 5 · 10 · 25 Einladungen (je +10).
+// Belohnung: je +20 Muschel-Taler (seit 21.12., vorher 15; zählen nicht für die Rangliste) für den Einladenden und den Eingeladenen, Erfolg „Inselbotschafter“ in 5 Stufen: 1 · 3 · 5 · 10 · 25 Einladungen (je +10).
 const berlinTag = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ms));
 async function einladungPruefen(store, nm, kt) {
   if (!kt || !/^[0-9a-f-]{36}$/.test(kt)) return null;
@@ -594,8 +595,8 @@ async function einladungPruefen(store, nm, kt) {
   if (!SEIT || !SEIT[nm] || SEIT[nm] < berlinTag(k.ts)) return null;// war schon vor dem Klick Bewohner
   if (await store.get("x/eingeladen/" + nm)) return null;
   await store.set("x/eingeladen/" + nm, JSON.stringify({ von: k.von, ts: Date.now() }));
-  await store.set("b/" + k.von + "/einladung/" + nm + "/15", String(Date.now()));
-  await store.set("b/" + nm + "/eingeladen/" + k.von + "/15", String(Date.now()));// 21.11.: auch der eingeladene Freund bekommt Muschel-Taler (seit 17.12. je 15, zählen nicht für die Rangliste)
+  await store.set("b/" + k.von + "/einladung/" + nm + "/20", String(Date.now()));
+  await store.set("b/" + nm + "/eingeladen/" + k.von + "/20", String(Date.now()));// 21.11.: auch der eingeladene Freund bekommt Muschel-Taler (seit 21.12. je 20, zählen nicht für die Rangliste)
   const anzahl = (await store.list({ prefix: "b/" + k.von + "/einladung/" })).blobs.length;
   { const es = getStore("erfolge"); for (const [g, id] of [[1, "BOTSCHAFTER1"], [3, "BOTSCHAFTER2"], [5, "BOTSCHAFTER3"], [10, "BOTSCHAFTER4"], [25, "BOTSCHAFTER5"]]) {
     if (anzahl < g) continue; const pre = "e/" + k.von + "/" + id + "/";
@@ -698,7 +699,7 @@ export default async (req) => {
     if (!(h >= 0) || h < hJ - 1 || h > hJ || jetzt < regattaStart(h) + 48) return new Response(JSON.stringify({ w: null }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
     return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("einladungen")) {
     // Liste der angerechneten Einladungen (für die Nachbarschaft beim nächsten Listen-Update)
     const L = [];
@@ -918,9 +919,10 @@ export default async (req) => {
       const c2 = CODES.find(c => c.code === k);// 15.12.: abgelaufen / noch nicht gültig / unbekannt unterscheiden
       return json({ ok: false, grund: c2 ? (heute > c2.bis ? "abgelaufen" : "frueh") : "falsch" });
     }
-    const betrag = 10;// Geheimcode aus dem Video: immer 10 Muschel-Taler
+    const betrag = Number(c.muscheln) || 10;// 21.12.: Betrag je Code aus daten/codes.json (Standard 10; zählt nie für die Rangliste)
     const ok = await setze("code", k, betrag);
-    return json({ ok, grund: ok ? null : "schon", betrag });
+    if (ok && c.schild) { let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {} G[nm] = c.schild; await store.set("x/nschild", JSON.stringify(G)); }// rot-grünes Weihnachts-Namensschild: öffentlich, damit andere es sehen
+    return json({ ok, grund: ok ? null : "schon", betrag, schild: ok && c.schild ? c.schild : undefined });
   }
   if (act === "tresor") {
     const pre = "b/" + nm + "/tresor/einmal/";
@@ -1480,6 +1482,12 @@ export default async (req) => {
     if (a[it[1]] === id) { delete a[it[1]]; await store.set("a/" + nm, JSON.stringify(a)); }
     const stand = B.reduce((s2, e) => s2 + e.a, 0) + erloes;
     return json({ ok: true, erloes, stand, inv: besitz([...B, { art: "verkauf", id: "0000000000000-" + id, a: erloes }]), aus: a });
+  }
+  if (act === "insel") {// 21.12.: Umzugs-Pop-up – merkt sich die letzte bekannte Insel; meldet, wenn sie sich geändert hat
+    const neu = String(d.i || "").slice(0, 30); if (!neu) return json({ ok: false });
+    const k = "x/inselstand/" + nm; let alt = await store.get(k); if (!alt && UMZUG[nm]) alt = UMZUG[nm];
+    if (alt !== neu) await store.set(k, neu);
+    return json({ ok: true, alt: alt && alt !== neu ? alt : null });
   }
   if (act === "haut") {// 🎨 21.12.: eigene Hautfarbe (0–7, -1 = wie bisher/Zufall); öffentlich, damit andere sie sehen
     const ix = Math.floor(Number(d.haut)); if (!(ix >= -1 && ix <= 7)) return json({ ok: false, grund: "wert" });
