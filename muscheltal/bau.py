@@ -732,10 +732,20 @@ def berufe(sauber, insel, out):
     KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Golden Pearl"}
     INSELN = [("Haupt-Insel", "🏝️"), ("Kokos-Küste", "🥥"), ("Sunken Pearl", "🫧"), ("Weltenbaum-Insel", "🌳")]
     insel_von = lambda o: "Kokos-Küste" if o in KOKOS_ORTE else "Sunken Pearl" if o == "Sunken Pearl" else "Haupt-Insel"
+    # 20.12.: „Personal gesucht“-Zeile (Tippen zeigt den Hinweis zum Melden auf TikTok)
+    SUCHT = {"Dönerbude": "Personal gesucht", "Ocean Nails": "Personal gesucht", "Werkstatt": "Personal gesucht",
+             "Coco Bay": "Personal gesucht", "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht", "Matcha Café": "Leitung gesucht"}
+    def sucht_zeile(ort):
+        t = SUCHT.get(ort)
+        if not t:
+            return ""
+        return (f'<div class="sps" role="button" tabindex="0" data-ps="1"><b>🔎 {t}</b><span>Tippen</span></div>'
+                f'<p class="psh" hidden>📣 Du hast Lust, hier mitzuarbeiten? Schreib uns eine <b>Nachricht</b> oder einen <b>Kommentar auf TikTok</b> bei <a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> – wir melden uns bei dir!</p>')
     gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
         li = "".join(f'<a class="p{" chef" if x[0] in rang else ""}" data-s="{H.escape((x[1] + " " + x[0]).lower())}" href="./?n={quote("@" + x[1])}"{f' data-bis="{x[2]}"' if x[2] else ""}><b>{H.escape("👑 " if x[0] == "Palast-Leitung" else "⭐ " if rang.get(x[0]) == 1 else "🎖️ " if rang.get(x[0]) == 0 else "")}@{H.escape(x[1])}</b><span>{H.escape(x[0])}{H.escape(" · bis Mo " + ".".join(str(int(t)) for t in reversed(x[2][:10].split("-")[1:])) + "." + (", " + str(int(x[2][11:13])) + " Uhr" if len(x[2]) > 10 else "")) if x[2] else ""}</span>{'<small class="zus">📜 Zu jedem Wochenanfang eine Amtshandlung</small>' if rang.get(x[0]) == 0 else ""}</a>' for x in leute)
+        li += sucht_zeile(ort)
         gruppen.setdefault(insel_von(ort), []).append(f'<section data-ort="{H.escape(ort.lower())}"><a class="ort" href="./?ort={quote(ort)}">{emo.get(ort, "📍")} {H.escape(ort)} <small>auf der Karte ansehen →</small></a><div class="pl">{li}</div></section>')
     teile = []
     for iname, iemo in INSELN:
@@ -766,6 +776,12 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .such:before{content:"🔎";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
 .such button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f0e2c8;border-radius:50%;width:28px;height:28px;font:900 15px var(--f);cursor:pointer;color:var(--ink)}
 .p[hidden],section[hidden]{display:none}
+.sps{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff3c4;border:2px dashed #e8a21a;border-radius:12px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:900}
+.sps span{font-size:13px;font-weight:900;color:#fff;background:#e8a21a;border-radius:999px;padding:2px 10px}
+.psh{margin:0;background:#fffaf0;border:2px solid #e8a21a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4}
+.psh a{color:var(--hib)}
+.sps[hidden],.psh[hidden]{display:none}
+.filt{margin:-4px 0 14px}.filt button{font:900 15px var(--f);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}.filt button small{font-weight:800;opacity:.7}.filt button.on{background:#ffd23f}.filt button.on:before{content:"✓ "}
 .such input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .leer{text-align:center;font-weight:800;color:#7a5a45;margin:10px 0 18px}
 </style>
@@ -775,6 +791,7 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
  <div class="such"><input id="bs" type="search" placeholder="Beruf, Ort oder Name suchen …" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="bx" hidden aria-label="Suche leeren">✕</button></div>
+ <div class="filt"><button type="button" id="bj" aria-pressed="false">🔎 Nur Orte mit Jobsuche <small>(__NSUCHT__)</small></button></div>
  <p class="leer" id="bl" hidden>Nichts gefunden 🐚</p>
  <p class="hint">💬 Du willst auch einen Job auf Muschel-Tal? Schreib es in die Kommentare unter dem neuesten Video von <a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok!</p>
 """ + "\n".join(teile) + """
@@ -785,12 +802,13 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=(b.length>10?b:b+'T24:00'))a.remove();});document.querySelectorAll('section').forEach(s=>{if(!s.querySelector('.p'))s.remove();});})();</script>
 <script>/* Suche: Berufe, Orte und Mitarbeiter (ohne @, Groß-/Kleinschreibung egal) */
 (()=>{const i=document.getElementById('bs'),x=document.getElementById('bx'),l=document.getElementById('bl');
- const f=()=>{const q=i.value.trim().toLowerCase().replace(/^@/,'');x.hidden=!q;let n=0;
-  document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q)g.open=k;});l.hidden=n>0;};
- i.addEventListener('input',f);x.onclick=()=>{i.value='';f();i.focus();};})();</script>
+ const f=()=>{const q=i.value.trim().toLowerCase().replace(/^@/,''),bj=document.getElementById('bj'),nur=!!(bj&&bj.classList.contains('on'));x.hidden=!q;let n=0;
+  document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.querySelectorAll('.sps').forEach(e=>{const h=!!q&&!ortTreffer;e.hidden=h;if(h&&e.nextElementSibling)e.nextElementSibling.hidden=true;});if(nur&&!s.querySelector('.sps')){s.hidden=true;return;}s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q||nur)g.open=k;});l.hidden=n>0;};
+ document.addEventListener('click',e=>{const t=e.target.closest('.sps');if(t){const h=t.nextElementSibling;if(h)h.hidden=!h.hidden;}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sps')){e.preventDefault();e.target.click();}});i.addEventListener('input',f);{const bj=document.getElementById('bj');if(bj)bj.onclick=()=>{const on=bj.classList.toggle('on');bj.setAttribute('aria-pressed',on?'true':'false');f();};}x.onclick=()=>{i.value='';f();i.focus();};})();</script>
 </body>
 </html>
 """
+    seite = seite.replace("__NSUCHT__", str(sum(1 for o in orte if o in SUCHT)))
     open(os.path.join(out, "berufe.html"), "w", encoding="utf-8").write(seite)
 
 

@@ -8,14 +8,16 @@ import { SHOP } from "../lib/shop.mjs";
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
 export const PAKETE = {
-  p150: { cent: 199, muscheln: 100 },
-  p250: { cent: 299, muscheln: 160 },
-  p450: { cent: 499, muscheln: 280 },
-  p800: { cent: 799, muscheln: 480 },
-  p1100: { cent: 999, muscheln: 630 },
-  p1750: { cent: 1499, muscheln: 1000 },
-  start: { cent: 399, muscheln: 300, einmal: true },// Startangebot: nur einmal je Name
+  p150: { cent: 199, muscheln: 110 },// 20.12.: alle Pakete +10 % Muschel-Taler (auf volle 10 gerundet)
+  p250: { cent: 299, muscheln: 180 },
+  p450: { cent: 499, muscheln: 310 },
+  p800: { cent: 799, muscheln: 530 },
+  p1100: { cent: 999, muscheln: 690 },
+  p1750: { cent: 1499, muscheln: 1100 },
+  start: { cent: 399, muscheln: 330, einmal: true },// Startangebot: nur einmal je Name
 };
+// alte Mengen (vor dem 20.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
+export const PAKETE_ALT = { p150: 100, p250: 160, p450: 280, p800: 480, p1100: 630, p1750: 1000, start: 300 };
 const SEITE = "https://muscheltal.de";
 const API = () => process.env.STRIPE_API_BASE || "https://api.stripe.com";
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });

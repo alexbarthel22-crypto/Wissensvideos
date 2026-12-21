@@ -1234,6 +1234,9 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - v2 (20.12., Nutzer): feierliche Muschel-Tal-Musik (Südsee-Thema festlich, 126 bpm), muscheltal.de 3× gesprochen + eingeblendet, „…und noch vieles mehr – überall warten Geheimnisse!“, „TikTok-Sensation“. 52,5 s.
 - v3 (20.12., Nutzer): Hook neu – geschrien „ALARM! SPIEL-START HEUTE UM FÜNFZEHN UHR!“ mit rot blinkendem Alarm-Rahmen + Sirene, direkt danach „Eine echte TikTok-Sensation!“ (Einzigartig-Karte, Feuerwerk). Party-Musik: Muschel-Tal-Melodie + Party-Beat (Kick, Claps, Hihats, 128 bpm, werkzeug/partymusik.py). 55,5 s.
 
+- **Job-Nachricht (20.12.):** Wer einen Job hat, bekommt beim nächsten Login einmalig ein Popup (Ort, Lohn +2/+3/+4 je Login-Tag, Aufgaben je Arbeitsort; merkt sich `mt-jobpop`). **@ajana.mrsli06 arbeitet jetzt als Team in der Strandbar (Haupt-Insel).** ⚠️ Homepage/News: ggf. erwähnen.
+
+- **Job (20.12.):** @lilas_85 arbeitet als Team in der Bäckerei (Haupt-Insel). Berufe-Seite: Zeile „Personal gesucht“ bei Dönerbude, Ocean Nails, Werkstatt, Coco Bay, CocoCare, Föhn & Flut, Golden Pearl, „Leitung gesucht“ im Matcha Café (nicht mehr Bäckerei) + Filter „Nur Orte mit Jobsuche“.
 ## Video „Muschel-Tal ist ONLINE“ (20.12.) – Ordner muscheltal-online
 - Kurzes Aufruf-Video (~26 s) nach Spielstart: „Es ist offiziell: Muschel-Tal ist ONLINE!“ (geschrien), muscheltal.de 3× gesprochen, „Link in Bio“ 2×, erste Bewohner sind eingezogen und spielen mit, einzigartig auf TikTok.
 - **Belohnung (Nutzerangabe 20.12.):** Wer heute (20.12.) und morgen (21.12.) mitspielt, bekommt in den nächsten Tagen besondere Belohnungen. → Auf der Homepage noch umsetzen/abgleichen!

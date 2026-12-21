@@ -1,7 +1,7 @@
 {
- "stand": "20. Dezember 2026, 14:39 Uhr",
- "tag": 1,
- "einwohner": 1131,
+ "stand": "21. Dezember 2026, 02:14 Uhr",
+ "tag": 2,
+ "einwohner": 1133,
  "muscheln": 0,
  "aemter": [
   [
@@ -7959,6 +7959,20 @@
    "name": "@ben.campino.buman",
    "insel": "Kokos-Küste",
    "seit": "19.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1132,
+   "name": "@linx_loe",
+   "insel": "Kokos-Küste",
+   "seit": "21.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1133,
+   "name": "@mia4m43",
+   "insel": "Kokos-Küste",
+   "seit": "21.12.2026",
    "markierung": ""
   }
  ]
