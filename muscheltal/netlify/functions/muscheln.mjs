@@ -1525,7 +1525,10 @@ export default async (req) => {
   if (act === "stand") {
     try {
       for (const c of CODES) if (c.schild) {
-        if (!(await store.list({ prefix: "b/" + nm + "/code/" + c.code + "/" })).blobs.length) continue;
+        const bl = (await store.list({ prefix: "b/" + nm + "/code/" + c.code + "/" })).blobs;
+        if (!bl.length) continue;
+        const soll = Number(c.muscheln) || 10;// 21.12.: zu früh/zu viel gebuchte Beträge (z. B. 10 statt 5) auf den Sollwert korrigieren – Zeitpunkt bleibt, zählt weiter nicht für die Rangliste
+        for (const x of bl) { const bt = Number(x.key.split("/").pop()); if (bt !== soll) { const t = await store.get(x.key); await store.delete(x.key); await store.set("b/" + nm + "/code/" + c.code + "/" + soll, t || String(Date.now())); } }
         let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {}
         if (!G[nm]) { G[nm] = c.schild; await store.set("x/nschild", JSON.stringify(G)); }
       }
