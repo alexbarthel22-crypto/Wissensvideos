@@ -27,6 +27,12 @@ const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => { if (process.env.ADVENT_TEST === "1") return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 12 || (g("month") === 1 && g("day") <= 23); };// 🎄 Winter-Herz nur im Dezember
 const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
 function zufallHash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }// gleiche Formel wie hash() in der App (Regatta-Sieger)
+const regattaStart = h => h * 3600 + 100 + Math.floor(zufallHash(h, 77) * 3200);// Sekunden seit 1.1.2026 – feste Startzeit (App reserviert diesen Platz im Zeitplan)
+async function regattaSieger(store, h) {/* geheim: je Stunde aus einem Server-Geheimnis; wird erst nach Ablauf der Tipp-Zeit verraten */
+  let sec = await store.get("x/regattasecret");
+  if (!sec) { await store.set("x/regattasecret", crypto.randomUUID() + crypto.randomUUID()); sec = await store.get("x/regattasecret"); }
+  return parseInt((await sha(sec + ":" + h)).slice(0, 8), 16) % 5;
+}
 const ERF_CLIENT = new Set(["DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
@@ -684,6 +690,11 @@ export default async (req) => {
     const offen = tierheimOffen();
     return json({ tag: tag(), offen, ids: offen ? await tierAngebot(store, tag()) : [], weg: [], bis: bisMitternacht(), ab: TIERHEIM_AB });
   }
+  if (req.method === "GET" && url.searchParams.get("rsieger")) {/* Regatta: Siegerboot erst 48 s nach Start (Tipp-Zeit vorbei) – für alle gleich, deshalb cachebar */
+    const h = Math.floor(Number(url.searchParams.get("rsieger"))), jetzt = (Date.now() - Date.UTC(2026, 0, 1)) / 1000, hJ = Math.floor(jetzt / 3600);
+    if (!(h >= 0) || h < hJ - 1 || h > hJ || jetzt < regattaStart(h) + 48) return new Response(JSON.stringify({ w: null }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+    return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
+  }
   if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("einladungen")) {
     // Liste der angerechneten Einladungen (für die Nachbarschaft beim nächsten Listen-Update)
@@ -963,14 +974,16 @@ export default async (req) => {
   if (act === "regatta" || act === "regattaAus") {
     const rg = Math.floor(Number(d.rg)), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
     if (!(rg >= 0) || rg < hJetzt - 1 || rg > hJetzt) return json({ ok: false, grund: "weg" });
-    const tk = "x/regatta/" + nm + "/" + rg, win = Math.floor(zufallHash(rg, 4242) * 5);
+    const tk = "x/regatta/" + nm + "/" + rg, jetztS = (Date.now() - Date.UTC(2026, 0, 1)) / 1000, st0 = regattaStart(rg);
     if (act === "regatta") {
       const boot = Math.floor(Number(d.boot));
       if (!(boot >= 0 && boot < 5)) return json({ ok: false, grund: "boot" });
+      if (jetztS < st0 - 5 || jetztS > st0 + 55) return json({ ok: false, grund: "spaet" });// Tipps nur beim Start (vom Server geprüft)
       if (await store.get(tk)) return json({ ok: false, grund: "schon" });
       await store.set(tk, String(boot)); return json({ ok: true });
     }
-    const tip = await store.get(tk), ak = "x/regattaaus/" + nm + "/" + rg;
+    if (jetztS < st0 + 128) return json({ ok: false, grund: "frueh" });
+    const win = await regattaSieger(store, rg), tip = await store.get(tk), ak = "x/regattaaus/" + nm + "/" + rg;
     if (tip == null) return json({ ok: false, grund: "kein" });
     if (await store.get(ak)) return json({ ok: false, grund: "schon" });
     await store.set(ak, "1");

@@ -2192,13 +2192,13 @@ for(let k=0;k<10;k++){const an=k/10*TAU;for(const r of[0,9,16])if(canWalk(x+Math
 function eventSperre(){try{if(termin()==='feuerwerk')return'feuerwerk';if(sturmJetzt())return'sturm';if(regenbogenDa())return'regenbogen';if(mondDa())return'vollmond';}catch(e){}return null;}
 // ⏱️ Gemeinsamer Zeitplan je Stunde: zeitlich begrenzte Muschel-Events (Wal, Schildkröte, Flaschenpost, Sternschnuppe)
 // liegen nie gleichzeitig – jedes bekommt ein eigenes Zeitfenster mit mindestens 20 s Abstand zum nächsten (für alle Besucher gleich)
-const ZPC=new Map();function zeitplan(h){if(ZPC.has(h))return ZPC.get(h);const I=[],P={},belegt=[],ABST=20;
+const ZPC=new Map();function zeitplan(h){if(ZPC.has(h))return ZPC.get(h);const I=[],P={},belegt=[],ABST=20;{const rs=100+Math.floor(hash(h,77)*3200);belegt.push([rs,rs+142]);P.rg=h*3600+rs;}/* Regatta: fester, dem Server bekannter Startplatz */
  for(let k=0;k<2;k++)I.push(['f'+k,k*1800+60,k*1800+1560,180]);
  for(const i of[0,1])for(let k=0;k<3;k++)I.push(['s'+i+'-'+k,k*1200+30,k*1200+1110,60]);
  for(const i of[0,1])for(let k=0;k<3;k++)I.push(['w'+i+'-'+k,k*1200+60,k*1200+1020,60]);
  for(let k=0;k<4;k++)I.push(['t'+k,k*900+60,k*900+840,7]);
  for(let k=0;k<3;k++)I.push(['m'+k,k*1200+90,k*1200+1080,16]);// 🐦 Muschel-Möwe
- for(let k=0;k<2;k++)I.push(['dl'+k,k*1800+120,k*1800+1500,32]);I.push(['dk',100,3400,92]);I.push(['sc',100,3400,92]);I.push(['rg',100,3300,142]);I.push(['ti',100,3500,27]);// 21.12.: Delfine, Drachen, Schmetterlinge, Regatta, Tiefsee-Besuch
+ for(let k=0;k<2;k++)I.push(['dl'+k,k*1800+120,k*1800+1500,32]);I.push(['dk',100,3400,92]);I.push(['sc',100,3400,92]);I.push(['ti',100,3500,27]);// 21.12.: Delfine, Drachen, Schmetterlinge, Regatta, Tiefsee-Besuch
  const frei=(a,d)=>a>=0&&a+d<=3590&&belegt.every(([b,e])=>a+d+ABST<=b||a>=e+ABST);
  for(const [key,lo,hi,d] of I){let a=-1;for(let tr=0;tr<40&&a<0;tr++){const c=lo+Math.floor(hash(h*31+tr*7,key.length*97+key.charCodeAt(0)*13+(key.charCodeAt(key.length-1)|0))*(hi-lo));if(frei(c,d))a=c;}
   for(let c=lo;a<0&&c<=hi;c+=5)if(frei(c,d))a=c;for(let c=0;a<0&&c<3590;c+=5)if(frei(c,d))a=c;if(a<0)a=lo;belegt.push([a,a+d]);P[key]=h*3600+a;}
@@ -2424,7 +2424,7 @@ function nvPlan(h){if(NVL.has(h))return NVL.get(h);const Z=zeitplan(h),L=[];
  {const a=hash(h*5,985)*TAU,cs=SPV.coast?coastAt(SPV,a):SPV.R,[x,y]=polar(SPV,a,cs+BEX+16);L.push({t:'ti',v:SPV,x,y,start:Z.ti,dauer:25,id:h*10});}
  NVL.set(h,L);if(NVL.size>12)NVL.delete(NVL.keys().next().value);return L;}
 function nvOk(e){const nl=nightLevel(),K=kind();if(e.t==='ti')return nl>.55;if(nl>=.55||K==='storm')return false;if(e.t==='dk')return(WX.wind||0)>=20;if(e.t==='sc')return nl<.3&&(K==='clear'||K==='fair');return true;}
-function nvWin(h){return Math.floor(hash(h,4242)*5);}/* zufällig je Stunde – gleiche Formel wie im Server */
+function nvWin(h){return Math.floor(hash(h,4242)*5);}/* nur Notlösung/Test, falls der Server nicht antwortet */
 function nvAktiv(){if(NVT){const h=Math.floor(TNOW()/3600),o=nvPlan(h).find(e=>e.t===NVT||(NVT==='delfin'&&e.t==='dl')||(NVT==='drache'&&e.t==='dk')||(NVT==='schmett'&&e.t==='sc')||(NVT==='regatta'&&e.t==='rg')||(NVT==='tinte'&&e.t==='ti'));return o?[{...o,tz:QP.get('nvt')!=null?Number(QP.get('nvt')):(performance.now()/1000)%o.dauer}]:[];}
  if(eventSperre())return[];const n=TNOW(),h=Math.floor(n/3600),out=[];for(const hh of[h-1,h])for(const e of nvPlan(hh)){const tz=n-e.start;if(tz>=0&&tz<e.dauer&&nvOk(e))out.push({...e,tz});}return out;}
 function nvDelfin(c,x,y,ang,dir,sz){c.save();c.translate(x,y);c.scale(dir*sz,sz);c.rotate(ang);c.fillStyle='#6f8fb3';c.beginPath();c.moveTo(-7,0);c.bezierCurveTo(-5,-3.2,3,-3.4,7,-1);c.lineTo(10.4,-1.5);c.lineTo(7.6,.3);c.bezierCurveTo(3,2.7,-3,2.7,-7,0);c.fill();
@@ -2434,7 +2434,12 @@ function nvDelfin(c,x,y,ang,dir,sz){c.save();c.translate(x,y);c.scale(dir*sz,sz)
 function nvDelfine(e){const L=[];for(let j=0;j<3;j++){const tj=e.tz-j*3.4-1;if(tj<0||tj>3)continue;const u=tj/3,px=e.x+e.dir*(-16+32*u)+(j-1)*16,py=e.y-Math.sin(u*Math.PI)*13,vy=-Math.cos(u*Math.PI)*Math.PI*13/32;L.push({x:px,y:py,ang:Math.atan(vy),u,yw:e.y+(j-1)*0});}return L;}
 function nvDrache(e){const t=e.tz;return{x:e.x+16+Math.sin(t*.8)*9,y:e.y-44+Math.sin(t*1.1)*5,rot:Math.sin(t*.9)*.25};}
 function nvFalter(e){const L=[],t=e.tz;for(let j=0;j<7;j++)L.push({x:e.x+Math.cos(t*.5+j*2.1)*30+Math.sin(t*.9+j)*8,y:e.y-8+Math.sin(t*.8+j*1.7)*14+Math.sin(t*7+j)*.8,j});return L;}
-function nvBoote(e){const w=nvWin(e.id),L=[];for(let i=0;i<5;i++){const rk=(i-w+5)%5,F=88+rk*7,u=Math.min(1,Math.max(0,(e.tz-12)/F)),ease=u,a=e.a0+e.span*ease,d=coastAt(e.v,a)+BEX+34+i*8,[x,y]=polar(e.v,a,d),a2=e.a0+e.span*Math.min(1,ease+.01),[x2,y2]=polar(e.v,a2,coastAt(e.v,a2)+BEX+34+i*8);L.push({i,x,y,ang:Math.atan2(y2-y,x2-x),u});}return L;}
+const NVSIEG=new Map(),NVSIEGT=new Map(),NVSF=new Map();
+function nvSieger(e){/* Siegerboot kommt geheim vom Server (erst nach der Tipp-Zeit) – bis dahin fahren alle fast gleichauf */
+ if(NVT){return nvWin(e.id);}let w=NVSIEG.get(e.id);if(w==null&&e.tz>=50){const l=NVSF.get(e.id)||0;if(performance.now()-l>4000){NVSF.set(e.id,performance.now());fetch('/api/muscheln?rsieger='+e.id).then(r=>r.json()).then(j=>{if(j&&j.w!=null&&!NVSIEG.has(e.id)){NVSIEG.set(e.id,j.w);NVSIEGT.set(e.id,performance.now());}}).catch(()=>{});}
+  if(e.tz>=78){NVSIEG.set(e.id,nvWin(e.id));NVSIEGT.set(e.id,performance.now());w=NVSIEG.get(e.id);}}return w;}
+function nvBoote(e){const w=nvSieger(e),k=w==null?0:Math.min(1,(performance.now()-(NVSIEGT.get(e.id)||performance.now()))/8000),ke=NVT?1:k*k*(3-2*k),L=[];
+ for(let i=0;i<5;i++){const rk=w==null?0:(i-w+5)%5,F=88+rk*7,un=(e.tz-12)/100+.012*Math.sin(e.tz*.7+i*2.3),ur=(e.tz-12)/F,u=Math.min(1,Math.max(0,un+(ur-un)*ke)),a=e.a0+e.span*u,[x,y]=polar(e.v,a,coastAt(e.v,a)+BEX+34+i*8),a2=e.a0+e.span*Math.min(1,u+.01),[x2,y2]=polar(e.v,a2,coastAt(e.v,a2)+BEX+34+i*8);L.push({i,x,y,ang:Math.atan2(y2-y,x2-x),u});}return L;}
 function nvBoot(c,b,t){const col=NVBOOT[b.i],fl=Math.cos(b.ang)<0?-1:1,bob=Math.sin(t*2.2+b.i*1.7),heel=.06+Math.sin(t*1.3+b.i)*.03,fa=Math.sin(t*5+b.i);c.save();c.translate(b.x,b.y);
  c.fillStyle='rgba(0,50,80,.2)';c.beginPath();c.ellipse(0,3.6,8,1.6,0,0,TAU);c.fill();c.scale(fl,1);
  c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=.55;c.lineCap='round';c.beginPath();c.moveTo(-6.4,3.2);c.quadraticCurveTo(-12,4.4,-21,2.4);c.moveTo(-6.4,3.7);c.quadraticCurveTo(-12,6,-20,6.6);c.stroke();
@@ -2455,7 +2460,8 @@ function nvBoot(c,b,t){const col=NVBOOT[b.i],fl=Math.cos(b.ang)<0?-1:1,bob=Math.
  c.fillStyle=col;c.beginPath();c.moveTo(0,-16.6);c.lineTo(-4.4+fa*.5,-15.6);c.lineTo(0,-14.6);c.closePath();c.fill();c.stroke();
  c.fillStyle='#f1c9a0';c.beginPath();c.arc(3.4,-2.5,.95,0,TAU);c.fill();c.fillStyle=col;c.beginPath();c.arc(3.4,-3,.95,Math.PI,TAU);c.fill();c.fillStyle='#3a5a8a';c.fillRect(2.6,-1.6,1.6,1);
  c.restore();}
-function nvZeichnen(c){if(cam.z*S<12)return;const A=nvAktiv();if(!A.length)return;const t=REDUCED?0:T;for(const e of A){if(!evHier(e.v.i)&&!NVT)continue;
+function nvZeichnen(c){if(cam.z*S<12)return;const A=nvAktiv();if(!A.length)return;const t=REDUCED?0:T;let sicht=false;for(const e of A){if(!evHier(e.v.i)&&!NVT)continue;
+  {const rf=e.t==='rg'?polar(e.v,e.a0+e.span/2,coastAt(e.v,e.a0+e.span/2)+BEX+50):[e.x,e.y];if(Math.abs(rf[0]-cam.x)>W/cam.z/2+110||Math.abs(rf[1]-cam.y)>H/cam.z/2+110)continue;}sicht=true;
   if(e.t==='dl'){for(const d of nvDelfine(e)){if(d.u<.14||d.u>.86){const g=d.u<.5?d.u/.14:(1-d.u)/.14;c.strokeStyle=`rgba(255,255,255,${.7*(1-Math.abs(g-.5)*.4)})`;c.lineWidth=.6;for(let r=0;r<2;r++){c.beginPath();c.ellipse(d.x,e.y+1,3+r*3+(1-g)*3,1.2+r*1.1,0,0,TAU);c.stroke();}}
     nvDelfin(c,d.x,d.y,d.ang,e.dir,1);}}
   else if(e.t==='dk'){const k=nvDrache(e);c.strokeStyle='rgba(60,40,20,.55)';c.lineWidth=.35;c.beginPath();c.moveTo(e.x,e.y);c.quadraticCurveTo((e.x+k.x)/2-6,(e.y+k.y)/2+8,k.x,k.y+7);c.stroke();
@@ -2470,7 +2476,7 @@ function nvZeichnen(c){if(cam.z*S<12)return;const A=nvAktiv();if(!A.length)retur
     const by=e.y+Math.sin(t*1.5)*1.5;c.fillStyle='#7be3d8';c.strokeStyle='rgba(180,255,245,.8)';c.lineWidth=.4;for(let s=0;s<8;s++){const bx=e.x-7+s*2;c.beginPath();c.moveTo(bx,by+2);for(let q=1;q<=5;q++)c.lineTo(bx+Math.sin(t*3+s+q)*2.2,by+2+q*2.6);c.stroke();}
     c.fillStyle='#9b7bff';c.beginPath();c.ellipse(e.x,by-3,9,7.5,0,0,TAU);c.fill();c.fillStyle='rgba(180,255,245,.8)';for(const [dx,dy] of[[-4,-6],[3,-7],[0,-3],[-6,-2],[6,-3]]){c.beginPath();c.arc(e.x+dx,by+dy,.8,0,TAU);c.fill();}
     c.fillStyle='#fff';c.beginPath();c.arc(e.x-3,by-2,2,0,TAU);c.arc(e.x+3,by-2,2,0,TAU);c.fill();c.fillStyle='#14202b';c.beginPath();c.arc(e.x-3,by-1.8,1,0,TAU);c.arc(e.x+3,by-1.8,1,0,TAU);c.fill();c.restore();}}
- if(!REDUCED)kick();}
+  if(sicht&&!REDUCED)kick();}
 function nvAt(wx,wy){const r=Math.max(1,22/cam.z);for(const e of nvAktiv()){if(!NVT&&!evHier(e.v.i))continue;
   if(e.t==='dl'){if(Math.hypot(wx-e.x,wy-e.y+6)<Math.max(30,28/cam.z))return{e};}
   else if(e.t==='dk'){if(NVWEG.has(e.id))continue;const k=nvDrache(e);if(Math.hypot(wx-k.x,wy-k.y)<Math.max(12,24/cam.z))return{e};}
