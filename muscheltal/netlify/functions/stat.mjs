@@ -25,7 +25,7 @@ function sauber(d) {
   return {
     t0: zahl(d.t0, 4e12), dauer: zahl(d.dauer, 86400), sicht: zahl(d.sicht, 86400), geraet: ["handy", "tablet", "computer"].includes(d.geraet) ? d.geraet : "?",
     quelle: W.test(String(d.quelle || "")) ? String(d.quelle) : "?", seite: W.test(String(d.seite || "")) ? String(d.seite) : "?",
-    bereiche: map(d.bereiche, 86400, 20), ereignisse: map(d.ereignisse, 1e4, 60), orte: map(d.orte, 86400, 60), heat: map(d.heat, 86400, 400),
+    bereiche: map(d.bereiche, 86400, 20), ereignisse: map(d.ereignisse, 1e4, 200), orte: map(d.orte, 86400, 60), heat: map(d.heat, 86400, 400),
     ende: W.test(String(d.ende || "")) ? String(d.ende) : "", letzt: W.test(String(d.letzt || "")) ? String(d.letzt).slice(0, 40) : "", laden: zahl(d.laden, 6e4), fps: zahl(d.fps, 240), zoom: map(d.zoom, 86400, 10), konto: d.konto ? 1 : 0, neu: d.neu === 0 ? 0 : 1
   };
 }
