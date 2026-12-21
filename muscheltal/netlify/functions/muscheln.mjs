@@ -570,7 +570,7 @@ async function rangDaten(store) {
   const claimed = new Set((await liste(store, "c/")).map(k => k.slice(2)).filter(n => BEWOHNER.has(n)));// Ausgezogene nicht mehr anzeigen
   // 20.12.: Rangliste = alle ERSPIELTEN Muschel-Taler insgesamt (Summe aller Einnahmen). Ausgeben, Spenden und Verschenken ändern nichts.
   // Nicht gezählt: gekaufte (Echtgeld), erstattete, geschenkte, Einlade-Belohnung und Verkauf aus dem Inventar.
-  const NICHT_ERSPIELT = new Set(["euro", "euro-zurueck", "geschenk_in", "einladung", "eingeladen", "verkauf", "null"]);
+  const NICHT_ERSPIELT = new Set(["code", "euro", "euro-zurueck", "geschenk_in", "einladung", "eingeladen", "verkauf", "null"]);
   const sum = {};
   for (const k of await liste(store, "b/")) { const [, n, art, , a0] = k.split("/"); if (!claimed.has(n)) continue; const a = Number(a0) || 0;
     if (a > 0 && !NICHT_ERSPIELT.has(art)) sum[n] = (sum[n] || 0) + a; }
@@ -698,7 +698,7 @@ export default async (req) => {
     if (!(h >= 0) || h < hJ - 1 || h > hJ || jetzt < regattaStart(h) + 48) return new Response(JSON.stringify({ w: null }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
     return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("einladungen")) {
     // Liste der angerechneten Einladungen (für die Nachbarschaft beim nächsten Listen-Update)
     const L = [];
@@ -918,9 +918,10 @@ export default async (req) => {
       const c2 = CODES.find(c => c.code === k);// 15.12.: abgelaufen / noch nicht gültig / unbekannt unterscheiden
       return json({ ok: false, grund: c2 ? (heute > c2.bis ? "abgelaufen" : "frueh") : "falsch" });
     }
-    const betrag = 10;// Geheimcode aus dem Video: immer 10 Muschel-Taler
+    const betrag = Number(c.muscheln) || 10;// 21.12.: Betrag je Code aus daten/codes.json (Standard 10; zählt nie für die Rangliste)
     const ok = await setze("code", k, betrag);
-    return json({ ok, grund: ok ? null : "schon", betrag });
+    if (ok && c.schild) { let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {} G[nm] = c.schild; await store.set("x/nschild", JSON.stringify(G)); }// rot-grünes Weihnachts-Namensschild: öffentlich, damit andere es sehen
+    return json({ ok, grund: ok ? null : "schon", betrag, schild: ok && c.schild ? c.schild : undefined });
   }
   if (act === "tresor") {
     const pre = "b/" + nm + "/tresor/einmal/";

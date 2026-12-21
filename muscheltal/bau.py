@@ -845,7 +845,7 @@ def baue(rows, out):
         codes = json.load(open(os.path.join(HIER, "daten", "codes.json"), encoding="utf-8")).get("codes") or []
     except Exception:
         codes = []
-    codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10)} for c in codes if c.get("code")]
+    codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10), "schild": str(c.get("schild") or "")} for c in codes if c.get("code")]
     # Muschel-Shop: Katalog für Server (Tagesangebot, Kauf) und Seite (DATA.shop)
     shop = json.load(open(os.path.join(HIER, "daten", "shop.json"), encoding="utf-8"))
     with open(os.path.join(lib, "shop.mjs"), "w", encoding="utf-8") as f:
