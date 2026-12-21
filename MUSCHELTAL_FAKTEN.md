@@ -1253,3 +1253,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Yacht „White Pearl“ entfernt (21.12.):** nicht mehr im Spiel (Zeichnung, Aufgabe, Sticker, Quizfrage weg). @liese975 und @pia._.nbg haben Hütten auf der Haupt-Insel (Plätze 500/501, über die Grundzahl 500 hinaus – das Raster dafür verschiebt niemanden sonst).
 - **Job (21.12.):** @buddiesmum91 arbeitet als Team im Coco Bay (Kokos-Küste). Dort wird kein Personal mehr gesucht.
 - **Job (21.12.):** @wilma.bchmn arbeitet als Team in der Dönerbude (Haupt-Insel). Dort wird kein Personal mehr gesucht.
+- **Job (21.12.):** @lara_lara199 arbeitet als Team bei Ocean Nails (Haupt-Insel). Dort wird kein Personal mehr gesucht.
