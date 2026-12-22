@@ -8,4 +8,8 @@
 - Regeln bleiben: nie „Like“, keine Belohnung für Folgen/Geschenke.
 - Kulisse: Streaming-Studio (Muschel-Sessel, Mikro am Schwenkarm, Muschel-Kopfhörer, Neon-Muschel, Melone im Regal). Nur Oberkörper am Tisch, Text auf Bildschirm neben ihr.
 - Aufteilung (wie Referenzvideo): Moderation bis y 592, Holzleiste 592–650 (Hinweis + Countdown), Fähnchen darunter (Pause: Top 3, Quiz: A/B/C). Rest gehört dem Spiel. Gesicht und Text ab y ca. 270 (TikTok-Anzeigen).
-- Kleine Macken (etwa alle 2–3 Minuten eine, nie zweimal dieselbe hintereinander, nie während Fragen/Erklärungen): Niesen, Schluckauf, Mini-Nickerchen, Gähnen, Kauen, Brille rutscht, „Melonen“-Versprecher. Melone sagt sie weiter alle 5–7 Minuten; die Melone liegt sichtbar neben ihr auf dem Tisch.
+- OBERSTE REGEL: flüssig und gut moderieren. Macken unterbrechen nie einen Satz, sie laufen nur in Sprechpausen und meist stumm. Neue Ansagen gehen immer vor und brechen eine Macke sofort ab.
+- Stumme Macken in Sprechpausen (etwa alle 2–3 Minuten, 2–3 Sekunden, nie zweimal dieselbe hintereinander, nie im Event): Kauen, kurz einnicken, Gähnen, Brille rutscht.
+- Niesen: selten (höchstens alle 15–20 Minuten), ein kurzes „Hatschi!“ zwischen zwei Ansagen. Schreibt danach (ca. 45 s) jemand „Gesundheit“ o. Ä., bedankt sie sich einmal mit Namen.
+- Gestrichen: Niesen mitten im Satz, Schluckauf beim Reden, Verzählen, „Melonen“-Versprecher.
+- Melone: alle 5–7 Minuten ein kompletter, flüssiger Satz. Die Melone liegt sichtbar neben ihr auf dem Tisch.
