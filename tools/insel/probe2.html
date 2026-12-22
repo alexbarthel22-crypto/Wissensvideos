@@ -1,0 +1,6 @@
+<canvas id=c width=1080 height=1920></canvas><script>
+const X=c.getContext('2d',{alpha:false}),B={};const lade=n=>new Promise(r=>{const i=new Image;i.onload=async()=>{B[n]=await createImageBitmap(i);r()};i.src=n+'.png'});
+async function los(J,FEST,BEW){const N=['bodenfest','kopffest','leiste'];for(let i=0;i<8;i++)N.push('palme'+i,'brunnen'+i,'m1'+i,'m2'+i);for(let i=0;i<12;i++)N.push('meer'+i);for(let i=0;i<6;i++)N.push('k'+i);await Promise.all([...new Set(N)].map(lade));
+window.frame=t=>{const d=(n,x,y,s)=>{const m=B[n],f=J[n].fuss;X.drawImage(m,Math.round(x-m.width*s/2),Math.round(y-(m.height-f)*s),m.width*s,m.height*s)};X.drawImage(B.bodenfest,0,592);X.drawImage(B['meer'+Math.round((.5-.5*Math.cos(t))*11)],0,1730);
+const L=[].concat(BEW.map(([n,x,y,s],i)=>[n+(Math.floor(t*3+i*3)%8),x,y,s]),[['m1'+Math.floor(t*9)%8,60+t*52%1000,1572,1],['m2'+Math.floor(t*8)%8,1010-t*44%960,884,1]]).sort((a,b)=>a[2]-b[2]);for(const a of L)d(...a);X.drawImage(B.leiste,0,592);X.drawImage(B.kopffest,0,0);X.drawImage(B['k'+Math.floor(t*12)%6],0,198,560,394)}}
+</script>
