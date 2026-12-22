@@ -1370,7 +1370,7 @@ export default async (req) => {
     return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: platz || null, duell });
   }
   if (act === "geschenk") {
-    const betrag = 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % 3), ok = await setze("geschenk", heute, betrag), B = await buch(store, nm);
+    const betrag = 1/* 23.12.: fest 1 statt 1–3 */, ok = await setze("geschenk", heute, betrag), B = await buch(store, nm);
     return json({ ok, grund: ok ? null : "schon", betrag: ok ? betrag : 0, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   // 👋 Anklopfen: 1× pro Tag bei einer fremden Hütte; der Bewohner sieht es beim nächsten Besuch
