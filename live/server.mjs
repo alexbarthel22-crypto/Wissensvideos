@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 o';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 p';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -1102,8 +1102,21 @@ function oeffentlich() {
 }
 
 const TYPEN = { '.mp3': 'audio/mpeg', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json; charset=utf-8' };
+// Kommt eine Anfrage über den Internet-Link (Tunnel), schicken wir nur diese winzige Seite. Sie holt die Insel direkt von diesem Mac
+// (127.0.0.1) – so laden die rund 400 Bilder sofort und nicht über die gedrosselte Leitung des Tunnel-Anbieters.
+// Reihenfolge: 1. eingebettet  2. direkt hinspringen  3. notfalls doch alles über den Tunnel (?tunnel=1)
+const vomTunnel = req => !!(req.headers['cf-ray'] || req.headers['x-forwarded-for'] || req.headers['x-forwarded-proto'] || /\.(lhr\.\w+|trycloudflare\.com)(:\d+)?$/.test(req.headers.host || ''));
+const TUER = () => `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Muschel-Tal LIVE</title><style>html,body{margin:0;height:100%;background:#1f8f86;overflow:hidden}p{position:fixed;inset:45% 0 auto;margin:0;text-align:center;font:700 5vw system-ui;color:#fff}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head><body><p>🐚 Die Insel lädt …</p><script>
+var Z='http://127.0.0.1:${CFG.port}/',da=false,f=document.createElement('iframe');
+addEventListener('message',function(e){if(e.data==='muscheltal-da')da=true});
+f.allow='autoplay; local-network-access; local-network; loopback-network';f.src=Z;document.body.appendChild(f);
+setTimeout(function(){if(da)return;f.remove();
+if(/Macintosh/.test(navigator.userAgent))location.replace(Z);
+setTimeout(function(){location.replace('/?tunnel=1')},/Macintosh/.test(navigator.userAgent)?6000:0)},3500);
+</script></body></html>`;
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
+  if (url.pathname === '/' && !url.searchParams.has('tunnel') && vomTunnel(req)) { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(TUER()); }
   if (url.pathname === '/wachsen') {                         // Seite meldet: Insel ist gewachsen (nur Zahl, kein freier Text)
     const n = Math.min(5000, Math.max(0, parseInt(url.searchParams.get('n'), 10) || 0));
     if (n && Date.now() - letzteSeitenAnsage > 15000) { letzteSeitenAnsage = Date.now(); sag('Die Insel wächst! … Es gibt neue Grundstücke.', 0); }

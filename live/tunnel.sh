@@ -5,9 +5,8 @@
 # Wird von den .command-Dateien eingebunden (source), nicht direkt starten.
 
 starte_tunnel() {
-  local A i; CF=""; URL=""; PID=""; GEPRUEFT=""; DIREKT=""; LOGNR=0; LOG=""
+  local A i; CF=""; URL=""; PID=""; GEPRUEFT=""; DIREKT=""; LEISE=""; LOGNR=0; LOG=""
   mkdir -p werkzeug; rm -f werkzeug/tunnel*.log
-  zeige_direkt
   if command -v cloudflared >/dev/null 2>&1; then CF=cloudflared
   elif [ -x werkzeug/cloudflared ]; then CF=werkzeug/cloudflared
   else
@@ -26,7 +25,7 @@ starte_tunnel() {
   pkill -f "tunnel .*--url http://localhost:8790" 2>/dev/null; pkill -f "80:localhost:8790 nokey" 2>/dev/null
   while true; do                                             # nach einem Abbruch von selbst einen neuen Link holen
     rm -f werkzeug/link.txt
-    [ -z "$DIREKT" ] && echo "🔗 Link wird erzeugt und hier auf dem Mac getestet (bis zu 2 Minuten) – bitte warten …"
+    [ -z "$LEISE" ] && echo "🔗 Link wird erzeugt und getestet (meist 10 bis 20 Sekunden) – bitte warten …"
     hole_link || return 0
     zeige_link
     bewache_link
@@ -39,7 +38,7 @@ hole_link() {
   local RUNDE=0 ART
   while true; do
     RUNDE=$((RUNDE + 1))
-    for ART in cloudflare ssh; do
+    for ART in ssh cloudflare; do                              # localhost.run zuerst: dessen Adressen finden alle Router sofort
       [ "$ART" = cloudflare ] && [ -z "$CF" ] && continue
       starte_anbieter $ART $RUNDE
       if [ -z "$URL" ]; then
@@ -49,7 +48,8 @@ hole_link() {
       elif [ -z "$DIREKT" ]; then echo "   … $(name_von $ART): Link ist da, dein Mac findet ihn aber nicht. Ich nehme einen anderen."; fi
       stoppe_tunnel
     done
-    [ -n "$DIREKT" ] && { echo "ℹ️  Kein Ersatz-Link über das Internet – nicht schlimm, der direkte Link oben reicht."; return 1; }
+    [ $RUNDE = 1 ] && { echo "ℹ️  Kein Internet-Link – versuche den direkten Weg."; zeige_direkt; }
+    [ -n "$DIREKT" ] && return 1
     [ $RUNDE -ge 2 ] && sleep 20 || sleep 5                    # nicht hämmern, sonst sperrt Cloudflare für eine Weile
   done
 }
@@ -101,7 +101,7 @@ zeige_direkt() {
   for H in localtest.me lvh.me ${N:+$N.local}; do
     curl -fsS -m 5 "http://$H:8790/" 2>/dev/null | grep -q "Muschel-Tal" && L="$L http://$H:8790"
   done
-  [ -z "$L" ] && { echo "ℹ️  Direkter Link klappt auf diesem Mac nicht – nehme den Tunnel."; return; }
+  [ -z "$L" ] && { echo "ℹ️  Direkter Link klappt auf diesem Mac nicht – ich versuche weiter den Internet-Link."; return; }
   for H in $L; do DIREKT="$H"; break; done
   printf '%s' "$DIREKT" | pbcopy; echo "$DIREKT" > werkzeug/link-direkt.txt
   echo ""
@@ -120,9 +120,7 @@ zeige_direkt() {
 fenster() { command -v osascript >/dev/null 2>&1 && osascript -e "display dialog \"Link für TikTok LIVE Studio (schon kopiert, mit ⌘V einfügen):\" default answer \"$1\" buttons {\"OK\"} default button 1 with title \"Muschel-Tal LIVE\"" >/dev/null 2>&1 & }
 
 zeige_link() {
-  if [ -n "$DIREKT" ]; then                                  # der direkte Link ist schon da: Tunnel-Link nur als Ersatz nennen
-    echo "$URL" > werkzeug/link.txt; echo "ℹ️  Ersatz-Link über das Internet (nur falls der direkte in LIVE Studio nicht geht): $URL"; return
-  fi
+  if [ -n "$LEISE" ]; then echo "$URL" > werkzeug/link.txt; echo "ℹ️  Neuer Link (nur nötig, wenn du die Quelle in LIVE Studio neu lädst – sonst einfach weiterstreamen): $URL"; return; fi
   printf '%s' "$URL" | pbcopy
   echo "$URL" > werkzeug/link.txt
   echo ""
@@ -132,7 +130,7 @@ zeige_link() {
   echo ""
   echo "     $URL"
   echo ""
-  echo "  LIVE Studio → Quelle „Link“ → alten Link löschen → ⌘V → 1080 × 1920 → Anwenden"
+  echo "  LIVE Studio → Quelle „Link“ → alten Link löschen → ⌘V → „Immer aktiv halten“ an → Anwenden"
   echo "  Der Link ist bei jedem Start neu und geht nur, solange dieses Fenster offen ist."
   echo "════════════════════════════════════════════════════════════════"
   echo ""
@@ -144,9 +142,9 @@ bewache_link() {
   local NEU
   while kill -0 $PID 2>/dev/null; do
     sleep 10; NEU=$(link_im_protokoll)
-    if [ -n "$NEU" ] && [ "$NEU" != "$URL" ]; then URL="$NEU"; echo "🔁 Der Link hat sich geändert – bitte in LIVE Studio austauschen:"; zeige_link; fi
+    if [ -n "$NEU" ] && [ "$NEU" != "$URL" ]; then URL="$NEU"; echo "$URL" > werkzeug/link.txt; echo "ℹ️  Neuer Link (nur nötig, wenn du die Quelle in LIVE Studio neu lädst – sonst einfach weiterstreamen): $URL"; fi
   done
-  echo "🔁 Die Verbindung ist abgebrochen – ich hole einen neuen Link. Bitte danach in LIVE Studio austauschen."
+  LEISE=1
 }
 
 stoppe_tunnel() { [ -s werkzeug/tunnel.pid ] && kill "$(cat werkzeug/tunnel.pid)" 2>/dev/null; : > werkzeug/tunnel.pid; }

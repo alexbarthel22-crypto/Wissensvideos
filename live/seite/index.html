@@ -21,6 +21,7 @@
 // Muschel-Tal LIVE – Bühne 1080×1920 (TikTok-Hochformat).
 // Oben (y 150–520) feste Infos, darunter die große Insel. Bei Ausbauten fährt die Kamera an das Haus heran.
 const C = document.getElementById('c');
+if (parent !== self) parent.postMessage('muscheltal-da', '*');       // eingebettet über den Internet-Link: „bin da“
 // Sparsam: intern 720×1280 (das kommt bei TikTok ohnehin an), gezeichnet wird weiter im 1080er-Raster. ?aufloesung=1080 = volle Größe
 let Q0 = (+new URLSearchParams(location.search).get('aufloesung') || 1080) / 1080;   // so scharf wie die Quelle (LIVE Studio 1080×1920 → 1080)
 C.width = Math.round(1080 * Q0); C.height = Math.round(1920 * Q0);
