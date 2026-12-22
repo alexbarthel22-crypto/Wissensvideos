@@ -629,7 +629,7 @@ async function angebot(store, heute) {
   if (alt) { const L = JSON.parse(alt); if (!L.some(id => SHOP.items[id] && SHOP.items[id][2] === 10)) return L; }// „Einzigartig“ nie im Shop (17.11.)
   const weg = new Set((await liste(store, "x/einzig/")).map(x => x.slice(9))), r = zufall("muschelshop-" + heute), ids = [];
   for (const kat of SHOP.kat) {
-    let pool = Object.entries(SHOP.items).filter(([id, v]) => v[0] === kat && v[2] < 10 && !weg.has(id));
+    let pool = Object.entries(SHOP.items).filter(([id, v]) => v[0] === kat && v[2] < 10 && !weg.has(id) && id !== "schild_sunrise");// 🌅 nur durch den Starter-Pfad
     for (let n = 0; n < 2 && pool.length; n++) {
       const st = [...new Set(pool.map(([, v]) => v[2]))], sum = st.reduce((s, x) => s + SHOP.stufen[x - 1], 0);
       let z = r() * sum, w = st[st.length - 1]; for (const x of st) { z -= SHOP.stufen[x - 1]; if (z < 0) { w = x; break; } }
@@ -771,7 +771,7 @@ export default async (req) => {
   if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0 }, 403);
   // 🧪 Testspieler bleibt für andere unsichtbar: nichts an andere schicken, keine fremden Duelle beantworten
   if (nm === "test.muschel" && ((d.an && String(d.an).toLowerCase().replace(/^@/, "") !== nm) || d.duell)) return json({ ok: false, grund: "test" });
-  // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Entdecker-Namensschild (nicht kaufbar) + 10 Muschel-Taler
+  // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Namensschild Sonnenaufgang (nicht kaufbar) + 10 Muschel-Taler
   const startPfad = async () => {
     if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00"))) return null;
     const B = await buch(store, nm); if (B.some(e => e.art === "starter")) return null;
@@ -782,8 +782,11 @@ export default async (req) => {
     const p = await startPfad();
     if (!p || !p.every(Boolean)) return json({ ok: false });
     const ok = await setze("starter", "fertig", 10);
-    if (ok) { let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {} G[nm] = "entdecker"; await store.set("x/nschild", JSON.stringify(G)); }
-    return json({ ok });
+    if (!ok) return json({ ok });
+    await setze("kauf", heute + "-schild_sunrise", 0);// 🌅 ins Inventar
+    let hat = !!JSON.parse((await store.get("a/" + nm)) || "{}").schild;
+    try { hat = hat || !!JSON.parse((await store.get("x/nschild")) || "{}")[nm]; } catch (e) {}
+    return json({ ok, frage: hat });// hat schon ein Schild → der Browser fragt: tragen oder ins Inventar
   }
   if (act === "pinSetzen") {
     // Muschel-PIN nachträglich festlegen (für alle, die vor der PIN beansprucht haben) oder ändern
@@ -1489,6 +1492,7 @@ export default async (req) => {
   if (act === "kauf") {
     const id = String(d.id || ""), it = SHOP.items[id];
     if (!it) return json({ ok: false, grund: "item" });
+    if (id === "schild_sunrise") return json({ ok: false, grund: "angebot" });// 🌅 nur durch den Starter-Pfad
     if (it[0] === "tier" && !tierheimOffen()) return json({ ok: false, grund: "angebot" });// Tiere nur im Tierheim
     if (it[4]) return json({ ok: false, grund: "angebot" });// 17.12.: Echtgeld-Sonderangebote nie mit Muschel-Taler (nur über Stripe)
     const [L, B] = await Promise.all([it[0] === "tier" ? tierAngebot(store, heute) : (it[0] === "frisur" || it[0] === "mode") ? Promise.resolve([id]) : angebot(store, heute), buch(store, nm)]);// 💇 Frisuren und 👗 Mode: alle immer vor Ort kaufbar// gleichzeitig laden (schneller)
@@ -1509,6 +1513,7 @@ export default async (req) => {
   }
   if (act === "itemverkauf") {// 💰 19.12.: Gegenstand im Inventar verkaufen = 20 % vom Kaufpreis aufs Konto, zählt nicht für die Rangliste
     const id = String(d.id || ""), it = SHOP.items[id];
+    if (id === "schild_sunrise") return json({ ok: false, grund: "item" });// 🌅 Erinnerungsstück, nicht verkaufbar
     if (!it || it[2] === 10 || it[4]) return json({ ok: false, grund: "item" });
     const B = await buch(store, nm), gek = B.filter(e => e.art === "kauf" && e.id.slice(11) === id).sort((x, y) => (x.id < y.id ? -1 : 1));
     const ver = B.filter(e => e.art === "verkauf" && e.id.slice(14) === id).length;

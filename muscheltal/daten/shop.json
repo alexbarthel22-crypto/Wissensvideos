@@ -1646,6 +1646,16 @@
       "preis": 2750
     },
     {
+      "id": "schild_sunrise",
+      "name": "Namensschild Sonnenaufgang",
+      "kat": "pass",
+      "slot": "schild",
+      "stufe": 3,
+      "wert": "sunrise",
+      "icon": "🌅",
+      "preis": 0
+    },
+    {
       "id": "rahmen_holz",
       "name": "Profilrahmen Treibholz",
       "kat": "pass",
