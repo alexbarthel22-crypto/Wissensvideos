@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 v';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 w';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -1084,7 +1084,7 @@ function fuellsatz(event) {
   const frei = (g, pause = 10 * 60000) => festeSaetzeAus(g).filter(t => dauerMs(t) < s * 1000 && Date.now() - zuletztGesagt(t) > pause && !kosten(t) && (hausFrei() || !HAUS_RUF.test(t)));
   if (spassFrei()) { const t = rotiere(frei(event ? ['plauschEvent'] : ['plausch', 'laber'], FUELL_PAUSE)); if (t) return t; }
   const arten = event ? [['event', 'plauschEventInfo']] : Object.entries(INFO_ARTEN).sort((a, b) => (artZeit[a[0]] || 0) - (artZeit[b[0]] || 0));   // am längsten nicht dran gewesen zuerst
-  for (const [art, g] of arten) if (art !== letzteFuellArt) { const t = rotiere(frei([g])); if (t) return t; }
+  for (const [art, g] of arten) if (art !== letzteFuellArt) { const t = rotiere(event ? frei([g], 30 * 60000) : frei([g])); if (t) return t; }   // im Event: derselbe Satz frühestens nach 30 Minuten wieder
   return letzteFuellArt === 'kurz' ? '' : rotiere(frei(['plauschKurz']));
 }
 function plaudern(event) { if (!jemandWartet()) sag(fuellsatz(event), 4); }   // nur wenn wirklich nichts los ist
