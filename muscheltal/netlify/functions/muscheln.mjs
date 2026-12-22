@@ -451,7 +451,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
+const TEXT = { verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -771,7 +771,7 @@ export default async (req) => {
   if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0 }, 403);
   // 🧪 Testspieler bleibt für andere unsichtbar: nichts an andere schicken, keine fremden Duelle beantworten
   if (nm === "test.muschel" && ((d.an && String(d.an).toLowerCase().replace(/^@/, "") !== nm) || d.duell)) return json({ ok: false, grund: "test" });
-  // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende die Rote Tigerkatze geschenkt
+  // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Entdecker-Namensschild (nicht kaufbar) + 10 Muschel-Taler
   const startPfad = async () => {
     if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00"))) return null;
     const B = await buch(store, nm); if (B.some(e => e.art === "starter")) return null;
@@ -781,8 +781,8 @@ export default async (req) => {
   if (act === "starterLohn") {
     const p = await startPfad();
     if (!p || !p.every(Boolean)) return json({ ok: false });
-    const ok = await setze("starter", "fertig", 0);
-    if (ok && !(await buch(store, nm)).some(e => e.art === "kauf" && e.id.slice(11) === "tier_katze_1")) await setze("kauf", heute + "-tier_katze_1", 0);
+    const ok = await setze("starter", "fertig", 10);
+    if (ok) { let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {} G[nm] = "entdecker"; await store.set("x/nschild", JSON.stringify(G)); }
     return json({ ok });
   }
   if (act === "pinSetzen") {
