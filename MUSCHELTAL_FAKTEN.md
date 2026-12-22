@@ -1266,3 +1266,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - 22.12.: @buddiesmum91 zieht bei der nächsten freien Hütte auf die Haupt-Insel (insel.json „umzug_haupt“; bau.py gibt ihr die Hütte des nächsten Auszugs – bei Auszügen von Hand selbst 0:k eintragen), Job im Coco Bay bleibt.
 - 22.12.: 🤸 Pilates-Kurs in der Bizeps-Bucht jeden Sonntag 10–11:30 Uhr (kokTermin „pilates“, kurze Muschel-Events pausieren), Sticker „Pilates-Kurs“ (ev_pilates, automatisch beim Dabeisein). „NUR 2 €“-Stern an der Dönerbude entfernt.
 - 22.12.: 🧪 Testspieler „@test.muschel“ für Alex (TESTP in vorlage.html): nur per exakter Suche, kein Einwohner, keine Hütte, nicht in Rangliste/Angel Fieber/Statistik; Daten werden beim Aufräumen nicht gelöscht.
+- 22.12.: 🤗 „Willkommen zurück“: wer mind. 2 ganze Tage keinen Login hatte, bekommt beim nächsten Login-Pop-up +10 Muschel-Taler (Buchung „zurueck“).
