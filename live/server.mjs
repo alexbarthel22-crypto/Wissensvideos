@@ -10,6 +10,7 @@ import os from 'node:os';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { fehler, alsZiffer } from './aehnlich.mjs';
 import { macheEvents, kopfAufgabe } from './events.mjs';
 import { STUFEN, stufeVon, info as stufenInfo, DORF } from './stufen.mjs';
 import { satz, rotiere, merkeIn, zuletztGesagt, namenListe, festeSaetze, festeSaetzeAus, gruppenNamen } from './saetze.mjs';
@@ -23,7 +24,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 w';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 x';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -224,7 +225,7 @@ function eventAntwort(p, t, probe) {
   if (s !== t && versuch(s)) return true;
   const w = s.split(' ');
   if (w.length > 1 && w.length <= 6) for (const x of w) if (x.length >= 1 && versuch(x)) return true;
-  return false;
+  const k = EV.korrigiert(s); return !!k && k !== s && versuch(k);   // ähnlich geschrieben zählt auch
 }
 // ---------- Leuchtturm-Rennen: Wer seine Stadt schreibt, baut am Leuchtturm seiner Stadt mit ----------
 // Stadt einmal wählen (Name in den Chat). Danach macht jeder Kommentar den Turm 1 Stockwerk höher – pro Person höchstens alle 30 s.
@@ -244,7 +245,7 @@ function turmWachsen(s, um) {
 function turmKommentar(p, text) {
   S.staedte ||= {};
   // Ist der Kommentar gerade eine Event- oder Aufgaben-Antwort („welle“, „sand“ …)? Dann zählen kleine Orte nur mit „aus …“
-  const antwort = (EV.laeuft() && !EV.turmEvent?.() && eventAntwort(null, text, true)) || (aufgabe?.art === 'wort' && normal(text).includes(normal(aufgabe.wort)));
+  const antwort = (EV.laeuft() && !EV.turmEvent?.() && eventAntwort(null, text, true)) || (aufgabe?.art === 'wort' && aufgabeGeloest(text));
   const st = stadtAus(text, antwort), jetzt = Date.now();
   if (st && !p.stadt && EV.id() !== 'turmquiz') {             // im Städte-Quiz ist der Stadtname eine Antwort, keine Wahl
     p.stadt = st; p.stadtZeit = jetzt;
@@ -470,9 +471,9 @@ function miniAufgabe() {
   const ART = {
     wort() { const w = zufallText(AUFGABE_WORTE); return { wort: w, text: `Schreib „${w}“!`, sag: `Mini-Aufgabe! Schreibt ${w}! Die ersten fünf bekommen Muschel-Taler.` }; },
     rechnen() { const [auf, z] = kopfAufgabe(); return { zahl: true, wort: String(z), text: `Wie viel ist ${auf}? Schreib die Zahl!`, sag: 'Kopfrechnen! Die Aufgabe steht auf der Tafel. Schreibt das Ergebnis in den Chat!' }; },
-    rueckwaerts() { const w = zufallText(['horizont', 'kompass', 'vulkan', 'abenteuer', 'koralle', 'segelboot', 'gewitter', 'lagune']); return { wort: w, text: `Rückwärts: „${[...w].reverse().join('').toUpperCase()}“. Schreib es richtig herum!`, sag: 'Alles rückwärts! Schreibt das Wort von der Tafel richtig herum in den Chat!' }; },
+    rueckwaerts() { const w = zufallText(['horizont', 'kompass', 'vulkan', 'abenteuer', 'koralle', 'segelboot', 'gewitter', 'lagune']); return { wort: w, raetsel: [...w].reverse().join(''), text: `Rückwärts: „${[...w].reverse().join('').toUpperCase()}“. Schreib es richtig herum!`, sag: 'Alles rückwärts! Schreibt das Wort von der Tafel richtig herum in den Chat!' }; },
     luecke() { const w = zufallText(['horizont', 'kompass', 'vulkan', 'abenteuer', 'koralle', 'segelboot', 'gewitter', 'treibholz', 'gezeiten']); return { wort: w, text: `Lückenwort: ${[...w.toUpperCase()].map(c => /[AEIOU]/.test(c) ? '_' : c).join(' ')}. Schreib das ganze Wort!`, sag: 'Lückenwort! Auf der Tafel fehlen Buchstaben. Schreibt das ganze Wort in den Chat!' }; },
-    salat() { const w = zufallText(['strand', 'hafen', 'wolke', 'kompass', 'vulkan', 'lagune', 'koralle', 'gewitter', 'urlaub']); let m; do m = [...w].sort(() => Math.random() - .5).join(''); while (m === w); return { wort: w, text: `Buchstabensalat: ${[...m.toUpperCase()].join(' ')}. Schreib das richtige Wort!`, sag: 'Buchstabensalat! Bringt die Buchstaben auf der Tafel in die richtige Reihenfolge und schreibt das Wort!' }; },
+    salat() { const w = zufallText(['strand', 'hafen', 'wolke', 'kompass', 'vulkan', 'lagune', 'koralle', 'gewitter', 'urlaub']); let m; do m = [...w].sort(() => Math.random() - .5).join(''); while (m === w); return { wort: w, raetsel: m, text: `Buchstabensalat: ${[...m.toUpperCase()].join(' ')}. Schreib das richtige Wort!`, sag: 'Buchstabensalat! Bringt die Buchstaben auf der Tafel in die richtige Reihenfolge und schreibt das Wort!' }; },
     reihe() { const a = 2 + Math.floor(Math.random() * 5), s = 3 + Math.floor(Math.random() * 6), l = zufallText([[0, 1, 2, 3, 4].map(k => a + k * s), [0, 1, 2, 3, 4].map(k => a * 2 ** k), [0, 1, 2, 3, 4].map(k => (a + k) ** 2), [0, 1, 2, 3, 4].map(k => a + k * (k + 1) / 2 * s)]); return { zahl: true, wort: String(l[4]), text: `Wie geht es weiter?  ${l.slice(0, 4).join(', ')}, ?`, sag: 'Zahlenreihe! Welche Zahl kommt als Nächstes? Schreibt sie in den Chat!' }; },
   };
   if (!miniFolge.length) miniFolge = Object.keys(ART).sort(() => Math.random() - .5);
@@ -501,9 +502,16 @@ setInterval(() => {
   }
   sende({ typ: 'aufgabe' }); zustand();
 }, 1000);
+// Mini-Aufgabe gelöst? Ähnlich geschriebene Wörter zählen, bei Zahlen auch „= 42“ oder „42!“ – nur das bloße Abschreiben der Aufgabe nicht
+function aufgabeGeloest(t) {
+  if (aufgabe.zahl) { const z = String(t).match(/-?\d+/g); return (z?.length === 1 && z[0] === aufgabe.wort) || alsZiffer(t) === aufgabe.wort; }
+  if (normal(t).includes(normal(aufgabe.wort))) return true;
+  if (aufgabe.raetsel && normal(t) === normal(aufgabe.raetsel)) return false;
+  const w = sauber(t).split(' '); return w.length <= 6 && (w.length <= 2 && fehler(t, aufgabe.wort) < 9 || w.some(x => fehler(x, aufgabe.wort) < 9));
+}
 function aufgabeKommentar(p, t) {                        // gibt true zurück, wenn der Kommentar die Aufgabe löst
   if (aufgabe?.art !== 'wort' || aufgabe.gewinner.includes(p.id) || aufgabe.gewinner.length >= 5) return false;
-  if (aufgabe.zahl ? String(t).trim() !== aufgabe.wort : !normal(t).includes(normal(aufgabe.wort))) return false;
+  if (!aufgabeGeloest(t)) return false;
   aufgabe.gewinner.push(p.id); gibMuscheln(p, 5, 'aufgabe'); zustand(); return true;
 }
 const likeRateMin = () => { const t = Date.now() - 300000; return likeLog.filter(([z]) => z > t).reduce((a, [, n]) => a + n, 0) / 5; };

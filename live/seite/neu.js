@@ -575,6 +575,29 @@ kopf = t => {
 // Cappy: Mund im Takt der Stimme, Blinzeln, Atmen; kleine Eigenarten nur in Sprechpausen und nie während eines Events
 const CAP = { m: 0, eigen: null, naechste: 0, letzte: '', hops: -1e6, nies: -1e6, sucht: -1e6 };
 cappyHops = () => { CAP.hops = performance.now(); }; cappyNiest = () => { CAP.nies = performance.now(); }; cappySucht = () => { CAP.sucht = performance.now(); };
+// Kopf und Körper getrennt (einmal je Gesicht ausgeschnitten, danach nur zwei kleine Bilder pro Bild): Der Kopf neigt sich, schaut herum und nickt, Kette und Mikro bleiben ruhig
+const KOPF_RAND = [[-40, -60], [600, -60], [600, 206], [404, 210], [395, 246], [380, 266], [352, 268], [336, 298], [290, 309], [240, 303], [206, 285], [188, 256], [181, 213], [100, 211], [-40, 211]];
+const KOPF_INNEN = [[-40, -60], [600, -60], [600, 213], [407, 215], [402, 236], [378, 216], [370, 236], [350, 248], [326, 262], [290, 284], [246, 278], [222, 262], [211, 238], [206, 216], [180, 240], [177, 216], [100, 214], [-40, 214]];
+const kopfTeile = new Map();
+function schnitt(b, rand, weich, innen) {
+  const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = b.width; c.height = b.height; k.drawImage(b, 0, 0);
+  k.globalCompositeOperation = innen ? 'destination-in' : 'destination-out'; k.filter = `blur(${weich}px)`; k.beginPath(); rand.forEach(([x, y], i) => i ? k.lineTo(x, y) : k.moveTo(x, y)); k.closePath(); k.fill(); return c;
+}
+const kopfVon = (n, b) => kopfTeile.get(n) || (kopfTeile.set(n, schnitt(b, KOPF_RAND, 2.5, true)), kopfTeile.get(n));
+const koerperVon = b => kopfTeile.get('koerper') || (kopfTeile.set('koerper', schnitt(b, KOPF_INNEN, 3, false)), kopfTeile.get('koerper'));
+// Kopfhaltung: alle 1,5–4 Sekunden ein neues Ziel (schräg, links, rechts, geradeaus), weich angefahren; beim Reden lebhafter und mit kleinem Nicken im Takt
+const HALT = { dreh: 0, x: 0, y: 0, zd: 0, zx: 0, zy: 0, bis: 0, t: 0, nick: 0 };
+function kopfHaltung(t, spricht) {
+  const dt = Math.min(.1, Math.max(0, (t - HALT.t) / 1000)); HALT.t = t;
+  if (t > HALT.bis) {
+    const k = spricht ? 1 : .75, seite = HALT.zd > 1 ? -1 : HALT.zd < -1 ? 1 : Math.random() < .5 ? -1 : 1, mitte = Math.random() < .22;
+    HALT.zd = mitte ? 0 : seite * (2.2 + Math.random() * 2.6) * k; HALT.zx = mitte ? 0 : seite * (2 + Math.random() * 5) * k; HALT.zy = (Math.random() * 6 - 2) * k;
+    HALT.bis = t + (spricht ? 1300 + Math.random() * 1500 : 2200 + Math.random() * 2200);
+  }
+  const f = 1 - Math.exp(-dt * (spricht ? 4.2 : 2.6)); HALT.dreh += (HALT.zd - HALT.dreh) * f; HALT.x += (HALT.zx - HALT.x) * f; HALT.y += (HALT.zy - HALT.y) * f;
+  HALT.nick += (CAP.m - HALT.nick) * (1 - Math.exp(-dt * 9));
+  return [HALT.dreh + .5 * Math.sin(t * .0011), HALT.x + 1.2 * Math.sin(t * .0008), HALT.y + 1.2 * Math.sin(t * .0021) - 4 * HALT.nick];
+}
 shellyZeichnen = t => {
   if (S.shelly === false) return; X.setTransform(Q0, 0, 0, Q0, 0, 0);
   const roh = shellyMund(t), spricht = roh >= 0, ziel = Math.max(0, roh); CAP.m += (ziel - CAP.m) * (ziel > CAP.m ? .72 : .5);
@@ -592,10 +615,12 @@ shellyZeichnen = t => {
   const ni = (t - CAP.nies) / 1000; if (ni < .7) { bildN = ni < .3 ? 'z0' : ni < .55 ? 'z1' : 'z0'; dy += ni < .3 ? -ni * 24 : Math.max(0, 14 - (ni - .3) * 40); }
   const su = (t - CAP.sucht) / 1000; if (su < 3.4) dx = Math.sin(su * 3.7) * 9 * Math.min(1, (3.4 - su) * 2);   // Cappy schnuppert nach der Melone
   const h = (t - CAP.hops) / 1000; if (h < .55) dy -= Math.abs(Math.sin(h / .55 * Math.PI * 2)) * 16;
-  const b = bildVon('c/' + bildN) || bildVon('c/q0'), m = MASSE.cappy; if (!b || !m) return;
+  const b = bildVon('c/' + bildN) || (bildN = 'q0', bildVon('c/q0')), m = MASSE.cappy; if (!b || !m) return;
   const w = m[2] - m[0], hh = m[3] - m[1], u = STUDIO_U; X.save(); X.beginPath(); X.rect(0, 0, W, STUDIO_U); X.clip();
   X.translate(300, CAPPY_FEST); X.scale(CAPPY_G, CAPPY_G); X.translate(-300, -CAPPY_FEST);
-  X.drawImage(b, dx + m[0] + w * (1 - sx) / 2, CAPPY_DY + m[1] + hh * (1 - sy) + dy, w * sx, hh * sy); X.restore();
+  const q0 = bildVon('c/q0') || b, fx = w * sx / b.width, fy = hh * sy / b.height, [dreh, kx, ky] = kopfHaltung(t, spricht), hopser = Math.min(0, dy);
+  X.translate(m[0] + w * (1 - sx) / 2, CAPPY_DY + m[1] + hh * (1 - sy) + hopser); X.scale(fx, fy); X.drawImage(koerperVon(q0), 0, 0);
+  X.translate(290 + kx + dx, 292 + ky + dy - hopser); X.rotate(dreh * Math.PI / 180); X.drawImage(kopfVon(bildN, b), -290, -292); X.restore();
   // Kennzeichnung für TikTok: Moderation mit KI-Stimme
   teil('k_dunkel', BOX.x + 4, BOX.y - 41, 218, 30); text('Cappy · KI-Stimme', BOX.x + 113, BOX.y - 25, 17, '#fff', 'center', 800, 200);
 };

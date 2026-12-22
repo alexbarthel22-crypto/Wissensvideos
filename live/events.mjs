@@ -4,13 +4,21 @@
 
 import { normal } from './filter.mjs';
 import { neueSpiele } from './spiele.mjs';
-// Wort vergleichen, kleine Tippfehler erlaubt (ab 6 Buchstaben einer)
-function wortGleich(text, wort) {
-  const a = normal(text), b = normal(wort); if (!a) return false; if (a === b || a.includes(b)) return true;
-  if (b.length < 6 || Math.abs(a.length - b.length) > 1) return false;
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length] <= 1;
+import { fehler, gemeint, alsZiffer } from './aehnlich.mjs';
+// Wort vergleichen: ähnlich geschriebene Wörter zählen auch (siehe aehnlich.mjs)
+const wortGleich = (text, wort) => { const a = normal(text); return !!a && (a.includes(normal(wort)) || fehler(text, wort) < 9); };
+// Feste Antwortwörter der Events: „recht“ → „rechts“, „muschle“ → „muschel“, „drei“ → „3“
+const FARBEN = ['blau', 'gelb', 'grün', 'orange', 'lila'], DING = ['muschel', 'palme', 'krabbe', 'stern', 'sonne', 'kokos', 'ananas', 'krone', 'fisch', 'anker', 'melone'];
+const VOKABEL = { krabbenrennen: ['blau', 'gelb', 'grün'], teamduell: ['muschel', 'kokos'], cocktail: ['mango', 'kokos', 'ananas'], blumen: ['blumen', 'blume'], volleyball: ['links', 'rechts'], surfcontest: ['surfen'], kokoswurf: ['wurf', 'wirf'],
+  moewenalarm: ['fang', 'fangen'], sternschnuppe: ['wunsch'], inselfoto: ['cheese'], tauziehen: ['seestern', 'muschel'], ahoiruf: ['ahoi'], sandburg: ['sand'], wuerfeln: ['würfel', 'würfeln'], regenbogen: FARBEN, hausparty: ['party'], inselgruss: ['moin', 'hallo', 'servus', 'ahoi'],
+  wahrfalsch: ['wahr', 'falsch', 'stimmt', 'nein'], inselfarbe: ['blau', 'grün'], sonnencreme: ['creme', 'sonnencreme'], gluecksmuschel: ['muschel'], bootsrennen: ['segel', 'motor'], hoeherniedriger: ['höher', 'niedriger', 'tiefer'], reaktion: ['jetzt'], kompliment: ['schön', 'super', 'toll'],
+  heissekokos: ['werfen', 'wirf'], scheresteinpapier: ['schere', 'stein', 'papier'], glasbruecke: ['links', 'rechts'], merkspiel: DING, bilderjagd: DING, krake: e => e.worte, papagei: e => [e.satz], ampelrennen: ['laufen', 'lauf'], wettangeln: ['angeln', 'angel'], teilenklauen: ['teilen', 'klauen'],
+  minderheit: e => e.o, wortrettung: e => [e.wort.toLowerCase()], strandquiz: e => e.f[1] };
+export function korrigiert(e, t) {
+  const s = String(t).trim(); if (!e || !s || s.split(/\s+/).length > 2) return null;
+  let l = VOKABEL[e.id]; if (typeof l === 'function') l = l(e); const w = Array.isArray(l) ? gemeint(s, l) || s.split(/\s+/).map(x => gemeint(x, l)).find(Boolean) : null;
+  if (e.id === 'strandquiz') { const i = e.f[1].findIndex(o => normal(o) ? o === w : o === s); return i < 0 ? null : 'abc'[i]; }
+  return w ? w.toLowerCase() : alsZiffer(s);
 }
 // Kopfrechnen für Jugendliche: zwei Schritte, Quadrate, Prozente, Klammern, Teilen
 export function kopfAufgabe() {
@@ -275,7 +283,7 @@ export function macheEvents(api) {
       titel: 'Buchstabensalat', icon: '🔤', dauer: 60,
       start(e) { e.wort = zufall(['STRANDKORB', 'KOMPASS', 'HORIZONT', 'ABENTEUER', 'TREIBHOLZ', 'GEZEITEN', 'LEUCHTTURM', 'KORALLE', 'LAGUNE', 'VULKAN', 'KOKOSNUSS', 'SEGELBOOT']); let m; do { m = e.wort.split('').sort(() => Math.random() - .5).join(''); } while (m === e.wort); e.salat = m;
         return 'Buchstabensalat! Die Buchstaben sind durcheinander. Wer zuerst das richtige Wort schreibt, gewinnt!'; },
-      kommentar(e, p, t) { if (!e.sieger && wortGleich(t, e.wort)) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
+      kommentar(e, p, t) { if (!e.sieger && normal(t) !== normal(e.salat) && wortGleich(t, e.wort)) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
       anzeige: e => ({ text: `Welches Wort ist das?   ${e.salat.split('').join(' ')}   → in den Chat schreiben!` }),
       ende: e => e.sieger ? { text: `${e.sieger.name} hat's: ${e.wort}! +50 🪙`, sag: `Richtig! ${e.wort.toLowerCase()}!`, gut: true, id: e.sieger.id } : { text: `Das Wort war: ${e.wort}`, sag: `Das Wort war ${e.wort.toLowerCase()}.` },
     },
@@ -325,7 +333,7 @@ export function macheEvents(api) {
       titel: 'Wer bin ich?', icon: '🕵️', dauer: 60,
       start(e) { e.r = zufall([['krake|oktopus|tintenfisch', 'Krake', ['Ich habe drei Herzen.', 'Mein Blut ist blau.', 'Ich habe acht Arme.']], ['qualle', 'Qualle', ['Ich habe kein Gehirn.', 'Ich bestehe fast nur aus Wasser.', 'Wer mich berührt, den brennt es manchmal.']], ['pinguin', 'Pinguin', ['Ich bin ein Vogel, kann aber nicht fliegen.', 'Ich bin ein richtig guter Taucher.', 'Ich sehe aus, als hätte ich einen Frack an.']], ['seepferdchen', 'Seepferdchen', ['Ich schwimme aufrecht.', 'Bei uns bekommen die Väter die Babys.', 'Ich heiße fast wie ein Reittier.']], ['schildkroete', 'Schildkröte', ['Ich kann sehr alt werden.', 'Zum Eierlegen komme ich an den Strand zurück.', 'Meinen Panzer habe ich immer dabei.']], ['delfin', 'Delfin', ['Beim Schlafen bleibt eine Hälfte meines Gehirns wach.', 'Ich atme Luft, lebe aber im Meer.', 'Ich orientiere mich mit Klicklauten.']]]);
         e.t0 = Date.now(); return `Wer bin ich? Ich gebe euch drei Hinweise. Erster Hinweis: ${e.r[2][0]}`; },
-      kommentar(e, p, t) { if (!e.sieger && (e.r[0].split('|').some(x => normal(t).includes(normal(x))) || wortGleich(t, e.r[1]))) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
+      kommentar(e, p, t) { if (!e.sieger && (e.r[0].split('|').some(x => wortGleich(t, x)) || wortGleich(t, e.r[1]))) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
       anzeige: e => { const n = Math.min(3, 1 + Math.floor((Date.now() - e.t0) / 20000)); return { text: `Hinweis: ${e.r[2].slice(0, n).join('  ·  ')}  → Antwort in den Chat!` }; },
       ende: e => e.sieger ? { text: `${e.sieger.name} hat's erraten: ${e.r[1]}! +50 🪙`, sag: `Richtig, ich bin ${/^(Qualle|Schildkröte)$/.test(e.r[1]) ? 'eine' : 'ein'} ${e.r[1]}!`, gut: true, id: e.sieger.id } : { text: `Gesucht war: ${e.r[1]}`, sag: `Ich war ${/^(Qualle|Schildkröte)$/.test(e.r[1]) ? 'eine' : 'ein'} ${e.r[1]}!` },
     },
@@ -374,7 +382,7 @@ export function macheEvents(api) {
       titel: 'Wahr oder falsch?', icon: '🤔', dauer: 45,
       start(e) { e.f = zufall([['Seesterne haben kein Gehirn.', true], ['Möwen können Salzwasser trinken.', true], ['Haie gab es schon vor den Dinosauriern.', true], ['Die Ostsee ist salziger als die Nordsee.', false], ['Ein Blitz ist heißer als die Oberfläche der Sonne.', true], ['Die Chinesische Mauer sieht man mit bloßem Auge vom Mond aus.', false], ['Bananen sind botanisch gesehen Beeren.', true], ['Erdbeeren sind botanisch gesehen echte Beeren.', false], ['Delfine sind Fische.', false], ['Quallen bestehen fast nur aus Wasser.', true]]);
         e.a = {}; return `Wahr oder falsch? ${e.f[0]} Schreibt wahr oder falsch!`; },
-      kommentar(e, p, t) { if (/^(wahr|stimmt|ja)\b/.test(t)) { e.a[p.id] = true; return true; } if (/^(falsch|nein|stimmt nicht)\b/.test(t)) { e.a[p.id] = false; return true; } },
+      kommentar(e, p, t) { if (/^(falsch|nein|stimmt nicht|nicht wahr|unwahr)\b/.test(t)) { e.a[p.id] = false; return true; } if (/^(wahr|stimmt|ja)\b/.test(t)) { e.a[p.id] = true; return true; } },
       anzeige: e => { const w = Object.values(e.a).filter(Boolean).length, f = Object.values(e.a).length - w, m = Math.max(1, w, f); return { text: `${e.f[0]}  Schreib „wahr“ oder „falsch“`, balken: [{ name: '✅ wahr', wert: w, max: m, farbe: '#7fe0c8' }, { name: '❌ falsch', wert: f, max: m, farbe: '#ff8fb8' }] }; },
       ende(e) { const ok = Object.entries(e.a).filter(([, v]) => v === e.f[1]).map(([id]) => api.spieler(id)); ok.forEach(p => api.belohne(p, 20));
         return { text: `Das ist ${e.f[1] ? 'wahr' : 'falsch'}! ${ok.length ? anz(ok.length, 'richtige Antwort', 'richtige Antworten') + ' (+20 🪙)' : 'Diesmal lag keiner richtig.'}`, sag: `Das ist ${e.f[1] ? 'wahr' : 'falsch'}!`, gut: ok.length > 0 }; },
@@ -434,7 +442,7 @@ export function macheEvents(api) {
       titel: 'Reim-Zeit', icon: '🎤', dauer: 50,
       start(e) { e.r = zufall([['Nacht', ['macht', 'lacht', 'wacht', 'acht', 'pracht', 'fracht', 'gedacht', 'gebracht', 'gemacht', 'verdacht', 'schlacht', 'sacht', 'tracht', 'gelacht', 'kracht', 'bedacht']], ['Welle', ['stelle', 'schnelle', 'quelle', 'delle', 'helle', 'kelle', 'elle', 'forelle', 'zelle', 'schelle', 'felle', 'frikadelle', 'libelle', 'tabelle', 'kapelle', 'gazelle', 'karamelle']], ['Traum', ['baum', 'raum', 'schaum', 'kaum', 'saum', 'flaum', 'weltraum', 'zeitraum', 'freiraum']], ['Meer', ['mehr', 'sehr', 'teer', 'leer', 'schwer', 'speer', 'heer', 'her', 'wer', 'verkehr', 'quer', 'gewehr']], ['Sonne', ['wonne', 'tonne', 'nonne', 'kolonne']]]); e.g = new Map();
         return `Reim-Zeit! Was reimt sich auf ${e.r[0]}? Die ersten zehn Reime bringen zehn Muschel-Taler!`; },
-      kommentar(e, p, t) { const w = normal(t); if (!e.g.has(p.id) && e.g.size < 10 && e.r[1].some(r => w === normal(r))) { e.g.set(p.id, p); api.belohne(p, 10); if (e.g.size >= 10) e.frueh = true; return true; } },
+      kommentar(e, p, t) { const w = normal(t); if (!e.g.has(p.id) && e.g.size < 10 && w !== normal(e.r[0]) && e.r[1].some(r => w === normal(r) || (r.length >= 6 && fehler(t, r) === 1))) { e.g.set(p.id, p); api.belohne(p, 10); if (e.g.size >= 10) e.frueh = true; return true; } },
       anzeige: e => ({ text: `Was reimt sich auf „${e.r[0]}“? (${e.g.size}/10)` }),
       ende: e => ({ text: e.g.size ? `${anz(e.g.size, 'Reim', 'Reime')} gefunden! Je 10 🪙` : `Zum Beispiel: ${e.r[1].slice(0, 2).join(', ')}`, sag: e.g.size ? 'Tolle Reime!' : `Zum Beispiel ${e.r[1][0]}!`, gut: e.g.size > 0 }),
     },
@@ -804,6 +812,7 @@ export function macheEvents(api) {
 
   return {
     like(p, n) { if (ev?.d.like) ev.d.like(ev, p, n); return ev?.d.faktor || 1; },
+    korrigiert: t => ev?.d.kommentar ? korrigiert(ev, t) : null,        // ähnlich geschrieben → das gemeinte Antwortwort
     kommentar(p, t) { return !!(ev?.d.kommentar && ev.d.kommentar(ev, p, t)); },
     // Probelauf: wäre dieser Kommentar eine Event-Antwort? (an einer Kopie, ohne Belohnung oder Ansage)
     waereAntwort(t) {
