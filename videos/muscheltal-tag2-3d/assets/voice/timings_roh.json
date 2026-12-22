@@ -11,84 +11,84 @@
      "color": null,
      "group": 0,
      "start": 0.0,
-     "end": 0.75
+     "end": 0.54
     },
     {
      "display": "Schau",
      "spoken": "Schau",
      "color": null,
      "group": 0,
-     "start": 0.75,
-     "end": 0.875
+     "start": 0.54,
+     "end": 0.82
     },
     {
      "display": "dir",
      "spoken": "dir",
      "color": null,
      "group": 0,
-     "start": 0.875,
-     "end": 1.0
+     "start": 0.82,
+     "end": 0.92
     },
     {
      "display": "an,",
      "spoken": "an,",
      "color": null,
      "group": 0,
-     "start": 1.0,
-     "end": 1.098
+     "start": 0.92,
+     "end": 1.16
     },
     {
      "display": "was",
      "spoken": "was",
      "color": null,
      "group": 0,
-     "start": 1.098,
-     "end": 1.196
+     "start": 1.16,
+     "end": 1.24
     },
     {
      "display": "auf",
      "spoken": "auf",
      "color": null,
      "group": 0,
-     "start": 1.196,
-     "end": 1.321
+     "start": 1.24,
+     "end": 1.42
     },
     {
      "display": "dieser",
      "spoken": "dieser",
      "color": null,
      "group": 0,
-     "start": 1.321,
-     "end": 1.5
+     "start": 1.42,
+     "end": 1.6
     },
     {
      "display": "Insel",
      "spoken": "Insel",
      "color": null,
      "group": 0,
-     "start": 1.5,
-     "end": 1.75
+     "start": 1.6,
+     "end": 2.02
     },
     {
      "display": "gerade",
      "spoken": "gerade",
      "color": null,
      "group": 0,
-     "start": 1.75,
-     "end": 2.0
+     "start": 2.02,
+     "end": 2.22
     },
     {
-     "display": "PASSIERT!",
+     "display": "passiert!",
      "spoken": "PASSIERT!",
      "color": null,
      "group": 0,
-     "start": 2.0,
-     "end": 3.009
+     "start": 2.22,
+     "end": 2.7
     }
    ],
    "spoken": "[shouting] [ecstatic] STOPP! Schau dir an, was auf dieser Insel gerade PASSIERT!",
    "start": 0.0,
-   "end": 3.009
+   "end": 2.7
   },
   {
    "scene": "s01",
@@ -99,125 +99,125 @@
      "spoken": "Hütte!",
      "color": null,
      "group": 0,
-     "start": 3.196,
-     "end": 4.018
+     "start": 3.2,
+     "end": 3.9
     },
     {
      "display": "Hütte!",
      "spoken": "Hütte!",
      "color": null,
      "group": 0,
-     "start": 4.018,
-     "end": 4.875
+     "start": 3.9,
+     "end": 4.76
     },
     {
      "display": "Noch",
      "spoken": "Noch",
      "color": null,
      "group": 0,
-     "start": 4.875,
-     "end": 5.125
+     "start": 4.76,
+     "end": 5.02
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 0,
-     "start": 5.125,
-     "end": 5.393
+     "start": 5.02,
+     "end": 5.2
     },
     {
      "display": "Hütte!",
      "spoken": "Hütte!",
      "color": null,
      "group": 0,
-     "start": 5.393,
-     "end": 6.0
+     "start": 5.2,
+     "end": 5.9
     },
     {
      "display": "Alle",
      "spoken": "Alle",
      "color": null,
      "group": 0,
-     "start": 6.0,
-     "end": 6.214
+     "start": 5.9,
+     "end": 6.1
     },
     {
      "display": "ziehen",
      "spoken": "ziehen",
      "color": null,
      "group": 0,
-     "start": 6.214,
-     "end": 6.429
+     "start": 6.1,
+     "end": 6.36
     },
     {
      "display": "ein",
      "spoken": "ein",
      "color": null,
      "group": 0,
-     "start": 6.429,
-     "end": 7.089
+     "start": 6.36,
+     "end": 6.86
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 7.089,
-     "end": 7.139
+     "start": 6.86,
+     "end": 6.91
     },
     {
      "display": "auf",
      "spoken": "auf",
      "color": null,
      "group": 0,
-     "start": 7.089,
-     "end": 7.196
+     "start": 6.88,
+     "end": 7.0
     },
     {
      "display": "muscheltal.de",
      "spoken": "muscheltal.de",
      "color": null,
      "group": 0,
-     "start": 7.196,
-     "end": 8.214
+     "start": 7.0,
+     "end": 8.06
     },
     {
      "display": "seid",
      "spoken": "seid",
      "color": null,
      "group": 0,
-     "start": 8.214,
-     "end": 8.607
+     "start": 8.06,
+     "end": 8.56
     },
     {
      "display": "ihr",
      "spoken": "ihr",
      "color": null,
      "group": 0,
-     "start": 8.607,
-     "end": 8.786
+     "start": 8.56,
+     "end": 8.78
     },
     {
      "display": "komplett",
      "spoken": "komplett",
      "color": null,
      "group": 0,
-     "start": 8.786,
-     "end": 9.375
+     "start": 8.78,
+     "end": 9.48
     },
     {
      "display": "AUSGERASTET!",
      "spoken": "AUSGERASTET!",
      "color": null,
      "group": 0,
-     "start": 9.375,
-     "end": 10.973
+     "start": 9.48,
+     "end": 10.76
     }
    ],
    "spoken": "[shouting] [ecstatic] Hütte! Hütte! Noch eine Hütte! Alle ziehen ein – auf muscheltal.de seid ihr komplett AUSGERASTET!",
-   "start": 3.205,
-   "end": 10.973
+   "start": 3.2,
+   "end": 10.76
   },
   {
    "scene": "s01",

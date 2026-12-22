@@ -1,19 +1,25 @@
 exec(open(HIER+'/gemein.py').read());EXPO=.2
 tag(2.5,.45,5.);insel();meer();strand((-2.35,-1.9),7,4);strand((-1.24,-.8),7,6);dorf(keep=lambda x,y:abs(x)<60 and -112<y<-80);laternen()
-Y1=-121.;zz=lambda x,y:hoehe(x,y);J=human(None,'#f0b98d','#6b3518','#3fb5f0','#f2e6cf',long=True);m=mund(J);P=pelztier('hund','steh',1.,None,0,3);V_=1.15;TS=3.80;TG=4.10;TC=4.86
+Y1=-121.
+# echter Boden per Strahl von oben (hoehe() kennt die Dünen-Wellen nicht -> Figuren schwebten 11 cm)
+from mathutils.bvhtree import BVHTree
+_me=[o for o in bpy.data.objects if o.data and o.data.name=='insel'][0].data;_B=BVHTree.FromPolygons([v.co for v in _me.vertices],[q.vertices for q in _me.polygons])
+zz=lambda x,y:_B.ray_cast(Vector((x,y,20)),Vector((0,0,-1)))[0].z-.012
+def tief(t,sp,amp,L):return L*(1-math.cos(amp*math.sin(t*sp)))   # so weit heben sich beide Beine beim Schritt -> Körper mit absenken
+J=human(None,'#f0b98d','#6b3518','#3fb5f0','#f2e6cf',long=True);m=mund(J);P=pelztier('hund','steh',1.,None,0,3);V_=1.15;TS=3.80;TG=4.10;TC=4.86
 def ort(t):return -3.3+V_*min(t,TS)
 C_=ob(muenze(.15));g=G();g.ell((0,0,0),(.028,.028,.024),'matte','#e8c896',6);SA=g.mesh('sand');rr=random.Random(3);DXX=ort(9)-.85
 def f(i,t):
     x=ort(t)
-    if t<TS:walk(J,i,t,(x,Y1,zz(x,Y1)),math.pi/2,1.15,.6);key(m,i,T(0,0,0))
+    if t<TS:ph=t*1.15*math.pi*1.45;walk(J,i,t,(x,Y1,zz(x,Y1)-.03*abs(math.cos(ph))-tief(t,1.15*math.pi*1.45,.6*.85,.58)),math.pi/2,1.15,.6);key(m,i,T(0,0,0))
     else:
         u=sm(TS,TS+.35,t);ju=sm(TC+.1,TC+.3,t);jubel(J,i,t,(x,Y1,zz(x,Y1)),math.pi/2-(math.pi/2+.55)*u,0,.13*ju,5.6)
         if ju<1:key(J['armL'],i,T(-.185,0,1.05,-2.6*ju-.1,-.25*ju));key(J['armR'],i,T(.185,0,1.05,-2.6*ju-.1,.25*ju));key(J['head'],i,T(0,0,1.2,.22*(1-ju),0,.2*(1-ju)))
     px=x-1.0+.10*math.sin(t*2);py=Y1-.42
     if t<TS:
-        lauf(P,i,t,(px,py,zz(px,py)),math.pi/2,11,1.15,.6);hx_=P['hz'];key(P['head'],i,T(*hx_,-.10+.04*math.sin(t*11),.1*math.sin(t*2.2),-.75-.15*math.sin(t*1.7)))
+        lauf(P,i,t,(px,py,zz(px,py)-tief(t,11,.6,.27)-.022*1.15*abs(math.sin(t*11))),math.pi/2,11,1.15,.6);hx_=P['hz'];key(P['head'],i,T(*hx_,-.10+.04*math.sin(t*11),.1*math.sin(t*2.2),-.75-.15*math.sin(t*1.7)))
     else:
-        u=sm(TS,TS+.25,t);a=math.pi/2-.95*u;hp=.20*abs(math.sin((t-TC)*7))*(t>TC+.12);leben(P,i,t,(px,py,zz(px,py)+hp),a,0,1.15);k=0;gr=(t>TS+.15)and(t<TC)
+        u=sm(TS,TS+.25,t);a=math.pi/2-.95*u;hp=.09*abs(math.sin((t-TC)*7))*(t>TC+.12)*(1-sm(TC+.7,TC+1.1,t));leben(P,i,t,(px,py,zz(px,py)+hp),a,0,1.15);k=0;gr=(t>TS+.15)and(t<TC)
         for y in(-.13,.20):
             for q in(-1,1):key(P['l%d'%k],i,T(q*.07,y,.25,(-.55+.75*math.sin(t*34+(q>0)*math.pi))*(gr and k<2)));k+=1
         hx_=P['hz'];key(P['head'],i,T(hx_[0],hx_[1],hx_[2]-.06*gr,.45*gr-.22*(t>TC),.16*math.sin(t*6)*(t>TC),.0));key(P['body'],i,T(0,0,-.02*gr,.18*gr))
