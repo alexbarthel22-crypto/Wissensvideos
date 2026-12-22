@@ -887,6 +887,14 @@ export default async (req) => {
       if (!alt && q.length >= 2 && !q.includes("gpspiel") && !(await liste(store, "q/" + nm + "/")).length) q[1] = "gpspiel";
       if (q.length) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
+    // 22.12.: Aufgaben für unbesetzte Ämter (Bürgermeister/in, Palast-Leitung) durch andere ersetzen, solange sie noch offen sind
+    const leer = ["bm", "beet", "palast"].filter(k => Array.isArray(d.leer) && d.leer.includes(k));
+    if (q.some(x => leer.includes(x))) {
+      const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
+      const neu = (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => String(x).slice(0, 80)).concat("pass", "teilen", "anleger").filter(x => !leer.includes(x) && !q.includes(x));
+      q = q.map((x, k) => leer.includes(x) && !fertig.includes(k) && neu.length ? neu.shift() : x);
+      await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
+    }
     // 22.12.: alle bekommen die Aufgabe im neuen Gym (ersetzt die erste noch offene)
     if (heute === "2026-12-22" && q.length && !q.includes("gym") && (await liste(store, "q/" + nm + "/")).some(k => !String(k.key || k).endsWith(heute))) {// nicht am ersten Spieltag
       const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
