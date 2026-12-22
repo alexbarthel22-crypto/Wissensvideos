@@ -1258,7 +1258,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - 21.12.: Vier erfundene Polarlicht-Models (keine Bewohner, Code POL/polarDraw) spazieren auf Haupt-Insel und Kokos-Küste; Antippen → „Gefällt dir das?“ → Sonderangebot. Verschwinden automatisch nach sonder_bis (23.01.).
 - 21.12.: Gym „Bizeps-Bucht“ (Code GYM) auf Steg in der Nordbucht der Kokos-Küste, Inhaber @sam5961059 (seit 22.12. eingezogen); 2 Trainer + 1× Meerkauf ausgeschrieben; @e.l0780 in der Werkstatt.
 - 21.12.: Am 22.12. bekommt jeder die Aufgabe „gym“ + Popup „Neuer Ort“. Uhren im Spiel zeigen Server-Zeit (uhrZeiger). Canvas-Text in Schildern mit gymText (passt immer).
-- 21.12.: Gym-Geräte sind einzelne Objekte (GYMO, Maßstab .72) mit Tiefe (gymFront) und Hindernis = Standfläche; Sportler sind Deko. Polarlicht-Passanten dürfen nie in Gebäuden laufen/stehen.
+- 21.12.: Gym-Geräte sind einzelne Objekte (GYMO, Maßstab .72) mit Tiefe (gymFront) und Hindernis = Standfläche; Sportler sind Deko. (Polarlicht-Passanten: Regel vom 21.12. aufgehoben, siehe 22.12.)
 - 22.12.: Gymbar-Shake (act „shake“, 3 Muschel-Taler, 24 h zu Fuß +20 %); Erfolg Gym-Rat (nicht geheim) Stufen GYMRAT1/3/5/8/10 = Shake-Tage, je +5.
 
 ## Video „3D-Film“ (21.12.2026, `videos/muscheltal-3d-film`)
@@ -1285,3 +1285,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Minispiele: alle Bilder werden VOR dem Start der Runde gebaut (`spBau`/`SPB`), im Spiel nur kopiert. **`neu`/`schritt` nie wegen Optik ändern** – Tempo, Trefferflächen und Zufall müssen gleich bleiben (Rangliste, Duelle). Felsen und Bretter sind genau so groß wie ihre Trefferfläche.
 - Sticker + Gebäck: eigene Bilder in `muscheltal/sticker_art.py`. **Neuer Ort mit Sticker = dort ein Bild ergänzen** (sonst erscheint das Emoji). Fische: `daten/fischbilder_quelle.json`. `svg_fein.py` macht beim Bauen Verläufe/feine Konturen daraus → `site/fischbilder.js` (wird automatisch erzeugt, nie von Hand ändern).
 - Natur-Ereignisse (Delfine, Drachen, Schmetterlinge, Leucht-Oktopus, Regatta), Angel-Fenster, Steinofen, Geschenk, Truhe und Teilen-Bild sind im feinen Stil.
+- **22.12.: Polarlicht-Passanten wie alle anderen:** laufen frei über das Wegenetz (`roamStep`, `polListe`) und besuchen zu Fuß auch Gebäude und deren Gelände (`polBesuch`; Villa als Privathaus ausgenommen, Scooter bleibt auf den Wegen). Antippen öffnet weiter nur das Angebot.
+- **22.12.: Hütten- und Bauplätze bleiben frei:** `aufPlatz` entfernt nach allen Verschiebungen Bänke, Laternen, Palmen, Büsche, Steine, Blumen und Strand-Deko, die in einen Platz ragen. Neue Deko-Arten dort ergänzen.
+- **22.12.: Musik ohne Schwankungen:** Meeresrauschen mit Möwen (`meer_lang.mp3`) entfernt – es schwoll alle 6–7 s an. Südsee- und Winter-Herz-Musik mit `musik_glatt.py <ein> <aus> -24.3` geglättet (Spanne 0,4 bzw. 1,1 dB). Neue Spielmusik immer damit glätten; keine Hintergrundgeräusche daneben laufen lassen. Bei neuer Datei `?v=` ändern.
