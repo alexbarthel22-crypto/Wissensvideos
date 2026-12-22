@@ -1273,3 +1273,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Alle Haustiere (9 Arten), Fahrzeuge (Scooter, Skateboard, Moped, Fahrrad), Kronen und Polarlicht-Sachen (Krone, Haare, Outfit, Dach, Rahmen, Scooter, Robbe) sind neu und detailliert gezeichnet. Block „✨ 22.12.: Feine Zeichnungen“ in vorlage.html.
 - Weit weg (`feinNah`) zeichnet weiter die alte einfache Fassung. Tiere auf der Karte laufen über den Zwischenspeicher `tierSprite` (max. 2 neue Tierbilder je Frame), sonst ruckelt es.
 - Shop zeigt Kopf-Sachen, Brillen und Frisuren groß. Mopeds aus dem Shop zeigen jetzt ihre gekaufte Farbe (vorher immer pink).
+
+- **Tempo-Regel (Alex, 22.12.):** Neue Zeichnungen (Menschen, Tiere, alles) dürfen das Spiel nie langsamer machen. Immer Zwischenspeicher (Sprites) + einfache Fassung weit weg, und Bildzeit vorher/nachher mit gedrosselter CPU messen.
+- **Menschen fein (22.12.):** `person()` und `rHead()` zeichnen alle Menschen (Spieler, Passanten, Personal, Fahrer, Muschelpass, Gym). Kern: `mBau`/`mKopf`. Auf der Karte immer über den Zwischenspeicher (`mBild`, `bauDarf`, `fahrFein`), der sich selbst an langsame Handys anpasst. Kein shadowBlur in Figuren verwenden (sehr langsam).
