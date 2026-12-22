@@ -43,14 +43,14 @@ def insel(seed=0,base=135,snow=False,paths=True):
     m,N_,b,o=newmat('boden');P=N_.n('ShaderNodeTexCoord').outputs['Object'];mp=N_.n('ShaderNodeMapping',i={'Vector':P,'Scale':(1/(2*ex),)*3,'Location':(.5,.5,0)}).outputs[0]
     t=N_.n('ShaderNodeTexImage',i={'Vector':mp});t.image=im;t.extension='EXTEND';s=N_.n('ShaderNodeSeparateColor',i={0:t.outputs[0]}).outputs
     g1=N_.noise(P,.07,4);g2=N_.noise(P,3.,6);gras=N_.mix(N_.ss(g1,.35,.65),hx('#5fae3c'),hx('#8fcf55'));gras=N_.mix(N_.ss(g2,.3,.75),N_.mix(1.,gras,(.62,.7,.55),'MULTIPLY'),gras)
-    sn=N_.noise(P,5.,8);sd=N_.mix(N_.ss(sn,.25,.8),hx('#e3bf85'),hx('#fae3b4'));hh=N_.n('ShaderNodeSeparateXYZ',i={0:P}).outputs[2];sd=N_.mix(N_.ss(hh,.28,.02),sd,hx('#b98a55'))
+    sn=N_.noise(P,5.,8);sd=N_.mix(N_.ss(sn,.25,.8),hx('#e3bf85'),hx('#fae3b4'));hh=N_.n('ShaderNodeSeparateXYZ',i={0:P}).outputs[2];sd=N_.mix(N_.ss(hh,.28,.02),sd,hx('#cba06a'))
     c=N_.mix(s[1],gras,sd);pc=N_.mix(N_.ss(sn,.25,.8),hx('#dcb67c'),hx('#f5dba8'));c=N_.mix(s[0],c,pc);c=N_.mix(s[2],c,hx('#b98f5c'))
     N_.set(b,'Base Color',c);b.inputs['Roughness'].default_value=.85;N_.set(b,'Normal',N_.bump(N_.math('MULTIPLY_ADD',N_.noise(P,1.6,4),.8,N_.noise(P,24.,5)),.5,.05))
     N_.set(b,'Specular IOR Level',.25);me.materials.append(m);return ob(me)
 # ---------- Meer ----------
 def meer(tint=1.,seed=0,base=135,wave=1.,near=None):
     q=1024;ex=420;ax=((np.arange(q)+.5)/q*2*ex-ex).astype(np.float32);X,Y=np.meshgrid(ax,ax);d=np.hypot(X,Y)-radnp(np.arctan2(Y,X),seed,base);im=img('see',np.repeat(np.clip(d/200+.1,0,1)[...,None],3,2))
-    m,N_,b,o=newmat('meer');P=N_.n('ShaderNodeTexCoord').outputs['Object'];mp=N_.n('ShaderNodeMapping',i={'Vector':P,'Scale':(1/(2*ex),)*3,'Location':(.5,.5,0)}).outputs[0]
+    m,N_,b,o=newmat('meer');P=N_.n('ShaderNodeNewGeometry').outputs['Position'];mp=N_.n('ShaderNodeMapping',i={'Vector':P,'Scale':(1/(2*ex),)*3,'Location':(.5,.5,0)}).outputs[0]
     t=N_.n('ShaderNodeTexImage',i={'Vector':mp});t.image=im;t.extension='EXTEND';D=N_.math('MULTIPLY',N_.math('SUBTRACT',t.outputs[0],.1),200.)
     W=N_.n('ShaderNodeValue');w=W.outputs[0]
     for f in(0,n):w.default_value=f/FPS;w.keyframe_insert('default_value',frame=f)
@@ -60,7 +60,7 @@ def meer(tint=1.,seed=0,base=135,wave=1.,near=None):
     c=N_.mix(N_.ss(D2,-1.,16.),hx('#8ff0e2'),hx('#23c4c8'));c=N_.mix(N_.ss(D2,12.,75.),c,hx('#0583a5'));c=N_.mix(N_.ss(D2,70.,190.),c,hx('#064f7c'));c=N_.mix(1.,c,(tint,)*3,'MULTIPLY')
     wt=N_.math('MULTIPLY',w,.35);n1=N_.noise(P,.22,4,wt);n2=N_.noise(P,1.3,4,N_.math('MULTIPLY',w,.8));n3=N_.noise(P,6.,2,N_.math('MULTIPLY',w,1.5))
     ph=N_.math('ADD',N_.math('MULTIPLY',D,.95),N_.math('ADD',N_.math('MULTIPLY',w,.9),N_.math('MULTIPLY',N_.noise(P,.12,2),7.)));sw=N_.ss(N_.math('SINE',ph),.72,1.);nah=N_.ss(D,13.,.5)
-    br=N_.ss(N_.noise(P,1.8,6,N_.math('MULTIPLY',w,.3)),.42,.62);foam=N_.math('MULTIPLY',N_.math('MULTIPLY',sw,nah),br);rand=N_.math('MULTIPLY',N_.ss(D,1.8,-.2),N_.ss(N_.noise(P,2.5,5,wt),.3,.55));foam=N_.math('MAXIMUM',foam,rand)
+    br=N_.ss(N_.noise(P,1.8,6,N_.math('MULTIPLY',w,.3)),.42,.62);foam=N_.math('MULTIPLY',N_.math('MULTIPLY',sw,nah),br);rand=N_.math('MULTIPLY',N_.ss(D,1.8,-.2 if not near else -3.),N_.ss(N_.noise(P,2.5 if not near else 1.1,6,wt),.3 if not near else .36,.55));foam=N_.math('MAXIMUM',foam,rand)
     N_.set(b,'Base Color',N_.mix(foam,c,(.92,.97,1.)));N_.set(b,'Roughness',N_.math('MULTIPLY_ADD',foam,.5,.06));b.inputs['IOR'].default_value=1.33;b.inputs['Subsurface Weight'].default_value=0
     h=N_.math('ADD',N_.math('MULTIPLY',n1,2.2*wave),N_.math('ADD',N_.math('MULTIPLY',n2,.55*wave),N_.math('MULTIPLY',n3,.08)));N_.set(b,'Normal',N_.bump(h,.75,.35))
     L=6000;me=bpy.data.meshes.new('see');z=0
@@ -141,12 +141,26 @@ def laternen(near=None):
             if r>PLAZA+3 and r/rad(math.atan2(y,x))<.84:
                 ob(l,T(x,y,1))
                 if near and math.hypot(x-near[0],y-near[1])<near[2]:licht((x,y,3.9),60*NIGHT[0]+1,(1.,.6,.25),.2)
+_sk=[]
+def strandkram():
+    if not _sk:
+        for c in('#ffb3c6','#fff0dc','#f3c08a'):
+            g=G();[g.tube([(0,0,.03),(.10*math.sin((q-3)*.30),.11*math.cos((q-3)*.30),.055)],[.010,.022],'shell',V(c,.1),7) for q in range(7)];g.ell((0,-.004,.028),(.035,.022,.022),'shell',c,8);_sk.append(g.mesh('muschel'))
+        g=G();[g.tube([(0,0,.03),(.075*math.cos(q*1.2566),.075*math.sin(q*1.2566),.035),(.15*math.cos(q*1.2566),.15*math.sin(q*1.2566),.02)],[.040,.030,.008],'stone','#ff8552',8) for q in range(5)];_sk.append(g.mesh('stern'))
+        g=G();[g.ell((R.uniform(-.2,.2),R.uniform(-.2,.2),.02),(R.uniform(.03,.08),R.uniform(.03,.07),R.uniform(.02,.045)),'stone',V('#b9ab98',.2),9) for _ in range(6)];_sk.append(g.mesh('kiesel'))
+        g=G();g.tube([(-.45,0,.05),(-.1,.05,.08),(.25,-.03,.06),(.5,.06,.12)],[.05,.06,.045,.015],'wood','#b39a7c',8);g.tube([(.05,.02,.08),(.16,.18,.17)],[.03,.01],'wood','#b39a7c',6);_sk.append(g.mesh('treibholz'))
+        for sd in(1,2):
+            g=G();[g.add([(x:=R.gauss(0,.10),y:=R.gauss(0,.10),0),(x+.018,y,0),(x+R.gauss(0,.16),y+R.gauss(0,.16),l:=R.uniform(.25,.55))],[(0,1,2)],'leaf',[(.10,.16,.05),(.10,.16,.05),(.42,.52,.18)]) for _ in range(70)];_sk.append(g.mesh('duenengras'))
+    return _sk
 def strand(rng,cnt,seed=2,exclude=None,smin=.85,smax=1.25):
     PP=[palm(8,k) for k in(1,2,3)];BB=bush(1);RR=random.Random(seed)
     for k in range(cnt):
         a=rng[0]+(rng[1]-rng[0])*(k+RR.random()*.7)/cnt;r=rad(a)*RR.uniform(.875,.945);x,y=r*math.cos(a),r*math.sin(a)
         if exclude and exclude(x,y):continue
         ob(RR.choice(PP),T(x,y,hoehe(x,y)-.15,RR.uniform(-.08,.08),RR.uniform(-.08,.08),RR.random()*6.28,RR.uniform(smin,smax)))
+        for _ in range(9):
+            u,v=x+RR.gauss(0,3.2),y+RR.gauss(0,3.2);ru=math.hypot(u,v)/rad(math.atan2(v,u))
+            if .872<ru<.985:ob(RR.choice(strandkram()),T(u,v,hoehe(u,v)+.0,RR.uniform(-.2,.2),RR.uniform(-.2,.2),RR.random()*6.28,RR.uniform(.7,1.5)))
         if RR.random()<.6:ob(BB,T(x+RR.uniform(-2,2),y+RR.uniform(-2,2),hoehe(x,y)-.05,0,0,RR.random()*6,RR.uniform(.7,1.3)))
 cam=bpy.data.cameras.new('cam');co=bpy.data.objects.new('cam',cam);sc.collection.objects.link(co);sc.camera=co;cam.sensor_fit='VERTICAL';cam.sensor_height=32;cam.clip_end=9000;cam.clip_start=.05
 def shake(t,a=.02,s=0):return Vector([a*noise.noise(Vector((t*.9,s+k*7.3,1.7))) for k in range(3)])
@@ -155,7 +169,7 @@ def fahrt(fn,lens=28,f=None,dof=None):
     for i in range(-1,n+1):
         t=i/FPS;e,z=fn(t/((n-1)/FPS));key(co,i,look(Vector(e)+shake(t),Vector(z)+shake(t,.03,5)))
         if dof:cam.dof.use_dof=True;cam.dof.aperture_fstop=dof[0];cam.dof.focus_distance=dof[1](t) if callable(dof[1]) else dof[1];cam.dof.keyframe_insert('focus_distance',frame=i)
-EXPO=0.;HOOK=[]
+ANZ[0]=dict(a1=3200,a2=2200,g2=3200,z2=4500,d3=9000,g1=8000,k1=10000,b1=12000).get(SHOT,6500);EXPO=0.;HOOK=[]
 exec(open(HIER+'/shot_'+SHOT+'.py').read())
 # ---------- Rendern ----------
 r=sc.render;r.engine='CYCLES';sc.cycles.device='CPU';r.resolution_x=1080;r.resolution_y=1920;r.resolution_percentage=PCT;r.fps=FPS

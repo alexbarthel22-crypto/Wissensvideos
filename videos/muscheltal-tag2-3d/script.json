@@ -20,62 +20,72 @@
   {
    "id": "s01",
    "tag": "",
-   "hold": 0.873,
+   "hold": 1.036,
    "lines": [
     {
      "id": "L1",
-     "tag": "[shouting] [excited]",
-     "text": "WAS IST HIER LOS?! Auf muscheltal.de ist das Spiel gestartet – und ihr seid komplett AUSGERASTET!"
+     "tag": "[shouting] [ecstatic]",
+     "text": "STOPP! Schau dir an, was auf dieser Insel gerade PASSIERT!"
     },
     {
      "id": "L2",
-     "tag": "[excited]",
-     "text": "Überall wird gerannt, geangelt und gesammelt – die ganze Insel steht kopf!"
+     "tag": "[shouting] [ecstatic]",
+     "text": "Hütte! Hütte! Noch eine Hütte! Alle ziehen ein – auf muscheltal.de seid ihr komplett AUSGERASTET!"
     },
     {
      "id": "L3",
-     "tag": "[excited]",
-     "text": "Und eure Wünsche werden wahr! Sam fragt: Kann ich ein Gym machen?"
+     "tag": "[very excited] [fast-paced]",
+     "text": "Überall wird gerannt, geangelt und gesammelt – die ganze Insel steht KOPF!"
     },
     {
      "id": "L4",
-     "tag": "[shouting] [excited]",
-     "text": "Zack – da ist sie: die Bizeps-Bucht! Mitten auf dem Meer!"
+     "tag": "[shouting] [ecstatic]",
+     "text": "Und ihr hattet wieder einige Wünsche – und ich erfülle sie! Denn IHR gestaltet Muschel-Tal!"
     },
     {
      "id": "L5",
-     "tag": "[happy]",
-     "text": "Wilma wollte in die Dönerbude: Job bekommen!"
+     "tag": "[very excited] [fast-paced]",
+     "text": "Sam fragt: Kann ich ein Gym machen?"
     },
     {
      "id": "L6",
-     "tag": "[happy]",
-     "text": "*y:Buddiesmum91|Buddiesmum-einundneunzig wollte ins Coco Bay: Job bekommen!"
+     "tag": "[shouting] [ecstatic]",
+     "text": "Na klar! Zack, zack, zack – da ist sie: die BIZEPS-BUCHT! Mitten auf dem Meer!"
     },
     {
      "id": "L7",
-     "tag": "[in awe] [warm]",
-     "text": "Und jetzt wird’s süß: Im Tierheim Pfotenkuss warten Hunde, Katzen, Hasen, Pinguine und Capybaras auf dich!"
+     "tag": "[very excited] [fast-paced]",
+     "text": "Wilma wollte in die Dönerbude: JOB BEKOMMEN!"
     },
     {
      "id": "L8",
-     "tag": "[warm] [excited]",
-     "text": "Hol dir dein eigenes Haustier! Es läuft dir überallhin nach und buddelt sogar Muschel-Taler für dich aus!"
+     "tag": "[shouting] [ecstatic]",
+     "text": "*y:Buddiesmum91|Buddiesmum-einundneunzig wollte ins Coco Bay: JOB BEKOMMEN!"
     },
     {
      "id": "L9",
-     "tag": "[whispers]",
-     "text": "Und psst: Im letzten Video steckt ein Geheimcode – mit einer Überraschung für alle Bewohner!"
+     "tag": "[squealing with delight] [excited]",
+     "text": "Und jetzt wird’s sooo süß! Im Tierheim Pfotenkuss warten Hunde, Katzen, Hasen, Pinguine und Capybaras auf dich!"
     },
     {
      "id": "L10",
-     "tag": "[excited]",
-     "text": "So was gibt’s auf TikTok kein zweites Mal – und jeder Tag ohne dich ist ein Vorsprung für die anderen!"
+     "tag": "[very excited] [fast-paced]",
+     "text": "Hol dir auf muscheltal.de dein eigenes Haustier! Es läuft dir überallhin nach und buddelt sogar Muschel-Taler für dich aus!"
     },
     {
      "id": "L11",
-     "tag": "[shouting] [excited]",
-     "text": "Also: Kommentiere Hütte, folg mir und zieh heute noch ein! Erobere die Rangliste und werde die Nummer eins in ganz Muschel-Tal!"
+     "tag": "[whispers] [excited]",
+     "text": "Psst: Im letzten Video steckt ein Geheimcode! Gib ihn auf muscheltal.de ein – für eine Überraschung!"
+    },
+    {
+     "id": "L12",
+     "tag": "[shouting] [ecstatic]",
+     "text": "So was gibt’s auf TikTok kein zweites Mal – und jeder Tag ohne dich ist ein Vorsprung für die anderen!"
+    },
+    {
+     "id": "L13",
+     "tag": "[shouting] [ecstatic]",
+     "text": "Also: Kommentiere HÜTTE, folg mir und zieh HEUTE noch ein auf muscheltal.de! Erobere die Rangliste und werde die Nummer EINS in ganz Muschel-Tal!"
     }
    ],
    "sfx": []

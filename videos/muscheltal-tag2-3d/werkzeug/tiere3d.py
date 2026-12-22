@@ -77,6 +77,70 @@ def delfin():
     fl((-.1,0,.24),(.38,0,.22),(.36,0,.62),.05);z=-.55*.55**2*1.5
     for s in(-1,1):fl((1.32,0,z),(1.5,s*.02,z),(1.78,s*.46,z),.03);fl((-.62,s*.16,-.1),(-.38,s*.17,-.12),(-.2,s*.52,-.36),.03);g.ell((-.93,s*.155,.02),.026,'eye','#0c0c10',10)
     return g.mesh('delfin')
+def delfin2(seed=0):
+    """Großer Tümmler: glatter Körper mit Schnabel, Melone, geschwungener Finne, Fluke; Formschlüssel 'bogen' (Körper krümmt sich) und 'fluke'."""
+    g=G();n=64;seg=36;top=C('#3f6a8c');mid=C('#7fa6bf');bel=C('#f1f6f8');vs=[];co=[];F=[]
+    pr=[(0,.004,0),(.012,.030,0),(.05,.042,0),(.095,.050,.004),(.125,.075,.018),(.15,.125,.030),(.19,.170,.026),(.27,.222,.012),(.38,.258,0),(.48,.255,0),(.60,.205,.004),(.72,.140,.010),(.83,.083,.012),(.92,.050,.010),(1,.022,.006)]
+    U=[p[0] for p in pr]
+    for i in range(n+1):
+        u=(i/n)**.85;r=np.interp(u,U,[p[1] for p in pr]);dz=np.interp(u,U,[p[2] for p in pr]);x=(u-.44)*2.7
+        for j in range(seg):
+            a=j/seg*math.tau;c=math.cos(a);fl=.86 if u<.7 else lerp((.86,),(.55,),(u-.7)/.3)[0];vs.append((x,r*fl*math.sin(a),r*c+dz));k=c+.22*math.sin(u*6.5+.5)-.18*(u>.72)
+            t=sm(-.52,-.30,k);q=sm(.05,.42,k);co.append(lerp(lerp(bel,mid,t),top,q))
+    for i in range(n):
+        for j in range(seg):k=(j+1)%seg;F.append((i*seg+j,i*seg+k,(i+1)*seg+k,(i+1)*seg+j))
+    g.add(vs,F,'shell',co)
+    def flosse(P,Q_,dick,col,m=9):
+        """Fläche zwischen Vorder- und Hinterkante mit Profil"""
+        V_=[];F_=[];w=8
+        for i in range(m+1):
+            t=i/m;a=catm(P,t);b=catm(Q_,t);nrm=dick(t)
+            for j in range(w):
+                q=j/(w)*math.tau;k=.5-.5*math.cos(q);h=math.sin(q)*(1-.45*k);V_.append(a.lerp(b,k)+nrm*h)
+        for i in range(m):
+            for j in range(w):k=(j+1)%w;F_.append((i*w+j,i*w+k,(i+1)*w+k,(i+1)*w+j))
+        g.add(V_,F_,'shell',col)
+    flosse([(-.10,0,.235),(.10,0,.40),(.26,0,.50),(.40,0,.545)],[(.36,0,.215),(.33,0,.33),(.36,0,.45),(.42,0,.54)],lambda t:Vector((0,.030*(1-t)+.004,0)),top)
+    for s_ in(-1,1):
+        flosse([(1.36,0,.012),(1.44,s_*.16,.012),(1.56,s_*.30,.010),(1.72,s_*.41,.005)],[(1.60,0,.012),(1.63,s_*.12,.012),(1.68,s_*.26,.010),(1.74,s_*.41,.005)],lambda t:Vector((0,0,.030*(1-t)+.004)),top)
+        flosse([(-.70,s_*.135,-.10),(-.60,s_*.24,-.21),(-.47,s_*.33,-.30),(-.30,s_*.39,-.36)],[(-.42,s_*.17,-.13),(-.38,s_*.25,-.21),(-.33,s_*.33,-.29),(-.28,s_*.39,-.355)],lambda t:Vector((0,.012,.022))*(1-t)+Vector((0,0,.004)),top)
+        g.ell((-.755,s_*.122,.012),.024,'eye','#0b0b0e',12);g.ell((-.763,s_*.143,.022),.006,'glow','#ffffff',6)
+        g.tube([(-1.175,s_*.018,-.006),(-1.08,s_*.040,-.006),(-.95,s_*.052,-.004),(-.84,s_*.092,.010)],.0045,'shell','#2c4a62',5)
+    me=g.mesh('delfin2');o=ob(me);o.shape_key_add(name='Basis');B=o.shape_key_add(name='bogen');Fl=o.shape_key_add(name='fluke')
+    K=.42
+    for i,v in enumerate(me.vertices):
+        x,y,z=v.co;a=x*K;B.data[i].co=(math.sin(a)*(1/K+z),y,math.cos(a)*(1/K+z)-1/K)   # Kreisbogen: Kopf und Fluke nach unten
+        t=max(0,x-.55);w=t*.62;Fl.data[i].co=(x-t*(1-math.cos(w)),y,z+math.sin(w)*t*.75)
+    return o,B,Fl
+def sprung(t0,x,y,L,H,hd,s,n,seed=1,W=-.12,roll=0.):
+    """Ein Delfin-Sprung nach den Fallgesetzen: Flugzeit aus der Höhe, Körper folgt der Bahn und krümmt sich, Tropfen, Spritzkrone, Schaum."""
+    g_=9.81;v=math.sqrt(2*g_*H);D=2*v/g_;c,d=math.cos(hd),math.sin(hd);o,B,Fl=delfin2();rr=random.Random(seed);vx=L/D
+    for i in range(-1,n+1):
+        t=i/24-t0
+        if -.55<t<D+.55:
+            z=W+v*t-.5*g_*t*t if 0<=t<=D else (W+v*t*.80 if t<0 else W-v*(t-D)*.80);an=math.atan2((v-g_*min(D,max(0,t))),vx);an*=.96 if 0<=t<=D else .9
+            key(o,i,T(x+(vx*t-L/2)*c,y+(vx*t-L/2)*d,z,rz=hd)@T(ry=-an,s=s)@T(rx=roll*sm(0,D,t))@T(rz=math.pi));u=t/D
+            B.value=min(1.15,max(-.35,-.35+1.5*sm(-.05,.55,u)));Fl.value=.9*math.sin(u*7+.6)*max(0,1-abs(u-.1)*1.6)-.5*sm(.55,1.,u)
+        else:key(o,i,T(x,y,-25));B.value=0;Fl.value=0
+        for k in(B,Fl):k.keyframe_insert('value',frame=i)
+    TR=[];
+    for r_ in(.007,.012,.020):g=G();g.ell((0,0,0),(r_,r_,r_*1.25),'spray','#fff',7);TR.append(g.mesh('trpf'))
+    def tr(p,v_,ts,s0=1.,dauer=1.2):
+        d_=ob(rr.choice(TR),T(0,0,-30));a=int(ts*24)
+        if a>n or ts+dauer<0:bpy.data.objects.remove(d_);return
+        for i in range(max(-1,a-1),min(n,int(a+dauer*24))+1):
+            w=i/24-ts;q=Vector(p)+Vector(v_)*w-Vector((0,0,4.9*w*w));key(d_,i,T(*q,s=s0) if w>=0 and q.z>-.4 else T(0,0,-30))
+    for k in range(110):   # Wasser läuft am Körper ab
+        t=rr.random()**1.6*D*.75;p=(x+(vx*t-L/2-rr.uniform(0,1.3)*s)*c+rr.gauss(0,.14),y+(vx*t-L/2-rr.uniform(0,1.3)*s)*d+rr.gauss(0,.14),W+v*t-.5*g_*t*t-.15);tr(p,(vx*c*.75+rr.gauss(0,.25),vx*d*.75+rr.gauss(0,.25),(v-g_*t)*.75+rr.gauss(0,.3)),t0+t,rr.uniform(.5,1.1),.9)
+    for t_,m,st in((-.04,190,1.),(D-.02,300,1.25)):   # Austritt / Eintauchen
+        px,py=x+(vx*t_-L/2)*c,y+(vx*t_-L/2)*d
+        for k in range(m):
+            a=rr.random()*math.tau;r0=rr.uniform(.05,.32);sp=rr.uniform(.4,1.7)*st;tr((px+r0*math.cos(a),py+r0*math.sin(a),W),(sp*math.cos(a)+vx*c*.28,sp*math.sin(a)+vx*d*.28,rr.uniform(1.,4.1)*st*(1 if k%3 else .6)),t0+t_+rr.uniform(0,.16),rr.uniform(.6,1.7),1.1)
+        g=G()   # Schaumteppich
+        for k in range(520):a=rr.random()*math.tau;q=rr.random()**.6*(1+.25*math.sin(a*5));g.ell((q*math.cos(a),q*math.sin(a),rr.uniform(-.01,.02)),(rr.uniform(.006,.030),rr.uniform(.006,.030),.008),'snowm','#fff',6)
+        f_=ob(g.mesh('schaum'))
+        for i in range(-1,n+1):
+            w=i/24-(t0+t_);key(f_,i,T(px+vx*c*.1*max(0,w),py,W+.13,0,0,a,s=(.35+1.5*(1-math.exp(-2.4*w)),.35+1.3*(1-math.exp(-2.4*w)),1.*max(.05,1-w/2.2))) if w>=0 else T(px,py,-20))
 def fisch(c1='#ff9d1c',c2='#ffe08a'):
     g=G();n=20;seg=20;vs=[];co=[];F=[]
     for i in range(n+1):

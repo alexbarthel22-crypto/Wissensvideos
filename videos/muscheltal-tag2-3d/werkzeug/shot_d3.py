@@ -1,7 +1,7 @@
 exec(open(HIER+'/gemein.py').read());EXPO=.2
 tag(2.5,.45,5.);insel();meer();strand((-2.35,-1.9),7,4);strand((-1.24,-.8),7,6);dorf(keep=lambda x,y:abs(x)<60 and -112<y<-80);laternen()
-Y1=-121.;zz=lambda x,y:hoehe(x,y);J=human(None,'#f0b98d','#6b3518','#3fb5f0','#f2e6cf',long=True);m=mund(J);P=pelztier('hund','steh',1.,None,0,3);V_=1.15;TS=3.15;TG=3.45;TC=4.0
-def ort(t):return -2.6+V_*min(t,TS)
+Y1=-121.;zz=lambda x,y:hoehe(x,y);J=human(None,'#f0b98d','#6b3518','#3fb5f0','#f2e6cf',long=True);m=mund(J);P=pelztier('hund','steh',1.,None,0,3);V_=1.15;TS=3.80;TG=4.10;TC=4.86
+def ort(t):return -3.3+V_*min(t,TS)
 C_=ob(muenze(.15));g=G();g.ell((0,0,0),(.028,.028,.024),'matte','#e8c896',6);SA=g.mesh('sand');rr=random.Random(3);DXX=ort(9)-.85
 def f(i,t):
     x=ort(t)
@@ -26,7 +26,7 @@ cx,cy=px+.64,Y1-.84;HOOK.append(funken((cx,cy,zz(cx,cy)+.7),90,3,r0=.95,T0=TC+.0
 for i,e in((int(TC*FPS)-1,0),(int(TC*FPS)+5,45),(n,30)):l.data.energy=e;l.data.keyframe_insert('energy',frame=i)
 g=G();R.seed(8)
 for k in range(60):x,y=R.uniform(-5,6),Y1+R.uniform(-3.5,2.5);g.ell((x,y,zz(x,y)+.015),(.06,.045,.025),'shell',R.choice(['#ff9db8','#ffe0c0','#c9b2ff','#ffffff']),10)
-ob(g.mesh('ms'));C3=quad(None,'#9a6a3f','capy');K2=human(None,*PAL[4]);runde(lambda i,t:(walk(K2,i,t,(5.5-1.1*t,-115.5,zz(0,-115.5)),-math.pi/2,1.1),trot(C3,i,t*.8,(6.5-1.1*t,-115.8,zz(0,-115.8)),-math.pi/2)))
+ob(g.mesh('ms'));K2=human(None,*PAL[4]);runde(lambda i,t:walk(K2,i,t,(5.5-1.1*t,-115.5,zz(0,-115.5)),-math.pi/2,1.1))
 def kam(u):
     t=u*(n-1)/FPS;x=ort(t);w=sm(TS-.2,TS+.7,t);return lerp((x-.25,Y1-5.3,1.35),(px+.55,Y1-3.7,1.18),w),lerp((x-.45,Y1,1.18),(px+.55,Y1-.3,1.12),w)
 fahrt(kam,30,dof=(4.,lambda t:4.95-1.55*sm(TS-.2,TS+.7,t)))

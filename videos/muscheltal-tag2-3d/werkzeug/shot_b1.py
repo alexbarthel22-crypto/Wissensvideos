@@ -8,6 +8,7 @@ for s in(-1,1):
     for y in(125,127.4,130):g.tube([(s*1.15,y,-3),(s*1.15,y,1.9)],.14,'wood','#6b4322',12)
 ob(g.mesh('steganfang'))
 def f(i,t):
+    t=t*1.75
     a=sm(.6,1.2,t);z=sm(2.05,2.35,t);hp=.13*abs(math.sin((t-2.2)*6.5))*(t>2.25)
     key(J['root'],i,T(SX,SY,z0+hp,0,0,.55-.45*sm(.3,1.,t)));key(J['body'],i,T(0,0,0,.02*math.sin(t*2)));key(J['head'],i,T(0,0,1.2,-.10*z,-.16*a*(1-z)+.10*math.sin(t*3)*z,-.25*(1-z)+.05*math.sin(t*2)))
     key(J['armR'],i,T(.185,0,1.05,-2.72*z-1.0*a*(1-z)-.15*math.sin(t*10)*z,.32*z,-.55*a*(1-z)));key(J['armL'],i,T(-.185,0,1.05,-2.72*z+.15*math.sin(t*10)*z-.1,-.32*z,0));key(J['legL'],i,T(-.09,0,.62,.3*(hp>.03)));key(J['legR'],i,T(.09,0,.62,-.2*(hp>.03)))

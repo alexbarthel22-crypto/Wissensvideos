@@ -1,6 +1,6 @@
 exec(open(HIER+'/gemein.py').read());EXPO=.45;NIGHT[0]=1.
 himmel(hx('#060d30'),hx('#1d3a80'),hx('#5a4a9e'),.5,-.5,(.6,.74,1.),1.1,size=.03,stren=.62,glow=(.3,.4,.8),cl=(.36,.36,.62),cl2=(.08,.1,.24),clouds=.5,stars=2.4,ge=.6)
-insel();meer(.4);strand((1.2,1.45),4,3,smin=.9,smax=1.3);strand((1.72,2.0),4,8,smin=.9,smax=1.3);SY=121.;z0=hoehe(0,SY);u_,d=truhe();TO=3.42
+insel();meer(.4);strand((1.2,1.45),4,3,smin=.9,smax=1.3);strand((1.72,2.0),4,8,smin=.9,smax=1.3);SY=121.;z0=hoehe(0,SY);u_,d=truhe();TO=5.02
 u_.matrix_basis=T(0,SY,z0-.06,0,0,-.12);
 def f(i,t):
     w=.03*math.sin(t*38)*sm(1.2,2.2,t)*(t<TO);o=sm(TO,TO+.45,t);key(u_,i,T(0,SY,z0-.06+abs(w)*.6,0,w,-.12));key(d,i,T(0,.475,.70,-1.85*o+(-.10*abs(math.sin(t*19))*sm(1.6,2.6,t) if t<TO else .08*math.sin((t-TO)*14)*math.exp(-(t-TO)*5))))
@@ -12,7 +12,7 @@ for k in range(46):
         w=i/FPS-ts;x,y=v.x*w,SY-.05+v.y*w;z=z0+.75+v.z*w-4.9*w*w;zb=hoehe(x,y)+.03
         key(o,i,T(x,y,-9) if w<0 else T(x,y,max(z,zb),r2+r1*w if z>zb else math.pi/2,0,r2+r1*w*(z>zb)))
 G_=licht((0,SY-.1,z0+.95),0,(1.,.72,.26),.25)
-for t_,e in((0,1.),(1.6,5),(TO-.05,14),(TO+.3,330),(5.3,240)):G_.data.energy=e;G_.data.keyframe_insert('energy',frame=int(t_*FPS))
+for t_,e in((0,1.),(1.6,5),(TO-.05,14),(TO+.3,330),(TO+.95,240)):G_.data.energy=e;G_.data.keyframe_insert('energy',frame=int(t_*FPS))
 HOOK.append(funken((0,SY,z0+1.1),130,3,r0=1.8,T0=TO+.1,D0=1.7,g0=.8,s0=.034))
 P=pelztier('hund','sitz',.9,None,0,3);K=pelztier('katze','sitz',.9,None,1,33);Q=pelztier('pinguin','steh',.7,None,0,63)
 def tp(i,t):

@@ -40,13 +40,13 @@ def anstieg(d):k=int(d*SR);u=np.linspace(0,1,k);return hp(rg.normal(0,1,k),2500)
 mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.stack([mu,mu],1);assert ms==SR,ms
 mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.percentile(np.abs(mu),99.7)*.55
 du_=np.stack([lp(mu[:,i],520) for i in(0,1)],1);w=np.zeros(N)
-for a,b in((C['b1']+.1,C['b2']),(C['e1'],C['e1']+3.4)):w[(t>=a)&(t<b)]=1
+for a,b in((C['b1']+.1,C['b2']),(C['e1'],C['e1']+5.0)):w[(t>=a)&(t<b)]=1
 k=int(.12*SR);w=np.convolve(w,np.ones(k)/k,'same')[:,None];mu=mu*(1-w)+du_*w*1.15
-for c in(C['b2'],C['e1']+3.42,C['g2']+.75):put(anstieg(1.5),c-1.5,1.);put(becken(2.8),c,1.3);put(pauke(1.4,46),c,1.)
+for c in(C['z2'],C['a1'],C['b2'],C['e1']+5.02,C['g2']+.75):put(anstieg(1.5),c-1.5,1.);put(becken(2.8),c,1.3);put(pauke(1.4,46),c,1.)
 put(becken(),0,1.2);put(pauke(1.4,46),0,1.)
-for i in range(18):put(glocke([86,90,93,98][i%4],.9),C['e1']+3.45+i*.06,.4,np.sin(i)*.6)
+for i in range(18):put(glocke([86,90,93,98][i%4],.9),C['e1']+5.05+i*.05,.4,np.sin(i)*.6)
 for i,m in enumerate([62,69,74,78]):put(horn(m,1.4 if i==3 else .16),C['g2']+.35+i*.14,1.2)
-for i in range(4):put(glocke([81,85,88,93][i],1.2),WO('L8','aus')-.35+i*.07,.8)
+for i in range(4):put(glocke([81,85,88,93][i],1.2),C['d3']+4.88+i*.07,.8)
 mu=mu+np.stack([L,Rr],1)
 # Geräusche
 L=np.zeros(N);Rr=np.zeros(N)
@@ -59,7 +59,7 @@ def jubel(p,q,g,nn=26):
     for i in range(int(nn*d)):
         k=int(rg.uniform(.35,.9)*SR);tt=np.arange(k)/SR;u=tt/tt[-1];f0=rg.uniform(240,520);ph=2*np.pi*np.cumsum(f0*(1+.35*np.sin(np.pi*u**.7)+.02*np.sin(2*np.pi*6*tt)))/SR;v=sum(np.sin(ph*h)/h**.8 for h in range(1,9))+rg.normal(0,.35,k);fo=rg.choice([500,700,850]);v=bp(v,fo*.75,fo*1.3)+.6*bp(v,1100,1900)+.25*bp(v,2500,3400);put(v*np.sin(np.pi*u)**.8*.035*g,p+rg.uniform(-.2,d-.3),1,rg.uniform(-.9,.9))
     for i in range(int(40*d)):k=int(.03*SR);put(bp(rg.normal(0,1,k),900,3800)*np.exp(-np.arange(k)/SR*160)*.10*g,p+rg.uniform(0,d),1,rg.uniform(-.9,.9))
-jubel(0,C['a3'],1.);jubel(C['a4'],C['b1'],.5,16);jubel(C['b2']+.9,C['c1'],.5,14);jubel(C['f2'],C['g1'],.45,14);jubel(C['g2'],DUR,1.);jubel(WO('L5','job'),C['c2'],.6,16);jubel(WO('L6','job'),C['d1'],.6,16)
+jubel(C['z2'],C['a1'],.55,18);jubel(C['a1'],C['a3'],1.1,30);jubel(C['a3'],C['k1'],.7,18);jubel(C['a4'],C['b1'],.7,20);jubel(C['b2']+2.6,C['c1'],.5,14);jubel(C['f2'],C['g1'],.45,14);jubel(C['g2'],DUR,1.);jubel(WO('L7','job'),C['c2'],.6,16);jubel(WO('L8','job'),C['d1'],.6,16)
 def platsch(at,g=1.):
     k=int(.9*SR);tt=np.arange(k)/SR;put((bp(rg.normal(0,1,k),350,5500)*np.exp(-tt*6)*np.minimum(1,tt*60)+.6*np.sin(2*np.pi*(150*tt-60*tt*tt))*np.exp(-tt*14))*.33*g,at)
 def plopp(at,f0=500,g=1.):k=int(.14*SR);tt=np.arange(k)/SR;put(np.sin(2*np.pi*(f0*tt+f0*3*tt*tt))*np.exp(-tt*26)*.22*g,at)
@@ -72,19 +72,29 @@ def zisch(at,g=1.):k=int(.5*SR);u=np.linspace(0,1,k);put(bp(rg.normal(0,1,k),500
 def wumms(at,g=1.):put(pauke(1.,62)[:int(.5*SR)],at,g);k=int(.12*SR);put(bp(rg.normal(0,1,k),300,2400)*np.exp(-np.arange(k)/SR*40)*.4,at,g)
 for a,c in C.items():
     if c:zisch(c,.8)
-platsch(C['s5']+.35,1.);platsch(C['s5']+1.05,.8);wellen(C['b1'],C['b2'],.16);wellen(C['e1'],C['s7'],.14)
+platsch(C['k1']+.42,.9)
+for q in range(9):platsch(C['k1']+.6+q*.12,.12)
+for k_ in range(22):k=int(.02*SR);put(bp(rg.normal(0,1,k),1800,5200)*np.exp(-np.arange(k)/SR*220)*.22,C['k1']+.30+k_*.045)   # Rolle der Angel
+for a,g_ in((.05,.7),(.28,.8),(.62,.8),(.70,.9),(.95,.8),(1.05,.9),(1.22,.7),(1.55,.8),(1.76,.7),(2.0,.7),(2.35,.5)):platsch(C['z1']+a,g_*.7)
+def delf(at,g=1.):
+    for j in range(5):quiek(at+j*.085,2100+300*(j%3),g)
+delf(.25,.9);delf(1.35,.7);wellen(C['z1'],C['z2'],.22);wellen(C['k1'],C['a4'],.15)
+# Hütten landen: drei einzelne genau auf „Hütte!“, dann der Hütten-Regen
+for a in(.20,1.0,2.36,2.93):wumms(C['z2']+a,1.25);wumms(C['z2']+a+.22,.8);plopp(C['z2']+a+.40,380,.8);zisch(C['z2']+a-.05,1.1)
+for q in range(34):wumms(C['z2']+3.35+q*.082,.55+.15*(q%3));plopp(C['z2']+3.5+q*.082,360+40*(q%6),.35)
+wellen(C['b1'],C['b2'],.16);wellen(C['e1'],C['s7'],.14)
 wuff(C['a1']+1.7,460,.5);wuff(C['a3']+.6,470,.6)
-for i,q in enumerate((0,.28,.55,.75,.9,1.15)):platsch(C['b2']+.42+q*.9,.55);wumms(C['b2']+.44+q*1.1,.5)
-for z,kk in(('L3','sam'),('L5','wilma'),('L6','buddies')):plopp(WO(z,kk)-.05,430);plopp(WO(z,kk)+.03,620,.8)
-for z,w_ in(('L4','bizeps'),('L5','job'),('L6','job')):pling(WO(z,w_)+.05,.9)
-wuff(WO('L7','hunde')+.05,440,.75);miau(WO('L7','katzen')+.05,.8);quiek(WO('L7','hasen')+.1);quiek(WO('L7','hasen')+.25,1700);quiek(WO('L7','pinguine')+.1,700,1.4);quiek(WO('L7','pinguine')+.28,620,1.4)
-for q in range(7):k=int(.10*SR);put(bp(rg.normal(0,1,k),700,3800)*np.sin(np.pi*np.linspace(0,1,k))*.13,C['d3']+3.2+q*.11)
-wuff(C['d3']+4.25,440,.8);wuff(C['d3']+4.9,460,.5);wuff(C['e1']+3.75,440,.5)
-for q in range(8):k=int(.06*SR);put(bp(rg.normal(0,1,k),250,1300)*np.exp(-np.arange(k)/SR*60)*.3,C['e1']+1.8+q*.19,.5+.06*q)
-for q in range(26):put(glocke(rg.choice([98,100,103,105]),.25),C['e1']+3.6+rg.uniform(0,1.3),.30,rg.uniform(-.7,.7))
+for i,q in enumerate((0,.10,.20,.62,.66,.70,.74,.80,.85,.86,1.0)):platsch(C['b2']+.50+q*2.45,.42);wumms(C['b2']+.53+q*2.45,.75)
+for z,kk in(('L5','sam'),('L7','wilma'),('L8','buddies')):plopp(WO(z,kk)-.05,430);plopp(WO(z,kk)+.03,620,.8)
+for z,w_ in(('L6','bizeps'),('L7','job'),('L8','job')):pling(WO(z,w_)+.05,.9)
+wuff(WO('L9','hunde')+.05,440,.75);miau(WO('L9','katzen')+.05,.8);quiek(WO('L9','hasen')+.1);quiek(WO('L9','hasen')+.25,1700);quiek(WO('L9','pinguine')+.1,700,1.4);quiek(WO('L9','pinguine')+.28,620,1.4)
+for q in range(7):k=int(.10*SR);put(bp(rg.normal(0,1,k),700,3800)*np.sin(np.pi*np.linspace(0,1,k))*.13,C['d3']+4.1+q*.11)
+wuff(C['d3']+4.95,440,.8);wuff(C['d3']+5.5,460,.5);wuff(C['e1']+5.35,440,.5)
+for q in range(8):k=int(.06*SR);put(bp(rg.normal(0,1,k),250,1300)*np.exp(-np.arange(k)/SR*60)*.3,C['e1']+3.4+q*.19,.5+.06*q)
+for q in range(26):put(glocke(rg.choice([98,100,103,105]),.25),C['e1']+5.1+rg.uniform(0,.9),.30,rg.uniform(-.7,.7))
 for t0 in(.05,.6,1.15,1.7):
     at=C['s7']+t0;k=int(1.4*SR);tt=np.arange(k)/SR;b=lp(rg.normal(0,1,k),420)*np.exp(-tt*5)*1.5+hp(rg.normal(0,1,k),2500)*(rg.random(k)<.02*np.exp(-tt*1.2))*.9*np.exp(-tt*2);put(b*.4,at+.05,1,rg.uniform(-.5,.5))
-put(ein(rausch(3.6,300,1400)),C['f2'],.10);plopp(WO('L11','kommentiere')-.03,520);plopp(WO('L11','folg')-.03,600);plopp(WO('L11','zieh')-.03,680)
+put(ein(rausch(2.7,300,1400)),C['f2'],.10);plopp(WO('L13','kommentiere')-.03,520);plopp(WO('L13','folg')-.03,600);plopp(WO('L13','zieh')-.03,680)
 fx=np.stack([L,Rr],1)
 vi=np.interp(np.arange(N)/SR,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.55*e)[:,None]
 m=mu*du+fx*(.55+.45*du)*.9;fo=np.ones(N);k=int(.5*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]);sf.write('assets/music/film.wav',m,SR);print('ok',DUR,np.abs(m).max())

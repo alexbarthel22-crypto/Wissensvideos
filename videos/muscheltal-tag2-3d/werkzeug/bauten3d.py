@@ -55,7 +55,7 @@ def gym(FT,FI):
     for x,w,s,c in((-4.4,1.6,'WORKOUT','#ffffff'),(-1.9,1.9,'NO PAIN','#ff5a4a'),(3.1,2.3,'DU SCHAFFST DAS','#5dff8a')):schrift(s,FI,.42,w,c,T(x,D-.47,GZ+2.6),o,.005,neon(c,1.6))
     # Schild
     g=G();[g.tube([(s*4.2,D-.05,GZ+3.2),(s*4.2,D-.05,GZ+4.4)],.12,'wood','#5a3418',10) for s in(-1,1)];g.box((0,D-.15,GZ+5.0),(11.6,.4,2.5),'glow','#ff6a2a',.18);g.box((0,D-.36,GZ+5.0),(11.1,.14,2.05),'matte','#1d2a4a',.12)
-    o=tl(g,'schild',.42);schrift('BIZEPS-BUCHT',FT,1.25,7.4,'#ffffff',T(0,D-.47,GZ+5.28),o,.05,neon('#ffffff',1.1));schrift('FITNESS · @sam5961059',FI,.5,6.6,'#ffd23f',T(0,D-.47,GZ+4.42),o,.02,neon('#ffd23f',1.1))
+    o=tl(g,'schild',.86);schrift('BIZEPS-BUCHT',FT,1.25,7.4,'#ffffff',T(0,D-.47,GZ+5.28),o,.05,neon('#ffffff',1.1));schrift('FITNESS · @sam5961059',FI,.5,6.6,'#ffd23f',T(0,D-.47,GZ+4.42),o,.02,neon('#ffd23f',1.1))
     for s in(-1,1): # Bizeps
         g=G();sk='#ffc64a';P=[(-.75,0,-.45),(-.2,0,-.5),(.35,0,-.42),(.62,0,-.15),(.55,0,.35),(.42,0,.62)];g.tube([(p[0]*s,p[1],p[2]) for p in P],[.2,.24,.24,.2,.17,.13],'skin',sk,16);g.ell((-.12*s,0,-.22),(.33,.2,.3),'skin',sk,18);g.ell((.36*s,0,.74),(.23,.19,.2),'skin',sk,16);ob(g.mesh('biz'),T(s*4.65,D-.52,GZ+5.0),o)
     # Rack
@@ -179,7 +179,7 @@ def schirm(c1,c2):
 def schuerze(J,col='#ffffff',tuch=None):
     g=G();g.add([(-.12,-.2,1.02),(.12,-.2,1.02),(.17,-.205,.8),(.17,-.215,.5),(-.17,-.215,.5),(-.17,-.205,.8)],[(0,5,2,1),(5,4,3,2)],'cloth',col,False);g.tube([(-.12,-.195,1.02),(-.09,-.12,1.15)],.012,'cloth',col,6);g.tube([(.12,-.195,1.02),(.09,-.12,1.15)],.012,'cloth',col,6);ob(g.mesh('sch'),None,J['body'])
 def mund(J,k=1.):
-    m=_e(T(0,0,0),J['head']);g=G();g.ell((0,-.213,.118),(.058,.028,.052),'matte','#5a1018',20);g.ell((0,-.226,.090),(.036,.018,.020),'skin','#ff6f80',14);g.box((0,-.236,.152),(.066,.010,.016),'eye','#ffffff',.005);ob(g.mesh('mund'),None,m);m.location=(0,0,0);return m
+    m=_e(T(0,0,0),J['head']);g=G();g.ell((0,-.213,.118),(.058,.028,.052),'matte','#5a1018',20);g.ell((0,-.226,.090),(.036,.018,.020),'skin','#ff6f80',14);g.tube([(.058*math.cos(q/22*math.tau),-.226-.008*math.sin(q/22*math.tau)**2,.118+.052*math.sin(q/22*math.tau)) for q in range(22)],.0062,'skin','#c4524e',6,closed=True);[g.box(((q-1.5)*.019,-.2365,.1535-.002*abs(q-1.5)),(.0175,.010,.0165),'eye','#ffffff',.004) for q in range(4)];ob(g.mesh('mund'),None,m);m.location=(0,0,0);return m
 # ---------------- Coco Bay ----------------
 def cocobay(FT):
     R.seed(41);g=G();W=6.6

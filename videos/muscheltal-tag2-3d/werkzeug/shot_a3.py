@@ -14,4 +14,4 @@ for p,x,y,c,ph in((2,-1.25,-83.2,'#24c08a',0),(3,1.45,-84.2,'#ff8c42',1)):
 D=pelztier('hund','steh',.45,None,1,5);C2=quad(None,'#9a6a3f','capy')
 def tt(i,t):lauf(D,i,t,(.05+.1*math.sin(t*3),-85.3-V0*t,1),0,19,1.05,.95);trot(C2,i,t*1.5,(1.0,-81.3-V0*t,1),0)
 runde(tt)
-fahrt(lambda u:((.5-1.0*u,-89.6-V0*1.46*u,1.25+.3*u),(0,-84-V0*1.46*u,1.95)),27)
+fahrt(lambda u:((.5-1.0*u,-89.6-V0*(n-1)/FPS*u,1.25+.3*u),(0,-84-V0*(n-1)/FPS*u,1.95)),27)

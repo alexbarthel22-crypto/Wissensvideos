@@ -8,4 +8,4 @@ for k,(p,x,y,c) in enumerate(((0,-.55,-76.5,'#ff4f86'),(4,.95,-75.2,'#24c08a'),(
 D=pelztier('hund','steh',.5,None,0,5);H_=pelztier('hase','sitz',.4,None,0,45)
 runde(lambda i,t:(lauf(D,i,t,(.25+.12*math.sin(t*3),-78.2-V0*t-.6*t,1),0,21,1.1,1.),leben(H_,i,t*1.4,(-1.15,-77.6-V0*t-.5*t,1),0,0,1.05,.30)))
 HOOK.append(konfetti((0,-90,1),(9,40,6),420,3,.9))
-fahrt(lambda u:((1.1-1.9*u,-81.4-(V0+.22)*3.67*u,1.15+.5*sm(.4,1,u)),(-.1,-76-(V0+.25)*3.67*u,1.75)),22)
+fahrt(lambda u:((1.1-1.9*u,-81.4-(V0+.22)*(n-1)/FPS*u,1.15+.5*sm(.4,1,u)),(-.1,-76-(V0+.25)*(n-1)/FPS*u,1.75)),22)
