@@ -391,7 +391,7 @@ A.update({
 for _a,_b in {'🔎':'🔍','🐈':'🐱','🐇':'🐰','🐕':'🐶','🐖':'🐷','🖤':'💜','♥':'❤','💞':'💕','💓':'💗','🤚':'✋','🙌':'👋','🏊‍':'🏊','🗓':'📅','🕐':'⏰','🕰':'⏰','🐳':'🐋','🍭':'🍬','🥖':'🥐','🍞':'🥐','📕':'📒','📗':'📒','🫂':'🤗','👉':'🔜','🏃':'🚶','🕺':'🪩','🎤':'🎵','🌃':'🏙','👨':'👤','👤':'👥'}.items():
     if _b in A and _a not in A: A[_a]=A[_b]
 A={k:v for k,v in A.items() if v}
-A['🪙']=F(c(32,32,27,'#ffc93a')+c(32,32,21,'#ffe08a')+p('M32 48L28 44Q14 38 15 28 18 17 32 16T49 28Q50 38 36 44z','#ffc02e')+l('M32 45V18M30 44L22 21M34 44L42 21','#b87a10',2)+gl(18,16,6,3,-42));A.pop('👨',None);A.pop('🕺',None)
+A['🗼']=S(p('M4 59Q32 44 60 59z','#98a3ab')+p('M23 22h18l5 32H18z','#fff')+p('M22 30h20l1 8H21zM20 45h24l1.400 9H18.600z','#ee3f4a')+r(20,18,24,4.500,'#39424c',1)+r(25,8,14,10,'#ffe27a',1)+p('M23 8L32 1l9 7z','#ee3f4a')+p('M39 10L62 4v14l-23-3z','#ffe27a','stroke="none" opacity=".6"')+gl(26,36,1.500,9,5,.6));A['🆕']=schild('#3f9be8',T_('NEU',32,40,20,'#fff'));A['🪙']=F(c(32,32,27,'#ffc93a')+c(32,32,21,'#ffe08a')+p('M32 48L28 44Q14 38 15 28 18 17 32 16T49 28Q50 38 36 44z','#ffc02e')+l('M32 45V18M30 44L22 21M34 44L42 21','#b87a10',2)+gl(18,16,6,3,-42));A.pop('👨',None);A.pop('🕺',None)
 
 JS=r"""/* 23.12.: eigene Bilder statt Handy-Emojis – gebaut aus popkunst.py. Text bleibt erhalten (Kopieren/Vorlesen), nur das Aussehen ändert sich. */
 (()=>{const A=@A@,S=@S@,U={};for(const k in A)if(A[k][0]!=='<')A[k]=A[A[k]];const B=(k,s)=>U[k]||(U[k]=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})));
