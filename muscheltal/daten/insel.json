@@ -131,6 +131,7 @@
     "info": "Neuwahl & Jobwechsel"
   },
   "ereignisse": [
+    ["22.12.2026", "🧘", "Neu: Pilates in der Bizeps-Bucht", "Jeden Sonntag 10–11:30 Uhr ist Pilates-Kurs. Komm vorbei und hol dir den Sticker!"],
     ["21.12.2026", "💪", "Neu: Gym „Bizeps-Bucht“", "Auf dem Steg in der Nordbucht der Kokos-Küste wird jetzt trainiert. Inhaber: @sam5961059. Zwei Trainer gesucht!"],
     [
       "17.12.2026",
@@ -778,6 +779,9 @@
       "Matcha Café"
     ]
   },
+  "umzug_haupt": [
+    "buddiesmum91"
+  ],
   "wohnorte": {
     "lotta.fsthff": "Dönerbude",
     "alana_wbr": "Dönerbude",

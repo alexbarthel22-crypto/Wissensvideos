@@ -152,6 +152,16 @@ def entferne_ausgezogene(namen):
         print(f"🧹 {len(texte)} Text(e) bereinigt (Namen von Ausgezogenen entfernt)")
 
 
+def umzug_wunsch(rows, weg):
+    """insel.json „umzug_haupt“: Zieht jemand von der Haupt-Insel aus, bekommt der/die Wartende genau diese Hütte."""
+    frei = [r["platz"] for r in weg if re.fullmatch(r"0:\d+", r["platz"] or "")]
+    for n in json.load(open(INSEL, encoding="utf-8")).get("umzug_haupt", []):
+        for r in rows:
+            if frei and r["name"].lower().lstrip("@") == n.lower() and not str(r["platz"]).startswith("0:"):
+                r["platz"] = frei.pop(0)
+                print(f"Umzugswunsch: @{n} zieht in die frei gewordene Hütte {r['platz']} auf der Haupt-Insel")
+
+
 def importiere_liste(pfad, rows):
     """Komplette Followerliste im Format 'Datum: 2026-11-07 22:54:52 UTC / Anmeldename: name'.
     Neue werden (älteste zuerst) hinten angehängt, wer fehlt, zieht aus, wer wieder folgt, zieht hinten neu ein."""
@@ -189,15 +199,17 @@ def importiere_liste(pfad, rows):
             print(f"Umbenannt: @{a} → @{n} (alles bleibt, nur der Name ändert sich)")
     json.dump({p[4].lower().lstrip("@"): f"{p[0]}-{p[1]}-{p[2]} {p[3]}" for p in paare}, open(fz_pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     weg = 0
-    weg_namen = []
+    weg_namen, weg_rows = [], []
     sonder = {s["name"].lower().lstrip("@") for s in (json.load(open(INSEL, encoding="utf-8")).get("sonder_bewohner") or [])}
     for r in list(rows):  # Entfolgte ziehen aus und verschwinden komplett aus der Liste (Sonder-Bewohner bleiben)
         if r["name"].lower().lstrip("@") not in drin and r["name"].lower().lstrip("@") not in sonder:
             rows.remove(r)
             weg += 1
             weg_namen.append(r["name"].lower().lstrip("@"))
+            weg_rows.append(r)
     # Wer entfolgt, wird ausnahmslos überall entfernt (Jobs mit Meldung, Texte, Faktenliste …)
     entferne_ausgezogene(weg_namen)
+    umzug_wunsch(rows, weg_rows)
     aktiv = {r["name"].lower().lstrip("@") for r in rows}
     neu = 0
     for y, m, d, _, n in paare:
@@ -247,6 +259,34 @@ def _haupt_jobs(insel):
     """Wer auf der Haupt-Insel arbeitet (Job in einem Gebäude der Haupt-Insel oder im Muschelpalast)."""
     orte = {g["name"] for g in insel.get("gebaeude", []) if str(g.get("key", "")).startswith("0:")} | {"Muschelpalast", "Kiosk Kunterbunt", "Boba Beach", "Meerkauf", "Porto Pizza", "Strand"}
     return {n.lower().lstrip("@") for n, j in (insel.get("jobs") or {}).items() if j and j[1] in orte}
+
+
+def einzugszeiten(rows, insel):
+    """22.12.: Wann jeder Neue wirklich sichtbar eingezogen ist (ms) – für „NEU“-Schild (48 h) und Begrüßungs-Erfolg.
+    Wer noch nicht veröffentlicht ist (fehlt auf origin), bekommt bei jedem Bau die aktuelle Zeit; ab dem Push bleibt sie stehen. Älter als 14 Tage fliegt raus."""
+    import subprocess, time
+    pfad, jetzt = os.path.join(HIER, "daten", "einzug.json"), int(time.time() * 1000)
+    E = json.load(open(pfad, encoding="utf-8")) if os.path.exists(pfad) else {}
+    try:
+        t = subprocess.run(["git", "show", "origin/claude/sweet-hamilton-2bxep9:muscheltal/daten/einwohner.csv"], cwd=HIER, capture_output=True, text=True, check=True).stdout
+        online = {z.split(",")[0].strip().lower().lstrip("@") for z in t.splitlines()[1:]}
+    except Exception:
+        online = None
+    umb = {str(u[1]).lower().lstrip("@") for u in insel.get("umbenannt") or []}
+    neu = {}
+    for r in rows:
+        n = r["name"].lower().lstrip("@")
+        if n in umb and n not in E:
+            continue  # nur umbenannt, nicht neu
+        if online and n not in online:
+            neu[n] = jetzt
+        elif n in E:
+            neu[n] = E[n]
+        elif _iso(r.get("datum")):
+            neu[n] = int(dt.datetime.fromisoformat(_iso(r["datum"]) + "T11:00:00+00:00").timestamp() * 1000)
+    neu = {n: t for n, t in neu.items() if t > jetzt - 14 * 864e5}
+    json.dump(neu, open(pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    return neu
 
 
 def _iso(d):
@@ -348,7 +388,9 @@ def insel_je(sauber, insel):
             print(f"Nachbarn: @{sauber[k][0].lstrip('@')} zieht auf die Haupt-Insel, @{sauber[letzter][0].lstrip('@')} zieht dafür um")
     # Wer einen Job auf der Kokos-Küste hat, muss auch dort wohnen: tauscht mit dem/der Ersten (niedrigste Nr.) auf Kokos,
     # der/die dort keinen Job hat und keinen Nachbarn-Wunsch → zieht dafür auf die Insel des Arbeiters
-    kj = _kokos_jobs(insel)
+    # 22.12.: Umzugswunsch (insel.json „umzug_haupt“) – bekommt die nächste freie Hütte der Haupt-Insel, auch mit Kokos-Job (pendelt dann)
+    wunsch = {n.lower().lstrip("@") for n in insel.get("umzug_haupt", [])}
+    kj = _kokos_jobs(insel) - wunsch
     for k in [j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") in kj and isl[j] != 1 and r[0].lower().lstrip("@") not in wo]:
         kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit
                 and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
@@ -367,6 +409,7 @@ def insel_je(sauber, insel):
     gold1 = (insel["inseln"][1].get("gold") or {}).get("nr")
     kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit and j + 1 != gold1
             and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
+    kand = [j for j, r in enumerate(sauber) if isl[j] == 1 and r[0].lower().lstrip("@") in wunsch] + [j for j in kand if sauber[j][0].lower().lstrip("@") not in wunsch]
     for j in kand[:max(0, frei)]:
         isl[j] = 0
         print(f"Auffüllen: @{sauber[j][0].lstrip('@')} zieht von der Kokos-Küste auf die Haupt-Insel")
@@ -860,6 +903,7 @@ def baue(rows, out):
         f.write("// automatisch aus daten/einwohner.csv erzeugt (bau.py) – nicht von Hand ändern\nexport const BEWOHNER = new Set(" + json.dumps(sorted({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}), ensure_ascii=False) + ");\n"
                 + "export const NACHBARN = new Set(" + json.dumps(sorted({str(n).lower().lstrip("@") for g in (insel.get("nachbarn") or []) for n in g}), ensure_ascii=False) + ");\n"
                 + "export const NACHBAR_GRUPPEN = " + json.dumps([[str(n).lower().lstrip("@") for n in g] for g in (insel.get("nachbarn") or [])], ensure_ascii=False) + ";\n"  # 👯 Freundschafts-Serie  # Erfolg „Nachbar“ erst, wenn alle aus der Gruppe eingezogen sind
+                + "export const NEUAB = " + json.dumps(einzugszeiten(rows, insel), ensure_ascii=False) + ";\n"  # 🆕 Einzugszeit der letzten 14 Tage (ms)
                 + "export const SEIT = " + json.dumps({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@"): _iso((r.get("datum") if isinstance(r, dict) else r[1]) or "") for r in rows}, ensure_ascii=False) + ";\n")
     try:
         from zoneinfo import ZoneInfo
@@ -931,7 +975,8 @@ def baue(rows, out):
     web["grenzen"] = [g if g != float("inf") else None for g in inselgrenzen(sauber, insel, mit_h)]
     weg = {sauber[j][0].lower().lstrip("@") for j in mit_h}
     web["wohnorte"] = {k: o for k, o in (web.get("wohnorte") or {}).items() if k.lower().lstrip("@") not in weg}
-    data = {"r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
+    _ez = json.load(open(os.path.join(HIER, "daten", "einzug.json"), encoding="utf-8"))
+    data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*__DATEN__*/null", js)
@@ -939,6 +984,17 @@ def baue(rows, out):
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
     html = html.replace("/*ERFART*/{}", json.dumps(ERFART, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(out, exist_ok=True)
+    # Bilder für Fische, Sticker und Gebäck: feiner Stil (svg_fein), eigene Datei, wird erst nach dem Start geladen
+    import hashlib
+    from svg_fein import fein
+    from sticker_art import A as STKART
+    fq = json.load(open(os.path.join(HIER, "daten", "fischbilder_quelle.json"), encoding="utf-8"))
+    _u = lambda x: re.sub(r'src="data:image/svg\+xml,([^"]*)"', lambda m: 'src="data:image/svg+xml,' + urllib.parse.quote(fein(urllib.parse.unquote(m[1]))) + '"', x)
+    fq = {k: _u(b) for k, b in fq.items()}
+    fq.update({(k if k.startswith("gb_") else "stk_" + k): '<img class="fimg" alt="" decoding="async" width="64" height="64" src="data:image/svg+xml,' + urllib.parse.quote(fein(b)) + '">' for k, b in STKART.items()})
+    fjs = "window.FBILD_DATA=" + json.dumps(fq, ensure_ascii=False, separators=(",", ":")) + ";"
+    open(os.path.join(out, "fischbilder.js"), "w", encoding="utf-8").write(fjs)
+    html = re.sub(r"fischbilder\.js\?v=\w+", "fischbilder.js?v=" + hashlib.sha1(fjs.encode()).hexdigest()[:8], html)
     for datei in ("CNAME",):
         quelle = os.path.join(HIER, "site", datei)
         if os.path.exists(quelle) and os.path.abspath(out) != os.path.join(HIER, "site"):
@@ -963,6 +1019,9 @@ def baue(rows, out):
                     k = {"livedabei": "LIVE"}.get(m[1], m[1].upper())
                     return m[0] if k not in ERFART else m[0][:m[0].rfind(">", 0, len(m[0]) - len(m[2])) + 1] + '<img class="med" alt="" src="data:image/svg+xml;charset=utf-8,' + urllib.parse.quote(ERFART[k]) + '">'
                 txt = re.sub(r'class="e[^"]*" id="([^"]*)"><div class="ic">([^<]*)', _ic, txt)
+                from svg_fein import fein  # die eingebetteten Bilder (Lupe, Moped …) im selben feinen Stil
+                _z = iter(range(999))
+                txt = re.sub(r'(<div class="ic[^"]*">)(<svg.*?</svg>)', lambda m: m[1] + fein(m[2], f"e{next(_z)}_"), txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
                 txt = (txt.replace("/*BEW*/[]", json.dumps([r[0].lower().lstrip("@") for r in sauber], ensure_ascii=False))
                        .replace("/*GRUEND*/0", str(sum(1 for r in sauber if r[4])))
@@ -1016,8 +1075,10 @@ def main():
     aus = ausgeschlossen()
     raus = [r["name"].lower().lstrip("@") for r in rows if r["name"].lower().lstrip("@") in aus]
     if raus:  # komplett entfernen wie beim Entfolgen (Jobs, Texte, Faktenliste …); Hütte wird neu besetzt
+        weg_rows = [r for r in rows if r["name"].lower().lstrip("@") in aus]
         rows[:] = [r for r in rows if r["name"].lower().lstrip("@") not in aus]
         entferne_ausgezogene(raus)
+        umzug_wunsch(rows, weg_rows)
         print("Ausgeschlossen (entfernt):", ", ".join("@" + n for n in raus))
     if a.liste:
         importiere_liste(a.liste, rows)
