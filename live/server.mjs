@@ -1090,7 +1090,7 @@ const FUELL_PAUSE = 15 * 60000;                            // so lange kommt der
 function fuellsatz(event) {
   const r = EV.restSek(), s = EV.laeuft() ? (r > 12 ? r - 11 : r < 9 ? r : 0) : [30, 10].map(x => EV.naechstesIn() - x - 1).filter(x => x > 0).sort((a, b) => a - b)[0] ?? EV.naechstesIn() - 1;   // Sekunden bis zur nächsten festen Ansage
   const frei = (g, pause = 10 * 60000) => festeSaetzeAus(g).filter(t => dauerMs(t) < s * 1000 && Date.now() - zuletztGesagt(t) > pause && !kosten(t) && (hausFrei() || !HAUS_RUF.test(t)));
-  if (spassFrei()) { if (Math.random() < (CFG.sarkasmus ?? .4)) { const s = rotiere(frei(event ? ['sarkasmusEvent'] : ['sarkasmus'], 30 * 60000)); if (s) return s; } const t = rotiere(frei(event ? ['plauschEvent'] : ['plausch', 'laber'], FUELL_PAUSE)); if (t) return t; }
+  if (spassFrei()) { if (Math.random() < (CFG.sarkasmus ?? .65)) { const s = rotiere(frei(event ? ['sarkasmusEvent'] : ['sarkasmus'], 30 * 60000)); if (s) return s; } const t = rotiere(frei(event ? ['plauschEvent'] : ['plausch', 'laber'], FUELL_PAUSE)); if (t) return t; }
   const arten = event ? [['event', 'plauschEventInfo']] : Object.entries(INFO_ARTEN).sort((a, b) => (artZeit[a[0]] || 0) - (artZeit[b[0]] || 0));   // am längsten nicht dran gewesen zuerst
   for (const [art, g] of arten) if (art !== letzteFuellArt) { const t = rotiere(event ? frei([g], 30 * 60000) : frei([g])); if (t) return t; }   // im Event: derselbe Satz frühestens nach 30 Minuten wieder
   return letzteFuellArt === 'kurz' ? '' : rotiere(frei(['plauschKurz']));
