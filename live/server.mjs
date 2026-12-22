@@ -281,7 +281,7 @@ setInterval(() => {
 
 // Cappy reagiert auf das, was wirklich im Chat steht. Pro Person höchstens alle 2 Minuten, pro Thema und insgesamt mit Abstand, damit es ein Gespräch bleibt.
 const CHAT = [
-  ['chatKi', /\b(ki|ai|bot|roboter)\b|bist du (echt|real|ein mensch)|echter mensch/, 60], ['chatWer', /wer bist du|wie hei(ß|ss)t du|was bist du|wie ist dein name/, 60], ['chatWoher', /wo wohnst du|woher (kommst|bist) du|wo bist du/, 90],
+  ['chatWer', /wer bist du|wie hei(ß|ss)t du|was bist du|wie ist dein name/, 60], ['chatWoher', /wo wohnst du|woher (kommst|bist) du|wo bist du/, 90],
   ['chatWieGehts', /wie geht'?s( dir)?\b|wie geht es dir|alles gut bei dir/, 60], ['chatHilfe', /wie (geht|funktioniert|spielt|macht) (das|man|das hier)|was muss (ich|man)|versteh.{0,12} nicht|was ist das hier/, 60],
   ['chatNacht', /gute nacht|schlaft? gut|gn8|geh.{0,10} schlafen/, 40], ['chatTschuess', /\b(tsch(ü|ue)(ss|ß)|ciao\b|bye\b|bis (bald|morgen|dann)\b|muss (los|gehen|weg)\b)/, 40],
   ['chatLieb', /(du bist|cappy|capy|capybara).{0,18}(s(ü|ue)(ß|ss)|cute|toll|lieb|cool|beste)|(liebe|mag) dich/, 60], ['chatSchoen', /(sch(ö|oe)n|cool|toll|krass|geil|nice|mega).{0,14}(spiel|insel|stream|live|gemacht|aus)\b|(spiel|insel|stream|live).{0,14}(sch(ö|oe)n|cool|toll|krass|nice|mega)/, 90],
@@ -684,6 +684,7 @@ function einschieben() {
   if (warte[0]?.prio < 1) return;
   // Auch bei Dauerandrang: nach 75 Sekunden Verspätung kommt der kurze Hinweis dazwischen (nie im Event oder kurz davor)
   if (!EV.laeuft() && EV.naechstesIn() > 14) { const h = hinweisSeite(jetzt, 75000); if (h) return vor(h); }
+  if (jetzt > naechsterBesitzer + 180000 && !EV.laeuft() && EV.naechstesIn() > 14) { naechsterBesitzer = jetzt + 3600000; letzteEinlage = jetzt; return vor(satz('besitzer')); }
   if (followDank.length) {
     const f = followDank.shift(), voll = sprechName({ name: f.name });
     vor(satz('followEins', { name: voll }), satz('followOhne'));
@@ -724,6 +725,8 @@ function einschieben() {
     return vor(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), satz('melone'));
   }
   // Aktivität: höchstens alle hausRufSek Sekunden „Haus schreiben = mitspielen“, dazwischen erklärt Cappy, was man schreiben kann (keine Umfragen)
+  // Einmal pro Stunde: Cappys Besitzer Alex (erstes Mal nach etwa 12 Minuten)
+  if (jetzt > naechsterBesitzer) { naechsterBesitzer = jetzt + 3600000; letzteEinlage = jetzt; return vor(satz('besitzer')); }
   if (letzteFuellArt !== 'haus' && hausFrei()) { letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
   { const h = hinweisSeite(jetzt, 0); if (h) return vor(h); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (570 + Math.random() * 120) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
@@ -1082,7 +1085,7 @@ function moderiere() {
 // ---------- Nie still – und trotzdem sparsam ----------
 // Jeder Satz wird genau einmal erzeugt (die festen liegen fertig bei) und bleibt gespeichert. Pro Tag kommen höchstens plauschNeuProTag neue Plauder-Sätze dazu,
 // danach (oder wenn das Tageskontingent knapp wird) spricht Cappy nur noch gespeicherte.
-var naechsteWerbung = Date.now() + 150000, naechsterErfolg = Date.now() + 300000;
+var naechsterBesitzer = Date.now() + 720000, naechsteWerbung = Date.now() + 150000, naechsterErfolg = Date.now() + 300000;
 const kosten = t => ECHT && LEDA.aktiv() ? LEDA.kosten(ohneLike(t), namenIn(t), gefuehlVon(ohneLike(t))) : 0;
 const nameBekannt = t => !namenIn(t).some(n => kosten(n));   // Name schon gespeichert? (Kleinigkeiten sprechen wir nur dann aus, das Banner kommt immer)
 const sparsam = t => { const k = kosten(t); return !k || (!/\d/.test(t) && k <= 1 && LEDA.restGesamt() > 60); };   // Zahlen ändern sich ständig: nur, wenn schon gespeichert

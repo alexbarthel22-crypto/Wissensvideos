@@ -598,10 +598,6 @@ const SAETZE = {
     'Oh, {name}! … Jetzt werde ich ganz verlegen.',
     'Das ist aber lieb, {name}! … Danke dir.',
   ],
-  chatKi: [
-    'Gute Frage, {name}! … Ich bin eine KI-Figur mit KI-Stimme. Hinter dem Spiel steckt aber ein echter Mensch.',
-    'Stimmt genau, {name}! … Ich bin eine KI-Figur. Hinter Muschel-Tal steckt aber ein echter Mensch.',
-  ],
   chatWer: [
     'Ein Capybara mit Kopfhörern, {name}! … Ganz normal also. Ich heiße Cappy.',
     'Ich heiße Cappy, {name}! … Und ich bin ein Capybara.',
@@ -646,8 +642,6 @@ const SAETZE = {
     'Vom Strand bis zur Mitte der Insel ist es gar nicht weit. Mit Capybara-Tempo dauert es trotzdem.',
     'Von oben sieht die Insel richtig friedlich aus. Ich könnte hier stundenlang gucken.',
     'Heute fühlt sich der Stream an wie ein Abend am Meer. Nur ohne Sand in den Schuhen.',
-    'Hinter Muschel-Tal steckt ein echter Mensch mit ganz vielen Ideen. Ich darf nur moderieren.',
-    'Falls ihr euch wundert: Ich bin eine KI-Figur. Die Leute im Chat sind aber echt, und das ist das Beste daran.',
   ],
   // Sarkastisch, aber nie gegen Zuschauer: nur über sich selbst, die Krabben und die Insel
   sarkasmus: [
@@ -675,6 +669,13 @@ const SAETZE = {
     'Kein Druck. Nur die Krabben, die Möwe und ich schauen ganz genau zu.',
     'Ein ganz leichtes Spiel. Sagt die, die nicht mitspielen muss.',
     'Und die Krabbe neben mir weiß es natürlich wieder besser. Wie immer.',
+  ],
+  // Einmal pro Stunde
+  besitzer: [
+    'Mein Besitzer heißt übrigens Alex. Er wohnt auch in Muschel-Tal, ganz abseits, unten im Süden.',
+    'Wusstet ihr das? Mein Besitzer Alex wohnt auch hier in Muschel-Tal. Ganz im Süden, schön weit weg vom Trubel.',
+    'Ganz unten im Süden, richtig abseits, da wohnt Alex. Das ist mein Besitzer. Er mag es wohl ruhig. Und dann holt er sich mich.',
+    'Falls ihr mal ganz im Süden von Muschel-Tal seid: Da wohnt mein Besitzer Alex. Grüßt ihn von mir, und er soll Melone mitbringen!',
   ],
   werbung: [
     'Auf muscheltal.de kannst du selbst über die Insel laufen. Geh mal drauf, das ist richtig nice!',
