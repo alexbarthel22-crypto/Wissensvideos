@@ -9,10 +9,17 @@ const SAETZE = {
   ],
   meloneAntwort: [
     'Haha, {name}, … netter Versuch. Hier ist keine Melone.',
+    'Moment, {name}! … Hast du gerade Melone gesagt? Wo?',
+    '{name}, … sag das nicht so laut, sonst werde ich ganz nervös.',
+    'Melone? … {name}, … mach mir keine falschen Hoffnungen.',
+    '{name} weiß etwas! … Ich behalte das im Auge.',
   ],
   meloneName: [
     '{name}, … sei ehrlich, hast du die Melone?',
     '{name}, … du riechst verdächtig nach Melone.',
+    '{name}, … guck mal hinter dich. Liegt da eine Melone?',
+    '{name}, … wir müssen reden. Es geht um die Melone.',
+    '{name}, … Hand aufs Herz: Team Melone oder Team Ananas?',
   ],
   melone: [
     'Leute … riecht das hier nach Melone oder bin ich lost?',
@@ -27,6 +34,12 @@ const SAETZE = {
     'Meine Nase sagt Melone. Meine Augen sagen nein. Wild.',
     'Wer mir die Melone bringt, hat für immer Aura.',
     'Riecht ihr das auch? So süß, so frisch … Melone!',
+    'Eben ist etwas Grünes vorbeigerollt. War das eine Melone? Bitte sagt, das war eine Melone.',
+    'Ich habe von einer Melone geträumt. Sie war riesig. Dann hat mich eine Möwe geweckt.',
+    'Die Krabben tuscheln schon wieder. Ich wette, die wissen, wo die Melone ist.',
+    'Falls jemand fragt: Nein, ich habe kein Melonenproblem. Ich habe nur gerade keine.',
+    'Neue Regel im Studio: Wer eine Melone findet, muss teilen. Mit mir.',
+    'Psst … habt ihr das gehört? Das klang nach Melone.',
   ],
   // Geschenke: immer mit Geschenk-Namen, je wertvoller desto größer der Dank
   danke: [
@@ -65,11 +78,16 @@ const SAETZE = {
     '{name} wohnt jetzt in Muschel-Tal! … Vielen Dank dir!',
     '{name} ist frisch nach Muschel-Tal gezogen! … Wie schön, dankeschön!',
     '{name} zieht nach Muschel-Tal! … Danke, das freut mich total!',
+    '{name} ist gerade in Muschel-Tal eingezogen! … Applaus, und vielen Dank!',
+    'Konfetti für {name}! … Frisch eingezogen in Muschel-Tal, dankeschön!',
+    'Alle mal herschauen! … {name} ist in Muschel-Tal eingezogen! … Vielen Dank!',
+    'Heute wird gefeiert! … {name} wohnt jetzt in Muschel-Tal!',
   ],
   followOhne: [   // Name kann gerade nicht gesprochen werden
     'Da ist gerade jemand nach Muschel-Tal gezogen, vielen Dank!',
     'Wir haben Zuwachs in Muschel-Tal! Dankeschön!',
     'Neuer Nachbar in Muschel-Tal! Wie schön, danke dir!',
+    'Konfetti! Da ist gerade jemand in Muschel-Tal eingezogen, dankeschön!',
   ],
   followMehrere: [
     'Danke fürs Folgen, {namen}!',
@@ -389,6 +407,9 @@ const SAETZE = {
     'Dein Haus auf der echten Insel wartet! Folg muscheltal, dann ziehst du ein.',
     'Noch kein Bewohner? Folg muscheltal, dann bekommst du deinen Platz auf der echten Insel!',
     'Pssst, wer muscheltal folgt, zieht auf die Insel und ist bei jedem Spiel dabei!',
+    'Folg muscheltal, dann feiern wir deinen Einzug hier im Stream!',
+    'Auf der echten Insel ist noch Platz! Folg muscheltal und zieh ein.',
+    'Lust auf neue Nachbarn? Folg muscheltal, dann wohnst du bei uns!',
   ],
   // Werbung für die Homepage: etwa alle 5 Minuten, höchstens zwei kurze Sätze
   werbung: [
@@ -396,6 +417,10 @@ const SAETZE = {
     'Kleiner Tipp von mir: muscheltal.de. Da spielst du selbst und läufst durchs ganze Tal!',
     'Du willst selbst rumlaufen? Dann ab auf muscheltal.de, safe eine gute Idee!',
     'Schon auf muscheltal.de gewesen? Da kannst du spielen und die Insel erkunden. Gönn dir!',
+    'Kleine Pause vom Zugucken? Auf muscheltal.de läufst du selbst durchs Dorf. Echt nice!',
+    'Übrigens, das Muschel-Tal gibt es auch zum Selberspielen: muscheltal.de. Schau mal vorbei!',
+    'Wer noch mehr Insel will: muscheltal.de. Einfach rumlaufen und mitspielen, richtig cozy!',
+    'Ich sage nur muscheltal.de. Da kannst du spielen und alles erkunden, lohnt sich safe!',
   ],
   // Cappy plaudert, damit es nie still ist. Bewusst wenige, längere Sätze: jeder wird einmal erzeugt und bleibt gespeichert.
   plausch: [

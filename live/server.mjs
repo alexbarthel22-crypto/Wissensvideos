@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 e';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 f';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -599,8 +599,31 @@ function geraeusch(text) {
   }
   setTimeout(fertig, h.ms + 120);
 }
+// Fest eingeplant: Follower feiern (sofort), Melone, muscheltal.de und Folgen-Aufruf. Schiebt sich VOR den Kleinkram,
+// sonst kommt es bei vollem Chat nie dran. Nur Event-Ansagen (Prio 0) gehen vor.
+let letzteEinlage = 0;
+function einschieben() {
+  const jetzt = Date.now(), vor = (text, ersatz = '') => warte.unshift({ text, prio: .5, t: jetzt, ersatz });
+  if (warte[0]?.prio < 1) return;
+  if (followDank.length) {
+    const f = followDank.shift(), roh = String(f.name || '').replace(/^@/, ''), voll = (TEST && klarname(roh)) || roh.replace(/[._]+/g, ' ').trim() || 'Gast'; GESPROCHENE_NAMEN.add(voll);   // voller TikTok-Name; im Probelauf der fertige Vorname
+    vor(satz('followEins', { name: voll }), satz('followOhne'));
+    if (CFG.shelly !== false && jetzt - mjuepZeit > 20000) { mjuepZeit = jetzt; warte.unshift({ text: 'Mjüp-mjüp!', prio: .5, t: jetzt - 1, geraeusch: true }); }
+    return;
+  }
+  if (EV.laeuft() || EV.naechstesIn() <= 14 || jetzt - letzteEinlage < 15000) return;
+  if (CFG.shelly !== false && jetzt > naechsteMelone) {
+    naechsteMelone = jetzt + (300 + Math.random() * 120) * 1000; letzteEinlage = jetzt; sende({ typ: 'melone' });
+    const q = Object.values(S.spieler).filter(p => !p.gesperrt && jetzt - (p.zuletzt || 0) < 240000 && klarname(p.name)), p = q[Math.floor(Math.random() * q.length)];
+    return vor(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), satz('melone'));
+  }
+  if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
+  if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
+}
 function weiter() {
-  if (spricht || !warte.length) return;
+  if (spricht) return;
+  einschieben();
+  if (!warte.length) return;
   if (warte[0].geraeusch) { const w = warte.shift(); spricht = true; sprichtSeit = Date.now(); letzteAnsageZeit = Date.now(); return geraeusch(w.text); }
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
   const { text, prio, ersatz } = warte.shift(); spricht = true; sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
@@ -894,11 +917,8 @@ let naechsteMelone = Date.now() + (240 + Math.random() * 120) * 1000, naechstesN
 function moderiere() {
   const dringend = followDank.length || likeDank.length;     // Dank kommt sofort, Moderation erst nach der Pause
   if (spricht || warte.length || Date.now() - stilleSeit < (dringend ? .8 : (CFG.stimme.pauseSek ?? 1)) * 1000) return;
-  // 1. Follows bedanken
-  if (followDank.length) {
-    const f = followDank.shift(), voll = String(f.name || '').replace(/^@/, '').replace(/[._]+/g, ' ').trim() || 'Gast'; GESPROCHENE_NAMEN.add(voll);   // voller TikTok-Name – als eigener Baustein, der Rest ist gespeichert
-    mjuep(1, 20); return sag(satz('followEins', { name: voll }), 1, satz('followOhne'));
-  }
+  // 1. Follower, Melone, muscheltal.de, Folgen-Aufruf: siehe einschieben()
+  weiter(); if (spricht) return;
   // 1a. Viele Likes von einer Person: bedanken
   likeDank.length = 0; if (false) { const p = null; if (Date.now() - letzterLikeDank >= 60000) { letzterLikeDank = Date.now(); return sag(satz('likeDank', { name: sprechName(p) }), 1); } }
   // 1b. Wer „haus“ geschrieben hat: Kamera fliegt zum Haus (ab und zu, nicht während Events)
@@ -948,13 +968,8 @@ function moderiere() {
   if (EV.laeuft()) return;
   // 3a. Cappys Macken – nur in Sprechpausen, nie im Event oder kurz davor: Melone alle 5–7 Minuten, Niesen selten
   if (CFG.shelly !== false && EV.naechstesIn() > 14) {
-    if (Date.now() > naechsteMelone) { naechsteMelone = Date.now() + (300 + Math.random() * 120) * 1000; const q = Object.values(S.spieler).filter(p => !p.gesperrt && Date.now() - (p.zuletzt || 0) < 240000); const p = q[Math.floor(Math.random() * q.length)]; sende({ typ: 'melone' }); return sag(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), 1); }
     if (Date.now() > naechstesNiesen) { naechstesNiesen = Date.now() + (900 + Math.random() * 300) * 1000; gesundheitBis = Date.now() + 45000; sende({ typ: 'niesen' }); return sag('Hatschi!', 1); }
   }
-  // 3c. Homepage: etwa alle 5 Minuten ein kurzer Hinweis auf muscheltal.de
-  if (Date.now() > naechsteWerbung && EV.naechstesIn() > 16) { naechsteWerbung = Date.now() + (285 + Math.random() * 30) * 1000; sende({ typ: 'werbung' }); return sag(satz('werbung'), 3); }
-  // 3b. Aufruf zum Folgen: alle 2–3 Minuten, abwechslungsreich, nie mit Belohnung
-  if (Date.now() > naechsterFolgeAufruf) { naechsterFolgeAufruf = Date.now() + (120 + Math.random() * 60) * 1000; sende({ typ: 'folgeAufruf' }); return sag(satz('folgeAufruf'), 3); }
   // 4. Ohne Anlass nur: Aufruf zum Liken, Folgen, Teilen (feste Sätze → einmal erzeugt, danach kostenlos aus dem Speicher)
   // Keine wiederkehrenden Aufrufe zum Liken/Folgen/Teilen (TikTok-Regeln: keine repetitiven Aufforderungen)
   // Kamera bleibt lebendig: fliegt ab und zu zu einem Haus oder zur Baustelle – ohne Ansage
