@@ -787,8 +787,28 @@ function drawGym(c,nl){const{x:X,y:_y,cy:Y,W,H,y0,y1,pw}=GYM,t=REDUCED?0:T;c.sav
  /* Geländer mit Lichterkette */c.strokeStyle='#5a3418';c.lineWidth=.8;c.beginPath();c.moveTo(X-pw-1,Y+H-1);c.lineTo(X-W+1,Y+H-1);c.lineTo(X-W+1,Y-H+1);c.lineTo(X+W-1,Y-H+1);c.lineTo(X+W-1,Y+H-1);c.lineTo(X+pw+1,Y+H-1);c.stroke();
  for(let k=-W+1,i=0;k<=W-1;k+=(2*W-2)/16,i++){box(X+k-.6,Y-H-2,1.2,3.5,'#5a3418');if(Math.abs(k)>pw+2){box(X+k-.6,Y+H-4,1.2,4.5,'#5a3418');dot(X+k,Y+H-4.6,.9,['#ffd23f','#ff5c8a','#3fe0ff'][i%3]);}}
  for(const o of gymObjs())gymObj(c,o,t);
+ if(pilatesLaeuft())drawPilates(c,t);
  /* Schild – tief über der Spiegelwand */for(const sx of[-24,22.4])box(X+sx,Y-H-8,1.6,12,'#5a3418');box(X-48,Y-H-18,96,18,'#ff6a2a',4);box(X-46,Y-H-16,92,14,'#1d2a4a',3);txt('BIZEPS-BUCHT',X,Y-H-11.4,6.4,'#fff');txt('FITNESS · Inhaber @sam5961059',X,Y-H-5.2,2.8,'#ffd23f');txt('💪',X-38,Y-H-9,8,'#fff');c.save();c.translate(X+38,Y-H-9);c.scale(-1,1);txt('💪',0,0,7,'#fff');c.restore();
  auGym(c);c.restore();}
+/* 🧘 Pilates-Kurs (22.12.): stündlich Minute 58–59:45, pausiert bei großen Ereignissen */
+function pilatesLaeuft(){if(QP.get('pilates'))return true;if(eventSperre())return false;const n=TNOW(),tz=n-zeitplan(Math.floor(n/3600)).pi;return tz>=0&&tz<105;}
+function drawPilates(c,t){const{x:X,cy:Y}=GYM;c.save();c.lineCap='round';c.lineJoin='round';
+ const strich=(p,w,f)=>{c.strokeStyle=f;c.lineWidth=w;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();};
+ [[-32,14,11],[14,8,23],[14,20,37]].forEach(([dx,dy,seed],k)=>{const L=look(seed),x=X+dx,y=Y+dy+4,u=(Math.sin(t*1.8+k*.5)+1)/2,a=.35+u*1.05,hx=x+10,fx=hx+Math.cos(a)*7,fy=y-Math.sin(a)*7;
+  c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+9,y+1.4,9,1.2,0,0,TAU);c.fill();
+  strich([[hx,y],[fx,fy]],2.1,'#20263a');strich([[hx,y-.6],[fx+.8,fy-.4]],1.7,'#2b3350');c.fillStyle='#f4f4f4';c.beginPath();c.arc(fx+.4,fy-.3,1.1,0,TAU);c.fill();
+  strich([[x+4,y-.3],[hx,y]],3.2,['#e8467c','#2fb3a0','#9b5de5'][k]);strich([[x+5,y-.5],[x+10,y+.6]],1.1,L.skin);
+  c.fillStyle=L.skin;c.beginPath();c.arc(x+2.2,y-1,2,0,TAU);c.fill();c.fillStyle=L.hair;c.beginPath();c.arc(x+1.6,y-1.4,2,Math.PI*.55,Math.PI*1.65);c.fill();});
+ const L={...look(5),sport:true,shoe:'#f4f4f4'};c.save();c.translate(X-4,Y+9);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(0,6.4,3,1,0,0,TAU);c.fill();c.scale(1.5,1.5);person(c,L,0,true,1);c.restore();
+ c.fillStyle='#1d2a4a';c.beginPath();c.roundRect(X-16,Y-10,24,6.4,2);c.fill();c.strokeStyle='#ffb13b';c.lineWidth=.4;c.stroke();gymText(c,'🧘 PILATES',X-4,Y-6.7,3,'#fff',22);c.restore();}
+/* Mitmach-Knopf während des Kurses (in der Bizeps-Bucht) + Sticker */
+let PILMELD=0;
+function mkPilates(){let b=$('mkpil');const an=WK.on&&KOKV.open&&pilatesLaeuft(),dx=WK.x-GYM.x,f=WK.y+4.4-GYM.cy,da=an&&Math.abs(dx)<=GYM.W&&Math.abs(f)<=GYM.H+2;
+ if(an&&PILMELD!==Math.floor(TNOW()/3600)){PILMELD=Math.floor(TNOW()/3600);mkToast('🧘 Jetzt Pilates in der Bizeps-Bucht!');}
+ if(!da){if(b)b.remove();return;}if(b)return;b=document.createElement('button');b.id='mkpil';b.type='button';b.className='qact';
+ b.innerHTML='<b>🧘 Pilates mitmachen</b><span>'+(stkHab().includes('pilates')?'Schön, dass du wieder dabei bist':'Hol dir den Pilates-Sticker')+'</span>';$('walkui').prepend(b);
+ b.onclick=async()=>{if(!mitmachen('🧘','Pilates'))return;if(stkHab().includes('pilates')){mkToast('🧘 Einatmen … ausatmen … stark!');return;}b.disabled=true;const r=await mk('sticker',{id:'pilates'});b.disabled=false;
+  if(!r||!r.ok){mkToast(r&&r.grund==='zeit'?'Der Kurs ist gerade vorbei – nächste Stunde wieder!':'Hat nicht geklappt – bitte nochmal tippen.');return;}MK.d.sticker=r.sticker;const i=STK.findIndex(s=>s[0]==='pilates');popup('<div class="stkpop">'+stkKarte(STK[i],true,i)+'</div><h2>Neuer Sticker!</h2><p>Du warst beim Pilates in der Bizeps-Bucht 🧘</p>');};}
 function auGym(c){const ax=GYM.x-18,ay=GYM.cy+GYM.H-12;c.save();c.strokeStyle='#8a5a2b';c.lineWidth=.6;c.beginPath();c.moveTo(ax-4,ay+5);c.lineTo(ax,ay-3);c.lineTo(ax+4,ay+5);c.stroke();c.fillStyle='#1d2a4a';c.beginPath();c.roundRect(ax-6,ay-4.6,12,8,.8);c.fill();c.strokeStyle='#ffb13b';c.lineWidth=.35;c.stroke();gymText(c,'HEUTE:',ax,ay-2.9,1.7,'#ffd23f',10.4);gymText(c,'Beintag 🦵',ax,ay-.7,2,'#fff',10.4);gymText(c,'keine Ausreden',ax,ay+1.7,1.3,'#cfe0ff',10.4);c.restore();}
 function gymGlow(glow,nl){for(const sx of[-GYM.W+3,GYM.W-3])for(const sy of[-GYM.H+2,GYM.H-3])glow(GYM.x+sx,GYM.cy+sy,9,'255,190,110',.55*nl);glow(GYM.x,GYM.cy-GYM.H-9,28,'255,150,80',.35*nl);}
 // Coco Bay: Küstenstreifen ganz im Süden – vom Weg bis ans Wasser (Ursprung = Oberkante am Weg)
@@ -2330,7 +2350,7 @@ for(let k=0;k<10;k++){const an=k/10*TAU;for(const r of[0,9,16])if(canWalk(x+Math
 function eventSperre(){try{if(termin()==='feuerwerk')return'feuerwerk';if(sturmJetzt())return'sturm';if(regenbogenDa())return'regenbogen';if(mondDa())return'vollmond';}catch(e){}return null;}
 // ⏱️ Gemeinsamer Zeitplan je Stunde: zeitlich begrenzte Muschel-Events (Wal, Schildkröte, Flaschenpost, Sternschnuppe)
 // liegen nie gleichzeitig – jedes bekommt ein eigenes Zeitfenster mit mindestens 20 s Abstand zum nächsten (für alle Besucher gleich)
-const ZPC=new Map();function zeitplan(h){if(ZPC.has(h))return ZPC.get(h);const I=[],P={},belegt=[],ABST=20;{const rs=100+Math.floor(hash(h,77)*3200);belegt.push([rs,rs+142]);P.rg=h*3600+rs;}/* Regatta: fester, dem Server bekannter Startplatz */
+const ZPC=new Map();function zeitplan(h){if(ZPC.has(h))return ZPC.get(h);const I=[],P={},belegt=[],ABST=20;{const rs=100+Math.floor(hash(h,77)*3200);belegt.push([rs,rs+142]);P.rg=h*3600+rs;}belegt.push([3480,3585]);P.pi=h*3600+3480;/* 🧘 Pilates: stündlich ab Minute 58 *//* Regatta: fester, dem Server bekannter Startplatz */
  for(let k=0;k<2;k++)I.push(['f'+k,k*1800+60,k*1800+1560,180]);
  for(const i of[0,1])for(let k=0;k<3;k++)I.push(['s'+i+'-'+k,k*1200+30,k*1200+1110,60]);
  for(const i of[0,1])for(let k=0;k<3;k++)I.push(['w'+i+'-'+k,k*1200+60,k*1200+1020,60]);
@@ -2763,9 +2783,9 @@ function klopfMeldung(L,n=0){const frei=$('pg').hidden&&(!MK.d||!MK.d.serie||MK.
 const STK=[['palast','🏰','Muschelpalast','#e8467c',0],['doener','🥙','Dönerbude','#e8433c',0],['bar','🍹','Strandbar','#0fa3a8',0],['villa','🏖️','Strandvilla','#f4a51c',0],['acai','🫐','Açaí-Stand','#7a3a8c',0],['werkstatt','🛵','Werkstatt','#2f5f9f',0],['baeckerei','🥐','Bäckerei','#e27d95',0],['nagel','💅','Ocean Nails','#4fc3dc',0],['markt','🛒','Meerkauf','#1f7ad8',0],['kiosk','🍦','Kiosk Kunterbunt','#2fc0c8',0],['boba','🧋','Boba Beach','#c98a45',0],['pizza','🍕','Porto Pizza','#d9442f',0],['tierheim','🐾','Tierheim Pfotenkuss','#c2643a',0],['hotel','🏨','Hotel Sandkorn','#1f8f9a',0],
  ['sandburg','🏰','Sandburg','#d9a84a',0],['angeln','🎣','Angelsteg','#3a7ab8',0],
  ['cocobay','🍹','Coco Bay','#ff8a3c',1],['kokosbad','🏊','Kokos-Bad','#3fa0e8',1],['coast','👗','Coast & Cotton','#c86a4a',1],['kokos','🪩','KOK(O)S','#9b5de5',1],['cococare','🌸','CocoCare','#5fc8a8',1],['katzencafe','🐱','Café Miau','#a8683a',1],['friseur','💇','Föhn & Flut','#e8467c',1],['matcha','🍵','Matcha Café','#5fa83a',1],['gym','💪','Bizeps-Bucht','#e8622f',1],['sunkenpearl','🫧','Sunken Pearl','#2a7a9a',1],['angeln_kokos','🎣','Kokos-Angelsteg','#c8782a',1],['angeln_sp','🪝','Tiefsee-Angelsteg','#1f5f88',1],['angeln_wb','🌳','Weltenbaum-Angelsteg','#2e8a5a',1],['dach','🏙️','Dachterrasse','#2a7a9a',7],['gaming','🕹️','Game Lagoon','#ff3dbe',1],['feuer','🔥','Lagerfeuer','#ff7a1c',1],['gpearl','💎','Golden Pearl','#d4a017',1],['anleger','⚓','Kokos-Anleger','#8a5a2b',1],
- ['ev_wochenmarkt','🍎','Wochenmarkt','#3f9b45',2],['ev_flohmarkt','🧺','Flohmarkt','#f4a51c',2],['ev_konzert','🎵','Konzert der Muschelband','#e8467c',2],['ev_feuerwerk','🎆','Feuerwerk','#5a3fd0',2],['ev_kino','🎬','Freiluftkino','#3a2a6a',3],['ev_quiz','🧠','Muschel-Quizabend','#6a4fd0',2],['ev_sunset','🍹','Sunset-Party Coco Bay','#ff8a3c',7],['ev_yoga','🧘','Beach-Yoga','#2fb3a0',7],['ev_turnier','🕹️','Game-Lagoon-Turnier','#ff3dbe',7],['ev_clubnacht','🪩','Club-Nacht KOK(O)S','#7a2fd0',7],['ev_palastfest','🎉','Palast-Fest','#d9a63a',2],
+ ['ev_wochenmarkt','🍎','Wochenmarkt','#3f9b45',2],['ev_flohmarkt','🧺','Flohmarkt','#f4a51c',2],['ev_konzert','🎵','Konzert der Muschelband','#e8467c',2],['ev_feuerwerk','🎆','Feuerwerk','#5a3fd0',2],['ev_kino','🎬','Freiluftkino','#3a2a6a',3],['ev_quiz','🧠','Muschel-Quizabend','#6a4fd0',2],['ev_sunset','🍹','Sunset-Party Coco Bay','#ff8a3c',7],['ev_yoga','🧘','Beach-Yoga','#2fb3a0',7],['ev_turnier','🕹️','Game-Lagoon-Turnier','#ff3dbe',7],['pilates','🧘','Pilates','#ff6a2a',7],['ev_clubnacht','🪩','Club-Nacht KOK(O)S','#7a2fd0',7],['ev_palastfest','🎉','Palast-Fest','#d9a63a',2],
  ['seestern','⛴️','Fähre „Seestern“','#2f7fc0',4],['geheimtuer','🗝️','Geheime Kammer','#8a6a2a',5],['advent','🎄','Winter-Herz','#c0262d',6]];/* Typ 6: nur bis 23.1. auf Winter-Herz *//* Typ 5: geheim (Geheimtür im Muschelpalast) *//* Typ 4: gibt es bei der ersten Fahrt mit der Fähre */
-const STKEV={ev_wochenmarkt:'Mi 6–12 Uhr',ev_flohmarkt:'Sa 10–18 Uhr',ev_konzert:'So 16–19 Uhr',ev_feuerwerk:'Fr 20:00–20:30 Uhr',ev_kino:'Fr+Sa 20:30–22:30',ev_quiz:'Di 19–20 Uhr',ev_sunset:'Do 18–21 Uhr (Kokos-Küste)',ev_yoga:'Sa 7–8 Uhr (Kokos-Küste)',ev_turnier:'So 14–17 Uhr (Kokos-Küste)',ev_clubnacht:'Fr 22–2 Uhr (Kokos-Küste)',ev_palastfest:'beim Palast-Fest (Uhrzeit in den News)'};
+const STKEV={ev_wochenmarkt:'Mi 6–12 Uhr',ev_flohmarkt:'Sa 10–18 Uhr',ev_konzert:'So 16–19 Uhr',ev_feuerwerk:'Fr 20:00–20:30 Uhr',ev_kino:'Fr+Sa 20:30–22:30',ev_quiz:'Di 19–20 Uhr',ev_sunset:'Do 18–21 Uhr (Kokos-Küste)',ev_yoga:'Sa 7–8 Uhr (Kokos-Küste)',pilates:'stündlich ab Minute 58 in der Bizeps-Bucht',ev_turnier:'So 14–17 Uhr (Kokos-Küste)',ev_clubnacht:'Fr 22–2 Uhr (Kokos-Küste)',ev_palastfest:'beim Palast-Fest (Uhrzeit in den News)'};
 const stkHab=()=>((MK.d&&MK.d.sticker)||[]).filter(id=>id!=='yacht');/* Yacht-Sticker ist entfallen */
 function stkKarte([id,em,name,col,isl],hab,i){const r=((hash(i,77)-.5)*16).toFixed(1);return hab?'<div class="stk" data-stk="'+id+'" role="button" tabindex="0" title="'+esc(name)+'"><i style="--c:'+col+';--r:'+r+'deg">'+em+'</i><b>'+esc(name)+'</b></div>':'<div class="stk leer" data-stk="'+id+'" role="button" tabindex="0"><i style="--r:'+r+'deg">?</i><b>'+(isl===7?'Sunken Pearl':isl===6?'Winter-Herz':isl===5?'🤫 Geheim':isl===4?'Fähre':isl===2?'Muschelplatz':isl===3?'Kokos-Küste':isl?'Kokos-Küste':'Haupt-Insel')+'</b>'+(isl>=2&&STKEV[id]?'<b class="stkzeit">'+STKEV[id]+'</b>':'')+'</div>';}
 // Sticker antippen: groß ansehen (gesammelt) bzw. Hinweis, wo es ihn gibt
@@ -2784,7 +2804,7 @@ $('stkbtn').onclick=()=>stickerSeite();setTimeout(()=>{try{shopKnopf();}catch(e)
 function stkAlbum(){const H=stkHab();return'<div class="mkbox" id="mkstk"><h3>🧩 Sticker-Album <span class="stkn">'+H.length+'/'+STK.length+'</span></h3><div class="stkg">'+STK.map((s,i)=>stkKarte(s,H.includes(s[0]),i)).join('')+'</div><p class="cft">Entdecke beim Erkunden alle Orte von Muschel-Tal – jeder Ort hat einen Sticker. Event-Sticker gibt es nur, wenn du während des Events dabei bist – auf dem Muschelplatz, im Freiluftkino oder auf der Kokos-Küste.</p></div>';}
 document.addEventListener('visibilitychange',()=>{const t=$('stktoast');if(t&&!document.hidden)setTimeout(()=>t.classList.remove('an'),1200);});
 /* 1.12.: Sticker gibt es, sobald man das Gelände eines Ortes betritt (nicht erst an der Theke) */
-const STKK=()=>({kokosbad:KBAD,coast:KMODE,kokos:KCLUB,cococare:KDROG,gaming:KGAME,katzencafe:KCAT,friseur:KFRIS,matcha:KMAT,gym:GYM}),STKKI={kiosk:'ko',boba:'bo',pizza:'po'};
+const STKK=()=>({kokosbad:KBAD,coast:KMODE,kokos:KCLUB,cococare:KDROG,gaming:KGAME,katzencafe:KCAT,friseur:KFRIS,matcha:KMAT,gym:GYM,pilates:GYM}),STKKI={kiosk:'ko',boba:'bo',pizza:'po'};
 const STKZC=new Map();/* ⚡ Zielpunkte der Orte ändern sich nicht – 30 s merken statt alle 0,7 s neu suchen */
 function stkDrin(id){const x=WK.x,y=WK.y;let z=null;const zc=STKZC.get(id),jetzt=performance.now();if(zc&&jetzt-zc.t<30000)z=zc.z;else{try{z=mkZiel2(id);}catch(e){}STKZC.set(id,{z,t:jetzt});}
  const g=(z&&z.g)||GEB.find(q=>q.typ===id);if(g&&g.x0!=null)return x>g.x0&&x<g.x1&&y>g.y0+4&&y<g.y1+4;/* 15.12.: nur auf dem Gelände – nicht vom Weg hinter oder neben dem Grundstück */
@@ -5792,7 +5812,7 @@ function gebSign(c,g){const ink='#2a1b12';
 // Schild-Rechteck (lokal) je Gebäude, für Verdeckung der eigenen Figur
 function doenerMenu(c){/* 16.12.: Preisschild „2 €“ entfernt */}
 // Erste Amtshandlung der Bürgermeisterin (17.11.): Döner nur noch 2 € – Stern am Ladenschild
-function doenerStern(c){const bx=1.4,by=-32.6,r=4.4;c.save();c.fillStyle='#e8433c';c.beginPath();for(let i=0;i<24;i++){const an=i/24*TAU-Math.PI/2,rr=i%2?r*.78:r;c.lineTo(bx+Math.cos(an)*rr,by+Math.sin(an)*rr);}c.closePath();c.fill();c.strokeStyle='#2a1b12';c.lineWidth=.45;c.stroke();c.fillStyle='#fff';c.textAlign='center';c.font='900 1.05px '+FONT;c.fillText('NUR',bx,by-1.1);c.font='900 2.5px '+FONT;c.fillText('2 €',bx,by+1.6);c.restore();}
+function doenerStern(c){/* 22.12.: „NUR 2 €“-Stern am Schild entfernt */}
 // Figur hinter der Döner-Menütafel: Tafel wird über ihr nachgezeichnet
 function doenerFront(c,x,y,tn){if(S*cam.z<=6)return;for(const g of GEB){if(g.typ!=='doener')continue;const lx=x-g.cx,ly=y-g.cy;if(lx>7.5&&lx<23.5&&ly<-3.2&&ly>-22)tintDraw(c,tn,g.cx+10,g.cy-18,g.cx+21,g.cy-2,o=>{o.save();o.translate(g.cx,g.cy);doenerMenu(o);o.restore();});}}
 // Team-Plakette: hängt an zwei Schnüren direkt unter dem Ladenschild, kleine Namensschilder in Ladenfarbe (Leitung zuerst mit ⭐)
@@ -7932,7 +7952,7 @@ const bmWer=()=>PEOPLE.find(p=>/bürgermeister/i.test(p.beruf||''))||null;
 const MKQ={
  gym:{ic:'💪',t:'<b>NEU:</b> Trainiere im neuen Gym <b>Bizeps-Bucht</b>',ort:'Bizeps-Bucht',hint:'Über den Steg in der Nordbucht der Kokos-Küste ins neue Gym gehen',btn:'💪 Gewichte stemmen',em:['💪','🏋️','🔥','💦','🥤']},
  acai:{ic:'🫐',t:'Açaí-Bowl holen',ort:'Açaí-Stand',hint:'An die Theke vom Açaí-Stand gehen',btn:'🫐 Açaí-Bowl mitnehmen',em:['🫐','🍓','💜','🍌','🫐']},
- doener:{ic:'🥙',t:'Hol dir einen Döner für nur 2 €',ort:'Dönerbude',hint:'An die Theke der Dönerbude gehen',btn:'🥙 Döner für 2 € mit alles',em:['🥙','🌶️','🧅','🍅','🥙']},
+ doener:{ic:'🥙',t:'Hol dir einen Döner mit alles',ort:'Dönerbude',hint:'An die Theke der Dönerbude gehen',btn:'🥙 Döner mit alles',em:['🥙','🌶️','🧅','🍅','🥙']},
  baeckerei:{ic:'🥐',t:'Zimtschnecken holen',ort:'Bäckerei',hint:'An die Theke der Bäckerei gehen',btn:'🥐 Berühmte Zimtschnecken mitnehmen',em:['🥐','🥨','🤍','🧁','🍞']},
  nagel:{ic:'💅',t:'Lass dir deine Nägel bei Ocean Nails machen',ort:'Ocean Nails',hint:'An einen der beiden Maniküre-Tische bei Ocean Nails gehen',btn:'💅 Nägel machen lassen',em:['💅','✨','🐚','💖','✨']},
  bar:{ic:'🍹',t:'Einen „Dirty Muschel“ an der Bar trinken',ort:'Strandbar',hint:'An die Bar der Strandbar gehen',btn:'🍹 Einen „Dirty Muschel“ trinken',em:['🍹','🌴','🐚','🍍','🍹']},
@@ -8160,7 +8180,7 @@ function mkOver(){const c=ctx;if(MK.fx){const F=MK.fx,t=(performance.now()-F.t0)
   else{const k=(u-.82)/.18;c.globalAlpha=1-k;c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=.25;for(let q=0;q<7;q++){const a=q/7*TAU,r1=r*(.9+k*.8),r2=r*(1.2+k*1.3);c.beginPath();c.moveTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);c.lineTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2);c.stroke();}}});c.restore();}}
  if(MK.bub){const B=MK.bub,t=(performance.now()-B.t0)/1000;const L=TAPS.find(x=>x[2]===B.p);if(t>1.8||!L)MK.bub=null;else{c.save();world(c);c.globalAlpha=Math.min(1,(1.8-t)*4);const x=L[0]+1.2,y=L[1]-10.5;c.font='900 2.6px '+FONT;const w=c.measureText('Danke! 🤍').width+3.4;c.fillStyle='#fff';c.strokeStyle='#2a1b12';c.lineWidth=.35;c.beginPath();c.roundRect(x-1,y-4.2,w,4.6,2.2);c.fill();c.stroke();
   c.beginPath();c.moveTo(x+.4,y+.3);c.lineTo(L[0]+.2,L[1]-7.2);c.lineTo(x+2.6,y+.3);c.closePath();c.fill();c.stroke();c.fillStyle='#fff';c.fillRect(x+.5,y-.3,2,.8);c.fillStyle='#2a1b12';c.textAlign='left';c.fillText('Danke! 🤍',x+.7,y-1.1);c.restore();}}}
-setInterval(()=>{if(!WK.on){const b=$('mkact');if(b)b.remove();const s=$('mkshake');if(s)s.remove();return;}mkNahe();mkHinUpd();mkShellCheck();mkShake();},250);
+setInterval(()=>{if(!WK.on){const b=$('mkact');if(b)b.remove();const s=$('mkshake');if(s)s.remove();const pl=$('mkpil');if(pl)pl.remove();return;}mkNahe();mkHinUpd();mkShellCheck();mkShake();mkPilates();},250);
 
 // ---------- Anbindung an bestehende Abläufe ----------
 {const _zp=zeigePass;zeigePass=function(p,third,walk){_zp(p,third,walk);mkPass(p,third,walk);if(walk)mkTipp(p,walk);};}
