@@ -7895,18 +7895,17 @@ function mkJobPop(){const me=mkMe(),J=mkJob(me);if(!me||!J||!me.ort)return false
 function mkLoginCheck(force,n){const me=mkMe();if(me&&MK.d&&$('pg').hidden){try{if(mkJobPop()){setTimeout(()=>mkLoginCheck(false,1),2500);return;}}catch(e){}}if(!me||!MK.d||!MK.d.serie||MK.d.serie.abgeholt)return;if(!force&&!$('pg').hidden){if((n|0)<60)setTimeout(()=>mkLoginCheck(false,(n|0)+1),2000);return;}/* nicht über ein offenes Fenster legen */const k='mt-login-pop-'+mkTag();try{if(!force&&sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}mkLoginPop();}
 const morgenBox=(betrag,z)=>'<div class="morgen"><div class="mo1">⏰ Komm morgen wieder!</div><div class="mo2">+'+(betrag+z)+' Muschel-Taler</div>'+(z?'<div class="mo3">inkl. '+z+' Job-Zuschlag</div>':'')+'</div>';
 /* 🤗 22.12.: Willkommen zurück (mind. 2 Tage weg) */
-function zurueckPop(me,d,tot){const Z=(i,a,b)=>'<div style="display:flex;gap:10px;align-items:center;background:#fff;border:2.5px solid #2a1b12;border-radius:14px;padding:8px 12px;text-align:left"><span style="font-size:24px">'+i+'</span><span style="line-height:1.25"><b>'+a+'</b><br><small>'+b+'</small></span></div>';
+function zurueckPop(me,d){const Z=(i,a,b)=>'<div style="display:flex;gap:10px;align-items:center;background:#fff;border:2.5px solid #2a1b12;border-radius:14px;padding:8px 12px;text-align:left"><span style="font-size:24px">'+i+'</span><span style="line-height:1.25"><b>'+a+'</b><br><small>'+b+'</small></span></div>';
  popup('<div class="big">🤗</div><h2 style="font-size:23px">Schön, dass du wieder da bist!</h2><p style="margin:4px 0 10px">Wir haben dich vermisst, <b>'+esc(me.name)+'</b>.</p>'
   +'<div style="background:linear-gradient(160deg,#ffe38a,#ffb13b);border:3px solid #2a1b12;border-radius:18px;padding:10px;margin-bottom:10px;font-weight:900"><div style="font-size:34px">🎁 +10</div>Muschel-Taler Willkommensgeschenk</div>'
   +'<p style="margin:0 0 6px;font-weight:800">Ab morgen wieder täglich vorbeischauen:</p><div style="display:grid;gap:6px;margin-bottom:12px">'+Z('🔥','Login-Serie','Jeden Tag mehr Muschel-Taler')+Z('🏡','Dein Zuhause','Hütte & Look gestalten')+Z('🎣','Angel Fieber','Alle angeln gemeinsam')+'</div>'
-  +'<p style="margin:0 0 6px;font-weight:900">🎁 10 Geschenk + 🐚 '+(tot-10)+' Login-Bonus = '+tot+'</p><button class="lbtn wob" type="button" id="mklogin">'+tot+' Muschel-Taler abholen</button>');
- $('mklogin').onclick=async()=>{const b=$('mklogin');b.disabled=true;b.textContent='⏳ Wird gutgeschrieben …';const r=await mk('login');
-  if(!r||(!r.ok&&!r.schon)){b.disabled=false;b.textContent='Bitte nochmal versuchen';return;}
-  d.stand=(d.stand||0)+(r.ok?r.summe:0);d.serie={...d.serie,abgeholt:true,zurueck:0};mkAktuell();setTimeout(()=>mkStand().then(mkAktuell),1500);
-  popup('<div class="big">🌞</div><h2>Bis morgen!</h2><p>Deine Login-Serie läuft wieder.</p>');};}
+  +'<button class="lbtn wob" type="button" id="mklogin">10 Muschel-Taler abholen</button>');
+ $('mklogin').onclick=async()=>{const b=$('mklogin');b.disabled=true;b.textContent='⏳ Wird gutgeschrieben …';const r=await mk('zurueck');
+  if(!r){b.disabled=false;b.textContent='Bitte nochmal versuchen';return;}
+  d.stand=(d.stand||0)+(r.summe||0);d.serie={...d.serie,zurueck:0};mkAktuell();mkLoginPop();/* danach wie gehabt: Login-Serie */};}
 function mkLoginPop(){const me=mkMe(),d=MK.d;if(!me||!d)return;const s=d.serie,J=mkJob(me),z=J?J.z:0,tot=s.betrag+z;
  if(s.abgeholt){popup('<div class="big">✅</div><h2>Heute schon abgeholt</h2>'+morgenBox(SERIE[s.tag%7],z));return;}
- if(s.zurueck){zurueckPop(me,d,tot+(s.treue||0)+s.zurueck);return;}
+ if(s.zurueck){zurueckPop(me,d);return;}
  const cells=SERIE.map((m,i)=>{const t=i+1,cls=t<s.tag?'done':t===s.tag?'heute':'zu';return'<div class="ld '+cls+(t===7?' big':'')+'"><div class="t">TAG '+t+'</div><div class="s">'+(t===7?'🎁':'<span class="mtc"></span>')+'</div><div class="m">'+m+'</div></div>';}).join('')+'<div class="ld zu" style="border-style:dashed;background:transparent"><div class="t">DANN</div><div class="s">🔁</div><div class="m" style="font-size:10px">von vorn</div></div>';
  popup('<div class="big">'+(s.tag===7?'😎':s.tag===1?'🐚':'🔥')+'</div><h2 style="font-size:21px">'+SERIE_TX[s.tag-1]+'</h2><p style="margin:2px 0 0"><span class="lstreak">'+esc(me.name)+' · 🔥 '+s.tag+(s.tag===1?' Tag':' Tage')+' in Folge</span></p><div class="ls">'+cells+'</div>'
   +'<div class="sum"><div><span>🐚 Tag '+s.tag+'</span><b>+'+s.betrag+'</b></div>'+(J?'<div class="job"><span>'+J.em+' Job-Zuschlag ('+esc(J.n)+')</span><b>+'+z+'</b></div>':'<div class="job0"><span>💼 Job-Zuschlag</span><b>+0</b></div>')+'<div class="tot"><span>Heute</span><b>'+tot+'&nbsp;🐚</b></div></div>'
