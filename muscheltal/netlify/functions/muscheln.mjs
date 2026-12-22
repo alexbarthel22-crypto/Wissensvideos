@@ -7,7 +7,7 @@ import { JOBS, PALASTFEST, WOCHENZIELE } from "../lib/jobs.mjs";
 const berlinMs = (t) => { const g = Date.parse(t + ":00Z"); if (!isFinite(g)) return NaN; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(g)).map(x => [x.type, x.value])); const als = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); return g - (als - g); };
 function festStartStr(P,n){if(P.start)return P.start;const w=P.woechentlich;if(!w)return null;const ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date(n)),b=Date.parse(ymd+'T00:00:00Z');for(let d=-1;d<8;d++){const t=new Date(b+d*864e5);if(t.getUTCDay()!==w.tag)continue;const s=t.toISOString().slice(0,10)+'T'+w.zeit;if(berlinMs(s)+(P.dauer||60)*60000>n)return s;}return null;}/* 7.12.: wöchentlich (insel.json → palastfest.woechentlich {tag: 0=So…1=Mo, zeit}) */
 const festJetzt = () => { const P = PALASTFEST || {}, n = Date.now(), st = festStartStr(P, n); if (!st) return false; const s = berlinMs(st); return n >= s && n < s + (P.dauer || 60) * 60000; };
-import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, UMBENANNT, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
+import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, UMBENANNT, NEUAB, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
 import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
 import { UMZUG } from "../lib/umzug.mjs";
@@ -165,13 +165,49 @@ async function reuseInfo(store, nm, B) {// 17.12.: jede Angelstelle hat ihre eig
 // Tageswerte je Person: x/fpt/<tag>/<name>; vergangene Tage werden zu x/fpday/<tag> = {name: punkte} zusammengefasst.
 const FORSCH_STUFEN = [15000, 40000, 90000, 180000], FORSCH_MAX = 100;
 // 20.12.: Erfolge für Gemeinschaft + Forschen (Starthilfe, Baumgießer, Rundum-Forscher)
-const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 5, GIESSER2: 10, GIESSER3: 15, FORSCHALL: 5 };
+const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 5, GIESSER2: 10, GIESSER3: 15, FORSCHALL: 5,
+  // 22.12.: Gemeinschafts-Erfolge
+  BEGRUESS: 5, PATE1: 5, PATE2: 5, PATE3: 5, WECKRUF: 10, GUTNACHBAR: 5, GEGENLIEBE: 5, BUMMLER1: 5, BUMMLER2: 5, BUMMLER3: 5, BUMMLER4: 5, BUMMLER5: 5, TAUSCH: 5, VOLLHAUS: 10, GIESSBANDE: 10 };
 async function erfFuer(store, name, id) {
   const es = getStore("erfolge"), pre = "e/" + name + "/" + id + "/";
   if ((await es.list({ prefix: pre })).blobs.length) return false;
   await es.set(pre + Date.now(), "1");
   const b = ERFW_NEU[id] ?? 10; if (b > 0) await store.set("b/" + name + "/erf/" + id + "/" + b, String(Date.now()));
   return true;
+}
+// Erfolg an jemand anderen vergeben und beim nächsten Besuch melden
+async function erfMeld(store, name, id) { if (!(await erfFuer(store, name, id))) return false; await store.set("x/erfmeld/" + name + "/" + id, "1"); return true; }
+const NEU_H = 48 * 3600e3, istNeu = (n, t = Date.now()) => !!NEUAB[n] && t >= NEUAB[n] - 3600e3 && t < NEUAB[n] + NEU_H;// „neu“ = bis 48 h nach dem Einzug
+// 🔄 Tauschfreunde: beide haben sich heute etwas geschenkt (Muschel-Taler oder Gebäck); nm hat gerade an „an“ verschenkt
+async function tausch(store, nm, an, heute) {
+  const zurueck = (await liste(store, "b/" + nm + "/geschenk_in/" + heute + "-" + an + "/")).length || await store.get("x/paketlog/" + an + "/" + heute + "/" + nm);
+  if (!zurueck) return false;
+  await erfMeld(store, an, "TAUSCH"); return erfFuer(store, nm, "TAUSCH");
+}
+// ⏰ Weckruf: an jemanden verschenkt, dessen letzter Login mind. 5 Tage her ist → Merker; eingelöst, wenn er wieder einloggt
+async function weckMerken(store, nm, an, heute) {
+  const L = (await buch(store, an)).filter(e => e.art === "login").map(e => e.id.slice(0, 10)).sort().pop();
+  if (L && Date.parse(heute) - Date.parse(L) >= 5 * 864e5) await store.set("x/weck/" + an + "/" + nm, String(Date.now()));
+}
+// 💧 Gießkannen-Bande: 25 verschiedene Bewohner gießen innerhalb von 24 Stunden → genau diese bekommen den Erfolg
+async function giessBande(store, nm, heute) {
+  const ab = Date.now() - 24 * 3600e3, W = new Set(), pg = "x/giess/" + gestern(heute) + "/", ph = "x/giess/" + heute + "/";
+  for (const k of await liste(store, ph)) W.add(k.slice(ph.length));
+  await Promise.all((await liste(store, pg)).map(async k => { if (Number(await store.get(k)) >= ab) W.add(k.slice(pg.length)); }));
+  W.delete("test.muschel"); if (W.size < 25) return false;
+  const hat = new Set((await liste(store, "x/giessbande/")).map(k => k.slice(13))); let ich = false;
+  await Promise.all([...W].filter(n => !hat.has(n)).map(async n => {
+    const neu = n === nm ? (ich = await erfFuer(store, n, "GIESSBANDE")) : await erfMeld(store, n, "GIESSBANDE");
+    await store.set("x/giessbande/" + n, neu ? "1" : "0");
+  }));
+  return ich;
+}
+// Event-Zeiten (Berlin) – für Event-Sticker und „Volles Haus“
+function evAktiv(ev) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const h = +p.hour + p.minute / 60, wd = p.weekday;
+  const aktiv = { wochenmarkt: wd === "Wed" && h >= 6 && h < 12, flohmarkt: wd === "Sat" && h >= 10 && h < 18, konzert: wd === "Sun" && h >= 16 && h < 19, feuerwerk: wd === "Fri" && h >= 20 && h < 20.25, kino: (wd === "Fri" || wd === "Sat") && h >= 20.5 && h < 22.5, quiz: wd === "Tue" && h >= 19 && h < 20, sunset: wd === "Thu" && h >= 18 && h < 21, yoga: wd === "Sat" && h >= 7 && h < 8, pilates: wd === "Sun" && h >= 10 && h < 11.5, turnier: wd === "Sun" && h >= 14 && h < 17, clubnacht: (wd === "Fri" && h >= 22) || (wd === "Sat" && h < 2), palastfest: festJetzt() };// 23.11.: Kino ab 20:30 (nach dem 30-Min.-Feuerwerk)
+  return process.env.EV_TEST === "1" ? ev in aktiv : !!aktiv[ev];
 }
 // Starthilfe: Ein eingeladener Freund hat seine erste Aufgabe erledigt → der Einladende bekommt Stufe 1 (1 Freund), 2 (3), 3 (10)
 async function starthilfe(store, nm) {
@@ -797,7 +833,7 @@ export default async (req) => {
   const erfGib = async (k) => {
     const es = getStore("erfolge"), pre = "e/" + nm + "/" + k + "/";
     if ((await es.list({ prefix: pre })).blobs.length) return false;
-    await es.set(pre + Date.now(), "1"); await setze("erf", k, ERFW[k] ?? 10); return true;
+    await es.set(pre + Date.now(), "1"); await setze("erf", k, ERFW[k] ?? ERFW_NEU[k] ?? 10); return true;
   };
   const berlinStunde = () => Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
   const J = job(nm);
@@ -870,6 +906,14 @@ export default async (req) => {
         neu.push(k);
       }
     }
+    if (ok) try {// 22.12.: Weckruf (Schenker weckt Abwesenden) + Pate (begrüßter Neuling schafft 7 Tage am Stück)
+      for (const k of await liste(store, "x/weck/" + nm + "/")) { await erfMeld(store, k.split("/")[3], "WECKRUF"); await store.delete(k); }
+      if (neu.includes("TAG7")) for (const k of await liste(store, "x/gruss/" + nm + "/")) {
+        const g = k.split("/")[3]; await store.set("x/pate/" + g + "/" + nm, "1");
+        const n = (await liste(store, "x/pate/" + g + "/")).length;
+        for (const [z, id] of [[1, "PATE1"], [3, "PATE2"], [5, "PATE3"]]) if (n >= z) await erfMeld(store, g, id);
+      }
+    } catch (e) {}
     if (await nachbarErf(store, nm)) neu.push("NACHBAR");
     if (await liveErf(store, nm)) neu.push("LIVE");
     return json({ ok, tag: s.tag, betrag: s.betrag, treue: s.treue, job: J, summe: sum, neu });
@@ -1082,6 +1126,7 @@ export default async (req) => {
       await store.set("x/giesstage/" + nm + "/" + heute, "1");
       const tage = (await store.list({ prefix: "x/giesstage/" + nm + "/" })).blobs.length;
       for (const [g, id] of [[3, "GIESSER1"], [7, "GIESSER2"], [14, "GIESSER3"]]) if (tage >= g && await erfFuer(store, nm, id)) erfNeu.push(id);
+      if (nm !== "test.muschel" && await giessBande(store, nm, heute)) erfNeu.push("GIESSBANDE");
     } catch (e) {}
     const B = await buch(store, nm);
     return json({ ok, grund: ok ? null : "heute", betrag: ok ? 4 : 0, stand: B.reduce((s, e) => s + e.a, 0) + erfNeu.reduce((t, id) => t + (ERFW_NEU[id] || 0), 0), wb: await wbInfo(store, nm), erfNeu });
@@ -1127,7 +1172,7 @@ export default async (req) => {
         await store.set("x/paketlog/" + nm + "/" + heute + "/" + an, "1");
         await store.set("x/paket/" + an + "/" + Date.now() + "-" + nm, JSON.stringify({ s: it.s, von: nm, t: Date.now() }));
         /* 16.12.: Erfolge „Gebäckbote I–V“ – 1/3/5/10/25 Mal Gebäck verschenkt */
-        const erfNeu = []; try { const n = (await liste(store, "x/paketlog/" + nm + "/")).length; for (const [g, id] of [[1, "GEBBOTE1"], [3, "GEBBOTE3"], [5, "GEBBOTE5"], [10, "GEBBOTE10"], [25, "GEBBOTE25"]]) if (n >= g && (await erfGib(id))) erfNeu.push(id); } catch (e) {}
+        const erfNeu = []; try { const n = (await liste(store, "x/paketlog/" + nm + "/")).length; for (const [g, id] of [[1, "GEBBOTE1"], [3, "GEBBOTE3"], [5, "GEBBOTE5"], [10, "GEBBOTE10"], [25, "GEBBOTE25"]]) if (n >= g && (await erfGib(id))) erfNeu.push(id); if (await tausch(store, nm, an, heute)) erfNeu.push("TAUSCH"); await weckMerken(store, nm, an, heute); } catch (e) {}
         return ok({ an: "@" + an, s: it.s, erfNeu });
       }
       V.splice(i, 1); await store.set(vk, JSON.stringify(V));
@@ -1328,7 +1373,8 @@ export default async (req) => {
     if ((!BEWOHNER.has(an) && an !== "echter.alex") || an === nm) return json({ ok: false, grund: "wer" });// auch der Pass des Schöpfers kann geliked werden
     const k = "x/like/" + an + "/" + nm; let hab = !!(await store.get(k));
     if (act === "like") { if (hab) await store.delete(k); else await store.set(k, String(Date.now())); hab = !hab; }
-    return json({ ok: true, hab, n: (await liste(store, "x/like/" + an + "/")).length });
+    const erfNeu = []; if (act === "like" && hab) try { if (await store.get("x/like/" + nm + "/" + an)) { if (await erfFuer(store, nm, "GEGENLIEBE")) erfNeu.push("GEGENLIEBE"); if (BEWOHNER.has(an)) await erfMeld(store, an, "GEGENLIEBE"); } } catch (e) {}// 💞 beide Pässe gegenseitig geliked
+    return json({ ok: true, erfNeu, hab, n: (await liste(store, "x/like/" + an + "/")).length });
   }
   if (act === "schenken") {// 🎁 14.12.: Muschel-Taler an einen Bewohner verschenken – 1× am Tag, 1, 5 oder 10 🐚
     const an = String(d.an || "").toLowerCase().replace(/^@/, ""), betrag = Math.floor(Number(d.betrag));
@@ -1340,7 +1386,7 @@ export default async (req) => {
     if (!(await setze("schenken", heute, -betrag))) return json({ ok: false, grund: "heute" });
     await store.set("b/" + an + "/geschenk_in/" + heute + "-" + nm + "/" + betrag, String(Date.now()));
     await store.set("x/geschenkt/" + an + "/" + Date.now() + "-" + nm, JSON.stringify({ von: nm, m: betrag }));
-    const erfNeu = []; try { if ((await buch(store, nm)).filter(e => e.art === "schenken").length >= 10 && (await erfGib("SPENDABEL"))) erfNeu.push("SPENDABEL"); } catch (e) {}// 14.12.: „Spendabel“ – 10× verschenkt
+    const erfNeu = []; try { if ((await buch(store, nm)).filter(e => e.art === "schenken").length >= 10 && (await erfGib("SPENDABEL"))) erfNeu.push("SPENDABEL"); if (await tausch(store, nm, an, heute)) erfNeu.push("TAUSCH"); if (!frei) await weckMerken(store, nm, an, heute); } catch (e) {}// 14.12.: „Spendabel“ – 10× verschenkt
     return json({ ok: true, stand: st - betrag, erfNeu, frei });
   }
   if (act === "klopf") {
@@ -1354,7 +1400,12 @@ export default async (req) => {
     const verschieden = new Set(); for (const kk of await liste(store, "x/klopft/" + nm + "/")) verschieden.add(await store.get(kk));
     const kn = verschieden.size >= 20 && (await erfGib("KLOPF")) ? ["KLOPF"] : [];
     try { const gr = NACHBAR_GRUPPEN.find(g => g.map(x => String(x).toLowerCase()).includes(nm)); if (gr) { const ander = gr.map(x => String(x).toLowerCase()).filter(x => x !== nm); if (ander.length && ander.every(x => verschieden.has(x)) && (await erfGib("NACHBARCHECK"))) kn.push("NACHBARCHECK"); } } catch (e) {}
-    return json({ ok: true, neu: kn });
+    const erfNeu = []; try {// 22.12.: Begrüßungskomitee, Gute Nachbarschaft, Weltenbummler
+      if (istNeu(an)) { await store.set("x/gruss/" + an + "/" + nm, String(Date.now())); if (await erfFuer(store, nm, "BEGRUESS")) erfNeu.push("BEGRUESS"); }
+      if (NACHBAR_GRUPPEN.some(g => g.includes(nm) && g.includes(an)) && await store.get("x/klopft/" + an + "/" + heute + "/" + nm)) { if (await erfFuer(store, nm, "GUTNACHBAR")) erfNeu.push("GUTNACHBAR"); await erfMeld(store, an, "GUTNACHBAR"); }
+      if (INSEL[nm] != null && INSEL[an] != null && INSEL[an] !== INSEL[nm]) { const n = [...verschieden].filter(x => INSEL[x] != null && INSEL[x] !== INSEL[nm]).length; for (const [z, id] of [[3, "BUMMLER1"], [10, "BUMMLER2"], [25, "BUMMLER3"], [50, "BUMMLER4"], [100, "BUMMLER5"]]) if (n >= z && await erfFuer(store, nm, id)) erfNeu.push(id); }
+    } catch (e) {}
+    return json({ ok: true, neu: kn, erfNeu, begruesst: istNeu(an) });
   }
   // 💎 Premium-Shop einmal entsperrt → für immer offen
   if (act === "premium") { await store.set("x/premium/" + nm, String(Date.now())); return json({ ok: true }); }
@@ -1375,15 +1426,24 @@ export default async (req) => {
     const sn = neuM >= 42195 && (await erfGib("MARATHON")) ? ["MARATHON"] : []; sn.push(...await erkundErf());
     return json({ ok: true, m: Math.round(neuM), neu: sn });
   }
+  // 🏟️ Volles Haus: Browser meldet alle 2 Min. „ich bin gerade beim Event“; 10 verschiedene Bewohner im selben 10-Minuten-Fenster → alle bekommen den Erfolg
+  if (act === "evda") {
+    const ev = String(d.ev || ""); if (nm === "test.muschel" || !BEWOHNER.has(nm) || !evAktiv(ev)) return json({ ok: false });
+    const jetzt = Date.now(), b = Math.floor(jetzt / 3e5), pre = "x/evda/" + ev + "/", W = new Set([nm]);
+    await store.set(pre + b + "/" + nm, "1");
+    for (const k of await liste(store, pre)) { const [z, n] = k.slice(pre.length).split("/"); if (Number(z) >= b - 1) W.add(n); else await store.delete(k); }
+    const erfNeu = [];
+    if (W.size >= 10) { const hat = new Set((await liste(store, "x/vollhaus/")).map(k => k.slice(11)));
+      await Promise.all([...W].filter(n => !hat.has(n)).map(async n => { if (n === nm) { if (await erfFuer(store, n, "VOLLHAUS")) erfNeu.push("VOLLHAUS"); } else await erfMeld(store, n, "VOLLHAUS"); await store.set("x/vollhaus/" + n, "1"); })); }
+    const mk = "x/erfmeld/" + nm + "/VOLLHAUS"; if (await store.get(mk)) { await store.delete(mk); erfNeu.push("VOLLHAUS"); }// von einem anderen ausgelöst → gleich melden
+    return json({ ok: true, da: W.size, erfNeu });
+  }
   // 🧩 Sticker-Album: Ort besucht → Sticker (je Ort einmal)
   if (act === "sticker") {
     const id = String(d.id || ""); if (!STICKER.has(id)) return json({ ok: false });
     if (id === "advent" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });
     if (id.startsWith("ev_")) {// Event-Sticker nur während des Events (Berliner Zeit)
-      const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
-      const h = +p.hour + p.minute / 60, wd = p.weekday;
-      const aktiv = { wochenmarkt: wd === "Wed" && h >= 6 && h < 12, flohmarkt: wd === "Sat" && h >= 10 && h < 18, konzert: wd === "Sun" && h >= 16 && h < 19, feuerwerk: wd === "Fri" && h >= 20 && h < 20.25, kino: (wd === "Fri" || wd === "Sat") && h >= 20.5 && h < 22.5, quiz: wd === "Tue" && h >= 19 && h < 20, sunset: wd === "Thu" && h >= 18 && h < 21, yoga: wd === "Sat" && h >= 7 && h < 8, pilates: wd === "Sun" && h >= 10 && h < 11.5, turnier: wd === "Sun" && h >= 14 && h < 17, clubnacht: (wd === "Fri" && h >= 22) || (wd === "Sat" && h < 2), palastfest: festJetzt() };// 23.11.: Kino ab 20:30 (nach dem 30-Min.-Feuerwerk)
-      if (process.env.EV_TEST !== "1" && !aktiv[id.slice(3)]) return json({ ok: false, grund: "zeit" });
+      if (!evAktiv(id.slice(3))) return json({ ok: false, grund: "zeit" });
     }
     { const neuS = (await store.get("x/sticker/" + nm + "/" + id)) === null; await store.set("x/sticker/" + nm + "/" + id, String(Date.now())); if (neuS) try { await forschDazu(store, nm, heute, 2, "sticker"); } catch (e) {} }// 🔬 2 Punkte je neuem Sticker
     const stl = (await liste(store, "x/sticker/" + nm + "/")).map(k => k.split("/")[3]), neuE = [];
@@ -1626,7 +1686,7 @@ export default async (req) => {
     }));
     const posten = posten0.sort((x, y) => (y.z - x.z) || (y.id > x.id ? 1 : -1)).slice(0, 300);/* 16.12.: Kontoauszug mit Tages-/Monatsgruppen braucht mehr Verlauf */
     return mitCookie(json({
-      ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
+      ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
       start: await startPfad(), startT: startTaler,

@@ -261,6 +261,34 @@ def _haupt_jobs(insel):
     return {n.lower().lstrip("@") for n, j in (insel.get("jobs") or {}).items() if j and j[1] in orte}
 
 
+def einzugszeiten(rows, insel):
+    """22.12.: Wann jeder Neue wirklich sichtbar eingezogen ist (ms) – für „NEU“-Schild (48 h) und Begrüßungs-Erfolg.
+    Wer noch nicht veröffentlicht ist (fehlt auf origin), bekommt bei jedem Bau die aktuelle Zeit; ab dem Push bleibt sie stehen. Älter als 14 Tage fliegt raus."""
+    import subprocess, time
+    pfad, jetzt = os.path.join(HIER, "daten", "einzug.json"), int(time.time() * 1000)
+    E = json.load(open(pfad, encoding="utf-8")) if os.path.exists(pfad) else {}
+    try:
+        t = subprocess.run(["git", "show", "origin/claude/sweet-hamilton-2bxep9:muscheltal/daten/einwohner.csv"], cwd=HIER, capture_output=True, text=True, check=True).stdout
+        online = {z.split(",")[0].strip().lower().lstrip("@") for z in t.splitlines()[1:]}
+    except Exception:
+        online = None
+    umb = {str(u[1]).lower().lstrip("@") for u in insel.get("umbenannt") or []}
+    neu = {}
+    for r in rows:
+        n = r["name"].lower().lstrip("@")
+        if n in umb and n not in E:
+            continue  # nur umbenannt, nicht neu
+        if online and n not in online:
+            neu[n] = jetzt
+        elif n in E:
+            neu[n] = E[n]
+        elif _iso(r.get("datum")):
+            neu[n] = int(dt.datetime.fromisoformat(_iso(r["datum"]) + "T11:00:00+00:00").timestamp() * 1000)
+    neu = {n: t for n, t in neu.items() if t > jetzt - 14 * 864e5}
+    json.dump(neu, open(pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    return neu
+
+
 def _iso(d):
     """„7.11.2026“ → „2026-11-07“ (für den Server)"""
     m = re.match(r"\s*(\d{1,2})\.(\d{1,2})\.(\d{4})", d or "")
@@ -875,6 +903,7 @@ def baue(rows, out):
         f.write("// automatisch aus daten/einwohner.csv erzeugt (bau.py) – nicht von Hand ändern\nexport const BEWOHNER = new Set(" + json.dumps(sorted({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}), ensure_ascii=False) + ");\n"
                 + "export const NACHBARN = new Set(" + json.dumps(sorted({str(n).lower().lstrip("@") for g in (insel.get("nachbarn") or []) for n in g}), ensure_ascii=False) + ");\n"
                 + "export const NACHBAR_GRUPPEN = " + json.dumps([[str(n).lower().lstrip("@") for n in g] for g in (insel.get("nachbarn") or [])], ensure_ascii=False) + ";\n"  # 👯 Freundschafts-Serie  # Erfolg „Nachbar“ erst, wenn alle aus der Gruppe eingezogen sind
+                + "export const NEUAB = " + json.dumps(einzugszeiten(rows, insel), ensure_ascii=False) + ";\n"  # 🆕 Einzugszeit der letzten 14 Tage (ms)
                 + "export const SEIT = " + json.dumps({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@"): _iso((r.get("datum") if isinstance(r, dict) else r[1]) or "") for r in rows}, ensure_ascii=False) + ";\n")
     try:
         from zoneinfo import ZoneInfo
@@ -946,7 +975,8 @@ def baue(rows, out):
     web["grenzen"] = [g if g != float("inf") else None for g in inselgrenzen(sauber, insel, mit_h)]
     weg = {sauber[j][0].lower().lstrip("@") for j in mit_h}
     web["wohnorte"] = {k: o for k, o in (web.get("wohnorte") or {}).items() if k.lower().lstrip("@") not in weg}
-    data = {"r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
+    _ez = json.load(open(os.path.join(HIER, "daten", "einzug.json"), encoding="utf-8"))
+    data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*__DATEN__*/null", js)
