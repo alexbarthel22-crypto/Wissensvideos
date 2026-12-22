@@ -92,11 +92,14 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
     const alle = []; teile.forEach((s, i) => { if (i) alle.push(new Int16Array(Math.round(RATE * (s.pause ? .28 : .05)))); alle.push(s.pcm); });
     const out = new Int16Array(alle.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of alle) { out.set(p, o); o += p.length; } return out;
   }
-  // Was sich ohne die fehlenden Bausteine noch sauber sagen lässt: „Danke, [Name]!“ → „Danke!“; sonst fällt der halbe Satz weg, der Rest bleibt
-  function gekuerzt(st) {
+  // Was sich ohne die fehlenden Bausteine noch sauber sagen lässt: „Danke, [Name]!“ → „Danke!“. Fällt ein Satzteil mit Inhalt ganz weg,
+  // entfällt auch der Rest danach („… Das wird schön hier.“ allein ergibt keinen Sinn) – dann greift der Ersatzsatz.
+  async function gekuerzt(st) {
     const out = []; for (const b of new Set(st.map(s => s.block))) {
       const teile = st.filter(s => s.block === b), fehlt = teile.filter(s => !s.pcm); if (!fehlt.length) { out.push(...teile); continue; }
-      const letzte = teile.at(-1); if (fehlt.length === 1 && fehlt[0] === letzte && letzte.name && teile.length === 2 && /,$/.test(teile[0].t)) out.push(teile[0]);
+      const letzte = teile.at(-1), vor = teile[0];
+      if (fehlt.length === 1 && fehlt[0] === letzte && letzte.name && teile.length === 2 && /,$/.test(vor.t)) { const voll = vor.t.replace(/,$/, '!'); let p = vor; if (da(voll)) try { p = { ...vor, t: voll, pcm: await holen(voll) }; } catch {} out.push(p); }
+      else if (teile.some(s => !s.name)) break;
     }
     return out;
   }
@@ -108,7 +111,7 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
       if ((test && s.name) || !kann() || (prio >= 3 && rest() < PRO_TAG * .25)) return;   // Probelauf: für erfundene Namen kein Guthaben ausgeben
       try { s.pcm = await neu(s.t, st[i - 1]?.block === s.block ? st[i - 1].t : ''); } catch (e) { if (e.name === 'AbortError' || /fetch/.test(e.message)) melde('⚠️  ElevenLabs gerade nicht erreichbar – Cappy spricht mit gespeicherten Sätzen weiter.'); }
     }));
-    const teile = st.every(s => s.pcm) ? st : gekuerzt(st); if (!teile.length) return false;
+    const teile = st.every(s => s.pcm) ? st : await gekuerzt(st); if (!teile.length) return false;
     if (ziel) fs.writeFileSync(ziel, wav(zusammen(teile))); return true;
   }
   const vorab = (text, gefuehl, namen, prio = 2) => { if (kosten(text, namen) && kann()) satz(text, gefuehl, null, namen, { prio }).catch(() => {}); };

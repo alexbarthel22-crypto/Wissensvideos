@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { macheEvents } from './events.mjs';
 import { STUFEN, stufeVon, info as stufenInfo, DORF } from './stufen.mjs';
 import { satz, namenListe, festeSaetze, festeSaetzeAus } from './saetze.mjs';
-import { klarname } from './vornamen.mjs';
+import { klarname, vornamen } from './vornamen.mjs';
 import { stadtAus } from './staedte.mjs';
 import { geschenkFormen } from './geschenke.mjs';
 import { elevenStimme } from './eleven-stimme.mjs';
@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 d';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 e';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -110,7 +110,7 @@ function spieler(u) {
     p = S.spieler[id] = { id, name: anzeigeName(u, S.reihenfolge.length), muscheln: 0, stufe: 0, anbauten: [], farbe: null, platz: S.reihenfolge.length, zuletzt: Date.now() };
     S.reihenfolge.push(id);
     sende({ typ: 'neu', id, name: p.name });
-    sag(satz('neu', { name: sprechName(p) }), 1);   // Einzug wird immer angesagt
+    sag(satz('neu', { name: sprechName(p) }), 1, satz('neuOhne'));   // Einzug wird immer angesagt
     // Erstes Like/Kommentar: Zelt steht sofort, Kamera zeigt es kurz (startMuscheln optional, Standard 0)
     const start = CFG.startMuscheln ?? 0;
     if (start > 0) setImmediate(() => gibMuscheln(p, start, 'start'));
@@ -196,7 +196,7 @@ function farbeAus(p, t) {                                 // „blau“ → Haus
   const anzeige = { gruen: 'grün', tuerkis: 'türkis', weiss: 'weiß' }[wort] || wort;
   sende({ typ: 'farbe', id: p.id, name: p.name, alt: p.farbe, neu: f, wort: anzeige });
   p.farbe = f; geaendert = true;
-  if (einmal(p.id, 'farbe', 60000)) { const n = sprechName(p); if (nameBekannt(n)) sag(`${n} streicht das Haus neu!`, 2); }
+  if (einmal(p.id, 'farbe', 60000)) { const n = sprechName(p); if (nameBekannt(n)) sag(satz('farbe', { name: n }), 2); }
 }
 // Chat-Antworten großzügig erkennen: „Rot!“, „rot 🔥“, „ich nehme rot“, „FANG!!“ zählen wie „rot“ / „fang“
 const sauber = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -399,14 +399,14 @@ setInterval(() => {
   // Alle zusammen liken gerade sehr viel → Feuerwerk über der großen Muschel
   if (l20 >= Math.max(60, normal * 2) && jetzt - letztesLikeFeuer > 60000) {
     letztesLikeFeuer = jetzt; sende({ typ: 'likeFeuer', n: l20 });
-    if (jetzt - letzterLikeDank >= 60000) letzterLikeDank = jetzt, sag('Wow, so viele Herzen! … Danke an alle!', 2);
+    if (jetzt - letzterLikeDank >= 60000) letzterLikeDank = jetzt, sag(satz('herzenDank'), 2);
   }
   // Meilensteine: alle 1.000 Likes ein großes Fest
   const ms = Math.floor((S.likesGesamt || 0) / (CFG.likeMeilenstein || 1000));
   if (letzterMeilenstein == null) letzterMeilenstein = ms;
   else if (ms > letzterMeilenstein) {
     letzterMeilenstein = ms; const zahl = ms * (CFG.likeMeilenstein || 1000);
-    sende({ typ: 'meilenstein', zahl }); sag('Wow, so viele Herzen! … Danke an alle!', 1);
+    sende({ typ: 'meilenstein', zahl }); sag(satz('herzenDank'), 1);
   }
   // Kleine Überraschung zwischendurch (nicht während Events), etwa jede Minute
   if (!EV.laeuft() && jetzt - letzterMoment > 20000 + Math.random() * 15000) {
@@ -433,7 +433,7 @@ setInterval(() => {
     if (aufgabe.art === 'likes' && aufgabe.stand >= aufgabe.ziel) for (const id of aufgabe.dabei) { const q = S.spieler[id]; if (q) gibMuscheln(q, 3, 'aufgabe'); }
     const geschafft = aufgabe.art === 'wort' ? aufgabe.gewinner.length > 0 : aufgabe.stand >= aufgabe.ziel;
     sende({ typ: 'aufgabeEnde', gut: geschafft, text: aufgabe.art === 'wort' ? (geschafft ? aufgabe.gewinner.map(id => S.spieler[id]?.name).filter(Boolean).slice(0, 5).join(', ') + ' · je 5 🐚' : 'Diesmal war keiner schnell genug') : (geschafft ? `${aufgabe.dabei.size} Liker · je 3 🐚` : 'Knapp verpasst!') });
-    if (geschafft) sag('Super, geschafft!', 3);
+    if (geschafft) sag(satz('miniFertig'), 3);
     aufgabe = null; naechsteAufgabe = jetzt + 30000 + Math.random() * 20000; zustand(); return;
   }
   if (EV.laeuft() || jetzt < naechsteAufgabe || EV.naechstesIn() < 40) return;
@@ -515,7 +515,7 @@ function belohne(p, n, extra) {
   gibMuscheln(p, n, 'event'); inKasse(n);                 // Mitspielen füllt die gemeinsame Kasse
 }
 const EV = macheEvents({
-  CFG, test: TEST, sende, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
+  CFG, test: TEST, sende, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), spruch: (a, w) => satz(a, w), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
   spieler: id => S.spieler[id],
   stadt: n => S.staedte?.[n], staedte: () => Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock), stadtAus: t => stadtAus(t),
   turmWachsen: (n, um) => { const s = S.staedte?.[n]; if (s) { turmWachsen(s, um); turmFuehrung(); geaendert = true; } },
@@ -1269,8 +1269,9 @@ function simulator() {
   const worte = ['haus', 'Haus!', 'hauus', 'mein haus', 'house', 'pool', 'garten', 'boot', 'palme', 'rot', 'blau', 'lila', 'gelb', 'laterne', 'flagge', 'hallo!', 'wie geht das?', 'türkis'];
   const gifts = [['Rose', 1], ['Rose', 1], ['TikTok', 1], ['Finger Heart', 5], ['Donut', 30], ['Perfume', 20], ['Galaxy', 1000]];
   // Volle Insel zum Ansehen: viele Bewohner mit allen Haus-Stufen
+  const echte = vornamen();
   const silben = ['sun', 'meer', 'koko', 'palm', 'surf', 'wave', 'sand', 'perl', 'hai', 'lagu', 'mango', 'ebbe', 'flut', 'riff', 'kiki', 'lia', 'max', 'ben'];
-  for (let i = 0; i < 230; i++) namen.push(silben[i % 18] + (i % 3 ? '.' : '_') + silben[(i * 7) % 18] + (10 + i));
+  for (let i = 0; i < 230; i++) namen.push(i % 8 ? echte[(i * 37) % echte.length].toLowerCase() + (i % 3 ? '.' : '_') + silben[(i * 7) % 18] + (10 + i) : silben[i % 18] + '.' + silben[(i * 7) % 18] + (10 + i));   // meist echte Vornamen, damit der Probelauf wie ein echter Stream klingt
   namen.slice(0, 195).forEach((nm, i) => {
     const p = spieler({ uniqueId: nm }); if (!p) return; const st = CFG.stufen[(i * 23) % 503];
     p.muscheln = st.ab + 5; p.stufe = stufeVon(p.muscheln);
@@ -1290,7 +1291,7 @@ function simulator() {
     else if (r < .9) kommentar(u, worte[Math.floor(Math.random() * worte.length)]);
     else if (r < .97) { if (RUHIG && Math.random() < .9) return; const g = gifts[Math.floor(Math.random() * (Math.random() < .9 ? 4 : gifts.length))]; geschenk(u, g[0], g[1], 1 + Math.floor(Math.random() * 3)); }
     else if (Math.random() < .5) teilen(u); else follow(u);
-    if (Math.random() < .15) beitritt(Math.random() < .5 ? { uniqueId: 'zuschauer.' + Math.random().toString(36).slice(2, 6) } : { uniqueId: namen[Math.floor(Math.random() * n)] });
+    if (Math.random() < .15) beitritt(Math.random() < .5 ? { uniqueId: echte[Math.floor(Math.random() * echte.length)].toLowerCase() + '.' + Math.random().toString(36).slice(2, 6) } : { uniqueId: namen[Math.floor(Math.random() * n)] });
   }, RUHIG ? 2500 : 700);
 }
 

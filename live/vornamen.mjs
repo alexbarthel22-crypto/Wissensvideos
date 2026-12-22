@@ -25,6 +25,7 @@ johannes jonah josef joseph karim kilian levin luan lion lio mailo malik mats mi
 pascal quentin rayan ryan sami sascha tarik tyler ben ian yunus luke jack james john harry charlie george sam
 `.split(/\s+/).filter(Boolean);
 const NAMEN = new Set(LISTE);
+export const vornamen = () => [...NAMEN].map(gross);   // diese Namen liegen fertig gesprochen in „stimme“
 const ANHANG = /^(x|xx|xxx|xo|xd|chen|lein|official|offiziell|tv|live|ttv|yt|tiktok|mausi|maus|baby|bby|love|lover)$/;
 
 export function klarname(benutzer) {

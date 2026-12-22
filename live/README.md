@@ -204,7 +204,8 @@ Zum Ausprobieren: `http://localhost:8790/?zeit=21:30`.
 Moderationsstimme: **Cappy** über ElevenLabs (`eleven-stimme.mjs`). Der Schlüssel wird beim ersten Start abgefragt (`elevenlabs-schluessel.txt`, nur lokal, Berechtigung „Text to Speech“).
 
 - **Feste Sätze** liegen fertig im Ordner `stimme/` und kosten nichts. Fehlende nach Textänderungen nachliefern: `tools/stimme/erzeugen.mjs`.
-- **Neu erzeugt** werden live nur fehlende Bausteine, vor allem Namen: je einmal, dann gespeichert in `werkzeug/stimme`. Höchstens `elevenZeichenProTag` Zeichen am Tag. Der Probelauf erzeugt keine Namen.
+- **Neu erzeugt** werden live nur fehlende Bausteine, vor allem Namen: je einmal, dann gespeichert in `werkzeug/stimme`. Höchstens `elevenZeichenProTag` Zeichen am Tag. Rund 420 häufige Vornamen liegen fertig bei; der Probelauf spricht nur diese.
+- **Abwechslung:** Begrüßungen, Dank, Gewinner usw. stehen in `saetze.mjs`. Jede Variante kommt einmal dran, bevor sich eine wiederholt.
 - **Keine Ersatzstimme:** Fehlt ein Baustein (kein Guthaben, kein Internet), spricht Cappy den Satz ohne Namen oder lässt ihn weg.
 
 Ohne Stimme starten: `node server.mjs --still`.

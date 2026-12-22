@@ -736,7 +736,7 @@ export function macheEvents(api) {
     // Gewinner immer nennen (gesprochen und im Ergebnis), falls der Satz sie noch nicht enthält
     if (gew.length && ev.id !== 'hausbesuch') {
       const erster = api.name(gew[0]);
-      if (!r.sag || !r.sag.includes(erster)) r.sag = (r.sag ? r.sag + ' … ' : '') + (gew.length === 1 ? `Gewonnen hat ${erster}!` : `Gewonnen haben ${namenText(gew)}!`);
+      if (!r.sag || !r.sag.includes(erster)) r.sag = (r.sag ? r.sag + ' … ' : '') + (gew.length === 1 ? api.spruch('gewinnerEins', { name: erster }) : api.spruch('gewinnerMehrere', { name: namenText(gew) }));
       r.gewinnerText = '🏆 ' + gew.slice(0, 4).map(p => p.name).join(', ') + (gew.length > 4 ? ` +${gew.length - 4}` : '');
     }
     ergebnis = { ...r, titel: ev.titel || ev.d.titel, icon: ev.icon || ev.d.icon, id: ev.id, bis: Date.now() + 10000 };

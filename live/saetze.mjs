@@ -5,6 +5,7 @@
 const SAETZE = {
   gesundheit: [
     'Danke, {name}! … Du bist stabil.',
+    'Danke dir, {name}! … Sehr aufmerksam.',
   ],
   meloneAntwort: [
     'Haha, {name}, … netter Versuch. Hier ist keine Melone.',
@@ -30,6 +31,15 @@ const SAETZE = {
   // Geschenke: immer mit Geschenk-Namen, je wertvoller desto größer der Dank
   danke: [
     'Danke, {name}!',
+    'Danke, {name}! … Du bist echt lieb!',
+    'Vielen Dank, {name}!',
+    '{name}, … danke dir! Das ist richtig nett.',
+    'Oh, wie lieb! … Danke, {name}!',
+    'Tausend Dank, {name}!',
+    'Danke dir, {name}! … Ich freue mich gerade sehr.',
+    'Ehrenhaft, {name}! … Dankeschön!',
+    'Vielen lieben Dank, {name}! … Fühl dich gedrückt.',
+    'Dankeschön, {name}! … Du machst mir den Tag schöner.',
   ],
   geschenkKlein: [
     'Danke {name} für {fuer}!',
@@ -52,9 +62,14 @@ const SAETZE = {
   ],
   followEins: [
     '{name} ist gerade nach Muschel-Tal gezogen, vielen Dank!',
+    '{name} wohnt jetzt in Muschel-Tal! … Vielen Dank dir!',
+    '{name} ist frisch nach Muschel-Tal gezogen! … Wie schön, dankeschön!',
+    '{name} zieht nach Muschel-Tal! … Danke, das freut mich total!',
   ],
   followOhne: [   // Name kann gerade nicht gesprochen werden
     'Da ist gerade jemand nach Muschel-Tal gezogen, vielen Dank!',
+    'Wir haben Zuwachs in Muschel-Tal! Dankeschön!',
+    'Neuer Nachbar in Muschel-Tal! Wie schön, danke dir!',
   ],
   followMehrere: [
     'Danke fürs Folgen, {namen}!',
@@ -78,10 +93,18 @@ const SAETZE = {
   ],
   teilen: [
     'Danke fürs Teilen, {name}!',
+    'Vielen Dank, {name}! … Je mehr wir sind, desto schöner.',
+    '{name} hat den Stream geteilt! … Dankeschön!',
+    'Danke dir, {name}! … Fürs Weitersagen!',
   ],
   neu: [
     '{name} ist eingezogen! … Willkommen!',
     '{name} ist am Start! … Willkommen!',
+    '{name} ist jetzt unser Nachbar! … Schön, dass du da bist!',
+    'Ein neues Haus für {name}! … Viel Spaß auf der Insel!',
+    '{name} baut jetzt mit! … Das wird schön hier.',
+    'Willkommen in der Nachbarschaft, {name}!',
+    'Die Krabben bauen für {name}! … Gleich ist es fertig.',
   ],
   inselUmzug: [
     '{name} hat jetzt eine eigene Insel! … Das ist wild!',
@@ -89,9 +112,16 @@ const SAETZE = {
   stufe: [
     '{name} hat ein neues Haus! … Stabil!',
     '{name} lässt kochen! … Ein neues Haus!',
+    '{name} ist aufgestiegen! … Das sieht richtig gut aus.',
+    'Schaut mal zu {name}! … Das Haus ist gewachsen!',
+    '{name} baut und baut! … Ich bin beeindruckt.',
+    'Größer und schöner, {name}! … Weiter so!',
   ],
   anbau: [
     '{name} baut {anbau}.',
+    '{name} bekommt {anbau}! … Schick!',
+    'Schaut mal, {name} baut {anbau}!',
+    '{name} gönnt sich {anbau}! … Zu Recht.',
   ],
   zielErreicht: [
     'Geschafft! {zahl} Bewohner! {projekt} ist fertig!',
@@ -105,20 +135,131 @@ const SAETZE = {
     'Hi, ich bin Cappy! … Willkommen im Muschel-Tal! … Schreib Haus und du bist dabei!',
   ],
   // ---------- Dauer-Moderation („…“ = kurze Sprechpause) ----------
+  gewinnerEins: [
+    'Gewonnen hat {name}!',
+    'Den Sieg holt sich {name}!',
+    'Stark gemacht, {name}!',
+    'Applaus für {name}!',
+    'Glückwunsch, {name}!',
+    '{name} hat es geschafft! … Glückwunsch!',
+  ],
+  gewinnerMehrere: [
+    'Gewonnen haben {name}!',
+    'Stark gemacht, {name}!',
+    'Applaus für {name}!',
+    'Glückwunsch, {name}!',
+  ],
+  herzenDank: [
+    'Wow, so viele Herzen! … Danke an alle!',
+    'Hier regnet es Herzen! … Ihr seid super!',
+    'So viele Herzen! … Mir wird ganz warm ums Fell.',
+    'Danke für die ganzen Herzen! … Das ist richtig lieb von euch.',
+    'Ein richtiger Herzregen! … Dankeschön!',
+  ],
+  miniFertig: [
+    'Super, geschafft!',
+    'Stark, das ging schnell!',
+    'Erledigt! Richtig gut!',
+    'Klasse gemacht, ihr fünf!',
+  ],
+  neuOhne: [   // Name kann nicht gesprochen werden
+    'Da ist gerade jemand eingezogen! Willkommen!',
+    'Schon wieder ein neues Haus! Schön, dass du da bist!',
+    'Die Nachbarschaft wächst! Herzlich willkommen!',
+    'Ein neues Haus auf der Insel! Viel Spaß hier!',
+    'Oh, da wird gebaut! Willkommen auf der Insel!',
+    'Neue Nachbarn, wie schön! Fühl dich wie zu Hause.',
+    'Die Krabben legen wieder los! Dein Haus ist gleich fertig.',
+    'Und noch jemand baut mit! Das freut mich.',
+  ],
+  farbe: [
+    '{name} streicht das Haus neu!',
+    'Frische Farbe für {name}! … Sieht gut aus!',
+    '{name} hat Lust auf eine neue Farbe! … Mag ich!',
+    'Neuer Anstrich bei {name}! … Richtig schick.',
+  ],
   begruessungHaus: [
     '{gruss}, {name}! … Schreib Haus und du bist dabei!',
+    'Hey, {name}! … Schreib einfach Haus, dann bekommst du dein eigenes.',
+    'Hi, {name}! … Tipp mal Haus in den Chat, dann geht es los!',
+    '{gruss}, {name}! … Schön, dass du da bist! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
+    'Willkommen, {name}! … Ein Wort reicht: Haus. Und schon wohnst du hier.',
+    'Na, {name}? … Alles gut bei dir? … Dein Grundstück wartet schon, schreib einfach Haus!',
+    'Hallöchen, {name}! … Schreib Haus, die Krabben bauen dir sofort eins.',
+    'Moin, {name}! … Mach es dir gemütlich. … Magst du mitbauen? Dann schreib Haus!',
+    '{gruss}, {name}! … Schön, dass du da bist! … Schreib Haus und du bist dabei!',
+    'Willkommen, {name}! … Schreib einfach Haus, dann bekommst du dein eigenes.',
+    'Na, {name}? … Alles gut bei dir? … Tipp mal Haus in den Chat, dann geht es los!',
+    'Hallöchen, {name}! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
+    'Moin, {name}! … Mach es dir gemütlich. … Ein Wort reicht: Haus. Und schon wohnst du hier.',
+    '{gruss}, {name}! … Dein Grundstück wartet schon, schreib einfach Haus!',
+    'Hey, {name}! … Schreib Haus, die Krabben bauen dir sofort eins.',
+    'Hi, {name}! … Magst du mitbauen? Dann schreib Haus!',
+    'Na, {name}? … Alles gut bei dir? … Schreib Haus und du bist dabei!',
+    'Hallöchen, {name}! … Schreib einfach Haus, dann bekommst du dein eigenes.',
+    'Moin, {name}! … Mach es dir gemütlich. … Tipp mal Haus in den Chat, dann geht es los!',
+    '{gruss}, {name}! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
+    'Hey, {name}! … Ein Wort reicht: Haus. Und schon wohnst du hier.',
+    'Hi, {name}! … Dein Grundstück wartet schon, schreib einfach Haus!',
+    '{gruss}, {name}! … Schön, dass du da bist! … Schreib Haus, die Krabben bauen dir sofort eins.',
+    'Willkommen, {name}! … Magst du mitbauen? Dann schreib Haus!',
   ],
   begruessungHausMehrere: [
     '{gruss}, {namen}! … Schreibt Haus und ihr seid dabei!',
+    'Hey, {namen}! … Schreibt einfach Haus, dann bekommt jeder sein eigenes.',
+    'Willkommen, {namen}! … Tippt mal Haus in den Chat, dann geht es los!',
+    'Hallöchen, {namen}! … Schön, dass ihr da seid! … Ein Wort reicht: Haus. Und schon wohnt ihr hier.',
+    'Moin, {namen}! … Wer mitbauen will, schreibt einfach Haus!',
+    'Willkommen, {namen}! … Schreibt Haus und ihr seid dabei!',
+    'Hallöchen, {namen}! … Schön, dass ihr da seid! … Schreibt einfach Haus, dann bekommt jeder sein eigenes.',
+    'Moin, {namen}! … Tippt mal Haus in den Chat, dann geht es los!',
+    '{gruss}, {namen}! … Ein Wort reicht: Haus. Und schon wohnt ihr hier.',
+    'Hey, {namen}! … Wer mitbauen will, schreibt einfach Haus!',
   ],
   begruessungHausOhneMehrere: [
     '{gruss} an alle Neuen! … Schreibt Haus und ihr seid dabei!',
+    'Hey, da kommen ja richtig viele! … Schreibt einfach Haus, dann bekommt jeder sein eigenes.',
+    'Schön, dass ihr alle da seid! … Tippt mal Haus in den Chat, dann geht es los!',
+    'Oh, volles Haus heute! Willkommen! … Ein Wort reicht: Haus. Und schon wohnt ihr hier.',
+    '{gruss} an alle Neuen! … Wer mitbauen will, schreibt einfach Haus!',
+    'Hey, da kommen ja richtig viele! … Schreibt Haus und ihr seid dabei!',
+    'Schön, dass ihr alle da seid! … Schreibt einfach Haus, dann bekommt jeder sein eigenes.',
+    'Oh, volles Haus heute! Willkommen! … Tippt mal Haus in den Chat, dann geht es los!',
+    '{gruss} an alle Neuen! … Ein Wort reicht: Haus. Und schon wohnt ihr hier.',
+    'Hey, da kommen ja richtig viele! … Wer mitbauen will, schreibt einfach Haus!',
   ],
   begruessungHausOhne: [
     '{gruss} und willkommen! … Schreib Haus und du bist dabei!',
+    'Schön, dass du da bist! … Schreib einfach Haus, dann bekommst du dein eigenes.',
+    'Da ist jemand Neues! … Tipp mal Haus in den Chat, dann geht es los!',
+    'Hey, herzlich willkommen! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
+    'Oh, Besuch! Wie schön! … Ein Wort reicht: Haus. Und schon wohnst du hier.',
+    'Komm rein, mach es dir gemütlich! … Dein Grundstück wartet schon, schreib einfach Haus!',
+    '{gruss} und willkommen! … Schreib Haus, die Krabben bauen dir sofort eins.',
+    'Schön, dass du da bist! … Magst du mitbauen? Dann schreib Haus!',
+    'Da ist jemand Neues! … Schreib Haus und du bist dabei!',
+    'Hey, herzlich willkommen! … Schreib einfach Haus, dann bekommst du dein eigenes.',
+    'Oh, Besuch! Wie schön! … Tipp mal Haus in den Chat, dann geht es los!',
+    'Komm rein, mach es dir gemütlich! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
+    '{gruss} und willkommen! … Ein Wort reicht: Haus. Und schon wohnst du hier.',
+    'Schön, dass du da bist! … Dein Grundstück wartet schon, schreib einfach Haus!',
+    'Da ist jemand Neues! … Schreib Haus, die Krabben bauen dir sofort eins.',
+    'Hey, herzlich willkommen! … Magst du mitbauen? Dann schreib Haus!',
+    'Oh, Besuch! Wie schön! … Schreib Haus und du bist dabei!',
+    'Komm rein, mach es dir gemütlich! … Schreib einfach Haus, dann bekommst du dein eigenes.',
+    '{gruss} und willkommen! … Tipp mal Haus in den Chat, dann geht es los!',
+    'Schön, dass du da bist! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
+    'Da ist jemand Neues! … Ein Wort reicht: Haus. Und schon wohnst du hier.',
+    'Hey, herzlich willkommen! … Dein Grundstück wartet schon, schreib einfach Haus!',
+    'Oh, Besuch! Wie schön! … Schreib Haus, die Krabben bauen dir sofort eins.',
+    'Komm rein, mach es dir gemütlich! … Magst du mitbauen? Dann schreib Haus!',
   ],
   begruessungEins: [
     'Willkommen, {name}!',
+    'Hey, {name}! … Schön, dass du da bist!',
+    'Hi, {name}!',
+    'Hallöchen, {name}!',
+    'Da bist du ja, {name}!',
   ],
   begruessungMehrere: [
     'Hallo {namen}!',
@@ -126,6 +267,8 @@ const SAETZE = {
   rundgang: [
     'Hier wohnt {name}. … Schön hast du es hier!',
     'Hier wohnt {name}. … Richtig nice geworden!',
+    'Schaut mal zu {name}! … Da würde ich auch einziehen.',
+    'Zu Besuch bei {name}! … Sehr gemütlich hier.',
   ],
   tipp: [
     'Schreib pool oder garten für einen Anbau!',
@@ -167,9 +310,13 @@ const SAETZE = {
   ],
   countdown30: [
     'Noch dreißig Sekunden bis zum Event!',
+    'In dreißig Sekunden geht das nächste Event los!',
+    'Dreißig Sekunden noch, dann wird gespielt!',
   ],
   countdown10: [
     'Zehn Sekunden! … Finger an die Tastatur!',
+    'Noch zehn Sekunden, macht euch bereit!',
+    'Gleich geht es los! … Finger an die Tastatur!',
   ],
   stimmung: [
     'Was für eine schöne Insel!',
@@ -191,13 +338,22 @@ const SAETZE = {
   hausZeigen: [
     '{name}, … hier ist dein Haus!',
     '{name}, … guck mal, hier wohnst du!',
+    'Da ist es, {name}! … Hier ist dein Haus!',
+    'Gefunden, {name}! … Hier wohnst du!',
   ],
   begruessungZurueck: [
     'Willkommen zurück, {name}!',
     '{name} ist wieder da! … Stabil!',
+    'Da bist du ja wieder, {name}! … Dein Haus hat dich vermisst.',
+    'Hey, {name}! … Schön, dich wiederzusehen!',
+    'Hi, {name}! … Ich habe auf dein Haus aufgepasst.',
+    '{name} ist zurück! … Jetzt sind wir komplett.',
   ],
   begruessungTreu: [
     'Willkommen zurück, {name}! … Du bist hier echt Stammgast.',
+    'Da bist du ja wieder, {name}! … Auf dich ist Verlass.',
+    'Hey, {name}! … Du gehörst hier schon zum Inventar.',
+    '{name} ist wieder da! … Ohne dich fehlt hier was.',
   ],
   begruessungZurueckMehrere: [
     'Willkommen zurück, {namen}!',
@@ -210,12 +366,17 @@ const SAETZE = {
   topEins: [
     '{name} holt sich Platz eins! … No cap, nur Cappy!',
     '{name} holt sich Platz eins! … So viel Aura!',
+    'Neuer Platz eins: {name}! … Was für ein Haus!',
+    '{name} steht ganz oben! … Wer holt sich das zurück?',
   ],
   topNeu: [
     '{name} ist jetzt auf Platz {platz}!',
+    '{name} klettert hoch! … Jetzt auf Platz {platz}!',
+    'Stark, {name}! … Jetzt auf Platz {platz}!',
   ],
   topUeberholt: [
     '{name} überholt {zweite}! … Jetzt auf Platz {platz}!',
+    '{name} zieht an {zweite} vorbei! … Jetzt auf Platz {platz}!',
   ],
   aufruf: [                                                     // einzige Moderation ohne Anlass: Liken, Folgen, Teilen (ohne Versprechen)
     'Teil den LIVE mit deinen Freunden, dann bauen wir zusammen!',
@@ -286,6 +447,18 @@ const SAETZE = {
     'Ich habe die Palmen gezählt. Bei hundert bin ich eingeschlafen, aber es sind auf jeden Fall viele.',
     'Hört ihr das auch, wenn es ganz ruhig wird? Das ist das Meer. Oder mein Bauch, ich bin mir nicht sicher.',
     'Meine Kopfhörer sind übrigens aus echter Fantasie und zwei rosa Muscheln. Lowkey das beste Teil im ganzen Studio.',
+    'Ich habe heute ein Schläfchen neben dem Brunnen gemacht. Danach hatte ich eine Krabbe auf dem Kopf.',
+    'Was esst ihr heute noch Leckeres? Schreibt es rein, ich suche dringend Ideen.',
+    'Wenn ihr einen Tag lang ein Tier sein könntet, welches wäre das? Ich bin mit meinem ganz zufrieden.',
+    'Frühaufsteher oder Nachteule? Ich bin ehrlich gesagt beides nicht.',
+    'Mein Lieblingsgeräusch ist Regen aufs Zeltdach. Und das Knistern von einer Chipstüte.',
+    'Heute ist ein guter Tag für ein neues Haus. Morgen übrigens auch, aber heute passt es besser.',
+    'Gerade ist eine Möwe an der Scheibe vorbei. Sie hat mich angeguckt. Ich habe zurückgeguckt.',
+    'Ich übe übrigens gerade, elegant zu winken. Mit Pfoten ist das gar nicht so leicht.',
+    'Wer hat heute schon gelacht? Wenn nicht, bleibt einfach noch kurz hier.',
+    'Sagt mal, welche Musik hört ihr am Strand? Ich nehme alles, wozu man im Wasser wippen kann.',
+    'Ich kenne hier jedes Haus. Na ja, fast. Bei den kleinen Straßen verlaufe ich mich manchmal.',
+    'Wenn ich groß bin, will ich auch eine eigene Insel. Mit Rutsche direkt ins Meer.',
   ],
   // Während eines Events: kurz, passt zu jedem Spiel, verrät nichts
   plauschEvent: [
@@ -299,6 +472,14 @@ const SAETZE = {
     'Ich finde es stark, wie ihr hier mitmacht!',
     'Wer hat sich noch nicht getraut? Jetzt ist der Moment!',
     'Das ist ja besser als jedes Fernsehprogramm!',
+    'Ich sehe euch tippen, sehr gut!',
+    'Weiter so, das läuft ja richtig!',
+    'Ich würde ja mitspielen, aber mit Pfoten tippt es sich schlecht.',
+    'Da ist noch alles drin!',
+    'Ihr seid heute richtig schnell unterwegs!',
+    'Mein Mikro wackelt schon vor Spannung.',
+    'Traut euch, falsche Antworten sind auch lustig!',
+    'Ich verrate nichts, auch nicht für eine Melone.',
   ],
   // Lückenfüller, wenn gleich eine feste Ansage kommt
   plauschKurz: [
@@ -307,6 +488,10 @@ const SAETZE = {
     'Ich bin so gespannt!',
     'Schön hier, oder?',
     'Seid ihr bereit?',
+    'Ich habe schon Gänsehaut unterm Fell.',
+    'Holt schon mal eure Freunde dazu!',
+    'Ich liebe diesen Moment.',
+    'Einmal kurz durchatmen.',
   ],
   // Falls der Text eines Events nicht gesprochen werden kann (kein Internet/Guthaben): passt immer, Details stehen auf der Tafel
   eventErsatz: [
@@ -315,17 +500,18 @@ const SAETZE = {
   ],
   eventNoch10: [
     'Noch zehn Sekunden!',
+    'Letzte Chance, noch zehn Sekunden!',
+    'Zehn Sekunden noch, haut in die Tasten!',
   ],
 };
 
 const zuletzt = {};
+// Gemischter Stapel: Jede Variante kommt einmal dran, bevor sich eine wiederholt
+const STAPEL = {};
 export function satz(art, werte = {}) {
   const liste = SAETZE[art]; if (!liste) return '';
-  const weg = zuletzt[art] || [];
-  let frei = liste.map((_, i) => i).filter(i => !weg.includes(i));
-  if (!frei.length) frei = liste.map((_, i) => i);                  // Gruppen mit nur einem Satz: einfach wiederholen
-  const i = frei[Math.floor(Math.random() * frei.length)];
-  zuletzt[art] = [i, ...weg].slice(0, Math.floor(liste.length / 2));
+  if (!STAPEL[art]?.length) { const n = liste.map((_, k) => k).sort(() => Math.random() - .5); if (n.length > 1 && n.at(-1) === zuletzt[art]) n.unshift(n.pop()); STAPEL[art] = n; }
+  const i = zuletzt[art] = STAPEL[art].pop();
   return liste[i].replace(/\{(\w+)\}/g, (_, k) => werte[k] ?? '');
 }
 export const namenListe = n => n.length > 1 ? `${n.slice(0, -1).join(', ')} und ${n.at(-1)}` : n[0];

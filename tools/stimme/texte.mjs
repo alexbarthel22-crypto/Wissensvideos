@@ -5,9 +5,10 @@ const [{ elevenStimme }, S, E] = await Promise.all([imp('eleven-stimme.mjs'), im
 export const LEDA = elevenStimme({ dir: L, cacheDir: process.env.CACHE || '/tmp', cfg: CFG.stimme });
 const log = console.log; console.log = () => {}; const si = globalThis.setInterval; globalThis.setInterval = () => 0;   // Spiel-Uhr anhalten
 const alle = new Map(), rein = (t, art) => { t = String(t).replace(/\bliken\b/gi, 'Herzen schicken').replace(/\bLikes\b/gi, 'Herzen').replace(/\bLike-/gi, 'Herzen-'); for (const s of LEDA.stuecke(String(t), String(t).includes(N) ? [N] : [])) if (!s.name && !/[{}]|undefined|Zzname|\bnull\b|NaN|^Die Zahl war |Leuchtt[uü]rm.*Stadt|^Wie viel ist /.test(s.t)) { const x = alle.get(s.t) || { art, n: 0 }; x.n++; alle.set(s.t, x); } };
-const server = fs.readFileSync(L + '/server.mjs', 'utf8'), src = fs.readFileSync(L + '/saetze.mjs', 'utf8').replace(/^  (\w+): \[\n([\s\S]*?)^  \],/gm, (g, n) => new RegExp(`['"]${n}['"]`).test(server) ? g : '');
+const server = fs.readFileSync(L + '/server.mjs', 'utf8') + fs.readFileSync(L + '/events.mjs', 'utf8'), src = fs.readFileSync(L + '/saetze.mjs', 'utf8').replace(/^  (\w+): \[\n([\s\S]*?)^  \],/gm, (g, n) => new RegExp(`['"]${n}['"]`).test(server) ? g : '');
 const gruppen = [...src.matchAll(/^  (\w+): \[/gm)].map(m => m[1]); S.festeSaetzeAus(gruppen).forEach(t => rein(t, 'fest'));
-for (const [, t] of src.matchAll(/^    '((?:[^'\\]|\\.)*\{(?:[^'\\]|\\.)*)',?$/gm)) for (const g of /\{gruss\}/.test(t) ? ['Guten Morgen', 'Guten Tag', 'Guten Abend', 'Hallo'] : ['']) { const x = t.replace(/\\'/g, "'").replace('{gruss}', g).replace(/\{(name|namen|erster|zweiter|besitzer)\}/g, N); rein(x, 'vorlage'); }
+for (const [, t] of src.matchAll(/^    '((?:[^'\\]|\\.)*\{(?:[^'\\]|\\.)*)',?$/gm)) for (const g of /\{gruss\}/.test(t) ? ['Guten Morgen', 'Guten Tag', 'Guten Abend', 'Hallo'] : ['']) { const x = t.replace(/\\'/g, "'").replace('{gruss}', g).replace(/\{(name|namen|erster|zweiter|besitzer)\}/g, N); for (const ab of /\{anbau\}/.test(x) ? ['ein Boot', 'eine Palme', 'eine Laterne', 'eine Flagge', 'einen Pool', 'einen Garten'] : ['']) for (const pl of /\{platz\}/.test(x) ? ['zwei', 'drei', 'vier', 'fünf'] : ['']) rein(x.replace('{anbau}', ab).replace('{platz}', pl), 'vorlage'); }
+for (const t of [...alle.keys()]) if (/^(Danke|Vielen|Tausend|Willkommen|Guten|Hey|Hi|Hallo|Hallöchen|Moin|Glückwunsch|Da bist)[^.!?]*,$/.test(t)) alle.set(t.replace(/,$/, '!'), { art: 'vorlage', n: 1 });   // Fassung ohne Namen
 // Events: jedes viele Male mit Zufall starten, Zwischenrufe holen, beenden
 const spieler = [1, 2, 3].map(i => ({ id: 'z' + i, name: '@z' + i, muscheln: 50, stufe: 2, anbauten: [], platz: i, stadt: 'Wien' })), esrc = fs.readFileSync(L + '/events.mjs', 'utf8');
 const S0 = { spieler: Object.fromEntries(spieler.map(p => [p.id, p])), reihenfolge: spieler.map(p => p.id), fertig: [], jobs: {}, staedte: {}, kasse: 10, projekt: null, likesGesamt: 0 };
@@ -18,6 +19,7 @@ const ids = [...new Set([...esrc.matchAll(/^    (\w+): (?:\{|quizEvent|schnell|\
 if (EV) {
   for (const id of ids.filter(x => !/^(staedte|baukolonne|leucht|turmquiz|aufholjagd)/.test(x))) for (let i = 0; i < 40; i++) { try { EV.starte(id); for (let k = 0; k < 3; k++) { const t = EV.liveSatz(); if (t) rein(t, 'live'); } EV.beendeJetzt(); } catch (e) { pannen[id] = e.message; EV = E.macheEvents(api); if (i > 5) break; } } }
 if (process.env.GEHOERT) for (const t of fs.readFileSync(process.env.GEHOERT, 'utf8').split('\n')) { const x = t.replace(/^\s*\d+ /, '').trim(); if (x && x.length < 400) { const y = alle.get(x) || { art: 'gehoert', n: 0 }; y.n += 5; alle.set(x, y); } }
+for (const n of (await imp('vornamen.mjs')).vornamen()) alle.set(n, { art: 'name', n: 1 });
 console.log = log; globalThis.setInterval = si;
 export const texte = alle; export default { CFG };
 if (process.argv[1].endsWith('texte.mjs')) { const z = {}; for (const [t, x] of alle) { (z[x.art] ||= [0, 0])[0]++; z[x.art][1] += t.length; } console.log(z, pannen); fs.writeFileSync(process.env.AUS || '/dev/null', [...alle].map(([t, x]) => `${x.art}\t${x.n}\t${t}`).join('\n')); process.exit(0); }

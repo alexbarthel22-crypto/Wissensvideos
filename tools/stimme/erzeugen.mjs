@@ -4,7 +4,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { execFile } from
 import T, { texte } from './texte.mjs'; import { elevenStimme } from '../../live/eleven-stimme.mjs';
 const L = path.resolve(import.meta.dirname, '../../live'), C = process.env.CACHE, MAX = +process.argv[2] || 30000; fs.mkdirSync(L + '/stimme', { recursive: true }); fs.mkdirSync(C, { recursive: true });
 const V = elevenStimme({ dir: L, cacheDir: C, cfg: { ...T.CFG.stimme, elevenZeichenProTag: 1e9, elevenGleichzeitig: 3, elevenMaxSek: 40 } }).bereitstellen;
-const rang = { fest: 0, vorlage: 0, gehoert: 1, event: 2, live: 3 }, plan = [...texte].filter(([t, x]) => (x.art !== 'event' && x.art !== 'live' || x.n >= 2) && !fs.existsSync(V.mp3Datei(t))).sort((a, b) => rang[a[1].art] - rang[b[1].art] || b[1].n - a[1].n).map(x => x[0]);
+const rang = { fest: 0, vorlage: 0, name: 1, gehoert: 1, event: 2, live: 3 }, plan = [...texte].filter(([t, x]) => (x.art !== 'event' && x.art !== 'live' || x.n >= 2) && !fs.existsSync(V.mp3Datei(t))).sort((a, b) => rang[a[1].art] - rang[b[1].art] || b[1].n - a[1].n).map(x => x[0]);
 console.log('Fehlen:', plan.length, 'Zeichen:', plan.join('').length); if (process.env.NUR_ZAEHLEN) process.exit(0);
 let z = 0, ok = 0, aus = false; const schlecht = [];
 await Promise.all([1, 2, 3].map(async () => { while (plan.length && !aus && z < MAX) { const t = plan.shift(); z += t.length;
