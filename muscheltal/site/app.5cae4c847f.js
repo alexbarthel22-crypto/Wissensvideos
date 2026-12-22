@@ -89,7 +89,7 @@ for(const v of ISL){const ppl=PEOPLE.filter(p=>p.isl===v&&!p.wait&&!p.home&&!(v.
    const rest=best.C.filter(gx=>{const q=v.cell.get(gx+','+best.gy);return !(q&&G.includes(q));});
    for(const p of G){if(p.p.gy===best.gy&&best.C.includes(p.p.gx))continue;const gx=rest.shift();const si=PI.get(gx+','+best.gy),q=v.cell.get(gx+','+best.gy),iP=p.hut-1;v.cell.delete(p.p.gx+','+p.p.gy);
     if(q&&q!==p){v.cell.delete(gx+','+best.gy);put(q,iP);}else{used.delete(iP);used.add(si);}put(p,si);}}}
- v.free=v.plots.filter((pl,i)=>!used.has(i)).map(pl=>({x:v.x+pl.x,y:v.y+pl.y}));}
+ /* 22.12.: nur echte Plätze der Insel – die technische Reserve (+60) ist kein freier Hüttenplatz: Haupt-Insel ist voll */v.free=v.plots.filter((pl,i)=>!used.has(i)&&i<(v.plaetze||1e9)).map(pl=>({x:v.x+pl.x,y:v.y+pl.y}));}
 for(const p of PEOPLE){const n=p.name.toLowerCase().replace(/^@/,''),b=(I.jobs||{})[n];if(b&&aktiv(b)){p.beruf=b[0]||'';p.ort=b[1]||'';}const vm=(I.vermoegen||{})[n];p.verm=vm!=null?vm:(I.vermoegen_start??0);}
 const PLACED=PEOPLE.filter(p=>p.p), WAIT=PEOPLE.filter(p=>p.wait);
 const isMayor=p=>!!p&&(p.beruf||'').startsWith('Bürgermeister');
@@ -2122,7 +2122,7 @@ for(const v of ISL){if(!v.open)continue;const CX=5*S,CY=4*S*.9;const fix=(x,y,r)
 /* ✨ Grundstück der goldenen Hütte komplett frei von Deko-Hindernissen (Büsche, Palmen, Steine, Bänke, Laternen) – alles begehbar */
 if(GOLD){const G0={x0:GOLD.x-38,x1:GOLD.x+38,y0:GOLD.y-29,y1:GOLD.y+30},drin=(x,y)=>x>G0.x0&&x<G0.x1&&y>G0.y0&&y<G0.y1,v=GOLD.v;v.bush=(v.bush||[]).filter(b=>!drin(b.x,b.y));v.palms=(v.palms||[]).filter(t=>!drin(t.x,t.y));v.rocks=(v.rocks||[]).filter(r=>!drin(r.x,r.y));v.benches=(v.benches||[]).filter(([x,y])=>!drin(x,y));v.lamps=(v.lamps||[]).filter(([x,y])=>!drin(x,y));}
 /* 22.12.: Hüttenplätze (frei oder bewohnt) und Bauplätze bleiben immer frei: alles, was nach dem Verschieben noch hineinragt, kommt weg (muss NACH allen Verschiebungen stehen) */
-const aufPlatz=(v,x,y,l,o,u)=>v.plots.some(q=>x+l>v.x+q.x-7&&x-l<v.x+q.x+7&&y+u>v.y+q.y-5&&y-o<v.y+q.y+7)||inPlot(v,x,y,Math.min(l,3));
+const aufPlatz=(v,x,y,l,o,u)=>[...v.people.map(q=>q.p).filter(Boolean),...v.free].some(q=>x+l>q.x-7&&x-l<q.x+7&&y+u>q.y-5&&y-o<q.y+7)||inPlot(v,x,y,Math.min(l,3));
 for(const v of ISL){if(!v.open||!v.plots.length)continue;const ok=(x,y,l,o,u)=>!aufPlatz(v,x,y,l,o,u);v.benches=v.benches.filter(([x,y])=>ok(x,y,5.5,4.6,3));v.lamps=v.lamps.filter(([x,y])=>ok(x,y,1.5,1,1));
  v.palms=v.palms.filter(t=>ok(t.x,t.y+3,1.8,1,1));for(const k of['bush','rocks'])v[k]=v[k].filter(b=>ok(b.x,b.y,b.r,b.r,b.r));for(const k of['flow','rflow','beach'])v[k]=(v[k]||[]).filter(b=>ok(b.x,b.y,2.5,2.5,2));}
 const ACTS=(()=>{const A=[];let k=0;const farGeb=(x,y)=>GEB.every(g=>Math.hypot(g.cx-x,g.cy-y)>70)&&Math.hypot(KI.x-x,KI.y0-y)>45&&Math.hypot(PIER0[0]-x,PIER0[1]-y)>60&&!inAnyPlot(x,y,8)&&!inBau(x,y)&&!nearHut(x,y)&&!inLab(x,y);
