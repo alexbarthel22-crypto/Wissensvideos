@@ -92,8 +92,8 @@ vec2 extra(vec3 b,vec3 h,float f){
  // Zaehne, Zunge
  float z=box(a-vec3(.053,-.300-.012*uMund,.845),vec3(.048,.062,.022),.018);
  if(uMund>.06) r=mm(r,vec2(z,9.));
- float zu=ell(h-vec3(0,-.39-.12*uMund,.75),vec3(.115,.05,.17));
- if(uMund>.06) r=mm(r,vec2(max(zu,mundLoch(h)-.004),10.));
+ float zu=ell(h-vec3(0,-.352-.095*uMund,.66),vec3(.105,.045,.17));
+ // Zunge bewusst weggelassen (ragte ueber die Lippe)
  // Kette
  float koerper=smin(rumpf(b),beine(b),.16);
  float pl=kettePl(b);float w=atan(b.x,b.z-.45);
@@ -211,7 +211,7 @@ vec4 render(vec2 fc){
   else if(id==8){c=licht(vec3(.022),n,v,a,sh,.1)+himmel(rf)*(.07+.5*fr);}
   else if(id==9){c=licht(vec3(.96,.89,.74),n,v,mix(a,1.,.55),mix(sh,1.,.5),.4)+himmel(rf)*.05;}
   else if(id==10){c=licht(vec3(.88,.30,.32),n,v,mix(a,1.,.35),mix(sh,1.,.4),.4)+himmel(rf)*.04;}
-  else {c=licht(vec3(.40,.285,.20)*(.85+.3*noise(h*90.)),n,v,mix(a,1.,.3),sh,.4);}
+  else {c=licht(vec3(.43,.31,.215)*(.72+.35*noise(h*vec3(60.,150.,60.))),n,v,mix(a,1.,.3),sh,.4);vec3 e=vec3(abs(h.x),h.yz)-vec3(.315,.205,.385);float li=abs(e.y+.052-2.6*(e.x-.02)*(e.x-.02))-.0065;c=mix(c,vec3(.018,.010,.008),smoothstep(.006,.0,li)*smoothstep(.75,.95,uLid)*smoothstep(.105,.085,abs(e.x-.01)));c=mix(c,c*.45,smoothstep(.085,.125,length(e.xy))*.8);}
   acc+=(1.-acc.a)*vec4(c,1.);
  }
  return acc;
