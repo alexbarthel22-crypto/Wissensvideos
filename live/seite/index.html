@@ -352,6 +352,7 @@ function ereignis(e) {
     case 'hausGezeigt': if (p) setTimeout(() => { const jetzt = performance.now(); banner.unshift({ dauer: 4.5, t: 0, oben: `🏠 ${p.name}`, unten: `hier ist dein Haus! Du hast ${(p.muscheln || 0).toLocaleString('de-DE')} 🪙`, farbe: TUERKIS }); if (pl) { pop[e.id] = jetzt; funken(pl, '⭐', 16); } }, Math.max(0, ankunft - jetzt - 900)); break;
     case 'rangliste': if (p) { banner.push({ t: 0, oben: `🏆 ${p.name}`, unten: e.platz === 1 ? 'jetzt Platz 1 – das beste Haus der Insel!' : e.neu ? `neu auf Platz ${e.platz} der besten Häuser` : `jetzt auf Platz ${e.platz} der besten Häuser`, farbe: '#ff8a2a' }); if (pl) funken(pl, '🏆', 10); } break;
     case 'folgeAufruf': banner.push({ t: 0, oben: '🏝️ Folg @muscheltal', unten: 'und zieh auf die echten Muschel-Tal-Inseln!', farbe: TUERKIS }); break;
+    case 'erfolgLive': banner.push({ t: 0, oben: '🏆 Geheimer Erfolg!', unten: 'Fürs Zuschauen – hol ihn auf muscheltal.de', farbe: '#ff8a2a', dauer: 7 }); break;
     case 'werbung': banner.push({ t: 0, oben: '🏝️ muscheltal.de', unten: 'Selbst spielen und über die Insel laufen!', farbe: '#3f8fe0', dauer: 6 }); break;
     case 'neuHallo': {
       const n = String(e.name).split(', ').map(x => x.length > 17 ? x.slice(0, 16) + '…' : x);

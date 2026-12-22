@@ -13,7 +13,7 @@ export function neueSpiele(api) {
   const DEFS = {
     wortrettung: {
       titel: 'Buchstaben-Rettung', icon: '🦀',
-      start(e) { e.wort = zufall(['PALME', 'KRABBE', 'SANDBURG', 'KOKOSNUSS', 'LAGUNE', 'SEESTERN', 'DELFIN', 'STRANDKORB', 'MELONE', 'INSEL']); e.auf = new Set(); e.falsch = []; e.dabei = new Set(); return 'Buchstaben-Rettung! Schreibt einen einzelnen Buchstaben und rettet das Wort, bevor die Krabben es wegtragen!'; },
+      start(e) { e.wort = zufall(['HORIZONT', 'KOMPASS', 'TREIBHOLZ', 'ABENTEUER', 'GEZEITEN', 'KOKOSNUSS', 'STRANDKORB', 'VULKAN', 'KORALLE', 'GEWITTER']); e.auf = new Set(); e.falsch = []; e.dabei = new Set(); return 'Buchstaben-Rettung! Schreibt einen einzelnen Buchstaben und rettet das Wort, bevor die Krabben es wegtragen!'; },
       kommentar(e, p, t) {
         if (e.voll) return; if (normal(t) === normal(e.wort)) { e.voll = p; [...e.wort].forEach(c => e.auf.add(c)); api.belohne(p, 40); e.frueh = true; return true; }
         if (!/^[a-zäöü]$/.test(t)) return; const c = t.toUpperCase(); if (e.auf.has(c) || e.falsch.includes(c)) return true;

@@ -10,7 +10,7 @@ import os from 'node:os';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { macheEvents } from './events.mjs';
+import { macheEvents, kopfAufgabe } from './events.mjs';
 import { STUFEN, stufeVon, info as stufenInfo, DORF } from './stufen.mjs';
 import { satz, rotiere, merkeIn, zuletztGesagt, namenListe, festeSaetze, festeSaetzeAus, gruppenNamen } from './saetze.mjs';
 import { klarname, kurzname, vornamen } from './vornamen.mjs';
@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 t';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 u';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -451,11 +451,11 @@ let miniFolge = [];
 function miniAufgabe() {
   const ART = {
     wort() { const w = zufallText(AUFGABE_WORTE); return { wort: w, text: `Schreib „${w}“!`, sag: `Mini-Aufgabe! Schreibt ${w}! Die ersten fünf bekommen Muschel-Taler.` }; },
-    rechnen() { const a = 3 + Math.floor(Math.random() * 15), b = 2 + Math.floor(Math.random() * 9), plus = Math.random() < .5, x = Math.max(a, b), y = Math.min(a, b); return { zahl: true, wort: String(plus ? x + y : x - y), text: `Wie viel ist ${x} ${plus ? '+' : '−'} ${y}? Schreib die Zahl!`, sag: 'Kopfrechnen! Die Aufgabe steht auf der Tafel. Schreibt das Ergebnis in den Chat!' }; },
-    rueckwaerts() { const w = zufallText(['palme', 'krabbe', 'sonne', 'insel', 'melone', 'strand', 'anker', 'urlaub']); return { wort: w, text: `Rückwärts: „${[...w].reverse().join('').toUpperCase()}“. Schreib es richtig herum!`, sag: 'Alles rückwärts! Schreibt das Wort von der Tafel richtig herum in den Chat!' }; },
-    luecke() { const [l, w] = zufallText([['P_LM_', 'palme'], ['S_NN_', 'sonne'], ['KR_BB_', 'krabbe'], ['_NS_L', 'insel'], ['M_L_N_', 'melone'], ['W_LL_', 'welle'], ['F_SCH', 'fisch'], ['_NK_R', 'anker']]); return { wort: w, text: `Lückenwort: ${[...l].join(' ')}. Schreib das ganze Wort!`, sag: 'Lückenwort! Auf der Tafel fehlen Buchstaben. Schreibt das ganze Wort in den Chat!' }; },
-    bild() { const [b, w] = zufallText([['🦀', 'krabbe'], ['🌴', 'palme'], ['🍍', 'ananas'], ['🐠', 'fisch'], ['⚓', 'anker'], ['👑', 'krone'], ['🍉', 'melone'], ['🍦', 'eis']]); return { wort: w, text: `Was ist das?  ${b}  Schreib das Wort!`, sag: 'Was seht ihr auf der Tafel? Schreibt das Wort in den Chat!' }; },
-    reihe() { const s = 2 + Math.floor(Math.random() * 4), a = 1 + Math.floor(Math.random() * 6); return { zahl: true, wort: String(a + 3 * s), text: `Wie geht es weiter?  ${a}, ${a + s}, ${a + 2 * s}, ?`, sag: 'Zahlenreihe! Welche Zahl kommt als Nächstes? Schreibt sie in den Chat!' }; },
+    rechnen() { const [auf, z] = kopfAufgabe(); return { zahl: true, wort: String(z), text: `Wie viel ist ${auf}? Schreib die Zahl!`, sag: 'Kopfrechnen! Die Aufgabe steht auf der Tafel. Schreibt das Ergebnis in den Chat!' }; },
+    rueckwaerts() { const w = zufallText(['horizont', 'kompass', 'vulkan', 'abenteuer', 'koralle', 'segelboot', 'gewitter', 'lagune']); return { wort: w, text: `Rückwärts: „${[...w].reverse().join('').toUpperCase()}“. Schreib es richtig herum!`, sag: 'Alles rückwärts! Schreibt das Wort von der Tafel richtig herum in den Chat!' }; },
+    luecke() { const w = zufallText(['horizont', 'kompass', 'vulkan', 'abenteuer', 'koralle', 'segelboot', 'gewitter', 'treibholz', 'gezeiten']); return { wort: w, text: `Lückenwort: ${[...w.toUpperCase()].map(c => /[AEIOU]/.test(c) ? '_' : c).join(' ')}. Schreib das ganze Wort!`, sag: 'Lückenwort! Auf der Tafel fehlen Buchstaben. Schreibt das ganze Wort in den Chat!' }; },
+    salat() { const w = zufallText(['strand', 'hafen', 'wolke', 'kompass', 'vulkan', 'lagune', 'koralle', 'gewitter', 'urlaub']); let m; do m = [...w].sort(() => Math.random() - .5).join(''); while (m === w); return { wort: w, text: `Buchstabensalat: ${[...m.toUpperCase()].join(' ')}. Schreib das richtige Wort!`, sag: 'Buchstabensalat! Bringt die Buchstaben auf der Tafel in die richtige Reihenfolge und schreibt das Wort!' }; },
+    reihe() { const a = 2 + Math.floor(Math.random() * 5), s = 3 + Math.floor(Math.random() * 6), l = zufallText([[0, 1, 2, 3, 4].map(k => a + k * s), [0, 1, 2, 3, 4].map(k => a * 2 ** k), [0, 1, 2, 3, 4].map(k => (a + k) ** 2), [0, 1, 2, 3, 4].map(k => a + k * (k + 1) / 2 * s)]); return { zahl: true, wort: String(l[4]), text: `Wie geht es weiter?  ${l.slice(0, 4).join(', ')}, ?`, sag: 'Zahlenreihe! Welche Zahl kommt als Nächstes? Schreibt sie in den Chat!' }; },
   };
   if (!miniFolge.length) miniFolge = Object.keys(ART).sort(() => Math.random() - .5);
   return ART[miniFolge.pop()]();
@@ -671,7 +671,7 @@ function einschieben() {
   // Mitten im Event einmal kräftig anfeuern
   if (rest != null) { if (!jemandWartet() && rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const t = fuellsatz(true); if (t) return vor(t); } return; }
   // Ab hier nur noch Lückenfüller. Aufrufe (Folgen, muscheltal.de) dürfen bei Dauerandrang nach 2 Minuten Verspätung trotzdem kurz dazwischen.
-  if (jemandWartet() && !(EV.naechstesIn() > 14 && (jetzt > naechsteWerbung + 120000 || jetzt > naechsterFolgeAufruf + 120000))) return;
+  if (jemandWartet() && !(EV.naechstesIn() > 14 && (jetzt > naechsteWerbung + 120000 || jetzt > naechsterErfolg + 120000 || jetzt > naechsterFolgeAufruf + 120000))) return;
   // Kommentieren, was gerade zu sehen ist (Ballon, Delfine …) und was eben los war
   if (spassFrei() && EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
   if (danachBis && jetzt > danachBis - 14000) { const ok = jetzt < danachBis; danachBis = 0; if (ok && spassFrei()) { letzteEinlage = jetzt; return vor(satz('eventDanach')); } }
@@ -685,6 +685,8 @@ function einschieben() {
   }
   // Aktivität: etwa alle 25 Sekunden „Haus schreiben = mitspielen“, dazwischen erklärt Cappy, was man schreiben kann (keine Umfragen)
   if (letzteFuellArt !== 'haus' && jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (20 + Math.random() * 10) * 1000; letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
+  // Etwa alle 10 Minuten: geheimer Erfolg „Live dabei“ auf muscheltal.de (nur, wenn die Zuschauer auch wirklich gemeldet werden)
+  if ((LIVE_KEY || TEST) && jetzt > naechsterErfolg) { naechsterErfolg = jetzt + (570 + Math.random() * 60) * 1000; naechsteWerbung = Math.max(naechsteWerbung, jetzt + 150000); letzteEinlage = jetzt; sende({ typ: 'erfolgLive' }); return vor(satz('erfolgLive')); }
   if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
 }
@@ -1042,7 +1044,7 @@ function moderiere() {
 // ---------- Nie still – und trotzdem sparsam ----------
 // Jeder Satz wird genau einmal erzeugt (die festen liegen fertig bei) und bleibt gespeichert. Pro Tag kommen höchstens plauschNeuProTag neue Plauder-Sätze dazu,
 // danach (oder wenn das Tageskontingent knapp wird) spricht Cappy nur noch gespeicherte.
-var naechsteWerbung = Date.now() + 150000;
+var naechsteWerbung = Date.now() + 150000, naechsterErfolg = Date.now() + 300000;
 const kosten = t => ECHT && LEDA.aktiv() ? LEDA.kosten(ohneLike(t), namenIn(t), gefuehlVon(ohneLike(t))) : 0;
 const nameBekannt = t => !namenIn(t).some(n => kosten(n));   // Name schon gespeichert? (Kleinigkeiten sprechen wir nur dann aus, das Banner kommt immer)
 const sparsam = t => { const k = kosten(t); return !k || (!/\d/.test(t) && k <= 1 && LEDA.restGesamt() > 60); };   // Zahlen ändern sich ständig: nur, wenn schon gespeichert

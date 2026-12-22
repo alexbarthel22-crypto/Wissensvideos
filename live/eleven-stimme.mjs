@@ -50,6 +50,13 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
   async function holen(t) { try { return alsPcm(fs.readFileSync(pcmDatei(t))); } catch {} return auspacken(t); }
 
   // ---------- ElevenLabs ----------
+  async function abgelehnt(r) {
+    const x = (await r.text().catch(() => '')).slice(0, 300);
+    if (/quota/i.test(x)) { gesperrtBis = Date.now() + 3600000; melde('⚠️  ElevenLabs: Guthaben aufgebraucht – Cappy spricht weiter mit den gespeicherten Sätzen, nur ohne neue Namen.'); }
+    else if (r.status === 401 || r.status === 403) { gesperrtBis = Date.now() + 600000; melde('⚠️  ElevenLabs-Schlüssel wird abgelehnt – Schlüssel prüfen (elevenlabs-schluessel.txt, Berechtigung „Text to Speech“). Gespeicherte Sätze laufen weiter.'); }
+    else melde(`⚠️  ElevenLabs antwortet mit Fehler ${r.status}: ${x.slice(0, 120)}`);
+    throw new Error('ElevenLabs ' + r.status);
+  }
   let gleichzeitig = 0; const silben = t => (String(t).toLowerCase().match(/[aeiouyäöü]+/g) || []).length || 1;
   const zuLang = (p, t) => p.length / RATE > silben(t) / 2.4 + (t.match(/[.,!?:;…]/g) || []).length * .5 + 1.2;
   function leise(p, von, bis) { const w = RATE * .015 | 0; let best = 1e18, o = Math.max(0, von * RATE | 0); for (let i = o; i + w < Math.min(p.length, bis * RATE); i += 48) { let e = 0; for (let k = 0; k < w; k += 3) e += p[i + k] ** 2; if (e < best) { best = e; o = i + (w >> 1); } } return o; }
@@ -82,12 +89,8 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
           if (r.ok) p = name ? nameAus(await r.json(), gelesen) : pegeln(trimmen(alsPcm(Buffer.from(await r.arrayBuffer()))));
         } finally { clearTimeout(uhr); }
         if (!r.ok) {
-          const x = (await r.text().catch(() => '')).slice(0, 300);
           if (r.status === 429) { await new Promise(w => setTimeout(w, 1200 * (v + 1))); continue; }
-          if (/quota/i.test(x)) { gesperrtBis = Date.now() + 3600000; melde('⚠️  ElevenLabs: Guthaben aufgebraucht – Cappy spricht weiter mit den gespeicherten Sätzen, nur ohne neue Namen.'); }
-          else if (r.status === 401 || r.status === 403) { gesperrtBis = Date.now() + 600000; melde('⚠️  ElevenLabs-Schlüssel wird abgelehnt – Schlüssel prüfen (elevenlabs-schluessel.txt, Berechtigung „Text to Speech“). Gespeicherte Sätze laufen weiter.'); }
-          else melde(`⚠️  ElevenLabs antwortet mit Fehler ${r.status}: ${x.slice(0, 120)}`);
-          throw new Error('ElevenLabs ' + r.status);
+          await abgelehnt(r);
         }
         Z.n += text.length; try { fs.writeFileSync(ZAEHLER, JSON.stringify(Z)); } catch {}
         if (!p || p.length < RATE * .12 || zuLang(p, gelesen)) { p = null; if (v) break; continue; }   // verhunzte Aufnahme: einmal neu
@@ -98,6 +101,35 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
     } finally { gleichzeitig--; }
   });
 
+  // Satz mit einem Namen, der nicht fertig mitgeliefert ist: diesen Satzteil in EINEM Zug sprechen, der Rest kommt aus den fertigen Aufnahmen. Ein einzeln eingesetzter Name trifft oft
+  // eine andere Tonlage und klingt dann wie eine andere Person (gemessen: Ähnlichkeit 0,5–0,8 statt 0,9 und mehr).
+  const RUHIG = { stability: .75, similarity_boost: .95, style: 0, use_speaker_boost: true };
+  const fremd = st => st.some(s => s.name && !fs.existsSync(mp3Datei(s.t)));
+  function ganzText(text, namen) {
+    const liste = [...new Set(namen.filter(n => n && n.length >= 2))].sort((a, b) => b.length - a.length); if (!liste.length) return sprechText(text);
+    const re = new RegExp(`@?(${liste.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+    return text.replace(/\s*…\s*/g, ' ').trim().split(re).map((t, i) => i % 2 ? lautschrift(aussprache(t, zahlWort)) : t && (/^\s/.test(t) ? ' ' : '') + sprechText(t).trim() + (/\s$/.test(t) ? ' ' : '')).join('').replace(/\s+/g, ' ').trim();
+  }
+  const neuGanz = (text, namen) => einmal('g' + text, async () => {
+    const t = ganzText(text, namen); while (gleichzeitig >= (cfg.elevenGleichzeitig || 2)) await new Promise(r => setTimeout(r, 60));
+    gleichzeitig++;
+    try {
+      let beste = null;
+      for (let v = 0; v < 2; v++) {
+        if (!kann()) break; const c = new AbortController(), uhr = setTimeout(() => c.abort(), (cfg.elevenMaxSek || 12) * 1000); let r, p;
+        try {
+          r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${stimme}?output_format=pcm_24000`, { method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json', 'xi-api-key': schluessel }, body: JSON.stringify({ text: t, model_id: modell, language_code: 'de', voice_settings: RUHIG, previous_text: 'Schön, dass ihr alle hier seid!', next_text: 'Schreib Haus, dann spielst du mit!' }) });
+          if (r.ok) p = pegeln(trimmen(alsPcm(Buffer.from(await r.arrayBuffer()))));
+        } finally { clearTimeout(uhr); }
+        if (!r.ok) { if (r.status === 429) { await new Promise(w => setTimeout(w, 1200)); continue; } await abgelehnt(r); }
+        Z.n += t.length; try { fs.writeFileSync(ZAEHLER, JSON.stringify(Z)); } catch {}
+        if (p.length < RATE * .3 || zuLang(p, t)) continue;
+        const ab = Math.abs(Math.log2((tonhoehe(p) || 1) / 208)); if (!beste || ab < beste[0]) beste = [ab, p]; if (ab < .32) break;   // Tonlage weit daneben: noch einmal, die bessere zählt
+      }
+      if (!beste) throw new Error('Aufnahme unbrauchbar'); speichere(text, beste[1]); return beste[1];
+    } finally { gleichzeitig--; }
+  });
+
   // Satz in Bausteine teilen: feste Sätze ganz, Sätze mit Namen/Zahlen an „…“, Satzende und Namen („Guten Abend,“ · Name · „Schreib Haus …“)
   function stuecke(text, namen = []) {
     const liste = [...new Set(namen.filter(n => n && n.length >= 2))].sort((a, b) => b.length - a.length), out = [];
@@ -105,11 +137,13 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
     if (!re && !/\d/.test(text)) return [{ t: sprechText(text), block: 0 }].filter(x => x.t);
     text.split(/\s*…\s*|(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])/).forEach((teil, block) => {
       let erstes = true;
-      (re ? teil.split(re) : [teil]).forEach((s, i) => { const t = i % 2 ? s : sprechText(s); if (!t || /^[\s,.!?…:;–-]*$/.test(t)) return; out.push({ t: t.trim(), name: i % 2 === 1, block, pause: erstes && out.length > 0 }); erstes = false; });
+      (re ? teil.split(re) : [teil]).forEach((s, i) => { const t = i % 2 ? s : sprechText(s); if (!t || /^[\s,.!?…:;–-]*$/.test(t)) return; out.push({ t: t.trim(), name: i % 2 === 1, block, roh: teil.trim(), pause: erstes && out.length > 0 }); erstes = false; });
     });
     return out;
   }
-  const kosten = (text, namen = []) => stuecke(text, namen).filter(s => !da(s.t)).length;
+  // Satzteile mit fremdem Namen zu einem Baustein zusammenfassen
+  function buendeln(st) { const out = []; for (const b of new Set(st.map(s => s.block))) { const x = st.filter(s => s.block === b); if (fremd(x)) out.push({ t: x[0].roh, ganz: true, block: b, pause: x[0].pause, einzeln: x }); else out.push(...x); } return out; }
+  const kosten = (text, namen = []) => buendeln(stuecke(text, namen)).filter(s => !da(s.t)).length;
   function zusammen(teile) {
     const alle = []; teile.forEach((s, i) => { if (i) alle.push(new Int16Array(Math.round(RATE * (s.pause ? .28 : .05)))); alle.push(s.pcm); });
     const out = new Int16Array(alle.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of alle) { out.set(p, o); o += p.length; } return out;
@@ -127,17 +161,19 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
   }
   async function satz(text, gefuehl, ziel, namen = [], { prio = 2 } = {}) {   // Satz → WAV. true = geklappt
     if (!aktiv()) return false;
-    const st = stuecke(text, namen);
+    let st = buendeln(stuecke(text, namen));
     await Promise.all(st.map(async (s, i) => {
       try { if (da(s.t)) { s.pcm = await holen(s.t); return; } } catch (e) { melde('⚠️  Gespeicherte Aufnahme nicht lesbar: ' + e.message); }
-      if ((test && s.name) || !kann() || (prio >= 3 && rest() < PRO_TAG * .25)) return;   // Probelauf: für erfundene Namen kein Guthaben ausgeben
-      try { s.pcm = await neu(s.t, !!s.name); } catch (e) { if (e.name === 'AbortError' || /fetch/.test(e.message)) melde('⚠️  ElevenLabs gerade nicht erreichbar – Cappy spricht mit gespeicherten Sätzen weiter.'); }
+      if (s.name || (s.ganz && test) || !kann() || (prio >= 3 && rest() < PRO_TAG * .25)) return;   // Probelauf: für erfundene Namen kein Guthaben ausgeben
+      try { s.pcm = s.ganz ? await neuGanz(s.t, namen) : await neu(s.t, false); } catch (e) { if (e.name === 'AbortError' || /fetch/.test(e.message)) melde('⚠️  ElevenLabs gerade nicht erreichbar – Cappy spricht mit gespeicherten Sätzen weiter.'); }
     }));
+    // Name ging nicht (Guthaben, Netz): Satzteil aus den fertigen Bausteinen ohne den Namen
+    if (st.some(s => s.ganz && !s.pcm)) { st = st.flatMap(s => s.ganz && !s.pcm ? s.einzeln : [s]); await Promise.all(st.map(async s => { if (!s.pcm && da(s.t)) try { s.pcm = await holen(s.t); } catch {} })); }
     const teile = st.every(s => s.pcm) ? st : await gekuerzt(st); if (!teile.length) return false;
     if (ziel) fs.writeFileSync(ziel, wav(zusammen(teile))); return true;
   }
   // Einmalig: früher einzeln erzeugte Namen (falsche Aussprache, fremder Klang) wegwerfen – sie werden beim nächsten Mal neu und richtig erzeugt
-  const FRISCH = path.join(cacheDir, 'namen-neu-3.txt');
+  const FRISCH = path.join(cacheDir, 'namen-neu-4.txt');
   if (!fs.existsSync(FRISCH)) { try { for (const f of fs.readdirSync(cacheDir)) if (/^d_[0-9a-f]+\.pcm$/.test(f)) fs.unlinkSync(path.join(cacheDir, f)); fs.writeFileSync(FRISCH, 'ok'); } catch {} }
   const vorab = (text, gefuehl, namen, prio = 2) => { if (kosten(text, namen) && kann()) satz(text, gefuehl, null, namen, { prio }).catch(() => {}); };
   const mitgeliefert = () => { try { return fs.readdirSync(FERTIG).filter(f => f.endsWith('.mp3')).length; } catch { return 0; } };

@@ -67,20 +67,22 @@ export function klarname(benutzer) {
 }
 const gross = t => t.charAt(0).toUpperCase() + t.slice(1);
 
-// Kein Vorname zu erkennen: Nutzernamen vorlesen, höchstens die ersten 8 Zeichen („a36rt7“ bleibt, „sonnenblume_xy“ → „Sonnenbl“)
+// Kein Vorname zu erkennen: Nutzernamen ganz vorlesen („aleksander.m“ → „Aleksander“, „wolken_kind22“ → „Wolken kind“). Wörter werden nie abgeschnitten,
+// nur unlesbare Reste („_xy22“) fallen weg. Reiner Buchstabensalat würde einzeln buchstabiert: davon höchstens 8 Zeichen.
 export function kurzname(benutzer) {
   const roh = String(benutzer || '').replace(/^@/, '').replace(/^x{2,}(?=.{3})|(?<=.{3})x{2,}$/gi, '').replace(/^(?:priv(?:at|ate)?|its|itz|the|real|im|iam|official)[._\-]+(?=.{3})/i, '').replace(/([a-zäöüß]{3,})\d{3,}$/i, '$1').replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''); if (roh.length < 2 || /^user\d*$/i.test(roh)) return null;
-  let k = roh.slice(0, 8);
-  if (roh.length > 8 && /[\p{L}\d]/u.test(roh[8])) { const teil = k.match(/^(.{4,})[._\-\s]+[^._\-\s]*$/); if (teil) k = teil[1]; }   // nicht mitten im zweiten Wort abbrechen
+  const w = roh.split(/[._\-\s]+|(?<=[a-zäöüß]{2})(?=[A-ZÄÖÜ][a-zäöüß]{2})/).map(x => x.replace(/(?<=\p{L}{3})\d{2,}$/u, '')).filter(x => x && !ANHANG.test(x.toLowerCase())), wort = x => /^[\p{L}]{3,}\d{0,2}$/u.test(x) && lesbar(x.toLowerCase().replace(/\d+$/, ''));
+  const gut = w.filter(wort); if (!gut.length) return gross(roh.slice(0, 8).replace(/[._\-\s]+/g, ' ').trim());
+  let k = gut[0].slice(0, 24); for (const x of gut.slice(1)) { if (k.length + x.length > 20) break; k += ' ' + x; }
   return gross(k.replace(/[._\-\s]+/g, ' ').trim());
 }
 // So wird ein solcher Name auf Deutsch gelesen: Wörter normal, Buchstabensalat einzeln, Zahlen als Zahl
 const BUCHSTABE = { a: 'Ah', b: 'Beh', c: 'Zeh', d: 'Deh', e: 'Eh', f: 'Eff', g: 'Geh', h: 'Hah', i: 'Ih', j: 'Jott', k: 'Kah', l: 'Ell', m: 'Emm', n: 'Enn', o: 'Oh', p: 'Peh', q: 'Kuh', r: 'Err', s: 'Ess', t: 'Teh', u: 'Uh', v: 'Vau', w: 'Weh', x: 'Ix', y: 'Ypsilon', z: 'Zett' };
+const lesbar = t => t.length >= 2 && !/[^aeiouyäöü]x[^aeiouyäöü]/.test(t) && /[aeiouyäöüéè]/.test(t) && !(t.length >= 9 ? /[^aeiouyäöüéè]{6,}/ : /[^aeiouyäöüéè]{4,}/).test(t.replace(/sch/g, 's').replace(/ch|ck/g, 'k')) && !(t.length <= 3 && /^[^aeiouyäöü]{2}/.test(t) && !/^(ch|kr|pr|tr|br|dr|fr|gr|bl|fl|kl|pl|sch|st|sp|sk|kn)/.test(t));
 export function aussprache(name, zahl) {
   if (NAMEN.has(name.toLowerCase())) return name;
   return (name.toLowerCase().match(/[a-zäöüßéèç]+|\d+/g) || []).map(t => {
     if (/\d/.test(t)) return t.length <= 2 && t[0] !== '0' ? zahl(+t) : [...t].map(z => zahl(+z)).join(' ');
-    const lesbar = t.length >= 2 && !/[^aeiouyäöü]x[^aeiouyäöü]/.test(t) && /[aeiouyäöüéè]/.test(t) && !/[^aeiouyäöüéè]{4,}/.test(t.replace(/sch/g, 's').replace(/ch|ck/g, 'k')) && !(t.length <= 3 && /^[^aeiouyäöü]{2}/.test(t) && !/^(ch|kr|pr|tr|br|dr|fr|gr|bl|fl|kl|pl|sch|st|sp|sk|kn)/.test(t));
-    return lesbar ? gross(t) : [...t].map(b => BUCHSTABE[b] || b).join(' ');
+    return lesbar(t) ? gross(t) : [...t].map(b => BUCHSTABE[b] || b).join(' ');
   }).join(' ') || name;
 }

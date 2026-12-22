@@ -559,6 +559,14 @@ const SAETZE = {
     'Lust auf neue Nachbarn? Folg muscheltal, dann wohnst du bei uns!',
   ],
   // Werbung für die Homepage: etwa alle 5 Minuten, höchstens zwei kurze Sätze
+  erfolgLive: [
+    'Psst, ein Geheimnis: Wer hier zuschaut, bekommt auf muscheltal.de einen geheimen Erfolg! Geht mal drauf und spielt mit!',
+    'Wusstet ihr das? Nur fürs Zuschauen hier gibt es auf muscheltal.de einen geheimen Erfolg. Schaut gleich nach!',
+    'Ihr seid gerade live dabei, und dafür wartet ein geheimer Erfolg auf muscheltal.de! Sucht euren Namen und spielt mit!',
+    'Kleiner Geheimtipp: Auf muscheltal.de liegt ein geheimer Erfolg für alle, die hier zuschauen. Holt ihn euch!',
+    'Den geheimen Erfolg bekommen nur Leute, die hier live dabei sind. Also ab auf muscheltal.de und mitspielen!',
+    'Geheime Erfolge sammeln? Einen habt ihr fast schon, weil ihr hier zuschaut. Schaut auf muscheltal.de vorbei!',
+  ],
   werbung: [
     'Auf muscheltal.de kannst du selbst über die Insel laufen. Geh mal drauf, das ist richtig nice!',
     'Kleiner Tipp von mir: muscheltal.de. Da spielst du selbst und läufst durchs ganze Tal!',
