@@ -771,7 +771,7 @@ export default async (req) => {
   if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0 }, 403);
   // 🧪 Testspieler bleibt für andere unsichtbar: nichts an andere schicken, keine fremden Duelle beantworten
   if (nm === "test.muschel" && ((d.an && String(d.an).toLowerCase().replace(/^@/, "") !== nm) || d.duell)) return json({ ok: false, grund: "test" });
-  // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Namensschild Sonnenaufgang (nicht kaufbar) + 10 Muschel-Taler
+  // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Namensschild „Erster Morgen“ (nicht kaufbar) + 10 Muschel-Taler
   const startPfad = async () => {
     if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00"))) return null;
     const B = await buch(store, nm); if (B.some(e => e.art === "starter")) return null;
