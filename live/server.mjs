@@ -642,9 +642,16 @@ var momentNeu = null;
 let schnellFolge = 0;
 // Wartet gerade echte Interaktion? Dann haben Fakten, Witze und Plaudern Pause.
 const jemandWartet = () => followDank.length > 0 || begruessen.some(b => !b.zurueck && !S.spieler[b.id]);
+// Hinweise auf muscheltal.de: etwa alle 10 Min. der geheime Erfolg fürs Zuschauen (nur, wenn Zuschauer auch wirklich gemeldet werden), etwa alle 5 Min. „spiel selbst mit“
+function hinweisSeite(jetzt, spaet) {
+  if ((LIVE_KEY || TEST) && jetzt > naechsterErfolg + spaet) { naechsterErfolg = jetzt + (570 + Math.random() * 60) * 1000; naechsteWerbung = Math.max(naechsteWerbung, jetzt + 150000); letzteEinlage = jetzt; sende({ typ: 'erfolgLive' }); return satz('erfolgLive'); }
+  if (jetzt > naechsteWerbung + spaet) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return satz('werbung'); }
+}
 function einschieben() {
   const jetzt = Date.now(), vor = (text, ersatz = '') => warte.unshift({ text, prio: .5, t: jetzt, ersatz });
   if (warte[0]?.prio < 1) return;
+  // Auch bei Dauerandrang: nach 75 Sekunden Verspätung kommt der kurze Hinweis dazwischen (nie im Event oder kurz davor)
+  if (!EV.laeuft() && EV.naechstesIn() > 14) { const h = hinweisSeite(jetzt, 75000); if (h) return vor(h); }
   if (followDank.length) {
     const f = followDank.shift(), voll = sprechName({ name: f.name });
     vor(satz('followEins', { name: voll }), satz('followOhne'));
@@ -671,7 +678,7 @@ function einschieben() {
   // Mitten im Event einmal kräftig anfeuern
   if (rest != null) { if (!jemandWartet() && rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const t = fuellsatz(true); if (t) return vor(t); } return; }
   // Ab hier nur noch Lückenfüller. Aufrufe (Folgen, muscheltal.de) dürfen bei Dauerandrang nach 2 Minuten Verspätung trotzdem kurz dazwischen.
-  if (jemandWartet() && !(EV.naechstesIn() > 14 && (jetzt > naechsteWerbung + 120000 || jetzt > naechsterErfolg + 120000 || jetzt > naechsterFolgeAufruf + 120000))) return;
+  if (jemandWartet() && !(EV.naechstesIn() > 14 && jetzt > naechsterFolgeAufruf + 120000)) return;
   // Kommentieren, was gerade zu sehen ist (Ballon, Delfine …) und was eben los war
   if (spassFrei() && EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
   if (danachBis && jetzt > danachBis - 14000) { const ok = jetzt < danachBis; danachBis = 0; if (ok && spassFrei()) { letzteEinlage = jetzt; return vor(satz('eventDanach')); } }
@@ -685,9 +692,7 @@ function einschieben() {
   }
   // Aktivität: etwa alle 25 Sekunden „Haus schreiben = mitspielen“, dazwischen erklärt Cappy, was man schreiben kann (keine Umfragen)
   if (letzteFuellArt !== 'haus' && jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (20 + Math.random() * 10) * 1000; letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
-  // Etwa alle 10 Minuten: geheimer Erfolg „Live dabei“ auf muscheltal.de (nur, wenn die Zuschauer auch wirklich gemeldet werden)
-  if ((LIVE_KEY || TEST) && jetzt > naechsterErfolg) { naechsterErfolg = jetzt + (570 + Math.random() * 60) * 1000; naechsteWerbung = Math.max(naechsteWerbung, jetzt + 150000); letzteEinlage = jetzt; sende({ typ: 'erfolgLive' }); return vor(satz('erfolgLive')); }
-  if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
+  { const h = hinweisSeite(jetzt, 0); if (h) return vor(h); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
 }
 // Füllsätze: „spass“ (Cappy labert) und „info“ (so spielst du mit) wechseln sich immer ab – nie zwei gleiche Arten hintereinander
