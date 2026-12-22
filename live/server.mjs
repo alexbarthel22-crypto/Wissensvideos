@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 j';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 k';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -130,10 +130,10 @@ function gibMuscheln(p, n, grund) {
     // Aufstiege sind häufig: Kamera und Stimme nur bei einem neuen Haustyp, sonst kleine Feier am Haus
     const neu = stufenInfo(p.stufe), gross = neu.art !== stufenInfo(vorher).art || Math.floor(p.stufe / 25) > Math.floor(vorher / 25);
     const insel = inselVergeben(p);
-    if (grund !== 'schub' || insel) sende({ typ: 'stufe', id: p.id, stufe: p.stufe, vorher, gross: gross && grund !== 'start' && (insel || (selten(p.id, 'stufeBild', 60000) && selten('alle', 'stufeBild', 12000))), insel, name: neu.name });
+    sende({ typ: 'stufe', id: p.id, stufe: p.stufe, vorher, gross: gross && grund !== 'start' && (insel || (selten(p.id, 'stufeBild', 60000) && selten('alle', 'stufeBild', 12000))), insel, name: neu.name });
     if (p.stufe >= (CFG.grossesGrundstueckAbStufe ?? 150) && p.stufe < DORF && S.villen[p.id] == null) setTimeout(() => villaVergeben(p), 5500);
     if (insel) sag(satz('inselUmzug', { name: sprechName(p) }), 1);
-    else if (gross && grund !== 'start' && grund !== 'schub' && selten(p.id, 'stufe', 90000)) sag(satz('stufe', { name: sprechName(p), stufe: artikel(neu.name), stufeDativ: dativ(neu.name), stufeName: neu.name }), 2);
+    else if (gross && grund !== 'start' && selten(p.id, 'stufe', 90000)) sag(satz('stufe', { name: sprechName(p), stufe: artikel(neu.name), stufeDativ: dativ(neu.name), stufeName: neu.name }), 2);
   }
   zustand();
 }
@@ -307,25 +307,11 @@ function kommentar(u, text) {
 function geschenk(u, name, diamanten, anzahl) {
   const id = String(u?.uniqueId || '').toLowerCase(); if (!id || gesperrt(id)) return;
   const p = S.spieler[id]; if (p) p.zuletzt = Date.now();
-  if (CFG.geschenkBauschub !== false) return bauschub(p || spieler(u), Math.max(1, (diamanten || 1) * (anzahl || 1)));
-  if (!einmal(id, 'geschenkDanke', 10 * 60000)) return;
+  // Geschenke bringen KEINEN Vorteil im Spiel (keine Muscheln, keine Stufe, keine Kasse) – nur einen besonders auffälligen Dank
+  if (!selten(id, 'geschenkDanke', 20000)) return;
   const nameAnzeige = p?.name || '@' + u.uniqueId;
   sende({ typ: 'danke', id: p?.id || null, name: nameAnzeige });
-  sag(satz('danke', { name: sprechName({ name: nameAnzeige }) }), 1);
-}
-
-// Bauschub: Das Haus springt sofort mindestens eine ganze Stufe höher, bei Größerem bis zu 20 – mit großer Feier.
-// Cappy kommentiert nur, was man sieht: kein Dank, kein Wort über Geschenke, Preise oder dass man etwas schicken soll.
-function bauschub(p, coins) {
-  if (!p || p.gesperrt) return;
-  const vorher = p.stufe, voll = selten(p.id, 'schub', 30000);          // kurz hintereinander: kleiner Zuschlag statt ganzer Stufen
-  let plus = voll ? Math.min(20, 1 + Math.floor(Math.log2(coins) * 1.3)) : 0;
-  // Es soll sichtbar etwas passieren: bei kleinen Häusern (oder ab 100) gleich bis zum nächsten Haustyp, höchstens alle 10 Minuten
-  if (voll && (vorher < 104 || coins >= 100) && vorher < DORF && selten(p.id, 'schubTyp', 600000)) while (plus < 32 && stufenInfo(vorher + plus).art === stufenInfo(vorher).art) plus++;
-  gibMuscheln(p, Math.max(coins, voll ? CFG.stufen[vorher + plus].ab - p.muscheln : 0), 'schub');
-  if (!voll && p.stufe === vorher) return;
-  sende({ typ: 'schub', id: p.id, name: p.name, vorher, stufe: p.stufe, plus: p.stufe - vorher, haus: CFG.stufen[p.stufe].name });
-  if (voll) setTimeout(() => sag(satz('bauschub', { name: sprechName(p) }), 1, satz('bauschubOhne')), 2200);
+  if (selten(id, 'geschenkStimme', 60000)) sag(satz('geschenkDanke', { name: sprechName({ name: nameAnzeige }) }), 1, satz('geschenkDankeOhne'));
 }
 
 // ---------- Muschelkasse der Live-Insel (getrennt von der Inselkasse der Haupt-Insel) ----------

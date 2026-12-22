@@ -42,22 +42,22 @@ const SAETZE = {
     'Psst … habt ihr das gehört? Das klang nach Melone.',
   ],
   // Geschenke: immer mit Geschenk-Namen, je wertvoller desto größer der Dank
-  bauschub: [
-    'Wow, {name}! … Riesiger Bauschub! Die Krabben drehen komplett durch!',
-    'Alter Schwede, {name}! … Das Haus schießt ja richtig in die Höhe!',
-    'Stopp, stopp, stopp! … Schaut mal zu {name}! … So schnell habe ich noch nie ein Haus wachsen sehen!',
-    'Was geht denn bei {name} ab? … Mega Bauschub, direkt eine Stufe höher!',
-    'Baustelle auf Turbo! … {name} zieht einfach an allen vorbei!',
-    '{name}, … dein Haus macht gerade einen riesigen Sprung! Das ist wild!',
-    'Feuerwerk für {name}! … Gerade noch klein, jetzt schon eine Nummer größer!',
-    'Leute, schaut hin! … Bei {name} arbeiten gerade alle Krabben gleichzeitig!',
-    'Ich glaube, ich spinne! … {name} überspringt einfach die Warteschlange!',
-    'Bauschub! … Zack, und bei {name} steht ein größeres Haus!',
+  geschenkDanke: [
+    'Stopp, alle mal kurz herschauen! … {name}, … du bist der Wahnsinn! Tausend Dank!',
+    'Riesenapplaus für {name}! … Tausend Dank, das ist richtig lieb von dir!',
+    'Oh mein Gott, {name}! … Ich bin sprachlos, und das passiert mir wirklich selten!',
+    'Konfetti für {name}! … Danke, danke, danke!',
+    '{name}, … fühl dich ganz fest gedrückt! Von mir und von allen Krabben!',
+    'Trommelwirbel für {name}! … Vielen, vielen Dank, du Legende!',
+    'Ich muss mich kurz setzen! … {name}, … das ist so unfassbar lieb!',
+    'Feuerwerk für {name}! … Du hast mir gerade den Tag versüßt, süßer als jede Melone!',
+    '{name}, … dafür würde ich sogar meine letzte Melone mit dir teilen! Und das will was heißen!',
+    'Alle Krabben winken jetzt mal {name} zu! … Tausend Dank!',
   ],
-  bauschubOhne: [
-    'Wow, was für ein Bauschub! Die Krabben drehen komplett durch!',
-    'Leute, schaut hin! Da schießt gerade ein Haus in die Höhe!',
-    'Baustelle auf Turbo! So schnell habe ich noch nie ein Haus wachsen sehen!',
+  geschenkDankeOhne: [
+    'Riesenapplaus! Tausend Dank, das ist richtig lieb von dir!',
+    'Ich bin sprachlos, und das passiert mir wirklich selten! Vielen, vielen Dank!',
+    'Konfetti! Danke, danke, danke, du Legende!',
   ],
   danke: [
     'Danke, {name}!',

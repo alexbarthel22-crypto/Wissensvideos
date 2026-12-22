@@ -399,7 +399,5 @@
   "look": "neu",
   "_look": "„neu“ = 3D-Look mit Cappy, „alt“ = frühere Zeichnungen (Notlösung, falls etwas ruckelt).",
   "herzenProMinute": 150,
-  "_herzenProMinute": "So viele Herzen pro Person und Minute lassen das Haus höchstens wachsen (die Kasse zählt alle).",
-  "geschenkBauschub": true,
-  "_geschenkBauschub": "true: Haus springt mit Feier mindestens eine Stufe höher. false: nur schlichtes Danke (vorsichtigste Einstellung für TikTok)."
+  "_herzenProMinute": "So viele Herzen pro Person und Minute lassen das Haus höchstens wachsen (die Kasse zählt alle)."
 }

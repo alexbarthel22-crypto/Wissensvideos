@@ -463,11 +463,12 @@ willkommenPopup = (b, age, k) => {
   const tx = -w / 2 + 182, tw = w - 222; text('Neu in Muschel-Tal!', tx, -52, 30, GELB, 'left', 900, tw); text(b.name, tx, 0, 48, '#fff', 'left', 900, tw); text('ist eingezogen – vielen Dank!', tx, 50, 27, '#fff', 'left', 800, tw);
   [[w / 2 - 24, -h / 2 + 10, 62, .3], [-w / 2 + 20, h / 2 - 12, 48, -.5]].forEach(([x, y, g, d]) => mittig(X, 'd/muschel', x, y, g, d)); X.restore();
 };
-window.schubPopup = (b, age, k) => {
-  const pop = 1 + (age < .5 ? Math.sin(age / .5 * Math.PI) * .1 : Math.sin(age * 5) * .012), w = SB, h = 200, ix = -w / 2 + 100;
-  X.save(); X.globalAlpha = k; X.translate(540, KOPF_UNTEN + 230); X.scale((.8 + .2 * k) * pop, (.8 + .2 * k) * pop); teil('t_gelb', -w / 2, -h / 2, w, h); knopf('weiss', ix, -2, 146); symbol('🔨', ix, -4 + Math.sin(age * 14) * 4, 92);
-  const tx = -w / 2 + 190, tw = w - 225; text('Riesiger Bauschub!', tx, -54, 40, '#b3245a', 'left', 900, tw); text(b.name, tx, 2, 48, INK, 'left', 900, tw); text(`${b.plus > 1 ? `+${b.plus} Stufen` : 'Eine Stufe höher'}: ${b.haus}`, tx, 54, 28, INK, 'left', 800, tw);
-  [[w / 2 - 24, -h / 2 + 10, 66, .3], [-w / 2 + 20, h / 2 - 12, 50, -.5]].forEach(([x, y, g, d]) => mittig(X, 'd/muschel', x, y, g, d)); X.restore();
+window.dankePopup = (b, age, k) => {
+  const pop = 1 + (age < .5 ? Math.sin(age / .5 * Math.PI) * .1 : Math.sin(age * 5) * .014), w = SB, h = 230;
+  X.save(); X.globalAlpha = k; X.translate(540, KOPF_UNTEN + 245); X.scale((.8 + .2 * k) * pop, (.8 + .2 * k) * pop); teil('t_gelb', -w / 2, -h / 2, w, h);
+  for (const v of [-1, 1]) { X.save(); X.translate(v * (w / 2 - 88), 0); X.rotate(v * Math.sin(age * 4) * .16); const g = 1 + Math.sin(age * 7) * .07; X.scale(g, g); symbol('💖', 0, 0, 112); X.restore(); }
+  text('Tausend Dank!', 0, -58, 56, '#b3245a', 'center', 900, w - 330); text(b.name, 0, 8, 50, INK, 'center', 900, w - 330); text('Du bist der Wahnsinn!', 0, 64, 30, INK, 'center', 800, w - 330);
+  for (const [x, y, g, d] of [[w / 2 - 24, -h / 2 + 10, 70, .3], [-w / 2 + 24, -h / 2 + 10, 70, -.3], [w / 2 - 20, h / 2 - 12, 50, .5], [-w / 2 + 20, h / 2 - 12, 50, -.5]]) mittig(X, 'd/muschel', x, y, g, d); X.restore();
 };
 // Namensschilder: je Name einmal vorgezeichnet, pro Bild nur eingesetzt
 const NAMEN = new Map();

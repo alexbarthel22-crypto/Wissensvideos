@@ -340,18 +340,9 @@ function ereignis(e) {
       if (e.diamanten >= 20) { fokus(pl, 6000, true); setTimeout(() => hausFeuerwerk(pl, Math.min(20, 4 + Math.round(Math.log2(e.diamanten) * 2))), 600); }
       if (e.diamanten >= 200) setTimeout(() => { funken(pl, '🎉', 30); hausFeuerwerk(pl, 20); }, 2600);
     } break;
-    case 'schub': {                                                // Bauschub: Kamera fährt hin, dann wächst das Haus mit Gerüst, Feuerwerk und Konfetti
-      const l = bau[e.id]; bau[e.id] = { t: jetzt + 60000, alt: l ? l.alt : e.vorher, neu: e.stufe, D: 4.8 };
-      const i = BAUWARTE.findIndex(w => w.id === e.id && w.art === 'bau'); if (i >= 0) BAUWARTE.splice(i, 1);
-      anmelden({ id: e.id, art: 'bau', rang: -1, geduld: 20000, ms: 8000, start: z => { const b = bau[e.id]; if (b) { b.t = z; b.D = 4.8; } setTimeout(() => {
-        const q = sp(e.id), qp = q && platzVon(q); banner.unshift({ t: 0, art: 'schub', name: e.name, plus: e.plus, haus: e.haus, dauer: 6.5 }); platzFeuerwerk(12); MOMENTE.push({ art: 'konfetti', t: performance.now() });
-        if (qp) { funken(qp, '⭐', 24); hausFeuerwerk(qp, 12); setTimeout(() => { hausFeuerwerk(qp, 20); funken(qp, '🎉', 30); }, 4300); } }, Math.max(0, z - performance.now())); } });
-      break;
-    }
-    case 'danke':                                                    // Geschenk: schlichtes Danke mit Herzen – für alle gleich
-      banner.unshift({ t: 0, oben: `💖 Danke ${e.name}!`, unten: 'Schön, dass du da bist!', farbe: PINK, dauer: 3.5 }); MOMENTE.push({ art: 'herzen', t: jetzt });
-      if (pl) { fokus(pl, 4000, true); funken(pl, '💖', 24); setTimeout(() => hausFeuerwerk(pl, 8), 400); }
-      break;
+    case 'danke':                                                    // Geschenk: großer Dank mit Feuerwerk und Konfetti – für alle gleich, ohne Vorteil im Spiel
+      banner.unshift({ t: 0, art: 'danke', name: e.name, dauer: 6 }); platzFeuerwerk(14); setTimeout(() => platzFeuerwerk(10), 2200);
+      MOMENTE.push({ art: 'konfetti', t: jetzt }, { art: 'herzen', t: jetzt }); break;
     case 'show':
       if (e.coins < 10) { banner.push({ t: 0, oben: `🎁 Danke ${e.name}!`, unten: `für ${e.fuer || e.gift}`, farbe: PINK }); if (pl) funken(pl, { herzregen: '💖', muschelkonfetti: '🐚', seifenblasen: '🫧' }[e.art] || '💖', 16); }
       else showStart(e);
@@ -2041,7 +2032,7 @@ function overlay(t) {
   const b = showLaeuft ? null : banner[0];
   if (b) {
     const D = b.dauer || 3.2, age = (t - b.t) / 1000, k = Math.max(0, Math.min(1, age * 4, (D - age) * 4));
-    if (b.art === 'willkommen') willkommenPopup(b, age, k); else if (b.art === 'schub') schubPopup(b, age, k);
+    if (b.art === 'willkommen') willkommenPopup(b, age, k); else if (b.art === 'danke') dankePopup(b, age, k);
     else {
       bannerZeichnen(b, age, k);
     }
