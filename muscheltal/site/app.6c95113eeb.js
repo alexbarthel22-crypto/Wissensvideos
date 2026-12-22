@@ -5008,12 +5008,18 @@ function rRoute(v,k0,m0,k1,m1){if(k0===k1&&m0===m1)return[];const prev=new Map([
  for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const nk=k+a,nm=m+b,key=rKey(nk,nm);if(prev.has(key)||!rEdgeC(v,k,m,nk,nm))continue;prev.set(key,rKey(k,m));Q.push([nk,nm]);}}return null;}
 // Haustür → Gasse → Wegreihe → nächster Knoten
 function roamDoor(r){const v=r.v,q=r.q;for(let alt=0;alt<4;alt++){const H0=homeExit(q,q.p.x+1,alt),ax=H0.pts[H0.pts.length-1][0],m=Math.round((H0.row+2.6-v.y)/(4*S*.9)),k0=(ax-v.x)/(5*S);for(const k of[Math.round(k0),Math.floor(k0),Math.ceil(k0)])if(rValid(v,k,m)&&pathOK(mkPath(H0.pts),q,null))return{pts:H0.pts,k,m};}return null;}
+/* 22.12.: Abkürzung zwischen den Hütten hindurch: Wegreihe → Gasse zwischen zwei Hütten → nächste Wegreihe. Geprüft mit ptOKc (nie durch eine Hütte), je Gasse nur einmal berechnet. */
+function gasse(v,k,m,um,j){const G=v.gasG||(v.gasG=new Map()),key=k+','+m+','+um+','+j;let P=G.get(key);if(P!==undefined)return P;const [,y0]=rNode(v,k,m),[,y1]=rNode(v,k,m+um),x=v.x+(5*k+j+.5)*S,who={isl:v,p:{x:1e9,y:1e9}};P=[[x,y0],[x,y1]];
+ if(!rValid(v,k,m)||!rValid(v,k+1,m)||!rValid(v,k,m+um)||!rValid(v,k+1,m+um)||!rEdgeC(v,k,m,k+1,m)||!rEdgeC(v,k,m+um,k+1,m+um))P=null;else for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y+=1.5)if(!passable(x,y)||!ptOKc(x,y,who)){P=null;break;}
+ G.set(key,P);return P;}
+function gassenWeg(r){const s2=Math.random()<.5?0:-1,um=Math.random()<.5?1:-1,j=1+((Math.random()*3)|0),k=r.k+s2,P=gasse(r.v,k,r.m,um,j);if(!P)return false;const zk=Math.random()<.5?k:k+1;r.wp=[...P,rNode(r.v,zk,r.m+um)];r.pk=r.pm=null;r.k=zk;r.m+=um;return true;}
 function roamStep(nl){if(!ROAM.init)roamInit();let dt=T-ROAM.last;ROAM.last=T;if(!(dt>0)||dt>.2)dt=.033;const act=roamAct(nl);
  ROAM.list.forEach((r,i)=>{const want=i<act;if(!r.st)r.st=want?'out':'home';if(r.st==='home'&&r.pause>0){r.pause-=dt;return;}if(r.st==='home'&&r.pause<=0){if(want){const D=roamDoor(r);if(D){r.x=D.pts[0][0];r.y=D.pts[0][1];r.wp=[...D.pts.slice(1),rNode(r.v,D.k,D.m)];r.k=D.k;r.m=D.m;r.tk=null;r.pk=r.pm=null;r.st='out';}else r.pause=5;}}
   else if(r.st==='out'&&!want&&r.tk==null&&!(r.wp&&r.wp.length)&&r.pause<=0){const D=roamDoor(r),R=D&&rRoute(r.v,r.k,r.m,D.k,D.m);if(R){r.wp=[...R.map(([k,m])=>rNode(r.v,k,m)),...D.pts.slice(1).reverse(),D.pts[0]];r.st='leaving';}else r.pause=3;}
   else if(r.st==='leaving'&&!(r.wp&&r.wp.length))r.st='home';});
  for(const r of[...ROAM.list,...(ROAM.sel?[ROAM.sel]:[]),...polListe()]){if(r.st==='home')continue;if(r.pause>0){r.pause-=dt;continue;}
   if(r.wp&&r.wp.length){const [tx,ty]=r.wp[0],dx=tx-r.x,dy=ty-r.y,dd=Math.hypot(dx,dy),sp=r.sp*dt;if(dd>.01){r.vert=Math.abs(dy)>Math.abs(dx);r.dir=r.vert?(dy>0?1:-1):(dx>=0?1:-1);}if(dd<=sp){r.x=tx;r.y=ty;r.wp.shift();}else{r.x+=dx/dd*sp;r.y+=dy/dd*sp;}continue;}
+  if(r.tk==null&&!r.bes&&r.mode!=='moped'&&(r.idx%3===1||r.q.pol)&&Math.random()<.4&&gassenWeg(r))continue;
   if(r.tk==null){const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[r.k+a,r.m+b]).filter(([k,m])=>rValid(r.v,k,m)&&rEdge(r.v,r.k,r.m,k,m));if(!opts.length){r.pause=2;continue;}
    const fwd=opts.filter(([k,m])=>!(k===r.pk&&m===r.pm));const ch=(fwd.length&&Math.random()>.12)?fwd:opts;const t=ch[(Math.random()*ch.length)|0];r.pk=r.k;r.pm=r.m;r.tk=t[0];r.tm=t[1];if(Math.random()<.22){r.pause=.8+Math.random()*3;}continue;}
   const [tx,ty]=rNode(r.v,r.tk,r.tm),dx=tx-r.x,dy=ty-r.y,dd=Math.hypot(dx,dy),sp=r.sp*dt;
@@ -6871,7 +6877,6 @@ function draw(){BILDNR++;FEIN=0;if(REDUCED&&BAUOFFEN){BAUOFFEN=0;setTimeout(kick
   if(hinten)try{pet();}catch(e){}
   drawMover(c,{...r.L,mode:fz,ph:r.idx,idle:r.pause>0},r.x,r.y,r.dir,r.vert,fz);
   if(!hinten)try{pet();}catch(e){}if(tp&&z*S>30)try{tierLabel(c,r.x+(r.vert?0:-r.dir*7),r.y+(r.vert?-r.dir*6.5:1.2)-7.2,tierNameVon(r.q.name));}catch(e){}}TAPS.push([r.x,r.y,r.q]);if(z*S>30)NAMES.push([r.q.name,r.x,r.y-11.2]);}}
- polarDraw(c,T,z,vis);
  petsDraw(c,nl,z,vis);
  // Tätigkeiten: auf Bänken sitzen, miteinander reden, am Ufer angeln (wechselnde Einwohner, nachts weniger)
  if(z*S>8&&GROWK==null)for(const a of ACTS){const P=90+hash(a.k,301)*90,cyc=T/P+hash(a.k,302),ci=Math.floor(cyc),u=cyc-ci,lim=nl>.5?.35:.8;if(u>lim)continue;
@@ -6917,6 +6922,7 @@ function draw(){BILDNR++;FEIN=0;if(REDUCED&&BAUOFFEN){BAUOFFEN=0;setTimeout(kick
  if(visR(WBI.X,WBI.Y,WBI.RX+80)){if(!(MK.d&&MK.d.wb)&&Date.now()-WBT>120000)wbLaden();sprite(c,'wbboden',WBI.X-WBI.RX*1.1-14,WBI.Y-WBI.RY*1.1-14,WBI.X+WBI.RX*1.1+14,WBI.Y+WBI.RY*1.1+14,o=>wbBoden(o));wbNacht(c);wbBaum(c);}/* Boden aus dem Zwischenspeicher, Baum + Glühwürmchen live */
  drawStege(c,nl,z,visR);/* Weg-Linie auch auf den Anlegern sichtbar */if(WK.on&&MK.hin&&typeof MKLINE==='function')for(const g of STEGE){if(!g.v.open)continue;const P=[g.pt(-3,-g.hw),g.pt(-3,g.hw),g.pt(g.L+1,-g.hw),g.pt(g.L+1,g.hw)];MKLINE(c,{x0:Math.min(...P.map(q=>q[0])),y0:Math.min(...P.map(q=>q[1])),x1:Math.max(...P.map(q=>q[0])),y1:Math.max(...P.map(q=>q[1]))});}try{bootZeichnen(c);}catch(e){}drawNeueOrte(c,nl,z,visR);if(visR(SPL.X,SPL.Y-10,130))sprite(c,'spoben',SPL.X-SPL.PRX-14,SPL.Y-118,SPL.X+SPL.PRX+14,SPL.Y+SPL.PY+SPL.PRY+8,o=>spOben(o));if(sel&&sel.gb===SPG&&!(WK.on&&WK.me===sel)&&visR(SPL.X,SPL.Y,130)){/* gesuchte Bewohner von Sunken Pearl stehen auf dem Vorplatz */const sp=standSpot(sel);c.save();c.translate(SPL.X,SPL.Y);ksFigur(c,sel,sp.x-SPL.X,sp.y-SPL.Y,null,.4,SPL.X,SPL.Y);c.restore();}
   if(KOKV.open&&visR(GYM.x,(GYM.cy+GYM.y0)/2,140))sprite(c,'gym',GYM.x-GYM.W-14,GYM.cy-GYM.H-40,GYM.x+GYM.W+14,GYM.y0+14,o=>drawGym(o,nl));
+ polarDraw(c,T,z,vis);/* nach allen Orten: sonst verdeckt z. B. der Gym-Boden die Figur */
  if(exDa(KI)&&visR(KI.x,(KI.cy+KI.y0)/2,90))sprite(c,'kiosk',KI.x-KI.W-14,KI.cy-KI.H-36,KI.x+KI.W+14,KI.y0+14,o=>drawKiosk(o,nl));
  if(!GROWV&&!XM.open&&visR(XM.x,XM.y,XM.r*2))xmFog(c);
  if(!GROWV&&visR(LV.x,LV.y,LV.r*1.3))lvCover(c,nl);
@@ -7973,10 +7979,10 @@ const POL=[['polar_model_1',0,-90,38,{komplett:'komplett_polarlicht',kopf:'kopf_
 /* 22.12.: Polarlicht-Leute streifen wie alle Passanten über das Wegenetz (roamStep) und besuchen zu Fuß auch Gebäude: Wegknoten → freie Stelle im Gebäude → kurz bleiben → zurück. Wege je Gebäude werden nur einmal berechnet. */
 const polAn=()=>{const b=sonderBis();return !(b&&Date.now()>b);};
 function polNode(v,x,y,n){const k0=Math.round((x-v.x)/(5*S)),m0=Math.round((y-v.y)/(4*S*.9)),L=[];for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)if(rValid(v,k0+a,m0+b)){const [nx,ny]=rNode(v,k0+a,m0+b);L.push([Math.hypot(nx-x,ny-y),k0+a,m0+b]);}return L.sort((a,b)=>a[0]-b[0]).slice(0,n);}
-function polZiele(v){return v.polZ||(v.polZ=[...GEB.filter(g=>g.v===v&&g.typ!=='villa'&&(!g.at||limit>=g.at)).map(g=>({cx:g.cx,cy:g.cy,W:(g.x1-g.x0)/2,H:(g.y1-g.y0)/2,seats:((SEATS[g.typ]||{}).tag||[]).map(q=>[g.cx+(q[0]+(g.typ==='strandbar'?(g.sea-g.cx)*(g.dir||1):0))*(g.typ==='strandbar'?g.dir||1:1),g.cy+q[1]])})),...(v===KOKV?[{cx:GYM.x,cy:GYM.cy,W:GYM.W,H:GYM.H,seats:[]}]:[])]);}
+function polZiele(v){return v.polZ||(v.polZ=[...GEB.filter(g=>g.v===v&&g.typ!=='villa'&&(!g.at||limit>=g.at)).map(g=>({cx:g.cx,cy:g.cy,W:(g.x1-g.x0)/2,H:(g.y1-g.y0)/2,seats:((SEATS[g.typ]||{}).tag||[]).map(q=>[g.cx+(q[0]+(g.typ==='strandbar'?(g.sea-g.cx)*(g.dir||1):0))*(g.typ==='strandbar'?g.dir||1:1),g.cy+q[1]])})),...(v===KOKV?[{cx:GYM.x,cy:GYM.cy,W:GYM.W,H:GYM.H,seats:[],tor:[GYM.x,GYM.y0+14]},{cx:GP.X,cy:GP.Y,W:GP.W/2,H:GP.H/2,seats:[],tor:[GP.sx-12,GP.sy]},...[KBAD,KMODE,KCLUB,KDROG,KGAME,KCAT,KFRIS,KMAT,KKINO].filter(g=>exDa(g)).map(g=>({cx:g.cx,cy:g.cy,W:g.hw,H:g.hh,seats:[]}))]:[])]);}
 function polWeg(v,g){if(g.weg!==undefined)return g.weg;g.weg=null;const who={isl:v,p:{x:1e9,y:1e9}},fr=(x,y)=>[[0,0],[-3,0],[3,0],[0,-3],[0,3]].every(([a,b])=>canWalk(x+a,y+b));
  let n=0;for(let i=0;i<60&&n<2;i++){const x=g.cx+(hash(i,881)*2-1)*(g.W-6),y=g.cy+(hash(i,882)*2-1)*(g.H-6);if(!fr(x,y)||g.seats.some(q=>Math.hypot(q[0]-x,q[1]-y)<9))continue;n++;
-  for(const [,k,m] of polNode(v,x,y,2)){const [nx,ny]=rNode(v,k,m),R=gridRoute(who,nx,ny,x,y);if(R)return g.weg={k,m,P:R.slice(1)};}}return null;}
+  const [zx,zy]=g.tor||[x,y],R2=g.tor?gridRoute(who,zx,zy,x,y):[];if(!R2)continue;for(const [,k,m] of polNode(v,zx,zy,3)){const [nx,ny]=rNode(v,k,m),R=gridRoute(who,nx,ny,zx,zy);if(R)return g.weg={k,m,P:[...R.slice(1),...R2.slice(1)]};}}return null;}
 function polBesuch(r){if(r.mode!=='walk'||(r.wp&&r.wp.length)||r.tk!=null||r.pause>0)return;
  if(r.bes){if(!r.bes.da){r.bes.da=1;r.vert=true;r.dir=1;r.pause=18+Math.random()*22;return;}r.wp=[...r.bes.P.slice(0,-1).reverse(),rNode(r.v,r.bes.k,r.bes.m)];r.k=r.bes.k;r.m=r.bes.m;r.pk=r.pm=null;r.bes=null;r.ruhe=T+50+Math.random()*50;return;}
  if(T<(r.ruhe||0))return;r.ruhe=T+20;const Z=polZiele(r.v);if(!Z.length)return;const w=polWeg(r.v,Z[(Math.random()*Z.length)|0]);if(!w)return;const R=rRoute(r.v,r.k,r.m,w.k,w.m);if(!R)return;r.bes={k:w.k,m:w.m,P:w.P};r.wp=[...R.map(([k,m])=>rNode(r.v,k,m)),...w.P];}
