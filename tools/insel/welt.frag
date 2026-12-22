@@ -95,6 +95,39 @@ vec2 szene(vec3 p){
  } else if(ob==12){ // Sonnenschirm mit Liege
   r=vec2(cap(p,vec3(0),vec3(.08,1.25,0),.025,.025),5.);vec3 q=p-vec3(.08,.72,0);q.xy=R(.06)*q.xy;float s=abs(length(q*vec3(1.,1.25,1.))-.80)-.012;r=mm(r,vec2(max(s,.36-q.y)*.8,7.));vec3 l=p-vec3(.75,.16,.18);r=mm(r,vec2(box(l,vec3(.20,.03,.50),.02),7.));vec3 k=l-vec3(0,.13,-.55);k.yz=R(.75)*k.yz;r=mm(r,vec2(box(k,vec3(.20,.03,.24),.02),7.));r=mm(r,vec2(box(vec3(abs(l.x)-.16,l.y+.09,abs(l.z)-.4),vec3(.02,.08,.02),.005),3.));
  }
+ else if(ob==13){ // Haengematten-Camp
+  for(int i=0;i<2;i++){float x=i==0?-.85:.85;r=mm(r,vec2(cap(p,vec3(x,0,0),vec3(x*1.08,1.35,0),.07,.055)-.012*abs(sin(p.y*22.)),10.));}
+  float h=.95-.55*(1.-p.x*p.x/.72);float br=.30*(1.-pow(abs(p.x)/.86,3.))+.02;float y=p.y-h-.5*p.z*p.z/(br+.05);r=mm(r,vec2(max(max(abs(y)-.018,abs(p.z)-br),abs(p.x)-.82)*.55,7.));
+  float d=dot(vec2(abs(p.z),p.y-1.62),normalize(vec2(.55,1.)));r=mm(r,vec2(max(max(abs(d)-.02,abs(p.z)-.62),abs(p.x)-1.05),23.));
+  r=mm(r,vec2(box(p-vec3(.55,.12,.75),vec3(.16,.12,.13),.02),3.));r=mm(r,vec2(length(p-vec3(.55,.30,.75))-.07,3.));vec3 q=p-vec3(-.35,0,.85);for(int i=0;i<7;i++){float a=float(i)*.898;r=mm(r,vec2(length(q-vec3(cos(a)*.19,.03,sin(a)*.19))-.06,11.));}r=mm(r,vec2(ell(q-vec3(0,.15,0),vec3(.08,.17,.08))-.02*noise(q*16.),19.));r=mm(r,busch(p-vec3(-1.15,0,.35),.8));
+ } else if(ob==14){ // Fischerhuette
+  float w=max(box(p-vec3(-.1,.62,-.1),vec3(.68,.62,.58),.01),dot(vec2(abs(p.x+.1),p.y-1.42),normalize(vec2(.85,1.))));r=vec2(w,3.);r=mm(r,vec2(giebel(p-vec3(-.1,0,-.08),1.55,.86,.88,.74,.045),2.));r=mm(r,vec2(giebel(p-vec3(-.1,0,-.08),1.49,.86,.90,.76,.02),5.));
+  r=mm(r,tuer(p,vec3(-.32,.40,.49),vec2(.17,.34)));r=mm(r,fen(p,vec3(.24,.62,.49),vec2(.16,.16)));vec3 k=p-vec3(-.1,1.08,.50);r=mm(r,vec2(max(tor(k.xzy,.12,.035),-1.),5.));
+  vec3 b=p-vec3(1.05,.17,.62);b.xz=R(.5)*b.xz;float bo=ell(b,vec3(.24,.20,.62));bo=max(max(bo,-ell(b-vec3(0,.05,0),vec3(.19,.17,.55))),b.y-.05);r=mm(r,vec2(bo*.8,7.));r=mm(r,vec2(max(box(b-vec3(0,-.01,0),vec3(.17,.015,.07),.005),0.),3.));
+  r=mm(r,vec2(zyl(p-vec3(-1.0,.18,.42),.14,.18,.03),3.));r=mm(r,vec2(zyl(p-vec3(-1.05,.14,.75),.11,.14,.03),3.));r=mm(r,vec2(cap(p,vec3(.52,0,.55),vec3(.70,1.25,.50),.018,.012),3.));
+ } else if(ob==15){ // Baumhaus
+  r=vec2(cap(p,vec3(.05,0,-.1),vec3(0,1.5,-.1),.26,.17)-.03*noise(vec3(p.x*9.,p.y*3.,p.z*9.)),10.);for(int i=0;i<4;i++){float a=float(i)*1.57+.6;r=mm(r,vec2(cap(p,vec3(.05,.12,-.1),vec3(cos(a)*.42,0,sin(a)*.42-.1),.10,.05),10.));}
+  r=mm(r,vec2(box(p-vec3(0,1.02,.1),vec3(.88,.045,.72),.01),3.));r=mm(r,vec2(box(p-vec3(-.05,1.42,.0),vec3(.56,.38,.42),.02),3.));float dr=walm(p-vec3(-.05,0,0),2.42,1.0,vec2(.80,.64),.07,.10)-.02*noise(vec3(p.x*24.,p.y*5.,p.z*24.));r=mm(r,vec2(dr*.7,6.));
+  r=mm(r,tuer(p,vec3(-.28,1.36,.43),vec2(.14,.28)));r=mm(r,fen(p,vec3(.20,1.46,.43),vec2(.14,.13)));
+  float le=1e3;for(int i=0;i<7;i++)le=min(le,box(p-vec3(-.28,.12+float(i)*.14,.98-float(i)*.02),vec3(.14,.016,.02),.004));le=min(le,min(cap(p,vec3(-.42,0,1.0),vec3(-.42,1.1,.84),.018,.018),cap(p,vec3(-.14,0,1.0),vec3(-.14,1.1,.84),.018,.018)));r=mm(r,vec2(le,3.));
+  float gx=(fract(p.x/.16)-.5)*.16;r=mm(r,vec2(max(box(vec3(gx,p.y-1.18,p.z-.80),vec3(.014,.13,.014),.004),max(abs(p.x)-.86,.45-abs(p.x+.28)-.3)),3.));
+  float la=1e3;for(int i=0;i<5;i++){float a=float(i)*1.25+.5;la=min(la,length(p-vec3(cos(a)*.72,2.10+.22*sin(a*2.),sin(a)*.5-.55))-.36);}r=mm(r,vec2((la-.09*noise(p*13.))*.75,9.));
+ } else if(ob==16){ // Surferhuette
+  r=vec2(box(p-vec3(0,.62,-.15),vec3(.88,.56,.52),.02),1.);float d=dot(p-vec3(0,1.36,-.15),normalize(vec3(0,1.,-.28)));d=max(abs(d)-.04,max(abs(p.x)-1.05,abs(p.z+.10)-.80));r=mm(r,vec2(d,3.));r=mm(r,vec2(box(p-vec3(0,.05,.25),vec3(1.05,.05,1.0),.01),3.));
+  r=mm(r,tuer(p,vec3(-.52,.47,.38),vec2(.16,.34)));r=mm(r,vec2(box(p-vec3(.26,.72,.38),vec3(.40,.20,.03),.01),18.));r=mm(r,vec2(box(p-vec3(.26,.50,.47),vec3(.46,.025,.12),.01),3.));vec3 v=p-vec3(.26,1.03,.60);v.yz=R(.45)*v.yz;r=mm(r,vec2(box(v,vec3(.46,.018,.25),.01),7.));
+  for(int i=0;i<3;i++){vec3 q=p-vec3(-1.12+float(i)*.0,.55,.55-float(i)*.32);q.xy=R(-.18)*q.xy;r=mm(r,vec2(ell(q,vec3(.035,.60-.05*float(i),.135))*.8,i==1?20.:7.));}
+  r=mm(r,topf(p-vec3(.86,.10,.90)));vec3 s=p-vec3(0,1.72,.40);r=mm(r,vec2(fan(s,.34,.05)*.7,13.));
+ } else if(ob==17){ // Pilzhaus
+  r=vec2(smin(keg(p-vec3(0,.55,0),.62,.46,.55),ell(p-vec3(0,.12,0),vec3(.72,.22,.72)),.2),1.);float k=max(ell(p-vec3(0,1.05,0),vec3(1.12,.92,1.12)),1.02-p.y+.10*length(p.xz));r=mm(r,vec2(k,24.));r=mm(r,tuer(p,vec3(-.12,.42,.56),vec2(.19,.36)));r=mm(r,fen(p,vec3(.30,.72,.47),vec2(.10,.11)));vec3 s=p-vec3(.55,1.72,-.1);r=mm(r,vec2(cap(s,vec3(0,-.3,0),vec3(.05,.28,0),.09,.08),11.));r=mm(r,busch(p-vec3(-.80,0,.45),.9));r=mm(r,busch(p-vec3(.82,0,.40),.7));
+ } else if(ob==18){ // Kokosnuss-Haus
+  float d=ell(p-vec3(0,.82,-.05),vec3(.95,.90,.85));r=vec2(d-.02*noise(p*vec3(9.,34.,9.)),3.);r=mm(r,tuer(p,vec3(-.10,.46,.82),vec2(.22,.42)));vec3 a=p;a.xz=R(-.72)*a.xz;r=mm(r,fen(a,vec3(0,.85,.84),vec2(.14,.14)));vec3 q=p-vec3(0,1.70,-.05);for(int i=0;i<6;i++){float w=float(i)*1.047+.3;vec3 v=q;v.xz=R(w)*v.xz;float l=v.x,h=.30*l-.75*l*l,br=.16*sin(PI*pow(clamp(l/.95,0.,1.),.6))+.004;float y=v.y-h+abs(v.z)*.5;r=mm(r,vec2(max(max(abs(y)-.012,abs(v.z)-br),max(-l,l-.95))*.55,9.));}r=mm(r,topf(p-vec3(-.62,0,.95)));r=mm(r,topf(p-vec3(.45,0,1.05)));
+ }
+ else if(ob==19){ // Steg mit Boot
+  r=vec2(box(p-vec3(0,.20,.8),vec3(.26,.03,1.1),.01),3.);for(int i=0;i<6;i++)r=mm(r,vec2(cap(p,vec3((i%2)==0?-.27:.27,-.1,float(i/2)*.9-.1),vec3((i%2)==0?-.27:.27,.34,float(i/2)*.9-.1),.045,.045),3.));
+  vec3 b=p-vec3(.72,.12,1.05);float bo=ell(b,vec3(.27,.22,.66));bo=max(max(bo,-ell(b-vec3(0,.05,0),vec3(.22,.19,.59))),b.y-.07);r=mm(r,vec2(bo*.8,7.));r=mm(r,vec2(cap(p,vec3(.72,.05,.95),vec3(.72,1.35,.95),.022,.018),3.));vec3 g=p-vec3(.72,.35,.98);float se=max(max(abs(g.x+.05*sin(g.y*3.))-.014,-g.z),max(g.z+g.y*.62-.60,-g.y));r=mm(r,vec2(se*.7,5.));
+ } else if(ob==20){ // Bogenbruecke
+  float h=.42*(1.-p.x*p.x/2.6);r=vec2(max(max(abs(p.y-h)-.035,abs(p.z)-.28),abs(p.x)-1.6)*.8,3.);float gx=(fract(p.x/.28)-.5)*.28;float az=abs(p.z)-.27;r=mm(r,vec2(max(box(vec3(gx,p.y-h-.14,az),vec3(.02,.16,.02),.005),abs(p.x)-1.55)*.8,5.));r=mm(r,vec2(max(length(vec2(p.y-h-.30,az))-.022,abs(p.x)-1.58)*.8,5.));
+ }
  return r;}
 const float NK=.62; // Kameraneigung
 vec3 drehen(vec3 p){p.xz=R(uYaw)*p.xz;return p;}
@@ -127,7 +160,8 @@ vec3 farbe(int m,vec3 q,inout vec3 n,vec3 nl,vec3 rf,float a,float sh,float fr){
  else if(m==17){c=licht(uC1,n,a,sh,.3);}
  else if(m==22){c=licht(uC2,n,a,sh,.3);}
  else if(m==18){c=licht(vec3(.10,.10,.13),n,a,sh,.2)+himmel(rf)*(.05+.3*fr);}
- else if(m==19){c=uObj==1.?mix(vec3(1.6,1.1,.25),vec3(1.5,.35,.05),clamp(q.y*3.,0.,1.)):vec3(1.25,1.08,.70)+himmel(rf)*.15;}
+ else if(m==19){c=(uObj==1.||uObj==13.)?mix(vec3(1.6,1.1,.25),vec3(1.5,.35,.05),clamp(q.y*3.,0.,1.)):vec3(1.25,1.08,.70)+himmel(rf)*.15;}
+ else if(m==24){vec3 d=normalize(q-vec3(0,.9,0));vec2 u=vec2(atan(d.x,d.z)*2.1,d.y*4.2);vec2 z=fract(u+vec2(.5*mod(floor(u.y),2.),0.))-.5;c=licht(mix(vec3(.98,.95,.90),uC1,smoothstep(.27,.31,length(z)))*(.95+.08*g),n,a,sh,.25)+himmel(rf)*(.05+.2*fr);}
  else if(m==20){float h=hash(floor(q*7.));vec3 b=h<.4?vec3(1.,.42,.60):h<.7?vec3(1.,.80,.25):vec3(.98,.96,.95);c=licht(b,n,mix(a,1.,.4),mix(sh,1.,.3),.5);}
  else {float s=step(.5,fract(q.y*1.0+.1));c=licht(mix(vec3(.97,.94,.90),uC1,s)*(.93+.1*g),n,a,sh,.15)+himmel(rf)*.03;}
  return c;}

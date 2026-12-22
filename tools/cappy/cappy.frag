@@ -133,8 +133,8 @@ vec2 extra(vec3 b,vec3 h,float f){
  n=smax(n,-ell(nl,vec3(.044,.019,.05)),.02);
  r=mm(r,vec2(n,3.));
  // Zaehne, Zunge
- float z=box(a-vec3(.053,-.300-.012*uMund,.845),vec3(.048,.062,.022),.018);
- if(uMund>.06) r=mm(r,vec2(z,9.));
+ float z=box(a-vec3(.053,-.300-.012*uMund,.845+.055*(1.-smoothstep(0.,.5,uMund))),vec3(.048,.062,.022),.018);
+ r=mm(r,vec2(z,9.));
  float zu=ell(h-vec3(0,-.352-.095*uMund,.66),vec3(.105,.045,.17));
  // Zunge bewusst weggelassen (ragte ueber die Lippe)
  r=mm(r,zubehoer(b,h));
