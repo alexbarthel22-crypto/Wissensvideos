@@ -35,3 +35,6 @@ videos/muscheltal-3d-film/assets/bg.mp4
 videos/muscheltal-3d-film/raw.mp4
 videos/muscheltal-tag2-3d/assets/bg.mp4
 videos/muscheltal-tag2-3d/raw.mp4
+# Zwischendateien laufender HyperFrames-Renderings
+videos/*/work-*-*-*-*/
+videos/*/.*.hf-transaction-*/
