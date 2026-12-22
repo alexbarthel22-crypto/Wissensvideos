@@ -53,6 +53,9 @@ const SAETZE = {
   followEins: [
     '{name} ist gerade nach Muschel-Tal gezogen, vielen Dank!',
   ],
+  followOhne: [   // Name kann gerade nicht gesprochen werden
+    'Da ist gerade jemand nach Muschel-Tal gezogen, vielen Dank!',
+  ],
   followMehrere: [
     'Danke fürs Folgen, {namen}!',
     'Willkommen, {namen}!',
@@ -304,6 +307,11 @@ const SAETZE = {
     'Ich bin so gespannt!',
     'Schön hier, oder?',
     'Seid ihr bereit?',
+  ],
+  // Falls der Text eines Events nicht gesprochen werden kann (kein Internet/Guthaben): passt immer, Details stehen auf der Tafel
+  eventErsatz: [
+    'Neues Event! Schaut auf die Tafel und schreibt eure Antwort in den Chat!',
+    'Es geht wieder los! Was ihr tun müsst, steht oben auf der Tafel.',
   ],
   eventNoch10: [
     'Noch zehn Sekunden!',

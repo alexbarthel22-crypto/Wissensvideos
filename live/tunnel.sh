@@ -21,30 +21,53 @@ starte_tunnel() {
     echo "⚠️  Tunnel-Programm konnte nicht geladen werden (Internet?). Notlösung: in LIVE Studio die Fensteraufnahme nehmen."
     return 1
   fi
-  rm -f werkzeug/tunnel.log
-  "$CF" tunnel --no-autoupdate --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 &
-  TUNNEL_PID=$!
-  for i in $(seq 1 45); do
-    URL=$(grep -o 'https://[-a-z0-9]*\.trycloudflare\.com' werkzeug/tunnel.log 2>/dev/null | head -1)
-    [ -n "$URL" ] && break
-    sleep 1
+  # Eigene leere Einstellung: eine vorhandene ~/.cloudflared/config.yaml würde Quick Tunnels blockieren
+  echo "no-autoupdate: true" > werkzeug/tunnel.yml
+  echo "🔗 Link wird erzeugt und geprüft (dauert bis zu 1 Minute) …"
+  local VERSUCH PROTO OK=""
+  for VERSUCH in 1 2 3; do
+    [ "$VERSUCH" = 1 ] && PROTO=auto || PROTO=http2                  # manche Router sperren das schnelle Protokoll (QUIC)
+    : > werkzeug/tunnel.log
+    "$CF" tunnel --config werkzeug/tunnel.yml --protocol "$PROTO" --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 &
+    echo $! > werkzeug/tunnel.pid
+    URL=""
+    for i in $(seq 1 25); do
+      URL=$(grep -o 'https://[-a-z0-9]*\.trycloudflare\.com' werkzeug/tunnel.log 2>/dev/null | grep -v '//api\.' | head -1)
+      [ -n "$URL" ] && break; sleep 1
+    done
+    # Erst zeigen, wenn die Insel über den Link wirklich ankommt. Gefragt wird direkt bei Cloudflare (DoH):
+    # Fragt der Mac zu früh nach dem neuen Namen, merkt er sich „gibt es nicht“ – dann geht der Link minutenlang nicht.
+    if [ -n "$URL" ]; then
+      for i in $(seq 1 20); do
+        curl -fsS -m 6 --doh-url https://1.1.1.1/dns-query "$URL/" 2>/dev/null | grep -q "Muschel-Tal" && { OK=1; break; }
+        [ "$i" -ge 15 ] && curl -fsS -m 6 "$URL/" 2>/dev/null | grep -q "Muschel-Tal" && { OK=1; break; }
+        sleep 2
+      done
+    fi
+    [ -n "$OK" ] && break
+    [ "$VERSUCH" = 3 ] && break
+    echo "   … Link antwortet noch nicht, neuer Versuch."; stoppe_tunnel
   done
-  if [ -z "$URL" ]; then
-    echo "⚠️  Kein Link bekommen. Details: werkzeug/tunnel.log – Notlösung: Fensteraufnahme."
+  if [ -z "$OK" ]; then
+    stoppe_tunnel; echo "⚠️  Der Link funktioniert gerade nicht (Internet oder Cloudflare). Details: werkzeug/tunnel.log"
+    echo "   Ansehen geht trotzdem hier auf dem Mac: http://localhost:8790 – für LIVE Studio notfalls die Fensteraufnahme nehmen."
     return 1
   fi
   printf '%s' "$URL" | pbcopy
   echo "$URL" > werkzeug/link.txt
   echo ""
   echo "════════════════════════════════════════════════════════════════"
-  echo "  🔗 Link für TikTok LIVE Studio (schon in der Zwischenablage):"
+  echo "  ✅ Link für TikTok LIVE Studio – geprüft, schon in der Zwischenablage:"
   echo ""
   echo "     $URL"
   echo ""
   echo "  LIVE Studio → Quelle „Link“ → einfügen (⌘V) → 1080 × 1920"
   echo "  Der Link ist bei jedem Start neu – vorhandene Quelle bearbeiten."
+  echo "  Er geht nur, solange dieses Fenster offen ist."
   echo "════════════════════════════════════════════════════════════════"
   echo ""
 }
 
-stoppe_tunnel() { [ -n "$TUNNEL_PID" ] && kill "$TUNNEL_PID" 2>/dev/null; }
+stoppe_tunnel() { [ -s werkzeug/tunnel.pid ] && kill "$(cat werkzeug/tunnel.pid)" 2>/dev/null; : > werkzeug/tunnel.pid; }
+# Erst wenn die Insel läuft, den Link erzeugen (läuft im Hintergrund neben dem Programm)
+tunnel_wenn_bereit() { local i; for i in $(seq 1 120); do curl -fsS -m 2 http://localhost:8790/ >/dev/null 2>&1 && break; sleep 1; done; starte_tunnel; }

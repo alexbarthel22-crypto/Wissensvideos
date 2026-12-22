@@ -136,7 +136,7 @@ Wer seine Stadt in den Chat schreibt („Köln“, „aus Hamburg“, „Team Wi
 TikTok liefert die Geschenk-Namen auf Englisch – `geschenke.mjs` übersetzt sie mit Artikel und Mehrzahl: „Danke für die Rose“, „für den Löwen“, „für das Parfüm“, „für 3 Rosen“. Unbekannte Geschenke: „für das Geschenk „…““.
 
 ## Geschenk-Shows
-**Geschenke:** nur ein schlichtes „Danke, Name!“ (Leda) mit Herz-Animation – für jedes Geschenk gleich, ohne Geschenk-Namen, ohne Abstufung nach Wert, ohne Muscheln, pro Person höchstens alle 10 Minuten.
+**Geschenke:** nur ein schlichtes „Danke, Name!“ (Cappy) mit Herz-Animation – für jedes Geschenk gleich, ohne Geschenk-Namen, ohne Abstufung nach Wert, ohne Muscheln, pro Person höchstens alle 10 Minuten.
 - unter 10 Coins: Herzregen, Muschel-Konfetti oder Seifenblasen am Haus + Danke-Schild
 - 10–99 Coins: springender Delfin mit Banner, Heißluftballon mit Namen oder Flugzeug mit Danke-Banner
 - 100–999 Coins: Feuerwerk mit Namen, Yacht mit Namen am Rumpf oder Goldregen (Kamera fährt zum Haus)
@@ -201,10 +201,33 @@ Tag, Sonnenaufgang, Sonnenuntergang (je 45 Min.) und Nacht wie auf muscheltal.de
 Zum Ausprobieren: `http://localhost:8790/?zeit=21:30`.
 
 ## Stimme
-Moderationsstimme: **Leda** über Google Gemini (menschlich, mit Gefühl je nach Satz). Gemini-Schlüssel wird beim ersten Start abgefragt (`gemini-schluessel.txt`, nur lokal).
-- **Sparen:** Jedes Satzstück wird in `werkzeug/stimme` gespeichert und danach kostenlos abgespielt; Namen sind eigene Stücke („Danke fürs Folgen,“ + „Lara“).
-- **Kontingent:** Das Programm zählt die Gemini-Anfragen pro Tag mit (`geminiProTag`, Tag nach Pazifik-Zeit wie bei Google) und nutzt nacheinander 3.8 Flash TTS, 3.1 Flash TTS und 2.5 Flash TTS (jedes Modell hat ein eigenes Tageslimit). Höchstens `geminiProMinute` pro Minute und Modell. Wird es knapp, gehen Geschenk-/Follow-Dank und neue Namen vor.
-- **Notfall:** Ist Geminis Kontingent aufgebraucht oder antwortet Gemini nicht, spricht **Chirp-Leda** (Google Cloud Text-to-Speech, `de-DE-Chirp3-HD-Leda`) den ganzen Satz. Schlüssel: `google-tts-schluessel.txt` (Abfrage beim Start) – leer gelassen wird der Gemini-Schlüssel versucht (dafür im selben Google-Projekt die „Cloud Text-to-Speech API“ aktivieren). Die Statuszeile zeigt „Gemini heute noch … neue Sätze, Notfall Chirp: bereit“. Liefern Gemini und Chirp beide nichts (Internet, Störung), spricht als letzter Ersatz Kerstin (offline, `"ersatz": "kerstin"`) – es ist nie ganz still.
+Moderationsstimme: **Cappy** über ElevenLabs (`eleven-stimme.mjs`). Der Schlüssel wird beim ersten Start abgefragt (`elevenlabs-schluessel.txt`, nur lokal, Berechtigung „Text to Speech“).
+
+- **Feste Sätze** liegen fertig im Ordner `stimme/` und kosten nichts. Fehlende nach Textänderungen nachliefern: `tools/stimme/erzeugen.mjs`.
+- **Neu erzeugt** werden live nur fehlende Bausteine, vor allem Namen: je einmal, dann gespeichert in `werkzeug/stimme`. Höchstens `elevenZeichenProTag` Zeichen am Tag. Der Probelauf erzeugt keine Namen.
+- **Keine Ersatzstimme:** Fehlt ein Baustein (kein Guthaben, kein Internet), spricht Cappy den Satz ohne Namen oder lässt ihn weg.
+
+Ohne Stimme starten: `node server.mjs --still`.
+
+## Hinweise
+- Die TikTok-Verbindung nutzt die freie Bibliothek „TikTok-Live-Connector“ (inoffiziell). Ändert TikTok etwas, kann sie kurz ausfallen – das Programm versucht es automatisch weiter.
+- Wichtige Infos stehen oben, unten bleibt Platz für TikToks Kommentarspalte.
+- Die Insel ist noch ein Platzhalter; sobald die Live-Insel auf muscheltal.de existiert, wird sie hier eingesetzt.
+
+## Wenn im LIVE nichts reagiert oder Kerstin stumm ist
+- Im Terminal muss nach dem Live-Gehen **„✅✅✅ Mit deinem TikTok-LIVE verbunden“** stehen. Danach erscheint jedes Like, jeder Kommentar und jedes Geschenk als Zeile (❤️ 💬 🎁 👋).
+- Alle 30 s zeigt eine **ℹ️-Zeile**: TikTok-Verbindung, Anzahl Ereignisse, Live-Seiten, über welchen Weg Kerstin spricht.
+- Steht dort dauerhaft „TikTok: nicht verbunden“: kostenlosen Schlüssel auf eulerstream.com holen und in `einstellungen.json` bei `eulerApiKey` eintragen.
+- Bestätigt die Live-Seite Kerstins Stimme nicht, spricht sie automatisch über die Mac-Lautsprecher.
+
+## Erfolg „Live dabei“ auf muscheltal.de
+Alle Zuschauer, die im echten LIVE etwas tun (beitreten, kommentieren, liken, folgen, teilen, schenken), werden alle 15 s an `https://muscheltal.de/api/live` gemeldet und bekommen dort den Erfolg „📺 Live dabei“. Dafür beim ersten Start den Schlüssel einfügen (wird nur lokal in `live-schluessel.txt` gespeichert, nicht im Repo). Im Test-Modus wird nichts gemeldet.
+
+## LIVE-Rangliste auf muscheltal.de
+Mit demselben Schlüssel schickt die App alle 2 Minuten (nur bei Änderungen) und am Stream-Ende die **Top 10 insgesamt** und die **Top 10 des aktuellen/letzten Streams** (gesammelte Muscheln in diesem Stream) an `https://muscheltal.de/api/live`. Die Homepage zeigt sie unter „🔴 LIVE-Rangliste“ (Startseite + Knopf „🏆 Rangliste“ auf der LIVE-Insel). Ein neuer Stream beginnt beim Verbinden, wenn der letzte vor über 30 Min. endete.
+
+**Orte-Liste:** `orte-dach.txt` enthält ca. 11.000 Städte, Gemeinden und Dörfer aus Deutschland, Österreich, der Schweiz, Liechtenstein und Luxemburg (Daten: GeoNames, CC BY 4.0, über das npm-Paket cities.json). `orte-mehrdeutig.txt` listet Ortsnamen, die auch normale Wörter sind („Sand“, „Wald“, „Regen“) – die zählen nur mit „aus …“, „Team …“ oder „von …“. Bundesländer, Kantone und Regionen (Bayern, NRW, Tirol, Ostsee …) stehen zusätzlich in `staedte.mjs`.
+
 Ohne Stimme starten: `node server.mjs --still`.
 
 ## Hinweise

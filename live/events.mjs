@@ -729,7 +729,7 @@ export function macheEvents(api) {
     naechstes = Date.now() + MIN;                           // fester Takt: alle 2 Minuten ein Event (von Start zu Start)
     const ansage = d.start(ev); verlauf = [id, ...verlauf].slice(0, 12);
     api.sende({ typ: 'eventStart', id });
-    api.sag(ansage, 0); if (PREIS[id] && !/bekomm|gewinn|Muscheln/.test(ansage) && api.gratis(PREIS[id])) api.sag(PREIS[id], 0); api.zustand();   // zwei kurze Sätze statt einem langen
+    api.sag(ansage, 0, api.ersatzSatz?.()); if (PREIS[id] && !/bekomm|gewinn|Muscheln/.test(ansage) && api.gratis(PREIS[id])) api.sag(PREIS[id], 0); api.zustand();   // zwei kurze Sätze statt einem langen
   }
   function beende() {
     const r = ev.d.ende(ev) || {}, gew = [...(ev._belohnt?.values() || [])];

@@ -11,14 +11,6 @@ fi
 # Musik: liegt in werkzeug/musik (Updates überschreiben das nie). Neue Stücke aus „Downloads“ automatisch übernehmen.
 mkdir -p werkzeug/musik
 for f in "$HOME"/Downloads/strand_*.mp3 "$HOME"/Downloads/cozy_*.mp3 "$HOME"/Downloads/insel_*.mp3; do [ -f "$f" ] && [ ! -f "werkzeug/musik/$(basename "$f")" ] && cp "$f" werkzeug/musik/ && echo "🎵 Musik übernommen: $(basename "$f")"; done
-# Kerstins Offline-Stimme (Piper, „Kerstin“, ca. 60 MB) einmalig laden
-if [ ! -f werkzeug/stimme-kerstin/de-kerstin-low.onnx ]; then
-  echo "⬇️  Lade einmalig Kerstins Offline-Stimme (ca. 60 MB) …"
-  mkdir -p werkzeug/stimme-kerstin
-  curl -fsSL https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-kerstin-low.tar.gz | tar xz -C werkzeug/stimme-kerstin \
-    || { H=https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/kerstin/low/de_DE-kerstin-low; curl -fsSL -o werkzeug/stimme-kerstin/de-kerstin-low.onnx.json "$H.onnx.json" && curl -fsSL -o werkzeug/stimme-kerstin/de-kerstin-low.onnx "$H.onnx"; } \
-    || echo "⚠️  Stimme konnte nicht geladen werden – dann spricht ersatzweise die Mac-Stimme."
-fi
 # Nicht aus Versehen starten (z. B. wenn das Terminal alte Fenster wiederherstellt) und nie neben dem echten LIVE
 if pgrep -f "node server.mjs" >/dev/null; then
   echo "⚠️  Muschel-Tal LIVE läuft gerade (echter Stream). Probelauf wird NICHT gestartet."; read -r -p "Enter zum Schließen"; exit 0
@@ -37,11 +29,14 @@ schluessel() {   # $1 Datei, $2 Frage, $3 Erklärung
   elif [ ! -f "$HOME/.muscheltal/$1" ]; then cp "$1" "$HOME/.muscheltal/$1"; fi
 }
 schluessel live-schluessel.txt "Schlüssel:" "📺 Für die Rangliste auf muscheltal.de: Netlify-Schlüssel (LIVE_SCHLUESSEL) einfügen und Enter (leer = ohne)."
-schluessel gemini-schluessel.txt "Gemini-Schlüssel:" "🎙️  Für Ledas Stimme: „Gemini API Key“ aus Google einfügen und Enter (leer = Kerstin moderiert)."
-schluessel google-tts-schluessel.txt "Google-TTS-Schlüssel:" "🆘 Für die Notfall-Stimme Chirp-Leda: „TikTok Stimme API“-Schlüssel einfügen und Enter (leer = ohne)."
+schluessel elevenlabs-schluessel.txt "ElevenLabs-Schlüssel:" "🎙️  Für Cappys Stimme (neue Namen aussprechen): ElevenLabs-API-Schlüssel einfügen und Enter (leer = nur die fertigen Sätze, ohne Namen)."
 source ./tunnel.sh
-starte_tunnel
-trap stoppe_tunnel EXIT
-echo "Nur im Browser ansehen (ohne LIVE Studio): http://localhost:8790"
+tunnel_wenn_bereit &
+BEREIT=$!
+trap 'kill $BEREIT 2>/dev/null; stoppe_tunnel' EXIT
+# Gleich hier auf dem Mac zeigen – so siehst du den ganzen Stream auch ohne LIVE Studio
+( for i in $(seq 1 60); do curl -fsS -m 2 http://localhost:8790/ >/dev/null 2>&1 && break; sleep 1; done; open "http://localhost:8790/" ) &
+echo "👀 Der Probelauf öffnet sich gleich im Browser (einmal ins Bild klicken für den Ton)."
+echo "   Prüfst du ihn in LIVE Studio, schließ diesen Browser-Tab – sonst rechnet dein Mac doppelt."
 echo ""
 caffeinate -dimsu node server.mjs --test --neu

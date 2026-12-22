@@ -16,14 +16,14 @@ import { satz, namenListe, festeSaetze, festeSaetzeAus } from './saetze.mjs';
 import { klarname } from './vornamen.mjs';
 import { stadtAus } from './staedte.mjs';
 import { geschenkFormen } from './geschenke.mjs';
-import { geminiStimme } from './gemini-stimme.mjs';
+import { elevenStimme } from './eleven-stimme.mjs';
 import { sprechText } from './sprechtext.mjs';
 import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './filter.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 c';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 d';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -142,7 +142,7 @@ const WEIBLICH = /(hütte|villa|burg|festung|residenz|pagode|mühle|insel( Stufe
 const dativ = n => (WEIBLICH.test(n) ? 'einer ' : 'einem ') + n;
 const artikel = n => (WEIBLICH.test(n) ? 'eine ' : MAENNLICH.test(n) ? 'einen ' : 'ein ') + n;
 // Namen für die Stimme lesbar machen: "lena_xx.22" -> "lena xx"
-const GESPROCHENE_NAMEN = new Set();                        // für Leda: Namen werden als eigenes Stück erzeugt und gespeichert
+const GESPROCHENE_NAMEN = new Set();                        // für Cappys Stimme: Namen werden als eigenes Stück erzeugt und gespeichert
 const sprechName = p => { const n = klarname(p.name) || p.name.replace(/^@/, '').replace(/[._]+/g, ' ').replace(/\d{3,}/g, '').trim() || 'Neuer Bewohner'; if (GESPROCHENE_NAMEN.size > 3000) GESPROCHENE_NAMEN.clear(); GESPROCHENE_NAMEN.add(n); return n; };
 const namenIn = t => [...GESPROCHENE_NAMEN].filter(n => t.includes(n));
 
@@ -417,7 +417,7 @@ setInterval(() => {
     if (art === 'hausParty' && !p) return;
     sende({ typ: 'moment', art, id: p?.id, name: p?.name });
     const satzMoment = { ballon: 'Schaut mal … ein Heißluftballon über der Insel!', moewen: 'Da fliegt ein Möwenschwarm vorbei!', konfetti: 'Einfach so … Konfetti für alle!', muschelShow: 'Die große Muschel leuchtet … Lichtershow!', hausParty: p ? `Kleine Party bei ${sprechName(p)}!` : '', delfine: 'Delfine! … Seht ihr sie springen?', krabben: 'Die Krabben machen eine Parade!', blasen: 'Seifenblasen über der Insel!', drachen: 'Da fliegt ein Drachen!' }[art];
-    // Überraschungsmomente nur sichtbar, ohne Ansage (spart Gemini-Kontingent)
+    // Überraschungsmomente nur sichtbar, ohne Ansage (spart Stimm-Guthaben)
   }
 }, 2000);
 const zufallText = a => a[Math.floor(Math.random() * a.length)];
@@ -515,7 +515,7 @@ function belohne(p, n, extra) {
   gibMuscheln(p, n, 'event'); inKasse(n);                 // Mitspielen füllt die gemeinsame Kasse
 }
 const EV = macheEvents({
-  CFG, test: TEST, sende, zustand: () => zustand(), sag: (t, pr) => sag(t, pr), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
+  CFG, test: TEST, sende, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
   spieler: id => S.spieler[id],
   stadt: n => S.staedte?.[n], staedte: () => Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock), stadtAus: t => stadtAus(t),
   turmWachsen: (n, um) => { const s = S.staedte?.[n]; if (s) { turmWachsen(s, um); turmFuehrung(); geaendert = true; } },
@@ -542,7 +542,7 @@ const fuerStimme = t => ohnePausen ? t.replace(/\s*…\s*/g, ', ') : t.replace(/
 const ohneLike = t => String(t)
   .replace(/\bgeliked\b/gi, 'Herzen geschickt').replace(/\bliked\b/gi, 'schickt Herzen').replace(/\bliken\b/gi, 'Herzen schicken')
   .replace(/\bLike-/gi, 'Herzen-').replace(/\bLikes\b/gi, 'Herzen').replace(/\bLike\b/gi, 'Herz');
-function sag(text, prio = 2) {
+function sag(text, prio = 2, ersatz = '') {
   if (!text) return;
   text = ohneLike(text);                                    // Das Wort „Like“ wird nie ausgesprochen
   if (satzAnstoessig(text)) { console.log('🚫 Satz nicht gesprochen (Filter):', text); return; }
@@ -550,7 +550,7 @@ function sag(text, prio = 2) {
   while (gesprochen.length && jetzt - gesprochen[0] > 60000) gesprochen.shift();
   while (kleinkram.length && jetzt - kleinkram[0] > 60000) kleinkram.shift();
   if (prio >= 2 && prio <= 3) { if (kleinkram.length >= CFG.stimme.maxProMinute) return; kleinkram.push(jetzt); }   // Kleinkram nicht stapeln
-  warte.push({ text, prio, t: jetzt });
+  warte.push({ text, prio, t: jetzt, ersatz });
   warte.sort((a, b) => a.prio - b.prio || a.t - b.t);
   // Geschenk-Dank und Event-Ansagen (Prio 0/1) werden nie verworfen, nur Kleinkram
   while (warte.length > CFG.stimme.maxWarteschlange) { const i = warte.findLastIndex(w => w.prio >= 2); if (i < 0) break; warte.splice(i, 1); }
@@ -565,7 +565,7 @@ setInterval(() => {
   const grenze = schritt === 'piper' ? 8000 : schritt === 'gemini' ? 35000 : schritt === 'erzeugen' ? 25000 : 20000;
   if (schritt === 'piper' && spricht && Date.now() - sprichtSeit >= grenze) { console.log('⚠️  Piper hing – starte die Stimme neu.'); sprichtSeit = Date.now(); PIPER.neustart(); return; }
   if (!spricht || Date.now() - sprichtSeit < grenze) return;
-  console.log(`⚠️  Ansage hing beim ${schritt === 'erzeugen' ? 'Erzeugen der Sprache (say, Stimme „' + stimme + '“)' : schritt === 'abspielen' ? 'Abspielen (afplay)' : 'Warten (' + schritt + ')'} – Kerstin macht weiter.`);
+  console.log(`⚠️  Ansage hing beim ${schritt === 'erzeugen' ? 'Erzeugen der Sprache (say, Stimme „' + stimme + '“)' : schritt === 'abspielen' ? 'Abspielen (afplay)' : 'Warten (' + schritt + ')'} – weiter geht’s.`);
   if (schritt === 'erzeugen' && ++haenger >= 2) {
     haenger = 0;
     if (!ohnePausen) { ohnePausen = true; console.log('   → Versuche es ab jetzt ohne Sprechpausen-Befehle.'); }
@@ -603,10 +603,10 @@ function weiter() {
   if (spricht || !warte.length) return;
   if (warte[0].geraeusch) { const w = warte.shift(); spricht = true; sprichtSeit = Date.now(); letzteAnsageZeit = Date.now(); return geraeusch(w.text); }
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
-  const { text, prio } = warte.shift(); spricht = true; sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
+  const { text, prio, ersatz } = warte.shift(); spricht = true; sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
   let untertitelDa = false;
   const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null }); } };
-  if (!(ECHT && LEDA.aktiv())) untertitel();                // bei Leda erst, wenn die Stimme bereit ist (fällt ein Satz weg, kein stummer Untertitel)
+  if (!(ECHT && LEDA.aktiv())) untertitel();                // bei Cappy erst, wenn die Stimme bereit ist (fällt ein Satz weg, kein stummer Untertitel)
   if (!ECHT) { setTimeout(fertig, dauerMs(text)); return; }
   const aufSeite = CFG.stimme.wiedergabe !== 'mac' && seiteHatTon() && Date.now() > stimmeFehlerBis;
   // Sprach-Speicher: schon einmal erzeugte Sätze werden sofort wieder abgespielt (spart die lange Erzeugung)
@@ -628,11 +628,11 @@ function weiter() {
         ms = Math.min(15000, daten / rate * 1000 + 300);
       } catch {}
       sende({ typ: 'stimme', id: tonSeite, url: '/ton/' + path.basename(datei) + '?' + Date.now() });
-      if (++unbestaetigt >= 3) { unbestaetigt = 0; stimmeFehlerBis = Date.now() + 60000; console.log('🔈 Live-Seite bestätigt Kerstins Stimme nicht – spreche 1 Minute über die Mac-Lautsprecher.'); }
+      if (++unbestaetigt >= 3) { unbestaetigt = 0; stimmeFehlerBis = Date.now() + 60000; console.log('🔈 Live-Seite bestätigt die Stimme nicht – spreche 1 Minute über die Mac-Lautsprecher.'); }
       setTimeout(fertig, ms);
       return;
     }
-    if (code === 0 && !ausSpeicher && !ersatzGesprochen) {
+    if (code === 0 && !ausSpeicher && !ersatzGesprochen && !LEDA.aktiv()) {
       haenger = 0; const d = Date.now() - t0say;
       try { fs.copyFileSync(datei, fertigDatei); } catch {}
       if (d > 4000) console.log(`🐢 Sprache erzeugen dauerte ${(d / 1000).toFixed(1)} s`);
@@ -654,17 +654,18 @@ function weiter() {
     }
     fertig();
   };
-  const ausSpeicher = fs.existsSync(fertigDatei);
+  const ausSpeicher = !LEDA.aktiv() && fs.existsSync(fertigDatei);   // Cappy setzt Sätze aus eigenen Bausteinen zusammen
   if (ausSpeicher) { untertitel(fertigDatei); if (aufSeite) try { fs.copyFileSync(fertigDatei, datei); } catch {} return nachErzeugen(0); }
-  // Nächsten Satz schon vorab bei Leda erzeugen, damit er ohne Wartezeit kommt
+  // Nächsten Satz schon vorab erzeugen, damit er ohne Wartezeit kommt
   if (warte[0]) LEDA.vorab(warte[0].text, gefuehlVon(warte[0].text), namenIn(warte[0].text), warte[0].prio);
-  if (LEDA.aktiv()) {                                      // Leda (Gemini): menschliche Stimme mit Gefühl – nur sie spricht
+  if (LEDA.aktiv()) {                                      // Cappy über ElevenLabs – nur diese Stimme spricht
     schritt = 'gemini';
     const nr = ++ansageNr;
     return LEDA.satz(text, gefuehlVon(text), datei, namenIn(text), { prio }).then(ok => {
       if (nr !== ansageNr || !spricht) return;             // inzwischen abgebrochen (Sicherung hat übernommen)
       if (ok) { untertitel(datei); return nachErzeugen(0); }
       ersatzGesprochen = true;
+      if (ersatz) { spricht = false; warte.unshift({ text: ersatz, prio, t: Date.now() }); return weiter(); }   // Event-Text nicht verfügbar: allgemeine Ansage, Details stehen auf der Tafel
       // Ersatzstimme nur, wenn in den Einstellungen gewünscht (Standard: keine – dann fällt der Satz weg)
       if (CFG.stimme.ersatz === 'kerstin' && PIPER.bereit) { if (Date.now() - (weiter.kerstinMeldung || 0) > 60000) { weiter.kerstinMeldung = Date.now(); console.log('ℹ️  Gemini und Chirp liefern gerade nichts – Kerstin springt ein (letzter Ersatz).'); } untertitel(); schritt = 'piper'; return PIPER.sprich(sprechText(text), datei, ok2 => nachErzeugen(ok2 ? 0 : 1)); }
       fertig();
@@ -685,9 +686,9 @@ function weiter() {
 var PIPER = { bereit: false, name: '', w: null, auftraege: new Map(), nr: 0 };
 // Mac-Stimme (say) nur, wenn es gar kein Piper-Modell gibt oder in den Einstellungen engine 'mac' steht
 var piperDa = null, piperDaZeit = 0;
-var piperErwartet = () => { if (CFG.stimme.engine === 'mac') return false; if (Date.now() - piperDaZeit > 10000) { piperDaZeit = Date.now(); try { piperDa = fs.readdirSync(path.join(DIR, 'werkzeug', CFG.stimme.piperModell || 'stimme-kerstin')).some(f => f.endsWith('.onnx')); } catch { piperDa = false; } } return piperDa; };
+var piperErwartet = () => { if (CFG.stimme.engine === 'mac' || LEDA.aktiv()) return false; if (Date.now() - piperDaZeit > 10000) { piperDaZeit = Date.now(); try { piperDa = fs.readdirSync(path.join(DIR, 'werkzeug', CFG.stimme.piperModell || 'stimme-kerstin')).some(f => f.endsWith('.onnx')); } catch { piperDa = false; } } return piperDa; };
 function piperStarten() {
-  if (LEDA.aktiv() && CFG.stimme.ersatz !== 'kerstin') return;   // nur Leda: Kerstin wird gar nicht geladen (spart Rechenleistung)
+  if (LEDA.aktiv() && CFG.stimme.ersatz !== 'kerstin') return;   // nur Cappy: Kerstin wird gar nicht geladen (spart Rechenleistung)
   const ordner = path.join(DIR, 'werkzeug', CFG.stimme.piperModell || 'stimme-kerstin');
   let modell = null; try { modell = fs.readdirSync(ordner).find(f => f.endsWith('.onnx')); } catch {}
   if (!modell || CFG.stimme.engine === 'mac') { if (!modell && ECHT) console.log('ℹ️  Kerstin-Stimme nicht gefunden – ersatzweise spricht die Mac-Stimme.'); return; }
@@ -722,7 +723,7 @@ let langsam = 0;
 // Beim Start alle festen Sätze leise im Hintergrund vorab erzeugen (niedrige Priorität), damit sie im LIVE sofort kommen
 function vorwaermen() {
   if (!ECHT) return;
-  if (LEDA.aktiv()) {                                       // Leda: feste Sätze nach und nach im Leerlauf erzeugen (einmalig, danach gespeichert)
+  if (LEDA.aktiv()) {                                       // fehlt ein fester Satz (sonst mitgeliefert), im Leerlauf erzeugen
     const offen = [...new Set(festeSaetzeAus(['countdown30', 'countdown10', 'eventNoch10', 'start', 'folgeAufruf', 'werbung']))];   // nur Sätze, die wirklich vorkommen
     let i = 0;
     const naechster = () => {
@@ -730,7 +731,7 @@ function vorwaermen() {
       if (warte.length) return setTimeout(naechster, 2000);
       if (!LEDA.kosten(offen[i], [], gefuehlVon(offen[i]))) { i++; return setTimeout(naechster, 50); }   // schon gespeichert
       if (LEDA.frei() < 4 || LEDA.restGesamt() < 40) return setTimeout(naechster, 15000);   // Kontingent gehört den echten Ansagen
-      const t = offen[i++]; LEDA.satz(t, gefuehlVon(t), null, [], { prio: 3, warteMs: 0, nurGemini: true }).finally(() => setTimeout(naechster, 8000));
+      const t = offen[i++]; LEDA.satz(t, gefuehlVon(t), null, [], { prio: 3 }).finally(() => setTimeout(naechster, 8000));
     };
     return setTimeout(naechster, 8000);
   }
@@ -756,8 +757,8 @@ const require_preis = () => EV.preise ? EV.preise() : {};
 setTimeout(vorwaermen, 3000);
 // Sprach-Speicher in werkzeug/stimme (bleibt zwischen den Streams erhalten, höchstens 2.000 Sätze)
 const CACHE_DIR = path.join(DIR, 'werkzeug', 'stimme'); fs.mkdirSync(CACHE_DIR, { recursive: true });
-var LEDA = geminiStimme({ dir: DIR, cacheDir: CACHE_DIR, cfg: CFG.stimme });
-if (ECHT) console.log(LEDA.an() ? `🎙️  Moderation: Leda (Gemini, mit Gefühl) – ${LEDA.info()}.` : CFG.stimme.engine === 'gemini' ? 'ℹ️  Kein Gemini-Schlüssel (gemini-schluessel.txt) – Kerstin moderiert.' : '');
+var LEDA = elevenStimme({ dir: DIR, cacheDir: CACHE_DIR, cfg: CFG.stimme, test: TEST });   // LEDA = Cappys Stimme (ElevenLabs)
+if (ECHT && LEDA.an()) console.log(`🎙️  Cappys Stimme: ElevenLabs – ${LEDA.info()}.`);
 try { const f = fs.readdirSync(CACHE_DIR).filter(n => n.endsWith('.wav')).map(n => ({ n, t: fs.statSync(path.join(CACHE_DIR, n)).mtimeMs })).sort((a, b) => b.t - a.t); f.slice(2000).forEach(x => fs.unlinkSync(path.join(CACHE_DIR, x.n))); } catch {}
 
 // ---------- Ton-Absicherung ----------
@@ -842,7 +843,7 @@ var letzteAnsageZeit = 0;
 setInterval(() => {
   const seiten = [...kunden.keys()].map(id => { const t = tonStatus.get(id) || {}; return `#${id}${t.vorschau ? '(Vorschau)' : ''}${id === tonSeite ? '★' : ''} Ton ${t.an ? 'an' : 'aus'}/${t.ac || '?'}`; });
   const weg = ECHT ? (CFG.stimme.wiedergabe !== 'mac' && seiteHatTon() && Date.now() > stimmeFehlerBis ? 'Seite (Stream)' : 'Mac-Lautsprecher') : 'aus (Test)';
-  console.log(`ℹ️  ${new Date().toLocaleTimeString('de-DE')} · TikTok: ${tiktokStatus} (${tiktokEreignisse} Ereignisse${tiktokLetztes ? ', letztes vor ' + Math.round((Date.now() - tiktokLetztes) / 1000) + ' s' : ''}) · Seiten: ${seiten.join(', ') || 'keine!'} · Stimme: ${LEDA.aktiv() ? 'Leda (' + LEDA.info() + ')' : 'Kerstin'} über ${weg}${tonAusgabe ? ` (Mac-Ausgabe: ${tonAusgabe})` : ''} · letzte Ansage vor ${letzteAnsageZeit ? Math.round((Date.now() - letzteAnsageZeit) / 1000) + ' s' : '–'}`);
+  console.log(`ℹ️  ${new Date().toLocaleTimeString('de-DE')} · TikTok: ${tiktokStatus} (${tiktokEreignisse} Ereignisse${tiktokLetztes ? ', letztes vor ' + Math.round((Date.now() - tiktokLetztes) / 1000) + ' s' : ''}) · Seiten: ${seiten.join(', ') || 'keine!'} · Stimme: ${LEDA.aktiv() ? 'Cappy (' + LEDA.info() + ')' : 'Kerstin'} über ${weg}${tonAusgabe ? ` (Mac-Ausgabe: ${tonAusgabe})` : ''} · letzte Ansage vor ${letzteAnsageZeit ? Math.round((Date.now() - letzteAnsageZeit) / 1000) + ' s' : '–'}`);
 }, 30000);
 setInterval(musikLokal, 3000);
 process.on('exit', () => lokalMusik?.kill());
@@ -896,7 +897,7 @@ function moderiere() {
   // 1. Follows bedanken
   if (followDank.length) {
     const f = followDank.shift(), voll = String(f.name || '').replace(/^@/, '').replace(/[._]+/g, ' ').trim() || 'Gast'; GESPROCHENE_NAMEN.add(voll);   // voller TikTok-Name – als eigener Baustein, der Rest ist gespeichert
-    mjuep(1, 20); return sag(satz('followEins', { name: voll }), 1);
+    mjuep(1, 20); return sag(satz('followEins', { name: voll }), 1, satz('followOhne'));
   }
   // 1a. Viele Likes von einer Person: bedanken
   likeDank.length = 0; if (false) { const p = null; if (Date.now() - letzterLikeDank >= 60000) { letzterLikeDank = Date.now(); return sag(satz('likeDank', { name: sprechName(p) }), 1); } }
@@ -925,7 +926,7 @@ function moderiere() {
   }
   // 2. Laufendes Event: abwechselnd Spielstand, Anfeuern und ab und zu ein normaler Satz
   if (EV.laeuft()) {
-    // nur Spielstand mit den Namen der Mitspieler (Interaktion), kein Füll-Gerede – spart Gemini-Kontingent
+    // nur Spielstand mit den Namen der Mitspieler (Interaktion), kein Füll-Gerede – spart Stimm-Guthaben
     if (Date.now() - letzterLive > 12000) { const t = EV.liveSatz(sparsam); if (t) { letzterLive = Date.now(); return sag(t, 4); } }
     plaudern('plauschEvent');          // dazwischen anfeuern – kurz vor Schluss Platz für „Noch zehn Sekunden“
     return;
@@ -961,7 +962,7 @@ function moderiere() {
   plaudern('plausch');                                       // nie still: Cappy erzählt etwas
 }
 // ---------- Nie still – und trotzdem sparsam ----------
-// Jeder Satz wird genau einmal bei Gemini erzeugt und bleibt gespeichert. Pro Tag kommen höchstens plauschNeuProTag neue Plauder-Sätze dazu,
+// Jeder Satz wird genau einmal erzeugt (die festen liegen fertig bei) und bleibt gespeichert. Pro Tag kommen höchstens plauschNeuProTag neue Plauder-Sätze dazu,
 // danach (oder wenn das Tageskontingent knapp wird) spricht Cappy nur noch gespeicherte.
 var naechsteWerbung = Date.now() + 150000;
 const PLAUSCH = { zuletzt: [], tag: '', neu: 0 };

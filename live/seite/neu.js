@@ -6,7 +6,7 @@ var NEU = new URLSearchParams(location.search).get('look') !== 'alt' && !!window
 var BILDER = new Map();
 function bildVon(n) {                                             // lädt bei Bedarf, null solange es fehlt
   let b = BILDER.get(n);
-  if (!b) { b = new Image(); b.decoding = 'async'; b.src = 'bilder/' + n + '.webp'; BILDER.set(n, b); }
+  if (!b) { b = new Image(); b.decoding = 'async'; b.src = 'bilder/' + n + '.webp'; BILDER.set(n, b); b.addEventListener('error', () => setTimeout(() => { if (BILDER.get(n) === b) BILDER.delete(n); }, 4000)); }
   b.zuletzt = kachelBild; return b.complete && b.naturalWidth ? b : null;
 }
 // Setzt Bild n so, dass sein Fußpunkt auf (x, y) steht; u = Welt-Einheiten je Modell-Einheit
