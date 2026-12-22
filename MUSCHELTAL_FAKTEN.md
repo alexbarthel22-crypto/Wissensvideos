@@ -1268,3 +1268,8 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - 22.12.: 🧪 Testspieler „@test.muschel“ für Alex (TESTP in vorlage.html): nur per exakter Suche, kein Einwohner, keine Hütte, nicht in Rangliste/Angel Fieber/Statistik; Daten werden beim Aufräumen nicht gelöscht.
 - 22.12.: 🤗 „Willkommen zurück“: wer mind. 2 ganze Tage keinen Login hatte, bekommt beim nächsten Login-Pop-up +10 Muschel-Taler (Buchung „zurueck“).
 - 22.12.: 🌟 Starter-Pfad (nur ab 22.12. neu Verknüpfte, dazu als Ausnahme @buddiesmum91: Liste öffnet sich einmal von selbst, nur Namensschild, keine Taler): Knopf „Start n/5“ unter „Aufgaben“, nie automatisch; Fisch, Minispiel, Aufgabe, Weltenbaum gießen, 2. Login-Tag → „Namensschild Erster Morgen“ (schild_sunrise, Sonnenaufgang-Motiv, nicht kaufbar, ins Inventar; trägt man schon eins, wird gefragt) + 10 Muschel-Taler.
+
+## Feine Zeichnungen (22.12.2026)
+- Alle Haustiere (9 Arten), Fahrzeuge (Scooter, Skateboard, Moped, Fahrrad), Kronen und Polarlicht-Sachen (Krone, Haare, Outfit, Dach, Rahmen, Scooter, Robbe) sind neu und detailliert gezeichnet. Block „✨ 22.12.: Feine Zeichnungen“ in vorlage.html.
+- Weit weg (`feinNah`) zeichnet weiter die alte einfache Fassung. Tiere auf der Karte laufen über den Zwischenspeicher `tierSprite` (max. 2 neue Tierbilder je Frame), sonst ruckelt es.
+- Shop zeigt Kopf-Sachen, Brillen und Frisuren groß. Mopeds aus dem Shop zeigen jetzt ihre gekaufte Farbe (vorher immer pink).
