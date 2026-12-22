@@ -13,4 +13,4 @@ def f(i,t):
     key(sack,i,T(4.5,Y+2.9,Z+2.95,.16*math.sin(t*9-.8),.07*math.sin(t*4)));x,y,z,a=TR_['p'];jubel(TR_,i,t,(x,y,z),.5,1.,.10,5.)
 runde(f);P=pelztier('hund','sitz',.5,None,1,4);runde(lambda i,t:leben(P,i,t,(.95,Y-1.7,Z),-.3,0,1.1,.0,0,.1*math.sin(t*3)))
 licht((0,Y-4.5,5.),420,(1.,.88,.74),1.5)
-fahrt(lambda u:(lerp((-1.7,Y-6.3,2.75),(1.0,Y-5.6,2.6),sm(0,1,u)*.6+.4*u),lerp((-.7,Y,2.95),(-.1,Y,2.85),u)),22,dof=(5.6,4.6))
+fahrt(lambda u:(lerp((-1.15,Y-5.45,2.75),(.45,Y-5.15,2.6),sm(0,1,u)*.6+.4*u),lerp((-.45,Y,2.95),(.0,Y,2.85),u)),19.5,dof=(5.6,4.2))

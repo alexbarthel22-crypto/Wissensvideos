@@ -3,7 +3,7 @@ tag(-2.5,.5);insel();meer();strand((1.05,1.36),4,4);strand((1.80,2.1),4,6);BYY=1
 def kopf(p,x,y,ph,k):
     J=human(None,*PAL[p],long=p==0,hat=False)
     def f(i,t):
-        w=.09*math.sin(t*5+ph);z=hoehe(x,y);key(J['root'],i,T(x,y,z+1.50,0,math.pi+w,.25*math.sin(ph)));key(J['armL'],i,T(-.185,0,1.05,-3.05,-.12));key(J['armR'],i,T(.185,0,1.05,-3.05,.12));key(J['legL'],i,T(-.09,0,.62,.55*math.sin(t*7+ph),-.12-.12*k));key(J['legR'],i,T(.09,0,.62,-.55*math.sin(t*7+ph),.12+.12*k));key(J['head'],i,T(0,0,1.2,-.2))
+        w=.09*math.sin(t*5+ph);z=hoehe(x,y);key(J['root'],i,T(x,y,z+1.60,0,math.pi+w,.25*math.sin(ph)));key(J['armL'],i,T(-.185,0,1.05,-3.05,-.12));key(J['armR'],i,T(.185,0,1.05,-3.05,.12));key(J['legL'],i,T(-.09,0,.62,.55*math.sin(t*7+ph),-.12-.12*k));key(J['legR'],i,T(.09,0,.62,-.55*math.sin(t*7+ph),.12+.12*k));key(J['head'],i,T(0,0,1.05,-.2))
     runde(f)
 kopf(1,-1.25,BYY-.6,0,1);kopf(6,1.3,BYY-.4,1.7,2);kopf(5,-2.3,BYY+2.5,.8,0);kopf(4,2.2,BYY+2.8,2.8,1)
 S=human(None,*PAL[2],long=True);m=mund(S);C_=ob(muenze(.20))
