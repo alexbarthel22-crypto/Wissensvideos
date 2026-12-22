@@ -237,7 +237,7 @@ a.step span{color:var(--hib);font-weight:900}
 .bars{height:24px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px);opacity:.85}
 .nb{margin-top:10px;padding:9px 11px}.nb>b{font-size:15px}
 .nbl{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
-.nbl button{border:2px solid var(--ink);background:var(--sand);border-radius:999px;padding:3px 9px;font-weight:800;font-size:13px}.nba{display:flex;flex-wrap:nowrap;gap:9px;margin-top:9px}.nba .btn{flex:1 1 0;min-width:0;padding:8px 5px;font-size:13px;line-height:1.2;white-space:nowrap;justify-content:center}@media(max-width:360px){.nba{gap:7px}.nba .btn{font-size:11px;padding:8px 2px}}#s-pass{margin-top:0;padding-top:4px}
+.nbl button{border:2px solid var(--ink);background:var(--sand);border-radius:999px;padding:3px 9px;font-weight:800;font-size:13px}.nba{display:flex;flex-wrap:nowrap;gap:9px;margin-top:9px}.nba .btn{flex:1 1 0;min-width:0;padding:8px 5px;font-size:13px;line-height:1.2;white-space:nowrap;justify-content:center}@media(max-width:360px){.nba{gap:7px}.nba .btn{font-size:11px;padding:8px 2px}}#s-pass{margin-top:0;padding-top:4px}#passplatz:empty{height:110px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .cpy{font-size:14px;color:var(--soft);margin:10px 0 0;overflow-wrap:anywhere}
 /* ---------- Aktuell ---------- */
@@ -626,6 +626,7 @@ function mtFill(c,t,x,y,str){t=String(t);if(t.indexOf('🪙')<0||!mtOk()){const 
   <div class="nowbtn one"><button class="btn wide nb-wz" id="wzbtn" type="button">🎉 Events &amp; Forschung<small id="wzmini">Gemeinsam schaffen wir das!</small><span class="mbar"><i id="wzbar"></i></span><small id="forschmini">🔬 Gemeinsam Neues entdecken</small><span class="mbar"><i id="forschbar"></i></span></button></div>
   <div class="nowbtn"><button class="btn wide nb-samm" id="sammbtn" type="button">🏅 Meine Sammlung<small>Erfolge · Sticker · Fische</small></button><button class="btn wide nb-insel" id="inselbtn" type="button">🏝️ Insel-Infos<small>Einwohner · Berufe · Bau</small></button></div>
   <div class="nowbtn one rangrow" id="stkrow"><a class="btn wide rangb rangbig" href="#rangliste">🏆 Rangliste<small>Wer sammelt die meisten Muschel-Taler?</small></a></div>
+  <div id="passplatz"></div><!-- 22.12.: freier Platz direkt unter der Rangliste (über den Nachbarn), Inhalt kommt von Alex -->
   <div hidden><button id="myerf" type="button">🏅 Erfolge</button><button id="stkbtn" type="button">🧩 Sticker-Album</button><button id="forschbtn" type="button"></button></div>
  </section>
 
@@ -635,7 +636,6 @@ function mtFill(c,t,x,y,str){t=String(t);if(t.indexOf('🪙')<0||!mtOk()){const 
   <div class="st nb" id="nbbox"><b>🏘️ Deine Nachbarn</b><div class="nbl" id="nbl"></div></div>
   <div class="acts nba"><button class="btn" id="cpy">📋 Text zum Teilen</button><button class="btn dark" id="cpyn">🏘️ Nachbarn markieren</button></div>
   <p class="cpy" id="cpyd"></p>
-  <div id="passplatz"></div><!-- 22.12.: freier Platz unter den Nachbarn, Inhalt kommt von Alex -->
  </section>
 
  <section>
