@@ -2891,9 +2891,7 @@ function wzMini(W){const m=document.getElementById('wzmini'),L=(W&&W.ziele)||[],
 function evTabs(a){return '<div class="evtabs"><button type="button" data-evtab="e" class="'+(a==='e'?'on':'')+'">🎉 Events</button><button type="button" data-evtab="f" class="'+(a==='f'?'on':'')+'">🔬 Forschung</button></div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-evtab]');if(!t||t.classList.contains('on'))return;if(t.dataset.evtab==='f')forschSeite();else wzSeite(false);});
 {const b=document.getElementById('sammbtn');if(b)b.onclick=()=>{popup('<div class="big">🏅</div><h2>Meine Sammlung</h2><div class="imenu"><button type="button" id="sm-erf"><span>🏅</span><div><b>Erfolge</b><small>Alle Erfolge und welche du schon hast</small></div></button><button type="button" id="sm-stk"><span>🧩</span><div><b>Sticker-Album</b><small>An jedem Ort von Muschel-Tal einen Sticker sammeln</small></div></button><button type="button" id="sm-fisch"><span>🐟</span><div><b>Fisch-Album</b><small>Alle Fänge vom Angelsteg und aus der Reuse</small></div></button></div>');
- $('sm-erf').onclick=()=>{if(!mkClaim()){erfGast();return;}$('pg').hidden=true;$('myerf').click();};$('sm-stk').onclick=()=>{$('pg').hidden=true;$('stkbtn').click();};$('sm-fisch').onclick=async()=>{$('pg').hidden=true;await stickerSeite();const e=$('mkfisch');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});};};}
-/* 12.12.: Ohne verknüpften Namen keine fremden Erfolge zeigen – stattdessen Hinweis: jetzt Namen sichern */
-function erfGast(){popup('<div class="big">🏅</div><h2>Über 50 Erfolge warten auf dich!</h2><p>Fischen, backen, erkunden, Geheimnisse finden … und manche Erfolge gibt es nur für kurze Zeit.</p><p><b>Sichere dir jetzt deinen TikTok-Namen</b>, damit deine Erfolge ab sofort zählen.</p><button class="btn hib" type="button" data-mk="verkn" style="width:100%">🔐 TikTok-Namen verknüpfen</button><p style="margin-top:12px"><a href="erfolge.html">Alle Erfolge ansehen →</a></p>');}
+ $('sm-erf').onclick=()=>{$('pg').hidden=true;$('myerf').click();};$('sm-stk').onclick=()=>{$('pg').hidden=true;$('stkbtn').click();};$('sm-fisch').onclick=async()=>{$('pg').hidden=true;await stickerSeite();const e=$('mkfisch');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});};};}
 /* sobald ein Name verknüpft ist (oder abgemeldet wird): Kartenhöhe anpassen */
 setInterval(()=>{let c=false;try{c=!!mkClaim()||!!(WK&&WK.on);/* 13.12.: beim Erkunden (auch als Gast) volle Kartengröße */}catch(e){}const g=document.documentElement.classList.contains('gast');if(c===g){document.documentElement.classList.toggle('gast',!c);try{dispatchEvent(new Event('resize'));}catch(e){}}},400);
 {const b=document.getElementById('inselbtn');if(b)b.onclick=()=>popup('<div class="big">🏝️</div><h2>Insel-Infos</h2><div class="imenu"><a href="einwohner.html"><span>👥</span><div><b>Einwohner</b><small>Alle Bewohner und wo sie wohnen</small></div></a><a href="berufe.html"><span>💼</span><div><b>Berufe</b><small>Wer arbeitet wo – Jobs &amp; Ämter<em class=jobs>🔎 Aktuell 7 Stellen offen</em></small></div></a><a href="bau.html"><span>🏗️</span><div><b>Bauprojekte</b><small>Was gerade auf den Inseln gebaut wird</small></div></a></div>');}
@@ -5145,7 +5143,7 @@ function riderV(c,w,down){const pd=Math.sin(T*10+w.ph)*.7,bike=w.mode==='bike';
  c.fillStyle=w.skin;c.beginPath();c.arc(-2.2,bike?-.6:-2.2,.55,0,TAU);c.arc(2.2,bike?-.6:-2.2,.55,0,TAU);c.fill();
  if(!down&&w.hs===1&&!frisA(w)){rHead(c,w,0,-4.8,'back');c.fillStyle=w.hair;c.beginPath();c.roundRect(-1.55,-5.2,3.1,3.4,1.2);c.fill();}else rHead(c,w,0,-4.8,down?'front':'back');}
 /* ✨ 22.12.: Feine Zeichnungen (Haustiere, Fahrzeuge, Polarlicht). Weit weg (wenige Pixel) zeichnet weiter die einfache Fassung – spart Rechenzeit. */
-const FEIN_AB=5.5,feinNah=c=>{const m=c.getTransform();return Math.hypot(m.a,m.b)>FEIN_AB;};
+const FEIN_AB=5.5,feinNah=c=>{const m=c.getTransform();return Math.hypot(m.a,m.b)>(WK.on?1.2:FEIN_AB);};/* 22.12.: beim Erkunden (auch im Anflug) nie die alte Fassung */
 const FP=new Map(),fP=s=>{let p=FP.get(s);if(!p){p=new Path2D(s);FP.set(s,p);}return p;},fE=(x,y,rx,ry,r)=>{const p=new Path2D();p.ellipse(x,y,rx,ry===undefined?rx:ry,r||0,0,TAU);return p;};
 // Form mit Volumen: Grundfarbe + Licht oben links + Schatten unten + feine Kontur
 function fV(c,p,f,x,y,r,k){k=k===undefined?1:k;c.fillStyle=f;c.fill(p);const g=c.createRadialGradient(x-r*.35,y-r*.5,r*.05,x,y,r*1.15);g.addColorStop(0,`rgba(255,255,255,${.36*k})`);g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(.68,'rgba(35,12,30,0)');g.addColorStop(1,`rgba(35,12,30,${.27*k})`);c.fillStyle=g;c.fill(p);c.strokeStyle='rgba(45,22,12,.38)';c.lineWidth=.07;c.stroke(p);}
@@ -5510,26 +5508,27 @@ function mSatz(L){const k=mKey(L);let s=MSP.get(k);if(s){if(s.nr!==BILDNR){s.nr=
  for(const [k2,s2] of MSP){if(MSPPX<MSPMAX||s2.nr===BILDNR)break;for(const e of s2.P.values()){MSPPX-=e.cv.width*e.cv.height;if(MFREI.length<24)MFREI.push(e.cv);else e.cv.width=0;}MSP.delete(k2);}
  return s;}
 // liefert das fertige Bild einer Haltung (oder null, wenn dieses Bild schon genug gebaut wurde); B=[links,oben,breite,höhe]
-function mBild(S,pk,s,B,bau,alle){if(REDUCED)alle=0;const jetzt=performance.now();let e=S.P.get(pk);const sb=Math.min(32,Math.pow(2,Math.ceil(Math.log2(s)*2)/2));
- const neu=!e||sb>e.sb||sb<e.sb*.45||(alle&&jetzt-e.z>alle);if(!neu||!bauDarf())return e||null;
+let ZWNR=-1,ZWMS=0;/* 22.12.: fehlt ein Bild ganz, sofort bauen (bis 24 ms je Bild) statt kurz die alte Zeichnung zu zeigen */function zwang(){if(ZWNR!==BILDNR){ZWNR=BILDNR;ZWMS=0;}return ZWMS<24;}
+function mBild(S,pk,s,B,bau,alle,muss){if(REDUCED)alle=0;const jetzt=performance.now();let e=S.P.get(pk);const sb=Math.min(32,Math.pow(2,Math.ceil(Math.log2(s)*2)/2));
+ const neu=!e||sb>e.sb||sb<e.sb*.45||(alle&&jetzt-e.z>alle);if(!neu||!(bauDarf()||muss===2||(muss&&!e&&zwang())))return e||null;
  const w=Math.ceil(B[2]*sb),h=Math.ceil(B[3]*sb);if(!e){e={cv:MFREI.pop()||document.createElement('canvas')};e.c=e.cv.getContext('2d',{willReadFrequently:true});}else MSPPX-=e.cv.width*e.cv.height;
  if(e.cv.width!==w||e.cv.height!==h){e.cv.width=w;e.cv.height=h;}else{e.c.setTransform(1,0,0,1,0,0);e.c.clearRect(0,0,w,h);}MSPPX+=w*h;
- e.c.setTransform(sb,0,0,sb,-B[0]*sb,-B[1]*sb);e.c.save();const T0=T;if(!alle)T=0;try{bau(e.c);}finally{T=T0;e.c.restore();}e.sb=sb;e.z=jetzt;S.P.set(pk,e);bauFertig(e.c,jetzt);return e;}
+ e.c.setTransform(sb,0,0,sb,-B[0]*sb,-B[1]*sb);e.c.save();const T0=T;if(!alle)T=0;try{bau(e.c);}finally{T=T0;e.c.restore();}e.sb=sb;e.z=jetzt;S.P.set(pk,e);bauFertig(e.c,jetzt);ZWMS+=performance.now()-jetzt;return e;}
 const M_B=[-4.2,-9.4,8.4,14.2],K_B=[-3.2,-5.4,6.4,9.6];
 function mBlinz(c,L,x,y,vw){if(REDUCED||vw==='back'||((T+(L.k||0)*.7)%4.6)>.13)return;for(const a of vw==='side'?[.82]:[-.55,.55]){c.fillStyle=L.skin;c.beginPath();c.ellipse(x+a,y+.13,.36,.42,0,0,TAU);c.fill();c.strokeStyle='#3a1d14';c.lineWidth=.1;c.beginPath();c.arc(x+a,y+.1,.27,.2,Math.PI-.2);c.stroke();}}
-const personAlt=person;person=function(c,L,st,front,wave){const s=mNah(c)*(L.h||1);if(s<3.6)return personAlt(c,L,st,front,wave);const vw=front==='back'?'back':front?'front':'side';st=st||0;wave=wave||0;
+const personAlt=person;person=function(c,L,st,front,wave){const s=mNah(c)*(L.h||1);if(s<(WK.on?1.2:3.6))return personAlt(c,L,st,front,wave);const vw=front==='back'?'back':front?'front':'side';st=st||0;wave=wave||0;
  const live=c===ctx||c===TSPX||c.__spr;if(!live){const o=ausL(L);c.save();c.scale(L.h,L.h);if(o.polOut)polHalo(c,0,-.6,5.4,0,.4);mBau(c,o,st,vw,wave);if(o.polOut)mPolSt(c);c.restore();return;}
- const S=mSatz(L),q=s<7?.4:.27,si=Math.round(st/q),wi=wave?Math.max(1,Math.round(wave/.22)):0;let e=mBild(S,vw+si+'w'+wi,s,M_B,k=>mBau(k,ausL(L),si*q,vw,wi*.22),S.anim?160:0);
- if(!e){let d=99;for(const [k,x] of S.P){if(!k.startsWith(vw))continue;const [a,b]=k.slice(vw.length).split('w'),z=Math.abs(a-si)+Math.abs(b-wi)+((+b>0)!==(wi>0)?20:0);if(z<d){d=z;e=x;}}if(!e)return personAlt(c,L,st,front,wave);}
+ const S=mSatz(L),q=s<7?.4:.27,si=Math.round(st/q),wi=wave?Math.max(1,Math.round(wave/.22)):0;const nah=()=>{let e=null,d=99;for(const [k,x] of S.P){if(!k.startsWith(vw))continue;const [a,b]=k.slice(vw.length).split('w'),z=Math.abs(a-si)+Math.abs(b-wi)+((+b>0)!==(wi>0)?20:0);if(z<d){d=z;e=x;}}return e;},pk=vw+si+'w'+wi;let e=mBild(S,pk,s,M_B,k=>mBau(k,ausL(L),si*q,vw,wi*.22),S.anim?160:0,c.__spr&&s>=3.6?2:!S.P.has(pk)&&!nah()?1:0);
+ if(!e){e=nah();if(!e){BAUOFFEN=1;return;}}
  c.save();c.scale(L.h,L.h);if(S.pol)polHalo(c,0,-.6,5.4,0,.4);c.drawImage(e.cv,M_B[0],M_B[1],e.cv.width/e.sb,e.cv.height/e.sb);if(S.pol)mPolSt(c);if(S.blinz&&s>9)mBlinz(c,L,0,-4.15,vw);c.restore();};
 function mPolSt(c){for(let k=0;k<5;k++){const a=k/5*TAU+(REDUCED?0:T)*.5;polStern(c,Math.cos(a)*3,-.8+Math.sin(a)*2.8,.95,k+1);}}
-const rHeadAlt=rHead;rHead=function(c,L,hx,hy,v){const s=mNah(c);if(s<3.6)return rHeadAlt(c,L,hx,hy,v);const bau=k=>{const FZ=frisA(L);if(FZ||L.hs===1){k.save();if(v==='front'){/* Brust frei lassen, sonst wirkt langes Haar wie ein Bart */k.beginPath();k.rect(-6,-7,12,20);k.rect(-1.02,.6,2.04,9);k.clip('evenodd');}mHaarH(k,L,FZ,v);k.restore();}mKopf(k,L,0,0,v);};
+const rHeadAlt=rHead;rHead=function(c,L,hx,hy,v){const s=mNah(c);if(s<(WK.on?1.2:3.6))return rHeadAlt(c,L,hx,hy,v);const bau=k=>{const FZ=frisA(L);if(FZ||L.hs===1){k.save();if(v==='front'){/* Brust frei lassen, sonst wirkt langes Haar wie ein Bart */k.beginPath();k.rect(-6,-7,12,20);k.rect(-1.02,.6,2.04,9);k.clip('evenodd');}mHaarH(k,L,FZ,v);k.restore();}mKopf(k,L,0,0,v);};
  if(c!==ctx&&c!==TSPX&&!c.__spr){c.save();c.translate(hx,hy);bau(c);c.restore();return;}
- const S=mSatz(L),e=mBild(S,'K'+v,s,K_B,bau,S.anim?160:0);if(!e)return rHeadAlt(c,L,hx,hy,v);c.drawImage(e.cv,hx+K_B[0],hy+K_B[1],e.cv.width/e.sb,e.cv.height/e.sb);if(S.blinz&&s>9)mBlinz(c,L,hx,hy,v);};
+ const S=mSatz(L),e=mBild(S,'K'+v,s,K_B,bau,S.anim?160:0,c.__spr&&s>=3.6?2:1);if(!e){BAUOFFEN=1;return;}c.drawImage(e.cv,hx+K_B[0],hy+K_B[1],e.cv.width/e.sb,e.cv.height/e.sb);if(S.blinz&&s>9)mBlinz(c,L,hx,hy,v);};
 // Fahrer samt Fahrzeug: wenige fertige Bilder je Umlauf (Fahrrad 6, sonst 3 Radstellungen), danach nur noch abgespielt
 const F_B=[-6.5,-10.5,13.5,16.8],F_BP=[-12,-11,23,20],F_UM=.628;
 function fahrFein(c,w,mode,v){const s=mNah(c);if(c!==ctx&&c!==TSPX){FZF[mode](c,w,v);return true;}const S=mSatz(w),pol=w.pol,B=pol?F_BP:F_B,lebt=pol||S.anim,N=lebt||w.idle||REDUCED?1:mode==='bike'?6:v==='side'&&mode!=='skate'?3:1,um=mode==='bike'?F_UM:F_UM/3.5,f=N<2?0:Math.floor((((T+(w.ph||0))%um)+um)%um/um*N)%N,pk=['F',mode,v,w.fzc,w.bikec,w.mc,w.idle?1:0].join('|');
- let e=mBild(S,pk+'#'+f,s,B,k=>{k.lineCap='round';k.lineJoin='round';if(lebt)return FZF[mode](k,w,v);T=f/N*um;FZF[mode](k,{...w,ph:0},v);},lebt?120:0);if(!e)for(let i=1;i<N&&!e;i++)e=S.P.get(pk+'#'+(f+i)%N);if(!e)return false;c.drawImage(e.cv,B[0],B[1],e.cv.width/e.sb,e.cv.height/e.sb);return true;}
+ let e=mBild(S,pk+'#'+f,s,B,k=>{k.lineCap='round';k.lineJoin='round';if(lebt)return FZF[mode](k,w,v);T=f/N*um;FZF[mode](k,{...w,ph:0},v);},lebt?120:0,c.__spr&&s>=3.6?2:[...Array(N).keys()].some(i=>S.P.has(pk+'#'+i))?0:1);if(!e)for(let i=1;i<N&&!e;i++)e=S.P.get(pk+'#'+(f+i)%N);if(!e){BAUOFFEN=1;return true;}c.drawImage(e.cv,B[0],B[1],e.cv.width/e.sb,e.cv.height/e.sb);return true;}
 // 🌍 22.12.: Welt fein – Wasser, Strand und Wiese aus Kachelmustern, Hütten/Palmen/Büsche als fertige Stempel (einmal gezeichnet, dann nur noch kopiert)
 const STP=new Map();let STPPX=0;
 function stempel(c,key,x,y,B,fn,k=1){const s=mNah(c)*k,sb=Math.max(1,Math.min(44,Math.pow(2,Math.ceil(Math.log2(s)*2)/2))),kk=key+'@'+sb.toFixed(1);let e=STP.get(kk);
@@ -7714,14 +7713,14 @@ function hautPop(p){const cur=HAUTOV.has(p.k)?HAUTOV.get(p.k):-1;
   const pv=$('hfprev');if(pv)pv.src=avatarURL(p);document.querySelectorAll('.hfsw').forEach(x=>x.classList.toggle('on',+x.dataset.hf===ix));
   const bx=$('mpcardbox');if(bx&&mpP===p)bx.innerHTML=passCard(p);mkToast('🎨 Hautfarbe gespeichert – so sehen dich jetzt alle!');});}
 document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('[data-haut]');if(!a)return;ev.preventDefault();ev.stopPropagation();let me=null;try{me=mkClaim()&&mkMe();}catch(e){}if(me)hautPop(me);},true);
-function zeigePass(p,third,walk){/* ohne Angabe selbst prüfen, ob es der eigene Pass ist – sonst stünde bei Fremden „Zu meiner Hütte“ */if(third===undefined&&p){let me=null;try{me=mkClaim()&&mkMe();}catch(e){}if(!me){try{me=byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}}third=!(me&&me===p);}if(third&&p&&p.gb===SCH)schoepferKontakt();mpP=p;mpThird=!!third;mpWalk=!!walk;$('mp').hidden=false;$('mpf').hidden=true;$('mpp').hidden=false;$('mpcardbox').innerHTML=passCard(p);
+function zeigePass(p,third,walk){/* ohne Angabe selbst prüfen, ob es der eigene Pass ist – sonst stünde bei Fremden „Zu meiner Hütte“ */if(p)third=!mkOwn(p);/* 22.12.: „meins“ erst nach dem Verknüpfen */if(third&&p&&p.gb===SCH)schoepferKontakt();mpP=p;mpThird=!!third;mpWalk=!!walk;$('mp').hidden=false;$('mpf').hidden=true;$('mpp').hidden=false;$('mpcardbox').innerHTML=passCard(p);
  $('mpshare').innerHTML=walk?'📲 Pass von '+esc(p.name)+' teilen<small>TikTok · Instagram · WhatsApp-Status</small><span class="bon" id="mpbon" hidden></span>':'📲 In meiner Story teilen<small>TikTok · Instagram · WhatsApp-Status</small><span class="bon" id="mpbon"></span>';
  $('mpwho').hidden=!walk;$('mpalt').hidden=!!walk;{const b=$('mpin'),da=!!(p&&p.p&&(!p.gb||p.gb===SPG)),ich=(()=>{try{return mkClaim()&&mkMe()===p;}catch(e){return false;}})();b.hidden=!da;if(da)b.textContent=p.gb===SPG?(ich?'🫧 In meine Wohnung gehen':'🫧 Wohnung von '+p.name+' ansehen'):ich?'🚪 In meine Hütte gehen':'🚪 Hütte von '+p.name+' betreten';}
  if(walk){const me=WK.me?WK.me.name:'Gast';$('mpwho').textContent=walk==='huette'?(p.gb===SPG?'Du bist als '+me+' unterwegs und hast in Sunken Pearl bei '+p.name+' geklingelt 🫧':'Du bist als '+me+' unterwegs und hast die Hütte von '+p.name+' gefunden 🏠'):'Du hast als '+me+' Muschel-Tal erkundet und dabei zufällig '+p.name+' unterwegs getroffen 👋';$('mpgo').textContent='🚶 Weiter erkunden';passTitel(p.name);likeKnopf(p);klopfKnopf(p);schenkKnopf(p);return;}
  bonUpd(p);try{hautHinweis(p,third);}catch(e){}
  $('mpgo').hidden=p.gb===SCH;// kein „Zum Schloss“-Knopf bei @echter.alex
  $('mpgo').textContent=p.gb===SCH?'🏰 Zum Schloss':third?'🏠 Zu '+p.name+(/[sßxz]$/i.test(p.name)?'’':'s')+' Hütte':'🏠 Zu meiner Hütte';$('mpshare').hidden=p.gb===SCH;// Pass von @echter.alex nicht teilbar
-$('mpalt').textContent=third?'Meinen eigenen Namen suchen':'Anderen Namen suchen';
+$('mpalt').textContent=third?'Meinen Namen suchen':'Anderen Namen suchen';
  passTitel(third?p.name:'',!third&&typeof mkOwn==='function'&&mkOwn(p));// langer Name: Schrift kleiner statt Wort trennen
  likeKnopf(p);klopfKnopf(p);schenkKnopf(p);if(third)passGesehen(p);{const b=$('mpstk'),me=mkClaim()&&mkMe();b.hidden=!(me&&me===p);b.onclick=()=>{$('mp').hidden=true;stickerSeite();};}
  if(!third)try{localStorage.setItem('mt-me',p.name);}catch(e){}}
@@ -7857,7 +7856,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)
 document.querySelectorAll('.acc').forEach(e=>{e.textContent=ACC;e.href=ACCURL;});document.querySelectorAll('.acc2').forEach(e=>e.textContent=ACC);document.querySelectorAll('.acc3').forEach(e=>e.textContent='by '+ACC);$('logolink').href=ACCURL;$('stepf').href=ACCURL;$('join').href=ACCURL;try{if(mkClaim())$('join').hidden=true;}catch(e){}
 $('nTag').textContent=(()=>{{const b=berlin(),h=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()),s0=Date.UTC(2026,11,20);if(h>=s0)return Math.floor((h-s0)/864e5)+1;}if(I.tag_aktuell)return I.tag_aktuell;if(!I.start)return I.tag||'–';const b=berlin(),[y,m,d]=I.start.split('-').map(Number),t=Math.floor((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(y,m-1,d))/864e5)+1;return t>=1?t:'–';})();$('nEw').textContent=fmt(N);kasseZeigen();
 {const next=ISL.find(v=>!v.open);const row=(e,t,s,pct,col,tag,tc)=>'<div class="r"><span class="e">'+e+'</span><div><b>'+t+'</b><small>'+s+'</small>'+(pct<0?'':'<div class="m"><i style="width:'+Math.min(100,pct*100)+'%;background:'+col+'"></i></div>')+'</div><span class="tag" style="background:'+tc+'">'+tag+'</span></div>';
- $('isl').innerHTML=ISL.map(v=>{if(v.open){const n=v.people.length,cap=v.plaetze,full=cap&&n>=cap;return row(v.emoji,esc(v.name),fmt(einwVon(v))+' Einwohner · '+fmt(n)+(cap?' von '+fmt(cap)+' Hütten':' Hütten'),cap?n/cap:1,v.farbe,full?'VOLL':'OFFEN',full?'var(--hib);color:#fff':'var(--sun)');}
+ $('isl').innerHTML=ISL.map(v=>{if(v.open){const n=v.people.length,cap=v.plaetze?Math.max(v.plaetze,n):v.plaetze,full=cap&&n>=cap;/* 22.12.: zusätzliche Hütten mitzählen – nie mehr Hütten als Plätze anzeigen */return row(v.emoji,esc(v.name),fmt(einwVon(v))+' Einwohner · '+fmt(n)+(cap?' von '+fmt(cap)+' Hütten':' Hütten'),cap?n/cap:1,v.farbe,full?'VOLL':'OFFEN',full?'var(--hib);color:#fff':'var(--sun)');}
   return row('🔒','???','öffnet ab '+fmt(v.ab+1)+' Followern'+(v===next?' · noch '+fmt(v.ab+1-N):''),N/(v.ab+1),'#c9b59a','BALD','#fff');}).join('')
   +(XM.open?row(esc(I.geheim.emoji||'🎁'),esc(I.geheim.name),'🎅 Weihnachts-Insel · 1. Dezember bis 23. Januar geöffnet!',-1,'#d6303f','OFFEN','var(--sun)'):'<div class="r"><span class="e"></span><div><b>???</b></div><span></span></div>')
   +(WAIT.length?'<p class="sub" style="margin-top:4px">⛴️ <b>'+fmt(WAIT.length)+'</b> neue Einwohner warten am Steg auf die Fähre zur nächsten Insel.</p>':'');}
@@ -7898,9 +7897,9 @@ function willkommenPop(fest){WKLOCK=false;if(fest!==false)try{konfetti(2600);}ca
  q.oninput=zeig;q.onkeydown=e=>{if(e.key==='Enter'){const b=H.querySelector('[data-wkn]');if(b)b.click();}};setTimeout(()=>{try{q.focus({preventScroll:true});}catch(e){}},350);}
 new MutationObserver(()=>{if($('pg').hidden&&PGCB){const f=PGCB;PGCB=null;f();}}).observe($('pg'),{attributes:true,attributeFilter:['hidden']});
 $('pgx').onclick=()=>{if(WKLOCK&&WKWEG)WKWEG();WKLOCK=false;$('pg').hidden=true;};$('pg').onclick=e=>{if(e.target===$('pg')&&!WKLOCK)$('pg').hidden=true;};/* Willkommen: nur über × oder „Erst mal umschauen“ schließen */
-$('myerf').onclick=()=>{if(!mkClaim()&&typeof erfGast==='function'){erfGast();return;}if(sel){zeigeErfolge(sel);return;}/* 20.12.: eigener Muschelpass → direkt zur Seite „Alle Erfolge“ (eigene sind dort markiert) */location.href='erfolge.html';};
+$('myerf').onclick=()=>{if(!mkClaim()){location.href='erfolge.html';return;}/* 22.12.: Besucher sehen direkt alle Erfolge, der Verknüpfen-Hinweis steht oben auf der Seite */if(sel){zeigeErfolge(sel);return;}/* 20.12.: eigener Muschelpass → direkt zur Seite „Alle Erfolge“ (eigene sind dort markiert) */location.href='erfolge.html';};
 // Knopf heißt nur „Meine Erfolge“, wenn ein User ausgewählt ist – sonst „Erfolge“ (Seite mit allen Erfolgen)
-function erfKnopf(){const b=$('myerf');if(b)b.textContent=sel?'🏅 Meine Erfolge':'🏅 Erfolge';}
+function erfKnopf(){const b=$('myerf');if(b)b.textContent=sel&&mkOwn(sel)?'🏅 Meine Erfolge':'🏅 Erfolge';}
 setInterval(erfKnopf,500);erfKnopf();
 // Sonnenaufgang/-untergang: wer mit seinem Namen gerade dabei ist, bekommt den Erfolg
 // Sonnenauf-/-untergang gibt es nur, wenn man die Welt gerade als jemand erkundet (nicht beim bloßen Suchen/Auswählen)
@@ -8107,7 +8106,7 @@ function drawWalker(c,z){if(!WK.on)return;const L=WK.L,x=WK.x,y=WK.y;
  try{crewFront(c,x,y,nightLevel());}catch(e){}
  // vor einer Theke: eigenes Namensschild unter die Füße, damit es keine Gesichter des Teams dahinter verdeckt
  const vorTheke=TAPS.some(t=>t[2]&&t[2].ort&&t[2]!==WK.me&&Math.abs(t[0]-x)<13&&t[1]<y-1&&t[1]>y-18);
- NAMES.push([(WK.me?WK.me.name:'Du')+' (du)',x,vorTheke?y+8.5:y-(WK.mode==='moped'?13:12)*L.h,'#e8467c']);}
+ NAMES.push([WK.me?WK.me.name+(istGast(WK.me)?'':' (du)'):'Du',x,vorTheke?y+8.5:y-(WK.mode==='moped'?13:12)*L.h,'#e8467c']);}
 const walkedSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('mt-walked')||'[]'));}catch(e){return new Set();}};
 // tägliche Begrüßung: nur beim ersten Anzeigen des eigenen (verknüpften) Namens am Tag, zufällig, nie zweimal hintereinander gleich
 // Begrüßung je Tageszeit (Berliner Zeit): einmal pro Besuch, wenn man den eigenen verknüpften Namen auswählt;

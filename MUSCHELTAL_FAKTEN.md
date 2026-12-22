@@ -1296,3 +1296,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „Tag 2“ in 3D (22.12.2026, `videos/muscheltal-tag2-3d`)
 69-s-3D-Film (Version 2: Delfin-Flug, Hütten-Regen mit echten Namen, Homepage 5× erwähnt, leeres Code-Feld kurz eingeblendet). Aussagen: Spiel auf muscheltal.de gestartet, alle sind ausgerastet; Wunsch erfüllt: Gym „Bizeps-Bucht“ (@sam5961059); Jobs: @wilma.bchmn Dönerbude, @buddiesmum91 Coco Bay; Tierheim Pfotenkuss: Hunde, Katzen, Hasen, Pinguine, Capybaras, Haustier läuft mit und buddelt Muschel-Taler aus; Hinweis auf den Geheimcode im letzten Video (Code nicht genannt); Aufruf: „Hütte“ kommentieren, folgen, heute einziehen, Rangliste.
+- **22.12.: Wording für Besucher:** „Meine/Deine Hütte“, „(du)“ und „Meine Erfolge“ nur nach dem Verknüpfen (`mkOwn`). Vorher immer den Namen des Bewohners nennen. Besucher kommen über „Erfolge“ direkt auf die Gesamtübersicht (Verknüpfen-Hinweis steht dort oben).
+- **22.12.: Nie alte Zeichnungen beim Erkunden:** Fehlt ein Figurenbild, wird es sofort gebaut (`zwang`, 24 ms je Bild) oder kurz weggelassen – nie die alte Fassung. Die einfache Fassung gibt es nur noch in der Übersicht und wenn Figuren im Anflug winzig sind.
+- **22.12.: Haupt-Insel hat 502 Hütten:** 500 + die 2 Hütten der früheren Yacht-Bewohner. Anzeige zählt sie als Plätze mit („502 von 502“).
