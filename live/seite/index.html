@@ -305,14 +305,15 @@ function ereignis(e) {
       const l = bau[e.id]; if (l && BAUWARTE.some(w => w.id === e.id)) l.neu = e.stufe; else { bau[e.id] = { t: jetzt, alt: l ? l.alt : alt, neu: e.stufe, D: e.gross ? 4.8 : 1.5 }; if (!e.gross) bauAnmelden(e.id, 1); }
       if (pl) { if (e.gross) { fokus(pl, 8500); banner.push({ t: 0, oben: `🏠 ${p.name}`, unten: `wohnt jetzt im neuen Haus: ${name}`, farbe: '#ff8a2a' }); setTimeout(() => { hausFeuerwerk(pl, 8); funken(pl, '✨', 14); }, 4300); } else funken(pl, '✨', 6); }
     } break;
-    case 'hausPlus': if (pl) { pop[e.id] = jetzt; funken(pl, '🐚', 4); } break;
+    case 'hausPlus': if (pl) { pop[e.id] = jetzt; funken(pl, '🪙', 4); } break;
+    case 'talerStand': banner.unshift({ t: 0, oben: `🪙 ${e.name}`, unten: `hat ${e.n.toLocaleString('de-DE')} Muschel-Taler`, farbe: 'gold', dauer: 4.5 }); break;
     case 'anbau': if (pl) { pop[e.id] = jetzt; funken(pl, '🔨', 5); fokus(pl, 2600, true); } break;
     case 'job': {                                                   // Job in einem fertigen Gebäude verlost
-      banner.push({ t: 0, oben: `💼 ${e.name}`, unten: `gewinnt den Job ${e.wo} · ${e.gehalt} 🐚 Gehalt`, farbe: '#ff8a2a' });
+      banner.push({ t: 0, oben: `💼 ${e.name}`, unten: `gewinnt den Job ${e.wo} · ${e.gehalt} 🪙 Gehalt`, farbe: '#ff8a2a' });
       const gp = GP(e.nr); if (gp) { fokus({ x: gp.x, y: gp.y - 10 }, 6000); funken({ x: gp.x, y: gp.y - 50 }, '💼', 14); }
       break;
     }
-    case 'zahltag': banner.push({ t: 0, oben: '💰 Zahltag!', unten: `${e.n} ${e.n === 1 ? 'Job' : 'Jobs'} · je ${e.gehalt} 🐚 Gehalt`, farbe: '#3f9b45' }); break;
+    case 'zahltag': banner.push({ t: 0, oben: '💰 Zahltag!', unten: `${e.n} ${e.n === 1 ? 'Job' : 'Jobs'} · je ${e.gehalt} 🪙 Gehalt`, farbe: '#3f9b45' }); break;
     case 'likeRegen': if (pl) { fokus(pl, 5000, true); funken(pl, '❤️', 26); setTimeout(() => hausFeuerwerk(pl, 8), 500); } banner.push({ t: 0, oben: `❤️ ${e.name}`, unten: 'Herzen-Regen!', farbe: '#ff4f8b' }); break;
     case 'likeFeuer': platzFeuerwerk(10); MOMENTE.push({ art: 'herzen', t: jetzt }); banner.push({ t: 0, oben: '❤️ Herzen-Feuerwerk!', unten: `${e.n.toLocaleString('de-DE')} ❤️ in 20 Sekunden`, farbe: '#ff4f8b' }); break;
     case 'meilenstein': platzFeuerwerk(20); MOMENTE.push({ art: 'konfetti', t: jetzt }); setTimeout(() => platzFeuerwerk(14), 3000); banner.unshift({ t: 0, oben: `🎉 ${e.zahl.toLocaleString('de-DE')} ❤️`, unten: 'Danke an alle – großes Feuerwerk!', farbe: '#9b5de5', dauer: 4.5 }); break;
@@ -348,7 +349,7 @@ function ereignis(e) {
       if (e.coins < 10) { banner.push({ t: 0, oben: `🎁 Danke ${e.name}!`, unten: `für ${e.fuer || e.gift}`, farbe: PINK }); if (pl) funken(pl, { herzregen: '💖', muschelkonfetti: '🐚', seifenblasen: '🫧' }[e.art] || '💖', 16); }
       else showStart(e);
       break;
-    case 'hausGezeigt': if (p) setTimeout(() => { const jetzt = performance.now(); banner.unshift({ dauer: 4.5, t: 0, oben: `🏠 ${p.name}`, unten: 'hier ist dein Haus!', farbe: TUERKIS }); if (pl) { pop[e.id] = jetzt; funken(pl, '⭐', 16); } }, Math.max(0, ankunft - jetzt - 900)); break;
+    case 'hausGezeigt': if (p) setTimeout(() => { const jetzt = performance.now(); banner.unshift({ dauer: 4.5, t: 0, oben: `🏠 ${p.name}`, unten: `hier ist dein Haus! Du hast ${(p.muscheln || 0).toLocaleString('de-DE')} 🪙`, farbe: TUERKIS }); if (pl) { pop[e.id] = jetzt; funken(pl, '⭐', 16); } }, Math.max(0, ankunft - jetzt - 900)); break;
     case 'rangliste': if (p) { banner.push({ t: 0, oben: `🏆 ${p.name}`, unten: e.platz === 1 ? 'jetzt Platz 1 – das beste Haus der Insel!' : e.neu ? `neu auf Platz ${e.platz} der besten Häuser` : `jetzt auf Platz ${e.platz} der besten Häuser`, farbe: '#ff8a2a' }); if (pl) funken(pl, '🏆', 10); } break;
     case 'folgeAufruf': banner.push({ t: 0, oben: '🏝️ Folg @muscheltal', unten: 'und zieh auf die echten Muschel-Tal-Inseln!', farbe: TUERKIS }); break;
     case 'werbung': banner.push({ t: 0, oben: '🏝️ muscheltal.de', unten: 'Selbst spielen und über die Insel laufen!', farbe: '#3f8fe0', dauer: 6 }); break;
@@ -376,11 +377,11 @@ function ereignis(e) {
     case 'ziel': banner.push({ t: 0, oben: '🎉 Bewohner-Ziel erreicht!', unten: e.name + ' wird auf der Haupt-Insel gebaut', farbe: '#9b5de5' }); feuerwerk(); break;
     case 'projekt': { const gp = GP((S.fertig || []).length); if (gp) { funken({ x: gp.x, y: gp.y - 40 }, '🚧', 14); fokus({ x: gp.x, y: gp.y - 10 }, 5000); } break; }
     case 'fertig': { const gp = GP((S.fertig || []).length); GEB_BAU[(S.fertig || []).length] = jetzt; if (gp) { fokus({ x: gp.x, y: gp.y - 10 }, 6500); setTimeout(() => { funken({ x: gp.x, y: gp.y - 60 }, '🎉', 30); feuerwerk(); }, 4300); } break; }
-    case 'ansage': untertitel = { text: e.text, t: jetzt, d: Math.max(2.5, (e.ms || 4000) / 1000 + .5), mund: e.mund || null, ms: e.ms || 0, tafel: !!e.tafel }; break;
+    case 'ansage': untertitel = { text: e.text, t: jetzt, d: Math.max(2.5, (e.ms || 4000) / 1000 + .5), mund: e.mund || null, ms: e.ms || 0 }; break;
     case 'stimme': if (e.id === meineId) stimmeAbspielen(e.url); break;
     case 'hallo': meineId = e.id; break;
     case 'tonRolle': tonRolle = !VORSCHAU && e.id === meineId; if (tonRolle) tonStarten(); else tonStoppen(); break;
-    case 'teilen': banner.push({ t: 0, oben: `🔁 ${p ? p.name : ''}`, unten: 'teilt den Stream · +2 🐚 in die Muschelkasse', farbe: '#3fa0e8' }); break;
+    case 'teilen': banner.push({ t: 0, oben: `🔁 ${p ? p.name : ''}`, unten: 'teilt den Stream · vielen Dank!', farbe: '#3fa0e8' }); break;
   }
 }
 function wachsen(kz) {
@@ -464,7 +465,7 @@ function hausKamera(t) {
   if (!HAUSWARTE.length || t < fokusFest || t < ankunft + 1500) return;
   const w = HAUSWARTE.shift(), p = sp(w.id), pl = p && platzVon(p); if (!pl) return;
   fokus({ x: pl.x, y: pl.y - 34 }, w.ms, false, 0, true); fokusFest = ankunft + 4500;
-  setTimeout(() => { banner.unshift({ dauer: 4.2, t: 0, oben: `🏠 ${p.name}`, unten: 'hier ist dein Haus!', farbe: TUERKIS }); pop[w.id] = performance.now(); funken(pl, '⭐', 16); }, Math.max(0, ankunft - t - 900));
+  setTimeout(() => { banner.unshift({ dauer: 4.2, t: 0, oben: `🏠 ${p.name}`, unten: `hier ist dein Haus! Du hast ${(p.muscheln || 0).toLocaleString('de-DE')} 🪙`, farbe: TUERKIS }); pop[w.id] = performance.now(); funken(pl, '⭐', 16); }, Math.max(0, ankunft - t - 900));
 }
 function kamera(t) {
   hausKamera(t); bauKamera(t);
@@ -1846,7 +1847,7 @@ function kopf(t) {
   X.restore();
   // Muschelkasse der Live-Insel
   karte(612, OBEN, SR - 612, 96, '#fff', 999);
-  text('🐚 ' + (S.kasse || 0).toLocaleString('de-DE'), 786, OBEN + 34, 40, INK, 'center', 900, 300);
+  text('🪙 ' + (S.kasse || 0).toLocaleString('de-DE'), 786, OBEN + 34, 40, INK, 'center', 900, 300);
   text('Mitspielen füllt die Kasse', 786, OBEN + 74, 24, '#8a5a2b', 'center', 900, 300);
   // Nächstes Bauprojekt der Haupt-Insel (kommt automatisch von muscheltal.de; gibt es keins, entfällt die Zeile)
   const z = S.ziel, bw = S.bewohner || 0;
@@ -1887,7 +1888,7 @@ function kopf(t) {
   karte(SL, y3, lw, hK, legende ? '#ffffff' : '#fff3c4', 28);
   if (legende || !top.length) {
     text('✋ So machst du mit', SL + 22, y3 + 28, 27, INK, 'left', 900, lw - 44);
-    [['🏠', 'Schreib „Haus“ = du bist dabei'], ['🔨', 'Öfter „Haus“ = es wächst'], ['🏆', 'Events mitspielen = bis 60 🐚'], ['🎨', 'Schreib eine Farbe = Haus streichen'], ['❤️', 'Herzen = Muscheln für die Kasse']].forEach(([i, z], k) => {
+    [['🏠', 'Schreib „Haus“ = du bist dabei'], ['🔨', 'Öfter „Haus“ = es wächst'], ['🏆', 'Events mitspielen = bis 60 🪙'], ['🎨', 'Schreib eine Farbe = Haus streichen'], ['❤️', 'Zusammen Gebäude bauen']].forEach(([i, z], k) => {
       const y = y3 + 62 + k * 27; text(i, SL + 20, y, 21, INK, 'left', 400); text(z, SL + 56, y, 22, INK, 'left', 800, lw - 76);
     });
   } else {
@@ -1897,13 +1898,13 @@ function kopf(t) {
       if (k < 3) { X.fillStyle = ['rgba(255,210,63,.5)', 'rgba(190,200,215,.5)', 'rgba(220,150,90,.4)'][k]; rr(SL + 12, y - 13, lw - 24, 26, 13); X.fill(); }
       text(`${k + 1}. ${p.name}`, SL + 22, y, 22, INK, 'left', 800, 196);
       text(p.stufeText || '', SL + lw - 22 - 116, y, 19, '#8a5a2b', 'right', 900, 170);
-      text(`${m} 🐚`, SL + lw - 22, y, 20, INK, 'right', 900, 108);
+      text(`${m} 🪙`, SL + lw - 22, y, 20, INK, 'right', 900, 108);
     });
   }
   countdownKarte(SL + lw + 18, y3, SR - SL - lw - 18, hK, t);
   // Eine Zeile darunter mit weiteren Infos (alle 5 s)
-  const tipps = [['🎁', 'Mini-Aufgaben = 5 🐚 fürs Haus'], ['🏝️', 'Die Kasse baut Gebäude für alle'], ['🗳️', 'Bei Abstimmungen entscheidest du, was gebaut wird']];
-  if (S.projekt) tipps.push(['🏗️', `Wir bauen: ${S.projekt.name} (${Math.floor(S.projekt.stand).toLocaleString('de-DE')} / ${S.projekt.ziel.toLocaleString('de-DE')} 🐚)`]);
+  const tipps = [['🎁', 'Mini-Aufgaben = 5 🪙 fürs Haus'], ['🏝️', 'Die Kasse baut Gebäude für alle'], ['🗳️', 'Bei Abstimmungen entscheidest du, was gebaut wird']];
+  if (S.projekt) tipps.push(['🏗️', `Wir bauen: ${S.projekt.name} (${Math.floor(S.projekt.stand).toLocaleString('de-DE')} / ${S.projekt.ziel.toLocaleString('de-DE')} 🪙)`]);
   const tp = tipps[Math.floor(t / 5000) % tipps.length], yz = y3 + hK + 12;
   X.fillStyle = 'rgba(42,27,18,.78)'; rr(SL, yz, SB, 46, 23); X.fill();
   text(`${tp[0]} ${tp[1]}`, 540, yz + 23, 25, '#fff', 'center', 900, SB - 40);

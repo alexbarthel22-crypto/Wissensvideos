@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 s';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 t';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -152,6 +152,7 @@ const HAUS_WORTE = ['haus', 'hause', 'haeus', 'hous', 'house', 'huas', 'hasu', '
 const abstand = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
 // Fragen nach dem eigenen Haus („wo ist mein Haus?“, „wo wohne ich“, „zeig mein Zelt“, „wo bin ich?“ …) → Haus wird sofort gezeigt
+const istTalerFrage = text => { const n = String(text || '').toLowerCase().replace(/[^a-zäöüß ]+/g, ' ').replace(/\s+/g, ' ').trim(); return /^(muschel ?)?taler$|^konto(stand)?$|^guthaben$/.test(n) || (/\b(muschel ?)?taler\b|\bmuscheln\b|\bkontostand\b|\bguthaben\b/.test(n) && /\b(ich|mein|meine)\b/.test(n)); };
 function istHausFrage(text) {
   const n = String(text || '').toLowerCase().replace(/[^a-zäöüß ]+/g, ' ').replace(/\s+/g, ' ').trim();
   return /\bwo\b.*\b(haus|hause|zelt|zuhause|hütte|huette|wohnung|heim|grundstück)\b/.test(n) || /\bwo (wohn|leb|bin) ich\b|\bwo wohne\b|\bwohne ich\b/.test(n)
@@ -291,10 +292,13 @@ function kommentar(u, text) {
   if (eventAntwort(p, t)) { geaendert = true; zustand(); return; }   // Event-Antworten (rot, flasche, A, 42 …) – auch mit Satzzeichen/Emoji/im Satz
   if (istHausWunsch(t)) {
     // „Haus“ schreiben: das eigene Haus wächst jedes Mal (pro Person höchstens alle hausSek Sekunden)
-    if (Date.now() - (p.hausZeit || 0) >= (CFG.hausSek ?? 3) * 1000) { p.hausZeit = Date.now(); gibMuscheln(p, CFG.hausMuscheln ?? 2, 'haus'); sende({ typ: 'hausPlus', id: p.id }); }
+    if (Date.now() - (p.hausZeit || 0) >= (CFG.hausSek ?? 3) * 1000) { p.hausZeit = Date.now(); gibMuscheln(p, CFG.hausMuscheln ?? 2, 'haus'); inKasse(CFG.hausKasse ?? 1); sende({ typ: 'hausPlus', id: p.id }); }
     if (!hausWunsch.includes(p.id) && Date.now() - (hausGezeigt[p.id] || 0) > (hausWunsch.length > 4 ? 300000 : 100000)) { hausWunsch.push(p.id); if (hausWunsch.length > 25) hausWunsch.shift(); }
   }
-  if (istHausFrage(t) && Date.now() - (hausGezeigt[p.id] || 0) > 60000) {   // ausdrückliche Frage: vorne anstellen, bald zeigen
+  // „Wie viele Taler habe ich?“ → Kontostand groß einblenden und das Haus zeigen
+  const talerFrage = istTalerFrage(t);
+  if (talerFrage && Date.now() - (p.talerZeit || 0) > 20000) { p.talerZeit = Date.now(); sende({ typ: 'talerStand', id: p.id, name: p.name, n: p.muscheln }); }
+  if ((talerFrage || istHausFrage(t)) && Date.now() - (hausGezeigt[p.id] || 0) > 60000) {   // ausdrückliche Frage: vorne anstellen, bald zeigen
     const i = hausWunsch.indexOf(p.id); if (i >= 0) hausWunsch.splice(i, 1);
     hausWunsch.unshift(p.id); hausFragen.add(p.id); if (hausWunsch.length > 20) hausWunsch.pop();
   }
@@ -303,7 +307,7 @@ function kommentar(u, text) {
     if (ab) {
       if (p.anbauten.includes(wort)) continue;
       if (p.stufe < ab.abStufe) { sende({ typ: 'info', id: p.id, text: `${ab.name} ab ${CFG.stufen[ab.abStufe].name}` }); continue; }
-      if (p.muscheln < ab.kosten) { sende({ typ: 'info', id: p.id, text: `${ab.name}: ${ab.kosten} 🐚` }); continue; }
+      if (p.muscheln < ab.kosten) { sende({ typ: 'info', id: p.id, text: `${ab.name}: ${ab.kosten} 🪙` }); continue; }
       p.anbauten.push(wort); geaendert = true;
       sende({ typ: 'anbau', id: p.id, was: wort });
       if (einmal(p.id, 'anbau', 60000)) { const n = sprechName(p); if (nameBekannt(n)) sag(satz('anbau', { name: sprechName(p), anbau: { Boot: 'ein Boot', Palme: 'eine Palme', Laterne: 'eine Laterne', Flagge: 'eine Flagge' }[ab.name] || 'einen ' + ab.name }), 3); }
@@ -442,6 +446,20 @@ const zufallText = a => a[Math.floor(Math.random() * a.length)];
 // ---------- Mini-Aufgaben zwischen den Events: es gibt immer etwas zu tun ----------
 var aufgabe = null, naechsteAufgabe = Date.now() + 30000;
 const AUFGABE_WORTE = ['sonne', 'palme', 'welle', 'strand', 'krabbe', 'insel', 'urlaub', 'möwe'];
+// Sechs Arten im Wechsel. Was zu tun ist, steht genau auf der Tafel; gesprochen wird ein fester Satz (spart Sprach-Guthaben).
+let miniFolge = [];
+function miniAufgabe() {
+  const ART = {
+    wort() { const w = zufallText(AUFGABE_WORTE); return { wort: w, text: `Schreib „${w}“!`, sag: `Mini-Aufgabe! Schreibt ${w}! Die ersten fünf bekommen Muschel-Taler.` }; },
+    rechnen() { const a = 3 + Math.floor(Math.random() * 15), b = 2 + Math.floor(Math.random() * 9), plus = Math.random() < .5, x = Math.max(a, b), y = Math.min(a, b); return { zahl: true, wort: String(plus ? x + y : x - y), text: `Wie viel ist ${x} ${plus ? '+' : '−'} ${y}? Schreib die Zahl!`, sag: 'Kopfrechnen! Die Aufgabe steht auf der Tafel. Schreibt das Ergebnis in den Chat!' }; },
+    rueckwaerts() { const w = zufallText(['palme', 'krabbe', 'sonne', 'insel', 'melone', 'strand', 'anker', 'urlaub']); return { wort: w, text: `Rückwärts: „${[...w].reverse().join('').toUpperCase()}“. Schreib es richtig herum!`, sag: 'Alles rückwärts! Schreibt das Wort von der Tafel richtig herum in den Chat!' }; },
+    luecke() { const [l, w] = zufallText([['P_LM_', 'palme'], ['S_NN_', 'sonne'], ['KR_BB_', 'krabbe'], ['_NS_L', 'insel'], ['M_L_N_', 'melone'], ['W_LL_', 'welle'], ['F_SCH', 'fisch'], ['_NK_R', 'anker']]); return { wort: w, text: `Lückenwort: ${[...l].join(' ')}. Schreib das ganze Wort!`, sag: 'Lückenwort! Auf der Tafel fehlen Buchstaben. Schreibt das ganze Wort in den Chat!' }; },
+    bild() { const [b, w] = zufallText([['🦀', 'krabbe'], ['🌴', 'palme'], ['🍍', 'ananas'], ['🐠', 'fisch'], ['⚓', 'anker'], ['👑', 'krone'], ['🍉', 'melone'], ['🍦', 'eis']]); return { wort: w, text: `Was ist das?  ${b}  Schreib das Wort!`, sag: 'Was seht ihr auf der Tafel? Schreibt das Wort in den Chat!' }; },
+    reihe() { const s = 2 + Math.floor(Math.random() * 4), a = 1 + Math.floor(Math.random() * 6); return { zahl: true, wort: String(a + 3 * s), text: `Wie geht es weiter?  ${a}, ${a + s}, ${a + 2 * s}, ?`, sag: 'Zahlenreihe! Welche Zahl kommt als Nächstes? Schreibt sie in den Chat!' }; },
+  };
+  if (!miniFolge.length) miniFolge = Object.keys(ART).sort(() => Math.random() - .5);
+  return ART[miniFolge.pop()]();
+}
 setInterval(() => {
   const jetzt = Date.now();
   if (aufgabe) {
@@ -449,25 +467,25 @@ setInterval(() => {
     if (!fertigA) return;
     if (aufgabe.art === 'likes' && aufgabe.stand >= aufgabe.ziel) for (const id of aufgabe.dabei) { const q = S.spieler[id]; if (q) gibMuscheln(q, 3, 'aufgabe'); }
     const geschafft = aufgabe.art === 'wort' ? aufgabe.gewinner.length > 0 : aufgabe.stand >= aufgabe.ziel;
-    sende({ typ: 'aufgabeEnde', gut: geschafft, text: aufgabe.art === 'wort' ? (geschafft ? aufgabe.gewinner.map(id => S.spieler[id]?.name).filter(Boolean).slice(0, 5).join(', ') + ' · je 5 🐚' : 'Diesmal war keiner schnell genug') : (geschafft ? `${aufgabe.dabei.size} Liker · je 3 🐚` : 'Knapp verpasst!') });
+    sende({ typ: 'aufgabeEnde', gut: geschafft, text: aufgabe.art === 'wort' ? (geschafft ? aufgabe.gewinner.map(id => S.spieler[id]?.name).filter(Boolean).slice(0, 5).join(', ') + ' · je 5 🪙' : 'Diesmal war keiner schnell genug') : (geschafft ? `${aufgabe.dabei.size} Liker · je 3 🪙` : 'Knapp verpasst!') });
     if (geschafft) sag(satz('miniFertig'), 3);
     aufgabe = null; naechsteAufgabe = jetzt + 30000 + Math.random() * 20000; zustand(); return;
   }
   if (EV.laeuft() || jetzt < naechsteAufgabe || EV.naechstesIn() < 40) return;
   if (true) {                                              // nur Wort-Aufgaben (keine Like-Aufgaben – TikTok-Regeln)
-    const wort = zufallText(AUFGABE_WORTE);
-    aufgabe = { art: 'wort', wort, text: `Schreib „${wort}“ – die ersten 5 bekommen 5 🐚`, gewinner: [], bis: jetzt + 25000 };
-    sag(`Mini-Aufgabe! Schreibt ${wort}! Die ersten fünf bekommen Muscheln.`, 2);
+    const neu = miniAufgabe();
+    aufgabe = { art: 'wort', gewinner: [], bis: jetzt + 28000, ...neu };
+    sag(neu.sag, 2);
   } else {
     const ziel = Math.max(30, Math.round(likeRateMin() * .35 / 10) * 10);
-    aufgabe = { art: 'likes', ziel, stand: 0, dabei: new Set(), text: `Liked zusammen ${ziel}-mal – alle Liker bekommen 3 🐚`, bis: jetzt + 25000 };
+    aufgabe = { art: 'likes', ziel, stand: 0, dabei: new Set(), text: `Liked zusammen ${ziel}-mal – alle Liker bekommen 3 🪙`, bis: jetzt + 25000 };
     sag(`Mini-Aufgabe! … Liked zusammen ${ziel} mal!`, 2);
   }
   sende({ typ: 'aufgabe' }); zustand();
 }, 1000);
 function aufgabeKommentar(p, t) {                        // gibt true zurück, wenn der Kommentar die Aufgabe löst
   if (aufgabe?.art !== 'wort' || aufgabe.gewinner.includes(p.id) || aufgabe.gewinner.length >= 5) return false;
-  if (!normal(t).includes(normal(aufgabe.wort))) return false;
+  if (aufgabe.zahl ? String(t).trim() !== aufgabe.wort : !normal(t).includes(normal(aufgabe.wort))) return false;
   aufgabe.gewinner.push(p.id); gibMuscheln(p, 5, 'aufgabe'); zustand(); return true;
 }
 const likeRateMin = () => { const t = Date.now() - 300000; return likeLog.filter(([z]) => z > t).reduce((a, [, n]) => a + n, 0) / 5; };
@@ -485,6 +503,7 @@ function projektFertig() {
   sende({ typ: 'fertig', id: pr.id });
   const def = CFG.abstimmung.projekte.find(x => x.id === pr.id) || {};
   sag(satz('projektFertig', { Projekt: grossKlein(def.der || pr.name) }), 0);
+  sag(satz('jobErklaert'), 1);
   const nr = S.fertig.length - 1; setTimeout(() => jobVerlosen(nr), 8000);   // nach der Bau-Animation: Job verlosen
 }
 
@@ -512,14 +531,14 @@ function jobVerlosen(nr) {
   S.jobs[nr] = { id: p.id, seit: Date.now() }; geaendert = true;
   const geh = CFG.jobs?.gehalt ?? 5;
   sende({ typ: 'job', nr, id: p.id, name: p.name, wo: imGebaeude(def), gehalt: geh });
-  sag(`${sprechName(p)} gewinnt den Job ${imGebaeude(def)}! … ${geh === 1 ? 'Eine Muschel' : geh + ' Muscheln'} Gehalt!`, 1);
+  sag(`${sprechName(p)} gewinnt den Job ${imGebaeude(def)}! … ${geh === 1 ? 'Ein' : geh} Muschel-Taler Gehalt!`, 1);
   zustand(); return true;
 }
 setInterval(() => { for (let i = 0; i < S.fertig.length; i++) if (!S.jobs[i] && jobVerlosen(i)) break; }, 30000);   // offene Jobs verlosen (nach dem Start nacheinander, alle 30 s einer)
 setInterval(() => {                                        // Zahltag: Gehalt für alle mit Job
   const geh = CFG.jobs?.gehalt ?? 5; let n = 0;
   for (const j of Object.values(S.jobs)) { const p = S.spieler[j.id]; if (p && !p.gesperrt) { gibMuscheln(p, geh, 'gehalt'); n++; } }
-  if (n) { sende({ typ: 'zahltag', n, gehalt: geh }); sag(`Zahltag! … Alle mit Job bekommen ${geh} Muscheln Gehalt.`, 2); }
+  if (n) { sende({ typ: 'zahltag', n, gehalt: geh }); sag(`Zahltag! … Alle mit Job bekommen ${geh} Muschel-Taler Gehalt.`, 2); }
 }, (CFG.jobs?.gehaltMinuten ?? 5) * 60000);
 
 // ---------- Überraschungs-Events (events.mjs) ----------
@@ -532,7 +551,7 @@ function belohne(p, n, extra) {
   gibMuscheln(p, n, 'event'); inKasse(n);                 // Mitspielen füllt die gemeinsame Kasse
 }
 const EV = macheEvents({
-  CFG, test: TEST, sende: e => { if (e.typ === 'eventEnde') danachBis = Date.now() + 17000; sende(e); }, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), get eventVerlauf() { return S.eventVerlauf || []; }, eventMerken: id => { S.eventVerlauf = [id, ...(S.eventVerlauf || []).filter(x => x !== id)].slice(0, 16); geaendert = true; }, spruch: (a, w) => satz(a, w), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
+  CFG, test: TEST, sende: e => { if (e.typ === 'eventEnde') danachBis = Date.now() + 17000; sende(e); }, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), get eventVerlauf() { return S.eventVerlauf || []; }, eventMerken: id => { S.eventVerlauf = [id, ...(S.eventVerlauf || []).filter(x => x !== id)].slice(0, 24); geaendert = true; }, spruch: (a, w) => satz(a, w), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
   spieler: id => S.spieler[id],
   stadt: n => S.staedte?.[n], staedte: () => Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock), stadtAus: t => stadtAus(t),
   turmWachsen: (n, um) => { const s = S.staedte?.[n]; if (s) { turmWachsen(s, um); turmFuehrung(); geaendert = true; } },
@@ -618,7 +637,7 @@ function geraeusch(text) {
 }
 // Fest eingeplant: Follower feiern (sofort), Melone, muscheltal.de und Folgen-Aufruf. Schiebt sich VOR den Kleinkram,
 // sonst kommt es bei vollem Chat nie dran. Nur Event-Ansagen (Prio 0) gehen vor.
-let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 40000, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
+let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 15000, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
 var momentNeu = null;
 let schnellFolge = 0;
 // Wartet gerade echte Interaktion? Dann haben Fakten, Witze und Plaudern Pause.
@@ -654,8 +673,8 @@ function einschieben() {
   // Ab hier nur noch Lückenfüller. Aufrufe (Folgen, muscheltal.de) dürfen bei Dauerandrang nach 2 Minuten Verspätung trotzdem kurz dazwischen.
   if (jemandWartet() && !(EV.naechstesIn() > 14 && (jetzt > naechsteWerbung + 120000 || jetzt > naechsterFolgeAufruf + 120000))) return;
   // Kommentieren, was gerade zu sehen ist (Ballon, Delfine …) und was eben los war
-  if (letzteFuellArt !== 'spass' && EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
-  if (danachBis && jetzt > danachBis - 14000) { const ok = jetzt < danachBis; danachBis = 0; if (ok) { letzteEinlage = jetzt; return vor(satz('eventDanach')); } }
+  if (spassFrei() && EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
+  if (danachBis && jetzt > danachBis - 14000) { const ok = jetzt < danachBis; danachBis = 0; if (ok && spassFrei()) { letzteEinlage = jetzt; return vor(satz('eventDanach')); } }
   if (EV.naechstesIn() <= 14 || jetzt - letzteEinlage < 9000) return;
   // Herzen: spätestens alle 3 Minuten bedanken, wenn seitdem welche kamen (immer erst danach, nie als Aufruf)
   if (jetzt - letzterLikeDank > 180000 && (S.likesGesamt || 0) - herzenStand >= 25) { letzterLikeDank = letzteEinlage = jetzt; herzenStand = S.likesGesamt; return vor(satz('herzenDank')); }
@@ -664,16 +683,18 @@ function einschieben() {
     const q = Object.values(S.spieler).filter(p => !p.gesperrt && jetzt - (p.zuletzt || 0) < 240000 && klarname(p.name)), p = q[Math.floor(Math.random() * q.length)];
     return vor(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), satz('melone'));
   }
-  // Aktivität: etwa jede Minute ein „Schreibt Haus“, dazwischen labert Cappy (viel Melone, keine Umfragen)
-  if (letzteFuellArt === 'spass' && jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (35 + Math.random() * 20) * 1000; letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
+  // Aktivität: etwa alle 25 Sekunden „Haus schreiben = mitspielen“, dazwischen erklärt Cappy, was man schreiben kann (keine Umfragen)
+  if (letzteFuellArt !== 'haus' && jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (20 + Math.random() * 10) * 1000; letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
   if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
 }
-// Nur diese Sprüche dürfen (ab und zu) auf Cappys Tafel stehen – sonst erklärt sie dort das Spiel. Keine Begrüßungen, kein Dank.
-const TAFEL_SAETZE = new Set(festeSaetzeAus(['laber', 'melone', 'plausch', 'plauschInfo', 'eventDanach', 'werbung', ...gruppenNamen().filter(k => k.startsWith('moment_'))]).map(ohneLike));
 // Füllsätze: „spass“ (Cappy labert) und „info“ (so spielst du mit) wechseln sich immer ab – nie zwei gleiche Arten hintereinander
+// (Neu gewichtet: überwiegend Anweisungen, was man schreiben kann. Lustiges höchstens alle spassPauseSek Sekunden, Melone hat ihren eigenen Takt.)
+const INFO_ARTEN = { haus: 'hausAufruf', bau: 'plauschBau', taler: 'plauschTaler', info: 'plauschInfo' }, artZeit = {};
+let letzterSpass = Date.now();
+const spassFrei = () => letzteFuellArt !== 'spass' && Date.now() - letzterSpass > (CFG.spassPauseSek ?? 170) * 1000;
 const alsArt = (g, art) => festeSaetzeAus(g).map(t => [ohneLike(t), art]);
-const FUELL = new Map([...alsArt(['plauschKurz'], 'kurz'), ...alsArt(['plauschInfo', 'hausAufruf', 'plauschEventInfo'], 'info'), ...alsArt(['laber', 'melone', 'plausch', 'plauschEvent', 'eventDanach', ...gruppenNamen().filter(k => k.startsWith('moment_'))], 'spass')]);
+const FUELL = new Map([...alsArt(['plauschKurz'], 'kurz'), ...Object.entries(INFO_ARTEN).flatMap(([art, g]) => alsArt([g], art)), ...alsArt(['plauschEventInfo'], 'event'), ...alsArt(['laber', 'melone', 'plausch', 'plauschEvent', 'eventDanach', ...gruppenNamen().filter(k => k.startsWith('moment_'))], 'spass')]);
 var letzteFuellArt = '';
 function weiter() {
   if (spricht) return;
@@ -683,9 +704,9 @@ function weiter() {
   if (!warte.length) return;
   if (warte[0].geraeusch) { const w = warte.shift(); spricht = true; sprichtSeit = Date.now(); letzteAnsageZeit = Date.now(); return geraeusch(w.text); }
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
-  const { text, prio, ersatz } = warte.shift(); spricht = true; letzteFuellArt = FUELL.get(text) || (/melone/i.test(text) ? 'spass' : letzteFuellArt === 'spass' && prio >= 1 ? '' : letzteFuellArt); sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
+  const { text, prio, ersatz } = warte.shift(); spricht = true; { const art = FUELL.get(text) || (/melone/i.test(text) ? 'spass' : ''); if (art === 'spass') letzterSpass = Date.now(); if (art) artZeit[art] = Date.now(); letzteFuellArt = art || (letzteFuellArt === 'spass' && prio < 1 ? 'spass' : ''); } sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
   let untertitelDa = false;
-  const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null, tafel: TAFEL_SAETZE.has(text) }); } };
+  const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null }); } };
   if (!(ECHT && LEDA.aktiv())) untertitel();                // bei Cappy erst, wenn die Stimme bereit ist (fällt ein Satz weg, kein stummer Untertitel)
   if (!ECHT) { setTimeout(fertig, dauerMs(text)); return; }
   const aufSeite = CFG.stimme.wiedergabe !== 'mac' && seiteHatTon() && Date.now() > stimmeFehlerBis;
@@ -1028,10 +1049,11 @@ const sparsam = t => { const k = kosten(t); return !k || (!/\d/.test(t) && k <= 
 const FUELL_PAUSE = 15 * 60000;                            // so lange kommt derselbe Füllsatz garantiert nicht wieder
 function fuellsatz(event) {
   const r = EV.restSek(), s = EV.laeuft() ? (r > 12 ? r - 11 : r < 9 ? r : 0) : [30, 10].map(x => EV.naechstesIn() - x - 1).filter(x => x > 0).sort((a, b) => a - b)[0] ?? EV.naechstesIn() - 1;   // Sekunden bis zur nächsten festen Ansage
-  const frei = g => festeSaetzeAus(g).filter(t => dauerMs(t) < s * 1000 && Date.now() - zuletztGesagt(t) > FUELL_PAUSE && !kosten(t));
-  const spass = event ? ['plauschEvent'] : ['plausch', 'laber'], info = event ? ['plauschEventInfo'] : ['plauschInfo', 'hausAufruf'];
-  const dran = letzteFuellArt === 'spass' ? info : letzteFuellArt === 'info' ? spass : Math.random() < .6 ? spass : info;
-  return rotiere(frei(dran)) || (letzteFuellArt ? '' : rotiere(frei(dran === spass ? info : spass))) || (letzteFuellArt === 'kurz' ? '' : rotiere(frei(['plauschKurz'])));
+  const frei = (g, pause = 10 * 60000) => festeSaetzeAus(g).filter(t => dauerMs(t) < s * 1000 && Date.now() - zuletztGesagt(t) > pause && !kosten(t));
+  if (spassFrei()) { const t = rotiere(frei(event ? ['plauschEvent'] : ['plausch', 'laber'], FUELL_PAUSE)); if (t) return t; }
+  const arten = event ? [['event', 'plauschEventInfo']] : Object.entries(INFO_ARTEN).sort((a, b) => (artZeit[a[0]] || 0) - (artZeit[b[0]] || 0));   // am längsten nicht dran gewesen zuerst
+  for (const [art, g] of arten) if (art !== letzteFuellArt) { const t = rotiere(frei([g])); if (t) return t; }
+  return letzteFuellArt === 'kurz' ? '' : rotiere(frei(['plauschKurz']));
 }
 function plaudern(event) { if (!jemandWartet()) sag(fuellsatz(event), 4); }   // nur wenn wirklich nichts los ist
 // Rangliste beobachten: jede Änderung in den Top 5 ansagen (Neueinsteiger und Überholer; höchstens alle 12 s, wichtigste zuerst)

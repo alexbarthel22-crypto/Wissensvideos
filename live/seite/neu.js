@@ -351,7 +351,7 @@ function moeweSetzen(x, y, u, t, i, links) { setze(X, 'd/moewe' + ((t / 85 | 0) 
 moewen = t => { for (let i = 0; i < 4; i++) { const p = (t * .00003 + i * .27) % 1, x = IX - RX * K * 1.3 + p * RX * K * 2.6, y = IY - RY * K * .9 + i * 160 + Math.sin(t * .001 + i) * 30; if (sichtbar(x, y, 40)) moeweSetzen(x, y, 24, t, i); } };
 
 // ---------- Symbole statt Emojis (überall, auch in Texten) ----------
-var SYMBOL = { '🐚': 'muschel', '❤': 'herz', '💖': 'herz', '💗': 'herz', '⭐': 'stern', '🌟': 'stern', '✨': 'funke', '⚡': 'blitz', '🏆': 'pokal', '💰': 'truhe', '🧰': 'truhe', '🎁': 'geschenk', '🎈': 'ballon_rot', '🔨': 'hammer', '🥥': 'kokos', '🍦': 'eis', '🍨': 'eis', '🦀': 'krabbe0', '🐢': 'schildkroete0', '🐠': 'fisch0', '🐟': 'fischb0', '🌺': 'blume1', '🌸': 'blume2', '🌼': 'blume3', '🌷': 'blume4', '👑': 'krone', '⏱': 'uhr', '⏳': 'uhr', '🎨': 'farbrolle', '🗳': 'wahlurne', '🫧': 'blase', '🍹': 'cocktail', '⛵': 'segel_rot', '🏄': 'surfbrett', '🌴': 'palme0', '☀': 'sonne', '🌙': 'mond', '🌈': 'regenbogen', '⚓': 'anker', '🍍': 'ananas', '🥭': 'mango', '🏰': 'h/420', '🏐': 'ball', '💎': 'diamant', '🎲': 'wuerfel', '🍉': 'melone', '🐦': 'moewe1', '🦜': 'moewe1', '🏖': 'schirm_rosa', '🏝': 'inselchen', '🚤': 'yacht', '🛥': 'yacht', '✈': 'flugzeug0', '🏠': 'h/126', '🏡': 'h/205', '⛺': 'h/000', '🏕': 'h/012', '🗼': 'turm', '🏗': 'helm', '🚧': 'helm', '🌊': 'welle', '🎡': 'sonne', '🏴': 'piraten', '🔴': 'ballon_rot', '🔵': 'ballon_blau', '🟢': 'ballon_gruen', '⛲': 'brunnen0', '📖': 'buch', '✉': 'brief', '🌠': 'stern' };
+var SYMBOL = { '🪙': 'taler', '🐚': 'muschel', '❤': 'herz', '💖': 'herz', '💗': 'herz', '⭐': 'stern', '🌟': 'stern', '✨': 'funke', '⚡': 'blitz', '🏆': 'pokal', '💰': 'truhe', '🧰': 'truhe', '🎁': 'geschenk', '🎈': 'ballon_rot', '🔨': 'hammer', '🥥': 'kokos', '🍦': 'eis', '🍨': 'eis', '🦀': 'krabbe0', '🐢': 'schildkroete0', '🐠': 'fisch0', '🐟': 'fischb0', '🌺': 'blume1', '🌸': 'blume2', '🌼': 'blume3', '🌷': 'blume4', '👑': 'krone', '⏱': 'uhr', '⏳': 'uhr', '🎨': 'farbrolle', '🗳': 'wahlurne', '🫧': 'blase', '🍹': 'cocktail', '⛵': 'segel_rot', '🏄': 'surfbrett', '🌴': 'palme0', '☀': 'sonne', '🌙': 'mond', '🌈': 'regenbogen', '⚓': 'anker', '🍍': 'ananas', '🥭': 'mango', '🏰': 'h/420', '🏐': 'ball', '💎': 'diamant', '🎲': 'wuerfel', '🍉': 'melone', '🐦': 'moewe1', '🦜': 'moewe1', '🏖': 'schirm_rosa', '🏝': 'inselchen', '🚤': 'yacht', '🛥': 'yacht', '✈': 'flugzeug0', '🏠': 'h/126', '🏡': 'h/205', '⛺': 'h/000', '🏕': 'h/012', '🗼': 'turm', '🏗': 'helm', '🚧': 'helm', '🌊': 'welle', '🎡': 'sonne', '🏴': 'piraten', '🔴': 'ballon_rot', '🔵': 'ballon_blau', '🟢': 'ballon_gruen', '⛲': 'brunnen0', '📖': 'buch', '✉': 'brief', '🌠': 'stern' };
 for (const k in SYMBOL) { if (!SYMBOL[k].includes('/')) SYMBOL[k] = 'd/' + SYMBOL[k]; if (!MASSE[SYMBOL[k]]) delete SYMBOL[k]; }
 const SYM_RE = new RegExp('(' + Object.keys(SYMBOL).join('|') + ')\\uFE0F?', 'u'), SYM_RG = new RegExp(SYM_RE.source, 'gu');
 {
@@ -418,11 +418,19 @@ function antwortKnopf(b, i, yy, h, max, nr) {                      // großer Kn
   X.font = schrift(900, 27); const zw = Math.max(58, X.measureText(zahlen).width + 30); teil(vorn ? 'k_gold' : 'k_weiss', SR - 34 - zw, yy + 8, zw, h - 17); text(zahlen, SR - 34 - zw / 2, yy + h / 2 - 1, 27, INK, 'center', 900);
   text(name, tx, yy + h / 2, 29, INK, 'left', 900, SR - 48 - zw - tx);
 }
+// Spielfelder als Reihe großer Knöpfe (Buchstaben, Zahlen, Bilder)
+function kachelMass(k) { const n = k.spalten || k.l.length, q = Math.min(k.l.length <= 3 ? 250 : 124, (SB - 50) / n), h = k.l.length <= 3 ? 84 : Math.min(100, Math.max(74, q - 8)); return { q, h }; }
+function kachelReihe(y, k) {
+  const { q, h } = kachelMass(k), n = k.l.length, x0 = 540 - n * q / 2;
+  k.l.forEach((c, i) => { const f = lack(c.f || '#ffffff'), hell = ['gelb', 'weiss', 'gold', 'mint', 'silber'].includes(f), x = x0 + i * q, m = x + q / 2, lang = c.s.length > 2; teil('k_' + f, x + 4, y, q - 8, h);
+    if (!c.s) return; const my = y + h / 2 - (c.k ? 13 : 2), g = lang ? 36 : Math.min(54, h * .58); if (SYM_RE.test(c.s)) symbol(c.s, m, my, g); else text(c.s, m, my, g, hell ? INK : '#fff', 'center', 900, q - 22);
+    if (c.k) text(c.k, m, y + h - 24, 23, hell ? INK : '#fff', 'center', 900, q - 22); });
+}
 eventPanel = (t, y) => {
   const e = S.event, r = S.ergebnis, KH = 70, AH = 56, AZ = 66;
   if (e) {
     const zeilen = umbrechen(e.text, 32, 800, SB - 70, 2), bal = e.balken || [], pzl = e.preis ? umbrechen(e.preis, 25, 800, SB - 130, 2) : [], y1 = y + 34, yt = y1 + 74, tEnde = yt + zeilen.length * 40, pz = pzl.length ? pzl.length * 30 + 4 : 0, unten = tEnde - 10 + pz;
-    const hoch = unten - y1 + (e.rennen ? 164 : e.rad ? 222 : e.regenbogen ? 76 : bal.length ? bal.length * AZ + 18 : 24);
+    const hoch = unten - y1 + (e.kacheln ? kachelMass(e.kacheln).h + 20 : e.rennen ? 20 + 36 * e.rennen.length : e.rad ? 222 : e.regenbogen ? 76 : bal.length ? bal.length * AZ + 18 : 24);
     teil('t_weiss', SL, y1, SB, hoch);
     teil('t_pink', SL + 6, y - 4, SB - 12, KH); knopf('weiss', SL + 50, y + 31, 84); symbol(e.icon, SL + 50, y + 31, 50);
     text(e.titel, SL + 106, y + 31, 37, '#fff', 'left', 900, SB - (e.faktor > 1 ? 360 : 290)); if (e.faktor > 1) text(`×${e.faktor}`, SR - 200, y + 31, 34, GELB, 'right', 900);
@@ -431,6 +439,7 @@ eventPanel = (t, y) => {
     if (pzl.length) { const by = tEnde - 18; pzl.forEach((z, i) => { text(z, 540 + 16, by + 12 + i * 30, 25, '#8a4f16', 'center', 800, SB - 130); if (!i) { X.font = schrift(800, 25); symbol('🏆', 540 - X.measureText(z).width / 2 - 8, by + 11, 30); } }); }
     X.fillStyle = 'rgba(120,70,30,.18)'; const zb = (SB - 90) * Math.max(0, Math.min(1, e.rest / e.dauer)); rr(SL + 45, y + KH + 1, SB - 90, 7, 3.5); X.fill(); X.fillStyle = e.rest <= 10 ? '#ee4a42' : '#ffc62e'; if (zb > 7) { rr(SL + 45, y + KH + 1, zb, 7, 3.5); X.fill(); }
     if (BALKEN.id !== e.id) BALKEN = { id: e.id }; const max = Math.max(0, ...bal.map(b => b.wert)); bal.forEach((b, i) => antwortKnopf(b, i, unten + i * AZ, AH, max, e.id));
+    if (e.kacheln) kachelReihe(unten, e.kacheln);
     if (e.rennen) krabbenRennen(t, unten, e.rennen);
     if (e.rad) gluecksRad(t, unten + 4, e);
     if (e.regenbogen) { const fb = ['#ee4a42', '#ff9130', '#ffc62e', '#54b457', '#3d93ea', '#9a62e0'], n = e.regenbogen.length, q = 66, x0 = 540 - (n - 1) * q / 2 * 1.3; e.regenbogen.forEach((an, i) => { const x = x0 + i * q * 1.3; teil('rinne', x - 36, unten, 72, 52); if (an) teil('k_' + lack(fb[i]), x - 33, unten + 3, 66, 45); }); }
@@ -481,7 +490,11 @@ schilderZeichnen = t => {
   for (const { p, pl } of liste) {
     const sx = 540 + (pl.x - cam.x) * cam.z, sy = MITTE_Y + (pl.y + 20 - cam.y) * cam.z; if (sy < KOPF_UNTEN - 10 || sy > H + 40 || sx < -220 || sx > W + 220) continue; const maxW = Math.round(Math.max(170, pl.w * cam.z + 70)), f = p.farbe || FARBEN[p.platz % FARBEN.length], key = 'h' + p.name + '|' + f + '|' + maxW; let s = NAMEN.get(key);
     if (!s) { let fs = 28; X.font = schrift(900, fs); while (X.measureText(p.name).width > maxW - 58 && fs > 18) X.font = schrift(900, --fs); const w = Math.min(maxW, X.measureText(p.name).width + 58), h = fs + 22; s = namenBild(key, w, h, () => { neun(X, 'n_weiss', 0, 0, w, h); const cx = 25, cy = h / 2 - 1, haus = () => { X.beginPath(); X.moveTo(cx - 12, cy); X.lineTo(cx, cy - 11); X.lineTo(cx + 12, cy); X.lineTo(cx + 8, cy); X.lineTo(cx + 8, cy + 9); X.lineTo(cx - 8, cy + 9); X.lineTo(cx - 8, cy); X.closePath(); }; X.fillStyle = 'rgba(70,35,10,.35)'; X.save(); X.translate(1, 2.5); haus(); X.fill(); X.restore(); const g = X.createLinearGradient(0, cy - 11, 0, cy + 9); g.addColorStop(0, mix(f, 1.25)); g.addColorStop(1, mix(f, .8)); X.fillStyle = g; haus(); X.fill(); text(p.name, 43, cy, fs, INK, 'left', 900, w - 54); }); if (s) s.b = w; }
-    if (s) setzeSchild(s, sx - s.b / 2, sy);
+    if (s) {
+      setzeSchild(s, sx - s.b / 2, sy); const n = (p.muscheln || 0).toLocaleString('de-DE'), k = 't' + n; let m = NAMEN.get(k);   // Kontostand als eigenes kleines Schild (gleiche Zahl = gleiches Bild)
+      if (!m) { X.font = schrift(900, 22); const w = X.measureText(n).width + 52; m = namenBild(k, w, 34, () => { neun(X, 'k_dunkel', 0, 0, w, 34); mittig(X, 'd/taler', 20, 16, 25); text(n, 37, 16, 22, '#ffe27a', 'left', 900, 200); }); if (m) m.b = w; }
+      if (m) setzeSchild(m, sx - m.b / 2, sy + 42);
+    }
   }
 };
 passantenSchilder = () => {
@@ -497,20 +510,19 @@ function holz(y, h) {
   const g = X.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#d39a5e'); g.addColorStop(.5, '#b87a43'); g.addColorStop(1, '#9a602f'); X.fillStyle = 'rgba(30,14,4,.35)'; X.fillRect(0, y + h, W, 9); X.fillStyle = g; X.fillRect(0, y, W, h);
   X.fillStyle = 'rgba(90,50,20,.22)'; for (let i = 0; i < 4; i++) X.fillRect(0, y + 9 + i * 13, W, 1.5); X.fillStyle = '#7c4b22'; X.fillRect(0, y, W, 4); X.fillRect(0, y + h - 4, W, 4); X.fillStyle = 'rgba(255,235,200,.45)'; X.fillRect(0, y + 4, W, 2);
 }
-// Cappys Tafel: erklärt überwiegend, was man gerade tun muss. Ihre Sprüche stehen nur zwischendurch da (höchstens alle 45 Sekunden, nie im Event).
-let tafelSpruch = -1e9, tafelText = null;
+// Cappys Tafel: nur Anweisungen – was kann ich JETZT schreiben, wie entstehen Gebäude und Jobs. Ihre Sprüche stehen hier nie.
 function boxText(t) {
   const e = S.event, a = S.aufgabe; if (e) return { kopf: 'Jetzt mitmachen!', gross: e.text }; if (a) return { kopf: 'Mini-Aufgabe', gross: a.text };
-  if (untertitel.tafel && untertitel !== tafelText && t - tafelSpruch > 45000) { tafelText = untertitel; tafelSpruch = t; }
-  if (tafelText && untertitel === tafelText && t - untertitel.t < (untertitel.d || 5) * 1000) return { gross: untertitel.text };
-  return { seite: Math.floor(t / 9000) % 4 };
+  const l = [TAFEL.haus, S.projekt ? TAFEL.bau : TAFEL.wahl, TAFEL.haus, TAFEL.taler, TAFEL.haus, TAFEL.job, TAFEL.haus, TAFEL.mehr]; return { seite: l[Math.floor(t / 8000) % l.length] };
 }
-const TAFEL = [
-  ['So spielst du mit', [['🏠', 'Schreib „Haus“ = dabei!'], ['🔨', 'Öfter „Haus“ = es wächst'], ['🏆', 'Events = Muscheln fürs Haus']]],
-  [['🏠', 'Schreib „Haus“', 'Jedes Mal wächst dein Haus!']],
-  ['Das geht auch', [['🎨', 'Schreib eine Farbe'], ['🏊', 'Schreib „Pool“ oder „Garten“'], ['📍', 'Frag „Wo ist mein Haus?“']]],
-  ['Zusammen bauen', [['🐚', 'Mitspielen füllt die Kasse'], ['🏗️', 'Kasse zahlt neue Gebäude'], ['💼', 'Neues Gebäude = neuer Job']]],
-];
+const TAFEL = {
+  haus: [['🏠', 'Schreib „Haus“', '= mitspielen! Dein Haus wächst jedes Mal']],
+  taler: ['Muschel-Taler 🪙 sammeln', [['🏠', '„Haus“ schreiben: +2 🪙'], ['🏆', 'Bei Events: bis zu 100 🪙'], ['🪙', '„Taler“ = dein Kontostand']]],
+  bau: 'bau',
+  wahl: ['So entstehen Gebäude', [['🗳️', 'Abstimmung: 1, 2 oder 3'], ['🏠', '„Haus“ füllt die Baukasse'], ['🏗️', 'Kasse voll = es steht!']]],
+  job: ['So bekommst du einen Job', [['🏗️', 'Ein Gebäude wird fertig'], ['🎲', 'Mitschreiben = im Lostopf'], ['💼', 'Job: alle 5 Min. +5 🪙']]],
+  mehr: ['Das kannst du schreiben', [['🎨', 'Farbe: „rot“, „blau“ …'], ['🏊', '„Pool“ oder „Garten“'], ['📍', '„Wo ist mein Haus?“']]],
+};
 function boxZeichnen(t) {
   const b = BOX, i = boxText(t);
   if (!teil('neon', b.x, b.y, b.w, b.h)) { X.fillStyle = '#171331'; rr(b.x, b.y, b.w, b.h, 22); X.fill(); }
@@ -520,19 +532,24 @@ function boxZeichnen(t) {
     const sauberT = i.gross.replace(/\s*…\s*/g, ' … ').replace(/^ … /, ''), platz = b.h - 26 - oben; let px = 39, z; do { px -= 2; z = umbrechen(sauberT, px, 800, max, 9); } while (px > 19 && z.length * px * 1.17 > platz);
     z.forEach((l, k) => text(l, mx, b.y + oben + (b.h - oben) / 2 - (oben ? 4 : 0) + (k - (z.length - 1) / 2) * px * 1.17, px, '#fff', 'center', 800, max)); return;
   }
-  const s = TAFEL[i.seite];
+  const s = i.seite;
+  if (s === 'bau') {                                                // laufender Bau: Balken und genau eine Anweisung
+    const p = S.projekt, f = Math.min(1, p.stand / p.ziel); text(`Wir bauen: ${p.name}`, mx, b.y + 32, 31, '#ffd84d', 'center', 900, max);
+    balkenBild(b.x + 26, b.y + 58, b.w - 52, 42, f, '#54b457'); text(`${Math.floor(p.stand).toLocaleString('de-DE')} / ${p.ziel.toLocaleString('de-DE')} 🪙`, mx, b.y + 78, 24, f > .5 ? '#fff' : INK, 'center', 900, max - 60);
+    text('Schreib „Haus“ und hilf mit!', mx, b.y + 126, 30, '#fff', 'center', 900, max); text('Fertig = ein neuer Job wird verlost', mx, b.y + 162, 23, '#cfe9ff', 'center', 800, max); return;
+  }
   if (s.length === 2) {
     text(s[0], mx, b.y + 32, 31, '#ffd84d', 'center', 900, max);
     s[1].forEach(([sy, l], k) => { const y = b.y + 78 + k * 39; symbol(sy, b.x + 40, y, 32); text(l, b.x + 68, y, 28, '#fff', 'left', 800, b.w - 86); });
   } else {
-    const [sy, gross, klein] = s[0], puls = 1 + .03 * Math.sin(t * .005); symbol(sy, b.x + 62, b.y + 76, 66 * puls); text(gross, b.x + 108, b.y + 76, 43, '#ffd84d', 'left', 900, b.w - 126); text(klein, mx, b.y + 143, 31, '#fff', 'center', 800, max);
+    const [sy, gross, klein] = s[0], puls = 1 + .03 * Math.sin(t * .005); symbol(sy, b.x + 62, b.y + 76, 66 * puls); text(gross, b.x + 108, b.y + 76, 43, '#ffd84d', 'left', 900, b.w - 126); text(klein, mx, b.y + 143, 27, '#fff', 'center', 800, max);
   }
 }
 function fahnen(liste, y) {                                        // drei Wimpel unter der Holzleiste
   const n = liste.length, lw = 14, w = (SB - lw * (n - 1)) / n;
   liste.forEach(([farbe, oben, unten], i) => {
     const x = SL + i * (w + lw), wb = bildVon('u/w_' + farbe); if (wb) X.drawImage(wb, x - 8 * w / 270, y, 286 * w / 270, 112);
-    text(oben, x + w / 2, y + 24, 27, '#fff', 'center', 900, w - 16); text(unten, x + w / 2, y + 55, 21, '#fff', 'center', 800, w - 30);
+    text(oben, x + w / 2, y + 24, 27, '#fff', 'center', 900, w - 16); text(unten, x + w / 2, y + 55, 24, '#fff', 'center', 800, w - 30);
   });
 }
 kopf = t => {
@@ -540,7 +557,7 @@ kopf = t => {
   const raum = bildVon('c/raum'); if (raum) X.drawImage(raum, 0, 0, raum.width, raum.height * (STUDIO_U + 20) / 600, 0, 0, W, STUDIO_U + 20); else { X.fillStyle = '#4a3a7a'; X.fillRect(0, 0, W, STUDIO_U + 20); }
   boxZeichnen(t); holz(STUDIO_U, 58);
   // Leiste: links wechselnde Infos, rechts der Countdown zum nächsten Event
-  const z = S.ziel, tipps = [`🐚 Kasse: ${(S.kasse || 0).toLocaleString('de-DE')}`, '🏠 Schreib „Haus“ und spiel mit!', '🏝️ Selbst spielen: muscheltal.de'];
+  const z = S.ziel, tipps = [`🪙 Baukasse: ${Math.floor(S.kasse || 0).toLocaleString('de-DE')}`, '🏠 „Haus“ schreiben = mitspielen!', '🏝️ Selbst spielen: muscheltal.de'];
   if (S.projekt) tipps.push(`🏗️ ${S.projekt.name}: ${Math.floor(S.projekt.stand / S.projekt.ziel * 100)} %`);
   if (z) tipps.push(`${z.icon || '🏝️'} ${z.name}: ${(S.bewohner || 0).toLocaleString('de-DE')} / ${z.ziel.toLocaleString('de-DE')}`);
   const e = S.event, a = S.aufgabe, rest = e ? e.rest : a ? a.rest : S.eventIn || 0;
@@ -552,7 +569,7 @@ kopf = t => {
     balkenBild(SL + 124, y + 78, SB - 160, 44, a.stand / a.ziel, '#2fb3a0'); text(`${a.stand} / ${a.ziel}`, SL + 124 + (SB - 160) / 2, y + 99, 26, a.stand / a.ziel > .5 ? '#fff' : INK, 'center', 900, 200);
     return y + 152;
   }
-  const top = topFuenf().slice(0, 3); if (top.length) fahnen(top.map((p, k) => [['gold', 'silber', 'bronze'][k], `${k + 1}. ${String(p.name).replace(/^@/, '')}`, stufenName(p.stufe)]), STUDIO_U + 58);
+  const top = topFuenf().slice(0, 3); if (top.length) fahnen(top.map((p, k) => [['gold', 'silber', 'bronze'][k], `${k + 1}. ${String(p.name).replace(/^@/, '')}`, `${(p.muscheln || 0).toLocaleString('de-DE')} 🪙`]), STUDIO_U + 58);
   return top.length ? STUDIO_U + 158 : STUDIO_U + 70;
 };
 // Cappy: Mund im Takt der Stimme, Blinzeln, Atmen; kleine Eigenarten nur in Sprechpausen und nie während eines Events
@@ -645,6 +662,11 @@ function teamKrabbe(name, i) {                                     // Krabbe ein
 krabbenRennen = (t, y, teams) => {
   const farbe = { rot: '#e8433c', blau: '#3fa0e8', gelb: '#ffc21a', gruen: '#57b85a' };
   teams.forEach((tm, i) => {
+    if (!farbe[tm.name]) {                                          // Rennen mit Zuschauer-Namen oder gemeinsamer Fortschritt
+      const yy = y + 12 + i * 36, x0 = SL + 250, x1 = SR - 60, f = Math.min(1, tm.wert / tm.max), fb = ['#ffc62e', '#3d93ea', '#54b457', '#ff5c98'][i % 4];
+      teil('rinne', x0 - 20, yy - 16, x1 - x0 + 34, 33); if (f > 0) teil('k_' + lack(fb), x0 - 18, yy - 14, Math.max(30, (x1 - x0) * f + 20), 27);
+      text(tm.name, SL + 22, yy, 22, INK, 'left', 900, 200); symbol('🦀', x0 + (x1 - x0) * f, yy - 2, 34); text(String(tm.wert), x1 + 34, yy, 19, INK, 'center', 900); return;
+    }
     const yy = y + 12 + i * 36, x0 = SL + 104, x1 = SR - 60, f = Math.min(1, tm.wert / tm.max), f0 = farbe[tm.name];
     teil('rinne', x0 - 20, yy - 16, x1 - x0 + 34, 33); if (f > 0) teil('k_' + lack(f0), x0 - 18, yy - 14, Math.max(30, (x1 - x0) * f + 20), 27);
     for (let k = 0; k < 6; k++) { X.fillStyle = k % 2 ? '#fff' : INK; X.fillRect(x1 - 2, yy - 13 + k * 4, 4, 4); X.fillStyle = k % 2 ? INK : '#fff'; X.fillRect(x1 + 2, yy - 13 + k * 4, 4, 4); }

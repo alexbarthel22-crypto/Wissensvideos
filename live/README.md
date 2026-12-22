@@ -28,16 +28,16 @@ Eine Mac-Stimme (unbegrenzt, offline) moderiert.
 | Aktion | Wirkung |
 |---|---|
 | Erster Like/Kommentar | eigenes Grundstück mit @Namen – wer früher kommt, wohnt näher an der Muschel |
-| 1 Like | 1 Muschel in die **Muschelkasse der Live-Insel** (getrennt von der Inselkasse der Haupt-Insel) + 1 Muschel fürs eigene Haus |
+| 1 Like | 1 Muschel-Taler in die **Taler-Kasse der Live-Insel** (getrennt von der Inselkasse der Haupt-Insel) + 1 Muschel-Taler fürs eigene Haus |
 | Haus-Stufen (60) | Zelt → Hängematten-Camp → Strohhütte → Fischerhütte → Stelzenhütte → Baumhaus → Bungalow → Surferhütte → Strandhaus → Leuchtturmhaus → Ferienhaus → Poolhaus → Villa → Glasvilla → Luxusvilla → Inselvilla mit Hubschrauberlandeplatz → Strandpalast → Korallenpalast → Muschelschloss → Perlenschloss → danach 40 Prachtschlösser (Goldenes Perlenschloss, Sonnenpalast, … Muschel-Tal-Legende), jedes prächtiger: neue Farbe, Leuchten, Krone, Sterne, Türme, Fahnen, Regenbogen |
-| Rangliste „Beste Häuser“ | Name · Haus-Stufe · Muschel-Kontostand; höchste Haus-Stufe zuerst, bei gleicher Stufe die meisten Muscheln (die angezeigte Zahl) |
+| Rangliste „Beste Häuser“ | Name · Haus-Stufe · Muschel-Kontostand; höchste Haus-Stufe zuerst, bei gleicher Stufe die meisten Muschel-Taler (die angezeigte Zahl) |
 | Kommentar `palme` `flagge` `garten` `laterne` `pool` `boot` | Anbau (ab bestimmter Stufe) |
 | Kommentar `rot` `blau` `lila` … | Hausfarbe |
 | Kommentar `haus` (auch Haus!, hauus, house, huas, mein haus …) | ab und zu fliegt die Kamera zum eigenen Haus, Kerstin: „…, hier ist dein Haus!“ |
-| Geschenk | **1 Coin = 1 Muschel (= 0,01 €)** – für die Muschelkasse und fürs eigene Haus, große Geschenke = Feuerwerk |
-| Folgen | neuer **Bewohner** + 5 Muscheln in die Muschelkasse |
-| Stream teilen | 2 Muscheln in die Muschelkasse |
-| Abstimmung (eins der Events) | nächstes Stadtgebäude, wird mit Muscheln aus der Muschelkasse gebaut |
+| Geschenk | nur ein besonders auffälliger Dank, kein Vorteil im Spiel (TikTok-Regeln) |
+| Folgen | neuer **Bewohner** + 5 Muschel-Taler in die Taler-Kasse |
+| Stream teilen | 2 Muschel-Taler in die Taler-Kasse |
+| Abstimmung (eins der Events) | nächstes Stadtgebäude, wird mit Muschel-Taler aus der Taler-Kasse gebaut |
 
 Die Insel startet mit 200 Grundstücken und **wächst live**, sobald alle belegt sind (jeweils ca. 60 neue).
 Ausbauten werden animiert gebaut (Bambusgerüst, Krabben-Bauarbeiter, Sandstaub), die Kamera fährt dabei an das Haus heran; sonst wechselt sie zwischen Übersicht und kleinen Rundfahrten.
@@ -104,22 +104,22 @@ Like-Ziele liegen bei ca. 80 % des normalen Like-Tempos: schaffbar, wenn alle mi
 | 💖 Komplimente | `schön` / `toll` | 5 🐚, ab 10 Bonus 10 🐚 |
 
 ## Große Grundstücke
-Ab Stufe 12 (Villa, 800 Muscheln) zieht das Haus auf ein **großes Doppel-Grundstück** (so groß wie ein Stadtgebäude-Platz) – mit Rasen, Hecke, Pool, Palmen und größerem Haus. Einstellbar: `grossesGrundstueckAbStufe`.
+Ab Stufe 12 (Villa, 800 Muschel-Taler) zieht das Haus auf ein **großes Doppel-Grundstück** (so groß wie ein Stadtgebäude-Platz) – mit Rasen, Hecke, Pool, Palmen und größerem Haus. Einstellbar: `grossesGrundstueckAbStufe`.
 
 ## Fortschritt
 - TikTok schickt bei vielen Likes nicht jedes einzeln mit Namen: die fehlenden Likes werden anteilig auf die Zuschauer verteilt, die gerade liken.
-- Kommentare bringen 2 Muscheln (höchstens alle 30 s).
-- Stufen-Grenzen: 0, 5, 15, 30, 50, 80, 120, 170, 240, 330, 450, 600, 800, 1.050, 1.400, 1.850, 2.400, 3.100, 4.000, 5.200 Muscheln.
+- Kommentare bringen 2 Muschel-Taler (höchstens alle 30 s).
+- Stufen-Grenzen: 0, 5, 15, 30, 50, 80, 120, 170, 240, 330, 450, 600, 800, 1.050, 1.400, 1.850, 2.400, 3.100, 4.000, 5.200 Muschel-Taler.
 
 ## Immer was los
 - **Mini-Aufgaben** zwischen den Events (alle 30–50 s, 25 s lang): Wort schreiben (die ersten 5 bekommen 5 🐚) oder gemeinsam liken (alle Liker 3 🐚). Steht gut sichtbar im Infofeld.
 - **Überraschungen im Bild** alle 20–35 s: Heißluftballon, Möwenschwarm, Konfetti, Lichtershow über der Muschel, Hausparty, Delfine, Krabben-Parade, Seifenblasen, Drachen.
 
 ## Jobs
-Ist ein Stadtgebäude fertig, wird dort ein **Job** unter den Zuschauern der letzten 15 Minuten verlost (Banner, Ansage, gelbes 💼-Schild über dem Gebäude). **Gehalt: alle 5 Minuten 5 Muscheln** fürs eigene Haus (einstellbar unter `jobs` in einstellungen.json). Jobs gelten nur während des Streams: bei jedem Neustart werden alle Jobs neu verlost (nacheinander, alle 30 s einer, sobald Zuschauer aktiv sind).
+Ist ein Stadtgebäude fertig, wird dort ein **Job** unter den Zuschauern der letzten 15 Minuten verlost (Banner, Ansage, gelbes 💼-Schild über dem Gebäude). **Gehalt: alle 5 Minuten 5 Muschel-Taler** fürs eigene Haus (einstellbar unter `jobs` in einstellungen.json). Jobs gelten nur während des Streams: bei jedem Neustart werden alle Jobs neu verlost (nacheinander, alle 30 s einer, sobald Zuschauer aktiv sind).
 
 ## Stadtgebäude (ohne Limit)
-Per Abstimmung wählt der Chat das nächste Gemeinschafts-Gebäude, bezahlt wird aus der Muschelkasse (beim Baustart fließt die Hälfte des Ersparten in die Baustelle, danach 70 % jeder neuen Muschel – die Kasse ist nie leer). Kosten realistisch: Café/Eisdiele/Friseur 6.000 … Krankenhaus 35.000 Muscheln (einstellbar in einstellungen.json):
+Per Abstimmung wählt der Chat das nächste Gemeinschafts-Gebäude, bezahlt wird aus der Taler-Kasse (beim Baustart fließt die Hälfte des Ersparten in die Baustelle, danach 70 % jeder neuen Muschel – die Kasse ist nie leer). Kosten realistisch: Café/Eisdiele/Friseur 6.000 … Krankenhaus 35.000 Muschel-Taler (einstellbar in einstellungen.json):
 Rathaus, Schule, Krankenhaus, Feuerwache, Polizeistation, Supermarkt, Kino, Bibliothek, Post, Café, Eisdiele, Museum, Sporthalle, Markthalle, Hotel, Apotheke, Aquarium, Theater, Schwimmbad, Kindergarten, Restaurant, Friseur, Muschelbank, Inselbahnhof – alle im tropischen Strand-Stil (Palmen, Markisen, Stroh- und Ziegeldächer).
 Gebäude dürfen mehrfach gebaut werden (noch nicht gebaute kommen bei der Abstimmung zuerst). Bauplätze: zuerst das Stadtzentrum um den Muschelplatz, dann über die ganze Insel verteilt (fest vorgemerkt, Häuser ziehen nie um). Reichen die Plätze nicht, wächst die Insel – bis ca. 60 Gebäude und 1.800 Grundstücke.
 Während des Baus: lebendige Baustelle (Kran mit Last, Krabben-Bauarbeiter, Schubkarre, Betonmischer, Funken, Prozent-Schild); ab und zu fliegt die Kamera hin und Kerstin berichtet. Steigt ein Haus eine Stufe auf: Bau-Animation und Feuerwerk direkt über dem Haus (je höher die Stufe, desto größer). Bei Fertigstellung eines Gebäudes: Bau-Animation (Gerüst, Kran, Krabben, Staub, Gebäude wächst nach oben), dann Feuerwerk.
@@ -130,13 +130,13 @@ In `einstellungen.json` → `"leuchtturm": { "an": false }`: Im Stream sind kein
 Wer seine Stadt in den Chat schreibt („Köln“, „aus Hamburg“, „Team Wien“), gehört zu dieser Stadt (einmal wählen). Jeder weitere Kommentar macht den Leuchtturm 1 Stockwerk höher – pro Person höchstens alle 30 s (`turmSek`). Erkannt werden nur Städte aus `staedte.mjs`. Die Türme stehen im Meer links, oben und rechts (nie unten) und werden unter der Insel gezeichnet. Neue Spitzenreiter sagt Leda an; alle 3 Min. fliegt die Kamera kurz zum führenden Turm.
 
 ## Rangliste
-„Beste Häuser“: höchste Haus-Stufe zuerst, bei gleicher Stufe die meisten Muscheln. Neuer Platz 1 oder Neueinsteiger in den Top 3 werden angesagt und als Banner gezeigt.
+„Beste Häuser“: höchste Haus-Stufe zuerst, bei gleicher Stufe die meisten Muschel-Taler. Neuer Platz 1 oder Neueinsteiger in den Top 3 werden angesagt und als Banner gezeigt.
 
 ## Geschenke auf Deutsch
 TikTok liefert die Geschenk-Namen auf Englisch – `geschenke.mjs` übersetzt sie mit Artikel und Mehrzahl: „Danke für die Rose“, „für den Löwen“, „für das Parfüm“, „für 3 Rosen“. Unbekannte Geschenke: „für das Geschenk „…““.
 
 ## Geschenk-Shows
-**Geschenke:** nur ein schlichtes „Danke, Name!“ (Cappy) mit Herz-Animation – für jedes Geschenk gleich, ohne Geschenk-Namen, ohne Abstufung nach Wert, ohne Muscheln, pro Person höchstens alle 10 Minuten.
+**Geschenke:** nur ein schlichtes „Danke, Name!“ (Cappy) mit Herz-Animation – für jedes Geschenk gleich, ohne Geschenk-Namen, ohne Abstufung nach Wert, ohne Muschel-Taler, pro Person höchstens alle 10 Minuten.
 - unter 10 Coins: Herzregen, Muschel-Konfetti oder Seifenblasen am Haus + Danke-Schild
 - 10–99 Coins: springender Delfin mit Banner, Heißluftballon mit Namen oder Flugzeug mit Danke-Banner
 - 100–999 Coins: Feuerwerk mit Namen, Yacht mit Namen am Rumpf oder Goldregen (Kamera fährt zum Haus)
@@ -149,7 +149,7 @@ Reihenfolge, wenn er frei ist:
 1. Geschenke bedanken (immer, sofort) · Event-Ansagen · Countdown („noch dreißig Sekunden“, „zehn Sekunden“)
 2. Follows bedanken (mehrere zusammengefasst)
 3. Während eines Events: Spielstand live kommentieren, anfeuern, ab und zu ein Tipp
-4. Sonst: Häuser zeigen (wer „haus“ geschrieben hat), neue Zuschauer begrüßen, Wiederkehrer mit „Willkommen zurück“ (ab dem 3. Besuch mit Danke für die Treue), erklären was Geschenke bringen, Rundgang (Kamera fliegt zu einem Haus, Kerstin stellt es vor), Tipps, Muschel-Tal-Fakten, Fragen an den Chat, Rangliste, Muschelkasse, Bauprojekt, Bewohner-Ziel, Teaser fürs nächste Event (ohne es zu verraten), Abendstimmung
+4. Sonst: Häuser zeigen (wer „haus“ geschrieben hat), neue Zuschauer begrüßen, Wiederkehrer mit „Willkommen zurück“ (ab dem 3. Besuch mit Danke für die Treue), erklären was Geschenke bringen, Rundgang (Kamera fliegt zu einem Haus, Kerstin stellt es vor), Tipps, Muschel-Tal-Fakten, Fragen an den Chat, Rangliste, Taler-Kasse, Bauprojekt, Bewohner-Ziel, Teaser fürs nächste Event (ohne es zu verraten), Abendstimmung
 Für jede Situation gibt es mehrere Varianten; der zuletzt benutzte Satz wird ausgelassen.
 
 ## Vollautomatisch
@@ -226,7 +226,7 @@ Ohne Stimme starten: `node server.mjs --still`.
 Alle Zuschauer, die im echten LIVE etwas tun (beitreten, kommentieren, liken, folgen, teilen, schenken), werden alle 15 s an `https://muscheltal.de/api/live` gemeldet und bekommen dort den Erfolg „📺 Live dabei“. Dafür beim ersten Start den Schlüssel einfügen (wird nur lokal in `live-schluessel.txt` gespeichert, nicht im Repo). Im Test-Modus wird nichts gemeldet.
 
 ## LIVE-Rangliste auf muscheltal.de
-Mit demselben Schlüssel schickt die App alle 2 Minuten (nur bei Änderungen) und am Stream-Ende die **Top 10 insgesamt** und die **Top 10 des aktuellen/letzten Streams** (gesammelte Muscheln in diesem Stream) an `https://muscheltal.de/api/live`. Die Homepage zeigt sie unter „🔴 LIVE-Rangliste“ (Startseite + Knopf „🏆 Rangliste“ auf der LIVE-Insel). Ein neuer Stream beginnt beim Verbinden, wenn der letzte vor über 30 Min. endete.
+Mit demselben Schlüssel schickt die App alle 2 Minuten (nur bei Änderungen) und am Stream-Ende die **Top 10 insgesamt** und die **Top 10 des aktuellen/letzten Streams** (gesammelte Muschel-Taler in diesem Stream) an `https://muscheltal.de/api/live`. Die Homepage zeigt sie unter „🔴 LIVE-Rangliste“ (Startseite + Knopf „🏆 Rangliste“ auf der LIVE-Insel). Ein neuer Stream beginnt beim Verbinden, wenn der letzte vor über 30 Min. endete.
 
 **Orte-Liste:** `orte-dach.txt` enthält ca. 11.000 Städte, Gemeinden und Dörfer aus Deutschland, Österreich, der Schweiz, Liechtenstein und Luxemburg (Daten: GeoNames, CC BY 4.0, über das npm-Paket cities.json). `orte-mehrdeutig.txt` listet Ortsnamen, die auch normale Wörter sind („Sand“, „Wald“, „Regen“) – die zählen nur mit „aus …“, „Team …“ oder „von …“. Bundesländer, Kantone und Regionen (Bayern, NRW, Tirol, Ostsee …) stehen zusätzlich in `staedte.mjs`.
 
@@ -247,6 +247,6 @@ Ohne Stimme starten: `node server.mjs --still`.
 Alle Zuschauer, die im echten LIVE etwas tun (beitreten, kommentieren, liken, folgen, teilen, schenken), werden alle 15 s an `https://muscheltal.de/api/live` gemeldet und bekommen dort den Erfolg „📺 Live dabei“. Dafür beim ersten Start den Schlüssel einfügen (wird nur lokal in `live-schluessel.txt` gespeichert, nicht im Repo). Im Test-Modus wird nichts gemeldet.
 
 ## LIVE-Rangliste auf muscheltal.de
-Mit demselben Schlüssel schickt die App alle 2 Minuten (nur bei Änderungen) und am Stream-Ende die **Top 10 insgesamt** und die **Top 10 des aktuellen/letzten Streams** (gesammelte Muscheln in diesem Stream) an `https://muscheltal.de/api/live`. Die Homepage zeigt sie unter „🔴 LIVE-Rangliste“ (Startseite + Knopf „🏆 Rangliste“ auf der LIVE-Insel). Ein neuer Stream beginnt beim Verbinden, wenn der letzte vor über 30 Min. endete.
+Mit demselben Schlüssel schickt die App alle 2 Minuten (nur bei Änderungen) und am Stream-Ende die **Top 10 insgesamt** und die **Top 10 des aktuellen/letzten Streams** (gesammelte Muschel-Taler in diesem Stream) an `https://muscheltal.de/api/live`. Die Homepage zeigt sie unter „🔴 LIVE-Rangliste“ (Startseite + Knopf „🏆 Rangliste“ auf der LIVE-Insel). Ein neuer Stream beginnt beim Verbinden, wenn der letzte vor über 30 Min. endete.
 
 **Orte-Liste:** `orte-dach.txt` enthält ca. 11.000 Städte, Gemeinden und Dörfer aus Deutschland, Österreich, der Schweiz, Liechtenstein und Luxemburg (Daten: GeoNames, CC BY 4.0, über das npm-Paket cities.json). `orte-mehrdeutig.txt` listet Ortsnamen, die auch normale Wörter sind („Sand“, „Wald“, „Regen“) – die zählen nur mit „aus …“, „Team …“ oder „von …“. Bundesländer, Kantone und Regionen (Bayern, NRW, Tirol, Ostsee …) stehen zusätzlich in `staedte.mjs`.
