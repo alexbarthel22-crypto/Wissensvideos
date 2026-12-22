@@ -16,6 +16,8 @@ import { QUIZ } from "../lib/quiz.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
 
 // Schlüssel gilt: der vom Beanspruchen (h) oder einer aus einer Anmeldung mit Name + PIN (hs, höchstens 5 Geräte)
+// 🧪 Testspieler: nur mit dem geheimen Code von Alex' Gerät (hier nur der SHA-256)
+const testOk = async d => (await sha(String(d.test || ""))) === "cd83e68f662ac07d487af405bd46f7fa90f75dd338ac4b4da95d441131ab07e7";
 const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includes(h)));
 // Angemeldet bleiben: Name + Schlüssel zusätzlich als HttpOnly-Cookie (nur der Server liest es). Leert der Browser seinen
 // Seitenspeicher (z. B. Safari nach 7 Tagen ohne Besuch), stellt die Seite die Anmeldung damit still wieder her – die PIN
@@ -772,6 +774,7 @@ export default async (req) => {
     // 🔑 Anmelden mit Name + Muschel-PIN (in jedem Browser); nach 5 falschen Versuchen 1 Stunde gesperrt
     const n = String(d.name || "").trim().toLowerCase().replace(/^@/, ""), pin = String(d.pin || "");
     if (!/^[a-z0-9._]{1,40}$/.test(n) || !/^\d{4}$/.test(pin)) return json({ ok: false, grund: "eingabe" });
+    if (n === "test.muschel" && !(await testOk(d))) return json({ ok: false, grund: "eingabe" });
     const c = JSON.parse((await store.get("c/" + n)) || "null");
     if (!c) return json({ ok: false, grund: "frei" });
     if (!c.pin) return json({ ok: false, grund: "keinepin" });
@@ -788,6 +791,7 @@ export default async (req) => {
   const nm = name.slice(1), heute = tag();
 
   if (act === "claim") {
+    if (nm === "test.muschel" && !(await testOk(d))) return json({ ok: false, grund: "eingabe" });
     if (nm === "echter.alex") return json({ ok: false, beansprucht: true });// Schöpfer: nicht beanspruchbar
     if (await store.get("c/" + nm)) return json({ ok: false, beansprucht: true });
     const pin = String(d.pin || "");
