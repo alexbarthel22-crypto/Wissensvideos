@@ -13,3 +13,6 @@
 - Niesen: selten (höchstens alle 15–20 Minuten), ein kurzes „Hatschi!“ zwischen zwei Ansagen. Schreibt danach (ca. 45 s) jemand „Gesundheit“ o. Ä., bedankt sie sich einmal mit Namen.
 - Gestrichen: Niesen mitten im Satz, Schluckauf beim Reden, Verzählen, „Melonen“-Versprecher.
 - Melone: alle 5–7 Minuten ein kompletter, flüssiger Satz. Die Melone liegt sichtbar neben ihr auf dem Tisch.
+
+## Quatschen (22.12.)
+Wie eine normale Streamerin: kommentieren, was gerade passiert, und lustige Lückenfüller. Melone kommt immer wieder vor. Keine Entweder-oder-Fragen, keine Umfragen; höchstens mal eine alberne Frage wie „Wann habt ihr eigentlich zuletzt Melone gegessen?“

@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 g';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 h';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -415,7 +415,7 @@ setInterval(() => {
     const art = arten[Math.floor(Math.random() * arten.length)], aktive = Object.values(S.spieler).filter(p => !p.gesperrt && jetzt - (p.zuletzt || 0) < 900000);
     const p = aktive[Math.floor(Math.random() * aktive.length)];
     if (art === 'hausParty' && !p) return;
-    sende({ typ: 'moment', art, id: p?.id, name: p?.name });
+    sende({ typ: 'moment', art, id: p?.id, name: p?.name }); momentNeu = { art, t: jetzt };
     const satzMoment = { ballon: 'Schaut mal … ein Heißluftballon über der Insel!', moewen: 'Da fliegt ein Möwenschwarm vorbei!', konfetti: 'Einfach so … Konfetti für alle!', muschelShow: 'Die große Muschel leuchtet … Lichtershow!', hausParty: p ? `Kleine Party bei ${sprechName(p)}!` : '', delfine: 'Delfine! … Seht ihr sie springen?', krabben: 'Die Krabben machen eine Parade!', blasen: 'Seifenblasen über der Insel!', drachen: 'Da fliegt ein Drachen!' }[art];
     // Überraschungsmomente nur sichtbar, ohne Ansage (spart Stimm-Guthaben)
   }
@@ -515,7 +515,7 @@ function belohne(p, n, extra) {
   gibMuscheln(p, n, 'event'); inKasse(n);                 // Mitspielen füllt die gemeinsame Kasse
 }
 const EV = macheEvents({
-  CFG, test: TEST, sende, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), spruch: (a, w) => satz(a, w), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
+  CFG, test: TEST, sende: e => { if (e.typ === 'eventEnde') danachBis = Date.now() + 17000; sende(e); }, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), spruch: (a, w) => satz(a, w), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
   spieler: id => S.spieler[id],
   stadt: n => S.staedte?.[n], staedte: () => Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock), stadtAus: t => stadtAus(t),
   turmWachsen: (n, um) => { const s = S.staedte?.[n]; if (s) { turmWachsen(s, um); turmFuehrung(); geaendert = true; } },
@@ -601,7 +601,8 @@ function geraeusch(text) {
 }
 // Fest eingeplant: Follower feiern (sofort), Melone, muscheltal.de und Folgen-Aufruf. Schiebt sich VOR den Kleinkram,
 // sonst kommt es bei vollem Chat nie dran. Nur Event-Ansagen (Prio 0) gehen vor.
-let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 40000, mitmachNr = 0, herzenStand = S.likesGesamt || 0;
+let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 40000, mitmachNr = 0, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
+var momentNeu = null;
 function einschieben() {
   const jetzt = Date.now(), vor = (text, ersatz = '') => warte.unshift({ text, prio: .5, t: jetzt, ersatz });
   if (warte[0]?.prio < 1) return;
@@ -614,7 +615,7 @@ function einschieben() {
   // Neue Zuschauer begrüßen und sagen, wie man mitspielt – mehrere zusammen, auch während Events (dann seltener)
   const rest = EV.laeuft() ? EV.restSek() : null;
   for (let i = begruessen.length - 1; i >= 0; i--) if (!begruessen[i].zurueck && S.spieler[begruessen[i].id]) begruessen.splice(i, 1);
-  const neue = begruessen.filter(b => !b.zurueck), abstand = warte.length ? 25 : EV.laeuft() ? (CFG.begruessungEventSek ?? 20) : (CFG.begruessungSek ?? 8);
+  const neue = begruessen.filter(b => !b.zurueck), abstand = warte.length ? 40 : EV.laeuft() ? (CFG.begruessungEventSek ?? 20) : (CFG.begruessungSek ?? 8);
   if (neue.length && jetzt - letzteNeuBegruessung > abstand * 1000 && (rest == null ? EV.naechstesIn() > 12 : rest > 17)) {
     letzteNeuBegruessung = jetzt; for (const b of neue) begruessen.splice(begruessen.indexOf(b), 1);
     const gruppe = neue.slice(-3), h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h >= 11 && h < 17 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
@@ -623,7 +624,10 @@ function einschieben() {
     return vor(!klar.length ? ohne : klar.length === 1 ? satz('begruessungHaus', { gruss, name: klar[0] }) : satz('begruessungHausMehrere', { gruss, namen: namenListe(klar) }), ohne);
   }
   // Mitten im Event einmal kräftig anfeuern
-  if (rest != null) { if (rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; vor(satz('plauschEvent')); } return; }
+  if (rest != null) { if (rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const f = festeSaetzeAus(['plauschEvent']).filter(t => !PLAUSCH.zuletzt.includes(t)), t = f.length ? zufallText(f) : satz('plauschEvent'); PLAUSCH.zuletzt = [t, ...PLAUSCH.zuletzt.filter(x => x !== t)].slice(0, 44); vor(t); } return; }
+  // Kommentieren, was gerade zu sehen ist (Ballon, Delfine …) und was eben los war
+  if (EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
+  if (danachBis && jetzt > danachBis - 14000) { const ok = jetzt < danachBis; danachBis = 0; if (ok) { letzteEinlage = jetzt; return vor(satz('eventDanach')); } }
   if (EV.naechstesIn() <= 14 || jetzt - letzteEinlage < 9000) return;
   // Herzen: spätestens alle 3 Minuten bedanken, wenn seitdem welche kamen (immer erst danach, nie als Aufruf)
   if (jetzt - letzterLikeDank > 180000 && (S.likesGesamt || 0) - herzenStand >= 25) { letzterLikeDank = letzteEinlage = jetzt; herzenStand = S.likesGesamt; return vor(satz('herzenDank')); }
@@ -632,10 +636,10 @@ function einschieben() {
     const q = Object.values(S.spieler).filter(p => !p.gesperrt && jetzt - (p.zuletzt || 0) < 240000 && klarname(p.name)), p = q[Math.floor(Math.random() * q.length)];
     return vor(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), satz('melone'));
   }
+  // Aktivität: etwa jede Minute ein „Schreibt Haus“, dazwischen labert Cappy (viel Melone, keine Umfragen)
+  if (jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (35 + Math.random() * 20) * 1000; letzteEinlage = jetzt; return vor(satz(mitmachNr++ % 3 ? 'laber' : 'hausAufruf')); }
   if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
-  // Aktivität: etwa jede Minute abwechselnd „Schreibt Haus“ und eine Frage an den Chat
-  if (jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (50 + Math.random() * 25) * 1000; letzteEinlage = jetzt; return vor(satz(mitmachNr++ % 2 ? 'chatFrage' : 'hausAufruf')); }
 }
 function weiter() {
   if (spricht) return;
@@ -995,7 +999,7 @@ const sparsam = t => { const k = kosten(t); return !k || (!/\d/.test(t) && k <= 
 function plaudern(gruppe) {
   const tag = new Date().toDateString(); if (PLAUSCH.tag !== tag) { PLAUSCH.tag = tag; PLAUSCH.neu = 0; }
   const r = EV.restSek(), s = EV.laeuft() ? (r > 12 ? r - 11 : r < 9 ? r : 0) : [30, 10].map(x => EV.naechstesIn() - x - 1).filter(x => x > 0).sort((a, b) => a - b)[0] ?? EV.naechstesIn() - 1;   // Sekunden bis zur nächsten festen Ansage
-  const alle = festeSaetzeAus([gruppe]).filter(t => dauerMs(t) < s * 1000), frisch = alle.filter(t => !PLAUSCH.zuletzt.includes(t));
+  const alle = festeSaetzeAus(gruppe === 'plausch' ? ['plausch', 'laber', 'laber'] : [gruppe]).filter(t => dauerMs(t) < s * 1000), frisch = alle.filter(t => !PLAUSCH.zuletzt.includes(t));
   if (!alle.length) { if (gruppe !== 'plauschKurz') plaudern('plauschKurz'); return; }
   const gespeichert = frisch.filter(t => !kosten(t)), neu = frisch.filter(t => kosten(t));
   const darfNeu = neu.length && PLAUSCH.neu < (CFG.stimme.plauschNeuProTag ?? 25) && LEDA.restGesamt() > 60;

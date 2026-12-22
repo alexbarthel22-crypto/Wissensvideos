@@ -99,7 +99,7 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
       const teile = st.filter(s => s.block === b), fehlt = teile.filter(s => !s.pcm); if (!fehlt.length) { out.push(...teile); continue; }
       const letzte = teile.at(-1), vor = teile[0];
       if (fehlt.length === 1 && fehlt[0] === letzte && letzte.name && teile.length === 2 && /,$/.test(vor.t)) { const voll = vor.t.replace(/,$/, '!'); let p = vor; if (da(voll)) try { p = { ...vor, t: voll, pcm: await holen(voll) }; } catch {} out.push(p); }
-      else if (teile.some(s => !s.name)) break;
+      else if (teile.some(s => !s.name)) { if (out.reduce((n, x) => n + x.t.length, 0) < 32) return []; break; }   // „Alle mal herschauen!“ allein bringt nichts
     }
     return out;
   }
