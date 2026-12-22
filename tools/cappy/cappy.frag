@@ -167,6 +167,7 @@ vec2 moebel(vec3 p){
  vec2 r=vec2(1e3,0.);if(uSitz<.5)return r;
  vec3 q=thP(p);q.z*=1.35;r=mm(r,vec2(muschelD(q)*3.85*.5,20.));
  r=mm(r,vec2(box(p-vec3(1.,.58,1.62),vec3(3.4,.11,.66),.05),22.));
+ r=mm(r,vec2(ell(p-vec3(-1.00,1.04,1.50),vec3(.25,.20,.22)),25.));r=mm(r,vec2(cap(p,vec3(-1.00,1.225,1.50),vec3(-1.05,1.295,1.52),.018,.013),16.));
  // Mikro
  vec3 ax=normalize(MB-MA);float l=dot(p-MA,ax);float rr=length(p-MA-ax*l);
  r=mm(r,vec2(cap(p,MA,MA+ax*.10,.125,.12),23.));
@@ -213,7 +214,7 @@ vec3 fellFarbe(vec3 b,vec3 h,vec3 n){
  return c;}
 vec3 raum(vec2 fc){
  vec2 uv=(fc-.5*uRes)/uRes.x*uCam.w;vec3 ziel=vec3(uCam.z,uCam.y,0.),ro=ziel+vec3(0.,.95,13.);vec3 fw=normalize(ziel-ro),rt=normalize(cross(fw,vec3(0,1,0))),up=cross(rt,fw),rd=normalize(fw*13.+rt*uv.x+up*uv.y);
- float t=(-2.6-ro.z)/rd.z;vec2 w=(ro+rd*t).xy; // Wand
+ float t=(-2.6-ro.z)/rd.z;vec2 w=(ro+rd*t).xy;w=(w-vec2(uCam.z,uCam.y))*(5./uCam.w)+vec2(1.27,2.12); // Wand
  // Schuppenmuster-Schallpaneele
  vec2 g=w*vec2(1.7,2.6);vec3 c=vec3(0);float tief=0.;float bd=1e3;vec2 zl=vec2(0);
  for(int k=0;k<3;k++){float ry=floor(g.y)+float(k)-0.;float ox=mod(ry,2.)*.5;float cx=floor(g.x-ox)+.5+ox;vec2 d=vec2(g.x-cx,(g.y-ry)*.62);float r=length(d);if(r<.62&&bd>9.){bd=r;zl=vec2(cx,ry);}}
@@ -224,7 +225,7 @@ vec3 raum(vec2 fc){
  c+=vec3(.05,.55,.62)*exp(-length((w-vec2(-1.2,1.3))*vec2(.8,.8))*1.1)*.75+vec3(.62,.12,.42)*exp(-length(w-vec2(3.2,1.4))*.9)*.6;
  // Regal links oben mit Melone, Kokosnuss, Perle, Pflanze
  float rg=max(abs(w.x+.62)-.86,abs(w.y-2.78)-.035);c=mix(c,c*.45,smoothstep(.22,.0,max(abs(w.x+.62)-.86,abs(w.y-2.68)-.05)));c=mix(c,vec3(.52,.33,.19),smoothstep(.01,.0,rg));
- vec2 m=(w-vec2(-.95,3.05))/vec2(.29,.235);float r2=dot(m,m);if(r2<1.){float z=sqrt(1.-r2);vec3 n=normalize(vec3(m,z));float st=smoothstep(-.1,.3,sin(asin(clamp(m.x/max(.05,sqrt(1.-m.y*m.y)),-1.,1.))*6.5+1.3*noise(vec3(m*3.,1.))));c=mix(vec3(.45,.74,.30),vec3(.09,.33,.15),st)*(.25+.95*max(0.,dot(n,normalize(vec3(-.4,.7,.6)))))+vec3(.9,.25,.6)*pow(max(0.,n.y),4.)*.25;}
+ vec2 m=(w-vec2(-.95,3.05))/vec2(.29,.235);float r2=dot(m,m);if(false){float z=sqrt(1.-r2);vec3 n=normalize(vec3(m,z));float st=smoothstep(-.1,.3,sin(asin(clamp(m.x/max(.05,sqrt(1.-m.y*m.y)),-1.,1.))*6.5+1.3*noise(vec3(m*3.,1.))));c=mix(vec3(.45,.74,.30),vec3(.09,.33,.15),st)*(.25+.95*max(0.,dot(n,normalize(vec3(-.4,.7,.6)))))+vec3(.9,.25,.6)*pow(max(0.,n.y),4.)*.25;}
  m=(w-vec2(-.33,2.93))/.12;r2=dot(m,m);if(r2<1.){vec3 n=vec3(m,sqrt(1.-r2));c=vec3(.92,.86,.90)*(.35+.8*max(0.,dot(n,normalize(vec3(-.4,.7,.6)))));}
  // Neon-Muschel und Welle rechts oben
  vec2 q=w-vec2(2.55,2.98);float aw=atan(q.x,q.y+.22),rl=length(q+vec2(0,.22));float ra=.60+.03*cos(aw*14.);float d=1e3;if(abs(aw)<1.02){d=abs(rl-ra);for(int i=-2;i<=2;i++)d=min(d,max(abs(aw-float(i)*.41)*rl,max(rl-ra,.10-rl)));}
@@ -294,6 +295,7 @@ vec4 render(vec2 fc){
     vec3 al=mix(d1,d2,.5+.5*cos(aw*15.));al=mix(al,al*vec3(.80,.62,.66),.5*smoothstep(.55,1.,.5+.5*sin(rl*62.))*smoothstep(.1,.2,rl));al=mix(al,vec3(1.,.95,.90),smoothstep(.27,.34,rl)*.55);
     c=licht(al,n,v,a,sh,.3)+himmel(rf)*(.10+.4*fr)+vec3(.10,.03,.12)*(.5+.5*sin(rl*20.+n.x*6.))*fr*3.;}
   else if(id==20){vec3 q=thP(p);float aw=atan(q.x,q.y+.17),rl=length(vec2(q.x,q.y+.17));vec3 al=mix(vec3(.72,.17,.42),vec3(.98,.55,.68),.5+.5*cos(aw*15.));al=mix(al,vec3(1.,.82,.62),smoothstep(.300,.325,rl));c=licht(al,n,v,a,sh,.4)*.80+himmel(rf)*.03*fr;}
+  else if(id==25){vec3 q=(p-vec3(-1.00,1.04,1.50))/vec3(.25,.20,.22);float st=smoothstep(-.05,.35,sin(atan(q.x,q.z)*8.+1.8*noise(q*3.)));c=licht(mix(vec3(.46,.74,.30),vec3(.10,.35,.15),st),n,v,a,sh,.3)+himmel(rf)*(.05+.35*fr);}
   else if(id==22){float g=noise(vec3(p.x*1.2,p.y*9.,p.z*14.))*.6+noise(vec3(p.x*4.,p.y*20.,p.z*55.))*.4;c=licht(mix(vec3(.55,.36,.22),vec3(.80,.58,.38),g),n,v,a,sh,.2)+himmel(rf)*(.04+.35*fr);}
   else if(id==23){vec3 ax=normalize(MB-MA);vec3 u1=normalize(cross(ax,vec3(0,1,0))),u2=cross(ax,u1);vec3 d=normalize(p-MA);vec2 g=vec2(atan(dot(d,u1),dot(d,u2))*9.,dot(d,ax)*13.);float k=smoothstep(.25,.6,max(abs(sin(g.x*1.57)),abs(sin(g.y*1.57))));vec3 m=mix(vec3(.05),vec3(.80,.78,.80),k);c=licht(m*.8,n,v,a,sh,.2)+himmel(rf)*.22*k;}
   else if(id==24){c=licht(vec3(.10,.62,.60),n,v,a,sh,.2)+himmel(rf)*(.10+.4*fr);}

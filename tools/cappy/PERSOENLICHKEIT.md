@@ -7,3 +7,5 @@
 - Wortschatz: safe, wild, stabil, lowkey, Aura, W, lass kochen, das crazy. Nicht: Digga in jedem Satz, beleidigende oder sexuelle Wörter.
 - Regeln bleiben: nie „Like“, keine Belohnung für Folgen/Geschenke.
 - Kulisse: Streaming-Studio (Muschel-Sessel, Mikro am Schwenkarm, Muschel-Kopfhörer, Neon-Muschel, Melone im Regal). Nur Oberkörper am Tisch, Text auf Bildschirm neben ihr.
+- Aufteilung (wie Referenzvideo): Moderation bis y 592, Holzleiste 592–650 (Hinweis + Countdown), Fähnchen darunter (Pause: Top 3, Quiz: A/B/C). Rest gehört dem Spiel. Gesicht und Text ab y ca. 270 (TikTok-Anzeigen).
+- Kleine Macken (etwa alle 2–3 Minuten eine, nie zweimal dieselbe hintereinander, nie während Fragen/Erklärungen): Niesen, Schluckauf, Mini-Nickerchen, Gähnen, Kauen, Brille rutscht, „Melonen“-Versprecher. Melone sagt sie weiter alle 5–7 Minuten; die Melone liegt sichtbar neben ihr auf dem Tisch.
