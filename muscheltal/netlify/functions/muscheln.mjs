@@ -773,7 +773,7 @@ export default async (req) => {
   if (nm === "test.muschel" && ((d.an && String(d.an).toLowerCase().replace(/^@/, "") !== nm) || d.duell)) return json({ ok: false, grund: "test" });
   // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Namensschild „Erster Morgen“ (nicht kaufbar) + 10 Muschel-Taler
   const startPfad = async () => {
-    if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00"))) return null;
+    if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00")) && !["buddiesmum91"].includes(nm)) return null;// Ausnahmen: bekommen ihn trotz früherer Verknüpfung
     const B = await buch(store, nm); if (B.some(e => e.art === "starter")) return null;
     const [f, m] = await Promise.all([liste(store, "x/fisch/" + nm + "/"), liste(store, "x/spielt/" + nm + "/")]);
     return [f.length > 0, m.length > 0, B.some(e => e.art === "quest"), B.some(e => e.art === "giessen"), new Set(B.filter(e => e.art === "login").map(e => e.id.slice(0, 10))).size > 1];
