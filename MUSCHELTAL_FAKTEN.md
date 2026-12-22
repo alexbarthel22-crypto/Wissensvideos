@@ -1313,3 +1313,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **22.12.: Neue Browser-Erfolge immer in ALLEN DREI Listen eintragen:** ERF_SV (vorlage.html), ERF_CLIENT (muscheln.mjs), ERLAUBT (erfolge.mjs). Bei DELFIN, SCHMETTER, TINTE fehlte die letzte → für andere unsichtbar; behoben, Verdientes wird beim nächsten Login nachgetragen.
 - **22.12.: Sternschnuppen nur noch 1–2 zufällige Nächte pro Woche** (19–6 Uhr, `sternNacht(datum)` – gleiche Formel in vorlage.html und muscheln.mjs), steht nur dann in „Wetter & Himmel“.
 - **22.12.: Sticker-Album:** Ort oben, Tag/Uhrzeit darunter (`stkOrt`, `STKEV`); Texte schrumpfen und brechen notfalls um – nie überlappen oder abschneiden.
+- **23.12.: Tiefsee-Besuch (TINTE)** gibt es fest 20–24 Uhr (nicht mehr nach Dunkelheit), 1× pro Stunde ca. 25 s.
