@@ -100,9 +100,12 @@ const palNow=p=>atPal(p)&&!!p.p;
 // Bürgermeisterin + Palast-Leitung spazieren tagsüber über den Muschelplatz (Wegpunkte auf freien Platzflächen)
 const PALW={};let PALPTS=null;
 function palPts(){if(PALPTS)return PALPTS;PALPTS=[];for(let r=48;r<MAIN.plaza-14;r+=10)for(let a=0;a<TAU;a+=.22){const x=Math.cos(a)*r,y=Math.sin(a)*r*.92;if(y<20*PAL_S)continue;if(canWalk(x,y)&&canWalk(x,y+3))PALPTS.push([x,y]);}return PALPTS;}
+/* 22.12.: Pfauen halten bei Quiz und Konzert Abstand zur Bühne samt Publikum */
+function pfauWeg(p,x,y){if(p.name[0]!=='#')return false;const tm=termin();if(tm!=='quiz'&&tm!=='konzert')return false;const b=terminPlaetze().buehne;return !!b&&Math.abs(x-b.x)<38&&y>b.y-30&&y<b.y+36;}
 function palWalk(p){const P=palPts();let w=PALW[p.name];if(!w){const i=(hash(p.nr,801)*P.length)|0;w=PALW[p.name]={x:P[i][0],y:P[i][1],t:null,pause:1+hash(p.nr,802)*3,last:T,dir:1,vert:false,n:0};}
+ if(pfauWeg(p,w.x,w.y)){const f=P.filter(q=>!pfauWeg(p,q[0],q[1]));if(f.length){const q=f[(hash(p.nr,804)*f.length)|0];w.x=q[0];w.y=q[1];w.t=null;w.pause=2;}}
  let dt=T-w.last;w.last=T;if(!(dt>0)||dt>.3)dt=.033;if(w.pause>0){w.pause-=dt;return w;}
- if(!w.t){for(let k=0;k<12;k++){const c2=P[(hash(p.nr*31+w.n++,803)*P.length)|0],d=Math.hypot(c2[0]-w.x,c2[1]-w.y);if(d<12||d>70)continue;let ok=true;for(let u=.04;u<1;u+=.04)if(!canWalk(w.x+(c2[0]-w.x)*u,w.y+(c2[1]-w.y)*u)){ok=false;break;}if(ok){w.t=c2;break;}}if(!w.t){w.pause=1;return w;}}
+ if(!w.t){for(let k=0;k<12;k++){const c2=P[(hash(p.nr*31+w.n++,803)*P.length)|0],d=Math.hypot(c2[0]-w.x,c2[1]-w.y);if(d<12||d>70)continue;let ok=true;for(let u=.04;u<1;u+=.04)if(!canWalk(w.x+(c2[0]-w.x)*u,w.y+(c2[1]-w.y)*u)||pfauWeg(p,w.x+(c2[0]-w.x)*u,w.y+(c2[1]-w.y)*u)){ok=false;break;}if(ok){w.t=c2;break;}}if(!w.t){w.pause=1;return w;}}
  const dx=w.t[0]-w.x,dy=w.t[1]-w.y,d=Math.hypot(dx,dy),sp=GV*dt;w.vert=Math.abs(dy)>Math.abs(dx);w.dir=w.vert?(dy>0?1:-1):(dx>=0?1:-1);if(d<=sp){w.x=w.t[0];w.y=w.t[1];w.t=null;w.pause=2+hash(p.nr,w.n)*4;}else{w.x+=dx/d*sp;w.y+=dy/d*sp;}return w;}
 const palX=p=>isMayor(p)?0:(12+8*(PEOPLE.filter(q=>q.ort==='Muschelpalast'&&!isMayor(q)).indexOf(p)))*PAL_S;
 const ACAI_X=[-6,-13,1,-19];const KIO=g=>!!g&&(g.typ==='acai'||g.typ==='baeckerei'||g.typ==='nagel');// Plätze des Açaí-Teams hinter der Theke
@@ -3349,7 +3352,7 @@ function advTap(wx,wy){if(!ADV.open||!advSicht(ADV.x,ADV.y,ADV.RW+60))return fal
 const advSicht=(x,y,r)=>Math.abs(x-cam.x)<W/2/cam.z+r&&Math.abs(y-cam.y)<H/2/cam.z+r;
 // versteckter Lebkuchenmann (klein, zwischen den Zuckerstangen)
 // 🎄 1.12.: mehr Details (Weihnachtsmarkt, Zuckerstangen-Tor, Laternen mit Lichterketten, Karussell, Schlitten, Briefkasten, Schneemänner, Nordlicht) + Geschenk unter dem Baum
-const ADVLAT=[[10,34],[-10,34],[10,74],[-10,64],[-10,96],[22,134],[-22,134],[-40,6],[-72,2],[40,30],[-30,-32],[-60,-58],[10,-44],[-10,-44]];
+const ADVLAT=[[10,34],[-10,34],[10,74],[-10,64],[-10,96],[22,134],[-22,134],[-40,6],[-72,2],[40,30],[-30,-32],[-60,-58],...(SILV?[]:[[10,-44],[-10,-44]])];/* Silvester: diese zwei stünden vor „PROSIT NEUJAHR!“ */
 const ADVBUD=[[22,56,'GLÜHPUNSCH','#c0262d'],[22,108,'HEISSER KAKAO','#2f8a4a']];
 const ADVKAR=[40,-46],ADVSL=[84,-103]/* 3.12.: weiter rechts – Rentiere standen sonst vor/in der Werkstatt */,ADVSM=[[30,18],[54,-12],[-52,36]],ADVBK=[-28,24],ADVTOR=142;
 /* Text passend in eine Box: füllt ca. 80 % der Breite, nie bis an den Rand */
@@ -3426,7 +3429,7 @@ function advMehr0(c){const nl=nightLevel(),TW=TAU;
  // Weihnachtsmarkt-Buden (1.12.: Holzbretter, Verkaufsfenster mit Tassen + Topf, Theke, Lichterkette, Schnee auf dem Dach, Stern, Kränze, Fässchen)
  for(const [bx,by,nm,col] of ADVBUD)advBude(c,bx,by,nm,col);
  // Briefkasten für Wunschzettel
- {const [x,y]=ADVBK;c.fillStyle='#2a1b12';c.fillRect(x-.3,y-4,.6,4);c.fillStyle='#c0262d';c.beginPath();c.roundRect(x-2.2,y-8,4.4,4.4,[2,2,0,0]);c.fill();c.fillStyle='#ffd23f';c.fillRect(x-1.4,y-6.4,2.8,.5);c.fillStyle='#fff';c.font='900 2px '+FONT;c.textAlign='center';c.fillText('✉ WÜNSCHE',x,y-9);}
+ {const [x,y]=ADVBK;c.fillStyle='#2a1b12';c.fillRect(x-.3,y-4,.6,4);c.fillStyle='#c0262d';c.beginPath();c.roundRect(x-2.2,y-8,4.4,4.4,[2,2,0,0]);c.fill();c.fillStyle='#ffd23f';c.fillRect(x-1.4,y-6.4,2.8,.5);c.fillStyle='#c0262d';c.font='900 2px '+FONT;c.textAlign='center';c.fillText('✉ WÜNSCHE',x,y-9);}
  // weitere Schneemänner
  for(const [x,y] of ADVSM.slice(1))advSchneemann(c,x,y,.9);
  // Schlitten des Weihnachtsmanns mit Rentieren neben der Werkstatt
@@ -3490,7 +3493,7 @@ function advMehr20(c){const TW=TAU,nl=nightLevel();
  // Geschenkeberg
  {const [x,y]=ADVBERG;const G=[[-7,0,6,5,'#e8433c','#ffd23f'],[0,0,6,6,'#2fb3a0','#fff'],[6,0,5,4,'#9b6bff','#ffd23f'],[-4,-5,5,4,'#ffd23f','#e8433c'],[2,-6,5,5,'#ff8ad8','#fff'],[-1,-10,4,4,'#3fa0e8','#ffd23f']];for(const [dx,dy,w,h,col,rb] of G){c.fillStyle=col;c.fillRect(x+dx-w/2,y+dy-h,w,h);c.fillStyle=rb;c.fillRect(x+dx-.3,y+dy-h,.6,h);c.fillRect(x+dx-w/2,y+dy-h/2-.3,w,.6);}c.fillStyle='#ffd23f';c.beginPath();c.ellipse(x-1.6,y-14.6,1.4,.8,-.5,0,TW);c.ellipse(x-.4,y-14.6,1.4,.8,.5,0,TW);c.fill();}
  // Bank mit Decke und Kakao
- {const [x,y]=ADVBANK;c.fillStyle='#7a4a24';c.fillRect(x-7,y-3,14,1.6);c.fillRect(x-7,y-7,14,1.2);c.fillRect(x-6,y-1.4,1,2);c.fillRect(x+5,y-1.4,1,2);c.fillStyle='#c0262d';c.fillRect(x-3,y-3.4,6,2);c.fillStyle='#fff';for(let k=0;k<3;k++)c.fillRect(x-3+k*2.2,y-3.4,.8,2);c.fillStyle='#fff';c.fillRect(x+3.6,y-4.8,1.4,1.4);c.fillStyle='#8a4f22';c.fillRect(x+3.8,y-4.8,1,.4);}
+ {const [x,y]=ADVBANK;c.fillStyle='#7a4a24';for(const d of[-5.6,4.6])c.fillRect(x+d,y-7,1,5);/* Pfosten halten die Lehne */c.fillRect(x-7,y-3,14,1.6);c.fillRect(x-7,y-7,14,1.2);c.fillRect(x-6,y-1.4,1,2);c.fillRect(x+5,y-1.4,1,2);c.fillStyle='#c0262d';c.fillRect(x-3,y-3.4,6,2);c.fillStyle='#fff';for(let k=0;k<3;k++)c.fillRect(x-3+k*2.2,y-3.4,.8,2);c.fillStyle='#fff';c.fillRect(x+3.6,y-4.8,1.4,1.4);c.fillStyle='#8a4f22';c.fillRect(x+3.8,y-4.8,1,.4);}
  // Feuerstelle (Steine + Holz) und Pyramide (Sockel)
  {const [x,y]=ADVFEU;c.fillStyle='#8a8a9a';for(let k=0;k<9;k++){const a=k/9*TW;c.beginPath();c.arc(x+Math.cos(a)*4.6,y+Math.sin(a)*2.4,1,0,TW);c.fill();}c.fillStyle='#6b3f1d';c.fillRect(x-3,y-.6,6,1.2);c.fillRect(x-.6,y-2,1.2,3);for(const s2 of[-1,1]){c.fillStyle='#7a4a24';c.fillRect(x+s2*10-4,y-1,8,1.6);}c.font='900 3px '+FONT;c.textAlign='center';c.fillStyle='#c0262d';c.fillText('🔥 MARSHMALLOWS',x,y+7);}
  {const [x,y]=ADVPYR;c.fillStyle='#8a4f22';c.beginPath();c.ellipse(x,y,6,2,0,0,TW);c.fill();}
@@ -3833,9 +3836,9 @@ const TERMTXT={palastfest:'🎉 Jetzt: Palast-Fest am Muschelpalast'+((I.palastf
 // freie Flächen auf dem Muschelplatz (einmal berechnet, ohne die Termin-Sperren)
 let TPL=null,TPLC=false;
 function terminPlaetze(){if(TPL)return TPL;TPLC=true;const v=MAIN,R=v.plaza-8,free=(cx,cy,w,h)=>{for(let x=cx-w/2;x<=cx+w/2+.1;x+=2)for(let y=cy-h/2;y<=cy+h/2+.1;y+=2){if(Math.hypot(x-v.x,(y-v.y)/.92)>R||!canWalk(x,y))return false;}return true;};
- const such=(tx,ty,w,h,weg)=>{let best=null;for(let gx=-R;gx<=R;gx+=3)for(let gy=-R;gy<=R;gy+=3){const cx=v.x+gx,cy=v.y+gy;if(weg.some(o=>Math.abs(o.x-cx)<(o.w+w)/2+4&&Math.abs(o.y-cy)<(o.h+h)/2+4))continue;if(!free(cx,cy,w,h))continue;const d=Math.hypot(cx-tx,cy-ty);if(!best||d<best.d)best={x:cx,y:cy,w,h,d};}return best;};
+ const such=(tx,ty,w,h,weg,hoch)=>{let best=null;for(let gx=-R;gx<=R;gx+=3)for(let gy=-R;gy<=R;gy+=3){const cx=v.x+gx,cy=v.y+gy;if(weg.some(o=>Math.abs(o.x-cx)<(o.w+w)/2+4&&Math.abs(o.y-cy)<(o.h+h)/2+4))continue;if(!free(cx,cy,w,h)||(hoch&&!free(cx,cy-hoch/2,w,h+hoch)))continue;const d=Math.hypot(cx-tx,cy-ty);if(!best||d<best.d)best={x:cx,y:cy,w,h,d};}return best;};
  const buehne=such(v.x,v.y+v.plaza*.5,30,12,[]),st=[],W=[buehne].filter(Boolean);
- for(const a of[.35,.75,1.15,1.95,2.35,2.75]){const s=such(v.x+Math.cos(a)*v.plaza*.62,v.y+Math.sin(a)*v.plaza*.62,11,6,W.concat(st));if(s)st.push(s);}
+ for(const a of[.35,.75,1.15,1.95,2.35,2.75]){const s=such(v.x+Math.cos(a)*v.plaza*.62,v.y+Math.sin(a)*v.plaza*.62,13,6,W.concat(st),13)/* hoch: auch hinter dem Stand (Dach) kein Brunnen/Beet */;if(s)st.push(s);}
  TPLC=false;TPL={buehne,st};return TPL;}
 function terminSperre(x,y){if(TPLC)return false;const tm=termin();if(tm!=='flohmarkt'&&tm!=='konzert'&&tm!=='wochenmarkt')return false;const P=terminPlaetze(),L=tm==='konzert'?[P.buehne]:P.st;for(const o of L)if(o&&Math.abs(x-o.x)<o.w/2+1&&y>o.y-o.h/2-1&&y<o.y+o.h/2+2.5)return true;return false;}
 const FLOH=[['📚','BÜCHER','#3f8fe0',['📕','📗','📘','📙']],['🧸','SPIELZEUG','#ff6fa3',['🧸','🪀','🎲','🪁']],['🎸','PLATTEN','#2a2a32',['💿','📀','🎸','📻']],['🪴','PFLANZEN','#3f9b45',['🪴','🌵','🌷','🌿']],['👒','HÜTE','#f4a51c',['👒','🧢','🎩','🕶️']],['🐚','SCHMUCK','#9b5de5',['🐚','💍','📿','🦪']]];
@@ -3912,7 +3915,7 @@ function evTurnier(c,t){const X=KGAME.cx,Y=KGAME.cy;c.save();c.translate(X,Y);
  const arena=(x,y,rx,ry)=>{const pu=.5+.5*Math.sin(t*2.4);c.save();c.globalCompositeOperation='lighter';c.lineWidth=.9;c.strokeStyle='rgba(60,230,255,'+(.45+.3*pu)+')';c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.stroke();c.strokeStyle='rgba(255,60,190,'+(.4+.3*(1-pu))+')';c.beginPath();c.ellipse(x,y,rx-1.6,ry-.9,0,0,TAU);c.stroke();c.restore();};arena(0,17,19,7.5);
  c.fillStyle='#ffd23f';c.beginPath();c.moveTo(-3.2,10);c.lineTo(3.2,10);c.lineTo(2,16);c.lineTo(-2,16);c.closePath();c.fill();c.strokeStyle='#2a1b12';c.lineWidth=.3;c.stroke();c.fillRect(-.6,16,1.2,2);c.fillRect(-2.4,18,4.8,1.2);evGesicht(c,0,12.6,3);for(const sx of[-1,1]){c.strokeStyle='#ffd23f';c.lineWidth=.7;c.beginPath();c.arc(sx*3.4,12,1.6,sx>0?-Math.PI/2:Math.PI/2,sx>0?Math.PI/2:-Math.PI/2,sx<0);c.stroke();}for(let k=0;k<5;k++){const a=t*1.5+k*1.25;c.fillStyle='rgba(255,240,150,.9)';c.fillRect(Math.cos(a)*6.5-.3,13+Math.sin(a)*3.4-.3,.7,.7);}c.textAlign='center';
  evWimpel(c,-44,2,44,2,22,4,['#ff3dbe','#3fe0ff','#ffd23f','#7aff6a','#ffffff'],t);evWimpel(c,-44,8,44,8,22,3,['#7aff6a','#ff3dbe','#3fe0ff','#ffd23f'],t+1);
- c.fillStyle='rgba(20,10,40,.9)';c.beginPath();c.roundRect(-13,-1,26,5.4,1.2);c.fill();c.strokeStyle='#ff3dbe';c.lineWidth=.35;c.stroke();c.fillStyle='#fff';c.font='900 2.5px '+FONT;c.fillText('GAME-LAGOON-TURNIER',0,2.5);
+ c.fillStyle='rgba(20,10,40,.9)';c.beginPath();c.roundRect(-18,-24.4,36,4.7,1.2);c.fill();c.strokeStyle='#ff3dbe';c.lineWidth=.35;c.stroke();c.fillStyle='#fff';c.font='900 2.5px '+FONT;c.fillText('GAME-LAGOON-TURNIER',0,-21.2);/* 22.12.: über der Tür – dort verdecken es keine Zuschauer */
  for(const sx of[-1,1]){const x=sx*38,y=22;c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(x,y+3,4,1.4,0,0,TAU);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.moveTo(x-1.6,y-3);c.lineTo(x+1.6,y-3);c.lineTo(x+1,y);c.lineTo(x-1,y);c.closePath();c.fill();c.fillRect(x-.3,y,.6,1.4);c.fillRect(x-1.2,y+1.4,2.4,.6);evGlow(c,x,y-1,6,'255,230,120',.35+.15*Math.sin(t*3));}
  for(let k=0;k<6;k++){const ph=(t*.1+hash(k,81))%1;c.fillStyle=['#ff3dbe','#3fe0ff','#ffd23f','#7aff6a'][k%4];c.beginPath();c.arc(-30+hash(k,82)*60,26-ph*26,.5,0,TAU);c.fill();}
  evKonfetti(c,88,60,t,26,['#ff3dbe','#3fe0ff','#ffd23f','#7aff6a']);c.restore();}
