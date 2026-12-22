@@ -80,6 +80,19 @@ float muschelD(vec3 m){float aw=atan(m.x,m.y+.17),rl=length(vec2(m.x,m.y+.17));f
 vec3 ohrP(vec3 h){vec3 a=vec3(abs(h.x),h.yz)-vec3(.60,.05,-.02);a.xz=R(-.38)*a.xz;return a;} // x nach aussen
 vec3 muP(vec3 h){vec3 a=ohrP(h);return vec3(-a.z,a.y+.02,a.x-.085)/1.0;}
 vec3 huP(vec3 h){vec3 q=h-vec3(-.01,.365,-.12);q.xy=R(-.15)*q.xy;q.yz=R(.16)*q.yz;return q;}
+// Muschelkette: liegt auf dem Fell, Faecher zeigen nach unten, vorne die groesste
+const float KN=17.;
+vec4 kettM(vec3 b,float ko){float w=atan(b.x,b.z-.45),sl=6.2831853/KN,ix=floor(w/sl+.5),rad=max(.35,length(b.xz-vec2(0,.45)));float s=(w-ix*sl)*rad;float gr=mix(.36,.30,smoothstep(1.,6.,abs(ix)));
+ return vec4(s/gr,-(kettePl(b)/gr)-.17+.05,(ko-.115)/gr,ix);}
+vec3 kettG(vec3 b,float ko){float w=atan(b.x,b.z-.45),rad=length(b.xz-vec2(0,.45));return vec3(w*rad,-(kettePl(b))-.17*.80+.02,ko-.185)/.80;}
+vec2 muschelkette(vec3 b,float ko){
+ vec4 m=kettM(b,ko);float gr=mix(.36,.30,smoothstep(1.,6.,abs(m.w)));vec2 r=vec2(1e3,18.);
+ if(abs(m.w)>.5)r.x=muschelD(m.xyz)*gr*.55;
+ float w=atan(b.x,b.z-.45);if(abs(w)<.75)r.x=min(r.x,muschelD(kettG(b,ko))*.80*.5);
+ float sl=6.2831853/KN,rad=max(.35,length(b.xz-vec2(0,.45))),p=(fract(w/sl)-.5)*sl*rad;
+ float pe=length(vec3(p*1.25,kettePl(b)-.012,ko-.118))-.038;r=mm(r,vec2(pe*.8,6.));
+ float fa=length(vec2(kettePl(b)-.012,ko-.105))-.011;r=mm(r,vec2(fa*.8,19.));
+ return r;}
 vec3 huMuP(vec3 h){vec3 m=huP(h)-vec3(.245,.215,.485);m.xz=R(.46)*m.xz;m.yz=R(-.50)*m.yz;m.xy=R(.25)*m.xy;return m/.50;}
 vec2 zubehoer(vec3 b,vec3 h){
  vec2 r=vec2(1e3,0.);
@@ -94,6 +107,8 @@ vec2 zubehoer(vec3 b,vec3 h){
   vec3 q=huP(h);float e=ell(q,vec3(.57,.47,.59));float hu=max(max(e,-(e+.075)),-q.y);
   r=mm(r,vec2(hu*.9,q.y<.012?14.:13.)); vec3 hm=huMuP(h);r=mm(r,vec2(muschelD(hm)*.30,5.));r=mm(r,vec2((length(hm-vec3(0,-.145,.085))-.062)*.5,6.));
   r=mm(r,vec2(cap(q,vec3(0,.46,0),vec3(.05,.57,.0),.022,.016),16.)); r=mm(r,vec2(cap(q,vec3(.05,.57,0),vec3(.13,.585,.03),.016,.012),16.));
+ } else if(uAcc>3.5){
+  r=muschelkette(b,smin(rumpf(b),beine(b),.16));r.x=b.y>2.1?1e3:r.x;
  } else if(uAcc>2.5){
   vec3 q=h-vec3(.02,.60,-.05);q.xy=R(.10)*q.xy;q.xz=R(-.25)*q.xz; float sc=max(length(q.xy-vec2(0,.24))-.30,q.y-.24);float d=length(max(vec2(sc,abs(q.z)-.055),0.))+min(max(sc,abs(q.z)-.055),0.)-.012;r=vec2(d,17.);
  }
@@ -232,6 +247,12 @@ vec4 render(vec2 fc){
   } else if(id==3){float kn=noise(h*70.)*.5+noise(h*140.)*.5;c=licht(vec3(.105,.062,.050)*(.75+.5*kn),normalize(n+(kn-.5)*.25),v,a,sh,.3);c+=himmel(normalize(rf+(kn-.5)*.2))*(.045+.25*fr)*a;}
   else if(id==4){vec3 g=vec3(1.,.62,.17);float hl=dot(himmel(rf),vec3(.33));c=g*(.30+.52*hl*hl)*(.45+.55*a)*mix(.5,1.,sh)+g*g*.30*a+vec3(1.,.85,.5)*fr*.3;}
   else if(id==5){vec3 mq=uAcc>1.5?huMuP(h):uAcc>.5?muP(h):b-vec3(0,.70,1.035);float aw=atan(mq.x,mq.y+.17),rl=length(vec2(mq.x,mq.y+.17));vec3 al=mix(vec3(.92,.22,.42),vec3(.98,.56,.64),.5+.5*cos(aw*15.));al=mix(al,vec3(1.,.80,.74),smoothstep(.16,.34,rl)*.35);c=licht(al,n,v,a,sh,.3)+himmel(rf)*(.06+.35*fr);}
+  else if(id==18){float ko=smin(rumpf(b),beine(b),.16);vec4 m4=kettM(b,ko);vec3 mg=kettG(b,ko);bool gross=muschelD(mg)<.03&&abs(mg.x)<.42;vec3 mq=gross?mg:m4.xyz;
+    float aw=atan(mq.x,mq.y+.17),rl=length(vec2(mq.x,mq.y+.17));float q=mod(abs(m4.w),3.);
+    vec3 d1=gross?vec3(.93,.30,.48):q<.5?vec3(.93,.30,.48):q<1.5?vec3(.90,.66,.50):vec3(.40,.70,.72),d2=gross?vec3(1.,.70,.74):q<.5?vec3(1.,.70,.74):q<1.5?vec3(1.,.92,.80):vec3(.78,.95,.92);
+    vec3 al=mix(d1,d2,.5+.5*cos(aw*15.));al=mix(al,al*vec3(.80,.62,.66),.5*smoothstep(.55,1.,.5+.5*sin(rl*62.))*smoothstep(.1,.2,rl));al=mix(al,vec3(1.,.95,.90),smoothstep(.27,.34,rl)*.55);
+    c=licht(al,n,v,a,sh,.3)+himmel(rf)*(.10+.4*fr)+vec3(.10,.03,.12)*(.5+.5*sin(rl*20.+n.x*6.))*fr*3.;}
+  else if(id==19){c=licht(vec3(.80,.66,.46),n,v,a,sh,.3);}
   else if(id==12){c=licht(vec3(.10,.62,.60),n,v,a,sh,.2)+himmel(rf)*(.06+.4*fr);}
   else if(id==13||id==14){vec3 q=huP(h);float e=ell(q,vec3(.57,.47,.59));
     if(id==14||q.y<.02){vec3 g=mix(vec3(.96,.25,.30),vec3(.93,.95,.78),smoothstep(-.052,-.034,e));g=mix(g,vec3(.16,.42,.17),smoothstep(-.016,-.006,e));c=licht(g,n,v,a,sh,.3);}
