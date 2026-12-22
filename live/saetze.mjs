@@ -355,6 +355,14 @@ const SAETZE = {
     '{gruss}, {namen}! … Ein Wort reicht: Haus. Und schon wohnt ihr hier.',
     'Hey, {namen}! … Wer mitbauen will, schreibt einfach Haus!',
   ],
+  begruessungSchnell: [
+    'Willkommen, {namen}! … Schön, dass ihr da seid!',
+    'Hey, {namen}!',
+    '{gruss}, {namen}!',
+    'Hallöchen, {namen}! … Schön, dass ihr da seid!',
+    'Kommt rein, {namen}!',
+    'Hallo, {namen}!',
+  ],
   begruessungHausOhneMehrere: [
     '{gruss} an alle Neuen! … Schreibt Haus und ihr seid dabei!',
     'Hey, da kommen ja richtig viele! … Schreibt einfach Haus, dann bekommt jeder sein eigenes.',

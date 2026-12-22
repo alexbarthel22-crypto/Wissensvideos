@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 q';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 r';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -619,6 +619,9 @@ function geraeusch(text) {
 // sonst kommt es bei vollem Chat nie dran. Nur Event-Ansagen (Prio 0) gehen vor.
 let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 40000, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
 var momentNeu = null;
+let schnellFolge = 0;
+// Wartet gerade echte Interaktion? Dann haben Fakten, Witze und Plaudern Pause.
+const jemandWartet = () => followDank.length > 0 || begruessen.some(b => !b.zurueck && !S.spieler[b.id]);
 function einschieben() {
   const jetzt = Date.now(), vor = (text, ersatz = '') => warte.unshift({ text, prio: .5, t: jetzt, ersatz });
   if (warte[0]?.prio < 1) return;
@@ -628,21 +631,27 @@ function einschieben() {
     if (CFG.shelly !== false && jetzt - mjuepZeit > 20000) { mjuepZeit = jetzt; warte.unshift({ text: 'Mjüp-mjüp!', prio: .5, t: jetzt - 1, geraeusch: true }); }
     return;
   }
-  // Neue Zuschauer begrüßen und sagen, wie man mitspielt – mehrere zusammen, auch während Events (dann seltener)
-  const rest = EV.laeuft() ? EV.restSek() : null;
-  for (let i = begruessen.length - 1; i >= 0; i--) if (!begruessen[i].zurueck && S.spieler[begruessen[i].id]) begruessen.splice(i, 1);
-  const neue = begruessen.filter(b => !b.zurueck), abstand = EV.laeuft() ? (CFG.begruessungEventSek ?? 20) : (CFG.begruessungSek ?? 8);
-  if (neue.length && jetzt - letzteNeuBegruessung > abstand * 1000 && (rest == null ? EV.naechstesIn() > 12 : rest > 17)) {
-    letzteNeuBegruessung = jetzt; for (const b of neue) begruessen.splice(begruessen.indexOf(b), 1);
-    const gruppe = neue.slice(-3), h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h >= 11 && h < 17 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
+  const rest = EV.laeuft() ? EV.restSek() : null, luft = rest == null ? EV.naechstesIn() > 7 : rest > 14;   // kurz vor einer festen Ansage nichts Langes mehr anfangen
+  for (let i = begruessen.length - 1; i >= 0; i--) { const b = begruessen[i]; if ((!b.zurueck && S.spieler[b.id]) || jetzt - b.t > 240000) begruessen.splice(i, 1); }   // spielt schon mit oder ist wohl längst weg
+  const neue = begruessen.filter(b => !b.zurueck);
+  // Danke an einzelne Zuschauer für ihre Herzen (zwischen den Begrüßungen, jede Person höchstens alle 5 Minuten)
+  if (luft && jetzt - letzterHerzDank > (rest == null ? 25000 : 40000)) { const n = herzDank(); if (n) { letzterLikeDank = jetzt; return vor(satz('danke', { name: n }), satz('dankeOhne')); } }
+  // Neue Zuschauer begrüßen: sofort, bei vielen in Vierergruppen direkt hintereinander, bis alle dran waren. Im Event bleibt dazwischen Platz fürs Spiel.
+  const abstand = rest == null || !warte.length ? 0 : neue.length >= 4 ? (CFG.begruessungEventAndrangSek ?? 9) : (CFG.begruessungEventSek ?? 20);
+  if (neue.length && luft && jetzt - letzteNeuBegruessung > abstand * 1000) {
+    letzteNeuBegruessung = jetzt; const gruppe = neue.slice(0, neue.length === 5 ? 3 : 4); for (const b of gruppe) begruessen.splice(begruessen.indexOf(b), 1);
+    const h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h >= 11 && h < 17 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
     sende({ typ: 'neuHallo', name: gruppe.map(b => b.anzeige).join(', '), gruss });
-    const klar = gruppe.map(b => b.name), ohne = satz(gruppe.length === 1 ? 'begruessungHausOhne' : 'begruessungHausOhneMehrere', { gruss });
-    return vor(!klar.length ? ohne : klar.length === 1 ? satz('begruessungHaus', { gruss, name: klar[0] }) : satz('begruessungHausMehrere', { gruss, namen: namenListe(klar) }), ohne);
+    const klar = gruppe.map(b => b.name), schnell = neue.length > 4 && ++schnellFolge % 3; if (neue.length <= 4) schnellFolge = 0;   // Andrang: „Schreibt Haus“ nur bei jeder dritten Gruppe, dafür mehr Namen
+    if (klar.length === 1) return vor(satz('begruessungHaus', { gruss, name: klar[0] }), satz('begruessungHausOhne', { gruss }));
+    return vor(satz(schnell ? 'begruessungSchnell' : 'begruessungHausMehrere', { gruss, namen: namenListe(klar) }), satz('begruessungHausOhneMehrere', { gruss }));
   }
-  // Danke an einzelne Zuschauer für ihre Herzen: vor allen Füllsätzen, auch im Event (dann seltener)
-  if (jetzt - letzterHerzDank > (rest == null ? 25000 : 45000) && (rest == null ? EV.naechstesIn() > 12 : rest > 17)) { const n = herzDank(); if (n) { letzterLikeDank = jetzt; return vor(satz('danke', { name: n }), satz('dankeOhne')); } }
+  // Bekannte Gesichter
+  if (rest == null && luft) { const i = begruessen.findIndex(b => b.zurueck); if (i >= 0) { const b = begruessen.splice(i, 1)[0]; return vor(b.besuche >= 3 && Math.random() < .5 ? satz('begruessungTreu', { name: b.name, besuche: b.besuche }) : satz('begruessungZurueck', { name: b.name })); } }
   // Mitten im Event einmal kräftig anfeuern
-  if (rest != null) { if (rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const t = fuellsatz(true); if (t) return vor(t); } return; }
+  if (rest != null) { if (!jemandWartet() && rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const t = fuellsatz(true); if (t) return vor(t); } return; }
+  // Ab hier nur noch Lückenfüller. Aufrufe (Folgen, muscheltal.de) dürfen bei Dauerandrang nach 2 Minuten Verspätung trotzdem kurz dazwischen.
+  if (jemandWartet() && !(EV.naechstesIn() > 14 && (jetzt > naechsteWerbung + 120000 || jetzt > naechsterFolgeAufruf + 120000))) return;
   // Kommentieren, was gerade zu sehen ist (Ballon, Delfine …) und was eben los war
   if (letzteFuellArt !== 'spass' && EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
   if (danachBis && jetzt > danachBis - 14000) { const ok = jetzt < danachBis; danachBis = 0; if (ok) { letzteEinlage = jetzt; return vor(satz('eventDanach')); } }
@@ -655,7 +664,7 @@ function einschieben() {
     return vor(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), satz('melone'));
   }
   // Aktivität: etwa jede Minute ein „Schreibt Haus“, dazwischen labert Cappy (viel Melone, keine Umfragen)
-  if (jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (35 + Math.random() * 20) * 1000; letzteEinlage = jetzt; return vor(satz(letzteFuellArt === 'spass' ? 'hausAufruf' : 'laber')); }
+  if (letzteFuellArt === 'spass' && jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (35 + Math.random() * 20) * 1000; letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
   if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
 }
@@ -669,7 +678,7 @@ function weiter() {
   if (spricht) return;
   einschieben();
   // Letzte Kontrolle direkt vor dem Sprechen: Wurde inzwischen ein Füllsatz dazwischengeschoben, fällt der wartende weg
-  while (warte.length && FUELL.has(warte[0].text) && FUELL.get(warte[0].text) === letzteFuellArt) warte.shift();
+  while (warte.length && FUELL.has(warte[0].text) && (FUELL.get(warte[0].text) === letzteFuellArt || (warte[0].prio >= 4 && jemandWartet()))) warte.shift();
   if (!warte.length) return;
   if (warte[0].geraeusch) { const w = warte.shift(); spricht = true; sprichtSeit = Date.now(); letzteAnsageZeit = Date.now(); return geraeusch(w.text); }
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
@@ -989,19 +998,7 @@ function moderiere() {
     plaudern(true);          // dazwischen anfeuern – kurz vor Schluss Platz für „Noch zehn Sekunden“
     return;
   }
-  // 3. Neue Zuschauer begrüßen (nur wenn kein Event moderiert werden muss)
-  // Nur wer einen Klarnamen hat (lara91554 → „Lara“), höchstens alle 30 s – sonst kommt der Dank erst bei der ersten Interaktion
-  // Neue ohne Zelt werden immer begrüßt (mit Tageszeit und „Schreib Haus“), Wiederkehrer nur mit Klarnamen
-  if (!EV.laeuft() && begruessen.length && Date.now() - letzteBegruessung > 15000) {
-    const b = begruessen.shift(); letzteBegruessung = Date.now();
-    if (!b.zurueck && !S.spieler[b.id]) {
-      const h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h < 17 && h >= 11 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
-      sende({ typ: 'neuHallo', name: b.anzeige, gruss });
-      return sag(satz('begruessungHaus', { gruss, name: b.name }), 4, satz('begruessungHausOhne', { gruss }));
-    }
-    if (b.zurueck) return sag(b.besuche >= 3 && Math.random() < .5 ? satz('begruessungTreu', { name: b.name, besuche: b.besuche }) : satz('begruessungZurueck', { name: b.name }), 4);
-    return sag(satz('begruessungEins', { name: b.name }), 4);
-  }
+  // 3. Begrüßungen: siehe einschieben()
   if (EV.laeuft()) return;
   // 3a. Cappys Macken – nur in Sprechpausen, nie im Event oder kurz davor: Melone alle 5–7 Minuten, Niesen selten
   if (CFG.shelly !== false && EV.naechstesIn() > 14) {
@@ -1028,7 +1025,7 @@ function fuellsatz(event) {
   const dran = letzteFuellArt === 'spass' ? info : letzteFuellArt === 'info' ? spass : Math.random() < .6 ? spass : info;
   return rotiere(frei(dran)) || (letzteFuellArt ? '' : rotiere(frei(dran === spass ? info : spass))) || (letzteFuellArt === 'kurz' ? '' : rotiere(frei(['plauschKurz'])));
 }
-function plaudern(event) { sag(fuellsatz(event), 4); }
+function plaudern(event) { if (!jemandWartet()) sag(fuellsatz(event), 4); }   // nur wenn wirklich nichts los ist
 // Rangliste beobachten: jede Änderung in den Top 5 ansagen (Neueinsteiger und Überholer; höchstens alle 12 s, wichtigste zuerst)
 let topVorher = null, topAnsage = 0;
 const PLATZ_WORT = ['eins', 'zwei', 'drei', 'vier', 'fünf'];
@@ -1072,7 +1069,7 @@ function beitritt(u) {                                     // jemand kommt neu i
     begruessen.push({ name: sprechName(p), klar: !!klarname(p.name), zurueck: true, besuche: p.besuche, stufe: CFG.stufen[p.stufe].name });
   } else begruessen.push({ id, anzeige: '@' + u.uniqueId, name: sprechName({ name: '@' + u.uniqueId }), klar: !!klarname(u.uniqueId), zurueck: false });
   LEDA.vorab(begruessen.at(-1).name, '', [begruessen.at(-1).name], 3);   // Name gleich vorbereiten, damit die Begrüßung ohne Pause kommt
-  if (begruessen.length > 8) begruessen.splice(0, begruessen.length - 8);   // bei vielen Neuen: nur die neuesten
+  begruessen.at(-1).t = Date.now(); if (begruessen.length > 60) begruessen.splice(0, begruessen.length - 60);   // auch bei einem Ansturm kommen möglichst alle dran
 }
 
 // ---------- Seite + Live-Daten (Server-Sent Events) ----------

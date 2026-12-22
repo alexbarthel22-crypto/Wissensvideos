@@ -352,7 +352,12 @@ function ereignis(e) {
     case 'rangliste': if (p) { banner.push({ t: 0, oben: `🏆 ${p.name}`, unten: e.platz === 1 ? 'jetzt Platz 1 – das beste Haus der Insel!' : e.neu ? `neu auf Platz ${e.platz} der besten Häuser` : `jetzt auf Platz ${e.platz} der besten Häuser`, farbe: '#ff8a2a' }); if (pl) funken(pl, '🏆', 10); } break;
     case 'folgeAufruf': banner.push({ t: 0, oben: '🏝️ Folg @muscheltal', unten: 'und zieh auf die echten Muschel-Tal-Inseln!', farbe: TUERKIS }); break;
     case 'werbung': banner.push({ t: 0, oben: '🏝️ muscheltal.de', unten: 'Selbst spielen und über die Insel laufen!', farbe: '#3f8fe0', dauer: 6 }); break;
-    case 'neuHallo': banner.push({ t: 0, oben: `👋 ${e.gruss}, ${e.name}!`, unten: 'Schreib „Haus“ und du bist dabei!', farbe: '#ff8a2a' }); break;
+    case 'neuHallo': {
+      const n = String(e.name).split(', ').map(x => x.length > 17 ? x.slice(0, 16) + '…' : x);
+      for (let i = banner.length - 1; i > 0; i--) if (banner[i].hallo) banner.splice(i, 1);      // bei Andrang nicht hinterherhinken: nur die aktuelle Gruppe
+      if (n.length > 1) { const h = Math.ceil(n.length / 2); banner.push({ t: 0, hallo: true, oben: '👋 ' + n.slice(0, h).join('  '), unten: n.slice(h).join('  '), farbe: '#ff8a2a' }); break; }
+    }
+    banner.push({ t: 0, oben: `👋 ${e.gruss}, ${e.name}!`, unten: 'Schreib „Haus“ und du bist dabei!', farbe: '#ff8a2a' }); break;
     case 'kamera': if (pl) { fokus(pl, e.ms || 15000, false, 0, true); fokusFest = ankunft + 5000; } break;
     case 'feuerwerk': feuerwerk(); break;
     case 'kameraTurm': { const l = S.staedte || []; if (e.still) { turmBlick(l.length ? l[Math.floor(Math.random() * Math.min(3, l.length))].name : 'Deine Stadt?', 19000); break; } banner.push({ t: 0, oben: '🗼 Leuchtturm-Rennen', unten: 'Schreib deine Stadt in den Chat – welche Stadt gewinnt?', farbe: '#3f8fe0', dauer: 5 }); turmBlick(l.length ? l[0].name : 'Deine Stadt?', 9000); break; }
