@@ -72,6 +72,15 @@ export default async (req) => {
     if (!(await signaturOk(roh, sig, process.env.STRIPE_WEBHOOK_SECRET))) return json({ fehler: "Signatur" }, 400);
     const ev = JSON.parse(roh), o = ev.data && ev.data.object || {};
     if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && o.payment_status === "paid") {
+      // 💝 Freiwillige Unterstützung (Payment Link, Betrag frei): Erfolg „Rückenwind“, ohne Muschel-Taler. Kennung „ut-<Name in Hex>“
+      const ut = /^ut-((?:[0-9a-f]{2}){1,40})$/.exec(String(o.client_reference_id || ""));
+      if (o.payment_link) {
+        const un = ut ? ut[1].match(/../g).map(x => String.fromCharCode(parseInt(x, 16))).join("") : "";
+        if (!(o.amount_total > 0) || !/^[a-z0-9._]{1,40}$/.test(un) || !BEWOHNER.has(un)) return json({ ok: true, grund: "ohne Name" });
+        const es = getStore("erfolge"), ep = "e/" + un + "/RUECKENWIND/";
+        if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); await store.set("x/erfmeld/" + un + "/RUECKENWIND", "1"); }
+        return json({ ok: true });
+      }
       const nm = String((o.metadata && o.metadata.name) || "").toLowerCase();
       const rab = !!(o.metadata && o.metadata.rabatt === "1"), preis = (x) => rab ? nachlass(x) : x;
       // 💎 Sonderangebot (Seltenheit Einzigartig, je Person 1×): Item statt Muschel-Taler gutschreiben
