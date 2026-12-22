@@ -5,8 +5,9 @@
 # Wird von den .command-Dateien eingebunden (source), nicht direkt starten.
 
 starte_tunnel() {
-  local A i; CF=""; URL=""; PID=""; GEPRUEFT=""
-  mkdir -p werkzeug
+  local A i; CF=""; URL=""; PID=""; GEPRUEFT=""; DIREKT=""; LOGNR=0; LOG=""
+  mkdir -p werkzeug; rm -f werkzeug/tunnel*.log
+  zeige_direkt
   if command -v cloudflared >/dev/null 2>&1; then CF=cloudflared
   elif [ -x werkzeug/cloudflared ]; then CF=werkzeug/cloudflared
   else
@@ -25,8 +26,8 @@ starte_tunnel() {
   pkill -f "tunnel .*--url http://localhost:8790" 2>/dev/null; pkill -f "80:localhost:8790 nokey" 2>/dev/null
   while true; do                                             # nach einem Abbruch von selbst einen neuen Link holen
     rm -f werkzeug/link.txt
-    echo "🔗 Link wird erzeugt und hier auf dem Mac getestet (bis zu 2 Minuten) – bitte warten …"
-    hole_link
+    [ -z "$DIREKT" ] && echo "🔗 Link wird erzeugt und hier auf dem Mac getestet (bis zu 2 Minuten) – bitte warten …"
+    hole_link || return 0
     zeige_link
     bewache_link
   done
@@ -42,35 +43,36 @@ hole_link() {
       [ "$ART" = cloudflare ] && [ -z "$CF" ] && continue
       starte_anbieter $ART $RUNDE
       if [ -z "$URL" ]; then
-        echo "   … $(name_von $ART): kein Link bekommen."; grep -v "^ *$" werkzeug/tunnel.log | tail -3 | cut -c1-200 | sed 's/^/     /'
+        [ -n "$DIREKT" ] || echo "   … $(name_von $ART): kein Link bekommen."; [ -n "$DIREKT" ] || grep -av "^ *$" "$LOG" | tail -3 | cut -c1-200 | sed 's/^/     /'
       elif geht_hier $ART; then GEPRUEFT=1; return 0
       elif [ $RUNDE -ge 2 ]; then GEPRUEFT=""; return 0     # Prüfung klappt nie: Link trotzdem zeigen
-      else echo "   … $(name_von $ART): Link ist da, dein Mac findet ihn aber nicht. Ich nehme einen anderen."; fi
+      elif [ -z "$DIREKT" ]; then echo "   … $(name_von $ART): Link ist da, dein Mac findet ihn aber nicht. Ich nehme einen anderen."; fi
       stoppe_tunnel
     done
+    [ -n "$DIREKT" ] && { echo "ℹ️  Kein Ersatz-Link über das Internet – nicht schlimm, der direkte Link oben reicht."; return 1; }
     [ $RUNDE -ge 2 ] && sleep 20 || sleep 5                    # nicht hämmern, sonst sperrt Cloudflare für eine Weile
   done
 }
 name_von() { [ "$1" = ssh ] && echo "Zweiter Anbieter (localhost.run)" || echo "Cloudflare"; }
 
-link_im_protokoll() { grep -Eo 'https://[-a-z0-9]+\.(trycloudflare\.com|lhr\.life|lhr\.rocks|lhr\.pro)' werkzeug/tunnel.log 2>/dev/null | grep -v '//api\.' | tail -1; }
+link_im_protokoll() { grep -aEo 'https://[-a-z0-9.]+\.(trycloudflare\.com|lhr\.life|lhr\.rocks|lhr\.pro)' "$LOG" 2>/dev/null | grep -v '//api\.' | tail -1; }
 
 starte_anbieter() {   # $1 cloudflare|ssh, $2 Runde
   local i
-  : > werkzeug/tunnel.log; URL=""
+  LOGNR=$((LOGNR + 1)); LOG="werkzeug/tunnel-$LOGNR.log"; : > "$LOG"; URL=""
   if [ "$1" = cloudflare ]; then
     # Runde 1 genau wie in den Streams im November; danach mit eigener Einstellung und dem Protokoll, das fast jeder Router durchlässt
-    if [ $(($2 % 2)) = 1 ]; then "$CF" tunnel --no-autoupdate --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 &
-    else "$CF" tunnel --config werkzeug/tunnel.yml --protocol http2 --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 & fi
+    if [ $(($2 % 2)) = 1 ]; then "$CF" tunnel --no-autoupdate --url http://localhost:8790 > "$LOG" 2>&1 &
+    else "$CF" tunnel --config werkzeug/tunnel.yml --protocol http2 --url http://localhost:8790 > "$LOG" 2>&1 & fi
   else
     ssh -T -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=12 \
         -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes \
-        -R 80:localhost:8790 nokey@localhost.run > werkzeug/tunnel.log 2>&1 < <(exec sleep 172800) &
+        -R 80:localhost:8790 nokey@localhost.run > "$LOG" 2>&1 < <(exec sleep 172800) &
   fi
   PID=$!; echo $PID > werkzeug/tunnel.pid
   for i in $(seq 1 30); do
     URL=$(link_im_protokoll)
-    [ -n "$URL" ] && { [ "$1" = ssh ] || grep -qi "registered tunnel connection" werkzeug/tunnel.log; } && break
+    [ -n "$URL" ] && { [ "$1" = ssh ] || grep -aqi "registered tunnel connection" "$LOG"; } && break
     kill -0 $PID 2>/dev/null || { URL=""; break; }
     sleep 1
   done
@@ -91,7 +93,36 @@ geht_hier() {   # öffnet der Mac den Link selbst, so wie Safari und LIVE Studio
   return 1
 }
 
+# Direkter Weg ohne Tunnel: LIVE Studio nimmt „localhost“ nicht an, wohl aber Adressen mit Punkt.
+# localtest.me und lvh.me zeigen immer auf den eigenen Rechner, der .local-Name ist der Name dieses Macs. Schneller, kein Upload, bleibt immer gleich.
+zeige_direkt() {
+  local H N L=""
+  N=$(scutil --get LocalHostName 2>/dev/null)
+  for H in localtest.me lvh.me ${N:+$N.local}; do
+    curl -fsS -m 5 "http://$H:8790/" 2>/dev/null | grep -q "Muschel-Tal" && L="$L http://$H:8790"
+  done
+  [ -z "$L" ] && { echo "ℹ️  Direkter Link klappt auf diesem Mac nicht – nehme den Tunnel."; return; }
+  for H in $L; do DIREKT="$H"; break; done
+  printf '%s' "$DIREKT" | pbcopy; echo "$DIREKT" > werkzeug/link-direkt.txt
+  echo ""
+  echo "════════════════════════════════════════════════════════════════"
+  echo "  ✅ Link für TikTok LIVE Studio – auf diesem Mac getestet, schon kopiert:"
+  echo ""
+  echo "     $DIREKT"
+  echo ""
+  echo "  LIVE Studio → Quelle „Link“ → alten Link löschen → ⌘V → 1080 × 1920 → Anwenden"
+  echo "  Dieser Link bleibt bei jedem Start gleich."
+  for H in $L; do [ "$H" != "$DIREKT" ] && echo "  Nimmt LIVE Studio ihn nicht an, geht auch:  $H"; done
+  echo "════════════════════════════════════════════════════════════════"
+  echo ""
+  fenster "$DIREKT"
+}
+fenster() { command -v osascript >/dev/null 2>&1 && osascript -e "display dialog \"Link für TikTok LIVE Studio (schon kopiert, mit ⌘V einfügen):\" default answer \"$1\" buttons {\"OK\"} default button 1 with title \"Muschel-Tal LIVE\"" >/dev/null 2>&1 & }
+
 zeige_link() {
+  if [ -n "$DIREKT" ]; then                                  # der direkte Link ist schon da: Tunnel-Link nur als Ersatz nennen
+    echo "$URL" > werkzeug/link.txt; echo "ℹ️  Ersatz-Link über das Internet (nur falls der direkte in LIVE Studio nicht geht): $URL"; return
+  fi
   printf '%s' "$URL" | pbcopy
   echo "$URL" > werkzeug/link.txt
   echo ""
@@ -105,8 +136,7 @@ zeige_link() {
   echo "  Der Link ist bei jedem Start neu und geht nur, solange dieses Fenster offen ist."
   echo "════════════════════════════════════════════════════════════════"
   echo ""
-  # Zusätzlich als kleines Fenster zum Kopieren – im Terminal rutscht der Link leicht nach oben weg
-  command -v osascript >/dev/null 2>&1 && osascript -e "display dialog \"Link für TikTok LIVE Studio (schon kopiert, mit ⌘V einfügen):\" default answer \"$URL\" buttons {\"OK\"} default button 1 with title \"Muschel-Tal LIVE\"" >/dev/null 2>&1 &
+  fenster "$URL"                                             # im Terminal rutscht der Link leicht nach oben weg
 }
 
 # Läuft der Link weiter? Bricht die Verbindung ab, wird ein neuer geholt; ändert der Anbieter die Adresse, wird sie neu gezeigt
