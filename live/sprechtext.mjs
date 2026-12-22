@@ -17,6 +17,7 @@ export function zahlWort(n) {
 }
 export function sprechText(t) {
   return String(t || '')
+    .replace(/\bmuscheltal\.de\b/gi, 'Muscheltal Punkt D E')
     .replace(/\d{1,3}(?:\.\d{3})+(?!\d)|\d+/g, m => zahlWort(+m.replace(/\./g, '')))   // 1.234 → eintausendzweihundertvierunddreißig
     .replace(/^[\s,.!?…:;–-]+/, '')                                                      // nichts Vorlesbares am Anfang
     .replace(/\s+([,.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();

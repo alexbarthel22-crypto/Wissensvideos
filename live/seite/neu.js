@@ -23,7 +23,7 @@ function mittig(c, n, x, y, h, dreh) {                            // Symbol mit 
   return true;
 }
 // Diese Bilder müssen da sein, bevor die Insel vorgezeichnet wird
-var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'd/palme0', 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
+var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', ...Object.keys(window.TAFELN || {}).map(n => 'u/' + n), 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'd/palme0', 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
 var grundDa = !NEU;
 if (NEU) { PLATZ_CV = null; BASIS = null; KACHELN.clear(); STR_BILD = {}; LEUTE.length = 0; }   // evtl. schon in alter Zeichnung Vorgemaltes verwerfen
 if (NEU) {
@@ -274,8 +274,8 @@ gebaeude = (c, id, t) => {
   c.fillStyle = 'rgba(214,190,140,.55)'; c.beginPath(); c.roundRect(-70, -44, 140, 62, 9); c.fill();
   palme(c, -64, -22, .5, t); setze(c, n, 0, -8, 47); palme(c, 66, 2, .48, t + 700); setze(c, 'd/blumen', -54, 14, 17);
   c.font = schrift(900, 11); const w = c.measureText(g.schild).width + 18;
-  c.fillStyle = 'rgba(30,18,8,.35)'; c.beginPath(); c.roundRect(-w / 2 + 1, 13, w, 16, 5); c.fill(); c.fillStyle = g.akzent; c.beginPath(); c.roundRect(-w / 2, 11, w, 16, 5); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.3; c.stroke();
-  c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(g.schild, 0, 23);
+  neun(c, 'k_' + lack(g.akzent), -w / 2 - 2, 9.5, w + 4, 19);
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(g.schild, 0, 22.6);
 };
 baustelle = (c, prozent, name, t) => {
   c.fillStyle = 'rgba(214,180,120,.75)'; c.beginPath(); c.roundRect(-72, -48, 144, 66, 9); c.fill();
@@ -286,7 +286,7 @@ baustelle = (c, prozent, name, t) => {
   krabbe(c, -20 + Math.sin(t * .0025) * 30, oben - 8, t); krabbe(c, ((t * .02) % 130) - 65, 12, t + 400); krabbe(c, 40, 8, t + 200);
   for (let k = 0; k < 3; k++) { const ph = (t * .0008 + k / 3) % 1; c.fillStyle = `rgba(250,235,195,${(1 - ph) * .5})`; c.beginPath(); c.arc(-30 + k * 30, 4 - ph * 18, 5 + ph * 8, 0, 7); c.fill(); }
   c.font = schrift(900, 11); const st = `${name} · ${Math.floor(prozent * 100)} %`, w = c.measureText(st).width + 20;
-  c.fillStyle = '#ffb02e'; c.beginPath(); c.roundRect(-w / 2, 12, w, 17, 5); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.3; c.stroke(); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(st, 0, 24.5);
+  neun(c, 'n_gold', -w / 2 - 2, 10.5, w + 4, 20); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(st, 0, 24.5);
 };
 
 // ---------- Leben ----------
@@ -330,17 +330,114 @@ function mittigBreit(c, n, x, y, g) {
 }
 
 // ---------- Karten und Schrift im weichen 3D-Stil ----------
+// Tafeln, Knöpfe und Schilder sind fertig beleuchtete Bilder (tools/bau/tafeln.py), neunteilig gedehnt und je Größe einmal zusammengesetzt.
+const TB = window.TAFELN || {}, SATZ = new Map();
+function neun(c, n, x, y, w, h) {                                  // n in Größe w×h; Schatten ragt über den Rand hinaus
+  const b = bildVon('u/' + n), m = TB[n]; if (!b || !m) return false; const [W0, H0, e0, r] = m, k = Math.min(1, (h / 2 + r) / e0, (w / 2 + r) / e0), e = e0 * k; x -= r * k; y -= r * k; w += 2 * r * k; h += 2 * r * k;
+  const sx = [0, e0, W0 - e0, W0], sy = [0, e0, H0 - e0, H0], dx = [x, x + e, x + w - e, x + w], dy = [y, y + e, y + h - e, y + h];
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const dw = dx[i + 1] - dx[i], dh = dy[j + 1] - dy[j]; if (dw > .2 && dh > .2) c.drawImage(b, sx[i], sy[j], sx[i + 1] - sx[i], sy[j + 1] - sy[j], dx[i], dy[j], dw + (i < 2 ? .4 : 0), dh + (j < 2 ? .4 : 0)); } return true;
+}
+function teil(n, x, y, w, h) {                                     // zusammengesetzt merken: danach nur noch ein Bild pro Einblendung
+  w = Math.round(w); h = Math.round(h); const key = n + '|' + w + '|' + h; let s = SATZ.get(key);
+  if (!s) { if (!bildVon('u/' + n)) return false; const R0 = 34, cv = document.createElement('canvas'); cv.width = Math.ceil((w + 2 * R0) * Q0); cv.height = Math.ceil((h + 2 * R0) * Q0); const c = cv.getContext('2d'); c.setTransform(Q0, 0, 0, Q0, 0, 0); neun(c, n, R0, R0, w, h); s = { cv, w: cv.width / Q0, h: cv.height / Q0 }; }
+  else SATZ.delete(key); SATZ.set(key, s); if (SATZ.size > 90) SATZ.delete(SATZ.keys().next().value); X.drawImage(s.cv, x - 34, y - 34, s.w, s.h); return true;
+}
+const LACK = { weiss: [255, 244, 222], pink: [255, 92, 152], orange: [255, 145, 48], tuerkis: [47, 179, 160], gruen: [84, 180, 87], lila: [154, 98, 224], gold: [255, 206, 58], blau: [61, 147, 234], braun: [138, 90, 43], rot: [232, 67, 60], gelb: [255, 227, 110], rosa: [255, 160, 196], mint: [127, 224, 200], silber: [174, 188, 205], dunkel: [42, 27, 38] }, LACKN = {};
+function lack(f) {                                                 // beliebige Farbe → nächster Lack
+  if (LACKN[f]) return LACKN[f]; let r = [255, 255, 255]; const h = /^#(..)(..)(..)$/.exec(f), g = /rgba?\((\d+)\D+(\d+)\D+(\d+)/.exec(f), k = /^#(.)(.)(.)$/.exec(f);
+  if (h) r = h.slice(1).map(v => parseInt(v, 16)); else if (k) r = k.slice(1).map(v => parseInt(v + v, 16)); else if (g) r = g.slice(1).map(Number);
+  let b = 'weiss', d = 1e9; for (const [n, c] of Object.entries(LACK)) { const q = Math.hypot(c[0] - r[0], c[1] - r[1], c[2] - r[2]); if (q < d) { d = q; b = n; } } return LACKN[f] = b;
+}
 karte = (x, y, w, h, fill, r = 999) => {
-  r = Math.min(r, h / 2, w / 2);
-  X.fillStyle = 'rgba(40,20,8,.32)'; rr(x + 2, y + 9, w, h, r); X.fill();
-  X.fillStyle = fill; rr(x, y, w, h, r); X.fill();
-  const g = X.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(.45, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(60,25,0,.13)'); X.fillStyle = g; rr(x, y, w, h, r); X.fill();
-  X.lineWidth = 5; X.strokeStyle = '#7c4b22'; rr(x, y, w, h, r); X.stroke(); X.lineWidth = 2; X.strokeStyle = 'rgba(255,255,255,.6)'; rr(x + 4, y + 4, w - 8, h - 8, Math.max(2, r - 4)); X.stroke();
+  if (teil((h < 62 ? 'k_' : 't_') + lack(fill), x, y, w, h)) return;
+  r = Math.min(r, h / 2, w / 2); X.fillStyle = fill; rr(x, y, w, h, r); X.fill(); X.lineWidth = 5; X.strokeStyle = '#7c4b22'; X.stroke();
+};
+const RAND_SYM = /^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\u{1F3FB}-\u{1F3FF}\u200d\ufe0f\p{Extended_Pictographic}]*)\s*/u;
+const trenne = s => { const m = RAND_SYM.exec(s || ''); return m ? [m[1], s.slice(m[0].length)] : ['', s || '']; };
+function symbol(s, x, y, g) { if (!s) return; X.font = `${g}px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#fff'; X.fillText(s, x, y); }
+function knopf(farbe, x, y, d) { const b = bildVon('u/r_' + farbe); if (b) X.drawImage(b, x - d * .6, y - d * .6 + d * .02, d * 1.2, d * 1.2); }
+function balkenBild(x, y, w, h, f, farbe) { teil('rinne', x, y, w, h); if (f > 0) teil('k_' + lack(farbe), x + 4, y + 4, Math.max(h - 8, (w - 8) * Math.min(1, f)), h - 8); }
+
+// ---------- Spieltafel: Titel, Aufgabe und Antwort-Knöpfe ----------
+let BALKEN = {};
+const BUNT = ['#ff5c98', '#3d93ea', '#ffc62e', '#54b457', '#9a62e0', '#ff9130'];
+function antwortKnopf(b, i, yy, h, max, nr) {                      // großer Knopf: runde Plakette mit Nummer/Symbol, Füllstand, Zahl
+  let [sym, name] = trenne(b.name); const m = /^([1-9A-D])\s+(?=\S)/.exec(name); let zeichen = ''; if (m) { zeichen = m[1]; name = name.slice(m[0].length); }
+  const f = Math.min(1, b.wert / b.max), key = nr + '|' + i, w0 = BALKEN[key] ?? 0, wert = BALKEN[key] = Math.abs(f - w0) < .004 ? f : w0 + (f - w0) * .35, vorn = b.wert > 0 && b.wert >= max;
+  teil('k_weiss', SL + 24, yy, SB - 48, h); if (wert > .001) teil('k_' + lack(b.farbe).replace('braun', 'orange'), SL + 29, yy + 4, Math.max(h - 6, (SB - 58) * wert), h - 9);
+  const d = h + 8, kx = SL + 24 + h / 2; knopf(zeichen ? 'gold' : 'weiss', kx, yy + h / 2, d); let tx = SL + 24 + h + 20;
+  if (zeichen) { text(zeichen, kx, yy + h / 2, 32, INK, 'center', 900); if (sym) { symbol(sym, tx + 14, yy + h / 2, 32); tx += 40; } } else if (sym) symbol(sym, kx, yy + h / 2, 34);
+  const zahlen = b.max > b.wert && b.max > Math.max(1, max) ? `${b.wert.toLocaleString('de-DE')} / ${b.max.toLocaleString('de-DE')}` : b.wert.toLocaleString('de-DE');
+  X.font = schrift(900, 27); const zw = Math.max(58, X.measureText(zahlen).width + 30); teil(vorn ? 'k_gold' : 'k_weiss', SR - 34 - zw, yy + 8, zw, h - 17); text(zahlen, SR - 34 - zw / 2, yy + h / 2 - 1, 27, INK, 'center', 900);
+  text(name, tx, yy + h / 2, 29, INK, 'left', 900, SR - 48 - zw - tx);
+}
+eventPanel = (t, y) => {
+  const e = S.event, r = S.ergebnis, KH = 70, AH = 56, AZ = 66;
+  if (e) {
+    const zeilen = umbrechen(e.text, 32, 800, SB - 70, 2), bal = e.balken || [], pzl = e.preis ? umbrechen(e.preis, 25, 800, SB - 130, 2) : [], y1 = y + 34, yt = y1 + 74, tEnde = yt + zeilen.length * 40, pz = pzl.length ? pzl.length * 30 + 4 : 0, unten = tEnde - 10 + pz;
+    const hoch = unten - y1 + (e.rennen ? 164 : e.rad ? 222 : e.regenbogen ? 76 : bal.length ? bal.length * AZ + 18 : 24);
+    teil('t_weiss', SL, y1, SB, hoch);
+    teil('t_pink', SL + 6, y - 4, SB - 12, KH); knopf('weiss', SL + 50, y + 31, 84); symbol(e.icon, SL + 50, y + 31, 50);
+    text(e.titel, SL + 106, y + 31, 37, '#fff', 'left', 900, SB - (e.faktor > 1 ? 360 : 290)); if (e.faktor > 1) text(`×${e.faktor}`, SR - 200, y + 31, 34, GELB, 'right', 900);
+    teil(e.rest <= 10 ? 'k_gold' : 'k_weiss', SR - 176, y + 7, 154, 48); symbol('⏱', SR - 148, y + 30, 32); text(zeit(e.rest), SR - 86, y + 30, 31, e.rest <= 10 ? '#c0271f' : INK, 'center', 900, 90);
+    zeilen.forEach((z, i) => text(z, 540, yt + i * 40, 32, INK, 'center', 800, SB - 60));
+    if (pzl.length) { const by = tEnde - 18; pzl.forEach((z, i) => { text(z, 540 + 16, by + 12 + i * 30, 25, '#8a4f16', 'center', 800, SB - 130); if (!i) { X.font = schrift(800, 25); symbol('🏆', 540 - X.measureText(z).width / 2 - 8, by + 11, 30); } }); }
+    X.fillStyle = 'rgba(120,70,30,.18)'; const zb = (SB - 90) * Math.max(0, Math.min(1, e.rest / e.dauer)); rr(SL + 45, y + KH + 1, SB - 90, 7, 3.5); X.fill(); X.fillStyle = e.rest <= 10 ? '#ee4a42' : '#ffc62e'; if (zb > 7) { rr(SL + 45, y + KH + 1, zb, 7, 3.5); X.fill(); }
+    if (BALKEN.id !== e.id) BALKEN = { id: e.id }; const max = Math.max(0, ...bal.map(b => b.wert)); bal.forEach((b, i) => antwortKnopf(b, i, unten + i * AZ, AH, max, e.id));
+    if (e.rennen) krabbenRennen(t, unten, e.rennen);
+    if (e.rad) gluecksRad(t, unten + 4, e);
+    if (e.regenbogen) { const fb = ['#ee4a42', '#ff9130', '#ffc62e', '#54b457', '#3d93ea', '#9a62e0'], n = e.regenbogen.length, q = 66, x0 = 540 - (n - 1) * q / 2 * 1.3; e.regenbogen.forEach((an, i) => { const x = x0 + i * q * 1.3; teil('rinne', x - 36, unten, 72, 52); if (an) teil('k_' + lack(fb[i]), x - 33, unten + 3, 66, 45); }); }
+    return y1 + hoch;
+  }
+  if (r) {
+    const zl = umbrechen(r.text, 33, 900, SB - 80, 2), h = 62 + zl.length * 42 + (r.gewinner ? 62 : 14), y1 = y + 34; teil(r.gut ? 't_gelb' : 't_weiss', SL, y1, SB, h);
+    teil(r.gut ? 't_gold' : 't_braun', SL + 90, y - 4, SB - 180, 66); knopf('weiss', SL + 118, y + 29, 82); symbol(r.icon, SL + 118, y + 29, 48); text(r.titel, 562, y + 29, 34, r.gut ? INK : '#fff', 'center', 900, SB - 330);
+    zl.forEach((z, i) => text(z, 540, y1 + 60 + i * 42, 33, INK, 'center', 900, SB - 70));
+    if (r.gewinner) { const yy = y1 + 46 + zl.length * 42; teil('k_pink', SL + 40, yy, SB - 80, 50); text(r.gewinner, 540, yy + 24, 28, '#fff', 'center', 900, SB - 130); }
+    return y1 + h;
+  }
+  return null;
+};
+// Einblendung: Lackschild mit großem Symbol in der Plakette
+bannerZeichnen = (b, age, k) => {
+  const [sym, oben] = trenne(b.oben), hell = ['gelb', 'weiss', 'gold', 'mint', 'silber'].includes(lack(b.farbe)), f = hell ? INK : '#fff', pop = age < .4 ? 1 + Math.sin(age / .4 * Math.PI) * .05 : 1, tx = sym ? 66 : 0, tw = SB - (sym ? 210 : 70);
+  X.save(); X.globalAlpha = k; X.translate(540, KOPF_UNTEN + 210); X.scale((.85 + .15 * k) * pop, (.85 + .15 * k) * pop); teil('t_' + lack(b.farbe), -SB / 2, -66, SB, 132);
+  if (sym) { knopf('weiss', -SB / 2 + 84, -2, 108); symbol(sym, -SB / 2 + 84, -2, 66); }
+  text(oben, tx, -23, 42, f, 'center', 900, tw); text(b.unten, tx, 28, 30, f, 'center', 800, tw); X.restore();
+};
+schild = (x, y, oben, unten, farbe, a, w = 620) => {
+  w = Math.min(w, SB); X.save(); X.globalAlpha = Math.max(0, a); X.translate(Math.max(SL + w / 2, Math.min(SR - w / 2, x)), y); teil('t_' + lack(farbe), -w / 2, -56, w, 112);
+  const [sym, u] = trenne(unten); text(oben, 0, -18, 36, '#fff', 'center', 900, w - 60); text(sym ? `${sym} ${u}` : u, 0, 27, 27, '#fff', 'center', 800, w - 60); X.restore();
+};
+willkommenPopup = (b, age, k) => {
+  const pop = age < .35 ? 1 + Math.sin(age / .35 * Math.PI) * .06 : 1, w = SB, h = 190, ix = -w / 2 + 96;
+  X.save(); X.globalAlpha = k; X.translate(540, KOPF_UNTEN + 226); X.scale((.85 + .15 * k) * pop, (.85 + .15 * k) * pop); teil('t_blau', -w / 2, -h / 2, w, h); knopf('weiss', ix, -2, 138);
+  if (b.bild && b.bild.complete && b.bild.naturalWidth) { X.save(); X.beginPath(); X.arc(ix, -5, 53, 0, 7); X.clip(); X.drawImage(b.bild, ix - 53, -58, 106, 106); X.restore(); } else symbol('🏠', ix, -4, 84);
+  const tx = -w / 2 + 182, tw = w - 222; text('Neu in Muschel-Tal!', tx, -52, 30, GELB, 'left', 900, tw); text(b.name, tx, 0, 48, '#fff', 'left', 900, tw); text('ist eingezogen – vielen Dank!', tx, 50, 27, '#fff', 'left', 800, tw);
+  [[w / 2 - 24, -h / 2 + 10, 62, .3], [-w / 2 + 20, h / 2 - 12, 48, -.5]].forEach(([x, y, g, d]) => mittig(X, 'd/muschel', x, y, g, d)); X.restore();
+};
+// Namensschilder: je Name einmal vorgezeichnet, pro Bild nur eingesetzt
+const NAMEN = new Map();
+function namenBild(key, w, h, mal) { let s = NAMEN.get(key); if (s) { NAMEN.delete(key); NAMEN.set(key, s); return s; } if (!bildVon('u/n_weiss') || !bildVon('u/n_gold') || !bildVon('u/k_dunkel')) return null; const R0 = 12, cv = document.createElement('canvas'); cv.width = Math.ceil((w + 2 * R0) * Q0); cv.height = Math.ceil((h + 2 * R0) * Q0); const e = X; X = cv.getContext('2d'); X.setTransform(Q0, 0, 0, Q0, R0 * Q0, R0 * Q0); mal(); X = e; s = { cv, w: cv.width / Q0, h: cv.height / Q0 }; NAMEN.set(key, s); if (NAMEN.size > 160) NAMEN.delete(NAMEN.keys().next().value); return s; }
+const setzeSchild = (s, x, y) => { if (s) X.drawImage(s.cv, Math.round((x - 12) * Q0) / Q0, Math.round((y - 12) * Q0) / Q0, s.w, s.h); };
+schilderZeichnen = t => {
+  X.setTransform(Q0, 0, 0, Q0, 0, 0); const liste = SCHILDER.splice(0);
+  for (const [nr, name] of Object.entries(S.jobs || {})) { const gp = GP(+nr); if (!gp || !name) continue; const sx = 540 + (gp.x - cam.x) * cam.z, sy = MITTE_Y + (gp.y - 118 - cam.y) * cam.z; if (sx < -200 || sx > W + 200 || sy < KOPF_UNTEN || sy > H) continue; X.font = schrift(900, 23); const w = Math.min(260, X.measureText(name).width) + 64, h = 44; setzeSchild(namenBild('j' + name, w, h, () => { neun(X, 'n_gold', 0, 0, w, h); symbol('💼', 26, h / 2 - 1, 26); text(name, 46, h / 2 - 1, 23, INK, 'left', 900, 260); }), sx - w / 2, sy); }
+  for (const { p, pl } of liste) {
+    const sx = 540 + (pl.x - cam.x) * cam.z, sy = MITTE_Y + (pl.y + 20 - cam.y) * cam.z; if (sy < KOPF_UNTEN - 10 || sy > H + 40 || sx < -220 || sx > W + 220) continue; const maxW = Math.round(Math.max(170, pl.w * cam.z + 70)), f = p.farbe || FARBEN[p.platz % FARBEN.length], key = 'h' + p.name + '|' + f + '|' + maxW; let s = NAMEN.get(key);
+    if (!s) { let fs = 28; X.font = schrift(900, fs); while (X.measureText(p.name).width > maxW - 58 && fs > 18) X.font = schrift(900, --fs); const w = Math.min(maxW, X.measureText(p.name).width + 58), h = fs + 22; s = namenBild(key, w, h, () => { neun(X, 'n_weiss', 0, 0, w, h); const cx = 25, cy = h / 2 - 1, haus = () => { X.beginPath(); X.moveTo(cx - 12, cy); X.lineTo(cx, cy - 11); X.lineTo(cx + 12, cy); X.lineTo(cx + 8, cy); X.lineTo(cx + 8, cy + 9); X.lineTo(cx - 8, cy + 9); X.lineTo(cx - 8, cy); X.closePath(); }; X.fillStyle = 'rgba(70,35,10,.35)'; X.save(); X.translate(1, 2.5); haus(); X.fill(); X.restore(); const g = X.createLinearGradient(0, cy - 11, 0, cy + 9); g.addColorStop(0, mix(f, 1.25)); g.addColorStop(1, mix(f, .8)); X.fillStyle = g; haus(); X.fill(); text(p.name, 43, cy, fs, INK, 'left', 900, w - 54); }); if (s) s.b = w; }
+    if (s) setzeSchild(s, sx - s.b / 2, sy);
+  }
+};
+passantenSchilder = () => {
+  X.setTransform(Q0, 0, 0, Q0, 0, 0); const weit = cam.z < 1.15;
+  for (const { x, y, name } of PASSANTEN.splice(0)) { if (!name || weit) continue; const sx = 540 + (x - cam.x) * cam.z, sy = MITTE_Y + (y - 24 - cam.y) * cam.z - 14; if (sy < KOPF_UNTEN || sy > H || sx < -160 || sx > W + 160) continue; const key = 'p' + name; let s = NAMEN.get(key); if (!s) { X.font = schrift(900, 21); const w = Math.min(250, X.measureText(name).width) + 34; s = namenBild(key, w, 34, () => { neun(X, 'k_dunkel', 0, 0, w, 34); text(name, w / 2, 16, 21, '#fff', 'center', 900, 250); }); if (s) s.b = w; } if (s) setzeSchild(s, sx - s.b / 2, sy - 17); }
 };
 
 // ---------- Cappys Studio: schmale Moderationsfläche oben, darunter gehört alles dem Spiel ----------
 const STUDIO_U = 592, BOX = { x: 508, y: 298, w: 456, h: 262 };
 function holz(y, h) {
+  const lb = bildVon('u/leiste'); if (lb) { X.drawImage(lb, 0, y, W, 72); return; }
   const g = X.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#d39a5e'); g.addColorStop(.5, '#b87a43'); g.addColorStop(1, '#9a602f'); X.fillStyle = 'rgba(30,14,4,.35)'; X.fillRect(0, y + h, W, 9); X.fillStyle = g; X.fillRect(0, y, W, h);
   X.fillStyle = 'rgba(90,50,20,.22)'; for (let i = 0; i < 4; i++) X.fillRect(0, y + 9 + i * 13, W, 1.5); X.fillStyle = '#7c4b22'; X.fillRect(0, y, W, 4); X.fillRect(0, y + h - 4, W, 4); X.fillStyle = 'rgba(255,235,200,.45)'; X.fillRect(0, y + 4, W, 2);
 }
@@ -350,15 +447,14 @@ function boxText(t) {                                              // was gerade
 }
 function boxZeichnen(t) {
   const b = BOX, i = boxText(t);
-  X.fillStyle = 'rgba(255,111,176,.35)'; rr(b.x - 9, b.y - 9, b.w + 18, b.h + 18, 30); X.fill(); X.fillStyle = '#ff6fb0'; rr(b.x - 4, b.y - 4, b.w + 8, b.h + 8, 26); X.fill();
-  const g = X.createLinearGradient(0, b.y, 0, b.y + b.h); g.addColorStop(0, '#231c46'); g.addColorStop(1, '#120f28'); X.fillStyle = g; rr(b.x, b.y, b.w, b.h, 22); X.fill();
+  if (!teil('neon', b.x, b.y, b.w, b.h)) { X.fillStyle = '#171331'; rr(b.x, b.y, b.w, b.h, 22); X.fill(); }
   const mx = b.x + b.w / 2, max = b.w - 40;
   if (i.rede) {
     const sauberT = i.rede.replace(/\s*…\s*/g, ' … ').replace(/^ … /, ''); let px = 41, z; do { px -= 2; z = umbrechen(sauberT, px, 800, max, 9); } while (px > 21 && z.length * px * 1.17 > b.h - 26);
     z.forEach((l, k) => text(l, mx, b.y + b.h / 2 + (k - (z.length - 1) / 2) * px * 1.17, px, '#fff', 'center', 800, max));
   } else if (i.regeln === 0) {
     text('So machst du mit', mx, b.y + 36, 33, '#ffd84d', 'center', 900, max);
-    [['⛺', 'Schreib „Zelt“ – du bist dabei'], ['🏠', 'Schreib „Haus“ – es wächst'], ['🏆', 'Events mitspielen'], ['🎨', 'Schreib eine Farbe']].forEach(([s, l], k) => { const y = b.y + 84 + k * 45; text(s, b.x + 20, y, 32, '#fff', 'left', 900); text(l, b.x + 72, y, 27, '#fff', 'left', 800, b.w - 88); });
+    [['🏠', 'Schreib „Haus“ = dabei!'], ['🔨', 'Öfter „Haus“ = es wächst'], ['🏆', 'Events mitspielen'], ['🎨', 'Schreib eine Farbe']].forEach(([s, l], k) => { const y = b.y + 84 + k * 45; text(s, b.x + 20, y, 32, '#fff', 'left', 900); text(l, b.x + 72, y, 27, '#fff', 'left', 800, b.w - 88); });
   } else {
     const top = topFuenf(); text('Beste Häuser', mx, b.y + 36, 33, '#ffd84d', 'center', 900, max);
     top.slice(0, 4).forEach((p, k) => { const y = b.y + 84 + k * 45; text(`${k + 1}.`, b.x + 20, y, 28, ['#ffd84d', '#d8e2ee', '#ffb27a', '#fff'][k], 'left', 900); text(p.name, b.x + 56, y, 26, '#fff', 'left', 800, 190); text(stufenName(p.stufe), b.x + b.w - 18, y, 22, '#9fe8e0', 'right', 800, 190); });
@@ -367,8 +463,7 @@ function boxZeichnen(t) {
 function fahnen(liste, y) {                                        // drei Wimpel unter der Holzleiste
   const n = liste.length, lw = 14, w = (SB - lw * (n - 1)) / n;
   liste.forEach(([farbe, oben, unten], i) => {
-    const x = SL + i * (w + lw); X.fillStyle = 'rgba(40,20,8,.28)'; X.beginPath(); X.moveTo(x + 3, y + 7); X.lineTo(x + w + 3, y + 7); X.lineTo(x + w + 3, y + 72); X.lineTo(x + w / 2 + 3, y + 100); X.lineTo(x + 3, y + 72); X.closePath(); X.fill();
-    const g = X.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, mix(farbe, 1.12)); g.addColorStop(.5, farbe); g.addColorStop(1, mix(farbe, .84)); X.fillStyle = g; X.beginPath(); X.moveTo(x, y); X.lineTo(x + w, y); X.lineTo(x + w, y + 66); X.lineTo(x + w / 2, y + 94); X.lineTo(x, y + 66); X.closePath(); X.fill();
+    const x = SL + i * (w + lw), wb = bildVon('u/w_' + farbe); if (wb) X.drawImage(wb, x - 8 * w / 270, y, 286 * w / 270, 112);
     text(oben, x + w / 2, y + 24, 27, '#fff', 'center', 900, w - 16); text(unten, x + w / 2, y + 55, 21, '#fff', 'center', 800, w - 30);
   });
 }
@@ -377,7 +472,7 @@ kopf = t => {
   const raum = bildVon('c/raum'); if (raum) X.drawImage(raum, 0, 0, W, 600); else { X.fillStyle = '#4a3a7a'; X.fillRect(0, 0, W, 600); }
   boxZeichnen(t); holz(STUDIO_U, 58);
   // Leiste: links wechselnde Infos, rechts der Countdown zum nächsten Event
-  const z = S.ziel, tipps = [`🐚 Kasse: ${(S.kasse || 0).toLocaleString('de-DE')}`, '🏠 „Haus“ schreiben, Haus wächst'];
+  const z = S.ziel, tipps = [`🐚 Kasse: ${(S.kasse || 0).toLocaleString('de-DE')}`, '🏠 Schreib „Haus“ und spiel mit!', '🏝️ Selbst spielen: muscheltal.de'];
   if (S.projekt) tipps.push(`🏗️ ${S.projekt.name}: ${Math.floor(S.projekt.stand / S.projekt.ziel * 100)} %`);
   if (z) tipps.push(`${z.icon || '🏝️'} ${z.name}: ${(S.bewohner || 0).toLocaleString('de-DE')} / ${z.ziel.toLocaleString('de-DE')}`);
   const e = S.event, a = S.aufgabe, rest = e ? e.rest : a ? a.rest : S.eventIn || 0;
@@ -385,11 +480,11 @@ kopf = t => {
   if (!e) text(a ? `⏱ ${zeit(rest)}` : `Event in ${zeit(rest)}`, SR - 4, STUDIO_U + 29, 30, '#ffe27a', 'right', 900, 235);
   const y = STUDIO_U + 72, ep = eventPanel(t, y + 6); if (ep) return ep + 8;
   if (a) {
-    karte(SL, y + 6, SB, 118, '#ffe36e', 26); text(a.text, 540, y + 40, 30, INK, 'center', 900, SB - 50);
-    X.fillStyle = 'rgba(42,27,18,.15)'; rr(SL + 26, y + 68, SB - 52, 36, 18); X.fill(); X.fillStyle = '#2fb3a0'; rr(SL + 26, y + 68, Math.max(36, (SB - 52) * Math.min(1, a.stand / a.ziel)), 36, 18); X.fill(); text(`${a.stand} / ${a.ziel}`, 540, y + 86, 24, '#fff', 'center', 900, 200);
-    return y + 132;
+    teil('t_gelb', SL, y + 6, SB, 138); knopf('weiss', SL + 62, y + 73, 92); symbol('⚡', SL + 62, y + 73, 56); text(a.text, SL + 124, y + 48, 31, INK, 'left', 900, SB - 160);
+    balkenBild(SL + 124, y + 78, SB - 160, 44, a.stand / a.ziel, '#2fb3a0'); text(`${a.stand} / ${a.ziel}`, SL + 124 + (SB - 160) / 2, y + 99, 26, a.stand / a.ziel > .5 ? '#fff' : INK, 'center', 900, 200);
+    return y + 152;
   }
-  const top = topFuenf().slice(0, 3); if (top.length) fahnen(top.map((p, k) => [['#e8a91c', '#8f9fb3', '#c9773a'][k], `${k + 1}. ${String(p.name).replace(/^@/, '')}`, stufenName(p.stufe)]), STUDIO_U + 58);
+  const top = topFuenf().slice(0, 3); if (top.length) fahnen(top.map((p, k) => [['gold', 'silber', 'bronze'][k], `${k + 1}. ${String(p.name).replace(/^@/, '')}`, stufenName(p.stufe)]), STUDIO_U + 58);
   return top.length ? STUDIO_U + 158 : STUDIO_U + 70;
 };
 // Cappy: Mund im Takt der Stimme, Blinzeln, Atmen; kleine Eigenarten nur in Sprechpausen und nie während eines Events
@@ -416,7 +511,7 @@ shellyZeichnen = t => {
   const w = m[2] - m[0], hh = m[3] - m[1], u = STUDIO_U; X.save(); X.beginPath(); X.rect(0, 0, W, STUDIO_U); X.clip();
   X.drawImage(b, dx + m[0] + w * (1 - sx) / 2, CAPPY_DY + m[1] + hh * (1 - sy) + dy, w * sx, hh * sy); X.restore();
   // Kennzeichnung für TikTok: Moderation mit KI-Stimme
-  X.fillStyle = 'rgba(20,14,40,.6)'; rr(BOX.x + 4, BOX.y - 38, 218, 25, 12); X.fill(); text('Cappy · KI-Stimme', BOX.x + 113, BOX.y - 25, 17, '#fff', 'center', 800, 200);
+  teil('k_dunkel', BOX.x + 4, BOX.y - 41, 218, 30); text('Cappy · KI-Stimme', BOX.x + 113, BOX.y - 25, 17, '#fff', 'center', 800, 200);
 };
 var CAPPY_DY = -20;
 
@@ -481,8 +576,7 @@ krabbenRennen = (t, y, teams) => {
   const farbe = { rot: '#e8433c', blau: '#3fa0e8', gelb: '#ffc21a', gruen: '#57b85a' };
   teams.forEach((tm, i) => {
     const yy = y + 12 + i * 36, x0 = SL + 104, x1 = SR - 60, f = Math.min(1, tm.wert / tm.max), f0 = farbe[tm.name];
-    X.fillStyle = '#d9b877'; rr(x0 - 18, yy - 13, x1 - x0 + 28, 28, 13); X.fill(); X.fillStyle = '#f6e2b2'; rr(x0 - 18, yy - 14, x1 - x0 + 28, 26, 13); X.fill();
-    X.fillStyle = f0; rr(x0 - 18, yy - 14, Math.max(26, (x1 - x0) * f + 20), 26, 13); X.globalAlpha = .4; X.fill(); X.globalAlpha = 1;
+    teil('rinne', x0 - 20, yy - 16, x1 - x0 + 34, 33); if (f > 0) teil('k_' + lack(f0), x0 - 18, yy - 14, Math.max(30, (x1 - x0) * f + 20), 27);
     for (let k = 0; k < 6; k++) { X.fillStyle = k % 2 ? '#fff' : INK; X.fillRect(x1 - 2, yy - 13 + k * 4, 4, 4); X.fillStyle = k % 2 ? INK : '#fff'; X.fillRect(x1 + 2, yy - 13 + k * 4, 4, 4); }
     text({ rot: 'Rot', blau: 'Blau', gelb: 'Gelb', gruen: 'Grün' }[tm.name], SL + 20, yy, 22, mix(f0, .8), 'left', 900);
     { const cv = teamKrabbe(tm.name, ((t / 110 | 0) + i) % 4); if (cv) { const h = 38, w = cv.width / cv.height * h; X.drawImage(cv, x0 + (x1 - x0) * f - w / 2, yy - 21, w, h); } } text(String(tm.wert), x1 + 34, yy, 19, INK, 'center', 900);
@@ -542,6 +636,6 @@ hausGestrichen = (p, pl, t, sa, q) => {
   if (Math.random() < .35 && fx.length < 400) fx.push({ x: kante, y: pl.y - h * .4, vx: (Math.random() - .5) * 2.5, vy: -1 - Math.random() * 2, t: performance.now(), punkt: sa.neu, s: 2 + Math.random() * 2.5 });
 };
 // Glücksrad und Symbolkarten nutzen dieselben Farben, nur weicher
-const radAlt = gluecksRad; gluecksRad = (t, y, e) => { X.fillStyle = 'rgba(60,30,10,.28)'; X.beginPath(); X.arc(543, y + 111, 104, 0, 7); X.fill(); X.fillStyle = '#c98d52'; X.beginPath(); X.arc(540, y + 104, 104, 0, 7); X.fill(); radAlt(t, y, e); const g = X.createRadialGradient(505, y + 60, 5, 540, y + 104, 100); g.addColorStop(0, 'rgba(255,255,255,.4)'); g.addColorStop(.6, 'rgba(255,255,255,0)'); X.fillStyle = g; X.beginPath(); X.arc(540, y + 104, 94, 0, 7); X.fill(); };
+const radAlt = gluecksRad; gluecksRad = (t, y, e) => { X.fillStyle = 'rgba(60,30,10,.28)'; X.beginPath(); X.arc(543, y + 111, 104, 0, 7); X.fill(); { const g = X.createLinearGradient(0, y, 0, y + 210); g.addColorStop(0, '#ffe58a'); g.addColorStop(.5, '#f0ad24'); g.addColorStop(1, '#b8741a'); X.fillStyle = g; } X.beginPath(); X.arc(540, y + 104, 108, 0, 7); X.fill(); for (let i = 0; i < 20; i++) { const a = i / 20 * 6.283; X.fillStyle = (i + (t / 260 | 0)) % 2 ? '#fff7d0' : '#ff7a3a'; X.beginPath(); X.arc(540 + Math.cos(a) * 102, y + 104 + Math.sin(a) * 102, 3.6, 0, 7); X.fill(); } radAlt(t, y, e); const g = X.createRadialGradient(505, y + 60, 5, 540, y + 104, 100); g.addColorStop(0, 'rgba(255,255,255,.4)'); g.addColorStop(.6, 'rgba(255,255,255,0)'); X.fillStyle = g; X.beginPath(); X.arc(540, y + 104, 94, 0, 7); X.fill(); };
 }
 function neuEreignis(e) { if (e.typ === 'mjuep') cappyHops(); if (e.typ === 'niesen') cappyNiest(); if (e.typ === 'melone') cappySucht(); if (/^(neuHallo|follow|willkommen|umzug|meilenstein)$/.test(e.typ)) cappyHops(); if (e.typ === 'zustand' && e.s?.dorf) DORF = e.s.dorf; }

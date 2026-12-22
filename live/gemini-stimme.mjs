@@ -192,14 +192,20 @@ export function geminiStimme({ dir, cacheDir, cfg }) {
   // Satz in Stücke teilen: bekannte Namen werden eigene Stücke
   function stuecke(text, namen) {
     const liste = [...new Set(namen.filter(n => n && n.length >= 2))].sort((a, b) => b.length - a.length);
-    if (!liste.length) return [{ t: sprechText(text) }].filter(x => x.t);
-    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`@?(${liste.map(esc).join('|')})`, 'g');
-    return text.split(re).map((s, i) => i % 2 ? { t: s, name: true } : { t: sprechText(s) }).filter(x => x.t && !/^[\s,.!?…:;–-]*$/.test(x.t));   // Stücke ohne Satzzeichen am Anfang, Zahlen als Wörter
+    // Feste Sätze bleiben ganz (eine Anfrage). Sätze mit Namen oder Zahlen werden in Bausteine zerlegt („Guten Abend,“ · Name · „Schreib Haus …“):
+    // jeder Baustein wird genau einmal erzeugt und danach überall wiederverwendet – das spart Kontingent.
+    if (!liste.length && !/\d/.test(text)) return [{ t: sprechText(text) }].filter(x => x.t);
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = liste.length ? new RegExp(`@?(${liste.map(esc).join('|')})`, 'g') : null, out = [];
+    for (const teil of text.split(/\s*…\s*|(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])/)) {
+      let neu = true;
+      (re ? teil.split(re) : [teil]).forEach((s, i) => { const t = i % 2 ? s : sprechText(s); if (!t || /^[\s,.!?…:;–-]*$/.test(t)) return; out.push({ t, name: i % 2 === 1, pause: neu && out.length > 0 }); neu = false; });
+    }
+    return out;
   }
-  function zusammen(teile) {
-    const luecke = new Int16Array(Math.round(RATE * .07)), alle = [];
-    teile.forEach((p, i) => { if (i) alle.push(luecke); alle.push(p); });
+  // Wie viele Bausteine müssten neu erzeugt werden? 0 = kostet nichts
+  const kosten = (text, namen = [], gefuehl = '') => stuecke(text, namen).filter(s => !fs.existsSync(gDatei(s.t, s.name ? 'name' : gefuehl))).length;
+  function zusammen(teile, st = []) {
+    const alle = []; teile.forEach((p, i) => { if (i) alle.push(new Int16Array(Math.round(RATE * (st[i]?.pause ? .30 : .07)))); alle.push(p); });
     const out = new Int16Array(alle.reduce((a, p) => a + p.length, 0));
     let o = 0; for (const p of alle) { out.set(p, o); o += p.length; }
     return out;
@@ -212,13 +218,13 @@ export function geminiStimme({ dir, cacheDir, cfg }) {
     const st = stuecke(text, namen).map(s => ({ ...s, g: s.name ? 'name' : gefuehl }));
     const haben = st.map(s => gemerkt(s.t, s.g)), fehlen = st.filter((s, i) => !haben[i]);
     let pcm = null, quelle = 'gespeichert';
-    if (!fehlen.length) pcm = zusammen(haben);
+    if (!fehlen.length) pcm = zusammen(haben, st);
     else if (schluessel && restGesamt() - fehlen.length >= reserve(prio)) {
-      try { const neu = await Promise.all(st.map((s, i) => haben[i] || geminiNeu(s.t, s.g, warteMs))); pcm = zusammen(neu); quelle = 'gemini'; }
+      try { const neu = await Promise.all(st.map((s, i) => haben[i] || geminiNeu(s.t, s.g, warteMs))); pcm = zusammen(neu, st); quelle = 'gemini'; }
       catch (e) { if (!e.kein) console.log(`⚠️  Leda (Gemini): ${e.name === 'AbortError' ? 'zu langsam' : e.message} – Notfall: Chirp-Leda.`); }
     }
     if (!pcm && !nurGemini && chirpSchluessel && chirpOk !== false) {
-      try { pcm = zusammen(await Promise.all(st.map(s => chirp(s.t)))); quelle = 'chirp'; }
+      try { pcm = zusammen(await Promise.all(st.map(s => chirp(s.t))), st); quelle = 'chirp'; }
       catch (e) { if (!e.kein) console.log(`⚠️  Chirp-Leda: ${e.name === 'AbortError' ? 'zu langsam' : e.message}`); }
     }
     if (!pcm || !pcm.length) return false;
@@ -232,5 +238,5 @@ export function geminiStimme({ dir, cacheDir, cfg }) {
   // Notfall-Stimme beim Start einmal prüfen (kurzer Satz, wird gespeichert)
   if (chirpSchluessel && cfg.engine === 'gemini') chirp('Hallo!').then(() => { chirpOk = true; }, e => { chirpOk = false; console.log(`ℹ️  Notfall-Stimme Chirp-Leda nicht verfügbar: ${e.message}`); });
 
-  return { an, aktiv, frei, satz, vorab, info, restGesamt, stimme, hatSchluessel: !!schluessel, hatChirp: () => chirpOk === true };
+  return { an, aktiv, frei, satz, vorab, kosten, info, restGesamt, stimme, hatSchluessel: !!schluessel, hatChirp: () => chirpOk === true };
 }

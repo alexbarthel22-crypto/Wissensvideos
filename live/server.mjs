@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 b';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -110,7 +110,7 @@ function spieler(u) {
     p = S.spieler[id] = { id, name: anzeigeName(u, S.reihenfolge.length), muscheln: 0, stufe: 0, anbauten: [], farbe: null, platz: S.reihenfolge.length, zuletzt: Date.now() };
     S.reihenfolge.push(id);
     sende({ typ: 'neu', id, name: p.name });
-    sag(satz('neu', { name: sprechName(p) }), 1);   // erstes Zelt wird immer angesagt
+    sag(satz('neu', { name: sprechName(p) }), 1);   // Einzug wird immer angesagt
     // Erstes Like/Kommentar: Zelt steht sofort, Kamera zeigt es kurz (startMuscheln optional, Standard 0)
     const start = CFG.startMuscheln ?? 0;
     if (start > 0) setImmediate(() => gibMuscheln(p, start, 'start'));
@@ -196,7 +196,7 @@ function farbeAus(p, t) {                                 // „blau“ → Haus
   const anzeige = { gruen: 'grün', tuerkis: 'türkis', weiss: 'weiß' }[wort] || wort;
   sende({ typ: 'farbe', id: p.id, name: p.name, alt: p.farbe, neu: f, wort: anzeige });
   p.farbe = f; geaendert = true;
-  if (einmal(p.id, 'farbe', 60000)) sag(`${sprechName(p)} streicht das Haus ${anzeige}!`, 2);
+  if (einmal(p.id, 'farbe', 60000)) { const n = sprechName(p); if (nameBekannt(n)) sag(`${n} streicht das Haus neu!`, 2); }
 }
 // Chat-Antworten großzügig erkennen: „Rot!“, „rot 🔥“, „ich nehme rot“, „FANG!!“ zählen wie „rot“ / „fang“
 const sauber = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -290,7 +290,7 @@ function kommentar(u, text) {
       if (p.muscheln < ab.kosten) { sende({ typ: 'info', id: p.id, text: `${ab.name}: ${ab.kosten} 🐚` }); continue; }
       p.anbauten.push(wort); geaendert = true;
       sende({ typ: 'anbau', id: p.id, was: wort });
-      if (einmal(p.id, 'anbau', 60000)) sag(satz('anbau', { name: sprechName(p), anbau: { Boot: 'ein Boot', Palme: 'eine Palme', Laterne: 'eine Laterne', Flagge: 'eine Flagge' }[ab.name] || 'einen ' + ab.name }), 3);
+      if (einmal(p.id, 'anbau', 60000)) { const n = sprechName(p); if (nameBekannt(n)) sag(satz('anbau', { name: sprechName(p), anbau: { Boot: 'ein Boot', Palme: 'eine Palme', Laterne: 'eine Laterne', Flagge: 'eine Flagge' }[ab.name] || 'einen ' + ab.name }), 3); }
     }
   }
   zustand();
@@ -399,14 +399,14 @@ setInterval(() => {
   // Alle zusammen liken gerade sehr viel → Feuerwerk über der großen Muschel
   if (l20 >= Math.max(60, normal * 2) && jetzt - letztesLikeFeuer > 60000) {
     letztesLikeFeuer = jetzt; sende({ typ: 'likeFeuer', n: l20 });
-    if (jetzt - letzterLikeDank >= 60000) letzterLikeDank = jetzt, sag(zufallText(['Wow, so viele Herzen! … Feuerwerk über der Muschel!', 'Was für ein Herzen-Sturm! … Danke an alle!', 'Die Muschel leuchtet … ihr seid der Wahnsinn!']), 2);
+    if (jetzt - letzterLikeDank >= 60000) letzterLikeDank = jetzt, sag('Wow, so viele Herzen! … Danke an alle!', 2);
   }
   // Meilensteine: alle 1.000 Likes ein großes Fest
   const ms = Math.floor((S.likesGesamt || 0) / (CFG.likeMeilenstein || 1000));
   if (letzterMeilenstein == null) letzterMeilenstein = ms;
   else if (ms > letzterMeilenstein) {
     letzterMeilenstein = ms; const zahl = ms * (CFG.likeMeilenstein || 1000);
-    sende({ typ: 'meilenstein', zahl }); sag(`${zahl.toLocaleString('de-DE')} Herzen! … Danke an alle! … Großes Feuerwerk!`, 1);
+    sende({ typ: 'meilenstein', zahl }); sag('Wow, so viele Herzen! … Danke an alle!', 1);
   }
   // Kleine Überraschung zwischendurch (nicht während Events), etwa jede Minute
   if (!EV.laeuft() && jetzt - letzterMoment > 20000 + Math.random() * 15000) {
@@ -424,7 +424,7 @@ const zufallText = a => a[Math.floor(Math.random() * a.length)];
 
 // ---------- Mini-Aufgaben zwischen den Events: es gibt immer etwas zu tun ----------
 var aufgabe = null, naechsteAufgabe = Date.now() + 30000;
-const AUFGABE_WORTE = ['sonne', 'palme', 'welle', 'muschel', 'strand', 'krabbe', 'kokos', 'sand', 'insel', 'urlaub', 'möwe', 'eis', 'surfen', 'lagune'];
+const AUFGABE_WORTE = ['sonne', 'palme', 'welle', 'strand', 'krabbe', 'insel', 'urlaub', 'möwe'];
 setInterval(() => {
   const jetzt = Date.now();
   if (aufgabe) {
@@ -433,14 +433,14 @@ setInterval(() => {
     if (aufgabe.art === 'likes' && aufgabe.stand >= aufgabe.ziel) for (const id of aufgabe.dabei) { const q = S.spieler[id]; if (q) gibMuscheln(q, 3, 'aufgabe'); }
     const geschafft = aufgabe.art === 'wort' ? aufgabe.gewinner.length > 0 : aufgabe.stand >= aufgabe.ziel;
     sende({ typ: 'aufgabeEnde', gut: geschafft, text: aufgabe.art === 'wort' ? (geschafft ? aufgabe.gewinner.map(id => S.spieler[id]?.name).filter(Boolean).slice(0, 5).join(', ') + ' · je 5 🐚' : 'Diesmal war keiner schnell genug') : (geschafft ? `${aufgabe.dabei.size} Liker · je 3 🐚` : 'Knapp verpasst!') });
-    if (geschafft) sag(zufallText(['Aufgabe geschafft!', 'Super, geschafft!', 'Stark gemacht!']), 3);
+    if (geschafft) sag('Super, geschafft!', 3);
     aufgabe = null; naechsteAufgabe = jetzt + 30000 + Math.random() * 20000; zustand(); return;
   }
   if (EV.laeuft() || jetzt < naechsteAufgabe || EV.naechstesIn() < 40) return;
   if (true) {                                              // nur Wort-Aufgaben (keine Like-Aufgaben – TikTok-Regeln)
     const wort = zufallText(AUFGABE_WORTE);
     aufgabe = { art: 'wort', wort, text: `Schreib „${wort}“ – die ersten 5 bekommen 5 🐚`, gewinner: [], bis: jetzt + 25000 };
-    sag(`Mini-Aufgabe! … Schreibt ${wort}! … Die ersten fünf bekommen Muscheln.`, 2);
+    sag(`Mini-Aufgabe! Schreibt ${wort}! Die ersten fünf bekommen Muscheln.`, 2);
   } else {
     const ziel = Math.max(30, Math.round(likeRateMin() * .35 / 10) * 10);
     aufgabe = { art: 'likes', ziel, stand: 0, dabei: new Set(), text: `Liked zusammen ${ziel}-mal – alle Liker bekommen 3 🐚`, bis: jetzt + 25000 };
@@ -515,7 +515,7 @@ function belohne(p, n, extra) {
   gibMuscheln(p, n, 'event'); inKasse(n);                 // Mitspielen füllt die gemeinsame Kasse
 }
 const EV = macheEvents({
-  CFG, test: TEST, sende, zustand: () => zustand(), sag: (t, pr) => sag(t, pr), belohne, name: p => sprechName(p), artikel: n => artikel(n),
+  CFG, test: TEST, sende, zustand: () => zustand(), sag: (t, pr) => sag(t, pr), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
   spieler: id => S.spieler[id],
   stadt: n => S.staedte?.[n], staedte: () => Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock), stadtAus: t => stadtAus(t),
   turmWachsen: (n, um) => { const s = S.staedte?.[n]; if (s) { turmWachsen(s, um); turmFuehrung(); geaendert = true; } },
@@ -712,7 +712,7 @@ PIPER.sprich = (text, datei, cb) => { const id = ++PIPER.nr; PIPER.auftraege.set
 // Welches Gefühl passt zum Satz? (Jubel bei großen Momenten, freundlich bei Begrüßung/Dank, spannend bei Events)
 function gefuehlVon(t) {
   if (/Wahnsinn|Wow|Unglaublich|sprachlos|Legende|Riesigen Dank|Feuerwerk|Glückwunsch|Platz eins|Aufgestiegen|großen Grundstück|gewinnt|Gewonnen|Geschafft|geschafft|Rekord|Likes!|Party/.test(t)) return 'jubel';
-  if (/^(Hallo|Hi|Hey|Willkommen|Danke|Lieben Dank|Vielen Dank|Schön|Neuer Bewohner|Neues Zelt|Ein Zelt|Da ist ja)/.test(t) || /Danke|Willkommen|Hallo/.test(t)) return 'froh';
+  if (/^(Hallo|Hi|Hey|Willkommen|Danke|Lieben Dank|Vielen Dank|Schön|Neuer Bewohner|Da ist ja)/.test(t) || /Danke|Willkommen|Hallo/.test(t)) return 'froh';
   if (/Achtung|Sekunden|Event|Abstimmung|Mini-Aufgabe|Schnell|Los, los|Wer |Was |Gleich|!$/.test(t)) return 'spannend';
   return 'normal';
 }
@@ -723,11 +723,12 @@ let langsam = 0;
 function vorwaermen() {
   if (!ECHT) return;
   if (LEDA.aktiv()) {                                       // Leda: feste Sätze nach und nach im Leerlauf erzeugen (einmalig, danach gespeichert)
-    const offen = [...new Set(festeSaetzeAus(['countdown30', 'countdown10', 'eventNoch10', 'start', 'folgeAufruf']))];   // nur Sätze, die wirklich vorkommen
+    const offen = [...new Set(festeSaetzeAus(['countdown30', 'countdown10', 'eventNoch10', 'start', 'folgeAufruf', 'werbung']))];   // nur Sätze, die wirklich vorkommen
     let i = 0;
     const naechster = () => {
       if (!LEDA.aktiv() || i >= offen.length) return;
-      if (spricht || warte.length) return setTimeout(naechster, 2000);
+      if (warte.length) return setTimeout(naechster, 2000);
+      if (!LEDA.kosten(offen[i], [], gefuehlVon(offen[i]))) { i++; return setTimeout(naechster, 50); }   // schon gespeichert
       if (LEDA.frei() < 4 || LEDA.restGesamt() < 40) return setTimeout(naechster, 15000);   // Kontingent gehört den echten Ansagen
       const t = offen[i++]; LEDA.satz(t, gefuehlVon(t), null, [], { prio: 3, warteMs: 0, nurGemini: true }).finally(() => setTimeout(naechster, 8000));
     };
@@ -880,7 +881,7 @@ function baustelleZeigen() {                                // Kamera fliegt zur
   return satz('baustelleZeigen', { Projekt: grossKlein(def.der || S.projekt.name), ein: def.ein || S.projekt.name, prozent: Math.floor(S.projekt.stand / S.projekt.ziel * 100), rest: Math.max(0, Math.ceil(S.projekt.ziel - S.projekt.stand)).toLocaleString('de-DE') });
 }
 function rundgang() {                                      // Kamera fliegt zu einem Haus, Kerstin stellt es vor
-  if (Date.now() - letzterRundgang < 60000) return null;
+  if (Date.now() - letzterRundgang < 60000 || EV.naechstesIn() < 16) return null;
   const kand = Object.values(S.spieler).filter(p => !p.gesperrt && Date.now() - (p.zuletzt || 0) < 900000 && p.stufe > 0);
   if (!kand.length) return null;
   const p = kand[Math.floor(Math.random() * kand.length)], st = CFG.stufen[p.stufe].name;
@@ -891,10 +892,10 @@ function rundgang() {                                      // Kamera fliegt zu e
 let naechsteMelone = Date.now() + (240 + Math.random() * 120) * 1000, naechstesNiesen = Date.now() + (600 + Math.random() * 500) * 1000, gesundheitBis = 0;
 function moderiere() {
   const dringend = followDank.length || likeDank.length;     // Dank kommt sofort, Moderation erst nach der Pause
-  if (spricht || warte.length || Date.now() - stilleSeit < (dringend ? .8 : (CFG.stimme.pauseSek ?? 4)) * 1000) return;
+  if (spricht || warte.length || Date.now() - stilleSeit < (dringend ? .8 : (CFG.stimme.pauseSek ?? 1)) * 1000) return;
   // 1. Follows bedanken
   if (followDank.length) {
-    const f = followDank.shift(), voll = String(f.name || '').replace(/^@/, '').replace(/[._]+/g, ' ').trim() || 'Gast';   // voller TikTok-Name
+    const f = followDank.shift(), voll = String(f.name || '').replace(/^@/, '').replace(/[._]+/g, ' ').trim() || 'Gast'; GESPROCHENE_NAMEN.add(voll);   // voller TikTok-Name – als eigener Baustein, der Rest ist gespeichert
     mjuep(1, 20); return sag(satz('followEins', { name: voll }), 1);
   }
   // 1a. Viele Likes von einer Person: bedanken
@@ -919,25 +920,26 @@ function moderiere() {
     const h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h >= 11 && h < 17 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
     mjuep(2, 60); sende({ typ: 'neuHallo', name: gruppe.map(b => b.anzeige).join(', '), gruss });
     const klar = gruppe.filter(b => b.klar).map(b => b.name);
-    if (gruppe.length === 1) return sag(klar.length ? satz('begruessungZelt', { gruss, name: klar[0] }) : satz('begruessungZeltOhne', { gruss }), 2);
-    return sag(klar.length ? satz('begruessungZeltMehrere', { gruss, namen: namenListe(klar) }) : satz('begruessungZeltOhneMehrere', { gruss }), 2);
+    if (gruppe.length === 1) return sag(klar.length ? satz('begruessungHaus', { gruss, name: klar[0] }) : satz('begruessungHausOhne', { gruss }), 2);
+    return sag(klar.length ? satz('begruessungHausMehrere', { gruss, namen: namenListe(klar) }) : satz('begruessungHausOhneMehrere', { gruss }), 2);
   }
   // 2. Laufendes Event: abwechselnd Spielstand, Anfeuern und ab und zu ein normaler Satz
   if (EV.laeuft()) {
     // nur Spielstand mit den Namen der Mitspieler (Interaktion), kein Füll-Gerede – spart Gemini-Kontingent
-    if (Date.now() - letzterLive > 12000) { const t = EV.liveSatz(); if (t) { letzterLive = Date.now(); return sag(t, 4); } }
+    if (Date.now() - letzterLive > 12000) { const t = EV.liveSatz(sparsam); if (t) { letzterLive = Date.now(); return sag(t, 4); } }
+    plaudern('plauschEvent');          // dazwischen anfeuern – kurz vor Schluss Platz für „Noch zehn Sekunden“
     return;
   }
   // 3. Neue Zuschauer begrüßen (nur wenn kein Event moderiert werden muss)
   // Nur wer einen Klarnamen hat (lara91554 → „Lara“), höchstens alle 30 s – sonst kommt der Dank erst bei der ersten Interaktion
-  // Neue ohne Zelt werden immer begrüßt (mit Tageszeit und „Schreib Zelt“), Wiederkehrer nur mit Klarnamen
+  // Neue ohne Zelt werden immer begrüßt (mit Tageszeit und „Schreib Haus“), Wiederkehrer nur mit Klarnamen
   while (begruessen.length && begruessen[0].zurueck && !begruessen[0].klar) begruessen.shift();
   if (!EV.laeuft() && begruessen.length && Date.now() - letzteBegruessung > 30000) {
     const b = begruessen.shift(); letzteBegruessung = Date.now();
     if (!b.zurueck && !S.spieler[b.id]) {
       const h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h < 17 && h >= 11 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
       sende({ typ: 'neuHallo', name: b.anzeige, gruss });
-      return sag(b.klar ? satz('begruessungZelt', { gruss, name: b.name }) : satz('begruessungZeltOhne', { gruss }), 4);
+      return sag(b.klar ? satz('begruessungHaus', { gruss, name: b.name }) : satz('begruessungHausOhne', { gruss }), 4);
     }
     if (b.zurueck) return sag(b.besuche >= 3 && Math.random() < .5 ? satz('begruessungTreu', { name: b.name, besuche: b.besuche }) : satz('begruessungZurueck', { name: b.name }), 4);
     return sag(satz('begruessungEins', { name: b.name }), 4);
@@ -948,12 +950,38 @@ function moderiere() {
     if (Date.now() > naechsteMelone) { naechsteMelone = Date.now() + (300 + Math.random() * 120) * 1000; const q = Object.values(S.spieler).filter(p => !p.gesperrt && Date.now() - (p.zuletzt || 0) < 240000); const p = q[Math.floor(Math.random() * q.length)]; sende({ typ: 'melone' }); return sag(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), 1); }
     if (Date.now() > naechstesNiesen) { naechstesNiesen = Date.now() + (900 + Math.random() * 300) * 1000; gesundheitBis = Date.now() + 45000; sende({ typ: 'niesen' }); return sag('Hatschi!', 1); }
   }
+  // 3c. Homepage: etwa alle 5 Minuten ein kurzer Hinweis auf muscheltal.de
+  if (Date.now() > naechsteWerbung && EV.naechstesIn() > 16) { naechsteWerbung = Date.now() + (285 + Math.random() * 30) * 1000; sende({ typ: 'werbung' }); return sag(satz('werbung'), 3); }
   // 3b. Aufruf zum Folgen: alle 2–3 Minuten, abwechslungsreich, nie mit Belohnung
   if (Date.now() > naechsterFolgeAufruf) { naechsterFolgeAufruf = Date.now() + (120 + Math.random() * 60) * 1000; sende({ typ: 'folgeAufruf' }); return sag(satz('folgeAufruf'), 3); }
   // 4. Ohne Anlass nur: Aufruf zum Liken, Folgen, Teilen (feste Sätze → einmal erzeugt, danach kostenlos aus dem Speicher)
   // Keine wiederkehrenden Aufrufe zum Liken/Folgen/Teilen (TikTok-Regeln: keine repetitiven Aufforderungen)
   // Kamera bleibt lebendig: fliegt ab und zu zu einem Haus oder zur Baustelle – ohne Ansage
-  if (Math.random() < .5) rundgang(); else baustelleZeigen();
+  if (Math.random() < .5) { const t = rundgang(); if (t && !EV.laeuft() && kosten(t) <= 1 && sparsam(t)) return sag(t, 4); } else baustelleZeigen();
+  plaudern('plausch');                                       // nie still: Cappy erzählt etwas
+}
+// ---------- Nie still – und trotzdem sparsam ----------
+// Jeder Satz wird genau einmal bei Gemini erzeugt und bleibt gespeichert. Pro Tag kommen höchstens plauschNeuProTag neue Plauder-Sätze dazu,
+// danach (oder wenn das Tageskontingent knapp wird) spricht Cappy nur noch gespeicherte.
+var naechsteWerbung = Date.now() + 150000;
+const PLAUSCH = { zuletzt: [], tag: '', neu: 0 };
+const kosten = t => ECHT && LEDA.aktiv() ? LEDA.kosten(ohneLike(t), namenIn(t), gefuehlVon(ohneLike(t))) : 0;
+const nameBekannt = t => !namenIn(t).some(n => kosten(n));   // Name schon gespeichert? (Kleinigkeiten sprechen wir nur dann aus, das Banner kommt immer)
+const sparsam = t => { const k = kosten(t); return !k || (!/\d/.test(t) && k <= 1 && LEDA.restGesamt() > 60); };   // Zahlen ändern sich ständig: nur, wenn schon gespeichert
+function plaudern(gruppe) {
+  const tag = new Date().toDateString(); if (PLAUSCH.tag !== tag) { PLAUSCH.tag = tag; PLAUSCH.neu = 0; }
+  const r = EV.restSek(), s = EV.laeuft() ? (r > 12 ? r - 11 : r < 9 ? r : 0) : [30, 10].map(x => EV.naechstesIn() - x - 1).filter(x => x > 0).sort((a, b) => a - b)[0] ?? EV.naechstesIn() - 1;   // Sekunden bis zur nächsten festen Ansage
+  const alle = festeSaetzeAus([gruppe]).filter(t => dauerMs(t) < s * 1000), frisch = alle.filter(t => !PLAUSCH.zuletzt.includes(t));
+  if (!alle.length) { if (gruppe !== 'plauschKurz') plaudern('plauschKurz'); return; }
+  const gespeichert = frisch.filter(t => !kosten(t)), neu = frisch.filter(t => kosten(t));
+  const darfNeu = neu.length && PLAUSCH.neu < (CFG.stimme.plauschNeuProTag ?? 25) && LEDA.restGesamt() > 60;
+  // Neue Sätze nur, wenn der gespeicherte Vorrat zu klein wird – leise im Hintergrund, damit keine Pause entsteht
+  if (darfNeu && gespeichert.length < 9) { const n = zufallText(neu); PLAUSCH.neu++; LEDA.vorab(ohneLike(n), gefuehlVon(n), [], 4); }
+  let t = gespeichert.length ? zufallText(gespeichert) : PLAUSCH.zuletzt.filter(x => alle.includes(x) && !kosten(x)).at(-1);   // alles schon gehört: das älteste wieder
+  if (!t && neu.length && !(LEDA.aktiv() && LEDA.restGesamt() < 5)) t = neu[0];
+  if (!t) return;
+  PLAUSCH.zuletzt = [t, ...PLAUSCH.zuletzt.filter(x => x !== t)].slice(0, 44);
+  sag(t, 4);
 }
 // Rangliste beobachten: jede Änderung in den Top 5 ansagen (Neueinsteiger und Überholer; höchstens alle 12 s, wichtigste zuerst)
 let topVorher = null, topAnsage = 0;
@@ -1041,7 +1069,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/wachsen') {                         // Seite meldet: Insel ist gewachsen (nur Zahl, kein freier Text)
     const n = Math.min(5000, Math.max(0, parseInt(url.searchParams.get('n'), 10) || 0));
-    if (n && Date.now() - letzteSeitenAnsage > 15000) { letzteSeitenAnsage = Date.now(); sag(`Die Insel wächst! … ${n} neue Grundstücke sind dazugekommen.`, 0); }
+    if (n && Date.now() - letzteSeitenAnsage > 15000) { letzteSeitenAnsage = Date.now(); sag('Die Insel wächst! … Es gibt neue Grundstücke.', 0); }
     res.writeHead(204); return res.end();
   }
   // Test-Zugänge nur direkt am Mac – nie über den öffentlichen Link (Cloudflare setzt cf-ray / cf-connecting-ip)

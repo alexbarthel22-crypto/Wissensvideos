@@ -180,7 +180,7 @@ export function macheEvents(api) {
       start(e) { e.p = new Set(); e.ziel = 25; return 'Wir pflanzen eine Blumenwiese! Jeder, der blume schreibt, pflanzt eine Blume. Bei 25 Blumen gibt es Muscheln für alle!'; },
       kommentar(e, p, t) { if (/blum/.test(t)) { e.p.add(p); return true; } },
       anzeige: e => ({ text: 'Schreib „blume“ und pflanze eine Blume!', balken: [{ name: '🌺 Blumen', wert: e.p.size, max: e.ziel, farbe: '#ff8fb8' }], extra: { blumen: e.p.size } }),
-      ende(e) { if (e.p.size >= e.ziel) { e.p.forEach(p => api.belohne(p, 15)); return { text: `${e.p.size} Blumen! Alle Gärtner bekommen 15 🐚`, sag: 'Was für eine schöne Blumenwiese!', gut: true }; } e.p.forEach(p => api.belohne(p, 5, { trost: true })); return { text: `${e.p.size} Blumen gepflanzt · je 5 🐚`, sag: `${e.p.size} Blumen sind gewachsen.`, gut: e.p.size > 0 }; },
+      ende(e) { if (e.p.size >= e.ziel) { e.p.forEach(p => api.belohne(p, 15)); return { text: `${e.p.size} Blumen! Alle Gärtner bekommen 15 🐚`, sag: 'Was für eine schöne Blumenwiese!', gut: true }; } e.p.forEach(p => api.belohne(p, 5, { trost: true })); return { text: `${e.p.size} Blumen gepflanzt · je 5 🐚`, sag: `${e.p.size ? e.p.size : 'Keine'} Blumen sind gewachsen.`, gut: e.p.size > 0 }; },
     },
     emojiraetsel: {
       titel: 'Emoji-Rätsel', icon: '🧩', dauer: 60,
@@ -722,14 +722,14 @@ export function macheEvents(api) {
   // Wer während eines Events Muscheln bekommt, zählt als Gewinner (für die Ansage am Ende)
   const belohneEcht = api.belohne;
   api.belohne = (p, n, x) => { if (ev && p && !x?.trost) (ev._belohnt ||= new Map()).set(p.id, p); belohneEcht(p, n, x); };
-  const namenText = ps => { const n = ps.map(p => api.name(p)); return n.length <= 3 ? n.join(n.length === 2 ? ' und ' : ', ').replace(/, ([^,]*)$/, ' und $1') : `${n.slice(0, 3).join(', ')} und ${n.length - 3} weitere`; };
+  const namenText = ps => { const n = ps.slice(0, 2).map(p => api.name(p)); return n.join(' und ') + (ps.length > 2 ? ' … und noch mehr von euch' : ''); };   // höchstens zwei Namen sprechen (spart Sprach-Kontingent), alle stehen auf der Tafel
 
   function starte(id) {
     const d = DEFS[id]; ev = { id, d, t0: Date.now(), ende: Date.now() + d.dauer * 1000 }; ergebnis = null;
     naechstes = Date.now() + MIN;                           // fester Takt: alle 2 Minuten ein Event (von Start zu Start)
     const ansage = d.start(ev); verlauf = [id, ...verlauf].slice(0, 12);
     api.sende({ typ: 'eventStart', id });
-    api.sag(ansage, 0); if (PREIS[id]) api.sag(PREIS[id], 0); api.zustand();   // zwei kurze Sätze statt einem langen
+    api.sag(ansage, 0); if (PREIS[id] && !/bekomm|gewinn|Muscheln/.test(ansage) && api.gratis(PREIS[id])) api.sag(PREIS[id], 0); api.zustand();   // zwei kurze Sätze statt einem langen
   }
   function beende() {
     const r = ev.d.ende(ev) || {}, gew = [...(ev._belohnt?.values() || [])];
@@ -799,9 +799,9 @@ export function macheEvents(api) {
     preise: () => PREIS,
     id: () => ev?.id || null,
     turmEvent: () => !!ev && TURM_FOLGE.includes(ev.id),
-    liveSatz() {                                          // abwechslungsreich: nie derselbe Satz wie zuletzt
+    liveSatz(erlaubt = () => true) {                      // nie derselbe Satz wie zuletzt; „erlaubt“ lässt nur sparsame Sätze durch
       if (!ev || ev.frueh || rest(ev) <= 3 || !LIVE[ev.id]) return null;
-      const opts = [].concat(LIVE[ev.id](ev)).filter(x => x && x !== ev.letzterLive);
+      const opts = [].concat(LIVE[ev.id](ev)).filter(x => x && x !== ev.letzterLive && erlaubt(x));
       if (!opts.length) return null; ev.letzterLive = zufall(opts); return ev.letzterLive;
     },
     restSek: () => ev ? rest(ev) : null,
