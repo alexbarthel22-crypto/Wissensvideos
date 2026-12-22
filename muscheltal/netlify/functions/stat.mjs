@@ -31,7 +31,7 @@ function sauber(d) {
 }
 const add = (a, b) => { for (const [k, v] of Object.entries(b || {})) a[k] = (a[k] || 0) + v; return a; };
 function auswerten(S) {
-  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {} };
+  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {} };
   const T = ["besuch", "suche", "pass_auf", "konto_auf", "erkunden", "aufgabe", "kauf"];
   for (const s of S) {
     // Neu geladen (gleicher Tab, F5/Neuladen) zählt nicht als neuer Besuch: Zeit, Bereiche, Orte usw. zählen mit, Besuch/Gerät/Quelle nicht
@@ -46,6 +46,7 @@ function auswerten(S) {
     // Aktiv = mindestens eine echte Aktion (mehr als nur Seite geöffnet)
     if (Object.keys(s.ereignisse || {}).some(k => k !== "besuch" && !k.startsWith("fehler"))) A.aktiv++; if (s.laden) A.laden.push(s.laden); A.konto += s.konto;
     if ((s.seite || "start") !== "start") continue;// Weg der Besucher und Premium-Weg nur für die Startseite
+    { const Q = A.qk[s.quelle] = A.qk[s.quelle] || { b: 0, v: 0, k: 0 }; Q.b++; if ((s.ereignisse || {}).verknuepft) Q.v++; if (s.konto) Q.k++; }// 📱 22.12.: je Quelle Besuche, neu verknüpfte Namen, Besuche mit Konto (weiter anonym)
     const e = s.ereignisse || {}, hat = { besuch: 1, suche: e.suche, pass_auf: e.pass_auf, konto_auf: e.konto_auf, erkunden: e.erkunden_start || e.erkunden, aufgabe: e.aufgabe, kauf: e.kauf };
     for (const k of T) if (hat[k]) A.trichter[k] = (A.trichter[k] || 0) + 1;
     // Premium-Shop (Echtgeld): Weg pro Sitzung – Shop gesehen → entsperrt → Paket angetippt → Haken gesetzt → zur Bezahlung → bezahlt/abgebrochen
@@ -111,7 +112,8 @@ async function echtgeld(tageN, bisTag) {
   E.liste.sort((a, b) => b.zeit - a.zeit); E.liste = E.liste.slice(0, 100);
   return E;
 }
-let AKTR = null;
+let AKTR = null, VTR = [];
+const ZT = new Map();// Zeitpunkte früherer Buchungen ändern sich nie → merken
 /* 19.12.: Golden-Pearl-Ranglisten (aktuelle Wertung, je Spiel Top 10) */
 async function gpRang() { const st = getStore({ name: "muscheln", consistency: "strong" }), K = await liste(st, "x/spiel/"), W = [...new Set(K.map(k => k.split("/")[2]))].sort(), w = W.pop(), out = { woche: w || "", spiele: {} }; if (!w) return out;
   for (const sp of ["taucher", "turm", "memory", "schleuder"]) { const L = []; for (const k of K.filter(k => k.startsWith("x/spiel/" + w + "/" + sp + "/"))) { try { const v = JSON.parse((await st.get(k)) || "null"); if (v) L.push({ n: "@" + k.split("/").pop(), s: v.s, t: v.t }); } catch (e) {} } L.sort((a, b) => (sp === "memory" ? a.s - b.s : b.s - a.s) || a.t - b.t); out.spiele[sp] = L.slice(0, 10).map(({ n, s }) => ({ n, s })); }
@@ -120,21 +122,41 @@ async function gpRang() { const st = getStore({ name: "muscheln", consistency: "
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
   const claimed = new Map(); for (const k of await liste(st, "c/")) claimed.set(k.slice(2), null);
-  const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0 };
+  claimed.delete("test.muschel"); const EIN = {}, VT = [];
+  const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, serieBest: 0, einladAktiv: 0, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0 };
   const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
   const tage = {}, EK = {};// Erfolge je Name: Server-Erfolge (e/) und im Browser verdiente (Buchung „erf“), jeder nur einmal
   for (const k of await buchKeys(st)) {
     const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v;
-    if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; if (!p.erster || d < p.erster) p.erster = d; }
-    else if (art === "quest") p.aufgaben++; else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") p.einladungen++;
+    if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; if (!p.erster || d < p.erster) p.erster = d; VT.push([d, "l", n, k]); }
+    else if (art === "quest") { p.aufgaben++; VT.push([id.slice(0, 10), "q", n, k]); } else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") { p.einladungen++; (EIN[n] = EIN[n] || []).push(id); }
     else if (art === "erf" && v > 0 && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(id)) (EK[n] = EK[n] || new Set()).add(id);
     else if (art === "euro") { const q = Object.entries(PAKETE).map(([i, x]) => ({ ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === v || x.alt === v); p.euro += RAB[id] || (q ? q.cent : 0); }
   }
   for (const k of await liste(es, "e/")) { const [, n, K] = k.split("/"); if (P[n] && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(K)) (EK[n] = EK[n] || new Set()).add(K); }
   for (const [n, s] of Object.entries(EK)) if (P[n]) { P[n].erfolge = s.size; P[n].erfolgListe = [...s].sort(); }
-  for (const [n, s] of Object.entries(tage)) { let d = [...s].sort().pop(), z = 0; while (s.has(d)) { z++; const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - 1); d = t.toISOString().slice(0, 10); } P[n].serie = z; }
+  for (const [n, s] of Object.entries(tage)) { let d = [...s].sort().pop(), z = 0; while (s.has(d)) { z++; const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - 1); d = t.toISOString().slice(0, 10); } P[n].serie = z; { let b = 0, r = 0, v = 0; for (const x of [...s].sort()) { const t = Date.parse(x + "T12:00:00Z"); r = v && t - v === 864e5 ? r + 1 : 1; v = t; if (r > b) b = r; } P[n].serieBest = b; } }
+  { const ab = tag(Date.now() - 6 * 864e5); for (const [n, L] of Object.entries(EIN)) P[n].einladAktiv = L.filter(x => P[x] && P[x].letzter >= ab).length; }// 👯 eingeladene Freunde, die in den letzten 7 Tagen da waren
+  VTR = VT;
   { /* 18.12.: aktive Nutzer = mind. 1 Login in den 30 Tagen bis zum jeweiligen Tag (letzte 60 Tage) */ const R = [], h = new Date(); for (let i = 59; i >= 0; i--) { const t = new Date(h.getTime() - i * 864e5), d = t.toISOString().slice(0, 10), v = new Date(t.getTime() - 29 * 864e5).toISOString().slice(0, 10); let c = 0; for (const s of Object.values(tage)) { for (const x of s) if (x >= v && x <= d) { c++; break; } } R.push([d, c]); } AKTR = R; }
   return Object.values(P).sort((a, b) => (b.letzter > a.letzter ? 1 : b.letzter < a.letzter ? -1 : b.stand - a.stand));
+}
+// 📊 22.12.: Vergleich mit dem Zeitraum davor. „Heute“ wird mit gestern bis zur gleichen Uhrzeit verglichen (sonst sähe jeder Vormittag schlecht aus)
+async function vergleich(store, tageN, gestern, tagDaten, E, P) {
+  const heuteN = tageN === 1 && !gestern, n = gestern ? 1 : tageN, off = gestern ? 1 : 0; if (n > 60) return null;
+  const jetztT = [], vorT = []; for (let i = 0; i < n; i++) { jetztT.push(tag(Date.now() - (i + off) * 864e5)); vorT.push(tag(Date.now() - (i + off + n) * 864e5)); }
+  const kurz = A => { const e = A.ereignisse || {}; return { b: A.sitzungen, s: A.sicht, k: A.kurz, sp: e.spielStart || 0, f: Object.entries(e).reduce((x, [k, v]) => x + (k.startsWith("fehler") ? v : 0), 0) }; };
+  const sum = L => L.map(kurz).reduce((a, x) => { for (const k in x) a[k] = (a[k] || 0) + (x[k] || 0); return a; }, { b: 0, s: 0, k: 0, sp: 0, f: 0 });
+  const J = sum(await Promise.all(jetztT.map(d => tagDaten(d)))), grenze = Date.now() - 864e5;
+  let V; if (heuteN) { const ks = await liste(store, "s/" + vorT[0] + "/"), S = []; for (let j = 0; j < ks.length; j += 100) S.push(...(await Promise.all(ks.slice(j, j + 100).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x))); V = sum([auswerten(S.filter(x => (x.t0 || 0) <= grenze))]); } else V = sum(await Promise.all(vorT.map(d => tagDaten(d))));
+  const st = getStore({ name: "muscheln", consistency: "strong" }), js = new Set(jetztT), vs = new Set(vorT), jl = new Set(), vl = new Set(); J.q = V.q = 0;
+  let alt = VTR.filter(x => vs.has(x[0]));
+  if (heuteN) { const o = alt.filter(x => !ZT.has(x[3])); for (let j = 0; j < o.length; j += 50) await Promise.all(o.slice(j, j + 50).map(async x => ZT.set(x[3], Number(await st.get(x[3])) || 0))); alt = alt.filter(x => ZT.get(x[3]) <= grenze); }
+  for (const x of VTR) if (js.has(x[0])) { if (x[1] === "l") jl.add(x[2]); else J.q++; }
+  for (const x of alt) if (x[1] === "l") vl.add(x[2]); else V.q++;
+  J.l = jl.size; V.l = vl.size; const er = Object.fromEntries(P.map(p => [p.name.slice(1), p.erster])); J.n = [...jl].filter(x => js.has(er[x])).length; V.n = [...vl].filter(x => vs.has(er[x])).length;
+  J.e = E.umsatzCent; V.e = (await echtgeld(2 * n + off + 1, "")).liste.reduce((s, x) => s + (vs.has(x.tag) && (!heuteN || x.zeit <= grenze) ? x.cent : 0), 0); J.e = jetztT.reduce((s, d) => s + (E.tage[d] || 0), 0);
+  return { art: heuteN ? "gestern bis zur gleichen Uhrzeit" : gestern ? "dem Tag davor" : "den " + n + " Tagen davor", jetzt: J, vor: V };
 }
 // 🆕 22.12.: die 10 zuletzt verknüpften Spieler mit allem, was sie laut Spieldaten gemacht haben (nur für den Betreiber, eigener Aufruf ?neueste=1)
 let NEUE = { t: 0, d: null };
@@ -204,21 +226,23 @@ export default async (req) => {
   const alle = [];
   const tagListe = []; for (let i = tageN - 1; i >= (gestern ? 1 : 0); i--) tagListe.push(tag(Date.now() - i * 864e5));
   const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN, gestern ? heute : ""), gpRang(), codeListe()]) : null;// läuft gleichzeitig mit den Tagen
-  const ergeb = await Promise.all(tagListe.map(async d => {
-    if (d !== heute) { const c = await store.get("agg/" + d); if (c) return JSON.parse(c); }
+  const TD = new Map(), tagDaten = d => { if (!TD.has(d)) TD.set(d, tagRechnen(d)); return TD.get(d); }, tagRechnen = async d => {
+    if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if (o.qk || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
     else if (HEUTE.d === d && Date.now() - HEUTE.t < 60000) return HEUTE.A;// heutige Summe 60 s wiederverwenden
     const keys = await liste(store, "s/" + d + "/"), S = [];
     for (let j = 0; j < keys.length; j += 100) S.push(...(await Promise.all(keys.slice(j, j + 100).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x)));
     const A = auswerten(S); if (d < heute) await store.set("agg/" + d, JSON.stringify(A)); else HEUTE = { t: Date.now(), d, A };
     return A;
-  }));
+  };
+  const ergeb = await Promise.all(tagListe.map(tagDaten));
   tagListe.forEach((d, i) => { out.tage.push({ tag: d, ...ergeb[i] }); alle.push(ergeb[i]); });
   // Summe über den Zeitraum
-  const G = { sitzungen: 0, seiten: {}, sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, kurz: 0, lang: 0 };
+  const G = { sitzungen: 0, seiten: {}, sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {}, kurz: 0, lang: 0 };
   for (const A of alle) { G.sitzungen += A.sitzungen; G.sicht += A.sicht; G.kurz += A.kurz; G.lang += A.lang; G.konto += A.konto; G.aktiv += A.aktiv || 0; for (const k of ["geraet", "quelle", "bereiche", "ereignisse", "orte", "heat", "ende", "endeNach", "endeLetzt", "zoom", "trichter", "premium", "seiten"]) add(G[k], A[k] || {}); A.stunden.forEach((v, i) => G.stunden[i] += v); (A.endeStunde || []).forEach((v, i) => G.endeStunde[i] += v); }
   G.dauerSchnitt = G.sitzungen ? Math.round(G.sicht / G.sitzungen) : 0;
+  for (const A of alle) for (const [k, v] of Object.entries(A.qk || {})) G.qk[k] = add(G.qk[k] || {}, v);
   out.gesamt = G;
-  if (sp) { const [a, b, gp, cl] = await sp; out.spieler = a; out.echtgeld = b; out.gpRang = gp; out.codes = cl; out.aktivReihe = AKTR; }
+  if (sp) { const [a, b, gp, cl] = await sp; out.spieler = a; out.echtgeld = b; out.gpRang = gp; out.codes = cl; out.aktivReihe = AKTR; try { out.vergleich = await vergleich(store, tageN, gestern, tagDaten, b, a); } catch (e) { out.vergleich = null; } }
   // Aufräumen laut Datenschutzerklärung: Einzelwerte älter als 14 Monate löschen (Tagessummen "agg/" bleiben)
   if (AUFR !== heute) { AUFR = heute; const mk = "x/aufgeraeumt/" + heute; if (!(await store.get(mk))) { await store.set(mk, "1"); for (let i = 425; i < 455; i++) for (const k of await liste(store, "s/" + tag(Date.now() - i * 864e5) + "/")) await store.delete(k); } }// 10.12.: nur 1× am Tag statt bei jedem Aufruf
   return json(out);
