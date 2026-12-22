@@ -1,0 +1,1336 @@
+{
+ "duration": 59.791666666666664,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "WAS",
+     "spoken": "WAS",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "display": "IST",
+     "spoken": "IST",
+     "color": null,
+     "group": 0,
+     "start": 0.3,
+     "end": 0.5990909090909091
+    },
+    {
+     "display": "HIER",
+     "spoken": "HIER",
+     "color": null,
+     "group": 0,
+     "start": 0.5990909090909091,
+     "end": 0.9090909090909091
+    },
+    {
+     "display": "LOS?!",
+     "spoken": "LOS?!",
+     "color": null,
+     "group": 0,
+     "start": 0.9090909090909091,
+     "end": 1.209090909090909
+    },
+    {
+     "display": "Auf",
+     "spoken": "Auf",
+     "color": null,
+     "group": 0,
+     "start": 1.4363636363636363,
+     "end": 1.6954545454545453
+    },
+    {
+     "display": "muscheltal.de",
+     "spoken": "muscheltal.de",
+     "color": null,
+     "group": 0,
+     "start": 1.6954545454545453,
+     "end": 2.7318181818181815
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 2.7318181818181815,
+     "end": 2.9909090909090907
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 2.9909090909090907,
+     "end": 3.25
+    },
+    {
+     "display": "Spiel",
+     "spoken": "Spiel",
+     "color": null,
+     "group": 0,
+     "start": 3.25,
+     "end": 3.527272727272727
+    },
+    {
+     "display": "gestartet",
+     "spoken": "gestartet",
+     "color": null,
+     "group": 0,
+     "start": 3.527272727272727,
+     "end": 4.305454545454545
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 4.305454545454545,
+     "end": 4.536363636363636
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 4.763636363636364,
+     "end": 4.971818181818182
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 4.971818181818182,
+     "end": 5.180909090909091
+    },
+    {
+     "display": "seid",
+     "spoken": "seid",
+     "color": null,
+     "group": 0,
+     "start": 5.180909090909091,
+     "end": 5.396363636363636
+    },
+    {
+     "display": "komplett",
+     "spoken": "komplett",
+     "color": null,
+     "group": 0,
+     "start": 5.396363636363636,
+     "end": 5.828181818181817
+    },
+    {
+     "display": "AUSGERASTET!",
+     "spoken": "AUSGERASTET!",
+     "color": null,
+     "group": 0,
+     "start": 5.828181818181817,
+     "end": 6.654545454545454
+    }
+   ],
+   "spoken": "[shouting] [excited] WAS IST HIER LOS?! Auf muscheltal.de ist das Spiel gestartet – und ihr seid komplett AUSGERASTET!",
+   "start": 0.0,
+   "end": 6.654545454545454
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Überall",
+     "spoken": "Überall",
+     "color": null,
+     "group": 0,
+     "start": 6.854545454545454,
+     "end": 7.434545454545455
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 7.434545454545455,
+     "end": 7.64
+    },
+    {
+     "display": "gerannt,",
+     "spoken": "gerannt,",
+     "color": null,
+     "group": 0,
+     "start": 7.64,
+     "end": 8.043636363636363
+    },
+    {
+     "display": "geangelt",
+     "spoken": "geangelt",
+     "color": null,
+     "group": 0,
+     "start": 8.043636363636363,
+     "end": 8.454545454545455
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 8.454545454545455,
+     "end": 8.652727272727272
+    },
+    {
+     "display": "gesammelt",
+     "spoken": "gesammelt",
+     "color": null,
+     "group": 0,
+     "start": 8.652727272727272,
+     "end": 9.247272727272726
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 9.247272727272726,
+     "end": 9.423636363636362
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 9.423636363636362,
+     "end": 9.621818181818181
+    },
+    {
+     "display": "ganze",
+     "spoken": "ganze",
+     "color": null,
+     "group": 0,
+     "start": 9.621818181818181,
+     "end": 10.01090909090909
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 10.01090909090909,
+     "end": 10.40090909090909
+    },
+    {
+     "display": "steht",
+     "spoken": "steht",
+     "color": null,
+     "group": 0,
+     "start": 10.40090909090909,
+     "end": 10.612727272727271
+    },
+    {
+     "display": "kopf!",
+     "spoken": "kopf!",
+     "color": null,
+     "group": 0,
+     "start": 10.612727272727271,
+     "end": 10.818181818181818
+    }
+   ],
+   "spoken": "[excited] Überall wird gerannt, geangelt und gesammelt – die ganze Insel steht kopf!",
+   "start": 6.854545454545454,
+   "end": 10.818181818181818
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 11.018181818181816,
+     "end": 11.285454545454543
+    },
+    {
+     "display": "eure",
+     "spoken": "eure",
+     "color": null,
+     "group": 0,
+     "start": 11.285454545454543,
+     "end": 11.799999999999999
+    },
+    {
+     "display": "Wünsche",
+     "spoken": "Wünsche",
+     "color": null,
+     "group": 0,
+     "start": 11.799999999999999,
+     "end": 12.343636363636362
+    },
+    {
+     "display": "werden",
+     "spoken": "werden",
+     "color": null,
+     "group": 0,
+     "start": 12.343636363636362,
+     "end": 12.878181818181817
+    },
+    {
+     "display": "wahr!",
+     "spoken": "wahr!",
+     "color": null,
+     "group": 0,
+     "start": 12.878181818181817,
+     "end": 13.154545454545454
+    },
+    {
+     "display": "Sam",
+     "spoken": "Sam",
+     "color": null,
+     "group": 0,
+     "start": 13.381818181818181,
+     "end": 13.737272727272726
+    },
+    {
+     "display": "fragt:",
+     "spoken": "fragt:",
+     "color": null,
+     "group": 0,
+     "start": 13.737272727272726,
+     "end": 14.118181818181817
+    },
+    {
+     "display": "Kann",
+     "spoken": "Kann",
+     "color": null,
+     "group": 0,
+     "start": 14.345454545454544,
+     "end": 14.51090909090909
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 0,
+     "start": 14.51090909090909,
+     "end": 14.670909090909092
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 14.670909090909092,
+     "end": 14.829999999999998
+    },
+    {
+     "display": "Gym",
+     "spoken": "Gym",
+     "color": null,
+     "group": 0,
+     "start": 14.829999999999998,
+     "end": 14.99
+    },
+    {
+     "display": "machen?",
+     "spoken": "machen?",
+     "color": null,
+     "group": 0,
+     "start": 14.99,
+     "end": 15.309090909090907
+    }
+   ],
+   "spoken": "[excited] Und eure Wünsche werden wahr! Sam fragt: Kann ich ein Gym machen?",
+   "start": 11.018181818181816,
+   "end": 15.309090909090907
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Zack",
+     "spoken": "Zack",
+     "color": null,
+     "group": 0,
+     "start": 15.509090909090906,
+     "end": 15.758181818181816
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 15.758181818181816,
+     "end": 15.97272727272727
+    },
+    {
+     "display": "da",
+     "spoken": "da",
+     "color": null,
+     "group": 0,
+     "start": 16.2,
+     "end": 16.395454545454545
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 16.395454545454545,
+     "end": 16.597272727272728
+    },
+    {
+     "display": "sie:",
+     "spoken": "sie:",
+     "color": null,
+     "group": 0,
+     "start": 16.597272727272728,
+     "end": 16.8
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 17.027272727272727,
+     "end": 17.28181818181818
+    },
+    {
+     "display": "Bizeps-Bucht!",
+     "spoken": "Bizeps-Bucht!",
+     "color": null,
+     "group": 0,
+     "start": 17.28181818181818,
+     "end": 18.063636363636363
+    },
+    {
+     "display": "Mitten",
+     "spoken": "Mitten",
+     "color": null,
+     "group": 0,
+     "start": 18.29090909090909,
+     "end": 18.829090909090908
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 18.829090909090908,
+     "end": 19.098181818181814
+    },
+    {
+     "display": "dem",
+     "spoken": "dem",
+     "color": null,
+     "group": 0,
+     "start": 19.098181818181814,
+     "end": 19.367272727272724
+    },
+    {
+     "display": "Meer!",
+     "spoken": "Meer!",
+     "color": null,
+     "group": 0,
+     "start": 19.367272727272724,
+     "end": 19.645454545454545
+    }
+   ],
+   "spoken": "[shouting] [excited] Zack – da ist sie: die Bizeps-Bucht! Mitten auf dem Meer!",
+   "start": 15.509090909090906,
+   "end": 19.645454545454545
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Wilma",
+     "spoken": "Wilma",
+     "color": null,
+     "group": 0,
+     "start": 19.845454545454544,
+     "end": 20.165454545454544
+    },
+    {
+     "display": "wollte",
+     "spoken": "wollte",
+     "color": null,
+     "group": 0,
+     "start": 20.165454545454544,
+     "end": 20.49090909090909
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 20.49090909090909,
+     "end": 20.64818181818182
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 20.64818181818182,
+     "end": 20.81090909090909
+    },
+    {
+     "display": "Dönerbude:",
+     "spoken": "Dönerbude:",
+     "color": null,
+     "group": 0,
+     "start": 20.81090909090909,
+     "end": 21.445454545454545
+    },
+    {
+     "display": "Job",
+     "spoken": "Job",
+     "color": null,
+     "group": 0,
+     "start": 21.672727272727272,
+     "end": 21.817272727272723
+    },
+    {
+     "display": "bekommen!",
+     "spoken": "bekommen!",
+     "color": null,
+     "group": 0,
+     "start": 21.817272727272723,
+     "end": 22.245454545454542
+    }
+   ],
+   "spoken": "[happy] Wilma wollte in die Dönerbude: Job bekommen!",
+   "start": 19.845454545454544,
+   "end": 22.245454545454542
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Buddiesmum91",
+     "spoken": "Buddiesmum einundneunzig",
+     "color": "y",
+     "group": 0,
+     "start": 22.445454545454545,
+     "end": 23.914545454545454
+    },
+    {
+     "display": "wollte",
+     "spoken": "wollte",
+     "color": null,
+     "group": 0,
+     "start": 23.914545454545454,
+     "end": 24.329090909090908
+    },
+    {
+     "display": "ins",
+     "spoken": "ins",
+     "color": null,
+     "group": 0,
+     "start": 24.329090909090908,
+     "end": 24.537272727272725
+    },
+    {
+     "display": "Coco",
+     "spoken": "Coco",
+     "color": null,
+     "group": 0,
+     "start": 24.537272727272725,
+     "end": 24.938181818181814
+    },
+    {
+     "display": "Bay:",
+     "spoken": "Bay:",
+     "color": null,
+     "group": 0,
+     "start": 24.938181818181814,
+     "end": 25.145454545454545
+    },
+    {
+     "display": "Job",
+     "spoken": "Job",
+     "color": null,
+     "group": 0,
+     "start": 25.37272727272727,
+     "end": 25.55181818181818
+    },
+    {
+     "display": "bekommen!",
+     "spoken": "bekommen!",
+     "color": null,
+     "group": 0,
+     "start": 25.55181818181818,
+     "end": 26.081818181818182
+    }
+   ],
+   "spoken": "[happy] Buddiesmum einundneunzig wollte ins Coco Bay: Job bekommen!",
+   "start": 22.445454545454545,
+   "end": 26.081818181818182
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 26.28181818181818,
+     "end": 26.573636363636364
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 26.573636363636364,
+     "end": 26.886363636363633
+    },
+    {
+     "display": "wird’s",
+     "spoken": "wird’s",
+     "color": null,
+     "group": 0,
+     "start": 26.886363636363633,
+     "end": 27.199090909090906
+    },
+    {
+     "display": "süß:",
+     "spoken": "süß:",
+     "color": null,
+     "group": 0,
+     "start": 27.199090909090906,
+     "end": 27.49090909090909
+    },
+    {
+     "display": "Im",
+     "spoken": "Im",
+     "color": null,
+     "group": 0,
+     "start": 27.718181818181815,
+     "end": 27.91181818181818
+    },
+    {
+     "display": "Tierheim",
+     "spoken": "Tierheim",
+     "color": null,
+     "group": 0,
+     "start": 27.91181818181818,
+     "end": 28.329090909090905
+    },
+    {
+     "display": "Pfotenkuss",
+     "spoken": "Pfotenkuss",
+     "color": null,
+     "group": 0,
+     "start": 28.329090909090905,
+     "end": 28.939090909090904
+    },
+    {
+     "display": "warten",
+     "spoken": "warten",
+     "color": null,
+     "group": 0,
+     "start": 28.939090909090904,
+     "end": 29.340909090909086
+    },
+    {
+     "display": "Hunde,",
+     "spoken": "Hunde,",
+     "color": null,
+     "group": 0,
+     "start": 29.340909090909086,
+     "end": 29.736363636363635
+    },
+    {
+     "display": "Katzen,",
+     "spoken": "Katzen,",
+     "color": null,
+     "group": 0,
+     "start": 29.881818181818176,
+     "end": 30.845454545454544
+    },
+    {
+     "display": "Hasen,",
+     "spoken": "Hasen,",
+     "color": null,
+     "group": 0,
+     "start": 31.07272727272727,
+     "end": 31.672727272727272
+    },
+    {
+     "display": "Pinguine",
+     "spoken": "Pinguine",
+     "color": null,
+     "group": 0,
+     "start": 31.900000000000002,
+     "end": 32.25727272727272
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 32.25727272727272,
+     "end": 32.377272727272725
+    },
+    {
+     "display": "Capybaras",
+     "spoken": "Capybaras",
+     "color": null,
+     "group": 0,
+     "start": 32.377272727272725,
+     "end": 32.845454545454544
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 32.845454545454544,
+     "end": 32.96636363636363
+    },
+    {
+     "display": "dich!",
+     "spoken": "dich!",
+     "color": null,
+     "group": 0,
+     "start": 32.96636363636363,
+     "end": 33.090909090909086
+    }
+   ],
+   "spoken": "[in awe] [warm] Und jetzt wird’s süß: Im Tierheim Pfotenkuss warten Hunde, Katzen, Hasen, Pinguine und Capybaras auf dich!",
+   "start": 26.28181818181818,
+   "end": 33.090909090909086
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Hol",
+     "spoken": "Hol",
+     "color": null,
+     "group": 0,
+     "start": 33.29090909090909,
+     "end": 33.45727272727272
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 33.45727272727272,
+     "end": 33.62363636363636
+    },
+    {
+     "display": "dein",
+     "spoken": "dein",
+     "color": null,
+     "group": 0,
+     "start": 33.62363636363636,
+     "end": 33.79545454545454
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": null,
+     "group": 0,
+     "start": 33.79545454545454,
+     "end": 34.28272727272727
+    },
+    {
+     "display": "Haustier!",
+     "spoken": "Haustier!",
+     "color": null,
+     "group": 0,
+     "start": 34.28272727272727,
+     "end": 34.627272727272725
+    },
+    {
+     "display": "Es",
+     "spoken": "Es",
+     "color": null,
+     "group": 0,
+     "start": 34.85454545454545,
+     "end": 35.028181818181814
+    },
+    {
+     "display": "läuft",
+     "spoken": "läuft",
+     "color": null,
+     "group": 0,
+     "start": 35.028181818181814,
+     "end": 35.21999999999999
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 35.21999999999999,
+     "end": 35.4
+    },
+    {
+     "display": "überallhin",
+     "spoken": "überallhin",
+     "color": null,
+     "group": 0,
+     "start": 35.4,
+     "end": 36.10545454545454
+    },
+    {
+     "display": "nach",
+     "spoken": "nach",
+     "color": null,
+     "group": 0,
+     "start": 36.10545454545454,
+     "end": 36.29181818181818
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 36.29181818181818,
+     "end": 36.47181818181818
+    },
+    {
+     "display": "buddelt",
+     "spoken": "buddelt",
+     "color": null,
+     "group": 0,
+     "start": 36.47181818181818,
+     "end": 36.837272727272726
+    },
+    {
+     "display": "sogar",
+     "spoken": "sogar",
+     "color": null,
+     "group": 0,
+     "start": 36.837272727272726,
+     "end": 37.19
+    },
+    {
+     "display": "Muschel-Taler",
+     "spoken": "Muschel-Taler",
+     "color": null,
+     "group": 0,
+     "start": 37.19,
+     "end": 37.90909090909091
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 37.90909090909091,
+     "end": 38.089090909090906
+    },
+    {
+     "display": "dich",
+     "spoken": "dich",
+     "color": null,
+     "group": 0,
+     "start": 38.089090909090906,
+     "end": 38.274545454545446
+    },
+    {
+     "display": "aus!",
+     "spoken": "aus!",
+     "color": null,
+     "group": 0,
+     "start": 38.274545454545446,
+     "end": 38.454545454545446
+    }
+   ],
+   "spoken": "[warm] [excited] Hol dir dein eigenes Haustier! Es läuft dir überallhin nach und buddelt sogar Muschel-Taler für dich aus!",
+   "start": 33.29090909090909,
+   "end": 38.454545454545446
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 38.654545454545456,
+     "end": 38.85545454545454
+    },
+    {
+     "display": "psst:",
+     "spoken": "psst:",
+     "color": null,
+     "group": 0,
+     "start": 38.85545454545454,
+     "end": 39.06363636363636
+    },
+    {
+     "display": "Im",
+     "spoken": "Im",
+     "color": null,
+     "group": 0,
+     "start": 39.29090909090909,
+     "end": 39.459090909090904
+    },
+    {
+     "display": "letzten",
+     "spoken": "letzten",
+     "color": null,
+     "group": 0,
+     "start": 39.459090909090904,
+     "end": 39.81363636363636
+    },
+    {
+     "display": "Video",
+     "spoken": "Video",
+     "color": null,
+     "group": 0,
+     "start": 39.81363636363636,
+     "end": 40.15636363636363
+    },
+    {
+     "display": "steckt",
+     "spoken": "steckt",
+     "color": null,
+     "group": 0,
+     "start": 40.15636363636363,
+     "end": 40.349090909090904
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 40.349090909090904,
+     "end": 40.52363636363636
+    },
+    {
+     "display": "Geheimcode",
+     "spoken": "Geheimcode",
+     "color": null,
+     "group": 0,
+     "start": 40.52363636363636,
+     "end": 41.208181818181814
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 41.208181818181814,
+     "end": 41.36363636363636
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 41.590909090909086,
+     "end": 41.75727272727272
+    },
+    {
+     "display": "einer",
+     "spoken": "einer",
+     "color": null,
+     "group": 0,
+     "start": 41.75727272727272,
+     "end": 42.08363636363636
+    },
+    {
+     "display": "Überraschung",
+     "spoken": "Überraschung",
+     "color": null,
+     "group": 0,
+     "start": 42.08363636363636,
+     "end": 42.74818181818182
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 42.74818181818182,
+     "end": 42.914545454545454
+    },
+    {
+     "display": "alle",
+     "spoken": "alle",
+     "color": null,
+     "group": 0,
+     "start": 42.914545454545454,
+     "end": 43.234545454545454
+    },
+    {
+     "display": "Bewohner!",
+     "spoken": "Bewohner!",
+     "color": null,
+     "group": 0,
+     "start": 43.234545454545454,
+     "end": 43.72727272727273
+    }
+   ],
+   "spoken": "[whispers] Und psst: Im letzten Video steckt ein Geheimcode – mit einer Überraschung für alle Bewohner!",
+   "start": 38.654545454545456,
+   "end": 43.72727272727273
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "So",
+     "spoken": "So",
+     "color": null,
+     "group": 0,
+     "start": 43.92727272727272,
+     "end": 44.129090909090905
+    },
+    {
+     "display": "was",
+     "spoken": "was",
+     "color": null,
+     "group": 0,
+     "start": 44.129090909090905,
+     "end": 44.338181818181816
+    },
+    {
+     "display": "gibt’s",
+     "spoken": "gibt’s",
+     "color": null,
+     "group": 0,
+     "start": 44.338181818181816,
+     "end": 44.561818181818175
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 44.561818181818175,
+     "end": 44.770909090909086
+    },
+    {
+     "display": "TikTok",
+     "spoken": "TikTok",
+     "color": null,
+     "group": 0,
+     "start": 44.770909090909086,
+     "end": 45.1890909090909
+    },
+    {
+     "display": "kein",
+     "spoken": "kein",
+     "color": null,
+     "group": 0,
+     "start": 45.1890909090909,
+     "end": 45.40545454545454
+    },
+    {
+     "display": "zweites",
+     "spoken": "zweites",
+     "color": null,
+     "group": 0,
+     "start": 45.40545454545454,
+     "end": 45.83181818181818
+    },
+    {
+     "display": "Mal",
+     "spoken": "Mal",
+     "color": null,
+     "group": 0,
+     "start": 45.83181818181818,
+     "end": 46.04090909090909
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 46.04090909090909,
+     "end": 46.22727272727273
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 46.45454545454545,
+     "end": 46.666363636363634
+    },
+    {
+     "display": "jeder",
+     "spoken": "jeder",
+     "color": null,
+     "group": 0,
+     "start": 46.666363636363634,
+     "end": 47.08272727272727
+    },
+    {
+     "display": "Tag",
+     "spoken": "Tag",
+     "color": null,
+     "group": 0,
+     "start": 47.08272727272727,
+     "end": 47.29454545454545
+    },
+    {
+     "display": "ohne",
+     "spoken": "ohne",
+     "color": null,
+     "group": 0,
+     "start": 47.29454545454545,
+     "end": 47.702727272727266
+    },
+    {
+     "display": "dich",
+     "spoken": "dich",
+     "color": null,
+     "group": 0,
+     "start": 47.702727272727266,
+     "end": 47.921818181818175
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 47.921818181818175,
+     "end": 48.13454545454545
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 48.13454545454545,
+     "end": 48.34636363636363
+    },
+    {
+     "display": "Vorsprung",
+     "spoken": "Vorsprung",
+     "color": null,
+     "group": 0,
+     "start": 48.34636363636363,
+     "end": 48.79272727272727
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 48.79272727272727,
+     "end": 49.00454545454545
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 49.00454545454545,
+     "end": 49.21636363636363
+    },
+    {
+     "display": "anderen!",
+     "spoken": "anderen!",
+     "color": null,
+     "group": 0,
+     "start": 49.21636363636363,
+     "end": 49.836363636363636
+    }
+   ],
+   "spoken": "[excited] So was gibt’s auf TikTok kein zweites Mal – und jeder Tag ohne dich ist ein Vorsprung für die anderen!",
+   "start": 43.92727272727272,
+   "end": 49.836363636363636
+  },
+  {
+   "scene": "s01",
+   "id": "L11",
+   "words": [
+    {
+     "display": "Also:",
+     "spoken": "Also:",
+     "color": null,
+     "group": 0,
+     "start": 50.03636363636363,
+     "end": 50.490909090909085
+    },
+    {
+     "display": "Kommentiere",
+     "spoken": "Kommentiere",
+     "color": null,
+     "group": 0,
+     "start": 50.61818181818182,
+     "end": 51.280909090909084
+    },
+    {
+     "display": "Hütte,",
+     "spoken": "Hütte,",
+     "color": null,
+     "group": 0,
+     "start": 51.280909090909084,
+     "end": 51.60909090909091
+    },
+    {
+     "display": "folg",
+     "spoken": "folg",
+     "color": null,
+     "group": 0,
+     "start": 51.79999999999999,
+     "end": 52.09181818181818
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 52.09181818181818,
+     "end": 52.37363636363636
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 52.37363636363636,
+     "end": 52.65454545454545
+    },
+    {
+     "display": "zieh",
+     "spoken": "zieh",
+     "color": null,
+     "group": 0,
+     "start": 52.65454545454545,
+     "end": 52.94636363636363
+    },
+    {
+     "display": "heute",
+     "spoken": "heute",
+     "color": null,
+     "group": 0,
+     "start": 52.94636363636363,
+     "end": 53.4990909090909
+    },
+    {
+     "display": "noch",
+     "spoken": "noch",
+     "color": null,
+     "group": 0,
+     "start": 53.4990909090909,
+     "end": 53.79090909090909
+    },
+    {
+     "display": "ein!",
+     "spoken": "ein!",
+     "color": null,
+     "group": 0,
+     "start": 53.79090909090909,
+     "end": 54.07272727272726
+    },
+    {
+     "display": "Erobere",
+     "spoken": "Erobere",
+     "color": null,
+     "group": 0,
+     "start": 54.29999999999999,
+     "end": 55.1890909090909
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 55.1890909090909,
+     "end": 55.420909090909085
+    },
+    {
+     "display": "Rangliste",
+     "spoken": "Rangliste",
+     "color": null,
+     "group": 0,
+     "start": 55.420909090909085,
+     "end": 56.11909090909091
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 56.11909090909091,
+     "end": 56.35181818181818
+    },
+    {
+     "display": "werde",
+     "spoken": "werde",
+     "color": null,
+     "group": 0,
+     "start": 56.35181818181818,
+     "end": 56.80818181818181
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 56.80818181818181,
+     "end": 57.04090909090908
+    },
+    {
+     "display": "Nummer",
+     "spoken": "Nummer",
+     "color": null,
+     "group": 0,
+     "start": 57.04090909090908,
+     "end": 57.50636363636363
+    },
+    {
+     "display": "eins",
+     "spoken": "eins",
+     "color": null,
+     "group": 0,
+     "start": 57.50636363636363,
+     "end": 57.74727272727272
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 57.74727272727272,
+     "end": 57.97090909090909
+    },
+    {
+     "display": "ganz",
+     "spoken": "ganz",
+     "color": null,
+     "group": 0,
+     "start": 57.97090909090909,
+     "end": 58.21181818181818
+    },
+    {
+     "display": "Muschel-Tal!",
+     "spoken": "Muschel-Tal!",
+     "color": null,
+     "group": 0,
+     "start": 58.21181818181818,
+     "end": 58.918181818181814
+    }
+   ],
+   "spoken": "[shouting] [excited] Also: Kommentiere Hütte, folg mir und zieh heute noch ein! Erobere die Rangliste und werde die Nummer eins in ganz Muschel-Tal!",
+   "start": 50.03636363636363,
+   "end": 58.918181818181814
+  }
+ ]
+}

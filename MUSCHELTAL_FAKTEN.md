@@ -1263,3 +1263,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „3D-Film“ (21.12.2026, `videos/muscheltal-3d-film`)
 30-s-Kinotrailer in echtem 3D: Delfine vor der Insel, Hüttendorf mit Muschelpalast, Dorfstraße, Capybara mit Mandarine, Angelsteg, Winter-Herz, Nachtpalast mit Feuerwerk. Aussagen: „über tausend Hütten“, „an jeder Hütte steht ein Name“, seltene Fische, Weihnachten im Schnee, Spiel gestartet auf muscheltal.de. Es sind Filmszenen – das Spiel selbst ist 2D (steht in Video und Beschreibung).
+
+## Video „Tag 2“ in 3D (22.12.2026, `videos/muscheltal-tag2-3d`)
+60-s-3D-Film. Aussagen: Spiel auf muscheltal.de gestartet, alle sind ausgerastet; Wunsch erfüllt: Gym „Bizeps-Bucht“ (@sam5961059); Jobs: @wilma.bchmn Dönerbude, @buddiesmum91 Coco Bay; Tierheim Pfotenkuss: Hunde, Katzen, Hasen, Pinguine, Capybaras, Haustier läuft mit und buddelt Muschel-Taler aus; Hinweis auf den Geheimcode im letzten Video (Code nicht genannt); Aufruf: „Hütte“ kommentieren, folgen, heute einziehen, Rangliste.
