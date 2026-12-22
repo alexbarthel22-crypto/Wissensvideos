@@ -44,7 +44,7 @@ const SAETZE = {
   // Geschenke: immer mit Geschenk-Namen, je wertvoller desto größer der Dank
   danke: [
     'Danke, {name}!',
-    'Danke, {name}! … Du bist echt lieb!',
+    'Danke, {name}! … Das ist so lieb von dir!',
     'Vielen Dank, {name}!',
     '{name}, … danke dir! Das ist richtig nett.',
     'Oh, wie lieb! … Danke, {name}!',
@@ -295,18 +295,18 @@ const SAETZE = {
     'Willkommen, {name}! … Ein Wort reicht: Haus. Und schon wohnst du hier.',
     'Na, {name}? … Alles gut bei dir? … Dein Grundstück wartet schon, schreib einfach Haus!',
     'Hallöchen, {name}! … Schreib Haus, die Krabben bauen dir sofort eins.',
-    'Moin, {name}! … Mach es dir gemütlich. … Magst du mitbauen? Dann schreib Haus!',
+    'Komm rein, {name}! … Mach es dir gemütlich. … Magst du mitbauen? Dann schreib Haus!',
     '{gruss}, {name}! … Schön, dass du da bist! … Schreib Haus und du bist dabei!',
     'Willkommen, {name}! … Schreib einfach Haus, dann bekommst du dein eigenes.',
     'Na, {name}? … Alles gut bei dir? … Tipp mal Haus in den Chat, dann geht es los!',
     'Hallöchen, {name}! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
-    'Moin, {name}! … Mach es dir gemütlich. … Ein Wort reicht: Haus. Und schon wohnst du hier.',
+    'Komm rein, {name}! … Mach es dir gemütlich. … Ein Wort reicht: Haus. Und schon wohnst du hier.',
     '{gruss}, {name}! … Dein Grundstück wartet schon, schreib einfach Haus!',
     'Hey, {name}! … Schreib Haus, die Krabben bauen dir sofort eins.',
     'Hi, {name}! … Magst du mitbauen? Dann schreib Haus!',
     'Na, {name}? … Alles gut bei dir? … Schreib Haus und du bist dabei!',
     'Hallöchen, {name}! … Schreib einfach Haus, dann bekommst du dein eigenes.',
-    'Moin, {name}! … Mach es dir gemütlich. … Tipp mal Haus in den Chat, dann geht es los!',
+    'Komm rein, {name}! … Mach es dir gemütlich. … Tipp mal Haus in den Chat, dann geht es los!',
     '{gruss}, {name}! … Lust auf ein eigenes Haus? Schreib einfach Haus!',
     'Hey, {name}! … Ein Wort reicht: Haus. Und schon wohnst du hier.',
     'Hi, {name}! … Dein Grundstück wartet schon, schreib einfach Haus!',
@@ -318,10 +318,10 @@ const SAETZE = {
     'Hey, {namen}! … Schreibt einfach Haus, dann bekommt jeder sein eigenes.',
     'Willkommen, {namen}! … Tippt mal Haus in den Chat, dann geht es los!',
     'Hallöchen, {namen}! … Schön, dass ihr da seid! … Ein Wort reicht: Haus. Und schon wohnt ihr hier.',
-    'Moin, {namen}! … Wer mitbauen will, schreibt einfach Haus!',
+    'Kommt rein, {namen}! … Wer mitbauen will, schreibt einfach Haus!',
     'Willkommen, {namen}! … Schreibt Haus und ihr seid dabei!',
     'Hallöchen, {namen}! … Schön, dass ihr da seid! … Schreibt einfach Haus, dann bekommt jeder sein eigenes.',
-    'Moin, {namen}! … Tippt mal Haus in den Chat, dann geht es los!',
+    'Kommt rein, {namen}! … Tippt mal Haus in den Chat, dann geht es los!',
     '{gruss}, {namen}! … Ein Wort reicht: Haus. Und schon wohnt ihr hier.',
     'Hey, {namen}! … Wer mitbauen will, schreibt einfach Haus!',
   ],
@@ -637,5 +637,6 @@ export function satz(art, werte = {}) {
 }
 export const namenListe = n => n.length > 1 ? `${n.slice(0, -1).join(', ')} und ${n.at(-1)}` : n[0];
 // Alle Sätze ohne Platzhalter (werden beim Start vorab als Sprachdatei erzeugt)
+export const gruppenNamen = () => Object.keys(SAETZE);
 export const festeSaetzeAus = gruppen => gruppen.flatMap(g => SAETZE[g] || []).filter(t => !t.includes('{'));
 export const festeSaetze = () => Object.values(SAETZE).flat().filter(t => !t.includes('{'));

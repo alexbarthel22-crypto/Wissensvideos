@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { macheEvents } from './events.mjs';
 import { STUFEN, stufeVon, info as stufenInfo, DORF } from './stufen.mjs';
-import { satz, namenListe, festeSaetze, festeSaetzeAus } from './saetze.mjs';
+import { satz, namenListe, festeSaetze, festeSaetzeAus, gruppenNamen } from './saetze.mjs';
 import { klarname, vornamen } from './vornamen.mjs';
 import { stadtAus } from './staedte.mjs';
 import { geschenkFormen } from './geschenke.mjs';
@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 h';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 i';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -172,12 +172,18 @@ let letztesHausZeigen = 0;
 // ---------- Ereignisse ----------
 // Likes: 1 Like = 1 Muschel für die gemeinsame Muschelkasse (keine persönliche Belohnung, kein Haus),
 // dazu gemeinsame Effekte für alle (Herzen, Feuerwerk über der Muschel).
+const herzKonto = {};
 function like(u, anzahl) {
   S.likesGesamt += anzahl; likeLog.push([Date.now(), anzahl]);
   inKasse(anzahl * (CFG.kasse.proLike ?? 1)); geaendert = true;
   // Wer schon ein Haus hat, dessen Haus wächst mit (wird bewusst nirgends angezeigt oder angesagt)
   const p = S.spieler[String(u?.uniqueId || '').toLowerCase()];
-  if (p && !p.gesperrt) { p.zuletzt = Date.now(); gibMuscheln(p, anzahl * (CFG.muschelnProLike ?? 1), 'like'); }
+  if (p && !p.gesperrt) {
+    p.zuletzt = Date.now();
+    // Dauer-Tippen oder Auto-Klicker sollen das Spiel nicht in einem Abend durchspielen: höchstens herzenProMinute zählen fürs Haus
+    const min = Math.floor(Date.now() / 60000), k = herzKonto[p.id]?.min === min ? herzKonto[p.id] : (herzKonto[p.id] = { min, n: 0 }), frei = Math.max(0, Math.min(anzahl, (CFG.herzenProMinute ?? 150) - k.n));
+    k.n += frei; gibMuscheln(p, frei * (CFG.muschelnProLike ?? 1), 'like');
+  }
 }
 
 // Wer noch kein Haus hat und „haus“ oder eine Farbe schreibt, bekommt den Hinweis: erst liken (höchstens 1× pro Minute)
@@ -641,6 +647,8 @@ function einschieben() {
   if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
 }
+// Nur diese Sprüche dürfen (ab und zu) auf Cappys Tafel stehen – sonst erklärt sie dort das Spiel. Keine Begrüßungen, kein Dank.
+const TAFEL_SAETZE = new Set(festeSaetzeAus(['laber', 'melone', 'plausch', 'eventDanach', 'werbung', ...gruppenNamen().filter(k => k.startsWith('moment_'))]).map(ohneLike));
 function weiter() {
   if (spricht) return;
   einschieben();
@@ -649,7 +657,7 @@ function weiter() {
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
   const { text, prio, ersatz } = warte.shift(); spricht = true; sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
   let untertitelDa = false;
-  const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null }); } };
+  const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null, tafel: TAFEL_SAETZE.has(text) }); } };
   if (!(ECHT && LEDA.aktiv())) untertitel();                // bei Cappy erst, wenn die Stimme bereit ist (fällt ein Satz weg, kein stummer Untertitel)
   if (!ECHT) { setTimeout(fertig, dauerMs(text)); return; }
   const aufSeite = CFG.stimme.wiedergabe !== 'mac' && seiteHatTon() && Date.now() > stimmeFehlerBis;
@@ -1301,7 +1309,7 @@ function simulator() {
   for (let i = 0; i < 230; i++) namen.push(i % 8 ? echte[(i * 37) % echte.length].toLowerCase() + (i % 3 ? '.' : '_') + silben[(i * 7) % 18] + (10 + i) : silben[i % 18] + '.' + silben[(i * 7) % 18] + (10 + i));   // meist echte Vornamen, damit der Probelauf wie ein echter Stream klingt
   namen.slice(0, 195).forEach((nm, i) => {
     const p = spieler({ uniqueId: nm }); if (!p) return; const st = CFG.stufen[(i * 23) % 503];
-    p.muscheln = st.ab + 5; p.stufe = stufeVon(p.muscheln);
+    p.muscheln = i % 3 ? CFG.stufen[(i * 7) % 45].ab : st.ab + 5; p.stufe = stufeVon(p.muscheln);   // die meisten fangen klein an: man sieht ständig, wie Hütten wachsen
     p.anbauten = Object.keys(CFG.anbauten).filter((k, j) => (i + j) % 4 === 0 && CFG.anbauten[k].abStufe <= p.stufe);
   });
   warte.length = 0;
@@ -1309,7 +1317,7 @@ function simulator() {
   console.log('🧪 Test-Modus: simulierte Zuschauer.');
   setInterval(() => {
     
-    if (Math.random() < .04) { namen.push('gast.' + Math.random().toString(36).slice(2, 7)); n = namen.length; }
+    if (Math.random() < .06) { const g = Math.random() < .15 ? 'gast' : echte[Math.floor(Math.random() * echte.length)].toLowerCase(); namen.push(g + '.' + Math.random().toString(36).slice(2, 5)); n = namen.length; kommentar({ uniqueId: namen[n - 1] }, 'haus'); }
     const u = { uniqueId: namen[Math.floor(Math.random() * n)] };
     const r = Math.random();
     const evAntwort = ['1', '2', '3', 'rot', 'blau', 'gelb', 'grün', 'muschel', 'kokos', 'flasche', 'hallo', 'a', 'b', 'c', 'd', String(1 + Math.floor(Math.random() * 100)), 'fang', 'wunsch'];

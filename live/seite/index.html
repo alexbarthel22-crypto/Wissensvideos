@@ -267,7 +267,7 @@ async function verbinde() {
   }
 }
 const sp = id => S.spieler.find(p => p.id === id);
-const OBENZU = () => NEU ? 588 : 0;                                // bis hier liegt Cappys Studio darüber – darunter muss nichts gemalt werden
+const OBENZU = () => NEU ? 508 : 0;                                // bis hier liegt Cappys Studio darüber – darunter muss nichts gemalt werden
 var NEU = false, eigenInsel = () => null;                                      // eigene Insel vor der Küste (neu.js)
 const platzVon = p => {
   const ei = eigenInsel(p); if (ei) return ei;
@@ -292,16 +292,16 @@ function ereignis(e) {
       break;
     }
     case 'neu': {                                                  // erstes Like: Zelt wird gebaut – Banner, Funken, Kamera
-      bau[e.id] = { t: jetzt + 250, alt: -1, neu: 0, D: 1.9 };
+      bau[e.id] = { t: jetzt + 12000, alt: -1, neu: 0, D: 4.2 }; bauAnmelden(e.id, 0);   // gebaut wird, wenn die Kamera da ist
       banner.push({ t: 0, neuId: e.id, oben: `🏠 ${e.name || 'Neuer Bewohner'}`, unten: 'baut das erste Haus auf der Insel!', farbe: '#2fb3a0' });
-      const zeig = () => { const q = sp(e.id), qp = q && platzVon(q); if (qp) { funken(qp, '🎉', 14); fokus(qp, 4500, true); } return !!qp; };
+      const zeig = () => { const q = sp(e.id), qp = q && platzVon(q); if (qp) funken(qp, '🎉', 14); return !!qp; };
       if (!zeig()) setTimeout(zeig, 1300);                          // Bewohnerliste kommt höchstens 1×/s
       break;
     }
     case 'stufe': if (p) {                                          // Aufstiege sind häufig: Kamera nur bei neuem Haustyp (e.gross)
       const alt = e.vorher ?? p.stufe, name = e.name || S.stufen?.[e.stufe] || '';
       if (e.insel) { banner.unshift({ t: 0, oben: `🏝️ ${p.name}`, unten: 'zieht auf die eigene Insel!', farbe: TUERKIS, dauer: 5 }); setTimeout(() => { const q = sp(e.id), qp = q && platzVon(q); if (qp) { bau[e.id] = { t: performance.now(), alt: -1, neu: e.stufe, D: 4.8 }; fokus(qp, 9000); funken(qp, '⭐', 20); setTimeout(() => hausFeuerwerk(qp, 16), 4300); } }, 1300); break; }
-      const l = bau[e.id]; bau[e.id] = { t: jetzt, alt: l ? l.alt : alt, neu: e.stufe, D: e.gross ? 4.8 : 1.5 };
+      const l = bau[e.id]; if (l && BAUWARTE.some(w => w.id === e.id)) l.neu = e.stufe; else { bau[e.id] = { t: jetzt, alt: l ? l.alt : alt, neu: e.stufe, D: e.gross ? 4.8 : 1.5 }; if (!e.gross) bauAnmelden(e.id, 1); }
       if (pl) { if (e.gross) { fokus(pl, 8500); banner.push({ t: 0, oben: `🏠 ${p.name}`, unten: `wohnt jetzt im neuen Haus: ${name}`, farbe: '#ff8a2a' }); setTimeout(() => { hausFeuerwerk(pl, 8); funken(pl, '✨', 14); }, 4300); } else funken(pl, '✨', 6); }
     } break;
     case 'hausPlus': if (pl) { pop[e.id] = jetzt; funken(pl, '🐚', 4); } break;
@@ -354,7 +354,7 @@ function ereignis(e) {
     case 'folgeAufruf': banner.push({ t: 0, oben: '🏝️ Folg @muscheltal', unten: 'und zieh auf die echten Muschel-Tal-Inseln!', farbe: TUERKIS }); break;
     case 'werbung': banner.push({ t: 0, oben: '🏝️ muscheltal.de', unten: 'Selbst spielen und über die Insel laufen!', farbe: '#3f8fe0', dauer: 6 }); break;
     case 'neuHallo': banner.push({ t: 0, oben: `👋 ${e.gruss}, ${e.name}!`, unten: 'Schreib „Haus“ und du bist dabei!', farbe: '#ff8a2a' }); break;
-    case 'kamera': if (pl) fokus(pl, e.ms || 15000); break;
+    case 'kamera': if (pl) { fokus(pl, e.ms || 15000); fokusFest = performance.now() + Math.min(7000, e.ms || 7000); } break;
     case 'feuerwerk': feuerwerk(); break;
     case 'kameraTurm': { const l = S.staedte || []; if (e.still) { turmBlick(l.length ? l[Math.floor(Math.random() * Math.min(3, l.length))].name : 'Deine Stadt?', 19000); break; } banner.push({ t: 0, oben: '🗼 Leuchtturm-Rennen', unten: 'Schreib deine Stadt in den Chat – welche Stadt gewinnt?', farbe: '#3f8fe0', dauer: 5 }); turmBlick(l.length ? l[0].name : 'Deine Stadt?', 9000); break; }
     case 'turmNeu': { banner.push({ t: 0, oben: `🗼 ${e.name}`, unten: e.neu ? `baut den ersten Leuchtturm für ${e.stadt}!` : `baut mit am Leuchtturm von ${e.stadt}`, farbe: '#3f8fe0' });
@@ -372,7 +372,7 @@ function ereignis(e) {
     case 'ziel': banner.push({ t: 0, oben: '🎉 Bewohner-Ziel erreicht!', unten: e.name + ' wird auf der Haupt-Insel gebaut', farbe: '#9b5de5' }); feuerwerk(); break;
     case 'projekt': { const gp = GP((S.fertig || []).length); if (gp) { funken({ x: gp.x, y: gp.y - 40 }, '🚧', 14); fokus({ x: gp.x, y: gp.y - 10 }, 5000); } break; }
     case 'fertig': { const gp = GP((S.fertig || []).length); GEB_BAU[(S.fertig || []).length] = jetzt; if (gp) { fokus({ x: gp.x, y: gp.y - 10 }, 6500); setTimeout(() => { funken({ x: gp.x, y: gp.y - 60 }, '🎉', 30); feuerwerk(); }, 4300); } break; }
-    case 'ansage': untertitel = { text: e.text, t: jetzt, d: Math.max(2.5, (e.ms || 4000) / 1000 + .5), mund: e.mund || null, ms: e.ms || 0 }; break;
+    case 'ansage': untertitel = { text: e.text, t: jetzt, d: Math.max(2.5, (e.ms || 4000) / 1000 + .5), mund: e.mund || null, ms: e.ms || 0, tafel: !!e.tafel }; break;
     case 'stimme': if (e.id === meineId) stimmeAbspielen(e.url); break;
     case 'hallo': meineId = e.id; break;
     case 'tonRolle': tonRolle = !VORSCHAU && e.id === meineId; if (tonRolle) tonStarten(); else tonStoppen(); break;
@@ -411,6 +411,17 @@ const zUebersicht = () => Math.min(900 / (2 * RX * K * 1.07), 1200 / (2 * RY * K
 const NAH = 3.1;                                                // Zoom der Rundfahrt (groß und scharf, wie bei Stadt-Streams)
 const cam = { x: IX, y: IY, z: NAH * .8 }, ZIEL = { x: IX, y: IY, z: NAH * .8 };
 let fokusBis = 0, fokusLetzt = 0, tourBis = 0, tourModus = 0;
+// Baukamera: Neue und wachsende Hütten werden gezeigt, während gebaut wird – mit ruhigen Abständen (mindestens 9,5 s je Haus)
+const BAUWARTE = [], BAUT_GERADE = [];
+function bauAnmelden(id, rang) { const t = performance.now(); if (BAUT_GERADE.unshift({ id, t }) > 8) BAUT_GERADE.pop(); if (BAUWARTE.some(w => w.id === id)) return; if (rang && BAUWARTE.length) return; BAUWARTE.push({ id, t, rang }); BAUWARTE.sort((a, b) => a.rang - b.rang); if (BAUWARTE.length > 3) BAUWARTE.length = 3; }
+function bauKamera(t) {
+  while (BAUWARTE.length && t - BAUWARTE[0].t > (BAUWARTE[0].rang ? 1500 : 11500)) BAUWARTE.shift();
+  if (!BAUWARTE.length || t - fokusLetzt < 9500 || performance.now() < fokusFest) return;
+  const w = BAUWARTE[0], p = sp(w.id), pl = p && platzVon(p); if (!pl) return; BAUWARTE.shift();
+  const weit = Math.hypot(pl.x - cam.x, pl.y - cam.y) * cam.z > 220; fokus({ x: pl.x, y: pl.y - 34 }, w.rang ? 7500 : 8500);   // etwas tiefer: Hütte steht unter dem Banner
+  if (bau[w.id]) { bau[w.id].t = t + (weit ? 1700 : 500); bau[w.id].D = w.rang ? 2.8 : 4.2; }
+}
+let fokusFest = 0;                                               // „Wo ist mein Haus?“ und Projekte dürfen nicht unterbrochen werden
 function fokus(pl, ms, leise, zoom) {
   const t = performance.now();
   if (leise && (t < fokusBis || t - fokusLetzt < 12000)) return;   // Nebensachen: höchstens alle 12 s ein Schwenk
@@ -419,12 +430,13 @@ function fokus(pl, ms, leise, zoom) {
   Object.assign(ZIEL, { x: pl.x, y: pl.y - 30, z: zoom || NAH });
 }
 function kamera(t) {
+  bauKamera(t);
   if (t > fokusBis) {
     if (t > tourBis) {                                           // immer nah dran (wie ein Kamerakran): langsam von Haus zu Haus, ab und zu der Muschelplatz
       // Rundflug (je 11 s): Haus · Leuchtturm · Haus · Leuchtturm-Panorama (weiter weg) · Haus · Leuchtturm · Muschelplatz · Leuchtturm-Panorama
-      tourBis = t + 24000; tourModus = (tourModus + 1) % 8;
+      tourBis = t + 20000; tourModus = (tourModus + 1) % 8;
       const bewohnt = S.spieler.map(platzVon).filter(Boolean), l = S.staedte || [];
-      if (!S.turmAn) { if (bewohnt.length && tourModus % 4) { const pl = bewohnt[Math.floor(Math.random() * bewohnt.length)]; Object.assign(ZIEL, { x: pl.x, y: pl.y - 20, z: NAH }); } else Object.assign(ZIEL, { x: IX, y: IY + 40, z: NAH * .8 }); }
+      if (!S.turmAn) { if (bewohnt.length && tourModus) { const wo = BAUT_GERADE.filter(b => t - b.t < 60000).map(b => sp(b.id)).filter(Boolean).map(platzVon).filter(Boolean), pl = (wo.length ? wo : bewohnt)[Math.floor(Math.random() * (wo.length || bewohnt.length))]; Object.assign(ZIEL, { x: pl.x, y: pl.y - 20, z: NAH }); } else Object.assign(ZIEL, { x: IX, y: IY + 40, z: NAH * .8 }); }
       else if (tourModus === 3 || tourModus === 7) turmPanorama(16000);
       else if (tourModus % 2 === 1) turmBlick(l.length ? l[Math.floor(Math.random() * Math.min(10, l.length))].name : 'Deine Stadt?', 16000);
       else if (bewohnt.length && tourModus !== 6) { const pl = bewohnt[Math.floor(Math.random() * bewohnt.length)]; Object.assign(ZIEL, { x: pl.x, y: pl.y - 20, z: NAH }); }

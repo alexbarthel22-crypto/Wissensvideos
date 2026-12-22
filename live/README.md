@@ -206,6 +206,7 @@ Moderationsstimme: **Cappy** über ElevenLabs (`eleven-stimme.mjs`). Der Schlüs
 - **Feste Sätze** liegen fertig im Ordner `stimme/` und kosten nichts. Fehlende nach Textänderungen nachliefern: `tools/stimme/erzeugen.mjs`.
 - **Neu erzeugt** werden live nur fehlende Bausteine, vor allem Namen: je einmal, dann gespeichert in `werkzeug/stimme`. Höchstens `elevenZeichenProTag` Zeichen am Tag. Rund 420 häufige Vornamen liegen fertig bei; der Probelauf spricht nur diese.
 - **Abwechslung:** Begrüßungen, Dank, Gewinner usw. stehen in `saetze.mjs`. Jede Variante kommt einmal dran, bevor sich eine wiederholt.
+- **Aussprache:** `eleven_flash_v2_5` mit `language_code: de`, damit Namen nie englisch klingen. Ausnahmen in `DEUTSCH` (`eleven-stimme.mjs`). Satzteile neben Namen werden aus ganzen Sätzen geschnitten (richtige Betonung).
 - **Keine Ersatzstimme:** Fehlt ein Baustein (kein Guthaben, kein Internet), spricht Cappy den Satz ohne Namen oder lässt ihn weg.
 
 Ohne Stimme starten: `node server.mjs --still`.

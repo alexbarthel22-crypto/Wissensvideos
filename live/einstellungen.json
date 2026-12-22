@@ -27,7 +27,7 @@
     "piperLebhaft": 0,
     "_lebhaft": "piperLebhaft: 0 = normal, 1 = lebhaftere Betonung (mehr Schwung in Tonhöhe und Rhythmus).",
     "elevenStimme": "CoFoB7a7PXA8RBsMHbua",
-    "elevenModell": "eleven_multilingual_v2",
+    "elevenModell": "eleven_flash_v2_5",
     "elevenZeichenProTag": 6000,
     "_eleven": "engine 'eleven': Cappy spricht über ElevenLabs. Feste Sätze liegen fertig im Ordner „stimme“. Neu erzeugt werden nur fehlende Bausteine (vor allem Namen), höchstens elevenZeichenProTag Zeichen pro Tag. Schlüssel steht nur lokal in elevenlabs-schluessel.txt. Es springt nie eine andere Stimme ein."
   },
@@ -397,5 +397,7 @@
   "begruessungEventSek": 20,
   "_begruessung": "Neue Zuschauer ohne Haus werden schnell begrüßt („Guten Abend, Lara! Schreib Haus und du bist dabei!“): höchstens alle begruessungSek Sekunden, während Events alle begruessungEventSek Sekunden. Mehrere Neue werden zusammen begrüßt.",
   "look": "neu",
-  "_look": "„neu“ = 3D-Look mit Cappy, „alt“ = frühere Zeichnungen (Notlösung, falls etwas ruckelt)."
+  "_look": "„neu“ = 3D-Look mit Cappy, „alt“ = frühere Zeichnungen (Notlösung, falls etwas ruckelt).",
+  "herzenProMinute": 150,
+  "_herzenProMinute": "So viele Herzen pro Person und Minute lassen das Haus höchstens wachsen (die Kasse zählt alle)."
 }

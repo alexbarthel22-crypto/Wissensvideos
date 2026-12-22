@@ -3,6 +3,9 @@
 // vor allem Namen – jeder genau einmal, danach liegt er in werkzeug/stimme.
 // Eine andere Stimme springt NIE ein: Fehlt ein Baustein und ElevenLabs liefert nicht, spricht Cappy den Satz ohne ihn oder lässt ihn weg.
 import { sprechText } from './sprechtext.mjs';
+// Namen, die sonst englisch oder undeutlich klingen: so geschrieben, wie man sie auf Deutsch spricht (nur für die Stimme)
+const DEUTSCH = { Jasmina: 'Jasmiena', Joanna: 'Jo-anna', Josie: 'Josi', Jonah: 'Jona', Lion: 'Li-on', Seyma: 'Schäima', Theo: 'Teo', Julius: 'Juhlius', Pauline: 'Paulihne', Paul: 'Paul', Jayden: 'Jaiden', Angelina: 'Angelihna' };
+const lautschrift = t => t.replace(/[A-ZÄÖÜa-zäöüß]+/g, w => Object.hasOwn(DEUTSCH, w) ? DEUTSCH[w] : w);
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -11,10 +14,10 @@ import { execFile } from 'node:child_process';
 export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
   const lies = datei => { for (const d of [dir, path.join(process.env.HOME || '', '.muscheltal')]) { try { const s = fs.readFileSync(path.join(d, datei), 'utf8').trim(); if (s) return s; } catch {} } return process.env.ELEVENLABS_API_KEY || ''; };
   const schluessel = lies('elevenlabs-schluessel.txt');
-  const stimme = cfg.elevenStimme || 'CoFoB7a7PXA8RBsMHbua', modell = cfg.elevenModell || 'eleven_multilingual_v2', RATE = 24000;
+  const stimme = cfg.elevenStimme || 'CoFoB7a7PXA8RBsMHbua', modell = cfg.elevenModell || 'eleven_flash_v2_5', RATE = 24000;
   const WERTE = { stability: .4, similarity_boost: .8, style: .35, use_speaker_boost: true, ...cfg.elevenWerte };
   const FERTIG = path.join(dir, 'stimme'), md5 = s => crypto.createHash('md5').update(s).digest('hex');
-  const kennung = text => 'e_' + md5(`${stimme}|${modell}|${text}`), pcmDatei = t => path.join(cacheDir, kennung(t) + '.pcm'), mp3Datei = t => path.join(FERTIG, kennung(t) + '.mp3');
+  const kennung = text => 'd_' + md5(`${stimme}|de|${text}`), pcmDatei = t => path.join(cacheDir, kennung(t) + '.pcm'), mp3Datei = t => path.join(FERTIG, kennung(t) + '.mp3');
   const da = t => fs.existsSync(pcmDatei(t)) || fs.existsSync(mp3Datei(t));
   const aktiv = () => cfg.engine === 'eleven';
 
@@ -57,7 +60,7 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
         if (!kann()) throw new Error('nicht verfügbar');
         const c = new AbortController(), uhr = setTimeout(() => c.abort(), (cfg.elevenMaxSek || 12) * 1000); let r;
         try {
-          r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${stimme}?output_format=pcm_24000`, { method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json', 'xi-api-key': schluessel }, body: JSON.stringify({ text: t, model_id: modell, voice_settings: WERTE, ...(davor ? { previous_text: davor } : {}) }) });
+          r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${stimme}?output_format=pcm_24000`, { method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json', 'xi-api-key': schluessel }, body: JSON.stringify({ text: lautschrift(/[.!?…,:]$/.test(t) ? t : t + '!'), model_id: modell, language_code: 'de', voice_settings: WERTE }) });   // Sprache fest Deutsch – sonst wird aus Julian „Dschulien“
           if (r.ok) p = pegeln(trimmen(alsPcm(Buffer.from(await r.arrayBuffer()))));
         } finally { clearTimeout(uhr); }
         if (!r.ok) {
@@ -117,5 +120,5 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
   const vorab = (text, gefuehl, namen, prio = 2) => { if (kosten(text, namen) && kann()) satz(text, gefuehl, null, namen, { prio }).catch(() => {}); };
   const mitgeliefert = () => { try { return fs.readdirSync(FERTIG).filter(f => f.endsWith('.mp3')).length; } catch { return 0; } };
   const info = () => `${mitgeliefert()} fertige Aufnahmen, ${schluessel ? `heute noch etwa ${restGesamt()} neue Sätze` : 'KEIN ElevenLabs-Schlüssel: neue Namen werden nicht ausgesprochen'}`;
-  return { an: aktiv, aktiv, frei: () => kann() ? 6 : 0, satz, vorab, kosten, stuecke, info, restGesamt, stimme, hatSchluessel: !!schluessel, bereitstellen: { mp3Datei, neu, pegeln, trimmen } };
+  return { an: aktiv, aktiv, frei: () => kann() ? 6 : 0, satz, vorab, kosten, stuecke, info, restGesamt, stimme, hatSchluessel: !!schluessel, bereitstellen: { mp3Datei, neu, pegeln, trimmen, sprechText } };
 }

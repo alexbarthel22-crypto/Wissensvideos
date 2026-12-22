@@ -51,7 +51,7 @@ meer = t => {
   X.setTransform(1, 0, 0, 1, 0, 0);
   if (!grundDa) { X.fillStyle = '#17a9bd'; X.fillRect(0, 0, C.width, C.height); return; }
   // Liegt die Insel überall im Bild, muss das Meer gar nicht gemalt werden
-  const z = cam.z, ecken = [[-540, 560 - MITTE_Y], [540, 560 - MITTE_Y], [-540, H - MITTE_Y], [540, H - MITTE_Y]];
+  const z = cam.z, ecken = [[-540, 480 - MITTE_Y], [540, 480 - MITTE_Y], [-540, H - MITTE_Y], [540, H - MITTE_Y]];
   if (BASIS && !WACHS && ecken.every(([x, y]) => innen(cam.x + x / z, cam.y + y / z, K * .97))) return;
   // Wasser und Lichtnetz einmal in Bildschirmgröße zusammensetzen, danach nur noch verschoben kacheln (kein Vergrößern pro Bild)
   const st = z < 1.6 ? 1.2 : kachelStufe(z), nr = st + '|' + Q0; let m = MEER[nr];
@@ -436,29 +436,42 @@ passantenSchilder = () => {
 };
 
 // ---------- Cappys Studio: schmale Moderationsfläche oben, darunter gehört alles dem Spiel ----------
-const STUDIO_U = 592, BOX = { x: 508, y: 298, w: 456, h: 262 };
+const STUDIO_U = 512, BOX = { x: 508, y: 306, w: 456, h: 190 };   // TikToks Kopfzeile verdeckt die obersten 290 Punkte: Gesicht und Tafel beginnen erst darunter
+const CAPPY_G = .86, CAPPY_FEST = 262;                              // Cappy etwas kleiner, Augenhöhe bleibt
 function holz(y, h) {
   const lb = bildVon('u/leiste'); if (lb) { X.drawImage(lb, 0, y, W, 72); return; }
   const g = X.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#d39a5e'); g.addColorStop(.5, '#b87a43'); g.addColorStop(1, '#9a602f'); X.fillStyle = 'rgba(30,14,4,.35)'; X.fillRect(0, y + h, W, 9); X.fillStyle = g; X.fillRect(0, y, W, h);
   X.fillStyle = 'rgba(90,50,20,.22)'; for (let i = 0; i < 4; i++) X.fillRect(0, y + 9 + i * 13, W, 1.5); X.fillStyle = '#7c4b22'; X.fillRect(0, y, W, 4); X.fillRect(0, y + h - 4, W, 4); X.fillStyle = 'rgba(255,235,200,.45)'; X.fillRect(0, y + 4, W, 2);
 }
-function boxText(t) {                                              // was gerade gesprochen wird – sonst die Mitmach-Regeln
-  const a = (t - untertitel.t) / 1000; if (untertitel.text && a < (untertitel.d || 5)) return { rede: untertitel.text };
-  return { regeln: Math.floor(t / 9000) % 2 };
+// Cappys Tafel: erklärt überwiegend, was man gerade tun muss. Ihre Sprüche stehen nur zwischendurch da (höchstens alle 45 Sekunden, nie im Event).
+let tafelSpruch = -1e9, tafelText = null;
+function boxText(t) {
+  const e = S.event, a = S.aufgabe; if (e) return { kopf: 'Jetzt mitmachen!', gross: e.text }; if (a) return { kopf: 'Mini-Aufgabe', gross: a.text };
+  if (untertitel.tafel && untertitel !== tafelText && t - tafelSpruch > 45000) { tafelText = untertitel; tafelSpruch = t; }
+  if (tafelText && untertitel === tafelText && t - untertitel.t < (untertitel.d || 5) * 1000) return { gross: untertitel.text };
+  return { seite: Math.floor(t / 9000) % 4 };
 }
+const TAFEL = [
+  ['So spielst du mit', [['🏠', 'Schreib „Haus“ = dabei!'], ['🔨', 'Öfter „Haus“ = es wächst'], ['❤️', 'Herzen = es wächst mit']]],
+  [['🏠', 'Schreib „Haus“', 'Jedes Mal wächst dein Haus!']],
+  ['Das geht auch', [['🎨', 'Schreib eine Farbe'], ['🏊', 'Schreib „Pool“ oder „Garten“'], ['📍', 'Frag „Wo ist mein Haus?“']]],
+  [['❤️', 'Jedes Herz', 'lässt dein Haus wachsen!']],
+];
 function boxZeichnen(t) {
   const b = BOX, i = boxText(t);
   if (!teil('neon', b.x, b.y, b.w, b.h)) { X.fillStyle = '#171331'; rr(b.x, b.y, b.w, b.h, 22); X.fill(); }
   const mx = b.x + b.w / 2, max = b.w - 40;
-  if (i.rede) {
-    const sauberT = i.rede.replace(/\s*…\s*/g, ' … ').replace(/^ … /, ''); let px = 41, z; do { px -= 2; z = umbrechen(sauberT, px, 800, max, 9); } while (px > 21 && z.length * px * 1.17 > b.h - 26);
-    z.forEach((l, k) => text(l, mx, b.y + b.h / 2 + (k - (z.length - 1) / 2) * px * 1.17, px, '#fff', 'center', 800, max));
-  } else if (i.regeln === 0) {
-    text('So machst du mit', mx, b.y + 36, 33, '#ffd84d', 'center', 900, max);
-    [['🏠', 'Schreib „Haus“ = dabei!'], ['🔨', 'Öfter „Haus“ = es wächst'], ['🏆', 'Events mitspielen'], ['🎨', 'Schreib eine Farbe']].forEach(([s, l], k) => { const y = b.y + 84 + k * 45; text(s, b.x + 20, y, 32, '#fff', 'left', 900); text(l, b.x + 72, y, 27, '#fff', 'left', 800, b.w - 88); });
+  if (i.gross) {
+    const oben = i.kopf ? 42 : 0; if (i.kopf) text(i.kopf, mx, b.y + 28, 28, '#ffd84d', 'center', 900, max);
+    const sauberT = i.gross.replace(/\s*…\s*/g, ' … ').replace(/^ … /, ''), platz = b.h - 26 - oben; let px = 39, z; do { px -= 2; z = umbrechen(sauberT, px, 800, max, 9); } while (px > 19 && z.length * px * 1.17 > platz);
+    z.forEach((l, k) => text(l, mx, b.y + oben + (b.h - oben) / 2 - (oben ? 4 : 0) + (k - (z.length - 1) / 2) * px * 1.17, px, '#fff', 'center', 800, max)); return;
+  }
+  const s = TAFEL[i.seite];
+  if (s.length === 2) {
+    text(s[0], mx, b.y + 32, 31, '#ffd84d', 'center', 900, max);
+    s[1].forEach(([sy, l], k) => { const y = b.y + 78 + k * 39; symbol(sy, b.x + 40, y, 32); text(l, b.x + 68, y, 28, '#fff', 'left', 800, b.w - 86); });
   } else {
-    const top = topFuenf(); text('Beste Häuser', mx, b.y + 36, 33, '#ffd84d', 'center', 900, max);
-    top.slice(0, 4).forEach((p, k) => { const y = b.y + 84 + k * 45; text(`${k + 1}.`, b.x + 20, y, 28, ['#ffd84d', '#d8e2ee', '#ffb27a', '#fff'][k], 'left', 900); text(p.name, b.x + 56, y, 26, '#fff', 'left', 800, 190); text(stufenName(p.stufe), b.x + b.w - 18, y, 22, '#9fe8e0', 'right', 800, 190); });
+    const [sy, gross, klein] = s[0], puls = 1 + .03 * Math.sin(t * .005); symbol(sy, b.x + 62, b.y + 76, 66 * puls); text(gross, b.x + 108, b.y + 76, 43, '#ffd84d', 'left', 900, b.w - 126); text(klein, mx, b.y + 143, 31, '#fff', 'center', 800, max);
   }
 }
 function fahnen(liste, y) {                                        // drei Wimpel unter der Holzleiste
@@ -470,7 +483,7 @@ function fahnen(liste, y) {                                        // drei Wimpe
 }
 kopf = t => {
   X.setTransform(Q0, 0, 0, Q0, 0, 0);
-  const raum = bildVon('c/raum'); if (raum) X.drawImage(raum, 0, 0, W, 600); else { X.fillStyle = '#4a3a7a'; X.fillRect(0, 0, W, 600); }
+  const raum = bildVon('c/raum'); if (raum) X.drawImage(raum, 0, 0, raum.width, raum.height * (STUDIO_U + 20) / 600, 0, 0, W, STUDIO_U + 20); else { X.fillStyle = '#4a3a7a'; X.fillRect(0, 0, W, STUDIO_U + 20); }
   boxZeichnen(t); holz(STUDIO_U, 58);
   // Leiste: links wechselnde Infos, rechts der Countdown zum nächsten Event
   const z = S.ziel, tipps = [`🐚 Kasse: ${(S.kasse || 0).toLocaleString('de-DE')}`, '🏠 Schreib „Haus“ und spiel mit!', '🏝️ Selbst spielen: muscheltal.de'];
@@ -510,6 +523,7 @@ shellyZeichnen = t => {
   const h = (t - CAP.hops) / 1000; if (h < .55) dy -= Math.abs(Math.sin(h / .55 * Math.PI * 2)) * 16;
   const b = bildVon('c/' + bildN) || bildVon('c/q0'), m = MASSE.cappy; if (!b || !m) return;
   const w = m[2] - m[0], hh = m[3] - m[1], u = STUDIO_U; X.save(); X.beginPath(); X.rect(0, 0, W, STUDIO_U); X.clip();
+  X.translate(300, CAPPY_FEST); X.scale(CAPPY_G, CAPPY_G); X.translate(-300, -CAPPY_FEST);
   X.drawImage(b, dx + m[0] + w * (1 - sx) / 2, CAPPY_DY + m[1] + hh * (1 - sy) + dy, w * sx, hh * sy); X.restore();
   // Kennzeichnung für TikTok: Moderation mit KI-Stimme
   teil('k_dunkel', BOX.x + 4, BOX.y - 41, 218, 30); text('Cappy · KI-Stimme', BOX.x + 113, BOX.y - 25, 17, '#fff', 'center', 800, 200);
@@ -520,7 +534,7 @@ var CAPPY_DY = -20;
 nachtZeichnen = t => {
   const L = tageslicht(t); if (L.nacht <= .01 && L.rot <= .01) return;
   X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.globalCompositeOperation = 'multiply'; const n = L.nacht * .66, r = L.rot * .35;
-  X.fillStyle = `rgb(${255 - n * 205 | 0},${255 - n * 180 - r * 90 | 0},${255 - n * 95 - r * 160 | 0})`; X.fillRect(0, 560, W, H - 560); X.restore();
+  X.fillStyle = `rgb(${255 - n * 205 | 0},${255 - n * 180 - r * 90 | 0},${255 - n * 95 - r * 160 | 0})`; X.fillRect(0, STUDIO_U - 30, W, H - STUDIO_U + 30); X.restore();
   if (L.nacht < .15) return;
   const a = Math.min(1, (L.nacht - .15) / .5), fl = .92 + Math.sin(t * .01) * .05; X.save(); X.globalCompositeOperation = 'lighter';
   LICHTER.forEach(l => { if (sichtbar(l.x, l.y, 40)) { X.globalAlpha = .85 * a; X.drawImage(GLUT, l.x - 34, l.y - 34, 68, 68); } });
