@@ -136,6 +136,34 @@ async function spieler() {
   { /* 18.12.: aktive Nutzer = mind. 1 Login in den 30 Tagen bis zum jeweiligen Tag (letzte 60 Tage) */ const R = [], h = new Date(); for (let i = 59; i >= 0; i--) { const t = new Date(h.getTime() - i * 864e5), d = t.toISOString().slice(0, 10), v = new Date(t.getTime() - 29 * 864e5).toISOString().slice(0, 10); let c = 0; for (const s of Object.values(tage)) { for (const x of s) if (x >= v && x <= d) { c++; break; } } R.push([d, c]); } AKTR = R; }
   return Object.values(P).sort((a, b) => (b.letzter > a.letzter ? 1 : b.letzter < a.letzter ? -1 : b.stand - a.stand));
 }
+// 🆕 22.12.: die 10 zuletzt verknüpften Spieler mit allem, was sie laut Spieldaten gemacht haben (nur für den Betreiber, eigener Aufruf ?neueste=1)
+let NEUE = { t: 0, d: null };
+async function neueste() {
+  if (NEUE.d && Date.now() - NEUE.t < 60000) return NEUE.d;
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
+  const viele = async (L, f) => { const o = []; for (let j = 0; j < L.length; j += 50) o.push(...await Promise.all(L.slice(j, j + 50).map(f))); return o; };
+  const js = t => { try { return JSON.parse(t || "null"); } catch (e) { return null; } };
+  const C = (await viele((await liste(st, "c/")).filter(k => k !== "c/test.muschel"), async k => ({ n: k.slice(2), ts: (js(await st.get(k)) || {}).ts || 0 }))).sort((a, b) => b.ts - a.ts).slice(0, 10);
+  const spiele = await liste(st, "x/spiel/");
+  const out = await Promise.all(C.map(async ({ n, ts }) => {
+    const [b, sti, fi, fa, ba, er, gesehen, klopf, duelle, ein] = await Promise.all([liste(st, "b/" + n + "/"), liste(st, "x/sticker/" + n + "/"), liste(st, "x/fisch/" + n + "/"), liste(st, "x/fahrt/" + n + "/"), liste(st, "x/gebacken/" + n + "/"), liste(es, "e/" + n + "/"), liste(st, "x/gesehen/" + n + "/"), liste(st, "x/klopft/" + n + "/"), liste(st, "x/duellvon/" + n + "/"), st.get("x/eingeladen/" + n)]);
+    const L = [], Q = {}, tage = new Set(); let stand = 0;
+    for (const d of new Set(b.map(k => k.split("/")).filter(t => t[2] === "quest").map(t => t[3].slice(0, 10)))) Q[d] = js(await st.get("q/" + n + "/" + d)) || [];
+    await viele(b, async k => { const [, , art, id, a] = k.split("/"), v = Number(a) || 0; stand += v; if (art === "null") return; if (art === "login") tage.add(id.slice(0, 10));
+      let was = id; if (art === "quest") was = (Q[id.slice(0, 10)] || [])[Number(id.slice(11))] || ""; else if (art === "kauf") { const i = id.replace(/^\d{4}-\d\d-\d\d-/, ""); was = (SHOP.items[i] || [])[5] || i; } else if (art === "angeln" || art === "reuse") was = (id.match(/([a-z][a-z_]*)~\d+$/) || [])[1] || ""; else if (!["erf", "code", "spende", "geschenk_in", "schenken", "einladung", "eingeladen"].includes(art)) was = "";
+      const z = Number(await st.get(k)) || 0; L.push([z > 1e12 ? z : 0, art, was, v]); });
+    const hab = new Set(L.filter(x => x[1] === "erf").map(x => x[2]));
+    for (const k of er) { const [, , id, z] = k.split("/"); if (!hab.has(id)) L.push([Number(z) || 0, "erf", id, 0]); }
+    await viele(sti, async k => L.push([Number(await st.get(k)) || 0, "sticker", k.split("/")[3], 0]));
+    for (const k of fa) { const z = Number(k.split("/")[3]); L.push([z, "fahrt", String(await st.get(k)), 0]); }
+    for (const k of ba) { const [z, s] = k.split("/")[3].split("-"); L.push([Number(z) || 0, "backen", s || "", 0]); }
+    await viele(spiele.filter(k => k.endsWith("/" + n)), async k => { const v = js(await st.get(k)); if (v) L.push([v.t || 0, "spiel", k.split("/")[3], v.s]); });
+    L.sort((x, y) => y[0] - x[0]);
+    const zahl = {}; for (const x of L) zahl[x[1]] = (zahl[x[1]] || 0) + 1;
+    return { name: "@" + n, seit: ts, zuletzt: L.length ? L[0][0] : ts, tage: tage.size, stand, zahl, fische: fi.length, besucht: gesehen.length, geklopft: klopf.length, duelle: duelle.length, von: (js(ein) || {}).von || "", anzahl: L.length, liste: L.slice(0, 200) };
+  }));
+  NEUE = { t: Date.now(), d: out }; return out;
+}
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
 let LEER2 = null, AUFR = "", HEUTE = { t: 0, d: "", A: null };
 async function leeren2(store) {
@@ -170,6 +198,7 @@ export default async (req) => {
     }
     await store.set("x/bereinigt/testkauf-1", String(Date.now()));
   }
+  if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await neueste() });
   const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
   const alle = [];

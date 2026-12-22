@@ -1013,6 +1013,15 @@ def baue(rows, out):
                 emo = dict(re.findall(r"(\w+):'([^']{1,4})'", me[1])) if me else {}
                 namen = {k: (emo[k] + " " if k in emo else "") + n for k, n in re.findall(r"(\w+):\['([^']+)'", md[1])} if md else {}
                 txt = txt.replace("/*ERFN*/{}", json.dumps(namen, ensure_ascii=False))
+                # 22.12.: Klarnamen für „Die 10 neuesten Spieler“ (Aufgaben, Sticker, Fische, Inseln)
+                qb = vt[vt.index("const MKQ={"):]; qb = qb[:qb.index("\n};") if "\n};" in qb else 20000]
+                sb = vt[vt.index("const STK=["):]; sb = sb[:sb.index("const STKEV=")]
+                fb = vt[vt.index("const FISCH=["):]; fb = fb[:fb.index("\n")]
+                nm3 = {"quest": {"bm": "🎖️ Bürgermeister/in besuchen", **{k: i + " " + re.sub(r"<[^>]+>", "", t) for k, i, t in re.findall(r"^ (\w+):\{ic:'([^']+)',t:'([^']+)'", qb, re.M)}},
+                       "sticker": {k: i + " " + t for k, i, t in re.findall(r"\['(\w+)','([^']+)','([^']+)'", sb)},
+                       "fisch": {k: i + " " + t for k, i, t in re.findall(r"\['(\w+)','([^']+)','([^']+)',\d", fb)},
+                       "insel": {**{str(i): x["name"] for i, x in enumerate(json.load(open(os.path.join(HIER, "daten", "insel.json"), encoding="utf-8"))["inseln"])}, "97": "Weltenbaum", "98": "Winter-Herz", "99": "Sunken Pearl"}}
+                txt = txt.replace("/*NEUN*/{}", json.dumps(nm3, ensure_ascii=False))
             if datei == "erfolge.html":  # Erfolgs-Artworks statt Emojis
                 from erfolg_art import A as ERFART
                 def _ic(m):
