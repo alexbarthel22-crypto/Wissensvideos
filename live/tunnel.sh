@@ -21,51 +21,49 @@ starte_tunnel() {
     echo "⚠️  Tunnel-Programm konnte nicht geladen werden (Internet?). Notlösung: in LIVE Studio die Fensteraufnahme nehmen."
     return 1
   fi
+  case "$CF" in /*) ;; werkzeug/*) CF="$PWD/$CF";; esac
   # Eigene leere Einstellung: eine vorhandene ~/.cloudflared/config.yaml würde Quick Tunnels blockieren
   echo "no-autoupdate: true" > werkzeug/tunnel.yml
-  echo "🔗 Link wird erzeugt und geprüft (dauert bis zu 1 Minute) …"
-  local VERSUCH PROTO OK=""
-  for VERSUCH in 1 2 3; do
-    [ "$VERSUCH" = 1 ] && PROTO=auto || PROTO=http2                  # manche Router sperren das schnelle Protokoll (QUIC)
+  rm -f werkzeug/link.txt
+  echo "🔗 Cloudflare-Link wird erzeugt (meist 10 bis 30 Sekunden) – bitte warten …"
+  local VERSUCH=0 PROTO PID GEPRUEFT
+  while true; do                                                       # nie aufgeben: ohne Link kein Stream
+    VERSUCH=$((VERSUCH + 1)); [ $((VERSUCH % 2)) = 1 ] && PROTO=auto || PROTO=http2   # manche Router sperren das schnelle Protokoll (QUIC)
     : > werkzeug/tunnel.log
     "$CF" tunnel --config werkzeug/tunnel.yml --protocol "$PROTO" --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 &
-    echo $! > werkzeug/tunnel.pid
-    URL=""
-    for i in $(seq 1 25); do
+    PID=$!; echo $PID > werkzeug/tunnel.pid; URL=""
+    for i in $(seq 1 40); do
       URL=$(grep -o 'https://[-a-z0-9]*\.trycloudflare\.com' werkzeug/tunnel.log 2>/dev/null | grep -v '//api\.' | head -1)
-      [ -n "$URL" ] && break; sleep 1
+      [ -n "$URL" ] && grep -qi "registered tunnel connection" werkzeug/tunnel.log && break
+      kill -0 $PID 2>/dev/null || break
+      sleep 1
     done
-    # Erst zeigen, wenn die Insel über den Link wirklich ankommt. Gefragt wird direkt bei Cloudflare (DoH):
-    # Fragt der Mac zu früh nach dem neuen Namen, merkt er sich „gibt es nicht“ – dann geht der Link minutenlang nicht.
-    if [ -n "$URL" ]; then
-      for i in $(seq 1 20); do
-        curl -fsS -m 6 --doh-url https://1.1.1.1/dns-query "$URL/" 2>/dev/null | grep -q "Muschel-Tal" && { OK=1; break; }
-        [ "$i" -ge 15 ] && curl -fsS -m 6 "$URL/" 2>/dev/null | grep -q "Muschel-Tal" && { OK=1; break; }
-        sleep 2
-      done
-    fi
-    [ -n "$OK" ] && break
-    [ "$VERSUCH" = 3 ] && break
-    echo "   … Link antwortet noch nicht, neuer Versuch."; stoppe_tunnel
+    # Link da und Programm läuft: wird IMMER angezeigt, die Prüfung danach ist nur ein Hinweis
+    [ -n "$URL" ] && kill -0 $PID 2>/dev/null && break
+    echo "⚠️  Noch kein Link (Versuch $VERSUCH). Meldung von Cloudflare:"
+    grep -i "err\|fail\|limit\|dyld\|killed" werkzeug/tunnel.log | tail -2 | cut -c1-220 | sed 's/^/     /'; [ -s werkzeug/tunnel.log ] || echo "     (keine)"
+    stoppe_tunnel; echo "   … neuer Versuch in 8 Sekunden, Fenster offen lassen."; sleep 8
   done
-  if [ -z "$OK" ]; then
-    stoppe_tunnel; echo "⚠️  Der Link funktioniert gerade nicht (Internet oder Cloudflare). Details: werkzeug/tunnel.log"
-    echo "   Ansehen geht trotzdem hier auf dem Mac: http://localhost:8790 – für LIVE Studio notfalls die Fensteraufnahme nehmen."
-    return 1
-  fi
+  # Kurz warten, damit der neue Name überall bekannt ist (fragt man zu früh, merkt sich der Mac „gibt es nicht“)
+  sleep 6; GEPRUEFT=""
+  for i in 1 2 3 4; do curl -fsS -m 5 --doh-url https://1.1.1.1/dns-query "$URL/" 2>/dev/null | grep -q "Muschel-Tal" && { GEPRUEFT=1; break; }; sleep 1; done
   printf '%s' "$URL" | pbcopy
   echo "$URL" > werkzeug/link.txt
   echo ""
   echo "════════════════════════════════════════════════════════════════"
-  echo "  ✅ Link für TikTok LIVE Studio – geprüft, schon in der Zwischenablage:"
+  [ -n "$GEPRUEFT" ] && echo "  ✅ Link für TikTok LIVE Studio – geprüft, schon in der Zwischenablage:" || echo "  ✅ Link für TikTok LIVE Studio – schon in der Zwischenablage:"
   echo ""
   echo "     $URL"
   echo ""
   echo "  LIVE Studio → Quelle „Link“ → einfügen (⌘V) → 1080 × 1920"
   echo "  Der Link ist bei jedem Start neu – vorhandene Quelle bearbeiten."
   echo "  Er geht nur, solange dieses Fenster offen ist."
+  [ -z "$GEPRUEFT" ] && echo "  Bleibt das Bild leer: 1 Minute warten und in LIVE Studio die Quelle neu laden."
   echo "════════════════════════════════════════════════════════════════"
   echo ""
+  # Zusätzlich als kleines Fenster zum Kopieren – im Terminal rutscht der Link leicht nach oben weg
+  command -v osascript >/dev/null 2>&1 && osascript -e "display dialog \"Link für TikTok LIVE Studio (schon kopiert, mit ⌘V einfügen):\" default answer \"$URL\" buttons {\"OK\"} default button 1 with title \"Muschel-Tal LIVE\"" >/dev/null 2>&1 &
+  return 0
 }
 
 stoppe_tunnel() { [ -s werkzeug/tunnel.pid ] && kill "$(cat werkzeug/tunnel.pid)" 2>/dev/null; : > werkzeug/tunnel.pid; }
