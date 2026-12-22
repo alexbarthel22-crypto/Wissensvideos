@@ -165,7 +165,7 @@ vec3 thP(vec3 p){return (p-vec3(-.06,2.10,-.78))/3.85;}
 const vec3 MA=vec3(.70,1.33,1.52),MB=vec3(1.02,1.16,1.50);
 vec2 moebel(vec3 p){
  vec2 r=vec2(1e3,0.);if(uSitz<.5)return r;
- vec3 q=thP(p);q.z*=1.35;r=mm(r,vec2(muschelD(q)*3.85*.5,20.));
+ // (ohne Sessellehne)
  r=mm(r,vec2(box(p-vec3(1.,.58,1.62),vec3(3.4,.11,.66),.05),22.));
  r=mm(r,vec2(ell(p-vec3(-1.00,1.04,1.50),vec3(.25,.20,.22)),25.));r=mm(r,vec2(cap(p,vec3(-1.00,1.225,1.50),vec3(-1.05,1.295,1.52),.018,.013),16.));
  // Mikro

@@ -24,6 +24,6 @@ async function geschnitten(satz) {
 }
 let z = 0, ok = 0, aus = false; const schlecht = [];
 await Promise.all([1, 2, 3, 4].map(async () => { while (jobs.length && !aus && z < MAX) { const j = jobs.shift(); z += j.n;
-  try { if (j.satz) await geschnitten(j.satz); else { await lege(j.t, await V.neu(j.t)); ok++; } }
+  try { if (j.satz) await geschnitten(j.satz); else { await lege(j.t, await V.neu(j.t, texte.get(j.t)?.art === 'name')); ok++; } }
   catch (e) { schlecht.push((j.satz || j.t) + ' → ' + e.message); if (/ElevenLabs 4(?!29)|nicht verf/.test(e.message)) aus = true; } } }));
 console.log('Erzeugt:', ok, 'Zeichen:', z, 'Abbruch:', aus, schlecht); process.exit(0);

@@ -23,11 +23,36 @@ till valentin yannick yusuf emir ali can deniz eren mehmet mustafa omar omer öm
 aaron alessio amir arda bruno cedric colin dario elia emilio enno ferdinand finnley georg hugo ilyas jamie jayden joel johann
 johannes jonah josef joseph karim kilian levin luan lion lio mailo malik mats milo nael nick niko noa
 pascal quentin rayan ryan sami sascha tarik tyler ben ian yunus luke jack james john harry charlie george sam
+xenia alexa alexandra alexia roxy maxi ilayda azra ela defne nisa melek sude asya leni marlena aleksandra ivana milica jovana nikola oliwia
+kamila wiktoria arta albana drita besa elira blerta ardit dion edon leotrim erza rina dorentina ariana elisabeth ingrid monika petra sandra susanne
+ute birgit heike kerstin manuela marlon matthis mathis emre burak berat kaan umut ayaz josefine nova malou hailie aurora elea elina svetlana
+olga natascha collin fabio diego pablo carlos mateo enes baran cem hakan osman rosalie amy cora ylva
+chris björn jörg jens jürgen günther christoph christopher klaus uwe torben thorsten torsten holger frank ralf lexi maxim lilian gabriela claudia silvia birte wiebke anke silke
 `.split(/\s+/).filter(Boolean);
 const NAMEN = new Set(LISTE);
 export const vornamen = () => [...NAMEN].map(gross);   // diese Namen liegen fertig gesprochen in „stimme“
 const ANHANG = /^(x|xx|xxx|xo|xd|chen|lein|official|offiziell|tv|live|ttv|yt|tiktok|mausi|maus|baby|bby|love|lover)$/;
 
+// Platzhalter erkennen: „nximi“, „nxemi“, „n_emi“ → Noemi · „l3na“ → Lena · „m.i.l.a“ → Mila. Nur wenn genau EIN Vorname passt.
+const ZIFFER = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't' }, VOKAL = 'aeiouyäöü', NAH = { i: 'ey', e: 'i', y: 'i', u: 'o', o: 'u' };
+function mitPlatzhalter(wort) {
+  const w = wort.replace(/\d+$/, '').replace(/^\d+/, ''); if (w.length < 3) return null;
+  const z = w.replace(/[013457]/g, d => ZIFFER[d]); if (z !== w && NAMEN.has(z)) return z;
+  const einfach = w.replace(/([a-zäöüß])\1+$/, '$1'); if (einfach !== w && NAMEN.has(einfach)) return einfach;   // „alexx“, „lenaaa“
+  const ohne = w.replace(/[._\-*]/g, ''); if (ohne !== w && ohne.length >= 3 && NAMEN.has(ohne)) return ohne;
+  if (!/[x*_\-.]/.test(w.slice(1)) || w.length < 4) return null;
+  // Kosten: 0 = nur Platzhalter durch Vokal ersetzt, 1 = Platzhalter war überflüssig („laxra“), 2 = dazu ein ähnlicher Vokal („nximi“)
+  const treffer = [[], [], []];
+  for (const n of NAMEN) {
+    if (n.length === w.length && n.length >= 4) {
+      let platz = 0, nah = 0, ok = true;
+      for (let i = 0; i < n.length && ok; i++) { const a = w[i], b = n[i]; if (a === b) continue; if (i && /[x*_\-.]/.test(a) && VOKAL.includes(b)) platz++; else if ((NAH[a] || '').includes(b)) nah++; else ok = false; }
+      if (ok && platz === 1 && nah <= (n.length >= 5 ? 1 : 0)) treffer[nah ? 2 : 0].push(n);
+    } else if (n.length >= 4 && n.length === w.length - 1) { for (let i = 1; i < w.length - 1; i++) if (/[x*_\-.]/.test(w[i]) && w.slice(0, i) + w.slice(i + 1) === n) { treffer[1].push(n); break; } }
+  }
+  for (const t of treffer) if (t.length) return t.length === 1 || w.length >= 5 ? t[0] : null;   // kurze mehrdeutige („lxna“: Lena, Lina, Luna) lieber vorlesen
+  return null;
+}
 export function klarname(benutzer) {
   const roh = String(benutzer || '').replace(/^@/, '').toLowerCase();
   const teile = roh.split(/[^a-zäöüéèçß]+/).filter(t => t.length >= 2);
@@ -37,6 +62,25 @@ export function klarname(benutzer) {
     // „laraxo“, „lenachen“: Name + bekannter Anhang
     for (let n = Math.min(t.length - 1, 10); n >= 3; n--) { const a = t.slice(0, n), b = t.slice(n); if (NAMEN.has(a) && ANHANG.test(b)) return gross(a); }
   }
+  for (const w of [...roh.split(/[^a-zäöüéèçß0-9*]+/), roh, roh.replace(/[._\-]/g, '')]) { const n = mitPlatzhalter(w); if (n) return gross(n); }
   return null;
 }
 const gross = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+// Kein Vorname zu erkennen: Nutzernamen vorlesen, höchstens die ersten 8 Zeichen („a36rt7“ bleibt, „sonnenblume_xy“ → „Sonnenbl“)
+export function kurzname(benutzer) {
+  const roh = String(benutzer || '').replace(/^@/, '').replace(/^x{2,}(?=.{3})|(?<=.{3})x{2,}$/gi, '').replace(/^(?:priv(?:at|ate)?|its|itz|the|real|im|iam|official)[._\-]+(?=.{3})/i, '').replace(/([a-zäöüß]{3,})\d{3,}$/i, '$1').replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''); if (roh.length < 2 || /^user\d*$/i.test(roh)) return null;
+  let k = roh.slice(0, 8);
+  if (roh.length > 8 && /[\p{L}\d]/u.test(roh[8])) { const teil = k.match(/^(.{4,})[._\-\s]+[^._\-\s]*$/); if (teil) k = teil[1]; }   // nicht mitten im zweiten Wort abbrechen
+  return gross(k.replace(/[._\-\s]+/g, ' ').trim());
+}
+// So wird ein solcher Name auf Deutsch gelesen: Wörter normal, Buchstabensalat einzeln, Zahlen als Zahl
+const BUCHSTABE = { a: 'Ah', b: 'Beh', c: 'Zeh', d: 'Deh', e: 'Eh', f: 'Eff', g: 'Geh', h: 'Hah', i: 'Ih', j: 'Jott', k: 'Kah', l: 'Ell', m: 'Emm', n: 'Enn', o: 'Oh', p: 'Peh', q: 'Kuh', r: 'Err', s: 'Ess', t: 'Teh', u: 'Uh', v: 'Vau', w: 'Weh', x: 'Ix', y: 'Ypsilon', z: 'Zett' };
+export function aussprache(name, zahl) {
+  if (NAMEN.has(name.toLowerCase())) return name;
+  return (name.toLowerCase().match(/[a-zäöüßéèç]+|\d+/g) || []).map(t => {
+    if (/\d/.test(t)) return t.length <= 2 && t[0] !== '0' ? zahl(+t) : [...t].map(z => zahl(+z)).join(' ');
+    const lesbar = t.length >= 2 && !/[^aeiouyäöü]x[^aeiouyäöü]/.test(t) && /[aeiouyäöüéè]/.test(t) && !/[^aeiouyäöüéè]{4,}/.test(t.replace(/sch/g, 's').replace(/ch|ck/g, 'k')) && !(t.length <= 3 && /^[^aeiouyäöü]{2}/.test(t) && !/^(ch|kr|pr|tr|br|dr|fr|gr|bl|fl|kl|pl|sch|st|sp|sk|kn)/.test(t));
+    return lesbar ? gross(t) : [...t].map(b => BUCHSTABE[b] || b).join(' ');
+  }).join(' ') || name;
+}
