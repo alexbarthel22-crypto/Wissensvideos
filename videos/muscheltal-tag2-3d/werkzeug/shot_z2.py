@@ -8,8 +8,8 @@ for y in RY+[-47.4,-40.2,-33.]:
         if math.hypot(x,y)>50:L+=[[s*x,y,None] for s in(-1,1)]
 RUF=(.19,.89,2.19)   # Landung auf den Rufen (Wortzeiten L2 minus Beginn der Einstellung 3,125 s)
 FR={(-4.95,-101.7):RUF[0]-.48,(4.95,-101.7):RUF[1]-.48,(-4.95,-94.5):RUF[2]-.48,(4.95,-94.5):RUF[2]+.02,(-4.95,-87.3):RUF[0]-.10,(4.95,-87.3):RUF[1]-.10,(-11.7,-94.5):RUF[0]+.12,(11.7,-94.5):RUF[1]+.12,(-11.7,-101.7):RUF[1]+.30,(11.7,-101.7):RUF[2]+.25}
-nah_=[q for q in L if (q[0],q[1]) not in FR];nah_.sort(key=lambda q:math.hypot(q[0]*1.1,q[1]+104)+rr.uniform(-4,4))
-T0_,T1_=RUF[0]+.25,5.3
+nah_=[q for q in L if (q[0],q[1]) not in FR];nah_.sort(key=lambda q:q[1]+104-(45 if abs(q[0])>40 else 0)+rr.uniform(-9,9))   # von vorn nach hinten, unsichtbare Außenreihen zuerst
+T0_,T1_=RUF[0]+.25,5.05
 for j,q in enumerate(nah_):q[2]=T0_+(T1_-T0_)*(j/len(nah_))**.72
 for q in L:
     if (q[0],q[1]) in FR:q[2]=FR[(q[0],q[1])]
@@ -20,7 +20,7 @@ def fall(o,M,t0,h0,d=.34,wob=.05,dreh=0.):
     for i in range(-1,n+1):
         t=i/FPS;u=(t-t0)/d
         if u<0:
-            if i<0 or t>t0-.15:key(o,i,Matrix.Translation((0,0,80))@M)
+            if i<0 or t>t0-.15:key(o,i,Matrix.Translation((0,0,h0))@M@T(rz=dreh,s=.0005))   # wartet unsichtbar klein am Startpunkt
             continue
         if t-t0>d+.75:break
         z=h0*(1-min(1,u))*(1+min(1,u)*.0) if u<1 else 0;z=h0*(1-min(1,u)**1.7);w=t-t0-d;q=wob*math.exp(-w*7)*math.cos(w*24) if w>=0 else -.04
