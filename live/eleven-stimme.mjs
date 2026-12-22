@@ -80,12 +80,12 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
     while (gleichzeitig >= (cfg.elevenGleichzeitig || 2)) await new Promise(r => setTimeout(r, 60));
     gleichzeitig++;
     try {
-      let p = null, beste = null;
+      let p = null, beste = null, fest = false;
       for (let v = 0; v < 3; v++) {
         if (!kann()) throw new Error('nicht verfügbar');
         const c = new AbortController(), uhr = setTimeout(() => c.abort(), (cfg.elevenMaxSek || 12) * 1000); let r;
         try {
-          r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${stimme}${name ? '/with-timestamps' : ''}?output_format=pcm_24000`, { method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json', 'xi-api-key': schluessel }, body: JSON.stringify({ text, model_id: modell, language_code: 'de', voice_settings: WERTE }) });   // Sprache fest Deutsch – sonst wird aus Julian „Dschulian“
+          r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${stimme}${name ? '/with-timestamps' : ''}?output_format=pcm_24000`, { method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json', 'xi-api-key': schluessel }, body: JSON.stringify({ text, model_id: modell, language_code: 'de', voice_settings: fest ? RUHIG : WERTE }) });   // Sprache fest Deutsch – sonst wird aus Julian „Dschulian“
           if (r.ok) p = name ? nameAus(await r.json(), gelesen) : pegeln(trimmen(alsPcm(Buffer.from(await r.arrayBuffer()))));
         } finally { clearTimeout(uhr); }
         if (!r.ok) {
@@ -94,6 +94,7 @@ export function elevenStimme({ dir, cacheDir, cfg, test = false }) {
         }
         Z.n += text.length; try { fs.writeFileSync(ZAEHLER, JSON.stringify(Z)); } catch {}
         if (!p || p.length < RATE * .12 || zuLang(p, gelesen)) { p = null; if (v) break; continue; }   // verhunzte Aufnahme: einmal neu
+        if (!name) { const h = tonhoehe(p), ab = h ? Math.abs(Math.log2(h / 208)) : 0; if (ab > .3 && v < 2) { if (!beste || ab < beste[0]) beste = [ab, p]; if (kann()) { fest = true; continue; } } if (beste && beste[0] < ab) p = beste[1]; }   // fester Satz in fremder Tonlage: ruhiger noch einmal
         if (name) { const ab = Math.abs(Math.log2((tonhoehe(p) || 1) / 208)); if (ab > .36 && !v) { beste = [ab, p]; continue; } if (beste && beste[0] < ab) p = beste[1]; }   // klingt nicht nach Cappy (zu hoch/tief): zweiter Versuch, der bessere zählt
         speichere(t, p); return p;
       }
