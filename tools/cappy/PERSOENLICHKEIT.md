@@ -1,4 +1,4 @@
-# Cappy – so spricht sie (Entwurf, noch nicht im Stream)
+# Cappy – so spricht sie (im Stream eingebaut)
 - Weiblich, entspannt, frech, herzlich. Kurze Sätze. Höchstens ein Jugendwort pro Satz, etwa jeder zweite Satz ganz ohne.
 - Geräusch: „Mjüp-mjüp!“ mit Doppel-Hüpfer (mjuep.wav, immer dieselbe Aufnahme) – vor Begrüßungen, neuen Followern, Gewinnern.
 - Spruch: „No cap, nur Cappy!“ mit Sonnenbrille auf der Nase – nur bei Höhepunkten.

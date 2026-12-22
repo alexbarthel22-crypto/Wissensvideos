@@ -33,6 +33,7 @@ const schrift = (gew, px) => gew >= 900 ? `400 ${px}px ${TITEL}` : `${Math.min(7
 const INK = '#2a1b12', GELB = '#ffd23f', PINK = '#e8467c', TUERKIS = '#2fb3a0';
 const LOGO = new Image(); LOGO.src = 'logo.svg';
 
+let kopfText = 0;
 let S = { spieler: [], stufen: ['Zelt'], stufenAb: [0], projekt: null, fertig: [], abstimmung: null, kasse: 0, bewohner: 0, ziel: null, strassen: [] };
 const fx = [], banner = [], pop = {}, streich = {};               // streich: laufende Anstrich-Animationen id -> {t, alt, neu}
 let untertitel = { text: '', t: 0 };
@@ -256,7 +257,8 @@ async function verbinde() {
       const r = await fetch(`poll?id=${meineId || ''}&n=${pollN}&sv=${pollSV}&w=1${tonText()}`, { cache: 'no-store' });
       const d = await r.json();
       meineId = d.id;
-      if (d.spieler) { SPIELER = d.spieler; pollSV = d.sv; S.spieler = SPIELER; }
+      if (d.spieler) { SPIELER = d.spieler; if (!NEU) SPIELER.forEach(p => { p.stufeText = stufenName(p.stufe); p.stufe = Math.min(59, Math.round(p.stufe * .118)); });   // Notansicht: alte Zeichnungen kennen nur 60 Stufen
+        pollSV = d.sv; S.spieler = SPIELER; }
       for (const e of d.ev) { if (e.typ === 'zustand') e.s.spieler = SPIELER; ereignis(e); }
       const rolle = !VORSCHAU && d.tonSeite === meineId; if (rolle !== tonRolle) { tonRolle = rolle; if (rolle) tonStarten(); else tonStoppen(); }
       pollN = d.n;
@@ -265,7 +267,10 @@ async function verbinde() {
   }
 }
 const sp = id => S.spieler.find(p => p.id === id);
+const OBENZU = () => NEU ? 588 : 0;                                // bis hier liegt Cappys Studio darüber – darunter muss nichts gemalt werden
+var NEU = false, eigenInsel = () => null;                                      // eigene Insel vor der Küste (neu.js)
 const platzVon = p => {
+  const ei = eigenInsel(p); if (ei) return ei;
   const v = S.villen?.[p.id];                                   // großes Grundstück (Doppelplatz)
   if (v != null) { const g = GEB_PLAETZE[v]; if (g && g.m <= K) return { x: g.x, y: g.y - 6, cx: g.x, cy: g.y0 + g.h / 2, x0: g.x0, y0: g.y0, w: g.w, h: g.h, gross: true }; }
   return p.platz < ANZAHL ? PLAETZE[p.platz] : null;
@@ -273,7 +278,7 @@ const platzVon = p => {
 const bau = {};                                                  // laufende Bau-Animationen: id -> {t, alt, neu, D}
 let WACHS = null, STRASSEN_ALT = '';
 function ereignis(e) {
-  const p = e.id && sp(e.id), pl = p && platzVon(p), jetzt = performance.now();
+  const p = e.id && sp(e.id), pl = p && platzVon(p), jetzt = performance.now(); if (NEU) neuEreignis(e);
   switch (e.typ) {
     case 'zustand': {
       S = e.s;
@@ -293,7 +298,12 @@ function ereignis(e) {
       if (!zeig()) setTimeout(zeig, 1300);                          // Bewohnerliste kommt höchstens 1×/s
       break;
     }
-    case 'stufe': if (p) { bau[e.id] = { t: jetzt, alt: p.stufe, neu: e.stufe, D: 4.8 }; if (pl) { fokus(pl, 8500); funken(pl, '✨', 8); setTimeout(() => { hausFeuerwerk(pl, e.stufe); funken(pl, '✨', 14); }, 4300); } } break;
+    case 'stufe': if (p) {                                          // Aufstiege sind häufig: Kamera nur bei neuem Haustyp (e.gross)
+      const alt = e.vorher ?? p.stufe, name = e.name || S.stufen?.[e.stufe] || '';
+      if (e.insel) { banner.unshift({ t: 0, oben: `🏝️ ${p.name}`, unten: 'zieht auf die eigene Insel!', farbe: TUERKIS, dauer: 5 }); setTimeout(() => { const q = sp(e.id), qp = q && platzVon(q); if (qp) { bau[e.id] = { t: performance.now(), alt: -1, neu: e.stufe, D: 4.8 }; fokus(qp, 9000); funken(qp, '⭐', 20); setTimeout(() => hausFeuerwerk(qp, 16), 4300); } }, 1300); break; }
+      const l = bau[e.id]; bau[e.id] = { t: jetzt, alt: l ? l.alt : alt, neu: e.stufe, D: e.gross ? 4.8 : 1.5 };
+      if (pl) { if (e.gross) { fokus(pl, 8500); banner.push({ t: 0, oben: `🏠 ${p.name}`, unten: `wohnt jetzt im neuen Haus: ${name}`, farbe: '#ff8a2a' }); setTimeout(() => { hausFeuerwerk(pl, 8); funken(pl, '✨', 14); }, 4300); } else funken(pl, '✨', 6); }
+    } break;
     case 'hausPlus': if (pl) { pop[e.id] = jetzt; funken(pl, '🐚', 4); } break;
     case 'anbau': if (pl) { pop[e.id] = jetzt; funken(pl, '🔨', 5); fokus(pl, 2600, true); } break;
     case 'job': {                                                   // Job in einem fertigen Gebäude verlost
@@ -429,7 +439,7 @@ function kamera(t) {
 }
 function sichtbar(x, y, r = 120) {                               // nur zeichnen, was im Bild ist
   const sx = 540 + (x - cam.x) * cam.z, sy = MITTE_Y + (y - cam.y) * cam.z, rr = r * cam.z;
-  return sx > -rr && sx < W + rr && sy > 400 - rr && sy < H + rr;
+  return sx > -rr && sx < W + rr && sy > (NEU ? 588 : 400) - rr && sy < H + rr;
 }
 
 // ================= Leben auf der Insel: Spaziergänger, Jogger, Boote, Möwen =================
@@ -1828,7 +1838,7 @@ function kopf(t) {
       const y = y3 + 60 + k * 27, m = p.muscheln >= 100000 ? Math.round(p.muscheln / 1000).toLocaleString('de-DE') + 'k' : (p.muscheln || 0).toLocaleString('de-DE');
       if (k < 3) { X.fillStyle = ['rgba(255,210,63,.5)', 'rgba(190,200,215,.5)', 'rgba(220,150,90,.4)'][k]; rr(SL + 12, y - 13, lw - 24, 26, 13); X.fill(); }
       text(`${k + 1}. ${p.name}`, SL + 22, y, 22, INK, 'left', 800, 196);
-      text(S.stufen[p.stufe] || '', SL + lw - 22 - 116, y, 19, '#8a5a2b', 'right', 900, 170);
+      text(p.stufeText || '', SL + lw - 22 - 116, y, 19, '#8a5a2b', 'right', 900, 170);
       text(`${m} 🐚`, SL + lw - 22, y, 20, INK, 'right', 900, 108);
     });
   }
@@ -1975,7 +1985,7 @@ function momenteZeichnen(t) {
 }
 function overlay(t) {
   X.setTransform(Q0, 0, 0, Q0, 0, 0);
-  momenteZeichnen(t);
+  if (!NEU) momenteZeichnen(t);
   if (banner.length > 6) banner.splice(1, banner.length - 6);
   const showLaeuft = SHOWS[0]?.t && SHOWS[0].coins >= 10;            // große Geschenk-Show hat Vorrang
   if (showLaeuft && banner[0]) banner[0].t = 0;
@@ -1993,7 +2003,7 @@ function overlay(t) {
     }
   }
   const ua = (t - untertitel.t) / 1000, ud = untertitel.d || 5;
-  if (untertitel.text && ua < ud) {                                 // so lange wie Kerstin spricht, lange Sätze umbrechen
+  if (!NEU && untertitel.text && ua < ud) {                                 // so lange wie Kerstin spricht, lange Sätze umbrechen
     X.globalAlpha = Math.min(1, (ud - ua) * 3, ua * 6);
     X.font = `800 28px ${FONT}`;
     const zeilen = [], max = SB - 50; let z = '';
@@ -2008,6 +2018,7 @@ function overlay(t) {
   }
   if (S.test) text('TEST-MODUS', SR, OBEN - 18, 18, 'rgba(255,255,255,.8)', 'right', 900);
   // Kleines Schild: Moderation mit KI-Stimme (Kennzeichnung für TikTok), dezent über dem Logo
+  if (NEU) return;                                                  // Kennzeichnung steht im Studio neben Cappy
   X.font = schrift(800, 16); const kiText = S.shelly !== false ? '🤖 Shelly · KI-Stimme' : '🤖 KI-Stimme', kw = X.measureText(kiText).width + 20;
   X.fillStyle = 'rgba(42,27,18,.55)'; rr(SL + 6, OBEN - 33, kw, 26, 13); X.fill();
   text(kiText, SL + 16, OBEN - 15, 16, '#fff', 'left', 800);
@@ -2016,7 +2027,7 @@ function overlay(t) {
 // ---------- Zwischenspeicher (spart viel Rechenleistung) ----------
 // Häuser: in der Übersicht als ein fertiges Bild, neu gezeichnet nur wenn sich etwas ändert (höchstens 1× pro Sekunde).
 let HC = null, HC_BOX = null, HC_SIG = '', hcGeprueft = 0, hcGebaut = 0;
-const hausLive = (p, t) => bau[p.id] || (pop[p.id] && t - pop[p.id] < 700) || (streich[p.id] && t - streich[p.id].t < STREICH_MS);
+const hausLive = (p, t) => eigenInsel(p) || bau[p.id] || (pop[p.id] && t - pop[p.id] < 700) || (streich[p.id] && t - streich[p.id].t < STREICH_MS);
 function hausSignatur(t) { let s = K + ':' + (S.fertig || []).join(',') + Object.keys(GEB_BAU).filter(i => t - GEB_BAU[i] < 5400).join(',') + ':'; for (const p of S.spieler) s += p.platz + '.' + p.stufe + (p.farbe || '') + p.anbauten.length + p.name.length + (hausLive(p, t) ? 'L' : '') + '|'; return s; }
 function hausCacheBauen(t) {
   const B = BASIS_BOX, hq = Math.min(1, Math.max(.3, zUebersicht() * Q0 * 1.6)), w = Math.ceil(B.w * hq), h = Math.ceil(B.h * hq);
@@ -2052,7 +2063,7 @@ function kachelBauen(L, ix, iy) {
 }
 function kachelnBei(x, y, z, out) {                             // Kacheln, die bei Kamera-Mitte (x, y) und Zoom z im Bild sind
   const B = BASIS_BOX, L = kachelStufe(z);
-  const x0 = Math.max(B.x, x - 540 / z - 10), x1 = Math.min(B.x + B.w, x + 540 / z + 10), y0 = Math.max(B.y, y - MITTE_Y / z - 10), y1 = Math.min(B.y + B.h, y + (H - MITTE_Y) / z + 10);
+  const x0 = Math.max(B.x, x - 540 / z - 10), x1 = Math.min(B.x + B.w, x + 540 / z + 10), y0 = Math.max(B.y, y - (MITTE_Y - OBENZU()) / z - 2), y1 = Math.min(B.y + B.h, y + (H - MITTE_Y) / z + 10);
   for (let iy = Math.floor(y0 / KACHEL_W); iy * KACHEL_W < y1; iy++) for (let ix = Math.floor(x0 / KACHEL_W); ix * KACHEL_W < x1; ix++) out.push([L, ix, iy]);
   return out;
 }
@@ -2121,7 +2132,7 @@ function leuchte(c, key, x, y, w, h, malen) { c.drawImage(leuchtBild(key, w, h, 
 function laternenGlut() { return leuchtBild('laterne', 18, 18, (g, k) => { g.shadowColor = '#ffd23f'; g.shadowBlur = 8 * k; g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(0, 0, 4, 0, 7); g.fill(); }); }
 // Nur den sichtbaren Ausschnitt eines großen vorgezeichneten Bildes kopieren (statt Millionen Pixel pro Bild)
 function ausschnitt(cv, box) {
-  const wx0 = cam.x - 540 / cam.z - 8, wx1 = cam.x + 540 / cam.z + 8, wy0 = cam.y - MITTE_Y / cam.z - 8, wy1 = cam.y + (H - MITTE_Y) / cam.z + 8;
+  const wx0 = cam.x - 540 / cam.z - 8, wx1 = cam.x + 540 / cam.z + 8, wy0 = cam.y - (MITTE_Y - OBENZU()) / cam.z - 2, wy1 = cam.y + (H - MITTE_Y) / cam.z + 8;
   const x0 = Math.max(box.x, wx0), x1 = Math.min(box.x + box.w, wx1), y0 = Math.max(box.y, wy0), y1 = Math.min(box.y + box.h, wy1);
   if (x1 <= x0 || y1 <= y0) return false;
   const fx = cv.width / box.w, fy = cv.height / box.h;
@@ -2163,9 +2174,10 @@ function bild(t) {
   if (tonRolle && !(tonAn && AC && AC.state === 'running')) { if (!bild.versuch || t - bild.versuch > 3000) { bild.versuch = t; tonStarten(); } text('🔊 Einmal ins Bild klicken für Ton', 540, 1840, 22, 'rgba(255,255,255,.85)', 'center', 900); }
   tonLautstaerke();
   const warten = S.spieler.length - ANZAHL; if (warten > 0 && BASIS) text(`+ ${warten} warten auf ein Grundstück`, 540, 1880, 20, '#fff', 'center', 900);
+  if (NEU) momenteZeichnen(t);                                       // Überraschungen hinter Studio und Texten
   if (!KC) { KC = document.createElement('canvas'); KC.width = C.width; KC.height = Math.ceil(1200 * Q0); KX = KC.getContext('2d'); }
-  if (t - kopfZeit > (S.aufgabe ? 100 : 250) || (S.event && (S.event.rennen || S.event.rad))) {
-    kopfZeit = t; const echt = X; X = KX; X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, KC.width, KC.height);
+  if (t - kopfZeit > (S.aufgabe ? 100 : 250) || (S.event && (S.event.rennen || S.event.rad)) || (NEU && untertitel.t !== kopfText)) {
+    kopfZeit = t; kopfText = untertitel.t; const echt = X; X = KX; X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, KC.width, KC.height);
     KOPF_UNTEN = kopf(t); X = echt;
   }
   X.setTransform(1, 0, 0, 1, 0, 0); { const kh = Math.min(KC.height, Math.ceil((KOPF_UNTEN + 90) * Q0)); X.drawImage(KC, 0, 0, KC.width, kh, 0, 0, KC.width, kh); }
@@ -2193,5 +2205,7 @@ if (TONSEITE) {                                                   // Ton-Tab: ke
 } else requestAnimationFrame(bild);
 
 </script>
+<script src="bilder/masse.js"></script>
+<script src="neu.js"></script>
 </body>
 </html>

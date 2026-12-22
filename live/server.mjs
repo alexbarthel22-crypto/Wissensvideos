@@ -11,6 +11,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { macheEvents } from './events.mjs';
+import { STUFEN, stufeVon, info as stufenInfo, DORF } from './stufen.mjs';
 import { satz, namenListe, festeSaetze, festeSaetzeAus } from './saetze.mjs';
 import { klarname } from './vornamen.mjs';
 import { stadtAus } from './staedte.mjs';
@@ -22,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-13 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -83,10 +84,22 @@ if (S.projekt && !CFG.abstimmung.projekte.some(x => x.id === S.projekt.id)) S.pr
 if (S.projekt) S.projekt.ziel = CFG.abstimmung.projekte.find(x => x.id === S.projekt.id).ziel;   // Kosten aus den Einstellungen
 namenPruefen(); setInterval(namenPruefen, 30000);
 
-const stufeVon = m => { let i = 0; CFG.stufen.forEach((s, k) => { if (m >= s.ab) i = k; }); return i; };
+CFG.stufen = STUFEN;                                    // 500 Gebäude, danach endlose Insel-Stufen (stufen.mjs)
 // Neue Stufen-Grenzen gelten auch für gespeicherte Häuser (nur nach oben)
 for (const q of Object.values(S.spieler || {})) { const st = stufeVon(q.muscheln || 0); if (st > (q.stufe || 0)) q.stufe = st; }
 for (const p of Object.values(S.spieler)) p.stufe = stufeVon(p.muscheln);   // nach Änderung der Stufen
+// Eigene Insel vor der Küste: feste Nummer je Person, damit niemand umziehen muss
+S.inseln ||= {};
+function inselVergeben(p) { if (p.stufe < DORF || S.inseln[p.id] != null) return false; const n = new Set(Object.values(S.inseln)); let i = 0; while (n.has(i)) i++; S.inseln[p.id] = i; geaendert = true; return true; }
+// Hinweis an den Betreiber: Wer kommt bald ans Ende der gezeichneten Gebäude? Dann Nachschub bauen lassen.
+setImmediate(() => {
+  const s = Object.values(S.spieler).sort((a, b) => b.stufe - a.stufe)[0]; for (const p of Object.values(S.spieler)) inselVergeben(p);
+  if (!s) return;
+  if (s.stufe >= DORF + 60) console.log(`📣 ${s.name} hat fast alle gezeichneten Insel-Ausbauten (Insel-Stufe ${s.stufe - DORF + 1}). Zeit für neue – einfach Claude Bescheid sagen.`);
+  else if (s.stufe >= DORF) console.log(`🏝️ ${s.name} wohnt auf der eigenen Insel (Insel-Stufe ${s.stufe - DORF + 1}).`);
+  else if (s.stufe >= DORF - 40) console.log(`📣 ${s.name} ist auf Stufe ${s.stufe} und erreicht bald die eigene Insel (ab Stufe ${DORF}).`);
+  else console.log(`🏆 Höchste Stufe: ${s.name} mit Stufe ${s.stufe} von ${DORF} (${stufenInfo(s.stufe).name}). Danach kommen die Inseln.`);
+});
 
 function spieler(u) {
   const id = String(u.uniqueId || '').toLowerCase();
@@ -114,14 +127,18 @@ function gibMuscheln(p, n, grund) {
   p.stufe = stufeVon(p.muscheln);
   geaendert = true;
   if (p.stufe > vorher) {
-    sende({ typ: 'stufe', id: p.id, stufe: p.stufe });
-    if (p.stufe >= (CFG.grossesGrundstueckAbStufe ?? 12) && S.villen[p.id] == null) setTimeout(() => villaVergeben(p), 5500);
-    if (grund !== 'start' && einmal(p.id, 'stufe', 30000)) sag(satz('stufe', { name: sprechName(p), stufe: artikel(CFG.stufen[p.stufe].name), stufeDativ: dativ(CFG.stufen[p.stufe].name), stufeName: CFG.stufen[p.stufe].name }), 2);
+    // Aufstiege sind häufig: Kamera und Stimme nur bei einem neuen Haustyp, sonst kleine Feier am Haus
+    const neu = stufenInfo(p.stufe), gross = neu.art !== stufenInfo(vorher).art || Math.floor(p.stufe / 25) > Math.floor(vorher / 25);
+    const insel = inselVergeben(p);
+    sende({ typ: 'stufe', id: p.id, stufe: p.stufe, vorher, gross: gross && grund !== 'start' && (insel || (selten(p.id, 'stufeBild', 60000) && selten('alle', 'stufeBild', 12000))), insel, name: neu.name });
+    if (p.stufe >= (CFG.grossesGrundstueckAbStufe ?? 150) && p.stufe < DORF && S.villen[p.id] == null) setTimeout(() => villaVergeben(p), 5500);
+    if (insel) sag(satz('inselUmzug', { name: sprechName(p) }), 1);
+    else if (gross && grund !== 'start' && selten(p.id, 'stufe', 90000)) sag(satz('stufe', { name: sprechName(p), stufe: artikel(neu.name), stufeDativ: dativ(neu.name), stufeName: neu.name }), 2);
   }
   zustand();
 }
 
-const WEIBLICH = /(hütte|villa|Inselvilla mit Hubschrauberlandeplatz|burg|residenz|legende)$/i, MAENNLICH = /(^Bungalow|palast)$/i;   // die Burg, die Residenz · der Palast · das Schloss/Imperium/Königreich
+const WEIBLICH = /(hütte|villa|burg|festung|residenz|pagode|mühle|insel( Stufe \d+)?)$/i, MAENNLICH = /(^Bungalow|palast)$/i;   // die Burg, die Residenz · der Palast · das Schloss/Imperium/Königreich
 const dativ = n => (WEIBLICH.test(n) ? 'einer ' : 'einem ') + n;
 const artikel = n => (WEIBLICH.test(n) ? 'eine ' : MAENNLICH.test(n) ? 'einen ' : 'ein ') + n;
 // Namen für die Stimme lesbar machen: "lena_xx.22" -> "lena xx"
@@ -250,6 +267,8 @@ function kommentar(u, text) {
   // Kein Haus: nur bei Event-Antworten wird eins gebaut (Mitmachen zählt). „haus“ und Farben → Hinweis „erst liken“
   // Wer zum ersten Mal im Chat mitmacht, bekommt sein Zelt (einmalig – kein Tausch, keine Wiederholung nötig)
   const p = spieler(u); if (!p) return;
+  if (Date.now() < gesundheitBis && /ges?undh|bless|gute besserung/.test(t)) { gesundheitBis = 0; sag(satz('gesundheit', { name: sprechName(p) }), 1); }   // einmal bedanken
+  if (/melone|🍉/.test(t) && !EV.laeuft() && selten('alle', 'meloneAntwort', 240000)) sag(satz('meloneAntwort', { name: sprechName(p) }), 2);
   if (TURM_AN) turmKommentar(p, t);
   farbeAus(p, t);                                          // Farbe gilt immer – auch wenn das Wort gleichzeitig eine Event-Antwort ist
   if (aufgabeKommentar(p, t)) return;
@@ -358,6 +377,8 @@ function follow(u) {
 
 // Nur einmal danken/ansagen pro Person und Art, auch wenn es oft hintereinander passiert (Muscheln zählen trotzdem jedes Mal)
 const zuletztGedankt = new Map(), geschenkStufe = new Map();
+const seltenZeit = new Map();                             // fester Mindestabstand (verlängert sich nicht, anders als einmal)
+function selten(id, art, ms) { const k = id + '|' + art; if (Date.now() - (seltenZeit.get(k) || 0) < ms) return false; seltenZeit.set(k, Date.now()); return true; }
 function einmal(id, art, ms) {
   const k = id + '|' + art, t = zuletztGedankt.get(k) || 0;
   if (Date.now() - t < ms) { zuletztGedankt.set(k, Date.now()); return false; }   // weiter hintereinander → Fenster verlängern
@@ -567,8 +588,20 @@ function huelle(datei) {
   } catch { return null; }
 }
 function fertig() { ansageNr++; spricht = false; stilleSeit = Date.now(); setTimeout(weiter, 50); }
+// Cappys Erkennungsgeräusch: feste Aufnahme, kostet keine Stimme. Vor Begrüßungen, neuen Followern und Gewinnern.
+let mjuepZeit = 0; const MJUEP = path.join(DIR, 'seite', 'mjuep.wav');
+function mjuep(prio = 1, abstand = 50) { if (CFG.shelly === false || Date.now() - mjuepZeit < abstand * 1000) return; mjuepZeit = Date.now(); warte.push({ text: 'Mjüp-mjüp!', prio, t: Date.now() - 1, geraeusch: true }); warte.sort((a, b) => a.prio - b.prio || a.t - b.t); }
+function geraeusch(text) {
+  const h = huelle(MJUEP); if (!h) return fertig(); schritt = 'seite'; sende({ typ: 'ansage', text, ms: h.ms, mund: h.werte }); sende({ typ: 'mjuep' });
+  if (ECHT) {
+    if (CFG.stimme.wiedergabe !== 'mac' && seiteHatTon() && Date.now() > stimmeFehlerBis) { const z = path.join(TON_DIR, 'mjuep.wav'); try { fs.copyFileSync(MJUEP, z); } catch {} sende({ typ: 'stimme', id: tonSeite, url: '/ton/mjuep.wav?' + Date.now() }); }
+    else { const ap = spawn('afplay', ['-v', String(CFG.ton.stimmeAufMac ?? 1), MJUEP]); ap.on('error', () => {}); }
+  }
+  setTimeout(fertig, h.ms + 120);
+}
 function weiter() {
   if (spricht || !warte.length) return;
+  if (warte[0].geraeusch) { const w = warte.shift(); spricht = true; sprichtSeit = Date.now(); letzteAnsageZeit = Date.now(); return geraeusch(w.text); }
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
   const { text, prio } = warte.shift(); spricht = true; sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
   let untertitelDa = false;
@@ -855,13 +888,14 @@ function rundgang() {                                      // Kamera fliegt zu e
   letzterRundgang = Date.now(); sende({ typ: 'kamera', id: p.id, ms: 9000 });
   return satz('rundgang', { name: sprechName(p), stufeCap: grossKlein(artikel(st)), stufeDativ: dativ(st), anbauText: an.length ? ' mit ' + namenListe(an) : '' });
 }
+let naechsteMelone = Date.now() + (240 + Math.random() * 120) * 1000, naechstesNiesen = Date.now() + (600 + Math.random() * 500) * 1000, gesundheitBis = 0;
 function moderiere() {
   const dringend = followDank.length || likeDank.length;     // Dank kommt sofort, Moderation erst nach der Pause
   if (spricht || warte.length || Date.now() - stilleSeit < (dringend ? .8 : (CFG.stimme.pauseSek ?? 4)) * 1000) return;
   // 1. Follows bedanken
   if (followDank.length) {
     const f = followDank.shift(), voll = String(f.name || '').replace(/^@/, '').replace(/[._]+/g, ' ').trim() || 'Gast';   // voller TikTok-Name
-    return sag(satz('followEins', { name: voll }), 1);
+    mjuep(1, 20); return sag(satz('followEins', { name: voll }), 1);
   }
   // 1a. Viele Likes von einer Person: bedanken
   likeDank.length = 0; if (false) { const p = null; if (Date.now() - letzterLikeDank >= 60000) { letzterLikeDank = Date.now(); return sag(satz('likeDank', { name: sprechName(p) }), 1); } }
@@ -883,7 +917,7 @@ function moderiere() {
     letzteNeuBegruessung = Date.now();
     const gruppe = neue.slice(-3); for (const b of neue) begruessen.splice(begruessen.indexOf(b), 1);
     const h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h >= 11 && h < 17 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
-    sende({ typ: 'neuHallo', name: gruppe.map(b => b.anzeige).join(', '), gruss });
+    mjuep(2, 60); sende({ typ: 'neuHallo', name: gruppe.map(b => b.anzeige).join(', '), gruss });
     const klar = gruppe.filter(b => b.klar).map(b => b.name);
     if (gruppe.length === 1) return sag(klar.length ? satz('begruessungZelt', { gruss, name: klar[0] }) : satz('begruessungZeltOhne', { gruss }), 2);
     return sag(klar.length ? satz('begruessungZeltMehrere', { gruss, namen: namenListe(klar) }) : satz('begruessungZeltOhneMehrere', { gruss }), 2);
@@ -909,6 +943,11 @@ function moderiere() {
     return sag(satz('begruessungEins', { name: b.name }), 4);
   }
   if (EV.laeuft()) return;
+  // 3a. Cappys Macken – nur in Sprechpausen, nie im Event oder kurz davor: Melone alle 5–7 Minuten, Niesen selten
+  if (CFG.shelly !== false && EV.naechstesIn() > 14) {
+    if (Date.now() > naechsteMelone) { naechsteMelone = Date.now() + (300 + Math.random() * 120) * 1000; const q = Object.values(S.spieler).filter(p => !p.gesperrt && Date.now() - (p.zuletzt || 0) < 240000); const p = q[Math.floor(Math.random() * q.length)]; sende({ typ: 'melone' }); return sag(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), 1); }
+    if (Date.now() > naechstesNiesen) { naechstesNiesen = Date.now() + (900 + Math.random() * 300) * 1000; gesundheitBis = Date.now() + 45000; sende({ typ: 'niesen' }); return sag('Hatschi!', 1); }
+  }
   // 3b. Aufruf zum Folgen: alle 2–3 Minuten, abwechslungsreich, nie mit Belohnung
   if (Date.now() > naechsterFolgeAufruf) { naechsterFolgeAufruf = Date.now() + (120 + Math.random() * 60) * 1000; sende({ typ: 'folgeAufruf' }); return sag(satz('folgeAufruf'), 3); }
   // 4. Ohne Anlass nur: Aufruf zum Liken, Folgen, Teilen (feste Sätze → einmal erzeugt, danach kostenlos aus dem Speicher)
@@ -988,16 +1027,16 @@ function oeffentlich() {
   return {
     ...EV.oeffentlich(),
     spieler: S.reihenfolge.map(id => S.spieler[id]).filter(p => p && !p.gesperrt).map(p => ({ id: p.id, name: p.name, muscheln: p.muscheln, stufe: p.stufe, anbauten: p.anbauten, farbe: p.farbe, platz: p.platz, eventMuscheln: p.eventMuscheln })),
-    stufen: CFG.stufen.map(s => s.name), stufenAb: CFG.stufen.map(s => s.ab),
+    inseln: S.inseln, dorf: DORF,
     projekt: S.projekt, fertig: S.fertig, kasse: S.kasse,
     villen: S.villen, aufgabe: aufgabe && { text: aufgabe.text, rest: Math.max(0, Math.round((aufgabe.bis - Date.now()) / 1000)), stand: aufgabe.art === 'wort' ? aufgabe.gewinner.length : aufgabe.stand, ziel: aufgabe.art === 'wort' ? 5 : aufgabe.ziel, art: aufgabe.art }, musik: MUSIK_DATEIEN.map(f => path.basename(f)),
     jobs: Object.fromEntries(Object.entries(S.jobs).map(([nr, j]) => [nr, S.spieler[j.id]?.name || ''])),
     bewohner, ziel: zielJetzt(), strassen: CFG.strassen,
-    staedte: TURM_AN ? Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock).slice(0, 60) : [], turmAn: TURM_AN, shelly: CFG.shelly !== false, tiktokName: CFG.tiktokName, test: TEST, ton: CFG.ton, ort: CFG.ort, bildrate: CFG.bildrate || 30,
+    staedte: TURM_AN ? Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock).slice(0, 60) : [], turmAn: TURM_AN, shelly: CFG.shelly !== false, look: CFG.look || 'neu', tiktokName: CFG.tiktokName, test: TEST, ton: CFG.ton, ort: CFG.ort, bildrate: CFG.bildrate || 30,
   };
 }
 
-const TYPEN = { '.mp3': 'audio/mpeg', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const TYPEN = { '.mp3': 'audio/mpeg', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json; charset=utf-8' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/wachsen') {                         // Seite meldet: Insel ist gewachsen (nur Zahl, kein freier Text)
@@ -1078,6 +1117,7 @@ const server = http.createServer((req, res) => {
     return fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': 'audio/wav' }); res.end(d); });
   }
   if (url.pathname.startsWith('/musik/')) { const m = path.join(MUSIK_ORDNER, path.basename(decodeURIComponent(url.pathname))); if (fs.existsSync(m)) return fs.readFile(m, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': 'audio/mpeg' }); res.end(d); }); }
+  if (url.pathname === '/bilder/masse.js' && CFG.look === 'alt') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(''); }   // Notansicht: alte Zeichnungen
   const datei = path.join(DIR, 'seite', path.normalize(url.pathname === '/' ? '/index.html' : url.pathname).replace(/^(\.\.[/\\])+/, ''));
   if (!datei.startsWith(path.join(DIR, 'seite'))) { res.writeHead(403); return res.end(); }
   fs.readFile(datei, (e, d) => {
@@ -1199,7 +1239,7 @@ function simulator() {
   const silben = ['sun', 'meer', 'koko', 'palm', 'surf', 'wave', 'sand', 'perl', 'hai', 'lagu', 'mango', 'ebbe', 'flut', 'riff', 'kiki', 'lia', 'max', 'ben'];
   for (let i = 0; i < 230; i++) namen.push(silben[i % 18] + (i % 3 ? '.' : '_') + silben[(i * 7) % 18] + (10 + i));
   namen.slice(0, 195).forEach((nm, i) => {
-    const p = spieler({ uniqueId: nm }); if (!p) return; const st = CFG.stufen[(i * 7) % CFG.stufen.length];
+    const p = spieler({ uniqueId: nm }); if (!p) return; const st = CFG.stufen[(i * 23) % 503];
     p.muscheln = st.ab + 5; p.stufe = stufeVon(p.muscheln);
     p.anbauten = Object.keys(CFG.anbauten).filter((k, j) => (i + j) % 4 === 0 && CFG.anbauten[k].abStufe <= p.stufe);
   });
