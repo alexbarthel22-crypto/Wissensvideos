@@ -1,0 +1,5 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const Z = '<h1>So machst du mit <b>Event in 0:48</b></h1><div class=z><div><em>„Zelt“</em>du bist dabei</div><div><em>„Haus“</em>Haus wächst</div><div><em>Farbe</em>Haus streichen</div></div>';
+const T = ['Mjüp-mjüp!', 'Yo, was geht, <i>Lara</i>? Schreib <i>Zelt</i> in den Chat, dann bist du safe dabei!', 'Okay, <i>Max</i> baut hier gerade komplett wild. Plus <i>tausend Aura</i> für die Hütte!', 'Warte mal … riecht’s hier nach <i>Melone</i>? Egal!', '<i>No cap, nur Cappy!</i>'];
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); const h = fs.readFileSync('strom.html', 'utf8').replace('FONT', process.argv[2]).replace('<img class=c src=CAPPY>', '').replace('INFO', Z);
+for (let i = 0; i < T.length; i++) { fs.writeFileSync('t.html', h.replace('TEXT', T[i])); await p.goto('file://' + process.cwd() + '/t.html'); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: 'tafel' + i + '.png' }); } await b.close(); })();
