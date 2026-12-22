@@ -557,7 +557,7 @@ kopf = t => {
   const raum = bildVon('c/raum'); if (raum) X.drawImage(raum, 0, 0, raum.width, raum.height * (STUDIO_U + 20) / 600, 0, 0, W, STUDIO_U + 20); else { X.fillStyle = '#4a3a7a'; X.fillRect(0, 0, W, STUDIO_U + 20); }
   boxZeichnen(t); holz(STUDIO_U, 58);
   // Leiste: links wechselnde Infos, rechts der Countdown zum nächsten Event
-  const z = S.ziel, tipps = [`🪙 Baukasse: ${Math.floor(S.kasse || 0).toLocaleString('de-DE')}`, '🏠 „Haus“ schreiben = mitspielen!', '🏝️ Selbst spielen: muscheltal.de'];
+  const z = S.ziel, tipps = [`🪙 Baukasse: ${Math.floor(S.kasse || 0).toLocaleString('de-DE')}`, '🏠 „Haus“ schreiben = mitspielen!'];
   if (S.projekt) tipps.push(`🏗️ ${S.projekt.name}: ${Math.floor(S.projekt.stand / S.projekt.ziel * 100)} %`);
   if (z) tipps.push(`${z.icon || '🏝️'} ${z.name}: ${(S.bewohner || 0).toLocaleString('de-DE')} / ${z.ziel.toLocaleString('de-DE')}`);
   const e = S.event, a = S.aufgabe, rest = e ? e.rest : a ? a.rest : S.eventIn || 0;

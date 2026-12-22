@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 u';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 v';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -278,6 +278,23 @@ setInterval(() => {
   if (Date.now() - turmErklaert > 6 * 60000) { turmErklaert = Date.now(); sag('Leuchtturm-Rennen! … Schreibt eure Stadt in den Chat, dann wächst ihr Leuchtturm. … Welche Stadt gewinnt?', 3); }
 }, 5000);
 
+// Cappy reagiert auf das, was wirklich im Chat steht. Pro Person höchstens alle 2 Minuten, pro Thema und insgesamt mit Abstand, damit es ein Gespräch bleibt.
+const CHAT = [
+  ['chatKi', /\b(ki|ai|bot|roboter)\b|bist du (echt|real|ein mensch)|echter mensch/, 60], ['chatWer', /wer bist du|wie hei(ß|ss)t du|was bist du|wie ist dein name/, 60], ['chatWoher', /wo wohnst du|woher (kommst|bist) du|wo bist du/, 90],
+  ['chatWieGehts', /wie geht'?s( dir)?\b|wie geht es dir|alles gut bei dir/, 60], ['chatHilfe', /wie (geht|funktioniert|spielt|macht) (das|man|das hier)|was muss (ich|man)|versteh.{0,12} nicht|was ist das hier/, 60],
+  ['chatNacht', /gute nacht|schlaft? gut|gn8|geh.{0,10} schlafen/, 40], ['chatTschuess', /\b(tsch(ü|ue)(ss|ß)|ciao\b|bye\b|bis (bald|morgen|dann)\b|muss (los|gehen|weg)\b)/, 40],
+  ['chatLieb', /(du bist|cappy|capy|capybara).{0,18}(s(ü|ue)(ß|ss)|cute|toll|lieb|cool|beste)|(liebe|mag) dich/, 60], ['chatSchoen', /(sch(ö|oe)n|cool|toll|krass|geil|nice|mega).{0,14}(spiel|insel|stream|live|gemacht|aus)\b|(spiel|insel|stream|live).{0,14}(sch(ö|oe)n|cool|toll|krass|nice|mega)/, 90],
+  ['chatLachen', /\b(ha(ha)+h?|hihi+|lol|lmao)\b|😂|🤣/, 90], ['chatHallo', /^(hallo|hey+|hi+|moin|servus|huhu|hallöchen|na)\b.{0,14}$/, 40],
+];
+function chatAntwort(p, t) {
+  if (t.length > 90) return;
+  const c = CHAT.find(x => x[1].test(t)); if (!c || (EV.laeuft() && EV.restSek() < 12)) return;
+  if (warte.filter(w => w.prio < 3).length > 2 || Date.now() - letzteChatAntwort < 12000 || !gutFuer(p.id, c)) return;
+  letzteChatAntwort = Date.now(); const i = begruessen.findIndex(b => b.id === p.id); if (i >= 0) begruessen.splice(i, 1);   // persönlich angesprochen: keine zweite Begrüßung
+  sag(satz(c[0], { name: sprechName(p) }), 1);
+}
+var letzteChatAntwort = 0;
+const gutFuer = (id, c) => selten('alle', c[0], c[2] * 1000) && selten(id, 'chat', 120000);
 function kommentar(u, text) {
   const id0 = String(u.uniqueId || '').toLowerCase(), t = String(text || '').toLowerCase().trim();
   if (!id0 || gesperrt(id0)) return;
@@ -302,6 +319,7 @@ function kommentar(u, text) {
     const i = hausWunsch.indexOf(p.id); if (i >= 0) hausWunsch.splice(i, 1);
     hausWunsch.unshift(p.id); hausFragen.add(p.id); if (hausWunsch.length > 20) hausWunsch.pop();
   }
+  chatAntwort(p, t);
   for (const wort of t.split(/[^a-zäöüß]+/)) {
     const ab = CFG.anbauten[wort];
     if (ab) {
@@ -637,13 +655,19 @@ function geraeusch(text) {
 }
 // Fest eingeplant: Follower feiern (sofort), Melone, muscheltal.de und Folgen-Aufruf. Schiebt sich VOR den Kleinkram,
 // sonst kommt es bei vollem Chat nie dran. Nur Event-Ansagen (Prio 0) gehen vor.
-let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 15000, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
+let letzteEinlage = 0, letztesAnfeuern = 0, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
 var momentNeu = null;
 let schnellFolge = 0;
 // Wartet gerade echte Interaktion? Dann haben Fakten, Witze und Plaudern Pause.
+// Aufforderung „schreib Haus“: gezählt wird jeder Satz, egal aus welcher Gruppe. Dazwischen liegen mindestens hausRufSek Sekunden (Begrüßungen: hausGrussSek)
+const HAUS_RUF = /schreib[^.!?]*\bHaus\b|\bHaus\b[^.!?]*schreib|\bHaus in den Chat|(ein|einem|nur ein) Wort[^.!?]*\bHaus\b/i;
+var letzterHausRuf = Date.now() - 135000;
+const hausFrei = (sek = CFG.hausRufSek ?? 150) => Date.now() - letzterHausRuf > sek * 1000;
+const satzRuhig = (art, w) => { let t = ''; for (let i = 0; i < 12; i++) if (!HAUS_RUF.test(t = satz(art, w)) || hausFrei()) break; return t; };
 const jemandWartet = () => followDank.length > 0 || begruessen.some(b => !b.zurueck && !S.spieler[b.id]);
 // Hinweise auf muscheltal.de: etwa alle 10 Min. der geheime Erfolg fürs Zuschauen (nur, wenn Zuschauer auch wirklich gemeldet werden), etwa alle 5 Min. „spiel selbst mit“
 function hinweisSeite(jetzt, spaet) {
+  if (!CFG.hinweisSeite) return;                            // aus: keine Verweise auf andere Seiten, keine Belohnung fürs Zuschauen (TikTok-Einschränkung vom 22.12.)
   if ((LIVE_KEY || TEST) && jetzt > naechsterErfolg + spaet) { naechsterErfolg = jetzt + (570 + Math.random() * 60) * 1000; naechsteWerbung = Math.max(naechsteWerbung, jetzt + 150000); letzteEinlage = jetzt; sende({ typ: 'erfolgLive' }); return satz('erfolgLive'); }
   if (jetzt > naechsteWerbung + spaet) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return satz('werbung'); }
 }
@@ -670,11 +694,12 @@ function einschieben() {
     const h = new Date().getHours(), gruss = h >= 5 && h < 11 ? 'Guten Morgen' : h >= 11 && h < 17 ? 'Guten Tag' : h >= 17 && h < 23 ? 'Guten Abend' : 'Hallo';
     sende({ typ: 'neuHallo', name: gruppe.map(b => b.anzeige).join(', '), gruss });
     const klar = gruppe.map(b => b.name), schnell = neue.length > 4 && ++schnellFolge % 3; if (neue.length <= 4) schnellFolge = 0;   // Andrang: „Schreibt Haus“ nur bei jeder dritten Gruppe, dafür mehr Namen
+    if (!hausFrei(CFG.hausGrussSek ?? 90)) return vor(klar.length === 1 ? satz('begruessungNett', { gruss, name: klar[0] }) : satz('begruessungNettMehrere', { gruss, namen: namenListe(klar) }), satz('begruessungNettOhne'));
     if (klar.length === 1) return vor(satz('begruessungHaus', { gruss, name: klar[0] }), satz('begruessungHausOhne', { gruss }));
     return vor(satz(schnell ? 'begruessungSchnell' : 'begruessungHausMehrere', { gruss, namen: namenListe(klar) }), satz('begruessungHausOhneMehrere', { gruss }));
   }
   // Bekannte Gesichter
-  if (rest == null && luft) { const i = begruessen.findIndex(b => b.zurueck); if (i >= 0) { const b = begruessen.splice(i, 1)[0]; return vor(b.besuche >= 3 && Math.random() < .5 ? satz('begruessungTreu', { name: b.name, besuche: b.besuche }) : satz('begruessungZurueck', { name: b.name })); } }
+  if (rest == null && luft) { const i = begruessen.findIndex(b => b.zurueck); if (i >= 0) { const b = begruessen.splice(i, 1)[0]; return vor(b.besuche >= 3 && Math.random() < .5 ? satzRuhig('begruessungTreu', { name: b.name, besuche: b.besuche }) : satzRuhig('begruessungZurueck', { name: b.name })); } }
   // Mitten im Event einmal kräftig anfeuern
   if (rest != null) { if (!jemandWartet() && rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const t = fuellsatz(true); if (t) return vor(t); } return; }
   // Ab hier nur noch Lückenfüller. Aufrufe (Folgen, muscheltal.de) dürfen bei Dauerandrang nach 2 Minuten Verspätung trotzdem kurz dazwischen.
@@ -690,14 +715,14 @@ function einschieben() {
     const q = Object.values(S.spieler).filter(p => !p.gesperrt && jetzt - (p.zuletzt || 0) < 240000 && klarname(p.name)), p = q[Math.floor(Math.random() * q.length)];
     return vor(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), satz('melone'));
   }
-  // Aktivität: etwa alle 25 Sekunden „Haus schreiben = mitspielen“, dazwischen erklärt Cappy, was man schreiben kann (keine Umfragen)
-  if (letzteFuellArt !== 'haus' && jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (20 + Math.random() * 10) * 1000; letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
+  // Aktivität: höchstens alle hausRufSek Sekunden „Haus schreiben = mitspielen“, dazwischen erklärt Cappy, was man schreiben kann (keine Umfragen)
+  if (letzteFuellArt !== 'haus' && hausFrei()) { letzteEinlage = jetzt; return vor(satz('hausAufruf')); }
   { const h = hinweisSeite(jetzt, 0); if (h) return vor(h); }
-  if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
+  if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (570 + Math.random() * 120) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
 }
 // Füllsätze: „spass“ (Cappy labert) und „info“ (so spielst du mit) wechseln sich immer ab – nie zwei gleiche Arten hintereinander
 // (Neu gewichtet: überwiegend Anweisungen, was man schreiben kann. Lustiges höchstens alle spassPauseSek Sekunden, Melone hat ihren eigenen Takt.)
-const INFO_ARTEN = { haus: 'hausAufruf', bau: 'plauschBau', taler: 'plauschTaler', info: 'plauschInfo' }, artZeit = {};
+const INFO_ARTEN = { haus: 'hausAufruf', bau: 'plauschBau', taler: 'plauschTaler', info: 'plauschInfo', insel: 'plauschInsel' }, artZeit = {};
 let letzterSpass = Date.now();
 const spassFrei = () => letzteFuellArt !== 'spass' && Date.now() - letzterSpass > (CFG.spassPauseSek ?? 170) * 1000;
 const alsArt = (g, art) => festeSaetzeAus(g).map(t => [ohneLike(t), art]);
@@ -711,7 +736,7 @@ function weiter() {
   if (!warte.length) return;
   if (warte[0].geraeusch) { const w = warte.shift(); spricht = true; sprichtSeit = Date.now(); letzteAnsageZeit = Date.now(); return geraeusch(w.text); }
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
-  const { text, prio, ersatz } = warte.shift(); spricht = true; { const art = FUELL.get(text) || (/melone/i.test(text) ? 'spass' : ''); if (art === 'spass') letzterSpass = Date.now(); if (art) artZeit[art] = Date.now(); letzteFuellArt = art || (letzteFuellArt === 'spass' && prio < 1 ? 'spass' : ''); } sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
+  const { text, prio, ersatz } = warte.shift(); spricht = true; { const art = FUELL.get(text) || (/melone/i.test(text) ? 'spass' : ''); if (art === 'spass') letzterSpass = Date.now(); if (art) artZeit[art] = Date.now(); letzteFuellArt = art || (letzteFuellArt === 'spass' && prio < 1 ? 'spass' : ''); } if (HAUS_RUF.test(text)) letzterHausRuf = Date.now(); sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
   let untertitelDa = false;
   const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null }); } };
   if (!(ECHT && LEDA.aktiv())) untertitel();                // bei Cappy erst, wenn die Stimme bereit ist (fällt ein Satz weg, kein stummer Untertitel)
@@ -1056,7 +1081,7 @@ const sparsam = t => { const k = kosten(t); return !k || (!/\d/.test(t) && k <= 
 const FUELL_PAUSE = 15 * 60000;                            // so lange kommt derselbe Füllsatz garantiert nicht wieder
 function fuellsatz(event) {
   const r = EV.restSek(), s = EV.laeuft() ? (r > 12 ? r - 11 : r < 9 ? r : 0) : [30, 10].map(x => EV.naechstesIn() - x - 1).filter(x => x > 0).sort((a, b) => a - b)[0] ?? EV.naechstesIn() - 1;   // Sekunden bis zur nächsten festen Ansage
-  const frei = (g, pause = 10 * 60000) => festeSaetzeAus(g).filter(t => dauerMs(t) < s * 1000 && Date.now() - zuletztGesagt(t) > pause && !kosten(t));
+  const frei = (g, pause = 10 * 60000) => festeSaetzeAus(g).filter(t => dauerMs(t) < s * 1000 && Date.now() - zuletztGesagt(t) > pause && !kosten(t) && (hausFrei() || !HAUS_RUF.test(t)));
   if (spassFrei()) { const t = rotiere(frei(event ? ['plauschEvent'] : ['plausch', 'laber'], FUELL_PAUSE)); if (t) return t; }
   const arten = event ? [['event', 'plauschEventInfo']] : Object.entries(INFO_ARTEN).sort((a, b) => (artZeit[a[0]] || 0) - (artZeit[b[0]] || 0));   // am längsten nicht dran gewesen zuerst
   for (const [art, g] of arten) if (art !== letzteFuellArt) { const t = rotiere(frei([g])); if (t) return t; }

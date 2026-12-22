@@ -1,4 +1,8 @@
 {
+  "hinweisSeite": false,
+  "hausRufSek": 150,
+  "hausGrussSek": 90,
+  "_sicher": "Nach der TikTok-Einschränkung vom 22.12.2026: hinweisSeite = Cappy nennt muscheltal.de und den geheimen Erfolg (false = nie). hausRufSek = Mindestabstand zwischen zwei „Schreib Haus“-Aufrufen, hausGrussSek = dasselbe bei Begrüßungen.",
   "tiktokName": "muscheltal",
   "port": 8790,
   "stimme": {
