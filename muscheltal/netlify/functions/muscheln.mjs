@@ -211,7 +211,7 @@ function wzZeit(z, n = Date.now()) {
 async function wzZaehlen(store, z, pid) {
   if (!pid) return { gesamt: 0, helfer: 0, top: [] };
   const pre = "x/wz/" + pid + "/" + z.id + "/", L = [];
-  for (const k of await liste(store, pre)) L.push([k.slice(pre.length), Number(await store.get(k)) || 0]);
+  for (const k of await liste(store, pre)) if (k.slice(pre.length) !== "test.muschel") L.push([k.slice(pre.length), Number(await store.get(k)) || 0]);// 🧪 Testspieler zählt nicht
   return { gesamt: L.reduce((a, x) => a + x[1], 0), helfer: L.length, top: L.filter(([n]) => BEWOHNER.has(n)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => ({ n: "@" + n, p: v })) };
 }
 async function wzStand(store) {
@@ -434,7 +434,7 @@ async function aufraeumen(store) {
   if (await store.get(mk)) return;
   await store.set(mk, String(Date.now()));
   if (!BEWOHNER || BEWOHNER.size < 100) return; // Sicherheitsnetz: nie bei leerer/kaputter Liste
-  const weg = n => !!n && !n.startsWith("~") && !BEWOHNER.has(n);
+  const weg = n => !!n && !n.startsWith("~") && n !== "test.muschel" && !BEWOHNER.has(n);// 🧪 Testspieler bleibt
   for (const pre of ["c/", "b/", "q/"])
     for (const k of await liste(store, pre)) { const n = pre === "c/" ? k.slice(2) : k.split("/")[1]; if (weg(n)) await store.delete(k); }
   for (const k of await liste(store, "r/")) {

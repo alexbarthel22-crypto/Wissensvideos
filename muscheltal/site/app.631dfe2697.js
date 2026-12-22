@@ -327,6 +327,8 @@ const WALKERS=FREE.filter((p,i)=>hash(i,77)<.17).slice(0,72).map((q,i)=>{const v
  return{q,vert,mode,rx:v.x+Math.round(gx/5)*5*S,ry:v.y+Math.round(gy/4)*4*S*.9,x0:q.p.x,y0:q.p.y,len:(fast?45:22)+hash(i,79)*(fast?45:30),sp:(fast?.35:.22)+hash(i,80)*.2,ph:hash(i,81)*TAU,
   fw:hash(i,82)<.5?1:-1,phone,...look(q.k),bikec:['#ff3d7f','#0a8fd0','#2fb3a0','#ff8a2a'][i%4]};}).filter(w=>{const v=w.q.isl,cx=w.vert?w.rx:Math.max(w.x0-w.len,Math.min(w.x0+w.len,v.x)),cy=w.vert?Math.max(w.y0-w.len,Math.min(w.y0+w.len,v.y)):w.ry;return Math.hypot(cx-v.x,cy-v.y)>v.plaza+8;});
 const byName=new Map(PEOPLE.map(p=>[p.name.toLowerCase(),p]));
+/* 🧪 22.12.: Testspieler – nicht in PEOPLE (kein Einwohner, keine Hütte, keine Zählung), erscheint nur bei exakter Namenssuche */
+const TESTP={home:null,name:'@test.muschel',seit:'22.12.2026',mark:'',slot:null,gr:false,nr:0,k:7777,sonder:true,test:true,isl:MAIN,wait:false,p:null};byName.set(TESTP.name,TESTP);
 
 const CAMP=(()=>{const v=ISL[1];if(!v||!v.open||v.people.length<7)return[];const pp=v.people.filter(q=>!WALKERS.some(w=>w.q===q)).sort((a,b)=>hash(a.nr,5)-hash(b.nr,5)).slice(0,7);
  const ang=pp.map(q=>Math.atan2((q.p.y+8-v.y)/.86,q.p.x-v.x)),ord=ang.map((a,i)=>i).sort((i,j)=>ang[i]-ang[j]);for(let r=0;r<3;r++)for(let t=0;t<ord.length;t++){const i=ord[t],j=ord[(t+1)%ord.length];let d=ang[j]-ang[i];if(t===ord.length-1)d+=TAU;if(d<.75){ang[i]-=(.75-d)/2;ang[j]+=(.75-d)/2;}}
@@ -7153,7 +7155,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('mp').hidden=true
 
 // ---------- Suche ----------
 const q=$('q'),sg=$('sugg');let hits=[],act=-1;
-function find(s){s=s.trim().toLowerCase().replace(/^(#|nr\.?\s*)/,'');if(!s)return[];if(/^\d+$/.test(s)){const p=PEOPLE[+s-1];return p?[p]:[];}
+function find(s){s=s.trim().toLowerCase().replace(/^(#|nr\.?\s*)/,'');if(!s)return[];if(s.replace(/^@/,'')===TESTP.name.slice(1))return[TESTP];if(/^\d+$/.test(s)){const p=PEOPLE[+s-1];return p?[p]:[];}
  const t=s.replace(/^@/,''),a=[],b=[];for(const p of PEOPLE){if(p.sonder)continue;const n=p.name.slice(1).toLowerCase();if(n.startsWith(t))a.push(p);else if(b.length<6&&n.includes(t))b.push(p);if(a.length>=6)break;}return a.concat(b).slice(0,6);}
 function showS(){sg.innerHTML=hits.map((p,i)=>'<li><button type="button" data-i="'+i+'"'+(i===act?' class="act"':'')+'>'+esc(p.name)+'<small>Nr. '+fmt(p.nr)+'</small></button></li>').join('');sg.hidden=!hits.length;}
 q.addEventListener('input',()=>{hits=find(q.value);act=-1;showS();$('miss').hidden=!(q.value.trim().length>1&&!hits.length);$('miss').innerHTML='Noch nicht auf der Insel. Neue Einwohner ziehen beim nächsten Update über Nacht ein – folgst du schon auf TikTok <a class="accl" href="'+ACCURL+'" target="_blank" rel="noopener">'+esc(ACC)+'</a>?';});
@@ -7212,7 +7214,7 @@ function willkommenPop(fest){WKLOCK=false;if(fest!==false)try{konfetti(2600);}ca
  +'<p class="wkdank">💛 Du bist einer der ersten Spieler:innen – danke!</p><p class="cft"><a href="#" id="wkzu">Nur umschauen</a></p></div>');
  WKLOCK=true;const q=$('wkq'),H=$('wkhits');const weg=()=>{try{localStorage.setItem('mt-willkommen','1');}catch(_){}};$('wkzu').onclick=e=>{e.preventDefault();weg();WKLOCK=false;$('pg').hidden=true;};$('wkpin').onclick=e=>{e.preventDefault();WKLOCK=false;pinLoginPop('',true);};WKWEG=weg;
  const norm=t=>String(t||'').trim().toLowerCase().replace(/^@+/,'').replace(/\s+/g,'');
- const zeig=()=>{const n=norm(q.value);if(!n){H.innerHTML='';return;}const L=find(n).filter(p=>p.gb!==SCH&&p.p&&!p.sonder).slice(0,6);
+ const zeig=()=>{const n=norm(q.value);if(!n){H.innerHTML='';return;}const L=find(n).filter(p=>p.test||(p.gb!==SCH&&p.p&&!p.sonder)).slice(0,6);
   H.innerHTML=L.length?L.map(p=>'<button type="button" class="cbtn hot" data-wkn="'+esc(p.name)+'">🔐 '+esc(p.name)+'</button>').join(''):(n.length>=3?'<p class="wknix">Nicht gefunden. Folgst du '+esc(ACC)+' schon? Neue Bewohner ziehen am nächsten Tag ein.</p>':'');
   H.querySelectorAll('[data-wkn]').forEach(b=>b.onclick=async()=>{const p=byName.get(b.dataset.wkn.toLowerCase());if(!p)return;b.disabled=true;b.textContent='⏳ Einen Moment …';
    if(await mkBea(p.name)){WKLOCK=false;pinLoginPop(p.name,true);return;}/* schon verknüpft → ist es meiner? mit PIN anmelden */WKLOCK=false;mkClaimFrag(p,true);});};
@@ -8380,7 +8382,7 @@ setInterval(()=>{try{ST._la=Date.now();sessionStorage.setItem('mt-st',JSON.strin
     const hk=(typeof inselVon==='function'?inselVon(WK.x,WK.y+4.4):0)+':'+Math.round(WK.x/30)+':'+Math.round(WK.y/30)+(on?':'+on:'');if(ST.heat[hk]||Object.keys(ST.heat).length<380)ST.heat[hk]=(ST.heat[hk]||0)+1;}
    if(zs>=3){OL=OL||ORTE();let best=null,bd=1e9;for(const [n,ox,oy] of OL){const d=Math.hypot(ox-x,oy-y);if(d<bd){bd=d;best=n;}}let n=bd<90?best:null;/* nur Gebäude/Orte, keine ganzen Inseln */if(n){n=n.replace(/[^\p{L}\p{N}_:.\- &()]/gu,'').slice(0,40);ST.orte[n]=(ST.orte[n]||0)+1;}}}
   try{ST.fps=Math.round(1000/Math.max(8,FR.gap));}catch(e){}},1000);
- let gesendet='';const senden=()=>{if(ST.sicht<3)return;ST.dauer=Math.round((Date.now()-ST.t0)/1000);try{ST.konto=MK&&MK.d?1:0;}catch(e){}const body=JSON.stringify(ST);if(body===gesendet)return;gesendet=body;try{if(navigator.sendBeacon)navigator.sendBeacon('/api/stat',new Blob([body],{type:'application/json'}));else fetch('/api/stat',{method:'POST',body,keepalive:true});}catch(e){}};
+ let gesendet='';const senden=()=>{if(ST.sicht<3)return;ST.dauer=Math.round((Date.now()-ST.t0)/1000);try{ST.konto=MK&&MK.d?1:0;}catch(e){}const body=JSON.stringify(ST);if(body===gesendet)return;try{const c=mkClaim();if(c&&c.n===TESTP.name)return;}catch(e){}/* 🧪 Testspieler zählt nicht in der Statistik */gesendet=body;try{if(navigator.sendBeacon)navigator.sendBeacon('/api/stat',new Blob([body],{type:'application/json'}));else fetch('/api/stat',{method:'POST',body,keepalive:true});}catch(e){}};
  setInterval(senden,60000);addEventListener('visibilitychange',()=>{if(document.hidden)senden();});addEventListener('pagehide',senden);})();
 /* 🪙 Muschel-Taler-Münze: überall wo 🐚 als Währung steht (Zahl davor/danach) erscheint die goldene Münze */
 (()=>{const RX=/([\d∞]|Taler)([\s\u00a0]?)🐚|🐚(?=[\s\u00a0](?:Muschel-Taler|Konto|Taler|\+?\d))/g,SK=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CANVAS','TITLE']);
