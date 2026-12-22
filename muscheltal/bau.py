@@ -1045,6 +1045,8 @@ def baue(rows, out):
     bauprojekte(sauber, insel, out)
     schnell(out)
     auslagern(out)
+    import popkunst
+    popkunst.baue(out)  # eigene Bilder statt Handy-Emojis (Pop-ups, alle Seiten)
     # Hinweis: Nachbarn-Wünsche, sobald beide eingezogen sind (Karte setzt sie automatisch nebeneinander)
     namen = {r[0].lower().lstrip("@") for r in sauber}
     for paar in insel.get("nachbarn") or []:
