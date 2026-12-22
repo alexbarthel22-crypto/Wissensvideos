@@ -40,10 +40,10 @@ def frame(i):
     if t<S3:
         pl='a2' if t<FALL[2] else 'a3' if t<FALL[3] else 'a4' if t<FALL[4] else 'a5';z=1.02+.012*t;u=ez2((t-THUD+.05)/.32);s=1.2-.24*u+.03*ez2((t-THUD-.5)/2.8);fx=540+150*u;fy=1612-22*u
         hop=.9*max(0,math.sin(math.pi*(t-THUD-.02)/.26)) if THUD+.02<t<THUD+.28 else 0
-    elif t<S4:u=(t-S3)/(S4-S3);z=1.55+.04*u;by=H*.5;bl=7;s=1.70+.04*u;fx,fy=325,1890
+    elif t<S4:u=(t-S3)/(S4-S3);z=1.55+.04*u;by=H*.5;bl=7;q=ez((t-WO('L4','rechts')+.03)/.22);s=1.46+.04*u-.10*q;fx,fy=430-175*q,945+1.93*U*s
     elif t<S5:pl='b';u=(t-S4)/(S5-S4);z=1.02+.03*u;by=H*.55;s=1.02;fx,fy=500,1560
     elif t<S6:
-        k=sum(t>=WO('L6',w)-.04 for w in('profilbild','rechts','tippen'));s=(1.2,1.42,1.56,1.72)[k];z=(1.05,1.2,1.36,1.55)[k];by=H*.5;bl=(1.4,3,5,7)[k];fy=945+1.93*U*s;fx=(540,540,365,330)[k];w=[S5,WO('L6','profilbild'),WO('L6','rechts'),WO('L6','tippen')][k];p=math.exp(-max(0,t-w)*14);s*=1+.05*p
+        k=sum(t>=WO('L6',w)-.04 for w in('profilbild','rechts','tippen'));s=(1.2,1.42,1.34,1.40)[k];z=(1.05,1.2,1.36,1.55)[k];by=H*.5;bl=(1.4,3,5,7)[k];fy=945+1.93*U*s;fx=(540,540,258,244)[k];w=[S5,WO('L6','profilbild'),WO('L6','rechts'),WO('L6','tippen')][k];p=math.exp(-max(0,t-w)*14);s*=1+.05*p
     else:
         u=(t-S6)/(T['duration']-S6);z=1.04+.03*u;s=1.10+.03*u;fx,fy=460,1590
         for a,d,g in((MJ,.17,.6),(MJ+.18,.24,1.)):hop+=g*math.sin(math.pi*(t-a)/d) if a<t<a+d else 0
