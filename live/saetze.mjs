@@ -532,14 +532,6 @@ const SAETZE = {
   ],
   // Cappy plaudert, damit es nie still ist. Bewusst wenige, längere Sätze: jeder wird einmal erzeugt und bleibt gespeichert.
   plausch: [
-    'Wer gerade reinkommt: Schreib einfach Haus in den Chat, dann bekommst du sofort dein eigenes Haus auf der Insel.',
-    'So einfach geht das hier: Du schreibst Haus, und schon baust du mit. Mehr musst du gar nicht wissen.',
-    'Schreib ruhig öfter Haus! Jedes Mal wächst dein Haus ein kleines Stück weiter.',
-    'Du guckst nur zu? Schreib doch mal Haus, dann stehst du auch auf der Insel. Ich warte hier ganz entspannt.',
-    'Es gibt hier fünfhundert verschiedene Häuser. Vom kleinen Anfang bis zum Wunderschloss, das ist schon wild.',
-    'Ganz am Ende wartet eine eigene Insel vor der Küste. Bis dahin ist es ein weiter Weg, aber ich glaube an euch.',
-    'Dein Haus soll eine andere Farbe haben? Schreib einfach rot, blau, gelb oder grün. Die Krabben streichen sofort los.',
-    'Du findest dein Haus nicht? Frag mich einfach: Wo ist mein Haus? Dann fliegen wir zusammen hin.',
     'Ich sitze hier übrigens mit Kopfhörern und Muschelkette. Das ist mein Arbeitsoutfit, und ich fühle es sehr.',
     'Mal ehrlich, gibt es etwas Besseres als Meer, Sonne und ein paar nette Leute im Chat? Ich glaube nicht.',
     'Die Krabben arbeiten heute wieder ohne Pause. Ich habe ihnen Limo angeboten, aber sie wollten lieber einen Helm.',
@@ -557,10 +549,7 @@ const SAETZE = {
     'Wusstet ihr, dass ein Seestern kein Gehirn hat? Und trotzdem liegt der den ganzen Tag entspannter da als wir alle.',
     'Wusstet ihr, dass Delfine sich gegenseitig beim Namen rufen? Die pfeifen einfach. Ich finde das richtig schön.',
     'Wusstet ihr, dass Krabben seitlich laufen, weil ihre Beine sich so besser bewegen? Sieht trotzdem lustig aus.',
-    'Wenn ihr gleich beim Event mitmacht: Einfach das Wort in den Chat schreiben, mehr braucht ihr nicht.',
-    'Bei den Events kann jeder mitmachen, auch wenn dein Haus noch ganz klein ist. Also traut euch ruhig.',
     'Gleich kommt bestimmt wieder ein Event. Ich weiß natürlich, welches, aber ich sage kein Wort.',
-    'Lockert schon mal die Finger, das nächste Spiel kommt schneller, als man denkt.',
     'Schön, dass ihr da seid. Wirklich. Ohne euch würde ich hier allein mit einer Krabbe reden.',
     'Der Chat ist heute wieder richtig nett. So mag ich das, genau so darf es bleiben.',
     'Falls gerade jemand einen stressigen Tag hatte: Setz dich zu uns, hier ist alles ganz entspannt.',
@@ -568,37 +557,57 @@ const SAETZE = {
     'Rücken gerade, Schultern locker, einmal tief durchatmen. So, und jetzt bauen wir weiter.',
     'Ich überlege, ob ich mir auch ein Haus baue. Aber dann müsste ich ja aus dem Studio raus, und hier ist es so gemütlich.',
     'Wenn du ein Haus richtig cool findest, sag es dem Besitzer ruhig im Chat. Das freut hier jeden.',
-    'Schaut mal, wer eure Nachbarn sind. Vielleicht könnt ihr euch gegenseitig etwas Salz ausleihen.',
-    'Die Rangliste ist noch lange nicht entschieden. Da kann heute alles passieren, wirklich alles.',
     'Mein Plan für heute: gute Laune, nette Leute und am Ende ein kleines Nickerchen.',
     'Ich habe die Palmen gezählt. Bei hundert bin ich eingeschlafen, aber es sind auf jeden Fall viele.',
     'Hört ihr das auch, wenn es ganz ruhig wird? Das ist das Meer. Oder mein Bauch, ich bin mir nicht sicher.',
     'Meine Kopfhörer sind übrigens aus echter Fantasie und zwei rosa Muscheln. Lowkey das beste Teil im ganzen Studio.',
     'Ich habe heute ein Schläfchen neben dem Brunnen gemacht. Danach hatte ich eine Krabbe auf dem Kopf.',
     'Mein Lieblingsgeräusch ist Regen aufs Zeltdach. Und das Knistern von einer Chipstüte.',
-    'Heute ist ein guter Tag für ein neues Haus. Morgen übrigens auch, aber heute passt es besser.',
     'Gerade ist eine Möwe an der Scheibe vorbei. Sie hat mich angeguckt. Ich habe zurückgeguckt.',
     'Ich übe übrigens gerade, elegant zu winken. Mit Pfoten ist das gar nicht so leicht.',
     'Wer hat heute schon gelacht? Wenn nicht, bleibt einfach noch kurz hier.',
     'Ich kenne hier jedes Haus. Na ja, fast. Bei den kleinen Straßen verlaufe ich mich manchmal.',
     'Wenn ich groß bin, will ich auch eine eigene Insel. Mit Rutsche direkt ins Meer.',
+    'Ich wollte heute Yoga machen. Jetzt liege ich halt. Zählt bestimmt auch.',
+    'Eine Krabbe hat heute Geburtstag. Sie wird drei. Oder dreißig, ich habe nicht richtig zugehört.',
+    'Ich habe eben kurz mit offenen Augen geträumt. Es ging um einen Strandkorb und sehr viel Schatten.',
+    'Mein Fell hat heute Volumen. Ich weiß nicht, wie das passiert ist, aber ich nehme es.',
+    'Der Flamingo hat mir Tanzen beigebracht. Wir reden jetzt nicht mehr darüber.',
+    'Ich habe eine Sonnenbrille für nachts. Bringt nichts, sieht aber stabil aus.',
+  ],
+  // Kurz erklären, wie man mitspielt – immer im Wechsel mit den lustigen Sätzen
+  plauschInfo: [
+    'Wer gerade reinkommt: Schreib einfach Haus in den Chat, dann bekommst du sofort dein eigenes Haus auf der Insel.',
+    'So einfach geht das hier: Du schreibst Haus, und schon baust du mit. Mehr musst du gar nicht wissen.',
+    'Schreib ruhig öfter Haus! Jedes Mal wächst dein Haus ein kleines Stück weiter.',
+    'Du guckst nur zu? Schreib doch mal Haus, dann stehst du auch auf der Insel. Ich warte hier ganz entspannt.',
+    'Es gibt hier fünfhundert verschiedene Häuser. Vom kleinen Anfang bis zum Wunderschloss, das ist schon wild.',
+    'Ganz am Ende wartet eine eigene Insel vor der Küste. Bis dahin ist es ein weiter Weg, aber ich glaube an euch.',
+    'Dein Haus soll eine andere Farbe haben? Schreib einfach rot, blau, gelb oder grün. Die Krabben streichen sofort los.',
+    'Du findest dein Haus nicht? Frag mich einfach: Wo ist mein Haus? Dann fliegen wir zusammen hin.',
+    'Wenn ihr gleich beim Event mitmacht: Einfach das Wort in den Chat schreiben, mehr braucht ihr nicht.',
+    'Bei den Events kann jeder mitmachen, auch wenn dein Haus noch ganz klein ist. Also traut euch ruhig.',
+    'Lockert schon mal die Finger, das nächste Spiel kommt schneller, als man denkt.',
+    'Schaut mal, wer eure Nachbarn sind. Vielleicht könnt ihr euch gegenseitig etwas Salz ausleihen.',
+    'Die Rangliste ist noch lange nicht entschieden. Da kann heute alles passieren, wirklich alles.',
+    'Heute ist ein guter Tag für ein neues Haus. Morgen übrigens auch, aber heute passt es besser.',
+    'Kurz erklärt für alle Neuen: Haus schreiben, zugucken, freuen. Den Rest machen die Krabben.',
+    'Schreib Pool in den Chat, dann bekommt dein Haus einen Pool. Garten geht übrigens auch.',
+    'Du kannst immer wieder Haus schreiben. Dein Haus wächst weiter, und es ist nie zu Ende.',
+    'Oben auf der Tafel steht immer, was du gerade schreiben kannst. Einmal kurz gucken, dann bist du drin.',
+    'Die Uhr oben zeigt, wann das nächste Event startet. Bis dahin ist Zeit zum Bauen.',
+    'Bei den Events gibt es Muscheln, und mit Muscheln wird dein Haus größer. Mitmachen lohnt sich also.',
+    'Wenn die Kasse voll ist, bauen alle zusammen etwas Großes für die Insel. Daran arbeiten wir gerade.',
+    'Dein Haus bleibt stehen, auch wenn du mal schlafen gehst. Beim nächsten Mal baust du einfach weiter.',
   ],
   // Während eines Events: kurz, passt zu jedem Spiel, verrät nichts
   plauschEvent: [
-    'Einfach in den Chat schreiben, dann seid ihr dabei!',
-    'Jeder kann mitmachen, auch wenn du gerade erst reingekommen bist!',
     'Oh, das wird spannend! Ich kaue schon vor Aufregung.',
-    'Schaut auf die Tafel, da steht genau, was ihr schreiben müsst.',
-    'Kommt schon, da geht noch was!',
     'Ich drücke allen die Pfoten. Und davon habe ich vier!',
-    'Nicht lange überlegen, einfach schreiben!',
     'Ich finde es stark, wie ihr hier mitmacht!',
-    'Wer hat sich noch nicht getraut? Jetzt ist der Moment!',
     'Das ist ja besser als jedes Fernsehprogramm!',
     'Ich würde ja mitspielen, aber mit Pfoten tippt es sich schlecht.',
-    'Da ist noch alles drin!',
     'Mein Mikro wackelt schon vor Spannung.',
-    'Traut euch, falsche Antworten sind auch lustig!',
     'Ich verrate nichts, auch nicht für eine Melone.',
     'Ich würde jetzt so gern vorsagen. Ich sage aber nichts. Mein Mund bleibt zu.',
     'Wenn es hier Melone zu gewinnen gäbe, würde ich euch alle abziehen.',
@@ -607,17 +616,30 @@ const SAETZE = {
     'Ich habe das eben mal für mich getestet. Ich war grottenschlecht.',
     'Die Krabbe neben mir hat schon eine Wette abgeschlossen. Um ein Stück Melone.',
     'Traut euch einfach, hier lacht keiner. Außer mir, aber ganz leise.',
-    'Ganz ruhig bleiben. Einatmen, ausatmen, tippen.',
     'Mein Herz klopft gerade wie bei der letzten Scheibe Melone.',
     'Falls ihr gerade snackt: Kurz weglegen, tippen, weitersnacken.',
     'Das ist genau die Art von Stress, für die ich bezahlt werde. Also in Melonen.',
     'Ich sitze auf der Stuhlkante. Bei meinem Po ist das gar nicht so einfach.',
     'Nur noch kurz konzentrieren, danach darf wieder gechillt werden.',
-    'Los, zeigt mal, was ihr draufhabt!',
     'Ich feuere euch innerlich so laut an, das hört man bestimmt bis zum Strand.',
     'Eine Möwe schaut auch zu. Die hat aber keine Ahnung von den Regeln.',
     'Ich wäre jetzt gern an eurer Stelle. Ich habe leider nur Pfoten und Hunger.',
+  ],
+  plauschEventInfo: [
+    'Einfach in den Chat schreiben, dann seid ihr dabei!',
+    'Jeder kann mitmachen, auch wenn du gerade erst reingekommen bist!',
+    'Schaut auf die Tafel, da steht genau, was ihr schreiben müsst.',
+    'Kommt schon, da geht noch was!',
+    'Nicht lange überlegen, einfach schreiben!',
+    'Wer hat sich noch nicht getraut? Jetzt ist der Moment!',
+    'Da ist noch alles drin!',
+    'Traut euch, falsche Antworten sind auch lustig!',
+    'Ganz ruhig bleiben. Einatmen, ausatmen, tippen.',
+    'Los, zeigt mal, was ihr draufhabt!',
     'Kopf an, Finger los, ihr schafft das!',
+    'Eine Antwort reicht schon, dann bist du mit dabei!',
+    'Noch läuft die Zeit, also rein damit in den Chat!',
+    'Auch wer noch nie mitgespielt hat: Jetzt einfach reinschreiben!',
   ],
   // Lückenfüller, wenn gleich eine feste Ansage kommt
   plauschKurz: [
@@ -630,6 +652,15 @@ const SAETZE = {
     'Holt schon mal eure Freunde dazu!',
     'Ich liebe diesen Moment.',
     'Einmal kurz durchatmen.',
+    'Sucht euch schon mal einen guten Platz!',
+    'Gleich wird es hier laut!',
+    'Ich setze mich schon mal gerade hin.',
+    'Moment, ich rücke kurz mein Mikro zurecht.',
+    'Die Krabben stehen schon bereit.',
+    'Kurz noch strecken, dann geht es weiter.',
+    'Ich habe ein gutes Gefühl.',
+    'Uhh, es kribbelt schon.',
+    'Noch schnell einen Schluck trinken!',
   ],
   // Falls der Text eines Events nicht gesprochen werden kann (kein Internet/Guthaben): passt immer, Details stehen auf der Tafel
   eventErsatz: [
@@ -643,14 +674,18 @@ const SAETZE = {
   ],
 };
 
-const zuletzt = {};
-// Gemischter Stapel: Jede Variante kommt einmal dran, bevor sich eine wiederholt
-const STAPEL = {};
+// Rotation: Zu jedem Satz merken wir uns, wann er zuletzt dran war (bleibt im Spielstand, gilt also auch nach einem Neustart).
+// Gewählt wird immer zufällig aus der Hälfte, die am längsten nicht zu hören war – egal, welche Stelle im Programm fragt.
+let GESAGT = {};
+export const merkeIn = o => { GESAGT = o; };
+export const zuletztGesagt = t => GESAGT[t] || 0;
+export function rotiere(liste) {
+  if (!liste.length) return '';
+  const alt = [...liste].sort(() => Math.random() - .5).sort((a, b) => zuletztGesagt(a) - zuletztGesagt(b)), n = Math.max(1, Math.floor(alt.length / 2));
+  const t = alt[Math.floor(Math.random() * n)]; GESAGT[t] = Date.now(); return t;
+}
 export function satz(art, werte = {}) {
-  const liste = SAETZE[art]; if (!liste) return '';
-  if (!STAPEL[art]?.length) { const n = liste.map((_, k) => k).sort(() => Math.random() - .5); if (n.length > 1 && n.at(-1) === zuletzt[art]) n.unshift(n.pop()); STAPEL[art] = n; }
-  const i = zuletzt[art] = STAPEL[art].pop();
-  return liste[i].replace(/\{(\w+)\}/g, (_, k) => werte[k] ?? '');
+  return rotiere(SAETZE[art] || []).replace(/\{(\w+)\}/g, (_, k) => werte[k] ?? '');
 }
 export const namenListe = n => n.length > 1 ? `${n.slice(0, -1).join(', ')} und ${n.at(-1)}` : n[0];
 // Alle Sätze ohne Platzhalter (werden beim Start vorab als Sprachdatei erzeugt)

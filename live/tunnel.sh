@@ -21,6 +21,8 @@ starte_tunnel() {
   case "$CF" in werkzeug/*) CF="$PWD/$CF";; esac
   # Eigene leere Einstellung: eine vorhandene ~/.cloudflared/config.yaml würde Quick Tunnels blockieren
   echo "no-autoupdate: true" > werkzeug/tunnel.yml
+  # Übrig gebliebene Tunnel früherer Starts beenden (nur die von Muschel-Tal LIVE, Port 8790)
+  pkill -f "tunnel .*--url http://localhost:8790" 2>/dev/null; pkill -f "80:localhost:8790 nokey" 2>/dev/null
   while true; do                                             # nach einem Abbruch von selbst einen neuen Link holen
     rm -f werkzeug/link.txt
     echo "🔗 Link wird erzeugt und hier auf dem Mac getestet (bis zu 2 Minuten) – bitte warten …"
@@ -40,25 +42,26 @@ hole_link() {
       [ "$ART" = cloudflare ] && [ -z "$CF" ] && continue
       starte_anbieter $ART $RUNDE
       if [ -z "$URL" ]; then
-        echo "   … $(name_von $ART): kein Link bekommen."; grep -i "err\|fail\|limit\|denied\|refused\|timed out\|dyld" werkzeug/tunnel.log | tail -1 | cut -c1-200 | sed 's/^/     /'
+        echo "   … $(name_von $ART): kein Link bekommen."; grep -v "^ *$" werkzeug/tunnel.log | tail -3 | cut -c1-200 | sed 's/^/     /'
       elif geht_hier $ART; then GEPRUEFT=1; return 0
-      elif [ $RUNDE -ge 3 ]; then GEPRUEFT=""; return 0     # Prüfung klappt nie: Link trotzdem zeigen
+      elif [ $RUNDE -ge 2 ]; then GEPRUEFT=""; return 0     # Prüfung klappt nie: Link trotzdem zeigen
       else echo "   … $(name_von $ART): Link ist da, dein Mac findet ihn aber nicht. Ich nehme einen anderen."; fi
       stoppe_tunnel
     done
-    sleep 5
+    [ $RUNDE -ge 2 ] && sleep 20 || sleep 5                    # nicht hämmern, sonst sperrt Cloudflare für eine Weile
   done
 }
 name_von() { [ "$1" = ssh ] && echo "Zweiter Anbieter (localhost.run)" || echo "Cloudflare"; }
 
-link_im_protokoll() { grep -o 'https://[-a-z0-9]*\.\(trycloudflare\.com\|lhr\.life\|lhr\.rocks\|lhr\.pro\)' werkzeug/tunnel.log 2>/dev/null | grep -v '//api\.' | tail -1; }
+link_im_protokoll() { grep -Eo 'https://[-a-z0-9]+\.(trycloudflare\.com|lhr\.life|lhr\.rocks|lhr\.pro)' werkzeug/tunnel.log 2>/dev/null | grep -v '//api\.' | tail -1; }
 
 starte_anbieter() {   # $1 cloudflare|ssh, $2 Runde
-  local i PROTO=auto
+  local i
   : > werkzeug/tunnel.log; URL=""
   if [ "$1" = cloudflare ]; then
-    [ $(($2 % 2)) = 0 ] && PROTO=http2                       # manche Router sperren das schnelle Protokoll (QUIC)
-    "$CF" tunnel --config werkzeug/tunnel.yml --protocol $PROTO --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 &
+    # Runde 1 genau wie in den Streams im November; danach mit eigener Einstellung und dem Protokoll, das fast jeder Router durchlässt
+    if [ $(($2 % 2)) = 1 ]; then "$CF" tunnel --no-autoupdate --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 &
+    else "$CF" tunnel --config werkzeug/tunnel.yml --protocol http2 --url http://localhost:8790 > werkzeug/tunnel.log 2>&1 & fi
   else
     ssh -T -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=12 \
         -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes \
@@ -78,7 +81,11 @@ geht_hier() {   # öffnet der Mac den Link selbst, so wie Safari und LIVE Studio
   local i
   if [ "$1" = cloudflare ]; then
     # Der Name ist ganz neu. Fragt der Mac zu früh, merkt er sich „gibt es nicht“ – daher erst direkt bei Cloudflare fragen bzw. warten
-    sleep 5; for i in $(seq 1 8); do seite_kommt --doh-url https://1.1.1.1/dns-query && break; sleep 1.5; done
+    # (dig fragt direkt Cloudflares eigenen Namensserver – das merkt sich niemand)
+    local NAME="${URL#https://}" NS=""
+    NS=$(dig +short +time=2 +tries=1 NS trycloudflare.com 2>/dev/null | grep -E '^[a-z]' | head -1)
+    if [ -n "$NS" ]; then for i in $(seq 1 15); do dig +short +time=2 +tries=1 "@$NS" "$NAME" 2>/dev/null | grep -Eq '^[0-9]' && break; sleep 2; done; sleep 2
+    else sleep 15; fi
   fi
   for i in $(seq 1 6); do seite_kommt && return 0; sleep 3; done
   return 1

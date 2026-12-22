@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { macheEvents } from './events.mjs';
 import { STUFEN, stufeVon, info as stufenInfo, DORF } from './stufen.mjs';
-import { satz, namenListe, festeSaetze, festeSaetzeAus, gruppenNamen } from './saetze.mjs';
+import { satz, rotiere, merkeIn, zuletztGesagt, namenListe, festeSaetze, festeSaetzeAus, gruppenNamen } from './saetze.mjs';
 import { klarname, vornamen } from './vornamen.mjs';
 import { stadtAus } from './staedte.mjs';
 import { geschenkFormen } from './geschenke.mjs';
@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 m';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 n';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -64,6 +64,7 @@ const leer = () => ({ spieler: {}, reihenfolge: [], projekt: null, fertig: [], l
 let S = leer();
 try { S = { ...leer(), ...JSON.parse(fs.readFileSync(STAND, 'utf8')) }; } catch {}
 if (TEST && process.argv.includes('--neu')) S = leer();
+merkeIn(S.gesagt = S.gesagt && typeof S.gesagt === 'object' ? S.gesagt : {});   // Rotation der Sätze
 let geaendert = false;
 const speichern = () => { if (!geaendert || TEST) return; fs.writeFileSync(STAND, JSON.stringify(S)); geaendert = false; };
 setInterval(speichern, 10000);
@@ -608,7 +609,7 @@ function geraeusch(text) {
 }
 // Fest eingeplant: Follower feiern (sofort), Melone, muscheltal.de und Folgen-Aufruf. Schiebt sich VOR den Kleinkram,
 // sonst kommt es bei vollem Chat nie dran. Nur Event-Ansagen (Prio 0) gehen vor.
-let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 40000, mitmachNr = 0, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
+let letzteEinlage = 0, letztesAnfeuern = 0, naechsterMitmach = Date.now() + 40000, letzterMomentSatz = 0, danachBis = 0, herzenStand = S.likesGesamt || 0;
 var momentNeu = null;
 function einschieben() {
   const jetzt = Date.now(), vor = (text, ersatz = '') => warte.unshift({ text, prio: .5, t: jetzt, ersatz });
@@ -631,32 +632,38 @@ function einschieben() {
     return vor(!klar.length ? ohne : klar.length === 1 ? satz('begruessungHaus', { gruss, name: klar[0] }) : satz('begruessungHausMehrere', { gruss, namen: namenListe(klar) }), ohne);
   }
   // Mitten im Event einmal kräftig anfeuern
-  if (rest != null) { if (rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const f = festeSaetzeAus(['plauschEvent']).filter(t => !PLAUSCH.zuletzt.includes(t)), t = f.length ? zufallText(f) : satz('plauschEvent'); PLAUSCH.zuletzt = [t, ...PLAUSCH.zuletzt.filter(x => x !== t)].slice(0, 44); vor(t); } return; }
+  if (rest != null) { if (rest <= 26 && rest >= 15 && jetzt - letztesAnfeuern > 60000) { letztesAnfeuern = jetzt; const t = fuellsatz(true); if (t) return vor(t); } return; }
   // Kommentieren, was gerade zu sehen ist (Ballon, Delfine …) und was eben los war
-  if (EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
+  if (letzteFuellArt !== 'spass' && EV.naechstesIn() > 12 && momentNeu && jetzt - momentNeu.t < 3500 && jetzt - letzterMomentSatz > 45000) { const t = satz('moment_' + momentNeu.art); momentNeu = null; if (t) { letzterMomentSatz = letzteEinlage = jetzt; return vor(t); } }
   if (danachBis && jetzt > danachBis - 14000) { const ok = jetzt < danachBis; danachBis = 0; if (ok) { letzteEinlage = jetzt; return vor(satz('eventDanach')); } }
   if (EV.naechstesIn() <= 14 || jetzt - letzteEinlage < 9000) return;
   // Herzen: spätestens alle 3 Minuten bedanken, wenn seitdem welche kamen (immer erst danach, nie als Aufruf)
   if (jetzt - letzterLikeDank > 180000 && (S.likesGesamt || 0) - herzenStand >= 25) { letzterLikeDank = letzteEinlage = jetzt; herzenStand = S.likesGesamt; return vor(satz('herzenDank')); }
-  if (CFG.shelly !== false && jetzt > naechsteMelone) {
+  if (letzteFuellArt !== 'spass' && CFG.shelly !== false && jetzt > naechsteMelone) {
     naechsteMelone = jetzt + (300 + Math.random() * 120) * 1000; letzteEinlage = jetzt; sende({ typ: 'melone' });
     const q = Object.values(S.spieler).filter(p => !p.gesperrt && jetzt - (p.zuletzt || 0) < 240000 && klarname(p.name)), p = q[Math.floor(Math.random() * q.length)];
     return vor(p && Math.random() < .35 ? satz('meloneName', { name: sprechName(p) }) : satz('melone'), satz('melone'));
   }
   // Aktivität: etwa jede Minute ein „Schreibt Haus“, dazwischen labert Cappy (viel Melone, keine Umfragen)
-  if (jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (35 + Math.random() * 20) * 1000; letzteEinlage = jetzt; return vor(satz(mitmachNr++ % 3 ? 'laber' : 'hausAufruf')); }
+  if (jetzt > naechsterMitmach) { naechsterMitmach = jetzt + (35 + Math.random() * 20) * 1000; letzteEinlage = jetzt; return vor(satz(letzteFuellArt === 'spass' ? 'hausAufruf' : 'laber')); }
   if (jetzt > naechsteWerbung) { naechsteWerbung = jetzt + (285 + Math.random() * 30) * 1000; letzteEinlage = jetzt; sende({ typ: 'werbung' }); return vor(satz('werbung')); }
   if (jetzt > naechsterFolgeAufruf) { naechsterFolgeAufruf = jetzt + (120 + Math.random() * 60) * 1000; letzteEinlage = jetzt; sende({ typ: 'folgeAufruf' }); return vor(satz('folgeAufruf')); }
 }
 // Nur diese Sprüche dürfen (ab und zu) auf Cappys Tafel stehen – sonst erklärt sie dort das Spiel. Keine Begrüßungen, kein Dank.
-const TAFEL_SAETZE = new Set(festeSaetzeAus(['laber', 'melone', 'plausch', 'eventDanach', 'werbung', ...gruppenNamen().filter(k => k.startsWith('moment_'))]).map(ohneLike));
+const TAFEL_SAETZE = new Set(festeSaetzeAus(['laber', 'melone', 'plausch', 'plauschInfo', 'eventDanach', 'werbung', ...gruppenNamen().filter(k => k.startsWith('moment_'))]).map(ohneLike));
+// Füllsätze: „spass“ (Cappy labert) und „info“ (so spielst du mit) wechseln sich immer ab – nie zwei gleiche Arten hintereinander
+const alsArt = (g, art) => festeSaetzeAus(g).map(t => [ohneLike(t), art]);
+const FUELL = new Map([...alsArt(['plauschKurz'], 'kurz'), ...alsArt(['plauschInfo', 'hausAufruf', 'plauschEventInfo'], 'info'), ...alsArt(['laber', 'melone', 'plausch', 'plauschEvent', 'eventDanach', ...gruppenNamen().filter(k => k.startsWith('moment_'))], 'spass')]);
+var letzteFuellArt = '';
 function weiter() {
   if (spricht) return;
   einschieben();
+  // Letzte Kontrolle direkt vor dem Sprechen: Wurde inzwischen ein Füllsatz dazwischengeschoben, fällt der wartende weg
+  while (warte.length && FUELL.has(warte[0].text) && FUELL.get(warte[0].text) === letzteFuellArt) warte.shift();
   if (!warte.length) return;
   if (warte[0].geraeusch) { const w = warte.shift(); spricht = true; sprichtSeit = Date.now(); letzteAnsageZeit = Date.now(); return geraeusch(w.text); }
   if (ECHT && !LEDA.aktiv() && !PIPER.bereit && piperErwartet()) { clearTimeout(weiter.t); weiter.t = setTimeout(weiter, 400); return; }   // Stimme startet gerade – kurz warten, nie die Mac-Stimme
-  const { text, prio, ersatz } = warte.shift(); spricht = true; sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
+  const { text, prio, ersatz } = warte.shift(); spricht = true; letzteFuellArt = FUELL.get(text) || (/melone/i.test(text) ? 'spass' : letzteFuellArt === 'spass' && prio >= 1 ? '' : letzteFuellArt); sprichtSeit = Date.now(); gesprochen.push(Date.now()); letzteAnsageZeit = Date.now();
   let untertitelDa = false;
   const untertitel = wav => { if (!untertitelDa) { untertitelDa = true; const h = wav ? huelle(wav) : null; sende({ typ: 'ansage', text, ms: h ? h.ms : dauerMs(text), mund: h ? h.werte : null, tafel: TAFEL_SAETZE.has(text) }); } };
   if (!(ECHT && LEDA.aktiv())) untertitel();                // bei Cappy erst, wenn die Stimme bereit ist (fällt ein Satz weg, kein stummer Untertitel)
@@ -969,7 +976,7 @@ function moderiere() {
   if (EV.laeuft()) {
     // nur Spielstand mit den Namen der Mitspieler (Interaktion), kein Füll-Gerede – spart Stimm-Guthaben
     if (Date.now() - letzterLive > 12000) { const t = EV.liveSatz(sparsam); if (t) { letzterLive = Date.now(); return sag(t, 4); } }
-    plaudern('plauschEvent');          // dazwischen anfeuern – kurz vor Schluss Platz für „Noch zehn Sekunden“
+    plaudern(true);          // dazwischen anfeuern – kurz vor Schluss Platz für „Noch zehn Sekunden“
     return;
   }
   // 3. Neue Zuschauer begrüßen (nur wenn kein Event moderiert werden muss)
@@ -995,31 +1002,24 @@ function moderiere() {
   // Keine wiederkehrenden Aufrufe zum Liken/Folgen/Teilen (TikTok-Regeln: keine repetitiven Aufforderungen)
   // Kamera bleibt lebendig: fliegt ab und zu zu einem Haus oder zur Baustelle – ohne Ansage
   if (Math.random() < .5) { const t = rundgang(); if (t && !EV.laeuft() && kosten(t) <= 1 && sparsam(t)) return sag(t, 4); } else baustelleZeigen();
-  plaudern('plausch');                                       // nie still: Cappy erzählt etwas
+  plaudern(false);                                      // nie still: Cappy erzählt etwas
 }
 // ---------- Nie still – und trotzdem sparsam ----------
 // Jeder Satz wird genau einmal erzeugt (die festen liegen fertig bei) und bleibt gespeichert. Pro Tag kommen höchstens plauschNeuProTag neue Plauder-Sätze dazu,
 // danach (oder wenn das Tageskontingent knapp wird) spricht Cappy nur noch gespeicherte.
 var naechsteWerbung = Date.now() + 150000;
-const PLAUSCH = { zuletzt: [], tag: '', neu: 0 };
 const kosten = t => ECHT && LEDA.aktiv() ? LEDA.kosten(ohneLike(t), namenIn(t), gefuehlVon(ohneLike(t))) : 0;
 const nameBekannt = t => !namenIn(t).some(n => kosten(n));   // Name schon gespeichert? (Kleinigkeiten sprechen wir nur dann aus, das Banner kommt immer)
 const sparsam = t => { const k = kosten(t); return !k || (!/\d/.test(t) && k <= 1 && LEDA.restGesamt() > 60); };   // Zahlen ändern sich ständig: nur, wenn schon gespeichert
-function plaudern(gruppe) {
-  const tag = new Date().toDateString(); if (PLAUSCH.tag !== tag) { PLAUSCH.tag = tag; PLAUSCH.neu = 0; }
+const FUELL_PAUSE = 15 * 60000;                            // so lange kommt derselbe Füllsatz garantiert nicht wieder
+function fuellsatz(event) {
   const r = EV.restSek(), s = EV.laeuft() ? (r > 12 ? r - 11 : r < 9 ? r : 0) : [30, 10].map(x => EV.naechstesIn() - x - 1).filter(x => x > 0).sort((a, b) => a - b)[0] ?? EV.naechstesIn() - 1;   // Sekunden bis zur nächsten festen Ansage
-  const alle = festeSaetzeAus(gruppe === 'plausch' ? ['plausch', 'laber', 'laber'] : [gruppe]).filter(t => dauerMs(t) < s * 1000), frisch = alle.filter(t => !PLAUSCH.zuletzt.includes(t));
-  if (!alle.length) { if (gruppe !== 'plauschKurz') plaudern('plauschKurz'); return; }
-  const gespeichert = frisch.filter(t => !kosten(t)), neu = frisch.filter(t => kosten(t));
-  const darfNeu = neu.length && PLAUSCH.neu < (CFG.stimme.plauschNeuProTag ?? 25) && LEDA.restGesamt() > 60;
-  // Neue Sätze nur, wenn der gespeicherte Vorrat zu klein wird – leise im Hintergrund, damit keine Pause entsteht
-  if (darfNeu && gespeichert.length < 9) { const n = zufallText(neu); PLAUSCH.neu++; LEDA.vorab(ohneLike(n), gefuehlVon(n), [], 4); }
-  let t = gespeichert.length ? zufallText(gespeichert) : PLAUSCH.zuletzt.filter(x => alle.includes(x) && !kosten(x)).at(-1);   // alles schon gehört: das älteste wieder
-  if (!t && neu.length && !(LEDA.aktiv() && LEDA.restGesamt() < 5)) t = neu[0];
-  if (!t) return;
-  PLAUSCH.zuletzt = [t, ...PLAUSCH.zuletzt.filter(x => x !== t)].slice(0, 44);
-  sag(t, 4);
+  const frei = g => festeSaetzeAus(g).filter(t => dauerMs(t) < s * 1000 && Date.now() - zuletztGesagt(t) > FUELL_PAUSE && !kosten(t));
+  const spass = event ? ['plauschEvent'] : ['plausch', 'laber'], info = event ? ['plauschEventInfo'] : ['plauschInfo', 'hausAufruf'];
+  const dran = letzteFuellArt === 'spass' ? info : letzteFuellArt === 'info' ? spass : Math.random() < .6 ? spass : info;
+  return rotiere(frei(dran)) || (letzteFuellArt ? '' : rotiere(frei(dran === spass ? info : spass))) || (letzteFuellArt === 'kurz' ? '' : rotiere(frei(['plauschKurz'])));
 }
+function plaudern(event) { sag(fuellsatz(event), 4); }
 // Rangliste beobachten: jede Änderung in den Top 5 ansagen (Neueinsteiger und Überholer; höchstens alle 12 s, wichtigste zuerst)
 let topVorher = null, topAnsage = 0;
 const PLATZ_WORT = ['eins', 'zwei', 'drei', 'vier', 'fünf'];
