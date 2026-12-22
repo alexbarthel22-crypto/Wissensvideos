@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 b';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 c';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -1145,6 +1145,10 @@ const server = http.createServer((req, res) => {
     return fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': 'audio/wav' }); res.end(d); });
   }
   if (url.pathname.startsWith('/musik/')) { const m = path.join(MUSIK_ORDNER, path.basename(decodeURIComponent(url.pathname))); if (fs.existsSync(m)) return fs.readFile(m, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': 'audio/mpeg' }); res.end(d); }); }
+  if (url.pathname === '/leistung') {                        // Seite meldet, wenn sie den Mac entlastet
+    const f = Math.min(60, +url.searchParams.get('fps') || 0), h = Math.min(1080, +url.searchParams.get('hoehe') || 0); if (f && h) console.log(`⚙️  Bild angepasst, damit es flüssig bleibt: ${f} Bilder pro Sekunde, ${h}er-Auflösung`);
+    res.writeHead(204); return res.end();
+  }
   if (url.pathname === '/bilder/masse.js' && CFG.look === 'alt') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(''); }   // Notansicht: alte Zeichnungen
   const datei = path.join(DIR, 'seite', path.normalize(url.pathname === '/' ? '/index.html' : url.pathname).replace(/^(\.\.[/\\])+/, ''));
   if (!datei.startsWith(path.join(DIR, 'seite'))) { res.writeHead(403); return res.end(); }

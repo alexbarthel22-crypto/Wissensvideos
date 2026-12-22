@@ -22,7 +22,7 @@
 // Oben (y 150–520) feste Infos, darunter die große Insel. Bei Ausbauten fährt die Kamera an das Haus heran.
 const C = document.getElementById('c');
 // Sparsam: intern 720×1280 (das kommt bei TikTok ohnehin an), gezeichnet wird weiter im 1080er-Raster. ?aufloesung=1080 = volle Größe
-const Q0 = (+new URLSearchParams(location.search).get('aufloesung') || 1080) / 1080;   // so scharf wie die Quelle (LIVE Studio 1080×1920 → 1080)
+let Q0 = (+new URLSearchParams(location.search).get('aufloesung') || 1080) / 1080;   // so scharf wie die Quelle (LIVE Studio 1080×1920 → 1080)
 C.width = Math.round(1080 * Q0); C.height = Math.round(1920 * Q0);
 let X = C.getContext('2d', { alpha: false });
 let FPS = +new URLSearchParams(location.search).get('fps') || 30;    // Bildrate: aus dem Link (?fps=24) oder einstellungen.json (bildrate)
@@ -2146,7 +2146,7 @@ function ausschnitt(cv, box) {
 function bild(t) {
   requestAnimationFrame(bild);
   if (t - frameZeit < 1000 / FPS - 3) return;                      // höchstens 30 Bilder pro Sekunde
-  frameZeit = t;
+  leistung(t, t - frameZeit); frameZeit = t;
   const dt = Math.min(100, t - (tLetzt || t)); tLetzt = t; const t0 = performance.now();
   meer(t); kamera(t); meerLeben(t);
   leuchttuerme(t);                                                 // Leuchtturm-Rennen: liegt UNTER der Insel – verdeckt sie nie
@@ -2188,7 +2188,28 @@ function bild(t) {
   shellyZeichnen(t);
   overlay(t);
   last.summe += performance.now() - t0; last.n++;
-  if (last.n >= 90) { const ms = last.summe / last.n, ziel = MAX_FPS(); FPS = ms > 28 ? Math.min(ziel, 20) : ms > 20 ? Math.min(ziel, 24) : ms < 12 ? ziel : FPS; last.summe = 0; last.n = 0; }
+}
+// ---------- Leistung: misst die ECHTEN Abstände zwischen den Bildern (Prozessor UND Grafikkarte) ----------
+// Kommt der Mac nicht hinterher, wird stufenweise entlastet, ohne die Seite neu zu laden: 24 Bilder → 720er-Auflösung → 20 Bilder.
+// Hoch geht es nur einmal vorsichtig nach 5 ruhigen Minuten, damit es nicht hin und her springt.
+const LSTUFEN = [[30, 1080], [24, 1080], [24, 720], [20, 720]], LAST = { stufe: 0, ab: 0, n: 0, summe: 0, spaet: 0, schlecht: 0, seit: 0, versucht: false };
+function aufloesen(h) {
+  const q = h / 1080; if (q >= Q0 - .001 && q <= Q0 + .001) return; Q0 = q; C.width = Math.round(1080 * q); C.height = Math.round(1920 * q);
+  KC = null; kopfZeit = 0; KACHELN.clear(); STR_BILD = {}; SHELLY = null; HC = null; HC_SIG = ''; window.tafelnLeeren?.();
+}
+function stufeSetzen(n, t) {
+  LAST.stufe = n; Object.assign(LAST, { ab: t + 4000, n: 0, summe: 0, spaet: 0, schlecht: 0, seit: t }); FPS = Math.min(MAX_FPS(), LSTUFEN[n][0]); if (!PARAM.get('aufloesung')) aufloesen(LSTUFEN[n][1]);
+  fetch(`/leistung?fps=${FPS}&hoehe=${Math.round(Q0 * 1080)}`).catch(() => {});
+}
+function leistung(t, abstand) {
+  if (!LAST.ab) { LAST.ab = t + 12000; LAST.seit = t; }             // Anlaufzeit: Bilder laden zählt nicht
+  if (abstand > 1500) { LAST.ab = Math.max(LAST.ab, t + 3000); LAST.n = LAST.summe = LAST.spaet = 0; return; }   // Fenster war verdeckt
+  if (t < LAST.ab || S.schnell === false) return;
+  const soll = 1000 / FPS; LAST.n++; LAST.summe += abstand; if (abstand > soll * 1.6) LAST.spaet++;
+  if (LAST.summe < 3000) return;
+  const sprung = LAST.summe / LAST.n > soll * 1.6 ? 2 : 1, zuLangsam = LAST.summe / LAST.n > soll * 1.18 || LAST.spaet / LAST.n > .15; LAST.n = LAST.summe = LAST.spaet = 0; LAST.schlecht = zuLangsam ? LAST.schlecht + 1 : 0;
+  if (LAST.schlecht >= 2 && LAST.stufe < LSTUFEN.length - 1) stufeSetzen(Math.min(LSTUFEN.length - 1, LAST.stufe + sprung), t);
+  else if (!zuLangsam && LAST.stufe && !LAST.versucht && t - LAST.seit > 300000) { LAST.versucht = true; stufeSetzen(LAST.stufe - 1, t); }
 }
 const last = { summe: 0, n: 0 }, MAX_FPS = () => +PARAM.get('fps') || Math.max(15, Math.min(30, S.bildrate || 30));
 document.fonts?.load(`400 40px ${TITEL}`).then(() => document.fonts.load(`700 30px ${FONT}`)).then(() => { HC_SIG = ''; STR_BILD = {}; TURM_BREITE.clear(); if (BASIS) { BASIS = null; } }).catch(() => {});

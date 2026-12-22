@@ -419,6 +419,7 @@ willkommenPopup = (b, age, k) => {
 // Namensschilder: je Name einmal vorgezeichnet, pro Bild nur eingesetzt
 const NAMEN = new Map();
 function namenBild(key, w, h, mal) { let s = NAMEN.get(key); if (s) { NAMEN.delete(key); NAMEN.set(key, s); return s; } if (!bildVon('u/n_weiss') || !bildVon('u/n_gold') || !bildVon('u/k_dunkel')) return null; const R0 = 12, cv = document.createElement('canvas'); cv.width = Math.ceil((w + 2 * R0) * Q0); cv.height = Math.ceil((h + 2 * R0) * Q0); const e = X; X = cv.getContext('2d'); X.setTransform(Q0, 0, 0, Q0, R0 * Q0, R0 * Q0); mal(); X = e; s = { cv, w: cv.width / Q0, h: cv.height / Q0 }; NAMEN.set(key, s); if (NAMEN.size > 160) NAMEN.delete(NAMEN.keys().next().value); return s; }
+window.tafelnLeeren = () => { SATZ.clear(); NAMEN.clear(); };
 const setzeSchild = (s, x, y) => { if (s) X.drawImage(s.cv, Math.round((x - 12) * Q0) / Q0, Math.round((y - 12) * Q0) / Q0, s.w, s.h); };
 schilderZeichnen = t => {
   X.setTransform(Q0, 0, 0, Q0, 0, 0); const liste = SCHILDER.splice(0);
