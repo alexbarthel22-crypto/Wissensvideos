@@ -18,6 +18,8 @@ export const PAKETE = {
 };
 // alte Mengen (vor dem 20.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
 export const PAKETE_ALT = { p150: 100, p250: 160, p450: 280, p800: 480, p1100: 630, p1750: 1000, start: 300 };
+// 🎓 Schüler- & Studentenrabatt (22.12.): 10 % auf alle Echtgeld-Preise, freigeschaltet per Knopf im Shop
+export const nachlass = (cent) => Math.round(cent * .9);
 const SEITE = "https://muscheltal.de";
 const API = () => process.env.STRIPE_API_BASE || "https://api.stripe.com";
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -71,33 +73,36 @@ export default async (req) => {
     const ev = JSON.parse(roh), o = ev.data && ev.data.object || {};
     if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && o.payment_status === "paid") {
       const nm = String((o.metadata && o.metadata.name) || "").toLowerCase();
+      const rab = !!(o.metadata && o.metadata.rabatt === "1"), preis = (x) => rab ? nachlass(x) : x;
       // 💎 Sonderangebot (Seltenheit Einzigartig, je Person 1×): Item statt Muschel-Taler gutschreiben
       const itId = o.metadata && o.metadata.item, itm = itId && SHOP.items[itId], setD = itId && (SHOP.bundles || {})[itId];
       if (setD) {// 🎁 Komplettset: alle Gegenstände auf einmal (je Person nur, was noch fehlt)
-        if (!nm || !setD.cent || o.amount_total !== setD.cent) return json({ ok: false, grund: "daten" });
+        const setC = preis(setD.cent || 0);
+        if (!nm || !setD.cent || o.amount_total !== setC) return json({ ok: false, grund: "daten" });
         const ks = (await store.list({ prefix: "b/" + nm + "/kauf/" })).blobs.map(b => b.key), n = setD.items.length;
-        const heute = heuteBerlin(); let i = 0, rest = setD.cent;
-        for (const id of setD.items) { const teil = i === 0 ? setD.cent - Math.floor(setD.cent / n) * (n - 1) : Math.floor(setD.cent / n); i++;
+        const heute = heuteBerlin(); let i = 0, rest = setC;
+        for (const id of setD.items) { const teil = i === 0 ? setC - Math.floor(setC / n) * (n - 1) : Math.floor(setC / n); i++;
           if (!ks.some(k => k.includes("-" + id + "/"))) await buchen(store, nm, "kauf", heute + "-" + id, 0);
-          await store.set("x/sonder/" + id + "/" + nm, JSON.stringify({ nm, cent: teil, t: Date.now(), set: itId, first: i === 1 })); rest -= teil; }
-        if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: setD.cent, sid: o.id, von: nm, item: itId }));
+          await store.set("x/sonder/" + id + "/" + nm, JSON.stringify({ nm, cent: teil, t: Date.now(), set: itId, first: i === 1, setCent: setC })); rest -= teil; }
+        if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: setC, sid: o.id, von: nm, item: itId }));
         return json({ ok: true });
       }
       if (itId) {
-        if (!nm || !itm || !itm[4] || o.amount_total !== itm[4]) return json({ ok: false, grund: "daten" });
+        if (!nm || !itm || !itm[4] || o.amount_total !== preis(itm[4])) return json({ ok: false, grund: "daten" });
         if ((await store.list({ prefix: "b/" + nm + "/kauf/" })).blobs.some(b => b.key.includes("-" + itId + "/"))) return json({ ok: true, grund: "schon" });// jeder Gegenstand nur 1× je Person
         await buchen(store, nm, "kauf", heuteBerlin() + "-" + itId, 0);
-        if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: itm[4], sid: o.id, von: nm, item: itId }));
-        await store.set("x/sonder/" + itId + "/" + nm, JSON.stringify({ nm, cent: itm[4], t: Date.now() }));// für die Statistik
+        if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: preis(itm[4]), sid: o.id, von: nm, item: itId }));
+        await store.set("x/sonder/" + itId + "/" + nm, JSON.stringify({ nm, cent: preis(itm[4]), t: Date.now() }));// für die Statistik
         return json({ ok: true });
       }
       const p = PAKETE[o.metadata && o.metadata.paket];
-      if (!nm || !p || o.amount_total !== p.cent) return json({ ok: false, grund: "daten" });
+      if (!nm || !p || o.amount_total !== preis(p.cent)) return json({ ok: false, grund: "daten" });
       const neu = await buchen(store, nm, "euro", o.id, p.muscheln);
+      if (neu && rab) await store.set("x/rabatt/" + o.id + "/" + preis(p.cent), "1");// für die Statistik: tatsächlich bezahlter Preis
       const von = String((o.metadata && o.metadata.kaeufer) || "").toLowerCase();
       if (neu && von && von !== nm) await store.set("x/geschenkt/" + nm + "/" + o.id, JSON.stringify({ von, m: p.muscheln, t: Date.now() }));// Empfänger sieht es beim nächsten Besuch
       if (p.einmal) await store.set("x/start/" + nm, o.id);
-      if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: p.muscheln, cent: p.cent, sid: o.id, von: von || nm }));
+      if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: p.muscheln, cent: preis(p.cent), sid: o.id, von: von || nm }));
       return json({ ok: true });
     }
     // Erstattung oder Rückbuchung: Muschel-Taler (anteilig) wieder abziehen – auch ins Minus
@@ -133,8 +138,9 @@ export default async (req) => {
   const itm = setD ? ["set", "", 10, 0, setD.cent, setD.name] : d.item ? SHOP.items[String(d.item)] : null, itId = itm ? String(d.item) : "";
   if (d.item && (!itm || !itm[4])) return json({ fehler: "Item" }, 400);
   if (itm && SHOP.bis && Date.now() > Date.parse(SHOP.bis)) return json({ fehler: "abgelaufen" }, 410); // Sonderangebote nur bis zum Datum in daten/shop.json → sonder_bis
-  const p = itm ? { cent: itm[4], muscheln: 0, item: itId } : PAKETE[d.paket];
-  if (!p) return json({ fehler: "Paket" }, 400);
+  const p0 = itm ? { cent: itm[4], muscheln: 0, item: itId } : PAKETE[d.paket];
+  if (!p0) return json({ fehler: "Paket" }, 400);
+  const rabatt = d.rabatt === true, p = rabatt ? { ...p0, cent: nachlass(p0.cent) } : p0;
   // Beanspruchung, Startangebot und Steuersatz gleichzeitig prüfen/laden (schneller zur Bezahlseite)
   const [cRoh, schonStart, hash, ustVorab] = await Promise.all([store.get("c/" + nm), p.einmal ? store.get("x/start/" + nm) : null, sha(String(d.token || "")), process.env.STRIPE_SECRET_KEY ? ustSatz(store) : null]);
   const c = JSON.parse(cRoh || "null");
@@ -161,6 +167,7 @@ export default async (req) => {
     "metadata[name]": ziel, "metadata[paket]": itm ? "" : d.paket, "metadata[kaeufer]": nm,
     "payment_intent_data[metadata][name]": ziel, "payment_intent_data[metadata][paket]": itm ? "" : d.paket, "payment_intent_data[metadata][kaeufer]": nm,
     ...(itm ? { "metadata[item]": itId, "payment_intent_data[metadata][item]": itId } : {}),
+    ...(rabatt ? { "metadata[rabatt]": "1", "payment_intent_data[metadata][rabatt]": "1" } : {}),
     "metadata[zustimmung]": zeit, "payment_intent_data[metadata][zustimmung]": zeit,
     "custom_text[submit][message]": "Du hast ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung beginnen (sofortige Gutschrift bzw. Freischaltung), und bestätigt, dass du dadurch dein Widerrufsrecht verlierst. Es gelten unsere AGB: muscheltal.de/agb.html",
     // Bestätigung auf dauerhaftem Datenträger: Rechnung per E-Mail mit Vertragsinhalt und Zustimmung (§ 312f Abs. 3 BGB)

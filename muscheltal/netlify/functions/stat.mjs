@@ -75,10 +75,11 @@ async function echtgeld(tageN, bisTag) {
     else if (art === "euro-zurueck") zur[n] = (zur[n] || 0) + (Number(a) || 0);
   }
   for (let j = 0; j < K.length; j += 50) { const v = await Promise.all(K.slice(j, j + 50).map(x => st.get(x.k))); v.forEach((t, i) => { K[j + i].zeit = Number(t) || 0; }); }
+  const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }// 🎓 mit Rabatt bezahlt
   const ab = Date.now() - tageN * 864e5, E = { kaeufe: 0, umsatzCent: 0, kaeufer: 0, wiederkaeufer: 0, startangebot: 0, pakete: {}, tage: {}, stunden: Array(24).fill(0), erstattetMuscheln: 0, entsperrt: 0, liste: [] };
   const proKunde = {};
   for (const x of K) {
-    const p = proM[x.muscheln] || { id: "?", cent: 0 }; x.paket = p.id; x.cent = p.cent; x.tag = x.zeit ? tag(x.zeit) : "";
+    const p0 = proM[x.muscheln] || { id: "?", cent: 0 }, p = RAB[x.sid] ? { id: p0.id, cent: RAB[x.sid] } : p0; x.paket = p.id; x.cent = p.cent; x.tag = x.zeit ? tag(x.zeit) : "";
     proKunde[x.name] = (proKunde[x.name] || 0) + 1;
     if (x.zeit && x.zeit < ab) continue;
     if (bisTag && x.tag && x.tag >= bisTag) continue;// „Gestern“: heutige Käufe nicht mitzählen
@@ -97,9 +98,9 @@ async function echtgeld(tageN, bisTag) {
     const itId = k.slice(8).split("/")[0], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || (itD ? itD[5] : itId);
     const SS = E.shops = E.shops || {}; const SA = SS[shN] = SS[shN] || { n: 0, cent: 0, items: {} }; if (zaehl) SA.n++; SA.cent += v.cent; const SI = SA.items[itId] = SA.items[itId] || { name: itD ? itD[5] : itId, n: 0, cent: 0 }; SI.n++; SI.cent += v.cent;
     const tg = v.t ? tag(v.t) : ""; if (tg) E.tage[tg] = (E.tage[tg] || 0) + v.cent; if (v.t) E.stunden[stunde(v.t)]++;
-    if (v.set && v.first) { const ST = E.sets = E.sets || {}; const SD = ST[v.set] = ST[v.set] || { n: 0, cent: 0 }; SD.n++; SD.cent += ((SHOP.bundles || {})[v.set] || {}).cent || 0; }
+    if (v.set && v.first) { const ST = E.sets = E.sets || {}; const SD = ST[v.set] = ST[v.set] || { n: 0, cent: 0 }; SD.n++; SD.cent += v.setCent || ((SHOP.bundles || {})[v.set] || {}).cent || 0; }
     if (!v.set) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + itId, paketName: "💎 " + (itD ? itD[5] : itId) + " · " + shN, cent: v.cent, muscheln: 0 });
-    else if (v.first) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + v.set, paketName: "🎁 " + ((SHOP.bundles || {})[v.set] || {}).name + " (Set) · " + shN, cent: ((SHOP.bundles || {})[v.set] || {}).cent || v.cent, muscheln: 0 });
+    else if (v.first) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + v.set, paketName: "🎁 " + ((SHOP.bundles || {})[v.set] || {}).name + " (Set) · " + shN, cent: v.setCent || ((SHOP.bundles || {})[v.set] || {}).cent || v.cent, muscheln: 0 });
   }
   E.kaeufer = Object.keys(proKunde).length; E.wiederkaeufer = Object.values(proKunde).filter(v => v > 1).length;
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
@@ -120,13 +121,14 @@ async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
   const claimed = new Map(); for (const k of await liste(st, "c/")) claimed.set(k.slice(2), null);
   const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0 };
+  const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
   const tage = {}, EK = {};// Erfolge je Name: Server-Erfolge (e/) und im Browser verdiente (Buchung „erf“), jeder nur einmal
   for (const k of await buchKeys(st)) {
     const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v;
     if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; if (!p.erster || d < p.erster) p.erster = d; }
     else if (art === "quest") p.aufgaben++; else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") p.einladungen++;
     else if (art === "erf" && v > 0 && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(id)) (EK[n] = EK[n] || new Set()).add(id);
-    else if (art === "euro") { const q = Object.entries(PAKETE).map(([i, x]) => ({ ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === v || x.alt === v); p.euro += q ? q.cent : 0; }
+    else if (art === "euro") { const q = Object.entries(PAKETE).map(([i, x]) => ({ ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === v || x.alt === v); p.euro += RAB[id] || (q ? q.cent : 0); }
   }
   for (const k of await liste(es, "e/")) { const [, n, K] = k.split("/"); if (P[n] && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(K)) (EK[n] = EK[n] || new Set()).add(K); }
   for (const [n, s] of Object.entries(EK)) if (P[n]) { P[n].erfolge = s.size; P[n].erfolgListe = [...s].sort(); }
