@@ -1263,3 +1263,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „3D-Film“ (21.12.2026, `videos/muscheltal-3d-film`)
 30-s-Kinotrailer in echtem 3D: Delfine vor der Insel, Hüttendorf mit Muschelpalast, Dorfstraße, Capybara mit Mandarine, Angelsteg, Winter-Herz, Nachtpalast mit Feuerwerk. Aussagen: „über tausend Hütten“, „an jeder Hütte steht ein Name“, seltene Fische, Weihnachten im Schnee, Spiel gestartet auf muscheltal.de. Es sind Filmszenen – das Spiel selbst ist 2D (steht in Video und Beschreibung).
+- 22.12.: @buddiesmum91 zieht bei der nächsten freien Hütte auf die Haupt-Insel (insel.json „umzug_haupt“; bau.py gibt ihr die Hütte des nächsten Auszugs – bei Auszügen von Hand selbst 0:k eintragen), Job im Coco Bay bleibt.

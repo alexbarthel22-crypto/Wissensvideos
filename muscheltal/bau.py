@@ -152,6 +152,16 @@ def entferne_ausgezogene(namen):
         print(f"🧹 {len(texte)} Text(e) bereinigt (Namen von Ausgezogenen entfernt)")
 
 
+def umzug_wunsch(rows, weg):
+    """insel.json „umzug_haupt“: Zieht jemand von der Haupt-Insel aus, bekommt der/die Wartende genau diese Hütte."""
+    frei = [r["platz"] for r in weg if re.fullmatch(r"0:\d+", r["platz"] or "")]
+    for n in json.load(open(INSEL, encoding="utf-8")).get("umzug_haupt", []):
+        for r in rows:
+            if frei and r["name"].lower().lstrip("@") == n.lower() and not str(r["platz"]).startswith("0:"):
+                r["platz"] = frei.pop(0)
+                print(f"Umzugswunsch: @{n} zieht in die frei gewordene Hütte {r['platz']} auf der Haupt-Insel")
+
+
 def importiere_liste(pfad, rows):
     """Komplette Followerliste im Format 'Datum: 2026-11-07 22:54:52 UTC / Anmeldename: name'.
     Neue werden (älteste zuerst) hinten angehängt, wer fehlt, zieht aus, wer wieder folgt, zieht hinten neu ein."""
@@ -189,15 +199,17 @@ def importiere_liste(pfad, rows):
             print(f"Umbenannt: @{a} → @{n} (alles bleibt, nur der Name ändert sich)")
     json.dump({p[4].lower().lstrip("@"): f"{p[0]}-{p[1]}-{p[2]} {p[3]}" for p in paare}, open(fz_pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     weg = 0
-    weg_namen = []
+    weg_namen, weg_rows = [], []
     sonder = {s["name"].lower().lstrip("@") for s in (json.load(open(INSEL, encoding="utf-8")).get("sonder_bewohner") or [])}
     for r in list(rows):  # Entfolgte ziehen aus und verschwinden komplett aus der Liste (Sonder-Bewohner bleiben)
         if r["name"].lower().lstrip("@") not in drin and r["name"].lower().lstrip("@") not in sonder:
             rows.remove(r)
             weg += 1
             weg_namen.append(r["name"].lower().lstrip("@"))
+            weg_rows.append(r)
     # Wer entfolgt, wird ausnahmslos überall entfernt (Jobs mit Meldung, Texte, Faktenliste …)
     entferne_ausgezogene(weg_namen)
+    umzug_wunsch(rows, weg_rows)
     aktiv = {r["name"].lower().lstrip("@") for r in rows}
     neu = 0
     for y, m, d, _, n in paare:
@@ -348,7 +360,9 @@ def insel_je(sauber, insel):
             print(f"Nachbarn: @{sauber[k][0].lstrip('@')} zieht auf die Haupt-Insel, @{sauber[letzter][0].lstrip('@')} zieht dafür um")
     # Wer einen Job auf der Kokos-Küste hat, muss auch dort wohnen: tauscht mit dem/der Ersten (niedrigste Nr.) auf Kokos,
     # der/die dort keinen Job hat und keinen Nachbarn-Wunsch → zieht dafür auf die Insel des Arbeiters
-    kj = _kokos_jobs(insel)
+    # 22.12.: Umzugswunsch (insel.json „umzug_haupt“) – bekommt die nächste freie Hütte der Haupt-Insel, auch mit Kokos-Job (pendelt dann)
+    wunsch = {n.lower().lstrip("@") for n in insel.get("umzug_haupt", [])}
+    kj = _kokos_jobs(insel) - wunsch
     for k in [j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") in kj and isl[j] != 1 and r[0].lower().lstrip("@") not in wo]:
         kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit
                 and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
@@ -367,6 +381,7 @@ def insel_je(sauber, insel):
     gold1 = (insel["inseln"][1].get("gold") or {}).get("nr")
     kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit and j + 1 != gold1
             and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
+    kand = [j for j, r in enumerate(sauber) if isl[j] == 1 and r[0].lower().lstrip("@") in wunsch] + [j for j in kand if sauber[j][0].lower().lstrip("@") not in wunsch]
     for j in kand[:max(0, frei)]:
         isl[j] = 0
         print(f"Auffüllen: @{sauber[j][0].lstrip('@')} zieht von der Kokos-Küste auf die Haupt-Insel")
@@ -1016,8 +1031,10 @@ def main():
     aus = ausgeschlossen()
     raus = [r["name"].lower().lstrip("@") for r in rows if r["name"].lower().lstrip("@") in aus]
     if raus:  # komplett entfernen wie beim Entfolgen (Jobs, Texte, Faktenliste …); Hütte wird neu besetzt
+        weg_rows = [r for r in rows if r["name"].lower().lstrip("@") in aus]
         rows[:] = [r for r in rows if r["name"].lower().lstrip("@") not in aus]
         entferne_ausgezogene(raus)
+        umzug_wunsch(rows, weg_rows)
         print("Ausgeschlossen (entfernt):", ", ".join("@" + n for n in raus))
     if a.liste:
         importiere_liste(a.liste, rows)
