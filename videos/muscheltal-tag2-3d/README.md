@@ -7,3 +7,4 @@
 Bauteile: `pelztiere.py` (Hund, Katze, Hase, Pinguin mit Fell), `bauten3d.py` (Bizeps-Bucht, Tierheim, Dönerbude, Coco Bay, Truhe, Podest, Scooter, Konfetti), `shot_*.py` (Einstellungen).
 
 Stimme: `tts_de.py` (ElevenLabs) → `whisper_zeiten.py <audio> <w.json>` (echte Wortzeiten) → `zeiten.py <w.json> 1.12` → `ton.py`. Haare: `haar3d.py` (feine Kurven, Menge je Einstellung über `ANZ` in `film.py`). Delfin-Sprünge nach Fallgesetz: `sprung()` in `tiere3d.py`.
+Anfang (L1/L2): eigene Aufnahmen `assets/voice/L1_neu.wav`, `L2_neu.wav`, mit `werkzeug/stimme_anfang.py` nach `zeiten.py` in `roh.wav` eingesetzt (ohne Tempo-Dehnung, sonst klingen die Rufe verzerrt). Mastering: -12,5 LUFS, sanfter Kompressor.
