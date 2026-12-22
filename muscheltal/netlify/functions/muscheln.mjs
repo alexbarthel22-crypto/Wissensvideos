@@ -86,6 +86,8 @@ const woche = (d) => { const t = new Date(d + "T12:00:00Z"), w = (t.getUTCDay() 
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 // Regenbogen: stimmt die Kennung mit der letzten Regenstunde (Hamburg, letzte 3 Std.) überein und ist es jetzt trocken?
 const WLAT = 53.592, WLON = 9.949;
+// 🌠 Sternschnuppen-Nacht? (gleiche Formel wie in vorlage.html)
+function sternNacht(d){const n=Math.floor(Date.parse(d+'T12:00:00Z')/864e5)+3,t=n%7,w=(n-t)/7,h=k=>{let x=Math.imul(w*31+k*977+7,2654435761);x=Math.imul(x^x>>>15,2246822519);x^=x>>>13;return x>>>0;},a=h(1)%7;return t===a||h(2)%2===1&&t===(a+2+h(3)%4)%7;}
 async function regenEnde(id) {
   if (process.env.RB_TEST === "1" && id === "test") return true; // nur lokal zum Testen
   if (!/^\d{4}-\d\d-\d\dT\d\d:00$/.test(id)) return false;
@@ -1025,6 +1027,7 @@ export default async (req) => {
     const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
     if (!(h >= 19 || h < 6)) return json({ ok: false, grund: "tag" });
     const nacht = h < 6 ? gestern(heute) : heute, pre = "b/" + nm + "/stern/" + nacht + "-";
+    if (!sternNacht(nacht)) return json({ ok: false, grund: "tag" });// 22.12.: nur 1–2 zufällige Nächte pro Woche
     const schon = (await liste(store, pre)).length;
     if (schon >= 2) return json({ ok: false, grund: "genug" });
     const id = String(Number(d.id) || 0).slice(0, 12), betrag = 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % 3);
