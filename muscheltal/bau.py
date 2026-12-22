@@ -954,6 +954,17 @@ def baue(rows, out):
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
     html = html.replace("/*ERFART*/{}", json.dumps(ERFART, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(out, exist_ok=True)
+    # Bilder für Fische, Sticker und Gebäck: feiner Stil (svg_fein), eigene Datei, wird erst nach dem Start geladen
+    import hashlib
+    from svg_fein import fein
+    from sticker_art import A as STKART
+    fq = json.load(open(os.path.join(HIER, "daten", "fischbilder_quelle.json"), encoding="utf-8"))
+    _u = lambda x: re.sub(r'src="data:image/svg\+xml,([^"]*)"', lambda m: 'src="data:image/svg+xml,' + urllib.parse.quote(fein(urllib.parse.unquote(m[1]))) + '"', x)
+    fq = {k: _u(b) for k, b in fq.items()}
+    fq.update({(k if k.startswith("gb_") else "stk_" + k): '<img class="fimg" alt="" decoding="async" width="64" height="64" src="data:image/svg+xml,' + urllib.parse.quote(fein(b)) + '">' for k, b in STKART.items()})
+    fjs = "window.FBILD_DATA=" + json.dumps(fq, ensure_ascii=False, separators=(",", ":")) + ";"
+    open(os.path.join(out, "fischbilder.js"), "w", encoding="utf-8").write(fjs)
+    html = re.sub(r"fischbilder\.js\?v=\w+", "fischbilder.js?v=" + hashlib.sha1(fjs.encode()).hexdigest()[:8], html)
     for datei in ("CNAME",):
         quelle = os.path.join(HIER, "site", datei)
         if os.path.exists(quelle) and os.path.abspath(out) != os.path.join(HIER, "site"):
@@ -978,6 +989,9 @@ def baue(rows, out):
                     k = {"livedabei": "LIVE"}.get(m[1], m[1].upper())
                     return m[0] if k not in ERFART else m[0][:m[0].rfind(">", 0, len(m[0]) - len(m[2])) + 1] + '<img class="med" alt="" src="data:image/svg+xml;charset=utf-8,' + urllib.parse.quote(ERFART[k]) + '">'
                 txt = re.sub(r'class="e[^"]*" id="([^"]*)"><div class="ic">([^<]*)', _ic, txt)
+                from svg_fein import fein  # die eingebetteten Bilder (Lupe, Moped …) im selben feinen Stil
+                _z = iter(range(999))
+                txt = re.sub(r'(<div class="ic[^"]*">)(<svg.*?</svg>)', lambda m: m[1] + fein(m[2], f"e{next(_z)}_"), txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
                 txt = (txt.replace("/*BEW*/[]", json.dumps([r[0].lower().lstrip("@") for r in sauber], ensure_ascii=False))
                        .replace("/*GRUEND*/0", str(sum(1 for r in sauber if r[4])))
