@@ -457,7 +457,7 @@ export function macheEvents(api) {
     abstimmung: {
       titel: 'Abstimmung', icon: '🗳️', dauer: 90, moeglich: () => !api.hatProjekt() && api.offeneProjekte().length >= 2,
       start(e) { e.wahl = api.offeneProjekte().slice(0, 3).sort(() => Math.random() - .5); e.st = {};
-        return `Abstimmung! Was bauen wir als Nächstes? ${e.wahl.map((w, i) => `${i + 1} für ${w.name}`).join(', ')}.`; },
+        return `Abstimmung! Was bauen wir als Nächstes? Schreibt ${e.wahl.map((w, i) => `${i + 1} für ${w.name}`).join(', ')}.`; },
       kommentar(e, p, t) { if (/^[123]$/.test(t) && +t <= e.wahl.length) { e.st[p.id] = +t - 1; return true; } },
       anzeige: e => { const z = e.wahl.map(() => 0); Object.values(e.st).forEach(i => z[i]++); const m = Math.max(1, ...z); return { text: 'Was bauen wir? Schreib 1, 2 oder 3', balken: e.wahl.map((w, i) => ({ name: `${i + 1}  ${w.name}`, wert: z[i], max: m, farbe: ['#ffd23f', '#7fe0c8', '#ff8fb8'][i] })) }; },
       ende(e) { const z = e.wahl.map(() => 0); Object.values(e.st).forEach(i => z[i]++); const w = e.wahl[z.indexOf(Math.max(...z))]; api.projektStarten(w); return { text: `Entschieden: ${w.name}! Gebaut wird mit der Muschelkasse.`, sag: `Entschieden: Wir bauen ${w.ein || w.name}! … Mitspielen bei den Events hilft mit.`, gut: true }; },
@@ -542,7 +542,7 @@ export function macheEvents(api) {
     minderheit: {
       titel: 'Die Minderheit gewinnt', icon: '🙃', dauer: 50,
       start(e) { e.o = zufall([['sonne', 'schatten'], ['meer', 'pool'], ['eis', 'kuchen'], ['muschel', 'seestern'], ['surfen', 'segeln'], ['strand', 'berge']]); e.w = {};
-        return `Achtung, Trick-Frage! ${grossKlein(e.o[0])} oder ${e.o[1]}? Aber: Es gewinnt, wer zur kleineren Gruppe gehört!`; },
+        return `Achtung, Trick-Frage! Schreibt ${e.o[0]} oder ${e.o[1]}! Aber: Es gewinnt, wer zur kleineren Gruppe gehört!`; },
       kommentar(e, p, t) { const i = e.o.indexOf(t); if (i >= 0) { e.w[p.id] = i; return true; } },
       anzeige: e => ({ text: `Schreib „${e.o[0]}“ oder „${e.o[1]}“ – die KLEINERE Gruppe gewinnt! (${Object.keys(e.w).length} Stimmen)` }),
       ende(e) { const z = [0, 0]; Object.values(e.w).forEach(i => z[i]++); if (!z[0] && !z[1]) return { text: 'Niemand hat gewählt …' };
