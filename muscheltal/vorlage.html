@@ -197,7 +197,9 @@ section>h2{font-size:28px;margin-bottom:14px}
 /* Erkunden-Knopf wackelt, bis die ausgewählte Person ihn einmal benutzt hat */
 .walkbar .btn.wackel{animation:wackel 2.6s ease-in-out infinite}
 @keyframes wackel{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-2.2deg) scale(1.03)}70%{transform:rotate(2.2deg) scale(1.03)}74%{transform:rotate(-1.6deg) scale(1.02)}78%{transform:rotate(1.2deg)}82%{transform:rotate(0)}}
-@media (prefers-reduced-motion:reduce){.walkbar .btn.wackel{animation:none}}.walkbar .btn{display:block;width:100%;text-align:center;font-size:19px;padding:14px 10px;white-space:nowrap;overflow:hidden}
+/* 22.12.: Alle „Verknüpfen“-Knöpfe wackeln regelmäßig */
+:is(#vkx,button[data-a="verkn"],button[data-mk="verkn"],button[data-mk="sperre"],button[data-mk="claim"],#mksgo2,a[data-mk="verkn"],.vkw){animation:wackel 2.6s ease-in-out infinite}a[data-mk="verkn"]{display:inline-block}
+@media (prefers-reduced-motion:reduce){:is(#vkx,[data-a="verkn"],[data-mk="verkn"],[data-mk="sperre"],[data-mk="claim"],#mksgo2,.vkw){animation:none!important}}@media (prefers-reduced-motion:reduce){.walkbar .btn.wackel{animation:none}}.walkbar .btn{display:block;width:100%;text-align:center;font-size:19px;padding:14px 10px;white-space:nowrap;overflow:hidden}
 .walkui{position:absolute;left:12px;right:12px;bottom:14px;max-width:560px;pointer-events:none;z-index:3}.walkui[hidden]{display:none}
 .walkbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:auto}.walkbtns .chip{width:100%;font-size:16px;min-height:48px}
 .walkhint{margin:0 auto 10px;width:max-content;max-width:100%;white-space:nowrap;background:rgba(42,27,18,.85);color:#fff;border-radius:12px;padding:6px 12px;font-size:14px;font-weight:800;text-align:center;transition:opacity .6s}
