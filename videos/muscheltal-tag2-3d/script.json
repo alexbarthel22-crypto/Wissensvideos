@@ -1,0 +1,97 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 0.56
+ },
+ "title": "Muschel-Tal – Tag 2: Ihr seid ausgerastet!",
+ "notes": "22.12.: Tag 2 als 3D-Animationsfilm. Wünsche: Gym Bizeps-Bucht (@sam5961059), Job Dönerbude (@wilma.bchmn), Job Coco Bay (@buddiesmum91). Tierheim Pfotenkuss, Hinweis auf Geheimcode im letzten Video.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.036,
+   "lines": [
+    {
+     "id": "L1",
+     "tag": "[shouting] [ecstatic]",
+     "text": "STOPP! Schau dir an, was auf dieser Insel gerade passiert!"
+    },
+    {
+     "id": "L2",
+     "tag": "[shouting] [ecstatic]",
+     "text": "Hütte! Hütte! Noch eine Hütte! Alle ziehen ein – auf muscheltal.de seid ihr komplett AUSGERASTET!"
+    },
+    {
+     "id": "L3",
+     "tag": "[very excited] [fast-paced]",
+     "text": "Überall wird gerannt, geangelt und gesammelt – die ganze Insel steht KOPF!"
+    },
+    {
+     "id": "L4",
+     "tag": "[shouting] [ecstatic]",
+     "text": "Und ihr hattet wieder einige Wünsche – und ich erfülle sie! Denn IHR gestaltet Muschel-Tal!"
+    },
+    {
+     "id": "L5",
+     "tag": "[very excited] [fast-paced]",
+     "text": "Sam fragt: Kann ich ein Gym machen?"
+    },
+    {
+     "id": "L6",
+     "tag": "[shouting] [ecstatic]",
+     "text": "Na klar! Zack, zack, zack – da ist sie: die BIZEPS-BUCHT! Mitten auf dem Meer!"
+    },
+    {
+     "id": "L7",
+     "tag": "[very excited] [fast-paced]",
+     "text": "Wilma wollte in die Dönerbude: JOB BEKOMMEN!"
+    },
+    {
+     "id": "L8",
+     "tag": "[shouting] [ecstatic]",
+     "text": "*y:Buddiesmum91|Buddiesmum-einundneunzig wollte ins Coco Bay: JOB BEKOMMEN!"
+    },
+    {
+     "id": "L9",
+     "tag": "[squealing with delight] [excited]",
+     "text": "Und jetzt wird’s sooo süß! Im Tierheim Pfotenkuss warten Hunde, Katzen, Hasen, Pinguine und Capybaras auf dich!"
+    },
+    {
+     "id": "L10",
+     "tag": "[very excited] [fast-paced]",
+     "text": "Hol dir auf muscheltal.de dein eigenes Haustier! Es läuft dir überallhin nach und buddelt sogar Muschel-Taler für dich aus!"
+    },
+    {
+     "id": "L11",
+     "tag": "[whispers] [excited]",
+     "text": "Psst: Im letzten Video steckt ein Geheimcode! Gib ihn auf muscheltal.de ein – für eine Überraschung!"
+    },
+    {
+     "id": "L12",
+     "tag": "[shouting] [ecstatic]",
+     "text": "So was gibt’s auf TikTok kein zweites Mal – und jeder Tag ohne dich ist ein Vorsprung für die anderen!"
+    },
+    {
+     "id": "L13",
+     "tag": "[shouting] [ecstatic]",
+     "text": "Also: Kommentiere HÜTTE, folg mir und zieh HEUTE noch ein auf muscheltal.de! Erobere die Rangliste und werde die Nummer EINS in ganz Muschel-Tal!"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

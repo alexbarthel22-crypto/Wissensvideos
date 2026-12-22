@@ -1,0 +1,97 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+    @font-face { font-family:"Lilita One"; src:url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }
+    .ut { position:absolute; left:110px; right:150px; top:1370px; text-align:center; font:400 78px/1.14 "Lilita One",sans-serif; color:#fff; -webkit-text-stroke:12px rgba(6,24,58,.85); paint-order:stroke fill; text-shadow:0 8px 24px rgba(0,15,45,.6); opacity:0; }
+    .ut.tief { top:1500px; font-size:66px; }
+    .ut span { display:inline-block; opacity:0; }
+    .ka { position:absolute; left:0; right:0; margin:0 auto; opacity:0; } .ka img { display:block; width:100%; }
+    .nm { position:absolute; padding:12px 30px 14px; border-radius:99px; background:#fff; color:#0b2a55; font:800 38px/1 "Inter",sans-serif; box-shadow:0 8px 24px rgba(0,20,50,.35); white-space:nowrap; }
+    .st { position:absolute; display:flex; align-items:center; gap:14px; padding:14px 30px 16px; border-radius:22px; background:#17b45f; border:6px solid #fff; color:#fff; font:400 52px/1 "Lilita One",sans-serif; box-shadow:0 12px 30px rgba(0,30,20,.45); white-space:nowrap; opacity:0; } .st svg { width:48px; height:48px; }
+    #s01-sam { top:285px; width:800px; } #s01-sam .im { background:#1e1e1e; border-radius:44px; padding:16px 24px; box-shadow:0 18px 44px rgba(0,15,45,.45); } #s01-sam .nm { left:34px; bottom:-58px; } #s01-sam .st { right:-10px; bottom:-74px; }
+    #s01-wilma { top:1130px; width:830px; } #s01-wilma img,#s01-bud img { filter:drop-shadow(0 14px 26px rgba(0,15,45,.5)); } #s01-wilma .nm { left:90px; bottom:-62px; } #s01-wilma .st { right:-20px; top:-84px; }
+    #s01-bud { top:1110px; width:780px; } #s01-bud .nm { left:225px; top:42px; } #s01-bud .st { right:-30px; top:-86px; }
+    .pl { position:absolute; left:0; right:0; margin:0 auto; width:fit-content; display:flex; align-items:center; justify-content:center; border-radius:999px; background:linear-gradient(180deg,#ffe27a,#ffb52e); box-shadow:0 0 0 7px #fff,0 18px 40px rgba(0,20,50,.4); font:400 92px/1 "Lilita One",sans-serif; color:#4a2300; white-space:nowrap; padding:20px 58px 26px; opacity:0; }
+    .kl { position:absolute; left:0; right:0; text-align:center; font:400 58px/1 "Lilita One",sans-serif; color:#fff; -webkit-text-stroke:10px rgba(6,24,58,.85); paint-order:stroke fill; opacity:0; }
+    .ct { position:absolute; left:0; right:0; margin:0 auto; width:720px; height:98px; box-sizing:border-box; display:flex; align-items:center; gap:26px; padding:0 40px 0 14px; border-radius:99px; background:#fff; box-shadow:0 12px 30px rgba(0,20,50,.35); font:400 56px/1 "Lilita One",sans-serif; color:#0b2a55; opacity:0; } .ct i { flex:none; width:72px; height:72px; border-radius:50%; background:#ff4f86; color:#fff; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:46px; }
+    .cf { position:absolute; left:0; right:0; margin:0 auto; top:262px; width:640px; border-radius:28px; overflow:hidden; box-shadow:0 18px 40px rgba(0,10,40,.5); opacity:0; } .cf img { display:block; width:100%; } .cf .rl { position:absolute; border:7px solid #ffc23a; border-radius:22px; left:3.2%; width:65.5%; top:35%; bottom:14%; opacity:0; }
+    .ms { position:absolute; left:0; right:0; margin:0 auto; top:262px; width:fit-content; padding:15px 40px 19px; border-radius:99px; background:rgba(255,255,255,.95); color:#d6246e; font:400 56px/1 "Lilita One",sans-serif; box-shadow:0 10px 26px rgba(0,20,50,.32); opacity:0; }
+    .hw { position:absolute; left:0; right:0; top:424px; text-align:center; font:700 32px/1 "Inter",sans-serif; color:#fff; -webkit-text-stroke:6px rgba(6,24,58,.75); paint-order:stroke fill; opacity:0; }
+    .wb { position:absolute; inset:0; background:#fff3d8; opacity:0; }
+  </style>
+  <div id="s01-root" data-composition-id="s01" data-width="1080" data-height="1920" data-duration="68.625">
+    <div class="wb" id="s01-wb"></div>
+    <div class="kl" id="s01-k0" style="top:240px;opacity:1;font-size:70px">Hier rasten alle aus!</div>
+    <div class="pl" id="s01-h0" style="top:336px;opacity:1">muscheltal.de</div>
+    <div class="ms" id="s01-m0">muscheltal.de</div><div class="ms" id="s01-m1">muscheltal.de</div>
+    <div class="cf" id="s01-cf"><img src="assets/img/code_feld.png"><div class="rl" id="s01-rl"></div></div>
+    <div class="ka" id="s01-sam"><div class="im"><img src="assets/img/k_sam.png"></div><div class="nm">@sam5961059</div><div class="st" id="s01-samst"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Erfüllt!</div></div>
+    <div class="ka" id="s01-wilma"><img src="assets/img/k_wilma.png"><div class="nm">@wilma.bchmn</div><div class="st" id="s01-wilmast"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Job bekommen!</div></div>
+    <div class="ka" id="s01-bud"><img src="assets/img/k_buddies.png"><div class="nm">@buddiesmum91</div><div class="st" id="s01-budst"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Job bekommen!</div></div>
+    <div class="ct" id="s01-c1" style="top:230px"><i>1</i>Kommentiere „Hütte“</div>
+    <div class="ct" id="s01-c2" style="top:346px"><i>2</i>Folg mir</div>
+    <div class="ct" id="s01-c3" style="top:462px"><i>3</i>Zieh heute noch ein!</div>
+    <div class="pl" id="s01-zu" style="top:250px">muscheltal.de</div>
+    <div class="hw" id="s01-hw">3D-Filmszenen – das Spiel selbst ist in 2D</div>
+    <div class="ut" id="s01-u0"><span id="s01-u0w0">STOPP!</span> <span id="s01-u0w1">Schau</span> <span id="s01-u0w2">dir</span> <span id="s01-u0w3">an,</span> <span id="s01-u0w4">was</span> <span id="s01-u0w5">auf</span> <span id="s01-u0w6">dieser</span></div>
+<div class="ut" id="s01-u1"><span id="s01-u1w0">Insel</span> <span id="s01-u1w1">gerade</span> <span id="s01-u1w2">passiert!</span></div>
+<div class="ut" id="s01-u2"><span id="s01-u2w0">Hütte!</span> <span id="s01-u2w1">Hütte!</span></div>
+<div class="ut" id="s01-u3"><span id="s01-u3w0">Noch</span> <span id="s01-u3w1">eine</span> <span id="s01-u3w2">Hütte!</span></div>
+<div class="ut" id="s01-u4"><span id="s01-u4w0">Alle</span> <span id="s01-u4w1">ziehen</span> <span id="s01-u4w2">ein</span> <span id="s01-u4w3">–</span></div>
+<div class="ut" id="s01-u5"><span id="s01-u5w0">auf</span> <span id="s01-u5w1">muscheltal.de</span> <span id="s01-u5w2">seid</span> <span id="s01-u5w3">ihr</span> <span id="s01-u5w4">komplett</span></div>
+<div class="ut" id="s01-u6"><span id="s01-u6w0">AUSGERASTET!</span></div>
+<div class="ut" id="s01-u7"><span id="s01-u7w0">Überall</span> <span id="s01-u7w1">wird</span> <span id="s01-u7w2">gerannt,</span> <span id="s01-u7w3">geangelt</span></div>
+<div class="ut" id="s01-u8"><span id="s01-u8w0">und</span> <span id="s01-u8w1">gesammelt</span> <span id="s01-u8w2">–</span></div>
+<div class="ut" id="s01-u9"><span id="s01-u9w0">die</span> <span id="s01-u9w1">ganze</span> <span id="s01-u9w2">Insel</span> <span id="s01-u9w3">steht</span> <span id="s01-u9w4">KOPF!</span></div>
+<div class="ut" id="s01-u10"><span id="s01-u10w0">Und</span> <span id="s01-u10w1">ihr</span> <span id="s01-u10w2">hattet</span> <span id="s01-u10w3">wieder</span> <span id="s01-u10w4">einige</span> <span id="s01-u10w5">Wünsche</span></div>
+<div class="ut" id="s01-u11"><span id="s01-u11w0">–</span> <span id="s01-u11w1">und</span> <span id="s01-u11w2">ich</span> <span id="s01-u11w3">erfülle</span> <span id="s01-u11w4">sie!</span></div>
+<div class="ut" id="s01-u12"><span id="s01-u12w0">Denn</span> <span id="s01-u12w1">IHR</span> <span id="s01-u12w2">gestaltet</span> <span id="s01-u12w3">Muschel-Tal!</span></div>
+<div class="ut" id="s01-u13"><span id="s01-u13w0">Sam</span> <span id="s01-u13w1">fragt:</span> <span id="s01-u13w2">Kann</span> <span id="s01-u13w3">ich</span> <span id="s01-u13w4">ein</span> <span id="s01-u13w5">Gym</span> <span id="s01-u13w6">machen?</span></div>
+<div class="ut" id="s01-u14"><span id="s01-u14w0">Na</span> <span id="s01-u14w1">klar!</span> <span id="s01-u14w2">Zack,</span> <span id="s01-u14w3">zack,</span> <span id="s01-u14w4">zack</span> <span id="s01-u14w5">–</span></div>
+<div class="ut" id="s01-u15"><span id="s01-u15w0">da</span> <span id="s01-u15w1">ist</span> <span id="s01-u15w2">sie:</span> <span id="s01-u15w3">die</span> <span id="s01-u15w4">BIZEPS-BUCHT!</span></div>
+<div class="ut" id="s01-u16"><span id="s01-u16w0">Mitten</span> <span id="s01-u16w1">auf</span> <span id="s01-u16w2">dem</span> <span id="s01-u16w3">Meer!</span></div>
+<div class="ut tief" id="s01-u17"><span id="s01-u17w0">Wilma</span> <span id="s01-u17w1">wollte</span> <span id="s01-u17w2">in</span> <span id="s01-u17w3">die</span> <span id="s01-u17w4">Dönerbude:</span></div>
+<div class="ut tief" id="s01-u18"><span id="s01-u18w0">JOB</span> <span id="s01-u18w1">BEKOMMEN!</span></div>
+<div class="ut tief" id="s01-u19"><span id="s01-u19w0">Buddiesmum91</span> <span id="s01-u19w1">wollte</span> <span id="s01-u19w2">ins</span> <span id="s01-u19w3">Coco</span> <span id="s01-u19w4">Bay:</span></div>
+<div class="ut tief" id="s01-u20"><span id="s01-u20w0">JOB</span> <span id="s01-u20w1">BEKOMMEN!</span></div>
+<div class="ut" id="s01-u21"><span id="s01-u21w0">Und</span> <span id="s01-u21w1">jetzt</span> <span id="s01-u21w2">wird’s</span> <span id="s01-u21w3">sooo</span> <span id="s01-u21w4">süß!</span></div>
+<div class="ut" id="s01-u22"><span id="s01-u22w0">Im</span> <span id="s01-u22w1">Tierheim</span> <span id="s01-u22w2">Pfotenkuss</span> <span id="s01-u22w3">warten</span></div>
+<div class="ut" id="s01-u23"><span id="s01-u23w0">Hunde,</span> <span id="s01-u23w1">Katzen,</span> <span id="s01-u23w2">Hasen,</span> <span id="s01-u23w3">Pinguine</span></div>
+<div class="ut" id="s01-u24"><span id="s01-u24w0">und</span> <span id="s01-u24w1">Capybaras</span> <span id="s01-u24w2">auf</span> <span id="s01-u24w3">dich!</span></div>
+<div class="ut" id="s01-u25"><span id="s01-u25w0">Hol</span> <span id="s01-u25w1">dir</span> <span id="s01-u25w2">auf</span> <span id="s01-u25w3">muscheltal.de</span> <span id="s01-u25w4">dein</span></div>
+<div class="ut" id="s01-u26"><span id="s01-u26w0">eigenes</span> <span id="s01-u26w1">Haustier!</span></div>
+<div class="ut" id="s01-u27"><span id="s01-u27w0">Es</span> <span id="s01-u27w1">läuft</span> <span id="s01-u27w2">dir</span> <span id="s01-u27w3">überallhin</span> <span id="s01-u27w4">nach</span> <span id="s01-u27w5">und</span></div>
+<div class="ut" id="s01-u28"><span id="s01-u28w0">buddelt</span> <span id="s01-u28w1">sogar</span> <span id="s01-u28w2">Muschel-Taler</span> <span id="s01-u28w3">für</span> <span id="s01-u28w4">dich</span> <span id="s01-u28w5">aus!</span></div>
+<div class="ut" id="s01-u29"><span id="s01-u29w0">Psst:</span> <span id="s01-u29w1">Im</span> <span id="s01-u29w2">letzten</span> <span id="s01-u29w3">Video</span> <span id="s01-u29w4">steckt</span></div>
+<div class="ut" id="s01-u30"><span id="s01-u30w0">ein</span> <span id="s01-u30w1">Geheimcode!</span></div>
+<div class="ut" id="s01-u31"><span id="s01-u31w0">Gib</span> <span id="s01-u31w1">ihn</span> <span id="s01-u31w2">auf</span> <span id="s01-u31w3">muscheltal.de</span> <span id="s01-u31w4">ein</span></div>
+<div class="ut" id="s01-u32"><span id="s01-u32w0">–</span> <span id="s01-u32w1">für</span> <span id="s01-u32w2">eine</span> <span id="s01-u32w3">Überraschung!</span></div>
+<div class="ut" id="s01-u33"><span id="s01-u33w0">So</span> <span id="s01-u33w1">was</span> <span id="s01-u33w2">gibt’s</span> <span id="s01-u33w3">auf</span> <span id="s01-u33w4">TikTok</span> <span id="s01-u33w5">kein</span></div>
+<div class="ut" id="s01-u34"><span id="s01-u34w0">zweites</span> <span id="s01-u34w1">Mal</span> <span id="s01-u34w2">–</span></div>
+<div class="ut" id="s01-u35"><span id="s01-u35w0">und</span> <span id="s01-u35w1">jeder</span> <span id="s01-u35w2">Tag</span> <span id="s01-u35w3">ohne</span> <span id="s01-u35w4">dich</span> <span id="s01-u35w5">ist</span> <span id="s01-u35w6">ein</span></div>
+<div class="ut" id="s01-u36"><span id="s01-u36w0">Vorsprung</span> <span id="s01-u36w1">für</span> <span id="s01-u36w2">die</span> <span id="s01-u36w3">anderen!</span></div>
+<div class="ut" id="s01-u37"><span id="s01-u37w0">Also:</span> <span id="s01-u37w1">Kommentiere</span> <span id="s01-u37w2">HÜTTE,</span> <span id="s01-u37w3">folg</span></div>
+<div class="ut" id="s01-u38"><span id="s01-u38w0">mir</span> <span id="s01-u38w1">und</span> <span id="s01-u38w2">zieh</span> <span id="s01-u38w3">HEUTE</span> <span id="s01-u38w4">noch</span> <span id="s01-u38w5">ein</span> <span id="s01-u38w6">auf</span></div>
+<div class="ut" id="s01-u39"><span id="s01-u39w0">muscheltal.de!</span></div>
+<div class="ut" id="s01-u40"><span id="s01-u40w0">Erobere</span> <span id="s01-u40w1">die</span> <span id="s01-u40w2">Rangliste</span> <span id="s01-u40w3">und</span> <span id="s01-u40w4">werde</span></div>
+<div class="ut" id="s01-u41"><span id="s01-u41w0">die</span> <span id="s01-u41w1">Nummer</span> <span id="s01-u41w2">EINS</span> <span id="s01-u41w3">in</span> <span id="s01-u41w4">ganz</span> <span id="s01-u41w5">Muschel-Tal!</span></div>
+
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true }), J = [[0, [0.0, 0.54, 0.82, 0.92, 1.16, 1.24, 1.42], 1.54], [1, [1.6, 2.02, 2.22], 3.05], [2, [3.2, 3.9], 4.7], [3, [4.76, 5.02, 5.2], 5.84], [4, [5.9, 6.1, 6.36, 6.86], 6.82], [5, [6.88, 7.0, 8.06, 8.56, 8.78], 9.42], [6, [9.48], 11.101], [7, [11.161, 11.482, 11.589, 12.143], 12.351], [8, [12.411, 12.536, 13.054], 12.994], [9, [13.054, 13.179, 13.464, 13.964, 14.232], 14.904], [10, [14.964, 15.071, 15.232, 15.554, 15.714, 16.161], 16.815], [11, [16.875, 16.875, 17.018, 17.321, 17.821], 18.119], [12, [18.179, 18.339, 18.696, 19.482], 20.511], [13, [20.571, 20.786, 21.286, 21.446, 21.554, 21.679, 21.857], 22.369], [14, [22.429, 22.661, 23.054, 23.643, 23.893, 24.214], 24.154], [15, [24.214, 24.268, 24.482, 24.696, 24.964], 25.904], [16, [25.964, 26.571, 26.911, 27.125], 27.369], [17, [27.429, 28.214, 28.411, 28.571, 28.661], 29.083], [18, [29.143, 29.714], 30.101], [19, [30.161, 31.125, 31.429, 31.679, 31.893], 32.172], [20, [32.232, 32.661], 33.529], [21, [33.589, 34.107, 34.339, 34.585, 35.054], 35.761], [22, [35.821, 36.143, 36.662, 37.429], 37.69], [23, [37.75, 38.196, 38.786, 39.286], 39.886], [24, [39.946, 40.357, 41.196, 41.375], 41.511], [25, [41.571, 42.054, 42.304, 42.536, 43.357], 43.565], [26, [43.625, 44.071], 44.494], [27, [44.554, 44.821, 44.998, 45.143, 45.607, 46.054], 45.994], [28, [46.054, 46.393, 46.589, 47.286, 47.464, 47.571], 47.754], [29, [47.814, 48.071, 48.429, 48.679, 49.107], 49.422], [30, [49.482, 49.679], 50.422], [31, [50.482, 50.589, 50.75, 50.946, 52.357], 52.583], [32, [52.643, 52.643, 52.821, 53.054], 53.851], [33, [53.911, 54.071, 54.25, 54.5, 54.571, 54.768], 55.172], [34, [55.232, 55.732, 56.25], 56.19], [35, [56.25, 56.286, 56.482, 56.857, 57.036, 57.268, 57.482], 57.619], [36, [57.679, 58.214, 58.357, 58.464], 59.029], [37, [59.089, 59.375, 60.0, 60.536], 60.708], [38, [60.768, 60.893, 61.179, 61.5, 61.714, 61.911, 62.125], 62.315], [39, [62.375], 63.708], [40, [63.768, 64.161, 64.286, 64.875, 64.982], 65.226], [41, [65.286, 65.393, 65.618, 65.982, 66.286, 66.625], 67.939]], Z = {"sam": [20.521, 24.964, 26.45], "wilma": [27.379, 29.143, 30.22], "bud": [30.141, 32.232, 33.262]}, K = [["c1", 59.375], ["c2", 60.536], ["c3", 61.179]], G2 = 63.708, $ = s => "#s01-" + s;
+      J.forEach(([k, w, e]) => { tl.set($("u" + k), { opacity: 1 }, Math.max(0, w[0] - .05)); tl.set($("u" + k), { opacity: 0 }, e); w.forEach((t, i) => tl.fromTo($("u" + k + "w" + i), { opacity: 0, y: 26, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .2, ease: "back.out(2)", immediateRender: false }, Math.max(0, t - .05))); });
+      const pop = (id, t, d = .35) => tl.fromTo($(id), { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.9)", immediateRender: false }, t);
+      tl.fromTo($("h0"), { scale: 1 }, { scale: 1.06, duration: .22, yoyo: true, repeat: 39, ease: "sine.inOut", immediateRender: false }, .1);
+      tl.to([$("h0"), $("k0")], { opacity: 0, y: -60, duration: .25 }, 9.108);
+      Object.entries(Z).forEach(([k, [a, b, c]]) => { pop(k, a); tl.fromTo($(k + "st"), { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: .28, ease: "power3.in", immediateRender: false }, b - .2); tl.set($(k), { opacity: 0 }, c); });
+      [[42.456, 45.35], [56.186, 59.125]].forEach(([a, b], i) => { pop("m" + i, a, .3); tl.to($("m" + i), { opacity: 0, y: -40, duration: .2 }, b); });
+      tl.fromTo($("cf"), { opacity: 0, y: -50, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .35, ease: "back.out(1.6)", immediateRender: false }, 50.382); tl.fromTo($("rl"), { opacity: 0 }, { opacity: 1, duration: .22, yoyo: true, repeat: 7, immediateRender: false }, 50.882); tl.to($("cf"), { opacity: 0, y: -50, duration: .2 }, 52.808);
+      K.forEach(([k, t]) => pop(k, t - .08, .3)); tl.to([$("c1"), $("c2"), $("c3")], { opacity: 0, duration: .15 }, G2 - .15);
+      tl.fromTo($("wb"), { opacity: .5 }, { opacity: 0, duration: .5, immediateRender: false }, 22.375);
+      pop("zu", G2 + .5, .4); tl.fromTo($("zu"), { scale: 1 }, { scale: 1.05, duration: .35, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, G2 + 1); tl.fromTo($("hw"), { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, G2 + .8);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
