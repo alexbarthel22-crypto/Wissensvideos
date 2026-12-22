@@ -992,6 +992,8 @@ def baue(rows, out):
     _u = lambda x: re.sub(r'src="data:image/svg\+xml,([^"]*)"', lambda m: 'src="data:image/svg+xml,' + urllib.parse.quote(fein(urllib.parse.unquote(m[1]))) + '"', x)
     fq = {k: _u(b) for k, b in fq.items()}
     fq.update({(k if k.startswith("gb_") else "stk_" + k): '<img class="fimg" alt="" decoding="async" width="64" height="64" src="data:image/svg+xml,' + urllib.parse.quote(fein(b)) + '">' for k, b in STKART.items()})
+    for _n in ("SCOOT_SVG", "LUPE_SVG"):  # kleine Abzeichen im Programmcode ebenfalls fein
+        html = re.sub(r"(const " + _n + r"=')(<svg.*?</svg>)(')", lambda m: m[1] + fein(m[2], pre=_n[:2].lower() + "z") + m[3], html, count=1, flags=re.S)
     fjs = "window.FBILD_DATA=" + json.dumps(fq, ensure_ascii=False, separators=(",", ":")) + ";"
     open(os.path.join(out, "fischbilder.js"), "w", encoding="utf-8").write(fjs)
     html = re.sub(r"fischbilder\.js\?v=\w+", "fischbilder.js?v=" + hashlib.sha1(fjs.encode()).hexdigest()[:8], html)
