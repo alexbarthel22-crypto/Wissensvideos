@@ -121,8 +121,7 @@ krabbe = (c, x, y, t) => setze(c, 'd/krabbe' + (t / 130 | 0) % 4, x, y + 6, 17);
 boot = (c, x, y) => setze(c, 'd/segel_rot', x, y, 28);
 
 // ---------- Muschelplatz ----------
-platzZeichnen = t => {
-  if (!grundDa || !sichtbar(IX, IY, PLATZ_R + 30)) return;
+const platzBild = () => {
   if (!PLATZ_CV) {
     const n = Math.ceil(PLATZ_RAND * 2 * PLATZ_Q); PLATZ_CV = document.createElement('canvas'); PLATZ_CV.width = PLATZ_CV.height = n;
     const c = PLATZ_CV.getContext('2d'); c.setTransform(PLATZ_Q, 0, 0, PLATZ_Q, (PLATZ_RAND - IX) * PLATZ_Q, (PLATZ_RAND - IY) * PLATZ_Q);
@@ -135,7 +134,12 @@ platzZeichnen = t => {
     const D = []; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + Math.PI / 8, x = IX + Math.cos(a) * (R - 26), y = IY + Math.sin(a) * (R - 26); D.push([y, () => { setze(c, 'd/busch', x, y + 4, 40); setze(c, 'd/blumen', x + 2, y + 9, 17); }]); const a2 = i / 8 * 6.283, lx = IX + Math.cos(a2) * (R - 22), ly = IY + Math.sin(a2) * (R - 22); D.push([ly, () => setze(c, 'd/laterne', lx, ly, 22)]); if (i % 2) D.push([y + 1, () => setze(c, 'd/bank', IX + Math.cos(a) * (R - 58), IY + Math.sin(a) * (R - 58), 22)]); }
     D.sort((a, b) => a[0] - b[0]).forEach(d => d[1]());
   }
-  ausschnitt(PLATZ_CV, { x: IX - PLATZ_RAND, y: IY - PLATZ_RAND, w: PLATZ_RAND * 2, h: PLATZ_RAND * 2 });
+  return PLATZ_CV;
+};
+platzZeichnen = t => {
+  if (!grundDa || !sichtbar(IX, IY, PLATZ_R + 30)) return;
+  const da = PLATZ_CV; platzBild(); if (!da) KACHELN.clear();
+  if (!bodenFertig || !da) ausschnitt(PLATZ_CV, { x: IX - PLATZ_RAND, y: IY - PLATZ_RAND, w: PLATZ_RAND * 2, h: PLATZ_RAND * 2 });   // sonst steckt der Platz schon in den Bodenkacheln
   setze(X, 'd/brunnen' + (t / 110 | 0) % 8, IX, IY + 16, 54) || setze(X, 'd/brunnen0', IX, IY + 16, 54);
 };
 
@@ -149,13 +153,26 @@ function gartenBild(art, gross) {
   D.sort((a, b) => a[0] - b[0]).forEach(d => d[1]()); return GARTEN[key] = { cv, w, h };
 }
 let BELEGT = { n: 0, s: new Set(), g: new Set() };
-function gaertenZeichnen() {
+function belegtPruefen() {
   if (kachelBild - BELEGT.n > 25 || !BELEGT.n) { const g = new Set(Object.values(S.villen || {})); for (let i = 0; i <= (S.fertig || []).length; i++) g.add(gebNr(i)); BELEGT = { n: kachelBild || 1, s: new Set(S.spieler.filter(p => S.villen?.[p.id] == null).map(p => p.platz)), g }; }
+}
+function gaertenZeichnen() {
   const mal = (pl, i, gross) => { if (!sichtbar(pl.x, pl.y - 20, gross ? 105 : 50)) return; const b = gartenBild(i * 7 % 8, gross); X.drawImage(b.cv, pl.x - b.w / 2, pl.y - b.h + 4, b.w, b.h); };
   for (let i = 0; i < ANZAHL; i++) if (!BELEGT.s.has(i)) mal(PLAETZE[i], i, false);
   GEB_PLAETZE.forEach((pl, i) => { if (pl.m <= K && !BELEGT.g.has(i)) mal(pl, i, true); });
 }
-const platzNur = platzZeichnen; platzZeichnen = t => { platzNur(t); if (grundDa && BASIS && bildVon('d/baum') && cam.z > .9) gaertenZeichnen(); };
+const platzNur = platzZeichnen; platzZeichnen = t => { platzNur(t); if (grundDa && BASIS && bildVon('d/baum') && cam.z > .9) { belegtPruefen(); if (!bodenFertig) gaertenZeichnen(); } };
+// Brunnenplatz und Gärten der freien Grundstücke werden gleich in die Bodenkacheln gemalt – kostet pro Bild nichts mehr.
+// bodenSig: welche Grundstücke auf der Kachel frei sind. Ändert sich das, wird nur diese Kachel im Leerlauf erneuert.
+const kachelGaerten = (x0, y0) => { const x1 = x0 + KACHEL_W, y1 = y0 + KACHEL_W, o = [], nimm = (pl, i, gross) => { const w = gross ? 100 : 45, h = gross ? 130 : 88; if (pl.x + w > x0 && pl.x - w < x1 && pl.y + 4 > y0 && pl.y - h + 4 < y1) o.push([pl, i, gross]); };
+  for (let i = 0; i < ANZAHL; i++) if (!BELEGT.s.has(i)) nimm(PLAETZE[i], i, false); GEB_PLAETZE.forEach((pl, i) => { if (pl.m <= K && !BELEGT.g.has(i)) nimm(pl, i, true); }); return o; };
+let SIGS = { n: -1, m: new Map() };
+window.bodenSig = (x0, y0) => { if (!grundDa || !bildVon('d/baum')) return ''; if (!BELEGT.n) belegtPruefen(); if (SIGS.n !== BELEGT.n) SIGS = { n: BELEGT.n, m: new Map() }; const k = x0 + ',' + y0; let s = SIGS.m.get(k); if (s == null) SIGS.m.set(k, s = 'g' + kachelGaerten(x0, y0).map(g => (g[2] ? 'b' : '') + g[1]).join()); return s; };
+window.bodenDazu = (b, x0, y0) => {
+  if (!grundDa || !bildVon('d/baum')) return; if (!BELEGT.n) belegtPruefen();
+  if (x0 < IX + PLATZ_RAND && x0 + KACHEL_W > IX - PLATZ_RAND && y0 < IY + PLATZ_RAND && y0 + KACHEL_W > IY - PLATZ_RAND) b.drawImage(platzBild(), IX - PLATZ_RAND, IY - PLATZ_RAND, PLATZ_RAND * 2, PLATZ_RAND * 2);
+  kachelGaerten(x0, y0).forEach(([pl, i, gross]) => { const g = gartenBild(i * 7 % 8, gross); b.drawImage(g.cv, pl.x - g.w / 2, pl.y - g.h + 4, g.w, g.h); });
+};
 
 // ---------- Häuser ----------
 const GEFAERBT = new Map();                                       // fertig gestrichene Häuser (Stufe + Farbe), höchstens 130
@@ -164,15 +181,45 @@ function hausBild(st, farbe) {
   const key = st + farbe, da = GEFAERBT.get(key); if (da) { da.z = kachelBild; return da.cv; }
   const n = 'h/' + String(st).padStart(3, '0'), m = MASSE[n], b = m && bildVon(n); if (!b) return null;
   const w = m[0], h = m[1], cv = document.createElement('canvas'), f = document.createElement('canvas'); cv.width = f.width = w; cv.height = f.height = h;
+  if (farbe.endsWith('!')) { streichen(cv, b, w, h, farbe.slice(0, -1)); return merken(key, cv); }
   const g = f.getContext('2d'); g.drawImage(b, w, 0, w, h, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = hell(farbe); g.fillRect(0, 0, w, h);
   const c = cv.getContext('2d'); c.drawImage(b, 0, 0, w, h, 0, 0, w, h); c.globalCompositeOperation = 'multiply'; c.drawImage(f, 0, 0);
-  GEFAERBT.set(key, { cv, z: kachelBild }); if (GEFAERBT.size > 130) { let alt = null; for (const [k, v] of GEFAERBT) if (!alt || v.z < alt[1]) alt = [k, v.z]; GEFAERBT.delete(alt[0]); }
-  return cv;
+  return merken(key, cv);
+}
+function merken(key, cv) { GEFAERBT.set(key, { cv, z: kachelBild }); if (GEFAERBT.size > 130) { let alt = null; for (const [k, v] of GEFAERBT) if (!alt || v.z < alt[1]) alt = [k, v.z]; GEFAERBT.delete(alt[0]); } return cv; }
+// Selbst gewählte Farbe („blau“ im Chat): Wände hell, Dach und Stoffe kräftig in der Farbe – man sieht sofort, was sich geändert hat. Einmal je Haus gerechnet.
+function streichen(cv, b, w, h, farbe) {
+  cv.width = w; cv.height = h; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(b, 0, 0, w, h, 0, 0, w, h);
+  const d = c.getImageData(0, 0, w, h), q = d.data, n = parseInt(farbe.slice(1), 16), F = [n >> 16 & 255, n >> 8 & 255, n & 255], H = F.map(v => v + (255 - v) * .42), hist = new Float32Array(36);
+  const farbton = (r, g, b, mx, mn) => { const s = mx - mn; return ((mx === r ? (g - b) / s : mx === g ? 2 + (b - r) / s : 4 + (r - g) / s) * 60 + 360) % 360; };
+  c.clearRect(0, 0, w, h); c.drawImage(b, w, 0, w, h, 0, 0, w, h); const M = c.getImageData(0, 0, w, h).data;
+  const frei = (t, s) => !(t > 65 && t < 196) && !(t > 18 && t < 58 && s < .8);          // Pflanzen, Wasser, Holz und Stroh bleiben, wie sie sind
+  for (let i = 0; i < q.length; i += 16) { if (q[i + 3] < 200) continue; const mx = Math.max(q[i], q[i + 1], q[i + 2]), mn = Math.min(q[i], q[i + 1], q[i + 2]), s = (mx - mn) / (mx || 1); if (s < .4 || mx < 60) continue; const t = farbton(q[i], q[i + 1], q[i + 2], mx, mn); if (frei(t, s)) hist[t / 10 | 0] += s; }
+  let top = 0, wert = 0; for (let k = 0; k < 36; k++) { const v = hist[(k + 35) % 36] + hist[k] + hist[(k + 1) % 36]; if (v > wert) { wert = v; top = k * 10 + 5; } }
+  for (let i = 0; i < q.length; i += 4) {
+    if (q[i + 3] < 120) continue; const mx = Math.max(q[i], q[i + 1], q[i + 2]), mn = Math.min(q[i], q[i + 1], q[i + 2]), s = (mx - mn) / (mx || 1);
+    if (M[i + 3] > 128 && s >= .16) { const l = Math.min(1.2, mx / 190); for (let k = 0; k < 3; k++) q[i + k] = F[k] * l; }
+    else if (s < .16 && mx > 120) { for (let k = 0; k < 3; k++) q[i + k] = q[i + k] * H[k] / 255; }
+    else if (s > .32 && mx > 40) { const t = farbton(q[i], q[i + 1], q[i + 2], mx, mn), ab = Math.abs((t - top + 540) % 360 - 180); if (ab < 30 && frei(t, s)) { const l = Math.min(1.25, mx / 205), glanz = Math.max(0, .5 - s) * 160; for (let k = 0; k < 3; k++) q[i + k] = F[k] * l + glanz; } }
+  }
+  c.putImageData(d, 0, 0);
 }
 // Größe so, dass das Haus auf sein Grundstück passt
 const HAUS_U = (pl, st = 0) => { const m = MASSE['h/' + String(bauStufe(st)).padStart(3, '0')], u = pl.insel ? 45 : pl.gross ? 45 : 34; if (!m) return u; const b = pl.insel ? 130 : pl.gross ? 150 : 84, h = pl.insel ? 150 : pl.gross ? 160 : 98; return Math.min(u, b * m[4] / m[0], h * m[4] / m[3]); };
+const KLEIN = new Map();                                          // Häuser fertig verkleinert auf Bildschirmgröße, höchstens 160
+function hausKlein(st, f, m, k) {
+  const fk = k * NAH * Q0, w = Math.max(1, Math.round(m[0] * fk)), key = st + f + '|' + w, da = KLEIN.get(key); if (da) { da.z = kachelBild; return da.cv; }
+  const roh = hausBild(st, f); if (!roh || fk >= 1) return roh;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.max(1, Math.round(m[1] * fk)); const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(roh, 0, 0, cv.width, cv.height);
+  KLEIN.set(key, { cv, z: kachelBild }); GEFAERBT.delete(st + f); if (KLEIN.size > 160) { let alt = null; for (const [q, v] of KLEIN) if (!alt || v.z < alt[1]) alt = [q, v.z]; KLEIN.delete(alt[0]); }
+  return cv;
+}
 function hausSetzen(c, st, f, u) {                                // zeichnet Stufe st mit Fußpunkt (0,0); liefert die Höhe in Welt-Einheiten
-  const m = MASSE['h/' + String(st).padStart(3, '0')]; if (!m) return 0; const cv = hausBild(st, f), k = u / m[4]; if (cv) c.drawImage(cv, -m[2] * k, -m[3] * k, m[0] * k, m[1] * k); return cv ? m[3] * k : -1;
+  const m = MASSE['h/' + String(st).padStart(3, '0')]; if (!m) return 0; const k = u / m[4], cv = hausKlein(st, f, m, k); if (!cv) return -1;
+  if (c === X && Math.abs(cam.z - NAH) < .004) {                    // Nah-Kamera: Bildpunkt auf Bildpunkt (scharf und schnell)
+    const T = c.getTransform(); if (Math.abs(T.a - NAH * Q0) < .02 && Math.abs(T.d - T.a) < .001) { const x = Math.round(T.e - m[2] * k * T.a), y = Math.round(T.f - m[3] * k * T.d); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cv, x, y); c.setTransform(T); return m[3] * k; }
+  }
+  c.drawImage(cv, -m[2] * k, -m[3] * k, m[0] * k, m[1] * k); return m[3] * k;
 }
 const hausHoehe = (st, u) => { const m = MASSE['h/' + String(Math.min(DORF - 1, st)).padStart(3, '0')]; return m ? m[3] * u / m[4] : 60; };
 // Auf der eigenen Insel wechselt mit jeder Stufe auch das Schloss
@@ -182,7 +229,7 @@ haus = (p, pl, t, roh) => {
   const sa = roh ? null : streich[p.id], sq = sa ? (t - sa.t) / STREICH_MS : 2;
   if (sa && sq >= 0 && sq < 1) return hausGestrichen(p, pl, t, sa, sq);
   if (sa && sq >= 1.3) delete streich[p.id];
-  const c = X, f = (sa && sq < 0 ? sa.alt : null) || p.farbe || FARBEN[p.platz % FARBEN.length], u = HAUS_U(pl, p.stufe), a = p.anbauten || [], st = bauStufe(p.stufe);
+  const c = X, fw = sa && sq < 0 ? sa.alt : p.farbe, f = fw ? fw + '!' : FARBEN[p.platz % FARBEN.length], u = HAUS_U(pl, p.stufe), a = p.anbauten || [], st = bauStufe(p.stufe);
   if (pl.insel) inselGrund(p, pl, t);
   const seit = pop[p.id] ? t - pop[p.id] : 9999, hops = seit < 700 ? 1 + Math.sin(seit / 700 * Math.PI) * .16 : 1, fy = pl.y - (pl.gross ? 24 : 9);
   if (a.includes('palme') && !pl.insel) palme(X, pl.x - pl.w * .40, fy - 6, pl.gross ? .62 : .44, t + p.platz * 500);
@@ -416,10 +463,16 @@ willkommenPopup = (b, age, k) => {
   const tx = -w / 2 + 182, tw = w - 222; text('Neu in Muschel-Tal!', tx, -52, 30, GELB, 'left', 900, tw); text(b.name, tx, 0, 48, '#fff', 'left', 900, tw); text('ist eingezogen – vielen Dank!', tx, 50, 27, '#fff', 'left', 800, tw);
   [[w / 2 - 24, -h / 2 + 10, 62, .3], [-w / 2 + 20, h / 2 - 12, 48, -.5]].forEach(([x, y, g, d]) => mittig(X, 'd/muschel', x, y, g, d)); X.restore();
 };
+window.schubPopup = (b, age, k) => {
+  const pop = 1 + (age < .5 ? Math.sin(age / .5 * Math.PI) * .1 : Math.sin(age * 5) * .012), w = SB, h = 200, ix = -w / 2 + 100;
+  X.save(); X.globalAlpha = k; X.translate(540, KOPF_UNTEN + 230); X.scale((.8 + .2 * k) * pop, (.8 + .2 * k) * pop); teil('t_gelb', -w / 2, -h / 2, w, h); knopf('weiss', ix, -2, 146); symbol('🔨', ix, -4 + Math.sin(age * 14) * 4, 92);
+  const tx = -w / 2 + 190, tw = w - 225; text('Riesiger Bauschub!', tx, -54, 40, '#b3245a', 'left', 900, tw); text(b.name, tx, 2, 48, INK, 'left', 900, tw); text(`${b.plus > 1 ? `+${b.plus} Stufen` : 'Eine Stufe höher'}: ${b.haus}`, tx, 54, 28, INK, 'left', 800, tw);
+  [[w / 2 - 24, -h / 2 + 10, 66, .3], [-w / 2 + 20, h / 2 - 12, 50, -.5]].forEach(([x, y, g, d]) => mittig(X, 'd/muschel', x, y, g, d)); X.restore();
+};
 // Namensschilder: je Name einmal vorgezeichnet, pro Bild nur eingesetzt
 const NAMEN = new Map();
 function namenBild(key, w, h, mal) { let s = NAMEN.get(key); if (s) { NAMEN.delete(key); NAMEN.set(key, s); return s; } if (!bildVon('u/n_weiss') || !bildVon('u/n_gold') || !bildVon('u/k_dunkel')) return null; const R0 = 12, cv = document.createElement('canvas'); cv.width = Math.ceil((w + 2 * R0) * Q0); cv.height = Math.ceil((h + 2 * R0) * Q0); const e = X; X = cv.getContext('2d'); X.setTransform(Q0, 0, 0, Q0, R0 * Q0, R0 * Q0); mal(); X = e; s = { cv, w: cv.width / Q0, h: cv.height / Q0 }; NAMEN.set(key, s); if (NAMEN.size > 160) NAMEN.delete(NAMEN.keys().next().value); return s; }
-window.tafelnLeeren = () => { SATZ.clear(); NAMEN.clear(); };
+window.tafelnLeeren = () => { KLEIN.clear(); SATZ.clear(); NAMEN.clear(); };
 const setzeSchild = (s, x, y) => { if (s) X.drawImage(s.cv, Math.round((x - 12) * Q0) / Q0, Math.round((y - 12) * Q0) / Q0, s.w, s.h); };
 schilderZeichnen = t => {
   X.setTransform(Q0, 0, 0, Q0, 0, 0); const liste = SCHILDER.splice(0);
@@ -452,10 +505,10 @@ function boxText(t) {
   return { seite: Math.floor(t / 9000) % 4 };
 }
 const TAFEL = [
-  ['So spielst du mit', [['🏠', 'Schreib „Haus“ = dabei!'], ['🔨', 'Öfter „Haus“ = es wächst'], ['❤️', 'Herzen = es wächst mit']]],
+  ['So spielst du mit', [['🏠', 'Schreib „Haus“ = dabei!'], ['🔨', 'Öfter „Haus“ = es wächst'], ['🏆', 'Events = Muscheln fürs Haus']]],
   [['🏠', 'Schreib „Haus“', 'Jedes Mal wächst dein Haus!']],
   ['Das geht auch', [['🎨', 'Schreib eine Farbe'], ['🏊', 'Schreib „Pool“ oder „Garten“'], ['📍', 'Frag „Wo ist mein Haus?“']]],
-  [['❤️', 'Jedes Herz', 'lässt dein Haus wachsen!']],
+  ['Zusammen bauen', [['🐚', 'Mitspielen füllt die Kasse'], ['🏗️', 'Kasse zahlt neue Gebäude'], ['💼', 'Neues Gebäude = neuer Job']]],
 ];
 function boxZeichnen(t) {
   const b = BOX, i = boxText(t);
@@ -540,7 +593,8 @@ nachtZeichnen = t => {
   LICHTER.forEach(l => { if (sichtbar(l.x, l.y, 40)) { X.globalAlpha = .85 * a; X.drawImage(GLUT, l.x - 34, l.y - 34, 68, 68); } });
   if (sichtbar(IX, IY, PLATZ_R)) { X.globalAlpha = .75 * a; for (let i = 0; i < 8; i++) { const w = i / 8 * 6.283; X.drawImage(GLUT, IX + Math.cos(w) * (PLATZ_R - 22) - 32, IY + Math.sin(w) * (PLATZ_R - 22) - 56, 64, 64); } X.globalAlpha = .5 * a * fl; X.drawImage(GLUT, IX - 110, IY - 110, 220, 220); }
   S.spieler.forEach(p => { const pl = platzVon(p); if (!pl || !sichtbar(pl.x, pl.y, 60)) return; const h = hausHoehe(bauStufe(p.stufe), HAUS_U(pl, p.stufe)), g = p.stufe < 8 ? 40 : Math.min(130, h * .95); X.globalAlpha = .62 * a * (p.stufe < 8 ? fl : 1); X.drawImage(GLUT, pl.x - g / 2, pl.y - 9 - h * .38 - g / 2, g, g); });
-  (S.fertig || []).forEach((_, i) => { const pl = GP(i); if (pl && sichtbar(pl.x, pl.y, 120)) { X.globalAlpha = .5 * a; X.drawImage(GLUT, pl.x - 75, pl.y - 110, 150, 150); } }); X.restore();
+  (S.fertig || []).forEach((_, i) => { const pl = GP(i); if (pl && sichtbar(pl.x, pl.y, 120)) { X.globalAlpha = .5 * a; X.drawImage(GLUT, pl.x - 75, pl.y - 110, 150, 150); } });
+  X.restore();
 };
 
 // ---------- Events auf der Insel ----------
@@ -647,7 +701,7 @@ strSchildBild = (name, senk) => {
 hausGestrichen = (p, pl, t, sa, q) => {
   if (cam.z >= 1.15) SCHILDER.push({ p, pl }); const e = q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2, br = HAUS_U(pl, p.stufe) * 1.7, kante = pl.x - br + br * 2 * e, h = hausHoehe(bauStufe(p.stufe), HAUS_U(pl, p.stufe));
   const teil = (x, farbe) => { X.save(); X.beginPath(); X.rect(x, pl.y - 260, 400, 420); X.clip(); haus({ ...p, farbe }, pl, t, true); X.restore(); };
-  teil(kante, sa.alt || FARBEN[p.platz % FARBEN.length]); teil(kante - 400, sa.neu); setze(X, 'd/farbrolle', kante, pl.y - h * .4 + Math.sin(t * .02) * h * .3 + 14, 20);
+  teil(kante, sa.alt || null); teil(kante - 400, sa.neu); setze(X, 'd/farbrolle', kante, pl.y - h * .4 + Math.sin(t * .02) * h * .3 + 14, 20);
   if (Math.random() < .35 && fx.length < 400) fx.push({ x: kante, y: pl.y - h * .4, vx: (Math.random() - .5) * 2.5, vy: -1 - Math.random() * 2, t: performance.now(), punkt: sa.neu, s: 2 + Math.random() * 2.5 });
 };
 // Glücksrad und Symbolkarten nutzen dieselben Farben, nur weicher

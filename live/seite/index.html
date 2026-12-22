@@ -330,10 +330,9 @@ function ereignis(e) {
     case 'aufgabeEnde': banner.push({ t: 0, oben: e.gut ? '✅ Mini-Aufgabe geschafft!' : '⏱ Mini-Aufgabe vorbei', unten: e.text, farbe: e.gut ? '#2fb3a0' : '#8a5a2b' }); if (e.gut) MOMENTE.push({ art: 'konfetti', t: jetzt }); break;
     case 'erstLiken': banner.push({ t: 0, oben: `❤️ ${e.name}`, unten: e.art === 'farbe' ? 'Schreib etwas im Chat – dann bekommst du ein Haus!' : 'Schreib etwas im Chat – dann bekommst du ein Haus!', farbe: PINK }); break;
     case 'farbe': {                                                // Haus wird animiert neu gestrichen (Farbrolle von links nach rechts)
-      streich[e.id] = { t: jetzt + 600, alt: e.alt, neu: e.neu };
-      banner.push({ t: 0, oben: `🎨 ${e.name || ''}`, unten: `streicht das Haus ${e.wort || 'neu'}!`, farbe: e.neu || PINK });
-      const zeig = () => { const q = sp(e.id), qp = q && platzVon(q); if (qp) fokus(qp, STREICH_MS + 1500); return !!qp; };
-      if (!zeig()) setTimeout(zeig, 1300);
+      const da = streich[e.id], wartet = da && da.t > jetzt, vor = wartet ? da.alt : e.alt || null;
+      streich[e.id] = { t: jetzt + 60000, alt: vor, neu: e.neu, wort: e.wort };                // alte Farbe bleibt, bis die Kamera da ist
+      anmelden({ id: e.id, art: 'farbe', rang: 0, geduld: 20000, ms: STREICH_MS + 2500, start: z => { const f = streich[e.id]; if (!f) return; f.t = z + 400; setTimeout(() => { const l = banner.findIndex(b => b.streichId === e.id); if (l >= 0) return; banner.unshift({ t: 0, streichId: e.id, dauer: 4, oben: `🎨 ${e.name || ''}`, unten: `streicht das Haus ${f.wort || 'neu'}!`, farbe: f.neu || PINK }); }, Math.max(0, z - performance.now())); } });
       break;
     }
     case 'geschenk': if (pl) {                                       // Feier am Haus des Spenders: je wertvoller, desto größer
@@ -341,6 +340,14 @@ function ereignis(e) {
       if (e.diamanten >= 20) { fokus(pl, 6000, true); setTimeout(() => hausFeuerwerk(pl, Math.min(20, 4 + Math.round(Math.log2(e.diamanten) * 2))), 600); }
       if (e.diamanten >= 200) setTimeout(() => { funken(pl, '🎉', 30); hausFeuerwerk(pl, 20); }, 2600);
     } break;
+    case 'schub': {                                                // Bauschub: Kamera fährt hin, dann wächst das Haus mit Gerüst, Feuerwerk und Konfetti
+      const l = bau[e.id]; bau[e.id] = { t: jetzt + 60000, alt: l ? l.alt : e.vorher, neu: e.stufe, D: 4.8 };
+      const i = BAUWARTE.findIndex(w => w.id === e.id && w.art === 'bau'); if (i >= 0) BAUWARTE.splice(i, 1);
+      anmelden({ id: e.id, art: 'bau', rang: -1, geduld: 20000, ms: 8000, start: z => { const b = bau[e.id]; if (b) { b.t = z; b.D = 4.8; } setTimeout(() => {
+        const q = sp(e.id), qp = q && platzVon(q); banner.unshift({ t: 0, art: 'schub', name: e.name, plus: e.plus, haus: e.haus, dauer: 6.5 }); platzFeuerwerk(12); MOMENTE.push({ art: 'konfetti', t: performance.now() });
+        if (qp) { funken(qp, '⭐', 24); hausFeuerwerk(qp, 12); setTimeout(() => { hausFeuerwerk(qp, 20); funken(qp, '🎉', 30); }, 4300); } }, Math.max(0, z - performance.now())); } });
+      break;
+    }
     case 'danke':                                                    // Geschenk: schlichtes Danke mit Herzen – für alle gleich
       banner.unshift({ t: 0, oben: `💖 Danke ${e.name}!`, unten: 'Schön, dass du da bist!', farbe: PINK, dauer: 3.5 }); MOMENTE.push({ art: 'herzen', t: jetzt });
       if (pl) { fokus(pl, 4000, true); funken(pl, '💖', 24); setTimeout(() => hausFeuerwerk(pl, 8), 400); }
@@ -349,12 +356,12 @@ function ereignis(e) {
       if (e.coins < 10) { banner.push({ t: 0, oben: `🎁 Danke ${e.name}!`, unten: `für ${e.fuer || e.gift}`, farbe: PINK }); if (pl) funken(pl, { herzregen: '💖', muschelkonfetti: '🐚', seifenblasen: '🫧' }[e.art] || '💖', 16); }
       else showStart(e);
       break;
-    case 'hausGezeigt': if (p) { banner.unshift({ t: 0, oben: `🏠 ${p.name}`, unten: 'hier ist dein Haus!', farbe: TUERKIS }); if (pl) { pop[e.id] = jetzt; funken(pl, '⭐', 12); } } break;
+    case 'hausGezeigt': if (p) setTimeout(() => { const jetzt = performance.now(); banner.unshift({ dauer: 4.5, t: 0, oben: `🏠 ${p.name}`, unten: 'hier ist dein Haus!', farbe: TUERKIS }); if (pl) { pop[e.id] = jetzt; funken(pl, '⭐', 16); } }, Math.max(0, ankunft - jetzt - 900)); break;
     case 'rangliste': if (p) { banner.push({ t: 0, oben: `🏆 ${p.name}`, unten: e.platz === 1 ? 'jetzt Platz 1 – das beste Haus der Insel!' : e.neu ? `neu auf Platz ${e.platz} der besten Häuser` : `jetzt auf Platz ${e.platz} der besten Häuser`, farbe: '#ff8a2a' }); if (pl) funken(pl, '🏆', 10); } break;
     case 'folgeAufruf': banner.push({ t: 0, oben: '🏝️ Folg @muscheltal', unten: 'und zieh auf die echten Muschel-Tal-Inseln!', farbe: TUERKIS }); break;
     case 'werbung': banner.push({ t: 0, oben: '🏝️ muscheltal.de', unten: 'Selbst spielen und über die Insel laufen!', farbe: '#3f8fe0', dauer: 6 }); break;
     case 'neuHallo': banner.push({ t: 0, oben: `👋 ${e.gruss}, ${e.name}!`, unten: 'Schreib „Haus“ und du bist dabei!', farbe: '#ff8a2a' }); break;
-    case 'kamera': if (pl) { fokus(pl, e.ms || 15000); fokusFest = performance.now() + Math.min(7000, e.ms || 7000); } break;
+    case 'kamera': if (pl) { fokus(pl, e.ms || 15000, false, 0, true); fokusFest = ankunft + 5000; } break;
     case 'feuerwerk': feuerwerk(); break;
     case 'kameraTurm': { const l = S.staedte || []; if (e.still) { turmBlick(l.length ? l[Math.floor(Math.random() * Math.min(3, l.length))].name : 'Deine Stadt?', 19000); break; } banner.push({ t: 0, oben: '🗼 Leuchtturm-Rennen', unten: 'Schreib deine Stadt in den Chat – welche Stadt gewinnt?', farbe: '#3f8fe0', dauer: 5 }); turmBlick(l.length ? l[0].name : 'Deine Stadt?', 9000); break; }
     case 'turmNeu': { banner.push({ t: 0, oben: `🗼 ${e.name}`, unten: e.neu ? `baut den ersten Leuchtturm für ${e.stadt}!` : `baut mit am Leuchtturm von ${e.stadt}`, farbe: '#3f8fe0' });
@@ -408,25 +415,36 @@ function feuerwerk() {
 // ================= Kamera: Übersicht, kleine Rundfahrten, Zoom bei Ausbauten =================
 const MITTE_Y = 1290;
 const zUebersicht = () => Math.min(900 / (2 * RX * K * 1.07), 1200 / (2 * RY * K * 1.07));
-const NAH = 3.1;                                                // Zoom der Rundfahrt (groß und scharf, wie bei Stadt-Streams)
+const NAH = 2.6;                                                // Zoom der Rundfahrt (groß und scharf, wie bei Stadt-Streams)
 const cam = { x: IX, y: IY, z: NAH * .8 }, ZIEL = { x: IX, y: IY, z: NAH * .8 };
 let fokusBis = 0, fokusLetzt = 0, tourBis = 0, tourModus = 0;
-// Baukamera: Neue und wachsende Hütten werden gezeigt, während gebaut wird – mit ruhigen Abständen (mindestens 9,5 s je Haus)
+// ---------- Ruhige Kamera ----------
+// Weiches Anfahren und Abbremsen (gedämpfte Feder) mit Tempolimit in Bildpunkten je Sekunde – nie ruckartig, egal wie weit der Weg ist.
+const TEMPO = 340, TEMPO_RUNDE = 180, V = { x: 0, y: 0, z: 0 };
+const wegPx = pl => Math.hypot(pl.x - cam.x, pl.y - 30 - cam.y) * cam.z, reise = pl => Math.min(11000, wegPx(pl) / TEMPO * 1000 + 1700);
+let ankunft = 0, fokusFest = 0;                                  // „Wo ist mein Haus?“ darf nicht unterbrochen werden
+// Bauen und Streichen werden gezeigt: erst fährt die Kamera hin, dann geht es los. start(t) = Zeitpunkt, ab dem gebaut/gestrichen wird
 const BAUWARTE = [], BAUT_GERADE = [];
-function bauAnmelden(id, rang) { const t = performance.now(); if (BAUT_GERADE.unshift({ id, t }) > 8) BAUT_GERADE.pop(); if (BAUWARTE.some(w => w.id === id)) return; if (rang && BAUWARTE.length) return; BAUWARTE.push({ id, t, rang }); BAUWARTE.sort((a, b) => a.rang - b.rang); if (BAUWARTE.length > 3) BAUWARTE.length = 3; }
-function bauKamera(t) {
-  while (BAUWARTE.length && t - BAUWARTE[0].t > (BAUWARTE[0].rang ? 1500 : 11500)) BAUWARTE.shift();
-  if (!BAUWARTE.length || t - fokusLetzt < 9500 || performance.now() < fokusFest) return;
-  const w = BAUWARTE[0], p = sp(w.id), pl = p && platzVon(p); if (!pl) return; BAUWARTE.shift();
-  const weit = Math.hypot(pl.x - cam.x, pl.y - cam.y) * cam.z > 220; fokus({ x: pl.x, y: pl.y - 34 }, w.rang ? 7500 : 8500);   // etwas tiefer: Hütte steht unter dem Banner
-  if (bau[w.id]) { bau[w.id].t = t + (weit ? 1700 : 500); bau[w.id].D = w.rang ? 2.8 : 4.2; }
+function anmelden(w) {
+  const t = performance.now(); w.t = t; const da = BAUWARTE.findIndex(q => q.id === w.id && q.art === w.art); if (da >= 0) return;
+  BAUWARTE.push(w); BAUWARTE.sort((a, b) => a.rang - b.rang); while (BAUWARTE.length > 4) { const weg = BAUWARTE.pop(); weg.start(t); }
 }
-let fokusFest = 0;                                               // „Wo ist mein Haus?“ und Projekte dürfen nicht unterbrochen werden
-function fokus(pl, ms, leise, zoom) {
+function bauAnmelden(id, rang) {
+  const t = performance.now(); if (BAUT_GERADE.unshift({ id, t }) > 8) BAUT_GERADE.pop();
+  if (rang) { const p = sp(id), pl = p && platzVon(p); if (!pl || BAUWARTE.length || wegPx(pl) > 1000) return; }   // Wachsen: nur, wenn es in der Nähe ist
+  anmelden({ id, art: 'bau', rang, geduld: rang ? 1500 : 11500, ms: rang ? 5000 : 6000, start: z => { if (bau[id]) { bau[id].t = z; if (rang) bau[id].D = 2.8; } } });
+}
+function bauKamera(t) {
+  while (BAUWARTE.length && t - BAUWARTE[0].t > BAUWARTE[0].geduld) BAUWARTE.shift().start(t);
+  if (!BAUWARTE.length || t < ankunft + 5500 || t < fokusFest) return;
+  const w = BAUWARTE[0], p = sp(w.id), pl = p && platzVon(p); if (!pl) return; BAUWARTE.shift();
+  fokus({ x: pl.x, y: pl.y - 34 }, w.ms, false, 0, true); w.start(ankunft - 500);   // etwas tiefer: Hütte steht unter dem Banner
+}
+function fokus(pl, ms, leise, zoom, sofort) {
   const t = performance.now();
-  if (leise && (t < fokusBis || t - fokusLetzt < 12000)) return;   // Nebensachen: höchstens alle 12 s ein Schwenk
-  if (t - fokusLetzt < 4000 && t < fokusBis) return;                // Wichtiges: höchstens alle 4 s
-  fokusLetzt = t; fokusBis = t + ms;
+  if (leise && (t < fokusBis || t - fokusLetzt < 14000)) return;   // Nebensachen: höchstens alle 14 s ein Schwenk
+  if (!sofort && (t < ankunft + 3000 || t < fokusFest)) return;      // erst ankommen und kurz zeigen, dann weiter
+  const weg = reise(pl); fokusLetzt = t; ankunft = t + weg; fokusBis = ankunft + ms;
   Object.assign(ZIEL, { x: pl.x, y: pl.y - 30, z: zoom || NAH });
 }
 function kamera(t) {
@@ -436,7 +454,11 @@ function kamera(t) {
       // Rundflug (je 11 s): Haus · Leuchtturm · Haus · Leuchtturm-Panorama (weiter weg) · Haus · Leuchtturm · Muschelplatz · Leuchtturm-Panorama
       tourBis = t + 20000; tourModus = (tourModus + 1) % 8;
       const bewohnt = S.spieler.map(platzVon).filter(Boolean), l = S.staedte || [];
-      if (!S.turmAn) { if (bewohnt.length && tourModus) { const wo = BAUT_GERADE.filter(b => t - b.t < 60000).map(b => sp(b.id)).filter(Boolean).map(platzVon).filter(Boolean), pl = (wo.length ? wo : bewohnt)[Math.floor(Math.random() * (wo.length || bewohnt.length))]; Object.assign(ZIEL, { x: pl.x, y: pl.y - 20, z: NAH }); } else Object.assign(ZIEL, { x: IX, y: IY + 40, z: NAH * .8 }); }
+      if (!S.turmAn) {                                            // gemütlich zu einem Haus in der Nähe weitergleiten, statt quer über die Insel zu springen
+        if (bewohnt.length && tourModus) { const wo = BAUT_GERADE.filter(b => t - b.t < 60000).map(b => sp(b.id)).filter(Boolean).map(platzVon).filter(Boolean), nah = q => q.map(pl => [pl, wegPx(pl)]).filter(([, d]) => d > 220).sort((a, b) => a[1] - b[1]); const n = nah(wo).filter(([, d]) => d < 1500), k = (n.length ? n : nah(bewohnt)).slice(0, 7), pl = (k[Math.floor(Math.random() * k.length)] || [bewohnt[0]])[0]; Object.assign(ZIEL, { x: pl.x, y: pl.y - 20, z: tourModus % 3 ? NAH : NAH * .8 }); }
+        else Object.assign(ZIEL, { x: IX, y: IY + 40, z: NAH * .8 });
+        tourBis = t + wegPx({ x: ZIEL.x, y: ZIEL.y + 30 }) / TEMPO_RUNDE * 1000 + 8000;
+      }
       else if (tourModus === 3 || tourModus === 7) turmPanorama(16000);
       else if (tourModus % 2 === 1) turmBlick(l.length ? l[Math.floor(Math.random() * Math.min(10, l.length))].name : 'Deine Stadt?', 16000);
       else if (bewohnt.length && tourModus !== 6) { const pl = bewohnt[Math.floor(Math.random() * bewohnt.length)]; Object.assign(ZIEL, { x: pl.x, y: pl.y - 20, z: NAH }); }
@@ -445,14 +467,20 @@ function kamera(t) {
   }
   // langsam und unabhängig von der Bildrate gleiten (weniger Ruckeln, auch wenn der Mac Bilder auslässt)
   const dtK = Math.min(100, t - (kamera.letzt || t)); kamera.letzt = t;
-  const k = 1 - Math.exp(-dtK / (t < fokusBis ? 1100 : 2600));
-  cam.x += (ZIEL.x - cam.x) * k; cam.y += (ZIEL.y - cam.y) * k; cam.z += (ZIEL.z - cam.z) * k;
-  if (Math.abs(ZIEL.x - cam.x) < .25 && Math.abs(ZIEL.y - cam.y) < .25 && Math.abs(ZIEL.z - cam.z) < .002) { cam.x = ZIEL.x; cam.y = ZIEL.y; cam.z = ZIEL.z; }
+  const ruhig = t >= fokusBis, st = ruhig ? 2.2 : 1.4;
+  for (let rest = dtK / 1000; rest > 0; rest -= .034) {
+    const dt = Math.min(.034, rest), om = 2 / st, xx = om * dt, e = 1 / (1 + xx + .48 * xx * xx + .235 * xx * xx * xx);
+    let dx = cam.x - ZIEL.x, dy = cam.y - ZIEL.y; const d = Math.hypot(dx, dy), max = (ruhig ? TEMPO_RUNDE : TEMPO) / cam.z * st; if (d > max) { dx *= max / d; dy *= max / d; }
+    const zx = cam.x - dx, zy = cam.y - dy, ax = (V.x + om * dx) * dt, ay = (V.y + om * dy) * dt, dz = cam.z - ZIEL.z, az = (V.z + om * .7 * dz) * dt;
+    V.x = (V.x - om * ax) * e; V.y = (V.y - om * ay) * e; cam.x = zx + (dx + ax) * e; cam.y = zy + (dy + ay) * e;
+    V.z = (V.z - om * .7 * az) * e; cam.z = ZIEL.z + (dz + az) * e;
+  }
+  if (Math.abs(ZIEL.x - cam.x) < .25 && Math.abs(ZIEL.y - cam.y) < .25 && Math.abs(ZIEL.z - cam.z) < .002 && Math.hypot(V.x, V.y) < .5) { V.x = V.y = V.z = 0; cam.x = ZIEL.x; cam.y = ZIEL.y; cam.z = ZIEL.z; }
   X.setTransform(cam.z * Q0, 0, 0, cam.z * Q0, (540 - cam.x * cam.z) * Q0, (MITTE_Y - cam.y * cam.z) * Q0);
 }
 function sichtbar(x, y, r = 120) {                               // nur zeichnen, was im Bild ist
   const sx = 540 + (x - cam.x) * cam.z, sy = MITTE_Y + (y - cam.y) * cam.z, rr = r * cam.z;
-  return sx > -rr && sx < W + rr && sy > (NEU ? 588 : 400) - rr && sy < H + rr;
+  return sx > -rr && sx < W + rr && sy > (NEU ? 508 : 400) - rr && sy < H + rr;
 }
 
 // ================= Leben auf der Insel: Spaziergänger, Jogger, Boote, Möwen =================
@@ -1802,7 +1830,7 @@ function kopf(t) {
   // Muschelkasse der Live-Insel
   karte(612, OBEN, SR - 612, 96, '#fff', 999);
   text('🐚 ' + (S.kasse || 0).toLocaleString('de-DE'), 786, OBEN + 34, 40, INK, 'center', 900, 300);
-  text('❤️ = 1 🐚 für die Kasse', 786, OBEN + 74, 24, '#8a5a2b', 'center', 900, 300);
+  text('Mitspielen füllt die Kasse', 786, OBEN + 74, 24, '#8a5a2b', 'center', 900, 300);
   // Nächstes Bauprojekt der Haupt-Insel (kommt automatisch von muscheltal.de; gibt es keins, entfällt die Zeile)
   const z = S.ziel, bw = S.bewohner || 0;
   let y2 = OBEN + 116;
@@ -2013,7 +2041,7 @@ function overlay(t) {
   const b = showLaeuft ? null : banner[0];
   if (b) {
     const D = b.dauer || 3.2, age = (t - b.t) / 1000, k = Math.max(0, Math.min(1, age * 4, (D - age) * 4));
-    if (b.art === 'willkommen') willkommenPopup(b, age, k);
+    if (b.art === 'willkommen') willkommenPopup(b, age, k); else if (b.art === 'schub') schubPopup(b, age, k);
     else {
       bannerZeichnen(b, age, k);
     }
@@ -2060,8 +2088,8 @@ let tLetzt = 0, frameZeit = 0;
 // ===== Scharfe Insel-Kacheln: dort, wo die Kamera hinschaut, die Insel in voller Bildschirm-Auflösung vorzeichnen =====
 // (das Übersichtsbild BASIS ist ~2× vergrößert und dadurch weich; es dient nur als Platzhalter, bis die Kachel fertig ist)
 const KACHEL_W = 170;                                           // Welt-Einheiten je Kachel (bei Nah-Kamera ≈ 527 Bildpunkte)
-var KACHELN = new Map(), KACHEL = null, KACHEL_WARTE = [], kachelBild = 0;
-const KACHEL_STUFEN = [NAH, NAH * .8];                          // Zoom-Stufen der Kamera (3,2 ≈ NAH: gleiche Kacheln, weniger Neubauten)
+var kachelVorrat = 0, bodenFertig = false, KACHELN = new Map(), KACHEL = null, KACHEL_WARTE = [], kachelBild = 0;
+const KACHEL_STUFEN = [NAH];                          // Zoom-Stufen der Kamera (3,2 ≈ NAH: gleiche Kacheln, weniger Neubauten)
 const kachelStufe = z => KACHEL_STUFEN.reduce((a, b) => Math.abs(b - z) < Math.abs(a - z) ? b : a);
 function kachelBauen(L, ix, iy) {
   const f = L * Q0, x0 = ix * KACHEL_W, y0 = iy * KACHEL_W, n = Math.round(KACHEL_W * f);
@@ -2070,15 +2098,16 @@ function kachelBauen(L, ix, iy) {
   b.beginPath(); b.rect(x0, y0, KACHEL_W, KACHEL_W); b.clip();
   const merk = [LICHTER, SEG, STR_SCHILDER];
   KACHEL = { x0, y0, x1: x0 + KACHEL_W, y1: y0 + KACHEL_W };
-  try { inselMalen(b, BASIS_K); } finally { KACHEL = null; [LICHTER, SEG, STR_SCHILDER] = merk; }
-  KACHELN.set(L + ':' + ix + ',' + iy, { cv, x0, y0, zuletzt: kachelBild });
-  if (KACHELN.size > 90) {                                      // Speicher klein halten: am längsten ungenutzte Kacheln weg
-    const alt = [...KACHELN.entries()].sort((a, b) => a[1].zuletzt - b[1].zuletzt).slice(0, KACHELN.size - 90);
+  const sig = window.bodenSig?.(x0, y0) ?? '';
+  try { inselMalen(b, BASIS_K); window.bodenDazu?.(b, x0, y0); } finally { KACHEL = null; [LICHTER, SEG, STR_SCHILDER] = merk; }
+  KACHELN.set(L + ':' + ix + ',' + iy, { cv, x0, y0, sig, zuletzt: kachelBild });
+  if (KACHELN.size > 170) {                                      // Speicher klein halten: am längsten ungenutzte Kacheln weg
+    const alt = [...KACHELN.entries()].sort((a, b) => a[1].zuletzt - b[1].zuletzt).slice(0, KACHELN.size - 170);
     for (const [k] of alt) KACHELN.delete(k);
   }
 }
-function kachelnBei(x, y, z, out) {                             // Kacheln, die bei Kamera-Mitte (x, y) und Zoom z im Bild sind
-  const B = BASIS_BOX, L = kachelStufe(z);
+function kachelnBei(x, y, z, out, nur) {                             // Kacheln, die bei Kamera-Mitte (x, y) und Zoom z im Bild sind
+  const B = BASIS_BOX, L = nur || kachelStufe(z);
   const x0 = Math.max(B.x, x - 540 / z - 10), x1 = Math.min(B.x + B.w, x + 540 / z + 10), y0 = Math.max(B.y, y - (MITTE_Y - OBENZU()) / z - 2), y1 = Math.min(B.y + B.h, y + (H - MITTE_Y) / z + 10);
   for (let iy = Math.floor(y0 / KACHEL_W); iy * KACHEL_W < y1; iy++) for (let ix = Math.floor(x0 / KACHEL_W); ix * KACHEL_W < x1; ix++) out.push([L, ix, iy]);
   return out;
@@ -2086,11 +2115,11 @@ function kachelnBei(x, y, z, out) {                             // Kacheln, die 
 function inselZeichnen() {
   kachelBild++;
   // Weiter weg (Panorama, Leuchtturm-Blick) ist das Übersichtsbild scharf genug – keine Kacheln bauen (spart Rechenzeit)
-  if (cam.z < 2.2) { ausschnitt(BASIS, BASIS_BOX); if (ZIEL.z >= 2.2) kachelVorbauen(); return; }
+  if (cam.z < 1.9) { bodenFertig = false; ausschnitt(BASIS, BASIS_BOX); if (ZIEL.z >= 1.9) kachelVorbauen(); return; }
   const T = X.getTransform(), sicht = kachelnBei(cam.x, cam.y, cam.z, []), da = [];
   let fehlt = false;
   for (const [L, ix, iy] of sicht) { const k = KACHELN.get(L + ':' + ix + ',' + iy); if (k) { k.zuletzt = kachelBild; da.push(k); } else fehlt = true; }
-  if (fehlt) ausschnitt(BASIS, BASIS_BOX);
+  bodenFertig = !fehlt; if (fehlt) ausschnitt(BASIS, BASIS_BOX);
   for (const k of da) {                                         // pixelgenau setzen: keine Nähte, keine Unschärfe
     const dx0 = Math.round(k.x0 * T.a + T.e), dy0 = Math.round(k.y0 * T.d + T.f), dx1 = Math.round((k.x0 + KACHEL_W) * T.a + T.e), dy1 = Math.round((k.y0 + KACHEL_W) * T.d + T.f);
     X.drawImage(k.cv, (dx0 - T.e) / T.a, (dy0 - T.f) / T.d, (dx1 - dx0) / T.a, (dy1 - dy0) / T.d);
@@ -2098,9 +2127,13 @@ function inselZeichnen() {
   // fehlende Kacheln (jetzt sichtbare zuerst, dann am Kamera-Ziel) nach und nach im Leerlauf bauen
   // Kamera fliegt gerade? Dann nur fürs Ziel vorbauen – Zwischenstationen sind gleich wieder weg
   const fliegt = Math.hypot(ZIEL.x - cam.x, ZIEL.y - cam.y) > 60 || Math.abs(ZIEL.z - cam.z) > .1;
-  KACHEL_WARTE = [...(fliegt ? [] : sicht), ...kachelnBei(ZIEL.x, ZIEL.y, ZIEL.z, [])].filter(([L, ix, iy]) => !KACHELN.has(L + ':' + ix + ',' + iy));
+  KACHEL_WARTE = (fliegt ? [...kachelnBei(ZIEL.x, ZIEL.y, ZIEL.z, []), ...sicht] : [...sicht, ...kachelnBei(ZIEL.x, ZIEL.y, ZIEL.z, [])]).filter(kachelNoetig);
+  // Nichts Dringendes? Dann in Ruhe (höchstens 3 Kacheln pro Sekunde) die ganze Insel vorzeichnen – nach kurzer Zeit muss während der Fahrt nichts mehr gemalt werden
+  if (!KACHEL_WARTE.length && !kachelPlan && kachelBild - kachelVorrat > 10) { kachelVorrat = kachelBild; const mx = cam.x / KACHEL_W - .5, my = cam.y / KACHEL_W - .5, weg = q => Math.hypot(q[1] - mx, q[2] - my), q = kachelnBei(IX, IY, .5, [], NAH).sort((a, b) => weg(a) - weg(b)).slice(0, 150).find(kachelNoetig); if (q) KACHEL_WARTE = [q]; else kachelVorrat = kachelBild + 60; }
   if (KACHEL_WARTE.length && !kachelPlan) kachelPlan = (window.requestIdleCallback || (f => setTimeout(f, 1)))(kachelArbeit, { timeout: 300 });
 }
+// Kachel fehlt, oder auf ihr ist seitdem jemand ein- oder ausgezogen (dann zeigt sie noch den alten Garten: im Leerlauf neu)
+function kachelNoetig([L, ix, iy]) { const k = KACHELN.get(L + ':' + ix + ',' + iy); return !k || (window.bodenSig && k.sig !== bodenSig(k.x0, k.y0)); }
 function kachelVorbauen() {
   KACHEL_WARTE = kachelnBei(ZIEL.x, ZIEL.y, ZIEL.z, []).filter(([L, ix, iy]) => !KACHELN.has(L + ':' + ix + ',' + iy));
   if (KACHEL_WARTE.length && !kachelPlan) kachelPlan = (window.requestIdleCallback || (f => setTimeout(f, 1)))(kachelArbeit, { timeout: 300 });
@@ -2109,7 +2142,7 @@ var kachelPlan = 0;
 function kachelArbeit(frist) {
   kachelPlan = 0;
   const [L, ix, iy] = KACHEL_WARTE.shift() || []; if (L == null || !BASIS) return;
-  if (!KACHELN.has(L + ':' + ix + ',' + iy)) kachelBauen(L, ix, iy);
+  if (kachelNoetig([L, ix, iy])) kachelBauen(L, ix, iy);
 }
 // Straßenschilder: einmal in Bildschirm-Auflösung vorzeichnen, pro Bild nur die sichtbaren einsetzen (pixelgenau → scharf)
 var STR_SCHILDER = [], STR_BILD = {};

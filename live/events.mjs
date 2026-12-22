@@ -752,7 +752,7 @@ export function macheEvents(api) {
   function waehle() {
     eventZahl++;
     if (CFG.leuchtturm?.an !== false && eventZahl % 2 === 0) for (let k = 0; k < TURM_FOLGE.length; k++) { const id = TURM_FOLGE[turmNr++ % TURM_FOLGE.length]; if (!DEFS[id].moeglich || DEFS[id].moeglich()) return id; }
-    if (Math.random() < .2 && (!DEFS.abstimmung.moeglich || DEFS.abstimmung.moeglich())) return 'abstimmung';
+    if ((eventZahl === 2 || Math.random() < .3) && (!DEFS.abstimmung.moeglich || DEFS.abstimmung.moeglich())) return 'abstimmung';
     // Zufälliger Stapel: jedes Event kommt einmal dran, bevor sich eins wiederholt – danach neu gemischt
     for (let versuch = 0; versuch < 2; versuch++) {
       if (!stapel.length) { stapel = Object.keys(DEFS).filter(id => !LIKE_EVENTS.has(id) && !TURM_FOLGE.includes(id) && id !== 'abstimmung').sort(() => Math.random() - .5); if (stapel[0] === verlauf[0]) stapel.push(stapel.shift()); }

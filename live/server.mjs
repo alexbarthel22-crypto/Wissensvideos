@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 i';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 j';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -130,10 +130,10 @@ function gibMuscheln(p, n, grund) {
     // Aufstiege sind häufig: Kamera und Stimme nur bei einem neuen Haustyp, sonst kleine Feier am Haus
     const neu = stufenInfo(p.stufe), gross = neu.art !== stufenInfo(vorher).art || Math.floor(p.stufe / 25) > Math.floor(vorher / 25);
     const insel = inselVergeben(p);
-    sende({ typ: 'stufe', id: p.id, stufe: p.stufe, vorher, gross: gross && grund !== 'start' && (insel || (selten(p.id, 'stufeBild', 60000) && selten('alle', 'stufeBild', 12000))), insel, name: neu.name });
+    if (grund !== 'schub' || insel) sende({ typ: 'stufe', id: p.id, stufe: p.stufe, vorher, gross: gross && grund !== 'start' && (insel || (selten(p.id, 'stufeBild', 60000) && selten('alle', 'stufeBild', 12000))), insel, name: neu.name });
     if (p.stufe >= (CFG.grossesGrundstueckAbStufe ?? 150) && p.stufe < DORF && S.villen[p.id] == null) setTimeout(() => villaVergeben(p), 5500);
     if (insel) sag(satz('inselUmzug', { name: sprechName(p) }), 1);
-    else if (gross && grund !== 'start' && selten(p.id, 'stufe', 90000)) sag(satz('stufe', { name: sprechName(p), stufe: artikel(neu.name), stufeDativ: dativ(neu.name), stufeName: neu.name }), 2);
+    else if (gross && grund !== 'start' && grund !== 'schub' && selten(p.id, 'stufe', 90000)) sag(satz('stufe', { name: sprechName(p), stufe: artikel(neu.name), stufeDativ: dativ(neu.name), stufeName: neu.name }), 2);
   }
   zustand();
 }
@@ -194,7 +194,7 @@ function erstLiken(u, art) {
   likeHinweis[id] = Date.now();
   const name = sprechName({ name: '@' + u.uniqueId });
   sende({ typ: 'erstLiken', name: '@' + u.uniqueId, art });
-  sag(art === 'farbe' ? `${name}, like einmal! Dann bekommst du ein Haus zum Streichen.` : `${name}, du hast noch kein Haus. Like einmal, dann wird es gebaut!`, 1);
+  sag(art === 'farbe' ? `${name}, schreib Haus! Dann bekommst du eins zum Streichen.` : `${name}, du hast noch kein Haus. Schreib Haus, dann wird es gebaut!`, 1);
 }
 function farbeAus(p, t) {                                 // „blau“ → Haus wird animiert blau gestrichen
   const wort = t.split(/[^a-zäöüß]+/).find(w => CFG.farben[w]); if (!wort) return;
@@ -284,7 +284,7 @@ function kommentar(u, text) {
     if (Date.now() - (p.hausZeit || 0) >= (CFG.hausSek ?? 3) * 1000) { p.hausZeit = Date.now(); gibMuscheln(p, CFG.hausMuscheln ?? 2, 'haus'); sende({ typ: 'hausPlus', id: p.id }); }
     if (!hausWunsch.includes(p.id) && Date.now() - (hausGezeigt[p.id] || 0) > 300000) { hausWunsch.push(p.id); if (hausWunsch.length > 20) hausWunsch.shift(); }
   }
-  if (istHausFrage(t) && Date.now() - (hausGezeigt[p.id] || 0) > 60000) {   // ausdrückliche Frage: vorne anstellen, bald zeigen
+  if (istHausFrage(t) && Date.now() - (hausGezeigt[p.id] || 0) > 120000) {   // ausdrückliche Frage: vorne anstellen, bald zeigen
     const i = hausWunsch.indexOf(p.id); if (i >= 0) hausWunsch.splice(i, 1);
     hausWunsch.unshift(p.id); hausFragen.add(p.id); if (hausWunsch.length > 20) hausWunsch.pop();
   }
@@ -307,10 +307,25 @@ function kommentar(u, text) {
 function geschenk(u, name, diamanten, anzahl) {
   const id = String(u?.uniqueId || '').toLowerCase(); if (!id || gesperrt(id)) return;
   const p = S.spieler[id]; if (p) p.zuletzt = Date.now();
+  if (CFG.geschenkBauschub !== false) return bauschub(p || spieler(u), Math.max(1, (diamanten || 1) * (anzahl || 1)));
   if (!einmal(id, 'geschenkDanke', 10 * 60000)) return;
   const nameAnzeige = p?.name || '@' + u.uniqueId;
   sende({ typ: 'danke', id: p?.id || null, name: nameAnzeige });
   sag(satz('danke', { name: sprechName({ name: nameAnzeige }) }), 1);
+}
+
+// Bauschub: Das Haus springt sofort mindestens eine ganze Stufe höher, bei Größerem bis zu 20 – mit großer Feier.
+// Cappy kommentiert nur, was man sieht: kein Dank, kein Wort über Geschenke, Preise oder dass man etwas schicken soll.
+function bauschub(p, coins) {
+  if (!p || p.gesperrt) return;
+  const vorher = p.stufe, voll = selten(p.id, 'schub', 30000);          // kurz hintereinander: kleiner Zuschlag statt ganzer Stufen
+  let plus = voll ? Math.min(20, 1 + Math.floor(Math.log2(coins) * 1.3)) : 0;
+  // Es soll sichtbar etwas passieren: bei kleinen Häusern (oder ab 100) gleich bis zum nächsten Haustyp, höchstens alle 10 Minuten
+  if (voll && (vorher < 104 || coins >= 100) && vorher < DORF && selten(p.id, 'schubTyp', 600000)) while (plus < 32 && stufenInfo(vorher + plus).art === stufenInfo(vorher).art) plus++;
+  gibMuscheln(p, Math.max(coins, voll ? CFG.stufen[vorher + plus].ab - p.muscheln : 0), 'schub');
+  if (!voll && p.stufe === vorher) return;
+  sende({ typ: 'schub', id: p.id, name: p.name, vorher, stufe: p.stufe, plus: p.stufe - vorher, haus: CFG.stufen[p.stufe].name });
+  if (voll) setTimeout(() => sag(satz('bauschub', { name: sprechName(p) }), 1, satz('bauschubOhne')), 2200);
 }
 
 // ---------- Muschelkasse der Live-Insel (getrennt von der Inselkasse der Haupt-Insel) ----------
@@ -530,7 +545,7 @@ const EV = macheEvents({
   rekord: v => { if (v != null) { S.likeRekord = v; geaendert = true; } return S.likeRekord || 150; },
   hatProjekt: () => !!S.projekt,
   // kein Limit: noch nicht gebaute zuerst (gemischt), danach schon gebaute (gemischt)
-  offeneProjekte: () => { const m = a => a.sort(() => Math.random() - .5); return [...m(CFG.abstimmung.projekte.filter(x => !S.fertig.includes(x.id))), ...m(CFG.abstimmung.projekte.filter(x => S.fertig.includes(x.id)))]; },
+  offeneProjekte: () => { const m = a => a.sort(() => Math.random() - .5), neu = CFG.abstimmung.projekte.filter(x => !S.fertig.includes(x.id)).sort((a, b) => a.ziel - b.ziel); return [...m(S.fertig.length < 6 ? neu.slice(0, 6) : neu), ...m(CFG.abstimmung.projekte.filter(x => S.fertig.includes(x.id)))]; },
   projektStarten,
 });
 setInterval(zustand, 1000);
@@ -952,13 +967,13 @@ function moderiere() {
   likeDank.length = 0; if (false) { const p = null; if (Date.now() - letzterLikeDank >= 60000) { letzterLikeDank = Date.now(); return sag(satz('likeDank', { name: sprechName(p) }), 1); } }
   // 1b. Wer „haus“ geschrieben hat: Kamera fliegt zum Haus (ab und zu, nicht während Events)
   const kameraEvent = ['schatzsuche', 'meeresbesuch', 'flaschenpost', 'moewenalarm', 'hausbesuch'].includes(EV.id());
-  if (!kameraEvent && hausWunsch.length && Date.now() - letztesHausZeigen > (hausFragen.has(hausWunsch[0]) ? 6000 : EV.laeuft() ? 30000 : 20000)) {
+  if (!kameraEvent && hausWunsch.length && Date.now() - letztesHausZeigen > (hausFragen.has(hausWunsch[0]) ? 25000 : EV.laeuft() ? 70000 : 45000)) {
     const hid = hausWunsch.shift(); hausFragen.delete(hid); const p = S.spieler[hid];
     if (p && !p.gesperrt) {
       letztesHausZeigen = letzterRundgang = Date.now(); hausGezeigt[p.id] = Date.now();
       sende({ typ: 'kamera', id: p.id, ms: 9000 }); sende({ typ: 'hausGezeigt', id: p.id });
       const st = CFG.stufen[p.stufe].name, an = p.anbauten.map(a => CFG.anbauten[a]?.name).filter(Boolean);
-      return sag(satz('hausZeigen', { name: sprechName(p), stufeCap: grossKlein(artikel(st)), anbauText: an.length ? ' mit ' + namenListe(an) : '' }), 1);
+      return void setTimeout(() => sag(satz('hausZeigen', { name: sprechName(p), stufeCap: grossKlein(artikel(st)), anbauText: an.length ? ' mit ' + namenListe(an) : '' }), 1), 2500);   // die Kamera braucht einen Moment bis zum Haus
     }
   }
   // 1c. Neue Zuschauer ohne Zelt schnell begrüßen – auch während Events (dann seltener), mehrere zusammen

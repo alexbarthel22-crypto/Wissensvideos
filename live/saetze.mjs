@@ -42,6 +42,23 @@ const SAETZE = {
     'Psst … habt ihr das gehört? Das klang nach Melone.',
   ],
   // Geschenke: immer mit Geschenk-Namen, je wertvoller desto größer der Dank
+  bauschub: [
+    'Wow, {name}! … Riesiger Bauschub! Die Krabben drehen komplett durch!',
+    'Alter Schwede, {name}! … Das Haus schießt ja richtig in die Höhe!',
+    'Stopp, stopp, stopp! … Schaut mal zu {name}! … So schnell habe ich noch nie ein Haus wachsen sehen!',
+    'Was geht denn bei {name} ab? … Mega Bauschub, direkt eine Stufe höher!',
+    'Baustelle auf Turbo! … {name} zieht einfach an allen vorbei!',
+    '{name}, … dein Haus macht gerade einen riesigen Sprung! Das ist wild!',
+    'Feuerwerk für {name}! … Gerade noch klein, jetzt schon eine Nummer größer!',
+    'Leute, schaut hin! … Bei {name} arbeiten gerade alle Krabben gleichzeitig!',
+    'Ich glaube, ich spinne! … {name} überspringt einfach die Warteschlange!',
+    'Bauschub! … Zack, und bei {name} steht ein größeres Haus!',
+  ],
+  bauschubOhne: [
+    'Wow, was für ein Bauschub! Die Krabben drehen komplett durch!',
+    'Leute, schaut hin! Da schießt gerade ein Haus in die Höhe!',
+    'Baustelle auf Turbo! So schnell habe ich noch nie ein Haus wachsen sehen!',
+  ],
   danke: [
     'Danke, {name}!',
     'Danke, {name}! … Das ist so lieb von dir!',
@@ -174,7 +191,7 @@ const SAETZE = {
     'Danke für die ganzen Herzen! … Das ist richtig lieb von euch.',
     'Ein richtiger Herzregen! … Dankeschön!',
     'Ihr seid ja verrückt, so viele Herzen! … Danke, danke, danke!',
-    'Herzen über Herzen! … Und die Häuser wachsen und wachsen!',
+    'Herzen über Herzen! … Danke euch!',
     'Schaut euch das an, alles voller Herzen! … Die ganze Insel freut sich. Danke!',
     'Oh, wie schön, so viele Herzen! … Ihr macht mich ganz verlegen.',
     'Danke für eure Herzen! … Hier ist richtig was los!',
