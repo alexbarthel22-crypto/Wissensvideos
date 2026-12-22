@@ -772,8 +772,9 @@ export default async (req) => {
   // 🧪 Testspieler bleibt für andere unsichtbar: nichts an andere schicken, keine fremden Duelle beantworten
   if (nm === "test.muschel" && ((d.an && String(d.an).toLowerCase().replace(/^@/, "") !== nm) || d.duell)) return json({ ok: false, grund: "test" });
   // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Namensschild „Erster Morgen“ (nicht kaufbar) + 10 Muschel-Taler
+  const START_EXTRA = ["buddiesmum91"], startTaler = START_EXTRA.includes(nm) ? 0 : 10;// Ausnahmen: Pfad trotz früherer Verknüpfung, nur Namensschild, keine Taler
   const startPfad = async () => {
-    if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00")) && !["buddiesmum91"].includes(nm)) return null;// Ausnahmen: bekommen ihn trotz früherer Verknüpfung
+    if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00")) && !START_EXTRA.includes(nm)) return null;
     const B = await buch(store, nm); if (B.some(e => e.art === "starter")) return null;
     const [f, m] = await Promise.all([liste(store, "x/fisch/" + nm + "/"), liste(store, "x/spielt/" + nm + "/")]);
     return [f.length > 0, m.length > 0, B.some(e => e.art === "quest"), B.some(e => e.art === "giessen"), new Set(B.filter(e => e.art === "login").map(e => e.id.slice(0, 10))).size > 1];
@@ -831,12 +832,12 @@ export default async (req) => {
   if (act === "starterLohn") {
     const p = await startPfad();
     if (!p || !p.every(Boolean)) return json({ ok: false });
-    const ok = await setze("starter", "fertig", 10);
+    const ok = await setze("starter", "fertig", startTaler);
     if (!ok) return json({ ok });
     await setze("kauf", heute + "-schild_sunrise", 0);// 🌅 ins Inventar
     let hat = !!JSON.parse((await store.get("a/" + nm)) || "{}").schild;
     try { hat = hat || !!JSON.parse((await store.get("x/nschild")) || "{}")[nm]; } catch (e) {}
-    return json({ ok, frage: hat });// hat schon ein Schild → der Browser fragt: tragen oder ins Inventar
+    return json({ ok, frage: hat, taler: startTaler });// hat schon ein Schild → der Browser fragt: tragen oder ins Inventar
   }
   if (act === "zurueck") {// 🤗 eigener Willkommen-zurück-Bonus, getrennt vom Login-Bonus
     const s = await serie(await buch(store, nm)), ok = !!s.zurueck && (await setze("zurueck", heute, s.zurueck));
@@ -1620,7 +1621,7 @@ export default async (req) => {
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, eingeladen, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
-      start: await startPfad(),
+      start: await startPfad(), startT: startTaler,
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: (await tfStunde(store, nm)).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse((await store.get("x/tname/" + nm)) || "{}")
     }), nm, String(d.token || ""));
