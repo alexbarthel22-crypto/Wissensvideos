@@ -778,16 +778,6 @@ export default async (req) => {
     const [f, m] = await Promise.all([liste(store, "x/fisch/" + nm + "/"), liste(store, "x/spielt/" + nm + "/")]);
     return [f.length > 0, m.length > 0, B.some(e => e.art === "quest"), B.some(e => e.art === "giessen"), new Set(B.filter(e => e.art === "login").map(e => e.id.slice(0, 10))).size > 1];
   };
-  if (act === "starterLohn") {
-    const p = await startPfad();
-    if (!p || !p.every(Boolean)) return json({ ok: false });
-    const ok = await setze("starter", "fertig", 10);
-    if (!ok) return json({ ok });
-    await setze("kauf", heute + "-schild_sunrise", 0);// 🌅 ins Inventar
-    let hat = !!JSON.parse((await store.get("a/" + nm)) || "{}").schild;
-    try { hat = hat || !!JSON.parse((await store.get("x/nschild")) || "{}")[nm]; } catch (e) {}
-    return json({ ok, frage: hat });// hat schon ein Schild → der Browser fragt: tragen oder ins Inventar
-  }
   if (act === "pinSetzen") {
     // Muschel-PIN nachträglich festlegen (für alle, die vor der PIN beansprucht haben) oder ändern
     const pin = String(d.pin || ""); if (!/^\d{4}$/.test(pin)) return json({ ok: false, grund: "pin" });
@@ -838,6 +828,16 @@ export default async (req) => {
     return { tag: t, abgeholt: !!h, betrag: SERIE[t - 1], treue, job: J, zurueck };
   };
 
+  if (act === "starterLohn") {
+    const p = await startPfad();
+    if (!p || !p.every(Boolean)) return json({ ok: false });
+    const ok = await setze("starter", "fertig", 10);
+    if (!ok) return json({ ok });
+    await setze("kauf", heute + "-schild_sunrise", 0);// 🌅 ins Inventar
+    let hat = !!JSON.parse((await store.get("a/" + nm)) || "{}").schild;
+    try { hat = hat || !!JSON.parse((await store.get("x/nschild")) || "{}")[nm]; } catch (e) {}
+    return json({ ok, frage: hat });// hat schon ein Schild → der Browser fragt: tragen oder ins Inventar
+  }
   if (act === "zurueck") {// 🤗 eigener Willkommen-zurück-Bonus, getrennt vom Login-Bonus
     const s = await serie(await buch(store, nm)), ok = !!s.zurueck && (await setze("zurueck", heute, s.zurueck));
     return json({ ok, summe: ok ? s.zurueck : 0 });
