@@ -7899,7 +7899,7 @@ function zurueckPop(me,d,tot){const Z=(i,a,b)=>'<div style="display:flex;gap:10p
  popup('<div class="big">🤗</div><h2 style="font-size:23px">Schön, dass du wieder da bist!</h2><p style="margin:4px 0 10px">Wir haben dich vermisst, <b>'+esc(me.name)+'</b>.</p>'
   +'<div style="background:linear-gradient(160deg,#ffe38a,#ffb13b);border:3px solid #2a1b12;border-radius:18px;padding:10px;margin-bottom:10px;font-weight:900"><div style="font-size:34px">🎁 +10</div>Muschel-Taler Willkommensgeschenk</div>'
   +'<p style="margin:0 0 6px;font-weight:800">Ab morgen wieder täglich vorbeischauen:</p><div style="display:grid;gap:6px;margin-bottom:12px">'+Z('🔥','Login-Serie','Jeden Tag mehr Muschel-Taler')+Z('🏡','Dein Zuhause','Hütte & Look gestalten')+Z('🎣','Angel Fieber','Alle angeln gemeinsam')+'</div>'
-  +'<button class="lbtn wob" type="button" id="mklogin">'+tot+' Muschel-Taler abholen</button>');
+  +'<p style="margin:0 0 6px;font-weight:900">🎁 10 Geschenk + 🐚 '+(tot-10)+' Login-Bonus = '+tot+'</p><button class="lbtn wob" type="button" id="mklogin">'+tot+' Muschel-Taler abholen</button>');
  $('mklogin').onclick=async()=>{const b=$('mklogin');b.disabled=true;b.textContent='⏳ Wird gutgeschrieben …';const r=await mk('login');
   if(!r||(!r.ok&&!r.schon)){b.disabled=false;b.textContent='Bitte nochmal versuchen';return;}
   d.stand=(d.stand||0)+(r.ok?r.summe:0);d.serie={...d.serie,abgeholt:true,zurueck:0};mkAktuell();setTimeout(()=>mkStand().then(mkAktuell),1500);
