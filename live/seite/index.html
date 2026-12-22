@@ -358,7 +358,7 @@ function ereignis(e) {
       if (n.length > 1) { const h = Math.ceil(n.length / 2); banner.push({ t: 0, hallo: true, oben: '👋 ' + n.slice(0, h).join('  '), unten: n.slice(h).join('  '), farbe: '#ff8a2a' }); break; }
     }
     banner.push({ t: 0, oben: `👋 ${e.gruss}, ${e.name}!`, unten: 'Schreib „Haus“ und du bist dabei!', farbe: '#ff8a2a' }); break;
-    case 'kamera': if (pl) { fokus(pl, e.ms || 15000, false, 0, true); fokusFest = ankunft + 5000; } break;
+    case 'kamera': if (e.haus) { HAUSWARTE.push({ id: e.id, ms: e.ms || 5500, t: performance.now() }); if (HAUSWARTE.length > 3) HAUSWARTE.shift(); break; } if (pl) { fokus(pl, e.ms || 15000, false, 0, true); fokusFest = ankunft + 5000; } break;
     case 'feuerwerk': feuerwerk(); break;
     case 'kameraTurm': { const l = S.staedte || []; if (e.still) { turmBlick(l.length ? l[Math.floor(Math.random() * Math.min(3, l.length))].name : 'Deine Stadt?', 19000); break; } banner.push({ t: 0, oben: '🗼 Leuchtturm-Rennen', unten: 'Schreib deine Stadt in den Chat – welche Stadt gewinnt?', farbe: '#3f8fe0', dauer: 5 }); turmBlick(l.length ? l[0].name : 'Deine Stadt?', 9000); break; }
     case 'turmNeu': { banner.push({ t: 0, oben: `🗼 ${e.name}`, unten: e.neu ? `baut den ersten Leuchtturm für ${e.stadt}!` : `baut mit am Leuchtturm von ${e.stadt}`, farbe: '#3f8fe0' });
@@ -417,7 +417,7 @@ const cam = { x: IX, y: IY, z: NAH * .8 }, ZIEL = { x: IX, y: IY, z: NAH * .8 };
 let fokusBis = 0, fokusLetzt = 0, tourBis = 0, tourModus = 0;
 // ---------- Ruhige Kamera ----------
 // Weiches Anfahren und Abbremsen (gedämpfte Feder) mit Tempolimit in Bildpunkten je Sekunde – nie ruckartig, egal wie weit der Weg ist.
-const TEMPO = 340, TEMPO_RUNDE = 180, V = { x: 0, y: 0, z: 0 };
+const TEMPO = 280, TEMPO_RUNDE = 150, V = { x: 0, y: 0, z: 0 };
 const wegPx = pl => Math.hypot(pl.x - cam.x, pl.y - 30 - cam.y) * cam.z, reise = pl => Math.min(11000, wegPx(pl) / TEMPO * 1000 + 1700);
 let ankunft = 0, fokusFest = 0;                                  // „Wo ist mein Haus?“ darf nicht unterbrochen werden
 // Bauen und Streichen werden gezeigt: erst fährt die Kamera hin, dann geht es los. start(t) = Zeitpunkt, ab dem gebaut/gestrichen wird
@@ -444,17 +444,37 @@ function fokus(pl, ms, leise, zoom, sofort) {
   const weg = reise(pl); fokusLetzt = t; ankunft = t + weg; fokusBis = ankunft + ms;
   Object.assign(ZIEL, { x: pl.x, y: pl.y - 30, z: zoom || NAH });
 }
+// Rundfahrt: im Wechsel Häuser und Umgebung. Die Umgebung wandert mit (Strand immer ein Stück weiter um die Insel, jedes Mal ein anderes Gebäude).
+let strandWinkel = Math.random() * 6.283, strandDreh = Math.random() < .5 ? 1 : -1, gebTour = Math.floor(Math.random() * 9);
+const RUNDE = ['haus', 'strand', 'haus', 'gebaeude', 'haus', 'strand', 'haus', 'platz'];
+function rundZiel(m, bewohnt, t) {
+  const art = RUNDE[m], fertig = (S.fertig || []).length;
+  if (art === 'strand' || (art === 'gebaeude' && !fertig) || (art === 'haus' && !bewohnt.length)) {
+    strandWinkel += strandDreh * (.5 + Math.random() * .5); const r = rand(strandWinkel) * K * .93; return { x: IX + Math.cos(strandWinkel) * RX * r, y: IY + Math.sin(strandWinkel) * RY * r, z: NAH, halt: 4500 };
+  }
+  if (art === 'gebaeude') { const g = GP(gebTour++ % fertig); return { x: g.x, y: g.y - 45, z: NAH, halt: 4500 }; }
+  if (art === 'platz') return { x: IX, y: IY + 40, z: NAH * .8, halt: 5000 };
+  const wo = BAUT_GERADE.filter(b => t - b.t < 60000).map(b => sp(b.id)).filter(Boolean).map(platzVon).filter(Boolean), nah = q => q.map(pl => [pl, wegPx(pl)]).filter(([, d]) => d > 220).sort((a, b) => a[1] - b[1]);
+  const n = nah(wo).filter(([, d]) => d < 1500), k = (n.length ? n : nah(bewohnt)).slice(0, 7), pl = (k[Math.floor(Math.random() * k.length)] || [bewohnt[0]])[0]; return { x: pl.x, y: pl.y - 20, z: NAH };
+}
+// „Haus“ im Chat: der Reihe nach hinfahren, jedes Haus in Ruhe zeigen
+const HAUSWARTE = [];
+function hausKamera(t) {
+  while (HAUSWARTE.length && t - HAUSWARTE[0].t > 45000) HAUSWARTE.shift();
+  if (!HAUSWARTE.length || t < fokusFest || t < ankunft + 1500) return;
+  const w = HAUSWARTE.shift(), p = sp(w.id), pl = p && platzVon(p); if (!pl) return;
+  fokus({ x: pl.x, y: pl.y - 34 }, w.ms, false, 0, true); fokusFest = ankunft + 4500;
+  setTimeout(() => { banner.unshift({ dauer: 4.2, t: 0, oben: `🏠 ${p.name}`, unten: 'hier ist dein Haus!', farbe: TUERKIS }); pop[w.id] = performance.now(); funken(pl, '⭐', 16); }, Math.max(0, ankunft - t - 900));
+}
 function kamera(t) {
-  bauKamera(t);
+  hausKamera(t); bauKamera(t);
   if (t > fokusBis) {
-    if (t > tourBis) {                                           // immer nah dran (wie ein Kamerakran): langsam von Haus zu Haus, ab und zu der Muschelplatz
-      // Rundflug (je 11 s): Haus · Leuchtturm · Haus · Leuchtturm-Panorama (weiter weg) · Haus · Leuchtturm · Muschelplatz · Leuchtturm-Panorama
+    if (t > tourBis) {                                           // immer nah dran, immer in ruhiger Bewegung: Häuser, Strand, Gebäude, Steg, Muschelplatz
       tourBis = t + 20000; tourModus = (tourModus + 1) % 8;
       const bewohnt = S.spieler.map(platzVon).filter(Boolean), l = S.staedte || [];
-      if (!S.turmAn) {                                            // gemütlich zu einem Haus in der Nähe weitergleiten, statt quer über die Insel zu springen
-        if (bewohnt.length && tourModus) { const wo = BAUT_GERADE.filter(b => t - b.t < 60000).map(b => sp(b.id)).filter(Boolean).map(platzVon).filter(Boolean), nah = q => q.map(pl => [pl, wegPx(pl)]).filter(([, d]) => d > 220).sort((a, b) => a[1] - b[1]); const n = nah(wo).filter(([, d]) => d < 1500), k = (n.length ? n : nah(bewohnt)).slice(0, 7), pl = (k[Math.floor(Math.random() * k.length)] || [bewohnt[0]])[0]; Object.assign(ZIEL, { x: pl.x, y: pl.y - 20, z: tourModus % 3 ? NAH : NAH * .8 }); }
-        else Object.assign(ZIEL, { x: IX, y: IY + 40, z: NAH * .8 });
-        tourBis = t + wegPx({ x: ZIEL.x, y: ZIEL.y + 30 }) / TEMPO_RUNDE * 1000 + 8000;
+      if (!S.turmAn) {
+        const ziel = rundZiel(tourModus, bewohnt, t); Object.assign(ZIEL, ziel);
+        tourBis = t + wegPx({ x: ZIEL.x, y: ZIEL.y + 30 }) / TEMPO_RUNDE * 1000 + (ziel.halt || 3500);   // nur kurz verweilen, dann gleitet sie weiter
       }
       else if (tourModus === 3 || tourModus === 7) turmPanorama(16000);
       else if (tourModus % 2 === 1) turmBlick(l.length ? l[Math.floor(Math.random() * Math.min(10, l.length))].name : 'Deine Stadt?', 16000);

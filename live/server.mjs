@@ -23,7 +23,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 r';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-22 s';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -148,7 +148,7 @@ const sprechName = p => { const n = klarname(p.name) || kurzname(p.name) || 'Neu
 const namenIn = t => [...GESPROCHENE_NAMEN].filter(n => t.includes(n));
 
 // ---------- „haus“ im Chat = eigenes Haus im Stream zeigen (auch Haus!, hauus, house, huas, mein haus …) ----------
-const HAUS_WORTE = ['haus', 'hause', 'haeus', 'hous', 'house', 'huas', 'hasu', 'hus', 'haeuschen', 'zuhause', 'home', 'hutte', 'huete', 'huette'];
+const HAUS_WORTE = ['haus', 'hause', 'haeus', 'hous', 'house', 'huas', 'hasu', 'hus', 'haeuschen', 'zuhause', 'home', 'hutte', 'huete', 'huette', 'hütte', 'hütten', 'huetten', 'zelt', 'zeld', 'zellt', 'villa', 'bude', 'hauz', 'hauß', 'hauis', 'hayus', 'hsus', 'hais', 'haua', 'jaus', 'haud'];
 const abstand = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
 // Fragen nach dem eigenen Haus („wo ist mein Haus?“, „wo wohne ich“, „zeig mein Zelt“, „wo bin ich?“ …) → Haus wird sofort gezeigt
@@ -159,9 +159,10 @@ function istHausFrage(text) {
     || /\b(hab|habe) ich (ein|schon ein) (haus|zelt)\b/.test(n);
 }
 function istHausWunsch(text) {
+  if (/[🏠🏡🏘🏚⛺🛖]/u.test(String(text || '')) || /^\W*h[\s.\-_]*a+[\s.\-_]*u+[\s.\-_]*s+\W*$/i.test(String(text || ''))) return true;   // 🏠 oder „H A U S“
   for (const w of String(text || '').split(/\s+/)) {
     const n = normal(w); if (!n) continue;
-    if (n.includes('haus') || n.includes('hous') || HAUS_WORTE.includes(n)) return true;
+    if (n.includes('haus') || n.includes('hous') || /^h(ä|ae|a)u?e?user/.test(n) || /^(ein|mein|dein)?h(ä|ae)us/.test(n) || HAUS_WORTE.includes(n)) return true;
     if (n[0] === 'h' && n.length >= 3 && n.length <= 6 && abstand(n, 'haus') <= 1) return true;
   }
   return false;
@@ -291,9 +292,9 @@ function kommentar(u, text) {
   if (istHausWunsch(t)) {
     // „Haus“ schreiben: das eigene Haus wächst jedes Mal (pro Person höchstens alle hausSek Sekunden)
     if (Date.now() - (p.hausZeit || 0) >= (CFG.hausSek ?? 3) * 1000) { p.hausZeit = Date.now(); gibMuscheln(p, CFG.hausMuscheln ?? 2, 'haus'); sende({ typ: 'hausPlus', id: p.id }); }
-    if (!hausWunsch.includes(p.id) && Date.now() - (hausGezeigt[p.id] || 0) > 300000) { hausWunsch.push(p.id); if (hausWunsch.length > 20) hausWunsch.shift(); }
+    if (!hausWunsch.includes(p.id) && Date.now() - (hausGezeigt[p.id] || 0) > (hausWunsch.length > 4 ? 300000 : 100000)) { hausWunsch.push(p.id); if (hausWunsch.length > 25) hausWunsch.shift(); }
   }
-  if (istHausFrage(t) && Date.now() - (hausGezeigt[p.id] || 0) > 120000) {   // ausdrückliche Frage: vorne anstellen, bald zeigen
+  if (istHausFrage(t) && Date.now() - (hausGezeigt[p.id] || 0) > 60000) {   // ausdrückliche Frage: vorne anstellen, bald zeigen
     const i = hausWunsch.indexOf(p.id); if (i >= 0) hausWunsch.splice(i, 1);
     hausWunsch.unshift(p.id); hausFragen.add(p.id); if (hausWunsch.length > 20) hausWunsch.pop();
   }
@@ -531,7 +532,7 @@ function belohne(p, n, extra) {
   gibMuscheln(p, n, 'event'); inKasse(n);                 // Mitspielen füllt die gemeinsame Kasse
 }
 const EV = macheEvents({
-  CFG, test: TEST, sende: e => { if (e.typ === 'eventEnde') danachBis = Date.now() + 17000; sende(e); }, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), spruch: (a, w) => satz(a, w), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
+  CFG, test: TEST, sende: e => { if (e.typ === 'eventEnde') danachBis = Date.now() + 17000; sende(e); }, zustand: () => zustand(), sag: (t, pr, ersatz) => sag(t, pr, ersatz), ersatzSatz: () => satz('eventErsatz'), get eventVerlauf() { return S.eventVerlauf || []; }, eventMerken: id => { S.eventVerlauf = [id, ...(S.eventVerlauf || []).filter(x => x !== id)].slice(0, 16); geaendert = true; }, spruch: (a, w) => satz(a, w), gratis: t => !kosten(t), belohne, name: p => sprechName(p), artikel: n => artikel(n),
   spieler: id => S.spieler[id],
   stadt: n => S.staedte?.[n], staedte: () => Object.values(S.staedte || {}).sort((a, b) => b.stock - a.stock), stadtAus: t => stadtAus(t),
   turmWachsen: (n, um) => { const s = S.staedte?.[n]; if (s) { turmWachsen(s, um); turmFuehrung(); geaendert = true; } },
@@ -955,13 +956,13 @@ const MODERATION = [
 ];
 const aktiveAnzahl = () => Object.values(S.spieler).filter(p => Date.now() - (p.zuletzt || 0) < 600000).length;
 function baustelleZeigen() {                                // Kamera fliegt zur Baustelle, Kerstin berichtet
-  if (!S.projekt || Date.now() - letzterRundgang < 60000) return null;
+  if (!S.projekt || hausWunsch.length || Date.now() - letzterRundgang < 60000) return null;
   letzterRundgang = Date.now(); sende({ typ: 'kameraBau', ms: 8000 });
   const def = CFG.abstimmung.projekte.find(x => x.id === S.projekt.id) || {};
   return satz('baustelleZeigen', { Projekt: grossKlein(def.der || S.projekt.name), ein: def.ein || S.projekt.name, prozent: Math.floor(S.projekt.stand / S.projekt.ziel * 100), rest: Math.max(0, Math.ceil(S.projekt.ziel - S.projekt.stand)).toLocaleString('de-DE') });
 }
 function rundgang() {                                      // Kamera fliegt zu einem Haus, Kerstin stellt es vor
-  if (Date.now() - letzterRundgang < 60000 || EV.naechstesIn() < 16) return null;
+  if (hausWunsch.length || Date.now() - letzterRundgang < 60000 || EV.naechstesIn() < 16) return null;
   const kand = Object.values(S.spieler).filter(p => !p.gesperrt && Date.now() - (p.zuletzt || 0) < 900000 && p.stufe > 0);
   if (!kand.length) return null;
   const p = kand[Math.floor(Math.random() * kand.length)], st = CFG.stufen[p.stufe].name;
@@ -969,6 +970,23 @@ function rundgang() {                                      // Kamera fliegt zu e
   letzterRundgang = Date.now(); sende({ typ: 'kamera', id: p.id, ms: 9000 });
   return satz('rundgang', { name: sprechName(p), stufeCap: grossKlein(artikel(st)), stufeDativ: dativ(st), anbauText: an.length ? ' mit ' + namenListe(an) : '' });
 }
+// Wer „Haus“ schreibt, sieht sein Haus: Die Kamera gleitet hin, sobald es passt – auch wenn Cappy gerade redet.
+// Fragen („Wo ist mein Haus?“) zuerst, sonst das nächstgelegene aus der Warteschlange (kurze, ruhige Wege).
+let hausPlatz = 0;
+function hausTour() {
+  if (!hausWunsch.length || ['schatzsuche', 'meeresbesuch', 'flaschenpost', 'moewenalarm', 'hausbesuch'].includes(EV.id())) return;
+  const jetzt = Date.now(), frage = hausWunsch.find(id => hausFragen.has(id));
+  if (jetzt - letztesHausZeigen < (frage ? 11000 : (CFG.hausZeigenSek ?? 16) * 1000)) return;
+  const vorn = hausWunsch.slice(0, 5).filter(id => S.spieler[id]), weit = id => Math.abs((S.spieler[id].platz ?? 0) - hausPlatz);
+  const hid = frage || vorn.sort((a, b) => weit(a) - weit(b))[0] || hausWunsch[0]; hausWunsch.splice(hausWunsch.indexOf(hid), 1); hausFragen.delete(hid);
+  const p = S.spieler[hid]; if (!p || p.gesperrt) return;
+  letztesHausZeigen = letzterRundgang = hausGezeigt[p.id] = jetzt; hausPlatz = p.platz ?? 0;
+  sende({ typ: 'kamera', id: p.id, ms: 5500, haus: true });   // Das Schild „hier ist dein Haus!“ kommt bei der Ankunft
+  if (!frage && (spricht || warte.length || jemandWartet() || (EV.laeuft() ? EV.restSek() < 14 : EV.naechstesIn() < 12))) return;   // Ansage nur, wenn Cappy gerade Luft hat
+  const st = CFG.stufen[p.stufe].name, an = p.anbauten.map(a => CFG.anbauten[a]?.name).filter(Boolean);
+  setTimeout(() => sag(satz('hausZeigen', { name: sprechName(p), stufeCap: grossKlein(artikel(st)), anbauText: an.length ? ' mit ' + namenListe(an) : '' }), 1), 3000);
+}
+setInterval(hausTour, 1000);
 let naechsteMelone = Date.now() + (240 + Math.random() * 120) * 1000, naechstesNiesen = Date.now() + (600 + Math.random() * 500) * 1000, gesundheitBis = 0;
 function moderiere() {
   const dringend = followDank.length || likeDank.length;     // Dank kommt sofort, Moderation erst nach der Pause
@@ -977,17 +995,7 @@ function moderiere() {
   weiter(); if (spricht) return;
   // 1a. Viele Likes von einer Person: bedanken
   likeDank.length = 0; if (false) { const p = null; if (Date.now() - letzterLikeDank >= 60000) { letzterLikeDank = Date.now(); return sag(satz('likeDank', { name: sprechName(p) }), 1); } }
-  // 1b. Wer „haus“ geschrieben hat: Kamera fliegt zum Haus (ab und zu, nicht während Events)
-  const kameraEvent = ['schatzsuche', 'meeresbesuch', 'flaschenpost', 'moewenalarm', 'hausbesuch'].includes(EV.id());
-  if (!kameraEvent && hausWunsch.length && Date.now() - letztesHausZeigen > (hausFragen.has(hausWunsch[0]) ? 25000 : EV.laeuft() ? 70000 : 45000)) {
-    const hid = hausWunsch.shift(); hausFragen.delete(hid); const p = S.spieler[hid];
-    if (p && !p.gesperrt) {
-      letztesHausZeigen = letzterRundgang = Date.now(); hausGezeigt[p.id] = Date.now();
-      sende({ typ: 'kamera', id: p.id, ms: 9000 }); sende({ typ: 'hausGezeigt', id: p.id });
-      const st = CFG.stufen[p.stufe].name, an = p.anbauten.map(a => CFG.anbauten[a]?.name).filter(Boolean);
-      return void setTimeout(() => sag(satz('hausZeigen', { name: sprechName(p), stufeCap: grossKlein(artikel(st)), anbauText: an.length ? ' mit ' + namenListe(an) : '' }), 1), 2500);   // die Kamera braucht einen Moment bis zum Haus
-    }
-  }
+  // 1b. Wer „haus“ geschrieben hat: siehe hausTour()
   // 1c. Neue Zuschauer ohne Zelt schnell begrüßen – auch während Events (dann seltener), mehrere zusammen
   for (let i = begruessen.length - 1; i >= 0; i--) if (!begruessen[i].zurueck && S.spieler[begruessen[i].id]) begruessen.splice(i, 1);   // hat inzwischen ein Zelt
   // Neue Zuschauer: siehe einschieben()

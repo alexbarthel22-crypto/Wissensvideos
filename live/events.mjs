@@ -727,7 +727,7 @@ export function macheEvents(api) {
   function starte(id) {
     const d = DEFS[id]; ev = { id, d, t0: Date.now(), ende: Date.now() + d.dauer * 1000 }; ergebnis = null;
     naechstes = Date.now() + MIN;                           // fester Takt: alle 2 Minuten ein Event (von Start zu Start)
-    const ansage = d.start(ev); verlauf = [id, ...verlauf].slice(0, 12);
+    const ansage = d.start(ev); verlauf = [id, ...verlauf].slice(0, 12); api.eventMerken?.(id);
     api.sende({ typ: 'eventStart', id });
     api.sag(ansage, 0, api.ersatzSatz?.()); if (PREIS[id] && !/bekomm|gewinn|Muscheln/.test(ansage) && api.gratis(PREIS[id])) api.sag(PREIS[id], 0); api.zustand();   // zwei kurze Sätze statt einem langen
   }
@@ -748,14 +748,17 @@ export function macheEvents(api) {
   // Pro Stream (Programmstart) neu gemischt: „Neue Städte willkommen“ immer zuerst, die anderen fünf in zufälliger Reihenfolge –
   // innerhalb des Streams wiederholt sich diese Reihenfolge dann immer gleich
   const TURM_FOLGE = ['staedteneu', ...['baukolonne', 'staedteduell', 'leuchtsignal', 'turmquiz', 'aufholjagd'].sort(() => Math.random() - .5)];
-  let eventZahl = 0, turmNr = 0;
+  let eventZahl = 0, turmNr = 0; const ersteWahl = 1 + Math.floor(Math.random() * 4);   // erste Bau-Abstimmung irgendwo unter den ersten vier Events
+  const mischen = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function waehle() {
     eventZahl++;
     if (CFG.leuchtturm?.an !== false && eventZahl % 2 === 0) for (let k = 0; k < TURM_FOLGE.length; k++) { const id = TURM_FOLGE[turmNr++ % TURM_FOLGE.length]; if (!DEFS[id].moeglich || DEFS[id].moeglich()) return id; }
-    if ((eventZahl === 2 || Math.random() < .3) && (!DEFS.abstimmung.moeglich || DEFS.abstimmung.moeglich())) return 'abstimmung';
+    if (!verlauf.slice(0, 3).includes('abstimmung') && (eventZahl === ersteWahl || (eventZahl > ersteWahl && Math.random() < .3)) && (!DEFS.abstimmung.moeglich || DEFS.abstimmung.moeglich())) return 'abstimmung';
     // Zufälliger Stapel: jedes Event kommt einmal dran, bevor sich eins wiederholt – danach neu gemischt
     for (let versuch = 0; versuch < 2; versuch++) {
-      if (!stapel.length) { stapel = Object.keys(DEFS).filter(id => !LIKE_EVENTS.has(id) && !TURM_FOLGE.includes(id) && id !== 'abstimmung').sort(() => Math.random() - .5); if (stapel[0] === verlauf[0]) stapel.push(stapel.shift()); }
+      if (!stapel.length) { stapel = Object.keys(DEFS).filter(id => !LIKE_EVENTS.has(id) && !TURM_FOLGE.includes(id) && id !== 'abstimmung'), stapel = mischen(stapel);
+        // Was gerade erst lief (auch am Ende oder Anfang des letzten Streams), kommt frühestens in der zweiten Hälfte wieder
+        const neulich = new Set(api.eventVerlauf || []), halb = stapel.length >> 1; for (let i = 0; i < halb; i++) if (neulich.has(stapel[i])) { const j = stapel.findIndex((id, k) => k >= halb && !neulich.has(id)); if (j < 0) break; [stapel[i], stapel[j]] = [stapel[j], stapel[i]]; } }
       const i = stapel.findIndex(id => !DEFS[id].moeglich || DEFS[id].moeglich());
       if (i >= 0) return stapel.splice(i, 1)[0];
       stapel = [];
