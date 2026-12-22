@@ -8560,6 +8560,17 @@ function zurueckPop(me,d){const Z=(i,a,b)=>'<div style="display:flex;gap:10px;al
  $('mklogin').onclick=async()=>{const b=$('mklogin');b.disabled=true;b.textContent='⏳ Wird gutgeschrieben …';const r=await mk('zurueck');
   if(!r){b.disabled=false;b.textContent='Bitte nochmal versuchen';return;}
   d.stand=(d.stand||0)+(r.summe||0);d.serie={...d.serie,zurueck:0};mkAktuell();mkLoginPop();/* danach wie gehabt: Login-Serie */};}
+/* 🌟 22.12.: Starter-Pfad – kleiner Knopf unter „Aufgaben“, öffnet sich nur beim Antippen */
+const STARTS=[['🎣','Angle deinen ersten Fisch','Tipp auf eine Angelstelle am Steg'],['🕹️','Spiel ein Minispiel','Im Golden Pearl'],['📋','Erledige eine Aufgabe','Oben unter „Aufgaben“'],['🌳','Gieße den Weltenbaum','Geh zum großen Baum'],['📅','Komm morgen wieder','Dann wartet dein nächster Login-Bonus']];
+function startPop(){const S=MK.d&&MK.d.start;if(!S)return;const n=S.filter(Boolean).length;
+ popup('<div class="big">🌟</div><h2>Dein Start auf der Insel</h2><p style="margin:2px 0 8px"><b>'+n+' von 5</b> · Belohnung: 🐈 Rote Tigerkatze</p><div style="height:12px;border:2px solid #2a1b12;border-radius:9px;overflow:hidden;background:#fff;margin-bottom:10px"><i style="display:block;height:100%;width:'+n*20+'%;background:#2fb3a0"></i></div><div style="display:grid;gap:6px">'
+  +STARTS.map((s,i)=>'<div style="display:flex;gap:10px;align-items:center;border:2px solid #2a1b12;border-radius:12px;padding:6px 10px;text-align:left;background:'+(S[i]?'#d9f5e8':'#fff')+'"><span style="font-size:20px">'+(S[i]?'✅':s[0])+'</span><span style="line-height:1.2"><b>'+s[1]+'</b><br><small>'+s[2]+'</small></span></div>').join('')+'</div>'
+  +(n===5?'<button class="lbtn wob" type="button" id="stlohn" style="margin-top:10px">🎁 Katze abholen</button>':''));
+ const b=$('stlohn');if(b)b.onclick=async()=>{b.disabled=true;const r=await mk('starterLohn');if(!r||!r.ok){b.disabled=false;return;}MK.d.start=null;mkStand();popup('<div class="big">🐈</div><h2>Geschafft!</h2><p>Die <b>Rote Tigerkatze</b> liegt in deinem Inventar.</p>');};}
+setInterval(()=>{const c=$('mkchip'),S=typeof MK!=='undefined'&&MK.d&&MK.d.start;let e=$('stpf');const r=S&&c&&!c.hidden?c.getBoundingClientRect():null;
+ if(!r||!r.width){if(e)e.hidden=true;return;}
+ if(!e){e=document.createElement('button');e.id='stpf';e.type='button';e.style.cssText='position:fixed;z-index:6;font:900 13px inherit;font-family:inherit;background:#fff;color:#2a1b12;border:2.5px solid #2a1b12;border-radius:999px;padding:5px 10px;box-shadow:0 3px 0 #2a1b12';e.onclick=startPop;document.body.appendChild(e);}
+ const n=S.filter(Boolean).length,t=n===5?'🎁 Katze abholen':'🌟 Start '+n+'/5';if(e.textContent!==t)e.textContent=t;e.hidden=false;e.style.top=(r.bottom+8)+'px';e.style.right=Math.max(8,innerWidth-r.right)+'px';},700);
 function mkLoginPop(){const me=mkMe(),d=MK.d;if(!me||!d)return;const s=d.serie,J=mkJob(me),z=J?J.z:0,tot=s.betrag+z;
  if(s.abgeholt){popup('<div class="big">✅</div><h2>Heute schon abgeholt</h2>'+morgenBox(SERIE[s.tag%7],z));return;}
  if(s.zurueck){zurueckPop(me,d);return;}
