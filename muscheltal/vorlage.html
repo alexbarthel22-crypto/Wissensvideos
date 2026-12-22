@@ -82,7 +82,7 @@ section>h2{font-size:28px;margin-bottom:14px}
 .mp{position:fixed;inset:0;z-index:85;background:rgba(8,40,60,.55);display:grid;place-items:center;padding:16px}
 /* 19.12.: iPhone/Safari – 100vh ist dort höher als der sichtbare Bereich (Adressleiste) → dvh/-webkit-fill-available, Fenster samt X bleibt komplett sichtbar */@supports (height:100dvh){.mp{height:100dvh;inset:0 0 auto 0}.mpc{max-height:calc(100dvh - 32px)!important}}@supports not (height:100dvh){.mp{height:-webkit-fill-available}.mpc{max-height:calc(100% - 8px)!important}}
 .mp[hidden]{display:none}
-.findbar input.qblink{animation:qblink .8s ease-in-out 3}@keyframes qblink{50%{box-shadow:0 0 0 5px #ffd23f}}
+.findbar input.qblink{animation:qblink .9s ease-in-out 5}@keyframes qblink{0%,100%{box-shadow:0 0 0 2px #ffd23f}50%{box-shadow:0 0 0 6px #ffd23f,0 0 0 10px #e8467c,0 0 30px 14px rgba(255,210,63,.9)}}
 .clm .clmn,.clmn{display:inline-block;vertical-align:middle;line-height:1.25;position:relative;top:-2px;background:#ffd23f;color:#2a1b12!important;font-size:inherit!important;font-weight:900!important;border:2.5px solid #2a1b12;border-radius:10px;padding:1px 8px;margin:2px 1px;box-shadow:0 2px 0 #2a1b12;white-space:nowrap}
 .qok{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 12px;border:3px solid #2a1b12;border-radius:16px;background:linear-gradient(90deg,#e6fbef,#fff);box-shadow:0 3px 0 #2a1b12;font-weight:800;animation:qpop .35s ease-out}.qok span{flex:1;min-width:0}.qok span b{display:block;font-size:15px;color:#059669}.qok small{display:block;font-size:12px;color:#6a5a40;overflow-wrap:anywhere}.qok .pl{white-space:nowrap;font-size:15px;text-align:right}.qok .ck{flex:none;margin:0}
 #s-pass>h2,#ppass{display:none}
@@ -2938,7 +2938,7 @@ const world=c=>c.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(W/2-cam.x*cam.z),DPR*
 
 // ---------- Live: Uhrzeit, Sonnenstand, echtes Wetter (Open-Meteo, ohne Schlüssel) ----------
 // Testen/Aufnehmen fürs Video: ?zeit=tag|nacht|daemmerung  ?wetter=sonne|heiter|wolken|nebel|regen|schnee|gewitter
-const QP=new URLSearchParams(location.search);
+const QP=new URLSearchParams(location.search),VKAKT=['verknüpfen','beanspruchen'].includes(QP.get('aktion'));
 const WX={code:0,wind:8,sunrise:0,sunset:0};
 {const f={sonne:0,heiter:2,wolken:3,nebel:45,regen:63,schnee:73,gewitter:95}[QP.get('wetter')];if(f!==undefined)WX.code=f,WX.fixed=1;}
 // Sonnenaufgang (Aufgang bis +30 Min.) und Sonnenuntergang (30 Min. davor bis Untergang) am eingestellten Ort
@@ -9687,7 +9687,7 @@ function heroPass(){try{const hero=$('hero'),hb=hero.getBoundingClientRect().bot
 heroPass();addEventListener('resize',heroPass);setInterval(heroPass,800);
 // Erster Besuch überhaupt: Willkommen-Pop-up – mitspielen geht nur mit verknüpftem Usernamen
 (()=>{let neu=false;try{neu=!localStorage.getItem('mt-willkommen')&&!localStorage.getItem('mt-claim');/* gemerkt erst beim Wegklicken */}catch(e){}
- if(!neu||location.hash)return;
+ if(!neu||location.hash||VKAKT)return;/* wer zum Verknüpfen kommt, soll direkt das Suchfeld sehen */
  setTimeout(()=>{if(!$('pg').hidden||mkClaim())return;/* schon angemeldet (z. B. still wiederhergestellt) */willkommenPop();
   /* 19.12.: Musik bleibt beim Betreten aus – einschalten mit dem Knopf an der Karte */},300);})();
 /* schneller Start: Ranglisten-Kästen erst laden, wenn man in ihre Nähe scrollt */function beiSicht(id,f){const el=$(id);if(!el||!window.IntersectionObserver){f();return;}let an=false;const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!an){an=true;io.disconnect();f();}},{rootMargin:'800px 0px'});io.observe(el.closest('section')||el.parentElement||el);}
@@ -9708,7 +9708,8 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const v=v
 let me=null;try{me=meinName()||byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}// verknüpfter Name hat Vorrang
 Object.assign(cam,REDUCED?fitMain(freeY()):fitAll(freeY()));draw();
 {const n=new URLSearchParams(location.search).get('n'),t=n&&byName.get(n.toLowerCase().replace(/^(?!@)/,'@'));if(t)me=t;}
-{if(new URLSearchParams(location.search).get('aktion')==='beanspruchen'&&!meinName())setTimeout(()=>{window.scrollTo({top:0});q.focus();q.classList.add('qblink');setTimeout(()=>q.classList.remove('qblink'),2400);mkToast('🔐 Gib hier deinen TikTok-Namen ein');},900);}
+/* „TikTok-Namen verknüpfen“ auf Unterseiten (./?aktion=verknüpfen): Suchfeld oben leuchtet auf */
+{if(VKAKT&&!mkClaim())setTimeout(()=>{try{history.replaceState(null,'',location.pathname);}catch(e){}window.scrollTo({top:0});q.focus({preventScroll:true});q.classList.add('qblink');setTimeout(()=>q.classList.remove('qblink'),4500);mkToast('🔐 Gib oben deinen TikTok-Namen ein');},900);}
 {const o=new URLSearchParams(location.search).get('ort'),t=o&&ortPos(o);// Link auf einen Ort (Berufe, Bauprojekte) hat Vorrang
 if(t)setTimeout(()=>flyTo(t,1600),500);
 else if(me){q.value=me.name;$('qx').hidden=false;setTimeout(()=>select(me),REDUCED?0:600);}

@@ -2277,7 +2277,7 @@ const world=c=>c.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(W/2-cam.x*cam.z),DPR*
 
 // ---------- Live: Uhrzeit, Sonnenstand, echtes Wetter (Open-Meteo, ohne Schlüssel) ----------
 // Testen/Aufnehmen fürs Video: ?zeit=tag|nacht|daemmerung  ?wetter=sonne|heiter|wolken|nebel|regen|schnee|gewitter
-const QP=new URLSearchParams(location.search);
+const QP=new URLSearchParams(location.search),VKAKT=['verknüpfen','beanspruchen'].includes(QP.get('aktion'));
 const WX={code:0,wind:8,sunrise:0,sunset:0};
 {const f={sonne:0,heiter:2,wolken:3,nebel:45,regen:63,schnee:73,gewitter:95}[QP.get('wetter')];if(f!==undefined)WX.code=f,WX.fixed=1;}
 // Sonnenaufgang (Aufgang bis +30 Min.) und Sonnenuntergang (30 Min. davor bis Untergang) am eingestellten Ort
@@ -9026,7 +9026,7 @@ function heroPass(){try{const hero=$('hero'),hb=hero.getBoundingClientRect().bot
 heroPass();addEventListener('resize',heroPass);setInterval(heroPass,800);
 // Erster Besuch überhaupt: Willkommen-Pop-up – mitspielen geht nur mit verknüpftem Usernamen
 (()=>{let neu=false;try{neu=!localStorage.getItem('mt-willkommen')&&!localStorage.getItem('mt-claim');/* gemerkt erst beim Wegklicken */}catch(e){}
- if(!neu||location.hash)return;
+ if(!neu||location.hash||VKAKT)return;/* wer zum Verknüpfen kommt, soll direkt das Suchfeld sehen */
  setTimeout(()=>{if(!$('pg').hidden||mkClaim())return;/* schon angemeldet (z. B. still wiederhergestellt) */willkommenPop();
   /* 19.12.: Musik bleibt beim Betreten aus – einschalten mit dem Knopf an der Karte */},300);})();
 /* schneller Start: Ranglisten-Kästen erst laden, wenn man in ihre Nähe scrollt */function beiSicht(id,f){const el=$(id);if(!el||!window.IntersectionObserver){f();return;}let an=false;const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!an){an=true;io.disconnect();f();}},{rootMargin:'800px 0px'});io.observe(el.closest('section')||el.parentElement||el);}
@@ -9047,7 +9047,8 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const v=v
 let me=null;try{me=meinName()||byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}// verknüpfter Name hat Vorrang
 Object.assign(cam,REDUCED?fitMain(freeY()):fitAll(freeY()));draw();
 {const n=new URLSearchParams(location.search).get('n'),t=n&&byName.get(n.toLowerCase().replace(/^(?!@)/,'@'));if(t)me=t;}
-{if(new URLSearchParams(location.search).get('aktion')==='beanspruchen'&&!meinName())setTimeout(()=>{window.scrollTo({top:0});q.focus();q.classList.add('qblink');setTimeout(()=>q.classList.remove('qblink'),2400);mkToast('🔐 Gib hier deinen TikTok-Namen ein');},900);}
+/* „TikTok-Namen verknüpfen“ auf Unterseiten (./?aktion=verknüpfen): Suchfeld oben leuchtet auf */
+{if(VKAKT&&!mkClaim())setTimeout(()=>{try{history.replaceState(null,'',location.pathname);}catch(e){}window.scrollTo({top:0});q.focus({preventScroll:true});q.classList.add('qblink');setTimeout(()=>q.classList.remove('qblink'),4500);mkToast('🔐 Gib oben deinen TikTok-Namen ein');},900);}
 {const o=new URLSearchParams(location.search).get('ort'),t=o&&ortPos(o);// Link auf einen Ort (Berufe, Bauprojekte) hat Vorrang
 if(t)setTimeout(()=>flyTo(t,1600),500);
 else if(me){q.value=me.name;$('qx').hidden=false;setTimeout(()=>select(me),REDUCED?0:600);}
