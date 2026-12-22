@@ -1316,3 +1316,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **23.12.: Tiefsee-Besuch (TINTE)** gibt es fest 20–24 Uhr (nicht mehr nach Dunkelheit), 1× pro Stunde ca. 25 s.
 - **23.12.: Button „Muschel-Tal unterstützen“** (`#hilfbtn` unter der Rangliste) → Stripe Payment Link, Betrag frei wählbar, keine Gegenleistung im Spiel; nie „Spende“ nennen.
 - **23.12.: Erfolg „Rückenwind“ (RUECKENWIND, 💝)** für 1× Unterstützung über den Stripe-Link: Button hängt `client_reference_id=ut-<Name in Hex>` an, Webhook in stripe.mjs vergibt ihn (nur mit `payment_link`), 0 Muschel-Taler, zählt nicht für die Erfolge-Rangliste.
+- **23.12.: 🎟️ Muschel-Ticket (Meerkauf)**: beim Erkunden vor der Meerkauf-Tür (Knopf `#mkmeer`, `meerPop`), einmalig 50 Muschel-Taler, gilt für immer: Fährfahrt 1 statt 2 (Buchung `ticket/faehre/-50`). Je bezahlter Fahrt geht weiterhin genau 1 in die Inselkasse.

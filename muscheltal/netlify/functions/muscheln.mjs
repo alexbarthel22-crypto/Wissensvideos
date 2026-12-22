@@ -491,7 +491,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
+const TEXT = { verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", ticket: "Muschel-Ticket im Meerkauf 🎟️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -1471,13 +1471,14 @@ export default async (req) => {
     const nach = Math.floor(Number(d.nach)), ab = INSEL_AB || [];
     if (nach === 98 && !DEZEMBER()) return json({ ok: false, grund: "insel" });// 98 = Winter-Herz (nur im Dezember)
     if (nach !== 99 && nach !== 98 && nach !== 97 && (!(nach >= 0) || nach >= ab.length || !(BEWOHNER.size > ab[nach]))) return json({ ok: false, grund: "insel" });// 99 = Sunken Pearl, 97 = Weltenbaum (immer erreichbar)
-    const heim = INSEL && INSEL[nm] === nach, preis = heim || nach === 98 ? 0 : 2;// 🎄 Fahrt zum Winter-Herz ist geschenkt
-    const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
+    const heim = INSEL && INSEL[nm] === nach, B = await buch(store, nm);
+    const preis = heim || nach === 98 ? 0 : B.some(e => e.art === "ticket") ? 1 : 2;// 🎄 Fahrt zum Winter-Herz ist geschenkt · 🎟️ mit Muschel-Ticket nur 1
+    const stand = B.reduce((s, e) => s + e.a, 0);
     if (preis > stand) return json({ ok: false, grund: "muscheln", stand });
     if (preis) {
       const id = Date.now() + "-" + Math.random().toString(36).slice(2, 6);
       await store.set("b/" + nm + "/boot/" + id + "/" + (-preis), String(Date.now()));
-      await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "-boot/1", "1");/* 16.12.: nur 1 der 2 Muschel-Taler der Fähre geht in die Inselkasse */
+      await getStore({ name: "inselkasse", consistency: "strong" }).set("s/" + nm + "/" + id + "-boot/1", "1");/* 16.12.: genau 1 Muschel-Taler je bezahlter Fahrt geht in die Inselkasse – auch mit Muschel-Ticket */
     }
     // 1.12.: Erfolge „Boot Camp“ (10 Fahrten) und „Inselhüpfer“ (an einem Tag auf allen offenen Inseln – zählt künftige Inseln automatisch mit)
     const erfNeu = [];
@@ -1521,6 +1522,13 @@ export default async (req) => {
   if (act === "forschung") {
     const F = await forschStand(store, heute);
     return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX, ich: Number(await store.get("x/fpt/" + heute + "/" + nm)) || 0 });
+  }
+  if (act === "ticket") {// 🎟️ 23.12.: Muschel-Ticket im Meerkauf: einmalig 50 Muschel-Taler, danach für immer 1 statt 2 je Fährfahrt
+    const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
+    if (B.some(e => e.art === "ticket")) return json({ ok: false, grund: "schon", stand });
+    if (stand < 50) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("ticket", "faehre", -50))) return json({ ok: false, grund: "schon", stand });
+    return json({ ok: true, stand: stand - 50 });
   }
   if (act === "shake") {// 🥤 22.12.: Shake an der Gymbar: 3 Muschel-Taler, 24 h zu Fuß 20 % schneller; Erfolg „Gym-Rat“ in Stufen 1/3/5/8/10 Tage
     const bis0 = Number((await store.get("x/shake/" + nm)) || 0), B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
@@ -1698,7 +1706,7 @@ export default async (req) => {
     return mitCookie(json({
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
-      shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
+      ticket: B.some(e => e.art === "ticket"), shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
       start: await startPfad(), startT: startTaler,
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: (await tfStunde(store, nm)).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse((await store.get("x/tname/" + nm)) || "{}")
