@@ -1681,6 +1681,7 @@ export default async (req) => {
     // 🔍 22.12.: Alex' Entscheidung – @buddiesmum91 bekommt den Detektiv einmalig nachgetragen (Pässe beim Erkunden wurden bis dahin nicht gezählt)
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/detektiv-" + nm; if (!(await store.get(mk))) { if (await erfGib("DETEKTIV")) erfNeu.push("DETEKTIV"); await store.set(mk, String(Date.now())); } } catch (e) {}
     let freunde = []; try { freunde = await freundSerien(store, nm, heute); if (freunde.some(f => f.tage >= 7) && (await erfGib("FREUNDE7"))) erfNeu.push("FREUNDE7"); if (freunde.some(f => f.tage >= 30) && (await erfGib("FREUNDE30"))) erfNeu.push("FREUNDE30"); } catch (e) {}// 👯 14.12.
+    try { const es = getStore("erfolge"); for (const x of await liste(store, "b/" + nm + "/erf/")) { const [, , , k] = x.split("/"); if (["DELFIN", "SCHMETTER", "TINTE"].includes(k) && !(await es.list({ prefix: "e/" + nm + "/" + k + "/" })).blobs.length) await es.set("e/" + nm + "/" + k + "/" + (Number(await store.get(x)) || Date.now()), "1"); } } catch (e) {}// 🐙 22.12.: diese drei wurden bisher von /api/erfolge abgelehnt (für andere unsichtbar) → nachtragen
     const B = await buch(store, nm), s = await serie(B);// nach Nachbar-/LIVE-Erfolg, damit deren Buchungen schon drin sind
     const XI = await Promise.all([reuseInfo(store, nm, B), wbInfo(store, nm), ofenInfo(store, nm, true)]);// 3.12. (Tempo): gleichzeitig laden
     // 15.12.: Kontoauszug wirklich nach Zeit (neueste oben) – Buchungen ohne Datum in der ID (z. B. Erfolge) holen ihren Zeitpunkt aus dem Eintrag
