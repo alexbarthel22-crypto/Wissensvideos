@@ -51,7 +51,9 @@ function auswerten(S) {
     const e = s.ereignisse || {}, hat = { besuch: 1, suche: e.suche, pass_auf: e.pass_auf, konto_auf: e.konto_auf, erkunden: e.erkunden_start || e.erkunden, aufgabe: e.aufgabe, kauf: e.kauf };
     for (const k of T) if (hat[k]) A.trichter[k] = (A.trichter[k] || 0) + 1;
     // Premium-Shop (Echtgeld): Weg pro Sitzung – Shop gesehen → entsperrt → Paket angetippt → Haken gesetzt → zur Bezahlung → bezahlt/abgebrochen
-    const pr = { gesehen: e.prem_gesehen || e.prem_gesehen_offen, entsperrt: e.prem_entsperrt, paket: e.pak_auf, haken: e.pak_haken, kasse: e.pak_kasse, bezahlt: e.kauf_ok, abbruch: e.kauf_abbruch, fehler: e.pak_fehler };
+    // 23.12.: Echtgeld-Gegenstände (sonder_…) zählen genauso; ohne Haken kommt niemand zur Kasse → Kasse zählt immer auch als Haken
+    const kasse = e.pak_kasse || e.sonder_kasse, auf = e.pak_auf || e.sonder_auf;
+    const pr = { gesehen: e.prem_gesehen || e.prem_gesehen_offen || auf || Object.keys(e).some(k => k.startsWith("sah_")), entsperrt: e.prem_entsperrt, paket: auf, haken: e.pak_haken || e.sonder_haken || kasse, kasse, bezahlt: e.kauf_ok, abbruch: e.kauf_abbruch, fehler: e.pak_fehler || e.sonder_fehler };
     for (const [k, v] of Object.entries(pr)) if (v) A.premium[k] = (A.premium[k] || 0) + 1;
   }
   const med = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
