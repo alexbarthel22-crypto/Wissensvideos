@@ -889,7 +889,7 @@ def geheim_kacheln(sauber):
             svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
         return [k, m[1], m[2], bild(svg)]
     tester = json.loads("[" + re.search(r"TESTER_NAMEN=new Set\(\[(.*?)\]\)", v)[1] + "]")
-    return {"g": [kachel(k) for k in ("LEBKUCHEN", "FAULPELZ", "TUER", "AHNEN", "FRUEH", "SCHOEPFER")],
+    return {"g": [kachel(k) for k in ("LEBKUCHEN", "TUER", "AHNEN", "FRUEH", "SCHOEPFER")],
             "a": [kachel(k) for k in ("ERSTER", "ERSTFOL", "GRUENDER", "TESTER", "OG")],
             "gr": "".join("1" if r[4] else "0" for r in sauber), "te": tester,
             "ef": re.search(r"ERSTFOL_NAME='@?([^']*)'", v)[1].lower()}
