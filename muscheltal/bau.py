@@ -303,7 +303,7 @@ def _iso(d):
 
 
 def _kokos_jobs(insel):
-    """Wer auf der Kokos-Küste arbeitet (Gebäude mit key 1:… oder Coco Bay, Kokos-Bad, Coast & Cotton) – muss dort wohnen."""
+    """Wer auf Kokos-Küste arbeitet (Gebäude mit key 1:… oder Coco Bay, Kokos-Bad, Coast & Cotton) – muss dort wohnen."""
     orte = {g["name"] for g in insel.get("gebaeude", []) if str(g.get("key", "")).startswith("1:")} | {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Bizeps-Bucht"}
     return {n.lower().lstrip("@") for n, j in (insel.get("jobs") or {}).items() if j and j[1] in orte}
 
@@ -319,7 +319,7 @@ def _arbeiter_huetten(sauber, insel):
         return _ARB_CACHE[id(sauber)]
     wo, jobs = _gebaeude_bewohner(insel), _haupt_jobs(insel)
     arbeiter = [j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") in wo and r[0].lower().lstrip("@") in jobs]
-    # Arbeiter ohne Gebäude-Wohnung, die schon eine Haupt-Insel-Hütte haben (z. B. von der Kokos-Küste umgezogen), behalten sie
+    # Arbeiter ohne Gebäude-Wohnung, die schon eine Haupt-Insel-Hütte haben (z. B. von Kokos-Küste umgezogen), behalten sie
     mit = {j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") in jobs and re.fullmatch(r"0:\d+", r[3] or "")}
     warten = [j for j in arbeiter if j not in mit]
     while warten:
@@ -393,11 +393,11 @@ def _insel_je(sauber, insel):
     idx = {r[0].lower().lstrip("@"): j for j, r in enumerate(sauber)}
     paare = [[idx.get(n.lower().lstrip("@")) for n in paar] for paar in (insel.get("nachbarn") or [])]
     geschuetzt = {j for pa in paare for j in pa if j is not None}
-    # 23.12.: Wer auf der Kokos-Küste arbeitet, zieht nicht zu Nachbarn auf die Haupt-Insel (sonst tauscht jedes Bauen zwei
+    # 23.12.: Wer auf Kokos-Küste arbeitet, zieht nicht zu Nachbarn auf die Haupt-Insel (sonst tauscht jedes Bauen zwei
     # Unbeteiligte hin und her); wer per Umzugswunsch auf der Haupt-Insel wohnt, wird dort nie verdrängt
     wunsch = {n.lower().lstrip("@") for n in insel.get("umzug_haupt", [])}
     kj = _kokos_jobs(insel) - wunsch
-    # 23.12. (Alex, feste Regel): Niemand zieht wegen eines Jobs um und niemand wird auf die Kokos-Küste verdrängt – wer auf einer
+    # 23.12. (Alex, feste Regel): Niemand zieht wegen eines Jobs um und niemand wird nach Kokos-Küste verdrängt – wer auf einer
     # anderen Insel arbeitet, pendelt. Nachbarschaften werden nie aufgelöst, außer Alex sagt es ausdrücklich.
     h = insel["inseln"][0]
     gold0 = (h.get("gold") or {}).get("nr")
@@ -416,7 +416,7 @@ def _insel_je(sauber, insel):
     getrennt = [" + ".join("@" + sauber[j][0].lstrip("@") for j in g) for g in paare if all(j is not None for j in g) and len({isl[j] for j in g}) > 1]
     if getrennt:
         print("Hinweis – Nachbarn auf verschiedenen Inseln: " + "; ".join(getrennt))
-    # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten auf die Kokos-Küste
+    # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten nach Kokos-Küste
     # gezogen sind (niedrigste Einwohner-Nr. dort; ohne Kokos-Job, Gebäude-Bewohner und Nachbarn-Paare)
     frei = freie0()
     gold1 = (insel["inseln"][1].get("gold") or {}).get("nr")
@@ -425,7 +425,7 @@ def _insel_je(sauber, insel):
     kand = [j for j, r in enumerate(sauber) if isl[j] == 1 and r[0].lower().lstrip("@") in wunsch] + [j for j in kand if sauber[j][0].lower().lstrip("@") not in wunsch]
     for j in kand[:max(0, frei)]:
         isl[j] = 0
-        print(f"Auffüllen: @{sauber[j][0].lstrip('@')} zieht von der Kokos-Küste auf die Haupt-Insel")
+        print(f"Auffüllen: @{sauber[j][0].lstrip('@')} zieht von Kokos-Küste auf die Haupt-Insel")
     return isl
 
 
@@ -610,7 +610,7 @@ def bauprojekte(sauber, insel, out):
     for b in insel.get("baustellen", []):  # Reihenfolge = Bau-Reihenfolge, bezahlt aus der Inselkasse
         ist = max(0, min(b["preis"], rest)); rest -= b["preis"]
         pr = min(100, round(ist * 100 / b["preis"]))
-        ort = "am Steg der Haupt-Insel" if b.get("ort") == "steg" else "auf der " + (insel["inseln"][int(b["key"].split(":")[0])]["name"] if b.get("key") else "Haupt-Insel")
+        ort = "am Steg der Haupt-Insel" if b.get("ort") == "steg" else (lambda n: "auf der " + n if n.startswith("Haupt") else "auf " + n)(insel["inseln"][int(b["key"].split(":")[0])]["name"] if b.get("key") else "Haupt-Insel")
         zk = re.sub(r"[^0-9a-zA-Z_-]", "", str(b.get("key") or b["name"]).replace(":", "_", 1).replace(",", "_", 1))  # wie zielKey() in vorlage.html
         teile.append(f'''<div class="bp" data-preis="{b["preis"]}" data-z="{zk}"><div class="kopf"><span class="em">{H.escape(b.get("emoji", "🏗️"))}</span><div><b>{H.escape(b["name"])}</b><small>{H.escape(ort)}</small></div></div>
 <div class="bar"><i style="width:{pr}%"></i></div><div class="zl"><span class="ist">{tz(ist)} von {tz(b["preis"])} 🐚</span><span class="noch">noch {tz(b["preis"] - ist)} 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden={zk}">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort={quote(b["name"])}">📍 Auf der Karte ansehen →</a></div></div>''')
