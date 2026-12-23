@@ -1389,3 +1389,6 @@ Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließ
 
 ## Storybild „So löst du den Geheimcode ein“ (23.12.2026, `videos/muscheltal-story-geheimcode/`)
 Schritte wie auf der Homepage: 1. muscheltal.de öffnen und Namen verknüpfen, 2. Karte „Deine Muschel-Taler“ antippen, 3. ganz nach unten scrollen, Code eingeben, „Einlösen“. Belohnung bleibt geheim. Zwei Fassungen: `story.png` (Feld leer) und `story_mit_code.png` (WEIHNACHT26 sichtbar).
+
+## Storybild „Das Spiel ist gestartet!“ (23.12.2026, `videos/muscheltal-story-sensation/`)
+Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf TikTok!“, „Sensation!“, „Jetzt mitspielen auf muscheltal.de“.
