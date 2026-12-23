@@ -1,0 +1,56 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 0.56
+ },
+ "title": "Muschel-Tal – LIVE: Alle schreiben Haus!",
+ "notes": "23.12.: LIVE-Aufruf mit Cappy, umgekehrte Psychologie (auf keinen Fall Haus schreiben). Nur posten, während der Stream läuft.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.7783,
+   "lines": [
+    {
+     "id": "L1",
+     "text": "HILFE! Ich bin gerade LIVE, und ALLE schreiben HAUS!"
+    },
+    {
+     "id": "L2",
+     "text": "Haus! Haus! HAUS! Und jedes Mal kracht eins auf die Insel!"
+    },
+    {
+     "id": "L3",
+     "text": "Komm sofort in meinen Livestream! Tipp rechts auf mein Profilbild!"
+    },
+    {
+     "id": "L4",
+     "text": "Aber schreib auf GAR KEINEN Fall Haus!"
+    },
+    {
+     "id": "L5",
+     "text": "Wer war das?"
+    },
+    {
+     "id": "L6",
+     "text": "NEEEIN!"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

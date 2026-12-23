@@ -1383,3 +1383,6 @@ Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließ
 
 ## Video „STOPP! Hört auf zu kommentieren!“ mit Cappy (23.12.2026, `videos/muscheltal-stopp/`)
 38 s, Ziel: neue Bewohner. Cappy (Capybara aus dem LIVE, gleiche Stimme) moderiert. Aussagen: über 1.200 Leute wohnen schon hier; Ablauf: folgen, „Hütte“ kommentieren, über Nacht wird gebaut, morgen auf muscheltal.de mitspielen. (Eingezogen wird durchs Folgen, der Kommentar ist nur Aufruf zum Mitmachen.) Dass jeder Kommentar sofort eine Hütte vom Himmel fallen lässt, ist ein Scherz. Schilder: @melanie.goller, @miguelminibi, @lilumiro7, @leon.zeta1, @bastifn6, @just_zocker92, @judithpastor92, @sofie9668, @leonard.ailbouni, @matthias.fritz18 (eingezogen am 23.12.). Gags: Cappy sucht eine Melone, bekommt eine Mandarine auf den Kopf.
+
+## Video „LIVE: Schreib bloß nicht Haus!“ mit Cappy (23.12.2026, `videos/muscheltal-live-haus/`)
+20 s, nur während des Streams posten. Aussage: Cappy ist gerade LIVE, alle schreiben „Haus“, jedes Mal kracht eins auf die Insel; Aufruf: rechts aufs Profilbild tippen, „auf gar keinen Fall Haus schreiben“ (umgekehrte Psychologie, im LIVE baut „Haus“ wirklich ein Haus).
