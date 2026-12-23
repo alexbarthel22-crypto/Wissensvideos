@@ -2567,15 +2567,25 @@ function tiefTap(){let me=null;try{me=WK.on&&WK.me?WK.me:mkMe();}catch(e){}if(!m
 const PT={taf:[-36,40.2],m:[0,-13.6],w:[[-36,31],[36,31]],k:[0,-36],tuer:[-61.35,18.8]};
 const ptW=([x,y])=>[x*PAL_S,y*PAL_S];let PTSEQ=[],PTFX=[],PTOFFEN=0,PTLES=0;/* 3.12. (Tempo): Zoom vor dem Palast nur nach dem Lesen der Inschrift */
 const ptOffen=()=>{try{return localStorage.getItem('mt-tuer')==='1';}catch(e){return false;}};
-function ptAt(wx,wy){if(!WK.on||cam.z<1.3||Math.abs(wx)>130||wy<-90||wy>90)return false;/* 16.12.: Palastgeheimnis nur vor Ort – die Figur muss selbst in der Nähe stehen */if(Math.hypot(WK.x-wx,WK.y+4.4-wy)>60)return false;const r=Math.max(4.5,12/cam.z),nah=p=>{const [x,y]=ptW(p);return Math.hypot(wx-x,wy-y)<r;};
-  if(nah(PT.taf)){PTLES=Date.now();popup('<div class="big">📜</div><h2>Eine alte Inschrift</h2><p>In den Stein am Brunnen sind drei Zeichen geritzt:</p><p style="font-size:34px;letter-spacing:4px;margin:6px 0">🐚 → 🌊 → 👑</p><p><i>Was sie wohl bedeuten?</i></p>');return true;}
- if((ptOffen()||PTOFFEN)&&nah(PT.tuer)){ptKammer();return true;}
- const wq=PT.w.find(nah),k=(nah(PT.m)||(()=>{const [x,y]=ptW(PT.m);return Math.hypot(wx-x,wy-y)<Math.max(r,8);})())?'m':wq?'w':nah(PT.k)?'k':null;if(!k)return false;
- const [fx,fy]=ptW(k==='w'?wq:PT[k]);PTFX.push({x:fx,y:fy,t:performance.now()});if(PTFX.length>6)PTFX.shift();
- if(ptOffen()||PTOFFEN)return true;
- PTSEQ.push(k);if(PTSEQ.join('')!=='mwk'.slice(0,PTSEQ.length))PTSEQ=k==='m'?['m']:[];
- if(PTSEQ.length===3){PTSEQ=[];PTOFFEN=performance.now();try{localStorage.setItem('mt-tuer','1');}catch(e){}setTimeout(()=>{try{mkToast('🪨 Rumms! Am Palast hat sich etwas bewegt …');}catch(e){}},500);}
+/* 23.12.: große Tippflächen (≈ 40 Pixel um jedes Zeichen, das nächste gewinnt), gilt vom ganzen Platz vor dem Palast aus – vorher war die Krone zu weit weg und nur 12 Pixel groß. Erkannt = Glitzer + Fortschritt, falsches Zeichen = graues Wölkchen und von vorn. */
+const PTZ={m:'🐚',w:'🌊',k:'👑'};
+function ptAt(wx,wy){if(!WK.on||cam.z<1.3||Math.abs(wx)>130||wy<-90||wy>90)return false;const fy=WK.y+4.4,nahFigur=Math.hypot(WK.x-wx,fy-wy)<=60;/* 16.12.: nur vor Ort */
+ if(!nahFigur&&!(Math.abs(WK.x-MAIN.x)<100&&fy>MAIN.y-10&&fy<MAIN.y+100))return false;
+ const d=p=>{const [x,y]=ptW(p);return Math.hypot(wx-x,wy-y);},kl=Math.max(4.5,12/cam.z),offen=ptOffen()||PTOFFEN,akt=!offen&&(PTSEQ.length>0||Date.now()-PTLES<600000),r=akt?Math.max(9,40/cam.z):kl;
+ const Z=[['m',PT.m],['w',PT.w[0]],['w',PT.w[1]],['k',PT.k]].map(([k,p])=>[d(p),k,p]).sort((a,b)=>a[0]-b[0])[0],dt=d(PT.taf);
+ if(nahFigur&&dt<(akt?kl:Math.max(7,24/cam.z))&&dt<Z[0]){PTLES=Date.now();popup('<div class="big">📜</div><h2>Eine alte Inschrift</h2><p>In den Stein am Brunnen sind drei Zeichen geritzt:</p><p style="font-size:34px;letter-spacing:4px;margin:6px 0">🐚 → 🌊 → 👑</p><p><i>Was sie wohl bedeuten?</i></p>');return true;}
+ if(offen&&(nahFigur||Date.now()-PTLES<600000)&&d(PT.tuer)<Math.max(8,34/cam.z)){ptKammer();return true;}
+ if(offen||Z[0]>(Z[1]==='m'?Math.max(r,8):r))return false;const k=Z[1],[fx,fy2]=ptW(Z[2]),n=PTSEQ.length,wdh=n>0&&PTSEQ[n-1]===k;
+ const ok=wdh||'mwk'[n]===k||k==='m';if(!wdh){if('mwk'[n]===k)PTSEQ.push(k);else PTSEQ=k==='m'?['m']:[];}
+ PTFX.push({x:fx,y:fy2,t:performance.now(),ok});if(PTFX.length>6)PTFX.shift();try{navigator.vibrate&&navigator.vibrate(ok?18:6);}catch(e){}
+ if(!wdh)PTORT=ok?(k==='m'?[[fx,fy2]]:PTORT.concat([[fx,fy2]])):[];
+ if(PTSEQ.length===3){PTSEQ=[];PTORT=[];PTOFFEN=performance.now();try{localStorage.setItem('mt-tuer','1');}catch(e){}setTimeout(()=>{try{mkToast('🪨 Rumms! Am Palast hat sich etwas bewegt …');}catch(e){}},500);}
+ else if(!wdh)try{mkToast(ok?'✨ '+PTZ[k]+' erkannt – '+PTSEQ.length+' von 3':'💨 Hier passiert nichts – fang noch mal von vorn an');}catch(e){}
  return true;}
+let PTORT=[],PTMOD=false;
+/* Rätsel-Kamera: Krone, Wappen, beide Brunnen und die eigene Figur liegen immer frei zwischen den Anzeigen oben und den Knöpfen unten (auch auf kleinen und quer gehaltenen Handys) */
+function ptKamera(){const o=104,u=H<450?96:140,fr=Math.max(120,H-o-u),y0=-63,y1=Math.max(54,WK.y-MAIN.y+9),z=Math.max(1.35,Math.min(2.5,fr/(y1-y0),(W-44)/124)),li=ptOffen()?-30:0;return{z,x:MAIN.x+Math.max(li-8,Math.min(li+8,(WK.x-MAIN.x)*.15+li)),y:MAIN.y+y0+(H/2-o-(fr-(y1-y0)*z)/2)/z};}
+function ptGlitzer(c,x,y,r,a){c.globalAlpha=a;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x+r*.14,y-r*.14,x+r,y);c.quadraticCurveTo(x+r*.14,y+r*.14,x,y+r);c.quadraticCurveTo(x-r*.14,y+r*.14,x-r,y);c.quadraticCurveTo(x-r*.14,y-r*.14,x,y-r);c.fill();}
 function ptZeichnen(c){if(Math.abs(cam.x)>400||Math.abs(cam.y)>400)return;const now=performance.now(),TW=Math.PI*2;c.save();c.scale(PAL_S,PAL_S);
  {const [x,y]=PT.taf;c.fillStyle='#a89a86';c.strokeStyle='#5a4a38';c.lineWidth=.25;c.beginPath();c.roundRect(x-2.1,y-1.2,4.2,2.4,.4);c.fill();c.stroke();c.fillStyle='rgba(60,45,30,.75)';c.font='900 1.9px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',x,y+.1);}
  {const [x,y]=PT.tuer,w=3.6,h=6.6,x0=x-w/2,y0=y-h/2+.2,auf=ptOffen()&&!PTOFFEN?1:PTOFFEN?Math.min(1,(now-PTOFFEN)/1600):0;
@@ -2586,11 +2596,13 @@ function ptZeichnen(c){if(Math.abs(cam.x)>400||Math.abs(cam.y)>400)return;const 
  c.restore();
  /* 15.12.: steht die eigene Figur vor der Tür (Füße weiter vorne), wird sie wieder davor gezeichnet */
  if(WK.on){const [tx,ty]=ptW(PT.tuer),fb=(PT.tuer[1]+3.5)*PAL_S;if(Math.abs(WK.x-tx)<3.6*PAL_S/2+6&&WK.y+4.4>=fb-1&&WK.y<fb+14)try{walkerFig(c,1);}catch(e){}}
- for(const f of PTFX){const a=(now-f.t)/800;if(a>1)continue;c.fillStyle=`rgba(255,240,160,${1-a})`;c.beginPath();for(let k=0;k<8;k++){const r=(k%2?.8:3.2)*(1+a),an=k/8*TW+a;c.lineTo(f.x+Math.cos(an)*r,f.y-a*3+Math.sin(an)*r);}c.closePath();c.fill();}
+ for(const [x,y] of PTORT){const q=REDUCED?1:.75+.25*Math.sin(now/260);c.save();const g=c.createRadialGradient(x,y,0,x,y,9);g.addColorStop(0,`rgba(255,226,120,${.5*q})`);g.addColorStop(1,'rgba(255,226,120,0)');c.fillStyle=g;c.fillRect(x-9,y-9,18,18);c.fillStyle='#fff6cf';for(let i=0;i<4;i++){const w=i*1.57+now/1500;ptGlitzer(c,x+Math.cos(w)*6,y+Math.sin(w)*5,1.1+.5*Math.sin(now/180+i*2),q);}c.restore();}
+ for(const f of PTFX){const a=(now-f.t)/(f.ok?1400:700);if(a>1)continue;c.save();if(!f.ok){c.fillStyle='#d8d2c8';for(let i=0;i<6;i++){const w=i*1.05;c.globalAlpha=.6*(1-a);c.beginPath();c.arc(f.x+Math.cos(w)*(1+a*5),f.y+Math.sin(w)*(1+a*4)-a*2,1.6*(1-a*.5),0,TW);c.fill();}c.restore();continue;}
+  const e=1-Math.pow(1-a,3);c.globalAlpha=1-a;c.strokeStyle='#ffe070';c.lineWidth=.9*(1-a)+.1;c.beginPath();c.arc(f.x,f.y,3+e*11,0,TW);c.stroke();for(let i=0;i<18;i++){const w=i/18*TW+hash(i,71)*.5,r=(5+hash(i,72)*11)*e;c.fillStyle=['#fff8d8','#ffd84a','#ffb3d6','#a8ecff'][i%4];ptGlitzer(c,f.x+Math.cos(w)*r,f.y+Math.sin(w)*r+a*a*5,(1.3+hash(i,73)*1.5)*(1-a*.6),Math.max(0,1-a*a)*(.6+.4*Math.sin(now/60+i*2)));}c.restore();}
  if(PTOFFEN&&now-PTOFFEN>1600){PTOFFEN=0;}}
 /* 🖼️ 23.12.: große Bilder für Pop-ups kommen aus popkunst.py (app.pk.<hash>.js), Symbole statt Handy-Emojis tauscht popkunst.js überall automatisch */
 const szene=(k,st)=>'<div class="pksz" data-szene="'+k+'"'+(st?' style="'+st+'"':'')+'></div>';
-async function ptKammer(){let me=null;try{me=WK.on&&WK.me?WK.me:mkMe();}catch(e){}const neu=!!(me&&gibErf(me,'TUER'));
+async function ptKammer(){PTLES=0;let me=null;try{me=WK.on&&WK.me?WK.me:mkMe();}catch(e){}const neu=!!(me&&gibErf(me,'TUER'));
  popup(szene('kammer','margin:26px 0 8px')+'<h2>🗝️ Die geheime Kammer</h2><p>'+(neu?'Geheimer Erfolg! ✨ <b>„Palastgeheimnis“</b><br>':'')+'Hinter der Palastmauer flackern Fackeln über alten Truhen – und an der Wand hängt das allererste Bild von Muschel-Tal: damals stand hier nur eine einzige Hütte.</p>');
  try{if(mkClaim()&&MK.d&&!stkHab().includes('geheimtuer')){const r=await mk('sticker',{id:'geheimtuer'});if(r&&r.ok){MK.d.sticker=r.sticker;const i=STK.findIndex(s=>s[0]==='geheimtuer');const b=$('pgb');if(b&&!$('pg').hidden)b.insertAdjacentHTML('beforeend','<div class="stkpop">'+stkKarte(STK[i],true,i)+'</div><p><b>Neuer geheimer Sticker!</b> '+r.sticker.length+'/'+STK.length+' im Album</p>');}}}catch(e){}}
 /* ❄️ 1.12.: Wer beim Erkunden auf Winter-Herz ist, sieht Schneefall über den ganzen Bildschirm (sanft ein-/ausgeblendet) */
@@ -8123,7 +8135,7 @@ function walkTick(n){if(!WK.on)return;/* 15.12.: während eines Golden-Pearl-Spi
   {const got=Math.hypot(WK.x-ox,WK.y-oy);if(got<sp*.9&&!WK.rodel){const px=WK.x,py=WK.y;WK.x=ox;WK.y=oy;if(!stegHilfe(vx,vy,sp)){WK.x=px;WK.y=py;}}}
   if(wt&&!WK.au){if(Math.hypot(WK.x-ox,WK.y-oy)<sp*.35){WK.st=(WK.st||0)+dt;if(WK.st>.18){WK.st=-.6;const r=mkRoute(WK.x,WK.y+4.4,wt[0],wt[1]+4.4);if(r.length>2||(r.length===2&&Math.hypot(r[1][0]-WK.x,r[1][1]-4.4-WK.y)>3))WK.au={t:wt,p:r.slice(1)};}}else if(WK.st>0)WK.st=0;else WK.st=Math.min(0,(WK.st||0)+dt);}
   if(Math.abs(vx)>Math.abs(vy)*.15)WK.hdir=vx>=0?1:-1;WK.vert=Math.abs(vy)>Math.abs(vx)*1.2;WK.dir=WK.vert?(vy>0?1:-1):(vx>=0?1:-1);WK.front=WK.vert&&vy>0;}
- walkGelaende();/* 🏰 2.12.: auf dem Platz vor dem Palast etwas herauszoomen und nach oben schauen – so sind Wappen, Krone, Brunnen und die Tafel zu sehen (Geheimtür-Rätsel) */const vorPal=Math.abs(WK.x-MAIN.x)<78&&WK.y-MAIN.y>22&&WK.y-MAIN.y<92&&(Date.now()-PTLES<600000||PTSEQ.length>0);const tz=vorPal?2.5:(WK.mode==='moped'?3.6:5)*(WK.zf||1),ty=vorPal?MAIN.y+(WK.y-MAIN.y)*.35-6:WK.y;cam.x+=((vorPal?MAIN.x+(WK.x-MAIN.x)*.6:WK.x)-cam.x)*Math.min(1,dt*6);cam.y+=(ty-cam.y)*Math.min(1,dt*6);cam.z+=(tz-cam.z)*Math.min(1,dt*3);
+ walkGelaende();/* 🏰 2.12.: auf dem Platz vor dem Palast etwas herauszoomen und nach oben schauen – so sind Wappen, Krone, Brunnen und die Tafel zu sehen (Geheimtür-Rätsel) */const vorPal=Math.abs(WK.x-MAIN.x)<78&&WK.y-MAIN.y>22&&WK.y-MAIN.y<92&&(Date.now()-PTLES<600000||PTSEQ.length>0);const pk=vorPal?ptKamera():null;if(!!pk!==PTMOD){PTMOD=!!pk;document.body.classList.toggle('ptakt',PTMOD);}const tz=pk?pk.z:(WK.mode==='moped'?3.6:5)*(WK.zf||1),ty=pk?pk.y:WK.y;cam.x+=((pk?pk.x:WK.x)-cam.x)*Math.min(1,dt*6);cam.y+=(ty-cam.y)*Math.min(1,dt*6);cam.z+=(tz-cam.z)*Math.min(1,dt*3);
  /* 💥 Bruchpilot: Aufprall = mit vollem Moped-Tempo frei gefahren und plötzlich (fast) stehengeblieben, weil ein Hindernis an Land im Weg ist (nicht die Küste) */
  if(l>0&&WK.mode==='moped'&&!WK.rodel&&!WK.au&&WK.me){const want=(59.4*dt*eisF),got=Math.hypot(WK.x-WK.ox0,WK.y-WK.oy0),voll=eisF>.7&&want>.05;
   const jetzt=performance.now();/* frT = letzter Moment mit mind. 0,3 s freier Fahrt – auch ein Abbremsen über 2 Bilder zählt als ein Aufprall */
