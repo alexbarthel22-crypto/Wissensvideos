@@ -1,0 +1,1423 @@
+{
+ "duration": 56.916666666666664,
+ "lines": [
+  {
+   "scene": "s01",
+   "id": "L1",
+   "words": [
+    {
+     "display": "Ich",
+     "spoken": "Ich",
+     "color": null,
+     "group": 0,
+     "start": 0.0,
+     "end": 0.107
+    },
+    {
+     "display": "hab",
+     "spoken": "hab",
+     "color": null,
+     "group": 0,
+     "start": 0.107,
+     "end": 0.196
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 0,
+     "start": 0.196,
+     "end": 0.321
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 0.321,
+     "end": 0.482
+    },
+    {
+     "display": "Insel",
+     "spoken": "Insel",
+     "color": null,
+     "group": 0,
+     "start": 0.482,
+     "end": 0.786
+    },
+    {
+     "display": "gekauft",
+     "spoken": "gekauft",
+     "color": null,
+     "group": 0,
+     "start": 0.786,
+     "end": 1.196
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 1.196,
+     "end": 1.246
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 1.196,
+     "end": 1.5
+    },
+    {
+     "display": "jeder",
+     "spoken": "jeder",
+     "color": null,
+     "group": 0,
+     "start": 1.5,
+     "end": 1.786
+    },
+    {
+     "display": "von",
+     "spoken": "von",
+     "color": null,
+     "group": 0,
+     "start": 1.786,
+     "end": 1.982
+    },
+    {
+     "display": "euch",
+     "spoken": "euch",
+     "color": null,
+     "group": 0,
+     "start": 1.982,
+     "end": 2.161
+    },
+    {
+     "display": "bekommt",
+     "spoken": "bekommt",
+     "color": null,
+     "group": 0,
+     "start": 2.161,
+     "end": 2.464
+    },
+    {
+     "display": "darauf",
+     "spoken": "darauf",
+     "color": null,
+     "group": 0,
+     "start": 2.464,
+     "end": 2.75
+    },
+    {
+     "display": "ein",
+     "spoken": "ein",
+     "color": null,
+     "group": 0,
+     "start": 2.75,
+     "end": 2.982
+    },
+    {
+     "display": "eigenes",
+     "spoken": "eigenes",
+     "color": null,
+     "group": 0,
+     "start": 2.982,
+     "end": 3.518
+    },
+    {
+     "display": "Haus!",
+     "spoken": "Haus!",
+     "color": null,
+     "group": 0,
+     "start": 3.518,
+     "end": 3.955
+    }
+   ],
+   "spoken": "[very excited] Ich hab euch eine Insel gekauft – und jeder von euch bekommt darauf ein eigenes Haus!",
+   "start": 0.0,
+   "end": 3.955
+  },
+  {
+   "scene": "s01",
+   "id": "L2",
+   "words": [
+    {
+     "display": "Die",
+     "spoken": "Die",
+     "color": null,
+     "group": 0,
+     "start": 4.232,
+     "end": 4.286
+    },
+    {
+     "display": "Haupt-Insel",
+     "spoken": "Haupt-Insel",
+     "color": null,
+     "group": 0,
+     "start": 4.286,
+     "end": 4.964
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 4.964,
+     "end": 5.179
+    },
+    {
+     "display": "schon",
+     "spoken": "schon",
+     "color": null,
+     "group": 0,
+     "start": 5.179,
+     "end": 5.411
+    },
+    {
+     "display": "VOLL!",
+     "spoken": "VOLL!",
+     "color": null,
+     "group": 0,
+     "start": 5.411,
+     "end": 6.304
+    },
+    {
+     "display": "Jetzt",
+     "spoken": "Jetzt",
+     "color": null,
+     "group": 0,
+     "start": 6.304,
+     "end": 6.571
+    },
+    {
+     "display": "zieht",
+     "spoken": "zieht",
+     "color": null,
+     "group": 0,
+     "start": 6.571,
+     "end": 6.821
+    },
+    {
+     "display": "ihr",
+     "spoken": "ihr",
+     "color": null,
+     "group": 0,
+     "start": 6.821,
+     "end": 6.946
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 6.946,
+     "end": 7.071
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 7.071,
+     "end": 7.357
+    },
+    {
+     "display": "KOKOS-HÜTTE!",
+     "spoken": "KOKOS-HÜTTE!",
+     "color": null,
+     "group": 0,
+     "start": 7.357,
+     "end": 8.696
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 8.696,
+     "end": 8.768
+    },
+    {
+     "display": "allein",
+     "spoken": "allein",
+     "color": null,
+     "group": 0,
+     "start": 8.768,
+     "end": 8.946
+    },
+    {
+     "display": "gestern",
+     "spoken": "gestern",
+     "color": null,
+     "group": 0,
+     "start": 8.946,
+     "end": 9.375
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 9.375,
+     "end": 9.518
+    },
+    {
+     "display": "wieder",
+     "spoken": "wieder",
+     "color": null,
+     "group": 0,
+     "start": 9.518,
+     "end": 9.714
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 9.714,
+     "end": 9.946
+    },
+    {
+     "display": "50",
+     "spoken": "fünfzig",
+     "color": null,
+     "group": 0,
+     "start": 9.946,
+     "end": 10.411
+    },
+    {
+     "display": "Leute",
+     "spoken": "Leute",
+     "color": null,
+     "group": 0,
+     "start": 10.411,
+     "end": 10.804
+    },
+    {
+     "display": "eingezogen!",
+     "spoken": "eingezogen!",
+     "color": null,
+     "group": 0,
+     "start": 10.804,
+     "end": 11.616
+    }
+   ],
+   "spoken": "[shouting] [excited] Die Haupt-Insel ist schon VOLL! Jetzt zieht ihr in eine KOKOS-HÜTTE! Und allein gestern sind wieder über fünfzig Leute eingezogen!",
+   "start": 4.152,
+   "end": 11.616
+  },
+  {
+   "scene": "s01",
+   "id": "L3",
+   "words": [
+    {
+     "display": "Leute,",
+     "spoken": "Leute,",
+     "color": null,
+     "group": 0,
+     "start": 11.839,
+     "end": 12.268
+    },
+    {
+     "display": "es",
+     "spoken": "es",
+     "color": null,
+     "group": 0,
+     "start": 12.268,
+     "end": 12.357
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 12.357,
+     "end": 12.482
+    },
+    {
+     "display": "erst",
+     "spoken": "erst",
+     "color": null,
+     "group": 0,
+     "start": 12.482,
+     "end": 12.607
+    },
+    {
+     "display": "Tag",
+     "spoken": "Tag",
+     "color": null,
+     "group": 0,
+     "start": 12.607,
+     "end": 12.935
+    },
+    {
+     "display": "DREI",
+     "spoken": "DREI",
+     "color": null,
+     "group": 0,
+     "start": 12.935,
+     "end": 13.339
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 13.339,
+     "end": 13.389000000000001
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 13.339,
+     "end": 13.75
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 13.75,
+     "end": 13.964
+    },
+    {
+     "display": "muscheltal.de",
+     "spoken": "muscheltal.de",
+     "color": null,
+     "group": 0,
+     "start": 13.964,
+     "end": 14.821
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 14.821,
+     "end": 15.143
+    },
+    {
+     "display": "so",
+     "spoken": "so",
+     "color": null,
+     "group": 0,
+     "start": 15.143,
+     "end": 15.518
+    },
+    {
+     "display": "viel",
+     "spoken": "viel",
+     "color": null,
+     "group": 0,
+     "start": 15.518,
+     "end": 15.857
+    },
+    {
+     "display": "los!",
+     "spoken": "los!",
+     "color": null,
+     "group": 0,
+     "start": 15.857,
+     "end": 16.33
+    }
+   ],
+   "spoken": "[shouting] [ecstatic] Leute, es ist erst Tag DREI – und auf muscheltal.de ist so viel los!",
+   "start": 11.812,
+   "end": 16.33
+  },
+  {
+   "scene": "s01",
+   "id": "L4",
+   "words": [
+    {
+     "display": "Das",
+     "spoken": "Das",
+     "color": null,
+     "group": 0,
+     "start": 16.518,
+     "end": 16.643
+    },
+    {
+     "display": "Prinzip",
+     "spoken": "Prinzip",
+     "color": null,
+     "group": 0,
+     "start": 16.643,
+     "end": 16.857
+    },
+    {
+     "display": "ist",
+     "spoken": "ist",
+     "color": null,
+     "group": 0,
+     "start": 16.857,
+     "end": 17.107
+    },
+    {
+     "display": "super",
+     "spoken": "super",
+     "color": null,
+     "group": 0,
+     "start": 17.107,
+     "end": 17.339
+    },
+    {
+     "display": "einfach:",
+     "spoken": "einfach:",
+     "color": null,
+     "group": 0,
+     "start": 17.339,
+     "end": 17.857
+    },
+    {
+     "display": "Du",
+     "spoken": "Du",
+     "color": null,
+     "group": 0,
+     "start": 17.857,
+     "end": 17.946
+    },
+    {
+     "display": "folgst",
+     "spoken": "folgst",
+     "color": null,
+     "group": 0,
+     "start": 17.946,
+     "end": 18.375
+    },
+    {
+     "display": "mir",
+     "spoken": "mir",
+     "color": null,
+     "group": 0,
+     "start": 18.375,
+     "end": 18.554
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 18.554,
+     "end": 18.604
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 18.554,
+     "end": 18.911
+    },
+    {
+     "display": "über",
+     "spoken": "über",
+     "color": null,
+     "group": 0,
+     "start": 18.911,
+     "end": 19.054
+    },
+    {
+     "display": "Nacht",
+     "spoken": "Nacht",
+     "color": null,
+     "group": 0,
+     "start": 19.054,
+     "end": 19.25
+    },
+    {
+     "display": "wird",
+     "spoken": "wird",
+     "color": null,
+     "group": 0,
+     "start": 19.25,
+     "end": 19.411
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 19.411,
+     "end": 19.589
+    },
+    {
+     "display": "Hütte",
+     "spoken": "Hütte",
+     "color": null,
+     "group": 0,
+     "start": 19.589,
+     "end": 19.821
+    },
+    {
+     "display": "gebaut.",
+     "spoken": "gebaut.",
+     "color": null,
+     "group": 0,
+     "start": 19.821,
+     "end": 20.232
+    },
+    {
+     "display": "Mit",
+     "spoken": "Mit",
+     "color": null,
+     "group": 0,
+     "start": 20.232,
+     "end": 20.357
+    },
+    {
+     "display": "DEINEM",
+     "spoken": "DEINEM",
+     "color": null,
+     "group": 0,
+     "start": 20.357,
+     "end": 20.929
+    },
+    {
+     "display": "Namen!",
+     "spoken": "Namen!",
+     "color": null,
+     "group": 0,
+     "start": 20.929,
+     "end": 21.33
+    }
+   ],
+   "spoken": "[excited] Das Prinzip ist super einfach: Du folgst mir – und über Nacht wird deine Hütte gebaut. Mit DEINEM Namen!",
+   "start": 16.527,
+   "end": 21.33
+  },
+  {
+   "scene": "s01",
+   "id": "L5",
+   "words": [
+    {
+     "display": "Dann",
+     "spoken": "Dann",
+     "color": null,
+     "group": 0,
+     "start": 21.464,
+     "end": 21.643
+    },
+    {
+     "display": "gehst",
+     "spoken": "gehst",
+     "color": null,
+     "group": 0,
+     "start": 21.643,
+     "end": 21.857
+    },
+    {
+     "display": "du",
+     "spoken": "du",
+     "color": null,
+     "group": 0,
+     "start": 21.857,
+     "end": 21.929
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 21.929,
+     "end": 22.054
+    },
+    {
+     "display": "muscheltal.de,",
+     "spoken": "muscheltal.de,",
+     "color": null,
+     "group": 0,
+     "start": 22.054,
+     "end": 23.696
+    },
+    {
+     "display": "spielst",
+     "spoken": "spielst",
+     "color": null,
+     "group": 0,
+     "start": 23.696,
+     "end": 24.018
+    },
+    {
+     "display": "selbst",
+     "spoken": "selbst",
+     "color": null,
+     "group": 0,
+     "start": 24.018,
+     "end": 24.214
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 24.214,
+     "end": 24.5
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 24.5,
+     "end": 24.696
+    },
+    {
+     "display": "erkundest",
+     "spoken": "erkundest",
+     "color": null,
+     "group": 0,
+     "start": 24.696,
+     "end": 25.196
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 25.196,
+     "end": 25.357
+    },
+    {
+     "display": "ganze",
+     "spoken": "ganze",
+     "color": null,
+     "group": 0,
+     "start": 25.357,
+     "end": 25.661
+    },
+    {
+     "display": "Welt!",
+     "spoken": "Welt!",
+     "color": null,
+     "group": 0,
+     "start": 25.661,
+     "end": 26.107
+    }
+   ],
+   "spoken": "[very excited] Dann gehst du auf muscheltal.de, spielst selbst mit und erkundest die ganze Welt!",
+   "start": 21.527,
+   "end": 26.107
+  },
+  {
+   "scene": "s01",
+   "id": "L6",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 26.018,
+     "end": 26.446
+    },
+    {
+     "display": "gestern",
+     "spoken": "gestern",
+     "color": null,
+     "group": 0,
+     "start": 26.446,
+     "end": 26.786
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 26.786,
+     "end": 26.875
+    },
+    {
+     "display": "Golden",
+     "spoken": "Golden",
+     "color": null,
+     "group": 0,
+     "start": 26.875,
+     "end": 27.161
+    },
+    {
+     "display": "Pearl:",
+     "spoken": "Pearl:",
+     "color": null,
+     "group": 0,
+     "start": 27.161,
+     "end": 27.5
+    },
+    {
+     "display": "Miolone",
+     "spoken": "Miolone",
+     "color": null,
+     "group": 0,
+     "start": 27.5,
+     "end": 28.214
+    },
+    {
+     "display": "wurde",
+     "spoken": "wurde",
+     "color": null,
+     "group": 0,
+     "start": 28.214,
+     "end": 28.5
+    },
+    {
+     "display": "vom",
+     "spoken": "vom",
+     "color": null,
+     "group": 0,
+     "start": 28.5,
+     "end": 28.768
+    },
+    {
+     "display": "Thron",
+     "spoken": "Thron",
+     "color": null,
+     "group": 0,
+     "start": 28.768,
+     "end": 29.054
+    },
+    {
+     "display": "gestoßen!",
+     "spoken": "gestoßen!",
+     "color": null,
+     "group": 0,
+     "start": 29.054,
+     "end": 29.839
+    },
+    {
+     "display": "Basti",
+     "spoken": "Basti",
+     "color": null,
+     "group": 0,
+     "start": 29.839,
+     "end": 30.143
+    },
+    {
+     "display": "holt",
+     "spoken": "holt",
+     "color": null,
+     "group": 0,
+     "start": 30.143,
+     "end": 30.5
+    },
+    {
+     "display": "sich",
+     "spoken": "sich",
+     "color": null,
+     "group": 0,
+     "start": 30.5,
+     "end": 30.589
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 0,
+     "start": 30.589,
+     "end": 30.714
+    },
+    {
+     "display": "Kokos-Turm",
+     "spoken": "Kokos-Turm",
+     "color": null,
+     "group": 0,
+     "start": 30.714,
+     "end": 31.286
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 31.286,
+     "end": 31.336000000000002
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 31.286,
+     "end": 31.679
+    },
+    {
+     "display": "Luana",
+     "spoken": "Luana",
+     "color": null,
+     "group": 0,
+     "start": 31.679,
+     "end": 32.161
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 32.161,
+     "end": 32.411
+    },
+    {
+     "display": "Muschel-Memory!",
+     "spoken": "Muschel-Memory!",
+     "color": null,
+     "group": 0,
+     "start": 32.411,
+     "end": 33.286
+    }
+   ],
+   "spoken": "[shocked] [excited] Und gestern im Golden Pearl: Miolone wurde vom Thron gestoßen! Basti holt sich den Kokos-Turm – und Luana das Muschel-Memory!",
+   "start": 26.304,
+   "end": 33.286
+  },
+  {
+   "scene": "s01",
+   "id": "L7",
+   "words": [
+    {
+     "display": "Wer",
+     "spoken": "Wer",
+     "color": null,
+     "group": 0,
+     "start": 33.518,
+     "end": 33.786
+    },
+    {
+     "display": "kann",
+     "spoken": "kann",
+     "color": null,
+     "group": 0,
+     "start": 33.786,
+     "end": 34.107
+    },
+    {
+     "display": "das",
+     "spoken": "das",
+     "color": null,
+     "group": 0,
+     "start": 34.107,
+     "end": 34.339
+    },
+    {
+     "display": "schlagen?",
+     "spoken": "schlagen?",
+     "color": null,
+     "group": 0,
+     "start": 34.339,
+     "end": 34.911
+    },
+    {
+     "display": "Hm",
+     "spoken": "Hm",
+     "color": null,
+     "group": 0,
+     "start": 34.911,
+     "end": 35.518
+    },
+    {
+     "display": "…",
+     "spoken": "…",
+     "color": null,
+     "group": 0,
+     "start": 35.518,
+     "end": 35.568
+    },
+    {
+     "display": "bestimmt",
+     "spoken": "bestimmt",
+     "color": null,
+     "group": 0,
+     "start": 35.518,
+     "end": 35.643
+    },
+    {
+     "display": "niemand!",
+     "spoken": "niemand!",
+     "color": null,
+     "group": 0,
+     "start": 35.643,
+     "end": 36.357
+    }
+   ],
+   "spoken": "[mischievously] Wer kann das schlagen? Hm … bestimmt niemand!",
+   "start": 33.482,
+   "end": 36.357
+  },
+  {
+   "scene": "s01",
+   "id": "L8",
+   "words": [
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 36.571,
+     "end": 36.696
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 36.696,
+     "end": 36.964
+    },
+    {
+     "display": "suche",
+     "spoken": "suche",
+     "color": null,
+     "group": 0,
+     "start": 36.964,
+     "end": 37.393
+    },
+    {
+     "display": "ich",
+     "spoken": "ich",
+     "color": null,
+     "group": 0,
+     "start": 37.393,
+     "end": 37.571
+    },
+    {
+     "display": "EUCH!",
+     "spoken": "EUCH!",
+     "color": null,
+     "group": 0,
+     "start": 37.571,
+     "end": 38.464
+    },
+    {
+     "display": "Sieben",
+     "spoken": "Sieben",
+     "color": null,
+     "group": 0,
+     "start": 38.464,
+     "end": 38.661
+    },
+    {
+     "display": "Stellen",
+     "spoken": "Stellen",
+     "color": null,
+     "group": 0,
+     "start": 38.661,
+     "end": 38.911
+    },
+    {
+     "display": "sind",
+     "spoken": "sind",
+     "color": null,
+     "group": 0,
+     "start": 38.911,
+     "end": 39.107
+    },
+    {
+     "display": "frei:",
+     "spoken": "frei:",
+     "color": null,
+     "group": 0,
+     "start": 39.107,
+     "end": 39.589
+    },
+    {
+     "display": "zwei",
+     "spoken": "zwei",
+     "color": null,
+     "group": 0,
+     "start": 39.589,
+     "end": 39.857
+    },
+    {
+     "display": "Trainer",
+     "spoken": "Trainer",
+     "color": null,
+     "group": 0,
+     "start": 39.857,
+     "end": 40.179
+    },
+    {
+     "display": "für",
+     "spoken": "für",
+     "color": null,
+     "group": 0,
+     "start": 40.179,
+     "end": 40.411
+    },
+    {
+     "display": "die",
+     "spoken": "die",
+     "color": null,
+     "group": 0,
+     "start": 40.411,
+     "end": 40.536
+    },
+    {
+     "display": "Bizeps-Bucht!",
+     "spoken": "Bizeps-Bucht!",
+     "color": null,
+     "group": 0,
+     "start": 40.536,
+     "end": 41.339
+    },
+    {
+     "display": "Personal",
+     "spoken": "Personal",
+     "color": null,
+     "group": 0,
+     "start": 41.339,
+     "end": 41.625
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 41.625,
+     "end": 41.911
+    },
+    {
+     "display": "Golden",
+     "spoken": "Golden",
+     "color": null,
+     "group": 0,
+     "start": 41.911,
+     "end": 42.286
+    },
+    {
+     "display": "Pearl,",
+     "spoken": "Pearl,",
+     "color": null,
+     "group": 0,
+     "start": 42.286,
+     "end": 42.821
+    },
+    {
+     "display": "im",
+     "spoken": "im",
+     "color": null,
+     "group": 0,
+     "start": 42.821,
+     "end": 42.911
+    },
+    {
+     "display": "Meerkauf,",
+     "spoken": "Meerkauf,",
+     "color": null,
+     "group": 0,
+     "start": 42.911,
+     "end": 43.661
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 43.661,
+     "end": 43.768
+    },
+    {
+     "display": "CocoCare",
+     "spoken": "CocoCare",
+     "color": null,
+     "group": 0,
+     "start": 43.768,
+     "end": 44.839
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 44.839,
+     "end": 44.888999999999996
+    },
+    {
+     "display": "bei",
+     "spoken": "bei",
+     "color": null,
+     "group": 0,
+     "start": 44.875,
+     "end": 45.071
+    },
+    {
+     "display": "Föhn",
+     "spoken": "Föhn",
+     "color": null,
+     "group": 0,
+     "start": 45.071,
+     "end": 45.429
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 45.429,
+     "end": 45.571
+    },
+    {
+     "display": "Flut!",
+     "spoken": "Flut!",
+     "color": null,
+     "group": 0,
+     "start": 45.571,
+     "end": 45.929
+    },
+    {
+     "display": "Und",
+     "spoken": "Und",
+     "color": null,
+     "group": 0,
+     "start": 45.929,
+     "end": 46.161
+    },
+    {
+     "display": "eine",
+     "spoken": "eine",
+     "color": null,
+     "group": 0,
+     "start": 46.161,
+     "end": 46.411
+    },
+    {
+     "display": "Leitung",
+     "spoken": "Leitung",
+     "color": null,
+     "group": 0,
+     "start": 46.411,
+     "end": 46.661
+    },
+    {
+     "display": "fürs",
+     "spoken": "fürs",
+     "color": null,
+     "group": 0,
+     "start": 46.661,
+     "end": 46.857
+    },
+    {
+     "display": "Matcha",
+     "spoken": "Matcha",
+     "color": null,
+     "group": 0,
+     "start": 46.857,
+     "end": 47.296
+    },
+    {
+     "display": "Café!",
+     "spoken": "Café!",
+     "color": null,
+     "group": 0,
+     "start": 47.296,
+     "end": 47.741
+    }
+   ],
+   "spoken": "[very excited] Und jetzt suche ich EUCH! Sieben Stellen sind frei: zwei Trainer für die Bizeps-Bucht! Personal im Golden Pearl, im Meerkauf, bei CocoCare und bei Föhn und Flut! Und eine Leitung fürs Matcha Café!",
+   "start": 36.554,
+   "end": 47.741
+  },
+  {
+   "scene": "s01",
+   "id": "L9",
+   "words": [
+    {
+     "display": "Welchen",
+     "spoken": "Welchen",
+     "color": null,
+     "group": 0,
+     "start": 47.929,
+     "end": 48.268
+    },
+    {
+     "display": "Job",
+     "spoken": "Job",
+     "color": null,
+     "group": 0,
+     "start": 48.268,
+     "end": 48.5
+    },
+    {
+     "display": "willst",
+     "spoken": "willst",
+     "color": null,
+     "group": 0,
+     "start": 48.5,
+     "end": 48.768
+    },
+    {
+     "display": "DU?",
+     "spoken": "DU?",
+     "color": null,
+     "group": 0,
+     "start": 48.768,
+     "end": 49.25
+    },
+    {
+     "display": "Bewirb",
+     "spoken": "Bewirb",
+     "color": null,
+     "group": 0,
+     "start": 49.25,
+     "end": 49.5
+    },
+    {
+     "display": "dich",
+     "spoken": "dich",
+     "color": null,
+     "group": 0,
+     "start": 49.5,
+     "end": 49.589
+    },
+    {
+     "display": "jetzt",
+     "spoken": "jetzt",
+     "color": null,
+     "group": 0,
+     "start": 49.589,
+     "end": 49.821
+    },
+    {
+     "display": "in",
+     "spoken": "in",
+     "color": null,
+     "group": 0,
+     "start": 49.821,
+     "end": 49.982
+    },
+    {
+     "display": "den",
+     "spoken": "den",
+     "color": null,
+     "group": 0,
+     "start": 49.982,
+     "end": 50.071
+    },
+    {
+     "display": "Kommentaren!",
+     "spoken": "Kommentaren!",
+     "color": null,
+     "group": 0,
+     "start": 50.071,
+     "end": 50.571
+    }
+   ],
+   "spoken": "[excited] Welchen Job willst DU? Bewirb dich jetzt in den Kommentaren!",
+   "start": 47.937,
+   "end": 50.571
+  },
+  {
+   "scene": "s01",
+   "id": "L10",
+   "words": [
+    {
+     "display": "Also:",
+     "spoken": "Also:",
+     "color": null,
+     "group": 0,
+     "start": 50.5,
+     "end": 51.018
+    },
+    {
+     "display": "Folg",
+     "spoken": "Folg",
+     "color": null,
+     "group": 0,
+     "start": 51.018,
+     "end": 51.518
+    },
+    {
+     "display": "mir,",
+     "spoken": "mir,",
+     "color": null,
+     "group": 0,
+     "start": 51.518,
+     "end": 51.911
+    },
+    {
+     "display": "hol",
+     "spoken": "hol",
+     "color": null,
+     "group": 0,
+     "start": 51.911,
+     "end": 52.018
+    },
+    {
+     "display": "dir",
+     "spoken": "dir",
+     "color": null,
+     "group": 0,
+     "start": 52.018,
+     "end": 52.161
+    },
+    {
+     "display": "deine",
+     "spoken": "deine",
+     "color": null,
+     "group": 0,
+     "start": 52.161,
+     "end": 52.304
+    },
+    {
+     "display": "Kokos-Hütte",
+     "spoken": "Kokos-Hütte",
+     "color": null,
+     "group": 0,
+     "start": 52.304,
+     "end": 52.946
+    },
+    {
+     "display": "–",
+     "spoken": "–",
+     "color": null,
+     "group": 0,
+     "start": 52.946,
+     "end": 52.995999999999995
+    },
+    {
+     "display": "und",
+     "spoken": "und",
+     "color": null,
+     "group": 0,
+     "start": 52.946,
+     "end": 53.232
+    },
+    {
+     "display": "spiel",
+     "spoken": "spiel",
+     "color": null,
+     "group": 0,
+     "start": 53.232,
+     "end": 53.518
+    },
+    {
+     "display": "mit",
+     "spoken": "mit",
+     "color": null,
+     "group": 0,
+     "start": 53.518,
+     "end": 53.679
+    },
+    {
+     "display": "auf",
+     "spoken": "auf",
+     "color": null,
+     "group": 0,
+     "start": 53.679,
+     "end": 53.982
+    },
+    {
+     "display": "muscheltal.de!",
+     "spoken": "muscheltal.de!",
+     "color": null,
+     "group": 0,
+     "start": 53.982,
+     "end": 55.161
+    }
+   ],
+   "spoken": "[shouting] [ecstatic] Also: Folg mir, hol dir deine Kokos-Hütte – und spiel mit auf muscheltal.de!",
+   "start": 50.768,
+   "end": 55.161
+  }
+ ]
+}
