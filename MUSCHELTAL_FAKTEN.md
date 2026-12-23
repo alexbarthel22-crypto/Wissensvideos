@@ -1354,3 +1354,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **23.12.: Erfolge für schon Geschafftes** (Wunschdenken, Kleiner Zoo) werden jetzt bei jedem Besuch (`stand`) nachgetragen, nicht erst beim nächsten Login-Bonus. @buddiesmum91 bekommt Rückenwind + Wunschdenken einmalig (`x/bereinigt/rueckenwind-…`).
 - **23.12.: Hinweis „Events ansehen“** insgesamt höchstens 2× in 48 Stunden je Gerät (`mt-orthw._ev`), zusätzlich weiter 1× in 24 h je Ort.
 - **23.12.: Statistik-Fix:** Einzeln gekaufte 💎-Gegenstände (z. B. Polarlicht-Krone) wurden nur in der Summe gezählt, aber keinem Gegenstand zugeordnet (Schlüssel falsch zerlegt) – gilt auch rückwirkend.
+- **23.12.: Leg-Day zeigt Fortschritt in km** (eigene Erfolge antippen → act `fortschritt`, k MARATHON); Ziel jetzt genau 42 km (vorher 42,195).

@@ -1538,7 +1538,7 @@ const antwort = async (req) => {
     const dtS = Math.min(120, (jetzt - (alt.t || 0)) / 1000), m = Math.max(0, Math.min(Number(d.m) || 0, dtS * 8));
     if (dtS < 15) return json({ ok: false, m: alt.m });
     const neuM = alt.m + m; await store.set(sk, JSON.stringify({ m: neuM, t: jetzt }));
-    const sn = neuM >= 42195 && (await erfGib("MARATHON")) ? ["MARATHON"] : []; sn.push(...await erkundErf());
+    const sn = neuM >= 42000 && (await erfGib("MARATHON")) ? ["MARATHON"] : []; sn.push(...await erkundErf());
     return json({ ok: true, m: Math.round(neuM), neu: sn });
   }
   // 🏟️ Volles Haus: Browser meldet alle 2 Min. „ich bin gerade beim Event“; 10 verschiedene Bewohner im selben 10-Minuten-Fenster → alle bekommen den Erfolg
@@ -1645,6 +1645,7 @@ const antwort = async (req) => {
     const G = String(d.k || ""), viele = async p => (await liste(store, p)).length;
     const F = {
       ZOO: async () => tiereN(await buch(store, nm)),
+      MARATHON: async () => Math.floor((JSON.parse((await store.get("x/strecke/" + nm)) || "{}").m || 0) / 100) / 10,// 🏃 km, eine Nachkommastelle
       PATE: () => viele("x/pate/" + nm + "/"), STARTHILFE: () => viele("x/starthilfe-von/" + nm + "/"), BOTSCHAFTER: () => viele("b/" + nm + "/einladung/"),
       GIESSER: () => viele("x/giesstage/" + nm + "/"), GEBBOTE: () => viele("x/paketlog/" + nm + "/"), BAECKER: () => viele("x/gebacken/" + nm + "/"),
       GYMRAT: async () => new Set((await buch(store, nm)).filter(e => e.art === "shake").map(e => e.id.slice(0, 10))).size,
@@ -1654,7 +1655,7 @@ const antwort = async (req) => {
       TAG: async () => { const s = await serie(await buch(store, nm)), T = s.tage; let n = 0, t = T.has(heute) ? heute : gestern(heute); while ((T.has(t) || s.gerettet.has(t)) && n < 400) { if (T.has(t)) n++; t = gestern(t); } return n; },
     };
     if (!Object.hasOwn(F, G)) return json({ ok: false });
-    const hat = [...new Set((await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2]))].filter(k => new RegExp("^" + G + "\\d+$").test(k));
+    const hat = [...new Set((await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2]))].filter(k => new RegExp("^" + G + "\\d*$").test(k));
     return json({ ok: true, n: await F[G](), hat });
   }
   if (act === "retter") {// 🛟 23.12.: Serien-Retter (Preis siehe MEER), höchstens 1 auf Vorrat
