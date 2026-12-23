@@ -7,6 +7,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 ## Begriffe
 - **Muschel-Tal** = die ganze Region (Inselgruppe), Account @muscheltal.
 - **Haupt-Insel** (mit Bindestrich) = die erste Insel (500 Plätze) mit dem **Muschelpalast** in der Mitte: großer Palast mit zwei Seitenflügeln, zwei Brunnen vor dem Sockel (links/rechts der Treppe) und zwei echten Blumenbeeten (Steinkante, Blumenreihen) schräg vor dem Palast auf dem Platz (nicht auf dem Weg), auf einem großen runden Muschelplatz.
+- **Stream, Farben (23.12.):** Eine Farbe im Chat streicht das Haus nur außerhalb der Spiele; „haus blau“ geht immer.
 - **Sprachregel (23.12.):** Es heißt „**in** Muschel-Tal“ (nie „im“) und „**auf** Kokos-Küste“ (ohne „der“). Mehrzahl von Taler ist **Taler** (nie „Talern“ oder „Täler“). Gilt für Stream, Videos und Homepage.
 - **Kokos-Küste** = die zweite Insel (unten rechts von der Haupt-Insel), **1.500 Plätze**, seit dem 501. Follower offen. Größer als die Haupt-Insel, unregelmäßige Inselform (nicht rund), Holzstege statt Sandwege, sandiger Boden. **Die Häuser sind Kokosnüsse** (mit Tür, Fenster, Blatt oben). In der Mitte ein großer Sandplatz mit großem Lagerfeuer; dort stehen immer 5–6 Bewohner (gehen hin, bleiben lange, gehen heim).
 - Weitere Inseln (ab 2.001. / 5.001. / 10.001.) heißen öffentlich nur „???“ (verborgen; Namen noch nicht festgelegt). Dazu eine **geheime Insel** am Kartenrand (nur „???“, in Wolken/Nebel).

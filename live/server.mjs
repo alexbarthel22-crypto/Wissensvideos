@@ -25,7 +25,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-23 d';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-23 e';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -209,6 +209,9 @@ function erstLiken(u, art) {
   sende({ typ: 'erstLiken', name: '@' + u.uniqueId, art });
   sag(art === 'farbe' ? `${name}, schreib Haus! Dann bekommst du eins zum Streichen.` : `${name}, du hast noch kein Haus. Schreib Haus, dann wird es gebaut!`, 1);
 }
+// Läuft ein Event (oder ist es gerade erst vorbei), sind Farben im Chat Spiel-Antworten
+var spielBis = 0; setInterval(() => { if (EV.laeuft()) spielBis = Date.now() + 20000; }, 1000);
+const spielZeit = () => EV.laeuft() || Date.now() < spielBis || !!CFG.farben[aufgabe?.wort];
 function farbeAus(p, t) {                                 // „blau“ → Haus wird animiert blau gestrichen
   const wort = t.split(/[^a-zäöüß]+/).find(w => CFG.farben[w]); if (!wort) return;
   const f = CFG.farben[wort]; if (p.farbe === f) return;
@@ -327,7 +330,8 @@ function kommentar(u, text) {
   const p = spieler(u); if (!p) return;
   if (Date.now() < gesundheitBis && /ges?undh|bless|gute besserung/.test(t)) { gesundheitBis = 0; sag(satz('gesundheit', { name: sprechName(p) }), 1); }   // einmal bedanken
   if (TURM_AN) turmKommentar(p, t);
-  if (!istFrage(t) || /haus|h(ü|ue)tte|zelt|streich|mach|kannst|kann ich/.test(t)) farbeAus(p, t);                                          // Farbe gilt immer – auch wenn das Wort gleichzeitig eine Event-Antwort ist
+  // Farbe streicht das Haus – aber nicht, wenn sie gerade eine Spiel-Antwort sein kann. „haus blau“ oder „streich blau“ geht immer.
+  if (/haus|h(ü|ue)tte|zelt|streich/.test(t) || (!istFrage(t) && !spielZeit())) farbeAus(p, t);
   if (aufgabeKommentar(p, t)) return;
   if (eventAntwort(p, t)) { geaendert = true; zustand(); return; }   // Event-Antworten (rot, flasche, A, 42 …) – auch mit Satzzeichen/Emoji/im Satz
   if (istHausWunsch(t)) {
