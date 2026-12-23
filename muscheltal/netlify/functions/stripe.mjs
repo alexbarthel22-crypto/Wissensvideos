@@ -62,12 +62,13 @@ async function ustSatz(store) {
   return null;// im Fehlerfall trotzdem verkaufen (dann ohne Steuerausweis)
 }
 
-// 💝 Erfolg „Rückenwind“ (einmalig, ohne Muschel-Taler): 23.12. für jeden ersten Echtgeld-Kauf (Gegenstand, Set, Muschel-Taler) und für freiwillige Unterstützung – bekommt immer, wer bezahlt hat
-async function rueckenwind(store, n) {
+// 💝 23.12.: Erfolge fürs Bezahlen (einmalig, ohne Muschel-Taler): „Rückenwind“ = erster Echtgeld-Kauf (Gegenstand, Set, Muschel-Taler), „Leuchtfeuer“ = freiwillige Spende – bekommt immer, wer bezahlt hat
+const rueckenwind = (store, n) => erfolgGeben(store, n, "RUECKENWIND");
+async function erfolgGeben(store, n, k) {
   try {
     if (!/^[a-z0-9._]{1,40}$/.test(n || "")) return;
-    const es = getStore("erfolge"), ep = "e/" + n + "/RUECKENWIND/";
-    if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); await store.set("x/erfmeld/" + n + "/RUECKENWIND", "1"); }
+    const es = getStore("erfolge"), ep = "e/" + n + "/" + k + "/";
+    if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); await store.set("x/erfmeld/" + n + "/" + k, "1"); }
   } catch (e) {}// darf eine Gutschrift nie verhindern
 }
 
@@ -82,12 +83,12 @@ export default async (req) => {
     if (!(await signaturOk(roh, sig, process.env.STRIPE_WEBHOOK_SECRET))) return json({ fehler: "Signatur" }, 400);
     const ev = JSON.parse(roh), o = ev.data && ev.data.object || {};
     if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && o.payment_status === "paid") {
-      // 💝 Freiwillige Unterstützung (Payment Link, Betrag frei): Erfolg „Rückenwind“, ohne Muschel-Taler. Kennung „ut-<Name in Hex>“
+      // 💝 Freiwillige Spende (Payment Link, Betrag frei): Erfolg „Leuchtfeuer“, ohne Muschel-Taler. Kennung „ut-<Name in Hex>“
       const ut = /^ut-((?:[0-9a-f]{2}){1,40})$/.exec(String(o.client_reference_id || ""));
       if (o.payment_link) {
         const un = ut ? ut[1].match(/../g).map(x => String.fromCharCode(parseInt(x, 16))).join("") : "";
         if (!(o.amount_total > 0) || !/^[a-z0-9._]{1,40}$/.test(un) || !BEWOHNER.has(un)) return json({ ok: true, grund: "ohne Name" });
-        await rueckenwind(store, un);
+        await erfolgGeben(store, un, "LEUCHTFEUER");
         return json({ ok: true });
       }
       const nm = String((o.metadata && o.metadata.name) || "").toLowerCase();
