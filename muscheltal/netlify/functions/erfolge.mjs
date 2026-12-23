@@ -32,6 +32,7 @@ export default async (req) => {
   const da = await store.list({ prefix: pre });
   if (da.blobs.length) return json({ ok: true, neu: false });
   await store.set(pre + ts, "1");
+  try { await getStore({ name: "muscheln", consistency: "strong" }).set("x/bew/" + jetzt + "/" + name.slice(1) + "/0", "1"); } catch (e) {}// 📡 Live-Rangliste: Erfolge dieses Namens neu zählen
   return json({ ok: true, neu: true });
 };
 

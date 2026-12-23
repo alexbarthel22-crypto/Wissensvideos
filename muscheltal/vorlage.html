@@ -3155,7 +3155,7 @@ async function sternTap(s){if(STERNWEG.has(s.id))return;STERNWEG.add(s.id);
  if(!mitmachen('🌠','Eine Sternschnuppe!')){STERNWEG.delete(s.id);return;}
  const r=await mk('stern',{id:s.id});
  if(!r||!r.ok){popup('<div class="big">🌠</div><h2>Wünsch dir was! ✨</h2><p>'+(r&&r.grund==='genug'?'Du hast heute Nacht schon 2 Sternschnuppen gefangen. In der nächsten Sternschnuppen-Nacht gibt es neue!':r&&r.grund==='tag'?'Sternschnuppen gibt es nur in manchen Nächten.':'Hat gerade nicht geklappt – bitte beim nächsten Mal nochmal.')+'</p>');return;}
- rubbelLos(r.betrag,r.rest);for(const k of r.erfNeu||[]){mkNeuErf(k);if(MK.d)MK.d.stand=(MK.d.stand||0)+(ERFW[k]??10);}}
+ rubbelLos(r.betrag,r.rest);for(const k of r.erfNeu||[]){if(MK.d)MK.d.stand=(MK.d.stand||0)+(ERFW[k]??10);}}
 // Rubbellos: silberne Schicht mit dem Finger wegrubbeln, darunter die Muschel-Taler
 function rubbelLos(betrag,rest){popup('<div class="rub"><div class="big">🌠</div><h2>Wünsch dir was! ✨</h2><p>Rubbel das Los frei:</p><div class="rubk"><div class="rubin"><b>+'+betrag+'</b><span>🐚 Muschel-Taler'+'</span></div><canvas id="rubc" width="560" height="280"></canvas></div></div>');
  const cv=$('rubc'),c=cv.getContext('2d');const g=c.createLinearGradient(0,0,560,280);g.addColorStop(0,'#cfd6dd');g.addColorStop(.5,'#f2f5f8');g.addColorStop(1,'#aeb8c2');c.fillStyle=g;c.fillRect(0,0,560,280);
@@ -8474,7 +8474,6 @@ function passBild(p,o){o=o||{};const W2=1080,H2=1920,cv=document.createElement('
 // Inselkasse: Grundbetrag (seit 16.12. 0 pro Einwohner) + Bonus aus geteilten Storys (Server, Netlify-Funktion)
 const WOCHE=7*864e5;
 const kasseZeigen=()=>{$('nMu').textContent=fmt(kasseStand());};
-nachStart(()=>fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.bonus>=0){KASSE=d.bonus;KZIEL=d.ziel||{};kasseZeigen();}}).catch(()=>{}));
 const shareKey=p=>'mt-story-'+p.name.toLowerCase();
 const naechster=p=>{try{return(+localStorage.getItem(shareKey(p))||0)+WOCHE;}catch(e){return 0;}};
 const datum=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
@@ -8871,7 +8870,7 @@ function erfToast(k){try{if(ERFD[k])erfPopNach(k);}catch(e){}}
 function hilfDank(){const me=mkMe();if(!me)return;const n=me.name.toLowerCase();(ERFS[n]=ERFS[n]||{}).RUECKENWIND=Date.now();try{localStorage.setItem('mt-erf',JSON.stringify(ERFS));}catch(e){}/* 💝 wartet, bis kein anderes Pop-up offen ist */let v=0;const z=()=>{if(!$('pg').hidden&&v++<90){setTimeout(z,1000);return;}popup('<div class="big" style="width:96px;height:96px;margin:0 auto"><img src="'+artSrc('RUECKENWIND')+'" alt="" width="96" height="96"></div><h2>Danke für deinen Rückenwind! 💝</h2><p>Deine Unterstützung hilft uns, Muschel-Tal weiterzubauen.</p><p><b>🏅 Neuer Erfolg: „Rückenwind“</b></p><button class="cbtn hot" type="button" onclick="document.getElementById(\'pg\').hidden=true">Gern geschehen!</button>');};setTimeout(z,800);}
 function mkNeuErf(k){const me=mkMe();if(!me||!ERFD[k])return;const n=me.name.toLowerCase();if((ERFS[n]||{})[k])return;(ERFS[n]=ERFS[n]||{})[k]=Date.now();try{localStorage.setItem('mt-erf',JSON.stringify(ERFS));}catch(e){}if(typeof mkToast==='function')mkToast('🏅 Neuer Erfolg: '+ERFD[k][0]+(ERFW[k]===0?'':' · +'+(ERFW[k]??10)+' Muschel-Taler'));}
 // ---------- Freunde einladen: persönlicher Link; zieht der Freund danach ein und verknüpft seinen Namen → beide je +20 🐚 ----------
-function mkEinladenDanke(L){const t=L.map(n=>'<b>@'+esc(n)+'</b>').join(', ');if($('pg').hidden)popup('<div class="big">🎉👯</div><h2>Danke fürs Einladen!</h2><p>'+t+(L.length>1?' sind':' ist')+' dank dir nach Muschel-Tal gezogen.</p><div class="lverm"><span>Deine Belohnung</span><b>+'+(10*L.length)+'&nbsp;🐚</b></div><p class="cft">Ihr werdet beim nächsten Update Nachbarn 🏘️</p>');else mkToast('🎉 '+L.map(n=>'@'+n).join(', ')+' eingezogen · +'+10*L.length+' 🐚');}
+function mkEinladenDanke(L){const t=L.map(n=>'<b>@'+esc(n)+'</b>').join(', ');if($('pg').hidden)popup('<div class="big">🎉👯</div><h2>Danke fürs Einladen!</h2><p>'+t+(L.length>1?' sind':' ist')+' dank dir nach Muschel-Tal gezogen.</p><div class="lverm"><span>Deine Belohnung</span><b>+'+(20*L.length)+'&nbsp;🐚</b></div><p class="cft">Ihr werdet beim nächsten Update Nachbarn 🏘️</p>');else mkToast('🎉 '+L.map(n=>'@'+n).join(', ')+' eingezogen · +'+20*L.length+' 🐚');}
 function mkEinladen(){const me=mkMe();if(!me)return;const url='https://muscheltal.de/?von='+me.name,txt='Zieh zu mir nach Muschel-Tal! 🐚 Folge @muscheltal auf TikTok und hol dir deine eigene Hütte – direkt neben mir: '+url;
  popup('<div class="big">👯</div><h2>Freund einladen</h2><p style="margin:0 0 8px">Schick deinen Link an Freunde. Folgt jemand danach <b>@muscheltal</b>, zieht ein und verknüpft seinen Namen, bekommt <b>ihr beide je +20&nbsp;🐚</b> – und ihr werdet Nachbarn.</p><p class="cft" style="margin:0 0 8px">⏳ Belohnung und Erfolg gibt es, <b>sobald dein Freund über Nacht seine Hütte bekommen</b> und seinen Namen verknüpft hat.</p>'
   +'<div class="einllink" id="einllink">'+esc(url)+'</div><div class="einlbtns"><button class="cbtn hot" type="button" id="einlteil">📲 Link teilen</button><button class="cbtn" type="button" id="einlkop">📋 Kopieren</button></div>'
@@ -8899,7 +8898,7 @@ async function mkPass(p,third,walk){const dd=$('mpverm');if(!dd)return;const own
  document.querySelectorAll('#mp .clm,#mp .gone,#mp .qok').forEach(e=>e.remove());
  if(p.gb===SCH){dd.innerHTML='<span class="unend">∞</span>&nbsp;🐚';return;}// Schöpfer: nicht verknüpfbar
  if(own){dd.innerHTML='<span class="lockv">⏳</span>';const d=MK.d||await mkStand();if(mpP!==p)return;const ab=d&&d.serie&&!d.serie.abgeholt;
-  dd.innerHTML=(d?fmt(d.stand)+'&nbsp;🐚':'–')+(ab?'<a href="#" data-mk="login" class="mkglow">'+(d.serie.betrag+((mkJob(p)||{}).z||0))+'&nbsp;🐚 abholbar</a>':'')+'<div class="mb3"><a href="#" data-mk="konto" class="p"><span><span class="mtc"></span></span>Konto</a><a href="#" data-mk="shop"><span>🛍️</span>Shop</a><a href="#" data-mk="spenden"><span>💛</span>Spenden</a><a href="#" data-mk="inv" class="invw"><span>🎒</span>Mein Inventar</a></div><a href="#" data-mk="einladen" class="einlbtn">👯 Freund einladen <b>beide +10&nbsp;🐚</b></a>'+(()=>{const G=(d&&d.ofen&&d.ofen.vorrat)||[];return G.length?'<a href="#" data-mk="gebaeck" class="gbpass"><span>'+G.map(x=>(GBK[x.s]||['🧁'])[0]).join('')+'</span>Gebäck im Inventar <b>'+G.length+'/3</b><i>›</i></a>':'';})();}
+  dd.innerHTML=(d?fmt(d.stand)+'&nbsp;🐚':'–')+(ab?'<a href="#" data-mk="login" class="mkglow">'+(d.serie.betrag+((mkJob(p)||{}).z||0))+'&nbsp;🐚 abholbar</a>':'')+'<div class="mb3"><a href="#" data-mk="konto" class="p"><span><span class="mtc"></span></span>Konto</a><a href="#" data-mk="shop"><span>🛍️</span>Shop</a><a href="#" data-mk="spenden"><span>💛</span>Spenden</a><a href="#" data-mk="inv" class="invw"><span>🎒</span>Mein Inventar</a></div><a href="#" data-mk="einladen" class="einlbtn">👯 Freund einladen <b>beide +20&nbsp;🐚</b></a>'+(()=>{const G=(d&&d.ofen&&d.ofen.vorrat)||[];return G.length?'<a href="#" data-mk="gebaeck" class="gbpass"><span>'+G.map(x=>(GBK[x.s]||['🧁'])[0]).join('')+'</span>Gebäck im Inventar <b>'+G.length+'/'+vorMax()+'</b><i>›</i></a>':'';})();}
  else dd.innerHTML='<span class="lockv">🔒 Nur '+esc(p.name)+' sieht den Kontostand</span>';
  const bea=await mkBea(p.name);if(mpP!==p)return;
  if(bea){const nm=document.querySelector('#mpcardbox .nm');if(nm&&!nm.querySelector('.claimed'))nm.insertAdjacentHTML('beforeend','<span class="claimed">🔐 TikTok-Name verknüpft</span>');}
@@ -9569,7 +9568,7 @@ function meerPop(){const d=MK.d;if(!d)return;const hab=hatTicket(),st=d.stand||0
   +zeile('retter',RETTERSVG,'Serien-Retter','Rettet deine Login-Serie, wenn du 1 Tag verpasst',P('retter'),!!d.retter,'✓',(d.retter?1:0)+'/1')
   +zeile('regal',REGALSVG,'Keksregal','Für immer 4 statt 3 Plätze für Gebäck',P('regal'),vorMax()>3,'✓')+'</div>');
  document.querySelectorAll('[data-meer]').forEach(b=>b.onclick=async()=>{const k=b.dataset.meer,tk=k==='ticket';b.disabled=true;b.textContent='⏳ …';const r=tk||k==='retter'||k==='regal'?await mk(k,tk?{}:{preis:P(k)}):await mk('koeder',{sorte:k,preis:P(k)});if(r&&r.markt)MK.d.markt=r.markt;if(r&&r.retter)MK.d.retter=1;if(r&&r.o)ofenSetz(r);
-  if(r&&typeof r.stand==='number')MK.d.stand=r.stand;if(r&&r.koeder)MK.d.koeder=r.koeder;try{mkChip();mkCard();}catch(e){}for(const e of (r&&r.erfNeu)||[])mkNeuErf(e);
+  if(r&&typeof r.stand==='number')MK.d.stand=r.stand;if(r&&r.koeder)MK.d.koeder=r.koeder;try{mkChip();mkCard();}catch(e){}
   if(tk&&r&&(r.ok||r.grund==='schon')){MK.d.ticket=true;const q=$('mkmeer');if(q)q.remove();popup('<div style="margin:8px 0 4px">'+TICKETSVG+'</div><h2>Gute Fahrt! ⛵</h2><p>Das Muschel-Ticket gehört dir. Ab jetzt kostet jede Fährfahrt nur <b>1 Muschel-Taler</b> – für immer.</p>');return;}
   meerPop();mkToast(r&&r.ok?(k==='retter'?'🛟 Serien-Retter liegt bereit – er springt von selbst ein':k==='regal'?'🍪 Dein Keksregal steht! Du hast jetzt 4 Plätze für Gebäck':'🛒 '+KOEDER[k].n+' gekauft – vor dem Auswerfen am Angelsteg auswählen'):r&&r.grund==='preis'?'🏷️ Neue Woche, neues Angebot – schau dir die Preise nochmal an':r&&r.grund==='geld'?'Dir fehlen Muschel-Taler':r&&r.grund==='voll'?'Dein Vorrat ist voll':'Bitte nochmal versuchen',4500);});}
 /* Auswahl im Angel-Fenster */
@@ -9623,19 +9622,19 @@ if(mkClaim())mkStand();
 
 // ================= Taler-Rangliste (Top 10 der verknüpften Namen nach Taler-Vermögen) =================
 const RANG={d:null,t:0};try{const c=JSON.parse(localStorage.getItem('mt-rang')||'null');if(c&&Date.now()-c.t<864e5){RANG.d=c.d;RANG.t=c.t;}}catch(e){}// zuletzt gesehene Rangliste sofort zeigen
-let RANGART='m';const RANGE={d:fzGet('re'),t:0};async function rangLadenE(){if(RANGE.d&&Date.now()-RANGE.t<60000)return RANGE.d;const c=mkClaim();try{const r=await fetch('/api/muscheln?erftop=1'+(c?'&name='+encodeURIComponent(c.n):''),{cache:'no-store'});if(r.ok){RANGE.d=await r.json();RANGE.t=Date.now();fzSave('re',RANGE.d);}}catch(e){}return RANGE.d;}
-async function rangLaden(){if(RANG.d&&Date.now()-RANG.t<60000)return RANG.d;const c=mkClaim();try{const r=await fetch('/api/muscheln?top=1'+(c?'&name='+encodeURIComponent(c.n):''),{cache:'no-store'});if(r.ok){RANG.d=await r.json();RANG.t=Date.now();try{localStorage.setItem('mt-rang',JSON.stringify({t:RANG.t,d:RANG.d}));}catch(e){}}}catch(e){}return RANG.d;}
+let RANGART='m';const RANGE={d:fzGet('re'),t:0};async function rangLadenE(){if(RANGE.d&&Date.now()-RANGE.t<90000)return RANGE.d;const c=mkClaim();try{const r=await fetch('/api/muscheln?erftop=1'+(c?'&name='+encodeURIComponent(c.n):''),{cache:'no-store'});if(r.ok){RANGE.d=await r.json();RANGE.t=Date.now();fzSave('re',RANGE.d);}}catch(e){}return RANGE.d;}
+async function rangLaden(){if(RANG.d&&Date.now()-RANG.t<90000)return RANG.d;const c=mkClaim();try{const r=await fetch('/api/muscheln?top=1'+(c?'&name='+encodeURIComponent(c.n):''),{cache:'no-store'});if(r.ok){RANG.d=await r.json();RANG.t=Date.now();try{localStorage.setItem('mt-rang',JSON.stringify({t:RANG.t,d:RANG.d}));}catch(e){}}}catch(e){}return RANG.d;}
 /* 📈 Aufstieg in der Muschel- oder Erfolge-Rangliste → kurze Info (25.11.) */
 async function rangAufstieg(){const c=mkClaim();if(!c||document.hidden)return;let alt={};try{alt=JSON.parse(localStorage.getItem('mt-rangpl')||'{}');}catch(e){}if(alt.n!==c.n)alt={n:c.n};const neu={n:c.n},msg=[];
  for(const [k,L,nm] of[['m',rangLaden,'Taler-Rangliste'],['e',rangLadenE,'Erfolge-Rangliste']]){let d=null;try{d=await L();}catch(e){}const p=d&&d.platz;neu[k]=p||alt[k]||null;if(p&&alt[k]&&p<alt[k])msg.push([k,nm,p,alt[k]]);}
  try{localStorage.setItem('mt-rangpl',JSON.stringify(neu));}catch(e){}msg.forEach((m,i)=>rangAufPop([m],i));}
 /* 📈 Info-Text (kein Popup) je Rangliste – nur deren Veränderung; antippen öffnet den passenden Reiter der Rangliste */
 function rangAufPop(msg,i=0){const [k,nm,p,a]=msg[0];setTimeout(()=>{try{mkToast('📈 '+nm+': von Platz '+a+' auf Platz '+p+' aufgestiegen · '+['Stark! 💪','Super! 🌟','Wow! 🤩','Klasse! 🎉','Spitze! 🙌','Mega! 🔥'][Math.floor(Math.random()*6)]+' · Zur Rangliste '+(k==='e'?'🏅':'🏆'),4500);const e=$('mktoast');if(e){e.style.pointerEvents='auto';e.style.cursor='pointer';e.onclick=()=>{e.classList.remove('on');RANGART=k;rangSeite();};}}catch(e){}},i*5000);}
-setTimeout(rangAufstieg,9000);setInterval(rangAufstieg,180000);
+setTimeout(rangAufstieg,9000);setInterval(rangAufstieg,60000);
 const rangAv=n=>{const p=byName.get(String(n).toLowerCase());return p?avatarURL(p):'';};
 const rangPfeil=d=>d==='neu'?' <span class="rup">neu</span>':d>0?' <span class="rup">▲'+d+'</span>':d<0?' <span class="rdn">▼'+(-d)+'</span>':'';
 // Kasten auf der Startseite (unter „Gerade auf den Inseln“)
-async function rangKasten(){const box=$('rangbox');if(!box)return;const d=RANG.d&&Date.now()-RANG.t<60000?RANG.d:(RANG.d&&rangLaden().then(()=>{if(Date.now()-RANG.t<60000)rangKasten();}),RANG.d||await rangLaden());
+async function rangKasten(){const box=$('rangbox');if(!box)return;const d=RANG.d&&Date.now()-RANG.t<90000?RANG.d:(RANG.d&&rangLaden().then(()=>{if(Date.now()-RANG.t<90000)rangKasten();}),RANG.d||await rangLaden());
  const E=RANGE.d||await rangLadenE();if(!LR.d)await lrLaden();/* 13.12.: Kasten zeigt jede Rangliste, die Daten hat (Muschel-Taler, Erfolge, LIVE) */const MT=d&&d.top&&d.top.length;if(!MT&&!(E&&E.top&&E.top.length)&&!lrNur(LR.d&&LR.d.gesamt).length){box.hidden=true;return;}box.hidden=false;
  const c=mkClaim();box.innerHTML=(MT?'<h3>🏆 Reichste Muschelsammler</h3>'+pod3(d.top,r=>r.n,r=>r.stand,'🐚')
   +(c&&d.platz&&d.platz>3?'<div class="trow me">#'+d.platz+' <span>'+esc(c.n)+' (du)</span><b>'+fmt(d.stand)+'&nbsp;🐚</b></div>':'')+'<a class="tlink" href="#rangliste" onclick="RANGART=\'m\'">Ganze Taler-Rangliste (Top 20) →</a>':'')+(E&&E.top&&E.top.length?'<h3 style="margin-top:14px">🏅 Meiste Erfolge</h3>'+pod3(E.top,r=>r.n,r=>r.stand,'🏅')+(c&&E.platz&&E.platz>3?'<div class="trow me">#'+E.platz+' <span>'+esc(c.n)+' (du)</span><b>'+fmt(E.stand)+'&nbsp;🏅</b></div>':'')+'<a class="tlink" href="#rangliste" onclick="RANGART=\'e\'">Ganze Erfolge-Rangliste (Top 20) →</a>':'')+(()=>{const LL=lrNur(LR.d&&LR.d.gesamt);return LL.length?'<h3 style="margin-top:14px">🔴 LIVE-Rangliste</h3>'+pod3(LL,r=>lrName(r),r=>r.m,'🐚')+'<a class="tlink" href="#liverang">Ganze LIVE-Rangliste (Top 20) →</a>':'';})()+(c?'':'<a class="tlink" href="#" data-mk="verkn">🔐 Mitmachen: TikTok-Namen verknüpfen</a>')+'<p class="rnote">Nur erspielte Muschel-Taler zählen – gekaufte nicht.</p>';pod3Anim(box);}
@@ -9649,7 +9648,7 @@ function pod3Anim(box){if(box.dataset.p3)return;box.dataset.p3=1;if(REDUCED)retu
 // eigene Seite
 async function rangSeite(){const E=RANGART==='e',U=E?'&nbsp;🏅':'&nbsp;🐚',RG=E?RANGE:RANG,LD=E?rangLadenE:rangLaden,H1=E?'🏅 Erfolge-Rangliste':'🏆 Taler-Rangliste',TABS='<div class="rtabs"><button type="button" data-rang="m"'+(E?'':' class="on"')+'>🐚 Muschel-Taler</button><button type="button" data-rang="e"'+(E?' class="on"':'')+'>🏅 Erfolge</button><button type="button" data-rang="live">🔴 LIVE</button></div>';let e=$('rangpage');if(!e){e=document.createElement('div');e.id='rangpage';e.className='mkpage rpage';document.body.appendChild(e);}e.hidden=false;document.body.style.overflow='hidden';
  e.innerHTML='<a class="mkback" href="#" data-rang="zu">← Zur Karte</a><h1>'+H1+'</h1>'+TABS+'<div class="mktag">'+(E?'Wer hat die meisten Erfolge gesammelt?':'Die 20 reichsten Muschelsammler von Muschel-Tal · nur erspielte Muschel-Taler (gekaufte zählen nicht)')+'</div><div class="mkbox">⏳ Lade …</div>';
- const alt=RG.d;let d=alt;if(!d||Date.now()-RG.t>60000){if(alt)setTimeout(async()=>{RG.t=0;const n=await LD();if(n&&JSON.stringify(n)!==JSON.stringify(alt)&&!e.hidden)rangSeite();},0);else{RG.t=0;d=await LD();}}if(e.hidden)return;
+ const alt=RG.d;let d=alt;if(!d||Date.now()-RG.t>90000){if(alt)setTimeout(async()=>{RG.t=0;const n=await LD();if(n&&JSON.stringify(n)!==JSON.stringify(alt)&&!e.hidden)rangSeite();},0);else{RG.t=0;d=await LD();}}if(e.hidden)return;
  if(!d||!d.top){e.querySelector('.mkbox').textContent='Gerade keine Verbindung – bitte gleich nochmal versuchen.';return;}
  if(!d.top.length){e.querySelector('.mkbox').innerHTML='<b>Noch ist die Rangliste leer.</b><br>'+(E?'Verdiene deinen ersten Erfolg – und sei die/der Erste! 🏅':'Verknüpfe deinen TikTok-Namen, hol dir deine Muschel-Taler ab – und sei die/der Erste! 🐚')+''+(mkClaim()?'':'<br><a href="#" data-mk="verkn" style="display:inline-block;margin-top:8px;color:#e8467c;font-weight:900">🔐 Jetzt TikTok-Namen verknüpfen →</a>');return;}
  const T3=d.top.slice(0,3),pod=(r,cls,pl)=>r?'<div class="pd '+cls+'">'+(cls==='g1'?'<span class="crown">👑</span>':'')+'<div class="av"><img src="'+rangAv(r.n)+'" alt=""></div><div class="blk"><div class="pl">'+pl+'</div><div class="n">'+esc(r.n)+'</div><div class="v">'+fmt(r.stand)+U+'</div></div></div>':'<div></div>';
@@ -9754,8 +9753,37 @@ heroPass();addEventListener('resize',heroPass);setInterval(heroPass,800);
  setTimeout(()=>{if(!$('pg').hidden||mkClaim())return;/* schon angemeldet (z. B. still wiederhergestellt) */willkommenPop();
   /* 19.12.: Musik bleibt beim Betreten aus – einschalten mit dem Knopf an der Karte */},300);})();
 /* schneller Start: Ranglisten-Kästen erst laden, wenn man in ihre Nähe scrollt */function beiSicht(id,f){const el=$(id);if(!el||!window.IntersectionObserver){f();return;}let an=false;const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!an){an=true;io.disconnect();f();}},{rootMargin:'800px 0px'});io.observe(el.closest('section')||el.parentElement||el);}
-beiSicht('lrbox',()=>{lrKasten();setInterval(()=>{if(!document.hidden)lrKasten();},120000);});
-beiSicht('rangbox',()=>{rangKasten();setInterval(()=>{if(!document.hidden)rangKasten();},120000);});
+beiSicht('lrbox',lrKasten);
+beiSicht('rangbox',rangKasten);/* danach aktualisiert der Live-Stand (📡) */
+
+// ================= 📡 Live-Stand (23.12.): Kontostand, Ranglisten, Golden Pearl und Inselkasse laufen von selbst mit =================
+// Eine gemeinsame, zwischengespeicherte Anfrage für alle: alle 20 s, ohne Berührung seit 2 Min. nur jede Minute, im Hintergrund gar nicht.
+const LVS={lr:null,bew:0,p:null,akt:0,z:0,t:0};
+addEventListener('pointerdown',()=>{LVS.z=Date.now();},{passive:true,capture:true});addEventListener('keydown',()=>{LVS.z=Date.now();},{passive:true});LVS.z=Date.now();
+{const _m=mk;mk=function(a,x){if(a!=='konto'&&a!=='stand')LVS.akt++;return _m(a,x);};}// eigene Aktion läuft: ältere Kontostände nicht mehr übernehmen
+const lvKurz=n=>{let h=2166136261;for(let i=0;i<n.length;i++){h^=n.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(36);};
+/* aus der gemeinsamen Antwort die eigene Rangliste bauen (Platz = wie viele haben mehr) */
+function lvRang(R,ich,anz){const w=R.w,i=ich>0?R.top.findIndex(r=>mkClaim()&&r.n.toLowerCase()===mkClaim().n.toLowerCase()):-1;let platz=null;if(ich>0){platz=i>=0?i+1:w.filter(x=>x>ich).length+1;}const st=i>=0?R.top[i].stand:ich;
+ return{top:R.top,platz,stand:platz?st:null,bis10:platz>20&&R.top[19]?R.top[19].stand-st+1:null,anzahl:w.length,...anz};}
+function lvZeigen(alt){// nur neu zeichnen, was sich geändert hat – ohne Einblend-Bewegung und mit gleicher Scrollstelle
+ const box=$('rangbox');if(box&&!box.hidden&&box.innerHTML&&(alt.m!==JSON.stringify(RANG.d)||alt.e!==JSON.stringify(RANGE.d)||alt.l))rangKasten();
+ const e=$('rangpage');if(e&&!e.hidden&&(RANGART==='e'?alt.e!==JSON.stringify(RANGE.d):alt.m!==JSON.stringify(RANG.d))){const y=e.scrollTop;rangSeite();e.scrollTop=y;}
+ const l=$('lrpage');if(l&&!l.hidden&&alt.l){const y=l.scrollTop;lrZeig(l,LR.d);l.scrollTop=y;}}
+async function lvKonto(fremd){const c=mkClaim();if(!c||!MK.d)return;const n=LVS.akt,r=await mk('konto');if(!r||!r.ok||!MK.d||LVS.akt!==n)return;
+ if(r.stand!==MK.d.stand||(fremd&&fremd>(MK.d.jetzt||0))){await mkStand();mkAktuell();}else{MK.d.verdient=r.verdient;MK.d.erfAnz=r.erfAnz;}}
+async function lvHolen(){if(LVS.p||document.hidden)return;LVS.t=Date.now();LVS.p=1;try{const r=await fetch('/api/muscheln?live=1');if(!r.ok)return;const d=await r.json();if(!d||!d.ok||!d.m||!d.e)return;
+  const alt={m:JSON.stringify(RANG.d),e:JSON.stringify(RANGE.d),l:false},c=mkClaim();
+  if(c){const h=lvKurz(c.n.toLowerCase().replace(/^@/,'')),M=(d.bew||[]).filter(b=>b[0]===h&&b[1]>Math.max(LVS.bew,(MK.d&&MK.d.jetzt)||0));if(M.length&&MK.d){LVS.bew=Math.max(...M.map(b=>b[1]));await lvKonto(Math.max(0,...M.filter(b=>b[2]).map(b=>b[1])));}}
+  const D=c&&MK.d||{},an={beansprucht:d.beansprucht,einwohner:d.einwohner};
+  if(!c||D.verdient!=null){RANG.d=lvRang(d.m,D.verdient||0,an);RANGE.d=lvRang(d.e,D.erfAnz||0,{});RANG.t=RANGE.t=Date.now();try{localStorage.setItem('mt-rang',JSON.stringify({t:RANG.t,d:RANG.d}));}catch(e){}fzSave('re',RANGE.d);}
+  if(d.kasse&&d.kasse.bonus>=0&&(d.kasse.bonus!==KASSE||JSON.stringify(d.kasse.ziel)!==JSON.stringify(KZIEL))){KASSE=d.kasse.bonus;KZIEL=d.kasse.ziel||{};kasseZeigen();}
+  if(LVS.lr!=null&&d.lr!==LVS.lr){const a=JSON.stringify(LR.d);LR.t=0;await lrLaden();alt.l=a!==JSON.stringify(LR.d);}LVS.lr=d.lr;
+  if(d.sp&&SPRANG.spiele){let neu=false;for(const [k,t] of Object.entries(d.sp)){const q=SPRANG.spiele[k];if(q&&JSON.stringify(q.top)!==JSON.stringify(t)){q.top=t;neu=true;}}const e=$('sphalle');if(neu&&e&&!e.hidden&&!SPIELT){const y=e.scrollTop;if(mkClaim())spRangLaden().then(()=>{spHalleZeig();e.scrollTop=y;});else{spHalleZeig();e.scrollTop=y;}}}
+  lvZeigen(alt);}catch(e){}finally{LVS.p=null;}}
+setInterval(()=>{if(document.hidden||SPIELT)return;/* 🎮 während eines Minispiels nie */const ruhe=Date.now()-LVS.z>120000;if(Date.now()-LVS.t>=(ruhe?60000:20000)-500)lvHolen();},5000);
+addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LVS.t>15000)lvHolen();});
+nachStart(lvHolen);
+
 
 /* 19.12.: einmal pro neuem Tag nach dem Laden kurz melden, wenn etwas vor der eigenen Hütte liegt (Tagesgeschenk, Pakete) */
 {let n=0;const iv=setInterval(()=>{if(++n>40){clearInterval(iv);return;}try{if(!mkClaim()||!MK.d||!mkMe())return;clearInterval(iv);const d=berlin(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(localStorage.getItem('mt-hinweis-huette')===k)return;if(gsPos()||paketPos()){localStorage.setItem('mt-hinweis-huette',k);mkToast('🎁 Vor deiner Hütte liegt etwas für dich!');}}catch(e){}},1500);}

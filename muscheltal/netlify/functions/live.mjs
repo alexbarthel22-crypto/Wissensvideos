@@ -1,8 +1,9 @@
 // Erfolg „Live-Fan“: Die Live-Seite (TikTok-LIVE-Overlay) meldet während des Streams die Usernamen der Zuschauer
 // (Beitreten, Kommentar, Like, Folgen, Geschenk). Geschützt mit geheimem Schlüssel (Netlify-Umgebungsvariable LIVE_SCHLUESSEL).
-// Merker je Name: "live/<name>" im Store "muscheln". Wer schon beansprucht ist, bekommt den Erfolg sofort (+10 Muschel-Taler),
+// Merker je Name: "live/<name>" im Store "muscheln". Wer schon beansprucht ist, bekommt den Erfolg sofort (+5 Muschel-Taler),
 // alle anderen beim Beanspruchen / nächsten Besuch (siehe muscheln.mjs → liveErf).
 import { getStore } from "@netlify/blobs";
+import { mitMarken } from "../lib/bewegung.mjs";
 import { BEWOHNER } from "../lib/bewohner.mjs";
 // 13.12.: In den LIVE-Ranglisten stehen nur aktuelle Bewohner (wer entfolgt/auszieht, verschwindet überall)
 const nurBew = L => (Array.isArray(L) ? L : []).filter(r => BEWOHNER.has(String((r && (r.id || r.n)) || "").toLowerCase().replace(/^@/, ""))).slice(0, 20);
@@ -17,15 +18,15 @@ export async function liveVergeben(store, nm) {
   if ((await es.list({ prefix: pre })).blobs.length) return false;
   await es.set(pre + Date.now(), "1");
   const bp = "b/" + nm + "/erf/LIVE/";
-  if (!(await store.list({ prefix: bp })).blobs.length) await store.set(bp + "10", String(Date.now()));
+  if (!(await store.list({ prefix: bp })).blobs.length) await store.set(bp + "5", String(Date.now()));
   return true;
 }
 
 export default async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-  const store = getStore({ name: "muscheln", consistency: "strong" });
+  const store = mitMarken(getStore({ name: "muscheln", consistency: "strong" }));
   // öffentlich: LIVE-Rangliste (insgesamt + letzter Stream), von der Live-App gemeldet
-  if (req.method === "GET") { const d = JSON.parse((await store.get("liverang")) || "null") || { gesamt: [], stream: null, ts: 0 }; d.gesamt = nurBew(d.gesamt); if (d.stream) d.stream.top = nurBew(d.stream.top); return json(d); }
+  if (req.method === "GET") { const d = JSON.parse((await store.get("liverang")) || "null") || { gesamt: [], stream: null, ts: 0 }; d.gesamt = nurBew(d.gesamt); if (d.stream) d.stream.top = nurBew(d.stream.top); return new Response(JSON.stringify(d), { headers: { "content-type": "application/json", "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, durable, s-maxage=10, stale-while-revalidate=20", ...CORS } }); }
   if (req.method !== "POST") return json({ fehler: "Methode" }, 405);
   const soll = (typeof Netlify !== "undefined" && Netlify.env.get("LIVE_SCHLUESSEL")) || process.env.LIVE_SCHLUESSEL || "";
   const ist = req.headers.get("x-live-schluessel") || "";

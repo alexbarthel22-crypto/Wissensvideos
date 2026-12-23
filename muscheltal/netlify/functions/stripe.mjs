@@ -3,6 +3,7 @@
 // POST von Stripe (Webhook, signiert) → Gutschrift erst nach bestätigter Zahlung; Erstattung/Rückbuchung zieht die Muschel-Taler wieder ab.
 // Geheime Schlüssel nur in Netlify (Umgebungsvariablen): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET – nie im Code.
 import { getStore } from "@netlify/blobs";
+import { mitMarken } from "../lib/bewegung.mjs";
 import { BEWOHNER } from "../lib/bewohner.mjs";
 import { SHOP } from "../lib/shop.mjs";
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
@@ -63,7 +64,7 @@ async function ustSatz(store) {
 
 export default async (req) => {
   if (req.method !== "POST") return json({ fehler: "Nur POST" }, 405);
-  const store = getStore({ name: "muscheln", consistency: "strong" });
+  const store = mitMarken(getStore({ name: "muscheln", consistency: "strong" }));
   const roh = await req.text();
   const sig = req.headers.get("stripe-signature");
 
