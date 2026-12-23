@@ -8,7 +8,7 @@ import { JOBS, PALASTFEST, WOCHENZIELE } from "../lib/jobs.mjs";
 const berlinMs = (t) => { const g = Date.parse(t + ":00Z"); if (!isFinite(g)) return NaN; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(g)).map(x => [x.type, x.value])); const als = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); return g - (als - g); };
 function festStartStr(P,n){if(P.start)return P.start;const w=P.woechentlich;if(!w)return null;const ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date(n)),b=Date.parse(ymd+'T00:00:00Z');for(let d=-1;d<8;d++){const t=new Date(b+d*864e5);if(t.getUTCDay()!==w.tag)continue;const s=t.toISOString().slice(0,10)+'T'+w.zeit;if(berlinMs(s)+(P.dauer||60)*60000>n)return s;}return null;}/* 7.12.: wöchentlich (insel.json → palastfest.woechentlich {tag: 0=So…1=Mo, zeit}) */
 const festJetzt = () => { const P = PALASTFEST || {}, n = Date.now(), st = festStartStr(P, n); if (!st) return false; const s = berlinMs(st); return n >= s && n < s + (P.dauer || 60) * 60000; };
-import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, UMBENANNT, NEUAB, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
+import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, EINGELADEN_VON, UMBENANNT, NEUAB, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
 import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
 import { UMZUG } from "../lib/umzug.mjs";
@@ -739,13 +739,19 @@ async function liveStand(store) {
 // Belohnung: je +20 Muschel-Taler (seit 21.12., vorher 15; zählen nicht für die Rangliste) für den Einladenden und den Eingeladenen, Erfolg „Inselbotschafter“ in 5 Stufen: 1 · 3 · 5 · 10 · 25 Einladungen (je +10).
 const berlinTag = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ms));
 // 23.12.: mehrere Einladungslinks möglich (kommagetrennt, neuester zuletzt) – es zählt der neueste gültige
-async function einladungPruefen(store, nm, kts) { for (const kt of String(kts || "").split(",").slice(-5).reverse()) { const v = await einladungEine(store, nm, kt); if (v) return v; } return null; }
+async function einladungPruefen(store, nm, kts) { for (const kt of String(kts || "").split(",").slice(-5).reverse()) { const v = await einladungEine(store, nm, kt); if (v) return v; }
+  // 23.12.: von Alex bestätigte Einladung (insel.json → eingeladen_von), z. B. wenn der Link auf einem anderen Gerät geöffnet wurde
+  const von = EINGELADEN_VON[nm]; return von && von !== nm && BEWOHNER.has(von) && !(await store.get("x/eingeladen/" + nm)) ? einladungGut(store, nm, von) : null; }
 async function einladungEine(store, nm, kt) {
   if (!kt || !/^[0-9a-f-]{36}$/.test(kt)) return null;
   const k = JSON.parse((await store.get("x/klick/" + kt)) || "null");
   if (!k || !k.von || k.von === nm || !BEWOHNER.has(k.von)) return null;
   if (!SEIT || !SEIT[nm] || SEIT[nm] < berlinTag(k.ts)) return null;// war schon vor dem Klick Bewohner
   if (await store.get("x/eingeladen/" + nm)) return null;
+  return einladungGut(store, nm, k.von);
+}
+async function einladungGut(store, nm, von) {
+  const k = { von };
   await store.set("x/eingeladen/" + nm, JSON.stringify({ von: k.von, ts: Date.now() }));
   await store.set("b/" + k.von + "/einladung/" + nm + "/20", String(Date.now()));
   await store.set("b/" + nm + "/eingeladen/" + k.von + "/20", String(Date.now()));// 21.11.: auch der eingeladene Freund bekommt Muschel-Taler (seit 21.12. je 20, zählen nicht für die Rangliste)

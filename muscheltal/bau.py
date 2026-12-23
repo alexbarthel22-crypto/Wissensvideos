@@ -1065,6 +1065,7 @@ def baue(rows, out):
         sp_wohnt = {k.lower().lstrip("@") for k, o in (insel.get("wohnorte") or {}).items() if (o[0] if isinstance(o, list) else o) == "Sunken Pearl"}  # Bewohner von Sunken Pearl: Heimat = 99 (Heimfahrt kostenlos)
         f.write("export const INSEL = " + json.dumps({r[0].lower().lstrip("@"): (99 if r[0].lower().lstrip("@") in sp_wohnt else isl_l[j]) for j, r in enumerate(sauber)}, ensure_ascii=False) + ";\n"
                 + "export const INSEL_AB = " + json.dumps([v["ab"] for v in insel["inseln"]]) + ";\n"
+                + "export const EINGELADEN_VON = " + json.dumps({str(k).lower().lstrip("@"): str(v).lower().lstrip("@") for k, v in (insel.get("eingeladen_von") or {}).items()}, ensure_ascii=False) + ";\n"  # 👯 23.12.: von Alex bestätigte Einladungen (zählen beim Verknüpfen auch ohne Klick-Kennung)
                 + "export const UMBENANNT = " + json.dumps([[u[0], u[1]] for u in insel.get("umbenannt") or []], ensure_ascii=False) + ";\n"
                 + "// 15.12.: Erfolge-Rangliste zählt wie der Muschelpass: nur echte Erfolge (ERFD) und ohne entzogene (erfolg_entzug / erfolg_entzug_alle)\n"
                 + "export const ERF_GUELTIG = new Set(" + json.dumps(_erfd_ids) + ");\n"

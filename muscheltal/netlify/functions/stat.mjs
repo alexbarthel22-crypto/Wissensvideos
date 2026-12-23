@@ -6,6 +6,7 @@
 import { getStore } from "@netlify/blobs";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
+import { EINGELADEN_VON } from "../lib/bewohner.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
 const TZ = "Europe/Berlin";
@@ -119,6 +120,16 @@ async function gpRang() { const st = getStore({ name: "muscheln", consistency: "
   for (const sp of ["taucher", "turm", "memory", "schleuder"]) { const L = []; for (const k of K.filter(k => k.startsWith("x/spiel/" + w + "/" + sp + "/"))) { try { const v = JSON.parse((await st.get(k)) || "null"); if (v) L.push({ n: "@" + k.split("/").pop(), s: v.s, t: v.t }); } catch (e) {} } L.sort((a, b) => (sp === "memory" ? a.s - b.s : b.s - a.s) || a.t - b.t); out.spiele[sp] = L.slice(0, 10).map(({ n, s }) => ({ n, s })); }
   return out; }
 
+// 👯 23.12.: Einladungen vor dem Verknüpfen – wie oft wurde ein Einladungslink geöffnet (ohne zu wissen von wem), dazu bestätigte, noch nicht verknüpfte Freunde
+const KLICK = new Map();
+async function einladungen() {
+  const st = getStore({ name: "muscheln", consistency: "strong" }), K = (await liste(st, "x/klick/")).filter(k => !KLICK.has(k));
+  for (let j = 0; j < K.length; j += 50) await Promise.all(K.slice(j, j + 50).map(async k => { try { KLICK.set(k, (JSON.parse((await st.get(k)) || "{}")).von || ""); } catch (e) { KLICK.set(k, ""); } }));
+  const klicks = {}; for (const v of KLICK.values()) if (v) klicks["@" + v] = (klicks["@" + v] || 0) + 1;
+  const ja = new Set((await liste(st, "x/eingeladen/")).map(k => k.slice(13))), offen = {};
+  for (const [n, v] of Object.entries(EINGELADEN_VON)) if (!ja.has(n)) (offen["@" + v] = offen["@" + v] || []).push("@" + n);
+  return { klicks, offen };
+}
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
   const claimed = new Map(); for (const k of await liste(st, "c/")) claimed.set(k.slice(2), null);
@@ -225,7 +236,7 @@ export default async (req) => {
   const out = { tage: [], gesamt: null };
   const alle = [];
   const tagListe = []; for (let i = tageN - 1; i >= (gestern ? 1 : 0); i--) tagListe.push(tag(Date.now() - i * 864e5));
-  const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN, gestern ? heute : ""), gpRang(), codeListe()]) : null;// läuft gleichzeitig mit den Tagen
+  const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN, gestern ? heute : ""), gpRang(), codeListe(), einladungen().catch(() => null)]) : null;// läuft gleichzeitig mit den Tagen
   const TD = new Map(), tagDaten = d => { if (!TD.has(d)) TD.set(d, tagRechnen(d)); return TD.get(d); }, tagRechnen = async d => {
     if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if (o.qk || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
     else if (HEUTE.d === d && Date.now() - HEUTE.t < 60000) return HEUTE.A;// heutige Summe 60 s wiederverwenden
@@ -242,7 +253,7 @@ export default async (req) => {
   G.dauerSchnitt = G.sitzungen ? Math.round(G.sicht / G.sitzungen) : 0;
   for (const A of alle) for (const [k, v] of Object.entries(A.qk || {})) G.qk[k] = add(G.qk[k] || {}, v);
   out.gesamt = G;
-  if (sp) { const [a, b, gp, cl] = await sp; out.spieler = a; out.echtgeld = b; out.gpRang = gp; out.codes = cl; out.aktivReihe = AKTR; try { out.vergleich = await vergleich(store, tageN, gestern, tagDaten, b, a); } catch (e) { out.vergleich = null; } }
+  if (sp) { const [a, b, gp, cl, ein] = await sp; out.einladungen = ein; out.spieler = a; out.echtgeld = b; out.gpRang = gp; out.codes = cl; out.aktivReihe = AKTR; try { out.vergleich = await vergleich(store, tageN, gestern, tagDaten, b, a); } catch (e) { out.vergleich = null; } }
   // Aufräumen laut Datenschutzerklärung: Einzelwerte älter als 14 Monate löschen (Tagessummen "agg/" bleiben)
   if (AUFR !== heute) { AUFR = heute; const mk = "x/aufgeraeumt/" + heute; if (!(await store.get(mk))) { await store.set(mk, "1"); for (let i = 425; i < 455; i++) for (const k of await liste(store, "s/" + tag(Date.now() - i * 864e5) + "/")) await store.delete(k); } }// 10.12.: nur 1× am Tag statt bei jedem Aufruf
   return json(out);
