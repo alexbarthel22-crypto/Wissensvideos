@@ -69,14 +69,20 @@ function bedingungOk(b, w, h) {
   if (b === "regen") return regen; if (b === "sturm") return c >= 95 || w.wind >= 35; if (b === "sonne") return klar && h >= 8 && h < 18; if (b === "klarnacht") return klar && nacht;
   return false;
 }
-async function fischZiehen(insel) {
+async function fischZiehen(insel, bonus = 0) {// bonus: 🪱 Premium-Köder – Chance auf „Selten“ oder besser um so viel höher (0.1 = +10 Prozentpunkte)
   const w = await wetterJetzt(), h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
   const L = Object.entries(FISCHE).filter(([, [t, i, b]]) => i === insel && bedingungOk(b, w, h));
   // 24.11.: Wetter-Fänge (Regen, Sturm, Sonne) sind bei ihrem Wetter 3× so wahrscheinlich – man hat ja nur einen Versuch am Tag; Tageszeit-Fänge unverändert
-  const gw = (t, i, b) => GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1);
+  const gw0 = (t, i, b) => GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1);
+  let fS = 1, fN = 1; if (bonus) { let a = 0, s0 = 0; for (const [, [t, i, b]] of L) { const g = gw0(t, i, b); s0 += g; if (t >= 2) a += g; } const q = a / s0; if (q > 0 && q < 1) { const z = Math.min(.95, q + bonus); fS = z / q; fN = (1 - z) / (1 - q); } }
+  const gw = (t, i, b) => gw0(t, i, b) * (t >= 2 ? fS : fN);
   const sum = L.reduce((a, [, [t, i, b]]) => a + gw(t, i, b), 0), r = zz() * sum; let s = 0;
   for (const [id, [t, i, b]] of L) { s += gw(t, i, b); if (r < s) return id; } return L[0][0];
 }
+// 🪱 Köder (Meerkauf): Vorrat in x/koeder/<name>/<sorte>
+const KOEDER = { premium: { preis: 5 }, riesen: { preis: 5 } }, KOEDER_MAX = 3;
+const koederN = async (st, nm, k) => Number((await st.get("x/koeder/" + nm + "/" + k)) || 0) || 0;
+const koederAlle = async (st, nm) => { const K = Object.keys(KOEDER), N = await Promise.all(K.map(k => koederN(st, nm, k))); return Object.fromEntries(K.map((k, i) => [k, N[i]])); };
 // 🏰 Sandburg: Woche Mo–So; Sonntag ab 18 Uhr holt die Flut die Burg (dann kein Bauen)
 function flutJetzt() { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value])); return p.weekday === "Sun" && +p.hour >= 18; }
 const TZ = "Europe/Berlin";
@@ -491,7 +497,7 @@ async function aufraeumen(store) {
     t[1] = id; await kasse.set(t.join("/"), (await kasse.get(k)) || "1"); await kasse.delete(k);
   }
 }
-const TEXT = { verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", ticket: "Muschel-Ticket im Meerkauf 🎟️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
+const TEXT = { verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", ticket: "Muschel-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -1255,12 +1261,15 @@ export default async (req) => {
     const B0 = await buch(store, nm);
     const ab0 = angelAb(B0, insel);
     if (ab0 > Date.now()) return json({ ok: false, grund: "schon", ab: ab0 });
-    const f = await fischZiehen(insel), betrag = zz() < 0.15 ? 1 + Math.floor(zz() * 3) : 0, ok = await setze("angeln", tagId + f + "~" + Date.now(), betrag);
+    const kd = KOEDER[d.koeder] ? String(d.koeder) : "", kN = kd ? await koederN(store, nm, kd) : 0, mit = kN > 0 ? kd : "";// 🪱 Köder nur, wenn wirklich vorhanden
+    const f = await fischZiehen(insel, mit === "premium" ? .1 : 0), betrag = zz() < 0.15 ? 1 + Math.floor(zz() * 3) : 0, ok = await setze("angeln", tagId + f + "~" + Date.now(), betrag);
     if (ok) { const neuArt = (await store.get("x/fisch/" + nm + "/" + f)) === null; await store.set("x/fisch/" + nm + "/" + f, String(Date.now())); try { await forschDazu(store, nm, heute, 1 + (neuArt ? 5 : 0), neuArt ? ["fisch", "neu"] : "fisch"); } catch (e) {} try { await wzDazu(store, nm, heute, "fisch"); } catch (e) {} }// 🔬 1 Punkt je Fang, +5 für eine neue Art
     let gr = null;// 📏 Größe würfeln, nur die größte je Art merken (Schlüssel x/fischcm/<name>/<fisch>/<cm>)
-    if (ok && FGR[f]) { try { gr = fischGroesse(f, zz()); const pre = "x/fischcm/" + nm + "/" + f + "/", alt = (await liste(store, pre)).map(k => Number(k.split("/").pop())).filter(x => x > 0);
+    if (ok && FGR[f]) { try { { let u = zz(); if (mit === "riesen") u = u < .7 ? u * .8 / .7 : .8 + (u - .7) * .2 / .3; gr = fischGroesse(f, u); }/* 🐋 Riesen-Köder: „Groß“ oder besser 30 % statt 20 % */ const pre = "x/fischcm/" + nm + "/" + f + "/", alt = (await liste(store, pre)).map(k => Number(k.split("/").pop())).filter(x => x > 0);
       gr.best = alt.length ? Math.max(...alt) : null; gr.rekord = gr.best !== null && gr.cm > gr.best;
       if (gr.best === null || gr.cm > gr.best) { await Promise.all((await liste(store, pre)).map(k => store.delete(k))); await store.set(pre + gr.cm, String(Date.now())); } } catch (e) { gr = null; } }
+    const benutzt = ok && mit && !(mit === "riesen" && !FGR[f]) ? mit : "";// Riesen-Köder bleibt erhalten, wenn kein messbarer Fisch anbeißt
+    if (benutzt) await store.set("x/koeder/" + nm + "/" + mit, String(kN - 1));
     const erfNeu = [];
     if (ok) { const B1 = await buch(store, nm); if (ANGELSTELLEN.every(i => B1.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))) && (await erfGib("PETRI"))) erfNeu.push("PETRI");
       if (FISCHE[f] && FISCHE[f][2] === "sturm" && (await erfGib("STURMFANG"))) erfNeu.push("STURMFANG");
@@ -1271,7 +1280,7 @@ export default async (req) => {
         if (F.length >= 2 && F[0].f === f && F[1].f === f && (await erfGib("DEJAVU"))) erfNeu.push("DEJAVU"); }// 1.12.: „Déjà-vu“ – zweimal hintereinander derselbe Fisch
       { const hh = berlinStunde(); if (hh >= 6 && hh < 8 && (await erfGib("FRUEHANGEL"))) erfNeu.push("FRUEHANGEL"); } }// 1.12.: „Frühe Angel“ – zwischen 6 und 8 Uhr gefangen
     const B = await buch(store, nm);
-    return json({ ok, erfNeu, grund: ok ? null : "schon", ab: angelAb(B, insel), fisch: ok ? f : null, betrag: ok ? betrag : 0, gr, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]) });
+    return json({ ok, erfNeu, mit: ok ? mit : "", benutzt, koeder: await koederAlle(store, nm), grund: ok ? null : "schon", ab: angelAb(B, insel), fisch: ok ? f : null, betrag: ok ? betrag : 0, gr, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]) });
   }
   // 🌪️ Sturm-Treibgut: nur bei echtem Sturm (Gewitter oder Wind ab 35 km/h); Kiste = Stunde*100 + Insel*10 + Nr (aktuelle/letzte Stunde), je Kiste einmal, höchstens 6 pro Tag.
   // Inhalt wird hier gezogen: 50 % leer, 40 % 1–3 🐚, 10 % Fundstück fürs Fisch-Album (falls alle schon da: 3 🐚). 5 an einem Tag = Erfolg „Sturmjäger“.
@@ -1523,6 +1532,15 @@ export default async (req) => {
     const F = await forschStand(store, heute);
     return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX, ich: Number(await store.get("x/fpt/" + heute + "/" + nm)) || 0 });
   }
+  if (act === "koeder") {// 🪱 23.12.: Köder im Meerkauf, je 5 Muschel-Taler, höchstens 3 je Sorte auf Vorrat
+    const k = String(d.sorte || ""), K = KOEDER[k]; if (!K) return json({ ok: false, grund: "sorte" });
+    const n = await koederN(store, nm, k), B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
+    if (n >= KOEDER_MAX) return json({ ok: false, grund: "voll", stand, koeder: await koederAlle(store, nm) });
+    if (stand < K.preis) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("koeder", heute + "-" + Date.now() + "-" + k, -K.preis))) return json({ ok: false, stand });
+    await store.set("x/koeder/" + nm + "/" + k, String(n + 1));
+    return json({ ok: true, stand: stand - K.preis, koeder: await koederAlle(store, nm) });
+  }
   if (act === "ticket") {// 🎟️ 23.12.: Muschel-Ticket im Meerkauf: einmalig 50 Muschel-Taler, danach für immer 1 statt 2 je Fährfahrt
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (B.some(e => e.art === "ticket")) return json({ ok: false, grund: "schon", stand });
@@ -1706,7 +1724,7 @@ export default async (req) => {
     return mitCookie(json({
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
-      ticket: B.some(e => e.art === "ticket"), shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
+      koeder: await koederAlle(store, nm), ticket: B.some(e => e.art === "ticket"), shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
       start: await startPfad(), startT: startTaler,
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: (await tfStunde(store, nm)).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse((await store.get("x/tname/" + nm)) || "{}")
