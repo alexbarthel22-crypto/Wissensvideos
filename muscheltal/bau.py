@@ -1145,7 +1145,8 @@ def baue(rows, out):
                 _z = iter(range(999))
                 txt = re.sub(r'(<div class="ic[^"]*">)(<svg.*?</svg>)', lambda m: m[1] + fein(m[2], f"e{next(_z)}_"), txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
-                txt = re.sub(r"<span>\d+ Erfolge</span>", lambda m: f"<span>{len(set(re.findall(r'<span class=.pct. data-k=.([A-Z0-9]+)', txt)))} Erfolge</span>", txt)  # Anzahl oben zählt sich selbst
+                n = len(set(re.findall(r'<span class=.pct. data-k=.([A-Z0-9]+)', txt)))  # 23.12.: oben feierlich „Über 100/150/200 … Erfolge“ (50er-Schritte, zählt sich selbst)
+                txt = re.sub(r"<span class=.feier.>.*?</span>", f'<span class="feier">🎉 Über {(n - 1) // 50 * 50} Erfolge! 🎉</span>', txt)
                 txt = (txt.replace("/*BEW*/[]", json.dumps([r[0].lower().lstrip("@") for r in sauber], ensure_ascii=False))
                        .replace("/*GRUEND*/0", str(sum(1 for r in sauber if r[4])))
                        .replace("/*GEH*/{}", json.dumps(geheim_kacheln(sauber), ensure_ascii=False))
