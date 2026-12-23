@@ -477,6 +477,11 @@ A.update({
 '💶':F(r(4,16,56,32,'#8fcf9a',3)+c(32,32,10,'#dff5e4')+T_('€',32,38,17,'#2f7a45')+l('M10 22h8M46 42h8','#2f7a45',2)),
 })
 A['📀']=A['💿'];A['🐠']=A['🐟'];A['🍜']=A.get('🍜','')
+# 23.12.: Bildchen, die über den 64er-Rahmen ragten (Wolke, Rakete …), bekommen etwas mehr Rand – sonst schneidet der Browser sie an (Überstand links/oben/rechts/unten)
+UEBER={'🌧':(5.5,0,0,0),'⛈':(5.5,.1,0,0),'🌫':(1.3,0,0,0),'🌈':(3.5,0,.9,0),'🔬':(0,1.1,0,0),'🌴':(0,1.5,2.6,0),'🏝':(0,1.1,1.1,0),'🪩':(0,1.1,0,0),'🔭':(0,0,1.9,0),'💨':(0,0,2,0),'👑':(1.1,0,1.1,0),'🐰':(0,1.8,0,0),'🐇':(0,1.8,0,0),'📣':(0,0,1.1,0),'🔧':(0,2.4,0,0),'🌿':(0,9.1,0,0),'💦':(.6,0,2.1,0),'☁':(6.9,0,.6,0),'🌨':(5.5,0,0,.5),'🎸':(5.8,8.9,0,5.5),'🔨':(4.7,0,0,7.7),'🚀':(1.8,5.5,3.5,4.8),'🐉':(1.1,1.1,0,0),'🌭':(2.3,0,2.3,0),'🍍':(0,1.1,0,0),'🔱':(0,1.1,0,0),'🍂':(1.1,0,7.6,0),'🪀':(0,1.1,0,0),'😤':(4.9,0,2.9,0),'🔩':(0,1.3,0,0)}
+for _k,(_l,_o,_r,_u) in UEBER.items():
+    _w,_h=64+_l+_r,64+_o+_u;_q=max(_w,_h)+.6
+    if _k in A: A[_k]=A[_k].replace('viewBox="0 0 64 64"',f'viewBox="{-_l-(_q-_w)/2:.1f} {-_o-(_q-_h)/2:.1f} {_q:.1f} {_q:.1f}"',1)
 A={k:v for k,v in A.items() if v}
 
 JS=r"""/* 23.12.: eigene Bilder statt Handy-Emojis – gebaut aus popkunst.py. Text bleibt erhalten (Kopieren/Vorlesen), nur das Aussehen ändert sich. */
@@ -501,7 +506,7 @@ def baue(out):
     from svg_fein import fein
     def f(k,s):
         s=re.sub(r'(\d)\.(\d*?)0+(?=[^\d])',lambda m:m[1]+('.'+m[2] if m[2] else ''),s)
-        s=fein(s);w=re.search(r'viewBox="0 0 (\S+) (\S+)"',s);g=4 if float(w[1])<=110 else 3
+        s=fein(s);w=re.search(r'viewBox="\S+ \S+ (\S+) (\S+)"',s);g=4 if float(w[1])<=110 else 3
         return s.replace('<svg ',f'<svg width="{float(w[1])*g:.0f}" height="{float(w[2])*g:.0f}" ',1)
     js=JS.replace('@A@',json.dumps(eindeutig({k:f(k,v) for k,v in A.items()}),ensure_ascii=False,separators=(',',':'))).replace('@S@',json.dumps({k:f(k,v) for k,v in SZ.items()},ensure_ascii=False,separators=(',',':')))
     h=hashlib.sha1(js.encode()).hexdigest()[:10]

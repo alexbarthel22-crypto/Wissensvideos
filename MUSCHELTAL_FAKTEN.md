@@ -1369,3 +1369,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **23.12.: Wochen-Popup Golden Pearl**: je Spiel eine Zeile (Platz, Spiel, Ergebnis, Gewinn rechts).
 - **23.12.: Hüttentausch-Fehler behoben (bau.py `insel_je`)**: Kokos-Job geht vor Nachbarn-Wunsch, `umzug_haupt` wird nie verdrängt. @wilma.bchmn (Haupt-Insel) und @_bxsti7 (Kokos-Job) wohnen deshalb nicht nebeneinander.
 - **23.12.: Seiten-Icon** (Muschel mit Perle vor Sonne und Meer): `muscheltal/icons/`, gezeichnet in `icon.py`; `icons_einbauen()` in bau.py bindet es auf jeder Seite ein (Tab, Lesezeichen, Startbildschirm).
+- **23.12.: Angeschnittene Bildchen** (Wolke, Rakete, Gitarre … und Kompass-N) behoben: Rand je Bildchen in `UEBER` (popkunst.py). Wochen-Popup im Golden Pearl weist auf die neue Runde hin (immer bis So 20 Uhr).
