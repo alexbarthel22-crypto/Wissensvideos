@@ -1347,3 +1347,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 **Figuren-Stil für alle weiteren 3D-Videos:** Pixar-Köpfe aus `werkzeug/kopf3d.py` (vom Nutzer freigegeben).
 - **23.12.: Weihnachts-Namensschild:** Streifen laufen komplett hinter dem Namen durch (keine rote Mitte mehr), Name mit dunkler Kontur (`schildKontur()`), Schild nicht mehr extra breit (aus `SCHILDRAND` raus).
 - **23.12.: „Follower-Rabatt“** ersetzt den Namen Schüler- & Studentenrabatt (gleiche 10 %, gleiche Technik `mt-rabatt`). Preise zählen im Shop sichtbar herunter (`eurA`/`rabZaehl`, je Preis 1× pro Besuch); Kauf-Fenster zeigen sofort den Endpreis. **Wetter-Vorhersage nennt nie genaue Taler-Beträge** (Regel des Nutzers).
+- **23.12.: Fähr-Anleger im Navi:** jede offene Insel hat ihren Anleger (`steg_<th>` in `naviZiele()`), neue Inseln kommen automatisch dazu, sobald sie öffnen.
