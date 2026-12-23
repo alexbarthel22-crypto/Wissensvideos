@@ -3080,6 +3080,8 @@ const world=c=>c.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(W/2-cam.x*cam.z),DPR*
 const QP=new URLSearchParams(location.search),VKAKT=['verknüpfen','beanspruchen'].includes(QP.get('aktion'));
 const WX={code:0,wind:8,sunrise:0,sunset:0};
 {const f={sonne:0,heiter:2,wolken:3,nebel:45,regen:63,schnee:73,gewitter:95}[QP.get('wetter')];if(f!==undefined)WX.code=f,WX.fixed=1;}
+/* 23.12.: letztes Wetter (höchstens 15 Min. alt) sofort nach dem Laden zeigen; ohne echten Wert bleibt das Zeichen oben rechts unsichtbar statt falsch */
+if(WX.fixed)WX.da=1;else try{const w=JSON.parse(localStorage.getItem('mt-wx')||'null'),al=w?Date.now()-w.t:-1;if(w&&al>=0&&al<9e5){WX.code=w.c;WX.wind=w.w;WX.sunrise=w.a;WX.sunset=w.u;WX.regenEnde=w.r;WX.da=1;}}catch(e){}
 // Sonnenaufgang (Aufgang bis +30 Min.) und Sonnenuntergang (30 Min. davor bis Untergang) am eingestellten Ort
 const SUNW=45*60e3;
 // ---------- Sonnenstand in Hamburg (22529) → Richtung und Länge aller Schatten ----------
@@ -3107,8 +3109,8 @@ const WXT={clear:['☀️ Sonnig','🌙 Klar'],fair:['🌤️ Heiter','🌙 Leic
 /* 23.12.: runde Sonnenaufgang-/Sonnenuntergang-Zeichen, füllen den Kreis ganz aus */
 const SONNRUND=k=>{const a=k==='auf',i='so'+k;return'<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(a?'#5fb8f0':'#5b3a9e')+'"/><stop offset=".38" stop-color="'+(a?'#ffc7b0':'#e0578c')+'"/><stop offset=".64" stop-color="'+(a?'#ffe08a':'#ff9a4a')+'"/></linearGradient><linearGradient id="'+i+'m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(a?'#49c3dc':'#7a4fae')+'"/><stop offset="1" stop-color="'+(a?'#1b7fae':'#2a2766')+'"/></linearGradient><clipPath id="'+i+'c"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#'+i+'c)"><rect width="64" height="64" fill="url(#'+i+')"/>'+(a?'<path d="M32 8v8M13 16l5.500 6M51 16l-5.500 6" stroke="#fff3b8" stroke-width="4" stroke-linecap="round"/>':'')+'<circle cx="32" cy="40" r="15" fill="'+(a?'#ffd23f':'#ffb02e')+'" stroke="#2a1b12" stroke-width="2.600"/><path d="M0 41h64v23H0z" fill="url(#'+i+'m)"/><path d="M0 41h64" stroke="#2a1b12" stroke-width="2.600"/><path d="M21 48h22M25 54h14M29 60h6" stroke="#ffe28a" stroke-width="3.200" stroke-linecap="round"/></g></svg>';};
 function liveText(){const d=berlin(),ph=sunPhase(),w=WXT[kind()][ph.k==='unter'||!ph.k&&nightLevel()>.5?(ph.k?0:1):0],sn=ph.k?(ph.k==='auf'?['🌅','Sonnenaufgang']:['🌇','Sonnenuntergang']):null;
- $('live').innerHTML='LIVE '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+(vollmond()&&w.startsWith('🌙')?'🌕':w.split(' ')[0])+(sn?'<span class="sun" title="'+sn[1]+'">'+SONNRUND(ph.k)+'</span>':'');
- $('live').title='Live-Ansicht: '+w.slice(w.indexOf(' ')+1)+(sn?' · '+sn[1]:'');}
+ $('live').innerHTML='LIVE '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+(!WX.da?'<span style="visibility:hidden">☀️</span>':vollmond()&&w.startsWith('🌙')?'🌕':w.split(' ')[0])+(sn&&WX.da?'<span class="sun" title="'+sn[1]+'">'+SONNRUND(ph.k)+'</span>':'');
+ $('live').title=WX.da?'Live-Ansicht: '+w.slice(w.indexOf(' ')+1)+(sn?' · '+sn[1]:''):'Live-Ansicht';}
 let BERF=null,BERT=-1,BERD=null;// Berlin-Zeit: Formatter nur einmal anlegen, Ergebnis je Sekunde merken (wird viele Male pro Bild gebraucht)
 /* 21.12.: Uhren zeigen die Server-Zeit (Berlin), auch wenn die Geräte-Uhr falsch geht */
 let SRVOFF=0;(async()=>{try{const t0=Date.now(),r=await fetch(location.pathname+'?zeit='+t0,{method:'HEAD',cache:'no-store'}),d=Date.parse(r.headers.get('date'));if(d){const o=d+500-(t0+Date.now())/2;if(Math.abs(o)>2000)SRVOFF=o;BERT=0;}}catch(e){}})();
@@ -3116,7 +3118,7 @@ function uhrZeiger(c,x,y,r){const d=berlin(),m=d.getMinutes(),h=(d.getHours()%12
 function berlin(){const n=Date.now()+SRVOFF,sk=Math.floor(n/1000);if(sk===BERT&&BERD)return new Date(BERD);try{if(!BERF)BERF=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});const p=Object.fromEntries(BERF.formatToParts(new Date(n)).map(x=>[x.type,x.value]));BERD=+new Date(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);BERT=sk;return new Date(BERD);}catch(e){return new Date();}}
 async function loadWx(){const o=I.wetter||{lat:51.16,lon:10.45};
  try{/* über den eigenen Server (Datenschutz: keine Besucher-IP beim Wetterdienst) */const r=await fetch('/api/wetter?lat='+o.lat+'&lon='+o.lon);const j=await r.json();
-  if(!WX.fixed)WX.code=j.current.weather_code;WX.wind=j.current.wind_speed_10m;try{const P=(j.hourly&&j.hourly.precipitation)||[];const Z=(j.hourly&&j.hourly.time)||[];let i=P.length-2;while(i>=0&&!(P[i]>.1))i--;WX.regenEnde=(i>=0&&i>=P.length-3&&!(P[P.length-1]>.1))?Z[i]:null;}catch(e){}WX.sunrise=Date.parse(j.daily.sunrise[0]+'Z');WX.sunset=Date.parse(j.daily.sunset[0]+'Z');}catch(e){}
+  if(!WX.fixed)WX.code=j.current.weather_code;WX.wind=j.current.wind_speed_10m;try{const P=(j.hourly&&j.hourly.precipitation)||[];const Z=(j.hourly&&j.hourly.time)||[];let i=P.length-2;while(i>=0&&!(P[i]>.1))i--;WX.regenEnde=(i>=0&&i>=P.length-3&&!(P[P.length-1]>.1))?Z[i]:null;}catch(e){}WX.sunrise=Date.parse(j.daily.sunrise[0]+'Z');WX.sunset=Date.parse(j.daily.sunset[0]+'Z');WX.da=1;if(!WX.fixed)try{localStorage.setItem('mt-wx',JSON.stringify({t:Date.now(),c:WX.code,w:WX.wind,a:WX.sunrise,u:WX.sunset,r:WX.regenEnde}));}catch(e){}}catch(e){}
  liveText();kick();sonneCheck();}
 let WFg=1,flash=0,nextFlash=3;
 /* 18.12.: Wettervorhersage – Antippen der Live-Anzeige oben rechts: heute + 2 Tage (ohne Ortsangabe) */
