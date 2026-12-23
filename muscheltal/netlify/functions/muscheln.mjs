@@ -987,6 +987,12 @@ const antwort = async (req) => {
   const c = JSON.parse((await store.get("c/" + nm)) || "null");
   if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0 }, 403);
   store.akteur = nm;
+  // 🟢 23.12.: gerade aktiv (nur für die Betreiber-Statistik): letzter Zeitpunkt, Beginn, Bereich – beim Verlassen gelöscht
+  if (act === "hier") {
+    const k = "x/hier/" + nm; if (nm === "test.muschel") return json({ ok: true }); if (d.weg) { await store.delete(k); return json({ ok: true }); }
+    let a = null; try { a = JSON.parse((await store.get(k)) || "null"); } catch (e) {}
+    const n = Date.now(); await store.set(k, JSON.stringify({ t: n, s: a && n - a.t < 3e5 ? a.s : n, o: String(d.o || "").replace(/[^a-z_]/g, "").slice(0, 24) })); return json({ ok: true });
+  }
   // 💼 23.12.: Bewohner mit Job – einmal am Tag merken, dass sie da waren (für ?jobruhe=1)
   if (JOBS[nm] && DA_HEUTE.get(nm) !== heute) { DA_HEUTE.set(nm, heute); await store.set("x/da/" + nm, String(Date.now())).catch(() => {}); }
   // 👯 23.12.: bestätigte Einladung nachtragen, wenn der Freund schon verknüpft ist – sobald einer von beiden das Spiel öffnet

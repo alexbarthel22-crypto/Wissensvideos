@@ -231,6 +231,12 @@ export default async (req) => {
     }
     await store.set("x/bereinigt/testkauf-1", String(Date.now()));
   }
+  // 🟢 23.12.: wer gerade spielt (?jetzt=1) – letzte Meldung höchstens 2,5 Min. alt; Älteres wird dabei aufgeräumt
+  if (new URL(req.url).searchParams.get("jetzt")) {
+    const st = getStore({ name: "muscheln", consistency: "strong" }), n = Date.now(), L = [];
+    await Promise.all((await liste(st, "x/hier/")).map(async k => { let a = null; try { a = JSON.parse((await st.get(k)) || "null"); } catch (e) {} if (a && n - a.t < 150000) L.push({ name: "@" + k.slice(7), seit: a.s, bereich: a.o }); else if (!a || n - a.t > 6e5) await st.delete(k); }));
+    return json({ jetzt: L.sort((a, b) => a.seit - b.seit) });
+  }
   if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await neueste() });
   const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };

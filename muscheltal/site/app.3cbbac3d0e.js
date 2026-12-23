@@ -9534,6 +9534,11 @@ setInterval(()=>{try{ST._la=Date.now();sessionStorage.setItem('mt-st',JSON.strin
   if(offen('hinnen'))return'huette_innen';if(typeof SPIELT!=='undefined'&&SPIELT)return'golden_pearl_spiel';if(offen('sphalle'))return'golden_pearl';
   for(const [id,n] of [['mkpage','muschel_konto'],['rangpage','rangliste'],['lrpage','live_rangliste'],['thpage','tierheim'],['frispage','friseur'],['modepage','boutique']])if(offen(id))return n;
   return WK.on?'erkunden':'startseite';}catch(e){return'?';}};
+ /* 🟢 23.12.: „Gerade aktiv“ in der Statistik – nur verknüpfte Namen, höchstens 1 Meldung je Minute, nur bei sichtbarer Seite und Berührung in den letzten 2 Min.; ohne Verbindung zur anonymen Sitzung */
+ {let ht=0,hb='',an=false;const m=(o,weg)=>{const c=mkClaim();if(!c||c.n===TESTP.name)return;const body=JSON.stringify({act:'hier',name:c.n,token:c.t,o,weg});if(weg&&navigator.sendBeacon)navigator.sendBeacon('/api/muscheln',new Blob([body],{type:'application/json'}));else fetch('/api/muscheln',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{});};
+  IA=Date.now();addEventListener('keydown',()=>{IA=Date.now();},true);const weg=()=>{if(an){an=false;ht=0;m('',1);}};
+  setInterval(()=>{try{if(document.hidden)return;const n=Date.now();if(WK.on&&WK.moving)IA=n;if(n-IA>120000)return;const b=bereich();if(n-ht<(b!==hb?15000:60000))return;ht=n;hb=b;an=true;m(b);}catch(e){}},4000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)weg();});addEventListener('pagehide',weg);}
  setInterval(()=>{if(document.hidden)return;ST.sicht++;const b=bereich();ST.bereiche[b]=(ST.bereiche[b]||0)+1;ST.ende=b;
   if((b==='startseite'&&onScreen)||b==='erkunden'){const x=WK.on?WK.x:cam.x,y=WK.on?WK.y:cam.y,zs=cam.z*S;const zb=zs<3?'weit':zs<9?'mittel':'nah';ST.zoom[zb]=(ST.zoom[zb]||0)+1;
    /* 🔥 1.12.: Heatmap nur beim Erkunden (wo die Figur wirklich ist), feineres Raster (30), Schlüssel „Insel:x:y:Ort“ (der Server erlaubt kein „|“) */
