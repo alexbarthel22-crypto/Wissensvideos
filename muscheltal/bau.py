@@ -383,11 +383,15 @@ def insel_je(sauber, insel):
     idx = {r[0].lower().lstrip("@"): j for j, r in enumerate(sauber)}
     paare = [[idx.get(n.lower().lstrip("@")) for n in paar] for paar in (insel.get("nachbarn") or [])]
     geschuetzt = {j for pa in paare for j in pa if j is not None}
+    # 23.12.: Wer auf der Kokos-Küste arbeitet, zieht nicht zu Nachbarn auf die Haupt-Insel (sonst tauscht jedes Bauen zwei
+    # Unbeteiligte hin und her); wer per Umzugswunsch auf der Haupt-Insel wohnt, wird dort nie verdrängt
+    wunsch = {n.lower().lstrip("@") for n in insel.get("umzug_haupt", [])}
+    kj = _kokos_jobs(insel) - wunsch
     for gruppe in paare:  # Paare oder Gruppen (3–4): wohnt einer auf der Haupt-Insel, ziehen alle anderen dazu
         if any(j is None for j in gruppe) or len({isl[j] for j in gruppe}) == 1 or not any(isl[j] == 0 for j in gruppe):
             continue
-        for k in [j for j in gruppe if isl[j] != 0]:
-            kand = [j for j in range(len(sauber)) if isl[j] == 0 and j not in geschuetzt and j not in mit and sauber[j][0].lower().lstrip("@") not in wo]
+        for k in [j for j in gruppe if isl[j] != 0 and sauber[j][0].lower().lstrip("@") not in kj]:
+            kand = [j for j in range(len(sauber)) if isl[j] == 0 and j not in geschuetzt and j not in mit and sauber[j][0].lower().lstrip("@") not in wo | wunsch]
             if not kand:
                 break
             letzter = max(kand)
@@ -396,8 +400,6 @@ def insel_je(sauber, insel):
     # Wer einen Job auf der Kokos-Küste hat, muss auch dort wohnen: tauscht mit dem/der Ersten (niedrigste Nr.) auf Kokos,
     # der/die dort keinen Job hat und keinen Nachbarn-Wunsch → zieht dafür auf die Insel des Arbeiters
     # 22.12.: Umzugswunsch (insel.json „umzug_haupt“) – bekommt die nächste freie Hütte der Haupt-Insel, auch mit Kokos-Job (pendelt dann)
-    wunsch = {n.lower().lstrip("@") for n in insel.get("umzug_haupt", [])}
-    kj = _kokos_jobs(insel) - wunsch
     for k in [j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") in kj and isl[j] != 1 and r[0].lower().lstrip("@") not in wo]:
         kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit
                 and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
