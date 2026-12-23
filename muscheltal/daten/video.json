@@ -1,5 +1,5 @@
 {
- "stand": "23. Dezember 2026, 15:15 Uhr",
+ "stand": "23. Dezember 2026, 15:26 Uhr",
  "tag": 4,
  "einwohner": 1185,
  "muscheln": 0,
@@ -2042,7 +2042,7 @@
   {
    "nr": 286,
    "name": "@nxemi.blk",
-   "insel": "Haupt-Insel",
+   "insel": "Kokos-Küste",
    "seit": "7.11.2026",
    "markierung": ""
   },
@@ -3428,7 +3428,7 @@
   {
    "nr": 484,
    "name": "@_bxsti7",
-   "insel": "Haupt-Insel",
+   "insel": "Kokos-Küste",
    "seit": "8.11.2026",
    "markierung": ""
   },
@@ -3533,14 +3533,14 @@
   {
    "nr": 499,
    "name": "@alekskabhv",
-   "insel": "Kokos-Küste",
+   "insel": "Haupt-Insel",
    "seit": "9.11.2026",
    "markierung": ""
   },
   {
    "nr": 500,
    "name": "@celina.kko0",
-   "insel": "Kokos-Küste",
+   "insel": "Haupt-Insel",
    "seit": "9.11.2026",
    "markierung": ""
   },

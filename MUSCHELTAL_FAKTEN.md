@@ -1362,3 +1362,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **23.12.: Nie im Meer stehen:** `imMeer()`, `heimSpot()`; nach dem Erkunden auf Steg/anderer Insel bleibt die Figur stehen, statt zum Straßenraster der Heimatinsel zu springen.
 - **23.12.: „Angekommen“** kommt sofort bei „Meine Hütte“ oder beim Erkunden an der eigenen Hütte (`anHuette`), Pop-up wartet auf freien Platz. Erfolge, die wegen Funkloch nicht ankamen, werden erneut gesendet.
 - **23.12.: Texte:** Kein Gedankenstrich vor „+“ (sieht aus wie minus plus) – Betrag in eigene Zeile. Zähler der schwebenden Taler (1/10) am Aufgaben-Knopf auf Alex' Wunsch komplett entfernt.
+- **Jobs (23.12.):** @_bxsti7 Team Bizeps-Bucht (noch 1 Trainer gesucht), @nxemi.blk Leitung Matcha Café (Stelle besetzt, Ausschreibung weg).
