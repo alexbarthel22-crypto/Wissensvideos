@@ -1264,6 +1264,7 @@ const antwort = async (req) => {
       if (!it) return nein("weg");
       if (was === "verkaufen") {
         if (!marktOffen()) return nein("markt");
+        if (Number(d.ort) !== 1) return nein("ort");// 23.12.: nur vor Ort an einem Marktstand
         V.splice(i, 1); await store.set(vk, JSON.stringify(V));
         const g = GEBAECK[it.s]; await setze("gebaeck", heute + "-" + Date.now() + "-" + it.s, g.p);
         const erfNeu = []; try { if (await erfGib("NASCHDEALER")) erfNeu.push("NASCHDEALER"); } catch (e) {}/* 16.12.: „Nasch-Dealer“ – erstes Gebäck auf dem Wochenmarkt verkauft */
