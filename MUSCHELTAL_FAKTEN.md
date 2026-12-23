@@ -1386,3 +1386,6 @@ Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließ
 
 ## Video „LIVE: Schreib bloß nicht Haus!“ mit Cappy (23.12.2026, `videos/muscheltal-live-haus/`)
 20 s, nur während des Streams posten. Aussage: Cappy ist gerade LIVE, alle schreiben „Haus“, jedes Mal kracht eins auf die Insel; Aufruf: rechts aufs Profilbild tippen, „auf gar keinen Fall Haus schreiben“ (umgekehrte Psychologie, im LIVE baut „Haus“ wirklich ein Haus).
+
+## Storybild „So löst du den Geheimcode ein“ (23.12.2026, `videos/muscheltal-story-geheimcode/`)
+Schritte wie auf der Homepage: 1. muscheltal.de öffnen und Namen verknüpfen, 2. Karte „Deine Muschel-Taler“ antippen, 3. ganz nach unten scrollen, Code eingeben, „Einlösen“. Belohnung bleibt geheim. Zwei Fassungen: `story.png` (Feld leer) und `story_mit_code.png` (WEIHNACHT26 sichtbar).
