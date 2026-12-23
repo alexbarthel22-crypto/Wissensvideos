@@ -35,4 +35,4 @@ Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtb
 
 **Umzüge (Alex, 23.12.):** Niemand zieht automatisch wegen eines Jobs oder zugunsten anderer auf eine andere Insel. Nachbarschaften nie auflösen, außer Alex sagt es ausdrücklich. Vor jedem Commit an `daten/einwohner.csv` prüfen, wer gegenüber dem Live-Stand umzieht.
 
-**Jobs & Inaktivität (Alex, 23.12.):** Wer 2 Wochen nicht online war, verliert seinen Job. Vor jedem Update und bei jeder Followerliste `https://muscheltal.de/api/muscheln?jobruhe=1` abrufen und Alex die Namen mit Job und Tagen nennen (`ruhig`), dazu die Zahl der Jobs ohne verknüpften Namen (`ohne`, dort unbekannt). Den Job erst nach Alex' Ja entfernen.
+**Jobs & Inaktivität (Alex, 23.12.):** Wer 2 Wochen nicht eingeloggt war, verliert seinen Job. Gezählt wird ab Spielstart (20.12.2026, 15 Uhr), also erstmals ab 3.1.2027; nie Verknüpfte zählen als nicht eingeloggt. **Nach jedem Update und nach jeder Followerliste** `https://muscheltal.de/api/muscheln?jobruhe=1` abrufen und Alex immer kurz sagen, ob jemand dazugehört (Name, Job, Tage) – auch wenn niemand. Den Job erst nach Alex' Ja entfernen.

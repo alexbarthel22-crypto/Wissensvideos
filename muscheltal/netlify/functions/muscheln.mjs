@@ -353,6 +353,7 @@ const RESET = [...["marina.cgnn", "ju1e_smt", "mimposible", "maja.gnw", "eeli_mx
 // Vollständiges Zurücksetzen eines Test-Kontos: alles, was der Name getan hat, wird gelöscht (Konto, Aufgaben, Ausrüstung,
 // Sticker, Fische, Sandburg-Beiträge, Likes, Anklopfen, Flaschenpost, Premium/Startangebot, Echtgeld-Testkäufe, Einladungs-Bonus
 // des Einladenden, einzigartige Items, alle Erfolge, Spenden). Danach startet der Name wieder bei 0 und kann neu beansprucht werden.
+const DA_HEUTE = new Map();
 async function vollReset(store, n) {
   for (const k of await liste(store, "")) {
     const t = k.split("/");
@@ -875,19 +876,19 @@ const antwort = async (req) => {
   }
   if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("jobruhe")) {
-    // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (letzte Buchung, sonst Zeitpunkt der Verknüpfung) – Hinweis für Alex vor
-    // jedem Update. Nur Verknüpfte (bei allen anderen weiß das Spiel nicht, wann sie da waren); ohne genaues Datum, nur ganze Tage.
-    const jt = Date.now(), ruhig = []; let ohne = 0;
+    // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (gezählt ab Spielstart 20.12. 15 Uhr bzw. Einzug) – Hinweis für Alex bei
+    // jedem Update und jeder Followerliste. Nie Verknüpfte zählen als nicht eingeloggt (4. Wert = verknüpft 1/0).
+    const jt = Date.now(), ruhig = [], start = Date.parse("2026-12-20T15:00:00+01:00");
     const namen = Object.keys(JOBS);
     for (let i = 0; i < namen.length; i += 20) await Promise.all(namen.slice(i, i + 20).map(async n => {
-      const c = JSON.parse((await store.get("c/" + n)) || "null"); if (!c) { ohne++; return; }
-      let z = Number(c.ts) || 0;
+      const c = JSON.parse((await store.get("c/" + n)) || "null"); let z = Math.max(start, Date.parse((SEIT[n] || "") + "T12:00:00Z") || 0, c ? Number(c.ts) || 0 : 0);
       for (const e of await buch(store, n)) { const m = /^(\d{4}-\d\d-\d\d)/.exec(e.id); if (m && ["login", "quest", "angeln", "reuse", "giessen"].includes(e.art)) z = Math.max(z, Date.parse(m[1] + "T12:00:00Z")); }
+      z = Math.max(z, Number(await store.get("x/da/" + n)) || 0);
       for (const k of await liste(store, "x/fahrt/" + n + "/")) z = Math.max(z, Number(k.split("/")[3]) || 0);
-      const tage = Math.floor((jt - z) / 864e5); if (tage >= 14) ruhig.push([n, tage, JOBS[n]]);
+      const tage = Math.floor((jt - z) / 864e5); if (tage >= 14) ruhig.push([n, tage, JOBS[n], c ? 1 : 0]);
     }));
     ruhig.sort((x, y) => y[1] - x[1]);
-    return new Response(JSON.stringify({ ruhig, ohne, jobs: namen.length }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
+    return new Response(JSON.stringify({ ruhig, jobs: namen.length }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
   if (req.method === "GET" && url.searchParams.get("einladungen")) {
     // Liste der angerechneten Einladungen (für die Nachbarschaft beim nächsten Listen-Update)
@@ -961,6 +962,8 @@ const antwort = async (req) => {
   const c = JSON.parse((await store.get("c/" + nm)) || "null");
   if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0 }, 403);
   store.akteur = nm;
+  // 💼 23.12.: Bewohner mit Job – einmal am Tag merken, dass sie da waren (für ?jobruhe=1)
+  if (JOBS[nm] && DA_HEUTE.get(nm) !== heute) { DA_HEUTE.set(nm, heute); await store.set("x/da/" + nm, String(Date.now())).catch(() => {}); }
   // 🧪 Testspieler bleibt für andere unsichtbar: nichts an andere schicken, keine fremden Duelle beantworten
   if (nm === "test.muschel" && ((d.an && String(d.an).toLowerCase().replace(/^@/, "") !== nm) || d.duell)) return json({ ok: false, grund: "test" });
   // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Namensschild „Erster Morgen“ (nicht kaufbar) + 10 Muschel-Taler
