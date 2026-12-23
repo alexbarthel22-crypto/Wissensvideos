@@ -742,6 +742,15 @@ const berlinTag = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Ber
 async function einladungPruefen(store, nm, kts) { for (const kt of String(kts || "").split(",").slice(-5).reverse()) { const v = await einladungEine(store, nm, kt); if (v) return v; }
   // 23.12.: von Alex bestätigte Einladung (insel.json → eingeladen_von), z. B. wenn der Link auf einem anderen Gerät geöffnet wurde
   const von = EINGELADEN_VON[nm]; return von && von !== nm && BEWOHNER.has(von) && !(await store.get("x/eingeladen/" + nm)) ? einladungGut(store, nm, von) : null; }
+// 23.12.: Einlader beim Verknüpfen selbst angegeben – nur wer in den letzten 14 Tagen eingezogen ist; der Einlader muss schon da gewesen sein, nie gegenseitig
+async function einladungName(store, nm, v) {
+  const von = String(v || "").trim().toLowerCase().replace(/^@/, "");
+  if (!von || von === nm || von === "echter.alex" || von === "test.muschel" || !BEWOHNER.has(von) || !SEIT[nm] || !SEIT[von]) return null;
+  if (SEIT[nm] < berlinTag(Date.now() - 14 * 864e5) || SEIT[von] > SEIT[nm]) return null;
+  if (await store.get("x/eingeladen/" + nm)) return null;
+  if ((JSON.parse((await store.get("x/eingeladen/" + von)) || "{}")).von === nm) return null;
+  return einladungGut(store, nm, von);
+}
 async function einladungEine(store, nm, kt) {
   if (!kt || !/^[0-9a-f-]{36}$/.test(kt)) return null;
   const k = JSON.parse((await store.get("x/klick/" + kt)) || "null");
@@ -962,7 +971,7 @@ const antwort = async (req) => {
     const c = JSON.parse((await store.get("c/" + nm)) || "{}");
     if (c.h !== (await sha(token))) return json({ ok: false, beansprucht: true });
     const nachbar = await nachbarErf(store, nm), live = await liveErf(store, nm);
-    const von = await einladungPruefen(store, nm, String(d.kt || "").slice(0, 400));
+    const von = await einladungPruefen(store, nm, String(d.kt || "").slice(0, 400)) || await einladungName(store, nm, d.von);
     return mitCookie(json({ ok: true, token, von, neu: [...(nachbar ? ["NACHBAR"] : []), ...(live ? ["LIVE"] : [])] }), nm, token);
   }
   // alle weiteren Aktionen nur mit dem Schlüssel des Besitzers
