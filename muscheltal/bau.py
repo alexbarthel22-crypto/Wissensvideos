@@ -361,7 +361,17 @@ def inselgrenzen(sauber, insel, mit_huette=None):
     return grenzen
 
 
+_INSEL_CACHE = {}
+
+
 def insel_je(sauber, insel):
+    """Einmal je Build berechnen: später ist die Platz-Spalte umgewandelt, dann würde die Insel nur nach Nummer geraten."""
+    if id(sauber) not in _INSEL_CACHE:
+        _INSEL_CACHE[id(sauber)] = _insel_je(sauber, insel)
+    return _INSEL_CACHE[id(sauber)]
+
+
+def _insel_je(sauber, insel):
     """Insel-Index je Einwohner (nach Einwohner-Nr. und Inselgrenzen) – plus Nachbarn-Wünsche (insel.json → nachbarn):
     Ist von einem Paar nur einer auf der Haupt-Insel, zieht der andere dazu; dafür zieht der zuletzt auf die
     Haupt-Insel Gekommene (höchste Nr. dort, ohne Gebäude-Bewohner) auf die Insel des Nachziehenden."""
@@ -404,8 +414,7 @@ def insel_je(sauber, insel):
             isl[k] = 0
             print(f"Nachbarn: @{sauber[k][0].lstrip('@')} zieht in eine freie Hütte auf der Haupt-Insel")
     getrennt = [" + ".join("@" + sauber[j][0].lstrip("@") for j in g) for g in paare if all(j is not None for j in g) and len({isl[j] for j in g}) > 1]
-    if getrennt and not getattr(insel_je, "_gemeldet", False):
-        insel_je._gemeldet = True
+    if getrennt:
         print("Hinweis – Nachbarn auf verschiedenen Inseln: " + "; ".join(getrennt))
     # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten auf die Kokos-Küste
     # gezogen sind (niedrigste Einwohner-Nr. dort; ohne Kokos-Job, Gebäude-Bewohner und Nachbarn-Paare)
