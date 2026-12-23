@@ -1316,5 +1316,10 @@
       "start": "2026-12-20T14:59",
       "tage": 7
     }
-  ]
+  ],
+  "stellen_soll": {
+    "Föhn & Flut": {
+      "Leitung": 1
+    }
+  }
 }

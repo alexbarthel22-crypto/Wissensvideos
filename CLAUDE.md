@@ -29,3 +29,6 @@ Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtb
 ## Neue Bewohner: eingeladen? (Regel des Nutzers, 23.12.2026)
 - Bei jeder neuen Namensliste immer dazusagen, wer eingeladen wurde und von wem: `curl -s "https://muscheltal.de/api/muscheln?einladungen=1"` → `[Einlader, Eingeladener, Zeit]`.
 - Der Server kennt eine Einladung erst, wenn der Neue nach dem Einzug seinen Namen verknüpft hat. Deshalb bei jeder Liste auch die zuletzt Eingezogenen nachprüfen und nachmelden.
+
+## Freie Jobs bei Auszug (Regel des Nutzers, 23.12.2026)
+- Zieht jemand mit Job aus, wird die Stelle automatisch auf der Berufe-Seite ausgeschrieben: `entferne_ausgezogene()` merkt die Sollstärke in insel.json `stellen_soll`, `offene_stellen()` (bau.py) zeigt sie, bis die Rolle dort wieder besetzt ist. Nichts von Hand löschen. Ämter im Palast und befristete Jobs ausgenommen.
