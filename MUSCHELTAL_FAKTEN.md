@@ -1348,3 +1348,6 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Story „Winter-Herz verschwindet bald“ (23.12.2026, `videos/muscheltal-story-winterherz-code/story.png`)
 Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließlich 23.1., Datum steht nicht im Bild), Code WEIHNACHT26 versteckt als Buchstaben auf den Geschenken, Aufruf „Jetzt einloggen & mitspielen: muscheltal.de“. 3D-Szene: `muscheltal-tag3-3d/werkzeug/shot_st1.py`.
+
+## Video „STOPP! Hört auf zu kommentieren!“ mit Cappy (23.12.2026, `videos/muscheltal-stopp/`)
+38 s, Ziel: neue Bewohner. Cappy (Capybara aus dem LIVE, gleiche Stimme) moderiert. Aussagen: über 1.200 Leute wohnen schon hier; Ablauf: folgen, „Hütte“ kommentieren, über Nacht wird gebaut, morgen auf muscheltal.de mitspielen. (Eingezogen wird durchs Folgen, der Kommentar ist nur Aufruf zum Mitmachen.) Dass jeder Kommentar sofort eine Hütte vom Himmel fallen lässt, ist ein Scherz. Schilder: @melanie.goller, @miguelminibi, @lilumiro7, @leon.zeta1, @bastifn6, @just_zocker92, @judithpastor92, @sofie9668, @leonard.ailbouni, @matthias.fritz18 (eingezogen am 23.12.). Gags: Cappy sucht eine Melone, bekommt eine Mandarine auf den Kopf.

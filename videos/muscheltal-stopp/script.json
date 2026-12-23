@@ -1,0 +1,76 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 0.56
+ },
+ "title": "Muschel-Tal – STOPP! Hört auf zu kommentieren! (mit Cappy)",
+ "notes": "23.12.: Neue Bewohner gewinnen, moderiert von Cappy (ElevenLabs-Stimme aus dem LIVE). Umgekehrte Psychologie: Kommentar -> Hütte kracht vom Himmel (Übertreibung); Ablauf: folgen, Hütte schreiben, über Nacht gebaut, morgen auf muscheltal.de mitspielen. Melonen-Gag, Mandarine auf dem Kopf.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.9483,
+   "lines": [
+    {
+     "id": "L1",
+     "text": "STOPP! Hört auf zu kommentieren!"
+    },
+    {
+     "id": "L2",
+     "text": "Einer schreibt „Hütte“ und ZACK, kracht eine vom Himmel!"
+    },
+    {
+     "id": "L3",
+     "text": "Noch eine! Und NOCH eine! Hilfe, ich komm nicht mehr hinterher!"
+    },
+    {
+     "id": "L4",
+     "text": "Muschel-Tal EXPLODIERT! Über 1.200 Leute wohnen schon hier!"
+    },
+    {
+     "id": "L5",
+     "text": "Moment, da fällt was Rundes! Ist das eine MELONE?"
+    },
+    {
+     "id": "L6",
+     "text": "Och nö. Schon wieder ’ne Hütte."
+    },
+    {
+     "id": "L7",
+     "text": "Willst du auch eine? Folg mir und schreib „Hütte“! Über Nacht wird gebaut,"
+    },
+    {
+     "id": "L8",
+     "text": "und morgen spielst du mit, auf muscheltal.de!"
+    },
+    {
+     "id": "L9",
+     "text": "Also folg mir JETZT! Sonst kriegt dein Mathelehrer deinen Platz!"
+    },
+    {
+     "id": "L10",
+     "text": "Leute! Da ist sie! Meine Melone!"
+    },
+    {
+     "id": "L11",
+     "text": "NEEEIN!"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

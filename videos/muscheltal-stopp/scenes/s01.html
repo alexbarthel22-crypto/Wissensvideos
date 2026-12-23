@@ -1,0 +1,142 @@
+<template>
+  <style>
+    /*__COMMON_CSS__*/
+    @font-face { font-family:"Lilita One"; src:url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }
+    .ut { position:absolute; left:90px; right:130px; top:1385px; text-align:center; opacity:0; }
+    .ut b { display:inline-block; padding:18px 40px 24px; border-radius:40px; border:6px solid #fff; box-shadow:0 14px 34px rgba(0,15,45,.42); font:400 74px/1.12 "Lilita One",sans-serif; color:#fff; }
+    .ut span { display:inline-block; } .ut span.hi { color:#ffe45c; }
+    .k { position:absolute; width:1080px; height:124px; display:flex; justify-content:center; opacity:0; }
+    .ki { display:flex; align-items:center; gap:18px; height:124px; box-sizing:border-box; padding:0 34px 0 16px; border-radius:34px; background:#fff; box-shadow:0 12px 30px rgba(0,15,45,.38); white-space:nowrap; font-weight:400; }
+    .ki i { width:88px; height:88px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:56px; flex:none; }
+    .ki span { display:flex; flex-direction:column; gap:5px; text-align:left; font:800 46px/1.05 "Inter",sans-serif; color:#14161d; } .ki small { font:600 24px/1 "Inter",sans-serif; color:#7d828e; }
+    .st { position:absolute; left:0; right:0; margin:0 auto; top:222px; width:fit-content; padding:8px 54px 26px; border-radius:44px; background:#e3122d; border:12px solid #fff; box-shadow:0 22px 60px rgba(60,0,10,.55); color:#fff; font:400 214px/1 "Lilita One",sans-serif; white-space:nowrap; opacity:0; }
+    .s2 { position:absolute; left:0; right:0; margin:0 auto; top:1408px; width:fit-content; text-align:center; font:400 92px/1.04 "Lilita One",sans-serif; color:#fff; -webkit-text-stroke:18px #14161d; paint-order:stroke fill; white-space:nowrap; opacity:0; } .s2 b { font-weight:400; color:#ffe45c; font-size:122px; }
+    .ex { position:absolute; left:0; right:0; margin:0 auto; top:250px; width:fit-content; text-align:center; font:400 118px/1.0 "Lilita One",sans-serif; color:#fff; -webkit-text-stroke:20px #c3135f; paint-order:stroke fill; white-space:nowrap; opacity:0; } .ex b { font-weight:400; color:#ffe45c; font-size:172px; }
+    .on { position:absolute; left:0; right:0; margin:0 auto; top:330px; width:fit-content; font:400 200px/1 "Lilita One",sans-serif; color:#fff; -webkit-text-stroke:26px #e3122d; paint-order:stroke fill; white-space:nowrap; opacity:0; }
+    .ms { position:absolute; left:0; right:0; margin:0 auto; top:370px; width:fit-content; padding:20px 54px 26px; border-radius:99px; background:linear-gradient(180deg,#ffe27a,#ffb52e); box-shadow:0 0 0 7px #fff,0 16px 36px rgba(0,20,50,.38); color:#4a2300; font:400 92px/1 "Lilita One",sans-serif; white-space:nowrap; opacity:0; }
+    .sc { position:absolute; left:0; right:0; margin:0 auto; top:246px; width:fit-content; padding:16px 44px 22px; border-radius:99px; background:#fff; color:#d6146c; font:400 64px/1 "Lilita One",sans-serif; box-shadow:0 12px 30px rgba(0,20,50,.35); white-space:nowrap; opacity:0; }
+    .ti { position:absolute; left:0; right:0; margin:0 auto; top:256px; width:fit-content; padding:20px 50px 28px; border-radius:40px; background:#e0156e; border:7px solid #fff; color:#fff; font:400 88px/1 "Lilita One",sans-serif; box-shadow:0 14px 34px rgba(60,0,40,.4); white-space:nowrap; opacity:0; }
+    .ein { position:absolute; left:0; right:0; margin:0 auto; top:372px; width:700px; height:108px; box-sizing:border-box; border-radius:60px; background:#fff; box-shadow:0 14px 34px rgba(0,15,45,.4); display:flex; align-items:center; padding:0 14px 0 40px; font:800 54px/1 "Inter",sans-serif; color:#14161d; opacity:0; } .ein span { opacity:0; } .ein u { margin-left:auto; width:80px; height:80px; border-radius:50%; background:#fe2c55; color:#fff; text-decoration:none; display:flex; align-items:center; justify-content:center; font-size:46px; }
+    .mel { position:absolute; left:0; right:0; margin:0 auto; top:300px; width:fit-content; font:400 170px/1 "Lilita One",sans-serif; color:#ff4d6d; -webkit-text-stroke:26px #1f7a34; paint-order:stroke fill; white-space:nowrap; opacity:0; } #s01-p11 { font-size:122px; }
+    .man { position:absolute; left:0; right:0; margin:0 auto; top:420px; width:fit-content; padding:18px 48px 26px; border-radius:99px; background:#ff8a1e; border:7px solid #fff; color:#fff; font:400 78px/1 "Lilita One",sans-serif; box-shadow:0 14px 34px rgba(80,30,0,.4); white-space:nowrap; opacity:0; }
+    .ph { position:absolute; left:470px; top:400px; width:500px; height:880px; border-radius:64px; background:#14161d; padding:20px; box-sizing:border-box; box-shadow:0 30px 70px rgba(0,15,45,.5); opacity:0; } .ph div { position:relative; width:460px; height:840px; border-radius:46px; overflow:hidden; background:#fdf1dc; } .ph u { display:block; height:84px; background:#fff; border-bottom:3px solid #d9dde4; text-decoration:none; text-align:center; font:800 40px/84px "Inter",sans-serif; color:#0a7f7c; } .ph img { position:absolute; left:0; top:87px; width:474px; opacity:0; }
+    .hw { position:absolute; left:0; right:0; top:572px; text-align:center; font:700 32px/1 "Inter",sans-serif; color:#fff; -webkit-text-stroke:7px rgba(6,24,58,.8); paint-order:stroke fill; opacity:0; }
+    .bl,.rt { position:absolute; inset:0; background:#fff; opacity:0; } .rt { background:none; box-shadow:inset 0 0 150px 60px rgba(255,20,40,.85); }
+  </style>
+  <div id="s01-root" data-composition-id="s01" data-width="1080" data-height="1920" data-duration="37.708">
+    <div class="rt" id="s01-rt"></div>
+    <div class="k" id="s01-k0" style="left:-240px;top:458px"><b class="ki"><i style="background:#ead9ff">🦄</i><span><small>Neuer Kommentar</small>Hütte!!</span></b></div>
+<div class="k" id="s01-k1" style="left:260px;top:538px"><b class="ki"><i style="background:#ffd6e5">🐼</i><span><small>Neuer Kommentar</small>Ich will einziehen 😭</span></b></div>
+<div class="k" id="s01-k2" style="left:20px;top:498px"><b class="ki"><i style="background:#ffd2d2">🐙</i><span><small>Neuer Kommentar</small>ICH AUCH!!</span></b></div>
+<div class="k" id="s01-k3" style="left:-290px;top:588px"><b class="ki"><i style="background:#fff0b8">🐱</i><span><small>Neuer Kommentar</small>Hütte bitte 🥺</span></b></div>
+<div class="k" id="s01-k4" style="left:310px;top:658px"><b class="ki"><i style="background:#ffe2c4">🦊</i><span><small>Neuer Kommentar</small>Kann ich noch rein??</span></b></div>
+<div class="k" id="s01-k5" style="left:-315px;top:728px"><b class="ki"><i style="background:#f3dfc8">🐵</i><span><small>Neuer Kommentar</small>HÜTTEEEE</span></b></div>
+<div class="k" id="s01-k6" style="left:340px;top:788px"><b class="ki"><i style="background:#d4ecff">🐶</i><span><small>Neuer Kommentar</small>ich ich ich 🙋</span></b></div>
+<div class="k" id="s01-k7" style="left:-20px;top:418px"><b class="ki"><i style="background:#d8f7cf">🐸</i><span><small>Neuer Kommentar</small>Mama, ich zieh aus 😂</span></b></div>
+<div class="k" id="s01-k8" style="left:320px;top:528px"><b class="ki"><i style="background:#ffe6b0">🐯</i><span><small>Neuer Kommentar</small>Will neben meiner BFF wohnen</span></b></div>
+<div class="k" id="s01-k9" style="left:-335px;top:868px"><b class="ki"><i style="background:#e3e7ee">🐨</i><span><small>Neuer Kommentar</small>hütte 🥥</span></b></div>
+<div class="k" id="s01-k10" style="left:355px;top:918px"><b class="ki"><i style="background:#ead9ff">🦄</i><span><small>Neuer Kommentar</small>Bitte mit Meerblick 🌊</span></b></div>
+<div class="k" id="s01-k11" style="left:-240px;top:538px"><b class="ki"><i style="background:#ffd6e5">🐼</i><span><small>Neuer Kommentar</small>Wo ist meine Hütte?</span></b></div>
+<div class="k" id="s01-k12" style="left:240px;top:438px"><b class="ki"><i style="background:#ffd2d2">🐙</i><span><small>Neuer Kommentar</small>Ich zieh ein!!</span></b></div>
+<div class="k" id="s01-k13" style="left:0px;top:578px"><b class="ki"><i style="background:#fff0b8">🐱</i><span><small>Neuer Kommentar</small>Für mich auch eine 🏝️</span></b></div>
+<div class="k" id="s01-k14" style="left:-305px;top:998px"><b class="ki"><i style="background:#ffe2c4">🦊</i><span><small>Neuer Kommentar</small>Hütte Hütte Hütte</span></b></div>
+<div class="k" id="s01-k15" style="left:330px;top:1048px"><b class="ki"><i style="background:#f3dfc8">🐵</i><span><small>Neuer Kommentar</small>Noch was frei??</span></b></div>
+<div class="k" id="s01-k16" style="left:-110px;top:478px"><b class="ki"><i style="background:#d4ecff">🐶</i><span><small>Neuer Kommentar</small>JAAA ich will 😍</span></b></div>
+<div class="k" id="s01-k17" style="left:150px;top:538px"><b class="ki"><i style="background:#d8f7cf">🐸</i><span><small>Neuer Kommentar</small>Ich pack schon Koffer 🧳</span></b></div>
+<div class="k" id="s01-k18" style="left:-290px;top:408px"><b class="ki"><i style="background:#ffe6b0">🐯</i><span><small>Neuer Kommentar</small>Hütte!!</span></b></div>
+<div class="k" id="s01-k19" style="left:290px;top:388px"><b class="ki"><i style="background:#e3e7ee">🐨</i><span><small>Neuer Kommentar</small>ICH AUCH!!</span></b></div>
+<div class="k" id="s01-k20" style="left:-270px;top:578px"><b class="ki"><i style="background:#ead9ff">🦄</i><span><small>Neuer Kommentar</small>hütte 🥥</span></b></div>
+<div class="k" id="s01-k21" style="left:260px;top:578px"><b class="ki"><i style="background:#ffd6e5">🐼</i><span><small>Neuer Kommentar</small>Kann ich noch rein??</span></b></div>
+<div class="k" id="s01-k22" style="left:0px;top:298px"><b class="ki"><i style="background:#ffd2d2">🐙</i><span><small>Neuer Kommentar</small>Hütte!! 🏝️</span></b></div>
+<div class="k" id="s01-k23" style="left:-210px;top:268px"><b class="ki"><i style="background:#fff0b8">🐱</i><span><small>Neuer Kommentar</small>Hütte bitte 🥺</span></b></div>
+<div class="k" id="s01-k24" style="left:220px;top:328px"><b class="ki"><i style="background:#ffe2c4">🦊</i><span><small>Neuer Kommentar</small>ich ich ich 🙋</span></b></div>
+<div class="k" id="s01-k25" style="left:-220px;top:268px"><b class="ki"><i style="background:#f3dfc8">🐵</i><span><small>Neuer Kommentar</small>hütte 🥥</span></b></div>
+<div class="k" id="s01-k26" style="left:230px;top:328px"><b class="ki"><i style="background:#d4ecff">🐶</i><span><small>Neuer Kommentar</small>Ich zieh ein!!</span></b></div>
+<div class="k" id="s01-k27" style="left:-210px;top:268px"><b class="ki"><i style="background:#d8f7cf">🐸</i><span><small>Neuer Kommentar</small>Noch was frei??</span></b></div>
+<div class="k" id="s01-k28" style="left:220px;top:328px"><b class="ki"><i style="background:#ffe6b0">🐯</i><span><small>Neuer Kommentar</small>Einziehen pls 🙏</span></b></div>
+<div class="k" id="s01-k29" style="left:-200px;top:268px"><b class="ki"><i style="background:#e3e7ee">🐨</i><span><small>Neuer Kommentar</small>Ich will einziehen 😭</span></b></div>
+<div class="k" id="s01-k30" style="left:210px;top:328px"><b class="ki"><i style="background:#ead9ff">🦄</i><span><small>Neuer Kommentar</small>Kann ich noch rein??</span></b></div>
+<div class="k" id="s01-k31" style="left:-210px;top:268px"><b class="ki"><i style="background:#ffd6e5">🐼</i><span><small>Neuer Kommentar</small>Mama, ich zieh aus 😂</span></b></div>
+<div class="k" id="s01-k32" style="left:220px;top:328px"><b class="ki"><i style="background:#ffd2d2">🐙</i><span><small>Neuer Kommentar</small>Bitte mit Meerblick 🌊</span></b></div>
+<div class="k" id="s01-k33" style="left:-310px;top:238px"><b class="ki"><i style="background:#fff0b8">🐱</i><span><small>Neuer Kommentar</small>Ich will einziehen 😭</span></b></div>
+<div class="k" id="s01-k34" style="left:260px;top:258px"><b class="ki"><i style="background:#ffe2c4">🦊</i><span><small>Neuer Kommentar</small>Will neben meiner BFF wohnen</span></b></div>
+<div class="k" id="s01-k35" style="left:-20px;top:368px"><b class="ki"><i style="background:#f3dfc8">🐵</i><span><small>Neuer Kommentar</small>Noch was frei??</span></b></div>
+<div class="k" id="s01-k36" style="left:-240px;top:458px"><b class="ki"><i style="background:#d4ecff">🐶</i><span><small>Neuer Kommentar</small>ICH AUCH!!</span></b></div>
+<div class="k" id="s01-k37" style="left:280px;top:498px"><b class="ki"><i style="background:#d8f7cf">🐸</i><span><small>Neuer Kommentar</small>hütte 🥥</span></b></div>
+<div class="k" id="s01-k38" style="left:20px;top:618px"><b class="ki"><i style="background:#ffe6b0">🐯</i><span><small>Neuer Kommentar</small>JAAA ich will 😍</span></b></div>
+<div class="k" id="s01-k39" style="left:-280px;top:698px"><b class="ki"><i style="background:#e3e7ee">🐨</i><span><small>Neuer Kommentar</small>Hütte bitte 🥺</span></b></div>
+<div class="k" id="s01-k40" style="left:240px;top:738px"><b class="ki"><i style="background:#ead9ff">🦄</i><span><small>Neuer Kommentar</small>Bitte mit Meerblick 🌊</span></b></div>
+<div class="k" id="s01-k41" style="left:-325px;top:593px"><b class="ki"><i style="background:#ffd6e5">🐼</i><span><small>Neuer Kommentar</small>ICH AUCH!!</span></b></div>
+<div class="k" id="s01-k42" style="left:317px;top:618px"><b class="ki"><i style="background:#ffd2d2">🐙</i><span><small>Neuer Kommentar</small>HÜTTEEEE</span></b></div>
+<div class="k" id="s01-k43" style="left:-294px;top:771px"><b class="ki"><i style="background:#fff0b8">🐱</i><span><small>Neuer Kommentar</small>Will neben meiner BFF wohnen</span></b></div>
+<div class="k" id="s01-k44" style="left:316px;top:825px"><b class="ki"><i style="background:#ffe2c4">🦊</i><span><small>Neuer Kommentar</small>Wo ist meine Hütte?</span></b></div>
+<div class="k" id="s01-k45" style="left:-1px;top:719px"><b class="ki"><i style="background:#f3dfc8">🐵</i><span><small>Neuer Kommentar</small>Hütte Hütte Hütte</span></b></div>
+<div class="k" id="s01-k46" style="left:-340px;top:593px"><b class="ki"><i style="background:#d4ecff">🐶</i><span><small>Neuer Kommentar</small>Ich pack schon Koffer 🧳</span></b></div>
+<div class="k" id="s01-k47" style="left:327px;top:625px"><b class="ki"><i style="background:#d8f7cf">🐸</i><span><small>Neuer Kommentar</small>Hütte!!</span></b></div>
+<div class="k" id="s01-k48" style="left:-298px;top:787px"><b class="ki"><i style="background:#ffe6b0">🐯</i><span><small>Neuer Kommentar</small>Hütte bitte 🥺</span></b></div>
+    <div class="st" id="s01-st">STOPP!</div><div class="s2" id="s01-s2">Hört auf zu<br><b>KOMMENTIEREN!</b></div>
+    <div class="ex" id="s01-ex">Muschel-Tal<br><b>EXPLODIERT!</b></div>
+    <div class="sc" id="s01-p1">1. Folgen</div><div class="sc" id="s01-p2">2. „Hütte“ kommentieren</div><div class="sc" id="s01-p3">3. Über Nacht wird gebaut</div><div class="sc" id="s01-p4">4. Morgen mitspielen!</div><div class="ti" id="s01-p6">Über 1.200 Bewohner!</div><div class="ti" id="s01-p8">JETZT FOLGEN!</div><div class="mel" id="s01-p9">MELONE?!</div><div class="man" id="s01-p10">+1 Mandarine 🍊</div><div class="mel" id="s01-p11">MEINE MELONE!</div>
+    <div class="ph" id="s01-ph"><div><u>muscheltal.de</u><img id="s01-g1" src="assets/bilder/spiel1.jpg"><img id="s01-g2" src="assets/bilder/spiel2.jpg"><img id="s01-g3" src="assets/bilder/spiel3.jpg"></div></div>
+    <div class="ein" id="s01-ein"><span id="s01-e0">H</span><span id="s01-e1">ü</span><span id="s01-e2">t</span><span id="s01-e3">t</span><span id="s01-e4">e</span><u>↑</u></div>
+    <div class="on" id="s01-on">NEEEIN!</div>
+    <div class="ti" id="s01-z1" style="top:236px;font-size:76px">Folgen + „Hütte“ schreiben</div><div class="ms" id="s01-z2" style="top:396px;font-size:112px">muscheltal.de</div><div class="hw" id="s01-hw">3D-Filmszenen – das Spiel selbst ist in 2D</div>
+    <div class="ut" id="s01-u0"><b style="background:#e0247a"><span class="" id="s01-u0w0">Einer</span> <span class="" id="s01-u0w1">schreibt</span> <span class="hi" id="s01-u0w2">„Hütte“</span></b></div>
+<div class="ut" id="s01-u1"><b style="background:#0a7f7c"><span class="" id="s01-u1w0">und</span> <span class="hi" id="s01-u1w1">ZACK,</span></b></div>
+<div class="ut" id="s01-u2"><b style="background:#7a3ff0"><span class="hi" id="s01-u2w0">kracht</span> <span class="" id="s01-u2w1">eine</span> <span class="" id="s01-u2w2">vom</span> <span class="hi" id="s01-u2w3">Himmel!</span></b></div>
+<div class="ut" id="s01-u3"><b style="background:#1763c4"><span class="hi" id="s01-u3w0">Noch</span> <span class="" id="s01-u3w1">eine!</span></b></div>
+<div class="ut" id="s01-u4"><b style="background:#e0247a"><span class="" id="s01-u4w0">Und</span> <span class="hi" id="s01-u4w1">NOCH</span> <span class="" id="s01-u4w2">eine!</span></b></div>
+<div class="ut" id="s01-u5"><b style="background:#0a7f7c"><span class="hi" id="s01-u5w0">Hilfe,</span> <span class="" id="s01-u5w1">ich</span> <span class="" id="s01-u5w2">komm</span> <span class="" id="s01-u5w3">nicht</span></b></div>
+<div class="ut" id="s01-u6"><b style="background:#7a3ff0"><span class="" id="s01-u6w0">mehr</span> <span class="" id="s01-u6w1">hinterher!</span></b></div>
+<div class="ut" id="s01-u7"><b style="background:#1763c4"><span class="" id="s01-u7w0">Muschel-Tal</span> <span class="hi" id="s01-u7w1">EXPLODIERT!</span></b></div>
+<div class="ut" id="s01-u8"><b style="background:#e0247a"><span class="" id="s01-u8w0">Über</span> <span class="hi" id="s01-u8w1">1.200</span> <span class="" id="s01-u8w2">Leute</span> <span class="" id="s01-u8w3">wohnen</span></b></div>
+<div class="ut" id="s01-u9"><b style="background:#0a7f7c"><span class="" id="s01-u9w0">schon</span> <span class="" id="s01-u9w1">hier!</span></b></div>
+<div class="ut" id="s01-u10"><b style="background:#7a3ff0"><span class="" id="s01-u10w0">Moment,</span> <span class="" id="s01-u10w1">da</span> <span class="" id="s01-u10w2">fällt</span> <span class="" id="s01-u10w3">was</span> <span class="hi" id="s01-u10w4">Rundes!</span></b></div>
+<div class="ut" id="s01-u11"><b style="background:#1763c4"><span class="" id="s01-u11w0">Ist</span> <span class="" id="s01-u11w1">das</span> <span class="" id="s01-u11w2">eine</span> <span class="hi" id="s01-u11w3">MELONE?</span></b></div>
+<div class="ut" id="s01-u12"><b style="background:#e0247a"><span class="" id="s01-u12w0">Och</span> <span class="hi" id="s01-u12w1">nö.</span></b></div>
+<div class="ut" id="s01-u13"><b style="background:#0a7f7c"><span class="" id="s01-u13w0">Schon</span> <span class="" id="s01-u13w1">wieder</span> <span class="" id="s01-u13w2">’ne</span> <span class="hi" id="s01-u13w3">Hütte.</span></b></div>
+<div class="ut" id="s01-u14"><b style="background:#7a3ff0"><span class="" id="s01-u14w0">Willst</span> <span class="" id="s01-u14w1">du</span> <span class="" id="s01-u14w2">auch</span> <span class="" id="s01-u14w3">eine?</span></b></div>
+<div class="ut" id="s01-u15"><b style="background:#1763c4"><span class="hi" id="s01-u15w0">Folg</span> <span class="" id="s01-u15w1">mir</span> <span class="" id="s01-u15w2">und</span> <span class="" id="s01-u15w3">schreib</span> <span class="hi" id="s01-u15w4">„Hütte“!</span></b></div>
+<div class="ut" id="s01-u16"><b style="background:#e0247a"><span class="" id="s01-u16w0">Über</span> <span class="hi" id="s01-u16w1">Nacht</span> <span class="" id="s01-u16w2">wird</span> <span class="" id="s01-u16w3">gebaut,</span></b></div>
+<div class="ut" id="s01-u17"><b style="background:#0a7f7c"><span class="" id="s01-u17w0">und</span> <span class="hi" id="s01-u17w1">morgen</span> <span class="" id="s01-u17w2">spielst</span> <span class="" id="s01-u17w3">du</span> <span class="" id="s01-u17w4">mit,</span></b></div>
+<div class="ut" id="s01-u18"><b style="background:#7a3ff0"><span class="" id="s01-u18w0">auf</span> <span class="hi" id="s01-u18w1">muscheltal.de!</span></b></div>
+<div class="ut" id="s01-u19"><b style="background:#1763c4"><span class="" id="s01-u19w0">Also</span> <span class="hi" id="s01-u19w1">folg</span> <span class="" id="s01-u19w2">mir</span> <span class="hi" id="s01-u19w3">JETZT!</span></b></div>
+<div class="ut" id="s01-u20"><b style="background:#e0247a"><span class="" id="s01-u20w0">Sonst</span> <span class="" id="s01-u20w1">kriegt</span> <span class="" id="s01-u20w2">dein</span> <span class="hi" id="s01-u20w3">Mathelehrer</span></b></div>
+<div class="ut" id="s01-u21"><b style="background:#0a7f7c"><span class="" id="s01-u21w0">deinen</span> <span class="" id="s01-u21w1">Platz!</span></b></div>
+<div class="ut" id="s01-u22"><b style="background:#7a3ff0"><span class="" id="s01-u22w0">Leute!</span></b></div>
+<div class="ut" id="s01-u23"><b style="background:#1763c4"><span class="" id="s01-u23w0">Da</span> <span class="" id="s01-u23w1">ist</span> <span class="" id="s01-u23w2">sie!</span></b></div>
+<div class="ut" id="s01-u24"><b style="background:#e0247a"><span class="" id="s01-u24w0">Meine</span> <span class="hi" id="s01-u24w1">Melone!</span></b></div>
+
+    <div class="bl" id="s01-bl"></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true }), J = [[0, [[0, 2.49], [1, 2.71], [2, 2.91]], 3.18], [1, [[0, 3.23], [1, 3.59]], 4.34], [2, [[0, 4.39], [1, 4.61], [2, 4.83], [3, 5.03]], 5.48], [3, [[0, 5.53], [1, 5.73]], 6.28], [4, [[0, 6.33], [1, 6.43], [2, 6.83]], 7.44], [5, [[0, 7.49], [1, 8.33], [2, 8.43], [3, 8.57]], 8.66], [6, [[0, 8.71], [1, 8.83]], 9.56], [7, [[0, 9.61], [1, 10.51]], 12.16], [8, [[0, 12.21], [1, 12.39], [2, 13.29], [3, 13.75]], 14.08], [9, [[0, 14.13], [1, 14.23]], 14.79], [10, [[0, 14.84], [1, 15.66], [2, 15.74], [3, 15.86], [4, 16.0]], 16.55], [11, [[0, 16.6], [1, 16.78], [2, 17.04], [3, 17.48]], 18.89], [12, [[0, 19.54], [1, 19.72]], 20.29], [13, [[0, 20.34], [1, 20.58], [2, 20.82], [3, 21.02]], 21.69], [14, [[0, 21.74], [1, 21.92], [2, 22.0], [3, 22.14]], 22.55], [15, [[0, 22.6], [1, 22.84], [2, 22.96], [3, 23.12], [4, 23.42]], 23.91], [16, [[0, 23.96], [1, 24.06], [2, 24.24], [3, 24.42]], 24.99], [17, [[0, 25.04], [1, 25.16], [2, 25.44], [3, 25.86], [4, 25.94]], 26.25], [18, [[0, 26.3], [1, 26.42]], 27.61], [19, [[0, 27.66], [1, 27.88], [2, 28.18], [3, 28.32]], 29.21], [20, [[0, 29.26], [1, 29.48], [2, 29.78], [3, 29.9]], 30.63], [21, [[0, 30.68], [1, 30.98]], 31.93], [22, [[0, 31.98]], 32.63], [23, [[0, 32.68], [1, 32.86], [2, 33.08]], 33.45], [24, [[0, 33.5], [1, 33.88]], 35.28]], K = [[0, 0, 2.458, 0.95, -3.7, "b"], [1, 0, 2.458, 0.9, -5.6, "b"], [2, 0.22, 2.458, 1.0, -1.5, "b"], [3, 0.45, 2.458, 0.85, -4.8, "b"], [4, 0.62, 2.458, 0.85, -6.1, "b"], [5, 0.8, 2.458, 0.8, -1.4, "b"], [6, 0.95, 2.458, 0.8, 5.9, "b"], [7, 1.1, 2.458, 0.95, 4.2, "b"], [8, 1.24, 2.458, 0.9, 3.7, "b"], [9, 1.38, 2.458, 0.75, -3.9, "b"], [10, 1.5, 2.458, 0.75, 0.5, "b"], [11, 1.62, 2.458, 0.95, -3.1, "b"], [12, 1.74, 2.458, 0.95, -4.6, "b"], [13, 1.86, 2.458, 1.0, -5.5, "b"], [14, 1.98, 2.458, 0.75, -4.0, "b"], [15, 2.08, 2.458, 0.75, 6.0, "b"], [16, 2.18, 2.54, 1.05, 4.6, "b"], [17, 2.28, 2.64, 1.05, 4.3, "b"], [18, 2.458, 2.878, 0.9, 3.0, "f"], [19, 2.858, 3.278, 0.9, -3.1, "f"], [20, 3.188, 3.608, 0.72, -1.9, "f"], [21, 3.518, 3.938, 0.72, 1.3, "f"], [22, 2.81, 4.388, 1.5, -3, "f"], [23, 5.5, 5.86, 1.05, 2.8, "f"], [24, 5.59, 6.05, 1.05, 4.3, "f"], [25, 5.99, 6.45, 1.05, 4.6, "f"], [26, 6.36, 6.82, 1.05, -5.0, "f"], [27, 6.76, 7.22, 1.05, 1.3, "f"], [28, 7.14, 7.6, 1.05, 2.1, "f"], [29, 7.52, 7.98, 1.05, 0.1, "f"], [30, 7.86, 8.32, 1.05, -3.9, "f"], [31, 8.24, 8.7, 1.05, -0.3, "f"], [32, 8.64, 9.1, 1.05, -4.9, "f"], [33, 9.542, 10.062, 0.95, 7.0, "f"], [34, 9.627, 10.112, 0.95, 5.8, "f"], [35, 9.712, 10.162, 0.95, 0.8, "f"], [36, 9.797, 10.212, 0.95, -3.2, "f"], [37, 9.882, 10.262, 0.95, 6.5, "f"], [38, 9.967, 10.327, 0.95, 1.2, "f"], [39, 10.052, 10.412, 0.95, 6.1, "f"], [40, 10.137, 10.497, 0.95, 5.6, "f"], [41, 10.992, 11.492, 0.78, 1.6, "f"], [42, 11.132, 11.632, 0.78, -3.1, "f"], [43, 11.272, 11.772, 0.78, -7.3, "f"], [44, 11.412, 11.912, 0.78, 0.6, "f"], [45, 11.552, 12.052, 0.78, 8.0, "f"], [46, 11.692, 12.192, 0.78, -4.8, "f"], [47, 11.832, 12.332, 0.78, -2.3, "f"], [48, 11.972, 12.472, 0.78, 0.9, "f"]], $ = s => "#s01-" + s;
+      K.forEach(([i, a, b, s, d, m]) => {
+        if (a === 0) tl.set($("k" + i), { opacity: 1, scale: s, rotation: d }, 0);
+        else tl.fromTo($("k" + i), { opacity: 0, scale: s * .3, rotation: d * 3 }, { opacity: 1, scale: s, rotation: d, duration: .15, ease: "back.out(2.4)", immediateRender: false }, a);
+        if (m === "b") tl.set($("k" + i), { opacity: 0 }, b);
+        else { tl.to($("k" + i), { y: 420, scale: s * .35, duration: .17, ease: "power2.in" }, b - .17); tl.set($("k" + i), { opacity: 0 }, b); }
+      });
+      J.forEach(([k, w, e]) => { const t0 = Math.max(0, w[0][1] - .06); tl.fromTo($("u" + k), { opacity: 0, scale: .7, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .18, ease: "back.out(1.9)", immediateRender: false }, t0); tl.set($("u" + k), { opacity: 0 }, e); w.forEach(([i, t]) => tl.fromTo($("u" + k + "w" + i), { scale: 1 }, { scale: 1.13, duration: .09, yoyo: true, repeat: 1, immediateRender: false }, Math.max(0, t - .02))); });
+      const pop = (id, t, d = .26) => tl.fromTo($(id), { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(2)", immediateRender: false }, Math.max(0, t));
+      const weg = (id, t) => tl.to($(id), { opacity: 0, y: -40, duration: .12 }, t);
+      pop("ph", 26.292); tl.set($("g1"), { opacity: 1 }, 26.292); [["g2", 26.712], ["g3", 27.152]].forEach(([g, t]) => tl.fromTo($(g), { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .16, immediateRender: false }, t)); tl.set($("ph"), { opacity: 0 }, 27.615);
+      // Hook
+      tl.set($("st"), { opacity: 1, scale: 1.0, rotation: -4 }, 0); tl.to($("st"), { scale: 1.10, rotation: 4, duration: .07, yoyo: true, repeat: 7, ease: "sine.inOut" }, .04);
+      tl.fromTo($("s2"), { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: .16, ease: "power3.in", immediateRender: false }, 0.640); tl.to($("s2"), { scale: 1.07, duration: .08, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.520);
+      tl.set([$("st"), $("s2")], { opacity: 0 }, 2.458);
+      tl.set($("rt"), { opacity: .9 }, 0); tl.to($("rt"), { opacity: .15, duration: .19, yoyo: true, repeat: 11, ease: "sine.inOut" }, .02); tl.set($("rt"), { opacity: 0 }, 2.458);
+      tl.fromTo($("rt"), { opacity: .1 }, { opacity: .9, duration: .16, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 35.370); tl.set($("rt"), { opacity: 0 }, 36.020);
+      [4.388, 10.512, 29.925, 18.908, 35.292].forEach(t => tl.fromTo($("bl"), { opacity: .5 }, { opacity: 0, duration: .25, immediateRender: false }, t));
+      tl.fromTo($("ex"), { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: .2, ease: "power3.in", immediateRender: false }, 10.450); weg("ex", 12.130);
+      [["p1", 22.54, 23.06], ["p2", 23.12, 23.887], ["p3", 23.917, 25.002], ["p4", 25.042, 27.585], ["p6", 12.31, 14.658], ["p8", 28.24, 29.21], ["p9", 17.44, 18.868], ["p10", 21.4, 21.66], ["p11", 33.45, 35.252]].forEach(([i, a, b]) => { pop(i, a); weg(i, b - .12); });
+      pop("ein", 23.100); for (let i = 0; i < 5; i++) tl.set($("e" + i), { opacity: 1 }, 23.220 + i * .09); weg("ein", 23.867);
+      tl.to($("p8"), { scale: 1.08, duration: .16, yoyo: true, repeat: 7, ease: "sine.inOut" }, 28.540);
+      tl.fromTo($("on"), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, rotation: -4, duration: .14, ease: "power3.in", immediateRender: false }, 35.360); tl.to($("on"), { scale: 1.08, duration: .06, yoyo: true, repeat: 9, ease: "sine.inOut" }, 35.520); tl.set($("on"), { opacity: 0 }, 35.990);
+      pop("z1", 36.020); pop("z2", 36.140); tl.to($("z2"), { scale: 1.06, duration: .2, yoyo: true, repeat: 5, ease: "sine.inOut" }, 36.440); tl.fromTo($("hw"), { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, 36.070);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
