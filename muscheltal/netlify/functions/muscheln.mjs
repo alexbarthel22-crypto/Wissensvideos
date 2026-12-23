@@ -84,7 +84,12 @@ async function fischZiehen(insel, bonus = 0) {// bonus: 🪱 Premium-Köder – 
   for (const [id, [t, i, b]] of L) { s += gw(t, i, b); if (r < s) return id; } return L[0][0];
 }
 // 🪱 Köder (Meerkauf): Vorrat in x/koeder/<name>/<sorte>
-const KOEDER = { premium: { preis: 5 }, riesen: { preis: 5 } }, KOEDER_MAX = 3;
+const KOEDER = { premium: 1, riesen: 1 }, KOEDER_MAX = 3;
+// 🏷️ Meerkauf-Preise und Angebot der Woche: jeden Montag ist reihum ein anderer Artikel günstiger
+const MEER = { retter: [16, 2], premium: [6, 1], regal: [40, 3], riesen: [6, 1] };// [Preis, Rabatt im Angebot]
+const meerAngebot = heute => Object.keys(MEER)[(Math.floor(Date.parse(woche(heute) + "T12:00:00Z") / 6048e5)) % 4];
+const meerPreis = (k, heute) => MEER[k][0] - (meerAngebot(heute) === k ? MEER[k][1] : 0);
+const meerInfo = heute => ({ k: meerAngebot(heute), p: Object.fromEntries(Object.keys(MEER).map(k => [k, [meerPreis(k, heute), MEER[k][0]]])) });
 const koederN = async (st, nm, k) => Number((await st.get("x/koeder/" + nm + "/" + k)) || 0) || 0;
 const koederAlle = async (st, nm) => { const K = Object.keys(KOEDER), N = await Promise.all(K.map(k => koederN(st, nm, k))); return Object.fromEntries(K.map((k, i) => [k, N[i]])); };
 // 🏰 Sandburg: Woche Mo–So; Sonntag ab 18 Uhr holt die Flut die Burg (dann kein Bauen)
@@ -1541,14 +1546,15 @@ export default async (req) => {
     const F = await forschStand(store, heute);
     return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX, ich: Number(await store.get("x/fpt/" + heute + "/" + nm)) || 0 });
   }
-  if (act === "koeder") {// 🪱 23.12.: Köder im Meerkauf, je 5 Muschel-Taler, höchstens 3 je Sorte auf Vorrat
-    const k = String(d.sorte || ""), K = KOEDER[k]; if (!K) return json({ ok: false, grund: "sorte" });
+  if (act === "koeder") {// 🪱 23.12.: Köder im Meerkauf (Preis siehe MEER), höchstens 3 je Sorte auf Vorrat
+    const k = String(d.sorte || ""); if (!Object.hasOwn(KOEDER, k)) return json({ ok: false, grund: "sorte" });
+    const pr = meerPreis(k, heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
     const n = await koederN(store, nm, k), B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (n >= KOEDER_MAX) return json({ ok: false, grund: "voll", stand, koeder: await koederAlle(store, nm) });
-    if (stand < K.preis) return json({ ok: false, grund: "geld", stand });
-    if (!(await setze("koeder", heute + "-" + Date.now() + "-" + k, -K.preis))) return json({ ok: false, stand });
+    if (stand < pr) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("koeder", heute + "-" + Date.now() + "-" + k, -pr))) return json({ ok: false, stand });
     await store.set("x/koeder/" + nm + "/" + k, String(n + 1));
-    return json({ ok: true, stand: stand - K.preis, koeder: await koederAlle(store, nm) });
+    return json({ ok: true, stand: stand - pr, koeder: await koederAlle(store, nm) });
   }
   if (act === "fortschritt") {// 📊 23.12.: genauer Zählerstand eines Stufen-Erfolgs, nur für das eigene Konto (Seite „Alle Erfolge“) – gleiche Zählweise wie bei der Vergabe
     const G = String(d.k || ""), viele = async p => (await liste(store, p)).length;
@@ -1565,20 +1571,22 @@ export default async (req) => {
     const hat = [...new Set((await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2]))].filter(k => new RegExp("^" + G + "\\d+$").test(k));
     return json({ ok: true, n: await F[G](), hat });
   }
-  if (act === "retter") {// 🛟 23.12.: Serien-Retter, 15 Muschel-Taler, höchstens 1 auf Vorrat
+  if (act === "retter") {// 🛟 23.12.: Serien-Retter (Preis siehe MEER), höchstens 1 auf Vorrat
+    const pr = meerPreis("retter", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (Number((await store.get("x/retter/" + nm)) || 0) > 0) return json({ ok: false, grund: "voll", stand, retter: 1 });
-    if (stand < 15) return json({ ok: false, grund: "geld", stand });
-    if (!(await setze("retter", heute + "-" + Date.now(), -15))) return json({ ok: false, stand });
+    if (stand < pr) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("retter", heute + "-" + Date.now(), -pr))) return json({ ok: false, stand });
     await store.set("x/retter/" + nm, "1");
-    return json({ ok: true, stand: stand - 15, retter: 1 });
+    return json({ ok: true, stand: stand - pr, retter: 1 });
   }
-  if (act === "regal") {// 🍪 23.12.: Keksregal, einmalig 40 Muschel-Taler: Vorratskammer 4 statt 3 Plätze
+  if (act === "regal") {// 🍪 23.12.: Keksregal (einmalig, Preis siehe MEER): Vorratskammer 4 statt 3 Plätze
+    const pr = meerPreis("regal", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (B.some(e => e.art === "regal")) return json({ ok: false, grund: "schon", stand });
-    if (stand < 40) return json({ ok: false, grund: "geld", stand });
-    if (!(await setze("regal", "keks", -40))) return json({ ok: false, grund: "schon", stand });
-    return json({ ok: true, stand: stand - 40, o: await ofenInfo(store, nm) });
+    if (stand < pr) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("regal", "keks", -pr))) return json({ ok: false, grund: "schon", stand });
+    return json({ ok: true, stand: stand - pr, o: await ofenInfo(store, nm) });
   }
   if (act === "ticket") {// 🎟️ 23.12.: Muschel-Ticket im Meerkauf: einmalig 50 Muschel-Taler, danach für immer 1 statt 2 je Fährfahrt
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
@@ -1763,7 +1771,7 @@ export default async (req) => {
     return mitCookie(json({
       ok: true, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...(await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2])])],/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: (likeN >= 25 && (await erfGib("HERZ")) ? ["HERZ"] : []).concat(erfNeu), sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
-      retter: Number((await store.get("x/retter/" + nm)) || 0), koeder: await koederAlle(store, nm), ticket: B.some(e => e.art === "ticket"), shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
+      markt: meerInfo(heute), retter: Number((await store.get("x/retter/" + nm)) || 0), koeder: await koederAlle(store, nm), ticket: B.some(e => e.art === "ticket"), shakeBis: Number((await store.get("x/shake/" + nm)) || 0),
       start: await startPfad(), startT: startTaler,
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: (await tfStunde(store, nm)).length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse((await store.get("x/tname/" + nm)) || "{}")
