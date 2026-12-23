@@ -206,6 +206,21 @@ async function erfFuer(store, name, id) {
 }
 // Erfolg an jemand anderen vergeben und beim nächsten Besuch melden
 async function erfMeld(store, name, id) { if (!(await erfFuer(store, name, id))) return false; await store.set("x/erfmeld/" + name + "/" + id, "1"); return true; }
+// 💝 23.12.: „Rückenwind“ gibt es für jeden ersten Echtgeld-Kauf – bisherige Käufer einmalig nachtragen (x/euro/<Zahlung> = {nm, von, item}); erstattete Käufe zählen nicht
+let RWN = false;
+async function rueckenwindNachtrag(store) {
+  if (RWN) return;
+  try {
+    const mk = "x/bereinigt/rueckenwind-kauf"; if (await store.get(mk)) { RWN = true; return; }
+    for (const k of await liste(store, "x/euro/")) {
+      let v = null; try { v = JSON.parse(await store.get(k)); } catch (e) {} if (!v || !v.nm) continue;
+      if ((await liste(store, "b/" + v.nm + "/euro-zurueck/" + k.slice(7) + "/")).length) continue;
+      if (v.item && !SHOP.bundles?.[v.item] && !(await store.get("x/sonder/" + v.item + "/" + v.nm))) continue;
+      await erfMeld(store, v.von || v.nm, "RUECKENWIND");
+    }
+    await store.set(mk, String(Date.now())); RWN = true;
+  } catch (e) {}
+}
 const NEU_H = 48 * 3600e3, istNeu = (n, t = Date.now()) => !!NEUAB[n] && t >= NEUAB[n] - 3600e3 && t < NEUAB[n] + NEU_H;// „neu“ = bis 48 h nach dem Einzug
 // 🔄 Tauschfreunde: beide haben sich heute etwas geschenkt (Muschel-Taler oder Gebäck); nm hat gerade an „an“ verschenkt
 async function tausch(store, nm, an, heute) {
@@ -1856,6 +1871,7 @@ const antwort = async (req) => {
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/detektiv-" + nm; if (!(await store.get(mk))) { if (await erfGib("DETEKTIV")) erfNeu.push("DETEKTIV"); await store.set(mk, String(Date.now())); } } catch (e) {}
     // 💝 23.12.: Alex' Entscheidung – @buddiesmum91 „Rückenwind“ + „Wunschdenken“ kamen nicht an → einmalig nachtragen
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/rueckenwind-" + nm; if (!(await store.get(mk))) { for (const k of ["RUECKENWIND", "WUNSCH"]) if (await erfGib(k)) erfNeu.push(k); await store.set(mk, String(Date.now())); } } catch (e) {}
+    await rueckenwindNachtrag(store);// 💝 frühere Echtgeld-Käufe (läuft nur ein einziges Mal)
     let freunde = []; WARTE.push((async () => { try { freunde = await freundSerien(store, nm, heute); if (freunde.some(f => f.tage >= 7) && (await erfGib("FREUNDE7"))) erfNeu.push("FREUNDE7"); if (freunde.some(f => f.tage >= 30) && (await erfGib("FREUNDE30"))) erfNeu.push("FREUNDE30"); } catch (e) {} })());// 👯 14.12.
     if (likeN >= 25 && (await erfGib("HERZ"))) erfNeu.push("HERZ");
     WARTE.push((async () => { try { const es = getStore("erfolge"); for (const x of await liste(store, "b/" + nm + "/erf/")) { const [, , , k] = x.split("/"); if (["DELFIN", "SCHMETTER", "TINTE"].includes(k) && !(await es.list({ prefix: "e/" + nm + "/" + k + "/" })).blobs.length) await es.set("e/" + nm + "/" + k + "/" + (Number(await store.get(x)) || Date.now()), "1"); } } catch (e) {} })());// 🐙 22.12.: diese drei wurden bisher von /api/erfolge abgelehnt (für andere unsichtbar) → nachtragen
