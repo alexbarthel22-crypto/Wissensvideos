@@ -387,34 +387,29 @@ def insel_je(sauber, insel):
     # Unbeteiligte hin und her); wer per Umzugswunsch auf der Haupt-Insel wohnt, wird dort nie verdrängt
     wunsch = {n.lower().lstrip("@") for n in insel.get("umzug_haupt", [])}
     kj = _kokos_jobs(insel) - wunsch
-    for gruppe in paare:  # Paare oder Gruppen (3–4): wohnt einer auf der Haupt-Insel, ziehen alle anderen dazu
-        if any(j is None for j in gruppe) or len({isl[j] for j in gruppe}) == 1 or not any(isl[j] == 0 for j in gruppe):
-            continue
-        for k in [j for j in gruppe if isl[j] != 0 and sauber[j][0].lower().lstrip("@") not in kj]:
-            kand = [j for j in range(len(sauber)) if isl[j] == 0 and j not in geschuetzt and j not in mit and sauber[j][0].lower().lstrip("@") not in wo | wunsch]
-            if not kand:
-                break
-            letzter = max(kand)
-            isl[letzter], isl[k] = isl[k], 0
-            print(f"Nachbarn: @{sauber[k][0].lstrip('@')} zieht auf die Haupt-Insel, @{sauber[letzter][0].lstrip('@')} zieht dafür um")
-    # Wer einen Job auf der Kokos-Küste hat, muss auch dort wohnen: tauscht mit dem/der Ersten (niedrigste Nr.) auf Kokos,
-    # der/die dort keinen Job hat und keinen Nachbarn-Wunsch → zieht dafür auf die Insel des Arbeiters
-    # 22.12.: Umzugswunsch (insel.json „umzug_haupt“) – bekommt die nächste freie Hütte der Haupt-Insel, auch mit Kokos-Job (pendelt dann)
-    for k in [j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") in kj and isl[j] != 1 and r[0].lower().lstrip("@") not in wo]:
-        kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit
-                and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
-        if not kand:
-            break
-        erster = min(kand)
-        isl[erster], isl[k] = isl[k], 1
-        print(f"Kokos-Job: @{sauber[k][0].lstrip('@')} zieht auf die Kokos-Küste, @{sauber[erster][0].lstrip('@')} zieht dafür um")
-    # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten auf die Kokos-Küste
-    # gezogen sind (niedrigste Einwohner-Nr. dort; ohne Kokos-Job, Gebäude-Bewohner und Nachbarn-Paare)
+    # 23.12. (Alex, feste Regel): Niemand zieht wegen eines Jobs um und niemand wird auf die Kokos-Küste verdrängt – wer auf einer
+    # anderen Insel arbeitet, pendelt. Nachbarschaften werden nie aufgelöst, außer Alex sagt es ausdrücklich.
     h = insel["inseln"][0]
     gold0 = (h.get("gold") or {}).get("nr")
     def huette0(j):
         return isl[j] == 0 and not (sauber[j][0].lower().lstrip("@") in wo and j not in mit) and j + 1 != gold0
-    frei = h["plaetze"] - len({g for g in (h.get("gesperrt") or []) if g < h["plaetze"]}) - sum(1 for j in range(len(sauber)) if huette0(j))
+    def freie0():
+        return h["plaetze"] - len({g for g in (h.get("gesperrt") or []) if g < h["plaetze"]}) - sum(1 for j in range(len(sauber)) if huette0(j))
+    for gruppe in paare:  # neuer Nachbarn-Wunsch: zieht nur in eine FREIE Hütte der Haupt-Insel, nie im Tausch gegen andere
+        if any(j is None for j in gruppe) or len({isl[j] for j in gruppe}) == 1 or not any(isl[j] == 0 for j in gruppe):
+            continue
+        for k in [j for j in gruppe if isl[j] != 0 and sauber[j][0].lower().lstrip("@") not in kj]:
+            if freie0() < 1:
+                break
+            isl[k] = 0
+            print(f"Nachbarn: @{sauber[k][0].lstrip('@')} zieht in eine freie Hütte auf der Haupt-Insel")
+    getrennt = [" + ".join("@" + sauber[j][0].lstrip("@") for j in g) for g in paare if all(j is not None for j in g) and len({isl[j] for j in g}) > 1]
+    if getrennt and not getattr(insel_je, "_gemeldet", False):
+        insel_je._gemeldet = True
+        print("Hinweis – Nachbarn auf verschiedenen Inseln: " + "; ".join(getrennt))
+    # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten auf die Kokos-Küste
+    # gezogen sind (niedrigste Einwohner-Nr. dort; ohne Kokos-Job, Gebäude-Bewohner und Nachbarn-Paare)
+    frei = freie0()
     gold1 = (insel["inseln"][1].get("gold") or {}).get("nr")
     kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit and j + 1 != gold1
             and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]

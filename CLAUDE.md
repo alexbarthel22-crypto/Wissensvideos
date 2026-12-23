@@ -32,3 +32,5 @@ Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtb
 
 ## Freie Jobs bei Auszug (Regel des Nutzers, 23.12.2026)
 - Zieht jemand mit Job aus, wird die Stelle automatisch auf der Berufe-Seite ausgeschrieben: `entferne_ausgezogene()` merkt die Sollstärke in insel.json `stellen_soll`, `offene_stellen()` (bau.py) zeigt sie, bis die Rolle dort wieder besetzt ist. Nichts von Hand löschen. Ämter im Palast und befristete Jobs ausgenommen.
+
+**Umzüge (Alex, 23.12.):** Niemand zieht automatisch wegen eines Jobs oder zugunsten anderer auf eine andere Insel. Nachbarschaften nie auflösen, außer Alex sagt es ausdrücklich. Vor jedem Commit an `daten/einwohner.csv` prüfen, wer gegenüber dem Live-Stand umzieht.
