@@ -20,3 +20,8 @@ Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtb
 - **Währungs-Symbol in Grafiken:** Muschel-Taler immer mit dem Münz-Icon der Homepage zeigen (CSS `.mtc` aus `muscheltal/site/index.html` übernehmen), nicht als 🐚-Emoji. 🐚 nur für echte Muscheln/Deko.
 
 - **Uhrzeiten:** Immer in deutscher Zeit nennen (`TZ=Europe/Berlin date`). Die Container-Uhr läuft in UTC und geht dagegen 1 Stunde (Sommerzeit: 2 Stunden) nach.
+
+## Zeichenstil (Regel des Nutzers, 23.12.2026, ausnahmslos)
+- **Alles Neue auf der Website sofort im neuen, feinen Zeichenstil:** Pop-ups, Menüs, Seiten, Gebäude, Figuren, Gegenstände, Symbole. Nie Handy-Emojis oder flache Alt-Zeichnungen stehen lassen.
+- Emojis in Texten brauchen ein eigenes Bild in `muscheltal/popkunst.py` (`A`), große Szenen in `SZ`; eigene SVGs laufen durch `svg_fein.fein`. `python3 muscheltal/bau.py` meldet „ACHTUNG – Emoji ohne eigenes Bild“, wenn etwas fehlt.
+- Dabei muss alles so schnell und flüssig bleiben wie vorher.

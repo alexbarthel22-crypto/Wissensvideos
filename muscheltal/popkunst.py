@@ -392,6 +392,9 @@ for _a,_b in {'🔎':'🔍','🐈':'🐱','🐇':'🐰','🐕':'🐶','🐖':'�
     if _b in A and _a not in A: A[_a]=A[_b]
 A={k:v for k,v in A.items() if v}
 A['🗼']=S(p('M4 59Q32 44 60 59z','#98a3ab')+p('M23 22h18l5 32H18z','#fff')+p('M22 30h20l1 8H21zM20 45h24l1.400 9H18.600z','#ee3f4a')+r(20,18,24,4.500,'#39424c',1)+r(25,8,14,10,'#ffe27a',1)+p('M23 8L32 1l9 7z','#ee3f4a')+p('M39 10L62 4v14l-23-3z','#ffe27a','stroke="none" opacity=".6"')+gl(26,36,1.500,9,5,.6));A['🛟']=S('<circle cx="32" cy="32" r="24" fill="#fff"/><path d="M32 8a24 24 0 0 1 17 7l-9 9a11 11 0 0 0-8-3zM56 32a24 24 0 0 1-7 17l-9-9a11 11 0 0 0 3-8zM32 56a24 24 0 0 1-17-7l9-9a11 11 0 0 0 8 3zM8 32a24 24 0 0 1 7-17l9 9a11 11 0 0 0-3 8z" fill="#e8433c"/><circle cx="32" cy="32" r="11" fill="#bfe9ff"/>')
+A['🛖']=S(p('M14 34h36v24H14z','#e8b878')+l('M23 34v24M41 34v24','#a86a38',1.4)+p('M26 58V46q0-6 6-6t6 6v12z','#6b3d1c')+dot(35.500,50,1.100,'#ffcf33')+p('M32 6q-5 14-27 28 4 5 9 2 4 4 9 0 5 4 9 0 4 4 9 0 5 4 9 0 5 3 9-2Q37 20 32 6z','#f0c050')+l('M30 14q-3 10-14 18M34 14q3 10 14 18M32 14v18','#b87f22',1.400)+gl(23,22,2.200,5,42,.5)+p('M27 9q5-6 10 0l-2 4h-6z','#d99a2b'))
+A['⌛']=A['⏳']
+A['📊']=S(r(7,8,50,48,'#fffaf0',5)+r(14,34,9,15,'#4fc3dc',1.500)+r(27.500,24,9,25,'#ffcf33',1.500)+r(41,16,9,33,'#e8467c',1.500)+l('M12 50h40',K,2)+gl(17,13,6,1.800,0,.8))
 A['🆕']=schild('#3f9be8',T_('NEU',32,40,20,'#fff'));A['🪙']=F(c(32,32,27,'#ffc93a')+c(32,32,21,'#ffe08a')+p('M32 48L28 44Q14 38 15 28 18 17 32 16T49 28Q50 38 36 44z','#ffc02e')+l('M32 45V18M30 44L22 21M34 44L42 21','#b87a10',2)+gl(18,16,6,3,-42));
 def rund_(x,y,f,s=1): return G(c(0,0,9,f)+gl(-3,-4,2.500,1.600,-35),f'translate({x} {y}) scale({s})')
 def kette(b): return b
@@ -508,4 +511,10 @@ def baue(out):
         t=open(s,encoding='utf-8').read();t=re.sub(r'<script>window\.PKREADY=.*?</script><script async src="app\.pk\.\w+\.js"></script>','',t)
         t=t.replace('</head>',f'<script>window.PKREADY=new Promise(r=>window.PKOK=r)</script><script async src="app.pk.{h}.js"></script></head>',1)
         open(s,'w',encoding='utf-8').write(t)
+    # 23.12.: Regel „alles im neuen Stil“ – fehlende Bilder melden (reine Schriftzeichen ausgenommen)
+    q=os.path.dirname(os.path.abspath(__file__));N={k.replace('\ufe0f','') for k in A};fehlt=set()
+    for n in ('vorlage.html','regeln.html','erfolge.html','datenschutz.html','agb.html','daten/insel.json'):
+        t=re.sub(r'/\*.*?\*/|<!--.*?-->|(?m:^\s*//.*$)','',open(os.path.join(q,n),encoding='utf-8').read(),flags=re.S)
+        fehlt|={x for x in re.findall(r'[\U0001F1E6-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u231A-\u23FF]',t) if x not in N and x not in '✕✓✔✦✧★♪♫➜☰✖🎙'}
+    if fehlt: print('ACHTUNG – Emoji ohne eigenes Bild (popkunst.py):',' '.join(sorted(fehlt)))
     print(f'Pop-up-Bilder: app.pk.{h}.js ({len(js)//1024} KB, {len(A)} Symbole, {len(SZ)} Szenen)')
