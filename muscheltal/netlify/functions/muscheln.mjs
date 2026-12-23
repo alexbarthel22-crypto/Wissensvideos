@@ -90,7 +90,7 @@ async function fischZiehen(insel, bonus = 0) {// bonus: 🪱 Premium-Köder – 
 // 🪱 Köder (Meerkauf): Vorrat in x/koeder/<name>/<sorte>
 const KOEDER = { premium: 1, riesen: 1 }, KOEDER_MAX = 3;
 // 🏷️ Meerkauf-Preise und Angebot der Woche: jeden Montag ist reihum ein anderer Artikel günstiger
-const MEER = { retter: [16, 2], premium: [6, 1], regal: [40, 3], riesen: [6, 1] };// [Preis, Rabatt im Angebot]
+const MEER = { retter: [16, 2], premium: [10, 1], regal: [40, 3], riesen: [10, 1] };// [Preis, Rabatt im Angebot]
 const meerAngebot = heute => Object.keys(MEER)[(Math.floor(Date.parse(woche(heute) + "T12:00:00Z") / 6048e5)) % 4];
 const meerPreis = (k, heute) => MEER[k][0] - (meerAngebot(heute) === k ? MEER[k][1] : 0);
 const meerInfo = heute => ({ k: meerAngebot(heute), p: Object.fromEntries(Object.keys(MEER).map(k => [k, [meerPreis(k, heute), MEER[k][0]]])) });
