@@ -1,0 +1,82 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 0.56
+ },
+ "title": "Muschel-Tal – Tag 3: Ich hab euch eine Insel gekauft!",
+ "notes": "23.12.: Tag 3 als 3D-Film. Hook wie das Top-Video vom 7.11. (Luftbild, GEKAUFT-Stempel, Pillen-Text). Kokos-Hütten, 52 Einzüge am 22.12., Golden-Pearl-Rangliste (Stand 23.12.), 7 offene Stellen laut Homepage.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.757,
+   "lines": [
+    {
+     "id": "L1",
+     "tag": "[very excited]",
+     "text": "Ich hab euch eine Insel gekauft – und jeder von euch bekommt darauf ein eigenes Haus!"
+    },
+    {
+     "id": "L2",
+     "tag": "[shouting] [excited]",
+     "text": "Die Haupt-Insel ist schon VOLL! Jetzt zieht ihr in eine KOKOS-HÜTTE! Und allein gestern sind wieder über 50|fünfzig Leute eingezogen!"
+    },
+    {
+     "id": "L3",
+     "tag": "[shouting] [ecstatic]",
+     "text": "Leute, es ist erst Tag DREI – und auf muscheltal.de ist so viel los!"
+    },
+    {
+     "id": "L4",
+     "tag": "[excited]",
+     "text": "Das Prinzip ist super einfach: Du folgst mir – und über Nacht wird deine Hütte gebaut. Mit DEINEM Namen!"
+    },
+    {
+     "id": "L5",
+     "tag": "[very excited]",
+     "text": "Dann gehst du auf muscheltal.de, spielst selbst mit und erkundest die ganze Welt!"
+    },
+    {
+     "id": "L6",
+     "tag": "[shocked] [excited]",
+     "text": "Und gestern im Golden Pearl: Miolone wurde vom Thron gestoßen! Basti holt sich den Kokos-Turm – und Luana das Muschel-Memory!"
+    },
+    {
+     "id": "L7",
+     "tag": "[mischievously]",
+     "text": "Wer kann das schlagen? Hm … bestimmt niemand!"
+    },
+    {
+     "id": "L8",
+     "tag": "[very excited]",
+     "text": "Und jetzt suche ich EUCH! Sieben Stellen sind frei: zwei Trainer für die Bizeps-Bucht! Personal im Golden Pearl, im Meerkauf, bei CocoCare und bei Föhn und Flut! Und eine Leitung fürs Matcha Café!"
+    },
+    {
+     "id": "L9",
+     "tag": "[excited]",
+     "text": "Welchen Job willst DU? Bewirb dich jetzt in den Kommentaren!"
+    },
+    {
+     "id": "L10",
+     "tag": "[shouting] [ecstatic]",
+     "text": "Also: Folg mir, hol dir deine Kokos-Hütte – und spiel mit auf muscheltal.de!"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

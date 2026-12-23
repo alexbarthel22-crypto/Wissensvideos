@@ -100,124 +100,124 @@
      "color": null,
      "group": 0,
      "start": 3.2,
-     "end": 3.9
+     "end": 3.92
     },
     {
      "display": "Hütte!",
      "spoken": "Hütte!",
      "color": null,
      "group": 0,
-     "start": 3.9,
-     "end": 4.76
+     "start": 3.92,
+     "end": 4.72
     },
     {
      "display": "Noch",
      "spoken": "Noch",
      "color": null,
      "group": 0,
-     "start": 4.76,
-     "end": 5.02
+     "start": 4.72,
+     "end": 4.88
     },
     {
      "display": "eine",
      "spoken": "eine",
      "color": null,
      "group": 0,
-     "start": 5.02,
-     "end": 5.2
+     "start": 4.88,
+     "end": 5.22
     },
     {
      "display": "Hütte!",
      "spoken": "Hütte!",
      "color": null,
      "group": 0,
-     "start": 5.2,
-     "end": 5.9
+     "start": 5.22,
+     "end": 6.0
     },
     {
      "display": "Alle",
      "spoken": "Alle",
      "color": null,
      "group": 0,
-     "start": 5.9,
-     "end": 6.1
+     "start": 6.0,
+     "end": 6.32
     },
     {
      "display": "ziehen",
      "spoken": "ziehen",
      "color": null,
      "group": 0,
-     "start": 6.1,
-     "end": 6.36
+     "start": 6.32,
+     "end": 6.56
     },
     {
      "display": "ein",
      "spoken": "ein",
      "color": null,
      "group": 0,
-     "start": 6.36,
-     "end": 6.86
+     "start": 6.56,
+     "end": 7.32
     },
     {
      "display": "–",
      "spoken": "–",
      "color": null,
      "group": 0,
-     "start": 6.86,
-     "end": 6.91
+     "start": 7.32,
+     "end": 7.37
     },
     {
      "display": "auf",
      "spoken": "auf",
      "color": null,
      "group": 0,
-     "start": 6.88,
-     "end": 7.0
+     "start": 7.34,
+     "end": 7.44
     },
     {
      "display": "muscheltal.de",
      "spoken": "muscheltal.de",
      "color": null,
      "group": 0,
-     "start": 7.0,
-     "end": 8.06
+     "start": 7.44,
+     "end": 8.38
     },
     {
      "display": "seid",
      "spoken": "seid",
      "color": null,
      "group": 0,
-     "start": 8.06,
-     "end": 8.56
+     "start": 8.38,
+     "end": 8.66
     },
     {
      "display": "ihr",
      "spoken": "ihr",
      "color": null,
      "group": 0,
-     "start": 8.56,
-     "end": 8.78
+     "start": 8.66,
+     "end": 8.86
     },
     {
      "display": "komplett",
      "spoken": "komplett",
      "color": null,
      "group": 0,
-     "start": 8.78,
-     "end": 9.48
+     "start": 8.86,
+     "end": 9.44
     },
     {
      "display": "AUSGERASTET!",
      "spoken": "AUSGERASTET!",
      "color": null,
      "group": 0,
-     "start": 9.48,
-     "end": 10.76
+     "start": 9.44,
+     "end": 10.6
     }
    ],
    "spoken": "[shouting] [ecstatic] Hütte! Hütte! Noch eine Hütte! Alle ziehen ein – auf muscheltal.de seid ihr komplett AUSGERASTET!",
    "start": 3.2,
-   "end": 10.76
+   "end": 10.6
   },
   {
    "scene": "s01",

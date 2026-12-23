@@ -6,7 +6,7 @@ HIER=os.path.dirname(os.path.abspath(__file__));PROJ=os.path.dirname(HIER);FPS=2
 sc=bpy.context.scene
 for o in list(bpy.data.objects):bpy.data.objects.remove(o)
 SHOT=sys.argv[1];F0,F1,STEP=map(int,sys.argv[2:5]);OUT=sys.argv[5];PCT=int(sys.argv[6]) if len(sys.argv)>6 else 100;SPP=int(sys.argv[7]) if len(sys.argv)>7 else 40
-import json;LEN={k:v for k,v in json.load(open(HIER+'/schnitt.json'))['neu'].items()};LEN['test']=48
+import json;LEN={k:v for k,v in json.load(open(HIER+'/schnitt.json'))['neu'].items()};LEN['test']=48;LEN['st1']=2;LEN['cl']=2;LEN['st2']=2
 n=LEN[SHOT];F1=min(F1,n-1)
 FT=bpy.data.fonts.load(PROJ+'/assets/fonts/LilitaOne.ttf');FI=bpy.data.fonts.load('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf')
 # ---------- Insel ----------
