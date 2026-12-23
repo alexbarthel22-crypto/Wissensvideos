@@ -43,17 +43,17 @@ const SERIE = [3, 5, 8, 12, 17, 23, 32];
 // bestimmter Tageszeit (Berlin) oder bei bestimmtem Wetter (Hamburg, vom Server geprüft). Nur selten gibt es zusätzlich 1–3 Muschel-Taler.
 const WETTERFANG = new Set(["regen", "sturm", "sonne"]);
 const GUETE = [30, 22, 15, 11, 8, 6, 4, 2.4, 1.2, 0.4];
-export const FISCHE = {stiefel: [0, 0, ""], sardine: [0, 0, ""], qualle: [0, 0, ""], krabbe: [1, 0, ""], seestern: [1, 0, ""], kugel: [2, 0, ""], tinte: [2, 0, "nacht"], hummer: [3, 0, ""], kompass: [3, 0, "regen"], hai: [4, 0, ""], schluessel: [4, 0, "morgen"], ring: [5, 0, ""], amphore: [5, 0, "sturm"], geist: [6, 0, "nacht"], krone: [7, 0, "morgen"], mondfisch: [8, 0, "klarnacht"], treibholz: [0, 1, ""], garnele: [0, 1, ""], seegras: [0, 1, ""], schnecke: [1, 1, ""], schwamm: [1, 1, ""], clown: [2, 1, ""], kokosnuss: [2, 1, "sonne"], okto: [3, 1, ""], koralle: [3, 1, "sonne"], anker: [4, 1, ""], auster: [4, 1, "regen"], dreizack: [5, 1, ""], muenze: [5, 1, "abend"], drache: [6, 1, "sturm"], diamant: [7, 1, "nacht"], sternfisch: [8, 1, "klarnacht"], sp_falter: [0, 2, ""], sp_pottwal: [2, 2, ""], sp_laterne: [4, 2, "nacht"], sp_kiste: [5, 2, "regen"], sp_sturmperle: [6, 2, "sturm"], wb_blatt: [0, 3, ""], wb_wurzelaal: [1, 3, ""], wb_eichel: [2, 3, ""], wb_moos: [3, 3, ""], wb_tropfen: [4, 3, "regen"], wb_sonne: [4, 3, "sonne"], wb_gluehw: [6, 3, "nacht"], wb_karpfen: [7, 3, "fest"]};
+export const FISCHE = {stiefel: [0, 0, ""], sardine: [0, 0, ""], qualle: [0, 0, ""], krabbe: [1, 0, ""], seestern: [1, 0, ""], kugel: [2, 0, ""], tinte: [2, 0, "nacht"], hummer: [3, 0, ""], kompass: [3, 0, "regen"], hai: [4, 0, ""], schluessel: [4, 0, "morgen"], ring: [5, 0, ""], amphore: [5, 0, "sturm"], geist: [6, 0, "nacht"], krone: [7, 0, "morgen"], mondfisch: [8, 0, "klarnacht"], treibholz: [0, 1, ""], garnele: [0, 1, ""], seegras: [0, 1, ""], schnecke: [1, 1, ""], schwamm: [1, 1, ""], clown: [2, 1, ""], kokosnuss: [2, 1, "sonne"], okto: [3, 1, ""], koralle: [3, 1, "sonne"], anker: [4, 1, ""], auster: [4, 1, "regen"], dreizack: [5, 1, ""], muenze: [5, 1, "abend"], drache: [6, 1, "sturm"], diamant: [7, 1, "nacht"], sternfisch: [8, 1, "klarnacht"], sp_falter: [0, 2, ""], sp_pottwal: [2, 2, ""], sp_laterne: [4, 2, "nacht"], sp_kiste: [5, 2, "regen"], sp_sturmperle: [6, 2, "sturm"], wb_blatt: [0, 3, ""], wb_wurzelaal: [1, 3, ""], wb_eichel: [2, 3, ""], wb_moos: [3, 3, ""], wb_tropfen: [4, 3, "regen"], wb_sonne: [4, 3, "sonne"], wb_gluehw: [6, 3, "nacht"], wb_karpfen: [7, 3, "fest"], vm_karpfen: [6, 0, "vollmond"], vm_rochen: [6, 1, "vollmond"], vm_qualle: [6, 2, "vollmond"], vm_forelle: [6, 3, "vollmond"]};
 // 📏 14.12.: Größen in cm für alles Lebende, das man angeln kann [min, max]. Stufe nach Zufalls-Perzentil p:
 // p < 5 % Winzling · 5–80 % Normal · 80–95 % Groß · 95–99 % Riesig · ab 99 % Rekordverdächtig. Größe = Dreiecksverteilung (Spitze bei 40 %).
-export const FGR = { wb_eichel:[1,5],schnecke:[1,12],garnele:[2,15],wb_gluehw:[2,10],sp_laterne:[3,15],krabbe:[4,20],clown:[5,14],seestern:[6,40],sp_falter:[8,22],sardine:[8,25],qualle:[5,60],schwamm:[5,50],auster:[5,30],koralle:[5,40],kugel:[10,50],wb_moos:[10,60],sternfisch:[10,80],drache:[20,45],hummer:[20,65],tinte:[15,90],wb_wurzelaal:[20,120],wb_karpfen:[30,110],okto:[30,200],hai:[40,120],mondfisch:[80,330],sp_pottwal:[300,600] };
+export const FGR = { wb_eichel:[1,5],schnecke:[1,12],garnele:[2,15],wb_gluehw:[2,10],sp_laterne:[3,15],krabbe:[4,20],clown:[5,14],seestern:[6,40],sp_falter:[8,22],sardine:[8,25],qualle:[5,60],schwamm:[5,50],auster:[5,30],koralle:[5,40],kugel:[10,50],wb_moos:[10,60],sternfisch:[10,80],drache:[20,45],hummer:[20,65],tinte:[15,90],wb_wurzelaal:[20,120],wb_karpfen:[30,110],okto:[30,200],hai:[40,120],mondfisch:[80,330],sp_pottwal:[300,600],vm_karpfen:[25,95],vm_rochen:[40,180],vm_qualle:[15,90],vm_forelle:[20,75] };
 function fischGroesse(f, p) {
   const g = FGR[f]; if (!g) return null;
   const c = 0.4, q = p < c ? Math.sqrt(p * c) : 1 - Math.sqrt((1 - p) * (1 - c)), roh = g[0] + (g[1] - g[0]) * q;
   return { cm: g[1] <= 20 ? Math.round(roh * 10) / 10 : Math.round(roh), stufe: p < 0.05 ? 0 : p < 0.8 ? 1 : p < 0.95 ? 2 : p < 0.99 ? 3 : 4 };
 }
 const zz = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
-const PRO = {}; for (const [t, i] of Object.values(FISCHE)) PRO[i + "/" + t] = (PRO[i + "/" + t] || 0) + 1;// Fänge je Insel und Güteklasse
+const PRO = {}; for (const [t, i, b] of Object.values(FISCHE)) if (b !== "vollmond") PRO[i + "/" + t] = (PRO[i + "/" + t] || 0) + 1;// Fänge je Insel und Güteklasse
 const ERKC = new Map();// letzte Erkunden-Prüfung je Person
 let WJ = { t: 0, code: 0, wind: 0 };
 async function wetterJetzt() {
@@ -61,10 +61,13 @@ async function wetterJetzt() {
   try { const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + WLAT + "&longitude=" + WLON + "&current=weather_code,wind_speed_10m&timezone=GMT&forecast_days=1"); const j = await r.json(); WJ = { t: Date.now(), code: j.current.weather_code, wind: j.current.wind_speed_10m }; } catch (e) {}
   return WJ;
 }
+// 🌕 echte Mondphase, gleiche Formel wie vorlage.html (mondAlter/vollmond)
+function vollmondJetzt(ms = Date.now()) { const S = 29.530588853, a = ((ms - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % S; return Math.abs((a < 0 ? a + S : a) - 14.765) < .75; }
 function bedingungOk(b, w, h) {
   const c = w.code, regen = (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95, klar = c <= 2, nacht = h >= 22 || h < 5;
   if (!b) return true;
   if (b === "nacht") return nacht; if (b === "morgen") return h >= 5 && h < 9; if (b === "abend") return h >= 18 && h < 22;
+  if (b === "vollmond") return (h >= 20 || h < 6) && vollmondJetzt();/* 🌕 23.12.: Vollmond-Fische */
   if (b === "fest") return festJetzt();/* 3.12.: Kronen-Karpfen nur während des Palast-Fests */
   if (b === "regen") return regen; if (b === "sturm") return c >= 95 || w.wind >= 35; if (b === "sonne") return klar && h >= 8 && h < 18; if (b === "klarnacht") return klar && nacht;
   return false;
@@ -73,7 +76,8 @@ async function fischZiehen(insel, bonus = 0) {// bonus: 🪱 Premium-Köder – 
   const w = await wetterJetzt(), h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
   const L = Object.entries(FISCHE).filter(([, [t, i, b]]) => i === insel && bedingungOk(b, w, h));
   // 24.11.: Wetter-Fänge (Regen, Sturm, Sonne) sind bei ihrem Wetter 3× so wahrscheinlich – man hat ja nur einen Versuch am Tag; Tageszeit-Fänge unverändert
-  const gw0 = (t, i, b) => GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1);
+  const vmG = L.reduce((a, [, [t, i, b]]) => b === "vollmond" ? a : a + GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1), 0) * .25;// Vollmond-Fisch: 20 % Chance
+  const gw0 = (t, i, b) => b === "vollmond" ? vmG : GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1);
   let fS = 1, fN = 1; if (bonus) { let a = 0, s0 = 0; for (const [, [t, i, b]] of L) { const g = gw0(t, i, b); s0 += g; if (t >= 2) a += g; } const q = a / s0; if (q > 0 && q < 1) { const z = Math.min(.95, q + bonus); fS = z / q; fN = (1 - z) / (1 - q); } }
   const gw = (t, i, b) => gw0(t, i, b) * (t >= 2 ? fS : fN);
   const sum = L.reduce((a, [, [t, i, b]]) => a + gw(t, i, b), 0), r = zz() * sum; let s = 0;
