@@ -5,7 +5,7 @@ from pathlib import Path
 P=Path(__file__).resolve().parent.parent;T=json.loads((P/'assets/voice/timings.json').read_text());DUR=T['duration'];C={};q=0
 for a,_,n in json.loads((P/'werkzeug/schnitt.json').read_text())['reihe']:C[a]=q/24;q+=n
 LI={l['id']:l for l in T['lines']};WO=lambda l,w:[x['start'] for x in LI[l]['words'] if w in x['display'].lower()][0]
-FA=['#e0247a','#0f9f97','#7a3ff0','#1f7fe0'];HI={'haupt-insel','voll!','kokos-hütte!','50','drei','muscheltal.de','folgst','nacht','deinem','namen!','miolone','thron','basti','kokos-turm','luana','muschel-memory!','niemand!','euch!','sieben','trainer','bizeps-bucht!','pearl','golden','meerkauf','cococare','föhn','flut!','leitung','matcha','café!','kommentaren!','folg','kokos-hütte','eigenes','haus!'}
+FA=['#e0247a','#0a7f7c','#7a3ff0','#1763c4'];HI={'haupt-insel','voll!','kokos-hütte!','50','drei','muscheltal.de','folgst','nacht','deinem','namen!','miolone','thron','basti','kokos-turm','luana','muschel-memory!','niemand!','euch!','sieben','trainer','bizeps-bucht!','pearl','golden','meerkauf','cococare','föhn','flut!','leitung','matcha','café!','kommentaren!','folg','kokos-hütte','eigenes','haus!'}
 HI2={h.strip('!,.?') for h in HI}
 G=[]
 for l in T['lines']:

@@ -1296,3 +1296,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 
 ## Video „Tag 2“ in 3D (22.12.2026, `videos/muscheltal-tag2-3d`)
 69-s-3D-Film (Version 2: Delfin-Flug, Hütten-Regen mit echten Namen, Homepage 5× erwähnt, leeres Code-Feld kurz eingeblendet). Aussagen: Spiel auf muscheltal.de gestartet, alle sind ausgerastet; Wunsch erfüllt: Gym „Bizeps-Bucht“ (@sam5961059); Jobs: @wilma.bchmn Dönerbude, @buddiesmum91 Coco Bay; Tierheim Pfotenkuss: Hunde, Katzen, Hasen, Pinguine, Capybaras, Haustier läuft mit und buddelt Muschel-Taler aus; Hinweis auf den Geheimcode im letzten Video (Code nicht genannt); Aufruf: „Hütte“ kommentieren, folgen, heute einziehen, Rangliste.
+
+## Video „Tag 3“ in 3D, Pixar-Figuren (23.12.2026, `videos/muscheltal-tag3-3d`)
+57-s-3D-Film. Aussagen: „Ich hab euch eine Insel gekauft“; Haupt-Insel voll, Neue ziehen in Kokos-Hütten; am 22.12. über 50 eingezogen; Ablauf: folgen → über Nacht wird die Hütte gebaut → auf muscheltal.de mitspielen; Golden Pearl: @_bxsti7 (Kokos-Turm) und @luana.mus1c (Muschel-Memory) haben @miolone abgelöst; 7 freie Stellen (Bizeps-Bucht 2 Trainer, Golden Pearl, Meerkauf, CocoCare, Föhn & Flut Personal, Matcha Café Leitung), Bewerbung in den Kommentaren. Schilder: @sakura_summertop, @maria_140886, @just.sophie26, @naya_15228, @lotte974, @mia.christ27, @leon67u, @sophiab3ar, @viviana.scotti, @anna.novacek. → Homepage: Werden Stellen vergeben, dort eintragen.
+**Figuren-Stil für alle weiteren 3D-Videos:** Pixar-Köpfe aus `werkzeug/kopf3d.py` (vom Nutzer freigegeben).
