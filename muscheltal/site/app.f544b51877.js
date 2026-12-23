@@ -8896,7 +8896,7 @@ const koederHab=k=>+((MK.d&&MK.d.koeder||{})[k]||0);
 /* 🎒 Meerkauf-Sachen im Inventar: [Bild, Name, Schild, Hinweis] */
 function meerBesitz(){const d=MK.d;if(!d)return[];const L=[];if(hatTicket())L.push([TICKETSVG,'Muschel-Ticket','Für immer','Gilt automatisch auf jeder Fähre']);
  for(const [k,K] of Object.entries(KOEDER)){const n=koederHab(k);if(n)L.push([K.sv,K.n,n+' Stück','Vor dem Auswerfen am Angelsteg auswählen']);}
- if(d.retter)L.push([RETTERSVG,'Serien-Retter','1 Stück','Springt von selbst ein, wenn du 1 Tag verpasst']);if(vorMax()>3)L.push([REGALSVG,'Keksregal','Für immer',vorMax()+' Plätze für dein Gebäck']);return L;}
+ if(d.retter)L.push([RETTERSVG,'Serien-Retter','1 Stück','Springt von selbst ein, wenn du 1 Tag verpasst']);/* Keksregal bewusst nicht: zeigt sich nur als 4. Gebäck-Platz */return L;}
 const meerKarte=([sv,n,sch,t])=>'<div class="sit gbk" style="--rc:#4fb0e8"><span class="srar">'+sch+'</span><div class="svw meerbild"><img alt="" src="data:image/svg+xml,'+encodeURIComponent(sv.includes('xmlns=')?sv:sv.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'))+'"></div><b class="snm">'+n+'</b><p class="gbtip">'+t+'</p></div>';
 function meerPop(){const d=MK.d;if(!d)return;const hab=hatTicket(),st=d.stand||0;try{statEv('meerkauf');}catch(e){}
  /* kompakte Liste: eine Zeile je Artikel, damit alles ohne Scrollen auf ein Handy passt */
