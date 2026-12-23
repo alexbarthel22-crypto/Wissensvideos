@@ -1537,7 +1537,7 @@ export default async (req) => {
     {// 20.12.: Event-Erfolge
       const EV = { ev_quiz: "QUIZFUCHS", ev_sunset: "SUNSETFAN", ev_yoga: "STRANDYOGI", ev_turnier: "TURNIERGAST", ev_clubnacht: "NACHTSCHW" };
       if (EV[id] && await erfGib(EV[id])) neuE.push(EV[id]);
-      if (["ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht"].every(k => stl.includes(k)) && await erfGib("EVENTPROFI")) neuE.push("EVENTPROFI");
+      if (["ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_pilates", "ev_palastfest"].every(k => stl.includes(k)) && await erfGib("EVENTPROFI")) neuE.push("EVENTPROFI");
     }
     return json({ ok: true, sticker: stl, neu: neuE });
   }
