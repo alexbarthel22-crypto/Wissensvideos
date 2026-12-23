@@ -1211,7 +1211,7 @@ export default async (req) => {
       if (nm !== "test.muschel" && await giessBande(store, nm, heute)) erfNeu.push("GIESSBANDE");
     } catch (e) {}
     const B = await buch(store, nm);
-    return json({ ok, grund: ok ? null : "heute", betrag: ok ? 4 : 0, stand: B.reduce((s, e) => s + e.a, 0) + erfNeu.reduce((t, id) => t + (ERFW_NEU[id] || 0), 0), wb: await wbInfo(store, nm), erfNeu });
+    return json({ ok, grund: ok ? null : "heute", betrag: ok ? 4 : 0, stand: B.reduce((s, e) => s + e.a, 0) /* Erfolge sind schon im Kontobuch */, wb: await wbInfo(store, nm), erfNeu });
   }
   // 🧁 Bäckerei-Ofen (3.12.)
   if (act === "ofen") {
@@ -1242,7 +1242,7 @@ export default async (req) => {
         V.splice(i, 1); await store.set(vk, JSON.stringify(V));
         const g = GEBAECK[it.s]; await setze("gebaeck", heute + "-" + Date.now() + "-" + it.s, g.p);
         const erfNeu = []; try { if (await erfGib("NASCHDEALER")) erfNeu.push("NASCHDEALER"); } catch (e) {}/* 16.12.: „Nasch-Dealer“ – erstes Gebäck auf dem Wochenmarkt verkauft */
-        const B = await buch(store, nm); return ok({ betrag: g.p, stand: B.reduce((s, e) => s + e.a, 0) + erfNeu.reduce((x, k) => x + erfTaler(k), 0), erfNeu });
+        const B = await buch(store, nm); return ok({ betrag: g.p, stand: B.reduce((s, e) => s + e.a, 0), erfNeu });
       }
       if (was === "schenken") {
         const an = String(d.an || "").toLowerCase().replace(/^@/, "");
