@@ -688,7 +688,9 @@ async function liveStand(store) {
 // die Einladung nur, wenn der Neue erst NACH dem Klick eingezogen ist, nicht sich selbst einlädt und noch nie gezählt wurde.
 // Belohnung: je +20 Muschel-Taler (seit 21.12., vorher 15; zählen nicht für die Rangliste) für den Einladenden und den Eingeladenen, Erfolg „Inselbotschafter“ in 5 Stufen: 1 · 3 · 5 · 10 · 25 Einladungen (je +10).
 const berlinTag = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ms));
-async function einladungPruefen(store, nm, kt) {
+// 23.12.: mehrere Einladungslinks möglich (kommagetrennt, neuester zuletzt) – es zählt der neueste gültige
+async function einladungPruefen(store, nm, kts) { for (const kt of String(kts || "").split(",").slice(-5).reverse()) { const v = await einladungEine(store, nm, kt); if (v) return v; } return null; }
+async function einladungEine(store, nm, kt) {
   if (!kt || !/^[0-9a-f-]{36}$/.test(kt)) return null;
   const k = JSON.parse((await store.get("x/klick/" + kt)) || "null");
   if (!k || !k.von || k.von === nm || !BEWOHNER.has(k.von)) return null;
@@ -887,7 +889,7 @@ const antwort = async (req) => {
     const c = JSON.parse((await store.get("c/" + nm)) || "{}");
     if (c.h !== (await sha(token))) return json({ ok: false, beansprucht: true });
     const nachbar = await nachbarErf(store, nm), live = await liveErf(store, nm);
-    const von = await einladungPruefen(store, nm, String(d.kt || ""));
+    const von = await einladungPruefen(store, nm, String(d.kt || "").slice(0, 400));
     return mitCookie(json({ ok: true, token, von, neu: [...(nachbar ? ["NACHBAR"] : []), ...(live ? ["LIVE"] : [])] }), nm, token);
   }
   // alle weiteren Aktionen nur mit dem Schlüssel des Besitzers

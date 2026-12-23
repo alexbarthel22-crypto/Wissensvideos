@@ -895,11 +895,53 @@ def geheim_kacheln(sauber):
             "ef": re.search(r"ERSTFOL_NAME='@?([^']*)'", v)[1].lower()}
 
 
+def einladungen_eintragen(rows):
+    """23.12.: angerechnete Einladungen (Server) automatisch als Nachbarn in insel.json eintragen – höchstens 4 je Reihe.
+    Nicht möglich, wenn der Einladende in einem Gebäude oder der goldenen Hütte wohnt: dann normale Hütte für den Freund."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://muscheltal.de/api/muscheln?einladungen=1", headers={"User-Agent": "bau"}), timeout=20) as r:
+            paare = json.load(r)["einladungen"]
+    except Exception as e:
+        return print("ACHTUNG – Einladungen konnten nicht geladen werden (Nachbarn bitte prüfen):", e)
+    insel = json.load(open(INSEL, encoding="utf-8"))
+    neu = nachbarn_ergaenzen(paare, [r["name"].lower().lstrip("@") for r in rows], insel)
+    if neu:
+        json.dump(insel, open(INSEL, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+
+def nachbarn_ergaenzen(paare, namen, insel):
+    da, wo, gold = set(namen), _gebaeude_bewohner(insel), {g["nr"] for v in insel["inseln"] for g in [v.get("gold")] if g}
+    L, neu = insel.setdefault("nachbarn", []), 0
+    kl = lambda g: [str(n).lower().lstrip("@") for n in g]
+    for von, wer, _ts in sorted(paare, key=lambda p: p[2] or 0):
+        if von not in da or wer not in da or any(von in kl(g) and wer in kl(g) for g in L):
+            continue
+        if von in wo or wer in wo or namen.index(von) + 1 in gold:
+            print(f"Einladung: @{wer} (von @{von}) – keine Nachbar-Hütte möglich (Gebäude/goldene Hütte), wohnt normal")
+            continue
+        if any(wer in kl(g) for g in L):
+            print(f"Einladung: @{wer} (von @{von}) – hat schon andere Nachbarn, bleibt dort")
+            continue
+        g = next((g for g in L if von in kl(g)), None)
+        if g is None:
+            L.append([von, wer])
+        elif len(g) < 4:
+            g.append(wer)
+        else:
+            print(f"Einladung: @{wer} (von @{von}) – Reihe voll (4 Hütten), wohnt normal")
+            continue
+        neu += 1
+        print(f"Einladung: @{wer} zieht neben @{von}")
+    return neu
+
+
 def baue(rows, out):
     insel = json.load(open(INSEL, encoding="utf-8"))
     # Nachbarn-Gruppen: wer schon eingezogen ist, wohnt sofort zusammen; Fehlende kommen beim Einzug dazu (Gruppe ab 2 Anwesenden aktiv)
     _da = {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}
     insel["nachbarn"] = [g2 for g2 in ([n for n in g if str(n).lower().lstrip("@") in _da] for g in (insel.get("nachbarn") or [])) if len(g2) >= 2]
+    insel["nachbarn"] = [t for g in insel["nachbarn"] for t in (g[i:i + 4] for i in range(0, len(g), 4)) if len(t) >= 2]  # eine Reihe hat 4 Hütten
     # Jobs für die Server-Funktion der Taler-Konten (Job-Zuschlag beim Login-Bonus)
     lib = os.path.join(HIER, "netlify", "lib")
     os.makedirs(lib, exist_ok=True)
@@ -1118,6 +1160,7 @@ def main():
         print("Ausgeschlossen (entfernt):", ", ".join("@" + n for n in raus))
     if a.liste:
         importiere_liste(a.liste, rows)
+        einladungen_eintragen(rows)
     if a.imp:
         importiere(a.imp, rows)
         speichere_csv(rows)
