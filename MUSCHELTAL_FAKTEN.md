@@ -1356,3 +1356,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **23.12.: Statistik-Fix:** Einzeln gekaufte 💎-Gegenstände (z. B. Polarlicht-Krone) wurden nur in der Summe gezählt, aber keinem Gegenstand zugeordnet (Schlüssel falsch zerlegt) – gilt auch rückwirkend.
 - **23.12.: Leg-Day zeigt Fortschritt in km** (eigene Erfolge antippen → act `fortschritt`, k MARATHON); Ziel jetzt genau 42 km (vorher 42,195).
 - **23.12.: Fußzeile auf allen Unterseiten wie auf der Startseite** (bau.py `FUSS`; bei Änderungen an `$("foot")` in vorlage.html mitziehen); Lupe dort führt zu `./#foot`.
+- **23.12.: Muschelpalast komplett im feinen Zeichenstil** (Palast, Türme, Seitenflügel, Krone, Perle, Brunnen, Löwen, Wachen; Helfer `palPerlmutt`, `palSims`, `palFugen`, `palFenster`, `palSaeule` …). Maße und Ebenen unverändert; beim Zoomen wird das letzte Bild skaliert weiterverwendet (palDraw).
