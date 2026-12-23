@@ -19,7 +19,7 @@ export const PAKETE = {
 };
 // alte Mengen (vor dem 20.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
 export const PAKETE_ALT = { p150: 100, p250: 160, p450: 280, p800: 480, p1100: 630, p1750: 1000, start: 300 };
-// 🎓 Schüler- & Studentenrabatt (22.12.): 10 % auf alle Echtgeld-Preise, freigeschaltet per Knopf im Shop
+// 🎉 Follower-Rabatt (22.12.): 10 % auf alle Echtgeld-Preise, freigeschaltet per Knopf im Shop
 export const nachlass = (cent) => Math.round(cent * .9);
 const SEITE = "https://muscheltal.de";
 const API = () => process.env.STRIPE_API_BASE || "https://api.stripe.com";
