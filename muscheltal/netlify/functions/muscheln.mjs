@@ -749,6 +749,12 @@ async function einladungName(store, nm, v) {
   if (SEIT[nm] < berlinTag(Date.now() - 14 * 864e5) || SEIT[von] > SEIT[nm]) return null;
   if (await store.get("x/eingeladen/" + nm)) return null;
   if ((JSON.parse((await store.get("x/eingeladen/" + von)) || "{}")).von === nm) return null;
+  // Abgleich mit dem Link: Es muss eine noch nicht verbrauchte Öffnung genau dieses Einladungslinks geben (höchstens 14 Tage alt, nicht erst nach dem Einzug) – jede zählt nur einmal
+  const K = await liste(store, "x/klick/"), P = [];
+  for (let i = 0; i < K.length; i += 100) P.push(...await Promise.all(K.slice(i, i + 100).map(async q => [q, JSON.parse((await store.get(q)) || "null")])));
+  const T = P.filter(([, k]) => k && k.von === von && !k.fuer && Date.now() - k.ts < 14 * 864e5 && berlinTag(k.ts) <= SEIT[nm]).sort((a, b) => a[1].ts - b[1].ts)[0];
+  if (!T) return null;
+  await store.set(T[0], JSON.stringify({ ...T[1], fuer: nm }));
   return einladungGut(store, nm, von);
 }
 async function einladungEine(store, nm, kt) {
@@ -757,6 +763,7 @@ async function einladungEine(store, nm, kt) {
   if (!k || !k.von || k.von === nm || !BEWOHNER.has(k.von)) return null;
   if (!SEIT || !SEIT[nm] || SEIT[nm] < berlinTag(k.ts)) return null;// war schon vor dem Klick Bewohner
   if (await store.get("x/eingeladen/" + nm)) return null;
+  await store.set("x/klick/" + kt, JSON.stringify({ ...k, fuer: k.fuer || nm }));// verbraucht: kann nicht mehr über das Namensfeld genutzt werden
   return einladungGut(store, nm, k.von);
 }
 const EINL_NAMEN = new Set(Object.entries(EINGELADEN_VON).flat());
