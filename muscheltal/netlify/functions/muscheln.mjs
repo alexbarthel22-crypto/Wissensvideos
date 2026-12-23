@@ -154,7 +154,7 @@ async function wbInfo(store, nm) {
 }
 // 🧁 Bäckerei-Ofen (3.12.): kostenlos backen, Vorratskammer (3 Plätze, im Inventar), verschenken (Paket vor der Hütte), mittwochs 6–12 Uhr verkaufen
 const GEBAECK = { muffin: { n: "Muffin", h: 2, p: 2 }, kuchen: { n: "Muschelkuchen", h: 4, p: 5 }, torte: { n: "Torte", h: 8, p: 10 } };
-const PAKET_MAX = 5, vorratMax = async (st, nm) => (await liste(st, "b/" + nm + "/regal/")).length ? 5 : 3;// 🍪 5 Plätze mit Keksregal (Meerkauf)
+const PAKET_MAX = 5, vorratMax = async (st, nm) => (await liste(st, "b/" + nm + "/regal/")).length ? 4 : 3;// 🍪 4 Plätze mit Keksregal (Meerkauf)
 const marktOffen = () => { if (process.env.MARKT_TEST) return true; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value])); return p.weekday === "Wed" && +p.hour >= 6 && +p.hour < 12; };
 const jget = async (st, k, def) => { try { const v = await st.get(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
 async function ofenInfo(store, nm, melden) {
@@ -882,7 +882,7 @@ export default async (req) => {
     const treue = Math.min(5, Math.floor(lauf / 7));
     const zuletzt = [heute, gestern(heute), gestern(gestern(heute))];
     const zurueck = !h && !g && !g2 && L.length && !B.some(e => e.art === "zurueck" && zuletzt.some(t => e.id.startsWith(t))) ? 10 : 0;// 🤗 22.12.: mindestens 2 ganze Tage weg → +10 Willkommen-zurück
-    return { tag: t, abgeholt: !!h, betrag: SERIE[t - 1], treue, job: J, zurueck, retter, gerettet };
+    return { tag: t, abgeholt: !!h, betrag: SERIE[t - 1], treue, job: J, zurueck, retter, gerettet, tage };
   };
 
   if (act === "starterLohn") {
@@ -1550,6 +1550,21 @@ export default async (req) => {
     await store.set("x/koeder/" + nm + "/" + k, String(n + 1));
     return json({ ok: true, stand: stand - K.preis, koeder: await koederAlle(store, nm) });
   }
+  if (act === "fortschritt") {// 📊 23.12.: genauer Zählerstand eines Stufen-Erfolgs, nur für das eigene Konto (Seite „Alle Erfolge“) – gleiche Zählweise wie bei der Vergabe
+    const G = String(d.k || ""), viele = async p => (await liste(store, p)).length;
+    const F = {
+      PATE: () => viele("x/pate/" + nm + "/"), STARTHILFE: () => viele("x/starthilfe-von/" + nm + "/"), BOTSCHAFTER: () => viele("b/" + nm + "/einladung/"),
+      GIESSER: () => viele("x/giesstage/" + nm + "/"), GEBBOTE: () => viele("x/paketlog/" + nm + "/"), BAECKER: () => viele("x/gebacken/" + nm + "/"),
+      GYMRAT: async () => new Set((await buch(store, nm)).filter(e => e.art === "shake").map(e => e.id.slice(0, 10))).size,
+      SHOPPER: async () => Math.max(0, -(await buch(store, nm)).filter(e => e.art === "kauf").reduce((s, e) => s + e.a, 0)),
+      AUFG: async () => (await buch(store, nm)).filter(e => e.art === "quest").length,
+      BUMMLER: async () => { const W = new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k)))); return [...W].filter(x => x && INSEL[x] != null && INSEL[nm] != null && INSEL[x] !== INSEL[nm]).length; },
+      TAG: async () => { const s = await serie(await buch(store, nm)), T = s.tage; let n = 0, t = T.has(heute) ? heute : gestern(heute); while ((T.has(t) || s.gerettet.has(t)) && n < 400) { if (T.has(t)) n++; t = gestern(t); } return n; },
+    };
+    if (!Object.hasOwn(F, G)) return json({ ok: false });
+    const hat = [...new Set((await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2]))].filter(k => new RegExp("^" + G + "\\d+$").test(k));
+    return json({ ok: true, n: await F[G](), hat });
+  }
   if (act === "retter") {// 🛟 23.12.: Serien-Retter, 15 Muschel-Taler, höchstens 1 auf Vorrat
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (Number((await store.get("x/retter/" + nm)) || 0) > 0) return json({ ok: false, grund: "voll", stand, retter: 1 });
@@ -1558,7 +1573,7 @@ export default async (req) => {
     await store.set("x/retter/" + nm, "1");
     return json({ ok: true, stand: stand - 15, retter: 1 });
   }
-  if (act === "regal") {// 🍪 23.12.: Keksregal, einmalig 40 Muschel-Taler: Vorratskammer 5 statt 3 Plätze
+  if (act === "regal") {// 🍪 23.12.: Keksregal, einmalig 40 Muschel-Taler: Vorratskammer 4 statt 3 Plätze
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (B.some(e => e.art === "regal")) return json({ ok: false, grund: "schon", stand });
     if (stand < 40) return json({ ok: false, grund: "geld", stand });
