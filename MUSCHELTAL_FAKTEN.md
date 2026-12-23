@@ -972,7 +972,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **Dunkle Neon-Fassung (12.12., `videos/muscheltal-story-tester-neon/`, 9 s, v3 großes Layout):** „⚠️ DRINGEND · SPIEL-TESTER GESUCHT · Entdecke das Browser-Spiel vor allen anderen! 🎮“ · links Handy mit echter Spielszene (muscheltal.de), rechts große Karte „🏆 EXKLUSIVER ERFOLG – nur zum Start, danach NIE wieder!“ · unten groß „💬 Schreib mir privat: Ich will testen“.
 - **Animierte Fassung (12.12., `videos/muscheltal-story-testen/`, 9 s, ohne Sprecher):** „TESTER GESUCHT!“ · „🎮 fürs Browser-Spiel“ · Handy mit echter Spielszene · „💬 Schreib mir privat: Ich will testen“ · „🤫 Geheimer Erfolg für alle Tester“ · oben roter Stempel „🚨 LETZTER TEST VOR DEM START!“, unten „⏰ Schnell melden – nur noch kurz!“. Möglichst wenig Text (Nutzerwunsch).
 - Aussagen: „🚨 LETZTER TEST! Tester gesucht!“ – bevor Muschel-Tal bei 1.000 Bewohnern online geht, wird ein letztes Mal getestet. Mitmachen: privat „Ich will testen“ an @muscheltal schreiben. **Bonus: ein geheimer Erfolg nur für Tester, für immer im Muschelpass.**
-- ⚠️ **Homepage:** Diesen Tester-Erfolg gibt es noch NICHT im Spiel – muss vor/zum Test eingebaut werden (geheim, vom Server an die Tester-Namen vergeben, bleibt dauerhaft – auch bei späteren Resets).
+- ⚠️ **Homepage:** Tester-Erfolg ist eingebaut und verteilt (erledigt, 23.12.).
 
 ## Story-Serie „Shelly zieht ein“ – Teil 1 (12.12.)
 - Fiktive Cartoon-Geschichte: Shelly folgt, bekommt Hütte Nr. 938, aber auf dem Schild steht „@carla.e45“; drinnen geht Licht an, eine Gestalt erscheint. Cliffhanger.
@@ -1402,3 +1402,4 @@ Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließ
 ## Video „LIVE: Schreib bloß nicht Haus!“ mit Cappy (23.12.2026, `videos/muscheltal-live-haus/`)
 20 s, nur während des Streams posten. Aussage: Cappy ist gerade LIVE, alle schreiben „Haus“, jedes Mal kracht eins auf die Insel; Aufruf: rechts aufs Profilbild tippen, „auf gar keinen Fall Haus schreiben“ (umgekehrte Psychologie, im LIVE baut „Haus“ wirklich ein Haus).
 - **23.12.:** @enes.demircan32 eingezogen (Kokos-Küste). @buddiesmum91 wechselt von Team Coco Bay zur Leitung Föhn & Flut; Coco Bay sucht wieder 1 Person fürs Team (`stellen_soll`).
+- **23.12.: Erfolg im Muschelpass antippen** → `erfolge.html?name=…&erfolg=KEY` (eigener Pass ohne name): Bereich klappt auf, Erklärung öffnet sich; Stufen → Kachel der Reihe; geheime verraten bei anderen nur „selbst herausfinden“; Abzeichen (Gründer, Tester …) mit Text. Tester-Erfolg ist seit dem Spielstart verteilt – alle Tester haben ihn (Alex, 23.12.), nichts mehr offen.

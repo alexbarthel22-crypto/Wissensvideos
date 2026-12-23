@@ -419,6 +419,15 @@ function hilfLink(inh){let n='';try{n=String((JSON.parse(localStorage.getItem('m
 /* 23.12.: Menüs einklappbar; Zähler „geschafft/gesamt“; geöffnete Menüs merkt sich der Browser für diesen Besuch */
 function grpZahl(){const an=document.querySelector('.grid .e.hab,.grid .e.nein');document.querySelectorAll('.grp').forEach(d=>{const L=[...d.querySelectorAll('.grid .e:not(.plan)')],b=d.querySelector('.gz');if(b.dataset.q)return;b.textContent=d.querySelector('.kat')?(an?L.filter(e=>e.classList.contains('hab')).length+'/'+L.length:String(L.length)):L.length?String(L.length):'';});}
 (()=>{let O=[];try{O=JSON.parse(sessionStorage.getItem('mt-erfgrp')||'[]');}catch(e){}const G=[...document.querySelectorAll('.grp')];G.forEach((d,i)=>{if(O.includes(i))d.open=true;d.addEventListener('toggle',()=>{try{sessionStorage.setItem('mt-erfgrp',JSON.stringify(G.map((x,j)=>x.open?j:-1).filter(j=>j>=0)));}catch(e){}if(d.open)window.dispatchEvent(new Event('resize'));});});grpZahl();})();
+/* 23.12.: Erfolg im Muschelpass angetippt (?erfolg=…) → Bereich aufklappen, Kachel zeigen, Erklärung öffnen; geheime verraten bei anderen nichts */
+(()=>{const k=(new URLSearchParams(location.search).get('erfolg')||'').toUpperCase();if(!/^[A-Z]+\d*$/.test(k))return;
+ const P=[...document.querySelectorAll('.grid .e .pct')],b=k.replace(/\d+$/,''),pc=P.find(x=>x.dataset.k===k)||P.find(x=>x.dataset.k.replace(/\d+$/,'')===b);
+ let el=pc&&pc.closest('.e');const G=[...document.querySelectorAll('.grp')],auf=g=>G.forEach(d=>{d.open=d===g;});
+ const hin=()=>{if(el&&el.isConnected)el.scrollIntoView({block:'center'});};
+ if(el){auf(el.closest('.grp'));el.click();hin();setTimeout(hin,900);return;}
+ const g=GEH.g.find(x=>x[0]===k),z=g||GEH.a.find(x=>x[0]===k);if(!z)return;if(g)auf(document.getElementById('gehg').closest('.grp'));
+ el=document.createElement('div');el.innerHTML='<div class="ic"><img class="med" alt="" src="'+z[3]+'"></div><h2></h2><p></p><span class="pct" data-k="'+k+'"></span>';el.querySelector('h2').textContent=z[1];el.querySelector('p').textContent=g&&(QN||!CN)?'🔒 Geheimer Erfolg. Wie man ihn bekommt, musst du selbst herausfinden.':z[2];kachelTipp(el);el.onclick();
+ if(g)document.getElementById('gehg').closest('.grp').scrollIntoView({block:'start'});})();
 (()=>{const fit=()=>{document.querySelectorAll('.grid .e h2').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const lh=()=>parseFloat(getComputedStyle(h).lineHeight)||f*1.12;
  for(let i=0;i<12&&(h.scrollWidth>h.clientWidth+.5||h.getBoundingClientRect().height>lh()*2+1);i++){f-=.5;h.style.fontSize=f+'px';}});};
  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
