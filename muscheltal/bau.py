@@ -95,6 +95,13 @@ def entferne_ausgezogene(namen):
     insel = json.load(open(INSEL, encoding="utf-8"))
     jobs = insel.get("jobs") or {}
     verloren = [(n, jobs[n]) for n in list(jobs) if n.lower().lstrip("@") in namen]
+    # 23.12.: Freie Jobs durch Auszug automatisch ausschreiben: merken, wie viele Leute die Rolle dort vorher hatte.
+    # offene_stellen() zeigt die Stelle auf der Berufe-Seite, bis wieder so viele da sind (Ämter und befristete Jobs nicht).
+    for n, j in verloren:
+        if len(j) == 2 and j[1] != "Muschelpalast":
+            soll = insel.setdefault("stellen_soll", {}).setdefault(j[1], {})
+            for k in {v[0] for v in jobs.values() if v and v[1] == j[1]}:  # alle Rollen dort: rückt jemand zur Leitung auf, fehlt danach im Team einer
+                soll[k] = max(soll.get(k, 0), sum(1 for v in jobs.values() if v and v[0] == k and v[1] == j[1]))
     for n, j in verloren:
         del jobs[n]
     nachfolge = []
@@ -354,7 +361,17 @@ def inselgrenzen(sauber, insel, mit_huette=None):
     return grenzen
 
 
+_INSEL_CACHE = {}
+
+
 def insel_je(sauber, insel):
+    """Einmal je Build berechnen: später ist die Platz-Spalte umgewandelt, dann würde die Insel nur nach Nummer geraten."""
+    if id(sauber) not in _INSEL_CACHE:
+        _INSEL_CACHE[id(sauber)] = _insel_je(sauber, insel)
+    return _INSEL_CACHE[id(sauber)]
+
+
+def _insel_je(sauber, insel):
     """Insel-Index je Einwohner (nach Einwohner-Nr. und Inselgrenzen) – plus Nachbarn-Wünsche (insel.json → nachbarn):
     Ist von einem Paar nur einer auf der Haupt-Insel, zieht der andere dazu; dafür zieht der zuletzt auf die
     Haupt-Insel Gekommene (höchste Nr. dort, ohne Gebäude-Bewohner) auf die Insel des Nachziehenden."""
@@ -376,36 +393,32 @@ def insel_je(sauber, insel):
     idx = {r[0].lower().lstrip("@"): j for j, r in enumerate(sauber)}
     paare = [[idx.get(n.lower().lstrip("@")) for n in paar] for paar in (insel.get("nachbarn") or [])]
     geschuetzt = {j for pa in paare for j in pa if j is not None}
-    for gruppe in paare:  # Paare oder Gruppen (3–4): wohnt einer auf der Haupt-Insel, ziehen alle anderen dazu
-        if any(j is None for j in gruppe) or len({isl[j] for j in gruppe}) == 1 or not any(isl[j] == 0 for j in gruppe):
-            continue
-        for k in [j for j in gruppe if isl[j] != 0]:
-            kand = [j for j in range(len(sauber)) if isl[j] == 0 and j not in geschuetzt and j not in mit and sauber[j][0].lower().lstrip("@") not in wo]
-            if not kand:
-                break
-            letzter = max(kand)
-            isl[letzter], isl[k] = isl[k], 0
-            print(f"Nachbarn: @{sauber[k][0].lstrip('@')} zieht auf die Haupt-Insel, @{sauber[letzter][0].lstrip('@')} zieht dafür um")
-    # Wer einen Job auf der Kokos-Küste hat, muss auch dort wohnen: tauscht mit dem/der Ersten (niedrigste Nr.) auf Kokos,
-    # der/die dort keinen Job hat und keinen Nachbarn-Wunsch → zieht dafür auf die Insel des Arbeiters
-    # 22.12.: Umzugswunsch (insel.json „umzug_haupt“) – bekommt die nächste freie Hütte der Haupt-Insel, auch mit Kokos-Job (pendelt dann)
+    # 23.12.: Wer auf der Kokos-Küste arbeitet, zieht nicht zu Nachbarn auf die Haupt-Insel (sonst tauscht jedes Bauen zwei
+    # Unbeteiligte hin und her); wer per Umzugswunsch auf der Haupt-Insel wohnt, wird dort nie verdrängt
     wunsch = {n.lower().lstrip("@") for n in insel.get("umzug_haupt", [])}
     kj = _kokos_jobs(insel) - wunsch
-    for k in [j for j, r in enumerate(sauber) if r[0].lower().lstrip("@") in kj and isl[j] != 1 and r[0].lower().lstrip("@") not in wo]:
-        kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit
-                and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
-        if not kand:
-            break
-        erster = min(kand)
-        isl[erster], isl[k] = isl[k], 1
-        print(f"Kokos-Job: @{sauber[k][0].lstrip('@')} zieht auf die Kokos-Küste, @{sauber[erster][0].lstrip('@')} zieht dafür um")
-    # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten auf die Kokos-Küste
-    # gezogen sind (niedrigste Einwohner-Nr. dort; ohne Kokos-Job, Gebäude-Bewohner und Nachbarn-Paare)
+    # 23.12. (Alex, feste Regel): Niemand zieht wegen eines Jobs um und niemand wird auf die Kokos-Küste verdrängt – wer auf einer
+    # anderen Insel arbeitet, pendelt. Nachbarschaften werden nie aufgelöst, außer Alex sagt es ausdrücklich.
     h = insel["inseln"][0]
     gold0 = (h.get("gold") or {}).get("nr")
     def huette0(j):
         return isl[j] == 0 and not (sauber[j][0].lower().lstrip("@") in wo and j not in mit) and j + 1 != gold0
-    frei = h["plaetze"] - len({g for g in (h.get("gesperrt") or []) if g < h["plaetze"]}) - sum(1 for j in range(len(sauber)) if huette0(j))
+    def freie0():
+        return h["plaetze"] - len({g for g in (h.get("gesperrt") or []) if g < h["plaetze"]}) - sum(1 for j in range(len(sauber)) if huette0(j))
+    for gruppe in paare:  # neuer Nachbarn-Wunsch: zieht nur in eine FREIE Hütte der Haupt-Insel, nie im Tausch gegen andere
+        if any(j is None for j in gruppe) or len({isl[j] for j in gruppe}) == 1 or not any(isl[j] == 0 for j in gruppe):
+            continue
+        for k in [j for j in gruppe if isl[j] != 0 and sauber[j][0].lower().lstrip("@") not in kj]:
+            if freie0() < 1:
+                break
+            isl[k] = 0
+            print(f"Nachbarn: @{sauber[k][0].lstrip('@')} zieht in eine freie Hütte auf der Haupt-Insel")
+    getrennt = [" + ".join("@" + sauber[j][0].lstrip("@") for j in g) for g in paare if all(j is not None for j in g) and len({isl[j] for j in g}) > 1]
+    if getrennt:
+        print("Hinweis – Nachbarn auf verschiedenen Inseln: " + "; ".join(getrennt))
+    # 7.12.: Haupt-Insel immer voll – frei gewordene Hütten (Auszüge) bekommen die, die am frühesten auf die Kokos-Küste
+    # gezogen sind (niedrigste Einwohner-Nr. dort; ohne Kokos-Job, Gebäude-Bewohner und Nachbarn-Paare)
+    frei = freie0()
     gold1 = (insel["inseln"][1].get("gold") or {}).get("nr")
     kand = [j for j in range(len(sauber)) if isl[j] == 1 and j not in geschuetzt and j not in mit and j + 1 != gold1
             and sauber[j][0].lower().lstrip("@") not in wo and sauber[j][0].lower().lstrip("@") not in kj]
@@ -683,6 +696,11 @@ def schnell(out):
 const h=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)pre(u.pathname);};
 addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,{passive:true});addEventListener('touchstart',h,{passive:true});
 const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&(r.pathname==='/'||r.pathname.endsWith('/index.html'))&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();</script>"""
+    # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe führt zur Lupe unten auf der Startseite
+    lupe = re.search(r"const LUPE_SVG='(.*?)';", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1)
+    FUSS = ('<footer class="ft"><a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok<a class="ftl" href="./#foot" aria-label="Lupe">' + lupe + '</a>'
+            '<div class="legal-fuss"><a href="regeln.html">📜 Regeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></div></footer>'
+            '<style>footer.ft{padding:30px 16px 14px;margin:0;text-align:center;color:#7a5a45;font-size:14px;font-weight:600;line-height:1.5;background:none;border:0}footer.ft a{color:#7a5a45;font-weight:600;text-decoration:underline}footer.ft .ftl{display:block;margin:16px auto 0;width:30px;height:30px;opacity:.28;animation:lupeblink 6s ease-in-out infinite}footer.ft .ftl svg{width:100%;height:100%;display:block}footer.ft .legal-fuss{font-size:13px;margin-top:8px;opacity:.8}@keyframes lupeblink{0%,84%,100%{opacity:.28;filter:none;transform:none}90%{opacity:1;filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #ffb000);transform:scale(1.15) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){footer.ft .ftl{animation:none}}</style>')
     for name in ["index.html"] + unter:
         f = os.path.join(out, name)
         if not os.path.exists(f):
@@ -695,7 +713,7 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
         if name != "index.html" and "/api/stat" not in t:  # Unterseiten zählen als eigener Besuch (Neuladen nicht)
             t = t.replace("</body>", STAT_UNTER.replace("@SEITE@", name[:-5]) + "</body>", 1)
         if name != "index.html" and 'class="legal-fuss"' not in t:  # Impressum/Datenschutz von jeder Seite erreichbar
-            t = t.replace("</body>", '<p class="legal-fuss" style="text-align:center;font:700 13px/1.4 system-ui,sans-serif;margin:24px 0 30px;opacity:.75"><a href="impressum.html" style="color:inherit">Impressum</a> · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="agb.html" style="color:inherit">AGB</a></p></body>', 1)
+            t = t.replace("</body>", FUSS + "</body>", 1)
         open(f, "w", encoding="utf-8").write(t)
 
 # Anonyme Besuchs-Statistik für Unterseiten (wie auf der Startseite: zufällige Nummer nur im Arbeitsspeicher, zählt ab 3 s sichtbar)
@@ -737,8 +755,31 @@ def fest_pruefen(insel):
 
 
 # Orte mit offener Stelle (Berufe-Seite + Hinweis im Insel-Infos-Menü); Stelle besetzt -> Eintrag löschen
-SUCHT_ORTE = {"Bizeps-Bucht": "2 Trainer gesucht", "Meerkauf": "Personal gesucht",
-              "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht", "Matcha Café": "Leitung gesucht"}
+SUCHT_ORTE = {"Bizeps-Bucht": "1 Trainer gesucht", "Meerkauf": "Personal gesucht",
+              "CocoCare": "Personal gesucht", "Föhn & Flut": "Personal gesucht", "Golden Pearl": "Personal gesucht"}
+
+
+def offene_stellen(insel):
+    """Ort -> (Text, Anzahl): feste Ausschreibungen (SUCHT_ORTE) + durch Auszug frei gewordene Jobs (insel.json „stellen_soll“).
+    Sobald die Rolle dort wieder besetzt ist, verschwindet die Ausschreibung von selbst."""
+    da = {}
+    for v in (insel.get("jobs") or {}).values():
+        if v:
+            da[(v[1], v[0])] = da.get((v[1], v[0]), 0) + 1
+    aus = {o: (t, int(t.split()[0]) if t[0].isdigit() else 1) for o, t in SUCHT_ORTE.items()}
+    for ort, rollen in (insel.get("stellen_soll") or {}).items():
+        fehlt = {k: n - da.get((ort, k), 0) for k, n in rollen.items() if n > da.get((ort, k), 0)}
+        if not fehlt:
+            continue
+        name = lambda k, n: ("Personal" if n == 1 else f"{n} fürs Team") if k == "Team" else (k if n == 1 else f"{n}× {k}")
+        fest, zahl = aus.get(ort, ("", 0))
+        teile = [name(k, n) for k, n in sorted(fehlt.items(), key=lambda x: x[0] == "Team")]
+        if fest and fest[: -len(" gesucht")] not in teile:
+            teile.append(fest[: -len(" gesucht")])
+        else:
+            zahl = 0
+        aus[ort] = (" und ".join(teile) + " gesucht", zahl + sum(fehlt.values()))
+    return aus
 
 
 def berufe(sauber, insel, out):
@@ -766,6 +807,8 @@ def berufe(sauber, insel, out):
     emo.setdefault("Café Miau", "🐱")
     emo.setdefault("Game Lagoon", "🎮")
     emo.setdefault("Strand", "🛟")
+    for o, e in (("Föhn & Flut", "✂️"), ("Matcha Café", "🍵"), ("Golden Pearl", "💎"), ("Hotel Sandkorn", "🏨")):
+        emo.setdefault(o, e)
     import datetime as _dt
     try:
         from zoneinfo import ZoneInfo
@@ -777,14 +820,14 @@ def berufe(sauber, insel, out):
         beruf, ort, bis = (list(job) + [None])[:3]
         if n.lower() in nr and bis_ok(bis):
             orte.setdefault("Muschelpalast" if beruf in ("Bürgermeisterin", "Bürgermeister", "Bürgermeister/in", "Palast-Leitung") else ort, []).append((beruf, n, bis))  # Ämter immer ganz oben (Palast)
-    for o in SUCHT_ORTE:
+    SUCHT = {o: t for o, (t, _) in offene_stellen(insel).items()}
+    for o in SUCHT:
         orte.setdefault(o, [])  # offene Stellen auch zeigen, wenn dort noch niemand arbeitet
     rang = {"Bürgermeisterin": 0, "Bürgermeister": 0, "Bürgermeister/in": 0, "Leitung": 1, "Palast-Leitung": 1}
     KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Golden Pearl", "Bizeps-Bucht"}
     INSELN = [("Haupt-Insel", "🏝️"), ("Kokos-Küste", "🥥"), ("Sunken Pearl", "🫧"), ("Weltenbaum-Insel", "🌳")]
     insel_von = lambda o: "Kokos-Küste" if o in KOKOS_ORTE else "Sunken Pearl" if o == "Sunken Pearl" else "Haupt-Insel"
     # 20.12.: „Personal gesucht“-Zeile (Tippen zeigt den Hinweis zum Melden auf TikTok)
-    SUCHT = SUCHT_ORTE
     def sucht_zeile(ort):
         t = SUCHT.get(ort)
         if not t:
@@ -849,11 +892,11 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 </main>
 <script>/* Jobs mit Ablaufdatum: nach dem letzten Tag automatisch ausblenden */
 (()=>{let h;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));h=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;}catch(e){h=new Date().toISOString().slice(0,16);}
-document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=(b.length>10?b:b+'T24:00'))a.remove();});document.querySelectorAll('section').forEach(s=>{if(!s.querySelector('.p'))s.remove();});})();</script>
+document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=(b.length>10?b:b+'T24:00'))a.remove();});document.querySelectorAll('section').forEach(s=>{if(!s.querySelector('.p,.sps'))s.remove();});})();</script>
 <script>/* Suche: Berufe, Orte und Mitarbeiter (ohne @, Groß-/Kleinschreibung egal) */
 (()=>{const i=document.getElementById('bs'),x=document.getElementById('bx'),l=document.getElementById('bl');
  const f=()=>{const q=i.value.trim().toLowerCase().replace(/^@/,''),bj=document.getElementById('bj'),nur=!!(bj&&bj.classList.contains('on'));x.hidden=!q;let n=0;
-  document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.querySelectorAll('.sps').forEach(e=>{const h=!!q&&!ortTreffer;e.hidden=h;if(h&&e.nextElementSibling)e.nextElementSibling.hidden=true;});if(nur&&!s.querySelector('.sps')){s.hidden=true;return;}s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q||nur)g.open=k;});l.hidden=n>0;};
+  document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.querySelectorAll('.sps').forEach(e=>{const h=!!q&&!ortTreffer;e.hidden=h;if(!h)k++;if(h&&e.nextElementSibling)e.nextElementSibling.hidden=true;});if(nur&&!s.querySelector('.sps')){s.hidden=true;return;}s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q||nur)g.open=k;});l.hidden=n>0;};
  document.addEventListener('click',e=>{const t=e.target.closest('.sps');if(t){const h=t.nextElementSibling;if(h)h.hidden=!h.hidden;}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sps')){e.preventDefault();e.target.click();}});i.addEventListener('input',f);{const bj=document.getElementById('bj');if(bj)bj.onclick=()=>{const on=bj.classList.toggle('on');bj.setAttribute('aria-pressed',on?'true':'false');f();};}x.onclick=()=>{i.value='';f();i.focus();};})();</script>
 </body>
 </html>
@@ -1044,7 +1087,7 @@ def baue(rows, out):
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*__DATEN__*/null", js)
-    html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(int(t.split()[0]) if t[0].isdigit() else 1 for t in SUCHT_ORTE.values())} Stellen offen</em>" if SUCHT_ORTE else ""))
+    html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
     html = html.replace("/*ERFART*/{}", json.dumps(ERFART, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(out, exist_ok=True)
@@ -1098,6 +1141,7 @@ def baue(rows, out):
                 _z = iter(range(999))
                 txt = re.sub(r'(<div class="ic[^"]*">)(<svg.*?</svg>)', lambda m: m[1] + fein(m[2], f"e{next(_z)}_"), txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
+                txt = re.sub(r"<span>\d+ Erfolge</span>", lambda m: f"<span>{len(set(re.findall(r'<span class=.pct. data-k=.([A-Z0-9]+)', txt)))} Erfolge</span>", txt)  # Anzahl oben zählt sich selbst
                 txt = (txt.replace("/*BEW*/[]", json.dumps([r[0].lower().lstrip("@") for r in sauber], ensure_ascii=False))
                        .replace("/*GRUEND*/0", str(sum(1 for r in sauber if r[4])))
                        .replace("/*GEH*/{}", json.dumps(geheim_kacheln(sauber), ensure_ascii=False))
@@ -1138,6 +1182,21 @@ def baue(rows, out):
     print(f"Fertig: {len(sauber)} Einwohner -> {os.path.join(out, 'index.html')}")
 
 
+def icons_einbauen(ziel):
+    """23.12.: Seiten-Icon (icons/, gezeichnet in icons/icon.py) auf jeder Seite – Tab, Lesezeichen, Startbildschirm."""
+    for f in ("favicon.ico", "favicon.svg", "favicon-32.png", "favicon-96.png", "apple-touch-icon.png"):
+        with open(os.path.join(HIER, "icons", f), "rb") as q, open(os.path.join(ziel, f), "wb") as z:
+            z.write(q.read())
+    link = ('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">'
+            '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">')
+    for f in os.listdir(ziel):
+        if f.endswith(".html"):
+            p = os.path.join(ziel, f)
+            t = open(p, encoding="utf-8").read()
+            if 'href="/favicon.ico"' not in t:
+                open(p, "w", encoding="utf-8").write(t.replace("</title>", "</title>\n" + link, 1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--import", dest="imp", help="TikTok-Datenexport (JSON)")
@@ -1169,6 +1228,7 @@ def main():
     sn = {s["name"].lower().lstrip("@") for s in json.load(open(INSEL, encoding="utf-8")).get("sonder_bewohner") or []}
     rows[:] = [r for r in rows if r["name"].lower().lstrip("@") not in sn]
     baue(rows, a.out)
+    icons_einbauen(a.out)
     if os.path.abspath(a.out) == os.path.join(HIER, "site"):
         speichere_csv(rows)  # Häuser (platz) und Auszüge merken
 

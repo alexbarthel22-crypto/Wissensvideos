@@ -96,7 +96,7 @@ async function echtgeld(tageN, bisTag) {
     if (v.t && v.t < ab) continue;
     if (bisTag && v.t && tag(v.t) >= bisTag) continue;
     if (zaehl) E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; if (zaehl) P.n++; P.cent += v.cent;
-    const itId = k.slice(8).split("/")[0], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || (itD ? itD[5] : itId);
+    const itId = k.split("/")[2], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || (itD ? itD[5] : itId);
     const SS = E.shops = E.shops || {}; const SA = SS[shN] = SS[shN] || { n: 0, cent: 0, items: {} }; if (zaehl) SA.n++; SA.cent += v.cent; const SI = SA.items[itId] = SA.items[itId] || { name: itD ? itD[5] : itId, n: 0, cent: 0 }; SI.n++; SI.cent += v.cent;
     const tg = v.t ? tag(v.t) : ""; if (tg) E.tage[tg] = (E.tage[tg] || 0) + v.cent; if (v.t) E.stunden[stunde(v.t)]++;
     if (v.set && v.first) { const ST = E.sets = E.sets || {}; const SD = ST[v.set] = ST[v.set] || { n: 0, cent: 0 }; SD.n++; SD.cent += v.setCent || ((SHOP.bundles || {})[v.set] || {}).cent || 0; }

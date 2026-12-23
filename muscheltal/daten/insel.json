@@ -788,10 +788,6 @@
       "Team",
       "Ocean Nails"
     ],
-    "maxim_muc7": [
-      "Leitung",
-      "Föhn & Flut"
-    ],
     "n0t.antoniaa": [
       "Team",
       "Kiosk Kunterbunt"
@@ -810,6 +806,14 @@
     ],
     "anton.van11": [
       "Team",
+      "Matcha Café"
+    ],
+    "_bxsti7": [
+      "Team",
+      "Bizeps-Bucht"
+    ],
+    "nxemi.blk": [
+      "Leitung",
       "Matcha Café"
     ]
   },
@@ -1003,10 +1007,6 @@
       "mxri_dke134"
     ],
     [
-      "miav.l.09",
-      "claudia_15_02"
-    ],
-    [
       "anton.van11",
       "laura.ngynn"
     ],
@@ -1162,12 +1162,10 @@
     ],
     [
       "theyva.1",
-      "pup.xxd161",
       "2026-12-07"
     ],
     [
       "typisch_d",
-      "dismastik1",
       "2026-12-07"
     ],
     [
@@ -1177,7 +1175,6 @@
     ],
     [
       "lian73194",
-      "lianonrose",
       "2026-12-07"
     ],
     [
@@ -1202,7 +1199,6 @@
     ],
     [
       "elias.wbl7",
-      "elias.nbg14",
       "2026-12-10"
     ],
     [
@@ -1298,6 +1294,21 @@
       "judohighlights0",
       "benandgiorgi",
       "2026-12-21"
+    ],
+    [
+      "leopoldvoitasek",
+      "leo_derking4",
+      "2026-12-23"
+    ],
+    [
+      "naila_73822983",
+      "naila_383833",
+      "2026-12-23"
+    ],
+    [
+      "elida123462",
+      "elida340974",
+      "2026-12-23"
     ]
   ],
   "wochenziele": [
@@ -1313,5 +1324,10 @@
       "start": "2026-12-20T14:59",
       "tage": 7
     }
-  ]
+  ],
+  "stellen_soll": {
+    "Föhn & Flut": {
+      "Leitung": 1
+    }
+  }
 }
