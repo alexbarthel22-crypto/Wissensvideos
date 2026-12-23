@@ -194,7 +194,7 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   BEGRUESS: 5, PATE1: 5, PATE2: 5, PATE3: 5, WECKRUF: 10, GUTNACHBAR: 5, GEGENLIEBE: 5, BUMMLER1: 5, BUMMLER2: 5, BUMMLER3: 5, BUMMLER4: 5, BUMMLER5: 5, TAUSCH: 5, VOLLHAUS: 10, GIESSBANDE: 10, RUECKENWIND: 0, LEUCHTFEUER: 0,
   // 23.12.: Angeln, Sternschnuppen, Meerkauf, Haustiere
   MONDFAENGER: 5, NEBELFAENGER: 5, WUNSCH: 5, GLUECKGLAS: 5, GEISTER: 5, GERETTET: 5, SCHNAEPP: 5, ZOO1: 3, ZOO2: 5, ZOO3: 10 };
-const ERFW = {EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const ERFW = {MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -1256,8 +1256,9 @@ const antwort = async (req) => {
     if (await store.get(xk)) return json({ ok: false, grund: "schon" });
     if ((await liste(store, "x/moewe/" + nm + "/" + heute + "/")).length >= 3) return json({ ok: false, grund: "genug" });
     const betrag = 1; await store.set(xk, String(betrag)); await setze("moewe", heute + "-" + mw, betrag);
+    const erfNeu = (await liste(store, "x/moewe/" + nm + "/")).length >= 5 && (await erfGib("MOEWE")) ? ["MOEWE"] : [];
     const B = await buch(store, nm);
-    return json({ ok: true, betrag, stand: B.reduce((s, e) => s + e.a, 0) });
+    return json({ ok: true, betrag, erfNeu, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   // 🦋 Schmetterlings-Sammler: Schwärme an 5 verschiedenen Tagen entdeckt (Kennung = Stunde*10)
   if (act === "schmett") {
@@ -1280,7 +1281,7 @@ const antwort = async (req) => {
     const perle = t === "ot" && zz() < 0.2, betrag = t === "gs" || n >= 3 ? 0 : perle ? 2 : 1; if (betrag) await setze("natur", heute + "-" + t + "-" + id, betrag);
     const sk = "x/sticker/" + nm + "/" + N[0], stNeu = (await store.get(sk)) === null;
     if (stNeu) { await store.set(sk, String(Date.now())); try { await forschDazu(store, nm, heute, 2, "sticker"); } catch (e) {} }
-    const erfNeu = t === "gs" && (await erfGib("GEISTER")) ? ["GEISTER"] : [], B = await buch(store, nm);
+    const EK = { gs: "GEISTER", ca: "CAPY", ot: "OTTER", pa: "PAPAGEI", ba: "BALLON", lq: "QUALLE", gw: "GLUEHW" }[t], erfNeu = (await erfGib(EK)) ? [EK] : [], B = await buch(store, nm);
     return json({ ok: true, betrag, perle, stNeu, erfNeu, sticker: (await liste(store, "x/sticker/" + nm + "/")).map(k => k.split("/")[3]), stand: B.reduce((s, e) => s + e.a, 0) });
   }
   // 🪁 Drachen: bei Wind, antippen = 1 Muschel-Taler, höchstens 3× am Tag (Kennung = Stunde*10)
@@ -1291,8 +1292,9 @@ const antwort = async (req) => {
     if (await store.get(xk)) return json({ ok: false, grund: "schon" });
     if ((await liste(store, "x/drache/" + nm + "/" + heute + "/")).length >= 3) return json({ ok: false, grund: "genug" });
     await store.set(xk, "1"); await setze("drache", heute + "-" + dk, 1);
+    const erfNeu = (await liste(store, "x/drache/" + nm + "/")).length >= 5 && (await erfGib("DRACHE")) ? ["DRACHE"] : [];
     const B = await buch(store, nm);
-    return json({ ok: true, betrag: 1, stand: B.reduce((s, e) => s + e.a, 0) });
+    return json({ ok: true, betrag: 1, erfNeu, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   // ⛵ Regatta: 1× pro Stunde; Tipp auf eines von 5 Booten, Auswertung nach dem Rennen: richtig = +2 Muschel-Taler, höchstens 3 Siege am Tag. Siegerboot = zufällig je Stunde (hash(Stunde, 4242), gleiche Formel wie in der App)
   if (act === "regatta" || act === "regattaAus") {
@@ -1765,6 +1767,7 @@ const antwort = async (req) => {
       NEBELFAENGER: async () => von(NBFISCHE, await arten("x/fisch/")), MONDFAENGER: async () => von(VMFISCHE, await arten("x/fisch/")),
       MEISTERANGLER: async () => { const H = await arten("x/fisch/"), I = {}; for (const [id, [, i]] of Object.entries(FISCHE)) (I[i] = I[i] || []).push(id); return Object.values(I).map(L => von(L, H)).sort((a, b) => b.n / b.z - a.n / a.z)[0]; },
       SCHNAEPP: async () => { const H = await arten("x/schnapp/"); if ((await viele("b/" + nm + "/regal/"))) H.add("regal"); return von(Object.keys(MEER), H); },
+      MOEWE: () => viele("x/moewe/" + nm + "/"), DRACHE: () => viele("x/drache/" + nm + "/"),
       REGPROFI: () => viele("x/regattaw/" + nm + "/"), SCHMETT5: async () => (await arten("x/schmett/")).size, SEEBAER: () => viele("x/fahrt/" + nm + "/"),
       PENDLER: async () => (await liste(store, "x/fahrt/" + nm + "/")).filter(k => tag(Number(k.split("/").pop())) === heute).length,
       HUEPFER: async () => { const da = new Set((await liste(store, "x/inseltag/" + nm + "/" + heute + "/")).map(k => Number(k.split("/").pop()))); if (INSEL && INSEL[nm] != null) da.add(INSEL[nm]); const ab = INSEL_AB || []; return von([99, ...(DEZEMBER() ? [98] : []), ...ab.map((a, i) => i).filter(i => BEWOHNER.size > ab[i])], da); },
@@ -1797,7 +1800,7 @@ const antwort = async (req) => {
     const w = await F[G](); if (w === null) return json({ ok: true, ohne: true, hat });
     const R = typeof w === "object" ? w : { n: w };
     // Ziel erreicht, aber der Erfolg fehlt noch (z. B. Zählung später angepasst) → jetzt vergeben, Pop-up beim nächsten Besuch
-    const Z1 = { STIEFEL: 5, REGPROFI: 10, SCHMETT5: 5, SEEBAER: 10, PENDLER: 5, FREUND: 100, GROSSHERZ: 500, TYPWECHSEL: 5, DUELLSERIE: 3, KLUG: 10, REKORD: 5, ANGELMARA: 100, SPENDABEL: 10, REGENBOGEN: 3, TORTENFAN: 3, LABORRATTE: 7, KLOPF: 20, STURM: 5, HERZ: 25, DETEKTIV: 50, FORSCHALL: 9 };
+    const Z1 = { STIEFEL: 5, MOEWE: 5, DRACHE: 5, REGPROFI: 10, SCHMETT5: 5, SEEBAER: 10, PENDLER: 5, FREUND: 100, GROSSHERZ: 500, TYPWECHSEL: 5, DUELLSERIE: 3, KLUG: 10, REKORD: 5, ANGELMARA: 100, SPENDABEL: 10, REGENBOGEN: 3, TORTENFAN: 3, LABORRATTE: 7, KLOPF: 20, STURM: 5, HERZ: 25, DETEKTIV: 50, FORSCHALL: 9 };
     for (const [z, id] of G === "BUMMLER" ? BUMMLER_ST : Object.hasOwn(einmal, G) && (R.z || Z1[G]) ? [[R.z || Z1[G], G]] : []) if (R.n >= z && !hat.includes(id)) { try { await erfMeld(store, nm, id); } catch (e) {} hat.push(id); }
     return json({ ok: true, ...R, hat });
   }
