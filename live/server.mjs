@@ -25,7 +25,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-23 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-23 b';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -551,6 +551,7 @@ function villaVergeben(p) {
 const imGebaeude = def => (def.der || '').startsWith('die ') ? 'in der ' + def.name : 'im ' + def.name;
 function jobVerlosen(nr) {
   const gid = S.fertig[nr]; if (!gid || S.jobs[nr]) return false;
+  if (!TEST && tiktokStatus !== 'verbunden') return false; // Jobs nur im laufenden LIVE verlosen
   const vergeben = new Set(Object.values(S.jobs).map(j => j.id));
   const kand = Object.values(S.spieler).filter(p => !p.gesperrt && !vergeben.has(p.id) && Date.now() - (p.zuletzt || 0) < 15 * 60000);
   if (!kand.length) return false;                          // gerade niemand da – wird später nachgeholt
@@ -563,6 +564,7 @@ function jobVerlosen(nr) {
 }
 setInterval(() => { for (let i = 0; i < S.fertig.length; i++) if (!S.jobs[i] && jobVerlosen(i)) break; }, 30000);   // offene Jobs verlosen (nach dem Start nacheinander, alle 30 s einer)
 setInterval(() => {                                        // Zahltag: Gehalt für alle mit Job
+  if (!TEST && tiktokStatus !== 'verbunden') return;       // kein Gehalt, solange kein LIVE läuft
   const geh = CFG.jobs?.gehalt ?? 5; let n = 0;
   for (const j of Object.values(S.jobs)) { const p = S.spieler[j.id]; if (p && !p.gesperrt) { gibMuscheln(p, geh, 'gehalt'); n++; } }
   if (n) { sende({ typ: 'zahltag', n, gehalt: geh }); sag(`Zahltag! … Alle mit Job bekommen ${geh} Muschel-Taler Gehalt.`, 2); }
@@ -1329,10 +1331,10 @@ async function verbinde() {
     tt('🎁', `${nm(d)}: ${name || 'Geschenk'} ×${anzahl} (${coins * anzahl} Coins)`);
     geschenk(d.user || {}, name, coins, anzahl);
   });
-  c.on(WebcastEvent.STREAM_END, () => { console.log('Stream beendet.'); if (S.stream) { S.stream.ende = Date.now(); geaendert = true; } rangMelden(true); S.jobs = {}; zustand(); speichern(); });   // Jobs enden mit dem Stream
+  c.on(WebcastEvent.STREAM_END, () => { console.log('Stream beendet.'); if (S.stream) { S.stream.ende = Date.now(); geaendert = true; } rangMelden(true); if (c.seit && Date.now() - c.seit > 60000) S.jobs = {}; tiktokStatus = 'LIVE beendet'; zustand(); speichern(); });   // Jobs enden mit dem Stream – nicht, wenn TikTok beim Verbinden nur das Ende des ALTEN LIVEs meldet (sonst Dauer-Verlosung)
   c.on('disconnected', () => { if (c.absichtlich) return; tiktokStatus = 'getrennt'; console.log('⚠️  Verbindung zu TikTok weg – neuer Versuch in 15 s'); setTimeout(versuche, 15000); });
   const st = await c.connect();
-  tiktokStatus = 'verbunden'; const seit = Date.now(), raum = st?.roomId || c.roomId || '?';
+  tiktokStatus = 'verbunden'; const seit = c.seit = Date.now(), raum = st?.roomId || c.roomId || '?';
   // Programm läuft schon, bevor in Studio „LIVE gehen“ gedrückt wurde: alter/vorbereiteter Raum ist noch nicht live → warten
   const status = st?.roomInfo?.data?.status ?? st?.roomInfo?.status;
   if (Number(status) === 4) {                                // 4 = Raum beendet (alter LIVE)
