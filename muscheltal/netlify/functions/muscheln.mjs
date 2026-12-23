@@ -874,6 +874,21 @@ const antwort = async (req) => {
     return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
   if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("jobruhe")) {
+    // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (letzte Buchung, sonst Zeitpunkt der Verknüpfung) – Hinweis für Alex vor
+    // jedem Update. Nur Verknüpfte (bei allen anderen weiß das Spiel nicht, wann sie da waren); ohne genaues Datum, nur ganze Tage.
+    const jt = Date.now(), ruhig = []; let ohne = 0;
+    const namen = Object.keys(JOBS);
+    for (let i = 0; i < namen.length; i += 20) await Promise.all(namen.slice(i, i + 20).map(async n => {
+      const c = JSON.parse((await store.get("c/" + n)) || "null"); if (!c) { ohne++; return; }
+      let z = Number(c.ts) || 0;
+      for (const e of await buch(store, n)) { const m = /^(\d{4}-\d\d-\d\d)/.exec(e.id); if (m && ["login", "quest", "angeln", "reuse", "giessen"].includes(e.art)) z = Math.max(z, Date.parse(m[1] + "T12:00:00Z")); }
+      for (const k of await liste(store, "x/fahrt/" + n + "/")) z = Math.max(z, Number(k.split("/")[3]) || 0);
+      const tage = Math.floor((jt - z) / 864e5); if (tage >= 14) ruhig.push([n, tage, JOBS[n]]);
+    }));
+    ruhig.sort((x, y) => y[1] - x[1]);
+    return new Response(JSON.stringify({ ruhig, ohne, jobs: namen.length }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
+  }
   if (req.method === "GET" && url.searchParams.get("einladungen")) {
     // Liste der angerechneten Einladungen (für die Nachbarschaft beim nächsten Listen-Update)
     const L = [];
