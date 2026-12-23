@@ -4,7 +4,7 @@ T0,TL=.95,4.20;EX,EY=1.35,Y;W_,D_=HT[0]
 for o,dz in((ob(W_),0),(ob(D_),0)):
     for i in range(-1,n+1):
         t=i/FPS;u=max(0,min(1,(t-T0)/(TL-T0)));w=t-TL;q=1-(1-u)**1.0;v=u**1.35
-        x,y,z=zw(-9,EX,v),zw(-10,EY,v),1+30*(1-u**1.25)
+        x,y,z=zw(8.5,EX,v),zw(Y+38,EY,v),1+33*(1-u**1.55)
         if w>0:z=1+.55*abs(math.sin(w*9))*math.exp(-w*5);x,y=EX,EY
         sq=1-.16*math.sin(min(1,max(0,w)/.16)*math.pi) if 0<w<.16 else 1
         key(o,i,T(x,y,z,2.6*math.sin(u*math.pi)*(1-u)*2.2,1.8*math.sin(u*math.pi)*(1-u)*2,0,1.)@Matrix.Diagonal((2-sq,2-sq,sq,1)) if t>=T0 else T(0,0,-90))

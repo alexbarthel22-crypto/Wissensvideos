@@ -33,16 +33,17 @@ for l in T['lines']:
     if c:G.append(c)
 H='';J=[]
 for i,c in enumerate(G):
-    nx=G[i+1][0]['start']-.05 if i+1<len(G) else DUR;e=min(c[-1]['end']+.30,nx);H+=f'<div class="ut" id="s01-u{i}"><b style="background:{FA[i%4]}">'+' '.join(f'<span class="{"hi" if rein(w["display"]) in HI else ""}" id="s01-u{i}w{j}">{w["display"]}</span>' for j,w in enumerate(c))+'</b></div>\n';J.append([i,[[j,round(w['start'],3)] for j,w in enumerate(c)],round(e,3)])
+    nx=G[i+1][0]['start']-.05 if i+1<len(G) else DUR;e=min(c[-1]['end']+.30,nx);H+=f'<div class="ut{' ob' if C['n5']-.05<=c[0]['start']<C['n8']-.1 or c[0]['display']=='Über' and c[1]['display']=='1.200' else ''}" id="s01-u{i}"><b style="background:{FA[i%4]}">'+' '.join(f'<span class="{"hi" if rein(w["display"]) in HI else ""}" id="s01-u{i}w{j}">{w["display"]}</span>' for j,w in enumerate(c))+'</b></div>\n';J.append([i,[[j,round(w['start'],3)] for j,w in enumerate(c)],round(e,3)])
 hoert=WO('L1','hört');komm=WO('L1','komment');NEIN=LI['L11']['start'];SM=C['n7']+3.50;tz=NEIN+.62;fj=WO('L9','jetzt');sch=WO('L7','schreib');MA=WO('L6','hütte')+.34;ML=WO('L5','melone')
-PI=[('p1','sc','1. Folgen',WO('L7','folg')-.06,sch-.06),('p2','sc','2. „Hütte“ kommentieren',sch,C['p2']-.03),('p3','sc','3. Über Nacht wird gebaut',C['p2'],C['p3']-.04),('p4','sc','4. Morgen mitspielen!',C['p3'],C['n6']-.04),('p6','ti','Über 1.200 Bewohner!',WO('L4','1.200')-.08,C['n8']-.05),('p8','ti','JETZT FOLGEN!',fj-.08,WO('L9','sonst')-.05),('p9','mel','MELONE?!',ML-.04,C['n8']+4.16),('p10','man','+1 Mandarine 🍊',MA+.04,21.66),('p11','mel','MEINE MELONE!',WO('L10','meine')-.05,SM-.04)]
+PI=[('p1','sc','1. Folgen',WO('L7','folg')-.06,sch-.06),('p2','sc','2. „Hütte“ kommentieren',sch,C['p2']-.03),('p3','sc','3. Über Nacht wird gebaut',C['p2'],C['p3']-.04),('p4','sc','4. Morgen mitspielen!',C['p3'],C['n6']-.04),('p8','ti','JETZT FOLGEN!',fj-.08,WO('L9','sonst')-.05),('p9','mel','MELONE?!',ML-.04,C['n8']+4.16),('p10','man','+1 Mandarine 🍊',MA+.04,21.66),('p11','mel','MEINE MELONE!',WO('L10','meine')-.05,SM-.04)]
 html=f'''<template>
   <style>
     /*__COMMON_CSS__*/
     @font-face {{ font-family:"Lilita One"; src:url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }}
     .ut {{ position:absolute; left:90px; right:130px; top:1385px; text-align:center; opacity:0; }}
+    .ob {{ top:270px; }}
     .ut b {{ display:inline-block; padding:18px 40px 24px; border-radius:40px; border:6px solid #fff; box-shadow:0 14px 34px rgba(0,15,45,.42); font:400 74px/1.12 "Lilita One",sans-serif; color:#fff; }}
-    .ut span {{ display:inline-block; }} .ut span.hi {{ color:#ffe45c; }}
+    .ut span {{ display:inline-block; }} .ut b {{ word-spacing:.06em; }} .ut span.hi {{ color:#ffe45c; }}
     .k {{ position:absolute; width:1080px; height:124px; display:flex; justify-content:center; opacity:0; }}
     .ki {{ display:flex; align-items:center; gap:18px; height:124px; box-sizing:border-box; padding:0 34px 0 16px; border-radius:34px; background:#fff; box-shadow:0 12px 30px rgba(0,15,45,.38); white-space:nowrap; font-weight:400; }}
     .ki i {{ width:88px; height:88px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:56px; flex:none; }}
@@ -84,7 +85,7 @@ html=f'''<template>
         if (m === "b") tl.set($("k" + i), {{ opacity: 0 }}, b);
         else {{ tl.to($("k" + i), {{ y: 420, scale: s * .35, duration: .17, ease: "power2.in" }}, b - .17); tl.set($("k" + i), {{ opacity: 0 }}, b); }}
       }});
-      J.forEach(([k, w, e]) => {{ const t0 = Math.max(0, w[0][1] - .06); tl.fromTo($("u" + k), {{ opacity: 0, scale: .7, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: .18, ease: "back.out(1.9)", immediateRender: false }}, t0); tl.set($("u" + k), {{ opacity: 0 }}, e); w.forEach(([i, t]) => tl.fromTo($("u" + k + "w" + i), {{ scale: 1 }}, {{ scale: 1.13, duration: .09, yoyo: true, repeat: 1, immediateRender: false }}, Math.max(0, t - .02))); }});
+      J.forEach(([k, w, e]) => {{ const t0 = Math.max(0, w[0][1] - .06); tl.fromTo($("u" + k), {{ opacity: 0, scale: .7, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: .18, ease: "back.out(1.9)", immediateRender: false }}, t0); tl.set($("u" + k), {{ opacity: 0 }}, e); w.forEach(([i, t]) => tl.fromTo($("u" + k + "w" + i), {{ scale: 1 }}, {{ scale: 1.04, duration: .09, yoyo: true, repeat: 1, immediateRender: false }}, Math.max(0, t - .02))); }});
       const pop = (id, t, d = .26) => tl.fromTo($(id), {{ opacity: 0, scale: .5 }}, {{ opacity: 1, scale: 1, duration: d, ease: "back.out(2)", immediateRender: false }}, Math.max(0, t));
       const weg = (id, t) => tl.to($(id), {{ opacity: 0, y: -40, duration: .12 }}, t);
       pop("ph", {C['ph']:.3f}); tl.set($("g1"), {{ opacity: 1 }}, {C['ph']:.3f}); [["g2", {C['ph']+.42:.3f}], ["g3", {C['ph']+.86:.3f}]].forEach(([g, t]) => tl.fromTo($(g), {{ opacity: 0, scale: .8 }}, {{ opacity: 1, scale: 1, duration: .16, immediateRender: false }}, t)); tl.set($("ph"), {{ opacity: 0 }}, {C['n6']-.01:.3f});

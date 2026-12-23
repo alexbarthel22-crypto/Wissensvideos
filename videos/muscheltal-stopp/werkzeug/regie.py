@@ -34,7 +34,7 @@ def roh(i):
     if s=='n1':   # Hook: springt ins Bild, schreit, trampelt auf der Stelle
         panik=True;p=lauf(3.2,.10,.26);u=t/C['n2'];K.update(x=540+10*math.sin(t*37),s=1.72-.10*sm(0,.12,t)-.30*sm(1.3,2.3,t),yaw=kl([(0,-.1),(.74,.25),(1.10,-.3),(1.52,0),(1.95,.35)],t),roll=.16*math.sin(t*15),nick=kl([(0,-.12),(1.0,.05),(1.52,-.2),(2.0,-.3)],t),g=1.);K['y']=1990-150*sm(1.3,2.3,t);K['hop']=.10*abs(math.sin(p))+sprung(t,[(0,.20,.35),(1.50,.24,.45)])
     elif s=='n2':
-        w=t-C['n2'];K.update(x=250-20*sm(1.9,2.1,w),y=1690,s=.98,yaw=kl([(0,-.25),(3.55,-.62),(WUMM+.05,-.62),(WUMM+.75,-.2)],t),nick=kl([(0,0),(3.0,.08),(3.55,-.34),(WUMM+.06,.05),(WUMM+.75,-.05)],t),roll=kl([(0,.08),(2.95,-.08),(3.55,.05),(WUMM+.1,-.14),(WUMM+.75,.10)],t));panik=t>WUMM-.1
+        w=t-C['n2'];K.update(x=230-50*sm(1.9,2.1,w),y=1690-30*sm(1.9,2.1,w),s=.92-.18*sm(1.9,2.1,w),yaw=kl([(0,-.25),(3.55,-.62),(WUMM+.05,-.62),(WUMM+.75,-.2)],t),nick=kl([(0,0),(3.0,.08),(3.55,-.34),(WUMM+.06,.05),(WUMM+.75,-.05)],t),roll=kl([(0,.08),(2.95,-.08),(3.55,.05),(WUMM+.1,-.14),(WUMM+.75,.10)],t));panik=t>WUMM-.1
         K['hop']=sprung(t,[(WUMM+.02,.36,1.5),(WUMM+.42,.22,.4)]);K['hop'] and K.update(b=[.18,-.18,-.2,.2],h=[.12]*4)
     elif s=='n3':   # Galopp auf die Kamera zu, Haken schlagend
         panik=True;w=t-C['n3'];p=lauf(2.7,.30,.24,True);K.update(x=540+190*math.sin(w*2.5),y=1730,s=1.02+.05*w,yaw=-.45*math.cos(w*2.5),roll=.13*math.sin(p),nick=kl([(0,0),(C['n3']+.55,-.3),(C['n3']+1.3,0),(7.49,-.28),(8.2,.0),(8.83,-.2)],t));K['hop']=.55*max(0,math.sin(p+.6));K['dreh']=.06*math.cos(p)
@@ -63,7 +63,10 @@ def roh(i):
     for a,wh in((.55,1),(2.9,2),(4.7,3),(8.05,1),(13.3,2),(15.3,3),(16.9,1),(18.0,2),(20.0,1),(21.2,2),(26.6,1),(28.1,3),(30.4,1),(32.3,2),(33.3,1),(34.0,3),(36.2,3)):
         if a<=t<a+.33:v=.9*abs(math.sin((t-a)*2*math.pi/.33));wh&1 and K.__setitem__('ol',v);wh&2 and K.__setitem__('or',v)
     if m<.08 and not panik:K['nick']+=.05*math.sin(t*19)*(math.sin(t*2.1)>.2)                          # Nase schnuppert
-    if panik:mu=mu*1.3 if mu>.1 else .28;K['lid']=min(K['lid'],-.6) if K['lid']<.9 else 1.
+    if panik:
+        mu=mu*1.3 if mu>.1 else .28
+        if (s=='n1' and m>.12) or t<.3 or NEIN<t<NEIN+.75:mu=max(1.0,mu)
+        K['lid']=min(K['lid'],-.6) if K['lid']<.9 else 1.
     elif mu<.08:mu=.06+.07*(math.sin(t*9)>.3)                                                         # mümmelt
     for a in BLINZ:
         d=round((t-a)*FPS)
