@@ -72,7 +72,7 @@ main{max-width:560px;margin:0 auto;padding:6px 16px 60px}
 .heilig{border-color:#1f8a3a;background:linear-gradient(135deg,#f4fff6,#d8f5dc)}.heilig .ic{background:#fff}.heilig .tag{background:#1f8a3a;color:#fff}
 .silvester{border-color:#2a3a8a;background:linear-gradient(135deg,#f4f6ff,#dfe6ff)}.silvester .ic{background:#fff}.silvester .tag{background:#2a3a8a;color:#fff}
 .bald{text-align:center;margin:26px 0 12px;font-size:20px}
-.kath{margin:22px 0 10px;font-size:19px}
+.kath{margin:22px 0 10px;font-size:19px}.grid[hidden]{display:none}#gehg:not([hidden]){margin-bottom:12px}.gehk h2{overflow-wrap:anywhere}.gehk{border-color:#6a4bc8;background:linear-gradient(135deg,#f8f4ff,#e8deff)}.gehk .ic{background:#fff}
 .plan{grid-template-columns:44px 1fr;background:#fffaf0;border-style:dashed;box-shadow:none;padding:10px 14px}.plan .ic{width:44px;height:44px;font-size:22px;background:#efe3cc;border-style:dashed}.plan p{margin:0}
 .lock{background:repeating-linear-gradient(135deg,#fffaf0 0 14px,#fbf1de 14px 28px);border-style:dashed;box-shadow:none}
 .lock .ic{background:#efe3cc;border-style:dashed;color:#b9a58a;font-size:30px}
@@ -267,10 +267,14 @@ main{max-width:720px}
  <div class="e silvester" id="silvester"><div class="ic">🎆</div><div><h2>Silvester</h2><p>An Silvester eingeloggt.</p><span class="tag">🎆 NUR AM 31.12.</span><span class="pct" data-k="SILVESTER"></span></div></div>
  </div>
 
+ <h3 class="kath" id="abzh" hidden>🎖️ Deine Abzeichen</h3>
+ <div class="grid" id="abzg" hidden></div>
+
  <h3 class="kath">🔒 Geheime Erfolge</h3>
+ <div class="grid" id="gehg" hidden></div>
  <div class="grid plang">
- <div class="e plan sec"><div class="ic">🔒</div><div><p><b>???</b><br>Im Muschelpalast versteckt sich ein Geheimnis …</p></div></div>
- <div class="e plan sec"><div class="ic">🔒</div><div><p><b>???</b><br>Weit draußen auf dem Meer wartet etwas. Ein Fernrohr kennt den Weg.</p></div></div>
+ <div class="e plan sec" data-geh="TUER"><div class="ic">🔒</div><div><p><b>???</b><br>Im Muschelpalast versteckt sich ein Geheimnis …</p></div></div>
+ <div class="e plan sec" data-geh="AHNEN"><div class="ic">🔒</div><div><p><b>???</b><br>Weit draußen auf dem Meer wartet etwas. Ein Fernrohr kennt den Weg.</p></div></div>
  </div>
 
  <h3 class="bald">🔜 In Planung</h3>
@@ -292,14 +296,21 @@ main{max-width:720px}
 </main>
 <script>
 // Anteil der Bewohner je Erfolg (live aus den gespeicherten Erfolgen; Bewohnerliste und Gründer aus dem letzten Update)
-const BEW=new Set(/*BEW*/[]),GRUEND=/*GRUEND*/0,ENT=/*ENT*/{},ENTA=/*ENTA*/{};
+const BEW=new Set(/*BEW*/[]),GRUEND=/*GRUEND*/0,ENT=/*ENT*/{},ENTA=/*ENTA*/{},GEH=Object.assign({g:[],a:[],gr:'',te:[],ef:''},/*GEH*/{});
 const pct=(n)=>{if(!BEW.size)return'';if(!n)return'👥 Noch niemand hat ihn';const p=n/BEW.size*100;return'👥 '+(p<1?'<1':Math.round(p))+' % der Bewohner haben ihn';};
-function zeige(z){document.querySelectorAll('.pct').forEach(s=>{const k=s.dataset.k,n=k==='GRUENDER'?GRUEND:(z[k]||0);s.dataset.lang=pct(n);s.textContent=!BEW.size?'':n?'👥 '+(n/BEW.size*100<1?'<1':Math.round(n/BEW.size*100))+' %':'👥 0 %';});/* 14.12.: je Kategorie absteigend nach Anteil sortieren */document.querySelectorAll('.grid.kat').forEach(g=>{const L=[...g.children];L.forEach((e,i)=>{if(e.dataset.i==null)e.dataset.i=i;});const c=e=>{const s=e.querySelector('.pct');return s?(z[s.dataset.k]||0):0;};L.sort((x,y)=>c(y)-c(x)||x.dataset.i-y.dataset.i).forEach(e=>g.appendChild(e));});}
+let ZL={};function zeige(z){ZL=z;document.querySelectorAll('.pct').forEach(s=>{const k=s.dataset.k,n=k==='GRUENDER'?GRUEND:k==='TESTER'?GEH.te.filter(x=>BEW.has(x)).length:k==='ERSTFOL'||k==='ERSTER'?1:(z[k]||0);s.dataset.lang=pct(n);s.textContent=!BEW.size?'':n?'👥 '+(n/BEW.size*100<1?'<1':Math.round(n/BEW.size*100))+' %':'👥 0 %';});/* 14.12.: je Kategorie absteigend nach Anteil sortieren */document.querySelectorAll('.grid.kat').forEach(g=>{const L=[...g.children];L.forEach((e,i)=>{if(e.dataset.i==null)e.dataset.i=i;});const c=e=>{const s=e.querySelector('.pct');return s?(z[s.dataset.k]||0):0;};L.sort((x,y)=>c(y)-c(x)||x.dataset.i-y.dataset.i).forEach(e=>g.appendChild(e));});}
 const QN=(new URLSearchParams(location.search).get('name')||'').trim().replace(/^@/,'').slice(0,40);
 let CN=null;try{const c=QN?{n:QN}:JSON.parse(localStorage.getItem('mt-claim')||'null');if(c&&c.n)CN=String(c.n).toLowerCase().replace(/^@/,'');}catch(e){}
 const STMAX=b=>b==='STARTHILFE'||b==='PATE'||b==='GIESSER'?3:5;
 /* 19.12.: nicht geschaffte Erfolge ausgegraut, geschaffte farbig mit Kennzeichnung (bei Stufen „Stufe n von 5“) – mehrfach aufrufbar */
-function wendeAn(mine){if(!CN)return;
+/* 23.12.: eigene geheime Erfolge und Abzeichen stehen auch in der Gesamtübersicht – nur bei einem selbst und nur, wenn man sie schon hat (sonst wird nichts verraten) */
+function geheimZeigen(mine){let ich='';try{ich=String((JSON.parse(localStorage.getItem('mt-claim')||'null')||{}).n||'').toLowerCase().replace(/^@/,'');}catch(e){}if(!ich||ich!==CN)return;
+ const i=[...BEW].indexOf(ich),hat=new Set(Object.keys(mine));if(i>=0&&GEH.gr[i]==='1')hat.add('GRUENDER');if(GEH.te.includes(ich))hat.add('TESTER');if(ich===GEH.ef)hat.add('ERSTFOL');if(ich==='echter.alex')hat.add('ERSTER');
+ for(const [L,g] of [[GEH.g,'gehg'],[GEH.a,'abzg']]){const G=document.getElementById(g),da=L.filter(x=>hat.has(x[0]));for(const el of [...G.children])if(!hat.has(el.dataset.geh))el.remove();
+  for(const [k,n,t,b] of da)if(!G.querySelector('[data-geh="'+k+'"]')){const el=document.createElement('div');el.className='e gehk';el.dataset.geh=k;el.innerHTML='<div class="ic"><img class="med" alt="" src="'+b+'"></div><div><h2></h2><p></p><span class="pct" data-k="'+k+'"></span></div>';el.querySelector('h2').textContent=n.replace('Ahnenforscher','Ahnen\u00adforscher').replace('Palastgeheimnis','Palast\u00adgeheimnis').replace('Frühaufsteher','Früh\u00adaufsteher');el.querySelector('p').textContent=t;G.appendChild(el);if(window.kachelTipp)kachelTipp(el);}
+  G.hidden=!da.length;if(g==='abzg')document.getElementById('abzh').hidden=!da.length;}
+ document.querySelectorAll('.plan[data-geh]').forEach(e=>{e.style.display=hat.has(e.dataset.geh)?'none':'';});for(const k of hat)mine[k]=mine[k]||1;zeige(ZL);}
+function wendeAn(mine){if(!CN)return;mine={...mine};geheimZeigen(mine);
  if(QN&&!document.getElementById('qnban')){const g=document.querySelector('.grid');if(g){const bn=document.createElement('div');bn.id='qnban';bn.style.cssText='margin:10px 0;padding:10px 14px;border:3px solid #2a1b12;border-radius:14px;background:#fff4c9;font-weight:800;text-align:center';bn.textContent='👀 Erfolge von @'+QN+' – farbig = schon geschafft, grau = noch offen';g.parentNode.insertBefore(bn,g);}}
  document.querySelectorAll('.habtag').forEach(x=>x.remove());
  const ks=Object.keys(mine);document.querySelectorAll('.grid .e:not(.plan)').forEach(el=>{el.classList.remove('hab','nein');const pc=el.querySelector('.pct');if(!pc)return;const k=pc.dataset.k,st=/\d$/.test(k),base=k.replace(/\d+$/,''),re=new RegExp('^'+base+'\\d*$'),n=st?ks.filter(x=>new RegExp('^'+base+'\\d+$').test(x)).length:(ks.some(x=>re.test(x))?1:0),mx=STMAX(base);
@@ -333,12 +344,12 @@ async function stufen(k,inh){const j=++STFJ,G=String(k||'').replace(/\d+$/,''),S
  if(j!==STFJ)return;b.innerHTML=r&&r.ok?stufenHTML(S,r):'<div class="stfr">Dein Fortschritt lädt gerade nicht – bitte später nochmal antippen.</div>';}
 // Antippen einer Kachel: Erklärung im Pop-up
 (()=>{const ep=document.getElementById('ep'),inh=ep.querySelector('.inh');const zu=()=>ep.classList.remove('on');ep.onclick=e=>{if(e.target===ep||e.target.closest('.zu'))zu();};document.addEventListener('keydown',e=>{if(e.key==='Escape')zu();});
- document.querySelectorAll('.grid .e:not(.plan)').forEach(el=>{el.setAttribute('role','button');el.tabIndex=0;const auf=()=>{const ic=el.querySelector('.ic'),h=el.querySelector('h2'),ach=el.querySelector('.ach b'),p=el.querySelector('p'),tg=el.querySelector('.tag'),pc=el.querySelector('.pct');
+ const tipp=window.kachelTipp=el=>{el.setAttribute('role','button');el.tabIndex=0;const auf=()=>{const ic=el.querySelector('.ic'),h=el.querySelector('h2'),ach=el.querySelector('.ach b'),p=el.querySelector('p'),tg=el.querySelector('.tag'),pc=el.querySelector('.pct');
   const name=h?h.textContent:ach?ach.textContent:'In Planung';
   inh.innerHTML='<div class="ic">'+(ic?ic.innerHTML:'')+'</div><h2></h2><p></p><div class="tags"></div>';inh.querySelector('h2').textContent=el.classList.contains('plan')?'🔜 In Planung':name;inh.querySelector('p').textContent=p?p.textContent:'';
   const t=inh.querySelector('.tags');for(const x of[tg,pc])if(x&&x.textContent.trim()){const s=document.createElement('span');s.textContent=x.dataset.lang||x.textContent;t.appendChild(s);}
   const box=ep.querySelector('.box'),cs=getComputedStyle(el);box.style.borderColor=cs.borderTopColor;ep.classList.add('on');stufen(pc&&pc.dataset.k,inh);};
-  el.onclick=auf;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf();}};});})();
+  el.onclick=auf;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf();}};};document.querySelectorAll('.grid .e:not(.plan)').forEach(tipp);})();
 </script>
 <script>
 // Erfolgsnamen: höchstens 2 Zeilen, kein Wort abgeschnitten → Schrift schrittweise verkleinern

@@ -873,6 +873,28 @@ def demo_rows(n):
     return rows
 
 
+
+def geheim_kacheln(sauber):
+    """23.12.: geheime Erfolge + Abzeichen für „Alle Erfolge“ – die Seite zeigt sie nur, wenn man sie selbst schon hat."""
+    from erfolg_art import A as ERFART
+    v = open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()
+    d = v[v.index("const ERFD={"):]
+    d = d[:d.index("\n")]
+    bild = lambda svg: "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(svg)
+    konst = {"GRUENDER": "COIN_SVG", "TESTER": "TESTER_SVG", "ERSTFOL": "FOLG1_SVG", "ERSTER": "ERSTER_SVG"}
+    def kachel(k):
+        m = re.search(r"\b" + k + r":\['((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'", d)
+        svg = ERFART.get(k) or re.search(r"\b" + konst[k] + r"='([^']*)'", v)[1]
+        if "xmlns=" not in svg[:300]:
+            svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+        return [k, m[1], m[2], bild(svg)]
+    tester = json.loads("[" + re.search(r"TESTER_NAMEN=new Set\(\[(.*?)\]\)", v)[1] + "]")
+    return {"g": [kachel(k) for k in ("LEBKUCHEN", "FAULPELZ", "TUER", "AHNEN", "FRUEH", "SCHOEPFER")],
+            "a": [kachel(k) for k in ("ERSTER", "ERSTFOL", "GRUENDER", "TESTER", "OG")],
+            "gr": "".join("1" if r[4] else "0" for r in sauber), "te": tester,
+            "ef": re.search(r"ERSTFOL_NAME='@?([^']*)'", v)[1].lower()}
+
+
 def baue(rows, out):
     insel = json.load(open(INSEL, encoding="utf-8"))
     # Nachbarn-Gruppen: wer schon eingezogen ist, wohnt sofort zusammen; Fehlende kommen beim Einzug dazu (Gruppe ab 2 Anwesenden aktiv)
@@ -1036,6 +1058,7 @@ def baue(rows, out):
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
                 txt = (txt.replace("/*BEW*/[]", json.dumps([r[0].lower().lstrip("@") for r in sauber], ensure_ascii=False))
                        .replace("/*GRUEND*/0", str(sum(1 for r in sauber if r[4])))
+                       .replace("/*GEH*/{}", json.dumps(geheim_kacheln(sauber), ensure_ascii=False))
                        .replace("/*ENT*/{}", json.dumps({k.lower().lstrip("@"): v for k, v in (insel.get("erfolg_entzug") or {}).items()}, ensure_ascii=False))
                        .replace("/*ENTA*/{}", json.dumps(insel.get("erfolg_entzug_alle") or {}, ensure_ascii=False)))
             open(os.path.join(out, datei), "w", encoding="utf-8").write(txt)
