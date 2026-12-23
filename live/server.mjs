@@ -10,6 +10,7 @@ import os from 'node:os';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { tonWaechter } from './ton-ausgabe.mjs';
 import { fehler, alsZiffer } from './aehnlich.mjs';
 import { macheEvents, kopfAufgabe } from './events.mjs';
 import { STUFEN, stufeVon, info as stufenInfo, DORF } from './stufen.mjs';
@@ -24,7 +25,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-22 x';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-23 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -961,27 +962,11 @@ function musikLokal() {
   if (!brauche && lokalMusik) { lokalMusik.kill(); lokalMusik = null; }
 }
 const START = Date.now();
-// Ton-Ausgabe des Macs prüfen: Damit die Zuschauer Kerstin hören, muss sie auf „Gerät mit mehreren Ausgängen“ (mit BlackHole) stehen
-var tonAusgabe = '', tonAusgabeOk = null;
-function tonAusgabePruefen() {
-  if (process.platform !== 'darwin') return;
-  const pr = spawn('system_profiler', ['SPAudioDataType', '-json']); let out = '';
-  pr.stdout.on('data', d => out += d); pr.on('error', () => {});
-  pr.on('close', () => {
-    try {
-      const geraete = JSON.parse(out).SPAudioDataType.flatMap(x => x._items || []);
-      const aus = geraete.find(g => g.coreaudio_default_audio_output_device === 'spaudio_yes');
-      if (!aus) return;
-      const name = aus._name || '', ok = /mehrere|multi|blackhole|aggregat/i.test(name);
-      if (ok !== tonAusgabeOk || name !== tonAusgabe) {
-        if (ok) console.log(`✅ Ton-Ausgabe des Macs: „${name}“ – Kerstin und Musik gehen in den Stream.`);
-        else console.log(`ℹ️  Ton-Ausgabe des Macs: „${name}“ (wenn du BlackHole nutzt, gehört hier „Gerät mit mehreren Ausgängen“ hin).`);
-      }
-      tonAusgabe = name; tonAusgabeOk = ok;
-    } catch {}
-  });
-}
-setTimeout(tonAusgabePruefen, 2000); setInterval(tonAusgabePruefen, 30000);
+// Ton-Ausgabe des Macs: überwachen und bei Bedarf selbst auf „Gerät mit mehreren Ausgängen“ stellen (siehe ton-ausgabe.mjs)
+var tonAusgabe = '';
+const TONWACHE = tonWaechter({ automatik: CFG.ton.ausgabeAutomatisch !== false });
+const tonAusgabePruefen = async () => { if (process.platform !== 'darwin' || CFG.stimme.wiedergabe === 'seite') return; tonAusgabe = (await TONWACHE.pruefe()).name; };
+setTimeout(tonAusgabePruefen, 1500); setInterval(tonAusgabePruefen, 20000);
 // Alle 30 s eine kurze Statuszeile im Terminal – hilft bei der Fehlersuche während des LIVEs
 var letzteAnsageZeit = 0;
 setInterval(() => {
@@ -1270,6 +1255,7 @@ const server = http.createServer((req, res) => {
       BILDER.set(q, b); if (BILDER.size > 100) BILDER.delete(BILDER.keys().next().value); fertig(b); }).catch(() => fertig(null));
     return;
   }
+  if (url.pathname === '/tonausgabe') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(TONWACHE.stand())); }
   if (url.pathname.startsWith('/ton/')) {
     const f = path.join(TON_DIR, path.basename(url.pathname));
     return fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': 'audio/wav' }); res.end(d); });

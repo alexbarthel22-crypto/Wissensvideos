@@ -184,6 +184,7 @@ Kerstin und die Einblendungen werben **nie** für Geschenke: keine Sätze wie �
 2. Programm **Audio-MIDI-Setup** öffnen → unten links **+** → **Gerät mit mehreren Ausgängen erstellen** → Haken bei **MacBook-Lautsprecher** (bzw. deinen Lautsprechern) und **BlackHole 2ch**.
 3. **Systemeinstellungen → Ton → Ausgabe:** „Gerät mit mehreren Ausgängen“ wählen. (Die Lautstärketasten gehen dann nicht – Lautstärke im Audio-MIDI-Setup.)
 4. **LIVE Studio → Mikrofon: „BlackHole 2ch“.** Bei der Link-Quelle den Ton aus.
+   Seit 23.12.: Das Programm stellt die Ausgabe beim Start selbst um und warnt rot im Terminal und im Ton-Tab, wenn sie falsch steht (`ton.ausgabeAutomatisch`).
 5. Beim Start öffnet sich automatisch ein **Ton-Tab** im Browser (http://localhost:8790/?ton): einmal **„Ton starten“** klicken und den Tab offen lassen (darf im Hintergrund sein). Kerstin und die Musik laufen dort – ohne für jeden Satz ein neues Programm zu starten (das hing an der Mehrfach-Ausgabe). Ist der Tab zu, übernimmt automatisch der Mac (say/afplay).
 6. Test: wenn Kerstin spricht, schlägt in LIVE Studio der Mikrofon-Pegel aus.
 Nach dem Stream kannst du in den Systemeinstellungen wieder die normalen Lautsprecher wählen.

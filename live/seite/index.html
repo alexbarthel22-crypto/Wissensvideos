@@ -2285,6 +2285,15 @@ if (TONSEITE) {                                                   // Ton-Tab: ke
     <button id="tonknopf" style="font:900 30px system-ui;padding:22px 36px;border-radius:999px;border:0;background:#ffd23f;color:#2a1b12;cursor:pointer">Ton starten</button>
     <div id="tonstat" style="font-size:20px;opacity:.85">Einmal klicken – dann diesen Tab offen lassen (darf im Hintergrund sein).</div></div>`);
   document.getElementById('tonknopf').onclick = () => tonStarten();
+  document.getElementById('tonstat').insertAdjacentHTML('afterend', '<div id="tonaus" style="font-size:22px;max-width:900px;line-height:1.4;padding:16px 26px;border-radius:18px;display:none"></div>');
+  const ausgabeZeigen = async () => {                              // geht der Ton wirklich Richtung Stream?
+    try {
+      const z = await (await fetch('/tonausgabe')).json(), d = document.getElementById('tonaus'); if (z.ok == null) return;
+      d.style.display = ''; d.style.background = z.ok ? '#1f7a4a' : '#c62828';
+      d.textContent = z.ok ? `✅ Ausgabe: ${z.name}. In LIVE Studio muss das Mikrofon „BlackHole 2ch“ sein.` : `🔴 KEIN TON IM STREAM! Der Mac spielt auf „${z.name}“. Bitte ändern: Systemeinstellungen → Ton → Ausgabe → „Gerät mit mehreren Ausgängen“.`;
+    } catch {}
+  };
+  ausgabeZeigen(); setInterval(ausgabeZeigen, 5000);
   setInterval(() => {
     const ok = tonRolle && tonAn && AC && AC.state === 'running';
     document.getElementById('tonknopf').style.display = ok ? 'none' : '';

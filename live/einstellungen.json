@@ -359,6 +359,8 @@
     "musikAufMacLautstaerke": 0.2,
     "_lautstaerke": "musik = zwischen den Sätzen, musikBeiStimme = während Kerstin spricht (immer deutlich leiser als die Stimme). Werte 0–1.",
     "_hinweis": "Normal laufen Musik und Stimme über die Live-Seite. Blockiert der Browser den Ton, spielt das Programm beides über die Mac-Lautsprecher (musikAufMac).",
+    "ausgabeAutomatisch": true,
+    "_ausgabe": "true = steht der Mac nicht auf „Gerät mit mehreren Ausgängen“, stellt das Programm die Ton-Ausgabe selbst um (sonst kein Ton im Stream).",
     "musikArt": "xmas",
     "_musikArt": "Welche Musik läuft: \"xmas\" = Weihnachts-Muschel-Tal-Musik (Glocken, Schlittenglöckchen), \"strand\" = ruhige Strand-Musik, \"cozy\" = ältere Musik."
   },
