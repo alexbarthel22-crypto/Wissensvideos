@@ -1114,6 +1114,9 @@ def baue(rows, out):
         quelle = os.path.join(HIER, datei)
         if os.path.exists(quelle):
             txt = open(quelle, encoding="utf-8").read()
+            if datei in ("impressum.html", "datenschutz.html", "agb.html"):  # 23.12.: Kopfbild, Karten, Zeichen (Text bleibt unverändert)
+                import recht
+                txt = recht.verschoenere(datei, txt)
             if datei == "statistik.html" and os.path.exists(os.path.join(HIER, "daten", "inselumriss.json")):  # Insel-Umrisse für die Heatmap
                 txt = txt.replace("/*UMRISS*/null", open(os.path.join(HIER, "daten", "inselumriss.json"), encoding="utf-8").read())
             if datei == "statistik.html":  # Namen der Erfolge (aus der Vorlage) für die Erfolgs-Rangliste
