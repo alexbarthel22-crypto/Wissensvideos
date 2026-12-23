@@ -1397,3 +1397,4 @@ Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließ
   - Je Event ein Sticker (`nv_…`, Typ 8, nur über das Event). Ohne Wind (Drachen) bzw. Sonne (Schmetterlinge) kommen am selben Platz Delfine. Test: `?nv=ca|ot|pa|ba|lq|gw|gs&nvt=20`.
 - **23.12.: Abspringer in der Statistik täglich neu:** oben nur, wer seit 0 Uhr neu dazukam (Serie ≥ 2 Tage, zuletzt vorgestern da), Ältere eingeklappt unter „Schon länger weg“; offene Seite lädt nach 0 Uhr selbst neu.
 - **23.12.: „Gerade aktiv“ in der Statistik:** verknüpfte Spieler melden sich höchstens 1×/Min. (`act:hier` → `x/hier/<name>`, nur sichtbare Seite + Berührung in den letzten 2 Min., beim Verlassen gelöscht); `GET /api/stat?jetzt=1` (Passwort) zeigt Name, Bereich, seit wann; Anzeige alle 30 s neu. Testspieler, Gäste und Geräte mit `mt-nostat` (Betreiber) fehlen. Datenschutz ergänzt.
+- **23.12.:** johanna_8.12 ebenfalls als von _bxsti7 eingeladen bestätigt (`eingeladen_von`).
