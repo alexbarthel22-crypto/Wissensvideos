@@ -1853,12 +1853,21 @@ const antwort = async (req) => {
       if (og.length) { const t0 = Number(await store.get(og[0])) || 0; if (t0 && Date.now() >= t0 + 24 * 3600e3 && (await erfGib("OG"))) erfNeu.push("OG"); } } catch (e) {} })());
     // 🔍 22.12.: Alex' Entscheidung – @buddiesmum91 bekommt den Detektiv einmalig nachgetragen (Pässe beim Erkunden wurden bis dahin nicht gezählt)
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/detektiv-" + nm; if (!(await store.get(mk))) { if (await erfGib("DETEKTIV")) erfNeu.push("DETEKTIV"); await store.set(mk, String(Date.now())); } } catch (e) {}
+    // 💝 23.12.: Alex' Entscheidung – @buddiesmum91 „Rückenwind“ + „Wunschdenken“ kamen nicht an → einmalig nachtragen
+    if (nm === "buddiesmum91") try { const mk = "x/bereinigt/rueckenwind-" + nm; if (!(await store.get(mk))) { for (const k of ["RUECKENWIND", "WUNSCH"]) if (await erfGib(k)) erfNeu.push(k); await store.set(mk, String(Date.now())); } } catch (e) {}
     let freunde = []; WARTE.push((async () => { try { freunde = await freundSerien(store, nm, heute); if (freunde.some(f => f.tage >= 7) && (await erfGib("FREUNDE7"))) erfNeu.push("FREUNDE7"); if (freunde.some(f => f.tage >= 30) && (await erfGib("FREUNDE30"))) erfNeu.push("FREUNDE30"); } catch (e) {} })());// 👯 14.12.
     if (likeN >= 25 && (await erfGib("HERZ"))) erfNeu.push("HERZ");
     WARTE.push((async () => { try { const es = getStore("erfolge"); for (const x of await liste(store, "b/" + nm + "/erf/")) { const [, , , k] = x.split("/"); if (["DELFIN", "SCHMETTER", "TINTE"].includes(k) && !(await es.list({ prefix: "e/" + nm + "/" + k + "/" })).blobs.length) await es.set("e/" + nm + "/" + k + "/" + (Number(await store.get(x)) || Date.now()), "1"); } } catch (e) {} })());// 🐙 22.12.: diese drei wurden bisher von /api/erfolge abgelehnt (für andere unsichtbar) → nachtragen
     const VORAB = Promise.all([store.get("x/retter/" + nm), koederAlle(store, nm), store.get("x/shake/" + nm), tfStunde(store, nm), store.get("x/tname/" + nm), gesehenVon(store, nm)]);
     await Promise.all(WARTE);
-    const B = await buch(store, nm), sP = serie(B), startP = startPfad(B);// nach Nachbar-/LIVE-Erfolg, damit deren Buchungen schon drin sind
+    let B = await buch(store, nm);
+    { // 🌠🐾 23.12.: Bedingung schon vor dem Erfolg erfüllt → bei jedem Besuch nachtragen (nicht erst beim nächsten Login-Bonus)
+      const hat = new Set(B.filter(e => e.art === "erf").map(e => e.id)), zoo = tiereN(B), K = ZOO.filter(([z]) => zoo >= z).map(x => x[1]);
+      if (B.some(e => e.art === "stern")) K.push("WUNSCH");
+      let dazu = 0; for (const k of K) if (!hat.has(k)) { try { if (await erfGib(k)) { erfNeu.push(k); dazu++; } } catch (e) {} }
+      if (dazu) B = await buch(store, nm);
+    }
+    const sP = serie(B), startP = startPfad(B);// nach Nachbar-/LIVE-Erfolg, damit deren Buchungen schon drin sind
     const [XI, s, startL, [retterN, koederL, shakeB, tfL, tnRoh, gesehenL]] = await Promise.all([Promise.all([reuseInfo(store, nm, B), wbInfo(store, nm), ofenInfo(store, nm, true)]), sP, startP, VORAB]), eListe = await liste(getStore({ name: "erfolge", consistency: "strong" }), "e/" + nm + "/");// 3.12. (Tempo): gleichzeitig laden
     // 15.12.: Kontoauszug wirklich nach Zeit (neueste oben) – Buchungen ohne Datum in der ID (z. B. Erfolge) holen ihren Zeitpunkt aus dem Eintrag
     const posten0 = B.filter(e => e.a).map(e => ({ art: e.art, id: e.id, a: e.a, t: TEXT[e.art] || e.art }));
