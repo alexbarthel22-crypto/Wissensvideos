@@ -750,6 +750,7 @@ async function einladungEine(store, nm, kt) {
   if (await store.get("x/eingeladen/" + nm)) return null;
   return einladungGut(store, nm, k.von);
 }
+const EINL_NAMEN = new Set(Object.entries(EINGELADEN_VON).flat());
 async function einladungGut(store, nm, von) {
   const k = { von };
   await store.set("x/eingeladen/" + nm, JSON.stringify({ von: k.von, ts: Date.now() }));
@@ -970,6 +971,9 @@ const antwort = async (req) => {
   store.akteur = nm;
   // 💼 23.12.: Bewohner mit Job – einmal am Tag merken, dass sie da waren (für ?jobruhe=1)
   if (JOBS[nm] && DA_HEUTE.get(nm) !== heute) { DA_HEUTE.set(nm, heute); await store.set("x/da/" + nm, String(Date.now())).catch(() => {}); }
+  // 👯 23.12.: bestätigte Einladung nachtragen, wenn der Freund schon verknüpft ist – sobald einer von beiden das Spiel öffnet
+  if (EINL_NAMEN.has(nm)) for (const [neu, von] of Object.entries(EINGELADEN_VON)) { if (neu !== nm && von !== nm) continue;
+    try { if (neu !== von && BEWOHNER.has(neu) && BEWOHNER.has(von) && !(await store.get("x/eingeladen/" + neu)) && (await store.get("c/" + neu))) await einladungGut(store, neu, von); } catch (e) {} }
   // 🧪 Testspieler bleibt für andere unsichtbar: nichts an andere schicken, keine fremden Duelle beantworten
   if (nm === "test.muschel" && ((d.an && String(d.an).toLowerCase().replace(/^@/, "") !== nm) || d.duell)) return json({ ok: false, grund: "test" });
   // 🌟 22.12.: Starter-Pfad für neu Verknüpfte – 5 Schritte, am Ende Namensschild „Erster Morgen“ (nicht kaufbar) + 10 Muschel-Taler
