@@ -134,7 +134,7 @@ const SAETZE = {
     'Spiel bei den Events mit und sammle Muschel-Taler!',
     'Schreib haus, dann zeige ich dir dein Haus.',
     'Sammle Muschel-Taler durch Events!',
-    'Mit Muschel-Talern steigst du in der Rangliste auf.',
+    'Sammle Muschel-Taler, dann steigst du in der Rangliste auf.',
     'Schreib haus, dann zeige ich dir dein Haus.',
   ],
   likeDank: [
@@ -183,7 +183,7 @@ const SAETZE = {
     '{Projekt} steht! Danke an alle!',
   ],
   start: [
-    'Hi, ich bin Cappy! … Willkommen im Muschel-Tal! … Schreib Haus und du bist dabei!',
+    'Hi, ich bin Cappy! … Willkommen in Muschel-Tal! … Schreib Haus und du bist dabei!',
   ],
   // ---------- Dauer-Moderation („…“ = kurze Sprechpause) ----------
   gewinnerEins: [
@@ -435,7 +435,7 @@ const SAETZE = {
   ],
   fakt: [
     'Auf der Haupt-Insel steht der Muschelpalast.',
-    'Auf der Kokos-Küste sind die Häuser Kokosnüsse!',
+    'Auf Kokos-Küste sind die Häuser Kokosnüsse!',
     'Auf der Haupt-Insel gibt es eine Bäckerei.',
   ],
   frage: [
@@ -881,7 +881,7 @@ const SAETZE = {
     'Du kannst immer wieder Haus schreiben. Dein Haus wächst weiter, und es ist nie zu Ende.',
     'Oben auf der Tafel steht immer, was du gerade schreiben kannst. Einmal kurz gucken, dann bist du drin.',
     'Die Uhr oben zeigt, wann das nächste Event startet. Bis dahin ist Zeit zum Bauen.',
-    'Bei den Events gibt es Muschel-Taler, und mit Muschel-Talern wird dein Haus größer. Mitmachen lohnt sich also.',
+    'Bei den Events gibt es Muschel-Taler, und je mehr Taler du hast, desto größer wird dein Haus. Mitmachen lohnt sich also.',
     'Oben steht, was wir gerade zusammen bauen. Schreibt Haus, dann geht es schneller.',
     'Dein Haus bleibt stehen, auch wenn du mal schlafen gehst. Beim nächsten Mal baust du einfach weiter.',
   ],

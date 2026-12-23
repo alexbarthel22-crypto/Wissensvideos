@@ -5,7 +5,7 @@
 import { sprechText, zahlWort } from './sprechtext.mjs';
 import { aussprache } from './vornamen.mjs';
 // Namen, die sonst englisch oder undeutlich klingen: so geschrieben, wie man sie auf Deutsch spricht (nur für die Stimme)
-const DEUTSCH = { Jasmina: 'Jasmiena', Joanna: 'Jo-anna', Josie: 'Josi', Jonah: 'Jona', Lion: 'Li-on', Seyma: 'Schäima', Theo: 'Teo', Julius: 'Juhlius', Pauline: 'Paulihne', Paul: 'Paul', Jayden: 'Jaiden', Angelina: 'Angelihna' };
+const DEUTSCH = { Taler: 'Tahler', Jasmina: 'Jasmiena', Joanna: 'Jo-anna', Josie: 'Josi', Jonah: 'Jona', Lion: 'Li-on', Seyma: 'Schäima', Theo: 'Teo', Julius: 'Juhlius', Pauline: 'Paulihne', Paul: 'Paul', Jayden: 'Jaiden', Angelina: 'Angelihna' };
 const lautschrift = t => t.replace(/[A-ZÄÖÜa-zäöüß]+/g, w => Object.hasOwn(DEUTSCH, w) ? DEUTSCH[w] : w);
 import fs from 'node:fs';
 import path from 'node:path';
