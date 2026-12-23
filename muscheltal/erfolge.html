@@ -334,16 +334,51 @@ fetch('/api/erfolge',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if
 <div id="ep" role="dialog" aria-modal="true"><div class="box"><button class="zu" aria-label="Schließen">✕</button><div class="inh"></div></div></div>
 <script>
 /* 📊 23.12.: eigener Fortschritt bei Stufen-Erfolgen – k: Stufen-Kennungen, z: Ziele, e: Einheit [Einzahl, Mehrzahl], w: was zählt */
-const STF={ZOO:{k:['ZOO1','ZOO2','ZOO3'],z:[3,5,10],e:['Haustier','Haustiere']},PATE:{k:['PATE1','PATE2','PATE3'],z:[1,3,5],e:['Neuling','Neulinge']},BUMMLER:{k:['BUMMLER1','BUMMLER2','BUMMLER3','BUMMLER4','BUMMLER5'],z:[3,10,25,50,100],e:['Bewohner','Bewohner']},GYMRAT:{k:['GYMRAT1','GYMRAT3','GYMRAT5','GYMRAT8','GYMRAT10'],z:[1,3,5,8,10],e:['Tag mit Shake','Tage mit Shake']},STARTHILFE:{k:['STARTHILFE1','STARTHILFE2','STARTHILFE3'],z:[1,3,10],e:['Freund','Freunde']},GIESSER:{k:['GIESSER1','GIESSER2','GIESSER3'],z:[3,7,14],e:['Tag gegossen','Tage gegossen']},BOTSCHAFTER:{k:['BOTSCHAFTER1','BOTSCHAFTER2','BOTSCHAFTER3','BOTSCHAFTER4','BOTSCHAFTER5'],z:[1,3,5,10,25],e:['Freund','Freunde']},GEBBOTE:{k:['GEBBOTE1','GEBBOTE3','GEBBOTE5','GEBBOTE10','GEBBOTE25'],z:[1,3,5,10,25],e:['Gebäck verschenkt','Gebäcke verschenkt']},SHOPPER:{k:['SHOPPER1','SHOPPER2','SHOPPER3','SHOPPER4','SHOPPER5'],z:[100,500,1000,2500,5000],e:['Muschel-Taler','Muschel-Taler']},BAECKER:{k:['BAECKER1','BAECKER2','BAECKER3','BAECKER4','BAECKER5'],z:[1,5,10,20,50],e:['Gebäck abgeholt','Gebäcke abgeholt']},AUFG:{k:['AUFG10','AUFG100','AUFG500'],z:[10,100,500],e:['Aufgabe','Aufgaben']},TAG:{k:['TAG7','TAG30','TAG100','TAG365'],z:[7,30,100,365],e:['Tag am Stück','Tage am Stück']},/* 🏃 Leg-Day: ein Ziel statt Stufen */MARATHON:{k:['MARATHON'],z:[42],e:['km gelaufen','km gelaufen'],u:' km'}};
+const STF={ZOO:{k:['ZOO1','ZOO2','ZOO3'],z:[3,5,10],e:['Haustier','Haustiere']},PATE:{k:['PATE1','PATE2','PATE3'],z:[1,3,5],e:['Neuling','Neulinge']},BUMMLER:{k:['BUMMLER1','BUMMLER2','BUMMLER3','BUMMLER4','BUMMLER5'],z:[3,10,25,50,100],e:['Bewohner','Bewohner']},GYMRAT:{k:['GYMRAT1','GYMRAT3','GYMRAT5','GYMRAT8','GYMRAT10'],z:[1,3,5,8,10],e:['Tag mit Shake','Tage mit Shake']},STARTHILFE:{k:['STARTHILFE1','STARTHILFE2','STARTHILFE3'],z:[1,3,10],e:['Freund','Freunde']},GIESSER:{k:['GIESSER1','GIESSER2','GIESSER3'],z:[3,7,14],e:['Tag gegossen','Tage gegossen']},BOTSCHAFTER:{k:['BOTSCHAFTER1','BOTSCHAFTER2','BOTSCHAFTER3','BOTSCHAFTER4','BOTSCHAFTER5'],z:[1,3,5,10,25],e:['Freund','Freunde']},GEBBOTE:{k:['GEBBOTE1','GEBBOTE3','GEBBOTE5','GEBBOTE10','GEBBOTE25'],z:[1,3,5,10,25],e:['Gebäck verschenkt','Gebäcke verschenkt']},SHOPPER:{k:['SHOPPER1','SHOPPER2','SHOPPER3','SHOPPER4','SHOPPER5'],z:[100,500,1000,2500,5000],e:['Muschel-Taler','Muschel-Taler']},BAECKER:{k:['BAECKER1','BAECKER2','BAECKER3','BAECKER4','BAECKER5'],z:[1,5,10,20,50],e:['Gebäck abgeholt','Gebäcke abgeholt']},AUFG:{k:['AUFG10','AUFG100','AUFG500'],z:[10,100,500],e:['Aufgabe','Aufgaben']},TAG:{k:['TAG7','TAG30','TAG100','TAG365'],z:[7,30,100,365],e:['Tag am Stück','Tage am Stück'],s:1},/* 🏃 Leg-Day: ein Ziel statt Stufen */MARATHON:{k:['MARATHON'],z:[42],e:['km gelaufen','km gelaufen'],u:' km'},/* 23.12.: ein Ziel; s = zählt nur die laufende Serie/den heutigen Tag, lokal = Zähler liegt im Browser; das Ziel z kann der Server je nach Lage vorgeben */
+NEBELFAENGER:{k:['NEBELFAENGER'],z:[4],e:['Nebel-Fisch','Nebel-Fische']},
+MONDFAENGER:{k:['MONDFAENGER'],z:[4],e:['Vollmond-Fisch','Vollmond-Fische']},
+MEISTERANGLER:{k:['MEISTERANGLER'],z:[1],e:['Fang der Insel','Fänge auf deiner besten Insel']},
+SCHNAEPP:{k:['SCHNAEPP'],z:[4],e:['Angebot','Angebote']},
+REGPROFI:{k:['REGPROFI'],z:[10],e:['Sieg','Siege']},
+SCHMETT5:{k:['SCHMETT5'],z:[5],e:['Tag','Tage']},
+SEEBAER:{k:['SEEBAER'],z:[10],e:['Fahrt','Fahrten']},
+PENDLER:{k:['PENDLER'],z:[5],e:['Fahrt heute','Fahrten heute'],s:1},
+HUEPFER:{k:['HUEPFER'],z:[1],e:['Insel heute','Inseln heute'],s:1},
+FREUND:{k:['FREUND'],z:[100],e:['Muschel-Taler gespendet','Muschel-Taler gespendet']},
+GROSSHERZ:{k:['GROSSHERZ'],z:[500],e:['Muschel-Taler gespendet','Muschel-Taler gespendet']},
+TYPWECHSEL:{k:['TYPWECHSEL'],z:[5],e:['Frisur','Frisuren']},
+DUELLSERIE:{k:['DUELLSERIE'],z:[3],e:['Sieg hintereinander','Siege hintereinander'],s:1},
+KLUG:{k:['KLUG'],z:[10],e:['richtige Antwort hintereinander','richtige Antworten hintereinander'],s:1},
+REKORD:{k:['REKORD'],z:[5],e:['Verbesserung','Verbesserungen']},
+FREUNDE:{k:['FREUNDE7','FREUNDE30'],z:[7,30],e:['Tag zusammen am Stück','Tage zusammen am Stück'],s:1},
+ANGELMARA:{k:['ANGELMARA'],z:[100],e:['Fang','Fänge']},
+SPENDABEL:{k:['SPENDABEL'],z:[10],e:['Geschenk','Geschenke']},
+REGENBOGEN:{k:['REGENBOGEN'],z:[3],e:['Schatztruhe','Schatztruhen']},
+PETRI:{k:['PETRI'],z:[4],e:['Angelstelle heute','Angelstellen heute'],s:1},
+TORTENFAN:{k:['TORTENFAN'],z:[3],e:['Sorte','Sorten']},
+LABORRATTE:{k:['LABORRATTE'],z:[7],e:['Tag in Folge','Tage in Folge'],s:1},
+NACHBARCHECK:{k:['NACHBARCHECK'],z:[1],e:['Nachbar','Nachbarn']},
+KLOPF:{k:['KLOPF'],z:[20],e:['Hütte','Hütten']},
+EVENTPROFI:{k:['EVENTPROFI'],z:[12],e:['Event','Events']},
+WETTERNERD:{k:['WETTERNERD'],z:[4],e:['Wetterart','Wetterarten']},
+ALLROUNDER:{k:['ALLROUNDER'],z:[4],e:['Spiel','Spiele']},
+STURM:{k:['STURM'],z:[5],e:['Fundstück heute','Fundstücke heute'],s:1},
+HERZ:{k:['HERZ'],z:[25],e:['Like','Likes']},
+DETEKTIV:{k:['DETEKTIV'],z:[50],e:['Muschelpass','Muschelpässe']},
+FORSCHALL:{k:['FORSCHALL'],z:[9],e:['Forschungs-Art','Forschungs-Arten']},
+BRUCH:{k:['BRUCH'],z:[10],e:['Crash','Crashs'],lokal:()=>+localStorage.getItem('mt-bruch')||0},
+MOND:{k:['MOND'],z:[5],e:['Mondmuschel heute Nacht','Mondmuscheln heute Nacht'],s:1,lokal:()=>{const o=JSON.parse(localStorage.getItem('mt-mond')||'{}');return o.n&&Date.now()-Date.parse(o.n)<36*36e5?(o.g||[]).length:0;}}};
 const STFC={};let STFJ=0;
-function stufenHTML(S,r){const f=x=>Number(x).toLocaleString('de-DE'),hat=S.k.map((k,i)=>r.hat.includes(k)||r.n>=S.z[i]),i=hat.indexOf(false),ziel=i<0?null:S.z[i],e=x=>x===1?S.e[0]:S.e[1];
- return'<div class="stfn"><b>'+f(r.n)+(ziel?' <i>/ '+f(ziel)+'</i>':'')+'</b><span>'+e(ziel||r.n)+'</span></div>'+(ziel?'<div class="stfb"><i style="width:'+Math.min(100,r.n/ziel*100).toFixed(1)+'%"></i></div><div class="stfr">Noch <b>'+f(Math.round((ziel-r.n)*10)/10)+(S.u||'')+'</b> bis '+(S.z.length>1?'Stufe '+(i+1):'zum Erfolg')+'</div>':'<div class="stfr">🎉 '+(S.z.length>1?'Alle Stufen geschafft!':'Geschafft!')+'</div>')
+function stufenHTML(S0,r){const S=r.z?{...S0,z:[r.z]}:S0;/* Zähler nie unter der schon erreichten Stufe (z. B. nach einem Umzug) – außer bei Serien, die neu beginnen können */if(!S.s)r={...r,n:Math.max(r.n,...S.k.map((k,i)=>r.hat.includes(k)?S.z[i]:0))};
+ const f=x=>Number(x).toLocaleString('de-DE'),hat=S.k.map((k,i)=>r.hat.includes(k)||r.n>=S.z[i]),i=hat.indexOf(false),ziel=i<0?null:S.z[i],e=x=>x===1?S.e[0]:S.e[1];
+ return(!ziel&&r.n<S.z[S.z.length-1]?'':'<div class="stfn"><b>'+f(r.n)+(ziel?' <i>/ '+f(ziel)+'</i>':'')+'</b><span>'+e(ziel||r.n)+'</span></div>')+(ziel?'<div class="stfb"><i style="width:'+Math.min(100,r.n/ziel*100).toFixed(1)+'%"></i></div><div class="stfr">Noch <b>'+f(Math.round((ziel-r.n)*10)/10)+(S.u||'')+'</b> bis '+(S.z.length>1?'Stufe '+(i+1):'zum Erfolg')+'</div>':'<div class="stfr">🎉 '+(S.z.length>1?'Alle Stufen geschafft!':'Geschafft!')+'</div>')
   +(S.z.length<2?'':'<div class="stfl">'+S.z.map((z,j)=>'<span class="'+(hat[j]?'ja':j===i?'dran':'')+'">'+'<i>'+(hat[j]?'✓':j===i?'▸':'·')+'</i>'+f(z)+'</span>').join('')+'</div>');}
-async function stufen(k,inh){const j=++STFJ,G=String(k||'').replace(/\d+$/,''),S=Object.hasOwn(STF,G)&&STF[G].k.includes(k)?STF[G]:null;if(!S)return;let c=null;try{c=JSON.parse(localStorage.getItem('mt-claim')||'null');}catch(e){}
+async function stufen(k,inh){const j=++STFJ,G=Object.keys(STF).find(g=>STF[g].k.includes(k)),S=G&&(['AUFG','TAG','FREUNDE'].includes(G)?{...STF[G],k:[k],z:[STF[G].z[STF[G].k.indexOf(k)]]}/* eigene Kachel je Ziel → genau dieses Ziel zeigen */:STF[G]);if(!S)return;let c=null;try{c=JSON.parse(localStorage.getItem('mt-claim')||'null');}catch(e){}
  const nk=x=>String(x||'').toLowerCase().replace(/^@/,'');if(!c||!c.n||(QN&&nk(QN)!==nk(c.n)))return;/* nur bei den eigenen Erfolgen */
  const b=document.createElement('div');b.className='stf';b.innerHTML='<div class="stfr">⏳ Dein Fortschritt …</div>';inh.insertBefore(b,inh.querySelector('.tags'));
+ if(S.lokal){let n=0;try{n=S.lokal();}catch(e){}b.innerHTML=stufenHTML(S,{n,hat:document.querySelector('.e.hab .pct[data-k="'+k+'"]')?[k]:[]});return;}
  let r=STFC[G]&&Date.now()-STFC[G].t<3e4?STFC[G].r:null;if(!r)try{const q=await fetch('/api/muscheln',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act:'fortschritt',k:G,name:c.n,token:c.t})});r=q.ok?await q.json():null;if(r&&r.ok)STFC[G]={t:Date.now(),r};}catch(e){r=null;}
- if(j!==STFJ)return;b.innerHTML=r&&r.ok?stufenHTML(S,r):'<div class="stfr">Dein Fortschritt lädt gerade nicht – bitte später nochmal antippen.</div>';}
+ if(j!==STFJ)return;if(r&&r.ok&&r.ohne){b.remove();return;}b.innerHTML=r&&r.ok?stufenHTML(S,r):'<div class="stfr">Dein Fortschritt lädt gerade nicht – bitte später nochmal antippen.</div>';}
 // Antippen einer Kachel: Erklärung im Pop-up
 (()=>{const ep=document.getElementById('ep'),inh=ep.querySelector('.inh');const zu=()=>ep.classList.remove('on');ep.onclick=e=>{if(e.target===ep||e.target.closest('.zu'))zu();};document.addEventListener('keydown',e=>{if(e.key==='Escape')zu();});
  const tipp=window.kachelTipp=el=>{el.setAttribute('role','button');el.tabIndex=0;const auf=()=>{const ic=el.querySelector('.ic'),h=el.querySelector('h2'),ach=el.querySelector('.ach b'),p=el.querySelector('p'),tg=el.querySelector('.tag'),pc=el.querySelector('.pct');

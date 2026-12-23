@@ -205,6 +205,17 @@ async function erfFuer(store, name, id) {
   return true;
 }
 // Erfolg an jemand anderen vergeben und beim nächsten Besuch melden
+// 🧭 23.12.: Weltenbummler – einmal gezählte Hütten bleiben gezählt, auch wenn jemand umzieht oder auszieht (x/bummlerw/<Name>/<Bewohner>). Beim ersten Mal: bisherige Hütten übernehmen, x/bummlerb = Ausgleich bis zur schon erreichten Stufe
+const BUMMLER_ST = [[3, "BUMMLER1"], [10, "BUMMLER2"], [25, "BUMMLER3"], [50, "BUMMLER4"], [100, "BUMMLER5"]];
+async function bummlerN(store, nm, W) {
+  const pre = "x/bummlerw/" + nm + "/", bk = "x/bummlerb/" + nm, weg = x => x && INSEL[x] != null && INSEL[nm] != null && INSEL[x] !== INSEL[nm];
+  if (!W) W = new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))));
+  const da = new Set((await liste(store, pre)).map(k => k.split("/")[3])); let b = await store.get(bk);
+  const neu = [...W].filter(x => weg(x) && !da.has(x)); await Promise.all(neu.map(x => store.set(pre + x, "1")));
+  const n = da.size + neu.length;
+  if (b === null) { const hat = new Set((await liste(getStore("erfolge"), "e/" + nm + "/BUMMLER")).map(k => k.split("/")[2])); b = Math.max(0, ...BUMMLER_ST.filter(z => hat.has(z[1])).map(z => z[0] - n)); await store.set(bk, String(b)); }
+  return n + (Number(b) || 0);
+}
 async function erfMeld(store, name, id) { if (!(await erfFuer(store, name, id))) return false; await store.set("x/erfmeld/" + name + "/" + id, "1"); return true; }
 // 💝 23.12.: „Rückenwind“ gibt es für jeden ersten Echtgeld-Kauf – bisherige Käufer einmalig nachtragen (x/euro/<Zahlung> = {nm, von, item}); erstattete Käufe zählen nicht
 let RWN = false;
@@ -637,6 +648,7 @@ async function liveErf(store, nm) { return (await store.get("live/" + nm)) ? awa
 // die Rangliste soll aber sofort da sein
 // 🏅 Erfolge-Rangliste: verschiedene Erfolge je beanspruchtem Namen (Server- und Browser-Erfolge, jeder einmal), 60 s zwischengespeichert
 // alle Angelstellen (0 Haupt-Insel, 1 Kokos-Küste, 2 Sunken Pearl, 3 Weltenbaum) – für „Angel-Influencer"; bei neuer Angelstelle hier ergänzen
+const EVENTPROFI_ST = ["ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_pilates", "ev_palastfest"];
 const ANGELSTELLEN = [0, 1, 2, 3];
 const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN", "RUECKENWIND", "LEUCHTFEUER"]);// feste Abzeichen (Schöpfer, Gründer) zählen nie für die Erfolge-Rangliste
 // Nicht als „erspielt“ gezählt: gekaufte (Echtgeld), erstattete, geschenkte, Einlade-Belohnung und Verkauf aus dem Inventar.
@@ -1535,7 +1547,7 @@ const antwort = async (req) => {
     const erfNeu = []; try {// 22.12.: Begrüßungskomitee, Gute Nachbarschaft, Weltenbummler
       if (istNeu(an)) { await store.set("x/gruss/" + an + "/" + nm, String(Date.now())); if (await erfFuer(store, nm, "BEGRUESS")) erfNeu.push("BEGRUESS"); }
       if (NACHBAR_GRUPPEN.some(g => g.includes(nm) && g.includes(an)) && await store.get("x/klopft/" + an + "/" + heute + "/" + nm)) { if (await erfFuer(store, nm, "GUTNACHBAR")) erfNeu.push("GUTNACHBAR"); await erfMeld(store, an, "GUTNACHBAR"); }
-      if (INSEL[nm] != null && INSEL[an] != null && INSEL[an] !== INSEL[nm]) { const n = [...verschieden].filter(x => INSEL[x] != null && INSEL[x] !== INSEL[nm]).length; for (const [z, id] of [[3, "BUMMLER1"], [10, "BUMMLER2"], [25, "BUMMLER3"], [50, "BUMMLER4"], [100, "BUMMLER5"]]) if (n >= z && await erfFuer(store, nm, id)) erfNeu.push(id); }
+      if (INSEL[nm] != null && INSEL[an] != null && INSEL[an] !== INSEL[nm]) { const n = await bummlerN(store, nm, verschieden); for (const [z, id] of BUMMLER_ST) if (n >= z && await erfFuer(store, nm, id)) erfNeu.push(id); }
     } catch (e) {}
     return json({ ok: true, neu: kn, erfNeu, begruesst: istNeu(an) });
   }
@@ -1582,7 +1594,7 @@ const antwort = async (req) => {
     {// 20.12.: Event-Erfolge
       const EV = { ev_quiz: "QUIZFUCHS", ev_sunset: "SUNSETFAN", ev_yoga: "STRANDYOGI", ev_turnier: "TURNIERGAST", ev_clubnacht: "NACHTSCHW" };
       if (EV[id] && await erfGib(EV[id])) neuE.push(EV[id]);
-      if (["ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_pilates", "ev_palastfest"].every(k => stl.includes(k)) && await erfGib("EVENTPROFI")) neuE.push("EVENTPROFI");
+      if (EVENTPROFI_ST.every(k => stl.includes(k)) && await erfGib("EVENTPROFI")) neuE.push("EVENTPROFI");
     }
     return json({ ok: true, sticker: stl, neu: neuE });
   }
@@ -1660,7 +1672,28 @@ const antwort = async (req) => {
   }
   if (act === "fortschritt") {// 📊 23.12.: genauer Zählerstand eines Stufen-Erfolgs, nur für das eigene Konto (Seite „Alle Erfolge“) – gleiche Zählweise wie bei der Vergabe
     const G = String(d.k || ""), viele = async p => (await liste(store, p)).length;
-    const F = {
+    const arten = async (p, i = 3) => new Set((await liste(store, p + nm + "/")).map(k => k.split("/")[i])), zahl = async k => Number(await store.get(k)) || 0, von = (L, H) => ({ n: L.filter(x => H.has(x)).length, z: L.length });
+    const einmal = {// 23.12.: Erfolge mit einem Ziel; {n, z} = Ziel hängt von der Lage ab
+      NEBELFAENGER: async () => von(NBFISCHE, await arten("x/fisch/")), MONDFAENGER: async () => von(VMFISCHE, await arten("x/fisch/")),
+      MEISTERANGLER: async () => { const H = await arten("x/fisch/"), I = {}; for (const [id, [, i]] of Object.entries(FISCHE)) (I[i] = I[i] || []).push(id); return Object.values(I).map(L => von(L, H)).sort((a, b) => b.n / b.z - a.n / a.z)[0]; },
+      SCHNAEPP: async () => { const H = await arten("x/schnapp/"); if ((await viele("b/" + nm + "/regal/"))) H.add("regal"); return von(Object.keys(MEER), H); },
+      REGPROFI: () => viele("x/regattaw/" + nm + "/"), SCHMETT5: async () => (await arten("x/schmett/")).size, SEEBAER: () => viele("x/fahrt/" + nm + "/"),
+      PENDLER: async () => (await liste(store, "x/fahrt/" + nm + "/")).filter(k => tag(Number(k.split("/").pop())) === heute).length,
+      HUEPFER: async () => { const da = new Set((await liste(store, "x/inseltag/" + nm + "/" + heute + "/")).map(k => Number(k.split("/").pop()))); if (INSEL && INSEL[nm] != null) da.add(INSEL[nm]); const ab = INSEL_AB || []; return von([99, ...(DEZEMBER() ? [98] : []), ...ab.map((a, i) => i).filter(i => BEWOHNER.size > ab[i])], da); },
+      FREUND: async () => -(await buch(store, nm)).filter(e => e.art === "spende").reduce((q, e) => q + e.a, 0), GROSSHERZ: () => einmal.FREUND(),
+      TYPWECHSEL: () => viele("x/frisurtrug/" + nm + "/"), DUELLSERIE: () => zahl("x/duellserie/" + nm), KLUG: () => zahl("x/fstreak/" + nm), REKORD: () => zahl("x/rekorde/" + nm),
+      FREUNDE: async () => Math.max(0, ...(await freundSerien(store, nm, heute)).map(f => f.tage)),
+      ANGELMARA: async () => (await buch(store, nm)).filter(e => e.art === "angeln").length, SPENDABEL: async () => (await buch(store, nm)).filter(e => e.art === "schenken").length, REGENBOGEN: async () => (await buch(store, nm)).filter(e => e.art === "regenbogen").length,
+      PETRI: async () => { const B = await buch(store, nm); return { n: ANGELSTELLEN.filter(i => B.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))).length, z: ANGELSTELLEN.length }; },
+      TORTENFAN: async () => new Set((await liste(store, "x/gebacken/" + nm + "/")).map(k => k.split("-").pop())).size,
+      LABORRATTE: async () => { const T = await arten("x/fday/"); let n = 0, t = T.has(heute) ? heute : gestern(heute); while (T.has(t) && n < 400) { n++; t = gestern(t); } return n; },
+      NACHBARCHECK: async () => { const g = NACHBAR_GRUPPEN.find(q => q.map(x => String(x).toLowerCase()).includes(nm)); if (!g) return null; return von(g.map(x => String(x).toLowerCase()).filter(x => x !== nm), new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))))); },
+      KLOPF: async () => new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k)))).size,
+      EVENTPROFI: async () => von(EVENTPROFI_ST, await arten("x/sticker/")), WETTERNERD: async () => von(["sonne", "regen", "sturm", "gewitter"], await arten("x/wetter/")),
+      ALLROUNDER: async () => ({ n: await viele("x/spielt/" + nm + "/"), z: Object.keys(SPIELE).length }), STURM: () => viele("x/treibgut/" + nm + "/" + heute + "/"),
+      HERZ: () => viele("x/like/" + nm + "/"), DETEKTIV: () => viele("x/gesehen/" + nm + "/"), FORSCHALL: () => viele("x/fq/" + nm + "/"),
+    };
+    const F = { ...einmal,
       ZOO: async () => tiereN(await buch(store, nm)),
       MARATHON: async () => Math.floor((JSON.parse((await store.get("x/strecke/" + nm)) || "{}").m || 0) / 100) / 10,// 🏃 km, eine Nachkommastelle
       PATE: () => viele("x/pate/" + nm + "/"), STARTHILFE: () => viele("x/starthilfe-von/" + nm + "/"), BOTSCHAFTER: () => viele("b/" + nm + "/einladung/"),
@@ -1668,12 +1701,17 @@ const antwort = async (req) => {
       GYMRAT: async () => new Set((await buch(store, nm)).filter(e => e.art === "shake").map(e => e.id.slice(0, 10))).size,
       SHOPPER: async () => Math.max(0, -(await buch(store, nm)).filter(e => e.art === "kauf").reduce((s, e) => s + e.a, 0)),
       AUFG: async () => (await buch(store, nm)).filter(e => e.art === "quest").length,
-      BUMMLER: async () => { const W = new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k)))); return [...W].filter(x => x && INSEL[x] != null && INSEL[nm] != null && INSEL[x] !== INSEL[nm]).length; },
+      BUMMLER: () => bummlerN(store, nm),
       TAG: async () => { const s = await serie(await buch(store, nm)), T = s.tage; let n = 0, t = T.has(heute) ? heute : gestern(heute); while ((T.has(t) || s.gerettet.has(t)) && n < 400) { if (T.has(t)) n++; t = gestern(t); } return n; },
     };
     if (!Object.hasOwn(F, G)) return json({ ok: false });
-    const hat = [...new Set((await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2]))].filter(k => new RegExp("^" + G + "\\d*$").test(k));
-    return json({ ok: true, n: await F[G](), hat });
+    const hat = [...new Set((await liste(getStore("erfolge"), "e/" + nm + "/")).map(k => k.split("/")[2]))].filter(k => k === G || (!Object.hasOwn(einmal, G) || G === "FREUNDE") && new RegExp("^" + G + "\\d+$").test(k));
+    const w = await F[G](); if (w === null) return json({ ok: true, ohne: true, hat });
+    const R = typeof w === "object" ? w : { n: w };
+    // Ziel erreicht, aber der Erfolg fehlt noch (z. B. Zählung später angepasst) → jetzt vergeben, Pop-up beim nächsten Besuch
+    const Z1 = { REGPROFI: 10, SCHMETT5: 5, SEEBAER: 10, PENDLER: 5, FREUND: 100, GROSSHERZ: 500, TYPWECHSEL: 5, DUELLSERIE: 3, KLUG: 10, REKORD: 5, ANGELMARA: 100, SPENDABEL: 10, REGENBOGEN: 3, TORTENFAN: 3, LABORRATTE: 7, KLOPF: 20, STURM: 5, HERZ: 25, DETEKTIV: 50, FORSCHALL: 9 };
+    for (const [z, id] of G === "BUMMLER" ? BUMMLER_ST : Object.hasOwn(einmal, G) && (R.z || Z1[G]) ? [[R.z || Z1[G], G]] : []) if (R.n >= z && !hat.includes(id)) { try { await erfMeld(store, nm, id); } catch (e) {} hat.push(id); }
+    return json({ ok: true, ...R, hat });
   }
   if (act === "retter") {// 🛟 23.12.: Serien-Retter (Preis siehe MEER), höchstens 1 auf Vorrat
     const pr = meerPreis("retter", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
