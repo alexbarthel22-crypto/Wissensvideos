@@ -1392,3 +1392,6 @@ Schritte wie auf der Homepage: 1. muscheltal.de öffnen und Namen verknüpfen, 2
 
 ## Storybild „Das Spiel ist gestartet!“ (23.12.2026, `videos/muscheltal-story-sensation/`)
 Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf TikTok!“, „Sensation!“, „Jetzt mitspielen auf muscheltal.de“.
+
+## Story-Video „Heute Nacht ist Vollmond!“ (24.12.2026, `videos/muscheltal-story-vollmond/`)
+10 s, gezeichnete Angelszene (Canvas, `story.html`), wiederverwendbar für jede Vollmondnacht. Aussage: Bei Vollmond beißen besondere Fische (auf der Homepage 4 Vollmond-Fische, 20–6 Uhr); Namen und Anzahl werden bewusst nicht verraten. Aufruf: „Jetzt mitspielen & angeln auf muscheltal.de“.
