@@ -729,7 +729,7 @@ async function angebot(store, heute) {
   if (alt) { const L = JSON.parse(alt); if (!L.some(id => SHOP.items[id] && SHOP.items[id][2] === 10)) return L; }// „Einzigartig“ nie im Shop (17.11.)
   const weg = new Set((await liste(store, "x/einzig/")).map(x => x.slice(9))), r = zufall("muschelshop-" + heute), ids = [];
   for (const kat of SHOP.kat) {
-    let pool = Object.entries(SHOP.items).filter(([id, v]) => v[0] === kat && v[2] < 10 && !weg.has(id) && id !== "schild_sunrise");// 🌅 nur durch den Starter-Pfad
+    let pool = Object.entries(SHOP.items).filter(([id, v]) => v[0] === kat && v[2] < 10 && !weg.has(id) && !SCHILD_FEST.has(id));// 🌅 nur durch den Starter-Pfad, 🎄 nur durch den Geheimcode
     for (let n = 0; n < 2 && pool.length; n++) {
       const st = [...new Set(pool.map(([, v]) => v[2]))], sum = st.reduce((s, x) => s + SHOP.stufen[x - 1], 0);
       let z = r() * sum, w = st[st.length - 1]; for (const x of st) { z -= SHOP.stufen[x - 1]; if (z < 0) { w = x; break; } }
@@ -743,6 +743,17 @@ async function angebot(store, heute) {
 }
 /* 19.12.: Verkauf im Inventar: Besitz = Käufe minus Verkäufe (Buchung art „verkauf“, id = Zeit-id) */
 const besitz = (B) => { const c = {}; for (const e of B) { if (e.art === "kauf") c[e.id.slice(11)] = (c[e.id.slice(11)] || 0) + 1; else if (e.art === "verkauf") c[e.id.slice(14)] = (c[e.id.slice(14)] || 0) - 1; } return Object.keys(c).filter(k => c[k] > 0); };
+const SCHILD_FEST = new Set(["schild_sunrise", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
+// 🎄 23.12.: Code-Namensschild ist ein richtiger Inventar-Gegenstand (vorher nur in x/nschild – ein anderes Schild verdeckte es, zurückwechseln ging nicht). Trägt man noch keins, wird es angelegt.
+async function schildGeben(store, nm, c) {
+  const id = "schild_" + c.schild; if (!SHOP.items[id]) return false;
+  await store.set("b/" + nm + "/kauf/" + tag() + "-" + id + "/0", String(Date.now()));
+  const a = JSON.parse((await store.get("a/" + nm)) || "{}"), frei = !a.schild;
+  if (frei) { a.schild = id; await store.set("a/" + nm, JSON.stringify(a)); const alle = await ausruestungAlle(store); alle[nm] = a; await store.set("x/ausruestung", JSON.stringify(alle)); }
+  let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {}
+  if (G[nm]) { delete G[nm]; await store.set("x/nschild", JSON.stringify(G)); }
+  return frei;
+}
 async function ausruestungAlle(store) { return JSON.parse((await store.get("x/ausruestung")) || "{}"); }
 const bisMitternacht = () => { const n = Date.now(), h = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date(n)).split(":").map(Number); return 86400000 - ((h[0] * 60 + h[1]) * 60 + h[2]) * 1000; };
 
@@ -1096,8 +1107,8 @@ const antwort = async (req) => {
     }
     const betrag = Number(c.muscheln) || 10;// 21.12.: Betrag je Code aus daten/codes.json (Standard 10; zählt nie für die Rangliste)
     const ok = await setze("code", k, betrag);
-    if (ok && c.schild) { let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {} G[nm] = c.schild; await store.set("x/nschild", JSON.stringify(G)); }// rot-grünes Weihnachts-Namensschild: öffentlich, damit andere es sehen
-    return json({ ok, grund: ok ? null : "schon", betrag, schild: ok && c.schild ? c.schild : undefined });
+    const an = ok && c.schild ? await schildGeben(store, nm, c) : false;// rot-grünes Weihnachts-Namensschild ins Inventar; trägt man schon eins, fragt der Browser
+    return json({ ok, grund: ok ? null : "schon", betrag, schild: ok && c.schild ? c.schild : undefined, frage: ok && c.schild ? !an : undefined });
   }
   if (act === "tresor") {
     const pre = "b/" + nm + "/tresor/einmal/";
@@ -1709,7 +1720,7 @@ const antwort = async (req) => {
   if (act === "kauf") {
     const id = String(d.id || ""), it = SHOP.items[id];
     if (!it) return json({ ok: false, grund: "item" });
-    if (id === "schild_sunrise") return json({ ok: false, grund: "angebot" });// 🌅 nur durch den Starter-Pfad
+    if (SCHILD_FEST.has(id)) return json({ ok: false, grund: "angebot" });// 🌅 nur durch den Starter-Pfad, 🎄 nur durch den Geheimcode
     if (it[0] === "tier" && !tierheimOffen()) return json({ ok: false, grund: "angebot" });// Tiere nur im Tierheim
     if (it[4]) return json({ ok: false, grund: "angebot" });// 17.12.: Echtgeld-Sonderangebote nie mit Muschel-Taler (nur über Stripe)
     const [L, B] = await Promise.all([it[0] === "tier" ? tierAngebot(store, heute) : (it[0] === "frisur" || it[0] === "mode") ? Promise.resolve([id]) : angebot(store, heute), buch(store, nm)]);// 💇 Frisuren und 👗 Mode: alle immer vor Ort kaufbar// gleichzeitig laden (schneller)
@@ -1731,7 +1742,7 @@ const antwort = async (req) => {
   }
   if (act === "itemverkauf") {// 💰 19.12.: Gegenstand im Inventar verkaufen = 20 % vom Kaufpreis aufs Konto, zählt nicht für die Rangliste
     const id = String(d.id || ""), it = SHOP.items[id];
-    if (id === "schild_sunrise") return json({ ok: false, grund: "item" });// 🌅 Erinnerungsstück, nicht verkaufbar
+    if (SCHILD_FEST.has(id)) return json({ ok: false, grund: "item" });// 🌅 🎄 Erinnerungsstücke, nicht verkaufbar
     if (!it || it[2] === 10 || it[4]) return json({ ok: false, grund: "item" });
     const B = await buch(store, nm), gek = B.filter(e => e.art === "kauf" && e.id.slice(11) === id).sort((x, y) => (x.id < y.id ? -1 : 1));
     const ver = B.filter(e => e.art === "verkauf" && e.id.slice(14) === id).length;
@@ -1799,8 +1810,7 @@ const antwort = async (req) => {
         if (!bl.length) continue;
         const soll = Number(c.muscheln) || 10;// 21.12.: zu früh/zu viel gebuchte Beträge (z. B. 10 statt 5) auf den Sollwert korrigieren – Zeitpunkt bleibt, zählt weiter nicht für die Rangliste
         for (const x of bl) { const bt = Number(x.key.split("/").pop()); if (bt !== soll) { const t = await store.get(x.key); await store.delete(x.key); await store.set("b/" + nm + "/code/" + c.code + "/" + soll, t || String(Date.now())); } }
-        let G = {}; try { G = JSON.parse((await store.get("x/nschild")) || "{}"); } catch (e) {}
-        if (!G[nm]) { G[nm] = c.schild; await store.set("x/nschild", JSON.stringify(G)); }
+        if (!(await liste(store, "b/" + nm + "/kauf/")).some(k => k.split("/")[3].slice(11) === "schild_" + c.schild)) await schildGeben(store, nm, c);
       }
     } catch (e) {}
   }

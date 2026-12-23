@@ -1656,6 +1656,16 @@
       "preis": 0
     },
     {
+      "id": "schild_weihnacht",
+      "name": "Namensschild Frohe Weihnachten",
+      "kat": "pass",
+      "slot": "schild",
+      "stufe": 3,
+      "wert": "weihnacht",
+      "icon": "🎄",
+      "preis": 0
+    },
+    {
       "id": "rahmen_holz",
       "name": "Profilrahmen Treibholz",
       "kat": "pass",
