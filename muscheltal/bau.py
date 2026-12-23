@@ -1178,6 +1178,21 @@ def baue(rows, out):
     print(f"Fertig: {len(sauber)} Einwohner -> {os.path.join(out, 'index.html')}")
 
 
+def icons_einbauen(ziel):
+    """23.12.: Seiten-Icon (icons/, gezeichnet in icons/icon.py) auf jeder Seite – Tab, Lesezeichen, Startbildschirm."""
+    for f in ("favicon.ico", "favicon.svg", "favicon-32.png", "favicon-96.png", "apple-touch-icon.png"):
+        with open(os.path.join(HIER, "icons", f), "rb") as q, open(os.path.join(ziel, f), "wb") as z:
+            z.write(q.read())
+    link = ('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">'
+            '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">')
+    for f in os.listdir(ziel):
+        if f.endswith(".html"):
+            p = os.path.join(ziel, f)
+            t = open(p, encoding="utf-8").read()
+            if 'href="/favicon.ico"' not in t:
+                open(p, "w", encoding="utf-8").write(t.replace("</title>", "</title>\n" + link, 1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--import", dest="imp", help="TikTok-Datenexport (JSON)")
@@ -1209,6 +1224,7 @@ def main():
     sn = {s["name"].lower().lstrip("@") for s in json.load(open(INSEL, encoding="utf-8")).get("sonder_bewohner") or []}
     rows[:] = [r for r in rows if r["name"].lower().lstrip("@") not in sn]
     baue(rows, a.out)
+    icons_einbauen(a.out)
     if os.path.abspath(a.out) == os.path.join(HIER, "site"):
         speichere_csv(rows)  # Häuser (platz) und Auszüge merken
 
