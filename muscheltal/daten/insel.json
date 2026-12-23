@@ -672,8 +672,8 @@
       "Coast & Cotton"
     ],
     "buddiesmum91": [
-      "Team",
-      "Coco Bay"
+      "Leitung",
+      "Föhn & Flut"
     ],
     "leana_aaaaaaaa": [
       "Team",
@@ -1331,6 +1331,10 @@
   "stellen_soll": {
     "Föhn & Flut": {
       "Leitung": 1
+    },
+    "Coco Bay": {
+      "Leitung": 1,
+      "Team": 2
     }
   }
 }

@@ -1,0 +1,340 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0,
+   "end": 4.41,
+   "text": "HILFE! Ich bin gerade LIVE, und ALLE schreiben HAUS!",
+   "words": [
+    {
+     "display": "HILFE!",
+     "text": "HILFE!",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.8
+    },
+    {
+     "display": "Ich",
+     "text": "Ich",
+     "group": 0,
+     "start": 0.8,
+     "end": 0.92
+    },
+    {
+     "display": "bin",
+     "text": "bin",
+     "group": 0,
+     "start": 0.92,
+     "end": 1.08
+    },
+    {
+     "display": "gerade",
+     "text": "gerade",
+     "group": 0,
+     "start": 1.08,
+     "end": 1.32
+    },
+    {
+     "display": "LIVE,",
+     "text": "LIVE,",
+     "group": 0,
+     "start": 1.32,
+     "end": 2.06
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 2.06,
+     "end": 2.16
+    },
+    {
+     "display": "ALLE",
+     "text": "ALLE",
+     "group": 0,
+     "start": 2.16,
+     "end": 2.82
+    },
+    {
+     "display": "schreiben",
+     "text": "schreiben",
+     "group": 0,
+     "start": 2.82,
+     "end": 3.24
+    },
+    {
+     "display": "HAUS!",
+     "text": "HAUS!",
+     "group": 0,
+     "start": 3.24,
+     "end": 4.41
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 4.49,
+   "end": 8.9,
+   "text": "Haus! Haus! HAUS! Und jedes Mal kracht eins auf die Insel!",
+   "words": [
+    {
+     "display": "Haus!",
+     "text": "Haus!",
+     "group": 0,
+     "start": 4.49,
+     "end": 4.87
+    },
+    {
+     "display": "Haus!",
+     "text": "Haus!",
+     "group": 0,
+     "start": 4.87,
+     "end": 5.37
+    },
+    {
+     "display": "HAUS!",
+     "text": "HAUS!",
+     "group": 0,
+     "start": 5.37,
+     "end": 6.21
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 6.21,
+     "end": 6.21
+    },
+    {
+     "display": "jedes",
+     "text": "jedes",
+     "group": 0,
+     "start": 6.21,
+     "end": 6.53
+    },
+    {
+     "display": "Mal",
+     "text": "Mal",
+     "group": 0,
+     "start": 6.53,
+     "end": 6.97
+    },
+    {
+     "display": "kracht",
+     "text": "kracht",
+     "group": 0,
+     "start": 6.97,
+     "end": 7.57
+    },
+    {
+     "display": "eins",
+     "text": "eins",
+     "group": 0,
+     "start": 7.57,
+     "end": 7.89
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 7.89,
+     "end": 8.29
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 8.29,
+     "end": 8.43
+    },
+    {
+     "display": "Insel!",
+     "text": "Insel!",
+     "group": 0,
+     "start": 8.43,
+     "end": 8.9
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 9.02,
+   "end": 11.99,
+   "text": "Komm sofort in meinen Livestream! Tipp rechts auf mein Profilbild!",
+   "words": [
+    {
+     "display": "Komm",
+     "text": "Komm",
+     "group": 0,
+     "start": 9.02,
+     "end": 9.14
+    },
+    {
+     "display": "sofort",
+     "text": "sofort",
+     "group": 0,
+     "start": 9.14,
+     "end": 9.5
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 9.5,
+     "end": 9.68
+    },
+    {
+     "display": "meinen",
+     "text": "meinen",
+     "group": 0,
+     "start": 9.68,
+     "end": 9.82
+    },
+    {
+     "display": "Livestream!",
+     "text": "Livestream!",
+     "group": 0,
+     "start": 9.82,
+     "end": 10.62
+    },
+    {
+     "display": "Tipp",
+     "text": "Tipp",
+     "group": 0,
+     "start": 10.62,
+     "end": 10.74
+    },
+    {
+     "display": "rechts",
+     "text": "rechts",
+     "group": 0,
+     "start": 10.74,
+     "end": 11.0
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 11.0,
+     "end": 11.22
+    },
+    {
+     "display": "mein",
+     "text": "mein",
+     "group": 0,
+     "start": 11.22,
+     "end": 11.36
+    },
+    {
+     "display": "Profilbild!",
+     "text": "Profilbild!",
+     "group": 0,
+     "start": 11.36,
+     "end": 11.99
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 12.13,
+   "end": 15.32,
+   "text": "Aber schreib auf GAR KEINEN Fall Haus!",
+   "words": [
+    {
+     "display": "Aber",
+     "text": "Aber",
+     "group": 0,
+     "start": 12.13,
+     "end": 12.39
+    },
+    {
+     "display": "schreib",
+     "text": "schreib",
+     "group": 0,
+     "start": 12.39,
+     "end": 12.87
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 12.87,
+     "end": 13.09
+    },
+    {
+     "display": "GAR",
+     "text": "GAR",
+     "group": 0,
+     "start": 13.09,
+     "end": 13.59
+    },
+    {
+     "display": "KEINEN",
+     "text": "KEINEN",
+     "group": 0,
+     "start": 13.59,
+     "end": 14.15
+    },
+    {
+     "display": "Fall",
+     "text": "Fall",
+     "group": 0,
+     "start": 14.15,
+     "end": 14.51
+    },
+    {
+     "display": "Haus!",
+     "text": "Haus!",
+     "group": 0,
+     "start": 14.51,
+     "end": 15.32
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 16.37,
+   "end": 17.74,
+   "text": "Wer war das?",
+   "words": [
+    {
+     "display": "Wer",
+     "text": "Wer",
+     "group": 0,
+     "start": 16.37,
+     "end": 16.67
+    },
+    {
+     "display": "war",
+     "text": "war",
+     "group": 0,
+     "start": 16.67,
+     "end": 17.15
+    },
+    {
+     "display": "das?",
+     "text": "das?",
+     "group": 0,
+     "start": 17.15,
+     "end": 17.74
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 18.14,
+   "end": 19.43,
+   "text": "NEEEIN!",
+   "words": [
+    {
+     "display": "NEEEIN!",
+     "text": "NEEEIN!",
+     "group": 0,
+     "start": 18.14,
+     "end": 19.43
+    }
+   ]
+  }
+ ],
+ "duration": 20.18
+}

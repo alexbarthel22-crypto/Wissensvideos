@@ -1398,3 +1398,7 @@ Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließ
 - **23.12.: Abspringer in der Statistik täglich neu:** oben nur, wer seit 0 Uhr neu dazukam (Serie ≥ 2 Tage, zuletzt vorgestern da), Ältere eingeklappt unter „Schon länger weg“; offene Seite lädt nach 0 Uhr selbst neu.
 - **23.12.: „Gerade aktiv“ in der Statistik:** verknüpfte Spieler melden sich höchstens 1×/Min. (`act:hier` → `x/hier/<name>`, nur sichtbare Seite + Berührung in den letzten 2 Min., beim Verlassen gelöscht); `GET /api/stat?jetzt=1` (Passwort) zeigt Name, Bereich, seit wann; Anzeige alle 30 s neu. Testspieler, Gäste und Geräte mit `mt-nostat` (Betreiber) fehlen. Datenschutz ergänzt.
 - **23.12.:** johanna_8.12 ebenfalls als von _bxsti7 eingeladen bestätigt (`eingeladen_von`).
+
+## Video „LIVE: Schreib bloß nicht Haus!“ mit Cappy (23.12.2026, `videos/muscheltal-live-haus/`)
+20 s, nur während des Streams posten. Aussage: Cappy ist gerade LIVE, alle schreiben „Haus“, jedes Mal kracht eins auf die Insel; Aufruf: rechts aufs Profilbild tippen, „auf gar keinen Fall Haus schreiben“ (umgekehrte Psychologie, im LIVE baut „Haus“ wirklich ein Haus).
+- **23.12.:** @enes.demircan32 eingezogen (Kokos-Küste). @buddiesmum91 wechselt von Team Coco Bay zur Leitung Föhn & Flut; Coco Bay sucht wieder 1 Person fürs Team (`stellen_soll`).
