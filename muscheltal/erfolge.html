@@ -145,7 +145,7 @@ main{max-width:720px}
 <script>try{if(JSON.parse(localStorage.getItem('mt-claim')||'null'))document.getElementById('mitspiel').hidden=true;}catch(e){}</script>
  <div class="count"><span>109 Erfolge</span><span>🔜 In Planung</span></div>
 
- <details class="grp"><summary><span>🧭 Entdecken & Natur</span><b class="gz"></b></summary><div class="grpin">
+ <details class="grp" open><summary><span>🧭 Entdecken & Natur</span><b class="gz"></b></summary><div class="grpin">
  <div class="grid kat">
  <div class="e" id="wunsch"><div class="ic">🌠</div><div><h2>Wunschdenken</h2><p>Eine Sternschnuppe gefangen. (5 Muschel-Taler)</p><span class="pct" data-k="WUNSCH"></span></div></div>
  <div class="e lupe" id="lupe"><div class="ic lupeic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="8.5" fill="#dff7ff" stroke="#c98a00" stroke-width="3.2"/><path d="M8.8 10.4a5 5 0 0 1 4-3.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19.4 19.4l7.4 7.4" stroke="#7a4a00" stroke-width="4.4" stroke-linecap="round"/></svg></div><div><h2>Die Lupe</h2><p>Die versteckte Lupe in Muschel-Tal gefunden.</p><span class="pct" data-k="LUPE"></span></div></div>
@@ -290,14 +290,14 @@ main{max-width:720px}
  <details class="grp" id="abzh" hidden><summary><span>🎖️ Deine Abzeichen</span><b class="gz"></b></summary><div class="grpin">
  <div class="grid" id="abzg" hidden></div>
  </div></details>
- <details class="grp"><summary><span>🔒 Geheime Erfolge</span><b class="gz"></b></summary><div class="grpin">
+ <details class="grp"><summary><span>🔒 Geheime Erfolge</span><b class="gz" data-q="1">?</b></summary><div class="grpin">
  <div class="grid" id="gehg" hidden></div>
  <div class="grid plang">
  <div class="e plan sec" data-geh="TUER"><div class="ic">🔒</div><div><p><b>???</b><br>Im Muschelpalast versteckt sich ein Geheimnis …</p></div></div>
  <div class="e plan sec" data-geh="AHNEN"><div class="ic">🔒</div><div><p><b>???</b><br>Weit draußen auf dem Meer wartet etwas. Ein Fernrohr kennt den Weg.</p></div></div>
  </div>
  </div></details>
- <details class="grp"><summary><span>🔜 In Planung</span><b class="gz"></b></summary><div class="grpin">
+ <details class="grp"><summary><span>🔜 In Planung</span><b class="gz" data-q="1">?</b></summary><div class="grpin">
  <div class="grid plang">
  <div class="e plan"><div class="ic">🔜</div><div><p>Wird an einem ganz besonderen Tag vergeben.</p></div></div>
  <div class="e plan"><div class="ic">🔜</div><div><p>Nur für die, die beim nächsten großen Bau dabei sind.</p></div></div>
@@ -415,7 +415,7 @@ function hilfLink(inh){let n='';try{n=String((JSON.parse(localStorage.getItem('m
 <script>
 // Erfolgsnamen: höchstens 2 Zeilen, kein Wort abgeschnitten → Schrift schrittweise verkleinern
 /* 23.12.: Menüs einklappbar; Zähler „geschafft/gesamt“; geöffnete Menüs merkt sich der Browser für diesen Besuch */
-function grpZahl(){const an=document.querySelector('.grid .e.hab,.grid .e.nein');document.querySelectorAll('.grp').forEach(d=>{const L=[...d.querySelectorAll('.grid .e:not(.plan)')],b=d.querySelector('.gz');b.textContent=d.querySelector('.kat')?(an?L.filter(e=>e.classList.contains('hab')).length+'/'+L.length:String(L.length)):L.length?String(L.length):'';});}
+function grpZahl(){const an=document.querySelector('.grid .e.hab,.grid .e.nein');document.querySelectorAll('.grp').forEach(d=>{const L=[...d.querySelectorAll('.grid .e:not(.plan)')],b=d.querySelector('.gz');if(b.dataset.q)return;b.textContent=d.querySelector('.kat')?(an?L.filter(e=>e.classList.contains('hab')).length+'/'+L.length:String(L.length)):L.length?String(L.length):'';});}
 (()=>{let O=[];try{O=JSON.parse(sessionStorage.getItem('mt-erfgrp')||'[]');}catch(e){}const G=[...document.querySelectorAll('.grp')];G.forEach((d,i)=>{if(O.includes(i))d.open=true;d.addEventListener('toggle',()=>{try{sessionStorage.setItem('mt-erfgrp',JSON.stringify(G.map((x,j)=>x.open?j:-1).filter(j=>j>=0)));}catch(e){}if(d.open)window.dispatchEvent(new Event('resize'));});});grpZahl();})();
 (()=>{const fit=()=>{document.querySelectorAll('.grid .e h2').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const lh=()=>parseFloat(getComputedStyle(h).lineHeight)||f*1.12;
  for(let i=0;i<12&&(h.scrollWidth>h.clientWidth+.5||h.getBoundingClientRect().height>lh()*2+1);i++){f-=.5;h.style.fontSize=f+'px';}});};

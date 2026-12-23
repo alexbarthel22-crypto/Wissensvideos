@@ -146,7 +146,7 @@ main{max-width:720px}
 <script>try{if(JSON.parse(localStorage.getItem('mt-claim')||'null'))document.getElementById('mitspiel').hidden=true;}catch(e){}</script>
  <div class="count"><span>110 Erfolge</span><span>🔜 In Planung</span></div>
 
- <details class="grp"><summary><span>🧭 Entdecken & Natur</span><b class="gz"></b></summary><div class="grpin">
+ <details class="grp" open><summary><span>🧭 Entdecken & Natur</span><b class="gz"></b></summary><div class="grpin">
  <div class="grid kat">
  <div class="e" id="wunsch"><div class="ic"><img class="med" alt="" src="data:image/svg+xml;charset=utf-8,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22vffd23f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22.35%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe388%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ffd23f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c7a431%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22vgl%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22.25%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.75%22/%3E%3Cstop%20offset%3D%22.22%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.35%22/%3E%3Cstop%20offset%3D%22.46%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22vsh%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%22.28%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2260%22%20rx%3D%2222%22%20ry%3D%223.5%22%20fill%3D%22url%28%23vsh%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2260%22%20rx%3D%2222%22%20ry%3D%223.5%22%20fill%3D%22url%28%23vsh%29%22%20stroke%3D%22none%22/%3E%3Cg%20stroke%3D%22%233b2519%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M30%2030L6%2054M24%2024L6%2040M38%2038L20%2056%22%20fill%3D%22none%22%20stroke%3D%22%23ffb03f%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M42%206l5%2011%2012%201.5-9%208%202.5%2012-10.5-6-10.5%206%202.5-12-9-8%2012-1.5z%22%20fill%3D%22url%28%23vffd23f%29%22/%3E%3Cpath%20d%3D%22M42%206l5%2011%2012%201.5-9%208%202.5%2012-10.5-6-10.5%206%202.5-12-9-8%2012-1.5z%22%20fill%3D%22url%28%23vgl%29%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E"></div><div><h2>Wunschdenken</h2><p>Eine Sternschnuppe gefangen. (5 Muschel-Taler)</p><span class="pct" data-k="WUNSCH"></span></div></div>
  <div class="e lupe" id="lupe"><div class="ic lupeic"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="e0_0" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#dff7ff"/><stop offset="1" stop-color="#c0d4db"/></radialGradient></defs><circle cx="13" cy="13" r="8.5" fill="url(#e0_0)" stroke="#c98a00" stroke-width="3.2"/><path d="M8.8 10.4a5 5 0 0 1 4-3.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19.4 19.4l7.4 7.4" stroke="#7a4a00" stroke-width="4.4" stroke-linecap="round"/></svg></div><div><h2>Die Lupe</h2><p>Die versteckte Lupe in Muschel-Tal gefunden.</p><span class="pct" data-k="LUPE"></span></div></div>
@@ -291,14 +291,14 @@ main{max-width:720px}
  <details class="grp" id="abzh" hidden><summary><span>🎖️ Deine Abzeichen</span><b class="gz"></b></summary><div class="grpin">
  <div class="grid" id="abzg" hidden></div>
  </div></details>
- <details class="grp"><summary><span>🔒 Geheime Erfolge</span><b class="gz"></b></summary><div class="grpin">
+ <details class="grp"><summary><span>🔒 Geheime Erfolge</span><b class="gz" data-q="1">?</b></summary><div class="grpin">
  <div class="grid" id="gehg" hidden></div>
  <div class="grid plang">
  <div class="e plan sec" data-geh="TUER"><div class="ic">🔒</div><div><p><b>???</b><br>Im Muschelpalast versteckt sich ein Geheimnis …</p></div></div>
  <div class="e plan sec" data-geh="AHNEN"><div class="ic">🔒</div><div><p><b>???</b><br>Weit draußen auf dem Meer wartet etwas. Ein Fernrohr kennt den Weg.</p></div></div>
  </div>
  </div></details>
- <details class="grp"><summary><span>🔜 In Planung</span><b class="gz"></b></summary><div class="grpin">
+ <details class="grp"><summary><span>🔜 In Planung</span><b class="gz" data-q="1">?</b></summary><div class="grpin">
  <div class="grid plang">
  <div class="e plan"><div class="ic">🔜</div><div><p>Wird an einem ganz besonderen Tag vergeben.</p></div></div>
  <div class="e plan"><div class="ic">🔜</div><div><p>Nur für die, die beim nächsten großen Bau dabei sind.</p></div></div>
@@ -416,7 +416,7 @@ function hilfLink(inh){let n='';try{n=String((JSON.parse(localStorage.getItem('m
 <script>
 // Erfolgsnamen: höchstens 2 Zeilen, kein Wort abgeschnitten → Schrift schrittweise verkleinern
 /* 23.12.: Menüs einklappbar; Zähler „geschafft/gesamt“; geöffnete Menüs merkt sich der Browser für diesen Besuch */
-function grpZahl(){const an=document.querySelector('.grid .e.hab,.grid .e.nein');document.querySelectorAll('.grp').forEach(d=>{const L=[...d.querySelectorAll('.grid .e:not(.plan)')],b=d.querySelector('.gz');b.textContent=d.querySelector('.kat')?(an?L.filter(e=>e.classList.contains('hab')).length+'/'+L.length:String(L.length)):L.length?String(L.length):'';});}
+function grpZahl(){const an=document.querySelector('.grid .e.hab,.grid .e.nein');document.querySelectorAll('.grp').forEach(d=>{const L=[...d.querySelectorAll('.grid .e:not(.plan)')],b=d.querySelector('.gz');if(b.dataset.q)return;b.textContent=d.querySelector('.kat')?(an?L.filter(e=>e.classList.contains('hab')).length+'/'+L.length:String(L.length)):L.length?String(L.length):'';});}
 (()=>{let O=[];try{O=JSON.parse(sessionStorage.getItem('mt-erfgrp')||'[]');}catch(e){}const G=[...document.querySelectorAll('.grp')];G.forEach((d,i)=>{if(O.includes(i))d.open=true;d.addEventListener('toggle',()=>{try{sessionStorage.setItem('mt-erfgrp',JSON.stringify(G.map((x,j)=>x.open?j:-1).filter(j=>j>=0)));}catch(e){}if(d.open)window.dispatchEvent(new Event('resize'));});});grpZahl();})();
 (()=>{const fit=()=>{document.querySelectorAll('.grid .e h2').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const lh=()=>parseFloat(getComputedStyle(h).lineHeight)||f*1.12;
  for(let i=0;i<12&&(h.scrollWidth>h.clientWidth+.5||h.getBoundingClientRect().height>lh()*2+1);i++){f-=.5;h.style.fontSize=f+'px';}});};
