@@ -4,6 +4,7 @@
 var cappyHops = () => {}, cappyNiest = () => {}, cappySucht = () => {};
 var NEU = new URLSearchParams(location.search).get('look') !== 'alt' && !!window.MASSE;
 var BILDER = new Map();
+var WINTER = NEU && !!window.WINTER;                                // verschneite Bilder aus bilder-winter (einstellungen.json → "jahreszeit")
 function bildVon(n) {                                             // lädt bei Bedarf, null solange es fehlt
   let b = BILDER.get(n);
   if (!b) { b = new Image(); b.decoding = 'async'; b.src = 'bilder/' + n + '.webp'; BILDER.set(n, b); b.addEventListener('error', () => setTimeout(() => { if (BILDER.get(n) === b) BILDER.delete(n); }, 4000)); }
@@ -23,7 +24,7 @@ function mittig(c, n, x, y, h, dreh) {                            // Symbol mit 
   return true;
 }
 // Diese Bilder müssen da sein, bevor die Insel vorgezeichnet wird
-var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', ...Object.keys(window.TAFELN || {}).map(n => 'u/' + n), 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'd/palme0', 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
+var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', ...Object.keys(window.TAFELN || {}).map(n => 'u/' + n), 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'd/palme0', ...(WINTER ? ['c/muetze', 'd/tanne', 'd/schneemann', 'd/baum'] : []), 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
 var grundDa = !NEU;
 if (NEU) { PLATZ_CV = null; BASIS = null; KACHELN.clear(); STR_BILD = {}; LEUTE.length = 0; }   // evtl. schon in alter Zeichnung Vorgemaltes verwerfen
 if (NEU) {
@@ -71,31 +72,38 @@ inselMalen = (b, k) => {
   b.fillStyle = muster(b, 'sand', m); formVon(b, k * 1.035, .0012); b.fill();
   b.save(); b.clip(); for (let i = 0; i < 4; i++) { b.strokeStyle = `rgba(150,105,55,${.10 + i * .03})`; b.lineWidth = 26 - i * 6; formVon(b, k * 1.035); b.stroke(); } b.restore();
   // Wiese mit ausgefranstem Rand und Schattenkante
-  b.fillStyle = 'rgba(95,70,30,.28)'; b.save(); b.translate(1.5, 4); formVon(b, k * RAND_GRAS, .0035); b.fill(); b.restore();
-  b.fillStyle = '#3f8a2c'; formVon(b, k * RAND_GRAS + .002, .0042); b.fill();
+  b.fillStyle = WINTER ? 'rgba(70,95,150,.30)' : 'rgba(95,70,30,.28)'; b.save(); b.translate(1.5, 4); formVon(b, k * RAND_GRAS, .0035); b.fill(); b.restore();
+  b.fillStyle = WINTER ? '#b4c8e6' : '#3f8a2c'; formVon(b, k * RAND_GRAS + .002, .0042); b.fill();
   b.fillStyle = muster(b, 'gras', m); formVon(b, k * RAND_GRAS, .0042); b.fill();
   b.save(); b.clip();
   const n = plaetzeBei(k);
-  for (let i = 0; i < n; i++) { const p = ALLE[i]; if (!drin(p.cx, p.cy, Math.max(p.w, p.h))) continue; b.fillStyle = i % 2 ? 'rgba(235,255,190,.13)' : 'rgba(20,90,20,.07)'; b.beginPath(); b.roundRect(p.x0 + 2, p.y0 + 2, p.w - 4, p.h - 4, 7); b.fill(); }
+  for (let i = 0; i < n; i++) { const p = ALLE[i]; if (!drin(p.cx, p.cy, Math.max(p.w, p.h))) continue; b.fillStyle = WINTER ? (i % 2 ? 'rgba(255,255,255,.35)' : 'rgba(110,145,205,.13)') : i % 2 ? 'rgba(235,255,190,.13)' : 'rgba(20,90,20,.07)'; b.beginPath(); b.roundRect(p.x0 + 2, p.y0 + 2, p.w - 4, p.h - 4, 7); b.fill(); }
   for (let i = n; i < ALLE.length; i++) { const p = ALLE[i]; if (p.mitte <= k * .9 && drin(p.cx, p.cy, 130)) park(b, p, i); }
   SEG = strassenBei(k, S.strassen.length ? S.strassen : ['Sonnenallee']); STR_SCHILDER = [];
   const weg = (w, stil, dy = 0) => { b.strokeStyle = stil; b.lineWidth = w; b.lineCap = 'round'; b.beginPath(); SEG.forEach(s => { if (s.senkrecht) { b.moveTo(s.fest, s.von + dy); b.lineTo(s.fest, s.bis + dy); } else { b.moveTo(s.von, s.fest + dy); b.lineTo(s.bis, s.fest + dy); } }); b.stroke(); };
-  weg(STR + 9, 'rgba(40,70,15,.30)', 1.5); weg(STR + 6, '#b98d55'); weg(STR + 3.5, '#e9cf9c'); weg(STR, muster(b, 'weg', .17));
+  if (WINTER) { weg(STR + 11, 'rgba(85,115,175,.38)', 2); weg(STR + 8, '#ffffff', -.5); weg(STR + 3, '#a9b8d2'); } else { weg(STR + 9, 'rgba(40,70,15,.30)', 1.5); weg(STR + 6, '#b98d55'); weg(STR + 3.5, '#e9cf9c'); } weg(STR, muster(b, 'weg', .17));
   XS.forEach(x => YS.forEach(y => { if (!innen(x, y, k * .9) || Math.hypot(x - IX, y - IY) < PLATZ_R + 30 || !drin(x, y, 60)) return; setze(b, 'd/blumen', x - STR / 2 - 7, y - STR / 2 - 3, 13); laterne(b, x + STR / 2 + 6, y - STR / 2 - 1); }));
   SEG.forEach(s => { const raster = s.senkrecht ? YS : XS, d = s.senkrecht ? PY : PX; raster.forEach((r0, idx) => { if (s.senkrecht ? (idx % 3 !== 1) : (idx % 2 !== 0)) return; const v = r0 + d / 2; if (v < s.von + 50 || v > s.bis - 50) return; STR_SCHILDER.push(s.senkrecht ? { x: s.fest, y: v, name: s.name, senk: true } : { x: v, y: s.fest, name: s.name, senk: false }); }); });
   b.restore();
+  if (WINTER) {                                                    // Eisschollen im flachen Wasser
+    const E = zufall(23); for (let i = 0; i < 70 * k; i++) {
+      const [x, y] = amRand(E() * 6.283, k * (1.055 + E() * .075)), g = 6 + E() * 15, d = E() * 6.283, n = 5 + (E() * 3 | 0), e = Array.from({ length: n }, () => .72 + E() * .4); if (!drin(x, y, 40)) continue;
+      const eck = (dy, z) => { b.beginPath(); e.forEach((r, j) => { const a = d + j / n * 6.283; b[j ? 'lineTo' : 'moveTo'](x + Math.cos(a) * g * r * z, y + dy + Math.sin(a) * g * r * z * .6); }); b.closePath(); b.fill(); };
+      b.lineJoin = 'round'; b.fillStyle = 'rgba(10,70,110,.25)'; eck(4, 1.05); b.fillStyle = '#9cc6e4'; eck(2, 1); b.fillStyle = '#f4faff'; eck(0, .97);
+    }
+  }
   // Strand
   const D = [], umfang = Math.round(34 * k);
   for (let i = 0; i < umfang; i++) { const a = i / umfang * 6.283 + .07, [x, y] = amRand(a, k * .985); if (Math.abs(a - Math.PI / 2) > .12 && drin(x, y, 90)) D.push([y, () => palme(b, x, y, .72 + (i * 7 % 5) * .05, i * 300)]); }
   for (let i = 0; i < 26 * k; i++) {
     const a = R() * 6.283, r = R(), w = R(); if (Math.abs(a - Math.PI / 2) < .14) continue; const [x, y] = amRand(a, k * (.995 + r * .022)); if (!drin(x, y, 60)) continue;
-    D.push([y, () => w < .3 ? schirm(b, x, y, i % 4) : w < .5 ? handtuch(b, x, y, a, i % 4) : w < .64 ? setze(b, 'd/sandburg', x, y, 17) : w < .8 ? setze(b, 'd/seestern', x, y, 13) : w < .9 ? mittig(b, 'd/muschel', x, y, 11) : setze(b, 'd/ball', x, y, 11)]);
+    D.push([y, () => WINTER && w < .56 ? setze(b, w < .24 ? 'd/schneemann' : 'd/tanne', x, y, w < .24 ? 19 : 19 + i % 4 * 2) : w < .3 ? schirm(b, x, y, i % 4) : w < .5 ? handtuch(b, x, y, a, i % 4) : w < .64 ? setze(b, 'd/sandburg', x, y, 17) : w < .8 ? setze(b, 'd/seestern', x, y, 13) : w < .9 ? mittig(b, 'd/muschel', x, y, 11) : setze(b, 'd/ball', x, y, 11)]);
   }
   { const [x, y] = amRand(2.6, k * 1.0); if (drin(x, y, 90)) D.push([y, () => setze(b, 'd/rettung', x, y, 26)]); }
   const [sx, sy] = amRand(Math.PI / 2, k * 1.0);
   if (drin(sx, sy + 60, 170)) {                                    // Steg mit Booten im Süden
     b.fillStyle = 'rgba(10,60,70,.28)'; b.fillRect(sx - 14, sy + 5, 40, 178);
-    for (let v = 0; v < 178; v += 6) { b.fillStyle = ['#c08a52', '#b27b45', '#ca9860'][v / 6 % 3 | 0]; b.fillRect(sx - 18, sy + v, 36, 5.4); b.fillStyle = 'rgba(255,240,210,.35)'; b.fillRect(sx - 18, sy + v, 36, 1); }
+    for (let v = 0; v < 178; v += 6) { b.fillStyle = ['#c08a52', '#b27b45', '#ca9860'][v / 6 % 3 | 0]; b.fillRect(sx - 18, sy + v, 36, 5.4); b.fillStyle = WINTER ? 'rgba(250,253,255,.86)' : 'rgba(255,240,210,.35)'; b.fillRect(sx - 18, sy + v, 36, WINTER ? 3.6 : 1); }
     b.fillStyle = '#7a4e28'; for (let v = 14; v < 180; v += 40) for (const d of [-19, 19]) { b.beginPath(); b.arc(sx + d, sy + v, 3.8, 0, 7); b.fill(); b.fillStyle = '#d8a86c'; b.beginPath(); b.arc(sx + d - .8, sy + v - 1.6, 2.6, 0, 7); b.fill(); b.fillStyle = '#7a4e28'; }
     laterne(b, sx - 20, sy + 70); laterne(b, sx + 21, sy + 150); setze(b, 'd/segel_rot', sx + 58, sy + 112, 30); setze(b, 'd/segel_blau', sx - 62, sy + 158, 30, true);
   }
@@ -109,7 +117,7 @@ park = (b, p, i) => {
   else if (art === 3) { palme(b, x - 14, y + 8, .5, i); palme(b, x + 15, y + 12, .45, i); busch(b, x, y + 16); }
   else { busch(b, x - 14, y); busch(b, x + 6, y + 8); setze(b, 'd/blumen', x + 14, y - 6, 15); }
 };
-baum = (c, x, y, s) => setze(c, 'd/baum', x, y, 18 * s);
+baum = (c, x, y, s) => { if (WINTER) LICHTER.push({ x, y: y - 14 * s }); setze(c, 'd/baum', x, y, 18 * s); };
 busch = (c, x, y) => setze(c, 'd/busch', x, y, 30);
 bank = (c, x, y) => setze(c, 'd/bank', x, y, 21);
 laterne = (c, x, y) => { LICHTER.push({ x, y: y - 20 }); setze(c, 'd/laterne', x, y, 19); };
@@ -126,12 +134,13 @@ const platzBild = () => {
     const n = Math.ceil(PLATZ_RAND * 2 * PLATZ_Q); PLATZ_CV = document.createElement('canvas'); PLATZ_CV.width = PLATZ_CV.height = n;
     const c = PLATZ_CV.getContext('2d'); c.setTransform(PLATZ_Q, 0, 0, PLATZ_Q, (PLATZ_RAND - IX) * PLATZ_Q, (PLATZ_RAND - IY) * PLATZ_Q);
     const R = PLATZ_R, kreis = (r, dy = 0) => { c.beginPath(); c.arc(IX, IY + dy, r, 0, 7); };
-    c.fillStyle = 'rgba(30,60,10,.35)'; kreis(R + 3, 5); c.fill(); c.fillStyle = '#b9925c'; kreis(R + 1, 1.5); c.fill();
+    c.fillStyle = WINTER ? 'rgba(80,110,170,.4)' : 'rgba(30,60,10,.35)'; kreis(R + 3, 5); c.fill(); c.fillStyle = '#b9925c'; kreis(R + 1, 1.5); c.fill();
     c.fillStyle = c.createPattern(BILDER.get('marmor'), 'repeat'); c.fillStyle.setTransform?.(new DOMMatrix([.33, 0, 0, .33, 0, 0])); kreis(R); c.fill();
     for (let i = 0; i < 24; i++) { if (i % 2) continue; c.fillStyle = 'rgba(214,176,120,.30)'; c.beginPath(); c.moveTo(IX, IY); c.arc(IX, IY, R - 14, i / 24 * 6.283, (i + 1) / 24 * 6.283); c.fill(); }
     for (const [r, w, f] of [[R - 6, 9, 'rgba(236,150,160,.75)'], [R - 12, 1.6, '#d9a23a'], [R - 1, 1.8, '#d9a23a'], [106, 2, '#d9a23a'], [101, 6, 'rgba(120,205,200,.6)']]) { c.strokeStyle = f; c.lineWidth = w; kreis(r); c.stroke(); }
     c.strokeStyle = 'rgba(120,90,50,.16)'; c.lineWidth = .8; for (let r = 60; r < R - 14; r += 21) { kreis(r); c.stroke(); } for (let i = 0; i < 48; i++) { const a = i / 48 * 6.283; c.beginPath(); c.moveTo(IX + Math.cos(a) * 60, IY + Math.sin(a) * 60); c.lineTo(IX + Math.cos(a) * (R - 14), IY + Math.sin(a) * (R - 14)); c.stroke(); }
     const D = []; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + Math.PI / 8, x = IX + Math.cos(a) * (R - 26), y = IY + Math.sin(a) * (R - 26); D.push([y, () => { setze(c, 'd/busch', x, y + 4, 40); setze(c, 'd/blumen', x + 2, y + 9, 17); }]); const a2 = i / 8 * 6.283, lx = IX + Math.cos(a2) * (R - 22), ly = IY + Math.sin(a2) * (R - 22); D.push([ly, () => setze(c, 'd/laterne', lx, ly, 22)]); if (i % 2) D.push([y + 1, () => setze(c, 'd/bank', IX + Math.cos(a) * (R - 58), IY + Math.sin(a) * (R - 58), 22)]); }
+    if (WINTER) for (const [dx, dy, n, u] of [[-84, 6, 'd/tanne', 58], [84, 6, 'd/tanne', 58], [-56, 62, 'd/schneemann', 30], [58, 62, 'd/blumen', 34]]) D.push([IY + dy, () => setze(c, n, IX + dx, IY + dy, u)]);
     D.sort((a, b) => a[0] - b[0]).forEach(d => d[1]());
   }
   return PLATZ_CV;
@@ -149,7 +158,7 @@ function gartenBild(art, gross) {
   const key = art + (gross ? 'g' : ''); if (GARTEN[key]) return GARTEN[key]; const w = gross ? 200 : 90, h = gross ? 130 : 88, cv = document.createElement('canvas'); cv.width = w * NAH; cv.height = h * NAH; const c = cv.getContext('2d'); c.setTransform(NAH, 0, 0, NAH, w / 2 * NAH, (h - 14) * NAH);
   const R = zufall(art * 77 + (gross ? 5 : 1)), D = [], dazu = (y, f) => D.push([y, f]), n = gross ? 9 : 3;
   for (let i = 0; i < n; i++) { const x = (R() - .5) * (w - 44), y = -R() * (h - 62), k = (i + art) % 6; dazu(y, () => k === 0 ? setze(c, 'd/baum', x, y, 17) : k === 1 ? setze(c, 'd/palme' + (art * 3 + i) % 8, x, y, 17) : k === 2 ? setze(c, 'd/blumen', x, y, 21) : k === 3 ? setze(c, 'd/busch', x, y, 27) : k === 4 ? setze(c, 'd/bank', x, y, 20) : setze(c, 'd/blumen', x, y, 16)); }
-  if (gross && art % 2) dazu(-h * .3, () => setze(c, 'd/schirm_' + ['rosa', 'gelb', 'blau', 'rot'][art % 4], 0, -h * .3, 24));
+  if (gross && art % 2) dazu(-h * .3, () => WINTER ? setze(c, 'd/schneemann', 0, -h * .3, 25) : setze(c, 'd/schirm_' + ['rosa', 'gelb', 'blau', 'rot'][art % 4], 0, -h * .3, 24));
   D.sort((a, b) => a[0] - b[0]).forEach(d => d[1]()); return GARTEN[key] = { cv, w, h };
 }
 let BELEGT = { n: 0, s: new Set(), g: new Set() };
@@ -199,6 +208,7 @@ function streichen(cv, b, w, h, farbe) {
   for (let i = 0; i < q.length; i += 4) {
     if (q[i + 3] < 120) continue; const mx = Math.max(q[i], q[i + 1], q[i + 2]), mn = Math.min(q[i], q[i + 1], q[i + 2]), s = (mx - mn) / (mx || 1);
     if (M[i + 3] > 128 && s >= .16) { const l = Math.min(1.2, mx / 190); for (let k = 0; k < 3; k++) q[i + k] = F[k] * l; }
+    else if (WINTER && M[i + 3] < 90 && q[i + 2] === mx && mx > 125 && s < .42 && q[i + 1] >= q[i]) continue;   // Schnee bleibt weiß
     else if (s < .16 && mx > 120) { for (let k = 0; k < 3; k++) q[i + k] = q[i + k] * H[k] / 255; }
     else if (s > .32 && mx > 40) { const t = farbton(q[i], q[i + 1], q[i + 2], mx, mn), ab = Math.abs((t - top + 540) % 360 - 180); if (ab < 30 && frei(t, s)) { const l = Math.min(1.25, mx / 205), glanz = Math.max(0, .5 - s) * 160; for (let k = 0; k < 3; k++) q[i + k] = F[k] * l + glanz; } }
   }
@@ -620,7 +630,9 @@ shellyZeichnen = t => {
   X.translate(300, CAPPY_FEST); X.scale(CAPPY_G, CAPPY_G); X.translate(-300, -CAPPY_FEST);
   const q0 = bildVon('c/q0') || b, fx = w * sx / b.width, fy = hh * sy / b.height, [dreh, kx, ky] = kopfHaltung(t, spricht), hopser = Math.min(0, dy);
   X.translate(m[0] + w * (1 - sx) / 2, CAPPY_DY + m[1] + hh * (1 - sy) + hopser); X.scale(fx, fy); X.drawImage(koerperVon(q0), 0, 0);
-  X.translate(290 + kx + dx, 292 + ky + dy - hopser); X.rotate(dreh * Math.PI / 180); X.drawImage(kopfVon(bildN, b), -290, -292); X.restore();
+  X.translate(290 + kx + dx, 292 + ky + dy - hopser); X.rotate(dreh * Math.PI / 180); X.drawImage(kopfVon(bildN, b), -290, -292);
+  const hut = WINTER && bildVon('c/muetze'); if (hut) { X.translate(-7, -184); X.rotate(.07); X.drawImage(hut, -hut.width * .46, -hut.height); }   // Weihnachtsmütze
+  X.restore();
   // Kennzeichnung für TikTok: Moderation mit KI-Stimme
   teil('k_dunkel', BOX.x + 4, BOX.y - 41, 218, 30); text('Cappy · KI-Stimme', BOX.x + 113, BOX.y - 25, 17, '#fff', 'center', 800, 200);
 };
@@ -629,16 +641,23 @@ var CAPPY_DY = -20;
 // ---------- Nacht: gleiche Stimmung, Lichter passend zur Hausgröße ----------
 nachtZeichnen = t => {
   const L = tageslicht(t); if (L.nacht <= .01 && L.rot <= .01) return;
-  X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.globalCompositeOperation = 'multiply'; const n = L.nacht * .66, r = L.rot * .35;
+  X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.globalCompositeOperation = 'multiply'; const n = L.nacht * (WINTER ? .54 : .66), r = L.rot * .35;
   X.fillStyle = `rgb(${255 - n * 205 | 0},${255 - n * 180 - r * 90 | 0},${255 - n * 95 - r * 160 | 0})`; X.fillRect(0, STUDIO_U - 30, W, H - STUDIO_U + 30); X.restore();
   if (L.nacht < .15) return;
   const a = Math.min(1, (L.nacht - .15) / .5), fl = .92 + Math.sin(t * .01) * .05; X.save(); X.globalCompositeOperation = 'lighter';
   LICHTER.forEach(l => { if (sichtbar(l.x, l.y, 40)) { X.globalAlpha = .85 * a; X.drawImage(GLUT, l.x - 34, l.y - 34, 68, 68); } });
-  if (sichtbar(IX, IY, PLATZ_R)) { X.globalAlpha = .75 * a; for (let i = 0; i < 8; i++) { const w = i / 8 * 6.283; X.drawImage(GLUT, IX + Math.cos(w) * (PLATZ_R - 22) - 32, IY + Math.sin(w) * (PLATZ_R - 22) - 56, 64, 64); } X.globalAlpha = .5 * a * fl; X.drawImage(GLUT, IX - 110, IY - 110, 220, 220); }
+  if (sichtbar(IX, IY, PLATZ_R)) { X.globalAlpha = .75 * a; for (let i = 0; i < 8; i++) { const w = i / 8 * 6.283; X.drawImage(GLUT, IX + Math.cos(w) * (PLATZ_R - 22) - 32, IY + Math.sin(w) * (PLATZ_R - 22) - 56, 64, 64); } if (WINTER) for (const d of [-84, 84]) X.drawImage(GLUT, IX + d - 65, IY - 105, 130, 130); X.globalAlpha = .5 * a * fl; X.drawImage(GLUT, IX - 110, IY - 110, 220, 220); }
   S.spieler.forEach(p => { const pl = platzVon(p); if (!pl || !sichtbar(pl.x, pl.y, 60)) return; const h = hausHoehe(bauStufe(p.stufe), HAUS_U(pl, p.stufe)), g = p.stufe < 8 ? 40 : Math.min(130, h * .95); X.globalAlpha = .62 * a * (p.stufe < 8 ? fl : 1); X.drawImage(GLUT, pl.x - g / 2, pl.y - 9 - h * .38 - g / 2, g, g); });
   (S.fertig || []).forEach((_, i) => { const pl = GP(i); if (pl && sichtbar(pl.x, pl.y, 120)) { X.globalAlpha = .5 * a; X.drawImage(GLUT, pl.x - 75, pl.y - 110, 150, 150); } });
   X.restore();
 };
+
+// Leichter Schneefall: ein vorgemaltes Flöckchen, 28-mal verschoben eingesetzt (kaum Rechenarbeit)
+if (WINTER) {
+  const FL = document.createElement('canvas'); FL.width = FL.height = 24; { const c = FL.getContext('2d'), g = c.createRadialGradient(12, 12, 0, 12, 12, 12); g.addColorStop(0, '#fff'); g.addColorStop(.45, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(190,215,250,0)'); c.fillStyle = g; c.fillRect(0, 0, 24, 24); }
+  const F = Array.from({ length: 28 }, (_, i) => { const n = i % 5 / 4; return { x: i * 397 % 1080, y: i * 811 % 1500, v: .045 + n * .06, g: 7 + n * 9, w: i * 1.7 }; }), nacht = nachtZeichnen;
+  nachtZeichnen = t => { nacht(t); X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.globalAlpha = .9; for (const f of F) X.drawImage(FL, (f.x + Math.sin(t * .0006 + f.w) * 34 + 1080) % 1080, 440 + (f.y + t * f.v) % 1500, f.g, f.g); X.restore(); };
+}
 
 // ---------- Events auf der Insel ----------
 const fischAn = (n, x, y, u, t, links) => setze(X, n, x, y, u, links);

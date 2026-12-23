@@ -406,6 +406,8 @@
   "begruessungSek": 8,
   "begruessungEventSek": 20,
   "_begruessung": "Neue Zuschauer ohne Haus werden schnell begrüßt („Guten Abend, Lara! Schreib Haus und du bist dabei!“): höchstens alle begruessungSek Sekunden, während Events alle begruessungEventSek Sekunden. Mehrere Neue werden zusammen begrüßt.",
+  "jahreszeit": "winter",
+  "_jahreszeit": "„winter“ = Schnee, Lichterketten und Weihnachtsdeko auf der ganzen Insel, „sommer“ = wie vorher.",
   "look": "neu",
   "_look": "„neu“ = 3D-Look mit Cappy, „alt“ = frühere Zeichnungen (Notlösung, falls etwas ruckelt).",
   "herzenProMinute": 150,
