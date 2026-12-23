@@ -1,0 +1,688 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0,
+   "end": 2.39,
+   "text": "STOPP! Hört auf zu kommentieren!",
+   "words": [
+    {
+     "display": "STOPP!",
+     "start": 0.0,
+     "end": 0.74,
+     "group": 0,
+     "text": "STOPP!"
+    },
+    {
+     "display": "Hört",
+     "start": 0.74,
+     "end": 1.02,
+     "group": 0,
+     "text": "Hört"
+    },
+    {
+     "display": "auf",
+     "start": 1.02,
+     "end": 1.32,
+     "group": 0,
+     "text": "auf"
+    },
+    {
+     "display": "zu",
+     "start": 1.32,
+     "end": 1.52,
+     "group": 0,
+     "text": "zu"
+    },
+    {
+     "display": "kommentieren!",
+     "start": 1.52,
+     "end": 2.39,
+     "group": 0,
+     "text": "kommentieren!"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 2.49,
+   "end": 5.43,
+   "text": "Einer schreibt „Hütte“ und ZACK, kracht eine vom Himmel!",
+   "words": [
+    {
+     "display": "Einer",
+     "start": 2.49,
+     "end": 2.71,
+     "group": 0,
+     "text": "Einer"
+    },
+    {
+     "display": "schreibt",
+     "start": 2.71,
+     "end": 2.91,
+     "group": 0,
+     "text": "schreibt"
+    },
+    {
+     "display": "„Hütte“",
+     "start": 2.91,
+     "end": 3.23,
+     "group": 0,
+     "text": "„Hütte“"
+    },
+    {
+     "display": "und",
+     "start": 3.23,
+     "end": 3.59,
+     "group": 0,
+     "text": "und"
+    },
+    {
+     "display": "ZACK,",
+     "start": 3.59,
+     "end": 4.39,
+     "group": 0,
+     "text": "ZACK,"
+    },
+    {
+     "display": "kracht",
+     "start": 4.39,
+     "end": 4.61,
+     "group": 0,
+     "text": "kracht"
+    },
+    {
+     "display": "eine",
+     "start": 4.61,
+     "end": 4.83,
+     "group": 0,
+     "text": "eine"
+    },
+    {
+     "display": "vom",
+     "start": 4.83,
+     "end": 5.03,
+     "group": 0,
+     "text": "vom"
+    },
+    {
+     "display": "Himmel!",
+     "start": 5.03,
+     "end": 5.43,
+     "group": 0,
+     "text": "Himmel!"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 5.53,
+   "end": 9.49,
+   "text": "Noch eine! Und NOCH eine! Hilfe, ich komm nicht mehr hinterher!",
+   "words": [
+    {
+     "display": "Noch",
+     "start": 5.53,
+     "end": 5.73,
+     "group": 0,
+     "text": "Noch"
+    },
+    {
+     "display": "eine!",
+     "start": 5.73,
+     "end": 6.33,
+     "group": 0,
+     "text": "eine!"
+    },
+    {
+     "display": "Und",
+     "start": 6.33,
+     "end": 6.43,
+     "group": 0,
+     "text": "Und"
+    },
+    {
+     "display": "NOCH",
+     "start": 6.43,
+     "end": 6.83,
+     "group": 0,
+     "text": "NOCH"
+    },
+    {
+     "display": "eine!",
+     "start": 6.83,
+     "end": 7.49,
+     "group": 0,
+     "text": "eine!"
+    },
+    {
+     "display": "Hilfe,",
+     "start": 7.49,
+     "end": 8.33,
+     "group": 0,
+     "text": "Hilfe,"
+    },
+    {
+     "display": "ich",
+     "start": 8.33,
+     "end": 8.43,
+     "group": 0,
+     "text": "ich"
+    },
+    {
+     "display": "komm",
+     "start": 8.43,
+     "end": 8.57,
+     "group": 0,
+     "text": "komm"
+    },
+    {
+     "display": "nicht",
+     "start": 8.57,
+     "end": 8.71,
+     "group": 0,
+     "text": "nicht"
+    },
+    {
+     "display": "mehr",
+     "start": 8.71,
+     "end": 8.83,
+     "group": 0,
+     "text": "mehr"
+    },
+    {
+     "display": "hinterher!",
+     "start": 8.83,
+     "end": 9.49,
+     "group": 0,
+     "text": "hinterher!"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 9.61,
+   "end": 14.62,
+   "text": "Muschel-Tal EXPLODIERT! Über 1.200 Leute wohnen schon hier!",
+   "words": [
+    {
+     "display": "Muschel-Tal",
+     "start": 9.61,
+     "end": 10.51,
+     "group": 0,
+     "text": "Muschel-Tal"
+    },
+    {
+     "display": "EXPLODIERT!",
+     "start": 10.51,
+     "end": 12.21,
+     "group": 0,
+     "text": "EXPLODIERT!"
+    },
+    {
+     "display": "Über",
+     "start": 12.21,
+     "end": 12.39,
+     "group": 0,
+     "text": "Über"
+    },
+    {
+     "display": "1.200",
+     "start": 12.39,
+     "end": 13.29,
+     "group": 0,
+     "text": "1.200"
+    },
+    {
+     "display": "Leute",
+     "start": 13.29,
+     "end": 13.75,
+     "group": 0,
+     "text": "Leute"
+    },
+    {
+     "display": "wohnen",
+     "start": 13.75,
+     "end": 14.13,
+     "group": 0,
+     "text": "wohnen"
+    },
+    {
+     "display": "schon",
+     "start": 14.13,
+     "end": 14.23,
+     "group": 0,
+     "text": "schon"
+    },
+    {
+     "display": "hier!",
+     "start": 14.23,
+     "end": 14.62,
+     "group": 0,
+     "text": "hier!"
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 14.84,
+   "end": 18.59,
+   "text": "Moment, da fällt was Rundes! Ist das eine MELONE?",
+   "words": [
+    {
+     "display": "Moment,",
+     "start": 14.84,
+     "end": 15.66,
+     "group": 0,
+     "text": "Moment,"
+    },
+    {
+     "display": "da",
+     "start": 15.66,
+     "end": 15.74,
+     "group": 0,
+     "text": "da"
+    },
+    {
+     "display": "fällt",
+     "start": 15.74,
+     "end": 15.86,
+     "group": 0,
+     "text": "fällt"
+    },
+    {
+     "display": "was",
+     "start": 15.86,
+     "end": 16.0,
+     "group": 0,
+     "text": "was"
+    },
+    {
+     "display": "Rundes!",
+     "start": 16.0,
+     "end": 16.6,
+     "group": 0,
+     "text": "Rundes!"
+    },
+    {
+     "display": "Ist",
+     "start": 16.6,
+     "end": 16.78,
+     "group": 0,
+     "text": "Ist"
+    },
+    {
+     "display": "das",
+     "start": 16.78,
+     "end": 17.04,
+     "group": 0,
+     "text": "das"
+    },
+    {
+     "display": "eine",
+     "start": 17.04,
+     "end": 17.48,
+     "group": 0,
+     "text": "eine"
+    },
+    {
+     "display": "MELONE?",
+     "start": 17.48,
+     "end": 18.59,
+     "group": 0,
+     "text": "MELONE?"
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 19.54,
+   "end": 21.46,
+   "text": "Och nö. Schon wieder ’ne Hütte.",
+   "words": [
+    {
+     "display": "Och",
+     "start": 19.54,
+     "end": 19.72,
+     "group": 0,
+     "text": "Och"
+    },
+    {
+     "display": "nö.",
+     "start": 19.72,
+     "end": 20.34,
+     "group": 0,
+     "text": "nö."
+    },
+    {
+     "display": "Schon",
+     "start": 20.34,
+     "end": 20.58,
+     "group": 0,
+     "text": "Schon"
+    },
+    {
+     "display": "wieder",
+     "start": 20.58,
+     "end": 20.82,
+     "group": 0,
+     "text": "wieder"
+    },
+    {
+     "display": "’ne",
+     "start": 20.82,
+     "end": 21.02,
+     "group": 0,
+     "text": "’ne"
+    },
+    {
+     "display": "Hütte.",
+     "start": 21.02,
+     "end": 21.46,
+     "group": 0,
+     "text": "Hütte."
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "start": 21.74,
+   "end": 24.96,
+   "text": "Willst du auch eine? Folg mir und schreib „Hütte“! Über Nacht wird gebaut,",
+   "words": [
+    {
+     "display": "Willst",
+     "start": 21.74,
+     "end": 21.92,
+     "group": 0,
+     "text": "Willst"
+    },
+    {
+     "display": "du",
+     "start": 21.92,
+     "end": 22.0,
+     "group": 0,
+     "text": "du"
+    },
+    {
+     "display": "auch",
+     "start": 22.0,
+     "end": 22.14,
+     "group": 0,
+     "text": "auch"
+    },
+    {
+     "display": "eine?",
+     "start": 22.14,
+     "end": 22.6,
+     "group": 0,
+     "text": "eine?"
+    },
+    {
+     "display": "Folg",
+     "start": 22.6,
+     "end": 22.84,
+     "group": 0,
+     "text": "Folg"
+    },
+    {
+     "display": "mir",
+     "start": 22.84,
+     "end": 22.96,
+     "group": 0,
+     "text": "mir"
+    },
+    {
+     "display": "und",
+     "start": 22.96,
+     "end": 23.12,
+     "group": 0,
+     "text": "und"
+    },
+    {
+     "display": "schreib",
+     "start": 23.12,
+     "end": 23.42,
+     "group": 0,
+     "text": "schreib"
+    },
+    {
+     "display": "„Hütte“!",
+     "start": 23.42,
+     "end": 23.96,
+     "group": 0,
+     "text": "„Hütte“!"
+    },
+    {
+     "display": "Über",
+     "start": 23.96,
+     "end": 24.06,
+     "group": 0,
+     "text": "Über"
+    },
+    {
+     "display": "Nacht",
+     "start": 24.06,
+     "end": 24.24,
+     "group": 0,
+     "text": "Nacht"
+    },
+    {
+     "display": "wird",
+     "start": 24.24,
+     "end": 24.42,
+     "group": 0,
+     "text": "wird"
+    },
+    {
+     "display": "gebaut,",
+     "start": 24.42,
+     "end": 24.96,
+     "group": 0,
+     "text": "gebaut,"
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "start": 25.04,
+   "end": 27.5,
+   "text": "und morgen spielst du mit, auf muscheltal.de!",
+   "words": [
+    {
+     "display": "und",
+     "start": 25.04,
+     "end": 25.16,
+     "group": 0,
+     "text": "und"
+    },
+    {
+     "display": "morgen",
+     "start": 25.16,
+     "end": 25.44,
+     "group": 0,
+     "text": "morgen"
+    },
+    {
+     "display": "spielst",
+     "start": 25.44,
+     "end": 25.86,
+     "group": 0,
+     "text": "spielst"
+    },
+    {
+     "display": "du",
+     "start": 25.86,
+     "end": 25.94,
+     "group": 0,
+     "text": "du"
+    },
+    {
+     "display": "mit,",
+     "start": 25.94,
+     "end": 26.3,
+     "group": 0,
+     "text": "mit,"
+    },
+    {
+     "display": "auf",
+     "start": 26.3,
+     "end": 26.42,
+     "group": 0,
+     "text": "auf"
+    },
+    {
+     "display": "muscheltal.de!",
+     "start": 26.42,
+     "end": 27.5,
+     "group": 0,
+     "text": "muscheltal.de!"
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "start": 27.66,
+   "end": 31.68,
+   "text": "Also folg mir JETZT! Sonst kriegt dein Mathelehrer deinen Platz!",
+   "words": [
+    {
+     "display": "Also",
+     "start": 27.66,
+     "end": 27.88,
+     "group": 0,
+     "text": "Also"
+    },
+    {
+     "display": "folg",
+     "start": 27.88,
+     "end": 28.18,
+     "group": 0,
+     "text": "folg"
+    },
+    {
+     "display": "mir",
+     "start": 28.18,
+     "end": 28.32,
+     "group": 0,
+     "text": "mir"
+    },
+    {
+     "display": "JETZT!",
+     "start": 28.32,
+     "end": 29.26,
+     "group": 0,
+     "text": "JETZT!"
+    },
+    {
+     "display": "Sonst",
+     "start": 29.26,
+     "end": 29.48,
+     "group": 0,
+     "text": "Sonst"
+    },
+    {
+     "display": "kriegt",
+     "start": 29.48,
+     "end": 29.78,
+     "group": 0,
+     "text": "kriegt"
+    },
+    {
+     "display": "dein",
+     "start": 29.78,
+     "end": 29.9,
+     "group": 0,
+     "text": "dein"
+    },
+    {
+     "display": "Mathelehrer",
+     "start": 29.9,
+     "end": 30.68,
+     "group": 0,
+     "text": "Mathelehrer"
+    },
+    {
+     "display": "deinen",
+     "start": 30.68,
+     "end": 30.98,
+     "group": 0,
+     "text": "deinen"
+    },
+    {
+     "display": "Platz!",
+     "start": 30.98,
+     "end": 31.68,
+     "group": 0,
+     "text": "Platz!"
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "start": 31.98,
+   "end": 34.98,
+   "text": "Leute! Da ist sie! Meine Melone!",
+   "words": [
+    {
+     "display": "Leute!",
+     "start": 31.98,
+     "end": 32.68,
+     "group": 0,
+     "text": "Leute!"
+    },
+    {
+     "display": "Da",
+     "start": 32.68,
+     "end": 32.86,
+     "group": 0,
+     "text": "Da"
+    },
+    {
+     "display": "ist",
+     "start": 32.86,
+     "end": 33.08,
+     "group": 0,
+     "text": "ist"
+    },
+    {
+     "display": "sie!",
+     "start": 33.08,
+     "end": 33.5,
+     "group": 0,
+     "text": "sie!"
+    },
+    {
+     "display": "Meine",
+     "start": 33.5,
+     "end": 33.88,
+     "group": 0,
+     "text": "Meine"
+    },
+    {
+     "display": "Melone!",
+     "start": 33.88,
+     "end": 34.98,
+     "group": 0,
+     "text": "Melone!"
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "start": 35.4,
+   "end": 36.76,
+   "text": "NEEEIN!",
+   "words": [
+    {
+     "display": "NEEEIN!",
+     "start": 35.4,
+     "end": 36.76,
+     "group": 0,
+     "text": "NEEEIN!"
+    }
+   ]
+  }
+ ],
+ "duration": 37.21
+}
