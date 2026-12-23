@@ -25,3 +25,7 @@ Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtb
 - **Alles Neue auf der Website sofort im neuen, feinen Zeichenstil:** Pop-ups, Menüs, Seiten, Gebäude, Figuren, Gegenstände, Symbole. Nie Handy-Emojis oder flache Alt-Zeichnungen stehen lassen.
 - Emojis in Texten brauchen ein eigenes Bild in `muscheltal/popkunst.py` (`A`), große Szenen in `SZ`; eigene SVGs laufen durch `svg_fein.fein`. `python3 muscheltal/bau.py` meldet „ACHTUNG – Emoji ohne eigenes Bild“, wenn etwas fehlt.
 - Dabei muss alles so schnell und flüssig bleiben wie vorher.
+
+## Neue Bewohner: eingeladen? (Regel des Nutzers, 23.12.2026)
+- Bei jeder neuen Namensliste immer dazusagen, wer eingeladen wurde und von wem: `curl -s "https://muscheltal.de/api/muscheln?einladungen=1"` → `[Einlader, Eingeladener, Zeit]`.
+- Der Server kennt eine Einladung erst, wenn der Neue nach dem Einzug seinen Namen verknüpft hat. Deshalb bei jeder Liste auch die zuletzt Eingezogenen nachprüfen und nachmelden.
