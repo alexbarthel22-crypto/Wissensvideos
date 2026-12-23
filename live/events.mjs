@@ -20,11 +20,10 @@ export function korrigiert(e, t) {
   if (e.id === 'strandquiz') { const i = e.f[1].findIndex(o => normal(o) ? o === w : o === s); return i < 0 ? null : 'abc'[i]; }
   return w ? w.toLowerCase() : alsZiffer(s);
 }
-// Kopfrechnen für Jugendliche: zwei Schritte, Quadrate, Prozente, Klammern, Teilen
+// Kopfrechnen: mittel – kleines Einmaleins, Plus und Minus bis 80, runde Prozente (seit 23.12. wieder leichter)
 export function kopfAufgabe() {
-  const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), a = r(3, 9), b = r(12, 19), c = r(5, 29);
-  return zufall([() => [`${b} × ${a}`, a * b], () => [`${a} × ${c} + ${b}`, a * c + b], () => [`${b}²`, b * b], () => { const p = zufall([5, 15, 20, 25, 30, 75]), n = r(2, 12) * 20; return [`${p} % von ${n}`, p * n / 100]; },
-    () => [`(${b} + ${c}) × ${a}`, (b + c) * a], () => [`${a * b} : ${a}`, b], () => [`${b * 10 + a} − ${c * 3}`, b * 10 + a - c * 3], () => [`${b} × ${a} − ${c}`, a * b - c]])();
+  const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), a = r(2, 9), b = r(3, 10), c = r(5, 20), d = r(21, 60), e = r(1, 9);
+  return zufall([() => [`${a} × ${b}`, a * b], () => [`${d} + ${c}`, d + c], () => [`${d} − ${c}`, d - c], () => [`${a * b} : ${a}`, b], () => [`${a} × ${b} + ${e}`, a * b + e], () => { const p = zufall([10, 50]), n = r(2, 10) * 10; return [`${p} % von ${n}`, p * n / 100]; }])();
 }
 const zufall = a => a[Math.floor(Math.random() * a.length)];
 const klemme = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -44,7 +43,7 @@ const punkt = (e, p) => { e.zp ||= {}; if (Date.now() - (e.zp[p.id] || 0) < 3000
 const grossKlein = t => t.charAt(0).toUpperCase() + t.slice(1);
 const namenListeTxt = l => l.length <= 1 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1];
 // Quiz-Baukasten: Frage zeigen, die ersten drei richtigen Antworten gewinnen (40/25/15)
-const SCHWER = ['HORIZONT', 'KOMPASS', 'SEGELBOOT', 'VULKAN', 'ABENTEUER', 'GEZEITEN', 'TREIBHOLZ', 'LEUCHTTURM', 'FLASCHENPOST', 'KAPUZE', 'GEWITTER', 'KORALLE'];
+const SCHWER = ['KOMPASS', 'VULKAN', 'LEUCHTTURM', 'GEWITTER', 'PALME', 'MUSCHEL', 'STRAND', 'KRABBE', 'DELFIN', 'MELONE', 'LAGUNE', 'SANDBURG'];
 function quizEvent(id, titel, icon, intro, fragen, frageText, zeigen = false) {   // zeigen: Rätsel steht nur auf dem Bildschirm (nicht vorlesbar)
   return { [id]: {
     titel, icon, dauer: 45,
@@ -168,7 +167,7 @@ export function macheEvents(api) {
     // ======================= 15 weitere Events =======================
     wortjagd: {
       titel: 'Wortjagd', icon: '⌨️', dauer: 45,
-      start(e) { e.wort = zufall(['SONNENUNTERGANG', 'FLASCHENPOST', 'STRANDSPAZIERGANG', 'PIRATENSCHIFF', 'RETTUNGSSCHWIMMER', 'WELLENREITER', 'KOKOSNUSSEIS', 'LEUCHTTURMWÄRTER', 'TAUCHERBRILLE', 'SCHATZSUCHE']); e.sieger = [];
+      start(e) { e.wort = zufall(['KOKOSNUSS', 'SANDBURG', 'SEESTERN', 'FLASCHENPOST', 'PIRATENSCHIFF', 'SONNENSCHIRM', 'LEUCHTTURM', 'TAUCHERBRILLE', 'SCHATZSUCHE', 'STRANDKORB']); e.sieger = [];
         return `Wortjagd! Die ersten drei, die ${e.wort.toLowerCase()} schreiben, gewinnen!`; },
       kommentar(e, p, t) { if (wortGleich(t, e.wort) && !e.sieger.includes(p) && e.sieger.length < 3) { e.sieger.push(p); api.belohne(p, [40, 25, 15][e.sieger.length - 1]); if (e.sieger.length >= 3) e.frueh = true; return true; } },
       anzeige: e => ({ text: `Schreib so schnell du kannst: ${e.wort}  (${e.sieger.length}/3)` }),
@@ -281,7 +280,7 @@ export function macheEvents(api) {
     },
     buchstabensalat: {
       titel: 'Buchstabensalat', icon: '🔤', dauer: 60,
-      start(e) { e.wort = zufall(['STRANDKORB', 'KOMPASS', 'HORIZONT', 'ABENTEUER', 'TREIBHOLZ', 'GEZEITEN', 'LEUCHTTURM', 'KORALLE', 'LAGUNE', 'VULKAN', 'KOKOSNUSS', 'SEGELBOOT']); let m; do { m = e.wort.split('').sort(() => Math.random() - .5).join(''); } while (m === e.wort); e.salat = m;
+      start(e) { e.wort = zufall(['STRAND', 'MUSCHEL', 'PALME', 'WELLE', 'INSEL', 'KRABBE', 'HAFEN', 'LAGUNE', 'VULKAN', 'ANKER', 'MELONE', 'URLAUB']); let m; do { m = e.wort.split('').sort(() => Math.random() - .5).join(''); } while (m === e.wort); e.salat = m;
         return 'Buchstabensalat! Die Buchstaben sind durcheinander. Wer zuerst das richtige Wort schreibt, gewinnt!'; },
       kommentar(e, p, t) { if (!e.sieger && normal(t) !== normal(e.salat) && wortGleich(t, e.wort)) { e.sieger = p; e.frueh = true; api.belohne(p, 50); return true; } },
       anzeige: e => ({ text: `Welches Wort ist das?   ${e.salat.split('').join(' ')}   → in den Chat schreiben!` }),
@@ -633,12 +632,12 @@ export function macheEvents(api) {
       anzeige: e => ({ text: `${e.s}  → in den Chat! (${e.dabei.size} Antworten)` }),
       ende(e) { const l = [...e.dabei]; if (!l.length) return { text: 'Keine Antworten …' }; const p = zufall(l); api.belohne(p, 30); return { text: `${l.length} Antworten – ausgelost: ${p.name} (+30 🪙)`, sag: `Ausgelost wurde ${api.name(p)}!`, gut: true, id: p.id }; },
     },
-    ...quizEvent('hauptstadt', 'Hauptstadt-Quiz', '🌍', 'Hauptstadt-Quiz! Wie heißt die Hauptstadt von', [['Portugal', 'lissabon'], ['Norwegen', 'oslo'], ['Polen', 'warschau'], ['Ungarn', 'budapest'], ['Australien', 'canberra'], ['Kanada', 'ottawa'], ['Brasilien', 'brasilia'], ['Ägypten', 'kairo'], ['Island', 'reykjavik'], ['Dänemark', 'kopenhagen'], ['Irland', 'dublin'], ['Finnland', 'helsinki']], (f) => `${f[0]}?`),
+    ...quizEvent('hauptstadt', 'Hauptstadt-Quiz', '🌍', 'Hauptstadt-Quiz! Wie heißt die Hauptstadt von', [['Spanien', 'madrid'], ['Italien', 'rom'], ['Frankreich', 'paris'], ['England', 'london'], ['Griechenland', 'athen'], ['Österreich', 'wien'], ['Polen', 'warschau'], ['Portugal', 'lissabon'], ['Dänemark', 'kopenhagen'], ['Japan', 'tokio'], ['Ungarn', 'budapest'], ['Irland', 'dublin']], (f) => `${f[0]}?`),
     ...quizEvent('wissen', 'Wissens-Quiz', '💡', 'Wissens-Quiz! Die Frage ist:', [['Welcher Planet ist der größte in unserem Sonnensystem?', 'jupiter'], ['Welches Metall hat das Zeichen Fe?', 'eisen'], ['Wer hat die Relativitätstheorie aufgestellt?', 'einstein'], ['Welches Organ ist das größte beim Menschen?', 'haut'], ['In welchem Land steht Machu Picchu?', 'peru'], ['Wer schrieb Faust?', 'goethe'], ['Wie heißt der längste Fluss Europas?', 'wolga'], ['Wie heißt die Währung in Japan?', 'yen'], ['Welcher Fluss fließt durch Köln?', 'rhein'], ['Welches Gas atmen wir zum Leben ein?', 'sauerstoff']], (f) => f[0], true),
     ...quizEvent('lueckenwort', 'Lückenwort', '🧩', 'Lückenwort! Welches Wort ist das:', SCHWER.map(w => [[...w].map(c => /[AEIOU]/.test(c) ? '_' : c).join(' '), w.toLowerCase()]), (f) => f[0], true),
     ...quizEvent('rueckwaerts', 'Rückwärts-Wort', '🔄', 'Rückwärts gelesen! Welches Wort steht hier rückwärts:', SCHWER.map(w => [[...w].reverse().join(''), w.toLowerCase()]), (f) => f[0], true),
-    ...quizEvent('vokabel', 'Vokabel-Blitz', '📖', 'Vokabel-Blitz! Was heißt das auf Deutsch:', [['lighthouse', 'leuchtturm'], ['seahorse', 'seepferdchen'], ['jellyfish', 'qualle'], ['treasure', 'schatz'], ['shipwreck', 'schiffswrack'], ['compass', 'kompass'], ['turtle', 'schildkröte'], ['lifeguard', 'rettungsschwimmer'], ['thunderstorm', 'gewitter'], ['seagull', 'möwe']], (f) => `„${f[0]}“`, true),
-    ...quizEvent('logik', 'Logik-Reihe', '🔍', 'Logik-Reihe! Welche Zahl kommt als Nächstes:', [['2, 4, 8, 16, ?', '32'], ['1, 1, 2, 3, 5, 8, ?', '13'], ['1, 4, 9, 16, 25, ?', '36'], ['3, 6, 12, 24, ?', '48'], ['2, 3, 5, 7, 11, ?', '13'], ['1, 3, 6, 10, 15, ?', '21'], ['81, 27, 9, ?', '3'], ['5, 11, 23, 47, ?', '95'], ['1, 2, 6, 24, ?', '120'], ['100, 91, 82, 73, ?', '64']], (f) => f[0], true),
+    ...quizEvent('vokabel', 'Vokabel-Blitz', '📖', 'Vokabel-Blitz! Was heißt das auf Deutsch:', [['lighthouse', 'leuchtturm'], ['beach', 'strand'], ['island', 'insel'], ['treasure', 'schatz'], ['jellyfish', 'qualle'], ['compass', 'kompass'], ['turtle', 'schildkröte'], ['wave', 'welle'], ['seahorse', 'seepferdchen'], ['shell', 'muschel']], (f) => `„${f[0]}“`, true),
+    ...quizEvent('logik', 'Logik-Reihe', '🔍', 'Logik-Reihe! Welche Zahl kommt als Nächstes:', [['2, 4, 8, 16, ?', '32'], ['5, 10, 15, 20, ?', '25'], ['3, 6, 9, 12, ?', '15'], ['10, 20, 40, 80, ?', '160'], ['50, 45, 40, 35, ?', '30'], ['1, 3, 5, 7, ?', '9'], ['7, 14, 21, 28, ?', '35'], ['100, 90, 80, 70, ?', '60'], ['1, 2, 4, 7, 11, ?', '16'], ['3, 6, 12, 24, ?', '48']], (f) => f[0], true),
   };
 
   const NEU = neueSpiele(api); Object.assign(DEFS, NEU.DEFS);   // Spiele mit eigener Mechanik (spiele.mjs)

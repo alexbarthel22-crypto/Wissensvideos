@@ -8,6 +8,13 @@ const SAETZE = {
     'Danke dir, {name}! … Sehr aufmerksam.',
   ],
   meloneAntwort: [
+    'Hey, {name}! … Hast du gerade Melone gesagt? Ich bin sofort wach.',
+    'Oh, {name}! … Melone! Jetzt kann ich mich nicht mehr konzentrieren.',
+    'Danke, {name}! … Endlich spricht jemand über die wichtigen Dinge.',
+    'Mjüp-mjüp, {name}! … Genau meine Sprache.',
+    'Oh, {name}! … Stell sie einfach neben mein Mikro. Ich kümmere mich darum.',
+    'Hey, {name}! … Nicht so laut! Sonst wollen die Krabben auch ein Stück.',
+    'Danke, {name}! … Du verstehst mich.',
     'Haha, {name}, … netter Versuch. Hier ist keine Melone.',
     'Moment, {name}! … Hast du gerade Melone gesagt? Wo?',
     '{name}, … sag das nicht so laut, sonst werde ich ganz nervös.',
@@ -577,6 +584,69 @@ const SAETZE = {
     'Schön, dass ihr da seid!',
     'Hallo an alle, die gerade reinkommen! Macht es euch gemütlich.',
     'Da kommen ja neue Gesichter! Herzlich willkommen am Strand.',
+  ],
+  chatAlter: [
+    'Das verrate ich nicht, {name}! … Nur so viel: Alt genug für sehr viel Melone.',
+    'Gute Frage, {name}! … Ich zähle nicht in Jahren, ich zähle in Melonen.',
+  ],
+  chatEssen: [
+    'Melone, {name}! … Morgens, mittags und abends. Und nachts manchmal auch.',
+    'Gute Frage, {name}! … Ich esse Gras, Blätter und am allerliebsten Melone.',
+  ],
+  chatFarbe: [
+    'Klar, {name}! … Außen grün und innen rot. Wie bei einer Melone.',
+  ],
+  chatLiebe: [
+    'Hihi, {name}! … Mein Herz gehört schon der Melone.',
+  ],
+  chatTier: [
+    'Ich bin ein Capybara, {name}! … Das ist das größte Nagetier der Welt.',
+  ],
+  chatMachst: [
+    'Hey, {name}! … Ich sitze hier gemütlich und schaue euch beim Bauen zu.',
+    'Na, {name}! … Ich moderiere. Und ich denke heimlich an Melone.',
+  ],
+  chatMuede: [
+    'Hey, {name}! … Ich bin immer ein bisschen müde. Das ist bei Capybaras ganz normal.',
+  ],
+  chatMusik: [
+    'Gute Frage, {name}! … Das ist die Weihnachtsmusik von Muschel-Tal.',
+  ],
+  chatWachsen: [
+    'Klar, {name}! … Mit dem Wort Haus wächst dein Haus jedes Mal ein Stück.',
+  ],
+  chatFarbeHaus: [
+    'Klar, {name}! … Nenn einfach eine Farbe im Chat, zum Beispiel blau. Dann streiche ich dein Haus.',
+  ],
+  chatJob: [
+    'Gute Frage, {name}! … Schreib einfach mit. Ist ein Gebäude fertig, verlose ich dort einen Job.',
+  ],
+  chatTaler: [
+    'Gute Frage, {name}! … Muschel-Taler bekommst du bei den Spielen, mit einem Job und mit dem Wort Haus.',
+  ],
+  chatLive: [
+    'Gute Frage, {name}! … Das weiß ich selbst noch nicht so genau. Solange die Melone reicht!',
+  ],
+  chatBesitzer: [
+    'Klar, {name}! … Mein Besitzer heißt Alex. Er wohnt ganz abseits im Süden.',
+  ],
+  chatWunsch: [
+    'Melone, {name}! … Mehr brauche ich nicht. Na gut, vielleicht zwei.',
+  ],
+  chatGruss: [
+    'Klar, {name}! … Ganz liebe Grüße von mir!',
+  ],
+  chatMeloneFrage: [
+    'Klar, {name}! … Ob ich Melone mag? Ich würde dafür sogar kurz aufstehen.',
+    'Hey, {name}! … Bei Melone sage ich niemals nein.',
+    'Gute Frage, {name}! … Zu Melone kann ich stundenlang reden. Wassermelone gewinnt.',
+  ],
+  chatFrage: [
+    'Gute Frage, {name}! … Darüber muss ich erst bei einer Melone nachdenken.',
+    'Gute Frage, {name}! … Da frage ich gleich mal die Krabben.',
+    'Hm, {name}! … Das weiß ich leider nicht. Aber der Chat weiß es bestimmt.',
+    'Gute Frage, {name}! … Da bin ich überfragt. Ich bin eher Expertin für Melone.',
+    'Hm, {name}! … Die Möwe behauptet, sie weiß es. Ich glaube ihr kein Wort.',
   ],
   chatHallo: [
     'Hallo zurück, {name}! … Schön, von dir zu lesen.',

@@ -25,7 +25,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-23 b';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-23 c';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -282,21 +282,43 @@ setInterval(() => {
 
 // Cappy reagiert auf das, was wirklich im Chat steht. Pro Person höchstens alle 2 Minuten, pro Thema und insgesamt mit Abstand, damit es ein Gespräch bleibt.
 const CHAT = [
+  ['chatMeloneFrage', /(magst|liebst|isst|willst|m(ö|oe)chtest|hast|warum|wieso|welche|was ist|wie viele?|lieblings).{0,40}(melone|🍉)|(melone|🍉).{0,30}\?/, 40],
+  ['chatGruss', /gr(ü|ue)(ß|ss)(e|t|en)?.{0,12}(mich|mal|uns|bitte|an|meine)|kannst du.{0,25}gr(ü|ue)(ß|ss)en/, 40],
+  ['chatAlter', /wie alt (bist|b?ist) (du|cappy)|dein alter/, 60], ['chatEssen', /was (isst|frisst|magst) du\b|lieblingsessen|hast du hunger|dein essen/, 60],
+  ['chatFarbeHaus', /(wie|kann|wo).{0,30}(haus|h(ü|ue)tte).{0,20}(farbe|streichen|bunt|f(ä|ae)rben)|(wie|kann).{0,20}farbe.{0,12}(ändern|wechseln|aendern)/, 60], ['chatFarbe', /lieblingsfarbe/, 60],
+  ['chatLiebe', /hast du.{0,8}(freund|crush|mann|frau)|bist du.{0,10}(single|verliebt|vergeben)|heirate(st)? mich|willst du mich heiraten/, 90],
+  ['chatTier', /was (f(ü|ue)r ein|ist das f(ü|ue)r ein) tier|welches tier|was (f(ü|ue)r|ist) .{0,6}capy|bist du ein.{0,4} (hamster|biber|b(ä|ae)r|hund|otter|meerschwein|ratte|maus|capy|tier)/, 60],
+  ['chatMuede', /bist du m(ü|ue)de|wann schl(ä|ae)fst|schl(ä|ae)fst du/, 60], ['chatMusik', /(welche|was f(ü|ue)r|wie hei(ß|ss)t).{0,14}(musik|lied|song)/, 90],
+  ['chatWachsen', /wie.{0,30}(haus|h(ü|ue)tte).{0,20}(gr(ö|oe)(ß|ss)er|w(ä|ae)chst|bauen|bekomm|krieg|verbesser|upgrade)|wie.{0,20}(bekomm|krieg|bau).{0,12}(haus|h(ü|ue)tte)/, 45],
+  ['chatJob', /(wie|wo|kann|wann).{0,25}\b(job|arbeit)/, 60], ['chatTaler', /(wie|wo|wof(ü|ue)r|was).{0,25}(bekomm|krieg|verdien|sind|bring|braucht).{0,20}(taler|muscheln|geld|m(ü|ue)nzen)|(wie|wo).{0,25}(taler|geld|m(ü|ue)nzen).{0,14}(bekomm|krieg|verdien)/, 60],
+  ['chatLive', /wie lange.{0,20}(live|noch|stream)|wann.{0,20}(wieder|n(ä|ae)chste).{0,12}(live|stream|da|on)|bist du (jeden tag|morgen|immer).{0,8}(live|da|on)/, 90],
+  ['chatBesitzer', /wer ist alex|dein.{0,4} besitzer|wem geh(ö|oe)rst/, 90], ['chatWunsch', /was w(ü|ue)nsch(s)?t du|dein.{0,4} wunsch|was willst du (zu|an) weihnachten/, 60],
   ['chatWer', /wer bist du|wie hei(ß|ss)t du|was bist du|wie ist dein name/, 60], ['chatWoher', /wo wohnst du|woher (kommst|bist) du|wo bist du/, 90],
   ['chatWieGehts', /wie geht'?s( dir)?\b|wie geht es dir|alles gut bei dir/, 60], ['chatHilfe', /wie (geht|funktioniert|spielt|macht) (das|man|das hier)|was muss (ich|man)|versteh.{0,12} nicht|was ist das hier/, 60],
   ['chatNacht', /gute nacht|schlaft? gut|gn8|geh.{0,10} schlafen/, 40], ['chatTschuess', /\b(tsch(ü|ue)(ss|ß)|ciao\b|bye\b|bis (bald|morgen|dann)\b|muss (los|gehen|weg)\b)/, 40],
   ['chatLieb', /(du bist|cappy|capy|capybara).{0,18}(s(ü|ue)(ß|ss)|cute|toll|lieb|cool|beste)|(liebe|mag) dich/, 60], ['chatSchoen', /(sch(ö|oe)n|cool|toll|krass|geil|nice|mega).{0,14}(spiel|insel|stream|live|gemacht|aus)\b|(spiel|insel|stream|live).{0,14}(sch(ö|oe)n|cool|toll|krass|nice|mega)/, 90],
   ['chatLachen', /\b(ha(ha)+h?|hihi+|lol|lmao)\b|😂|🤣/, 90], ['chatHallo', /^(hallo|hey+|hi+|moin|servus|huhu|hallöchen|na)\b.{0,14}$/, 40],
+  ['chatMachst', /was machst du|was tust du|wmds?\b/, 60], ['meloneAntwort', /melone|🍉/, 30],
 ];
+// Eine Frage, zu der es kein Thema gibt: kurze, ehrliche Antwort. Nicht bei Fragen an andere (@…), ernsten Themen oder „Bist du echt/KI?“ (das Schild „KI-Stimme“ ist immer zu sehen).
+const KEINE_ANTWORT = /@|\b(ki|ai|bot|roboter|echt|real|mensch|computer|programm)\b|fake|suizid|umbring|selbstmord|sterben|tot\b|gestorben|traurig|depress|ritz|krank|krieg\b|sex|nackt|porn|nazi|hitler|afd|politik|gott\b|allah|jesus|drogen|adresse|telefon|nummer|wo wohnt|instagram|snap|whatsapp/;
+const istFrage = t => t.length > 7 && t.split(/\s+/).length > 1 && (/\?/.test(t) || /^(cappy[ ,]+)?(warum|wieso|weshalb|wann|wer|wie|was|wo|woher|wohin|welche[rs]?|kannst du|hast du|bist du|magst du|willst du)\b/.test(t));
+const chatThema = t => { if (t.length > 90) return null; const c = CHAT.find(x => x[1].test(t)); if (c) return c; return istFrage(t) && !KEINE_ANTWORT.test(t) && !satzAnstoessig(t) && !istHausFrage(t) && !istTalerFrage(t) ? ['chatFrage', null, 25] : null; };
+// Passt es gerade nicht (Cappy redet, viel los), merkt sie sich die Frage bis zu 75 s und antwortet dann
+const FRAGEN = [];
 function chatAntwort(p, t) {
-  if (t.length > 90) return;
-  const c = CHAT.find(x => x[1].test(t)); if (!c || (EV.laeuft() && EV.restSek() < 12)) return;
-  if (warte.filter(w => w.prio < 3).length > 2 || Date.now() - letzteChatAntwort < 12000 || !gutFuer(p.id, c)) return;
-  letzteChatAntwort = Date.now(); const i = begruessen.findIndex(b => b.id === p.id); if (i >= 0) begruessen.splice(i, 1);   // persönlich angesprochen: keine zweite Begrüßung
-  sag(satz(c[0], { name: sprechName(p) }), 1);
+  const x = chatThema(t); if (!x) return; const c = Object.assign([...x], { frage: istFrage(t) }); if (chatSagen(p, c)) return;
+  if ((istFrage(t) || c[0] === 'meloneAntwort') && !FRAGEN.some(f => f.p.id === p.id || f.c[0] === c[0])) { FRAGEN.push({ p, c, t: Date.now() }); if (FRAGEN.length > 4) FRAGEN.shift(); }
 }
+function chatSagen(p, c) {
+  if (EV.laeuft() && EV.restSek() < 12) return false;
+  if (warte.filter(w => w.prio < 3).length > (c.frage ? 4 : 2) || Date.now() - letzteChatAntwort < 9000 || !gutFuer(p.id, c)) return false;
+  letzteChatAntwort = Date.now(); const i = begruessen.findIndex(b => b.id === p.id); if (i >= 0) begruessen.splice(i, 1);   // persönlich angesprochen: keine zweite Begrüßung
+  sag(satz(c[0], { name: sprechName(p) }), c.frage ? 0 : 1); return true;   // Fragen zuerst
+}
+setInterval(() => { while (FRAGEN.length && Date.now() - FRAGEN[0].t > 75000) FRAGEN.shift(); const i = FRAGEN.findIndex(f => chatSagen(f.p, f.c)); if (i >= 0) FRAGEN.splice(i, 1); }, 3000);
 var letzteChatAntwort = 0;
-const gutFuer = (id, c) => selten('alle', c[0], c[2] * 1000) && selten(id, 'chat', 120000);
+const gutFuer = (id, c) => seltenFrei(id, 'chat', 60000) && selten('alle', c[0], c[2] * 1000) && selten(id, 'chat', 60000);
 function kommentar(u, text) {
   const id0 = String(u.uniqueId || '').toLowerCase(), t = String(text || '').toLowerCase().trim();
   if (!id0 || gesperrt(id0)) return;
@@ -304,9 +326,8 @@ function kommentar(u, text) {
   // Wer zum ersten Mal im Chat mitmacht, bekommt sein Zelt (einmalig – kein Tausch, keine Wiederholung nötig)
   const p = spieler(u); if (!p) return;
   if (Date.now() < gesundheitBis && /ges?undh|bless|gute besserung/.test(t)) { gesundheitBis = 0; sag(satz('gesundheit', { name: sprechName(p) }), 1); }   // einmal bedanken
-  if (/melone|🍉/.test(t) && !EV.laeuft() && selten('alle', 'meloneAntwort', 240000)) sag(satz('meloneAntwort', { name: sprechName(p) }), 2);
   if (TURM_AN) turmKommentar(p, t);
-  farbeAus(p, t);                                          // Farbe gilt immer – auch wenn das Wort gleichzeitig eine Event-Antwort ist
+  if (!istFrage(t) || /haus|h(ü|ue)tte|zelt|streich|mach|kannst|kann ich/.test(t)) farbeAus(p, t);                                          // Farbe gilt immer – auch wenn das Wort gleichzeitig eine Event-Antwort ist
   if (aufgabeKommentar(p, t)) return;
   if (eventAntwort(p, t)) { geaendert = true; zustand(); return; }   // Event-Antworten (rot, flasche, A, 42 …) – auch mit Satzzeichen/Emoji/im Satz
   if (istHausWunsch(t)) {
@@ -419,6 +440,7 @@ function follow(u) {
 // Nur einmal danken/ansagen pro Person und Art, auch wenn es oft hintereinander passiert (Muscheln zählen trotzdem jedes Mal)
 const zuletztGedankt = new Map(), geschenkStufe = new Map();
 const seltenZeit = new Map();                             // fester Mindestabstand (verlängert sich nicht, anders als einmal)
+const seltenFrei = (id, art, ms) => Date.now() - (seltenZeit.get(id + '|' + art) || 0) >= ms;   // nur nachsehen, nichts merken
 function selten(id, art, ms) { const k = id + '|' + art; if (Date.now() - (seltenZeit.get(k) || 0) < ms) return false; seltenZeit.set(k, Date.now()); return true; }
 function einmal(id, art, ms) {
   const k = id + '|' + art, t = zuletztGedankt.get(k) || 0;
@@ -472,10 +494,10 @@ function miniAufgabe() {
   const ART = {
     wort() { const w = zufallText(AUFGABE_WORTE); return { wort: w, text: `Schreib „${w}“!`, sag: `Mini-Aufgabe! Schreibt ${w}! Die ersten fünf bekommen Muschel-Taler.` }; },
     rechnen() { const [auf, z] = kopfAufgabe(); return { zahl: true, wort: String(z), text: `Wie viel ist ${auf}? Schreib die Zahl!`, sag: 'Kopfrechnen! Die Aufgabe steht auf der Tafel. Schreibt das Ergebnis in den Chat!' }; },
-    rueckwaerts() { const w = zufallText(['horizont', 'kompass', 'vulkan', 'abenteuer', 'koralle', 'segelboot', 'gewitter', 'lagune']); return { wort: w, raetsel: [...w].reverse().join(''), text: `Rückwärts: „${[...w].reverse().join('').toUpperCase()}“. Schreib es richtig herum!`, sag: 'Alles rückwärts! Schreibt das Wort von der Tafel richtig herum in den Chat!' }; },
-    luecke() { const w = zufallText(['horizont', 'kompass', 'vulkan', 'abenteuer', 'koralle', 'segelboot', 'gewitter', 'treibholz', 'gezeiten']); return { wort: w, text: `Lückenwort: ${[...w.toUpperCase()].map(c => /[AEIOU]/.test(c) ? '_' : c).join(' ')}. Schreib das ganze Wort!`, sag: 'Lückenwort! Auf der Tafel fehlen Buchstaben. Schreibt das ganze Wort in den Chat!' }; },
-    salat() { const w = zufallText(['strand', 'hafen', 'wolke', 'kompass', 'vulkan', 'lagune', 'koralle', 'gewitter', 'urlaub']); let m; do m = [...w].sort(() => Math.random() - .5).join(''); while (m === w); return { wort: w, raetsel: m, text: `Buchstabensalat: ${[...m.toUpperCase()].join(' ')}. Schreib das richtige Wort!`, sag: 'Buchstabensalat! Bringt die Buchstaben auf der Tafel in die richtige Reihenfolge und schreibt das Wort!' }; },
-    reihe() { const a = 2 + Math.floor(Math.random() * 5), s = 3 + Math.floor(Math.random() * 6), l = zufallText([[0, 1, 2, 3, 4].map(k => a + k * s), [0, 1, 2, 3, 4].map(k => a * 2 ** k), [0, 1, 2, 3, 4].map(k => (a + k) ** 2), [0, 1, 2, 3, 4].map(k => a + k * (k + 1) / 2 * s)]); return { zahl: true, wort: String(l[4]), text: `Wie geht es weiter?  ${l.slice(0, 4).join(', ')}, ?`, sag: 'Zahlenreihe! Welche Zahl kommt als Nächstes? Schreibt sie in den Chat!' }; },
+    rueckwaerts() { const w = zufallText(['palme', 'krabbe', 'sonne', 'insel', 'melone', 'strand', 'anker', 'urlaub', 'hafen', 'vulkan']); return { wort: w, raetsel: [...w].reverse().join(''), text: `Rückwärts: „${[...w].reverse().join('').toUpperCase()}“. Schreib es richtig herum!`, sag: 'Alles rückwärts! Schreibt das Wort von der Tafel richtig herum in den Chat!' }; },
+    luecke() { const w = zufallText(['palme', 'krabbe', 'melone', 'strand', 'muschel', 'vulkan', 'kompass', 'gewitter', 'delfin', 'lagune']); return { wort: w, text: `Lückenwort: ${[...w.toUpperCase()].map(c => /[AEIOU]/.test(c) ? '_' : c).join(' ')}. Schreib das ganze Wort!`, sag: 'Lückenwort! Auf der Tafel fehlen Buchstaben. Schreibt das ganze Wort in den Chat!' }; },
+    salat() { const w = zufallText(['strand', 'hafen', 'wolke', 'palme', 'sonne', 'insel', 'anker', 'melone', 'krabbe']); let m; do m = [...w].sort(() => Math.random() - .5).join(''); while (m === w); return { wort: w, raetsel: m, text: `Buchstabensalat: ${[...m.toUpperCase()].join(' ')}. Schreib das richtige Wort!`, sag: 'Buchstabensalat! Bringt die Buchstaben auf der Tafel in die richtige Reihenfolge und schreibt das Wort!' }; },
+    reihe() { const a = 1 + Math.floor(Math.random() * 5), s = 2 + Math.floor(Math.random() * 5), l = zufallText([[0, 1, 2, 3, 4].map(k => a + k * s), [0, 1, 2, 3, 4].map(k => (k + 1) * s), [0, 1, 2, 3, 4].map(k => a * 2 ** k)]); return { zahl: true, wort: String(l[4]), text: `Wie geht es weiter?  ${l.slice(0, 4).join(', ')}, ?`, sag: 'Zahlenreihe! Welche Zahl kommt als Nächstes? Schreibt sie in den Chat!' }; },
   };
   if (!miniFolge.length) miniFolge = Object.keys(ART).sort(() => Math.random() - .5);
   return ART[miniFolge.pop()]();
