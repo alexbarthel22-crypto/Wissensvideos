@@ -1355,3 +1355,4 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - **23.12.: Hinweis „Events ansehen“** insgesamt höchstens 2× in 48 Stunden je Gerät (`mt-orthw._ev`), zusätzlich weiter 1× in 24 h je Ort.
 - **23.12.: Statistik-Fix:** Einzeln gekaufte 💎-Gegenstände (z. B. Polarlicht-Krone) wurden nur in der Summe gezählt, aber keinem Gegenstand zugeordnet (Schlüssel falsch zerlegt) – gilt auch rückwirkend.
 - **23.12.: Leg-Day zeigt Fortschritt in km** (eigene Erfolge antippen → act `fortschritt`, k MARATHON); Ziel jetzt genau 42 km (vorher 42,195).
+- **23.12.: Fußzeile auf allen Unterseiten wie auf der Startseite** (bau.py `FUSS`; bei Änderungen an `$("foot")` in vorlage.html mitziehen); Lupe dort führt zu `./#foot`.

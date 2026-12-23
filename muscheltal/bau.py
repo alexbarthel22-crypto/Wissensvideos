@@ -690,6 +690,11 @@ def schnell(out):
 const h=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)pre(u.pathname);};
 addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,{passive:true});addEventListener('touchstart',h,{passive:true});
 const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&(r.pathname==='/'||r.pathname.endsWith('/index.html'))&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();</script>"""
+    # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe führt zur Lupe unten auf der Startseite
+    lupe = re.search(r"const LUPE_SVG='(.*?)';", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1)
+    FUSS = ('<footer class="ft"><a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok<a class="ftl" href="./#foot" aria-label="Lupe">' + lupe + '</a>'
+            '<div class="legal-fuss"><a href="regeln.html">📜 Regeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></div></footer>'
+            '<style>footer.ft{padding:30px 16px 14px;margin:0;text-align:center;color:#7a5a45;font-size:14px;font-weight:600;line-height:1.5;background:none;border:0}footer.ft a{color:#7a5a45;font-weight:600;text-decoration:underline}footer.ft .ftl{display:block;margin:16px auto 0;width:30px;height:30px;opacity:.28;animation:lupeblink 6s ease-in-out infinite}footer.ft .ftl svg{width:100%;height:100%;display:block}footer.ft .legal-fuss{font-size:13px;margin-top:8px;opacity:.8}@keyframes lupeblink{0%,84%,100%{opacity:.28;filter:none;transform:none}90%{opacity:1;filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #ffb000);transform:scale(1.15) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){footer.ft .ftl{animation:none}}</style>')
     for name in ["index.html"] + unter:
         f = os.path.join(out, name)
         if not os.path.exists(f):
@@ -702,7 +707,7 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
         if name != "index.html" and "/api/stat" not in t:  # Unterseiten zählen als eigener Besuch (Neuladen nicht)
             t = t.replace("</body>", STAT_UNTER.replace("@SEITE@", name[:-5]) + "</body>", 1)
         if name != "index.html" and 'class="legal-fuss"' not in t:  # Impressum/Datenschutz von jeder Seite erreichbar
-            t = t.replace("</body>", '<p class="legal-fuss" style="text-align:center;font:700 13px/1.4 system-ui,sans-serif;margin:24px 0 30px;opacity:.75"><a href="impressum.html" style="color:inherit">Impressum</a> · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="agb.html" style="color:inherit">AGB</a></p></body>', 1)
+            t = t.replace("</body>", FUSS + "</body>", 1)
         open(f, "w", encoding="utf-8").write(t)
 
 # Anonyme Besuchs-Statistik für Unterseiten (wie auf der Startseite: zufällige Nummer nur im Arbeitsspeicher, zählt ab 3 s sichtbar)
