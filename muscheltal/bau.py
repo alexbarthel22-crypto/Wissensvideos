@@ -874,6 +874,7 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .psh{margin:0;background:#fffaf0;border:2px solid #e8a21a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4}
 .psh a{color:var(--hib)}
 .sps[hidden],.psh[hidden]{display:none}
+.jobda{border-style:solid;animation:jobda 1.1s ease-in-out 4}@keyframes jobda{50%{box-shadow:0 0 0 7px rgba(255,190,40,.55);background:#ffe27a}}@media (prefers-reduced-motion:reduce){.jobda{animation:none}}
 .filt{margin:-4px 0 14px}.filt button{font:900 15px var(--f);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}.filt button small{font-weight:800;opacity:.7}.filt button.on{background:#ffd23f}.filt button.on:before{content:"✓ "}
 .such input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .leer{text-align:center;font-weight:800;color:#7a5a45;margin:10px 0 18px}
@@ -897,7 +898,8 @@ document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=
 (()=>{const i=document.getElementById('bs'),x=document.getElementById('bx'),l=document.getElementById('bl');
  const f=()=>{const q=i.value.trim().toLowerCase().replace(/^@/,''),bj=document.getElementById('bj'),nur=!!(bj&&bj.classList.contains('on'));x.hidden=!q;let n=0;
   document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.querySelectorAll('.sps').forEach(e=>{const h=!!q&&!ortTreffer;e.hidden=h;if(!h)k++;if(h&&e.nextElementSibling)e.nextElementSibling.hidden=true;});if(nur&&!s.querySelector('.sps')){s.hidden=true;return;}s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q||nur)g.open=k;});l.hidden=n>0;};
- document.addEventListener('click',e=>{const t=e.target.closest('.sps');if(t){const h=t.nextElementSibling;if(h)h.hidden=!h.hidden;}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sps')){e.preventDefault();e.target.click();}});i.addEventListener('input',f);{const bj=document.getElementById('bj');if(bj)bj.onclick=()=>{const on=bj.classList.toggle('on');bj.setAttribute('aria-pressed',on?'true':'false');f();};}x.onclick=()=>{i.value='';f();i.focus();};})();</script>
+ document.addEventListener('click',e=>{const t=e.target.closest('.sps');if(t){const h=t.nextElementSibling;if(h)h.hidden=!h.hidden;}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sps')){e.preventDefault();e.target.click();}});i.addEventListener('input',f);{const bj=document.getElementById('bj');if(bj)bj.onclick=()=>{const on=bj.classList.toggle('on');bj.setAttribute('aria-pressed',on?'true':'false');f();};}x.onclick=()=>{i.value='';f();i.focus();};
+ {const j=(new URLSearchParams(location.search).get('job')||'').toLowerCase(),s=j&&[...document.querySelectorAll('section')].find(s=>s.dataset.ort===j);if(s){const g=s.closest('details.ins');if(g)g.open=true;const e=s.querySelector('.sps'),h=e&&e.nextElementSibling;if(h)h.hidden=false;(e||s).classList.add('jobda');const z=()=>(e||s).scrollIntoView({block:'center'});z();addEventListener('load',z);}}})();</script>
 </body>
 </html>
 """
@@ -1084,6 +1086,12 @@ def baue(rows, out):
     weg = {sauber[j][0].lower().lstrip("@") for j in mit_h}
     web["wohnorte"] = {k: o for k, o in (web.get("wohnorte") or {}).items() if k.lower().lstrip("@") not in weg}
     _ez = json.load(open(os.path.join(HIER, "daten", "einzug.json"), encoding="utf-8"))
+    web["jobs_offen"] = sorted(offene_stellen(insel))  # Job-Schilder auf dem Gelände
+    web.pop("stellen_soll", None)
+    _jp = open(VORLAGE, encoding="utf-8").read().split("const JOBP={", 1)[1].split("};", 1)[0]
+    for o in web["jobs_offen"]:
+        if f"'{o}':" not in _jp:
+            print(f"ACHTUNG – Job-Schild ohne Platz: {o} (in JOBP eintragen)")
     data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
