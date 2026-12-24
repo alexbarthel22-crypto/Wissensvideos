@@ -47,7 +47,7 @@ if SHOT in('s1','s2','s10'):
     tag(az=2.6,el=.50,e=4.6);g=G();g.add([(-40,-40,-.06),(40,-40,-.06),(40,-3.3,-.06),(-40,-3.3,-.06)],[(0,1,2,3)],'matte','#f0d3a0');ob(g.mesh('sandv'));innenraum(FT);g=G();g.box((0,-4.0,-.02),(2.4,1.3,.12),'wood','#c08a50',.03);ob(g.mesh('stufe'));PP=[palm(7,k) for k in(1,2)];ob(PP[0],T(-2.6,-11.,0));ob(PP[1],T(2.9,-13.,0,0,0,2.));H=huettenmesh(4,PF_[1]);ob(H,T(-5.5,-17,0,0,0,math.pi-.3));ob(H,T(4.4,-20,0,0,0,math.pi+.2))
     licht((0,.6,3.3),130,(1.,.86,.66),.7);licht((-1.8,-.9,2.4),60,(1.,.9,.8),.6);licht((1.9,-.7,2.),50,(1.,.85,.7),.6);TU=_e();ob(tuer(),None,TU);SCH=T(-TB+.025,-3.12,-.02)
 if SHOT=='s1':    # HOOK: Tür fliegt in die Kamera, Günther brüllt
-    J=guenther();FE=[ob(feder_einzeln(c)) for c in('#8f9ab5','#59617c','#d9dfea')*7];rr=random.Random(3);FD=[(rr.uniform(-1.3,1.3),rr.uniform(-2.9,-2.2),rr.uniform(1.4,3.1),rr.random()*6,rr.uniform(.5,1.)) for _ in FE];TB0=.10
+    J=guenther();FE=[ob(feder_einzeln(c)) for c in('#8f9ab5','#59617c','#d9dfea')*7];rr=random.Random(3);FD=[(rr.choice((-1,1))*rr.uniform(.92,1.6),rr.uniform(-2.9,-2.4),rr.uniform(1.4,3.1),rr.random()*6,rr.uniform(.5,1.)) for _ in FE];TB0=.10
     ST=G();[ST.box((0,0,0),(1,.12,.35),'wood','#12a594',.02)];SP=[ob(ST.mesh('span')) for _ in range(14)];SV=[(rr.uniform(-2.4,2.4),rr.uniform(3.,8.),rr.uniform(.5,4.5),rr.uniform(-9,9),rr.uniform(.08,.26)) for _ in SP]
     def f(i,t):
         u=t-TB0

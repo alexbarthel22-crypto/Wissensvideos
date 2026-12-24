@@ -159,7 +159,7 @@ def guenther(helm=False):
         e=EY[i];g=G();g.ell(e,(.058,.060,.060),'cloth','#d9dfea',22);g.ell(e+np.array([s*.010,-.012,0]),(.053,.054,.054),'eye','#ff7a14',24);g.ell(e+np.array([s*.016,-.050,.0]),(.026,.018,.028),'eye','#050304',18);g.ell(e+np.array([s*.006,-.066,.016]),.0085,'glow','#fff',8);ob(g.mesh('tauge'),None,h)
         l=_e(T(*e),h);J['lid'].append((l,[float(v) for v in e],s));g=G();n1=22;vs=[];F=[]
         for a in range(9):
-            for q in range(n1+1):th=a/8*math.pi*.5;ph=q/n1*math.tau;vs.append((s*.006+.066*math.sin(th)*math.cos(ph),-.008+.068*math.sin(th)*math.sin(ph),.068*math.cos(th)))
+            for q in range(n1+1):th=a/8*math.pi*.5;ph=q/n1*math.tau;vs.append((s*.006+.071*math.sin(th)*math.cos(ph),-.008+.078*math.sin(th)*math.sin(ph),.073*math.cos(th)))
         for a in range(8):
             for q in range(n1):F.append((a*(n1+1)+q,a*(n1+1)+q+1,(a+1)*(n1+1)+q+1,(a+1)*(n1+1)+q))
         g.add(vs,F,'cloth','#58647f');ob(g.mesh('tlid'),None,l)
