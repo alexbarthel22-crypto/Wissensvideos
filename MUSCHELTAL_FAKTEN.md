@@ -1450,3 +1450,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **24.12.: Follower-Rabatt** gilt nur für den laufenden Besuch und Namen (sessionStorage `mt-rabatt-s`; neuer Tab oder über 30 Min. weg = wieder gesperrt; Weg zur Bezahlung und zurück bleibt frei).
 - **24.12.: Shop-Knöpfe hervorgehoben:** Startseite mit Schaufenster + „Jetzt shoppen“, im Pass/Konto/Login eine eigene große Zeile; Taler-Karte mit Knopf „Shoppen/Abholen“. Nur der Shop glänzt, die Rangliste steht still.
 - **24.12.: Fähre Kokos-Küste ↔ Weltenbaum** hält mindestens 69 Einheiten Abstand zum Golden Pearl.
+- **24.12.: Zeichentempo:** Große unbewegte Flächen (Vorplatz + Steg Golden Pearl, Boden der Bizeps-Bucht) laufen über `sprFest()` (sichtbarer Ausschnitt samt Rand als fertiges Bild, wird beim Laufen nur versetzt). Darin nie Animiertes, Tippbares oder Namen zeichnen. Gemessen: Golden Pearl 87 → 19 ms je Bild, Bizeps-Bucht 55 → 23 ms, Optik gleich.

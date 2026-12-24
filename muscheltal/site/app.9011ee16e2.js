@@ -785,6 +785,8 @@ function gymFront(c,x,y,tn){if(!KOKV.open||S*cam.z<=6)return;const lx=x-GYM.x,f=
 function drawGym(c,nl){const{x:X,y:_y,cy:Y,W,H,y0,y1,pw}=GYM,t=REDUCED?0:T;c.save();
  const box=(x,y,w,h,f,r)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r||0);c.fill();},dot=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();},lin=(a,b,d,e,w,f)=>{c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke();},txt=(s,x,y,px,f,mw)=>gymText(c,s,x,y,px,f,mw);
  const P=(dx,dy,seed,st,wave,front,rot)=>{const L={...look(seed),sport:true,shoe:'#f4f4f4'};c.save();c.translate(X+dx,Y+dy);if(!rot){dot(0,6.4,2.9,'rgba(0,0,0,.25)');}else c.rotate(rot);c.scale(1.5,1.5);person(c,L,st,front===undefined?true:front,wave||0);c.fillStyle=['#ff5c5c','#ffd23f','#3fe0ff','#fff'][seed%4];c.fillRect(-1.3*L.h,-5.05*L.h,2.6*L.h,.5);c.restore();};
+ const box0=(k,x,y,w,h,f,r)=>{k.fillStyle=f;k.beginPath();k.roundRect(x,y,w,h,r||0);k.fill();},dot0=(k,x,y,r,f)=>{k.fillStyle=f;k.beginPath();k.arc(x,y,r,0,TAU);k.fill();},lin0=(k,a,b,d,e,w,f)=>{k.strokeStyle=f;k.lineWidth=w;k.beginPath();k.moveTo(a,b);k.lineTo(d,e);k.stroke();};
+ /* ⚡ 24.12.: Deck, Sportboden und Matten sind fest – aus dem Zwischenbild */sprFest(c,'gymboden',X-W-6,Y-H-6,X+W+8,y0+12,o=>{const box=(...a)=>box0(o,...a),dot=(...a)=>dot0(o,...a),lin=(...a)=>lin0(o,...a);
  box(X-W+2,Y-H+3,2*W,2*H,'rgba(0,0,0,.22)',3);
  for(let k=-W+1;k<W;k+=(W-2)/3)box(X+k,Y+H-2,2.4,8,'#5a3418');
  box(X-pw-.8,y1,2*pw+1.6,y0-y1,'#8a5a2b');for(let y=y1;y<y0;y+=2.4)box(X-pw,y,2*pw,2,((y-y1)/2.4|0)%2?'#b07a45':'#c08a52');
@@ -792,6 +794,7 @@ function drawGym(c,nl){const{x:X,y:_y,cy:Y,W,H,y0,y1,pw}=GYM,t=REDUCED?0:T;c.sav
  /* Sportboden mit Fliesen und Laufgang */box(X-W+4,Y-H+4,2*W-8,2*H-10,'#2b3550',3);for(let i=-W+4;i<W-4;i+=8)lin(X+i,Y-H+4,X+i,Y+H-6,.2,'rgba(255,255,255,.07)');for(let j=-H+12;j<H-6;j+=8)lin(X-W+4,Y+j,X+W-4,Y+j,.2,'rgba(255,255,255,.07)');box(X-pw-1,Y-H+17,2*pw+2,2*H-22,'#3a4a70');for(let j=-H+20;j<H-8;j+=6){lin(X-2,Y+j+2,X,Y+j,.6,'#ffb13b');lin(X,Y+j,X+2,Y+j+2,.6,'#ffb13b');}
  /* Gummimatten */for(const[dx,dy,w,h]of[[-69,-28,24,10],[-72,-3,22,10],[45,4,26,9],[-36,-19,23,7]])box(X+dx,Y+dy,w,h,'#1b2238',1.5);
  for(let k=0;k<220;k++)dot(X-W+5+hash(k,301)*(2*W-10),Y-H+17+hash(k,302)*(2*H-24),.25,'rgba(255,255,255,.13)');
+ });
  /* Spiegelwand, Uhr, Poster */box(X-W+4,Y-H+4,2*W-8,11,'#9fd4ea',1);for(let i=-W+8;i<W-8;i+=14){lin(X+i,Y-H+13,X+i+6,Y-H+6,.9,'rgba(255,255,255,.55)');lin(X+i+13,Y-H+4,X+i+13,Y-H+15,.5,'#5a6a7a');}
  dot(X,Y-H+9,3.6,'#fff');uhrZeiger(c,X,Y-H+9,3.2);for(const[dx,s,f]of[[-18,'NO PAIN','#ff5c5c'],[18,'DU SCHAFFST DAS','#7aff9a']]){box(X+dx-9,Y-H+5.5,18,6,'#14182a',1);txt(s,X+dx,Y-H+8.6,2.4,f,16.5);}
  /* Wand-TV, Ventilator */box(X-41,Y-H+5,12,8,'#14182a',.8);box(X-40,Y-H+6,10,6,'#3fa0e8',.4);txt('▶ WORKOUT',X-35,Y-H+9,1.4,'#fff');{const fx=X+30,fy=Y-H+9;dot(fx,fy,3.4,'#d8dce4');for(let k=0;k<3;k++){const a=t*9+k*2.09;lin(fx,fy,fx+Math.cos(a)*3,fy+Math.sin(a)*3,1,'#6a7488');}dot(fx,fy,.8,'#14182a');}
@@ -1760,6 +1763,7 @@ function gpTurm(c,x,F,t,day){c.fillStyle='#fbf6ea';c.fillRect(x-9,F-74,18,74);c.
  c.fillStyle='#d4a017';c.fillRect(x-.4,F-106,.8,6);const pg=c.createRadialGradient(x-.6,F-107,.2,x,F-106.4,2.2);pg.addColorStop(0,'#fff');pg.addColorStop(1,'#cbbfd8');c.fillStyle=pg;c.beginPath();c.arc(x,F-106.6,2,0,TAU);c.fill();
  c.fillStyle=x<0?'#b11d3a':'#fffaf0';c.fillRect(x-.3,F-118,.6,11);c.beginPath();c.moveTo(x+.3,F-118);c.lineTo(x+6,F-116.4+Math.sin(t*3+x)*.6);c.lineTo(x+.3,F-114.6);c.fill();}
 function drawGoldenPearl(c,nl){const t=REDUCED?0:T,X=GP.X,Y=GP.Y,day=nl<.45,F=Y+GPF;c.save();
+ /* ⚡ 24.12.: Steg, Marmorplatz, Geländer und Teppich ändern sich nie – aus dem Zwischenbild statt jedes Bild neu (vorher bis 5× langsamer als überall sonst) */sprFest(c,'gpboden|'+Math.round(nl*24),GP.sx-6,GP.y0-10,GP.x1+8,GP.y1+8,c=>{
  // Steg + Pfähle + Plattform
  c.fillStyle='rgba(0,40,60,.22)';c.fillRect(GP.sx,Y-GP.pw+2.4,GP.L,GP.pw*2);c.fillRect(GP.x0+3,GP.y0+4,GP.W,GP.H);
  c.fillStyle='#5a3418';for(let u=4;u<GP.L;u+=9)for(const s of[-1,1])c.fillRect(GP.sx+u-.6,Y+s*(GP.pw-.6)-.6,1.2,2.6);for(let u=0;u<=GP.W;u+=20)for(const yy of[GP.y0,GP.y1])c.fillRect(GP.x0+u-.8,yy-.4,1.6,3);
@@ -1781,6 +1785,7 @@ function drawGoldenPearl(c,nl){const t=REDUCED?0:T,X=GP.X,Y=GP.Y,day=nl<.45,F=Y+
  c.fillStyle='#b11d3a';c.fillRect(X-8,F,16,Y+56-F);c.fillStyle='#8a0f28';c.fillRect(X-8,Y+54,16,2);c.fillStyle='#d4a017';c.fillRect(X-8.4,F,.4,Y+56-F);c.fillRect(X+8,F,.4,Y+56-F);
  for(let k=0;k<7;k++){const yy=Y+2+k*8;c.fillStyle='rgba(255,215,90,.55)';c.beginPath();c.moveTo(X,yy-1.6);c.lineTo(X+1.6,yy);c.lineTo(X,yy+1.6);c.lineTo(X-1.6,yy);c.fill();}
  for(const s of[-1,1]){c.strokeStyle='#8a0f28';c.lineWidth=.55;c.beginPath();for(let k=0;k<7;k++){const yy=Y+k*8;c.moveTo(X+s*11,yy-3.4);c.quadraticCurveTo(X+s*11,yy+1,X+s*11,yy+4.6);}c.stroke();for(let k=0;k<8;k++){const yy=Y+k*8;c.fillStyle='#d4a017';c.fillRect(X+s*11-.35,yy-4,.7,4);c.beginPath();c.arc(X+s*11,yy-4.2,.7,0,TAU);c.fill();}}
+ });
  // ---------- Gebäude (vergrößert um GPK, Fassadenlinie bleibt) ----------
  c.save();c.translate(X,F);c.scale(GPK,GPK);c.translate(-X,-F);
  c.fillStyle='rgba(0,0,0,.18)';c.fillRect(X-93,F-2,186,3);
@@ -6959,6 +6964,14 @@ function sprite(c,key,x0,y0,x1,y1,fn){const zs=cam.z*S,m=c.getTransform(),sc=m.a
  if(!e.cv)e.cv=document.createElement('canvas');if(e.cv.width!==w||e.cv.height!==h){e.cv.width=w;e.cv.height=h;sprPlatz(e);}
  const o=e.cv.getContext('2d');if(!o||!e.cv.width){sprFrei(e);SPR.delete(key);fn(c);return;}o.__spr=1;feinCtx(o);o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,w,h);o.setTransform(sc,0,0,sc,(fx-dx)-sc*x0,(fy-dy)-sc*y0);const a1=TAPS.length,a2=NAMES.length,a3=FIGS.length;fn(o);e.taps=TAPS.slice(a1);e.names=NAMES.slice(a2);e.figs=FIGS.slice(a3);e.base=base;e.crop='';e.kx=0;e.ky=0;e.fw=w;e.fh=h;e.frac=frac;e.ox=fx-dx;e.oy=fy-dy;e.scl=sc;e.t=now;
  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(e.cv,dx,dy);c.restore();}
+/* ⚡ 24.12.: große, völlig unbewegte Flächen (Vorplatz Golden Pearl, Boden der Bizeps-Bucht) – der sichtbare Ausschnitt samt Rand liegt als Bild bereit und wird beim Laufen nur versetzt */
+function sprFest(c,key,x0,y0,x1,y1,fn){if(c!==ctx||cam.z*S<4){fn(c);return;}const m=c.getTransform(),sc=m.a,cw=c.canvas.width,ch=c.canvas.height,fx=m.a*x0+m.e,fy=m.d*y0+m.f,w=(x1-x0)*sc,h=(y1-y0)*sc;if(m.b||m.c||c.globalAlpha<1){fn(c);return;}
+ const a=Math.max(0,-fx),b=Math.max(0,-fy),d=Math.min(w,cw-fx),e1=Math.min(h,ch-fy);if(d<=a||e1<=b)return;const now=performance.now(),k='F'+key;let e=SPR.get(k);if(!e){e={cv:null,base:'',want:'',taps:[],names:[],figs:[]};SPR.set(k,e);}e.lu=now;const base='f'+sc;
+ if(e.base!==base&&e.want!==base){e.want=base;fn(c);return;}/* Zoom läuft: direkt zeichnen, Bild erst bei fester Zoomstufe bauen */
+ const rx=fx-Math.floor(fx),ry=fy-Math.floor(fy),ruh=!PANNT(now);
+ if(e.base!==base||!e.cv||a<e.kx||b<e.ky||d>e.kx+e.cv.width||e1>e.ky+e.cv.height||ruh&&Math.abs(rx-e.ox)+Math.abs(ry-e.oy)>.02){const R=Math.round(Math.min(cw,ch)*.3),kx=Math.floor(Math.max(-2,a-R)),ky=Math.floor(Math.max(-2,b-R)),kw=Math.ceil(Math.min(w+2,d+R))-kx+1,kh=Math.ceil(Math.min(h+2,e1+R))-ky+1;if(!e.cv)e.cv=document.createElement('canvas');if(e.cv.width!==kw||e.cv.height!==kh){e.cv.width=kw;e.cv.height=kh;sprPlatz(e);}const o=e.cv.getContext('2d');if(!o||!e.cv.width){sprFrei(e);SPR.delete(k);fn(c);return;}
+  o.__spr=1;feinCtx(o);o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,kw,kh);o.setTransform(sc,0,0,sc,rx-kx-sc*x0,ry-ky-sc*y0);fn(o);e.base=base;e.kx=kx;e.ky=ky;e.ox=rx;e.oy=ry;e.crop='1';e.fw=kw;e.fh=kh;e.scl=0;}
+ c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(e.cv,fx-e.ox+e.kx,fy-e.oy+e.ky);c.restore();}
 // Karte wird gerade verschoben? (Kamera bewegte sich in den letzten 250 ms)
 let PANX=0,PANY=0,PANZ=0,PANT=0,PANS=0;function PANNT(now){return now-PANT<250;}
 function panMerk(){if(cam.x!==PANX||cam.y!==PANY){if(cam.z===PANZ){const n=performance.now();if(n-PANT>=250)PANS++;PANT=n;}PANX=cam.x;PANY=cam.y;}PANZ=cam.z;}
