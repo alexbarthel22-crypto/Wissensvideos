@@ -754,9 +754,10 @@ def fest_pruefen(insel):
     print("🎉 Palast-Fest " + s.strftime("%d.%m. %H:%M") + "–" + e.strftime("%H:%M") + ": keine Überschneidung mit anderen Terminen am Palast")
 
 
-# Orte mit offener Stelle (Berufe-Seite + Hinweis im Insel-Infos-Menü); Stelle besetzt -> Eintrag löschen
-SUCHT_ORTE = {"Bizeps-Bucht": "1 Trainer gesucht",
-              "Golden Pearl": "Personal gesucht", "KOK(O)S": "Personal gesucht"}
+# Orte mit offener Stelle (Berufe-Seite, Job-Schild, Hinweis im Insel-Infos-Menü): Ort -> (Text, Personal insgesamt).
+# Sobald so viele Leute dort arbeiten (insel.json „jobs“), verschwinden Ausschreibung und Schild von selbst.
+SUCHT_ORTE = {"Bizeps-Bucht": ("1 Trainer gesucht", 3),
+              "Golden Pearl": ("Personal gesucht", 3), "KOK(O)S": ("Personal gesucht", 3)}
 
 
 def offene_stellen(insel):
@@ -766,7 +767,8 @@ def offene_stellen(insel):
     for v in (insel.get("jobs") or {}).values():
         if v:
             da[(v[1], v[0])] = da.get((v[1], v[0]), 0) + 1
-    aus = {o: (t, int(t.split()[0]) if t[0].isdigit() else 1) for o, t in SUCHT_ORTE.items()}
+    leute = lambda o: sum(n for (ort, _), n in da.items() if ort == o)
+    aus = {o: (t, int(t.split()[0]) if t[0].isdigit() else 1) for o, (t, soll) in SUCHT_ORTE.items() if leute(o) < soll}
     for ort, rollen in (insel.get("stellen_soll") or {}).items():
         fehlt = {k: n - da.get((ort, k), 0) for k, n in rollen.items() if n > da.get((ort, k), 0)}
         if not fehlt:
