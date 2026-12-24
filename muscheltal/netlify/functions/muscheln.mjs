@@ -67,7 +67,7 @@ async function wetterJetzt() {
   return WJ;
 }
 // 🌕 echte Mondphase, gleiche Formel wie vorlage.html (mondAlter/vollmond)
-function vollmondJetzt(ms = Date.now()) { const S = 29.530588853, a = ((ms - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % S; return Math.abs((a < 0 ? a + S : a) - 14.765) < .75; }
+function vollmondJetzt(jetzt = Date.now()) { const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hour12: false }).format(new Date(jetzt))) % 24, ms = jetzt - jetzt % 36e5 + (h >= 12 ? 24 - h : -h) * 36e5;/* ganze Nacht, entschieden an ihrer Mitternacht */ const S = 29.530588853, a = ((ms - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % S; return Math.abs((a < 0 ? a + S : a) - 14.765) < .75; }
 function bedingungOk(b, w, h) {
   const c = w.code, regen = (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95, klar = c <= 2, nacht = h >= 22 || h < 5;
   if (!b) return true;

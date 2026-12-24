@@ -3160,7 +3160,7 @@ function wxTermine(j,jetzt){const T0=j.hourly.time,C=j.hourly.weather_code,V=j.h
  for(let i=1;i<L.length;i++){if(!(P[i-1]>.1)||P[i]>.1)continue;let n=0;while(n<3&&i+n<L.length&&!(P[i+n]>.1)&&!nass(C[i+n])&&C[i+n]<95&&!((V[i+n]||0)>=35))n++;const d=tag(L[i]),s=Math.max(L[i],auf(d)+30*6e4),e=Math.min(L[i]+n*H,unter(d)+20*6e4);if(e-s>=18e5&&e>jetzt)E.push({k:'regenbogen',s,e});}
  /* 🌕🌠 Nächte: ab gut einer halben Stunde nach Sonnenuntergang bis Sonnenaufgang */
  let mn=99;for(let n=-1;n<45&&n<=mn+2;n++){const d=tag(jetzt+n*864e5),d2=tag(jetzt+(n+1)*864e5),s=unter(d)+36*6e4,e=auf(d2);if(e<=jetzt)continue;{const s1=berlinMs(d+'T19:00'),e1=berlinMs(d2+'T06:00');if(sternNacht(d)&&e1>jetzt)E.push({k:'stern',s:s1,e:e1});}
-  let a=0,b=0;for(let t=s;t<=e;t+=6e5)if(Math.abs(mondAlter(t)-14.765)<.75){a=a||t;b=t;}if(a&&b>jetzt&&b-a>=18e5){mn=Math.min(mn,n);E.push({k:'mond',s:a,e:b});}}
+  if(mondVoll(berlinMs(d2+'T00:00'))){mn=Math.min(mn,n);E.push({k:'mond',s,e});}}
  /* 22.12.: nur heute, morgen und übermorgen */const bis=berlinMs(tag(berlinMs(tag(jetzt)+'T12:00')+3*864e5)+'T00:00');return E.filter(q=>q.s<bis).sort((a,b)=>a.s-b.s);}
 function wxVorhersage(){const o=I.wetter||{lat:51.16,lon:10.45};popup('<div class="big">🌦️</div><h2>Wetter &amp; Himmel</h2><p>Lädt …</p>');
  fetch('/api/wetter?fc=1&v=2&lat='+o.lat+'&lon='+o.lon).then(r=>r.json()).then(j=>{const jetzt=Date.now(),Z={timeZone:'Europe/Berlin'},tg=ms=>new Date(ms).toLocaleDateString('sv-SE',Z),h0=tg(jetzt),h1=tg(jetzt+864e5);
@@ -3661,11 +3661,15 @@ async function tgTap(w){if(!mitmachen('📦','Treibgut!'))return;const r=await m
  if(r.betrag)mkToast('📦 +'+r.betrag+' 🐚 gutgeschrieben');}
 // ---------- 🌕 Vollmond (echte Mondphase): In der Vollmondnacht leuchten 5 Mondmuscheln am Strand der Haupt-Insel – alle 5 finden = Erfolg „Mond-Mission“ ----------
 function mondAlter(ms){const S=29.530588853,a=((ms-Date.UTC(2000,0,6,18,14))/864e5)%S;return a<0?a+S:a;}
-function vollmond(){if(QP.get('mond')==='voll')return true;return Math.abs(mondAlter(Date.now())-14.765)<.75;}
+/* 24.12.: eine Vollmondnacht gilt immer ganz, entschieden wird nach ihrer Mitternacht (vorher endete sie mitten in der Nacht); gleiche Regel in muscheln.mjs */
+const mondMitte=ms=>{const h=+new Date(ms).toLocaleString('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',hour12:false})%24;return ms-ms%36e5+(h>=12?24-h:-h)*36e5;},mondVoll=ms=>Math.abs(mondAlter(ms)-14.765)<.75;
+function vollmond(){if(QP.get('mond')==='voll')return true;return mondVoll(mondMitte(Date.now()));}
+/* frei sichtbar: nicht hinter Hütten, Schildern oder Gebäuden */
+let MHUT=null;const mondFrei=(x,y)=>{if(!MHUT)MHUT=PEOPLE.filter(q=>q.p&&Math.abs(q.p.x-MAIN.x)<MAIN.R*1.4&&Math.abs(q.p.y-MAIN.y)<MAIN.R*1.4).map(q=>q.p);return !MHUT.some(p=>Math.abs(x-p.x)<14&&y>p.y-24&&y<p.y+12)&&!GEB.some(g=>x>g.x0-8&&x<g.x1+8&&y>g.y0-30&&y<g.y1+10);};
 function mondNacht(){const d=berlin();if(d.getHours()<12)d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 const mondDa=()=>vollmond()&&nightLevel()>=.6&&termin()!=='feuerwerk'&&!sturmJetzt()&&!regenbogenDa();
 let MMC=null;function mondMuscheln(){const n=mondNacht();if(MMC&&MMC.n===n)return MMC.m;const v=MAIN,m=[],hn=[...n].reduce((s,ch)=>s*31+ch.charCodeAt(0)|0,7);
- for(let k=0;k<5;k++)for(let tr=0;tr<60;tr++){const a=(k/5+hash(hn+tr,k+930)*.17)*TAU,[x,y]=polar(v,a,coastAt(v,a)+BEX*.55+hash(hn,k+940)*4);if(canWalk(x,y)&&walHindernisse().every(([hx,hy])=>Math.hypot(x-hx,y-hy)>30)){m.push({k,x,y});break;}}
+ for(let k=0;k<5;k++)for(let tr=0;tr<200;tr++){const a=(k/5+hash(hn+tr,k+930)*.17)*TAU,[x,y]=polar(v,a,coastAt(v,a)+BEX*.55+hash(hn,k+940)*4);if(canWalk(x,y)&&mondFrei(x,y)&&walHindernisse().every(([hx,hy])=>Math.hypot(x-hx,y-hy)>30)){m.push({k,x,y});break;}}
  MMC={n,m};return m;}
 const mondGef=()=>{try{const o=JSON.parse(localStorage.getItem('mt-mond')||'{}');return o.n===mondNacht()?o.g||[]:[];}catch(e){return[];}};
 function mondZeichnen(c){if(!mondDa())return;const t=REDUCED?0:T,g=mondGef();for(const s of mondMuscheln()){if(g.includes(s.k))continue;const p=(Math.sin(t*2+s.k)+1)/2;c.save();c.translate(s.x,s.y);
@@ -7961,7 +7965,7 @@ function draw(){SUNT=null;BILDNR++;FEIN=0;if(REDUCED&&BAUOFFEN){BAUOFFEN=0;setTi
   FEIN=0;if(z*S>5){for(const t of v.palms)if(vis(t.x,t.y))palm(c,t);}else{c.fillStyle='#3a9e4a';for(const t of v.palms)c.fillRect(t.x-2.5,t.y-2.5,5,5);}
   if(!v.open&&v.i)nebelZ(c,v);// noch gesperrte Insel: dichter, fest stehender Nebel
   if(GROWK!=null&&GROWV===v&&v.i&&GROWK<.12){c.fillStyle=`rgba(245,248,252,${.85*(1-GROWK/.12)})`;shape(c,v,30);c.fill();}}
- FEIN=1;FEINPX=z*DPR;feinCtx(c);if(GROWK==null){walZeichnen(c);skZeichnen(c);regenbogenZeichnen(c);terminZeichnen(c);flZeichnen(c);try{fsZeichnen(c);}catch(e){}tgZeichnen(c);mondZeichnen(c);geschenkZeichnen(c);schKarteZ(c);}// Wal, Schildkröte, Regenbogen über den Brandungs-Wellen
+ FEIN=1;FEINPX=z*DPR;feinCtx(c);if(GROWK==null){walZeichnen(c);skZeichnen(c);regenbogenZeichnen(c);terminZeichnen(c);flZeichnen(c);try{fsZeichnen(c);}catch(e){}tgZeichnen(c);geschenkZeichnen(c);schKarteZ(c);}// Wal, Schildkröte, Regenbogen über den Brandungs-Wellen
  NAMES.length=0;TAPS.length=0;TEAMN.clear();FIGS.length=0;PBT=performance.now()+2.5;for(const b of BAU)if(bauOn(b)&&visR(b.cx,b.cy,b.steg?130:80)){if(b.steg)drawBau(c,b,nl,z);else sprite(c,'bau'+b.name,b.x0-45,b.y0-70,b.x1+45,b.y1+35,o=>drawBau(o,b,nl,z));}const OUTG=new Set();if(WK.on&&WK.me)OUTG.add(WK.me);if(sel&&sel.p&&!sel.gb)OUTG.add(sel);
  // Bürgermeisterin arbeitet im Muschelpalast: tagsüber auf der Palasttreppe, golden hervorgehoben
  // zwei Pfauen stolzieren tagsüber über den Muschelplatz und schlagen ab und zu ein Rad
@@ -10334,7 +10338,7 @@ setInterval(()=>{if(!WK.on){const b=$('mkact');if(b)b.remove();const s=$('mkshak
 {const _we=walkEnd;walkEnd=function(){_we();MK.hin=null;const c=$('mkchip');if(c)c.hidden=true;const s=$('mksheet');if(s)s.hidden=true;const b=$('mkact');if(b)b.remove();};}
 {const _ge=gibErf;gibErf=function(p,k){const r=_ge(p,k);if(r&&mkOwn(p))mk('erf',{key:k});return r;};}
 {const _sel=select;select=function(p,doFly){_sel(p,doFly);if(p&&mkOwn(p))(MK.d?Promise.resolve(MK.d):mkStand()).then(()=>{mkCard();setTimeout(()=>mkLoginCheck(),1400);});else mkCard();};}
-{const _d=draw;draw=function(){_d();mkShellDraw(ctx);{const c=ctx;c.save();world(c);try{mwZeichnen(c);}catch(e){}try{nvZeichnen(c);}catch(e){}try{if(GROWK==null)xmasWelt(c);}catch(e){}try{ptZeichnen(c);}catch(e){}c.restore();try{advSchnee(c);}catch(e){}}mkOver();};}
+{const _d=draw;draw=function(){_d();mkShellDraw(ctx);{const c=ctx;c.save();world(c);try{if(GROWK==null)mondZeichnen(c);/* 24.12.: über allem, nie verdeckt */}catch(e){}try{mwZeichnen(c);}catch(e){}try{nvZeichnen(c);}catch(e){}try{if(GROWK==null)xmasWelt(c);}catch(e){}try{ptZeichnen(c);}catch(e){}c.restore();try{advSchnee(c);}catch(e){}}mkOver();};}
 if(mkClaim())mkStand();
 
 // ================= Taler-Rangliste (Top 10 der verknüpften Namen nach Taler-Vermögen) =================
