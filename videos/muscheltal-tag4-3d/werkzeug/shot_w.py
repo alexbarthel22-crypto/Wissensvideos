@@ -146,6 +146,6 @@ if SHOT=='e3':
     def f(i,t):
         FE.data.energy=1700*sm(.75,3.0,t)**1.5*(1+.18*math.sin(t*31)+.12*math.sin(t*47));FE.data.keyframe_insert('energy',frame=i)
         for k,(J,(x,y)) in enumerate(zip(A,XY)):
-            z=zs(x,y);d=.12*k%.3;u=sm(.35+d,.75+d,t);w=sm(1.5,1.8,t);sh=.02*math.sin(t*36+k)*w;an(J,i,t,(x+sh,y,z),-.08*x,L=(zw(-.2,-2.45,w),0,zw(0,.15,w)),R_=(zw(-.2,-2.45,w),0,zw(0,-.15,w)),kopf=(-.50*u,.0,(.25*math.sin(t*5+k))*(1-u)));mimik(J['F'],i,t,'lach' if u<.4 else dict(oh=.9) if w<.5 else dict(ruf=1.,oh=.5,auf=.4,lach=0.),1.,1.05,(0,.12*u),.04)
+            z=zs(x,y);d=.12*k%.3;u=sm(.35+d,.75+d,t);w=sm(1.5,1.8,t);sh=.02*math.sin(t*36+k)*w;an(J,i,t,(x+sh,y,z),-.08*x,L=(zw(-.2,-2.45,w),0,zw(0,.15,w)),R_=(zw(-.2,-2.45,w),0,zw(0,-.15,w)),kopf=(-.50*u,.0,(.25*math.sin(t*5+k))*(1-u)));mimik(J['F'],i,t,'lach' if u<.4 else dict(oh=.9) if w<.5 else dict(ruf=.8,lach=.12),1.,1.05,(0,.12*u),.04)
     runde(f);menge([(RR.uniform(-6,6),RR.uniform(-20.4,-15.5)) for _ in range(20)],0,h=(.0,.02),names=0,seed=4);schnee((0,-24,1.5),(14,14,7));licht((0,-27,3.4),170,(1.,.82,.62),1.)
     fahrt(lambda u:Vector((0,0,0)) and 0 or ((.0,-26.7+.5*u,2.35-.35*u),(.0,-22.8,zw(2.95,3.35,sm(.2,.8,u)))),21)

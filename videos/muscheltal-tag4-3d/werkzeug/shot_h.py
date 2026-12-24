@@ -48,7 +48,7 @@ def ge(i,t_):
         u=min(t,TF+.45);y=HY-5.0-.80*u;x=.42-.20*math.sin(u*2.4);j=sm(TF-.55,TF,u);hop=.95*math.sin(math.pi*min(1,j*.5))*(1 if u>TF-.55 else 0)
         panik(GE,i,min(t,TF)+max(0,t-TF)*.5,(x,y,1),.10*math.sin(u*3),0.,12.5,kopf=.0,hop=hop,lean=-.20-.45*j)
         if j>0:key(GE['legL'],i,T(-.09,0,.62,zw(1.05*math.sin(min(t,TF)*12.5),1.15,j)));key(GE['legR'],i,T(.09,0,.62,zw(-1.05*math.sin(min(t,TF)*12.5),-1.25,j)));key(GE['armL'],i,T(-.185,0,1.05,-2.75,0,-.55*j-.2));key(GE['armR'],i,T(.185,0,1.05,-2.45,0,.65*j+.2));key(GE['head'],i,T(0,0,1.2,zw(-.16,-.62,j)*1.,.10*j,.10*j))
-        mimik(GE['F'],i,t,dict(ruf=1.,oh=.55,auf=.45,lach=0.),1.,1.05,(.03*math.sin(t*9),.02),.04)
+        mimik(GE['F'],i,t,dict(ruf=1.,oh=.12,auf=.12,lach=0.),1.,1.05,(.03*math.sin(t*9),.02),.04)
     elif SHOT=='h3':
         w=t-TI-.35;s=sm(0,.5,w);u=sm(1.35,1.9,w)      # rutscht auf dem Bauch, rappelt sich auf und dreht sich um
         y=HY-7.55-.8*s;key(GE['root'],i,T(.45,y,1+.16*(1-u),0,0,zw(0,2.75,u)));key(GE['body'],i,T(0,0,.0+.16*(1-u),1.42*(1-u),0,0));key(GE['legL'],i,T(-.09,-.45*(1-u),.62-.30*(1-u),-1.42*(1-u)+.1*math.sin(w*9)*(1-u)));key(GE['legR'],i,T(.09,-.45*(1-u),.62-.30*(1-u),-1.42*(1-u)-.1*math.sin(w*9)*(1-u)))
@@ -63,7 +63,7 @@ for k,(x,y,vx,vy,p) in enumerate(((-3.6,HY-2.2,-1.3,-1.6,1),(3.9,HY-1.6,1.3,-1.7
     def nb(i,t_,J=J,k=k,x=x,y=y,vx=vx,vy=vy):
         t=tau(i)
         if SHOT!='h4':
-            u=min(t,TI+.2)*.8;panik(J,i,t if t<TI+.3 else TI+.3,(x+vx*u,y+vy*u,1),math.atan2(vx,-vy),k,11.5,lean=-.14);mimik(J['F'],i,t,dict(ruf=1.,oh=.4,auf=.4,lach=0.),1.,1.,(0,.05),.03)
+            u=min(t,TI+.2)*.8;panik(J,i,t if t<TI+.3 else TI+.3,(x+vx*u,y+vy*u,1),math.atan2(vx,-vy),k,11.5,lean=-.14);mimik(J['F'],i,t,dict(ruf=1.,oh=.1,auf=.1,lach=0.),1.,1.,(0,.05),.03)
         else:a=(-3.75,1.75,3.05,-4.6,3.9,2.45)[k];b=(-4.9,-3.4,-4.3,-3.3,-3.4,-5.6)[k];jubel(J,i,i/FPS,(a,HY+b,1),-.10*a,k,.22,4.7,m=J)
     runde(nb)
 hk_=lambda f:setattr(sc.cycles,'transparent_max_bounces',14);HOOK.append(hk_)
