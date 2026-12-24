@@ -3,7 +3,7 @@
 import { getStore } from "@netlify/blobs";
 
 // 15.12.: alle im Browser vergebenen Erfolge (wie ERF_CLIENT in muscheln.mjs) – sonst löscht der Abgleich sie wieder und sie kommen erneut
-const ERLAUBT = new Set(["CARDIO", "PFAU", "GYMRAT1", "GYMRAT3", "GYMRAT5", "GYMRAT8", "GYMRAT10", "ANGEKOMMEN", "LUPE", "AUF", "UNTER", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "DELFIN", "SCHMETTER", "TINTE"]);
+const ERLAUBT = new Set(["CARDIO", "PFAU", "GYMRAT1", "GYMRAT3", "GYMRAT5", "GYMRAT8", "GYMRAT10", "ANGEKOMMEN", "LUPE", "AUF", "UNTER", "JOBRADAR", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "DELFIN", "SCHMETTER", "TINTE"]);
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
 export default async (req) => {
