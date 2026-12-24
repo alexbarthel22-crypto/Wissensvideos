@@ -316,8 +316,17 @@ async function wzZaehlen(store, z, pid) {
   for (const k of await liste(store, pre)) if (k.slice(pre.length) !== "test.muschel") L.push([k.slice(pre.length), Number(await store.get(k)) || 0]);// 🧪 Testspieler zählt nicht
   return { gesamt: L.reduce((a, x) => a + x[1], 0), helfer: L.length, top: L.filter(([n]) => BEWOHNER.has(n)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => ({ n: "@" + n, p: v })) };
 }
+/* ⏰ 24.12.: insel.json → verlaengerung {tage, text}: Ist das Ziel am Ende nicht geschafft, läuft das Event von selbst weiter. Entschieden wird genau einmal je Event (x/wzverl/…: 1 = verlängert, 0 = rechtzeitig geschafft) */
+const VERLC = new Map();
+async function wzVerl(store, z, t) {
+  const v = z.verlaengerung, n = Date.now(); if (!v || !t.e || !t.pid || n < t.e) return t;
+  const k = "x/wzverl/" + t.pid + "-" + z.id; let f = VERLC.get(k);
+  if (!f) { f = await store.get(k); if (f === null) { f = (await wzZaehlen(store, z, t.pid)).gesamt < z.ziel ? "1" : "0"; await store.set(k, f); } VERLC.set(k, f); }
+  if (f !== "1") return t; const e = t.e + v.tage * 864e5;
+  return { ...t, ende0: t.e, e, verl: v.tage, status: n < e ? "laeuft" : "vorbei", nachher: n < e + 7 * 864e5 };
+}
 async function wzStand(store) {
-  const Z = (WOCHENZIELE || []).map(z => [z, wzZeit(z)]), key = Z.map(([z, t]) => z.id + t.pid).join("|");
+  const Z = await Promise.all((WOCHENZIELE || []).map(async z => [z, await wzVerl(store, z, wzZeit(z))])), key = Z.map(([z, t]) => z.id + t.pid).join("|");
   if (!(WZC.d && WZC.k === key && Date.now() - WZC.t < 30000)) { const d = {}; for (const [z, t] of Z) d[z.id] = await wzZaehlen(store, z, t.pid); WZC.d = d; WZC.k = key; WZC.t = Date.now(); }
   return { Z, d: WZC.d };
 }
@@ -325,13 +334,13 @@ async function wzDazu(store, nm, heute, art, n = 1) {
   if (nm === TST) return;
   for (const z of WOCHENZIELE || []) {
     if (z.art !== art) continue;
-    const t = wzZeit(z); if (t.status !== "laeuft") continue;
+    const t = await wzVerl(store, z, wzZeit(z)); if (t.status !== "laeuft") continue;
     const k = "x/wz/" + t.pid + "/" + z.id + "/" + nm, alt = Number(await store.get(k)) || 0;
     await store.set(k, String(alt + n));
     if (WZC.d && WZC.d[z.id] && WZC.k.includes(z.id + t.pid)) { WZC.d[z.id].gesamt += n; if (!alt) WZC.d[z.id].helfer++; }
   }
 }
-function wzListe(S, ich) { return S.Z.map(([z, t]) => ({ id: z.id, icon: z.icon, titel: z.titel, text: z.text, einheit: z.einheit, ziel: z.ziel, status: t.status, start: t.s || null, ende: t.e || null, woechentlich: !("start" in z), ...(S.d[z.id] || { gesamt: 0, helfer: 0, top: [] }), ...(ich ? ich[z.id] : {}) })); }
+function wzListe(S, ich) { return S.Z.map(([z, t]) => ({ id: z.id, icon: z.icon, titel: z.titel, text: t.verl ? z.verlaengerung.text || z.text : z.text, ...(t.verl ? { verlaengert: t.verl, ende0: t.ende0 } : {}), einheit: z.einheit, ziel: z.ziel, status: t.status, start: t.s || null, ende: t.e || null, woechentlich: !("start" in z), ...(S.d[z.id] || { gesamt: 0, helfer: 0, top: [] }), ...(ich ? ich[z.id] : {}) })); }
 async function forschStand(store, heute) {
   if (FORSCHC.d && Date.now() - FORSCHC.t < 30000 && FORSCHC.d.heute === heute) return FORSCHC.d;
   const tage = {};

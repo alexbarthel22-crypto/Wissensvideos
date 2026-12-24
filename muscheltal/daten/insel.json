@@ -1333,7 +1333,11 @@
       "ziel": 333,
       "belohnung": 10,
       "start": "2026-12-20T14:59",
-      "tage": 7
+      "tage": 7,
+      "verlaengerung": {
+        "tage": 4,
+        "text": "Nachspielzeit! Ihr habt 4 Tage extra bekommen: Fangt zusammen {ziel} Fische – am Angelsteg oder mit der Reuse. Jeder Fang zählt!"
+      }
     }
   ],
   "stellen_soll": {
