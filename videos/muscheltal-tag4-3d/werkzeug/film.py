@@ -172,8 +172,8 @@ def fahrt(fn,lens=28,f=None,dof=None):
     for i in range(-1,n+1):
         t=i/FPS;e,z=fn(t/((n-1)/FPS));key(co,i,look(Vector(e)+shake(t),Vector(z)+shake(t,.03,5)))
         if dof:cam.dof.use_dof=True;cam.dof.aperture_fstop=dof[0];cam.dof.focus_distance=dof[1](t) if callable(dof[1]) else dof[1];cam.dof.keyframe_insert('focus_distance',frame=i)
-ANZ[0]=dict(b0=1500,e2=2500).get(SHOT,6500);EXPO=0.;HOOK=[]
-exec(open(HIER+'/shot_'+dict(h='h',b='b',w='w',e='w',g='w').get(SHOT[0],SHOT)+('' if SHOT!='b0' else '0')+'.py').read())
+ANZ[0]=dict(b0=1500,e2=2500,f1=3000).get(SHOT,6500);EXPO=0.;HOOK=[]
+exec(open(HIER+'/shot_'+dict(h='h',b='b',w='w',e='w',g='w',f='w',s='w').get(SHOT[0],SHOT)+('' if SHOT!='b0' else '0')+'.py').read())
 # ---------- Rendern ----------
 r=sc.render;r.engine='CYCLES';sc.cycles.device='CPU';r.resolution_x=1080;r.resolution_y=1920;r.resolution_percentage=PCT;r.fps=FPS
 c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.06;c.adaptive_min_samples=6;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL';c.denoising_prefilter='FAST'

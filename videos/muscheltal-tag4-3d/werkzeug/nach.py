@@ -16,6 +16,8 @@ if len(sys.argv)>3:
 LISTE={}
 def ar(j):
     d,s,f=j
+    if s in('j1','k1'):   # ruhiger, weich gezeichneter Hintergrund für echte Homepage-Bilder
+        q,g=('b3',30+(f//2)%30) if s=='j1' else ('w0',abs((f//2)%116-58));a=mach(datei(d,q,g),q,f);z=1.05+.0005*f;M=np.float32([[z,0,W/2*(1-z)],[0,z,H*.42*(1-z)]]);return cv2.warpAffine(cv2.GaussianBlur(a,(0,0),13),M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).tobytes()
     if s=='c1':      # Code-Schritte: letztes Bild der Geschenk-Szene, weich gezeichnet, langsam näher
         a=mach(datei(d,'g1',131),'g1',0);z=1.04+.06*f/157;M=np.float32([[z,0,W/2*(1-z)],[0,z,H*.42*(1-z)]]);return cv2.warpAffine(cv2.GaussianBlur(a,(0,0),13),M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).tobytes()
     return mach(datei(d,s,f),s,f).tobytes()

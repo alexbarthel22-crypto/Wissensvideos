@@ -1,7 +1,9 @@
 """Pixar-Köpfe (gebacken mit pixar_backen.py): echte Lider/Lippen/Ohren, große glänzende Augen, Mimik als Formen. human() in figuren3d.py ruft kopf() auf."""
 from lib import *;import lib,os;from lib import _e
 PIX=os.environ.get('PIXKOPF','/tmp/claude-0/-home-user-TikTok-/f94d1d0f-e3b5-575a-8bf4-326d28829f20/scratchpad/mh/pix');FERN=[False];_z={};_n=[0,0];_km={}
-FORMEN=('lach','auf','ruf','oh','blink','weit','braue')
+FORMEN=('lach','auf','ruf','oh','blink','weit','braue','angst')
+def _d(z,t,a):   # 'angst' = Mundwinkel nach unten (umgekehrtes Lächeln)
+    return -.70*z[t+'_d_lach'] if a=='angst' else z[f'{t}_d_{a}']
 IRIS={'#f2cf72':(.10,.33,.66),'#e9b45c':(.10,.33,.66),'#d9a34f':(.12,.40,.42),'#b5502a':(.12,.38,.16),'#6b3518':(.30,.17,.05),'#f4f4f6':(.16,.30,.45)}
 def _augmat(ir):
     if ('auge',ir) in _km:return _km['auge',ir]
@@ -10,6 +12,8 @@ def _augmat(ir):
     st=n.n('ShaderNodeTexNoise',i={'Vector':n.n('ShaderNodeCombineXYZ',i={0:M('MULTIPLY',w,7.),1:M('MULTIPLY',q,2.2)}).outputs[0],'Scale':2.2,'Detail':3.}).outputs[0]
     hell=tuple(min(1,c*1.7+.05) for c in ir);dk=tuple(c*.30 for c in ir);c=n.mix(n.ss(st,.35,.68),ir,hell);c=n.mix(n.ss(X[2],-.42,.30),n.mix(.45,c,hell),n.mix(.55,c,dk));c=n.mix(n.ss(q,.50,.61),c,tuple(k*.10 for k in ir));c=n.mix(n.ss(q,.285,.315),(.004,.003,.004),c)
     we=n.mix(n.ss(X[2],.30,.95),(.90,.90,.92),(.60,.58,.66));n.set(b,'Base Color',n.mix(M('MULTIPLY',M('SUBTRACT',1.,n.ss(q,.61,.64)),vorn),we,c));n.set(b,'Roughness',.16);n.set(b,'Coat Weight',1.);n.set(b,'Coat Roughness',.02);n.set(b,'Subsurface Weight',.06);n.set(b,'Subsurface Scale',.01);_km['auge',ir]=m;return m
+def _angstbraue():   # innen hoch und zusammen, außen tief
+    u=np.array([i/8 for i in range(9)]*2);return np.stack([np.repeat([.010,-.010],9)*(1-u),0*u-.002,.034*(1-u)**1.3-.016*u],1)
 def _wimper(tx):
     if tx in _km:return _km[tx]
     m,n,b,o=newmat('wimper');t=n.n('ShaderNodeTexImage',i={'Vector':n.n('ShaderNodeUVMap').outputs[0]});t.image=bpy.data.images.load(f'{PIX}/{tx}.png');n.set(b,'Base Color',(.010,.006,.005));n.set(b,'Roughness',.55);n.set(b,'Alpha',n.ss(t.outputs[1],.10,.55));_km[tx]=m;return m
@@ -45,15 +49,15 @@ def kopf(J,h,sk,hair,frau,wer=None):
         _km[k]=_netz('kopf',co,z['haut_F'],cols=np.clip(c,0,1),mt=mat('skin'))
     J['F']=F=dict(J=J,ms=[],ph=R.random()*3)
     o=ob(_km[k].copy() if nah else _km[k],None,h)
-    if nah:_formen(o,co,lambda a:z['haut_d_'+a]);F['ms'].append(o)
+    if nah:_formen(o,co,lambda a:_d(z,'haut',a));F['ms'].append(o)
     md=o.modifiers.new('s','SUBSURF');md.levels=md.render_levels=1 if nah else 0
     bc=tuple(q*.62+.003 for q in C(hair));V,FB=_brauen(z,frau,z['braue']);o=ob(_netz('braue',V,FB,cols=np.tile(bc,(len(V),1)),mt=mat('cloth')),None,h)
-    if nah:_formen(o,V,lambda a:np.repeat(z['braue_d_'+a],10,0));F['ms'].append(o)
+    if nah:_formen(o,V,lambda a:np.repeat(_angstbraue() if a=='angst' else z['braue_d_'+a],10,0));F['ms'].append(o)
     if frau:
         V,FB,I=_lidstrich(z['lid']);o=ob(_netz('lidstrich',V,FB,cols=np.tile((.014,.008,.006),(len(V),1)),mt=mat('matte')),None,h)
-        if nah:_formen(o,V,lambda a:z['lid_d_'+a][I]);F['ms'].append(o)
+        if nah:_formen(o,V,lambda a:_d(z,'lid',a)[I]);F['ms'].append(o)
     if nah:
-        for t,cc in(('zaehne',(.93,.92,.89)),('zunge',(.72,.20,.20))):o=ob(_netz(t,z[t+'_co'],z[t+'_F'],z[t+'_nf'],cols=np.tile(cc,(len(z[t+'_co']),1)),mt=mat('eye' if t=='zaehne' else 'skin')),None,h);_formen(o,z[t+'_co'],lambda a:z[f'{t}_d_{a}']);F['ms'].append(o)
+        for t,cc in(('zaehne',(.93,.92,.89)),('zunge',(.72,.20,.20))):o=ob(_netz(t,z[t+'_co'],z[t+'_F'],z[t+'_nf'],cols=np.tile(cc,(len(z[t+'_co']),1)),mt=mat('eye' if t=='zaehne' else 'skin')),None,h);_formen(o,z[t+'_co'],lambda a,t=t:_d(z,t,a));F['ms'].append(o)
     if 'ball' not in _km:
         bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24,radius=1.);q_=bpy.context.object;_km['ball']=q_.data;q_.data.polygons.foreach_set('use_smooth',[True]*len(q_.data.polygons));q_.data.materials.append(mat('eye'));bpy.data.objects.remove(q_);g=G();g.ell((0,0,0),(1,1,1),'glow','#ffffff',10);_km['licht']=g.mesh('glanz')
     r=float(z['auge_r'][0]);ir=IRIS.get(hair,(.20,.085,.030))

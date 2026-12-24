@@ -1,5 +1,5 @@
 # Winter-Herz am Heiligabend, eine große Kulisse: Eisbahn um den Riesenbaum, Karussell, Rodelhügel, Weihnachtsmarkt
-exec(open(HIER+'/gemein4.py').read());EXPO=.62;lib.NIGHT[0]=.7;NAH=SHOT in('g1','e3')
+exec(open(HIER+'/gemein4.py').read());EXPO=.62;lib.NIGHT[0]=.7;NAH=SHOT in('g1','e3','e4','s1')
 himmel(hx('#081447'),hx('#3a4db4'),hx('#ff9d9a'),.20,-2.5,(1.,.72,.58),2.0,size=.05,stren=.85,glow=(1.,.5,.4),cl=(.95,.6,.75),cl2=(.20,.22,.5),clouds=.52,stars=2.,ge=.0)
 insel(2,62,snow=True,paths=False);meer(.6,2,62);RR=random.Random(8);RI=13.5
 _zs=lambda x,y:hoehe(x,y,2,62)+.55*noise.noise(Vector((x*.06,y*.06,3)))*(1-sm(.8,.95,math.hypot(x,y)/62))
@@ -149,3 +149,40 @@ if SHOT=='e3':
             z=zs(x,y);d=.12*k%.3;u=sm(.35+d,.75+d,t);w=sm(1.5,1.8,t);sh=.02*math.sin(t*36+k)*w;an(J,i,t,(x+sh,y,z),-.08*x,L=(zw(-.2,-2.45,w),0,zw(0,.15,w)),R_=(zw(-.2,-2.45,w),0,zw(0,-.15,w)),kopf=(-.50*u,.0,(.25*math.sin(t*5+k))*(1-u)));mimik(J['F'],i,t,'lach' if u<.4 else dict(oh=.9) if w<.5 else dict(ruf=.8,lach=.12),1.,1.05,(0,.12*u),.04)
     runde(f);menge([(RR.uniform(-6,6),RR.uniform(-20.4,-15.5)) for _ in range(20)],0,h=(.0,.02),names=0,seed=4);schnee((0,-24,1.5),(14,14,7));licht((0,-27,3.4),170,(1.,.82,.62),1.)
     fahrt(lambda u:Vector((0,0,0)) and 0 or ((.0,-26.7+.5*u,2.35-.35*u),(.0,-22.8,zw(2.95,3.35,sm(.2,.8,u)))),21)
+
+if SHOT=='f1':      # Fähre fährt auf Winter-Herz zu, alle winken
+    B_=faehre(FT,FI);PA=[]
+    for k,(x,y) in enumerate([(-1.45,-4.7),(-.5,-4.9),(.5,-4.75),(1.45,-4.85),(-1.0,-3.4),(.1,-3.3),(1.1,-3.5),(-1.6,-2.2),(1.6,-2.1),(-.3,-2.0)]):
+        nah=k<4;J=human(None,*PAL[(k*3+2)%10],long=k%2==0,hat=k%3!=2) if nah else fern(*PAL[(k*3)%10],long=k%2==1,hat=k%2==0);J['root'].parent=B_;tafel(J,NN[(k+5)%15],FI);PA.append((J,x,y,nah,k))
+    def f(i,t):
+        key(B_,i,T(.6,-92+3.0*t,.16+.10*math.sin(t*1.9),.022*math.sin(t*1.7),.035*math.sin(t*1.3),.02*math.sin(t)))
+        for J,x,y,nah,k in PA:jubel(J,i,t,(x,y,1.13),-.08*x,k*1.1,.10,4.6,m=J if nah else None)
+    runde(f);[licht((.6,-95,3.6),260,(1.,.80,.55),.8),licht((.6,-88,5),200,(1.,.7,.4),.6)];girlande((.6,-97,3.6),(.6,-90.5,5.2),.4,9);schnee((0,-92,1),(24,26,12))
+    g=G()    # Kielwasser
+    for q in range(420):a=9*RR.random()**1.5;sd=RR.choice((-1,1));g.ell((.6+sd*(.55+.26*a)*RR.uniform(.55,1.1)+RR.gauss(0,.10),-97.3-a,.03),(RR.uniform(.04,.17)*(1.1-a/12),RR.uniform(.05,.22)*(1.1-a/12),.03),'snowm','#ffffff',8)
+    KW=ob(g.mesh('kiel'));runde(lambda i,t:key(KW,i,T(0,3.0*t,.02)))
+    fahrt(lambda u:(catm([(-4.6,-106.5,3.4),(-3.2,-104.8,3.5),(-1.6,-103.2,3.8)],u),(.4,-88,zw(4.6,5.2,u))),24)
+if SHOT=='s1':      # irgendwo zwischen verschneiten Tannen glüht ein geheimer Erfolg
+    SX,SY=30.,-34.;sz=zs(SX,SY)
+    for k in range(26):
+        a=k*2.4;r=3.2+.42*k*.75;x,y=SX+r*math.cos(a),SY+r*math.sin(a)
+        if (abs(x-SX)<4.6 and y<SY-.5) or math.hypot(x-SX,y-SY)<2.2:continue
+        ob(XT[k%3],T(x,y,zs(x,y)-.1,0,0,k,.85+.35*((k*7)%5)/4))
+    m_,n4,b4,o4=newmat('medgold');n4.set(b4,'Base Color',(1.,.28,.0,1));n4.set(b4,'Metallic',.35);n4.set(b4,'Roughness',.22);n4.set(b4,'Emission Color',(1.,.45,.06,1));n4.set(b4,'Emission Strength',.30)
+    e=_e();g=G();g.lathe([(.02,-.10),(.92,-.10),(1.02,-.06),(1.05,0),(1.02,.06),(.92,.10),(.86,.06),(.02,.05)],'gold','#ffcf4a',64);g.lathe([(.86,.06),(.86,.075),(.80,.075),(.80,.05)],'gold','#fff0a8',64);me=g.mesh('med');o=ob(me,T(0,0,0,math.pi/2),e);o.data.materials.clear();o.data.materials.append(m_);o.data.polygons.foreach_set('material_index',[0]*len(o.data.polygons));ob(text('?',FT,1.45,.07,3,'#3a1000'),T(0,-.12,0,math.pi/2),e)
+    ML=licht((SX,SY-1.2,sz+2.2),0,(1.,.70,.28),.5);licht((SX+3,SY-6,sz+4),120,(.6,.75,1.),1.5)
+    def f(i,t):
+        u=sm(.1,1.3,t);key(e,i,T(SX,SY,sz+zw(.35,2.15,u)+.07*math.sin(t*2.6),.06*math.sin(t*2),0,(1-u)*9.+.32*math.sin(t*1.5),zw(.55,1.,u)));ML.data.energy=50+170*u*(1+.12*math.sin(t*9));ML.data.keyframe_insert('energy',frame=i)
+    runde(f);HOOK.append(funken((SX,SY-.3,sz+1.7),120,4,'#ffe28a',2.6,.5,2.4,.5,.03));schnee((SX,SY-4,sz-.2),(13,14,7))
+    fahrt(lambda u:(catm([(SX-2.4,SY-10.5,sz+2.6),(SX-1.1,SY-7.6,sz+2.2),(SX,SY-5.6,sz+2.2)],sm(0,1,u)*.6+.4*u),(SX,SY,sz+zw(1.7,2.3,u))),24)
+if SHOT=='e4':      # Gegenschuss: über die Schultern der fünf, vom Himmel kommt die Riesen-Pizza
+    A=[human(None,*PAL[k],long=l,hat=h) for k,l,h in((6,False,True),(2,True,False),(1,True,True),(5,True,False),(9,False,True))];XY=[(-1.35,-22.6),(.0,-23.2),(1.4,-22.5),(-2.5,-23.6),(2.55,-23.5)]
+    for k,J in enumerate(A):e=tafel(J,NN[k+5],FI);e.matrix_basis=T(0,0,1.99,0,0,math.pi)
+    TP=2.78;VP=Vector((-4.0,15.5,-12.5));PZ=pizza(3.7);pp=lambda t:Vector((.1,-28.6,6.9))-VP*(TP-t)-Vector((0,0,.9*(TP-t)**2))
+    spur(lambda t:pp(t)+Vector((0,0,1.4)),TP,lambda i:i/FPS,n,FPS,70,.05,1.2);feuerball(lambda t:pp(t)+Vector((0,-1.4,1.9)),TP,lambda i:i/FPS,n,FPS,False);PL=licht((0,0,0),900,(1.,.5,.18),1.5)
+    def f(i,t):
+        p=pp(t);key(PZ,i,Matrix.Translation(p)@T(0,0,0,-.95+.16*math.sin(t*4),.22*math.sin(t*3.1),0)@T(rz=t*2.6));PL.location=p+Vector((0,3.4,-1.));PL.keyframe_insert('location',frame=i);PL.data.energy=300+500*t;PL.data.keyframe_insert('energy',frame=i)
+        for k,(J,(x,y)) in enumerate(zip(A,XY)):
+            u=sm(.5+.1*k,.85+.1*k,t);w=sm(1.7,2.1,t);an(J,i,t,(x,y+.7*w*sm(1.8,2.7,t),zs(x,y)),.0,L=(zw(-.2,-2.5,u),0,-.12),R_=(zw(-.2,-2.5,u),0,.12),kopf=(-.42,0,.05*math.sin(t*6+k)),neig=-.22*w,hop=.10*abs(math.sin(t*9+k))*w)
+    runde(f);schnee((0,-29,1.5),(18,16,9));licht((0,-19.5,5.),260,(1.,.85,.65),1.);HOOK.append(lambda f:setattr(sc.cycles,'transparent_max_bounces',14))
+    fahrt(lambda u:((.15,-17.6-.35*u,3.05),(.1,-30.,zw(6.6,6.0,u))+beben(u*(n-1)/FPS,[2.2],.05,1.5) if 0 else Vector((.1,-30.,zw(6.9,6.1,u)))),20)

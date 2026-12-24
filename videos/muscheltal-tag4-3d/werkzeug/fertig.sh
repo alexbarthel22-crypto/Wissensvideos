@@ -3,7 +3,7 @@
 set -e; cd "$(dirname "$0")/.."; PY=$1;FR=$2;MU=$3;N=muscheltal-tag4-3d
 fehlt(){ python3 -c "
 import json,os
-print(sum(not os.path.exists(f'$FR/{s}_{f:04d}.png') for s,o,n in json.load(open('werkzeug/schnitt.json'))['reihe'] if s!='c1' for f in range(o,o+n)))"; }
+print(sum(not os.path.exists(f'$FR/{s}_{f:04d}.png') for s,o,n in json.load(open('werkzeug/schnitt.json'))['reihe'] if s not in('c1','j1','k1') for f in range(o,o+n)))"; }
 while [ "$(fehlt)" != 0 ]; do sleep 15; done; sleep 2; echo BILDER_DA
 KERNE=4 $PY werkzeug/nach.py $FR; python3 werkzeug/szene.py > /dev/null; $PY werkzeug/ton.py $MU; python3 ../../tools/build_video.py . | tail -1
 mkdir -p renders; ../../tools/hf.sh render -f 24 -o renders/roh.mp4 2>&1 | tail -2

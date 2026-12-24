@@ -40,11 +40,11 @@ def anstieg(d):k=int(d*SR);u=np.linspace(0,1,k);return hp(rg.normal(0,1,k),2500)
 mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.stack([mu,mu],1);assert ms==SR,ms
 mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.percentile(np.abs(mu),99.7)*.55
 du_=np.stack([lp(mu[:,i],520) for i in(0,1)],1);w=np.zeros(N)
-EI=C['h3']+.31   # Einschlag
-KL=WO('L3b','klar');CO=WO('L10','weihnacht')
-for a,b in((C['h2'],EI),(C['g1'],CO-.05),(C['c1'],WO('L11','überraschung')),(C['e3'],DUR+1)):w[(t>=a)&(t<b)]=1
+EI=1.80   # Einschlag
+CO=WO('L10','weihnacht')
+for a,b in((0,EI),(C['s1'],WO('LH','heute')-.02),(C['g1'],CO-.05),(C['c1'],WO('L11','überraschung')),(C['e3'],WO('L14','riesen'))):w[(t>=a)&(t<b)]=1
 k=int(.12*SR);w=np.convolve(w,np.ones(k)/k,'same')[:,None];mu=mu*(1-w)+du_*w*1.15
-for c in(C['h2'],EI,C['b0']+.62,C['w0'],CO,C['e2']):put(anstieg(min(1.3,c)),c-min(1.3,c),1.);put(becken(2.6),c,1.1);put(pauke(1.4,46),c,1.)
+for c in(EI,C['b0']+.62,C['w0'],WO('LH','heute'),CO,C['e2'],WO('L14','riesen')):put(anstieg(min(1.3,c)),c-min(1.3,c),1.);put(becken(2.6),c,1.1);put(pauke(1.4,46),c,1.)
 put(pauke(1.5,46),0,1.)
 for i in range(12):put(glocke([86,90,93,98][i%4],.9),CO+.02+i*.05,.35,np.sin(i)*.6)
 for i,m in enumerate([62,69,74,78]):put(horn(m,1.2 if i==3 else .15),C['w0']-.42+i*.14,.8)
@@ -59,7 +59,8 @@ def jubel(p,q,g,nn=26):
     d=q-p
     for i in range(int(nn*d)):
         k=int(rg.uniform(.35,.9)*SR);tt=np.arange(k)/SR;u=tt/tt[-1];f0=rg.uniform(240,520);ph=2*np.pi*np.cumsum(f0*(1+.35*np.sin(np.pi*u**.7)+.02*np.sin(2*np.pi*6*tt)))/SR;v=sum(np.sin(ph*h)/h**.8 for h in range(1,9))+rg.normal(0,.35,k);fo=rg.choice([500,700,850]);v=bp(v,fo*.75,fo*1.3)+.6*bp(v,1100,1900)+.25*bp(v,2500,3400);put(v*np.sin(np.pi*u)**.8*.035*g,p+rg.uniform(-.2,d-.3),1,rg.uniform(-.9,.9))
-jubel(EI+.5,C['b0'],.8,22);jubel(C['b0']+.6,C['b1'],.7,20);[jubel(p,q,.7,20) for p,q in((WO('L6','zack'),C['b2']),(WO('L7','zack'),C['b3']),(C['b3']+.9,C['w0']))];jubel(C['w0'],C['w4'],.4,12);jubel(C['w4'],C['g1'],.9,24);jubel(CO,C['c1'],.6,16);jubel(C['e2'],C['e3'],1.,28)
+jubel(EI+.5,C['b0'],.8,22);jubel(C['b0']+.6,C['b1'],.7,20);[jubel(p,q,.7,20) for p,q in((WO('L6','zack'),C['b2']),(WO('L7','zack'),C['b3']),(C['b3']+.9,C['j1']))];jubel(C['w0'],C['w4'],.4,12);jubel(C['f1'],C['w1'],.6,16);jubel(C['w4'],C['s1'],.7,20);jubel(WO('LH','besonderen'),C['g1'],.6,16);jubel(CO,C['c1'],.6,16);jubel(C['e2'],C['e3'],1.,28)
+math_sin=np.sin
 def platsch(at,g=1.):
     k=int(.9*SR);tt=np.arange(k)/SR;put((bp(rg.normal(0,1,k),350,5500)*np.exp(-tt*6)*np.minimum(1,tt*60)+.6*np.sin(2*np.pi*(150*tt-60*tt*tt))*np.exp(-tt*14))*.33*g,at)
 def plopp(at,f0=500,g=1.):k=int(.14*SR);tt=np.arange(k)/SR;put(np.sin(2*np.pi*(f0*tt+f0*3*tt*tt))*np.exp(-tt*26)*.22*g,at)
@@ -77,22 +78,19 @@ def delf(at,g=1.):
 wellen(0,C['w0'],.12)
 # Döner im Anflug: fauchendes Feuer + fallender Pfeifton, wird lauter und tiefer
 def feuer(d,g0,g1):k=int(d*SR);u=np.linspace(0,1,k);x=lp(rg.normal(0,1,k),900)+.35*bp(rg.normal(0,1,k),900,3800);return x*(1+.4*np.sin(2*np.pi*13*u*d+3*np.sin(2*np.pi*3.1*u*d)))*(g0+(g1-g0)*u**1.6)
-s_=feuer(C['h2'],.05,.42);put(s_,0,1.);k=int(C['h2']*SR);u=np.linspace(0,1,k);put(np.sin(2*np.pi*np.cumsum(1500-950*u)/SR)*(.02+.075*u),0,1.)
-# Zeit bleibt stehen: Bandstopp, tiefes Grollen, Herzschlag
-k=int(.55*SR);u=np.linspace(0,1,k);put(np.sin(2*np.pi*np.cumsum(420*(1-u)**1.6+28)/SR)*(1-u)**.5*.34,C['h2']);put(lp(rg.normal(0,1,int((KL-C['h2'])*SR)),160)*.30*env(int((KL-C['h2'])*SR),.3,.4),C['h2'])
-q=C['h2']+.9
-while q<KL-.2:
-    for o,g in((0,.55),(.17,.38)):put(pauke(1.,52)[:int(.35*SR)],q+o,g)
-    q+=max(.42,.95-.07*(q-C['h2']))
-for i in range(230):plopp(4.55+2.45*(i/230)**.62,420+45*(i%9),.34 if i<14 else .15)     # Kommentarflut
-zisch(WO('L3','georg')-.15,1.6);pling(WO('L3','georg')-.02,.8)
-wumms(KL,1.);s_=feuer(EI-C['h3'],.1,.5);put(s_,C['h3'],1.)
+s_=feuer(EI,.10,.62);put(s_,0,1.);k=int(EI*SR);u=np.linspace(0,1,k);put(np.sin(2*np.pi*np.cumsum(1500-950*u)/SR)*(.02+.075*u),0,1.)
+for i in range(230):plopp(C['b0']+1.62+2.7*(i/230)**.62,420+45*(i%9),.34 if i<14 else .15)     # Kommentarflut
+zisch(WO('L2','georg')-.08,1.);wumms(2.40,.8);wumms(2.58,.45)   # Georg landet und rollt ab
+for i in range(3):plopp(C['j1']+.24+i*.30,620+90*i,1.);pling(C['j1']+.28+i*.30,.5)
+for a,d_ in((C['f1']+.05,1.0),(C['f1']+1.15,.5)):put(horn(45,d_),a,.55);put(horn(52,d_),a,.35)   # Schiffshorn
+for i in range(16):put(glocke([88,91,95,98,100,95][i%6],1.1),C['s1']+.1+i*.11,.30,math_sin(i)*.7)
+pling(WO('LH','heute'),1.1);wumms(WO('LH','heute')+.35,1.);[put(glocke([84,88,91,96,100][i],1.),WO('LH','besonderen')+i*.07,.55) for i in range(5)]
 # Einschlag: Wumms + Holzkrachen + matschiger Salat
 wumms(EI,1.7);put(pauke(1.7,40),EI,1.2)
 for o in range(9):k=int(.09*SR);put(bp(rg.normal(0,1,k),350+90*o,2600)*np.exp(-np.arange(k)/SR*55)*.5,EI+.012+rg.uniform(0,.28),.8,rg.uniform(-.6,.6))
 for o in range(7):k=int(.16*SR);tt=np.arange(k)/SR;put(bp(rg.normal(0,1,k),260,1300)*np.sin(np.pi*tt/.16)**2*(1+np.sin(2*np.pi*38*tt))*.22,EI+.06+o*.07,1.)
 for o in range(16):plopp(EI+.75+o*.10+rg.uniform(0,.05),240+30*(o%6),.45)
-pling(WO('L4','wirklich'),.9)
+pling(WO('L2','echt'),.9)
 for i in range(4):wumms(C['b0']+.62+.1*i,.75)
 for i in range(10):plopp(C['b0']+1.3+i*.33,300+40*(i%5),.35)
 for s,w_ in(('b1',WO('L6','zack')),('b2',WO('L7','zack')),('b3',C['b3']+.80)):
@@ -102,7 +100,7 @@ wuff(C['b3']+1.5,460,.55)
 def kufe(at,g=1.):k=int(.42*SR);u=np.linspace(0,1,k);put(hp(rg.normal(0,1,k),3200)*np.sin(np.pi*u)**1.5*.05*g,at)
 [kufe(C['w1']+i*.28,1.2) for i in range(4)];put(ein(bp(rg.normal(0,1,int(.95*SR)),500,4200)*.07,.1,.2),C['w3'])
 for i in range(10):put(glocke([81,84,88,84,81,79,84,88][i%8],.5),C['w2']+i*.11,.5)
-for i in range(int((C['g1']-C['w0'])*4.4)):
+for i in range(int((C['s1']-C['w0'])*4.4)):
     for o in(0,.04):put(glocke(103+2*(i%2),.12),C['w0']+i/4.4+o,.18)                      # Schlittenglöckchen
 for i in range(10):plopp(C['g1']+1.6+i*.09,260+22*i,.5);wumms(C['g1']+1.6+i*.09,.16)
 zisch(C['g1']+2.55,1.8);pling(C['g1']+2.55,1.1)
@@ -116,7 +114,7 @@ pling(WO('L13','muscheltal'),.9)
 for i in range(22):
     for o in(0,.04):put(glocke(103+2*(i%2),.12),C['e2']+i/4.4+o,.22)
 # Schluss: das nächste Fauchen kommt näher und geht nahtlos in den Anfang über
-d=DUR-C['e3']-.3;put(feuer(d,.0,.30),C['e3']+.3,1.);k=int(d*SR);u=np.linspace(0,1,k);put(np.sin(2*np.pi*np.cumsum(2100-600*u)/SR)*.05*u,C['e3']+.3)
+d=DUR-C['e3']-.3;put(feuer(d,.0,.55),C['e3']+.3,1.);k=int(d*SR);u=np.linspace(0,1,k);put(np.sin(2*np.pi*np.cumsum(2100-600*u)/SR)*.05*u,C['e3']+.3)
 # Feuerwerk: Pfeifen beim Aufstieg, dann tiefer runder Knall mit langem Nachhall (ohne Knistern), genau auf die sichtbaren Explosionen
 _h=np.random.default_rng(9).normal(0,1,int(1.6*SR));_h=lp(_h,1100)*np.exp(-np.arange(len(_h))/SR*3.2);_h/=np.sqrt((_h**2).sum())
 def rakete(at,pan=0.,g=1.,pf=True,b0=95):

@@ -6,11 +6,13 @@ from faster_whisper import WhisperModel
 M=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
 O=sys.argv[1];SR=44100;T0={}
 # Zeile: Aufnahme, Lautheit, Pause danach, Anzeigetext
-Z=[('L1',2,.23,.12,'GEORG, LAUF! Da kommt dein DÖNER!'),('L2',0,.21,.10,'STOPP! Warum fliegt da ein Döner? Weil ihr euch hier ALLES wünschen könnt!'),('L3',2,.19,.10,'Und Georg schrieb: „Darf ich ein Döner auf mein Haus?“'),('L3b',2,.215,1.75,'Ähm … KLAR!'),
-('L4',0,.19,.22,'Und den gibt’s WIRKLICH! Geh auf muscheltal.de, da liegt er oben auf dem Dach!'),('L5',0,.19,.22,'Heute ist Tag VIER, es ist Heiligabend, und es hagelt Wünsche!'),('L6',0,.19,.24,'Emsi will ins Matcha Café? ZACK! Emsi übernimmt die LEITUNG!'),
-('L7',1,.19,.24,'Basti will in die Bizeps-Bucht? ZACK! Neu im TEAM!'),('L8',0,.19,.34,'Und Buddiesmum übernimmt den Salon Föhn & Flut!'),('L9',2,.185,.35,'Und jetzt ab nach Winter-Herz! Schlittschuh laufen, Karussell fahren, rodeln, und überall seid IHR!'),
+Z=[('L1',5,.23,1.02,'GEORG, LAUF!'),('L2',1,.21,.16,'Georg wollte einen Döner aufs Dach. ZACK, da liegt er! Echt! Schau nach auf muscheltal.de!'),
+('L5',0,.19,.22,'Heute ist Tag VIER, es ist Heiligabend, und es hagelt Wünsche!'),('L6',0,.19,.24,'Emsi will ins Matcha Café? ZACK! Emsi übernimmt die LEITUNG!'),
+('L7',1,.19,.24,'Basti will in die Bizeps-Bucht? ZACK! Neu im TEAM!'),('L8',0,.19,.26,'Und Buddiesmum übernimmt den Salon Föhn & Flut!'),('L8b',0,.19,.26,'Loggt euch auf muscheltal.de ein, dann seht ihr euren neuen JOB!'),
+('L9',0,.185,.18,'Und jetzt ab nach Winter-Herz! Die Fahrt dahin ist KOSTENLOS! Schlittschuh laufen, Karussell fahren, rodeln!'),('L9b',2,.16,.25,'Und irgendwo dort versteckt sich ein GEHEIMER Erfolg …'),
+('LH',2,.20,.28,'Und nur HEUTE, an Heiligabend: Einloggen, und du bekommst einen besonderen Erfolg! Morgen ist er weg!'),
 ('L10',2,.18,.25,'Moment! Da liegt noch ein Geschenk. Für DICH! Der Geheimcode: WEIHNACHT26!'),('L11',1,.185,.25,'Auf muscheltal.de tippst du auf deine Muschel-Taler, scrollst ganz nach unten, Code eingeben, und die Überraschung gehört dir!'),
-('L12',1,.19,.16,'Und was wünschst DU dir? Schreib es JETZT in die Kommentare, und dein Wunsch wird erfüllt!'),('L13',2,.185,.35,'Folgt mir, zieh ein, und spiel mit auf muscheltal.de! Frohe Weihnachten!'),('L14',1,.20,.75,'Äh, Leute? Wer hat sich DAS gewünscht?!')]
+('L12',1,.19,.16,'Und was wünschst DU dir? Schreib es JETZT in die Kommentare, und dein Wunsch wird erfüllt!'),('L13',2,.185,.30,'Folgt mir, zieh ein, und spiel mit auf muscheltal.de! Frohe Weihnachten!'),('L14',0,.21,.55,'Äh, Leute? WER hat sich die RIESEN-PIZZA gewünscht?!')]
 def eng(x,k=441):
     m=len(x)//k;e=np.sqrt((x[:m*k].reshape(m,k)**2).mean(1));st=e<np.percentile(e,95)*.05;on=np.where(~st)[0];a,b=max(0,on[0]-2),min(m,on[-1]+6);y=[];i=a
     while i<b:
@@ -21,7 +23,7 @@ def eng(x,k=441):
     return np.concatenate(y)
 al=[np.zeros(0)];t=0;T=dict(lines=[]);N=0
 for n,v,lz,p,tx in Z:
-    subprocess.run(f'ffmpeg -y -loglevel error -i {O}/{n}_{v}.wav -af "rubberband=tempo={dict(L9=1.08,L11=1.08,L12=1.06,L5=1.07).get(n,1.04)}:pitchq=quality:formant=preserved,aresample={SR}" {O}/z.wav',shell=True,check=True)
+    subprocess.run(f'ffmpeg -y -loglevel error -i {O}/{n}_{v}.wav -af "rubberband=tempo={dict(L1=1.0,L6=1.04,L7=1.04,L8=1.04,L10=1.04,L2=1.09,L8b=1.12,L9=1.12,L9b=1.14,LH=1.12,L11=1.12,L12=1.10,L5=1.10).get(n,1.08)}:pitchq=quality:formant=preserved,aresample={SR}" {O}/z.wav',shell=True,check=True)
     x=eng(sf.read(f'{O}/z.wav')[0]);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x*lz/r*1.05)/1.05
     a16=resample_poly(x,160,441).astype(np.float32);ta=[];a='';no=lambda q:re.sub('[^a-zäöüß0-9]','',q.lower())
     for sg in M.transcribe(a16,language='de',word_timestamps=True,beam_size=5,condition_on_previous_text=False,initial_prompt=re.sub('[„“]','',tx))[0]:

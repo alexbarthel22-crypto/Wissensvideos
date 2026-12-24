@@ -171,3 +171,94 @@ def karussell():
     for j in range(8):a=j/8*math.tau;x,y=3.3*math.cos(a),3.3*math.sin(a);g.tube([(x,y,.4),(x,y,4.4)],.045,'gold','#ffcf4a',10);T_.append((x,y,a))
     ob(g.mesh('kd'),None,D);return F,D,T_
 def buchstabe(s,font,h=.9,col='#ffcf4a'):return ob(text(s,font,h,.09,9,col,mat('gold'),.018))
+
+def schweif2(par,FPS,n_,tau):
+    """enge, gestreckte Flammenzungen direkt am Döner statt großer Feuerwolke"""
+    for k,(r0,L,c1,c2,st) in enumerate(((2.05,5.2,(1.,.34,.03),(1.,.05,.0),2.2),(1.35,4.2,(1.,.72,.20),(1.,.22,.02),3.4))):
+        m,tm=_flamme('fl2_%d'%k,c1,c2,st)
+        for nd in m.node_tree.nodes:
+            if nd.type=='MAPPING':nd.inputs['Scale'].default_value=(2.6,2.6,.42)
+        for i in(-1,n_):tm.outputs[0].default_value=tau(i)*3.2;tm.outputs[0].keyframe_insert('default_value',frame=i)
+        nn=48;vs=[]
+        for i in range(31):
+            u=i/30
+            for j in range(nn):a=j/nn*math.tau;w=1+.20*math.sin(a*5+u*5+k)+.12*math.sin(a*9-u*7);R_=r0*(1-u)**.95*(1-.35*max(0,.12-u)/.12)*w;vs.append((R_*1.25*math.cos(a),R_*.62*math.sin(a),-1.6+u*L))
+        me=bpy.data.meshes.new('fl2');me.from_pydata(vs,[],[(i*nn+j,(i+1)*nn+j,(i+1)*nn+(j+1)%nn,i*nn+(j+1)%nn) for i in range(30) for j in range(nn)]);me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));me.materials.append(m);o=ob(me,None,par);o.visible_shadow=False
+def spur(pos,TI,tau,N,FPS,m=60,dt=.034,gr=1.):
+    """Rauchspur bleibt in der Luft stehen und quillt auf, dazu glühende Funken und mitgerissene Salatstücke"""
+    r=random.Random(21);R0,n4,b4,o4=newmat('rauch');lw=n4.n('ShaderNodeLayerWeight',i={0:.5}).outputs[1];n4.set(b4,'Base Color',(.36,.30,.30,1));n4.set(b4,'Roughness',1.);n4.set(b4,'Specular IOR Level',0.);n4.set(b4,'Emission Color',(1.,.38,.16,1));n4.set(b4,'Emission Strength',.05);n4.set(b4,'Alpha',n4.math('MULTIPLY',n4.math('MULTIPLY',n4.ss(lw,.95,.10),n4.ss(n4.noise(n4.n('ShaderNodeTexCoord').outputs['Object'],2.2,5),.30,.62)),.50))
+    g=G();[g.ell((r.uniform(-.4,.4),r.uniform(-.4,.4),r.uniform(-.4,.4)),r.uniform(.35,.6),'matte','#888',14) for _ in range(6)];me=g.mesh('rauch');me.materials.clear();me.materials.append(R0);me.polygons.foreach_set('material_index',[0]*len(me.polygons))
+    A=[(ob(me),TI-.02-k*dt,r.random()*6,r.uniform(.7,1.15),Vector((r.gauss(0,.35),r.gauss(0,.35),r.gauss(0,.35)))) for k in range(m)]
+    g=G();g.ell((0,0,0),.055,'glow','#ffb347',6);fk=g.mesh('fk');B=[(ob(fk),r.uniform(-1.2,TI),r.uniform(.35,.8),Vector((r.gauss(0,1.9),r.gauss(0,1.9),r.gauss(0,1.9))),Vector((r.uniform(-1.9,1.9),r.uniform(-.8,.8),r.uniform(-2.6,0)))) for _ in range(150)]
+    ST=[]
+    for c in('#e8311f','#7cc23a','#a4d84e','#fff3d2'):g=G();g.lathe([(.02,-.03),(.22,-.03),(.24,0),(.22,.03),(.02,.03)],'shell',c,14) if c=='#e8311f' else g.add([(-.26,-.12,0),(.26,-.10,.07),(.24,.12,-.05),(-.22,.13,.06)],[(0,1,2,3)],'shell',c);ST.append(g.mesh('sal'))
+    S_=[(ob(ST[k%4]),r.uniform(.0,TI),Vector((r.gauss(0,1.2),r.gauss(0,1.2),r.uniform(-1,2.4))),Vector((r.uniform(-2.2,2.2),r.uniform(-.8,.8),r.uniform(-.6,.6))),r.uniform(5,12)) for k in range(46)]
+    def f(i,t_):
+        t=tau(i)
+        for o,t0,a,s,d in A:
+            w=t-t0
+            if w<.17 or w>3.2:key(o,i,Matrix.Translation(pos(t0)-Vector((0,0,1.6))+d*(1+.8*max(0,w)))@T(s=.001));continue
+            q=gr*s*sm(.17,.40,w)*(1.0+2.1*(1-math.exp(-1.5*w)))*(1-sm(1.4,3.2,w));p=pos(t0)-Vector((0,0,1.6))+d*(1+.8*w)+Vector((.25*w,0,.35*w));key(o,i,T(p.x,p.y,p.z,a+w*.5,a,a-w*.4,max(.001,q)))
+        for o,t0,l,v,d in B:
+            w=t-t0
+            if w<0 or w>l or t0>TI:key(o,i,Matrix.Translation(pos(t0)+d+v*max(0,min(w,l)))@T(s=.001));continue
+            p=pos(t0)+d+v*w-Vector((0,0,1.5*w*w));key(o,i,T(p.x,p.y,p.z,0,0,0,max(.001,(1-w/l))*gr))
+        for o,t0,v,d,sp in S_:
+            w=t-t0
+            if w<0 or w>1.6:key(o,i,Matrix.Translation(pos(t0)+d*(w<0)-Vector((0,0,40*(w>=0))))@T(s=.001));continue
+            e=(pos(t0+.02)-pos(t0))/.02;p=pos(t0)+d+(e*.55+v)*(1-math.exp(-1.6*w))/1.6-Vector((0,0,4.2*w*w));key(o,i,T(p.x,p.y,max(1.05,p.z),w*sp,w*sp*.7,sp))
+    for i in range(-1,N+1):f(i,i/FPS)
+
+from lib import sm
+def feuerball(pos,TI,tau,N,FPS,knall=True):
+    """lodernde Feuerballen direkt hinter dem fallenden Ding (kurzlebig) und kurzer Feuerball beim Aufprall"""
+    r=random.Random(31);m,n4,b4,o4=newmat('lohe');lw=n4.n('ShaderNodeLayerWeight',i={0:.5}).outputs[1];q=n4.ss(n4.noise(n4.n('ShaderNodeTexCoord').outputs['Object'],2.6,4),.34,.62);n4.set(b4,'Base Color',(0,0,0,1));n4.set(b4,'Specular IOR Level',0.);n4.set(b4,'Emission Color',n4.mix(q,(1.,.03,.0),(1.,.22,.0)));n4.set(b4,'Emission Strength',1.25);n4.set(b4,'Alpha',n4.math('MULTIPLY',n4.ss(lw,.92,.12),n4.math('MULTIPLY_ADD',q,.75,.10)))
+    g=G();[g.ell((r.uniform(-.4,.4),r.uniform(-.4,.4),r.uniform(-.4,.4)),r.uniform(.3,.6),'matte','#888',14) for _ in range(6)];me=g.mesh('lohe');me.materials.clear();me.materials.append(m);me.polygons.foreach_set('material_index',[0]*len(me.polygons))
+    A=[]
+    for k in range(70):o=ob(me);o.visible_shadow=False;A.append((o,TI-k*.030,r.random()*6,r.uniform(.75,1.2),Vector((r.gauss(0,.75),r.gauss(0,.45),r.gauss(0,.5)))))
+    B=[]
+    for k in range(18 if knall else 0):o=ob(me);o.visible_shadow=False;a=k/18*math.tau;B.append((o,Vector((math.cos(a)*r.uniform(1.5,3.2),math.sin(a)*r.uniform(.6,1.4)-.6,r.uniform(-.6,1.8))),r.uniform(1.2,2.1),r.random()*6,r.uniform(.30,.55)))
+    for i in range(-1,N+1):
+        t=tau(i)
+        for o,t0,a,s,d in A:
+            w=t-t0
+            if w<0 or w>.42:key(o,i,Matrix.Translation(pos(t0)-Vector((0,0,1.7))+d)@T(s=.001));continue
+            p=pos(t0)-Vector((0,0,1.7))+d+Vector((0,0,.8*w));key(o,i,T(p.x,p.y,p.z,a+w*3,a,a,max(.001,s*(1.95+1.6*w)*(1-(w/.42)**2.2))))
+        for o,d,s,a,l in B:
+            w=t-TI
+            if w<0 or w>l:key(o,i,Matrix.Translation(pos(TI)-Vector((0,0,2.4))+d*(w>0))@T(s=.001));continue
+            u=w/l;p=pos(TI)-Vector((0,0,2.4))+d*(1-(1-u)**2.5);key(o,i,T(p.x,p.y,p.z,a+w*4,a,a,max(.001,s*(.35+1.1*u**.4)*(1-u**2.2))))
+def pizza(R0=3.6):
+    """Riesen-Pizza, flach in XY, Belag oben (+Z)"""
+    r=random.Random(5);o=_e();g=G();n=72;Z=[(0,.10),(.5,.11),(1.2,.10),(2.,.12),(2.8,.10),(3.05,.12)]
+    f=R0/3.6;vs=[];cs=[]
+    for a,z in Z:
+        for q in range(n):w=q/n*math.tau;p=(a*f*math.cos(w),a*f*math.sin(w),z*f+.05*_nz((a*math.cos(w),a*math.sin(w),0),2.2));vs.append(p);k_=_nz(p,1.1,4);cs.append(lerp(hx('#ffd35a'),hx('#ff9a2e'),sm(-.1,.4,k_)) if a<2.9 else hx('#d8391c'))
+    g.add(vs,[(i*n+q,(i+1)*n+q,(i+1)*n+(q+1)%n,i*n+(q+1)%n) for i in range(len(Z)-1) for q in range(n)],'shell',cs)
+    g.tube([(3.28*f*math.cos(q/n*math.tau),3.28*f*math.sin(q/n*math.tau),.10*f+.04*_nz((math.cos(q/n*math.tau)*3,math.sin(q/n*math.tau)*3,0),2)) for q in range(n)],[(.34+.06*_nz((q*.4,1,0),1.))*f for q in range(n)],'skin','#d08a3e',14,closed=True);g.lathe([(.02,-.10),(3.2*f,-.12),(3.3*f,0)],'skin','#c98a45',n)
+    for k in range(15):
+        a=k*2.4;q=.55+2.15*math.sqrt((k+.5)/15);x,y=q*f*math.cos(a),q*f*math.sin(a);g.lathe([(.02,.21),(.36,.20),(.42,.17),(.43,.12)],'shell',['#c3251a','#b51f1c'][k%2],24,(x,y,0));[g.ell((x+r.uniform(-.28,.28),y+r.uniform(-.28,.28),.21),(.05,.05,.012),'shell','#e8776a',7) for _ in range(6)]
+    for k in range(13):a=r.random()*6.28;q=r.uniform(.4,2.7)*f;x,y=q*math.cos(a),q*math.sin(a);w=r.random()*6;g.add([(x+.34*math.cos(w),y+.34*math.sin(w),.24),(x+.13*math.cos(w+1.57),y+.13*math.sin(w+1.57),.33),(x-.34*math.cos(w),y-.34*math.sin(w),.26),(x-.13*math.cos(w+1.57),y-.13*math.sin(w+1.57),.31)],[(0,1,2,3)],'leaf','#3f8f2c')
+    for k in range(16):a=r.random()*6.28;q=r.uniform(.4,2.8)*f;g.tube([(q*math.cos(a)+.13*math.cos(w),q*math.sin(a)+.13*math.sin(w),.24) for w in[e/12*math.tau for e in range(12)]],.055,'shell','#2a2230',7,closed=True)
+    ob(g.mesh('pizza'),None,o);return o
+def faehre(FT,FI,titel='WINTER-HERZ'):
+    """kleine Fähre, Länge 11 m, Bug +Y, Heck zur Kamera (-Y)"""
+    g=G();n=22;vs=[];cs=[];P=[(-.55,.62),(.15,.86),(.62,.95),(1.15,1.04)]
+    for i in range(n+1):
+        u=i/n;y=-5.5+11*u;w=2.3*min(1,(.80+.9*u))*(1-max(0,(u-.55)/.45)**2.2);h=.55*max(0,(u-.5)/.5)**2
+        for z,k in P:
+            for s in(-1,1):vs.append((s*max(.02,w*k),y+(.5*max(0,z) if u>.8 else 0),z+h*(z>0)));cs.append(C('#e23a4a') if z<.1 else C('#f8f4ea') if z<1.1 and z>.5 else C('#2467b8'))
+    m=len(P)*2;F=[]
+    for i in range(n):
+        for k in range(len(P)-1):
+            for s in(0,1):a=i*m+k*2+s;f=(a,a+m,a+m+2,a+2);F.append(f if s else f[::-1])
+        F.append((i*m+6,i*m+7,(i+1)*m+7,(i+1)*m+6))
+    g.add(vs,F,'shell',cs);g.add([vs[k] for k in(0,2,4,6,7,5,3,1)],[tuple(range(8))],'shell','#2467b8',False)
+    g.box((0,1.3,2.15),(2.9,3.6,2.0),'wood','#fffaf0',.12);g.box((0,1.3,3.25),(3.4,4.2,.22),'shell','#d3203a',.08);g.box((0,1.9,3.95),(1.9,1.9,1.2),'wood','#fffaf0',.10);g.box((0,1.9,4.62),(2.3,2.3,.18),'shell','#d3203a',.06)
+    for x in(-.95,0,.95):g.lathe([(.02,0),(.30,0),(.34,-.05)],'glow','#ffe1a0',18,(0,0,0)) if 0 else g.box((x,-.52,2.35),(.62,.06,.62),'glow','#ffdf9a',.05)
+    g.tube([(0,2.9,4.6),(0,2.9,6.1)],[.34,.30],'shell','#d3203a',18);g.tube([(0,2.9,5.55),(0,2.9,5.85)],.335,'snowm','#ffffff',18)
+    for s in(-1,1):
+        for q in range(7):y=-5.3+q*.95;g.tube([(s*2.2,y,1.1),(s*2.2,y,1.95)],.04,'snowm','#ffffff',6)
+        g.tube([(s*2.2,-5.3,1.95),(s*2.2,.4,1.95)],.05,'wood','#c98548',8)
+        for q in(0,1):g.tube([(s*2.36,-3.6+q*2.4+.33*math.sin(a),.95+.33*math.cos(a)) for a in[e/16*math.tau for e in range(16)]],.09,'shell','#ff7a2e' if q else '#ffffff',8,closed=True)
+    g.box((0,-5.62,.42),(3.0,.10,.62),'wood','#7a4a24',.05);b=ob(g.mesh('faehre'));t=ob(text(titel,FT,.46,.03,2.7,'#ffe9b0'),T(0,-5.69,.40,math.pi/2),b);return b
