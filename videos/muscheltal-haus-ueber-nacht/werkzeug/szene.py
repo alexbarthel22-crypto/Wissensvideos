@@ -6,9 +6,11 @@ P=Path(__file__).resolve().parent.parent;T=json.loads((P/'assets/voice/timings.j
 for a,_,n in json.loads((P/'werkzeug/schnitt.json').read_text())['reihe']:C[a]=q/24;q+=n
 LI={l['id']:l for l in T['lines']};WO=lambda l,w:[x['start'] for x in LI[l]['words'] if w in x['display'].lower()][0]
 HI='haus jemandem gartenstuhl uwe preisschild falsch krause oma busch postbote geliefert capybaras helm hundert mandarinen liste handy frei dir licht kuchen folg hütte muscheltal.de pyjama klopfen'.split()
-W=[w for l in T['lines'] for w in l['words']];H='';J=[]
+W=[dict(w) for l in T['lines'] for w in l['words']]
+for a,b in zip(W,W[1:]):b['start']=max(b['start'],a['start']+.1)  # jedes Wort mindestens 0,1 s
+H='';J=[]
 for i,w in enumerate(W):
-    s=w['display'].strip('„“.,!?…') if 'muscheltal' not in w['display'] else 'muscheltal.de';e=min(w['end']+.30,W[i+1]['start'] if i+1<len(W) else DUR)
+    s=w['display'].strip('„“.,!?…') if 'muscheltal' not in w['display'] else 'muscheltal.de';e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR)
     H+=f'<div class="w{" hi" if s.lower() in HI else ""}" id="s01-w{i}" style="font-size:{min(150,int(1480/max(1,len(s))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 HT=[C['h1']+.025+x+.97*b for b in range(4) for x in(.07,.28,.48)];XY=[(90,300),(430,420),(200,560)]
 HU=''.join(f'<div class="hu" id="s01-h{i}" style="left:{XY[i%3][0]}px;top:{XY[i%3][1]-90*(i>5)}px;font-size:{170 if i%3<2 else 210}px">HUSS!</div>' for i in range(12));HJ=[[round(h,3),round(min(HT[i-i%3]+.92,C['n5']-.02),3),(-9,7,-4)[i%3]] for i,h in enumerate(HT)]
@@ -31,9 +33,10 @@ html=f'''<template>
     (function () {{
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }}), $ = s => "#s01-" + s;
-      {json.dumps(J)}.forEach(([i, a, e]) => {{ if (i) tl.fromTo($("w" + i), {{ opacity: 0, scale: .72 }}, {{ opacity: 1, scale: 1, duration: .1, ease: "back.out(2)", immediateRender: false }}, a); else tl.set($("w0"), {{ opacity: 1 }}, 0); tl.set($("w" + i), {{ opacity: 0 }}, e); }});
+      {json.dumps(J)}.forEach(([i, a, e]) => {{ if (i) tl.fromTo($("w" + i), {{ opacity: 0, scale: .72 }}, {{ opacity: 1, scale: 1, duration: Math.max(.02, Math.min(.1, (e - a) * .5)), ease: "back.out(2)", immediateRender: false }}, a); else tl.set($("w0"), {{ opacity: 1 }}, 0); tl.set($("w" + i), {{ opacity: 0 }}, e); }});
       {json.dumps(HJ)}.forEach(([a, e, r], i) => {{ tl.fromTo($("h" + i), {{ opacity: 0, scale: 2.4, rotation: r * 3 }}, {{ opacity: 1, scale: 1, rotation: r, duration: .07, ease: "power3.in", immediateRender: false }}, a - .05); tl.set($("h" + i), {{ opacity: 0 }}, e); }});
       {json.dumps([[i,round(a,3),round(b,3)] for i,_,_,a,b,_ in PI])}.forEach(([i, a, b]) => {{ tl.fromTo($(i), {{ opacity: 0, scale: .5 }}, {{ opacity: 1, scale: 1, duration: .28, ease: "back.out(1.9)", immediateRender: false }}, a); if (b < {DUR:.3f}) tl.to($(i), {{ opacity: 0, duration: .08 }}, b); }});
+      tl.to($("p4"), {{ top: 250, duration: .25, ease: "power2.out" }}, {C['nx']-.05:.3f});
       window.__timelines["s01"] = tl;
     }})();
   </script>
