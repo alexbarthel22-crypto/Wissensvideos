@@ -71,8 +71,8 @@ wumms(C['a7']+.42,1.);raschel(C['a7']+.45,.9,1.8);[tapp(C['a7']+.85+i*.10,.9) fo
 haus(C['a8']+.12,1.);plopp(C['a8']+.86,300,1.4);[put(glocke([79,83,86,91][i],.8),C['a8']+.92+i*.07,.5) for i in range(4)]
 raschel(NA+1.2,.3,1.2);raschel(NA+2.2,.3,1.2);raschel(NA+3.18,.4,2.4);plopp(NA+3.25,340,1.2)
 raschel(C['n2']+1.05,.25,.7)
-for i in range(3):gong(C['n3']+.05+i*.42,60,.7)
-grollen(C['n3']+.85,C['n3']+2.2,1.);wumms(C['n3']+1.9,1.1);[plopp(C['n3']+q+.25,260+30*i,1.) for i,q in enumerate((2.45,2.85,3.05,3.4,3.6,4.1,4.3))]
+for i in range(3):gong(C['n3']+.05+i*.42,60,.28)
+grollen(C['n3']+.85,C['n3']+2.2,.6);wumms(C['n3']+1.9,1.1);[plopp(C['n3']+q+.25,260+30*i,1.) for i,q in enumerate((2.45,2.85,3.05,3.4,3.6,4.1,4.3))]
 for i in range(int(1.8*9)):tapp(C['n4']+i*.11,.7);tapp(C['n4']+i*.11+.05,.5)
 haus(C['n4']+.55,.7);plopp(C['n4']+1.8,200,1.)
 # „Huss, huss, huss“: zwei nahtlose Runden des Sounds, Schläge genau auf den Bildern
