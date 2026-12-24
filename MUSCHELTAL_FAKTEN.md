@@ -1503,3 +1503,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 ## Video „Die Taube will Pommes“ (24.12.2026, zum Posten am Fr. 25.12.)
 - Absurder Kurzfilm (`videos/muscheltal-taube-pommes`), ersetzt „Das Haus über Nacht“. Vermieter Günther (Taube im Anzug) will 400 Pommes Miete, Kartoffel als Mitbewohnerin, Finanzfisch, Papa Frita, Oma, Mond.
 - **Reine Witz-Figuren, kein Spielinhalt:** Auf muscheltal.de gibt es keine Miete, keinen Günther und kein Finanzamt. Aussagen zum Spiel im Video: Muschel-Taler sind die Währung, einziehen mit Folgen + „Hütte“ kommentieren, mitspielen auf muscheltal.de.
+- **25.12.: Kauf-Knöpfe überall gleich (Alex):** grün = Muschel-Taler reichen, grau mit rotem „62 fehlen“ = reichen nicht (Antippen → Muschel-Shop-Hinweis). Gilt für ALLE Menüs, in denen man mit Muschel-Talern kauft, auch neue: immer `kannK(preis)` als Klasse und `preisH(preis)` als Text benutzen.
