@@ -17,7 +17,7 @@ const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256"
 // 10.12.: schneller – die Liste aller Buchungen (sehr viele Einträge) nur einmal laden und 60 s wiederverwenden
 const BK = { t: 0, p: null };
 function buchKeys(st) { if (!BK.p || Date.now() - BK.t > 60000) { BK.t = Date.now(); BK.p = liste(st, "b/").catch(e => { BK.p = null; throw e; }); } return BK.p; }
-async function liste(store, prefix) { const out = []; let cursor; do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor); return out; }
+async function liste(store, prefix) { const out = []; let cursor; do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key).filter(k => !k.split("/").includes("test.muschel")));/* 🧪 Testspieler zählt nirgends mit */ cursor = r.cursor; } while (cursor); return out; }
 const W = /^[\p{L}\p{N}_:.\- &()]{1,40}$/u;
 // Eingehende Werte streng begrenzen (nur bekannte Felder, Zahlen gedeckelt, Schlüssel kurz)
 function sauber(d) {

@@ -11,7 +11,7 @@ const NAME = /^@[a-z0-9._]{1,40}$/;
 async function liste(store, prefix) {
   const out = [];
   let cursor;
-  do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor);
+  do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key).filter(k => k.split("/")[1] !== "test.muschel"));/* 🧪 Testspieler zählt nicht */ cursor = r.cursor; } while (cursor);
   return out;
 }
 // gültige Buchungen je Name: zeitlich sortiert, jede mindestens 7 Tage nach der vorigen gültigen (inkl. Altbestand aus dem früheren System)
