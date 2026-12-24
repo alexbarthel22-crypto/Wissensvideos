@@ -45,7 +45,7 @@ function auswerten(S) {
     // 15.12.: Verlassen genauer – nach wie langer Zeit, letzte Aktion, Uhrzeit des Verlassens
     { const dd = s.sicht || s.dauer, b = dd < 10 ? "unter 10 s" : dd < 30 ? "10–30 s" : dd < 60 ? "30–60 s" : dd < 180 ? "1–3 Min." : dd < 600 ? "3–10 Min." : "über 10 Min."; add(A.endeNach, { [b]: 1 }); add(A.endeLetzt, { [s.letzt || "(keine Aktion)"]: 1 }); A.endeStunde[stunde((s.t0 || Date.now()) + (s.dauer || 0) * 1000)]++; }
     // Aktiv = mindestens eine echte Aktion (mehr als nur Seite geöffnet)
-    if (Object.keys(s.ereignisse || {}).some(k => k !== "besuch" && !k.startsWith("fehler"))) A.aktiv++; if (s.laden) A.laden.push(s.laden); A.konto += s.konto;
+    if (Object.keys(s.ereignisse || {}).some(k => k !== "besuch" && !k.startsWith("fehler") && !k.startsWith("ne_"))) A.aktiv++; if (s.laden) A.laden.push(s.laden); A.konto += s.konto;
     if ((s.seite || "start") !== "start") continue;// Weg der Besucher und Premium-Weg nur für die Startseite
     { const Q = A.qk[s.quelle] = A.qk[s.quelle] || { b: 0, v: 0, k: 0 }; Q.b++; if ((s.ereignisse || {}).verknuepft) Q.v++; if (s.konto) Q.k++; }// 📱 22.12.: je Quelle Besuche, neu verknüpfte Namen, Besuche mit Konto (weiter anonym)
     const e = s.ereignisse || {}, hat = { besuch: 1, suche: e.suche, pass_auf: e.pass_auf, konto_auf: e.konto_auf, erkunden: e.erkunden_start || e.erkunden, aufgabe: e.aufgabe, kauf: e.kauf };
