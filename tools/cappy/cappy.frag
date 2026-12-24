@@ -1,6 +1,6 @@
 #version 300 es
 precision highp float;
-uniform vec2 uRes; uniform float uMund, uLid, uBrille, uKopf; uniform float uAcc,uSitz,uRaum; uniform vec4 uCam; // uCam: yaw, zielY, zielX, breite
+uniform vec2 uRes; uniform float uMund, uLid, uBrille, uKopf; uniform float uAcc,uSitz,uRaum; uniform vec4 uCam; uniform float uGang; // uCam: yaw, zielY, zielX, breite
 out vec4 o;
 #define PI 3.14159265
 mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -39,19 +39,22 @@ float rumpf(vec3 b){
  d=smin(d,cap(b,vec3(0,1.25,.42),vec3(0,1.75,.68),.50,.42),.3);
  return d;
 }
+// Laufschritt: diagonale Beine gemeinsam; Fuß schwingt vor und zurück und hebt sich beim Vorziehen
+vec3 schritt(vec3 b,float hinten){if(uGang<0.)return vec3(abs(b.x),b.yz);float ph=uGang*6.2831853+(b.x>0.?0.:PI)+hinten*PI,k=clamp((.85-b.y)/.75,0.,1.);
+ return vec3(abs(b.x),b.y-.17*k*max(0.,cos(ph)),b.z-.25*k*sin(ph));}
 float beine(vec3 b){
  if(uSitz>.5){vec3 a=vec3(abs(b.x),b.yz);float d=cap(a,vec3(.56,1.12,.38),vec3(.66,.86,.92),.23,.165);return smin(d,cap(a,vec3(.66,.86,.92),vec3(.50,.83,1.26),.165,.125),.12);}
- vec3 a=vec3(abs(b.x),b.yz);
+ vec3 a=schritt(b,0.);
  float d=cap(a,vec3(.35,.80,.50),vec3(.36,.20,.56),.235,.165);
- d=smin(d,ell(a-vec3(.50,.62,-.85),vec3(.30,.42,.42)),.2);
+ a=schritt(b,1.);d=smin(d,ell(a-vec3(.50,.62,-.85),vec3(.30,.42,.42)),.2);
  d=smin(d,cap(a,vec3(.50,.45,-.92),vec3(.50,.18,-.86),.21,.16),.15);
  return d;
 }
 float pfoten(vec3 b){
  vec3 a=vec3(abs(b.x),b.yz);float d=1e3;
  if(uSitz>.5){for(int i=0;i<3;i++){float k=float(i)-1.;d=smin(d,cap(a,vec3(.49+k*.055,.81,1.27),vec3(.465+k*.085,.765,1.43-abs(k)*.03),.078,.058),.035);}return d;}
- for(int i=0;i<3;i++){float k=float(i)-1.;
-  d=smin(d,cap(a,vec3(.37+k*.05,.10,.60),vec3(.37+k*.098,.062,.79-abs(k)*.035),.075,.058),.035);
+ vec3 v=schritt(b,0.);a=schritt(b,1.);for(int i=0;i<3;i++){float k=float(i)-1.;
+  d=smin(d,cap(v,vec3(.37+k*.05,.10,.60),vec3(.37+k*.098,.062,.79-abs(k)*.035),.075,.058),.035);
   d=smin(d,cap(a,vec3(.51+k*.05,.10,-.80),vec3(.51+k*.10,.062,-.58-abs(k)*.035),.075,.058),.035);}
  return d;
 }
@@ -165,7 +168,7 @@ vec3 thP(vec3 p){return (p-vec3(-.06,2.10,-.78))/3.85;}
 const vec3 MA=vec3(.70,1.33,1.52),MB=vec3(1.02,1.16,1.50);
 vec2 moebel(vec3 p){
  vec2 r=vec2(1e3,0.);if(uSitz<.5)return r;
- // (ohne Sessellehne)
+ vec3 q=thP(p);q.z*=1.35;r=mm(r,vec2(muschelD(q)*3.85*.5,20.));
  r=mm(r,vec2(box(p-vec3(1.,.58,1.62),vec3(3.4,.11,.66),.05),22.));
  r=mm(r,vec2(ell(p-vec3(-1.00,1.04,1.50),vec3(.25,.20,.22)),25.));r=mm(r,vec2(cap(p,vec3(-1.00,1.225,1.50),vec3(-1.05,1.295,1.52),.018,.013),16.));
  // Mikro

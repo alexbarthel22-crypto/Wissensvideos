@@ -19,3 +19,6 @@ Wie eine normale Streamerin: kommentieren, was gerade passiert, und lustige Lüc
 
 ## Sarkasmus (seit 22.12.)
 Manchmal trocken-sarkastisch, gut die Hälfte der lustigen Sprüche (`sarkasmus` in `live/einstellungen.json`, Standard 0.65). Ziel sind nur sie selbst, die Krabben, die Möwe oder die Insel – nie Zuschauer, falsche Antworten oder kleine Häuser.
+
+## Spaziergang (24.12.)
+Etwa alle 3 Minuten, nur zwischen Events: Cappy steht auf, läuft nach links und rechts, hüpft kurz und setzt sich wieder ans Mikro (10 s, Mund läuft weiter). Code: `GANG` in `live/seite/neu.js`, Bilder `c/gang.webp`, Laufschritt über `gang` 0–1 in `render.cjs`. Test im Browser: `cappyLauf()`.

@@ -14,7 +14,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
     }, { frag, W: j.w, H: j.h });
     const K = 64;
     for (let y = 0; y < j.h; y += K) await p.evaluate(({ j, y, K }) => { const { gl, pr } = window.G, u = (n, ...v) => gl['uniform' + v.length + 'f'](gl.getUniformLocation(pr, n), ...v);
-      gl.viewport(0, 0, j.w, j.h); u('uRes', j.w, j.h); u('uMund', j.mund || 0); u('uLid', j.lid || 0); u('uBrille', j.brille || 0); u('uKopf', j.kopf || 0); u('uAcc', j.acc || 0); u('uSitz', j.sitz || 0); u('uRaum', j.raum || 0); u('uCam', j.yaw ?? .62, j.zy ?? 1.27, j.zx ?? .22, j.breite ?? 3.5);
+      gl.viewport(0, 0, j.w, j.h); u('uRes', j.w, j.h); u('uMund', j.mund || 0); u('uLid', j.lid || 0); u('uBrille', j.brille || 0); u('uKopf', j.kopf || 0); u('uAcc', j.acc || 0); u('uGang', j.gang ?? -1); u('uSitz', j.sitz || 0); u('uRaum', j.raum || 0); u('uCam', j.yaw ?? .62, j.zy ?? 1.27, j.zx ?? .22, j.breite ?? 3.5);
       for (let x = 0; x < j.w; x += 256) { gl.scissor(x, y, 256, K); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); } const z = new Uint8Array(4); gl.readPixels(0, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, z); }, { j, y, K });
     const url = await p.evaluate(() => window.G.cv.toDataURL('image/png')); fs.writeFileSync(j.aus, Buffer.from(url.split(',')[1], 'base64')); console.log(j.aus, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
   }

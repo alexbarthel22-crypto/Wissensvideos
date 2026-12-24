@@ -1,7 +1,7 @@
 // ================= Neuer 3D-Look (Cappy, Insel, 500 Gebäude, Tiere, Events) =================
 // Alles sind fertig gerenderte Bilder aus seite/bilder (Werkzeuge: tools/insel, tools/cappy). Die Seite setzt sie nur ein –
 // das kostet den Mac fast nichts. Abschalten: einstellungen.json → "look": "alt" oder ?look=alt.
-var cappyHops = () => {}, cappyNiest = () => {}, cappySucht = () => {};
+var cappyHops = () => {}, cappyNiest = () => {}, cappySucht = () => {}, cappyLauf = () => {};
 var NEU = new URLSearchParams(location.search).get('look') !== 'alt' && !!window.MASSE;
 var BILDER = new Map();
 var WINTER = NEU && !!window.WINTER;                                // verschneite Bilder aus bilder-winter (einstellungen.json → "jahreszeit")
@@ -24,7 +24,7 @@ function mittig(c, n, x, y, h, dreh) {                            // Symbol mit 
   return true;
 }
 // Diese Bilder müssen da sein, bevor die Insel vorgezeichnet wird
-var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', ...Object.keys(window.TAFELN || {}).map(n => 'u/' + n), 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'd/palme0', ...(WINTER ? ['c/muetze', 'd/tanne', 'd/schneemann', 'd/baum'] : []), 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
+var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', ...Object.keys(window.TAFELN || {}).map(n => 'u/' + n), 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'c/gang', 'd/palme0', ...(WINTER ? ['c/muetze', 'd/tanne', 'd/schneemann', 'd/baum'] : []), 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
 var grundDa = !NEU;
 if (NEU) { PLATZ_CV = null; BASIS = null; KACHELN.clear(); STR_BILD = {}; LEUTE.length = 0; }   // evtl. schon in alter Zeichnung Vorgemaltes verwerfen
 if (NEU) {
@@ -608,6 +608,33 @@ function kopfHaltung(t, spricht) {
   HALT.nick += (CAP.m - HALT.nick) * (1 - Math.exp(-dt * 9));
   return [HALT.dreh + .5 * Math.sin(t * .0011), HALT.x + 1.2 * Math.sin(t * .0008), HALT.y + 1.2 * Math.sin(t * .0021) - 4 * HALT.nick];
 }
+// Spaziergang: etwa alle 3 Minuten steht Cappy auf, läuft einmal nach links und nach rechts und setzt sich wieder ans Mikro (nur zwischen den Events, der Mund läuft weiter)
+const GANG = { t: 0, naechster: 0, dauer: 10.4 };
+cappyLauf = (q = 0) => { GANG.t = performance.now() - q * 1000; };
+const TISCH = [[[-5, 300], [112, 300], [112, 410], [-5, 410]], [[375, 279], [404, 284], [456, 306], [454, 330], [550, 372], [550, 410], [500, 410], [440, 358], [404, 345], [375, 337], [352, 327], [345, 308], [352, 288]]];
+function tischVon(b) {                                            // Melone und Mikro bleiben stehen, während Cappy läuft
+  let c = kopfTeile.get('tisch'); if (c) return c; c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const k = c.getContext('2d');
+  k.beginPath(); TISCH.forEach(p => p.forEach(([x, y], i) => i ? k.lineTo(x, y) : k.moveTo(x, y))); k.clip(); k.drawImage(b, 0, 0); kopfTeile.set('tisch', c); return c;
+}
+const weichZ = q => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
+// Bilder im Bogen: 0–7 Laufen nach links, 8 halb gedreht, 9 von vorn; nach rechts gespiegelt. Ablauf je [bis Sekunde, Bild, Seite]
+const DREHUNG = [[1.0, 9, 1], [1.2, 8, 1], [3.15, -1, 1], [3.27, 8, 1], [3.39, 9, 1], [3.51, 8, -1], [6.5, -1, -1], [6.65, 8, -1], [7.75, 9, 1], [7.9, 8, 1], [9.1, -1, 1], [9.3, 8, 1], [99, 9, 1]];
+const HUTPLATZ = { 8: [158, .64, 0], 9: [200, .68, .04] };
+function gangStand(q) {                                           // Ort, Größe, Blickrichtung und Bild zur Sekunde q
+  const D = GANG.dauer, zu = weichZ((q - .2) / 1) * weichZ((D - .2 - q) / 1), gehe = (a, b, v, d) => a + (b - a) * Math.max(0, Math.min(1, (q - v) / d));
+  const x = q < 3.3 ? gehe(300, 142, 1.1, 2.05) : q < 7 ? gehe(142, 372, 3.51, 2.99) : gehe(372, 300, 7.9, 1.2), [, n, seite] = DREHUNG.find(d => q < d[0]), geht = n < 0, weg = seite > 0 ? 900 - x : x, froh = q > 6.75 && q < 7.65;
+  return { s: 1.386 + (.79 - 1.386) * zu, x: 318 + (x - 318) * zu, y: 641 + (505 - 641) * zu, seite, bild: geht ? Math.floor((weg / 66 * 8) % 8) : n, hops: froh ? Math.abs(Math.sin((q - 6.75) / .9 * Math.PI * 2)) * 14 : geht ? Math.abs(Math.sin(weg / 66 * Math.PI * 2)) * 2.5 : 0 };
+}
+function gangZeichnen(q, bl, a) {
+  const b = bildVon('c/gang'), g = gangStand(q); X.save(); X.globalAlpha *= a; X.beginPath(); X.rect(0, 0, BOX.x, STUDIO_U); X.clip(); X.translate(g.x, g.y - g.hops); X.scale(g.s * g.seite, g.s); X.translate(-200, -317);
+  if (g.s < .85) { X.fillStyle = 'rgba(20,8,40,.30)'; X.beginPath(); X.ellipse(200, 312 + g.hops, g.bild === 9 ? 92 : 122, 11, 0, 0, 7); X.fill(); }
+  X.drawImage(b, g.bild % 4 * 320, (g.bild >> 2) * 296, 320, 296, 40, 28, 320, 296);
+  // Mund und Blinzeln als kleine Flicken (seitlich und von vorn; das kurze Drehbild kommt ohne aus)
+  const mu = Math.round(CAP.m * 3), [hx, hs, hd] = HUTPLATZ[g.bild] || [130, .58, -.05], vorn = g.bild === 9, flick = k => X.drawImage(b, (k + (vorn ? 4 : 0)) * 130, 888, 130, 110, vorn ? 135 : 60, 70, 130, 110);
+  if (g.bild !== 8) { if (mu > 0) flick(mu - 1); if (bl) flick(3); }
+  const hut = WINTER && bildVon('c/muetze'); if (hut) { X.translate(hx, 71); X.scale(hs, hs); X.rotate(hd); X.drawImage(hut, -hut.width * .46, -hut.height); }
+  X.restore();
+}
 shellyZeichnen = t => {
   if (S.shelly === false) return; X.setTransform(Q0, 0, 0, Q0, 0, 0);
   const roh = shellyMund(t), spricht = roh >= 0, ziel = Math.max(0, roh); CAP.m += (ziel - CAP.m) * (ziel > CAP.m ? .72 : .5);
@@ -622,16 +649,24 @@ shellyZeichnen = t => {
     else if (art === 'gaehnen') bildN = q < .4 ? 'h0' : q < 1.9 ? (bildVon('c/z1') ? 'z1' : 'q4') : 'h0';
     else dy = Math.sin(Math.min(1, q / .5) * Math.PI) * 6;
   }
+  if (!GANG.naechster) GANG.naechster = t + 180000;
+  if (t > GANG.naechster && !S.event && (S.eventIn ?? 99) > 11 && !CAP.eigen) { GANG.naechster = t + 170000 + Math.random() * 20000; GANG.t = t; }
+  const gq = GANG.t ? (t - GANG.t) / 1000 : 99, laeuft = gq < GANG.dauer && !!bildVon('c/gang'), sitz = laeuft ? Math.max(0, 1 - gq / .2, (gq - GANG.dauer + .2) / .2) : 1;   // 1 = sitzt am Mikro
+  if (laeuft) { CAP.eigen = null; if (gq < .2) dy -= gq * 30; }
   const ni = (t - CAP.nies) / 1000; if (ni < .7) { bildN = ni < .3 ? 'z0' : ni < .55 ? 'z1' : 'z0'; dy += ni < .3 ? -ni * 24 : Math.max(0, 14 - (ni - .3) * 40); }
   const su = (t - CAP.sucht) / 1000; if (su < 3.4) dx = Math.sin(su * 3.7) * 9 * Math.min(1, (3.4 - su) * 2);   // Cappy schnuppert nach der Melone
   const h = (t - CAP.hops) / 1000; if (h < .55) dy -= Math.abs(Math.sin(h / .55 * Math.PI * 2)) * 16;
   const b = bildVon('c/' + bildN) || (bildN = 'q0', bildVon('c/q0')), m = MASSE.cappy; if (!b || !m) return;
   const w = m[2] - m[0], hh = m[3] - m[1], u = STUDIO_U; X.save(); X.beginPath(); X.rect(0, 0, W, STUDIO_U); X.clip();
+  if (laeuft && sitz < 1) gangZeichnen(gq, bl < 130 && CAP.m < .3, Math.min(1, (1 - sitz) * 2));
   X.translate(300, CAPPY_FEST); X.scale(CAPPY_G, CAPPY_G); X.translate(-300, -CAPPY_FEST);
   const q0 = bildVon('c/q0') || b, fx = w * sx / b.width, fy = hh * sy / b.height, [dreh, kx, ky] = kopfHaltung(t, spricht), hopser = Math.min(0, dy);
+  if (sitz < 1) { X.save(); X.translate(m[0], CAPPY_DY + m[1]); X.scale(w / b.width, hh / b.height); X.drawImage(tischVon(q0), 0, 0); X.restore(); }
+  if (sitz > 0) { X.globalAlpha = Math.min(1, sitz * 2);
   X.translate(m[0] + w * (1 - sx) / 2, CAPPY_DY + m[1] + hh * (1 - sy) + hopser); X.scale(fx, fy); X.drawImage(koerperVon(q0), 0, 0);
   X.translate(290 + kx + dx, 292 + ky + dy - hopser); X.rotate(dreh * Math.PI / 180); X.drawImage(kopfVon(bildN, b), -290, -292);
   const hut = WINTER && bildVon('c/muetze'); if (hut) { X.translate(-7, -184); X.rotate(.07); X.drawImage(hut, -hut.width * .46, -hut.height); }   // Weihnachtsmütze
+  }
   X.restore();
   // Kennzeichnung für TikTok: Moderation mit KI-Stimme
   teil('k_dunkel', BOX.x + 4, BOX.y - 41, 218, 30); text('Cappy · KI-Stimme', BOX.x + 113, BOX.y - 25, 17, '#fff', 'center', 800, 200);
