@@ -1,0 +1,21 @@
+/* Logo der Homepage (Muschel, Perle, Sonnenuntergang) groß im feinen Stil; läuft in der Startseite (nutzt PGO) */
+(()=>{const N=2160,e=document.createElement('canvas');e.width=e.height=N;e.id='profil';document.body.append(e);
+const c=e.getContext('2d');c.scale(2,2);c.lineJoin=c.lineCap='round';const T2=Math.PI*2,OUT='#3a1c12';
+const rad=(x,y,r0,r1,...s)=>{const g=c.createRadialGradient(x,y,r0,x,y,r1);s.forEach(([o,f])=>g.addColorStop(o,f));return g;},lin=(y0,y1,...s)=>{const g=c.createLinearGradient(0,y0,0,y1);s.forEach(([o,f])=>g.addColorStop(o,f));return g;};
+/* Himmel + Sonne */c.fillStyle=lin(0,740,[0,'#ff6f61'],[.35,'#ff9a5a'],[.7,'#ffd04a'],[1,'#fff0b8']);c.fillRect(0,0,1080,745);
+c.fillStyle=rad(540,560,60,600,[0,'rgba(255,252,222,.95)'],[.5,'rgba(255,240,170,.4)'],[1,'rgba(255,240,170,0)']);c.fillRect(0,0,1080,745);
+c.save();c.beginPath();c.rect(0,0,1080,745);c.clip();for(let i=0;i<18;i++){const a=Math.PI+i/18*Math.PI+.06,w=.05;c.fillStyle='rgba(255,255,255,.13)';c.beginPath();c.moveTo(540,700);c.lineTo(540+Math.cos(a)*1100,700+Math.sin(a)*1100);c.lineTo(540+Math.cos(a+w*1.7)*1100,700+Math.sin(a+w*1.7)*1100);c.fill();}c.restore();
+/* Meer mit drei Wellen */c.fillStyle=lin(738,1080,[0,'#2cc6d2'],[.5,'#1296b4'],[1,'#0a5c80']);c.fillRect(0,738,1080,342);
+const welle=(y,h,f,k)=>{c.beginPath();c.moveTo(-40,y);for(let i=0;i<5;i++)c.bezierCurveTo(-40+i*250+k+80,y-h,-40+i*250+k+170,y-h,-40+i*250+k+250,y);c.lineTo(1300,1100);c.lineTo(-40,1100);c.closePath();c.fillStyle=f;c.fill();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=8;c.stroke();};
+/* Muschel wie im Logo: 7 Bögen */const M=(x,y)=>[540+(x-32)*17.2,790+(y-47)*19.2];const R=[[8.8,40.8],[5,34,12.7,32.7],[11.6,25,19.2,26.7],[21,19.1,27.5,23.4],[32,17,36.5,23.4],[43,19.1,44.8,26.7],[52.4,25,51.3,32.7],[59,34,55.2,40.8]];
+const form=()=>{c.beginPath();c.moveTo(...M(32,47));c.lineTo(...M(...R[0]));for(let i=1;i<8;i++)c.quadraticCurveTo(...M(R[i][0],R[i][1]),...M(R[i][2],R[i][3]));c.closePath();},F=M(32,47);
+form();c.strokeStyle=OUT;c.lineWidth=64;c.stroke();c.fillStyle=rad(F[0],F[1],60,560,[0,'#fffaf2'],[.35,'#ffdccb'],[.68,'#ff9fb6'],[1,'#e94f86']);c.fill();c.save();c.clip();
+const K=[R[0],...R.slice(1).map(r=>[r[2],r[3]])].map(q=>M(...q));for(let i=0;i<7;i++){const [ax,ay]=K[i],[bx,by]=K[i+1],L=(u,s)=>[F[0]+(ax+(bx-ax)*u-F[0])*s,F[1]+(ay+(by-ay)*u-F[1])*s];for(const [u,v,f] of[[0,.2,'rgba(176,32,92,.3)'],[.38,.62,'rgba(255,255,255,.5)'],[.88,1,'rgba(176,32,92,.16)']]){c.fillStyle=f;c.beginPath();c.moveTo(...F);c.lineTo(...L(u,1.4));c.lineTo(...L(v,1.4));c.closePath();c.fill();}}
+c.lineWidth=5;for(const s of[.55,.72,.88]){c.strokeStyle='rgba(255,255,255,.4)';c.beginPath();for(let i=0;i<7;i++){const p=q=>[F[0]+(q[0]-F[0])*s,F[1]+(q[1]-F[1])*s],m=M(R[i+1][0],R[i+1][1]);if(!i)c.moveTo(...p(K[0]));c.quadraticCurveTo(...p(m),...p(K[i+1]));}c.stroke();}c.restore();
+form();c.strokeStyle=PGO(c,150,240,900,760);c.lineWidth=40;c.stroke();c.strokeStyle='rgba(255,248,205,.9)';c.lineWidth=8;c.stroke();
+const px=540,py=660,r=104;c.fillStyle=rad(px,py,r*.9,r*2,[0,'rgba(255,255,255,.75)'],[1,'rgba(255,255,255,0)']);c.beginPath();c.arc(px,py,r*2,0,T2);c.fill();
+welle(850,34,lin(820,1080,[0,'#35ccd6'],[1,'#0d7fa4']),-60);
+/* Sockel + Perle */c.beginPath();c.moveTo(396,850);c.quadraticCurveTo(420,752,476,744);c.lineTo(604,744);c.quadraticCurveTo(660,752,684,850);c.quadraticCurveTo(540,884,396,850);c.closePath();c.fillStyle=PGO(c,400,740,680,860);c.strokeStyle=OUT;c.lineWidth=26;c.stroke();c.fill();c.strokeStyle='rgba(255,248,205,.9)';c.lineWidth=8;c.beginPath();c.moveTo(426,822);c.quadraticCurveTo(540,850,654,822);c.stroke();
+c.fillStyle=OUT;c.beginPath();c.arc(px,py,r+13,0,T2);c.fill();c.fillStyle=rad(px-r*.3,py-r*.35,r*.05,r*1.5,[0,'#fff'],[.45,'#f7eeff'],[.8,'#c9b2f2'],[1,'#967cd0']);c.beginPath();c.arc(px,py,r,0,T2);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(px-r*.38,py-r*.42,r*.27,r*.17,-.7,0,T2);c.fill();
+welle(936,34,lin(900,1080,[0,'#1fb0c6'],[1,'#0a5c80']),-160);
+/* Funkeln */const stern=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();for(let i=0;i<4;i++){const a=i/4*T2-Math.PI/2,b=a+Math.PI/4;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.quadraticCurveTo(x+Math.cos(b)*r*.16,y+Math.sin(b)*r*.16,x+Math.cos(a+Math.PI/2)*r,y+Math.sin(a+Math.PI/2)*r);}c.closePath();c.fill();};stern(800,214,76,'#fff');stern(268,250,40,'#fff');})();
