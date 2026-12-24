@@ -99,7 +99,6 @@ const meerPreis = (k, heute) => MEER[k][0] - (meerAngebot(heute) === k ? MEER[k]
 const meerInfo = heute => ({ k: meerAngebot(heute), p: Object.fromEntries(Object.keys(MEER).map(k => [k, [meerPreis(k, heute), MEER[k][0]]])) });
 const koederN = async (st, nm, k) => Number((await st.get("x/koeder/" + nm + "/" + k)) || 0) || 0;
 const koederTag = (B, heute) => { const o = { tag: heute }; for (const k in KOEDER) o[k] = B.filter(e => e.art === "koeder" && e.id.startsWith(heute + "-") && e.id.endsWith("-" + k)).length; return o; };// 24.12.: heute gekauft, ab 0 Uhr wieder 0
-const retterTag = (B, heute) => ({ tag: heute, n: B.some(e => e.art === "retter" && e.id.startsWith(heute + "-")) ? 1 : 0 });
 const koederAlle = async (st, nm) => { const K = Object.keys(KOEDER), N = await Promise.all(K.map(k => koederN(st, nm, k))); return Object.fromEntries(K.map((k, i) => [k, N[i]])); };
 // 🏰 Sandburg: Woche Mo–So; Sonntag ab 18 Uhr holt die Flut die Burg (dann kein Bauen)
 function flutJetzt() { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value])); return p.weekday === "Sun" && +p.hour >= 18; }
@@ -1115,7 +1114,7 @@ const antwort = async (req) => {
     if (s.abgeholt) return json({ ok: false, schon: true });
     const sum = s.betrag + s.treue + (J ? J.z : 0);
     const ok = await setze("login", heute + "_" + s.tag, sum);
-    if (ok && s.retter) { await store.set("x/gerettet/" + nm + "/" + gestern(heute), "1"); const rN = Number((await store.get("x/retter/" + nm)) || 0) - 1; if (rN > 0) await store.set("x/retter/" + nm, String(rN)); else await store.delete("x/retter/" + nm); }
+    if (ok && s.retter) { await store.set("x/gerettet/" + nm + "/" + gestern(heute), "1"); await store.delete("x/retter/" + nm); }
     // Geheime Erfolge beim Login: 7/30/100 Tage am Stück, Heiligabend, Silvester (je +10 Muschel-Taler, nur einmal)
     const neu = [];
     if (ok) {
@@ -1833,14 +1832,14 @@ const antwort = async (req) => {
     for (const [z, id] of G === "BUMMLER" ? BUMMLER_ST : Object.hasOwn(einmal, G) && (R.z || Z1[G]) ? [[R.z || Z1[G], G]] : []) if (R.n >= z && !hat.includes(id)) { try { await erfMeld(store, nm, id); } catch (e) {} hat.push(id); }
     return json({ ok: true, ...R, hat });
   }
-  if (act === "retter") {// 🛟 23.12.: Serien-Retter (Preis siehe MEER), 1 pro Tag (ab 0 Uhr neu), Vorrat unbegrenzt
+  if (act === "retter") {// 🛟 23.12.: Serien-Retter (Preis siehe MEER), man besitzt höchstens 1; erst wenn er eingesprungen ist, gibt es sofort wieder einen
     const pr = meerPreis("retter", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
-    const rN = Number((await store.get("x/retter/" + nm)) || 0); if (retterTag(B, heute).n) return json({ ok: false, grund: "voll", stand, retter: rN, retterH: retterTag(B, heute) });
+    if (Number((await store.get("x/retter/" + nm)) || 0) > 0) return json({ ok: false, grund: "voll", stand, retter: 1 });
     if (stand < pr) return json({ ok: false, grund: "geld", stand });
-    if (!(await setze("retter", heute + "-tag", -pr))) return json({ ok: false, stand });
-    await store.set("x/retter/" + nm, String(rN + 1));
-    const erfNeu = await schnapp("retter"); return json({ ok: true, erfNeu, stand: stand - pr + (erfNeu.length ? ERFW_NEU.SCHNAEPP : 0), retter: rN + 1, retterH: { tag: heute, n: 1 } });
+    if (!(await setze("retter", heute + "-nr" + (B.filter(e => e.art === "retter").length + 1), -pr))) return json({ ok: false, stand });
+    await store.set("x/retter/" + nm, "1");
+    const erfNeu = await schnapp("retter"); return json({ ok: true, erfNeu, stand: stand - pr + (erfNeu.length ? ERFW_NEU.SCHNAEPP : 0), retter: 1 });
   }
   if (act === "regal") {// 🍪 23.12.: Keksregal (einmalig, Preis siehe MEER): Vorratskammer 4 statt 3 Plätze
     const pr = meerPreis("regal", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
@@ -2086,7 +2085,7 @@ const antwort = async (req) => {
     return mitCookie(json({
       ok: true, erfMeld: erfMeldL, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...eListe.map(k => k.split("/")[2])])], jetzt: START, verdient: verdient(B.map(e => "b/x/" + e.art + "/x/" + e.a)), erfAnz: erfAnzahl(nm, B.map(e => "b/x/" + e.art + "/" + e.id), eListe),/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, einlVon, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: erfNeu, sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
-      gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), retterH: retterTag(B, heute), koeder: koederL, koederH: koederTag(B, heute), ticket: ticketVon(B), schaufel: B.some(e => e.art === "schaufel") ? 1 : 0, schatz: schatzVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
+      gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, koederH: koederTag(B, heute), ticket: ticketVon(B), schaufel: B.some(e => e.art === "schaufel") ? 1 : 0, schatz: schatzVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
       start: startL, startT: startTaler,
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}")
