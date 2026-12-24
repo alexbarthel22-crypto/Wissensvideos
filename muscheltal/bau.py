@@ -835,7 +835,7 @@ def berufe(sauber, insel, out):
         t = SUCHT.get(ort)
         if not t:
             return ""
-        return (f'<div class="sps" role="button" tabindex="0" data-ps="1"><b>🔎 {t}</b><span>Tippen</span></div>'
+        return (f'<div class="sps" role="button" tabindex="0" data-ps="1"><b{' style="white-space:normal"' if len(t) > 23 else ''}>🔎 {t}</b><span>Tippen</span></div>'
                 f'<p class="psh" hidden>📣 Du hast Lust, hier mitzuarbeiten? Schreib uns eine <b>Nachricht</b> oder einen <b>Kommentar auf TikTok</b> bei <a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> – wir melden uns bei dir!</p>')
     gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
@@ -877,6 +877,7 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .psh{margin:0;background:#fffaf0;border:2px solid #e8a21a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4}
 .psh a{color:var(--hib)}
 .sps[hidden],.psh[hidden]{display:none}
+.sps b{white-space:nowrap;min-width:0;font-size:clamp(11.6px,calc(5.9vw - 7.2px),17px)!important}.sps span{flex:none;font-size:clamp(11px,3.3vw,13px)!important}.sps{flex-wrap:nowrap!important;gap:8px!important}
 .jobda{border-style:solid;animation:jobda 1.1s ease-in-out 4}@keyframes jobda{50%{box-shadow:0 0 0 7px rgba(255,190,40,.55);background:#ffe27a}}@media (prefers-reduced-motion:reduce){.jobda{animation:none}}
 .filt{margin:-4px 0 14px}.filt button{font:900 15px var(--f);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}.filt button small{font-weight:800;opacity:.7}.filt button.on{background:#ffd23f}.filt button.on:before{content:"✓ "}
 .such input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
