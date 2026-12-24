@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(LilitaOne-Regular.woff2) format("woff2")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:L,sans-serif;color:#fff;background:#070a2c}
+.b{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url(bild.jpg) center/cover}
+.v{position:absolute;inset:0;background:radial-gradient(900px 420px at 50% 21%,rgba(150,30,150,.55),transparent 75%),linear-gradient(180deg,rgba(30,10,90,.55),rgba(30,10,90,0) 46%,rgba(30,8,70,0) 62%,rgba(36,8,76,.88) 82%,#24084c)}
+canvas{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap;text-align:center;line-height:1;box-sizing:border-box}
+.k{top:228px;height:80px;padding:0 44px 4px;border-radius:42px;background:#e0246a;border:5px solid #fff;font-size:46px;display:flex;align-items:center}
+.t1{top:326px;font-size:104px;text-shadow:0 7px 0 #4a0f6a,0 0 40px rgba(20,0,60,.8)}
+.t2{top:426px;font-size:190px;color:#ffe27a;-webkit-text-stroke:16px #7a1460;paint-order:stroke fill;filter:drop-shadow(0 10px 0 #3a0a46) drop-shadow(0 0 34px rgba(255,190,60,.55))}
+.cp{position:absolute;left:345px;top:1010px;width:404px;filter:drop-shadow(0 18px 16px rgba(10,0,30,.6)) drop-shadow(0 0 26px rgba(255,190,110,.45))}
+.p{position:absolute;top:1196px;width:308px;height:196px;box-sizing:border-box;border-radius:34px;background:#43117a;border:5px solid #ffe27a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6px;font-size:44px;line-height:1.1;text-align:center;box-shadow:0 12px 28px rgba(10,0,40,.5)}.p b{font-weight:400;color:#ffe27a}
+.u{top:1432px;height:222px;width:920px;border-radius:60px;background:linear-gradient(180deg,#ffe88f,#ffb020);box-shadow:0 0 0 8px #fff,0 0 70px rgba(255,200,80,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#3a1450;padding-bottom:6px}
+.u b{font-weight:400;font-size:48px}.u i{font-style:normal;font-size:122px;color:#c3135f}
+</style><div class="b"></div><div class="v"></div><canvas id="f" width="1080" height="1920"></canvas>
+<div class="c k">Einzigartig auf TikTok!</div><div class="c t1">Das Spiel ist</div><div class="c t2">GESTARTET!</div>
+<img class="cp" src="cappy.png"><div class="p" style="left:40px"><b>Sensation!</b><span>Unsere Insel<br>lebt!</span></div><div class="p" style="right:40px"><b>Alle feiern!</b><span>Bist du auch<br>dabei?</span></div>
+<div class="c u"><b>Jetzt mitspielen auf</b><i>muscheltal.de</i></div>
+<script>const g=document.getElementById('f').getContext('2d');let z=7;const r=()=>(z=(z*16807)%2147483647)/2147483647;
+for(const[x,y,R,c]of[[120,760,150,'#ff7ad0'],[950,720,170,'#7ee6ff'],[540,790,120,'#ffd85e'],[70,300,110,'#8affb0'],[1010,300,120,'#ffb05e']]){g.shadowColor=c;g.shadowBlur=16;for(let k=0;k<3;k++)for(let i=0;i<26;i++){const a=i/26*6.283+k*.12,q=R*(1-k*.28)*(.92+r()*.14),h=q*.62;g.globalAlpha=.9-k*.15;g.strokeStyle=k==2?'#fff':c;g.lineWidth=4-k*.7;g.lineCap='round';g.beginPath();g.moveTo(x+Math.cos(a)*h,y+Math.sin(a)*h);g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q+q*.05);g.stroke()}}
+g.shadowBlur=0;const C=['#ff4d8d','#ffd23f','#4dd4ff','#6bff9a','#b98cff','#fff'];for(let i=0;i<150;i++){const x=r()*1080,y=180+r()*1240;if(y>320&&y<600&&x>110&&x<970||y>1000&&x>30&&x<1050)continue;g.save();g.translate(x,y);g.rotate(r()*6);g.globalAlpha=.9;g.fillStyle=C[i%6];const s=8+r()*12;g.fillRect(-s/2,-s/4,s,s*.55);g.restore()}</script>

@@ -1413,3 +1413,15 @@ Storybild: Winter-Herz nur noch für kurze Zeit (Homepage: offen bis einschließ
 - **24.12.: Einladungs-Popups vollständig:** Einlader sieht „Danke fürs Einladen!“ (wartet jetzt in der Reihe `ERFQ`, bis kein anderes Fenster offen ist) und das normale Erfolgs-Popup für Inselbotschafter (`x/erfmeld`). Bei nachgetragenen Einladungen bekommt auch der Freund einmal „Du wurdest eingeladen!“ (`x/einlvon`, `einlVon`). Wohnt der Freund auf der anderen Insel, wird keine Nachbarschaft versprochen.
 - **24.12.: Haupt-Insel ist voll:** Wer dort wohnt, bekommt beim Einladen keine neuen Nachbarn mehr versprochen (`nbHaupt`, `nbVoll`). Danke-Popup und Einladen-Fenster nennen die Insel der Freunde.
 - **24.12.: 🥙 Video-Wünsche auf dem Dach:** `dach_wunsch` in insel.json (Name → Art), erster: @georg.traden1 = Döner (`doenerFein`, `hutWunsch`). Auf der Karte klein auf der Dachfläche, im Popup und auf dem Teilen-Bild groß. Antippen (`dwAt`/`dwTap`) erklärt den Wunsch aus dem Video und lädt zum Mitmachen in den TikTok-Kommentaren ein. Neue Arten dort ergänzen, Popup-Text ist noch auf den Döner geschrieben.
+
+## Storybild „So löst du den Geheimcode ein“ (23.12.2026, `videos/muscheltal-story-geheimcode/`)
+Schritte wie auf der Homepage: 1. muscheltal.de öffnen und Namen verknüpfen, 2. Karte „Deine Muschel-Taler“ antippen, 3. ganz nach unten scrollen, Code eingeben, „Einlösen“. Belohnung bleibt geheim. Zwei Fassungen: `story.png` (Feld leer) und `story_mit_code.png` (WEIHNACHT26 sichtbar).
+
+## Storybild „Das Spiel ist gestartet!“ (23.12.2026, `videos/muscheltal-story-sensation/`)
+Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf TikTok!“, „Sensation!“, „Jetzt mitspielen auf muscheltal.de“.
+
+## Story-Video „Heute Nacht ist Vollmond!“ (24.12.2026, `videos/muscheltal-story-vollmond/`)
+10 s, gezeichnete Angelszene (Canvas, `story.html`), wiederverwendbar für jede Vollmondnacht. Aussage: Bei Vollmond beißen besondere Fische (auf der Homepage 4 Vollmond-Fische, 20–6 Uhr); Namen und Anzahl werden bewusst nicht verraten. Aufruf: „Jetzt mitspielen & angeln auf muscheltal.de“.
+
+## News-Story „Meerkauf & Bizeps-Bucht“ mit Cappy (24.12.2026, `videos/muscheltal-news-meerkauf/`)
+14 s, Cappy als Nachrichtensprecherin. Aussagen: Im Meerkauf kann man ab sofort einkaufen (gezeigt: Angel-Köder, Fähren-Ticket, Keksregal); neu: Bizeps-Bucht, das Gym im Meer; „Entdeck alles selbst auf muscheltal.de“. **Cappy ohne Kopfhörer** (Wunsch Alex, 24.12.): `uAcc` = 6 in `werkzeug/cappy_render.cjs`, Muschelkette und Mandarine bleiben.
