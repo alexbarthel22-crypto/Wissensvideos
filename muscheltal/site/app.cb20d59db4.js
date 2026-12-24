@@ -9612,7 +9612,7 @@ function meerPop(){const d=MK.d;if(!d)return;const tkt=hatTicket(),goldP=tkt===1
   +Object.entries(KOEDER).map(([k,K])=>{const n=koederHab(k);return zeile(k,K.sv,K.n,K.t,P(k),n>=KOEDER_MAX,'Voll',n+'/'+KOEDER_MAX);}).join('')
   +zeile('retter',RETTERSVG,'Serien-Retter','Rettet deine Login-Serie, wenn du 1 Tag verpasst',P('retter'),!!d.retter,'✓',(d.retter?1:0)+'/1')
   +zeile('regal',REGALSVG,'Keksregal','Für immer 4 statt 3 Plätze für Gebäck',P('regal'),vorMax()>3,'✓')
-  +zeile('schaufel',SCHAUFELSVG,'Schaufel','Gräbt alles aus: Sand, Würmer, Schätze. Nur keine Ausreden.',5,!!d.schaufel,'✓')+'</div>');
+  +(d.schaufel?'':zeile('schaufel',SCHAUFELSVG,'Schaufel','Gräbt alles aus: Sand, Würmer, Schätze. Nur keine Ausreden.',5,false,'✓'))/* 24.12.: einmal gekauft = für immer aus dem Regal */+'</div>');
  document.querySelectorAll('[data-meer]').forEach(b=>b.onclick=async()=>{const k=b.dataset.meer,tk=k==='silber'||k==='gold';b.disabled=true;b.textContent='⏳ …';const r=tk||k==='retter'||k==='regal'||k==='schaufel'?await mk(tk?'ticket':k,tk?{sorte:k,preis:k==='gold'?goldP:60}:{preis:P(k)}):await mk('koeder',{sorte:k,preis:P(k)});if(r&&r.markt)MK.d.markt=r.markt;if(r&&r.retter)MK.d.retter=1;if(r&&r.schaufel)MK.d.schaufel=1;if(r&&r.o)ofenSetz(r);
   if(r&&typeof r.stand==='number')MK.d.stand=r.stand;if(r&&r.koeder)MK.d.koeder=r.koeder;try{mkChip();mkCard();}catch(e){}
   if(tk&&r&&r.ticket!=null){MK.d.ticket=r.ticket;if(r.ok&&k==='gold'&&tkt===1)MK.d.ticketS=1;}
