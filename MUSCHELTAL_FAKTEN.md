@@ -1477,3 +1477,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **24.12.: Taler-Tipp:** dezente Zeile unter dem Kontostand („Bock auf mehr Taler? Schnapp dir …“, `erfTipp`, täglich ein anderer machbarer Erfolg, nie geheime). **Fehlen beim Kaufen Taler, wird NUR auf den Muschel-Shop verwiesen** (`zuWenigPop`), nie auf Erfolge.
 - **24.12.: Tester-Dank:** alle Tester bekommen einmalig beim nächsten Öffnen ein Dankeschön-Fenster (`testerDank`).
 - **24.12.: Statistikseite schneller:** stat.mjs lädt Listen gleichzeitig (`buchListe` nach Anfangszeichen, `zeiten`, `gesternRoh` = „roh/<Tag>“); statistik.html zeigt beim Neuladen sofort den letzten Stand vom Gerät (`mt-stat-c…`, weg beim Abmelden) und aktualisiert im Hintergrund. Erklär-Fähnchen verschwindet beim Scrollen.
+- **24.12.: Nachbar-Zeichen 🤝 antippbar:** kleines Info-Fenster ohne Links (`nbwAt`, `nbwPop`): Freunde unter einem Video von muscheltal markieren und „Nachbarn“ dazuschreiben.
