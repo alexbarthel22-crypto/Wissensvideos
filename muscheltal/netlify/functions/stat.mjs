@@ -6,7 +6,7 @@
 import { getStore } from "@netlify/blobs";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
-import { EINGELADEN_VON } from "../lib/bewohner.mjs";
+import { EINGELADEN_VON, BEWOHNER } from "../lib/bewohner.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
 const TZ = "Europe/Berlin";
@@ -212,6 +212,13 @@ export default async (req) => {
   await LEER2;
   if (req.method === "POST") {
     let d = {}; try { const t = await req.text(); if (t.length > 30000) return json({ ok: false }, 413); d = JSON.parse(t); } catch (e) { return json({ ok: false }, 400); }
+    // 🔎 24.12.: gesuchter, nicht gefundener Name → "nf/<name>" = {a: Anzahl, e: zuerst, z: zuletzt, o: wo}; keine Angabe, wer gesucht hat; höchstens 1500 Namen
+    if (d.nf !== undefined) {
+      const n = String(d.nf).toLowerCase(), o = ["oben", "willkommen", "pass"].includes(d.o) ? d.o : "oben"; if (!/^(?=.*[a-z])[a-z0-9._]{3,24}$/.test(n) || BEWOHNER.has(n)) return json({ ok: false });
+      let v = null; try { v = JSON.parse((await store.get("nf/" + n)) || "null"); } catch (e) {}
+      if (!v && (await liste(store, "nf/")).length >= 1500) return json({ ok: false });
+      await store.set("nf/" + n, JSON.stringify({ a: Math.min(9999, ((v && v.a) || 0) + 1), e: (v && v.e) || Date.now(), z: Date.now(), o })); return json({ ok: true });
+    }
     const sid = String(d.sid || ""); if (!/^[a-z0-9]{8,40}$/.test(sid)) return json({ ok: false }, 400);
     const s = sauber(d); await store.set("s/" + tag(s.t0 || Date.now()) + "/" + sid, JSON.stringify(s));
     return json({ ok: true });
@@ -238,6 +245,10 @@ export default async (req) => {
     const st = getStore({ name: "muscheln", consistency: "strong" }), n = Date.now(), L = [];
     await Promise.all((await liste(st, "x/hier/")).map(async k => { let a = null; try { a = JSON.parse((await st.get(k)) || "null"); } catch (e) {} if (a && n - a.t < 150000) L.push({ name: "@" + k.slice(7), seit: a.s, bereich: a.o }); else if (!a || n - a.t > 6e5) await st.delete(k); }));
     return json({ jetzt: L.sort((a, b) => a.seit - b.seit) });
+  }
+  if (new URL(req.url).searchParams.get("nichtgefunden")) {// 🔎 neueste zuerst; nach 30 Tagen gelöscht; da = inzwischen eingezogen
+    const L = []; await Promise.all((await liste(store, "nf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ n: k.slice(3), ...v, da: BEWOHNER.has(k.slice(3)) }); }));
+    return json({ nichtgefunden: L.sort((a, b) => b.z - a.z) });
   }
   if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await neueste() });
   const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();

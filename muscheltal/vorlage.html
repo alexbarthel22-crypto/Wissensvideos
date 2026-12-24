@@ -8986,17 +8986,23 @@ $('mpgo').onclick=()=>{$('mp').hidden=true;if(mpWalk)return;window.scrollTo({top
 $('mpq').oninput=()=>{const t=$('mpq').value.trim().toLowerCase().replace(/^@/,'');if(!t){$('mps').hidden=true;$('mpm').hidden=true;return;}
  const h=PEOPLE.filter(p=>!p.sonder&&p.name.toLowerCase().replace(/^@/,'').includes(t)).sort((a,b)=>(a.name.toLowerCase().replace(/^@/,'').startsWith(t)?0:1)-(b.name.toLowerCase().replace(/^@/,'').startsWith(t)?0:1)||a.nr-b.nr).slice(0,6);
  $('mps').innerHTML=h.map(p=>'<li><button type="button" data-n="'+esc(p.name)+'">'+esc(p.name)+'<small>Hütte '+fmt(p.nr)+'</small></button></li>').join('');$('mps').hidden=!h.length;
- $('mpm').hidden=!!h.length;$('mpm').innerHTML='Noch nicht gefunden – das nächste Update kommt über Nacht. Folg auf TikTok <a class="accl" href="'+ACCURL+'" target="_blank" rel="noopener">'+esc(ACC)+'</a> und schau morgen wieder rein 🐚';};
+ nichtDa(t,'pass',h.length);$('mpm').hidden=!!h.length;$('mpm').innerHTML='Noch nicht gefunden – das nächste Update kommt über Nacht. Folg auf TikTok <a class="accl" href="'+ACCURL+'" target="_blank" rel="noopener">'+esc(ACC)+'</a> und schau morgen wieder rein 🐚';};
 $('mps').onclick=e=>{const b=e.target.closest('button');if(b)zeigePass(byName.get(b.dataset.n.toLowerCase()));};
 $('mpq').onkeydown=e=>{if(e.key==='Enter'){const b=$('mps').querySelector('button');if(b)b.click();}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('mp').hidden=true;if(!WK.on&&!$('pg').hidden)$('pgx').click();}});
 
 // ---------- Suche ----------
+/* 🔎 24.12.: gesuchte, aber nicht gefundene Namen für die Statistik – nur der fertig getippte Name (3 s Pause oder Feld verlassen), je Besuch einmal, ohne Bezug zur suchenden Person */
+const NFH=new Set();let nfT=0,nfW=null;
+function nfSend(){clearTimeout(nfT);const w=nfW;nfW=null;if(!w||NFH.has(w.n)||NFH.size>=10||TESTC)return;NFH.add(w.n);try{fetch('/api/stat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nf:w.n,o:w.o}),keepalive:true}).catch(()=>{});}catch(e){}}
+function nichtDa(t,o,da){clearTimeout(nfT);nfW=null;const n=String(t||'').trim().toLowerCase().replace(/^@+/,'').replace(/\s+/g,'');if(da||!/^(?=.*[a-z])[a-z0-9._]{3,24}$/.test(n))return;nfW={n,o};nfT=setTimeout(nfSend,3000);}
+addEventListener('pagehide',nfSend);
 const q=$('q'),sg=$('sugg');let hits=[],act=-1;
 function find(s){s=s.trim().toLowerCase().replace(/^(#|nr\.?\s*)/,'');if(!s)return[];if(TESTC&&s.replace(/^@/,'')===TESTP.name.slice(1))return[TESTP];if(/^\d+$/.test(s)){const p=PEOPLE[+s-1];return p?[p]:[];}
  const t=s.replace(/^@/,''),a=[],b=[];for(const p of PEOPLE){if(p.sonder)continue;const n=p.name.slice(1).toLowerCase();if(n.startsWith(t))a.push(p);else if(b.length<6&&n.includes(t))b.push(p);if(a.length>=6)break;}return a.concat(b).slice(0,6);}
 function showS(){sg.innerHTML=hits.map((p,i)=>'<li><button type="button" data-i="'+i+'"'+(i===act?' class="act"':'')+'>'+esc(p.name)+'<small>Nr. '+fmt(p.nr)+'</small></button></li>').join('');sg.hidden=!hits.length;}
-q.addEventListener('input',()=>{hits=find(q.value);act=-1;showS();$('miss').hidden=!(q.value.trim().length>1&&!hits.length);$('miss').innerHTML='Noch nicht auf der Insel. Neue Einwohner ziehen beim nächsten Update über Nacht ein – folgst du schon auf TikTok <a class="accl" href="'+ACCURL+'" target="_blank" rel="noopener">'+esc(ACC)+'</a>?';});
+q.addEventListener('blur',nfSend);
+q.addEventListener('input',()=>{hits=find(q.value);nichtDa(q.value,'oben',hits.length);act=-1;showS();$('miss').hidden=!(q.value.trim().length>1&&!hits.length);$('miss').innerHTML='Noch nicht auf der Insel. Neue Einwohner ziehen beim nächsten Update über Nacht ein – folgst du schon auf TikTok <a class="accl" href="'+ACCURL+'" target="_blank" rel="noopener">'+esc(ACC)+'</a>?';});
 q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(hits.length-1,act+1);showS();e.preventDefault();}else if(e.key==='ArrowUp'){act=Math.max(0,act-1);showS();e.preventDefault();}else if(e.key==='Enter'){const p=hits[act<0?0:act];if(p)pick(p);}else if(e.key==='Escape')sg.hidden=true;});
 sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(hits[+b.dataset.i]);});
 function pick(p){q.value=p.name;$('qx').hidden=false;sg.hidden=true;$('miss').hidden=true;q.blur();window.scrollTo({top:0,behavior:'smooth'});select(p);}
@@ -9057,7 +9063,7 @@ function willkommenPop(fest){WKLOCK=false;if(fest!==false)try{konfetti(2600);}ca
  +'<p class="wkdank">💛 Du bist einer der ersten Spieler:innen – danke!</p><p class="cft"><a href="#" id="wkzu">Nur umschauen</a></p></div>');
  WKLOCK=true;const q=$('wkq'),H=$('wkhits');const weg=()=>{try{localStorage.setItem('mt-willkommen','1');}catch(_){}};$('wkzu').onclick=e=>{e.preventDefault();weg();WKLOCK=false;$('pg').hidden=true;};$('wkpin').onclick=e=>{e.preventDefault();WKLOCK=false;pinLoginPop('',true);};WKWEG=weg;
  const norm=t=>String(t||'').trim().toLowerCase().replace(/^@+/,'').replace(/\s+/g,'');
- const zeig=()=>{const n=norm(q.value);if(!n){H.innerHTML='';return;}const L=find(n).filter(p=>p.test||(p.gb!==SCH&&p.p&&!p.sonder)).slice(0,6);
+ const zeig=()=>{const n=norm(q.value);if(!n){H.innerHTML='';return;}const L=find(n).filter(p=>p.test||(p.gb!==SCH&&p.p&&!p.sonder)).slice(0,6);nichtDa(q.value,'willkommen',L.length);
   H.innerHTML=L.length?L.map(p=>'<button type="button" class="cbtn hot" data-wkn="'+esc(p.name)+'">🔐 '+esc(p.name)+'</button>').join(''):(n.length>=3?'<p class="wknix">Nicht gefunden. Folgst du '+esc(ACC)+' schon? Neue Bewohner ziehen am nächsten Tag ein.</p>':'');
   H.querySelectorAll('[data-wkn]').forEach(b=>b.onclick=async()=>{const p=byName.get(b.dataset.wkn.toLowerCase());if(!p)return;b.disabled=true;b.textContent='⏳ Einen Moment …';
    if(await mkBea(p.name)){WKLOCK=false;pinLoginPop(p.name,true);return;}/* schon verknüpft → ist es meiner? mit PIN anmelden */WKLOCK=false;mkClaimFrag(p,true);});};
