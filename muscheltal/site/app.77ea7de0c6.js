@@ -1568,10 +1568,15 @@ function wbBoden(c){const X=WBI.X,Y=WBI.Y,nl=nightLevel(),t=REDUCED?0:T,P=(m)=>{
  c.fillStyle='#b5e08c';c.beginPath();c.ellipse(X+WBB.x,Y+WBB.y+2,26,10,0,0,TAU);c.fill();c.strokeStyle='#e8d6a0';c.lineWidth=2.2;c.stroke();
  /* Blumen am Wegrand */
  for(let k=0;k<14;k++){const s=k%2?1:-1,y=Y+40+k*3.4,x=X+s*(6+hash(k,973)*3);c.fillStyle=['#ff8ad8','#ffd23f','#fff','#9b6bff'][k%4];c.beginPath();c.arc(x,y,.9,0,TAU);c.fill();}
- /* Schild am Anleger */
- {const sx=X+12,sy=Y+WBI.RY-14;c.fillStyle='#8a5a2b';c.fillRect(sx-.4,sy-6,.8,6);c.fillStyle='#d9b26a';c.beginPath();c.roundRect(sx-10,sy-10,20,4.6,1);c.fill();c.strokeStyle='#6b4423';c.lineWidth=.25;c.stroke();c.fillStyle='#2f5a1a';c.font='900 1.9px '+FONT;c.textAlign='center';c.fillText('🌳 WELTENBAUM',sx,sy-6.9);}
  c.restore();}
 function wbNacht(c){const nl=nightLevel();if(nl<=.4||REDUCED)return;const X=WBI.X,Y=WBI.Y,t=T;c.fillStyle='rgba(230,255,120,'+(.55*nl)+')';for(let k=0;k<10;k++){const a=t*.3+k*1.7,x=X+Math.cos(a+k)*60*hash(k,974),y=Y+Math.sin(a*1.3+k)*40*hash(k,975);c.beginPath();c.arc(x,y,.5,0,TAU);c.fill();}}
+/* 24.12.: Holzschild direkt neben dem Weltenbaum in der Inselmitte (vorher am Anleger); verdeckt Figuren dahinter (wbVorne) */
+const WBS={x:17,y:4,w:23,h:5.6};
+function wbSchild(c){const x=WBI.X+WBB.x+WBS.x,y=WBI.Y+WBB.y+WBS.y;stempel(c,'wbschild',x,y,[-14,-12,28,14],k=>{k.save();k.lineJoin='round';k.lineCap='round';k.fillStyle='rgba(40,50,10,.28)';k.beginPath();k.ellipse(1,.2,9,1.3,0,0,TAU);k.fill();
+ for(const q of[-7.2,7.2]){const g=k.createLinearGradient(q-.8,0,q+.8,0);g.addColorStop(0,'#a8713c');g.addColorStop(1,'#6b4120');k.fillStyle=g;k.strokeStyle='#3d2410';k.lineWidth=.3;k.beginPath();k.roundRect(q-.75,-10.6,1.5,10.9,.4);k.fill();k.stroke();}
+ const w=WBS.w,h=WBS.h,g=k.createLinearGradient(0,-9.8,0,-9.8+h);g.addColorStop(0,'#eec589');g.addColorStop(1,'#c18a4c');k.fillStyle=g;k.strokeStyle='#3d2410';k.lineWidth=.42;k.beginPath();k.roundRect(-w/2,-9.8,w,h,1.2);k.fill();k.stroke();k.strokeStyle='rgba(255,244,214,.7)';k.lineWidth=.25;k.beginPath();k.moveTo(-w/2+1.2,-9.2);k.lineTo(w/2-1.2,-9.2);k.stroke();k.strokeStyle='rgba(110,66,24,.35)';k.lineWidth=.18;for(const q of[-7.9,-5.3]){k.beginPath();k.moveTo(-w/2+1,q);k.quadraticCurveTo(0,q+.35,w/2-1,q-.1);k.stroke();}
+ k.save();k.translate(-8.9,-6.9);k.fillStyle='#4fb04a';k.strokeStyle='#1f5a26';k.lineWidth=.28;k.beginPath();k.moveTo(-1.5,1.5);k.quadraticCurveTo(-1.8,-1.7,1.6,-1.7);k.quadraticCurveTo(1.8,1.6,-1.5,1.5);k.fill();k.stroke();k.beginPath();k.moveTo(-1.5,1.5);k.lineTo(.6,-.7);k.stroke();k.restore();
+ k.fillStyle='#3d2410';k.textAlign='center';k.textBaseline='middle';let f=2.6;k.font='900 '+f+'px '+FONT;const b=k.measureText('WELTENBAUM').width;if(b>16.2)k.font='900 '+(f*16.2/b)+'px '+FONT;k.fillText('WELTENBAUM',1.6,-6.85);k.restore();});}
 /* Baum je Stufe (0 Samen, 1 Keimling, 2 Setzling, 3 junger Baum, 4 blühender Baum) */
 function wbBaum(c){const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,t=REDUCED?0:T,sw=Math.sin(t*1.2)*.4;c.save();
  c.fillStyle='rgba(40,30,10,.25)';c.beginPath();c.ellipse(X+2,Y+1,6+st*5,2+st*1.2,0,0,TAU);c.fill();
@@ -1587,10 +1592,10 @@ function wbBaum(c){const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=WB
  if(st>=4){for(let k=0;k<22;k++){const a=hash(k,981)*TAU,r=hash(k,982)*CR*.95;c.fillStyle=k%3?'#ff8ad8':'#ffd23f';c.beginPath();c.arc(X+Math.cos(a)*r+sw,cy+Math.sin(a)*r*.8,.8,0,TAU);c.fill();}}
  c.restore();}
 /* Baum vor der Figur, wenn sie dahinter steht */
-function wbVorne(c,x,y){const d=wbD(),st=d?d.stufe|0:0;if(st<2)return;const f=y+4.4,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,w=[0,0,9,18,26][Math.min(4,st)];if(Math.abs(x-X)<w&&f<Y&&f>Y-[0,0,26,58,84][Math.min(4,st)])wbBaum(c);}
+function wbVorne(c,x,y){{const f=y+4.4,sx=WBI.X+WBB.x+WBS.x,sy=WBI.Y+WBB.y+WBS.y;if(Math.abs(x-sx)<WBS.w/2+3&&f<sy&&f>sy-20)tintDraw(c,nightLevel(),sx-14,sy-12,sx+14,sy+2,o=>wbSchild(o));}const d=wbD(),st=d?d.stufe|0:0;if(st<2)return;const f=y+4.4,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,w=[0,0,9,18,26][Math.min(4,st)];if(Math.abs(x-X)<w&&f<Y&&f>Y-[0,0,26,58,84][Math.min(4,st)])wbBaum(c);}
 function wbWalk(x,y){const f=y+4.4;if(Math.hypot(x-WBI.X,(f-WBI.Y)/.8)>WBI.RX+30)return null;if(!wbIn(x,f,8))return null;/* 13.12.: Rand 8 statt 13 – vorher lag zwischen Steg-Ende (Küste −11) und Insel (Küste −13) eine Lücke, man kam nicht vom Steg auf die Insel */
  const d=wbD(),st=d?Math.min(4,d.stufe|0):0;if(Math.hypot(x-(WBI.X+WBB.x),(f-(WBI.Y+WBB.y))*1.6)<[3,3,3.5,5,7][st])return false;return true;}
-const wbAt=(wx,wy)=>{const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,H=[3,7,22,48,76][st],W=[7,7,9,17,25][st];return cam.z*S>2.5&&Math.abs(wx-X)<W&&wy>Y-H&&wy<Y+5;};
+const wbAt=(wx,wy)=>{const d=wbD(),st=d?Math.min(4,d.stufe|0):0,X=WBI.X+WBB.x,Y=WBI.Y+WBB.y,H=[3,7,22,48,76][st],W=[7,7,9,17,25][st];return cam.z*S>2.5&&(Math.abs(wx-X)<W&&wy>Y-H&&wy<Y+5||Math.abs(wx-X-WBS.x)<WBS.w/2&&wy>Y+WBS.y-10&&wy<Y+WBS.y+.5);};/* Schild tippen = Baum tippen */
 const wbNah=()=>WK.on&&Math.hypot(WK.x-(WBI.X+WBB.x),WK.y+4.4-(WBI.Y+WBB.y+6))<26;
 function wbTap(){if(!mitmachen('🌳','Weltenbaum'))return;if(!wbNah()){hinGehen('🌳','Der Weltenbaum','mit der Fähre zur Weltenbaum-Insel (ganz im Osten) und dort vor den Baum');return;}wbPop();}
 /* 15.12.: Beim Erkunden öffnet sich das Gieß-Fenster automatisch, sobald man vor dem Baum steht (1× pro Annäherung) */
@@ -7403,7 +7408,7 @@ function draw(){SUNT=null;BILDNR++;FEIN=0;if(REDUCED&&BAUOFFEN){BAUOFFEN=0;setTi
  if(YACHT_AN&&visR(YACHT.cx,YACHT.cy,60))sprite(c,'yacht',YACHT.cx-150,YACHT.cy-70,YACHT.cx+150,YACHT.cy+45,o=>drawYacht(o,nl,z));
  if(visR(SPL.X,SPL.Y+60,140))sprite(c,'spunter',SPL.X-SPL.PRX-30,SPL.Y-42,SPL.X+SPL.PRX+30,SPL.Y+SPL.PY+SPL.PRY+120,o=>spUnter(o));
  if(ADV.open&&visR(ADV.x,ADV.y,ADV.RW+100)){advKacheln(c);MKL(c,ADV.x-ADV.RW-10,ADV.y-ADV.RW-10,ADV.x+ADV.RW+10,ADV.y+ADV.RW+10);advLive(c);}
- if(visR(WBI.X,WBI.Y,WBI.RX+80)){if(!(MK.d&&MK.d.wb)&&Date.now()-WBT>120000)wbLaden();sprite(c,'wbboden',WBI.X-WBI.RX*1.1-14,WBI.Y-WBI.RY*1.1-14,WBI.X+WBI.RX*1.1+14,WBI.Y+WBI.RY*1.1+14,o=>wbBoden(o));MKL(c,WBI.X-WBI.RX*1.1,WBI.Y-WBI.RY*1.1,WBI.X+WBI.RX*1.1,WBI.Y+WBI.RY*1.1);schOrtZ(c);wbNacht(c);wbBaum(c);}/* Boden aus dem Zwischenspeicher, Baum + Glühwürmchen live */
+ if(visR(WBI.X,WBI.Y,WBI.RX+80)){if(!(MK.d&&MK.d.wb)&&Date.now()-WBT>120000)wbLaden();sprite(c,'wbboden',WBI.X-WBI.RX*1.1-14,WBI.Y-WBI.RY*1.1-14,WBI.X+WBI.RX*1.1+14,WBI.Y+WBI.RY*1.1+14,o=>wbBoden(o));MKL(c,WBI.X-WBI.RX*1.1,WBI.Y-WBI.RY*1.1,WBI.X+WBI.RX*1.1,WBI.Y+WBI.RY*1.1);schOrtZ(c);wbNacht(c);wbBaum(c);wbSchild(c);}/* Boden aus dem Zwischenspeicher, Baum + Glühwürmchen live */
  drawStege(c,nl,z,visR);/* Weg-Linie auch auf den Anlegern sichtbar */if(WK.on&&MK.hin&&typeof MKLINE==='function')for(const g of STEGE){if(!g.v.open)continue;const P=[g.pt(-3,-g.hw),g.pt(-3,g.hw),g.pt(g.L+1,-g.hw),g.pt(g.L+1,g.hw)];MKLINE(c,{x0:Math.min(...P.map(q=>q[0])),y0:Math.min(...P.map(q=>q[1])),x1:Math.max(...P.map(q=>q[0])),y1:Math.max(...P.map(q=>q[1]))});}try{bootZeichnen(c);}catch(e){}drawNeueOrte(c,nl,z,visR);if(visR(SPL.X,SPL.Y-10,130))spDraw(c);MKL(c,SPL.X-SPL.PRX,SPL.Y,SPL.X+SPL.PRX,SPL.Y+SPL.PY+SPL.PRY);/* 24.12.: auch neben der Eingangshalle, bis zum hinteren Rand des Vorplatzes (Übergang zum Angelsteg) */for(const s of[-1,1])MKL(c,SPL.X+(s<0?-SPL.PRX:33),SPL.Y+SPL.PY-SPL.PRY,SPL.X+(s<0?-33:SPL.PRX),SPL.Y);if(sel&&sel.gb===SPG&&!(WK.on&&WK.me===sel)&&visR(SPL.X,SPL.Y,130)){/* gesuchte Bewohner von Sunken Pearl stehen auf dem Vorplatz */const sp=standSpot(sel);c.save();c.translate(SPL.X,SPL.Y);ksFigur(c,sel,sp.x-SPL.X,sp.y-SPL.Y,null,.4,SPL.X,SPL.Y);c.restore();}
   if(KOKV.open&&visR(GYM.x,(GYM.cy+GYM.y0)/2,140))sprite(c,'gym',GYM.x-GYM.W-14,GYM.cy-GYM.H-40,GYM.x+GYM.W+14,GYM.y0+14,o=>drawGym(o,nl));MKL(c,GYM.x-GYM.W,GYM.cy-GYM.H,GYM.x+GYM.W,GYM.y0+14);
  polarDraw(c,T,z,vis);/* nach allen Orten: sonst verdeckt z. B. der Gym-Boden die Figur */
