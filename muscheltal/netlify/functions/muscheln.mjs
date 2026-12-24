@@ -209,6 +209,11 @@ async function erfFuer(store, name, id) {
 // Erfolg an jemand anderen vergeben und beim nächsten Besuch melden
 // 🧭 23.12.: Weltenbummler – einmal gezählte Hütten bleiben gezählt, auch wenn jemand umzieht oder auszieht (x/bummlerw/<Name>/<Bewohner>). Beim ersten Mal: bisherige Hütten übernehmen, x/bummlerb = Ausgleich bis zur schon erreichten Stufe
 const BUMMLER_ST = [[3, "BUMMLER1"], [10, "BUMMLER2"], [25, "BUMMLER3"], [50, "BUMMLER4"], [100, "BUMMLER5"]];
+/* 🏘️ 24.12.: Nachbar-Check für alle – eingetragene Gruppe, sonst die Hütten links und rechts (Liste vom Browser, der die Karte kennt; geprüft: Bewohner derselben Insel, höchstens 2) */
+function checkNachbarn(nm, nb) {
+  const g = NACHBAR_GRUPPEN.find(q => q.includes(nm)); if (g && g.length > 1) return g.filter(x => x !== nm);
+  return [...new Set((Array.isArray(nb) ? nb : []).slice(0, 2).map(x => String(x).toLowerCase().replace(/^@/, "")))].filter(x => x !== nm && BEWOHNER.has(x) && INSEL[x] != null && INSEL[x] === INSEL[nm]);
+}
 async function bummlerN(store, nm, W) {
   const pre = "x/bummlerw/" + nm + "/", bk = "x/bummlerb/" + nm, weg = x => x && INSEL[x] != null && INSEL[nm] != null && INSEL[x] !== INSEL[nm];
   if (!W) W = new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))));
@@ -1633,13 +1638,13 @@ const antwort = async (req) => {
     await store.set(k, an); await store.set("x/klopfan/" + an + "/" + Date.now() + "-" + nm, "1");
     const verschieden = new Set(); for (const kk of await liste(store, "x/klopft/" + nm + "/")) verschieden.add(await store.get(kk));
     const kn = verschieden.size >= 20 && (await erfGib("KLOPF")) ? ["KLOPF"] : [];
-    try { const gr = NACHBAR_GRUPPEN.find(g => g.map(x => String(x).toLowerCase()).includes(nm)); if (gr) { const ander = gr.map(x => String(x).toLowerCase()).filter(x => x !== nm); if (ander.length && ander.every(x => verschieden.has(x)) && (await erfGib("NACHBARCHECK"))) kn.push("NACHBARCHECK"); } } catch (e) {}
-    const erfNeu = []; try {// 22.12.: Begrüßungskomitee, Gute Nachbarschaft, Weltenbummler
+    try { const ander = checkNachbarn(nm, d.nb); if (ander.length && ander.every(x => verschieden.has(x)) && (await erfGib("NACHBARCHECK"))) kn.push("NACHBARCHECK"); } catch (e) {}
+    const erfNeu = [...kn]; try {// 22.12.: Begrüßungskomitee, Gute Nachbarschaft, Weltenbummler
       if (istNeu(an)) { await store.set("x/gruss/" + an + "/" + nm, String(Date.now())); if (await erfFuer(store, nm, "BEGRUESS")) erfNeu.push("BEGRUESS"); }
       if (NACHBAR_GRUPPEN.some(g => g.includes(nm) && g.includes(an)) && await store.get("x/klopft/" + an + "/" + heute + "/" + nm)) { if (await erfFuer(store, nm, "GUTNACHBAR")) erfNeu.push("GUTNACHBAR"); await erfMeld(store, an, "GUTNACHBAR"); }
       if (INSEL[nm] != null && INSEL[an] != null && INSEL[an] !== INSEL[nm]) { const n = await bummlerN(store, nm, verschieden); for (const [z, id] of BUMMLER_ST) if (n >= z && await erfFuer(store, nm, id)) erfNeu.push(id); }
     } catch (e) {}
-    return json({ ok: true, neu: kn, erfNeu, begruesst: istNeu(an) });
+    return json({ ok: true, neu: [], erfNeu, begruesst: istNeu(an) });/* 24.12.: auch Klopf-Erfolge mit Pop-up statt nur kurzer Meldung */
   }
   // 💎 Premium-Shop einmal entsperrt → für immer offen
   if (act === "premium") { await store.set("x/premium/" + nm, String(Date.now())); return json({ ok: true }); }
@@ -1778,7 +1783,7 @@ const antwort = async (req) => {
       PETRI: async () => { const B = await buch(store, nm); return { n: ANGELSTELLEN.filter(i => B.some(e => e.art === "angeln" && e.id.startsWith(heute + "-" + i + "_"))).length, z: ANGELSTELLEN.length }; },
       TORTENFAN: async () => new Set((await liste(store, "x/gebacken/" + nm + "/")).map(k => k.split("-").pop())).size,
       LABORRATTE: async () => { const T = await arten("x/fday/"); let n = 0, t = T.has(heute) ? heute : gestern(heute); while (T.has(t) && n < 400) { n++; t = gestern(t); } return n; },
-      NACHBARCHECK: async () => { const g = NACHBAR_GRUPPEN.find(q => q.map(x => String(x).toLowerCase()).includes(nm)); if (!g) return null; return von(g.map(x => String(x).toLowerCase()).filter(x => x !== nm), new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))))); },
+      NACHBARCHECK: async () => { const g = checkNachbarn(nm, d.nb); if (!g.length) return null; return von(g, new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))))); },
       KLOPF: async () => new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k)))).size,
       EVENTPROFI: async () => von(EVENTPROFI_ST, await arten("x/sticker/")), WETTERNERD: async () => von(["sonne", "regen", "sturm", "gewitter"], await arten("x/wetter/")),
       ALLROUNDER: async () => ({ n: await viele("x/spielt/" + nm + "/"), z: Object.keys(SPIELE).length }), STURM: () => viele("x/treibgut/" + nm + "/" + heute + "/"),
