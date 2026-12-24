@@ -1,0 +1,112 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Das Haus über Nacht",
+ "notes": "24.12.: skurriler Kurzfilm, trocken erzählt; ohne Musik, mit Huss-Sound des Nutzers; echte Bewohnernamen auf Bauliste und Schildern.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.745,
+   "lines": [
+    {
+     "tag": "",
+     "id": "L1",
+     "text": "Auf dieser Insel steht jeden Morgen ein neues Haus. Mit jemandem drin."
+    },
+    {
+     "tag": "",
+     "id": "L2",
+     "text": "Keiner hat was gehört. Keiner hat was gesehen."
+    },
+    {
+     "tag": "",
+     "id": "L3",
+     "text": "Gestern stand hier noch mein Gartenstuhl. Heute wohnt hier Uwe."
+    },
+    {
+     "tag": "",
+     "id": "L4",
+     "text": "Uwe sagt, er wohnt schon immer hier. Uwe hat noch das Preisschild dran."
+    },
+    {
+     "tag": "",
+     "id": "L5",
+     "text": "Ein Haus kam mal falsch rum. Familie Krause sagt, man gewöhnt sich dran."
+    },
+    {
+     "tag": "",
+     "id": "L6",
+     "text": "Oma grüßt jetzt jeden Busch. Könnte ja morgen ein Nachbar sein."
+    },
+    {
+     "tag": "",
+     "id": "L7",
+     "text": "Der Postbote hat gekündigt. Am nächsten Morgen wurde er geliefert."
+    },
+    {
+     "tag": "",
+     "id": "L8",
+     "text": "Aber wer macht das? Also blieb ich nachts wach. Als Busch."
+    },
+    {
+     "tag": "",
+     "id": "L9",
+     "text": "Oma hat mich gegrüßt."
+    },
+    {
+     "tag": "",
+     "id": "L10",
+     "text": "Drei Uhr nachts. Der Sand geht auf. Und da kommen sie. Capybaras! Mit Helm!"
+    },
+    {
+     "tag": "",
+     "id": "L11",
+     "text": "Hundert Stück. Kein Wort. Nur Mandarinen."
+    },
+    {
+     "tag": "",
+     "id": "L12",
+     "text": "Der Chef hat eine Liste. Lauter Namen. Alles Leute, die gerade am Handy sitzen."
+    },
+    {
+     "tag": "",
+     "id": "L13",
+     "text": "Ganz unten ist noch eine Zeile frei. Er guckt auf die Liste. Er guckt auf mich. Dann guckt er zu DIR."
+    },
+    {
+     "tag": "",
+     "id": "L14",
+     "text": "Dein Haus steht schon. Das Licht ist an. Uwe hat Kuchen gebacken."
+    },
+    {
+     "tag": "",
+     "id": "L15",
+     "text": "Folg mir und schreib „Hütte“ in die Kommentare! Dann bauen sie deins, auf muscheltal.de."
+    },
+    {
+     "tag": "",
+     "id": "L16",
+     "text": "Und schlaf lieber im Pyjama. Die klopfen nicht an."
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

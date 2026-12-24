@@ -1,0 +1,1315 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0,
+   "end": 1.27,
+   "text": "GEORG, LAUF!",
+   "words": [
+    {
+     "display": "GEORG,",
+     "text": "GEORG,",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.66
+    },
+    {
+     "display": "LAUF!",
+     "text": "LAUF!",
+     "group": 0,
+     "start": 0.66,
+     "end": 1.27
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 2.29,
+   "end": 7.69,
+   "text": "Georg wollte einen Döner aufs Dach. ZACK, da liegt er! Echt! Schau nach auf muscheltal.de!",
+   "words": [
+    {
+     "display": "Georg",
+     "text": "Georg",
+     "group": 0,
+     "start": 2.29,
+     "end": 2.53
+    },
+    {
+     "display": "wollte",
+     "text": "wollte",
+     "group": 0,
+     "start": 2.53,
+     "end": 2.83
+    },
+    {
+     "display": "einen",
+     "text": "einen",
+     "group": 0,
+     "start": 2.83,
+     "end": 3.07
+    },
+    {
+     "display": "Döner",
+     "text": "Döner",
+     "group": 0,
+     "start": 3.07,
+     "end": 3.47
+    },
+    {
+     "display": "aufs",
+     "text": "aufs",
+     "group": 0,
+     "start": 3.47,
+     "end": 3.71
+    },
+    {
+     "display": "Dach.",
+     "text": "Dach.",
+     "group": 0,
+     "start": 3.71,
+     "end": 4.11
+    },
+    {
+     "display": "ZACK,",
+     "text": "ZACK,",
+     "group": 0,
+     "start": 4.11,
+     "end": 4.47
+    },
+    {
+     "display": "da",
+     "text": "da",
+     "group": 0,
+     "start": 4.47,
+     "end": 4.55
+    },
+    {
+     "display": "liegt",
+     "text": "liegt",
+     "group": 0,
+     "start": 4.55,
+     "end": 4.75
+    },
+    {
+     "display": "er!",
+     "text": "er!",
+     "group": 0,
+     "start": 4.75,
+     "end": 5.25
+    },
+    {
+     "display": "Echt!",
+     "text": "Echt!",
+     "group": 0,
+     "start": 5.25,
+     "end": 5.81
+    },
+    {
+     "display": "Schau",
+     "text": "Schau",
+     "group": 0,
+     "start": 5.81,
+     "end": 5.95
+    },
+    {
+     "display": "nach",
+     "text": "nach",
+     "group": 0,
+     "start": 5.95,
+     "end": 6.13
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 6.13,
+     "end": 6.45
+    },
+    {
+     "display": "muscheltal.de!",
+     "text": "muscheltal.de!",
+     "group": 0,
+     "start": 6.45,
+     "end": 7.69
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 7.85,
+   "end": 12.63,
+   "text": "Heute ist Tag VIER, es ist Heiligabend, und es hagelt Wünsche!",
+   "words": [
+    {
+     "display": "Heute",
+     "text": "Heute",
+     "group": 0,
+     "start": 7.85,
+     "end": 8.11
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 8.11,
+     "end": 8.33
+    },
+    {
+     "display": "Tag",
+     "text": "Tag",
+     "group": 0,
+     "start": 8.33,
+     "end": 8.84
+    },
+    {
+     "display": "VIER,",
+     "text": "VIER,",
+     "group": 0,
+     "start": 8.84,
+     "end": 9.45
+    },
+    {
+     "display": "es",
+     "text": "es",
+     "group": 0,
+     "start": 9.45,
+     "end": 9.53
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 9.53,
+     "end": 9.67
+    },
+    {
+     "display": "Heiligabend,",
+     "text": "Heiligabend,",
+     "group": 0,
+     "start": 9.67,
+     "end": 10.75
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 10.75,
+     "end": 10.85
+    },
+    {
+     "display": "es",
+     "text": "es",
+     "group": 0,
+     "start": 10.85,
+     "end": 11.27
+    },
+    {
+     "display": "hagelt",
+     "text": "hagelt",
+     "group": 0,
+     "start": 11.27,
+     "end": 11.97
+    },
+    {
+     "display": "Wünsche!",
+     "text": "Wünsche!",
+     "group": 0,
+     "start": 11.97,
+     "end": 12.63
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 12.85,
+   "end": 16.3,
+   "text": "Emsi will ins Matcha Café? ZACK! Emsi übernimmt die LEITUNG!",
+   "words": [
+    {
+     "display": "Emsi",
+     "text": "Emsi",
+     "group": 0,
+     "start": 12.85,
+     "end": 13.21
+    },
+    {
+     "display": "will",
+     "text": "will",
+     "group": 0,
+     "start": 13.21,
+     "end": 13.31
+    },
+    {
+     "display": "ins",
+     "text": "ins",
+     "group": 0,
+     "start": 13.31,
+     "end": 13.47
+    },
+    {
+     "display": "Matcha",
+     "text": "Matcha",
+     "group": 0,
+     "start": 13.47,
+     "end": 13.81
+    },
+    {
+     "display": "Café?",
+     "text": "Café?",
+     "group": 0,
+     "start": 13.81,
+     "end": 14.41
+    },
+    {
+     "display": "ZACK!",
+     "text": "ZACK!",
+     "group": 0,
+     "start": 14.41,
+     "end": 14.87
+    },
+    {
+     "display": "Emsi",
+     "text": "Emsi",
+     "group": 0,
+     "start": 14.87,
+     "end": 15.17
+    },
+    {
+     "display": "übernimmt",
+     "text": "übernimmt",
+     "group": 0,
+     "start": 15.17,
+     "end": 15.45
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 15.45,
+     "end": 15.59
+    },
+    {
+     "display": "LEITUNG!",
+     "text": "LEITUNG!",
+     "group": 0,
+     "start": 15.59,
+     "end": 16.3
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "start": 16.54,
+   "end": 19.12,
+   "text": "Basti will in die Bizeps-Bucht? ZACK! Neu im TEAM!",
+   "words": [
+    {
+     "display": "Basti",
+     "text": "Basti",
+     "group": 0,
+     "start": 16.54,
+     "end": 16.82
+    },
+    {
+     "display": "will",
+     "text": "will",
+     "group": 0,
+     "start": 16.82,
+     "end": 17.0
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 17.0,
+     "end": 17.12
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 17.12,
+     "end": 17.24
+    },
+    {
+     "display": "Bizeps-Bucht?",
+     "text": "Bizeps-Bucht?",
+     "group": 0,
+     "start": 17.24,
+     "end": 18.12
+    },
+    {
+     "display": "ZACK!",
+     "text": "ZACK!",
+     "group": 0,
+     "start": 18.12,
+     "end": 18.48
+    },
+    {
+     "display": "Neu",
+     "text": "Neu",
+     "group": 0,
+     "start": 18.48,
+     "end": 18.7
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 18.7,
+     "end": 18.8
+    },
+    {
+     "display": "TEAM!",
+     "text": "TEAM!",
+     "group": 0,
+     "start": 18.8,
+     "end": 19.12
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "start": 19.36,
+   "end": 21.89,
+   "text": "Und Buddiesmum übernimmt den Salon Föhn & Flut!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 19.36,
+     "end": 19.48
+    },
+    {
+     "display": "Buddiesmum",
+     "text": "Buddiesmum",
+     "group": 0,
+     "start": 19.48,
+     "end": 20.08
+    },
+    {
+     "display": "übernimmt",
+     "text": "übernimmt",
+     "group": 0,
+     "start": 20.08,
+     "end": 20.48
+    },
+    {
+     "display": "den",
+     "text": "den",
+     "group": 0,
+     "start": 20.48,
+     "end": 20.58
+    },
+    {
+     "display": "Salon",
+     "text": "Salon",
+     "group": 0,
+     "start": 20.58,
+     "end": 20.92
+    },
+    {
+     "display": "Föhn",
+     "text": "Föhn",
+     "group": 0,
+     "start": 20.92,
+     "end": 21.38
+    },
+    {
+     "display": "&",
+     "text": "&",
+     "group": 0,
+     "start": 21.38,
+     "end": 21.38
+    },
+    {
+     "display": "Flut!",
+     "text": "Flut!",
+     "group": 0,
+     "start": 21.38,
+     "end": 21.89
+    }
+   ]
+  },
+  {
+   "id": "L8b",
+   "start": 22.15,
+   "end": 25.77,
+   "text": "Loggt euch auf muscheltal.de ein, dann seht ihr euren neuen JOB!",
+   "words": [
+    {
+     "display": "Loggt",
+     "text": "Loggt",
+     "group": 0,
+     "start": 22.15,
+     "end": 22.15
+    },
+    {
+     "display": "euch",
+     "text": "euch",
+     "group": 0,
+     "start": 22.15,
+     "end": 22.15
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 22.15,
+     "end": 22.37
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 22.37,
+     "end": 23.502
+    },
+    {
+     "display": "ein,",
+     "text": "ein,",
+     "group": 0,
+     "start": 23.502,
+     "end": 23.749
+    },
+    {
+     "display": "dann",
+     "text": "dann",
+     "group": 0,
+     "start": 23.749,
+     "end": 24.077
+    },
+    {
+     "display": "seht",
+     "text": "seht",
+     "group": 0,
+     "start": 24.077,
+     "end": 24.406
+    },
+    {
+     "display": "ihr",
+     "text": "ihr",
+     "group": 0,
+     "start": 24.406,
+     "end": 24.652
+    },
+    {
+     "display": "euren",
+     "text": "euren",
+     "group": 0,
+     "start": 24.652,
+     "end": 25.063
+    },
+    {
+     "display": "neuen",
+     "text": "neuen",
+     "group": 0,
+     "start": 25.063,
+     "end": 25.474
+    },
+    {
+     "display": "JOB!",
+     "text": "JOB!",
+     "group": 0,
+     "start": 25.474,
+     "end": 25.77
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "start": 26.03,
+   "end": 32.84,
+   "text": "Und jetzt ab nach Winter-Herz! Die Fahrt dahin ist KOSTENLOS! Schlittschuh laufen, Karussell fahren, rodeln!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 26.03,
+     "end": 26.17
+    },
+    {
+     "display": "jetzt",
+     "text": "jetzt",
+     "group": 0,
+     "start": 26.17,
+     "end": 26.35
+    },
+    {
+     "display": "ab",
+     "text": "ab",
+     "group": 0,
+     "start": 26.35,
+     "end": 26.71
+    },
+    {
+     "display": "nach",
+     "text": "nach",
+     "group": 0,
+     "start": 26.71,
+     "end": 26.97
+    },
+    {
+     "display": "Winter-Herz!",
+     "text": "Winter-Herz!",
+     "group": 0,
+     "start": 26.97,
+     "end": 28.21
+    },
+    {
+     "display": "Die",
+     "text": "Die",
+     "group": 0,
+     "start": 28.21,
+     "end": 28.31
+    },
+    {
+     "display": "Fahrt",
+     "text": "Fahrt",
+     "group": 0,
+     "start": 28.31,
+     "end": 28.65
+    },
+    {
+     "display": "dahin",
+     "text": "dahin",
+     "group": 0,
+     "start": 28.65,
+     "end": 28.93
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 28.93,
+     "end": 29.13
+    },
+    {
+     "display": "KOSTENLOS!",
+     "text": "KOSTENLOS!",
+     "group": 0,
+     "start": 29.13,
+     "end": 30.49
+    },
+    {
+     "display": "Schlittschuh",
+     "text": "Schlittschuh",
+     "group": 0,
+     "start": 30.49,
+     "end": 30.83
+    },
+    {
+     "display": "laufen,",
+     "text": "laufen,",
+     "group": 0,
+     "start": 30.83,
+     "end": 31.25
+    },
+    {
+     "display": "Karussell",
+     "text": "Karussell",
+     "group": 0,
+     "start": 31.25,
+     "end": 31.69
+    },
+    {
+     "display": "fahren,",
+     "text": "fahren,",
+     "group": 0,
+     "start": 31.69,
+     "end": 32.17
+    },
+    {
+     "display": "rodeln!",
+     "text": "rodeln!",
+     "group": 0,
+     "start": 32.17,
+     "end": 32.84
+    }
+   ]
+  },
+  {
+   "id": "L9b",
+   "start": 33.02,
+   "end": 36.61,
+   "text": "Und irgendwo dort versteckt sich ein GEHEIMER Erfolg …",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 33.02,
+     "end": 33.16
+    },
+    {
+     "display": "irgendwo",
+     "text": "irgendwo",
+     "group": 0,
+     "start": 33.16,
+     "end": 33.54
+    },
+    {
+     "display": "dort",
+     "text": "dort",
+     "group": 0,
+     "start": 33.54,
+     "end": 34.02
+    },
+    {
+     "display": "versteckt",
+     "text": "versteckt",
+     "group": 0,
+     "start": 34.02,
+     "end": 34.68
+    },
+    {
+     "display": "sich",
+     "text": "sich",
+     "group": 0,
+     "start": 34.68,
+     "end": 34.82
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 34.82,
+     "end": 35.14
+    },
+    {
+     "display": "GEHEIMER",
+     "text": "GEHEIMER",
+     "group": 0,
+     "start": 35.14,
+     "end": 36.0
+    },
+    {
+     "display": "Erfolg",
+     "text": "Erfolg",
+     "group": 0,
+     "start": 36.0,
+     "end": 36.56
+    },
+    {
+     "display": "…",
+     "text": "…",
+     "group": 0,
+     "start": 36.56,
+     "end": 36.61
+    }
+   ]
+  },
+  {
+   "id": "LH",
+   "start": 36.86,
+   "end": 42.74,
+   "text": "Und nur HEUTE, an Heiligabend: Einloggen, und du bekommst einen besonderen Erfolg! Morgen ist er weg!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 36.86,
+     "end": 37.04
+    },
+    {
+     "display": "nur",
+     "text": "nur",
+     "group": 0,
+     "start": 37.04,
+     "end": 37.26
+    },
+    {
+     "display": "HEUTE,",
+     "text": "HEUTE,",
+     "group": 0,
+     "start": 37.26,
+     "end": 37.98
+    },
+    {
+     "display": "an",
+     "text": "an",
+     "group": 0,
+     "start": 37.98,
+     "end": 38.08
+    },
+    {
+     "display": "Heiligabend:",
+     "text": "Heiligabend:",
+     "group": 0,
+     "start": 38.08,
+     "end": 39.0
+    },
+    {
+     "display": "Einloggen,",
+     "text": "Einloggen,",
+     "group": 0,
+     "start": 39.0,
+     "end": 39.62
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 39.62,
+     "end": 39.64
+    },
+    {
+     "display": "du",
+     "text": "du",
+     "group": 0,
+     "start": 39.64,
+     "end": 39.72
+    },
+    {
+     "display": "bekommst",
+     "text": "bekommst",
+     "group": 0,
+     "start": 39.72,
+     "end": 40.12
+    },
+    {
+     "display": "einen",
+     "text": "einen",
+     "group": 0,
+     "start": 40.12,
+     "end": 40.28
+    },
+    {
+     "display": "besonderen",
+     "text": "besonderen",
+     "group": 0,
+     "start": 40.28,
+     "end": 41.0
+    },
+    {
+     "display": "Erfolg!",
+     "text": "Erfolg!",
+     "group": 0,
+     "start": 41.0,
+     "end": 41.82
+    },
+    {
+     "display": "Morgen",
+     "text": "Morgen",
+     "group": 0,
+     "start": 41.82,
+     "end": 42.14
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 42.14,
+     "end": 42.36
+    },
+    {
+     "display": "er",
+     "text": "er",
+     "group": 0,
+     "start": 42.36,
+     "end": 42.44
+    },
+    {
+     "display": "weg!",
+     "text": "weg!",
+     "group": 0,
+     "start": 42.44,
+     "end": 42.74
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "start": 43.02,
+   "end": 48.28,
+   "text": "Moment! Da liegt noch ein Geschenk. Für DICH! Der Geheimcode: WEIHNACHT26!",
+   "words": [
+    {
+     "display": "Moment!",
+     "text": "Moment!",
+     "group": 0,
+     "start": 43.02,
+     "end": 43.6
+    },
+    {
+     "display": "Da",
+     "text": "Da",
+     "group": 0,
+     "start": 43.6,
+     "end": 43.76
+    },
+    {
+     "display": "liegt",
+     "text": "liegt",
+     "group": 0,
+     "start": 43.76,
+     "end": 43.86
+    },
+    {
+     "display": "noch",
+     "text": "noch",
+     "group": 0,
+     "start": 43.86,
+     "end": 44.06
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 44.06,
+     "end": 44.14
+    },
+    {
+     "display": "Geschenk.",
+     "text": "Geschenk.",
+     "group": 0,
+     "start": 44.14,
+     "end": 44.66
+    },
+    {
+     "display": "Für",
+     "text": "Für",
+     "group": 0,
+     "start": 44.66,
+     "end": 44.8
+    },
+    {
+     "display": "DICH!",
+     "text": "DICH!",
+     "group": 0,
+     "start": 44.8,
+     "end": 45.52
+    },
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 45.52,
+     "end": 45.58
+    },
+    {
+     "display": "Geheimcode:",
+     "text": "Geheimcode:",
+     "group": 0,
+     "start": 45.58,
+     "end": 47.0
+    },
+    {
+     "display": "WEIHNACHT26!",
+     "text": "WEIHNACHT26!",
+     "group": 0,
+     "start": 47.0,
+     "end": 48.28
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "start": 48.53,
+   "end": 54.61,
+   "text": "Auf muscheltal.de tippst du auf deine Muschel-Taler, scrollst ganz nach unten, Code eingeben, und die Überraschung gehört dir!",
+   "words": [
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 48.53,
+     "end": 48.69
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 48.69,
+     "end": 49.51
+    },
+    {
+     "display": "tippst",
+     "text": "tippst",
+     "group": 0,
+     "start": 49.51,
+     "end": 49.85
+    },
+    {
+     "display": "du",
+     "text": "du",
+     "group": 0,
+     "start": 49.85,
+     "end": 49.93
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 49.93,
+     "end": 50.01
+    },
+    {
+     "display": "deine",
+     "text": "deine",
+     "group": 0,
+     "start": 50.01,
+     "end": 50.13
+    },
+    {
+     "display": "Muschel-Taler,",
+     "text": "Muschel-Taler,",
+     "group": 0,
+     "start": 50.13,
+     "end": 50.83
+    },
+    {
+     "display": "scrollst",
+     "text": "scrollst",
+     "group": 0,
+     "start": 50.83,
+     "end": 51.29
+    },
+    {
+     "display": "ganz",
+     "text": "ganz",
+     "group": 0,
+     "start": 51.29,
+     "end": 51.41
+    },
+    {
+     "display": "nach",
+     "text": "nach",
+     "group": 0,
+     "start": 51.41,
+     "end": 51.65
+    },
+    {
+     "display": "unten,",
+     "text": "unten,",
+     "group": 0,
+     "start": 51.65,
+     "end": 52.29
+    },
+    {
+     "display": "Code",
+     "text": "Code",
+     "group": 0,
+     "start": 52.29,
+     "end": 52.47
+    },
+    {
+     "display": "eingeben,",
+     "text": "eingeben,",
+     "group": 0,
+     "start": 52.47,
+     "end": 53.25
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 53.25,
+     "end": 53.29
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 53.29,
+     "end": 53.41
+    },
+    {
+     "display": "Überraschung",
+     "text": "Überraschung",
+     "group": 0,
+     "start": 53.41,
+     "end": 53.93
+    },
+    {
+     "display": "gehört",
+     "text": "gehört",
+     "group": 0,
+     "start": 53.93,
+     "end": 54.21
+    },
+    {
+     "display": "dir!",
+     "text": "dir!",
+     "group": 0,
+     "start": 54.21,
+     "end": 54.61
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "start": 54.86,
+   "end": 59.39,
+   "text": "Und was wünschst DU dir? Schreib es JETZT in die Kommentare, und dein Wunsch wird erfüllt!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 54.86,
+     "end": 55.0
+    },
+    {
+     "display": "was",
+     "text": "was",
+     "group": 0,
+     "start": 55.0,
+     "end": 55.14
+    },
+    {
+     "display": "wünschst",
+     "text": "wünschst",
+     "group": 0,
+     "start": 55.14,
+     "end": 55.54
+    },
+    {
+     "display": "DU",
+     "text": "DU",
+     "group": 0,
+     "start": 55.54,
+     "end": 55.68
+    },
+    {
+     "display": "dir?",
+     "text": "dir?",
+     "group": 0,
+     "start": 55.68,
+     "end": 56.06
+    },
+    {
+     "display": "Schreib",
+     "text": "Schreib",
+     "group": 0,
+     "start": 56.06,
+     "end": 56.28
+    },
+    {
+     "display": "es",
+     "text": "es",
+     "group": 0,
+     "start": 56.28,
+     "end": 56.42
+    },
+    {
+     "display": "JETZT",
+     "text": "JETZT",
+     "group": 0,
+     "start": 56.42,
+     "end": 56.82
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 56.82,
+     "end": 56.88
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 56.88,
+     "end": 56.96
+    },
+    {
+     "display": "Kommentare,",
+     "text": "Kommentare,",
+     "group": 0,
+     "start": 56.96,
+     "end": 57.72
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 57.72,
+     "end": 57.78
+    },
+    {
+     "display": "dein",
+     "text": "dein",
+     "group": 0,
+     "start": 57.78,
+     "end": 58.0
+    },
+    {
+     "display": "Wunsch",
+     "text": "Wunsch",
+     "group": 0,
+     "start": 58.0,
+     "end": 58.54
+    },
+    {
+     "display": "wird",
+     "text": "wird",
+     "group": 0,
+     "start": 58.54,
+     "end": 58.86
+    },
+    {
+     "display": "erfüllt!",
+     "text": "erfüllt!",
+     "group": 0,
+     "start": 58.86,
+     "end": 59.39
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "start": 59.55,
+   "end": 64.43,
+   "text": "Folgt mir, zieh ein, und spiel mit auf muscheltal.de! Frohe Weihnachten!",
+   "words": [
+    {
+     "display": "Folgt",
+     "text": "Folgt",
+     "group": 0,
+     "start": 59.55,
+     "end": 59.89
+    },
+    {
+     "display": "mir,",
+     "text": "mir,",
+     "group": 0,
+     "start": 59.89,
+     "end": 60.29
+    },
+    {
+     "display": "zieh",
+     "text": "zieh",
+     "group": 0,
+     "start": 60.29,
+     "end": 60.55
+    },
+    {
+     "display": "ein,",
+     "text": "ein,",
+     "group": 0,
+     "start": 60.55,
+     "end": 60.71
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 60.71,
+     "end": 61.05
+    },
+    {
+     "display": "spiel",
+     "text": "spiel",
+     "group": 0,
+     "start": 61.05,
+     "end": 61.35
+    },
+    {
+     "display": "mit",
+     "text": "mit",
+     "group": 0,
+     "start": 61.35,
+     "end": 61.49
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 61.49,
+     "end": 61.83
+    },
+    {
+     "display": "muscheltal.de!",
+     "text": "muscheltal.de!",
+     "group": 0,
+     "start": 61.83,
+     "end": 63.31
+    },
+    {
+     "display": "Frohe",
+     "text": "Frohe",
+     "group": 0,
+     "start": 63.31,
+     "end": 63.69
+    },
+    {
+     "display": "Weihnachten!",
+     "text": "Weihnachten!",
+     "group": 0,
+     "start": 63.69,
+     "end": 64.43
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "start": 64.73,
+   "end": 68.35,
+   "text": "Äh, Leute? WER hat sich die RIESEN-PIZZA gewünscht?!",
+   "words": [
+    {
+     "display": "Äh,",
+     "text": "Äh,",
+     "group": 0,
+     "start": 64.73,
+     "end": 65.37
+    },
+    {
+     "display": "Leute?",
+     "text": "Leute?",
+     "group": 0,
+     "start": 65.37,
+     "end": 66.11
+    },
+    {
+     "display": "WER",
+     "text": "WER",
+     "group": 0,
+     "start": 66.11,
+     "end": 66.37
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 66.37,
+     "end": 66.61
+    },
+    {
+     "display": "sich",
+     "text": "sich",
+     "group": 0,
+     "start": 66.61,
+     "end": 66.77
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 66.77,
+     "end": 66.95
+    },
+    {
+     "display": "RIESEN-PIZZA",
+     "text": "RIESEN-PIZZA",
+     "group": 0,
+     "start": 66.95,
+     "end": 67.71
+    },
+    {
+     "display": "gewünscht?!",
+     "text": "gewünscht?!",
+     "group": 0,
+     "start": 67.71,
+     "end": 68.35
+    }
+   ]
+  }
+ ],
+ "duration": 68.9
+}

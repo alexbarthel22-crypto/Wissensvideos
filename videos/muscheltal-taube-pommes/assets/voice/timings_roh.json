@@ -1,0 +1,661 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0,
+   "end": 1.06,
+   "text": "MIEEEEETE!",
+   "words": [
+    {
+     "display": "MIEEEEETE!",
+     "text": "MIEEEEETE!",
+     "group": 0,
+     "start": 0.0,
+     "end": 1.06
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 1.16,
+   "end": 2.92,
+   "text": "Das ist Günther. Mein Vermieter.",
+   "words": [
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 1.16,
+     "end": 1.3
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 1.3,
+     "end": 1.44
+    },
+    {
+     "display": "Günther.",
+     "text": "Günther.",
+     "group": 0,
+     "start": 1.44,
+     "end": 2.16
+    },
+    {
+     "display": "Mein",
+     "text": "Mein",
+     "group": 0,
+     "start": 2.16,
+     "end": 2.36
+    },
+    {
+     "display": "Vermieter.",
+     "text": "Vermieter.",
+     "group": 0,
+     "start": 2.36,
+     "end": 2.92
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 3.14,
+   "end": 7.54,
+   "text": "Günther nimmt kein Geld. Günther nimmt nur Pommes. Ich schulde ihm vierhundert.",
+   "words": [
+    {
+     "display": "Günther",
+     "text": "Günther",
+     "group": 0,
+     "start": 3.14,
+     "end": 3.46
+    },
+    {
+     "display": "nimmt",
+     "text": "nimmt",
+     "group": 0,
+     "start": 3.46,
+     "end": 3.6
+    },
+    {
+     "display": "kein",
+     "text": "kein",
+     "group": 0,
+     "start": 3.6,
+     "end": 3.86
+    },
+    {
+     "display": "Geld.",
+     "text": "Geld.",
+     "group": 0,
+     "start": 3.86,
+     "end": 4.5
+    },
+    {
+     "display": "Günther",
+     "text": "Günther",
+     "group": 0,
+     "start": 4.5,
+     "end": 4.82
+    },
+    {
+     "display": "nimmt",
+     "text": "nimmt",
+     "group": 0,
+     "start": 4.82,
+     "end": 4.98
+    },
+    {
+     "display": "nur",
+     "text": "nur",
+     "group": 0,
+     "start": 4.98,
+     "end": 5.14
+    },
+    {
+     "display": "Pommes.",
+     "text": "Pommes.",
+     "group": 0,
+     "start": 5.14,
+     "end": 6.04
+    },
+    {
+     "display": "Ich",
+     "text": "Ich",
+     "group": 0,
+     "start": 6.04,
+     "end": 6.46
+    },
+    {
+     "display": "schulde",
+     "text": "schulde",
+     "group": 0,
+     "start": 6.46,
+     "end": 6.8
+    },
+    {
+     "display": "ihm",
+     "text": "ihm",
+     "group": 0,
+     "start": 6.8,
+     "end": 6.88
+    },
+    {
+     "display": "vierhundert.",
+     "text": "vierhundert.",
+     "group": 0,
+     "start": 6.88,
+     "end": 7.54
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 7.79,
+   "end": 12.52,
+   "text": "Auf dieser Insel haben alle Muschel-Taler. Außer mir. Ich hab eine Kartoffel.",
+   "words": [
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 7.79,
+     "end": 7.97
+    },
+    {
+     "display": "dieser",
+     "text": "dieser",
+     "group": 0,
+     "start": 7.97,
+     "end": 8.25
+    },
+    {
+     "display": "Insel",
+     "text": "Insel",
+     "group": 0,
+     "start": 8.25,
+     "end": 8.71
+    },
+    {
+     "display": "haben",
+     "text": "haben",
+     "group": 0,
+     "start": 8.71,
+     "end": 9.03
+    },
+    {
+     "display": "alle",
+     "text": "alle",
+     "group": 0,
+     "start": 9.03,
+     "end": 9.43
+    },
+    {
+     "display": "Muschel-Taler.",
+     "text": "Muschel-Taler.",
+     "group": 0,
+     "start": 9.43,
+     "end": 10.73
+    },
+    {
+     "display": "Außer",
+     "text": "Außer",
+     "group": 0,
+     "start": 10.73,
+     "end": 11.05
+    },
+    {
+     "display": "mir.",
+     "text": "mir.",
+     "group": 0,
+     "start": 11.05,
+     "end": 11.49
+    },
+    {
+     "display": "Ich",
+     "text": "Ich",
+     "group": 0,
+     "start": 11.49,
+     "end": 11.67
+    },
+    {
+     "display": "hab",
+     "text": "hab",
+     "group": 0,
+     "start": 11.67,
+     "end": 11.77
+    },
+    {
+     "display": "eine",
+     "text": "eine",
+     "group": 0,
+     "start": 11.77,
+     "end": 11.93
+    },
+    {
+     "display": "Kartoffel.",
+     "text": "Kartoffel.",
+     "group": 0,
+     "start": 11.93,
+     "end": 12.52
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 16.54,
+   "end": 19.78,
+   "text": "Pommes dreihundertneunundneunzig! Stromausfall.",
+   "words": [
+    {
+     "display": "Pommes",
+     "text": "Pommes",
+     "group": 0,
+     "start": 16.54,
+     "end": 16.9
+    },
+    {
+     "display": "dreihundertneunundneunzig!",
+     "text": "dreihundertneunundneunzig!",
+     "group": 0,
+     "start": 16.9,
+     "end": 19.08
+    },
+    {
+     "display": "Stromausfall.",
+     "text": "Stromausfall.",
+     "group": 0,
+     "start": 19.08,
+     "end": 19.78
+    }
+   ]
+  },
+  {
+   "id": "L5b",
+   "start": 20.53,
+   "end": 21.72,
+   "text": "Ich hab Angst.",
+   "words": [
+    {
+     "display": "Ich",
+     "text": "Ich",
+     "group": 0,
+     "start": 20.53,
+     "end": 20.75
+    },
+    {
+     "display": "hab",
+     "text": "hab",
+     "group": 0,
+     "start": 20.75,
+     "end": 20.95
+    },
+    {
+     "display": "Angst.",
+     "text": "Angst.",
+     "group": 0,
+     "start": 20.95,
+     "end": 21.72
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 22.47,
+   "end": 24.73,
+   "text": "Es klingelt. Ein Fisch. Vom Finanzamt.",
+   "words": [
+    {
+     "display": "Es",
+     "text": "Es",
+     "group": 0,
+     "start": 22.47,
+     "end": 22.59
+    },
+    {
+     "display": "klingelt.",
+     "text": "klingelt.",
+     "group": 0,
+     "start": 22.59,
+     "end": 23.21
+    },
+    {
+     "display": "Ein",
+     "text": "Ein",
+     "group": 0,
+     "start": 23.21,
+     "end": 23.33
+    },
+    {
+     "display": "Fisch.",
+     "text": "Fisch.",
+     "group": 0,
+     "start": 23.33,
+     "end": 23.95
+    },
+    {
+     "display": "Vom",
+     "text": "Vom",
+     "group": 0,
+     "start": 23.95,
+     "end": 24.13
+    },
+    {
+     "display": "Finanzamt.",
+     "text": "Finanzamt.",
+     "group": 0,
+     "start": 24.13,
+     "end": 24.73
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "start": 24.95,
+   "end": 26.36,
+   "text": "Sind diese Pommes versteuert?",
+   "words": [
+    {
+     "display": "Sind",
+     "text": "Sind",
+     "group": 0,
+     "start": 24.95,
+     "end": 25.13
+    },
+    {
+     "display": "diese",
+     "text": "diese",
+     "group": 0,
+     "start": 25.13,
+     "end": 25.35
+    },
+    {
+     "display": "Pommes",
+     "text": "Pommes",
+     "group": 0,
+     "start": 25.35,
+     "end": 25.65
+    },
+    {
+     "display": "versteuert?",
+     "text": "versteuert?",
+     "group": 0,
+     "start": 25.65,
+     "end": 26.36
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "start": 26.81,
+   "end": 30.04,
+   "text": "Moment. Heute ist FREITAG.",
+   "words": [
+    {
+     "display": "Moment.",
+     "text": "Moment.",
+     "group": 0,
+     "start": 26.81,
+     "end": 27.75
+    },
+    {
+     "display": "Heute",
+     "text": "Heute",
+     "group": 0,
+     "start": 27.75,
+     "end": 28.13
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 28.13,
+     "end": 28.47
+    },
+    {
+     "display": "FREITAG.",
+     "text": "FREITAG.",
+     "group": 0,
+     "start": 28.47,
+     "end": 30.04
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "start": 36.39,
+   "end": 38.48,
+   "text": "Oma hat übertrieben. Jetzt sind wir im Weltall.",
+   "words": [
+    {
+     "display": "Oma",
+     "text": "Oma",
+     "group": 0,
+     "start": 36.39,
+     "end": 36.63
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 36.63,
+     "end": 36.75
+    },
+    {
+     "display": "übertrieben.",
+     "text": "übertrieben.",
+     "group": 0,
+     "start": 36.75,
+     "end": 37.55
+    },
+    {
+     "display": "Jetzt",
+     "text": "Jetzt",
+     "group": 0,
+     "start": 37.55,
+     "end": 37.69
+    },
+    {
+     "display": "sind",
+     "text": "sind",
+     "group": 0,
+     "start": 37.69,
+     "end": 37.79
+    },
+    {
+     "display": "wir",
+     "text": "wir",
+     "group": 0,
+     "start": 37.79,
+     "end": 37.91
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 37.91,
+     "end": 37.99
+    },
+    {
+     "display": "Weltall.",
+     "text": "Weltall.",
+     "group": 0,
+     "start": 37.99,
+     "end": 38.48
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "start": 39.23,
+   "end": 40.51,
+   "text": "Miete.",
+   "words": [
+    {
+     "display": "Miete.",
+     "text": "Miete.",
+     "group": 0,
+     "start": 39.23,
+     "end": 40.51
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "start": 41.06,
+   "end": 47.24,
+   "text": "Meine Hütte ist jetzt frei! Folg mir, schreib „Hütte“ in die Kommentare und spiel mit auf muscheltal.de. Und bring Pommes mit.",
+   "words": [
+    {
+     "display": "Meine",
+     "text": "Meine",
+     "group": 0,
+     "start": 41.06,
+     "end": 41.28
+    },
+    {
+     "display": "Hütte",
+     "text": "Hütte",
+     "group": 0,
+     "start": 41.28,
+     "end": 41.56
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 41.56,
+     "end": 41.66
+    },
+    {
+     "display": "jetzt",
+     "text": "jetzt",
+     "group": 0,
+     "start": 41.66,
+     "end": 41.78
+    },
+    {
+     "display": "frei!",
+     "text": "frei!",
+     "group": 0,
+     "start": 41.78,
+     "end": 42.3
+    },
+    {
+     "display": "Folg",
+     "text": "Folg",
+     "group": 0,
+     "start": 42.3,
+     "end": 42.62
+    },
+    {
+     "display": "mir,",
+     "text": "mir,",
+     "group": 0,
+     "start": 42.62,
+     "end": 42.96
+    },
+    {
+     "display": "schreib",
+     "text": "schreib",
+     "group": 0,
+     "start": 42.96,
+     "end": 43.16
+    },
+    {
+     "display": "„Hütte“",
+     "text": "„Hütte“",
+     "group": 0,
+     "start": 43.16,
+     "end": 43.42
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 43.42,
+     "end": 43.48
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 43.48,
+     "end": 43.56
+    },
+    {
+     "display": "Kommentare",
+     "text": "Kommentare",
+     "group": 0,
+     "start": 43.56,
+     "end": 43.92
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 43.92,
+     "end": 44.22
+    },
+    {
+     "display": "spiel",
+     "text": "spiel",
+     "group": 0,
+     "start": 44.22,
+     "end": 44.5
+    },
+    {
+     "display": "mit",
+     "text": "mit",
+     "group": 0,
+     "start": 44.5,
+     "end": 44.62
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 44.62,
+     "end": 44.82
+    },
+    {
+     "display": "muscheltal.de.",
+     "text": "muscheltal.de.",
+     "group": 0,
+     "start": 44.82,
+     "end": 45.84
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 45.84,
+     "end": 46.36
+    },
+    {
+     "display": "bring",
+     "text": "bring",
+     "group": 0,
+     "start": 46.36,
+     "end": 46.62
+    },
+    {
+     "display": "Pommes",
+     "text": "Pommes",
+     "group": 0,
+     "start": 46.62,
+     "end": 46.94
+    },
+    {
+     "display": "mit.",
+     "text": "mit.",
+     "group": 0,
+     "start": 46.94,
+     "end": 47.24
+    }
+   ]
+  }
+ ],
+ "duration": 47.69
+}
