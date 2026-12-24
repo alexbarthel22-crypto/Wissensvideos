@@ -1,0 +1,12 @@
+/* Holt das echte Spielbild (Tierheim Pfotenkuss) und zeichnet Figur + Pony groß in den Vordergrund */
+const {chromium}=require('playwright');(async()=>{const st=(process.argv[2]||'5,7,9').split(',');const b=await chromium.launch();await Promise.all(st.map(async s=>{const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});p.on('console',m=>/reiter|beispiel/.test(m.text())&&console.log(m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(()=>{for(const k of['mt-willkommen','mt-coach-w','mt-coach-k'])localStorage.setItem(k,'1');});await p.route('**/api/**',r=>r.fulfill({json:{}}));
+await p.goto('http://localhost:8765/index.html?noadvent&zeit=tag&tier=pferd|'+s);await p.waitForTimeout(1500);
+await p.addStyleTag({content:'body *:not(canvas){visibility:hidden!important}canvas{visibility:visible!important;position:fixed!important;inset:0!important;width:1080px!important;height:1920px!important;z-index:99999}'});await p.evaluate(()=>dispatchEvent(new Event('resize')));
+await p.evaluate(S_=>{const g=GEB.find(g=>g.typ==='tierheim');select(PEOPLE.find(p=>p.p&&!p.gb),false);walkStart();$('pg').hidden=true;NAMES.push=()=>0;
+ const cv=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0],c=cv.getContext('2d');const od=window.drawWalker;WK.zf=1;
+ drawWalker=()=>{};let LF=null;for(let i=0;i<400&&!LF;i++){const l=look('reiterin'+i);if(l.g==='w'&&l.h>.95)LF=l;}LF={...(LF||look('beispielfigur')),shirt:'#2fb3a0',s0:'#2fb3a0',pants:'#f4efe4',p0:'#f4efe4',hair:'#8a4a1e',frisur:'zopf|#8a4a1e'};console.log(JSON.stringify(LF));const Z=1080/84,fuss=(1285-500)/Z+g.y0,ST=+S_;
+ const f=()=>{WK.x=g.cx-300;WK.x=g.cx;WK.y=g.cy+19;cam.x=g.cx;cam.y=g.y0-500/Z+960/Z;cam.z=Z;
+  c.save();world(c);const K=2.35;for(const [x,fn] of [[g.cx+13,k=>drawMover(k,{...LF,g:'w',h:1,k:9200+(window.PH||0)*37|0,mode:'walk',noOcc:1,ph:window.PH||0,idle:false},0,0,1,false,'walk')],[g.cx-17,k=>tierZ(k,{art:'pferd',st:ST,x:0,y:0,dir:1,view:'side',mv:true,t:.15})]]){c.save();c.translate(x,fuss-4.4*K);c.scale(K,K);fn(c);c.restore();}c.restore();
+  requestAnimationFrame(f);};f();window.GG=g;window.CC=[cv.width,cam.z];},s);
+await p.waitForTimeout(2500);console.log(await p.evaluate(()=>JSON.stringify(CC)));for(let k=0;k<6;k++){await p.screenshot({path:'/tmp/roh_'+k+'.png'});await p.evaluate(k=>{window.PH=(k+1)*.9},k);await p.waitForTimeout(170);}}));await b.close();})();
