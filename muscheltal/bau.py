@@ -1098,6 +1098,16 @@ def baue(rows, out):
     html = html.replace("/*__DATEN__*/null", js)
     html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
+    # 24.12.: Erfolgs-Kategorien (für den Hintergrund im Erfolgs-Fenster) direkt aus den Bereichen der Erfolge-Seite lesen
+    _kn = [("Entdecken", "entdecken"), ("Tiere", "natur"), ("Unterwegs", "unterwegs"), ("Spiel", "spiel"), ("Gemeinschaft", "gemein"), ("Events", "events"), ("Shoppen", "shop"), ("Fleiß", "fleiss"), ("Besonderes", "besonders")]
+    _ek = {}
+    for _t in re.split(r'(?=<details class="grp)', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "erfolge.html"), encoding="utf-8").read())[1:]:
+        _k = next((v for n, v in _kn if n in _t.split("</summary>")[0]), None)
+        if _k is None and 'data-k="' in _t.split("</details>")[0]:
+            print("ACHTUNG – Erfolge-Bereich ohne Hintergrund im Erfolgs-Fenster (EBG in vorlage.html, _kn in bau.py):", _t[:120])
+        if _k:
+            _ek.update({x: _k for x in re.findall(r'data-k="([A-Z0-9]+)"', _t.split("</details>")[0])})
+    html = html.replace("/*ERFKAT*/{}", json.dumps(_ek))
     html = html.replace("/*ERFART*/{}", json.dumps(ERFART, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(out, exist_ok=True)
     # Bilder für Fische, Sticker und Gebäck: feiner Stil (svg_fein), eigene Datei, wird erst nach dem Start geladen
