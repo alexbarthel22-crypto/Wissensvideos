@@ -437,8 +437,8 @@ async function hofsMeisseln(store) {
 async function hofSchwer(store) {
   const H = await hofsMeisseln(store), d = tag(), vor = (x, i) => new Date(Date.parse(x + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10);
   const k = spTagesSpiel(d), her = await hofHer(store, H, k, null, await spTopTag(store, d)), out = {};
-  for (const q of SP_TAG) { let n = 0; while (spTagesSpiel(vor(d, -n)) !== q) n++; const x = (H.s[q] || []).filter(hofWohnt)[0]; out[q] = { r: x ? { n: x.n, s: x.s, t: x.t } : null, wann: vor(d, -n) }; }
-  return { heute: k, her, s: out }; }
+  for (const q of SP_TAG) { let n = 0; while (vor(d, -n) < SP_START || spTagesSpiel(vor(d, -n)) !== q) n++; const x = (H.s[q] || []).filter(hofWohnt)[0]; out[q] = { r: x ? { n: x.n, s: x.s, t: x.t } : null, wann: vor(d, -n) }; }
+  return d < SP_START ? { heute: null, her: null, s: out } : { heute: k, her, s: out }; }
 async function hofHer(store, H, k, w, L) { const x = (L || (await spTop(store, w, k))).filter(hofWohnt)[0], a = (H.s[k] || []).filter(hofWohnt)[0]; if (!x || (a && hofMix(k, [a], [{ ...x, n: "!" }])[0].n !== "!")) return null; return { n: x.n, s: x.s, t: x.t }; }
 async function spPreise(store) {
   try { await hofMeisseln(store); } catch (e) {}
@@ -460,10 +460,11 @@ async function duellInfo(store, id) { let D = null; try { D = JSON.parse((await 
 // 🎯 24.12.: Dein nächster Gegner = Platz direkt über dir (auf Platz 1: der Verfolger; noch ohne Ergebnis: der letzte Platz der Liste)
 const spGegner = (L, i) => { const g = i > 0 ? L[i - 1] : i === 0 ? L[1] : L[L.length - 1]; return g ? { n: g.n, s: g.s, vorn: i !== 0 } : null; };
 // 🔥 24.12.: Jeden Tag (0 Uhr) ist reihum ein anderes Minispiel zusätzlich „schwer“ spielbar – eigene Tagesliste x/spiels/<tag>/<spiel>/<name>, ohne Einfluss auf Wochenwertung, Wall of Fame, Rekorde und Duelle
+const SP_START = "2026-12-25";// 🔥 schwere Tagesrunden erst ab hier (0 Uhr); vorher nur die Ankündigung
 const SP_TAG = ["turm", "schleuder", "memory", "taucher"], spTagesSpiel = d => SP_TAG[Math.floor(Date.parse(d + "T12:00:00Z") / 864e5) % 4];
 async function spTopTag(store, d) { const k = spTagesSpiel(d), zeit = k === "memory"; const L = (await Promise.all((await liste(store, "x/spiels/" + d + "/" + k + "/")).filter(q => !q.endsWith("/" + TST)).map(async q => { try { const v = JSON.parse((await store.get(q)) || "null"); return v ? { n: "@" + q.split("/").pop(), s: v.s, t: v.t } : null; } catch (e) { return null; } }))).filter(x => x && BEWOHNER.has(x.n.slice(1)));
   return L.sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || a.t - b.t); }
-async function spTagStand(store, nm) { const d = tag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1, kurz = ({ n, s }) => ({ n, s });
+async function spTagStand(store, nm) { if (tag() < SP_START) return { bald: spTagesSpiel(SP_START) }; const d = tag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1, kurz = ({ n, s }) => ({ n, s });
   return { tag: d, k: spTagesSpiel(d), top: L.slice(0, 3).map(kurz), ich: i >= 0 ? { s: L[i].s, platz: i + 1 } : null, gegner: spGegner(L, i), gestern: G[0] ? { k: spTagesSpiel(g), ...kurz(G[0]) } : null }; }
 async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s }) => ({ n, s })), ich: i >= 0 ? { s: L[i].s, platz: i + 1 } : null, gegner: spGegner(L, i) }; })); return { ok: true, woche: w, spiele: out }; }
 async function zuruecksetzen(store) {
@@ -1617,7 +1618,7 @@ const antwort = async (req) => {
     const k = String(d.spiel || ""); if (!SPIELE[k]) return json({ ok: false, grund: "spiel" });
     const lk = "x/spiellast/" + nm, last = Number(await store.get(lk)) || 0; if (Date.now() - last < 1500) return json({ ok: false, grund: "schnell" });
     await store.set(lk, String(Date.now()));
-    let seed = Math.floor(zz() * 1e9), duell = null; const sch = d.schwer ? heute : null; if (sch && (d.duell || spTagesSpiel(heute) !== k)) return json({ ok: false, grund: "tag" });
+    let seed = Math.floor(zz() * 1e9), duell = null; const sch = d.schwer ? heute : null; if (sch && (heute < SP_START || d.duell || spTagesSpiel(heute) !== k)) return json({ ok: false, grund: "tag" });
     if (d.duell) { duell = String(d.duell).replace(/[^a-z0-9]/g, "").slice(0, 12); let D = null; try { D = JSON.parse((await store.get("x/duell/" + duell)) || "null"); } catch (e) {} if (!D || D.k !== k) return json({ ok: false, grund: "duell" }); if (D.von === nm) return json({ ok: false, grund: "selbst" }); seed = D.seed; }
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     await store.set("x/spiellauf/" + nm + "/" + id, JSON.stringify({ k, seed, t: Date.now(), duell, ...(sch ? { sch } : {}) }));
