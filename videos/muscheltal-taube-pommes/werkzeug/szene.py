@@ -5,7 +5,7 @@ from pathlib import Path
 P=Path(__file__).resolve().parent.parent;T=json.loads((P/'assets/voice/timings.json').read_text());DUR=T['duration'];C={};q=0
 for a,_,n in json.loads((P/'werkzeug/schnitt.json').read_text())['reihe']:C[a]=q/24;q+=n
 LI={l['id']:l for l in T['lines']};WO=lambda l,w:[x['start'] for x in LI[l]['words'] if w in x['display'].lower()][0]
-HI='mieeeeete günther vermieter pommes vierhundert muschel-taler kartoffel dreihundertneunundneunzig stromausfall angst fisch finanzamt versteuert freitag weltall miete frei folg hütte muscheltal.de viernes papa frita oma'.split()
+HI='399 400 399! mieeeeete günther vermieter pommes vierhundert muschel-taler kartoffel dreihundertneunundneunzig stromausfall angst fisch finanzamt versteuert freitag weltall miete frei folg hütte muscheltal.de viernes papa frita oma'.split()
 W=[dict(w) for l in T['lines'] for w in l['words']]
 for b in(3,7,11):   # Sprechchor
     f=C['s14']+b*60/128;W+=[dict(display=d,start=f+o,end=f+o+e) for d,o,e in(('¡VIERNES',-1.06,.5),('DE',-.55,.15),('PAPA',-.36,.33),('FRITA!',0,.42))]
@@ -13,7 +13,8 @@ W.sort(key=lambda w:w['start'])
 for a,b in zip(W,W[1:]):b['start']=max(b['start'],a['start']+.1)  # jedes Wort mindestens 0,1 s
 H='';J=[]
 for i,w in enumerate(W):
-    s=w['display'].strip('„“.,?…') if 'muscheltal' not in w['display'] else 'muscheltal.de';e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR)
+    if w['display'].lower().startswith('freitag'):continue  # steht schon groß auf dem Kalender
+    s=w['display'].strip('„“.,?…') if 'muscheltal' not in w['display'] else 'muscheltal.de';s={'dreihundertneunundneunzig!':'399!','vierhundert':'400'}.get(s,s);e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR)
     H+=f'<div class="w{" hi" if s.lower().strip('¡!') in HI else ""}" id="s01-w{i}" style="font-size:{min(150,int(1480/max(1,len(s))))}px{';top:1470px' if C['s5']-.1<w['start']<C['s6']-.1 else ''}">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 HT=[C['sh1']+.025+x+.97*b for b in range(4) for x in(.07,.28,.48)];XY=[(90,300),(430,420),(200,560)]
 HU=''.join(f'<div class="hu" id="s01-h{i}" style="left:{XY[i%3][0]}px;top:{XY[i%3][1]-90*(i>5)}px;font-size:{170 if i%3<2 else 210}px">HUSS!</div>' for i in range(12));HJ=[[round(h,3),round(min(HT[i-i%3]+.92,C['s8']-.02),3),(-9,7,-4)[i%3]] for i,h in enumerate(HT)]
