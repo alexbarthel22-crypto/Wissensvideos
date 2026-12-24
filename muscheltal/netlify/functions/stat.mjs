@@ -7,6 +7,7 @@ import { getStore } from "@netlify/blobs";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
 import { EINGELADEN_VON, BEWOHNER } from "../lib/bewohner.mjs";
+import { START, FEST, HEBEL, massText, lesen, hebel, wirkung } from "../lib/hebel.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
 const TZ = "Europe/Berlin";
@@ -222,12 +223,29 @@ async function leeren2(store) {
   await store.set("x/bereinigt/voll-2", String(Date.now())); await store.set("x/bereinigt/voll-3", String(Date.now())); await store.set("x/bereinigt/voll-4", String(Date.now())); await store.set("x/bereinigt/voll-5", String(Date.now())); await store.set("x/bereinigt/voll-6", String(Date.now())); await store.set("x/bereinigt/voll-7", String(Date.now())); await store.set("x/bereinigt/voll-8", String(Date.now()));
   for (const k of [...await liste(store, "s/"), ...await liste(store, "agg/")]) await store.delete(k);
 }
+// 🎯 24.12.: Hebel – gemerkte Maßnahmen unter hebel/<id> = {k, art, v, ab, text}
+const darf = async req => (await sha(req.headers.get("x-pw") || "")) === PW_HASH || (req.headers.get("x-tok") || "") === (await sha(PW_HASH + ":merken"));
+const marken = async store => (await Promise.all((await liste(store, "hebel/")).map(async k => { try { return { id: k.slice(6), ...JSON.parse(await store.get(k)) }; } catch (e) { return null; } }))).filter(x => x && x.k).sort((a, b) => a.t - b.t);
+let HEB = { d: "", t: 0, P: null, A: null };
+async function hebelDaten(store, tagDaten) {
+  const heute = tag(), bis = tag(Date.now() - 864e5);
+  if (HEB.d !== heute || Date.now() - HEB.t > 3600000) { const T = []; for (let i = 1; i <= 21; i++) { const d = tag(Date.now() - i * 864e5); if (d >= START) T.push(d); }
+    const [K, W] = await Promise.all([buchKeys(getStore({ name: "muscheln", consistency: "strong" })), Promise.all(T.map(d => tagDaten(d)))]); HEB = { d: heute, t: Date.now(), P: lesen(K, bis), A: Object.fromEntries(T.map((d, i) => [d, W[i]])) }; }
+  const M = await marken(store), alt = M.filter(m => m.ab <= heute);// heute Gemerktes ändert die Vorschläge erst morgen
+  return { tag: heute, bis, hebel: hebel(HEB.P, HEB.A, bis, alt), wirkung: wirkung(HEB.P, HEB.A, bis, [...M].reverse().slice(0, 12).concat(FEST)), aktiv: M.filter(m => m.ab > heute).map(m => [m.k, m.art, m.id]) };
+}
 export default async (req) => {
   const store = getStore({ name: "statistik", consistency: "strong" });
   if (!LEER2) LEER2 = leeren2(store).catch(() => { LEER2 = null; });
   await LEER2;
   if (req.method === "POST") {
     let d = {}; try { const t = await req.text(); if (t.length > 30000) return json({ ok: false }, 413); d = JSON.parse(t); } catch (e) { return json({ ok: false }, 400); }
+    if (d.hebel !== undefined) {// 🎯 „Mache ich“ merken oder wieder entfernen – nur für den Betreiber
+      if (!(await darf(req))) return json({ fehler: "Passwort" }, 403);
+      if (d.hebel === "weg") { const id = String(d.id || ""); if (!/^[a-z0-9-]{3,40}$/.test(id)) return json({ ok: false }, 400); await store.delete("hebel/" + id); return json({ ok: true }); }
+      const k = String(d.k || ""), art = d.art === "spiel" ? "spiel" : "tiktok", v = Math.max(0, Math.min(50, Math.floor(Number(d.v) || 0))); if (!HEBEL.includes(k)) return json({ ok: false }, 400);
+      const id = k + "-" + art + "-" + tag(); await store.set("hebel/" + id, JSON.stringify({ k, art, v, ab: tag(Date.now() + 864e5), text: massText(k, art, v, String(d.tat || "")), t: Date.now() })); return json({ ok: true, id });
+    }
     // 🔎 24.12.: gesuchter, nicht gefundener Name → "nf/<name>" = {a: Anzahl, e: zuerst, z: zuletzt, o: wo}; keine Angabe, wer gesucht hat; höchstens 1500 Namen
     if (d.nf !== undefined) {
       const n = String(d.nf).toLowerCase(), o = ["oben", "willkommen", "pass"].includes(d.o) ? d.o : "oben"; if (!/^(?=.*[a-z])[a-z0-9._]{3,24}$/.test(n) || BEWOHNER.has(n)) return json({ ok: false });
@@ -280,6 +298,7 @@ export default async (req) => {
     const A = auswerten(S); if (d < heute) await store.set("agg/" + d, JSON.stringify(A)); else HEUTE = { t: Date.now(), d, A };
     return A;
   };
+  if (u.searchParams.get("hebel")) return json(await hebelDaten(store, tagDaten));
   const ergeb = await Promise.all(tagListe.map(tagDaten));
   tagListe.forEach((d, i) => { out.tage.push({ tag: d, ...ergeb[i] }); alle.push(ergeb[i]); });
   // Summe über den Zeitraum
