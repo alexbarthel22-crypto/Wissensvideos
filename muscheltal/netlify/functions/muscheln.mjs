@@ -1861,8 +1861,12 @@ const antwort = async (req) => {
     if (!(Math.hypot(Number(d.x) - z.x, Number(d.y) - z.y) < 4)) return json({ ok: false, grund: "ort" });
     if (!(await setze("schatz", id, z.taler))) return json({ ok: false, grund: "schon", schatz: schatzVon(await buch(store, nm)) });
     const hab = besitz(B); for (const [n, it] of SCHATZ_LOHN) if (S.fund.length + 1 >= n && !hab.includes(it)) await setze("kauf", heute + "-" + it, 0);
+    // Platz noch leer → gleich anlegen; sonst fragt der Browser
+    const aus = JSON.parse((await store.get("a/" + nm)) || "{}"), auto = [];
+    for (const [n, it] of SCHATZ_LOHN) { const sl = SHOP.items[it][1]; if (S.fund.length + 1 >= n && !hab.includes(it) && !aus[sl]) { aus[sl] = it; auto.push(sl); } }
+    if (auto.length) { await store.set("a/" + nm, JSON.stringify(aus)); const alle = await ausruestungAlle(store); alle[nm] = aus; await store.set("x/ausruestung", JSON.stringify(alle)); }
     const erfNeu = (await erfGib("SCHATZ")) ? ["SCHATZ"] : [], B2 = await buch(store, nm);
-    return json({ ok: true, taler: z.taler, erfNeu, stand: B2.reduce((s, e) => s + e.a, 0), inv: besitz(B2), schatz: schatzVon(B2) });
+    return json({ ok: true, taler: z.taler, erfNeu, aus, auto, stand: B2.reduce((s, e) => s + e.a, 0), inv: besitz(B2), schatz: schatzVon(B2) });
   }
   if (act === "schaufel") {// 24.12.: Schaufel im Meerkauf, einmalig 5 Muschel-Taler; liegt nur im Inventar (nicht einsetzbar, nicht verkäuflich)
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
