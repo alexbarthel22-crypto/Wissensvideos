@@ -1431,3 +1431,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 
 ## Video „Das Haus über Nacht“ (24.12.2026, `videos/muscheltal-haus-ueber-nacht/`)
 67 s, skurriler 3D-Kurzfilm mit trockenem Ich-Erzähler, **ohne Musik** (Wunsch Alex), nur Stimme, Geräusche und der Huss-Huss-Huss-Sound. Idee: Jeden Morgen steht auf der Insel ein neues Haus mit jemandem drin; nachts bauen sie 100 Capybaras nach einer Bauliste. Uwe, Familie Krause, Oma und Postbote sind erfunden und gehören nicht ins Spiel. Echte Bewohner: Bauliste @minuscha99 @wilma.bchmn @lilas_85 @annalena4013 @lotte.prv73 @pxlinx.022, Hüttenschilder @fxnna42 @j7summ3r @val3n14tina @lionaaa013 @nurmalgucken24 @swg.seliii. **Regel (Alex): In Bildern immer echte Usernamen aus dem Spiel zeigen, keine ausgedachten Vornamen.** Aufruf: folgen, „Hütte“ kommentieren, auf muscheltal.de mitspielen.
+
+## Video „Die Taube will Pommes“ (24.12.2026, zum Posten am Fr. 25.12.)
+- Absurder Kurzfilm (`videos/muscheltal-taube-pommes`), ersetzt „Das Haus über Nacht“. Vermieter Günther (Taube im Anzug) will 400 Pommes Miete, Kartoffel als Mitbewohnerin, Finanzfisch, Papa Frita, Oma, Mond.
+- **Reine Witz-Figuren, kein Spielinhalt:** Auf muscheltal.de gibt es keine Miete, keinen Günther und kein Finanzamt. Aussagen zum Spiel im Video: Muschel-Taler sind die Währung, einziehen mit Folgen + „Hütte“ kommentieren, mitspielen auf muscheltal.de.

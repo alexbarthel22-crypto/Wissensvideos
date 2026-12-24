@@ -1,0 +1,92 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Die Taube will Pommes",
+ "notes": "24.12.: absurder Kurzfilm (Huss-Sound des Nutzers, „Viernes de papa frita“); ohne Musik; echte Bewohnernamen als Namensschilder.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.468,
+   "lines": [
+    {
+     "tag": "",
+     "id": "L1",
+     "text": "MIEEEEETE!"
+    },
+    {
+     "tag": "",
+     "id": "L2",
+     "text": "Das ist Günther. Mein Vermieter."
+    },
+    {
+     "tag": "",
+     "id": "L3",
+     "text": "Günther nimmt kein Geld. Günther nimmt nur Pommes. Ich schulde ihm vierhundert."
+    },
+    {
+     "tag": "",
+     "id": "L4",
+     "text": "Auf dieser Insel haben alle Muschel-Taler. Außer mir. Ich hab eine Kartoffel."
+    },
+    {
+     "tag": "",
+     "id": "L5",
+     "text": "Pommes dreihundertneunundneunzig! Stromausfall."
+    },
+    {
+     "tag": "",
+     "id": "L5b",
+     "text": "Ich hab Angst."
+    },
+    {
+     "tag": "",
+     "id": "L6",
+     "text": "Es klingelt. Ein Fisch. Vom Finanzamt."
+    },
+    {
+     "tag": "",
+     "id": "L7",
+     "text": "Sind diese Pommes versteuert?"
+    },
+    {
+     "tag": "",
+     "id": "L8",
+     "text": "Moment. Heute ist FREITAG."
+    },
+    {
+     "tag": "",
+     "id": "L9",
+     "text": "Oma hat übertrieben. Jetzt sind wir im Weltall."
+    },
+    {
+     "tag": "",
+     "id": "L10",
+     "text": "Miete."
+    },
+    {
+     "tag": "",
+     "id": "L11",
+     "text": "Meine Hütte ist jetzt frei! Folg mir, schreib „Hütte“ in die Kommentare und spiel mit auf muscheltal.de. Und bring Pommes mit."
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}
