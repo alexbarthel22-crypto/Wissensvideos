@@ -289,14 +289,14 @@ const SOFORT = new Map();// 23.12.: Erfolge, die „nebenbei“ entstehen (z. B.
 async function forschDazu(store, nm, heute, p, q) {
   if (!(p > 0) || !nm || nm === TST) return 0; p = Math.floor(p);
   const k = "x/fpt/" + heute + "/" + nm, cur = Number(await store.get(k)) || 0, add = Math.min(p, FORSCH_MAX - cur);
-  if (add > 0) { await store.set(k, String(cur + add)); try { await store.set("x/fday/" + nm + "/" + heute, "1"); } catch (e) {} }
+  if (add > 0) { await store.set(k, String(cur + add)); if (FORSCHC.d && FORSCHC.d.heute === heute) { const D = FORSCHC.d; D.gesamt += add; if (!D.heuteW[nm]) D.forscher++; D.heuteW[nm] = (D.heuteW[nm] || 0) + add; } try { await store.set("x/fday/" + nm + "/" + heute, "1"); } catch (e) {} }
   if (q) try {// 23.12.: die Punkt-Art zählt auch, wenn das Tages-Maximum erreicht ist oder die Spende unter 10 Muschel-Talern liegt
     let neu = false; for (const x of [].concat(q)) { const mk = "x/fq/" + nm + "/" + x; if (!(await store.get(mk))) { await store.set(mk, "1"); neu = true; } }
     if (neu && (await store.list({ prefix: "x/fq/" + nm + "/" })).blobs.length >= 9 && await erfMeld(store, nm, "FORSCHALL")) SOFORT.set(nm, [...(SOFORT.get(nm) || []), "FORSCHALL"]);
   } catch (e) {}
   return Math.max(0, add);
 }
-let FORSCHC = { t: 0, d: null };
+let FORSCHC = { t: 0, d: null }; const FPDAY = new Map();// abgeschlossene Tage ändern sich nie
 // 🎯 10.12.: Gemeinsame Ziele/Events aller Bewohner (insel.json → wochenziele).
 // Mit „start“ (YYYY-MM-DDTHH:MM, Berliner Zeit) ist es ein einmaliges Event über „tage“ Tage; start = null → startet erst mit dem Spielstart (noch gesperrt).
 // Ohne „start“-Feld läuft das Ziel jede Woche (Mo–So) neu. Beitrag je Person: x/wz/<zeitraum>/<ziel-id>/<name> = Anzahl.
@@ -311,10 +311,11 @@ function wzZeit(z, n = Date.now()) {
   const w = woche(tag(n)), s = berlinMs(w + "T00:00");
   return { pid: w, status: "laeuft", s, e: s + 7 * 864e5, vorher: woche(tag(s - 3 * 864e5)), nachher: true };
 }
+/* ⚡ 24.12.: viele kleine Werte gleichzeitig statt nacheinander lesen (vorher 2–3,5 Sek. Wartezeit bei Events und Forschung) */
+async function holAlle(store, K) { const o = []; for (let i = 0; i < K.length; i += 60) o.push(...(await Promise.all(K.slice(i, i + 60).map(k => store.get(k))))); return o; }
 async function wzZaehlen(store, z, pid) {
   if (!pid) return { gesamt: 0, helfer: 0, top: [] };
-  const pre = "x/wz/" + pid + "/" + z.id + "/", L = [];
-  for (const k of await liste(store, pre)) if (k.slice(pre.length) !== "test.muschel") L.push([k.slice(pre.length), Number(await store.get(k)) || 0]);// 🧪 Testspieler zählt nicht
+  const pre = "x/wz/" + pid + "/" + z.id + "/", K = (await liste(store, pre)).filter(k => k.slice(pre.length) !== "test.muschel"), W = await holAlle(store, K), L = K.map((k, i) => [k.slice(pre.length), Number(W[i]) || 0]);// 🧪 Testspieler zählt nicht
   return { gesamt: L.reduce((a, x) => a + x[1], 0), helfer: L.length, top: L.filter(([n]) => BEWOHNER.has(n)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => ({ n: "@" + n, p: v })) };
 }
 /* ⏰ 24.12.: insel.json → verlaengerung {tage, text}: Ist das Ziel am Ende nicht geschafft, läuft das Event von selbst weiter. Entschieden wird genau einmal je Event (x/wzverl/…: 1 = verlängert, 0 = rechtzeitig geschafft) */
@@ -328,7 +329,7 @@ async function wzVerl(store, z, t) {
 }
 async function wzStand(store) {
   const Z = await Promise.all((WOCHENZIELE || []).map(async z => [z, await wzVerl(store, z, wzZeit(z))])), key = Z.map(([z, t]) => z.id + t.pid).join("|");
-  if (!(WZC.d && WZC.k === key && Date.now() - WZC.t < 30000)) { const d = {}; for (const [z, t] of Z) d[z.id] = await wzZaehlen(store, z, t.pid); WZC.d = d; WZC.k = key; WZC.t = Date.now(); }
+  if (!(WZC.d && WZC.k === key && Date.now() - WZC.t < 30000)) { const d = {}; await Promise.all(Z.map(async ([z, t]) => { d[z.id] = await wzZaehlen(store, z, t.pid); })); WZC.d = d; WZC.k = key; WZC.t = Date.now(); }
   return { Z, d: WZC.d };
 }
 async function wzDazu(store, nm, heute, art, n = 1) {
@@ -344,17 +345,18 @@ async function wzDazu(store, nm, heute, art, n = 1) {
 function wzListe(S, ich) { return S.Z.map(([z, t]) => ({ id: z.id, icon: z.icon, titel: z.titel, text: t.verl ? z.verlaengerung.text || z.text : z.text, ...(t.verl ? { verlaengert: t.verl, ende0: t.ende0 } : {}), einheit: z.einheit, ziel: z.ziel, status: t.status, start: t.s || null, ende: t.e || null, woechentlich: !("start" in z), ...(S.d[z.id] || { gesamt: 0, helfer: 0, top: [] }), ...(ich ? ich[z.id] : {}) })); }
 async function forschStand(store, heute) {
   if (FORSCHC.d && Date.now() - FORSCHC.t < 30000 && FORSCHC.d.heute === heute) return FORSCHC.d;
-  const tage = {};
-  for (const k of await liste(store, "x/fpt/")) { const [, , tag, n] = k.split("/"); if (n !== TST) (tage[tag] = tage[tag] || []).push(n); }
-  const fertig = new Set((await liste(store, "x/fpday/")).map(k => k.split("/")[2]));
+  const tage = {}, [KT, KD] = await Promise.all([liste(store, "x/fpt/"), liste(store, "x/fpday/")]);
+  for (const k of KT) { const [, , tag, n] = k.split("/"); if (n !== TST) (tage[tag] = tage[tag] || []).push(n); }
+  const fertig = new Set(KD.map(k => k.split("/")[2]));
   for (const tag of Object.keys(tage)) {
     if (tag >= heute) continue;
     if (!fertig.has(tag)) { const D = {}; for (const n of tage[tag]) D[n] = Number(await store.get("x/fpt/" + tag + "/" + n)) || 0; if (!(await store.get("x/fpday/" + tag))) await store.set("x/fpday/" + tag, JSON.stringify(D)); fertig.add(tag); }
     for (const n of tage[tag]) await store.delete("x/fpt/" + tag + "/" + n);
   }
   let gesamt = 0; const woche = {}, grenze = tag(Date.now() - 6 * 864e5);
-  for (const t of fertig) { let D = {}; try { D = JSON.parse((await store.get("x/fpday/" + t)) || "{}"); } catch (e) {} for (const [n, v] of Object.entries(D)) { if (n === TST) continue; gesamt += v; if (t >= grenze) woche[n] = (woche[n] || 0) + v; } }
-  const heuteW = {}; for (const n of tage[heute] || []) { const v = Number(await store.get("x/fpt/" + heute + "/" + n)) || 0; heuteW[n] = v; gesamt += v; woche[n] = (woche[n] || 0) + v; }
+  const FT = [...fertig], HN = tage[heute] || [], [FD, HW] = await Promise.all([Promise.all(FT.map(async t => { if (!FPDAY.has(t)) { const r = await store.get("x/fpday/" + t); if (!r) return {}; try { FPDAY.set(t, JSON.parse(r)); } catch (e) { return {}; } } return FPDAY.get(t); })), holAlle(store, HN.map(n => "x/fpt/" + heute + "/" + n))]);
+  for (let i = 0; i < FT.length; i++) { const t = FT[i], D = FD[i]; for (const [n, v] of Object.entries(D)) { if (n === TST) continue; gesamt += v; if (t >= grenze) woche[n] = (woche[n] || 0) + v; } }
+  const heuteW = {}; for (let i = 0; i < HN.length; i++) { const n = HN[i], v = Number(HW[i]) || 0; heuteW[n] = v; gesamt += v; woche[n] = (woche[n] || 0) + v; }
   const top = Object.entries(woche).filter(([n]) => BEWOHNER.has(n)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => ({ n: "@" + n, p: v }));
   FORSCHC = { t: Date.now(), d: { heute, gesamt, top, heuteW, forscher: Object.keys(heuteW).length } };
   return FORSCHC.d;
@@ -1799,7 +1801,7 @@ const antwort = async (req) => {
   }
   // 🎯 Wochenziele: Stand + eigener Beitrag; mit abholen=1 werden fällige Belohnungen (diese und letzte Woche) gutgeschrieben
   if (act === "wochenziele") {
-    const S = await wzStand(store), ich = {}, gut = [], B0 = await buch(store, nm);
+    const [S, B0] = await Promise.all([wzStand(store), buch(store, nm)]), ich = {}, gut = [];
     const hat = (pid, z) => B0.some(e => e.art === "wochenziel" && String(e.id) === pid + "-" + z.id) || gut.some(x => x.id === z.id && x.pid === pid);
     for (const [z, t] of S.Z) {
       const mein = t.pid && nm !== TST ? Number(await store.get("x/wz/" + t.pid + "/" + z.id + "/" + nm)) || 0 : 0, geschafft = (S.d[z.id] || {}).gesamt >= z.ziel;
@@ -1810,12 +1812,12 @@ const antwort = async (req) => {
       }
       ich[z.id] = { ich: mein, abholbar: !!(mein > 0 && geschafft && t.nachher && !hat(t.pid, z)), abgeholt: !!(t.pid && hat(t.pid, z)) };
     }
-    const B = await buch(store, nm);
+    const B = gut.length ? await buch(store, nm) : B0;
     return json({ ok: true, ziele: wzListe(S, ich), gut, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   if (act === "forschung") {
-    const F = await forschStand(store, heute);
-    return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX, ich: nm === TST ? 0 : Number(await store.get("x/fpt/" + heute + "/" + nm)) || 0 });
+    const [F, ich] = await Promise.all([forschStand(store, heute), nm === TST ? 0 : store.get("x/fpt/" + heute + "/" + nm)]);
+    return json({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX, ich: Number(ich) || 0 });
   }
   if (act === "koeder") {// 🪱 23.12.: Köder im Meerkauf (Preis siehe MEER), höchstens 3 je Sorte und Tag (ab 0 Uhr neu); der Vorrat im Inventar ist unbegrenzt
     const k = String(d.sorte || ""); if (!Object.hasOwn(KOEDER, k)) return json({ ok: false, grund: "sorte" });
