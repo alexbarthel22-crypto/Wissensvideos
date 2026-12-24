@@ -1188,7 +1188,7 @@ def baue(rows, out):
 
 
 def icons_einbauen(ziel):
-    """23.12.: Seiten-Icon (icons/, gezeichnet in icons/icon.py) auf jeder Seite – Tab, Lesezeichen, Startbildschirm."""
+    """23.12.: Seiten-Icon (icons/, gezeichnet in icons/logo.py) auf jeder Seite – Tab, Lesezeichen, Startbildschirm."""
     for f in ("favicon.ico", "favicon.svg", "favicon-32.png", "favicon-96.png", "apple-touch-icon.png"):
         with open(os.path.join(HIER, "icons", f), "rb") as q, open(os.path.join(ziel, f), "wb") as z:
             z.write(q.read())

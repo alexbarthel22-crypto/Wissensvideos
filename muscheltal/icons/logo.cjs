@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs'),D=__dirname+'/';(async()=>{const b=await chromium.launch();const r=async(f,n,z)=>{const p=await b.newPage({viewport:{width:n,height:n}});await p.setContent('<style>*{margin:0}svg{display:block;width:'+n+'px;height:'+n+'px}</style>'+fs.readFileSync(D+f,'utf8'));await p.screenshot({path:D+z,omitBackground:true});await p.close();};
+for(const n of[16,32,48,96])await r('favicon.svg',n,'favicon-'+n+'.png');await r('favicon.svg',512,'icon-512.png');await r('icon-quadrat.svg',180,'apple-touch-icon.png');await b.close();})();
