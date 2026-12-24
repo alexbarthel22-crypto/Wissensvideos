@@ -47,7 +47,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Erfolge-Seite jetzt 52 Erfolge, **in 6 Kategorien** (Entdecken & Natur, Unterwegs & Angeln, Spiel & Wettkampf, Gemeinschaft, Fleiß & Treue, Besonderes); innerhalb jeder Kategorie live absteigend nach Anteil der Bewohner sortiert.
 
 ## 📅 Ab Spielstart 20.12.2026 (automatisch, schon eingebaut 14.12.)
-- **Tag-Zähler:** ab 20.12.2026 (Berliner Datum) gilt **20.12. = Tag 1**, zählt dann täglich hoch; `tag_aktuell` wird ab dann ignoriert (Startseite `nTag` + bau.py).
+- **Tag-Zähler:** ab 20.12.2026 (Berliner Datum) gilt **21.12. = Tag 1** (24.12. von Alex geändert, vorher 20.12.; 24.12. = Tag 4), zählt dann täglich hoch; `tag_aktuell` wird ab dann ignoriert (Startseite `nTag` + bau.py).
 - **News-Seite:** Wird ab dem 20.12. gebaut, landen alle Einträge vor dem 20.12. (mit Datum, ohne alte Tag-Zahl) im aufklappbaren Block **„🕰️ Vor Spielstart (bis 19.12.2026)“**; neue Einträge ab 20.12. erscheinen normal mit „Tag N“. Gebaut wird statisch → greift mit dem Update am 20.12.
 
 - **17.12.:** Muscheln schenken geht auch an Bewohner ohne verknüpften Namen (Muscheln liegen bereit, bis sie verknüpfen; Hinweis im Danke-Fenster, sie zum Verknüpfen zu animieren). Sicherung: Steht die Figur im Wasser/in einer Wand (z. B. nach der Fähre), wird sie auf den nächsten begehbaren Punkt gesetzt.

@@ -526,7 +526,7 @@ document.querySelectorAll('section').forEach(s=>s.hidden=![...s.querySelectorAll
     open(os.path.join(out, "einwohner.html"), "w", encoding="utf-8").write(seite)
 
 
-SPIELSTART = dt.date(2026, 12, 20)  # offizieller Spielstart: ab hier Tag 1
+SPIELSTART = dt.date(2026, 12, 20)  # offizieller Spielstart: seit 24.12.: 21.12. = Tag 1 (Alex)
 
 
 def namen_verlinken(out, bewohner):
@@ -565,7 +565,7 @@ def nachrichten(insel, out):
         t, m, j = (int(x) for x in datum.split("."))
         d = dt.date(j, m, t)
         alt = gestartet and d < SPIELSTART
-        tag = (d - SPIELSTART).days + 1 if gestartet else ((d - start).days + 1 if start else 0)
+        tag = (d - SPIELSTART).days if gestartet else ((d - start).days + 1 if start else 0)
         kopf = f"{t}. {MONATE[m - 1]} {j}" + (f" <span>Tag {tag}</span>" if tag >= 1 and not alt else "")
         karten = "".join(f'<div class="n"><div class="em">{H.escape(e[1])}</div><div><h3>{H.escape(e[2])}</h3><p>{H.escape(e[3])}</p></div></div>' for e in liste)
         (vorher if alt else teile).append(f"<section><h2>{kopf}</h2>{karten}</section>")
@@ -1022,8 +1022,8 @@ def baue(rows, out):
         insel["tag"] = max(0, (jetzt.date() - dt.date.fromisoformat(insel["start"])).days + 1)
     if insel.get("tag_aktuell"):  # Tag des neuesten Videos (von Hand), hat Vorrang vor dem Kalender
         insel["tag"] = int(insel["tag_aktuell"])
-    if jetzt.date() >= SPIELSTART:  # ab Spielstart zählt der Tag neu: 20.12.2026 = Tag 1
-        insel["tag"] = (jetzt.date() - SPIELSTART).days + 1
+    if jetzt.date() >= SPIELSTART:  # ab Spielstart zählt der Tag neu: 21.12.2026 = Tag 1
+        insel["tag"] = max(1, (jetzt.date() - SPIELSTART).days)
     if insel.get("ereignisse"):  # „Neu:“-Kasten auf der Startseite = neuestes Ereignis
         e = insel["ereignisse"][0]
         insel["news"] = [f"{e[1]} {e[2]} – {e[3]}"]
