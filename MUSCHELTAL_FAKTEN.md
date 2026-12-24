@@ -1485,3 +1485,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **24.12.: Schatzkarte** hat ein PS („… drum kauf erst etwas ein am Meer!“) und eine Randzeichnung (blaues Fisch-Schild + Schaufel) als Hinweis auf den Meerkauf.
 - **24.12.: Schatzkarte im Inventar** („Ansehen“), bis der Schatz gefunden ist – danach verschwindet sie. @dilara.kss1 ist im Team Meerkauf.
 - **24.12.: Ausschreibungen verschwinden von selbst:** `SUCHT_ORTE` in bau.py hat jetzt (Text, Personal insgesamt). Sobald in `insel.json` genug Leute am Ort eingetragen sind, sind Berufe-Eintrag und Job-Schild weg. Will der Nutzer dort weitere Leute, die Zahl erhöhen.
+- **24.12.: Regel (Nutzer):** „Achte immer auf beide Schreibweisen, also wenn es Trainer heißt, auch Trainerin.“ → immer „Trainer/in“, „Barkeeper/in“. Ausgeschrieben: KOK(O)S 1 Barkeeper/in, Boba Beach Personal, Bizeps-Bucht 1 Trainer/in, Golden Pearl, Coco Bay.

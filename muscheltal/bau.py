@@ -756,8 +756,9 @@ def fest_pruefen(insel):
 
 # Orte mit offener Stelle (Berufe-Seite, Job-Schild, Hinweis im Insel-Infos-Menü): Ort -> (Text, Personal insgesamt).
 # Sobald so viele Leute dort arbeiten (insel.json „jobs“), verschwinden Ausschreibung und Schild von selbst.
-SUCHT_ORTE = {"Bizeps-Bucht": ("1 Trainer gesucht", 3),
-              "Golden Pearl": ("Personal gesucht", 3), "KOK(O)S": ("Personal gesucht", 3)}
+SUCHT_ORTE = {"Bizeps-Bucht": ("1 Trainer/in gesucht", 3),
+              "Golden Pearl": ("Personal gesucht", 3), "KOK(O)S": ("1 Barkeeper/in gesucht", 3),
+              "Boba Beach": ("Personal gesucht", 4)}
 
 
 def offene_stellen(insel):
