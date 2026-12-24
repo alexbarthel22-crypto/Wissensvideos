@@ -196,7 +196,7 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   BEGRUESS: 5, PATE1: 5, PATE2: 5, PATE3: 5, WECKRUF: 10, GUTNACHBAR: 5, GEGENLIEBE: 5, BUMMLER1: 5, BUMMLER2: 5, BUMMLER3: 5, BUMMLER4: 5, BUMMLER5: 5, TAUSCH: 5, VOLLHAUS: 10, GIESSBANDE: 10, RUECKENWIND: 0, LEUCHTFEUER: 0,
   // 23.12.: Angeln, Sternschnuppen, Meerkauf, Haustiere
   MONDFAENGER: 5, NEBELFAENGER: 5, WUNSCH: 5, GLUECKGLAS: 5, GEISTER: 5, GERETTET: 5, SCHNAEPP: 5, ZOO1: 3, ZOO2: 5, ZOO3: 10 };
-const ERFW = {SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const ERFW = {HAERTE:2,HAERTE4:2,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -412,30 +412,37 @@ async function spTop(store, w, k) {
 const hofMix = (k, A, B) => { const zeit = k === "memory", M = new Map(); for (const x of [...A, ...B]) { const a = M.get(x.n), v = (zeit ? a && x.s - a.s : a && a.s - x.s) || (a && k === "schleuder" ? (x.d || 9e9) - (a.d || 9e9) : 0) || (a ? x.t - a.t : 0); if (!a || v < 0) M.set(x.n, x); }
   return [...M.values()].sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || (k === "schleuder" ? (a.d || 9e9) - (b.d || 9e9) : 0) || a.t - b.t); };
 const hofWohnt = x => BEWOHNER.has(x.n.slice(1));// Ausgezogene erscheinen nicht mehr (Datenschutz)
+// Erfolg an jemanden vergeben, der gerade nicht selbst anfragt (einmalig, mit Talern und Meldung beim nächsten Besuch)
+async function erfStill(store, nm, k) { const es = getStore("erfolge"), ep = "e/" + nm + "/" + k + "/"; if ((await es.list({ prefix: ep })).blobs.length) return; await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/" + k + "/"; if (!(await liste(store, bp)).length) await store.set(bp + erfTaler(k), String(Date.now())); await store.set("x/erfmeld/" + nm + "/" + k, "1"); }
+// 👑 24.12.: Thronräuber (fremden Rekord abgelöst) + Unantastbar (28 Tage am Stück auf der Tafel). H.r[k] = {n, seit: Tag des Eintrags}; vorher ausgezogen = keine Ablösung
+function hofWechsel(H, k, d, E) { const R = H.r || (H.r = {}), a = R[k], x = (H.s[k] || []).find(hofWohnt); if (!x) return; if (!a || a.n !== x.n) { if (a && hofWohnt(a)) E.push([x.n.slice(1), "THRON"]); R[k] = { n: x.n, seit: d }; } else if (Date.parse(d) - Date.parse(a.seit) >= 28 * 864e5) E.push([x.n.slice(1), "UNANTAST"]); }
 async function hofMeisseln(store) {
   let H = null; try { H = JSON.parse((await store.get("x/hof")) || "null"); } catch (e) { return null; } H = H || { w: [], s: {} };
-  const jetzt = spWoche(); let neu = false; const EW = [];
+  const jetzt = spWoche(); let neu = false; const EW = [], EX = [];
   for (let i = 4; i >= 1; i--) { const w = woche(new Date(new Date(jetzt + "T12:00:00Z").getTime() - i * 7 * 864e5).toISOString().slice(0, 10)); if (H.w.includes(w)) continue; neu = true;
     for (const k of Object.keys(SPIELE)) { const T = (await spTop(store, w, k)).slice(0, 10).map(x => ({ ...x, w })), M = hofMix(k, H.s[k] || [], T); H.s[k] = M.slice(0, 10);
-      const top = H.s[k].find(hofWohnt); if (top) EW.push(top.n.slice(1)); }// Wer So 20 Uhr auf der Tafel steht, bekommt den Erfolg EWIG (einmalig)
+      const top = H.s[k].find(hofWohnt); if (top) EW.push(top.n.slice(1)); hofWechsel(H, k, w, EX); }// Wer So 20 Uhr auf der Tafel steht, bekommt den Erfolg EWIG (einmalig)
     H.w = [...H.w, w].slice(-12); }
   if (EW.length) { const es = getStore("erfolge"); for (const nm of new Set(EW)) { const ep = "e/" + nm + "/EWIG/"; if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/EWIG/"; if (!(await liste(store, bp)).length) await store.set(bp + erfTaler("EWIG"), String(Date.now())); await store.set("x/erfmeld/" + nm + "/EWIG", "1"); } } }
-  if (neu) await store.set("x/hof", JSON.stringify(H)); return H; }
+  if (neu) { await store.set("x/hof", JSON.stringify(H)); for (const [n, q] of EX) await erfStill(store, n, q); } return H; }
 async function hofStand(store) { const H = (await hofMeisseln(store)) || { s: {} }, out = {}; for (const k of Object.keys(SPIELE)) out[k] = (H.s[k] || []).filter(hofWohnt).slice(0, 1).map(({ n, s, t }) => ({ n, s, t }));
   /* ⚔️ 24.12.: Herausforderer = liegt diese Woche auf Platz 1 und wäre damit So 20 Uhr auf der Tafel */
   const w = spWoche(), her = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const h = await hofHer(store, H, k, w); if (h) her[k] = h; })); return { ok: true, hof: out, her, sch: await hofSchwer(store).catch(() => null) }; }
 // 🔥 24.12.: Meister der schweren Runden – bester Wert aller Zeiten je schwerem Spiel. Jeder abgeschlossene Tag wird einmalig in x/hofs eingetragen (bis 14 Tage zurück), heute = Herausforderer
-async function hofSchwer(store) {
-  const d = tag(), vor = (x, i) => new Date(Date.parse(x + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10); let H = JSON.parse((await store.get("x/hofs")) || "null") || { d: [], s: {} }, neu = false;
+async function hofsMeisseln(store) {
+  const d = tag(), vor = (x, i) => new Date(Date.parse(x + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10); let H = JSON.parse((await store.get("x/hofs")) || "null") || { d: [], s: {} }, neu = false; const EX = [];
   const offen = []; for (let i = 14; i >= 1; i--) { const x = vor(d, i); if (!H.d.includes(x)) offen.push(x); }
-  const T = await Promise.all(offen.map(x => spTopTag(store, x))); offen.forEach((x, i) => { const k = spTagesSpiel(x); if (T[i].length) H.s[k] = hofMix(k, H.s[k] || [], T[i].slice(0, 10)).slice(0, 10); H.d.push(x); neu = true; });
-  if (neu) { H.d = H.d.sort().slice(-20); await store.set("x/hofs", JSON.stringify(H)); }
+  const T = await Promise.all(offen.map(x => spTopTag(store, x))); offen.forEach((x, i) => { const k = spTagesSpiel(x); if (T[i].length) H.s[k] = hofMix(k, H.s[k] || [], T[i].slice(0, 10)).slice(0, 10); H.d.push(x); neu = true; if (T[i].length) { const m = H.s[k].find(hofWohnt); if (m) EX.push([m.n.slice(1), "ENDGEGNER"]); } for (const q of SP_TAG) hofWechsel(H, q, x, EX); });
+  if (neu) { H.d = H.d.sort().slice(-20); await store.set("x/hofs", JSON.stringify(H)); for (const [n, q] of EX) await erfStill(store, n, q); } return H; }
+async function hofSchwer(store) {
+  const H = await hofsMeisseln(store), d = tag(), vor = (x, i) => new Date(Date.parse(x + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10);
   const k = spTagesSpiel(d), her = await hofHer(store, H, k, null, await spTopTag(store, d)), out = {};
   for (const q of SP_TAG) { let n = 0; while (spTagesSpiel(vor(d, -n)) !== q) n++; const x = (H.s[q] || []).filter(hofWohnt)[0]; out[q] = { r: x ? { n: x.n, s: x.s, t: x.t } : null, wann: vor(d, -n) }; }
   return { heute: k, her, s: out }; }
 async function hofHer(store, H, k, w, L) { const x = (L || (await spTop(store, w, k))).filter(hofWohnt)[0], a = (H.s[k] || []).filter(hofWohnt)[0]; if (!x || (a && hofMix(k, [a], [{ ...x, n: "!" }])[0].n !== "!")) return null; return { n: x.n, s: x.s, t: x.t }; }
 async function spPreise(store) {
   try { await hofMeisseln(store); } catch (e) {}
+  try { await hofsMeisseln(store); } catch (e) {}
   // abgeschlossene Wochen (bis 4 Wochen zurück) einmalig auszahlen
   const jetzt = spWoche();
   for (let k = 1; k <= 4; k++) { const w = woche(new Date(new Date(jetzt + "T12:00:00Z").getTime() - k * 7 * 864e5).toISOString().slice(0, 10)), mk = "x/spielpreis/" + w;
@@ -549,7 +556,7 @@ async function allesZurueck(store) {
       else if (a === "flasche") { const h0 = Date.UTC(2026, 0, 1) + Math.floor(num(t[4]) / 10) * 3.6e6; w = h0 + 3.6e6 > AB && h0 < BIS; }
       else if (a === "codeversuch" || a === "klopft") w = d > T && d <= TB;
       else if (a === "rangcache") w = true;
-      else if (["spiel", "spiels", "hofs", "spiellauf", "spielletzt", "spiellast", "spielpreis", "duell", "duellvon", "duellmeld", "duellein", "duellerg", "preismeld", "treibgut", "erfmeld"].includes(a)) w = true;// alles erst nach dem 18.11. entstanden
+      else if (["spiel", "spiels", "hofs", "spielts", "spiellauf", "spielletzt", "spiellast", "spielpreis", "duell", "duellvon", "duellmeld", "duellein", "duellerg", "preismeld", "treibgut", "erfmeld"].includes(a)) w = true;// alles erst nach dem 18.11. entstanden
     }
     if (w) weg.push(k);
   });
@@ -1627,8 +1634,11 @@ const antwort = async (req) => {
       const sk = "x/spiels/" + L.sch + "/" + k + "/" + nm; let a = null; try { a = JSON.parse((await store.get(sk)) || "null"); } catch (e) {}
       const neu = !a || (k === "memory" ? s < a.s : s > a.s); if (neu) await store.set(sk, JSON.stringify({ s, t: Date.now() }));
       const bonus = (await setze("spieltag", L.sch, 1)) ? 1 : 0; try { await forschDazu(store, nm, heute, 1, "spiel"); } catch (e) {}
-      const T = await spTopTag(store, L.sch), i = T.findIndex(x => x.n === "@" + nm), B = bonus ? await buch(store, nm) : null; let her = false; try { if (neu && i === 0 && L.sch === tag()) { const q = await hofSchwer(store); her = !!(q.her && q.her.n === "@" + nm); } } catch (e) {}
-      return json({ ok: true, her, schwer: true, neu, best: neu ? s : a.s, platz: i + 1 || null, gegner: spGegner(T, i), bonus, ...(B ? { stand: B.reduce((x, e) => x + e.a, 0) } : {}) });
+      const T = await spTopTag(store, L.sch), i = T.findIndex(x => x.n === "@" + nm); let B = bonus ? await buch(store, nm) : null; let her = false, vorn = false; const erfNeu = [];
+      try { await store.set("x/spielts/" + nm + "/" + k, "1"); if (await erfGib("HAERTE")) erfNeu.push("HAERTE"); if ((await liste(store, "x/spielts/" + nm + "/")).length >= SP_TAG.length && (await erfGib("HAERTE4"))) erfNeu.push("HAERTE4"); } catch (e) {}
+      try { if (neu && i === 0 && L.sch === tag()) { const q = await hofSchwer(store), r = q.s[k].r; her = !!(q.her && q.her.n === "@" + nm); vorn = her && !r; if (her && r && r.n !== "@" + nm && (await erfGib("KAMPFANSAGE"))) erfNeu.push("KAMPFANSAGE"); } } catch (e) {}
+      if (erfNeu.length) B = await buch(store, nm);
+      return json({ ok: true, her, vorn, erfNeu, schwer: true, neu, best: neu ? s : a.s, platz: i + 1 || null, gegner: spGegner(T, i), bonus, ...(B ? { stand: B.reduce((x, e) => x + e.a, 0) } : {}) });
     }
     const w = spWoche(), bk = "x/spiel/" + w + "/" + k + "/" + nm; let alt = null; try { alt = JSON.parse((await store.get(bk)) || "null"); } catch (e) {}
     const schneller = k === "schleuder" && alt && s === alt.s && dauerServer < (alt.d || 9e9);
@@ -1649,8 +1659,8 @@ const antwort = async (req) => {
       if (ersterVersuch) { const sk = "x/duellserie/" + nm, sn = duell.gewonnen ? (Number(await store.get(sk)) || 0) + 1 : 0; await store.set(sk, String(sn)); if (sn >= 3 && (await erfGib("DUELLSERIE"))) erfNeu.push("DUELLSERIE"); }
       if (gegner) { if (duell.gewonnen) { if ((await store.get("x/duellverl/" + nm + "/" + gegner)) !== null && (await erfGib("RACHE"))) erfNeu.push("RACHE"); } else await store.set("x/duellverl/" + nm + "/" + gegner, "1"); if (duell.gewonnen) await store.set("x/duellverl/" + gegner + "/" + nm, "1"); } } } catch (e) {}// 1.12.: erstes gewonnenes Duell
     try { await forschDazu(store, nm, heute, 1, "spiel"); } catch (e) {}// 🔬 1 Punkt je beendetem Golden-Pearl-Spiel
-    let her = false; try { if (besser && platz === 1) { const h = await hofHer(store, (await hofMeisseln(store)) || { s: {} }, k, w, T); her = !!h && h.n === "@" + nm; } } catch (e) {}
-    return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: platz || null, duell, gegner: spGegner(T, platz - 1), her });
+    let her = false, vorn = false; try { if (besser && platz === 1) { const H = (await hofMeisseln(store)) || { s: {} }, h = await hofHer(store, H, k, w, T), r = (H.s[k] || []).find(hofWohnt); her = !!h && h.n === "@" + nm; vorn = her && !r; if (her && r && r.n !== "@" + nm && (await erfGib("KAMPFANSAGE"))) erfNeu.push("KAMPFANSAGE"); } } catch (e) {}
+    return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: platz || null, duell, gegner: spGegner(T, platz - 1), her, vorn });
   }
   if (act === "geschenk") {
     const betrag = 1/* 23.12.: fest 1 statt 1–3 */, ok = await setze("geschenk", heute, betrag), B = await buch(store, nm);
