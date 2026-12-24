@@ -1666,6 +1666,26 @@
       "preis": 0
     },
     {
+      "id": "rahmen_schatz",
+      "name": "Profilrahmen Dublonen",
+      "kat": "pass",
+      "slot": "rahmen",
+      "stufe": 6,
+      "wert": "schatz",
+      "icon": "🖼️",
+      "preis": 0
+    },
+    {
+      "id": "titel_schatz1",
+      "name": "Titel „Schatzjäger“",
+      "kat": "pass",
+      "slot": "titel",
+      "stufe": 6,
+      "wert": "🗺️ Schatzjäger",
+      "icon": "🏷️",
+      "preis": 0
+    },
+    {
       "id": "rahmen_holz",
       "name": "Profilrahmen Treibholz",
       "kat": "pass",
