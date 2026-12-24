@@ -16,7 +16,12 @@ const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, header
 const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
 // 10.12.: schneller – die Liste aller Buchungen (sehr viele Einträge) nur einmal laden und 60 s wiederverwenden
 const BK = { t: 0, p: null };
-function buchKeys(st) { if (!BK.p || Date.now() - BK.t > 60000) { BK.t = Date.now(); BK.p = liste(st, "b/").catch(e => { BK.p = null; throw e; }); } return BK.p; }
+function buchKeys(st) { if (!BK.p || Date.now() - BK.t > 60000) { BK.t = Date.now(); BK.p = buchListe(st).catch(e => { BK.p = null; throw e; }); } return BK.p; }
+/* ⚡ 24.12.: Statistik schneller – alles, was geht, gleichzeitig laden. TikTok-Namen beginnen nur mit a–z, 0–9, _ oder . */
+const ANF = [..."abcdefghijklmnopqrstuvwxyz0123456789_."];
+async function buchListe(st) { return (await Promise.all(ANF.map(z => liste(st, "b/" + z)))).flat().sort(); }
+const WERT = new Map();// Zeitpunkte von Buchungen ändern sich nie → im Speicher merken
+async function zeiten(st, L) { const o = L.filter(k => !WERT.has(k)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async k => { const t = Number(await st.get(k)) || 0; if (t) WERT.set(k, t); })); return L.map(k => WERT.get(k) || 0); }
 async function liste(store, prefix) { const out = []; let cursor; do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key).filter(k => !k.split("/").includes("test.muschel")));/* 🧪 Testspieler zählt nirgends mit */ cursor = r.cursor; } while (cursor); return out; }
 const W = /^[\p{L}\p{N}_:.\- &()]{1,40}$/u;
 // Eingehende Werte streng begrenzen (nur bekannte Felder, Zahlen gedeckelt, Schlüssel kurz)
@@ -66,7 +71,7 @@ function auswerten(S) {
 async function codeListe() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), K = [];
   for (const k of await buchKeys(st)) { const [, n, art, id, bt] = k.split("/"); if (art === "code") K.push({ k, name: "@" + n, code: id, betrag: Number(bt) || 10 }); }
-  for (let j = 0; j < K.length; j += 50) { const v = await Promise.all(K.slice(j, j + 50).map(x => st.get(x.k))); v.forEach((t, i) => { K[j + i].zeit = Number(t) || 0; delete K[j + i].k; }); }
+  (await zeiten(st, K.map(x => x.k))).forEach((t, i) => { K[i].zeit = t; delete K[i].k; });
   return K.sort((a, b) => b.zeit - a.zeit).slice(0, 500);
 }
 async function echtgeld(tageN, bisTag) {
@@ -78,7 +83,7 @@ async function echtgeld(tageN, bisTag) {
     if (art === "euro") K.push({ k, name: "@" + n, sid: id, muscheln: Number(a) || 0 });
     else if (art === "euro-zurueck") zur[n] = (zur[n] || 0) + (Number(a) || 0);
   }
-  for (let j = 0; j < K.length; j += 50) { const v = await Promise.all(K.slice(j, j + 50).map(x => st.get(x.k))); v.forEach((t, i) => { K[j + i].zeit = Number(t) || 0; }); }
+  (await zeiten(st, K.map(x => x.k))).forEach((t, i) => { K[i].zeit = t; });
   const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }// 🎓 mit Rabatt bezahlt
   const ab = Date.now() - tageN * 864e5, E = { kaeufe: 0, umsatzCent: 0, kaeufer: 0, wiederkaeufer: 0, startangebot: 0, pakete: {}, tage: {}, stunden: Array(24).fill(0), erstattetMuscheln: 0, entsperrt: 0, liste: [] };
   const proKunde = {};
@@ -93,8 +98,9 @@ async function echtgeld(tageN, bisTag) {
     E.liste.push({ name: x.name, tag: x.tag, zeit: x.zeit, paket: p.id, cent: p.cent, muscheln: x.muscheln });
   }
   // 💎 Sonderangebote (Einzigartig): x/sonder/<Item> = {nm, cent, t}
-  for (const k of await liste(st, "x/sonder/")) {
-    let v = null; try { v = JSON.parse(await st.get(k)); } catch (e) {} if (!v) continue;
+  const sonK = await liste(st, "x/sonder/"), sonV = await Promise.all(sonK.map(k => st.get(k)));
+  for (const [i, k] of sonK.entries()) {
+    let v = null; try { v = JSON.parse(sonV[i]); } catch (e) {} if (!v) continue;
     const nme = "@" + v.nm, zaehl = !v.set || v.first; if (zaehl) proKunde[nme] = (proKunde[nme] || 0) + 1;
     if (v.t && v.t < ab) continue;
     if (bisTag && v.t && tag(v.t) >= bisTag) continue;
@@ -116,10 +122,10 @@ async function echtgeld(tageN, bisTag) {
   return E;
 }
 let AKTR = null, VTR = [];
-const ZT = new Map();// Zeitpunkte früherer Buchungen ändern sich nie → merken
 /* 19.12.: Golden-Pearl-Ranglisten (aktuelle Wertung, je Spiel Top 10) */
 async function gpRang() { const st = getStore({ name: "muscheln", consistency: "strong" }), K = await liste(st, "x/spiel/"), W = [...new Set(K.map(k => k.split("/")[2]))].sort(), w = W.pop(), out = { woche: w || "", spiele: {} }; if (!w) return out;
-  for (const sp of ["taucher", "turm", "memory", "schleuder"]) { const L = []; for (const k of K.filter(k => k.startsWith("x/spiel/" + w + "/" + sp + "/"))) { try { const v = JSON.parse((await st.get(k)) || "null"); if (v) L.push({ n: "@" + k.split("/").pop(), s: v.s, t: v.t }); } catch (e) {} } L.sort((a, b) => (sp === "memory" ? a.s - b.s : b.s - a.s) || a.t - b.t); out.spiele[sp] = L.slice(0, 10).map(({ n, s }) => ({ n, s })); }
+  for (const sp of ["taucher", "turm", "memory", "schleuder"]) out.spiele[sp] = [];// feste Reihenfolge
+  await Promise.all(["taucher", "turm", "memory", "schleuder"].map(async sp => { const L = []; await Promise.all(K.filter(k => k.startsWith("x/spiel/" + w + "/" + sp + "/")).map(async k => { try { const v = JSON.parse((await st.get(k)) || "null"); if (v) L.push({ n: "@" + k.split("/").pop(), s: v.s, t: v.t }); } catch (e) {} })); L.sort((a, b) => (sp === "memory" ? a.s - b.s : b.s - a.s) || a.t - b.t); out.spiele[sp] = L.slice(0, 10).map(({ n, s }) => ({ n, s })); }));
   return out; }
 
 // 👯 23.12.: Einladungen vor dem Verknüpfen – wie oft wurde ein Einladungslink geöffnet (ohne zu wissen von wem), dazu bestätigte, noch nicht verknüpfte Freunde
@@ -135,19 +141,20 @@ async function einladungen() {
 }
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
-  const claimed = new Map(); for (const k of await liste(st, "c/")) claimed.set(k.slice(2), null);
+  const [cL, rL, bL, eL] = await Promise.all([liste(st, "c/"), liste(st, "x/rabatt/"), buchKeys(st), liste(es, "e/")]);
+  const claimed = new Map(); for (const k of cL) claimed.set(k.slice(2), null);
   claimed.delete("test.muschel"); const EIN = {}, VT = [];
   const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, serieBest: 0, einladAktiv: 0, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0 };
-  const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
+  const RAB = {}; for (const k of rL) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
   const tage = {}, EK = {};// Erfolge je Name: Server-Erfolge (e/) und im Browser verdiente (Buchung „erf“), jeder nur einmal
-  for (const k of await buchKeys(st)) {
+  for (const k of bL) {
     const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v;
     if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; if (!p.erster || d < p.erster) p.erster = d; VT.push([d, "l", n, k]); }
     else if (art === "quest") { p.aufgaben++; VT.push([id.slice(0, 10), "q", n, k]); } else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") { p.einladungen++; (EIN[n] = EIN[n] || []).push(id); }
     else if (art === "erf" && v > 0 && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(id)) (EK[n] = EK[n] || new Set()).add(id);
     else if (art === "euro") { const q = Object.entries(PAKETE).map(([i, x]) => ({ ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === v || x.alt === v); p.euro += RAB[id] || (q ? q.cent : 0); }
   }
-  for (const k of await liste(es, "e/")) { const [, n, K] = k.split("/"); if (P[n] && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(K)) (EK[n] = EK[n] || new Set()).add(K); }
+  for (const k of eL) { const [, n, K] = k.split("/"); if (P[n] && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(K)) (EK[n] = EK[n] || new Set()).add(K); }
   for (const [n, s] of Object.entries(EK)) if (P[n]) { P[n].erfolge = s.size; P[n].erfolgListe = [...s].sort(); }
   for (const [n, s] of Object.entries(tage)) { let d = [...s].sort().pop(), z = 0; while (s.has(d)) { z++; const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - 1); d = t.toISOString().slice(0, 10); } P[n].serie = z; { let b = 0, r = 0, v = 0; for (const x of [...s].sort()) { const t = Date.parse(x + "T12:00:00Z"); r = v && t - v === 864e5 ? r + 1 : 1; v = t; if (r > b) b = r; } P[n].serieBest = b; } }
   { const ab = tag(Date.now() - 6 * 864e5); for (const [n, L] of Object.entries(EIN)) P[n].einladAktiv = L.filter(x => P[x] && P[x].letzter >= ab).length; }// 👯 eingeladene Freunde, die in den letzten 7 Tagen da waren
@@ -156,16 +163,24 @@ async function spieler() {
   return Object.values(P).sort((a, b) => (b.letzter > a.letzter ? 1 : b.letzter < a.letzter ? -1 : b.stand - a.stand));
 }
 // 📊 22.12.: Vergleich mit dem Zeitraum davor. „Heute“ wird mit gestern bis zur gleichen Uhrzeit verglichen (sonst sähe jeder Vormittag schlecht aus)
+/* ⚡ 24.12.: Besuche von gestern ändern sich ab 3 Uhr nicht mehr → einmal zusammenfassen („roh/<Tag>“, nur der letzte Tag bleibt) statt jedes Mal einzeln lesen */
+let ROH = { d: "", S: null };
+async function gesternRoh(store, d) {
+  if (ROH.d === d) return ROH.S; const g = await store.get("roh/" + d); if (g) { ROH = { d, S: JSON.parse(g) }; return ROH.S; }
+  const ks = await liste(store, "s/" + d + "/"), S = []; for (let j = 0; j < ks.length; j += 200) S.push(...(await Promise.all(ks.slice(j, j + 200).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x)));
+  if (stunde(Date.now()) >= 3) { await Promise.all((await liste(store, "roh/")).map(k => store.delete(k))); await store.set("roh/" + d, JSON.stringify(S)); ROH = { d, S }; }
+  return S;
+}
 async function vergleich(store, tageN, gestern, tagDaten, E, P) {
   const heuteN = tageN === 1 && !gestern, n = gestern ? 1 : tageN, off = gestern ? 1 : 0; if (n > 60) return null;
   const jetztT = [], vorT = []; for (let i = 0; i < n; i++) { jetztT.push(tag(Date.now() - (i + off) * 864e5)); vorT.push(tag(Date.now() - (i + off + n) * 864e5)); }
   const kurz = A => { const e = A.ereignisse || {}; return { b: A.sitzungen, s: A.sicht, k: A.kurz, sp: e.spielStart || 0, f: Object.entries(e).reduce((x, [k, v]) => x + (k.startsWith("fehler") ? v : 0), 0) }; };
   const sum = L => L.map(kurz).reduce((a, x) => { for (const k in x) a[k] = (a[k] || 0) + (x[k] || 0); return a; }, { b: 0, s: 0, k: 0, sp: 0, f: 0 });
   const J = sum(await Promise.all(jetztT.map(d => tagDaten(d)))), grenze = Date.now() - 864e5;
-  let V; if (heuteN) { const ks = await liste(store, "s/" + vorT[0] + "/"), S = []; for (let j = 0; j < ks.length; j += 100) S.push(...(await Promise.all(ks.slice(j, j + 100).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x))); V = sum([auswerten(S.filter(x => (x.t0 || 0) <= grenze))]); } else V = sum(await Promise.all(vorT.map(d => tagDaten(d))));
+  let V; if (heuteN) { const S = await gesternRoh(store, vorT[0]); V = sum([auswerten(S.filter(x => (x.t0 || 0) <= grenze))]); } else V = sum(await Promise.all(vorT.map(d => tagDaten(d))));
   const st = getStore({ name: "muscheln", consistency: "strong" }), js = new Set(jetztT), vs = new Set(vorT), jl = new Set(), vl = new Set(); J.q = V.q = 0;
   let alt = VTR.filter(x => vs.has(x[0]));
-  if (heuteN) { const o = alt.filter(x => !ZT.has(x[3])); for (let j = 0; j < o.length; j += 50) await Promise.all(o.slice(j, j + 50).map(async x => ZT.set(x[3], Number(await st.get(x[3])) || 0))); alt = alt.filter(x => ZT.get(x[3]) <= grenze); }
+  if (heuteN) { const z = await zeiten(st, alt.map(x => x[3])); alt = alt.filter((x, i) => z[i] <= grenze); }
   for (const x of VTR) if (js.has(x[0])) { if (x[1] === "l") jl.add(x[2]); else J.q++; }
   for (const x of alt) if (x[1] === "l") vl.add(x[2]); else V.q++;
   J.l = jl.size; V.l = vl.size; const er = Object.fromEntries(P.map(p => [p.name.slice(1), p.erster])); J.n = [...jl].filter(x => js.has(er[x])).length; V.n = [...vl].filter(x => vs.has(er[x])).length;
@@ -261,7 +276,7 @@ export default async (req) => {
     if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if (o.qk || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
     else if (HEUTE.d === d && Date.now() - HEUTE.t < 60000) return HEUTE.A;// heutige Summe 60 s wiederverwenden
     const keys = await liste(store, "s/" + d + "/"), S = [];
-    for (let j = 0; j < keys.length; j += 100) S.push(...(await Promise.all(keys.slice(j, j + 100).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x)));
+    for (let j = 0; j < keys.length; j += 200) S.push(...(await Promise.all(keys.slice(j, j + 200).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x)));
     const A = auswerten(S); if (d < heute) await store.set("agg/" + d, JSON.stringify(A)); else HEUTE = { t: Date.now(), d, A };
     return A;
   };
