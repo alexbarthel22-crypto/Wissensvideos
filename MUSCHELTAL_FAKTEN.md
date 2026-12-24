@@ -1395,3 +1395,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 
 ## Story-Video „Heute Nacht ist Vollmond!“ (24.12.2026, `videos/muscheltal-story-vollmond/`)
 10 s, gezeichnete Angelszene (Canvas, `story.html`), wiederverwendbar für jede Vollmondnacht. Aussage: Bei Vollmond beißen besondere Fische (auf der Homepage 4 Vollmond-Fische, 20–6 Uhr); Namen und Anzahl werden bewusst nicht verraten. Aufruf: „Jetzt mitspielen & angeln auf muscheltal.de“.
+
+## News-Story „Meerkauf & Bizeps-Bucht“ mit Cappy (24.12.2026, `videos/muscheltal-news-meerkauf/`)
+14 s, Cappy als Nachrichtensprecherin. Aussagen: Im Meerkauf kann man ab sofort einkaufen (gezeigt: Angel-Köder, Fähren-Ticket, Keksregal); neu: Bizeps-Bucht, das Gym im Meer; „Entdeck alles selbst auf muscheltal.de“. **Cappy ohne Kopfhörer** (Wunsch Alex, 24.12.): `uAcc` = 6 in `werkzeug/cappy_render.cjs`, Muschelkette und Mandarine bleiben.
