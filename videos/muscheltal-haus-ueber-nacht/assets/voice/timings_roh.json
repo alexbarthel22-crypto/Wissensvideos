@@ -874,534 +874,534 @@
   },
   {
    "id": "L12",
-   "start": 38.56,
-   "end": 43.06,
+   "start": 42.56,
+   "end": 47.06,
    "text": "Der Chef hat eine Liste. Lauter Namen. Alles Leute, die gerade am Handy sitzen.",
    "words": [
     {
      "display": "Der",
      "text": "Der",
      "group": 0,
-     "start": 38.56,
-     "end": 38.66
+     "start": 42.56,
+     "end": 42.66
     },
     {
      "display": "Chef",
      "text": "Chef",
      "group": 0,
-     "start": 38.66,
-     "end": 38.94
+     "start": 42.66,
+     "end": 42.94
     },
     {
      "display": "hat",
      "text": "hat",
      "group": 0,
-     "start": 38.94,
-     "end": 39.18
+     "start": 42.94,
+     "end": 43.18
     },
     {
      "display": "eine",
      "text": "eine",
      "group": 0,
-     "start": 39.18,
-     "end": 39.42
+     "start": 43.18,
+     "end": 43.42
     },
     {
      "display": "Liste.",
      "text": "Liste.",
      "group": 0,
-     "start": 39.42,
-     "end": 40.3
+     "start": 43.42,
+     "end": 44.3
     },
     {
      "display": "Lauter",
      "text": "Lauter",
      "group": 0,
-     "start": 40.3,
-     "end": 40.7
+     "start": 44.3,
+     "end": 44.7
     },
     {
      "display": "Namen.",
      "text": "Namen.",
      "group": 0,
-     "start": 40.7,
-     "end": 41.36
+     "start": 44.7,
+     "end": 45.36
     },
     {
      "display": "Alles",
      "text": "Alles",
      "group": 0,
-     "start": 41.36,
-     "end": 41.6
+     "start": 45.36,
+     "end": 45.6
     },
     {
      "display": "Leute,",
      "text": "Leute,",
      "group": 0,
-     "start": 41.6,
-     "end": 41.98
+     "start": 45.6,
+     "end": 45.98
     },
     {
      "display": "die",
      "text": "die",
      "group": 0,
-     "start": 41.98,
-     "end": 42.06
+     "start": 45.98,
+     "end": 46.06
     },
     {
      "display": "gerade",
      "text": "gerade",
      "group": 0,
-     "start": 42.06,
-     "end": 42.24
+     "start": 46.06,
+     "end": 46.24
     },
     {
      "display": "am",
      "text": "am",
      "group": 0,
-     "start": 42.24,
-     "end": 42.42
+     "start": 46.24,
+     "end": 46.42
     },
     {
      "display": "Handy",
      "text": "Handy",
      "group": 0,
-     "start": 42.42,
-     "end": 42.6
+     "start": 46.42,
+     "end": 46.6
     },
     {
      "display": "sitzen.",
      "text": "sitzen.",
      "group": 0,
-     "start": 42.6,
-     "end": 43.06
+     "start": 46.6,
+     "end": 47.06
     }
    ]
   },
   {
    "id": "L13",
-   "start": 43.36,
-   "end": 50.63,
+   "start": 47.36,
+   "end": 54.63,
    "text": "Ganz unten ist noch eine Zeile frei. Er guckt auf die Liste. Er guckt auf mich. Dann guckt er zu DIR.",
    "words": [
     {
      "display": "Ganz",
      "text": "Ganz",
      "group": 0,
-     "start": 43.36,
-     "end": 43.66
+     "start": 47.36,
+     "end": 47.66
     },
     {
      "display": "unten",
      "text": "unten",
      "group": 0,
-     "start": 43.66,
-     "end": 44.22
+     "start": 47.66,
+     "end": 48.22
     },
     {
      "display": "ist",
      "text": "ist",
      "group": 0,
-     "start": 44.22,
-     "end": 44.78
+     "start": 48.22,
+     "end": 48.78
     },
     {
      "display": "noch",
      "text": "noch",
      "group": 0,
-     "start": 44.78,
-     "end": 45.02
+     "start": 48.78,
+     "end": 49.02
     },
     {
      "display": "eine",
      "text": "eine",
      "group": 0,
-     "start": 45.02,
-     "end": 45.44
+     "start": 49.02,
+     "end": 49.44
     },
     {
      "display": "Zeile",
      "text": "Zeile",
      "group": 0,
-     "start": 45.44,
-     "end": 45.94
+     "start": 49.44,
+     "end": 49.94
     },
     {
      "display": "frei.",
      "text": "frei.",
      "group": 0,
-     "start": 45.94,
-     "end": 46.48
+     "start": 49.94,
+     "end": 50.48
     },
     {
      "display": "Er",
      "text": "Er",
      "group": 0,
-     "start": 46.48,
-     "end": 46.54
+     "start": 50.48,
+     "end": 50.54
     },
     {
      "display": "guckt",
      "text": "guckt",
      "group": 0,
-     "start": 46.54,
-     "end": 46.8
+     "start": 50.54,
+     "end": 50.8
     },
     {
      "display": "auf",
      "text": "auf",
      "group": 0,
-     "start": 46.8,
-     "end": 46.9
+     "start": 50.8,
+     "end": 50.9
     },
     {
      "display": "die",
      "text": "die",
      "group": 0,
-     "start": 46.9,
-     "end": 47.04
+     "start": 50.9,
+     "end": 51.04
     },
     {
      "display": "Liste.",
      "text": "Liste.",
      "group": 0,
-     "start": 47.04,
-     "end": 47.74
+     "start": 51.04,
+     "end": 51.74
     },
     {
      "display": "Er",
      "text": "Er",
      "group": 0,
-     "start": 47.74,
-     "end": 47.84
+     "start": 51.74,
+     "end": 51.84
     },
     {
      "display": "guckt",
      "text": "guckt",
      "group": 0,
-     "start": 47.84,
-     "end": 48.08
+     "start": 51.84,
+     "end": 52.08
     },
     {
      "display": "auf",
      "text": "auf",
      "group": 0,
-     "start": 48.08,
-     "end": 48.2
+     "start": 52.08,
+     "end": 52.2
     },
     {
      "display": "mich.",
      "text": "mich.",
      "group": 0,
-     "start": 48.2,
-     "end": 48.9
+     "start": 52.2,
+     "end": 52.9
     },
     {
      "display": "Dann",
      "text": "Dann",
      "group": 0,
-     "start": 48.9,
-     "end": 49.04
+     "start": 52.9,
+     "end": 53.04
     },
     {
      "display": "guckt",
      "text": "guckt",
      "group": 0,
-     "start": 49.04,
-     "end": 49.48
+     "start": 53.04,
+     "end": 53.48
     },
     {
      "display": "er",
      "text": "er",
      "group": 0,
-     "start": 49.48,
-     "end": 49.64
+     "start": 53.48,
+     "end": 53.64
     },
     {
      "display": "zu",
      "text": "zu",
      "group": 0,
-     "start": 49.64,
-     "end": 49.92
+     "start": 53.64,
+     "end": 53.92
     },
     {
      "display": "DIR.",
      "text": "DIR.",
      "group": 0,
-     "start": 49.92,
-     "end": 50.63
+     "start": 53.92,
+     "end": 54.63
     }
    ]
   },
   {
    "id": "L14",
-   "start": 50.98,
-   "end": 54.28,
+   "start": 54.98,
+   "end": 58.28,
    "text": "Dein Haus steht schon. Das Licht ist an. Uwe hat Kuchen gebacken.",
    "words": [
     {
      "display": "Dein",
      "text": "Dein",
      "group": 0,
-     "start": 50.98,
-     "end": 51.16
+     "start": 54.98,
+     "end": 55.16
     },
     {
      "display": "Haus",
      "text": "Haus",
      "group": 0,
-     "start": 51.16,
-     "end": 51.32
+     "start": 55.16,
+     "end": 55.32
     },
     {
      "display": "steht",
      "text": "steht",
      "group": 0,
-     "start": 51.32,
-     "end": 51.56
+     "start": 55.32,
+     "end": 55.56
     },
     {
      "display": "schon.",
      "text": "schon.",
      "group": 0,
-     "start": 51.56,
-     "end": 52.2
+     "start": 55.56,
+     "end": 56.2
     },
     {
      "display": "Das",
      "text": "Das",
      "group": 0,
-     "start": 52.2,
-     "end": 52.3
+     "start": 56.2,
+     "end": 56.3
     },
     {
      "display": "Licht",
      "text": "Licht",
      "group": 0,
-     "start": 52.3,
-     "end": 52.52
+     "start": 56.3,
+     "end": 56.52
     },
     {
      "display": "ist",
      "text": "ist",
      "group": 0,
-     "start": 52.52,
-     "end": 52.7
+     "start": 56.52,
+     "end": 56.7
     },
     {
      "display": "an.",
      "text": "an.",
      "group": 0,
-     "start": 52.7,
-     "end": 53.18
+     "start": 56.7,
+     "end": 57.18
     },
     {
      "display": "Uwe",
      "text": "Uwe",
      "group": 0,
-     "start": 53.18,
-     "end": 53.44
+     "start": 57.18,
+     "end": 57.44
     },
     {
      "display": "hat",
      "text": "hat",
      "group": 0,
-     "start": 53.44,
-     "end": 53.54
+     "start": 57.44,
+     "end": 57.54
     },
     {
      "display": "Kuchen",
      "text": "Kuchen",
      "group": 0,
-     "start": 53.54,
-     "end": 53.84
+     "start": 57.54,
+     "end": 57.84
     },
     {
      "display": "gebacken.",
      "text": "gebacken.",
      "group": 0,
-     "start": 53.84,
-     "end": 54.28
+     "start": 57.84,
+     "end": 58.28
     }
    ]
   },
   {
    "id": "L15",
-   "start": 54.53,
-   "end": 59.05,
+   "start": 58.53,
+   "end": 63.05,
    "text": "Folg mir und schreib „Hütte“ in die Kommentare! Dann bauen sie deins, auf muscheltal.de.",
    "words": [
     {
      "display": "Folg",
      "text": "Folg",
      "group": 0,
-     "start": 54.53,
-     "end": 54.79
+     "start": 58.53,
+     "end": 58.79
     },
     {
      "display": "mir",
      "text": "mir",
      "group": 0,
-     "start": 54.79,
-     "end": 54.91
+     "start": 58.79,
+     "end": 58.91
     },
     {
      "display": "und",
      "text": "und",
      "group": 0,
-     "start": 54.91,
-     "end": 55.13
+     "start": 58.91,
+     "end": 59.13
     },
     {
      "display": "schreib",
      "text": "schreib",
      "group": 0,
-     "start": 55.13,
-     "end": 55.41
+     "start": 59.13,
+     "end": 59.41
     },
     {
      "display": "„Hütte“",
      "text": "„Hütte“",
      "group": 0,
-     "start": 55.41,
-     "end": 55.75
+     "start": 59.41,
+     "end": 59.75
     },
     {
      "display": "in",
      "text": "in",
      "group": 0,
-     "start": 55.75,
-     "end": 55.83
+     "start": 59.75,
+     "end": 59.83
     },
     {
      "display": "die",
      "text": "die",
      "group": 0,
-     "start": 55.83,
-     "end": 55.91
+     "start": 59.83,
+     "end": 59.91
     },
     {
      "display": "Kommentare!",
      "text": "Kommentare!",
      "group": 0,
-     "start": 55.91,
-     "end": 56.59
+     "start": 59.91,
+     "end": 60.59
     },
     {
      "display": "Dann",
      "text": "Dann",
      "group": 0,
-     "start": 56.59,
-     "end": 56.73
+     "start": 60.59,
+     "end": 60.73
     },
     {
      "display": "bauen",
      "text": "bauen",
      "group": 0,
-     "start": 56.73,
-     "end": 56.87
+     "start": 60.73,
+     "end": 60.87
     },
     {
      "display": "sie",
      "text": "sie",
      "group": 0,
-     "start": 56.87,
-     "end": 57.05
+     "start": 60.87,
+     "end": 61.05
     },
     {
      "display": "deins,",
      "text": "deins,",
      "group": 0,
-     "start": 57.05,
-     "end": 57.55
+     "start": 61.05,
+     "end": 61.55
     },
     {
      "display": "auf",
      "text": "auf",
      "group": 0,
-     "start": 57.55,
-     "end": 57.69
+     "start": 61.55,
+     "end": 61.69
     },
     {
      "display": "muscheltal.de.",
      "text": "muscheltal.de.",
      "group": 0,
-     "start": 57.69,
-     "end": 59.05
+     "start": 61.69,
+     "end": 63.05
     }
    ]
   },
   {
    "id": "L16",
-   "start": 59.3,
-   "end": 61.9,
+   "start": 63.3,
+   "end": 65.9,
    "text": "Und schlaf lieber im Pyjama. Die klopfen nicht an.",
    "words": [
     {
      "display": "Und",
      "text": "Und",
      "group": 0,
-     "start": 59.3,
-     "end": 59.38
+     "start": 63.3,
+     "end": 63.38
     },
     {
      "display": "schlaf",
      "text": "schlaf",
      "group": 0,
-     "start": 59.38,
-     "end": 59.66
+     "start": 63.38,
+     "end": 63.66
     },
     {
      "display": "lieber",
      "text": "lieber",
      "group": 0,
-     "start": 59.66,
-     "end": 59.86
+     "start": 63.66,
+     "end": 63.86
     },
     {
      "display": "im",
      "text": "im",
      "group": 0,
-     "start": 59.86,
-     "end": 60.02
+     "start": 63.86,
+     "end": 64.02
     },
     {
      "display": "Pyjama.",
      "text": "Pyjama.",
      "group": 0,
-     "start": 60.02,
-     "end": 61.02
+     "start": 64.02,
+     "end": 65.02
     },
     {
      "display": "Die",
      "text": "Die",
      "group": 0,
-     "start": 61.02,
-     "end": 61.08
+     "start": 65.02,
+     "end": 65.08
     },
     {
      "display": "klopfen",
      "text": "klopfen",
      "group": 0,
-     "start": 61.08,
-     "end": 61.44
+     "start": 65.08,
+     "end": 65.44
     },
     {
      "display": "nicht",
      "text": "nicht",
      "group": 0,
-     "start": 61.44,
-     "end": 61.58
+     "start": 65.44,
+     "end": 65.58
     },
     {
      "display": "an.",
      "text": "an.",
      "group": 0,
-     "start": 61.58,
-     "end": 61.9
+     "start": 65.58,
+     "end": 65.9
     }
    ]
   }
  ],
- "duration": 62.45
+ "duration": 66.45
 }

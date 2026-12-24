@@ -12,10 +12,10 @@
  "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
  "music": {
   "src": "assets/music/film.wav",
-  "volume": 0.56
+  "volume": 1.0
  },
- "title": "Muschel-Tal – Tag 4: Wer hat sich DAS gewünscht?!",
- "notes": "24.12.: Tag 4 als neuer 3D-Film. Hook: brennender Riesen-Döner rast auf die Hütte von @georg.traden1, Zeit friert ein. Drei neue Jobs, Winter-Herz, Geheimcode WEIHNACHT26 mit Eingabeort. Kommentare in der Flut sind Beispiel-Wünsche ohne Namen; die vier Kommentare mit Namen sind echt.",
+ "title": "Muschel-Tal – Das Haus über Nacht",
+ "notes": "24.12.: skurriler Kurzfilm, trocken erzählt; ohne Musik, mit Huss-Sound des Nutzers; echte Bewohnernamen auf Bauliste und Schildern.",
  "scenes": [
   {
    "id": "s01",
@@ -25,77 +25,82 @@
     {
      "tag": "",
      "id": "L1",
-     "text": "GEORG, LAUF!"
+     "text": "Auf dieser Insel steht jeden Morgen ein neues Haus. Mit jemandem drin."
     },
     {
      "tag": "",
      "id": "L2",
-     "text": "Georg wollte einen Döner aufs Dach. ZACK, da liegt er! Echt! Schau nach auf muscheltal.de!"
+     "text": "Keiner hat was gehört. Keiner hat was gesehen."
+    },
+    {
+     "tag": "",
+     "id": "L3",
+     "text": "Gestern stand hier noch mein Gartenstuhl. Heute wohnt hier Uwe."
+    },
+    {
+     "tag": "",
+     "id": "L4",
+     "text": "Uwe sagt, er wohnt schon immer hier. Uwe hat noch das Preisschild dran."
     },
     {
      "tag": "",
      "id": "L5",
-     "text": "Heute ist Tag VIER, es ist Heiligabend, und es hagelt Wünsche!"
+     "text": "Ein Haus kam mal falsch rum. Familie Krause sagt, man gewöhnt sich dran."
     },
     {
      "tag": "",
      "id": "L6",
-     "text": "Emsi will ins Matcha Café? ZACK! Emsi übernimmt die LEITUNG!"
+     "text": "Oma grüßt jetzt jeden Busch. Könnte ja morgen ein Nachbar sein."
     },
     {
      "tag": "",
      "id": "L7",
-     "text": "Basti will in die Bizeps-Bucht? ZACK! Neu im TEAM!"
+     "text": "Der Postbote hat gekündigt. Am nächsten Morgen wurde er geliefert."
     },
     {
      "tag": "",
      "id": "L8",
-     "text": "Und Buddiesmum übernimmt den Salon Föhn & Flut!"
-    },
-    {
-     "tag": "",
-     "id": "L8b",
-     "text": "Loggt euch auf muscheltal.de ein, dann seht ihr euren neuen JOB!"
+     "text": "Aber wer macht das? Also blieb ich nachts wach. Als Busch."
     },
     {
      "tag": "",
      "id": "L9",
-     "text": "Und jetzt ab nach Winter-Herz! Die Fahrt dahin ist KOSTENLOS! Schlittschuh laufen, Karussell fahren, rodeln!"
-    },
-    {
-     "tag": "",
-     "id": "L9b",
-     "text": "Und irgendwo dort versteckt sich ein GEHEIMER Erfolg …"
-    },
-    {
-     "tag": "",
-     "id": "LH",
-     "text": "Und nur HEUTE, an Heiligabend: Einloggen, und du bekommst einen besonderen Erfolg! Morgen ist er weg!"
+     "text": "Oma hat mich gegrüßt."
     },
     {
      "tag": "",
      "id": "L10",
-     "text": "Moment! Da liegt noch ein Geschenk. Für DICH! Der Geheimcode: WEIHNACHT26!"
+     "text": "Drei Uhr nachts. Der Sand geht auf. Und da kommen sie. Capybaras! Mit Helm!"
     },
     {
      "tag": "",
      "id": "L11",
-     "text": "Auf muscheltal.de tippst du auf deine Muschel-Taler, scrollst ganz nach unten, Code eingeben, und die Überraschung gehört dir!"
+     "text": "Hundert Stück. Kein Wort. Nur Mandarinen."
     },
     {
      "tag": "",
      "id": "L12",
-     "text": "Und was wünschst DU dir? Schreib es JETZT in die Kommentare, und dein Wunsch wird erfüllt!"
+     "text": "Der Chef hat eine Liste. Lauter Namen. Alles Leute, die gerade am Handy sitzen."
     },
     {
      "tag": "",
      "id": "L13",
-     "text": "Folgt mir, zieh ein, und spiel mit auf muscheltal.de! Frohe Weihnachten!"
+     "text": "Ganz unten ist noch eine Zeile frei. Er guckt auf die Liste. Er guckt auf mich. Dann guckt er zu DIR."
     },
     {
      "tag": "",
      "id": "L14",
-     "text": "Äh, Leute? WER hat sich die RIESEN-PIZZA gewünscht?!"
+     "text": "Dein Haus steht schon. Das Licht ist an. Uwe hat Kuchen gebacken."
+    },
+    {
+     "tag": "",
+     "id": "L15",
+     "text": "Folg mir und schreib „Hütte“ in die Kommentare! Dann bauen sie deins, auf muscheltal.de."
+    },
+    {
+     "tag": "",
+     "id": "L16",
+     "text": "Und schlaf lieber im Pyjama. Die klopfen nicht an."
     }
    ],
    "sfx": []

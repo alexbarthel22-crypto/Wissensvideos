@@ -75,7 +75,7 @@ def capyan(J,i,t,p,a,ph=0.,s=1.,watschel=0.,nick=0.,dreh=0.,kipp=0.,rx=0.,zu=Non
 def kisten():pass
 def dorfbau(nacht_=False,mitte=True):
     HG=[kokoshuette(k) for k in(4,5)];insel();meer();dorf(keep=lambda x,y:-100<y<-40 and abs(x)<60 and abs(x)>6,H=HG);strand((-2.4,-.75),16,6,lambda x,y:abs(x)<12);HB=[ob(kokoshuette(k),T(x,y,1)) for x,y,k in((-8.6,HY+1.5,1),(8.6,HY+1.8,2))]
-    PP=[palm(7,k) for k in(1,2)];[ob(PP[k%2],T(x,y,1,0,0,k,.9)) for k,(x,y) in enumerate(((-5.4,HY+4.4),(5.6,HY+4.6),(-14.,HY-1.),(14.2,HY-.5)))]
+    PP=[palm(7,k) for k in(1,2)];[ob(PP[k%2],T(x,y,1,0,0,k,.9)) for k,(x,y) in enumerate(((-5.4-3.2*(SHOT=='h2'),HY+4.4),(5.6+3.2*(SHOT=='h2'),HY+4.6),(-14.,HY-1.),(14.2,HY-.5)))]
     l=lantern();[(ob(l,T(x,y,1)),nacht_ and licht((x,y-.3,3.9),90,(1.,.62,.28),.25)) for x,y in((-5.0,HY-4.6),(5.0,HY-4.6))]
     TT=[tuft(k,300,1.1,.24) for k in(1,2)];rr=random.Random(4);[ob(TT[q%2],T((-1)**q*rr.uniform(3.4,9),HY-rr.uniform(-1,7.),.99,0,0,q)) for q in range(60)]
     g=G();rr=random.Random(6);r_=3.3;g.lathe([(.02,.03),(r_*.8,.035),(r_,.0)],'matte','#e9c98f',60);[g.ell((r_*math.sqrt(rr.random())*math.cos(a:=rr.random()*6.28),r_*math.sqrt(rr.random())*math.sin(a),.02),(rr.uniform(.1,.4),rr.uniform(.1,.4),.035),'matte',V('#e3bf85',.06),9) for _ in range(90)];mitte and ob(g.mesh('sandplatz'),T(0,HY,1))

@@ -10,7 +10,7 @@ Z=[('L1',2,.19,.20,'Auf dieser Insel steht jeden Morgen ein neues Haus. Mit jema
 ('L3',0,.19,.30,'Gestern stand hier noch mein Gartenstuhl. Heute wohnt hier Uwe.'),('L4',2,.19,.35,'Uwe sagt, er wohnt schon immer hier. Uwe hat noch das Preisschild dran.'),
 ('L5',1,.19,.35,'Ein Haus kam mal falsch rum. Familie Krause sagt, man gewöhnt sich dran.'),('L6',1,.19,.30,'Oma grüßt jetzt jeden Busch. Könnte ja morgen ein Nachbar sein.'),
 ('L7',1,.19,.40,'Der Postbote hat gekündigt. Am nächsten Morgen wurde er geliefert.'),('L8',1,.19,.30,'Aber wer macht das? Also blieb ich nachts wach. Als Busch.'),('L9',0,.19,.45,'Oma hat mich gegrüßt.'),
-('L10',2,.18,.25,'Drei Uhr nachts. Der Sand geht auf. Und da kommen sie. Capybaras! Mit Helm!'),('L11',2,.17,.30,'Hundert Stück. Kein Wort. Nur Mandarinen.'),
+('L10',2,.18,.25,'Drei Uhr nachts. Der Sand geht auf. Und da kommen sie. Capybaras! Mit Helm!'),('L11',2,.17,4.30,'Hundert Stück. Kein Wort. Nur Mandarinen.'),
 ('L12',1,.17,.30,'Der Chef hat eine Liste. Lauter Namen. Alles Leute, die gerade am Handy sitzen.'),('L13',1,.17,.35,'Ganz unten ist noch eine Zeile frei. Er guckt auf die Liste. Er guckt auf mich. Dann guckt er zu DIR.'),
 ('L14',1,.19,.25,'Dein Haus steht schon. Das Licht ist an. Uwe hat Kuchen gebacken.'),('L15',1,.19,.25,'Folg mir und schreib „Hütte“ in die Kommentare! Dann bauen sie deins, auf muscheltal.de.'),('L16',1,.19,.55,'Und schlaf lieber im Pyjama. Die klopfen nicht an.')]
 def eng(x,k=441):

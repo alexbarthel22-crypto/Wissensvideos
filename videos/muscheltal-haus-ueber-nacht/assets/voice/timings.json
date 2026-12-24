@@ -1,0 +1,1407 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0,
+   "end": 3.77,
+   "text": "Auf dieser Insel steht jeden Morgen ein neues Haus. Mit jemandem drin.",
+   "words": [
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "display": "dieser",
+     "text": "dieser",
+     "group": 0,
+     "start": 0.12,
+     "end": 0.32
+    },
+    {
+     "display": "Insel",
+     "text": "Insel",
+     "group": 0,
+     "start": 0.32,
+     "end": 0.68
+    },
+    {
+     "display": "steht",
+     "text": "steht",
+     "group": 0,
+     "start": 0.68,
+     "end": 0.92
+    },
+    {
+     "display": "jeden",
+     "text": "jeden",
+     "group": 0,
+     "start": 0.92,
+     "end": 1.2
+    },
+    {
+     "display": "Morgen",
+     "text": "Morgen",
+     "group": 0,
+     "start": 1.2,
+     "end": 1.58
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 1.58,
+     "end": 1.9
+    },
+    {
+     "display": "neues",
+     "text": "neues",
+     "group": 0,
+     "start": 1.9,
+     "end": 2.14
+    },
+    {
+     "display": "Haus.",
+     "text": "Haus.",
+     "group": 0,
+     "start": 2.14,
+     "end": 3.0
+    },
+    {
+     "display": "Mit",
+     "text": "Mit",
+     "group": 0,
+     "start": 3.0,
+     "end": 3.14
+    },
+    {
+     "display": "jemandem",
+     "text": "jemandem",
+     "group": 0,
+     "start": 3.14,
+     "end": 3.52
+    },
+    {
+     "display": "drin.",
+     "text": "drin.",
+     "group": 0,
+     "start": 3.52,
+     "end": 3.77
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 3.97,
+   "end": 5.98,
+   "text": "Keiner hat was gehört. Keiner hat was gesehen.",
+   "words": [
+    {
+     "display": "Keiner",
+     "text": "Keiner",
+     "group": 0,
+     "start": 3.97,
+     "end": 4.19
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 4.19,
+     "end": 4.31
+    },
+    {
+     "display": "was",
+     "text": "was",
+     "group": 0,
+     "start": 4.31,
+     "end": 4.45
+    },
+    {
+     "display": "gehört.",
+     "text": "gehört.",
+     "group": 0,
+     "start": 4.45,
+     "end": 5.11
+    },
+    {
+     "display": "Keiner",
+     "text": "Keiner",
+     "group": 0,
+     "start": 5.11,
+     "end": 5.37
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 5.37,
+     "end": 5.49
+    },
+    {
+     "display": "was",
+     "text": "was",
+     "group": 0,
+     "start": 5.49,
+     "end": 5.65
+    },
+    {
+     "display": "gesehen.",
+     "text": "gesehen.",
+     "group": 0,
+     "start": 5.65,
+     "end": 5.98
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 6.28,
+   "end": 8.89,
+   "text": "Gestern stand hier noch mein Gartenstuhl. Heute wohnt hier Uwe.",
+   "words": [
+    {
+     "display": "Gestern",
+     "text": "Gestern",
+     "group": 0,
+     "start": 6.28,
+     "end": 6.58
+    },
+    {
+     "display": "stand",
+     "text": "stand",
+     "group": 0,
+     "start": 6.58,
+     "end": 6.76
+    },
+    {
+     "display": "hier",
+     "text": "hier",
+     "group": 0,
+     "start": 6.76,
+     "end": 6.88
+    },
+    {
+     "display": "noch",
+     "text": "noch",
+     "group": 0,
+     "start": 6.88,
+     "end": 6.96
+    },
+    {
+     "display": "mein",
+     "text": "mein",
+     "group": 0,
+     "start": 6.96,
+     "end": 7.1
+    },
+    {
+     "display": "Gartenstuhl.",
+     "text": "Gartenstuhl.",
+     "group": 0,
+     "start": 7.1,
+     "end": 7.96
+    },
+    {
+     "display": "Heute",
+     "text": "Heute",
+     "group": 0,
+     "start": 7.96,
+     "end": 8.22
+    },
+    {
+     "display": "wohnt",
+     "text": "wohnt",
+     "group": 0,
+     "start": 8.22,
+     "end": 8.48
+    },
+    {
+     "display": "hier",
+     "text": "hier",
+     "group": 0,
+     "start": 8.48,
+     "end": 8.6
+    },
+    {
+     "display": "Uwe.",
+     "text": "Uwe.",
+     "group": 0,
+     "start": 8.6,
+     "end": 8.89
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 9.19,
+   "end": 12.31,
+   "text": "Uwe sagt, er wohnt schon immer hier. Uwe hat noch das Preisschild dran.",
+   "words": [
+    {
+     "display": "Uwe",
+     "text": "Uwe",
+     "group": 0,
+     "start": 9.19,
+     "end": 9.41
+    },
+    {
+     "display": "sagt,",
+     "text": "sagt,",
+     "group": 0,
+     "start": 9.41,
+     "end": 9.79
+    },
+    {
+     "display": "er",
+     "text": "er",
+     "group": 0,
+     "start": 9.79,
+     "end": 9.85
+    },
+    {
+     "display": "wohnt",
+     "text": "wohnt",
+     "group": 0,
+     "start": 9.85,
+     "end": 10.07
+    },
+    {
+     "display": "schon",
+     "text": "schon",
+     "group": 0,
+     "start": 10.07,
+     "end": 10.15
+    },
+    {
+     "display": "immer",
+     "text": "immer",
+     "group": 0,
+     "start": 10.15,
+     "end": 10.37
+    },
+    {
+     "display": "hier.",
+     "text": "hier.",
+     "group": 0,
+     "start": 10.37,
+     "end": 10.89
+    },
+    {
+     "display": "Uwe",
+     "text": "Uwe",
+     "group": 0,
+     "start": 10.89,
+     "end": 11.15
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 11.15,
+     "end": 11.27
+    },
+    {
+     "display": "noch",
+     "text": "noch",
+     "group": 0,
+     "start": 11.27,
+     "end": 11.37
+    },
+    {
+     "display": "das",
+     "text": "das",
+     "group": 0,
+     "start": 11.37,
+     "end": 11.55
+    },
+    {
+     "display": "Preisschild",
+     "text": "Preisschild",
+     "group": 0,
+     "start": 11.55,
+     "end": 11.99
+    },
+    {
+     "display": "dran.",
+     "text": "dran.",
+     "group": 0,
+     "start": 11.99,
+     "end": 12.31
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 12.66,
+   "end": 16.4,
+   "text": "Ein Haus kam mal falsch rum. Familie Krause sagt, man gewöhnt sich dran.",
+   "words": [
+    {
+     "display": "Ein",
+     "text": "Ein",
+     "group": 0,
+     "start": 12.66,
+     "end": 12.8
+    },
+    {
+     "display": "Haus",
+     "text": "Haus",
+     "group": 0,
+     "start": 12.8,
+     "end": 13.12
+    },
+    {
+     "display": "kam",
+     "text": "kam",
+     "group": 0,
+     "start": 13.12,
+     "end": 13.6
+    },
+    {
+     "display": "mal",
+     "text": "mal",
+     "group": 0,
+     "start": 13.6,
+     "end": 13.8
+    },
+    {
+     "display": "falsch",
+     "text": "falsch",
+     "group": 0,
+     "start": 13.8,
+     "end": 14.1
+    },
+    {
+     "display": "rum.",
+     "text": "rum.",
+     "group": 0,
+     "start": 14.1,
+     "end": 14.44
+    },
+    {
+     "display": "Familie",
+     "text": "Familie",
+     "group": 0,
+     "start": 14.44,
+     "end": 14.66
+    },
+    {
+     "display": "Krause",
+     "text": "Krause",
+     "group": 0,
+     "start": 14.66,
+     "end": 15.06
+    },
+    {
+     "display": "sagt,",
+     "text": "sagt,",
+     "group": 0,
+     "start": 15.06,
+     "end": 15.56
+    },
+    {
+     "display": "man",
+     "text": "man",
+     "group": 0,
+     "start": 15.56,
+     "end": 15.64
+    },
+    {
+     "display": "gewöhnt",
+     "text": "gewöhnt",
+     "group": 0,
+     "start": 15.64,
+     "end": 15.98
+    },
+    {
+     "display": "sich",
+     "text": "sich",
+     "group": 0,
+     "start": 15.98,
+     "end": 16.12
+    },
+    {
+     "display": "dran.",
+     "text": "dran.",
+     "group": 0,
+     "start": 16.12,
+     "end": 16.4
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 16.75,
+   "end": 19.67,
+   "text": "Oma grüßt jetzt jeden Busch. Könnte ja morgen ein Nachbar sein.",
+   "words": [
+    {
+     "display": "Oma",
+     "text": "Oma",
+     "group": 0,
+     "start": 16.75,
+     "end": 17.05
+    },
+    {
+     "display": "grüßt",
+     "text": "grüßt",
+     "group": 0,
+     "start": 17.05,
+     "end": 17.41
+    },
+    {
+     "display": "jetzt",
+     "text": "jetzt",
+     "group": 0,
+     "start": 17.41,
+     "end": 17.55
+    },
+    {
+     "display": "jeden",
+     "text": "jeden",
+     "group": 0,
+     "start": 17.55,
+     "end": 17.79
+    },
+    {
+     "display": "Busch.",
+     "text": "Busch.",
+     "group": 0,
+     "start": 17.79,
+     "end": 18.35
+    },
+    {
+     "display": "Könnte",
+     "text": "Könnte",
+     "group": 0,
+     "start": 18.35,
+     "end": 18.65
+    },
+    {
+     "display": "ja",
+     "text": "ja",
+     "group": 0,
+     "start": 18.65,
+     "end": 18.75
+    },
+    {
+     "display": "morgen",
+     "text": "morgen",
+     "group": 0,
+     "start": 18.75,
+     "end": 18.93
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 18.93,
+     "end": 19.11
+    },
+    {
+     "display": "Nachbar",
+     "text": "Nachbar",
+     "group": 0,
+     "start": 19.11,
+     "end": 19.37
+    },
+    {
+     "display": "sein.",
+     "text": "sein.",
+     "group": 0,
+     "start": 19.37,
+     "end": 19.67
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "start": 19.97,
+   "end": 23.25,
+   "text": "Der Postbote hat gekündigt. Am nächsten Morgen wurde er geliefert.",
+   "words": [
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 19.97,
+     "end": 20.05
+    },
+    {
+     "display": "Postbote",
+     "text": "Postbote",
+     "group": 0,
+     "start": 20.05,
+     "end": 20.59
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 20.59,
+     "end": 20.73
+    },
+    {
+     "display": "gekündigt.",
+     "text": "gekündigt.",
+     "group": 0,
+     "start": 20.73,
+     "end": 21.73
+    },
+    {
+     "display": "Am",
+     "text": "Am",
+     "group": 0,
+     "start": 21.73,
+     "end": 21.89
+    },
+    {
+     "display": "nächsten",
+     "text": "nächsten",
+     "group": 0,
+     "start": 21.89,
+     "end": 22.15
+    },
+    {
+     "display": "Morgen",
+     "text": "Morgen",
+     "group": 0,
+     "start": 22.15,
+     "end": 22.41
+    },
+    {
+     "display": "wurde",
+     "text": "wurde",
+     "group": 0,
+     "start": 22.41,
+     "end": 22.65
+    },
+    {
+     "display": "er",
+     "text": "er",
+     "group": 0,
+     "start": 22.65,
+     "end": 22.85
+    },
+    {
+     "display": "geliefert.",
+     "text": "geliefert.",
+     "group": 0,
+     "start": 22.85,
+     "end": 23.25
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "start": 23.65,
+   "end": 27.69,
+   "text": "Aber wer macht das? Also blieb ich nachts wach. Als Busch.",
+   "words": [
+    {
+     "display": "Aber",
+     "text": "Aber",
+     "group": 0,
+     "start": 23.65,
+     "end": 24.09
+    },
+    {
+     "display": "wer",
+     "text": "wer",
+     "group": 0,
+     "start": 24.09,
+     "end": 24.09
+    },
+    {
+     "display": "macht",
+     "text": "macht",
+     "group": 0,
+     "start": 24.09,
+     "end": 24.65
+    },
+    {
+     "display": "das?",
+     "text": "das?",
+     "group": 0,
+     "start": 24.65,
+     "end": 25.29
+    },
+    {
+     "display": "Also",
+     "text": "Also",
+     "group": 0,
+     "start": 25.29,
+     "end": 25.59
+    },
+    {
+     "display": "blieb",
+     "text": "blieb",
+     "group": 0,
+     "start": 25.59,
+     "end": 25.95
+    },
+    {
+     "display": "ich",
+     "text": "ich",
+     "group": 0,
+     "start": 25.95,
+     "end": 26.05
+    },
+    {
+     "display": "nachts",
+     "text": "nachts",
+     "group": 0,
+     "start": 26.05,
+     "end": 26.31
+    },
+    {
+     "display": "wach.",
+     "text": "wach.",
+     "group": 0,
+     "start": 26.31,
+     "end": 26.91
+    },
+    {
+     "display": "Als",
+     "text": "Als",
+     "group": 0,
+     "start": 26.91,
+     "end": 27.13
+    },
+    {
+     "display": "Busch.",
+     "text": "Busch.",
+     "group": 0,
+     "start": 27.13,
+     "end": 27.69
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "start": 27.99,
+   "end": 29.04,
+   "text": "Oma hat mich gegrüßt.",
+   "words": [
+    {
+     "display": "Oma",
+     "text": "Oma",
+     "group": 0,
+     "start": 27.99,
+     "end": 28.23
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 28.23,
+     "end": 28.37
+    },
+    {
+     "display": "mich",
+     "text": "mich",
+     "group": 0,
+     "start": 28.37,
+     "end": 28.49
+    },
+    {
+     "display": "gegrüßt.",
+     "text": "gegrüßt.",
+     "group": 0,
+     "start": 28.49,
+     "end": 29.04
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "start": 29.49,
+   "end": 35.05,
+   "text": "Drei Uhr nachts. Der Sand geht auf. Und da kommen sie. Capybaras! Mit Helm!",
+   "words": [
+    {
+     "display": "Drei",
+     "text": "Drei",
+     "group": 0,
+     "start": 29.49,
+     "end": 29.73
+    },
+    {
+     "display": "Uhr",
+     "text": "Uhr",
+     "group": 0,
+     "start": 29.73,
+     "end": 29.89
+    },
+    {
+     "display": "nachts.",
+     "text": "nachts.",
+     "group": 0,
+     "start": 29.89,
+     "end": 30.75
+    },
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 30.75,
+     "end": 30.91
+    },
+    {
+     "display": "Sand",
+     "text": "Sand",
+     "group": 0,
+     "start": 30.91,
+     "end": 31.19
+    },
+    {
+     "display": "geht",
+     "text": "geht",
+     "group": 0,
+     "start": 31.19,
+     "end": 31.43
+    },
+    {
+     "display": "auf.",
+     "text": "auf.",
+     "group": 0,
+     "start": 31.43,
+     "end": 32.05
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 32.05,
+     "end": 32.15
+    },
+    {
+     "display": "da",
+     "text": "da",
+     "group": 0,
+     "start": 32.15,
+     "end": 32.29
+    },
+    {
+     "display": "kommen",
+     "text": "kommen",
+     "group": 0,
+     "start": 32.29,
+     "end": 32.55
+    },
+    {
+     "display": "sie.",
+     "text": "sie.",
+     "group": 0,
+     "start": 32.55,
+     "end": 33.37
+    },
+    {
+     "display": "Capybaras!",
+     "text": "Capybaras!",
+     "group": 0,
+     "start": 33.37,
+     "end": 34.19
+    },
+    {
+     "display": "Mit",
+     "text": "Mit",
+     "group": 0,
+     "start": 34.19,
+     "end": 34.49
+    },
+    {
+     "display": "Helm!",
+     "text": "Helm!",
+     "group": 0,
+     "start": 34.49,
+     "end": 35.05
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "start": 35.3,
+   "end": 38.26,
+   "text": "Hundert Stück. Kein Wort. Nur Mandarinen.",
+   "words": [
+    {
+     "display": "Hundert",
+     "text": "Hundert",
+     "group": 0,
+     "start": 35.3,
+     "end": 35.62
+    },
+    {
+     "display": "Stück.",
+     "text": "Stück.",
+     "group": 0,
+     "start": 35.62,
+     "end": 36.28
+    },
+    {
+     "display": "Kein",
+     "text": "Kein",
+     "group": 0,
+     "start": 36.28,
+     "end": 36.64
+    },
+    {
+     "display": "Wort.",
+     "text": "Wort.",
+     "group": 0,
+     "start": 36.64,
+     "end": 37.3
+    },
+    {
+     "display": "Nur",
+     "text": "Nur",
+     "group": 0,
+     "start": 37.3,
+     "end": 37.48
+    },
+    {
+     "display": "Mandarinen.",
+     "text": "Mandarinen.",
+     "group": 0,
+     "start": 37.48,
+     "end": 38.26
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "start": 42.56,
+   "end": 47.06,
+   "text": "Der Chef hat eine Liste. Lauter Namen. Alles Leute, die gerade am Handy sitzen.",
+   "words": [
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 42.56,
+     "end": 42.66
+    },
+    {
+     "display": "Chef",
+     "text": "Chef",
+     "group": 0,
+     "start": 42.66,
+     "end": 42.94
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 42.94,
+     "end": 43.18
+    },
+    {
+     "display": "eine",
+     "text": "eine",
+     "group": 0,
+     "start": 43.18,
+     "end": 43.42
+    },
+    {
+     "display": "Liste.",
+     "text": "Liste.",
+     "group": 0,
+     "start": 43.42,
+     "end": 44.3
+    },
+    {
+     "display": "Lauter",
+     "text": "Lauter",
+     "group": 0,
+     "start": 44.3,
+     "end": 44.7
+    },
+    {
+     "display": "Namen.",
+     "text": "Namen.",
+     "group": 0,
+     "start": 44.7,
+     "end": 45.36
+    },
+    {
+     "display": "Alles",
+     "text": "Alles",
+     "group": 0,
+     "start": 45.36,
+     "end": 45.6
+    },
+    {
+     "display": "Leute,",
+     "text": "Leute,",
+     "group": 0,
+     "start": 45.6,
+     "end": 45.98
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 45.98,
+     "end": 46.06
+    },
+    {
+     "display": "gerade",
+     "text": "gerade",
+     "group": 0,
+     "start": 46.06,
+     "end": 46.24
+    },
+    {
+     "display": "am",
+     "text": "am",
+     "group": 0,
+     "start": 46.24,
+     "end": 46.42
+    },
+    {
+     "display": "Handy",
+     "text": "Handy",
+     "group": 0,
+     "start": 46.42,
+     "end": 46.6
+    },
+    {
+     "display": "sitzen.",
+     "text": "sitzen.",
+     "group": 0,
+     "start": 46.6,
+     "end": 47.06
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "start": 47.36,
+   "end": 54.63,
+   "text": "Ganz unten ist noch eine Zeile frei. Er guckt auf die Liste. Er guckt auf mich. Dann guckt er zu DIR.",
+   "words": [
+    {
+     "display": "Ganz",
+     "text": "Ganz",
+     "group": 0,
+     "start": 47.36,
+     "end": 47.66
+    },
+    {
+     "display": "unten",
+     "text": "unten",
+     "group": 0,
+     "start": 47.66,
+     "end": 48.22
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 48.22,
+     "end": 48.78
+    },
+    {
+     "display": "noch",
+     "text": "noch",
+     "group": 0,
+     "start": 48.78,
+     "end": 49.02
+    },
+    {
+     "display": "eine",
+     "text": "eine",
+     "group": 0,
+     "start": 49.02,
+     "end": 49.44
+    },
+    {
+     "display": "Zeile",
+     "text": "Zeile",
+     "group": 0,
+     "start": 49.44,
+     "end": 49.94
+    },
+    {
+     "display": "frei.",
+     "text": "frei.",
+     "group": 0,
+     "start": 49.94,
+     "end": 50.48
+    },
+    {
+     "display": "Er",
+     "text": "Er",
+     "group": 0,
+     "start": 50.48,
+     "end": 50.54
+    },
+    {
+     "display": "guckt",
+     "text": "guckt",
+     "group": 0,
+     "start": 50.54,
+     "end": 50.8
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 50.8,
+     "end": 50.9
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 50.9,
+     "end": 51.04
+    },
+    {
+     "display": "Liste.",
+     "text": "Liste.",
+     "group": 0,
+     "start": 51.04,
+     "end": 51.74
+    },
+    {
+     "display": "Er",
+     "text": "Er",
+     "group": 0,
+     "start": 51.74,
+     "end": 51.84
+    },
+    {
+     "display": "guckt",
+     "text": "guckt",
+     "group": 0,
+     "start": 51.84,
+     "end": 52.08
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 52.08,
+     "end": 52.2
+    },
+    {
+     "display": "mich.",
+     "text": "mich.",
+     "group": 0,
+     "start": 52.2,
+     "end": 52.9
+    },
+    {
+     "display": "Dann",
+     "text": "Dann",
+     "group": 0,
+     "start": 52.9,
+     "end": 53.04
+    },
+    {
+     "display": "guckt",
+     "text": "guckt",
+     "group": 0,
+     "start": 53.04,
+     "end": 53.48
+    },
+    {
+     "display": "er",
+     "text": "er",
+     "group": 0,
+     "start": 53.48,
+     "end": 53.64
+    },
+    {
+     "display": "zu",
+     "text": "zu",
+     "group": 0,
+     "start": 53.64,
+     "end": 53.92
+    },
+    {
+     "display": "DIR.",
+     "text": "DIR.",
+     "group": 0,
+     "start": 53.92,
+     "end": 54.63
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "start": 54.98,
+   "end": 58.28,
+   "text": "Dein Haus steht schon. Das Licht ist an. Uwe hat Kuchen gebacken.",
+   "words": [
+    {
+     "display": "Dein",
+     "text": "Dein",
+     "group": 0,
+     "start": 54.98,
+     "end": 55.16
+    },
+    {
+     "display": "Haus",
+     "text": "Haus",
+     "group": 0,
+     "start": 55.16,
+     "end": 55.32
+    },
+    {
+     "display": "steht",
+     "text": "steht",
+     "group": 0,
+     "start": 55.32,
+     "end": 55.56
+    },
+    {
+     "display": "schon.",
+     "text": "schon.",
+     "group": 0,
+     "start": 55.56,
+     "end": 56.2
+    },
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 56.2,
+     "end": 56.3
+    },
+    {
+     "display": "Licht",
+     "text": "Licht",
+     "group": 0,
+     "start": 56.3,
+     "end": 56.52
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 56.52,
+     "end": 56.7
+    },
+    {
+     "display": "an.",
+     "text": "an.",
+     "group": 0,
+     "start": 56.7,
+     "end": 57.18
+    },
+    {
+     "display": "Uwe",
+     "text": "Uwe",
+     "group": 0,
+     "start": 57.18,
+     "end": 57.44
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 57.44,
+     "end": 57.54
+    },
+    {
+     "display": "Kuchen",
+     "text": "Kuchen",
+     "group": 0,
+     "start": 57.54,
+     "end": 57.84
+    },
+    {
+     "display": "gebacken.",
+     "text": "gebacken.",
+     "group": 0,
+     "start": 57.84,
+     "end": 58.28
+    }
+   ]
+  },
+  {
+   "id": "L15",
+   "start": 58.53,
+   "end": 63.05,
+   "text": "Folg mir und schreib „Hütte“ in die Kommentare! Dann bauen sie deins, auf muscheltal.de.",
+   "words": [
+    {
+     "display": "Folg",
+     "text": "Folg",
+     "group": 0,
+     "start": 58.53,
+     "end": 58.79
+    },
+    {
+     "display": "mir",
+     "text": "mir",
+     "group": 0,
+     "start": 58.79,
+     "end": 58.91
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 58.91,
+     "end": 59.13
+    },
+    {
+     "display": "schreib",
+     "text": "schreib",
+     "group": 0,
+     "start": 59.13,
+     "end": 59.41
+    },
+    {
+     "display": "„Hütte“",
+     "text": "„Hütte“",
+     "group": 0,
+     "start": 59.41,
+     "end": 59.75
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 59.75,
+     "end": 59.83
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 59.83,
+     "end": 59.91
+    },
+    {
+     "display": "Kommentare!",
+     "text": "Kommentare!",
+     "group": 0,
+     "start": 59.91,
+     "end": 60.59
+    },
+    {
+     "display": "Dann",
+     "text": "Dann",
+     "group": 0,
+     "start": 60.59,
+     "end": 60.73
+    },
+    {
+     "display": "bauen",
+     "text": "bauen",
+     "group": 0,
+     "start": 60.73,
+     "end": 60.87
+    },
+    {
+     "display": "sie",
+     "text": "sie",
+     "group": 0,
+     "start": 60.87,
+     "end": 61.05
+    },
+    {
+     "display": "deins,",
+     "text": "deins,",
+     "group": 0,
+     "start": 61.05,
+     "end": 61.55
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 61.55,
+     "end": 61.69
+    },
+    {
+     "display": "muscheltal.de.",
+     "text": "muscheltal.de.",
+     "group": 0,
+     "start": 61.69,
+     "end": 63.05
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "start": 63.3,
+   "end": 65.9,
+   "text": "Und schlaf lieber im Pyjama. Die klopfen nicht an.",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 63.3,
+     "end": 63.38
+    },
+    {
+     "display": "schlaf",
+     "text": "schlaf",
+     "group": 0,
+     "start": 63.38,
+     "end": 63.66
+    },
+    {
+     "display": "lieber",
+     "text": "lieber",
+     "group": 0,
+     "start": 63.66,
+     "end": 63.86
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 63.86,
+     "end": 64.02
+    },
+    {
+     "display": "Pyjama.",
+     "text": "Pyjama.",
+     "group": 0,
+     "start": 64.02,
+     "end": 65.02
+    },
+    {
+     "display": "Die",
+     "text": "Die",
+     "group": 0,
+     "start": 65.02,
+     "end": 65.08
+    },
+    {
+     "display": "klopfen",
+     "text": "klopfen",
+     "group": 0,
+     "start": 65.08,
+     "end": 65.44
+    },
+    {
+     "display": "nicht",
+     "text": "nicht",
+     "group": 0,
+     "start": 65.44,
+     "end": 65.58
+    },
+    {
+     "display": "an.",
+     "text": "an.",
+     "group": 0,
+     "start": 65.58,
+     "end": 65.9
+    }
+   ]
+  }
+ ],
+ "duration": 66.79166666666667
+}

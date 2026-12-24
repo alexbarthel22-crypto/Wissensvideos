@@ -6,17 +6,17 @@ if SHOT in('a1','a3'):
         g=G()
         for q in range(9):g.box((-1.0+q*.22,0,.05+.012*(q%2)),(.21,.85,.035),'cloth',['#ff5a5a','#fffaf0'][q%2],.01)
         for s in(-1,1):g.tube([(-1.25,s*.45,.05),(.2,s*.47,.09),(1.05,s*.42,.05)],.03,'wood','#c98548',8);g.tube([(-1.1,s*.4,.05),(-1.45,s*.75,.32)],.03,'wood','#c98548',8);g.tube([(.6,s*.44,.05),(.8,s*.8,.45)],.03,'wood','#c98548',8)
-        ob(g.mesh('stuhl'),T(-1.75,HY-3.0,1.02,.05,0,-.25,1.25));stelle('UWE',2.35,HY-3.2,-.18,FI,s=1.0,w=1.9,sz=.42)
+        ob(g.mesh('stuhl'),T(-1.75,HY-3.0,1.02,.05,0,-.25,1.25))
     def f(i,t):
-        auf=sm(tu,tu+.16,t)*(1+.16*math.exp(-max(0,t-tu)*5)*math.sin(max(0,t-tu)*20));z0=H.an(i,t,t0,auf);z=z0+H.oben+zw(-1.75,-.62,min(1.1,auf))
-        steh(U,i,t,(0,HY-.35,z),0,(.0,.06*math.sin(t*2),.10*math.sin(t*1.3)),0.,1.12,0.,L=(-2.65,.35+.35*math.sin(t*9),0,-.35),R_=(-1.35,1.05,0,-.1));mimik(U['F'],i,t,STARR,1.,1.05,(0,-.05),.01);key(U['tag'],i,T(-.235,-.03,.17,.0,.25*math.sin(t*5),0))
+        auf=sm(tu,tu+.16,t)*(1+.16*math.exp(-max(0,t-tu)*5)*math.sin(max(0,t-tu)*20));z0=H.an(i,t,t0,auf);z=z0+H.oben+zw(-1.75,-.30,min(1.1,auf))
+        steh(U,i,t,(0,HY-.55,z),0,(.12,.06*math.sin(t*2),.10*math.sin(t*1.3)),.06,1.35,0.,L=(-2.65,.35+.35*math.sin(t*9),0,-.35),R_=(-1.35,1.05,0,-.1));mimik(U['F'],i,t,STARR,1.,1.05,(0,-.05),.01);key(U['tag'],i,T(-.235,-.03,.17,.0,.25*math.sin(t*5),0))
         if SHOT=='a1':
             hk=max(0,t-t0-.03);hz=max(0,1.35*hk-4.6*hk*hk) if hk<.30 else 0;um=sm(.55,.95,t)*(1-sm(1.55,1.95,t))+sm(tu+.12,tu+.4,t);steh(I,i,t,(-1.05,HY-6.4,1),.12,(-.05*um,0,-1.05*um),0.,1.,hz,R_=(-.95-.5*(hz>0),1.35,0,-.12),L=(-.10-.9*min(1,hz*6),.12,0,.06));mimik(I['F'],i,t,TROCKEN if t<t0 or t>.62 else dict(oh=.55,angst=.5,lach=0),1.,.80 if t<t0 or t>.62 else 1.1,(.10*um,0),0.)
         else:
             um=sm(.95,1.35,t);steh(I,i,t,(1.05,HY-5.6,1),-.35,(.16*(1-um)-.22*um,0,.42-.15*um),0.,1.,0.,L=(-.95*(1-um)-.1,.35*(1-um)+.1,0,.25),R_=(-.95,1.35,0,-.12));mimik(I['F'],i,t,TROCKEN,1.,.80,(-.05,-.10*(1-um)+.10*um),0.)
     runde(f)
-    if SHOT=='a1':fahrt(lambda u:(Vector((.35-.15*u,HY-10.5+.5*u,2.25))+beben(u*n/FPS,[t0],.16,5),Vector((-.05,HY-3,zw(2.95,3.35,sm(.6,.8,u))))),25)
-    else:fahrt(lambda u:((.25,HY-9.7+.2*u,zw(2.0,2.4,sm(.3,.55,u))),(zw(-.35,.10,sm(.3,.55,u)),HY-3,zw(2.15,3.5,sm(.32,.56,u)))),25)
+    if SHOT=='a1':fahrt(lambda u:(Vector((.35-.15*u,HY-10.5+.5*u+1.9*sm(.70,.80,u),2.25+.35*sm(.70,.80,u)))+beben(u*n/FPS,[t0],.16,5),Vector((-.05,HY-3,zw(2.95,3.85,sm(.68,.80,u))))),25)
+    else:fahrt(lambda u:((.25,HY-9.7+.2*u+1.3*sm(.40,.55,u),zw(2.0,2.5,sm(.3,.55,u))),(zw(-.35,.10,sm(.3,.55,u)),HY-3,zw(2.15,3.85,sm(.32,.56,u)))),25)
 if SHOT=='a2':     # nichts gehört, nichts gesehen, nichts gesagt
     A=[human(None,*PAL[k],long=l,wer=w) for k,l,w in((0,True,'f1'),(1,False,'m1'),(2,True,'f3'))];[beuge(J) for J in A];TS=[.05,.98,1.35];HA=Haus(0,HY,2)
     def f(i,t):
@@ -28,13 +28,13 @@ if SHOT=='a2':     # nichts gehört, nichts gesehen, nichts gesagt
 if SHOT=='a4':     # Uwe ganz nah, Preisschild pendelt am Ohr
     H=Haus(0,HY,2);H.an(-1,0);H.an(n,3);U=uwe();I=ich()
     def f(i,t):
-        steh(U,i,t,(-.12,HY-4.6,1),.0,(0,.05*math.sin(t*1.4),.06*math.sin(t*1.1)),0.,1.,0.,L=(-.10,.12,0,.05),R_=(-1.9,1.3+.5*math.sin(t*8)*(t<1.5),0,.35));mimik(U['F'],i,t,STARR if t<1.75 else dict(lach=1.,auf=.05),1.,1.05,(.55*sm(1.8,2.1,t)*(1-sm(2.5,2.7,t)),0),.01);key(U['tag'],i,T(-.235,-.03,.17,0,.42*math.exp(-max(0,t-1.55)*.9)*math.sin((t-1.55)*7)*(t>1.55)+.06*math.sin(t*3),0))
-        u=sm(1.45,1.8,t);steh(I,i,t,(zw(1.75,.66,u),HY-4.85,1),-.55,(.10,-.12*u,.35),.05,1.,0.,L=(-.1,.1,0,0));mimik(I['F'],i,t,TROCKEN,1.,.70,(-.30,-.16),0.)
-    runde(f);fahrt(lambda u:((.18,HY-zw(7.4,6.75,sm(.35,.6,u)),2.55),(.18,HY-4.6,2.38)),30)
+        steh(U,i,t,(.04,HY-4.6,1),.0,(0,.05*math.sin(t*1.4),.06*math.sin(t*1.1)),0.,1.,0.,L=(-.10,.12,0,.05),R_=(-1.9,1.3+.5*math.sin(t*8)*(t<1.5),0,.35));mimik(U['F'],i,t,STARR if t<1.75 else dict(lach=1.,auf=.05),1.,1.05,(.55*sm(1.8,2.1,t)*(1-sm(2.5,2.7,t)),0),.01);key(U['tag'],i,T(-.235,-.03,.17,0,.42*math.exp(-max(0,t-1.55)*.9)*math.sin((t-1.55)*7)*(t>1.55)+.06*math.sin(t*3),0))
+        u=sm(1.45,1.8,t);steh(I,i,t,(zw(1.9,.88,u),HY-4.85,1),-.55,(.10,-.12*u,.35),.05,1.,0.,L=(-.1,.1,0,0));mimik(I['F'],i,t,TROCKEN,1.,.70,(-.30,-.16),0.)
+    runde(f);fahrt(lambda u:((.14,HY-zw(7.5,6.95,sm(.35,.6,u)),2.5),(.14,HY-4.6,2.30)),30)
 if SHOT=='a5':     # Haus falsch rum, mitsamt Rasen
     gr=1.05;M0=T(0,HY,1+gr*3.62)@T(rx=math.pi,rz=math.pi)@T(s=gr);w,d=kokoshuette(3,True);E=_e(M0);ob(w,None,E);ob(d,None,E);g=G();r=3.9;g.lathe([(.02,.0),(r*.96,.0),(r,-.10),(r*.93,-.40),(r*.55,-.72),(.02,-.85)],'stone','#7a5230',60);g.lathe([(.02,.03),(r*.9,.03),(r*1.0,-.02),(r*1.01,-.14),(r*.97,-.16)],'matte','#6fb544',60);ob(g.mesh('scholle'),None,E)
     TT=[tuft(k,300,1.0,.24) for k in(1,2)];rr=random.Random(9);[ob(TT[q%2],T((q_:=rr.uniform(2.5,3.6))*math.cos(a_:=rr.uniform(-.4,3.5)),q_*math.sin(a_),.02,0,0,q),E) for q in range(18)]
-    A=[human(None,*PAL[k],long=l,wer=v,scale=s) for k,l,v,s in((4,False,'m2',1.),(5,True,'f1',.97),(9,False,'m3',.66))];[beuge(J) for J in A];I=ich();F_=_e(None,E);[setattr(J['root'],'parent',F_) for J in A];b,tt=schild('FAM. KRAUSE',FI,w=2.7,sz=.34);Q=T(1.75,-3.1,.02,0,0,.0,.72);ob(b,Q,E);ob(tt,Q@T(0,-.06,.72,math.pi/2),E)
+    A=[human(None,*PAL[k],long=l,wer=v,scale=s) for k,l,v,s in((4,False,'m2',1.),(5,True,'f1',.97),(9,False,'m3',.66))];[beuge(J) for J in A];I=ich();F_=_e(None,E);[setattr(J['root'],'parent',F_) for J in A]
     def f(i,t):
         key(E,i,Matrix.Translation((0,0,.03*abs(math.sin(t*1.8))))@M0@T(ry=.02*math.sin(t*1.8)))
         for k,(J,x) in enumerate(zip(A,(-1.35,-.35,.62))):
@@ -73,6 +73,6 @@ if SHOT=='a8':     # am nächsten Morgen: Postbote mit Schleife geliefert
     for s in(-1,1):g.tube([(0,y,2.12),(s*.45,y-.12,2.50),(s*.88,y-.02,2.38),(s*.80,y-.02,2.0),(s*.35,y-.08,1.98),(0,y,2.12)],[.10,.17,.19,.18,.15,.10],'shell','#ff4458',12);g.tube([(0,y,2.1),(s*.25,y-.1,1.75),(s*.42,y-.04,1.35)],[.10,.12,.13],'shell','#e3263a',10)
     g.ell((0,y-.08,2.12),(.19,.15,.18),'shell','#ff6a78',16);ob(g.mesh('schleife'),None,E);TB.matrix_basis=T(0,0,-40)
     def f(i,t):
-        auf=sm(ta,ta+.14,t)*(1+.18*math.exp(-max(0,t-ta)*5)*math.sin(max(0,t-ta)*20));z0=H.an(i,t,t0,auf);u=t-t0;q=.16*math.exp(-u*6)*math.cos(u*24) if u>0 else 0;key(E,i,T(0,HY,z0 if u>0 else -6,0,0,0,(k*(1-q*.5),k*(1-q*.5),k*(1+q))));z=z0+H.oben+zw(-1.75,-.60,min(1.1,auf))
-        steh(P_,i,t,(0,HY-.35,z),0,(0,.12*sm(1.2,1.5,t),0),0.,1.12,0.,L=(-.9,1.9,0,-.2),R_=(-.9,1.9,0,.2));mimik(P_['F'],i,t,dict(angst=.75,lach=0,oh=.25*(t<1.3)),1.,.95 if t<1.35 else .72,(0,0),0.)
+        auf=sm(ta,ta+.14,t)*(1+.18*math.exp(-max(0,t-ta)*5)*math.sin(max(0,t-ta)*20));z0=H.an(i,t,t0,auf);u=t-t0;q=.16*math.exp(-u*6)*math.cos(u*24) if u>0 else 0;key(E,i,T(0,HY,z0 if u>0 else -6,0,0,0,(k*(1-q*.5),k*(1-q*.5),k*(1+q))));z=z0+H.oben+zw(-1.75,-.35,min(1.1,auf))
+        steh(P_,i,t,(0,HY-.55,z),0,(.10,.12*sm(1.2,1.5,t),0),0.05,1.35,0.,L=(-.9,1.9,0,-.2),R_=(-.9,1.9,0,.2));mimik(P_['F'],i,t,dict(angst=.75,lach=0,oh=.25*(t<1.3)),1.,.95 if t<1.35 else .72,(0,0),0.)
     runde(f);fahrt(lambda u:(Vector((.35,HY-10.2+.5*u,2.5))+beben(u*n/FPS,[t0],.12,6),(0,HY-3,3.35)),25)
