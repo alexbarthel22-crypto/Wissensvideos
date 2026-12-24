@@ -436,6 +436,12 @@ async function hofsMeisseln(store) {
   const offen = []; for (let i = 14; i >= 1; i--) { const x = vor(d, i); if (!H.d.includes(x)) offen.push(x); }
   const T = await Promise.all(offen.map(x => spTopTag(store, x))); offen.forEach((x, i) => { const k = spTagesSpiel(x); if (T[i].length) H.s[k] = hofMix(k, H.s[k] || [], T[i].slice(0, 10)).slice(0, 10); H.d.push(x); neu = true; if (T[i].length) { const m = H.s[k].find(hofWohnt); if (m) EX.push([m.n.slice(1), "ENDGEGNER"]); } for (const q of SP_TAG) hofWechsel(H, q, x, EX); });
   if (neu) { H.d = H.d.sort().slice(-20); await store.set("x/hofs", JSON.stringify(H)); for (const [n, q] of EX) await erfStill(store, n, q); } return H; }
+// 🌙 24.12.: vor Mitternacht begonnen, danach beendet: ist der Tag schon eingetragen, kommt das Ergebnis trotzdem noch auf die Wall of Fame
+async function hofsNachtrag(store, nm, k, d, s) {
+  if (nm === TST) return; const H = await hofsMeisseln(store); if (!H.d.includes(d)) return; const EX = [];
+  H.s[k] = hofMix(k, H.s[k] || [], [{ n: "@" + nm, s, t: Date.now() }]).slice(0, 10); const m = H.s[k].find(hofWohnt);
+  if (m && m.n === "@" + nm) EX.push([nm, "ENDGEGNER"]); hofWechsel(H, k, d, EX);
+  await store.set("x/hofs", JSON.stringify(H)); for (const [n, q] of EX) await erfStill(store, n, q); }
 async function hofSchwer(store) {
   const H = await hofsMeisseln(store), d = tag(), vor = (x, i) => new Date(Date.parse(x + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10);
   const k = spTagesSpiel(d), her = await hofHer(store, H, k, null, await spTopTag(store, d)), out = {};
@@ -462,7 +468,7 @@ async function duellInfo(store, id) { let D = null; try { D = JSON.parse((await 
 // 🎯 24.12.: Dein nächster Gegner = Platz direkt über dir (auf Platz 1: der Verfolger; noch ohne Ergebnis: der letzte Platz der Liste)
 const spGegner = (L, i) => { const g = i > 0 ? L[i - 1] : i === 0 ? L[1] : L[L.length - 1]; return g ? { n: g.n, s: g.s, vorn: i !== 0 } : null; };
 // 🔥 24.12.: Jeden Tag (0 Uhr) ist reihum ein anderes Minispiel zusätzlich „schwer“ spielbar – eigene Tagesliste x/spiels/<tag>/<spiel>/<name>, ohne Einfluss auf Wochenwertung, Wall of Fame, Rekorde und Duelle
-const SP_START = "2026-12-25";// 🔥 schwere Tagesrunden erst ab hier (0 Uhr); vorher nur die Ankündigung
+const SP_START = "2026-12-24";// 🔥 schwere Tagesrunden sofort ab der Veröffentlichung am 24.12. (Alex)
 const SP_TAG = ["turm", "schleuder", "memory", "taucher"], spTagesSpiel = d => SP_TAG[Math.floor(Date.parse(d + "T12:00:00Z") / 864e5) % 4];
 async function spTopTag(store, d) { const k = spTagesSpiel(d), zeit = k === "memory"; const L = (await Promise.all((await liste(store, "x/spiels/" + d + "/" + k + "/")).filter(q => !q.endsWith("/" + TST)).map(async q => { try { const v = JSON.parse((await store.get(q)) || "null"); return v ? { n: "@" + q.split("/").pop(), s: v.s, t: v.t } : null; } catch (e) { return null; } }))).filter(x => x && BEWOHNER.has(x.n.slice(1)));
   return L.sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || a.t - b.t); }
@@ -1083,6 +1089,7 @@ const antwort = async (req) => {
     if (meerAngebot(heute) === k) await store.set("x/schnapp/" + nm + "/" + k, "1");
     const S = new Set((await liste(store, "x/schnapp/" + nm + "/")).map(q => q.split("/")[3]));
     if (!S.has("regal") && (await liste(store, "b/" + nm + "/regal/")).length) S.add("regal");
+    if (!S.has("retter") && Number((await store.get("x/retter/" + nm)) || 0) > 0) { S.add("retter"); await store.set("x/schnapp/" + nm + "/retter", "1"); }// 24.12.: ein vorhandener Serien-Retter zählt mit (mehr als einen kann man nicht besitzen)
     if (Object.keys(MEER).every(q => S.has(q)) && (await erfGib("SCHNAEPP"))) return ["SCHNAEPP"]; } catch (e) {} return []; };
   const berlinStunde = () => Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
   const J = job(nm);
@@ -1638,7 +1645,9 @@ const antwort = async (req) => {
       const neu = !a || (k === "memory" ? s < a.s : s > a.s); if (neu) await store.set(sk, JSON.stringify({ s, t: Date.now() }));
       const bonus = (await setze("spieltag", L.sch, 1)) ? 1 : 0; try { await forschDazu(store, nm, heute, 1, "spiel"); } catch (e) {}
       const T = await spTopTag(store, L.sch), i = T.findIndex(x => x.n === "@" + nm); let B = bonus ? await buch(store, nm) : null; let her = false, vorn = false; const erfNeu = [];
-      try { await store.set("x/spielts/" + nm + "/" + k, "1"); if (await erfGib("HAERTE")) erfNeu.push("HAERTE"); if ((await liste(store, "x/spielts/" + nm + "/")).length >= SP_TAG.length && (await erfGib("HAERTE4"))) erfNeu.push("HAERTE4"); } catch (e) {}
+      try { await store.set("x/spielts/" + nm + "/" + k, "1"); if (await erfGib("HAERTE")) erfNeu.push("HAERTE"); if ((await liste(store, "x/spielts/" + nm + "/")).length >= SP_TAG.length && (await erfGib("HAERTE4"))) erfNeu.push("HAERTE4");
+        await store.set("x/spielt/" + nm + "/" + k, "1"); if ((await liste(store, "x/spielt/" + nm + "/")).length >= Object.keys(SPIELE).length && (await erfGib("ALLROUNDER"))) erfNeu.push("ALLROUNDER"); } catch (e) {}// zählt auch für „Start 0/5“ und „Zocker-Gen“
+      try { if (neu && L.sch !== tag()) await hofsNachtrag(store, nm, k, L.sch, s); } catch (e) {}
       try { if (neu && i === 0 && L.sch === tag()) { const q = await hofSchwer(store), r = q.s[k].r; her = !!(q.her && q.her.n === "@" + nm); vorn = her && !r; if (her && r && r.n !== "@" + nm && (await erfGib("KAMPFANSAGE"))) erfNeu.push("KAMPFANSAGE"); } } catch (e) {}
       if (erfNeu.length) B = await buch(store, nm);
       return json({ ok: true, her, vorn, erfNeu, schwer: true, neu, best: neu ? s : a.s, platz: i + 1 || null, gegner: spGegner(T, i), bonus, ...(B ? { stand: B.reduce((x, e) => x + e.a, 0) } : {}) });
@@ -1835,7 +1844,7 @@ const antwort = async (req) => {
     const einmal = {// 23.12.: Erfolge mit einem Ziel; {n, z} = Ziel hängt von der Lage ab
       NEBELFAENGER: async () => von(NBFISCHE, await arten("x/fisch/")), MONDFAENGER: async () => von(VMFISCHE, await arten("x/fisch/")),
       MEISTERANGLER: async () => { const H = await arten("x/fisch/"), I = {}; for (const [id, [, i]] of Object.entries(FISCHE)) (I[i] = I[i] || []).push(id); return Object.values(I).map(L => von(L, H)).sort((a, b) => b.n / b.z - a.n / a.z)[0]; },
-      SCHNAEPP: async () => { const H = await arten("x/schnapp/"); if ((await viele("b/" + nm + "/regal/"))) H.add("regal"); return von(Object.keys(MEER), H); },
+      SCHNAEPP: async () => { const H = await arten("x/schnapp/"); if ((await viele("b/" + nm + "/regal/"))) H.add("regal"); if (Number((await store.get("x/retter/" + nm)) || 0) > 0) H.add("retter"); return von(Object.keys(MEER), H); },
       MOEWE: () => viele("x/moewe/" + nm + "/"), DRACHE: () => viele("x/drache/" + nm + "/"),
       REGPROFI: () => viele("x/regattaw/" + nm + "/"), SCHMETT5: async () => (await arten("x/schmett/")).size, SEEBAER: () => viele("x/fahrt/" + nm + "/"),
       PENDLER: async () => (await liste(store, "x/fahrt/" + nm + "/")).filter(k => tag(Number(k.split("/").pop())) === heute).length,
