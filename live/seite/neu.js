@@ -28,6 +28,7 @@ var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/rau
 var grundDa = !NEU;
 if (NEU) { PLATZ_CV = null; BASIS = null; KACHELN.clear(); STR_BILD = {}; LEUTE.length = 0; }   // evtl. schon in alter Zeichnung Vorgemaltes verwerfen
 if (NEU) {
+  GRUND = [...new Set(GRUND)];                                    // jedes Bild nur einmal zählen, sonst wartet der Start unnötig
   let offen = GRUND.length; const fertig = () => { if (--offen <= 0 && !grundDa) { grundDa = true; MUSTER = null; if (S.spieler.length || S.strassen.length) { basisZeichnen(K); ANZAHL = plaetzeBei(K); spaziergaenger(); } } };
   for (const n of GRUND) { bildVon(n); const b = BILDER.get(n); if (b.complete && b.naturalWidth) fertig(); else { b.onload = fertig; b.onerror = fertig; } }
   setTimeout(() => { offen = 0; fertig(); }, 12000);
