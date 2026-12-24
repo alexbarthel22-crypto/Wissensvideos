@@ -1916,7 +1916,7 @@ const antwort = async (req) => {
     return json({ ok: true, erloes, stand, inv: besitz([...B, { art: "verkauf", id: "0000000000000-" + id, a: erloes }]), aus: a });
   }
   if (act === "einmal") {// 👀 23.12.: einmalige Fenster (Insel-Willkommen, Job) je Spieler merken – gilt auf jedem Gerät
-    const k = String(d.k || ""); if (!/^(iw|job):[^<>"\/\\]{1,60}$/.test(k)) return json({ ok: false });
+    const k = String(d.k || ""); if (!/^(iw|job|news):[^<>"\/\\]{1,60}$/.test(k)) return json({ ok: false });
     const L = await gesehenVon(store, nm); if (!L.includes(k)) await store.set("x/einmal/" + nm, JSON.stringify([...L, k].slice(-40)));
     return json({ ok: true });
   }
@@ -2035,7 +2035,7 @@ const antwort = async (req) => {
     return mitCookie(json({
       ok: true, erfMeld: erfMeldL, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...eListe.map(k => k.split("/")[2])])], jetzt: START, verdient: verdient(B.map(e => "b/x/" + e.art + "/x/" + e.a)), erfAnz: erfAnzahl(nm, B.map(e => "b/x/" + e.art + "/" + e.id), eListe),/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, einlVon, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: erfNeu, sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => e.art === "geschenk" && e.id === heute), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
-      gesehen: gesehenL, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, ticket: ticketVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
+      gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, ticket: ticketVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
       start: startL, startT: startTaler,
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}")
