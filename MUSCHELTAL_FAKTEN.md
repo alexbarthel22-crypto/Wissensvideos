@@ -1431,3 +1431,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **24.12.: Profilbild v2** – Nutzer: „Zu viel Details, es braucht Wiedererkennungswert“ → nur noch Muschel, Krone, Perle, Tor auf Sandinsel (gleicher Ordner, ersetzt die detaillierte Fassung). Regel für Logos/Profilbilder: wenige große Formen, dicke Kontur, muss bei 72 px erkennbar sein.
 - **24.12.: Profilbild aus dem Homepage-Logo** (`videos/muscheltal-profilbild-logo`, 2160×2160): Muschel mit Perle vor Sonnenuntergang und Meer, groß im feinen Stil. Logo auf der Homepage selbst unverändert.
 - **24.12.: Neues Logo** in Kopfzeile, Browser-Tab und Startbildschirm-Symbol: eine Quelle `muscheltal/icons/logo.py` (+ `logo.cjs` für PNGs), ersetzt `icon.py`.
+- **24.12.: TikTok-Banner** (`videos/muscheltal-banner`, 2700×900 = 3:1): Hütten links, Palast rechts, Schriftzug mittig, Stil wie Logo. Keine offizielle TikTok-Angabe zur Bannergröße gefunden.
