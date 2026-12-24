@@ -1,0 +1,107 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 0.56
+ },
+ "title": "Muschel-Tal – Tag 4: Wer hat sich DAS gewünscht?!",
+ "notes": "24.12.: Tag 4 als neuer 3D-Film. Hook: brennender Riesen-Döner rast auf die Hütte von @georg.traden1, Zeit friert ein. Drei neue Jobs, Winter-Herz, Geheimcode WEIHNACHT26 mit Eingabeort. Kommentare in der Flut sind Beispiel-Wünsche ohne Namen; die vier Kommentare mit Namen sind echt.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.745,
+   "lines": [
+    {
+     "id": "L1",
+     "tag": "",
+     "text": "GEORG, LAUF! Da kommt dein DÖNER!"
+    },
+    {
+     "id": "L2",
+     "tag": "",
+     "text": "STOPP! Warum fliegt da ein Döner? Weil ihr euch hier ALLES wünschen könnt!"
+    },
+    {
+     "id": "L3",
+     "tag": "",
+     "text": "Und Georg schrieb: „Darf ich ein Döner auf mein Haus?“"
+    },
+    {
+     "id": "L3b",
+     "tag": "",
+     "text": "Ähm … KLAR!"
+    },
+    {
+     "id": "L4",
+     "tag": "",
+     "text": "Und den gibt’s WIRKLICH! Geh auf muscheltal.de, da liegt er oben auf dem Dach!"
+    },
+    {
+     "id": "L5",
+     "tag": "",
+     "text": "Heute ist Tag VIER, es ist Heiligabend, und es hagelt Wünsche!"
+    },
+    {
+     "id": "L6",
+     "tag": "",
+     "text": "Emsi will ins Matcha Café? ZACK! Emsi übernimmt die LEITUNG!"
+    },
+    {
+     "id": "L7",
+     "tag": "",
+     "text": "Basti will in die Bizeps-Bucht? ZACK! Neu im TEAM!"
+    },
+    {
+     "id": "L8",
+     "tag": "",
+     "text": "Und Buddiesmum übernimmt den Salon Föhn & Flut!"
+    },
+    {
+     "id": "L9",
+     "tag": "",
+     "text": "Und jetzt ab nach Winter-Herz! Schlittschuh laufen, Karussell fahren, rodeln, und überall seid IHR!"
+    },
+    {
+     "id": "L10",
+     "tag": "",
+     "text": "Moment! Da liegt noch ein Geschenk. Für DICH! Der Geheimcode: WEIHNACHT26!"
+    },
+    {
+     "id": "L11",
+     "tag": "",
+     "text": "Auf muscheltal.de tippst du auf deine Muschel-Taler, scrollst ganz nach unten, Code eingeben, und die Überraschung gehört dir!"
+    },
+    {
+     "id": "L12",
+     "tag": "",
+     "text": "Und was wünschst DU dir? Schreib es JETZT in die Kommentare, und dein Wunsch wird erfüllt!"
+    },
+    {
+     "id": "L13",
+     "tag": "",
+     "text": "Folgt mir, zieh ein, und spiel mit auf muscheltal.de! Frohe Weihnachten!"
+    },
+    {
+     "id": "L14",
+     "tag": "",
+     "text": "Äh, Leute? Wer hat sich DAS gewünscht?!"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

@@ -1425,3 +1425,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 
 ## News-Story „Meerkauf & Bizeps-Bucht“ mit Cappy (24.12.2026, `videos/muscheltal-news-meerkauf/`)
 14 s, Cappy als Nachrichtensprecherin. Aussagen: Im Meerkauf kann man ab sofort einkaufen (gezeigt: Angel-Köder, Fähren-Ticket, Keksregal); neu: Bizeps-Bucht, das Gym im Meer; „Entdeck alles selbst auf muscheltal.de“. **Cappy ohne Kopfhörer** (Wunsch Alex, 24.12.): `uAcc` = 6 in `werkzeug/cappy_render.cjs`, Muschelkette und Mandarine bleiben.
+
+## Tag-4-Video „Wer hat sich DAS gewünscht?!“ (24.12.2026, `videos/muscheltal-tag4-3d/`)
+65,6 s, neuer 3D-Film. Aussagen: Döner auf dem Dach von @georg.traden1 (Kommentar-Wunsch, auf der Homepage zu sehen); @nxemi.blk leitet das Matcha Café, @_bxsti7 neu im Team der Bizeps-Bucht, @buddiesmum91 leitet den Salon Föhn & Flut (alle in insel.json). Winter-Herz: Schlittschuh, Karussell, Rodeln. Geheimcode WEIHNACHT26 mit Eingabeort (Muschel-Taler → ganz unten → „Geheimcode aus dem Video“). **Versprechen im Video: „Schreib deinen Wunsch in die Kommentare, und dein Wunsch wird erfüllt“** – Wünsche aus den Kommentaren also sammeln.
