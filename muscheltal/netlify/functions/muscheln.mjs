@@ -1074,6 +1074,13 @@ const antwort = async (req) => {
     return { tag: t, abgeholt: !!h, betrag: SERIE[t - 1], treue, job: J, zurueck, retter, gerettet, tage };
   };
 
+  if (act === "teilen") {// 👯 24.12.: eigener Einladungslink geteilt/kopiert – nur Anzahl + Zeitpunkt für die Statistik, höchstens 1× pro Minute
+    if (nm === TST) return json({ ok: true });
+    let v = {}; try { v = JSON.parse((await store.get("x/teil/" + nm)) || "{}"); } catch (e) {}
+    if (Date.now() - (v.ts || 0) < 60000) return json({ ok: true });
+    await store.set("x/teil/" + nm, JSON.stringify({ n: (v.n || 0) + 1, ts: Date.now() }));
+    return json({ ok: true });
+  }
   if (act === "starterLohn") {
     const p = await startPfad();
     if (!p || !p.every(Boolean)) return json({ ok: false });

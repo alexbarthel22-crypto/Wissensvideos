@@ -130,7 +130,8 @@ async function einladungen() {
   const klicks = {}; for (const v of KLICK.values()) if (v) klicks["@" + v] = (klicks["@" + v] || 0) + 1;
   const ja = new Set((await liste(st, "x/eingeladen/")).map(k => k.slice(13))), offen = {};
   for (const [n, v] of Object.entries(EINGELADEN_VON)) if (!ja.has(n)) (offen["@" + v] = offen["@" + v] || []).push("@" + n);
-  return { klicks, offen };
+  const geteilt = {}; await Promise.all((await liste(st, "x/teil/")).map(async k => { try { const v = JSON.parse((await st.get(k)) || "{}"); if (v.n > 0) geteilt["@" + k.slice(7)] = [v.n, v.ts]; } catch (e) {} }));
+  return { klicks, offen, geteilt };
 }
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
