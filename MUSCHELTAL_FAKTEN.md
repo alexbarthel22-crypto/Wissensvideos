@@ -1594,3 +1594,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - 25.12. abends: Statistik „Zuletzt da“ und die Uhrzeit darunter zählen beide nur eigene Aktionen (`PASSIV` in stat.mjs: Geschenk bekommen, Einladung, Preise, Erfolge zählen nicht); Fähre, Spende und Verkauf zählen jetzt als Besuch.
 
 - 25.12. abends: Browser mit erzwungenem Dunkelmodus (Samsung Internet, Chrome „Auto Dark“) färbten Logo und Farben um → alle Seiten außer Statistik tragen jetzt `color-scheme: only light` (Meta + CSS). Logo oben links gerade statt schräg.
+- 26.12. (Alex): Cappy-Knopf ist IMMER rechts sichtbar, auch auf der Startseite und für Gäste (vorher nur beim Erkunden). Zu wenig Höhe → Knöpfe zweispaltig ohne Kompass (`.zoomc.eng`).
