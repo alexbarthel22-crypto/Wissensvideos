@@ -1503,3 +1503,8 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 ## Video „Die Taube will Pommes“ (24.12.2026, zum Posten am Fr. 25.12.)
 - Absurder Kurzfilm (`videos/muscheltal-taube-pommes`), ersetzt „Das Haus über Nacht“. Vermieter Günther (Taube im Anzug) will 400 Pommes Miete, Kartoffel als Mitbewohnerin, Finanzfisch mit Krabben-Bodyguards, Papa Frita, Oma, am Ende Mond mit Astronaut „ELON“ (nur Raumanzug mit geschlossenem Visier, kein echtes Gesicht, sagt nichts). Fassung 2 vom 25.12.: kein Stromausfall und kein Weltall mehr, dafür Kartoffel isst Pommes („Das war dein Cousin!“).
 - **Reine Witz-Figuren, kein Spielinhalt:** Auf muscheltal.de gibt es keine Miete, keinen Günther und kein Finanzamt. Aussagen zum Spiel im Video: Muschel-Taler sind die Währung, einziehen mit Folgen + „Hütte“ kommentieren, mitspielen auf muscheltal.de.
+
+## Video „Tag 5: Achtung, Einhorn!“ (25.12.2026)
+- 3D-Film (`videos/muscheltal-tag5-3d`, 66 s) mit drei Zuschauer-Wünschen, alle schon live auf der Homepage: Einhorn-Dach bei @buddiesmum91 (rosa Horn links im Strohdach), @dilara.kss1 und @_luisa906 im Team Meerkauf.
+- Gezeigt/gesagt: Meerkauf ist neu (Tür → Regal → mit Muschel-Talern zahlen); Schatzkarte „irgendwo auf Kokos-Küste“ (Ort und Lösung werden nicht verraten); Avatar ändern: Hautfarbe über Muschelpass → aufs Bild tippen, Haare bei Föhn & Flut, Outfit bei Coast & Cotton, Rahmen/Titel/Hintergrund im Muschel-Shop.
+- Aufruf: folgen + „EINZUG“ kommentieren, die Hütte wird über Nacht gebaut.
