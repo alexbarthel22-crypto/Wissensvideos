@@ -17,7 +17,7 @@
 {
 "f": "Wie fange ich an?",
 "k": "anfangen starten start mitmachen mitspielen losspielen anfänger anleitung tutorial hilfe help spiele spielen",
-"a": "1. @muscheltal folgen\n2. TikTok-Namen verknüpfen, PIN ausdenken\n3. Loslaufen. Easy. 😎",
+"a": "1. @muscheltal folgen\n2. TikTok-Namen verknüpfen, PIN ausdenken\n3. Losflitzen. Easy peasy! 😎",
 "z": [
 "pin",
 "start"
@@ -58,7 +58,7 @@
 {
 "f": "Wo ist meine Hütte?",
 "k": "hütte haus zuhause suchen wohne wohnen hause heim nachhause",
-"a": "Such oben deinen TikTok-Namen, dann siehst du sie sofort! 🔍 Nicht dabei? Folge @muscheltal, meistens steht sie am nächsten Tag. 🏠",
+"a": "Such oben deinen TikTok-Namen, zack, da ist sie! 🔍 Noch nicht dabei? Folge @muscheltal, am nächsten Morgen steht sie. 🏠",
 "z": [
 "tt"
 ]
@@ -66,7 +66,7 @@
 {
 "f": "Wann ist meine Hütte fertig?",
 "k": "hütte fertig gebaut dauert lange warten einzug eingezogen einziehen noch keine sehe gefolgt",
-"a": "Meistens am nächsten Tag. Capybaras bauen halt gemütlich. Rumlaufen kannst du schon jetzt!",
+"a": "Du folgst, wir hämmern über Nacht, und am nächsten Morgen steht sie! 🔨 Rumstromern kannst du schon jetzt.",
 "z": [
 "neu"
 ],
@@ -317,7 +317,7 @@
 {
 "f": "Wie funktioniert der Login-Bonus?",
 "k": "login bonus serie täglich belohnung abholen tag streak tagesbonus",
-"a": "Jeden Tag einloggen: 3, 5, 8, 12, 17, 23 und an Tag 7 fette 32 Taler. Snapstreak, nur mit Kohle.",
+"a": "Jeden Tag reinschneien und einsacken: 3, 5, 8, 12, 17, 23 und an Tag 7 stolze 32 Taler! 🤑",
 "z": [
 "konto"
 ],
@@ -430,7 +430,7 @@
 {
 "f": "Warum bin ich nicht in der Rangliste?",
 "k": "rangliste nicht warum fehle sehe drin stehe",
-"a": "Nur verknüpfte Namen sind dabei. Also: verknüpfen und losgrinden!",
+"a": "Da flitzen nur verknüpfte Namen mit. Also: verknüpfen und losdüsen! 🚀",
 "z": [
 "pin"
 ]
@@ -622,7 +622,7 @@
 {
 "f": "Was mache ich am Weltenbaum?",
 "k": "weltenbaum baum giessen gießen wachsen gross",
-"a": "Einmal am Tag gießen, 4 Taler kassieren. Er wächst durch uns alle zusammen. 🌳",
+"a": "Einmal am Tag gießen, 4 Taler einsacken. Er wächst durch uns alle zusammen. 🌳",
 "z": [
 "nav:weltenbaum"
 ]
@@ -686,7 +686,7 @@
 {
 "f": "Was ist das Golden Pearl?",
 "k": "golden pearl spiele minispiele minispiel zocken spielen perlentaucher turm memory speer schleuder",
-"a": "Zocker-Paradies: Perlentaucher, Kokos-Turm, Muschel-Memory, Muschel-Speer. Immer kostenlos.",
+"a": "Unser Spieleparadies! 🎮 Perlentaucher, Kokos-Turm, Muschel-Memory und Muschel-Speer. Immer kostenlos.",
 "z": [
 "nav:gpearl"
 ],
@@ -699,7 +699,7 @@
 {
 "f": "Was gewinne ich im Golden Pearl?",
 "k": "gewinnen gewinn preise wochenwertung woche sonntag wertung golden pearl top",
-"a": "Top 3 pro Spiel bekommen 30, 20 und 10 Taler. Abgerechnet wird sonntags um 20 Uhr.",
+"a": "Die Top 3 pro Spiel sacken 30, 20 und 10 Taler ein. Abgerechnet wird sonntags um 20 Uhr. 🏆",
 "z": [
 "nav:gpearl"
 ]
@@ -899,7 +899,7 @@
 {
 "f": "Wie verschönere ich meine Hütte?",
 "k": "hütte verschönern umbauen ausbauen dach wand fahne deko dekorieren farbe streichen gestalten einrichten",
-"a": "Dach, Wand, Fahne und Deko gibts im Muschel-Shop. Mach die Nachbarn neidisch!",
+"a": "Dach, Wand, Fahne und Deko gibts im Muschel-Shop. Da staunen die Nachbarn Bauklötze! 🏡",
 "z": [
 "shop"
 ],
@@ -1023,7 +1023,7 @@
 {
 "f": "Wie lade ich Freunde ein?",
 "k": "einladen freunde freund einladung link werben",
-"a": "Link schicken. Wohnt dein Freund hier und ist verknüpft, kassiert ihr beide 20 Taler. Win-win.",
+"a": "Link rüberschicken. Wohnt dein Freund hier und ist verknüpft, sackt ihr beide 20 Taler ein. Win-win! 🎉",
 "z": [
 "einladen"
 ],
@@ -1053,7 +1053,7 @@
 {
 "f": "Wie schenke ich jemandem Taler?",
 "k": "schenken verschenken taler geschenk geben senden schicken überweisen",
-"a": "Muschelpass der Person öffnen, „Muschel-Taler schenken“. Einmal am Tag 1, 5 oder 10. Ehrenmove!",
+"a": "Muschelpass der Person öffnen, „Muschel-Taler schenken“. Einmal am Tag 1, 5 oder 10. Richtig lieb von dir! 🧡",
 "s": [
 "kann ich taler an freunde schicken",
 "kann ich taler verschicken"
@@ -1080,7 +1080,7 @@
 {
 "f": "Was ist das Paket vor meiner Hütte?",
 "k": "paket geschenk tagesgeschenk päckchen countdown willkommenspaket gross",
-"a": "Täglich 1 Taler gratis. Neu hier oder lange weg? Dann gibts zuerst das große: 4 Taler + 3 Freifahrten."
+"a": "Jeden Tag 1 Taler zum Schnappen! 🎁 Neu hier oder lange weg? Dann wartet zuerst das große: 4 Taler + 3 Freifahrten."
 },
 {
 "f": "Was ist der Muschelpass?",
@@ -1093,7 +1093,7 @@
 {
 "f": "Wie teile ich meinen Muschelpass?",
 "k": "muschelpass teilen story posten zehn",
-"a": "Pass öffnen und teilen. Bringt 10 Taler, einmal pro Woche.",
+"a": "Pass öffnen, teilen, 10 Taler einsacken! Klappt einmal pro Woche. 🤑",
 "z": [
 "pass"
 ]
@@ -1280,7 +1280,7 @@
 {
 "f": "Was bringt der Regenbogen?",
 "k": "regenbogen truhe ende bogen",
-"a": "Am Ende steht eine Truhe mit 3 Talern. Kein Witz, kein Kobold.",
+"a": "Am Ende steht eine Truhe mit 3 Talern zum Einsacken! 🌈",
 "z": [
 "jetzt"
 ]
@@ -1288,7 +1288,7 @@
 {
 "f": "Was machen Sternschnuppen?",
 "k": "sternschnuppe sternschnuppen los rubbeln nacht",
-"a": "In 1–2 Nächten pro Woche: antippen, Los freirubbeln, Taler kassieren. 🌠"
+"a": "In 1–2 Nächten pro Woche: antippen, Los freirubbeln, Taler einsacken. 🌠"
 },
 {
 "f": "Was passiert bei Vollmond?",
@@ -1627,7 +1627,7 @@
 {
 "f": "Was sollte ich jeden Tag machen?",
 "k": "täglich jeden tag routine lohnt checkliste tun",
-"a": "Bonus abholen, 3 Aufgaben, Baum gießen, angeln, Paket öffnen. 10 Minuten, dicke Taler. 📈",
+"a": "Bonus einsacken, 3 Aufgaben, Baum gießen, angeln, Paket aufreißen. 10 Minuten und die Taler kullern! 📈",
 "z": [
 "aufg",
 "konto"
@@ -1985,7 +1985,7 @@
 {
 "f": "Kann ich gegen andere kämpfen?",
 "k": "kämpfen kampf waffen schiessen krieg pvp",
-"a": "Nur im Duell im Golden Pearl. Ganz ohne Waffen, wie echte Ehrenleute.",
+"a": "Nur beim Duell im Golden Pearl. Ganz fair, mit flinken Fingern statt Fäusten. 🎮",
 "z": [
 "nav:gpearl"
 ]
@@ -2549,7 +2549,7 @@
 {
 "f": "Kosten die Minispiele etwas?",
 "k": "minispiele kosten einsatz kostenlos golden pearl gratis",
-"a": "Null. Spiel, bis dir der Daumen abfällt.",
+"a": "Null Komma nix! Zock, bis die Daumen qualmen. 🎮",
 "z": [
 "nav:gpearl"
 ]
@@ -2589,7 +2589,7 @@
 {
 "f": "Was bringt mir ein Haustier?",
 "k": "haustier bringt vorteil tier nutzen buddelt findet",
-"a": "Es buddelt beim Laufen Taler aus, bis zu 3-mal am Tag je 1. Antippen nicht vergessen! 🐕",
+"a": "Es buddelt beim Laufen Taler aus, bis zu 3-mal am Tag je 1. Antippen und einsacken! 🐕",
 "z": [
 "nav:tierheim"
 ]
@@ -3263,7 +3263,7 @@
 {
 "f": "Was bekomme ich für eingeladene Freunde?",
 "k": "eingeladene freunde bekomme belohnung einladen taler starthilfe",
-"a": "20 Taler für jeden von euch. Dazu Erfolge wie „Inselbotschafter“, und nochmal welche, wenn dein Freund loslegt. 💌",
+"a": "Jeder von euch sackt 20 Taler ein! Dazu Erfolge wie „Inselbotschafter“, und nochmal welche, wenn dein Freund loslegt. 💌",
 "z": [
 "einladen"
 ]
@@ -3279,7 +3279,7 @@
 {
 "f": "Mein Freund ist noch nicht da",
 "k": "freund noch nicht da eingeladen wartet hütte freundin meine nicht",
-"a": "Danke, dass du jemanden mitbringst! 🧡 Dein Freund muss @muscheltal folgen, dann steht die Hütte meistens am nächsten Tag. Danach Namen verknüpfen.",
+"a": "Danke, dass du jemanden mitbringst! 🧡 Sobald dein Freund @muscheltal folgt, steht die Hütte am nächsten Morgen. Danach nur noch Namen verknüpfen.",
 "z": [
 "einladen"
 ],
@@ -3911,7 +3911,7 @@
 {
 "f": "Wer ist der Präsident?",
 "k": "präsident könig kanzler hauptstadt land politik spanien frankreich italien deutschland berlin europa",
-"a": "Bei Weltwissen und Politik bin ich leider keine große Hilfe. 😌 Auf unserer Insel gibts aber ein Bürgermeisteramt, und das kannst sogar du werden!",
+"a": "Aus Politik halte ich mich raus, ich bin nur ein Capybara. 😌 Dafür kenn ich hier jede Palme! 🌴",
 "o": 1
 },
 {
@@ -4135,7 +4135,7 @@
 {
 "f": "Ich folge schon, habe aber keine Hütte",
 "k": "folge hütte fehlt nicht da noch keine",
-"a": "Danke fürs Folgen! 🧡 Neue Hütten kommen meist am nächsten Tag dazu. Nach zwei Tagen noch keine? Schreib @muscheltal kurz auf TikTok.",
+"a": "Danke fürs Folgen! 🧡 Am nächsten Morgen steht deine Hütte! 🏠 Siehst du sie dann nicht, schreib @muscheltal kurz auf TikTok.",
 "z": [
 "tt"
 ],
@@ -4155,7 +4155,7 @@
 {
 "f": "Mein Name wird nicht gefunden",
 "k": "name nicht gefunden suche unbekannt existiert",
-"a": "Schau, ob er genau wie auf TikTok geschrieben ist, mit Punkten und Strichen. Folgst du erst seit heute? Dann ist er meist morgen da.",
+"a": "Schau, ob er genau wie auf TikTok geschrieben ist, mit Punkten und Strichen. Folgst du erst seit heute? Dann ist er morgen früh da! 🌅",
 "z": [
 "tt"
 ],
@@ -4408,7 +4408,7 @@
 {
 "f": "Wie viele Hunde gibt es?",
 "k": "hunde anzahl rassen",
-"a": "Elf Rassen! Ganz neu dabei: der Riesenschnauzer. 🐕",
+"a": "Elf verschiedene! Ganz neu dabei: der Riesenschnauzer. 🐕",
 "z": [
 "nav:tierheim"
 ]
@@ -5313,7 +5313,7 @@
 {
 "f": "Glaubst du an Gott?",
 "k": "gott glaubst religion kirche allah beten himmel",
-"a": "Das ist etwas ganz Persönliches, da darf jeder glauben, was er mag. 🧡 Schau dir heute mal unseren Sternenhimmel an!",
+"a": "Das ist etwas ganz Persönliches, da halte ich mich raus. 🧡 Womit ich mich auskenne: Mandarinen und Angeln! 🎣",
 "o": 1
 },
 {
@@ -6055,7 +6055,7 @@
 {
 "f": "Wie spiele ich mit?",
 "k": "mitspielen mitmachen teilnehmen dabei",
-"a": "Geht ganz schnell und kostet nichts! 🎉\n1. Folge @muscheltal auf TikTok\n2. Meistens steht am nächsten Tag deine Hütte hier 🏠\n3. Namen verknüpfen und Taler einsacken",
+"a": "Geht ruckzuck und kostet nichts! 🎉\n1. Folge @muscheltal auf TikTok\n2. Am nächsten Morgen steht deine Hütte 🏠\n3. Namen verknüpfen und Taler einsacken",
 "z": [
 "pin",
 "tt"
@@ -6073,7 +6073,7 @@
 {
 "f": "Was bringen mir Muschel-Taler?",
 "k": "wofür taler bringen ausgeben nutzen kaufen zweck",
-"a": "Damit holst du dir ein eigenes Tier! 🐶 Hund, Robbe oder sogar ein Capybara. Dazu coole Outfits, Roller und Deko für deine Hütte. 🛹",
+"a": "Damit schnappst du dir ein eigenes Tier! 🐶 Hund, Robbe oder sogar ein Capybara. Dazu coole Outfits, Roller und Deko für deine Hütte. 🛹",
 "z": [
 "nav:tierheim",
 "shop"
@@ -6089,7 +6089,7 @@
 {
 "f": "Wie bekomme ich meine eigene Hütte?",
 "k": "eigene hütte bekommen haus kostenlos folgen",
-"a": "Folge @muscheltal auf TikTok, das kostet nichts. Meistens steht deine Hütte am nächsten Tag hier. 🏠",
+"a": "Folge @muscheltal auf TikTok, das kostet nichts. Am nächsten Morgen steht deine Hütte hier, versprochen! 🏠",
 "z": [
 "tt"
 ],
