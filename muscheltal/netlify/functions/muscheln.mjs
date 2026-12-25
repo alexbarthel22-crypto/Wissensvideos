@@ -173,9 +173,9 @@ async function wbInfo(store, nm) {
   return { gesamt, stufe, ab, ziel, heute: nH, ich: nm ? L.includes("x/giess/" + heute + "/" + nm) : false };
 }
 // 🧁 Bäckerei-Ofen (3.12.): kostenlos backen, Vorratskammer (3 Plätze, im Inventar), verschenken (Paket vor der Hütte), mittwochs 6–12 Uhr verkaufen
-const GEBAECK = { muffin: { n: "Muffin", h: 2, p: 2 }, kuchen: { n: "Muschelkuchen", h: 4, p: 5 }, torte: { n: "Torte", h: 8, p: 10 } };
+const GEBAECK = { muffin: { n: "Muffin", h: 2, p: 4 }, kuchen: { n: "Muschelkuchen", h: 4, p: 7 }, torte: { n: "Torte", h: 8, p: 10 } };
 const PAKET_MAX = 5, vorratMax = async (st, nm) => (await liste(st, "b/" + nm + "/regal/")).length ? 4 : 3;// 🍪 4 Plätze mit Keksregal (Meerkauf)
-const marktOffen = () => { if (process.env.MARKT_TEST) return true; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value])); return p.weekday === "Wed" && +p.hour >= 6 && +p.hour < 12; };
+const marktOffen = () => { if (process.env.MARKT_TEST) return true; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value])); return (p.weekday === "Wed" && +p.hour >= 6 && +p.hour < 12) || (p.weekday === "Sat" && +p.hour >= 10 && +p.hour < 18); };// 25.12.: auch samstags am Gebäckstand auf dem Flohmarkt
 const jget = async (st, k, def) => { try { const v = await st.get(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
 async function ofenInfo(store, nm, melden) {
   const [ofen, vorrat, pk, dk, max] = await Promise.all([jget(store, "x/ofen/" + nm, null), jget(store, "x/vorrat/" + nm, []), liste(store, "x/paket/" + nm + "/"), melden ? liste(store, "x/danke/" + nm + "/") : [], vorratMax(store, nm)]);
