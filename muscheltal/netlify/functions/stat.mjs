@@ -86,13 +86,13 @@ async function echtgeld(tageN, bisTag) {
   }
   (await zeiten(st, K.map(x => x.k))).forEach((t, i) => { K[i].zeit = t; });
   const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }// 🎓 mit Rabatt bezahlt
-  const ab = Date.now() - tageN * 864e5, E = { kaeufe: 0, umsatzCent: 0, kaeufer: 0, wiederkaeufer: 0, startangebot: 0, pakete: {}, tage: {}, stunden: Array(24).fill(0), erstattetMuscheln: 0, entsperrt: 0, liste: [] };
+  /* 25.12.: ganze Kalendertage wie bei den Besuchen (vorher die letzten 24 Stunden – kurz nach 0 Uhr zählte deshalb noch der Vorabend mit) */ const von = tag(Date.now() - (tageN - 1) * 864e5), imZR = t => tag(t) >= von && !(bisTag && tag(t) >= bisTag), KZR = new Set(), E = { kaeufe: 0, umsatzCent: 0, kaeufer: 0, wiederkaeufer: 0, startangebot: 0, pakete: {}, tage: {}, stunden: Array(24).fill(0), erstattetMuscheln: 0, entsperrt: 0, liste: [] };
   const proKunde = {};
   for (const x of K) {
     const p0 = proM[x.muscheln] || { id: "?", cent: 0 }, p = RAB[x.sid] ? { id: p0.id, cent: RAB[x.sid] } : p0; x.paket = p.id; x.cent = p.cent; x.tag = x.zeit ? tag(x.zeit) : "";
     proKunde[x.name] = (proKunde[x.name] || 0) + 1;
-    if (x.zeit && x.zeit < ab) continue;
-    if (bisTag && x.tag && x.tag >= bisTag) continue;// „Gestern“: heutige Käufe nicht mitzählen
+    if (x.zeit && !imZR(x.zeit)) continue;// „Gestern“: heutige Käufe nicht mitzählen
+    KZR.add(x.name);
     E.kaeufe++; E.umsatzCent += p.cent; if (p.id === "start") E.startangebot++;
     const P = E.pakete[p.id] = E.pakete[p.id] || { n: 0, cent: 0 }; P.n++; P.cent += p.cent;
     if (x.tag) E.tage[x.tag] = (E.tage[x.tag] || 0) + p.cent; if (x.zeit) E.stunden[stunde(x.zeit)]++;
@@ -103,8 +103,8 @@ async function echtgeld(tageN, bisTag) {
   for (const [i, k] of sonK.entries()) {
     let v = null; try { v = JSON.parse(sonV[i]); } catch (e) {} if (!v) continue;
     const nme = "@" + v.nm, zaehl = !v.set || v.first; if (zaehl) proKunde[nme] = (proKunde[nme] || 0) + 1;
-    if (v.t && v.t < ab) continue;
-    if (bisTag && v.t && tag(v.t) >= bisTag) continue;
+    if (v.t && !imZR(v.t)) continue;
+    KZR.add(nme);
     if (zaehl) E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; if (zaehl) P.n++; P.cent += v.cent;
     const itId = k.split("/")[2], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || (itD ? itD[5] : itId);
     const SS = E.shops = E.shops || {}; const SA = SS[shN] = SS[shN] || { n: 0, cent: 0, items: {} }; if (zaehl) SA.n++; SA.cent += v.cent; const SI = SA.items[itId] = SA.items[itId] || { name: itD ? itD[5] : itId, n: 0, cent: 0 }; SI.n++; SI.cent += v.cent;
@@ -113,12 +113,12 @@ async function echtgeld(tageN, bisTag) {
     if (!v.set) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + itId, paketName: "💎 " + (itD ? itD[5] : itId) + " · " + shN, cent: v.cent, muscheln: 0 });
     else if (v.first) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + v.set, paketName: "🎁 " + ((SHOP.bundles || {})[v.set] || {}).name + " (Set) · " + shN, cent: v.setCent || ((SHOP.bundles || {})[v.set] || {}).cent || v.cent, muscheln: 0 });
   }
-  E.kaeufer = Object.keys(proKunde).length; E.wiederkaeufer = Object.values(proKunde).filter(v => v > 1).length;
+  E.kaeufer = KZR.size; E.wiederkaeufer = [...KZR].filter(n => proKunde[n] > 1).length;// nur Käufer im Zeitraum
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
   // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen
   if (!(await st.get("x/bereinigt/premium-1"))) { for (const k of await liste(st, "x/premium/")) await st.delete(k); await st.set("x/bereinigt/premium-1", String(Date.now())); }
   // 15.12.: nur Entsperrungen im gewählten Zeitraum (vorher alle seit Beginn)
-  { const ks = await liste(st, "x/premium/"), v = await Promise.all(ks.map(k => st.get(k))); E.entsperrt = v.filter(t => (Number(t) || 0) >= ab).length; }
+  { const ks = await liste(st, "x/premium/"), v = await Promise.all(ks.map(k => st.get(k))); const auf = ks.filter((k, i) => Number(v[i]) && imZR(Number(v[i]))).map(k => "@" + k.slice(10)); E.entsperrt = auf.length; E.entKauf = auf.filter(n => KZR.has(n)).length; }
   E.liste.sort((a, b) => b.zeit - a.zeit); E.liste = E.liste.slice(0, 100);
   return E;
 }
