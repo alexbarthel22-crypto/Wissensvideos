@@ -125,7 +125,7 @@ main{max-width:720px}
 /* Kacheln annähernd quadratisch statt hochkant: weniger Innenabstand, kleineres Symbol */
 .grid .e{padding:6px 4px 6px;gap:3px}.grid .e .ic{width:36px;height:36px;font-size:19px}.grid .coinic .coin{width:38px;height:38px}.grid .e h2{margin-bottom:2px}
 .plang .e.plan{cursor:default}.plang .e.plan:active{transform:none}
-.natur .grid{grid-template-columns:1fr}@media(min-width:560px){.natur .grid{grid-template-columns:1fr 1fr}}.natur .grid .e{flex-direction:row;align-items:center;text-align:left;padding:9px 11px;gap:11px}.natur .grid .e .ic{width:50px;height:50px;font-size:26px}.natur .grid .e>div:last-child{align-items:flex-start}.natur .grid .e h2{font-size:15px;margin:0 0 2px}.natur .grid .e p{display:block;font-size:12.5px;line-height:1.35;margin:1px 0 0}.natur .grid .e p.wo{color:var(--ink);font-weight:800}.natur .grid .e .pct{font-size:10px;margin-top:5px!important}.nhin{margin:0 2px 10px;font-size:13.5px;font-weight:700;color:var(--soft);line-height:1.35}#ep p.wo{color:var(--ink);font-size:14px;margin:0 0 6px}
+/* 25.12.: Tiere & Ereignisse als Kacheln wie alle anderen – Zeit und Ort stehen im Fenster beim Antippen */.nhin{margin:0 2px 10px;font-size:13.5px;font-weight:700;color:var(--soft);line-height:1.35}#ep p.wo{color:var(--ink);font-size:14px;margin:0 0 6px}
 #ep{position:fixed;inset:0;background:rgba(42,27,18,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
 #ep.on{display:flex}
 #ep .box{position:relative;background:#fff8ec;border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);max-width:340px;width:100%;padding:22px 18px 18px;text-align:center}
@@ -171,7 +171,7 @@ main{max-width:720px}
  </div>
  </div></details>
  <details class="grp natur" id="natur"><summary><span>🐬 Tiere &amp; Ereignisse</span><b class="gz"></b></summary><div class="grpin">
- <p class="nhin">Sie dauern meist nur gut 2 Minuten. Beim Erkunden sagen wir dir Bescheid, wenn auf deiner Insel etwas losgeht.</p>
+ <p class="nhin">Sie dauern meist nur gut 2 Minuten. Beim Erkunden sagen wir dir Bescheid, wenn auf deiner Insel etwas losgeht. Tippe eine Kachel an, dann siehst du Zeit und Ort.</p>
  <div class="grid kat">
  <div class="e wal" id="capy"><div class="ic">🍉</div><div><h2>Melonen-Kumpel</h2><p>Beim Capybara-Picknick alle drei Capybaras gefüttert. (5 Muschel-Taler)</p><p class="wo">⏰ Tag und Nacht, 1× pro Stunde</p><p class="wo">📍 Südwest-Strand der Haupt-Insel</p><span class="pct" data-k="CAPY"></span></div></div>
  <div class="e wal" id="otter"><div class="ic">🦦</div><div><h2>Knackiger Typ</h2><p>Einem Otter geholfen, seine Muschel zu knacken. (5 Muschel-Taler)</p><p class="wo">⏰ Tag und Nacht, 1× pro Stunde</p><p class="wo">📍 Südwest-Küste von Kokos-Küste</p><span class="pct" data-k="OTTER"></span></div></div>
