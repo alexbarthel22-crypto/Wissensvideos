@@ -1582,3 +1582,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **25.12.: Cappy-Hinweis** hängt an Cappys Knopf (scrollt nicht mit), nur solange es leuchtet (3 s). „Hey! Frag mich alles!“ genau einmal je Spieler, auf jedem Gerät (`cp:hallo` in x/einmal), erst nach allen Fenstern; kommt eins dazwischen, wartet Cappy von vorn.
 - **25.12.: Meldungen beim Erkunden** (`mkToast`) sitzen direkt über den Knöpfen unten und nie über Cappy; ist darunter zu wenig Platz, enden sie links davon.
 - **25.12.: Fortschritt bei Ghosting** (`ghostN` in muscheln.mjs, `STF` in erfolge.html): Tage bei der besten Hütte, die nie zurückgeklopft hat; klopft sie zurück, zählt die nächstbeste.
+- **25.12.: „Du hast mir nicht geholfen“** (`cpHalfNicht`): Cappy entschuldigt sich, bietet bis zu 3 ähnliche Fragen zur Frage davor an und meldet diese als „Half nicht - …“ bei den offenen Fragen der Statistik (ohne Namen).

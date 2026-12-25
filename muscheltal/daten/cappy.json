@@ -1533,13 +1533,28 @@
 ]
 },
 {
+"f": "Kann ich mein Fahrzeug umlackieren?",
+"k": "moped roller fahrrad fahrzeug lackieren umlackieren farbe färben",
+"a": "Umlackieren geht leider nicht. Aber im Muschel-Shop gibts Fahrzeuge in verschiedenen Farben, und in der Werkstatt wird deins 50 % schneller! 🛵",
+"z": [
+"shop",
+"nav:werkstatt"
+],
+"s": [
+"wo kann ich mein moped lackieren",
+"kann ich die farbe vom moped ändern"
+]
+},
+{
 "f": "Mein TikTok-Name hat sich geändert",
 "k": "umbenannt umbenennen name geändert neuer tiktok namen ändern",
 "a": "Schreib @muscheltal alten + neuen Namen, dann schauen wir uns das an.",
 "s": [
-"ich hab einen neuen account",
-"ich hab nen neuen account",
-"wie ändere ich meinen namen"
+"ich will meinen namen wechseln",
+"ich will meinen namen ändern",
+"kann ich meinen namen ändern",
+"wie ändere ich meinen namen",
+"wie wechsel ich meinen namen"
 ]
 },
 {
@@ -4827,7 +4842,16 @@
 "warum antwortest du nicht",
 "du bist nutzlos",
 "das hilft mir nicht",
-"du bist keine hilfe"
+"du bist keine hilfe",
+"das meinte ich nicht",
+"das habe ich nicht gemeint",
+"so meinte ich das nicht",
+"das hab ich nicht gefragt",
+"hat nicht geholfen",
+"hat mir nicht geholfen",
+"du hilfst mir nicht",
+"du verstehst mich nicht",
+"das bringt mir nichts"
 ]
 },
 {
