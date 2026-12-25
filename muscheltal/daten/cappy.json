@@ -31,13 +31,22 @@
 "was soll ich machen",
 "wo bekomme ich meine ersten taler",
 "erklär mir das spiel",
-"was muss man hier machen"
+"was muss man hier machen",
+"was muss ich hier machen",
+"wie geht das hier",
+"wie funktioniert das alles"
 ]
 },
 {
 "f": "Kostet das Spiel etwas?",
 "k": "kosten kostenlos gratis geld bezahlen echtgeld umsonst abo",
-"a": "Nein, komplett kostenlos! 🧡 Echtgeld ist freiwillig und bringt keine Plätze in der Rangliste. Unter 18? Erst die Eltern fragen!"
+"a": "Nein, komplett kostenlos! 🧡 Echtgeld ist freiwillig und bringt keine Plätze in der Rangliste. Unter 18? Erst die Eltern fragen!",
+"s": [
+"kann ich auch ohne geld spielen",
+"kostet das echtes geld",
+"muss ich geld bezahlen",
+"brauche ich geld"
+]
 },
 {
 "f": "Ist das pay to win?",
@@ -62,7 +71,9 @@
 "s": [
 "wie bekomme ich eine hütte",
 "wie lange dauert es bis ich eine hütte habe",
-"wann bekomme ich meine hütte"
+"wann bekomme ich meine hütte",
+"wann krieg ich ein haus",
+"wann krieg ich eine hütte"
 ]
 },
 {
@@ -75,8 +86,10 @@
 "s": [
 "wo gebe ich meinen namen ein",
 "muss ich mich registrieren",
-"wie melde ich mich an",
-"muss ich mich anmelden"
+"muss ich mich anmelden",
+"wie logge ich mich ein",
+"wo kann ich mich einloggen",
+"wie melde ich mich an"
 ]
 },
 {
@@ -116,7 +129,6 @@
 ],
 "s": [
 "ich wurde abgemeldet",
-"meine taler sind weg",
 "alles ist weg"
 ]
 },
@@ -165,7 +177,10 @@
 "wie steuere ich meine figur",
 "figur bewegt sich nicht",
 "meine figur läuft nicht",
-"wie bewege ich mich"
+"wie bewege ich mich",
+"wo muss ich drücken",
+"mein joystick geht nicht",
+"ich kann mich nicht bewegen"
 ]
 },
 {
@@ -214,6 +229,10 @@
 "a": "💰 Login-Bonus: bis 32\n📋 3 Aufgaben: 5 + 5 + 5, alle fertig +5\n🐚 Schwebende Taler: bis 20 am Tag\n🏅 Erfolge: 5 bis 25\n🌳 Weltenbaum gießen: +4\n💌 Freunde einladen: +20",
 "z": [
 "konto"
+],
+"s": [
+"wo krieg ich taler her",
+"wo bekomme ich taler"
 ]
 },
 {
@@ -259,7 +278,9 @@
 ],
 "s": [
 "ich hab weniger taler als gestern",
-"warum hab ich weniger taler"
+"meine taler sind weg",
+"warum hab ich weniger taler",
+"mir fehlen taler"
 ]
 },
 {
@@ -303,7 +324,9 @@
 "s": [
 "wo sehe ich meine login serie",
 "wann kann ich den bonus wieder abholen",
-"wann gibt es den nächsten bonus"
+"wann gibt es den nächsten bonus",
+"wie viel bekomme ich morgen",
+"was bekomme ich morgen"
 ]
 },
 {
@@ -312,12 +335,16 @@
 "a": "Halb so wild: Du rutschst nur eine Stufe zurück. Der Serien-Retter fängt dich einmal auf.",
 "z": [
 "nav:markt"
+],
+"s": [
+"was passiert wenn ich einen tag nicht komme",
+"was passiert wenn ich einen tag verpasse"
 ]
 },
 {
 "f": "Was ist der Serien-Retter?",
 "k": "serienretter serien retter rettung serie rettungsring",
-"a": "Rettet deine Login-Serie, wenn du mal pennst. 16 Taler im Meerkauf, immer nur einer auf einmal.",
+"a": "Rettet deine Login-Serie, wenn du mal einen Tag vergisst. 16 Taler im Meerkauf, immer nur einer auf einmal.",
 "z": [
 "nav:markt"
 ],
@@ -332,6 +359,11 @@
 "a": "3 am Tag, je 5 Taler, alle drei = 5 extra. Auf „Aufgaben“ tippen und Weg zeigen lassen.",
 "z": [
 "aufg"
+],
+"s": [
+"was muss ich bei der aufgabe machen",
+"wie viele aufgaben gibt es am tag",
+"was sind die aufgaben"
 ]
 },
 {
@@ -353,6 +385,12 @@
 "a": "Die glitzern auf den Inseln rum. Hinlaufen, haben. Max. 10 pro Stunde, 20 am Tag.",
 "z": [
 "los"
+],
+"s": [
+"wo finde ich taler am strand",
+"wo liegen taler",
+"wo sind muscheln am strand",
+"wo sind die muscheln"
 ]
 },
 {
@@ -369,6 +407,11 @@
 "a": "Job-Radar, Zocker-Gen und Tagwerk schaffst du locker heute noch.",
 "z": [
 "erf"
+],
+"s": [
+"wie bekomme ich mehr erfolge",
+"gib mir einen erfolg",
+"welcher erfolg ist leicht"
 ]
 },
 {
@@ -411,6 +454,11 @@
 "a": "6 Stunden nach dem letzten Fang. Tipp: Die anderen drei Stege haben eigene Timer. 😏",
 "z": [
 "nav:angeln_kokos"
+],
+"s": [
+"warum kann ich nicht angeln",
+"wie lange muss ich beim angeln warten",
+"ich kann nicht mehr angeln"
 ]
 },
 {
@@ -463,6 +511,10 @@
 "a": "Im Fisch-Album bei „Meine Muschel-Taler“.",
 "z": [
 "konto"
+],
+"s": [
+"was mache ich mit den fischen",
+"wo ist mein fischalbum"
 ]
 },
 {
@@ -481,7 +533,7 @@
 {
 "f": "Backt der Ofen offline weiter?",
 "k": "ofen offline weiter backt verbrennt verbrannt anbrennen",
-"a": "Jap, backt weiter, auch wenn du pennst.",
+"a": "Jap, backt weiter, auch wenn du schläfst.",
 "z": [
 "nav:backen"
 ]
@@ -606,6 +658,9 @@
 "a": "Das Herz der Haupt-Insel. Davor ist der Muschelplatz mit Markt, Konzert und Quiz.",
 "z": [
 "nav:palast"
+],
+"s": [
+"wo ist das rathaus"
 ]
 },
 {
@@ -614,6 +669,10 @@
 "a": "Die gehört @mitzirikanroji, unserem Einwohner Nr. 1.000. Bling bling, im Westen von Kokos-Küste.",
 "z": [
 "nav:hut:@mitzirikanroji"
+],
+"s": [
+"wie bekomme ich ein goldenes haus",
+"wie bekomme ich eine goldene hütte"
 ]
 },
 {
@@ -630,6 +689,11 @@
 "a": "Zocker-Paradies: Perlentaucher, Kokos-Turm, Muschel-Memory, Muschel-Speer. Immer kostenlos.",
 "z": [
 "nav:gpearl"
+],
+"s": [
+"wie viele minispiele gibt es",
+"welche minispiele gibt es",
+"welche spiele gibt es"
 ]
 },
 {
@@ -643,7 +707,7 @@
 {
 "f": "Was sind schwere Runden?",
 "k": "schwere schwer runde schweres hart schwierig flamme",
-"a": "Jeden Tag ein anderes Minispiel in der Hardcore-Version. Trau dich, ich feuer dich an! 🔥",
+"a": "Jeden Tag ein anderes Minispiel in der extra schweren Version. Trau dich, ich feuer dich an! 🔥",
 "z": [
 "nav:gpearl"
 ],
@@ -705,6 +769,11 @@
 "haut",
 "nav:friseur",
 "nav:coast"
+],
+"s": [
+"wie ändere ich meine figur",
+"wie ändere ich meinen avatar",
+"ich will anders aussehen"
 ]
 },
 {
@@ -761,8 +830,12 @@
 "s": [
 "wo ist mein hund",
 "wie mache ich mein tier weg",
+"wo ist meine katze",
+"wo ist mein hund hin",
 "wo ist mein tier",
-"wo ist meine katze"
+"mein hund ist weg",
+"meine katze ist weg",
+"mein tier läuft mir nicht hinterher"
 ]
 },
 {
@@ -771,6 +844,11 @@
 "a": "Jap, im Inventar. Max. 16 Zeichen und bitte nichts Fieses.",
 "z": [
 "inv"
+],
+"s": [
+"wie nenne ich meinen hund um",
+"wie gebe ich meinem tier einen namen",
+"kann ich meinem hund einen namen geben"
 ]
 },
 {
@@ -793,6 +871,13 @@
 "a": "Hütten-Deko, Fahrzeuge, Hüte, Pass-Style. Jede Nacht um 0 Uhr neue Sachen.",
 "z": [
 "shop"
+],
+"s": [
+"wo ist der shop",
+"wo kann ich shoppen",
+"wann wechselt der shop",
+"wann kommen neue sachen",
+"wo kann ich einkaufen"
 ]
 },
 {
@@ -819,9 +904,12 @@
 "shop"
 ],
 "s": [
-"wie bekomme ich einen pool",
 "wie dekoriere ich meine hütte",
-"wie bekomme ich ein pool"
+"wie bekomme ich ein pool",
+"kann ich mein haus umbauen",
+"kann ich meine hütte umbauen",
+"kann ich einen pool haben",
+"wie bekomme ich einen pool"
 ]
 },
 {
@@ -872,6 +960,10 @@
 "a": "Macht ein Fahrzeug für immer 50 % schneller. 99 Taler in der Werkstatt.",
 "z": [
 "nav:werkstatt"
+],
+"s": [
+"wie teuer ist tuning",
+"was kostet tuning"
 ]
 },
 {
@@ -892,7 +984,6 @@
 "s": [
 "hab ich schon ein fahrzeug",
 "wie viel kostet ein roller",
-"wo ist mein roller",
 "kann ich mehrere fahrzeuge haben",
 "wie bekomme ich ein moped"
 ]
@@ -935,6 +1026,11 @@
 "a": "Link schicken. Wohnt dein Freund hier und ist verknüpft, kassiert ihr beide 20 Taler. Win-win.",
 "z": [
 "einladen"
+],
+"s": [
+"wo ist mein einladungslink",
+"wo finde ich den link",
+"wo ist mein link"
 ]
 },
 {
@@ -1053,7 +1149,11 @@
 "a": "Di 19–20: Quizabend\nMi 6–12: Wochenmarkt\nDo 18–21: Sunset-Party\nFr 20–20:30: Feuerwerk\nFr 22–2: Club-Nacht\nFr + Sa 20:30–22:30: Kino\nSa 7–8: Beach-Yoga\nSa 10–18: Flohmarkt\nSo 10–11:30: Pilates\nSo 14–17: Turnier\nSo 16–19: Konzert",
 "s": [
 "welche events gibt es diese woche",
-"wochenplan"
+"wochenplan",
+"was passiert morgen",
+"was ist am wochenende",
+"was ist morgen los",
+"gibt es heute ein event"
 ]
 },
 {
@@ -1110,6 +1210,10 @@
 "a": "Freitag und Samstag 20:30–22:30 Uhr auf Kokos-Küste. 🍿",
 "z": [
 "nav:kino"
+],
+"s": [
+"wann ist wieder kino",
+"wann ist kino"
 ]
 },
 {
@@ -1354,7 +1458,12 @@
 {
 "f": "Das Spiel ruckelt",
 "k": "ruckelt laggt lag langsam hängt flüssig akku heiss lädt",
-"a": "Andere Apps und Tabs zu, Seite neu laden, Energiesparmodus aus. Hilft fast immer."
+"a": "Andere Apps und Tabs zu, Seite neu laden, Energiesparmodus aus. Hilft fast immer.",
+"s": [
+"es ist so langsam",
+"alles ist so langsam",
+"das spiel ist langsam"
+]
 },
 {
 "f": "Ich habe einen Fehler gefunden",
@@ -1393,7 +1502,13 @@
 {
 "f": "Mein TikTok-Name hat sich geändert",
 "k": "umbenannt umbenennen name geändert neuer tiktok namen ändern",
-"a": "Schreib @muscheltal alten + neuen Namen, dann schauen wir uns das an."
+"a": "Schreib @muscheltal alten + neuen Namen, dann schauen wir uns das an.",
+"s": [
+"ich hab einen neuen account",
+"ich hab nen neuen account",
+"wie ändere ich meinen namen",
+"kann ich meinen namen ändern"
+]
 },
 {
 "f": "Wie treffe ich andere Spieler?",
@@ -1411,12 +1526,21 @@
 {
 "f": "Kann man hier chatten?",
 "k": "chat chatten schreiben anderen spielern freunden nachricht reden unterhalten",
-"a": "Einen Chat gibts nicht, aber du kannst jederzeit mit mir reden. Ich freu mich! 😌"
+"a": "Einen Chat gibts nicht, aber du kannst jederzeit mit mir reden. Ich freu mich! 😌",
+"s": [
+"wie schicke ich eine nachricht",
+"kann ich jemandem schreiben"
+]
 },
 {
 "f": "Jemand ist gemein zu mir",
 "k": "gemein mobbing gemobbt mobben beleidigt beleidigung ärgert belästigt melden fies hater",
-"a": "Das ist nicht okay. Blockiere die Person auf TikTok und sprich mit jemandem, dem du vertraust. Geht es um Muschel-Tal, schreib auch @muscheltal."
+"a": "Das ist nicht okay. Blockiere die Person auf TikTok und sprich mit jemandem, dem du vertraust. Geht es um Muschel-Tal, schreib auch @muscheltal.",
+"s": [
+"ich werde gemobbt",
+"jemand mobbt mich",
+"die anderen ärgern mich"
+]
 },
 {
 "f": "Mir geht es nicht gut",
@@ -1464,6 +1588,11 @@
 "a": "Steht alles in den News, mit Bildern. Schau mal rein! 📰",
 "z": [
 "news"
+],
+"s": [
+"was ist neu",
+"was ist neu im spiel",
+"was hat sich geändert"
 ]
 },
 {
@@ -1486,7 +1615,14 @@
 {
 "f": "Wer hat das Spiel gemacht?",
 "k": "gemacht entwickler erfinder programmiert gehört macher erstellt schöpfer",
-"a": "Die Leute hinter @muscheltal. Ich war für die Mandarinen zuständig."
+"a": "Die Leute hinter @muscheltal. Ich war für die Mandarinen zuständig.",
+"s": [
+"wer steckt dahinter",
+"wie heißt der entwickler",
+"wem gehört das spiel",
+"wer hat dich gemacht",
+"wer ist der chef von muscheltal"
+]
 },
 {
 "f": "Was sollte ich jeden Tag machen?",
@@ -1506,6 +1642,11 @@
 "nav:pizza",
 "nav:boba",
 "nav:matcha"
+],
+"s": [
+"wo kann ich essen",
+"wo gibt es essen",
+"wo kann man was essen"
 ]
 },
 {
@@ -1537,6 +1678,11 @@
 "f": "Was machst du so?",
 "k": "machst gerade hobby hobbys cappy lieblingsessen isst",
 "a": "Im warmen Wasser sitzen, Mandarinen balancieren, deine Fragen beantworten. Läuft bei mir.~Gerade rede ich mit dir. Highlight des Tages!~Atmen. Blinzeln. Mandarine balancieren. Voll der Stress.",
+"s": [
+"was machst du heute noch",
+"was machst du heute",
+"was machst du gerade"
+],
 "b": 1
 },
 {
@@ -1778,7 +1924,10 @@
 "s": [
 "ist das gefährlich",
 "ist das betrug",
-"ist das fake"
+"ist das fake",
+"ist das spiel safe",
+"ist das ein virus",
+"ist das sicher"
 ]
 },
 {
@@ -1892,7 +2041,7 @@
 {
 "f": "Was mache ich im Kokos-Bad?",
 "k": "kokosbad bad freibad pool rutsche schwimmbad",
-"a": "Unser Freibad mit Rutsche. Arschbombe erlaubt.",
+"a": "Unser Freibad mit Rutsche. Wasserbombe erlaubt! 💦",
 "z": [
 "nav:kokosbad"
 ]
@@ -2018,6 +2167,12 @@
 "a": "Beim Erkunden unten links auf den Fahrzeug-Knopf tippen.",
 "z": [
 "los"
+],
+"s": [
+"wie steige ich auf den roller",
+"wo ist mein roller",
+"wo ist mein moped",
+"wie steige ich auf"
 ]
 },
 {
@@ -2089,6 +2244,10 @@
 "a": "Warten, bis der Schwimmer zuckt, dann schnell tippen. Reflexe wie ein Otter!",
 "z": [
 "nav:angeln"
+],
+"s": [
+"ich fange nichts",
+"ich fang keinen fisch"
 ]
 },
 {
@@ -2205,6 +2364,9 @@
 "f": "Wie geht es dir?",
 "k": "gehts dir geht cappy wie",
 "a": "Warmes Wasser, Mandarine sitzt. Könnte nicht besser sein. Und dir?~Immer noch top! Capybaras haben keine schlechten Tage.~Super, jetzt wo du da bist. 🧡~Bisschen schrumpelig vom Baden, sonst eins a. 🛁",
+"s": [
+"wie geht es deiner mama"
+],
 "b": 1,
 "o": 1
 },
@@ -2219,6 +2381,11 @@
 "f": "Gute Nacht",
 "k": "gute nacht schlafen müde schlaf bett",
 "a": "Schlaf gut! Ich pass auf deine Hütte auf. 🌙~Träum was Schönes, am besten von Capybaras. 😴",
+"s": [
+"ich gehe jetzt schlafen",
+"ich geh schlafen",
+"ich muss ins bett"
+],
 "o": 1
 },
 {
@@ -2258,6 +2425,18 @@
 "f": "Ja",
 "k": "ja jap jo klar yes okay ok",
 "a": "Super! Frag einfach weiter. 😊~Perfekt! Was möchtest du noch wissen?~Freut mich! 🧡 Nächste Frage?",
+"s": [
+"ok",
+"okay",
+"okay cool",
+"stimmt",
+"jo",
+"jap",
+"gut",
+"alles klar",
+"verstanden",
+"passt"
+],
 "o": 1
 },
 {
@@ -2535,14 +2714,16 @@
 {
 "f": "Wie ziehe ich etwas an?",
 "k": "anziehen ausziehen outfit klamotten tragen anlegen ablegen ausrüsten",
-"a": "Ab ins Inventar, Teil antippen, anlegen. Fertig ist der Fit.",
+"a": "Ab ins Inventar, Teil antippen, an- oder ablegen. Fertig ist der Fit.",
 "z": [
 "inv"
 ],
 "s": [
 "wie ziehe ich den hut aus",
-"wie ziehe ich etwas aus",
-"wo ziehe ich mich um"
+"wo ziehe ich mich um",
+"wo kann ich mich umziehen",
+"wie ziehe ich meine mütze aus",
+"wie ziehe ich etwas aus"
 ]
 },
 {
@@ -3041,7 +3222,12 @@
 {
 "f": "Ich hänge auf einer Insel fest",
 "k": "hänge fest insel gestrandet zurück heim keine taler fähre",
-"a": "Keine Panik: Die Fahrt zu deiner Heimat-Insel ist immer kostenlos. ⛴️"
+"a": "Keine Panik: Die Fahrt zu deiner Heimat-Insel ist immer kostenlos. ⛴️",
+"s": [
+"ich komm nicht mehr zurück",
+"ich komme nicht mehr weg",
+"wie komme ich zurück"
+]
 },
 {
 "f": "Wie öffne ich das Paket?",
@@ -3096,6 +3282,10 @@
 "a": "Danke, dass du jemanden mitbringst! 🧡 Dein Freund muss @muscheltal folgen, dann steht die Hütte meistens am nächsten Tag. Danach Namen verknüpfen.",
 "z": [
 "einladen"
+],
+"s": [
+"hat mein freund sich angemeldet",
+"wann kommt mein freund"
 ]
 },
 {
@@ -3344,6 +3534,10 @@
 "a": "Auf der Bau-Seite Projekt aussuchen und Taler reinwerfen. Danke im Namen aller Capybaras! 🧡",
 "z": [
 "bau"
+],
+"s": [
+"wie kann ich helfen beim bauen",
+"wie kann ich beim bauen helfen"
 ]
 },
 {
@@ -3373,6 +3567,10 @@
 "a": "Steht am Herz in deinem Muschelpass. ❤️",
 "z": [
 "pass"
+],
+"s": [
+"wer hat mich geliked",
+"wer hat mich geliket"
 ]
 },
 {
@@ -3471,7 +3669,12 @@
 {
 "f": "Mein Bild ist schwarz",
 "k": "schwarz bild bildschirm leer lädt nicht weiß",
-"a": "Seite neu laden, dann Browser updaten. Klappt das nicht: Screenshot an @muscheltal auf TikTok."
+"a": "Seite neu laden, dann Browser updaten. Klappt das nicht: Screenshot an @muscheltal auf TikTok.",
+"s": [
+"mein bildschirm ist weiß",
+"alles ist weiß",
+"ich sehe nichts"
+]
 },
 {
 "f": "Die Seite lädt nicht",
@@ -3479,9 +3682,7 @@
 "a": "Internet checken, Seite neu laden, fertig. Zur Not kurz einen anderen Browser nehmen.",
 "s": [
 "karte ist weiß",
-"es lädt nicht",
-"ich sehe nichts",
-"alles ist weiß"
+"es lädt nicht"
 ]
 },
 {
@@ -3579,6 +3780,10 @@
 "z": [
 "hut",
 "start"
+],
+"s": [
+"ich bin neu und komme aus köln",
+"ich bin neu"
 ]
 },
 {
@@ -3612,6 +3817,10 @@
 "f": "Was ist dein Lieblingsessen?",
 "k": "lieblingsessen essen hunger magst frisst",
 "a": "Gras, und noch etwas, das du selbst rausfinden darfst. 🤫 Wenn du Hunger hast: Pizza gibts bei Porto Pizza!",
+"s": [
+"was isst du gerne",
+"was isst du"
+],
 "o": 1
 },
 {
@@ -3629,6 +3838,11 @@
 "f": "Bist du echt?",
 "k": "echt ki ai roboter mensch bot chatgpt",
 "a": "Ich bin ein Hilfe-Bot. Aber mein Fell ist mega flauschig, versprochen.",
+"s": [
+"bist du ein mensch",
+"bist du ein roboter",
+"bist du ein bot"
+],
 "b": 1,
 "o": 1
 },
@@ -3645,7 +3859,14 @@
 {
 "f": "Erzähl mir etwas",
 "k": "erzähl geschichte story fakt",
-"a": "Fun Fact: Capybaras sind die größten Nagetiere der Welt. Und die entspanntesten. 😌~Fun Fact: Capybaras können bis zu 5 Minuten die Luft anhalten. Praktisch beim Tauchen. 🫧~Fun Fact: Seeotter halten beim Schlafen manchmal Pfötchen. 🦦~Fun Fact: Ein Oktopus hat drei Herzen. Trotzdem kein Date. 🐙",
+"a": "Fun Fact: Capybaras sind die größten Nagetiere der Welt. Und die entspanntesten. 😌~Fun Fact: Capybaras können bis zu 5 Minuten die Luft anhalten. Praktisch beim Tauchen. 🫧~Fun Fact: Seeotter halten beim Schlafen manchmal Pfötchen. 🦦~Fun Fact: Ein Oktopus hat drei Herzen. Ganz schön viel Liebe! 🐙",
+"s": [
+"erzähl weiter",
+"erzähl mehr",
+"erzähl was",
+"noch eins",
+"noch einen"
+],
 "b": 1
 },
 {
@@ -3751,7 +3972,12 @@
 {
 "f": "Mir ist schlecht",
 "k": "schlecht krank bauchweh kopfweh fieber übel arzt",
-"a": "Oh nein, gute Besserung! 🧡 Sag am besten einem Erwachsenen Bescheid und ruh dich aus."
+"a": "Oh nein, gute Besserung! 🧡 Sag am besten einem Erwachsenen Bescheid und ruh dich aus.",
+"s": [
+"ich hab bauchschmerzen",
+"ich habe kopfschmerzen",
+"mir tut der bauch weh"
+]
 },
 {
 "f": "Ich bin traurig",
@@ -3764,6 +3990,12 @@
 "a": "Verstehe ich. Einmal tief atmen, dann eine Runde ans Meer. Wellen helfen. 🌊",
 "z": [
 "nav:sandburg"
+],
+"s": [
+"das nervt",
+"ich bin genervt",
+"du nervst",
+"ich raste aus"
 ]
 },
 {
@@ -3861,6 +4093,13 @@
 "f": "Omg",
 "k": "omg oha krass wow wtf digga bro alter wild",
 "a": "Ja, oder?! 🤯~Krass, sag ich auch immer. 😎",
+"s": [
+"echt jetzt",
+"echt",
+"krass",
+"wow",
+"im ernst"
+],
 "b": 1,
 "o": 1
 },
@@ -3906,7 +4145,11 @@
 "warum hab ich keine hütte",
 "meine hütte ist nicht da",
 "ich bin nicht auf der karte",
-"meine hütte ist weg"
+"meine hütte ist weg",
+"ich finde mein haus nicht",
+"ich finde meine hütte nicht",
+"ich hab gestern gefolgt und bin nicht da",
+"ich folge seit gestern"
 ]
 },
 {
@@ -4022,9 +4265,10 @@
 "k": "zzz schlafen schläft hütte nachts leute",
 "a": "Da schläft gerade jemand. 😴 Nachts ist es hier genauso gemütlich wie bei dir.",
 "s": [
-"was bedeutet zzz",
 "warum schlafen die leute",
-"warum schlafen alle"
+"warum schlafen alle",
+"was sind die zzz",
+"was bedeutet zzz"
 ]
 },
 {
@@ -4063,7 +4307,9 @@
 "pass"
 ],
 "s": [
-"wie bekomme ich likes"
+"wie bekomme ich likes",
+"wie werde ich beliebt",
+"wie werde ich beliebter"
 ]
 },
 {
@@ -4075,7 +4321,9 @@
 ],
 "s": [
 "was bringen likes",
-"wofür sind likes"
+"wofür sind likes",
+"was ist das herz",
+"wofür ist das herz"
 ]
 },
 {
@@ -4119,7 +4367,10 @@
 "s": [
 "mein login bonus ist weg",
 "ich konnte den bonus nicht abholen",
-"wo ist mein bonus"
+"wo hole ich den bonus ab",
+"ich hab meinen bonus nicht bekommen",
+"wo ist mein bonus",
+"wo ist der login bonus"
 ]
 },
 {
@@ -4327,7 +4578,10 @@
 "s": [
 "kann ich mit paypal bezahlen",
 "kann ich mit paysafecard bezahlen",
-"geht paypal"
+"geht paypal",
+"kann ich mit handyguthaben zahlen",
+"kann ich mit google pay bezahlen",
+"kann ich mit apple pay bezahlen"
 ]
 },
 {
@@ -4487,10 +4741,12 @@
 ],
 "s": [
 "das spiel ist blöd",
-"ich hasse das spiel",
 "das spiel ist scheiße",
 "das spiel ist kacke",
-"das spiel ist"
+"das spiel ist",
+"ich hasse dieses spiel",
+"ich hasse das spiel",
+"das spiel nervt"
 ]
 },
 {
@@ -4505,7 +4761,11 @@
 "warum antwortest du komisch",
 "das war nicht meine frage",
 "falsche antwort",
-"das ist falsch"
+"das ist falsch",
+"warum antwortest du nicht",
+"du bist nutzlos",
+"das hilft mir nicht",
+"du bist keine hilfe"
 ]
 },
 {
@@ -4513,11 +4773,16 @@
 "k": "verstehe versteh nicht kapiere hä verwirrt",
 "a": "Kein Stress, das kriegen wir hin! 🧡 Sag mir, wobei du gerade hängst.~Alles gut! Schreib mir ein Stichwort, zum Beispiel „angeln“ oder „Hütte“. 😊",
 "s": [
-"hä",
 "verstehe ich nicht",
-"wie meinst du das",
 "check ich nicht",
-"erklär nochmal"
+"erklär nochmal",
+"ich check gar nichts",
+"ich check das nicht",
+"hä",
+"was",
+"kapier ich nicht",
+"wie meinst du das",
+"was meinst du"
 ]
 },
 {
@@ -4531,6 +4796,11 @@
 "a": "Klar! Schreib @muscheltal auf TikTok. Da bekommst du meistens sehr schnell eine Antwort. 🧡",
 "z": [
 "tt"
+],
+"s": [
+"wie kann ich euch erreichen",
+"antwortet ihr auf tiktok",
+"wem kann ich schreiben"
 ]
 },
 {
@@ -4690,9 +4960,8 @@
 "k": "ki chatgpt roboter bot künstliche intelligenz programm",
 "a": "Ich bin Cappy, ein Bot mit ganz vielen vorbereiteten Antworten. Und mit Mandarine! 🍊",
 "s": [
-"bist du ein bot",
 "bist du chatgpt",
-"bist du ein roboter"
+"was denkst du über ki"
 ],
 "b": 1
 },
@@ -4779,8 +5048,7 @@
 "s": [
 "mein lehrer ist komisch",
 "mein lehrer nervt",
-"schule nervt",
-"ich hasse schule"
+"schule nervt"
 ],
 "o": 1
 },
@@ -4899,6 +5167,12 @@
 "f": "Ich habe Streit mit meinen Eltern",
 "k": "streit eltern mama papa hausarrest verboten nervt",
 "a": "Das kennt fast jeder. 🧡 Oft hilft es, in Ruhe zu sagen, wie es dir geht. Du kannst auch mit jemandem reden, dem du vertraust.",
+"s": [
+"meine mutter ist sauer",
+"mein vater ist sauer",
+"ich hab hausarrest",
+"meine eltern nerven"
+],
 "o": 1
 },
 {
@@ -4919,6 +5193,11 @@
 "f": "Ich habe keine Freunde",
 "k": "keine freunde allein einsam niemand mag",
 "a": "Ich bin auf jeden Fall gern für dich da. 🧡 Rede auch mit jemandem, dem du vertraust. Du bist nicht allein, die „Nummer gegen Kummer“ hört auch zu: 116 111.",
+"s": [
+"ich fühle mich allein",
+"ich bin einsam",
+"ich bin allein"
+],
 "o": 1
 },
 {
@@ -5064,6 +5343,9 @@
 "z": [
 "tt"
 ],
+"s": [
+"was wünschst du dir zu weihnachten"
+],
 "o": 1
 },
 {
@@ -5102,12 +5384,19 @@
 "z": [
 "nav:gpearl"
 ],
+"s": [
+"spiel mit mir",
+"spielst du mit mir"
+],
 "o": 1
 },
 {
 "f": "Kannst du mir helfen, einzuschlafen?",
 "k": "einschlafen schlafen kann nicht wach schäfchen",
 "a": "Handy weg, tief atmen und Schäfchen zählen. Oder Capybaras! 😴 Deine Reuse fängt solange weiter.",
+"s": [
+"ich kann nicht schlafen"
+],
 "o": 1
 },
 {
@@ -5211,6 +5500,541 @@
 "a": "Damit sich das Baden lohnt! 🛁 Am schönsten ist es im Kokos-Bad.",
 "z": [
 "nav:kokosbad"
+],
+"o": 1
+},
+{
+"f": "Wie kaufe ich etwas?",
+"k": "kaufe kaufen etwas einkaufen shoppen bezahlen taler",
+"a": "Shop öffnen, Teil antippen, kaufen. Danach liegt es in deinem Inventar und du kannst es anlegen. 🛍️",
+"z": [
+"shop"
+]
+},
+{
+"f": "Warum kann ich etwas nicht kaufen?",
+"k": "warum nicht kaufen knopf rot geht",
+"a": "Ist der Preis rot, fehlen dir noch ein paar Taler. Ich zeig dir gern, wie du schnell welche bekommst! 🧡",
+"z": [
+"shop",
+"aufg"
+],
+"s": [
+"warum kann ich das nicht kaufen",
+"ich kann nichts kaufen"
+]
+},
+{
+"f": "Kann ich auf meinem Tier reiten?",
+"k": "reiten pony tier einhorn aufsteigen",
+"a": "Reiten geht nicht, aber dein Tier läuft dir überallhin hinterher. 🐾",
+"z": [
+"nav:tierheim"
+],
+"s": [
+"kann ich auf meinem pony reiten",
+"kann ich auf dem einhorn reiten"
+]
+},
+{
+"f": "Gibt es Haie?",
+"k": "hai haie weißer delfin orca raubfisch",
+"a": "Im Wasser schwimmt so einiges! 🦈 Welche Fische du schon hast, zeigt dir dein Fisch-Album.",
+"z": [
+"nav:angeln"
+],
+"s": [
+"wie fange ich einen hai",
+"wo sind die haie"
+]
+},
+{
+"f": "Welcher Fisch ist am seltensten?",
+"k": "seltenste seltensten fisch legendär",
+"a": "Am schwersten sind die Fische, die nur bei Vollmond, Nebel oder Sturm beißen. Dranbleiben lohnt sich! 🌕",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Der Fisch ist weg",
+"k": "fisch entwischt weg verloren abgehauen",
+"a": "Oh, knapp! Tipp genau dann, wenn der Schwimmer zuckt. Beim nächsten Mal hast du ihn! 🎣",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Welches Minispiel ist am einfachsten?",
+"k": "minispiel einfachste leichteste einsteiger",
+"a": "Zum Reinkommen ist Muschel-Memory super: in Ruhe Paare finden. 🐚",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wo sehe ich die Rekorde?",
+"k": "rekord rekorde highscore bestwert bestenliste perlentaucher speer memory turm",
+"a": "Auf der Wall of Fame vor dem Golden Pearl und in den Listen bei den Spielen. 🏆",
+"z": [
+"nav:hof"
+],
+"s": [
+"was ist der rekord",
+"wer hat den rekord bei perlentaucher",
+"wer hat den rekord"
+]
+},
+{
+"f": "Kann ich Freunde hinzufügen?",
+"k": "freunde hinzufügen adden freundesliste anfrage folgen",
+"a": "Eine Freundesliste gibts nicht. Such deine Freunde oben auf der Karte, klopf an oder like ihren Pass! 🧡",
+"z": [
+"einladen"
+],
+"s": [
+"wie adde ich jemanden",
+"kann ich jemanden adden"
+]
+},
+{
+"f": "Habe ich ein Geschenk bekommen?",
+"k": "geschenk bekommen geschenkt jemand mir taler gebäck",
+"a": "Geschenkte Taler stehen bei „Meine Muschel-Taler“, Gebäck liegt als Paket vor deiner Hütte. 🎁",
+"z": [
+"konto",
+"hut"
+],
+"s": [
+"hat mir jemand was geschenkt",
+"wer hat mir was geschenkt"
+]
+},
+{
+"f": "Wer hat die meisten Erfolge?",
+"k": "meisten erfolge wer liste",
+"a": "Das steht in der Rangliste, dort gibts eine eigene Liste für Erfolge. 🏅",
+"z": [
+"rang"
+]
+},
+{
+"f": "Welcher Job ist der beste?",
+"k": "bester job welcher beste beruf",
+"a": "Der, auf den du am meisten Lust hast! Schau, welche Stellen gerade frei sind. 💼",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Wo kann ich schlafen?",
+"k": "schlafen übernachten bett hotel wohnen",
+"a": "In deiner Hütte oder ganz schick im Hotel Sandkorn. 🏨",
+"z": [
+"nav:hotel",
+"hut"
+]
+},
+{
+"f": "Wie lange habt ihr daran gearbeitet?",
+"k": "lange gearbeitet programmiert entwickelt dauer gebaut",
+"a": "Richtig lange, und es geht jeden Tag weiter. Schön, dass du es ausprobierst! 🧡",
+"z": [
+"news"
+]
+},
+{
+"f": "Das ist unfair",
+"k": "unfair ungerecht gemein betrug schummelt",
+"a": "Oh, das tut mir leid! 🧡 Erzähl @muscheltal auf TikTok, was passiert ist, dann wird es angeschaut.",
+"z": [
+"tt"
+]
+},
+{
+"f": "Ich will nicht mehr spielen",
+"k": "nicht mehr spielen aufhören keine lust quit",
+"a": "Schade! Mach gern eine Pause, deine Taler und deine Hütte warten auf dich. 🧡"
+},
+{
+"f": "Hast du Gefühle?",
+"k": "gefühle weinen lachen fühlst",
+"a": "Ein bisschen flauschig fühl ich mich immer. 🧡 Und richtig froh, wenn du vorbeischaust!",
+"z": [
+"neu"
+],
+"o": 1
+},
+{
+"f": "Hast du Kinder?",
+"k": "kinder baby babys familie sohn tochter",
+"a": "Nein, aber ganz viele Verwandte im Tierheim! 🐾 Die suchen noch ein Zuhause.",
+"z": [
+"nav:tierheim"
+],
+"o": 1
+},
+{
+"f": "Bist du verheiratet?",
+"k": "verheiratet heiraten single hochzeit willst mich",
+"a": "Ich bin glücklich mit meiner Mandarine. 🍊 Aber feiern geht im KOK(O)S immer!",
+"z": [
+"nav:kokos"
+],
+"o": 1
+},
+{
+"f": "Willst du mein Freund sein?",
+"k": "freund sein befreundet freunde werden willst",
+"a": "Sehr gern, sind wir doch längst! 🧡 Als Erstes zeig ich dir einen Ort.",
+"z": [
+"neu"
+],
+"o": 1
+},
+{
+"f": "Kann ich dich streicheln?",
+"k": "streicheln kuscheln knuddeln umarmen drücken knuddel",
+"a": "Ja bitte, am liebsten hinter den Ohren! 🥰 Im Tierheim warten noch mehr flauschige Nasen.",
+"z": [
+"nav:tierheim"
+],
+"o": 1
+},
+{
+"f": "Bist du verliebt?",
+"k": "verliebt du crush wen",
+"a": "In warmes Wasser, ja! 🛁 Komm mit ins Kokos-Bad.",
+"z": [
+"nav:kokosbad"
+],
+"o": 1
+},
+{
+"f": "Ich bin hässlich",
+"k": "hässlich hübsch dick zu dünn nicht schön aussehen",
+"a": "Stimmt nicht! Du bist gut, genau so wie du bist. 🧡 Wenn dich das belastet, rede mit jemandem, dem du vertraust.",
+"o": 1
+},
+{
+"f": "Ich bin zu dick",
+"k": "dick fett abnehmen diät dünn gewicht",
+"a": "Du bist gut, genau so wie du bist. 🧡 Wenn dich das beschäftigt, rede mit jemandem, dem du vertraust.",
+"o": 1
+},
+{
+"f": "Meine Freunde spielen das nicht",
+"k": "freunde spielen nicht allein keiner kennt",
+"a": "Dann bist du die erste Person mit gutem Geschmack! 😄 Schick ihnen deinen Link, ihr bekommt beide 20 Taler.",
+"z": [
+"einladen"
+]
+},
+{
+"f": "Kannst du mir etwas beibringen?",
+"k": "beibringen lernen erklären schlauer wissen",
+"a": "Klar! Fische beißen bei Regen besser, und Torte bringt auf dem Markt am meisten. 🎂",
+"z": [
+"nav:angeln",
+"nav:backen"
+],
+"o": 1
+},
+{
+"f": "Wie wird man TikTok-Star?",
+"k": "tiktok star viral follower bekommen videos drehen influencer",
+"a": "Dranbleiben und Spaß haben! 🎥 Dein Muschelpass macht sich gut im Video.",
+"z": [
+"pass"
+],
+"o": 1
+},
+{
+"f": "Was machst du an Silvester?",
+"k": "silvester pläne feierst neujahr böller",
+"a": "Baden mit Blick aufs Feuerwerk! 🎆 Freitags 20 Uhr gibts auch auf der Insel eins.",
+"s": [
+"wie feierst du silvester"
+],
+"o": 1
+},
+{
+"f": "Was ist dein Lieblingslied?",
+"k": "lieblingslied song lied hit",
+"a": "🎵 Das Rauschen vom Meer. Live-Musik gibts sonntags 16–19 Uhr auf dem Muschelplatz!",
+"o": 1
+},
+{
+"f": "Magst du Schule?",
+"k": "magst schule doof lehrer unterricht",
+"a": "In der Pause bin ich der Beste! 😄 Hier gibts nur 3 Aufgaben am Tag, und die bringen Taler.",
+"z": [
+"aufg"
+],
+"s": [
+"ich hasse schule",
+"wie findest du schule"
+],
+"o": 1
+},
+{
+"f": "Ich esse gerade",
+"k": "esse gerade frühstück mittag abendbrot snack lecker",
+"a": "Guten Appetit! 😋 Als Nachtisch backst du hier einen Muffin.",
+"z": [
+"nav:backen"
+],
+"o": 1
+},
+{
+"f": "Ich habe geträumt",
+"k": "geträumt traum albtraum",
+"a": "Hoffentlich vom Meer! 🌊 Am Lagerfeuer lässt es sich auch schön träumen.",
+"z": [
+"nav:feuer"
+],
+"o": 1
+},
+{
+"f": "Ich habe gewonnen",
+"k": "gewonnen sieg geschafft erster platz",
+"a": "Glückwunsch, wie stark ist das denn! 🎉 Feier das mit einer neuen Runde.",
+"z": [
+"nav:gpearl"
+],
+"o": 1
+},
+{
+"f": "Ich habe verloren",
+"k": "verloren niederlage letzter platz",
+"a": "Passiert den Besten! 🧡 Nächste Runde, neues Glück.",
+"z": [
+"nav:gpearl"
+],
+"o": 1
+},
+{
+"f": "Was kostet eine Hütte?",
+"k": "hütte kostet preis kaufen haus",
+"a": "Nichts! Folge @muscheltal auf TikTok, dann wird dir eine gebaut. 🏠"
+},
+{
+"f": "Wo ist die Rangliste?",
+"k": "rangliste wo liste öffnen finden",
+"a": "Hier entlang! 🏆",
+"z": [
+"rang"
+]
+},
+{
+"f": "Wo sehe ich mein Level?",
+"k": "level lvl stufe xp rang",
+"a": "Level gibts nicht. Dein Fortschritt sind Erfolge, Sticker und Taler. 🏅",
+"z": [
+"pass"
+]
+},
+{
+"f": "Gibt es einen Leuchtturm?",
+"k": "leuchtturm turm licht",
+"a": "Einen Leuchtturm hab ich hier noch nicht entdeckt. Einen tollen Ausblick hast du am Lagerfeuer! 🔥",
+"z": [
+"nav:feuer"
+],
+"s": [
+"wo ist der leuchtturm"
+]
+},
+{
+"f": "Gibt es ein Krankenhaus oder eine Polizei?",
+"k": "krankenhaus arzt polizei feuerwehr kirche supermarkt post bank gebäude",
+"a": "Gibts hier noch nicht. 👀 Was als Nächstes gebaut wird, siehst du auf der Bauseite.",
+"z": [
+"bau"
+],
+"s": [
+"wo ist das krankenhaus",
+"wo ist die polizei",
+"wo ist die kirche",
+"wo ist der supermarkt",
+"wo ist die feuerwehr",
+"wo ist die bank"
+]
+},
+{
+"f": "Jemand will Bilder von mir",
+"k": "bilder fotos nacktbilder adresse schicken jemand treffen fremder erwachsener schreibt",
+"a": "Schick bitte nichts und triff dich mit niemandem, den du nur aus dem Netz kennst. 🧡 Erzähl es gleich einem Erwachsenen, dem du vertraust. Du hast nichts falsch gemacht.",
+"s": [
+"jemand will fotos von mir",
+"ein fremder schreibt mir",
+"jemand will meine adresse",
+"jemand will sich mit mir treffen"
+]
+},
+{
+"f": "Ich habe ein neues Handy",
+"k": "neues handy bekommen iphone samsung",
+"a": "Glückwunsch! 📱 Mit Name und PIN bist du dort sofort wieder drin.",
+"z": [
+"pin"
+],
+"s": [
+"ich hab ein neues handy bekommen",
+"ich habe ein neues iphone"
+],
+"o": 1
+},
+{
+"f": "Was ist die Hauptstadt von …?",
+"k": "hauptstadt land geografie erdkunde fluss berg",
+"a": "Erdkunde ist nicht so meins, ich kenn nur Inseln. 🏝️ Unsere „Hauptstadt“ ist die Haupt-Insel!",
+"z": [
+"nav:hof"
+],
+"s": [
+"was ist die hauptstadt von spanien",
+"was ist die hauptstadt von frankreich",
+"wie heißt die hauptstadt von deutschland"
+],
+"o": 1
+},
+{
+"f": "Magst du Tiere?",
+"k": "pferde katzen hunde mag tiere vögel lieblingstiere",
+"a": "Und wie! 🐾 Im Tierheim wartet vielleicht genau dein Liebling.",
+"z": [
+"nav:tierheim"
+],
+"s": [
+"ich mag pferde",
+"ich liebe tiere",
+"ich mag katzen",
+"ich mag hunde",
+"magst du katzen"
+],
+"o": 1
+},
+{
+"f": "Mir ist warm",
+"k": "warm heiß schwitze hitze",
+"a": "Dann ab ins Wasser! 💦 Im Kokos-Bad gibts sogar eine Rutsche.",
+"z": [
+"nav:kokosbad"
+],
+"s": [
+"mir ist heiß",
+"ich schwitze"
+],
+"o": 1
+},
+{
+"f": "Ich muss gleich los",
+"k": "muss los weg gehen später gleich",
+"a": "Alles klar, bis bald! 🧡 Schön, dass du da warst.",
+"s": [
+"ich muss los",
+"ich muss jetzt weg",
+"ich muss gehen",
+"ich gehe jetzt"
+],
+"o": 1
+},
+{
+"f": "Schreib mir ein Gedicht",
+"k": "gedicht reim dichten poesie",
+"a": "Das Meer ist blau, der Sand ist weich, mit etwas Glück wirst du hier reich! 🐚",
+"z": [
+"aufg"
+],
+"s": [
+"kannst du dichten",
+"sag ein gedicht"
+],
+"o": 1
+},
+{
+"f": "Kannst du tanzen?",
+"k": "tanzen tanz tiktok dance moves",
+"a": "Nur mit den Ohren wackeln! 😄 Richtig getanzt wird abends im KOK(O)S.",
+"z": [
+"nav:kokos"
+],
+"o": 1
+},
+{
+"f": "Bist du auf TikTok?",
+"k": "hast du tiktok account profil",
+"a": "Klar, du findest uns bei @muscheltal! 🎥",
+"z": [
+"tt"
+],
+"s": [
+"hast du tiktok"
+]
+},
+{
+"f": "Hast du schon mal Pizza gegessen?",
+"k": "schon mal gegessen probiert",
+"a": "Am liebsten Mandarine! 🍊 Pizza gibts drüben im Porto Pizza.",
+"o": 1
+},
+{
+"f": "Ich bin im Auto",
+"k": "auto bus bahn zug unterwegs fahre sitze reise",
+"a": "Gute Fahrt! 🚗 Eine Runde Angeln macht die Zeit kürzer.",
+"z": [
+"nav:angeln"
+],
+"s": [
+"ich bin im bus",
+"ich sitze im zug",
+"ich fahre gerade auto",
+"ich bin unterwegs"
+],
+"o": 1
+},
+{
+"f": "Was ist Liebe?",
+"k": "liebe bedeutet gefühl",
+"a": "Wenn dir jemand die letzte Mandarine schenkt. 🍊 Einen Like im Muschelpass verteilen geht auch!",
+"z": [
+"nachbar"
+],
+"o": 1
+},
+{
+"f": "Was ist dein Sternzeichen?",
+"k": "sternzeichen horoskop löwe widder stier zwilling krebs jungfrau waage skorpion schütze steinbock wassermann fische",
+"a": "Wassertier, ganz klar! 😄 Der Sternenhimmel über der Insel ist nachts am schönsten.",
+"s": [
+"ich bin löwe",
+"ich bin skorpion",
+"ich bin widder"
+],
+"o": 1
+},
+{
+"f": "Wie macht man Slime?",
+"k": "slime schleim basteln diy",
+"a": "Das hab ich noch nie gemacht! Ich kann nur backen, zum Beispiel Muffins. 🧁",
+"z": [
+"nav:backen"
+],
+"o": 1
+},
+{
+"f": "Ich bin 12",
+"k": "bin 8 9 10 11 12 13 14 jahre alt",
+"a": "Schönes Alter! 🧡 Alle dürfen mitspielen. Bei echtem Geld bitte immer erst die Eltern fragen.",
+"s": [
+"ich bin 8",
+"ich bin 9",
+"ich bin 10",
+"ich bin 11",
+"ich bin 13",
+"ich bin 14",
+"ich bin 15"
 ],
 "o": 1
 }
