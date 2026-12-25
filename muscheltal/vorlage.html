@@ -293,6 +293,7 @@ a.step span{color:var(--hib);font-weight:900}
 .chat summary{list-style:none;cursor:pointer;margin-left:auto;max-width:88%;width:fit-content;background:var(--deep);color:#fff;border:3px solid var(--ink);border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:800}
 .chat summary::-webkit-details-marker{display:none}
 .chat details p{white-space:pre-line}
+.elt{max-width:94%;background:#fff;border:3px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 14px;margin:8px 0 0;font-weight:600;line-height:1.42}.chat .elt p{max-width:none;width:auto;background:none;border:0;border-radius:0;padding:0;margin:0 0 10px}.chat .elt p:last-child{margin:0}.eltsi{background:#e3f4f1;border-radius:12px;padding:10px 12px;margin:0 0 10px}.eltsi ul{margin:6px 0 0;padding-left:18px}.eltsi li{margin:0 0 5px}.elt mark{background:#ffd23f;color:#2a1b12;font-weight:900;padding:1px 7px;border-radius:7px}.elt a{color:#0b5f58;overflow-wrap:anywhere}
 .chat p{max-width:88%;width:fit-content;background:#fff;border:3px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 14px;margin:8px 0 0;font-weight:600}
 footer{padding:30px 16px 14px;text-align:center;color:var(--soft);font-size:14px}
 footer a{color:var(--soft)}
@@ -9272,8 +9273,15 @@ if(PJ){$('pjname').textContent=PJ.emoji+' Wir bauen: '+PJ.name;$('pjnum').textCo
 $('news').hidden=true;
 $('faq').innerHTML=[/* 25.12. (Alex): nur noch die zwei wichtigsten Fragen – alles andere beantwortet Cappy (daten/cappy.json) */
  ['Kostet das etwas?','Nein! Mitspielen ist immer kostenlos. Alles gegen echtes Geld ist freiwillig und bringt dir keinen Platz in der Rangliste. Unter 18? Frag bitte vorher deine Eltern.'],
- ['Name weg, neues Handy oder PIN vergessen?','Melde dich mit deinem TikTok-Namen und deiner PIN an, dann ist alles wieder da. PIN vergessen? Schreib '+ACC+' auf TikTok, dann kannst du eine neue setzen. Deine Muschel-Taler und Erfolge bleiben.','<a href="#" class="faqlink" data-faq="pin">🔑 Mit Name + PIN anmelden</a>']
-].map(f=>'<details><summary>'+esc(f[0])+'</summary><p>🏝️ '+esc(f[1])+'</p>'+(f[2]||'')+'</details>').join('');
+ ['Name weg, neues Handy oder PIN vergessen?','Melde dich mit deinem TikTok-Namen und deiner PIN an, dann ist alles wieder da. PIN vergessen? Schreib '+ACC+' auf TikTok, dann kannst du eine neue setzen. Deine Muschel-Taler und Erfolge bleiben.','<a href="#" class="faqlink" data-faq="pin">🔑 Mit Name + PIN anmelden</a>'],
+ /* 25.12. (Alex): Punkt für Eltern – Fakten müssen zu datenschutz.html und agb.html passen */
+ ['Für Eltern: Was spielt mein Kind hier?','','<div class="elt"><p>Muschel-Tal ist eine kleine Inselwelt im Browser. Wer @muscheltal auf TikTok folgt, bekommt eine eigene Hütte, erkundet Inseln, angelt, backt und spielt Minispiele.</p>'
+  +'<div class="eltsi"><b>🛡️ Die Sicherheit eures Kindes steht an erster Stelle</b><ul><li><b>Kein Chat:</b> Fremde können eurem Kind im Spiel nicht schreiben.</li><li><b>Kaum Daten:</b> Zum Spielen reichen TikTok-Name und eine ausgedachte PIN. Nach echtem Namen, Adresse oder TikTok-Passwort fragen wir dabei nie.</li><li><b>Sichtbar</b> sind für andere nur der TikTok-Name und Spielinhalte wie Hütte, Figur und Erfolge.</li><li><b>Keine Gewalt</b>, keine Fremdwerbung, kein Verkauf von Daten.</li></ul></div>'
+  +'<p>💶 Mitspielen ist <mark>kostenlos</mark>, ohne Abo. Käufe mit echtem Geld sind freiwillig, unter 18 braucht es dafür eure Erlaubnis. Einen Platz in der Rangliste kann man nicht kaufen.</p>'
+  +'<p>⏰ Für den täglichen Bonus reicht eine kurze Runde. Wie lange gespielt wird, entscheidet ihr.</p>'
+  +'<p>🗑️ Euer Kind soll nicht mitspielen? Schreibt an <a href="mailto:Muscheltal@gmail.com">Muscheltal@gmail.com</a>, dann löschen wir Hütte und Daten umgehend.</p>'
+  +'<p><b>Danke, dass euer Kind bei uns mitspielen darf! 🧡</b></p></div>']
+].map(f=>'<details><summary>'+esc(f[0])+'</summary>'+(f[1]?'<p>🏝️ '+esc(f[1])+'</p>':'')+(f[2]||'')+'</details>').join('');
 $('faq').addEventListener('click',e=>{const a=e.target.closest('[data-faq="pin"]');if(!a)return;e.preventDefault();if(mkClaim()&&mkMe()){popup('<div class="big">✅</div><h2>Du bist schon angemeldet</h2><p>In diesem Browser spielst du schon als <b>'+esc(mkMe().name)+'</b>.</p>');return;}pinLoginPop('');});
 $('foot').innerHTML='<a href="'+ACCURL+'" target="_blank" rel="noopener">'+esc(ACC)+'</a> auf TikTok<button class="lupebtn" id="lupe" aria-label="Lupe">'+LUPE_SVG+'</button><div class="legal-fuss"><a href="regeln.html">📜 Regeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></div>';
 let PGCB=null,WKLOCK=false,WKWEG=null;const POPQ=[];/* 22.12.: Namen auf dem Siegertreppchen immer ganz zeigen – Schrift verkleinern, sehr lange Namen zweizeilig */
