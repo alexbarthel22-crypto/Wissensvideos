@@ -5518,6 +5518,20 @@
 ]
 },
 {
+"f": "Wie weit bin ich bei einem Erfolg?",
+"k": "weit fortschritt fehlt zähler",
+"a": "Tipp unter „Alle Erfolge“ auf eine Kachel, dann siehst du deinen genauen Stand. 📊",
+"z": [
+"erf"
+],
+"s": [
+"wie weit bin ich bei ghosting",
+"wo sehe ich den fortschritt von erfolgen",
+"wie viel fehlt mir bei ghosting",
+"wo sehe ich wie weit ich bei erfolgen bin"
+]
+},
+{
 "f": "Wie stehe ich da?",
 "k": "stehe da fortschritt stand gut bin statistik",
 "a": "Verknüpf deinen Namen, dann sag ich dir alles über deinen Stand! 🧡",

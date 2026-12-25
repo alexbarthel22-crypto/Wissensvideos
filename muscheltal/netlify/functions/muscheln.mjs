@@ -630,6 +630,14 @@ async function aufraeumen(store) {
 // 🎟️ Fähren-Ticket: 0 keins · 1 Silber · 2 Gold
 const ticketVon = B => B.some(e => e.art === "ticket" && e.id === "gold") ? 2 : B.some(e => e.art === "ticket") ? 1 : 0;
 const GESEHEN0 = { buddiesmum91: ["job:Coco Bay|Team"] };// kennt ihr Job-Fenster schon – kommt nur bei einem neuen Job wieder
+// 👻 25.12.: Ghosting – an wie vielen Tagen schon bei derselben Hütte geklopft, die nie zurückgeklopft hat (nur: diese eine Hütte, sonst die beste)
+const ghostN = async (store, nm, nur) => {
+  const N = {}; for (const k of await liste(store, "x/klopft/" + nm + "/")) { const an = k.split("/")[4]; if (an && (!nur || an === nur)) N[an] = (N[an] || 0) + 1; }
+  let L = Object.entries(N).sort((a, b) => b[1] - a[1]);
+  // höchste zuerst, je 10 gleichzeitig: die erste ohne Zurückklopfen zählt
+  for (; L.length; L = L.slice(10)) { const T = L.slice(0, 10), z = await Promise.all(T.map(([an]) => liste(store, "x/klopft/" + an + "/"))), i = z.findIndex(K => !K.some(x => x.endsWith("/" + nm))); if (i >= 0) return T[i][1]; }
+  return 0;
+};
 const gesehenVon = async (store, nm) => { let L = []; try { L = JSON.parse((await store.get("x/einmal/" + nm)) || "[]"); } catch (e) {} return [...new Set([...(GESEHEN0[nm] || []), ...L])]; };
 const TEXT = { cappy: "Von Cappy geschenkt 🧡", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
 
@@ -1756,8 +1764,7 @@ const antwort = async (req) => {
     const erfNeu = [...kn]; try {// 22.12.: Begrüßungskomitee, Gute Nachbarschaft, Weltenbummler
       if (istNeu(an)) { await store.set("x/gruss/" + an + "/" + nm, String(Date.now())); if (await erfFuer(store, nm, "BEGRUESS")) erfNeu.push("BEGRUESS"); }
       {// 👻 Ghosting: an 5 Tagen bei derselben Hütte geklopft, nie zurück
-        const an5 = (await liste(store, "x/klopft/" + nm + "/")).filter(x => x.endsWith("/" + an)).length;
-        if (an5 >= 5 && !(await liste(store, "x/klopft/" + an + "/")).some(x => x.endsWith("/" + nm)) && await erfFuer(store, nm, "GHOSTING")) erfNeu.push("GHOSTING"); }
+        if (await ghostN(store, nm, an) >= 5 && await erfFuer(store, nm, "GHOSTING")) erfNeu.push("GHOSTING"); }
       if (NACHBAR_GRUPPEN.some(g => g.includes(nm) && g.includes(an)) && await store.get("x/klopft/" + an + "/" + heute + "/" + nm)) { if (await erfFuer(store, nm, "GUTNACHBAR")) erfNeu.push("GUTNACHBAR"); await erfMeld(store, an, "GUTNACHBAR"); }
       if (INSEL[nm] != null && INSEL[an] != null && INSEL[an] !== INSEL[nm]) { const n = await bummlerN(store, nm, verschieden); for (const [z, id] of BUMMLER_ST) if (n >= z && await erfFuer(store, nm, id)) erfNeu.push(id); }
     } catch (e) {}
@@ -1904,6 +1911,7 @@ const antwort = async (req) => {
       TORTENFAN: async () => new Set((await liste(store, "x/gebacken/" + nm + "/")).map(k => k.split("-").pop())).size,
       LABORRATTE: async () => { const T = await arten("x/fday/"); let n = 0, t = T.has(heute) ? heute : gestern(heute); while (T.has(t) && n < 400) { n++; t = gestern(t); } return n; },
       NACHBARCHECK: async () => { const g = checkNachbarn(nm, d.nb); if (!g.length) return null; return von(g, new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))))); },
+      GHOSTING: async () => ({ n: Math.min(5, await ghostN(store, nm)), z: 5 }),
       KLOPF: async () => new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k)))).size,
       EVENTPROFI: async () => von(EVENTPROFI_ST, await arten("x/sticker/")), WETTERNERD: async () => von(["sonne", "regen", "sturm", "gewitter"], await arten("x/wetter/")),
       ALLROUNDER: async () => ({ n: await viele("x/spielt/" + nm + "/"), z: Object.keys(SPIELE).length }), STURM: () => viele("x/treibgut/" + nm + "/" + heute + "/"),
