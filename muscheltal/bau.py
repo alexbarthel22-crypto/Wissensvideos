@@ -1129,6 +1129,10 @@ def baue(rows, out):
     html = re.sub(r"fischbilder\.js\?v=\w+", "fischbilder.js?v=" + hashlib.sha1(fjs.encode()).hexdigest()[:8], html)
     # 🦫 Cappy (Hilfe-Bot): Antworten liegen in daten/cappy.json, geladen wird die Datei erst beim ersten Öffnen
     cjs = "window.CAPPY_DATA=" + json.dumps(json.load(open(os.path.join(HIER, "daten", "cappy.json"), encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + ";"
+    # Vornamen fürs Ansprechen (cpName in vorlage.html); cappy_namen.json = von Hand geprüfte Ausnahmen je TikTok-Name ("" = nicht ansprechen)
+    cjs += "window.CAPPY_NAMEN=" + json.dumps({"l": " ".join(open(os.path.join(HIER, "daten", "vornamen.txt"), encoding="utf-8").read().split()), "x": json.load(open(os.path.join(HIER, "daten", "cappy_namen.json"), encoding="utf-8"))}, ensure_ascii=False, separators=(",", ":")) + ";"
+    # Flaschenpost-Quiz: nur die Fragen (ohne Antworten) – die beantwortet Cappy nicht
+    cjs += "window.CAPPY_QUIZ=" + json.dumps(re.findall(r'q: "([^"]+)"', open(os.path.join(HIER, "netlify", "lib", "quiz.mjs"), encoding="utf-8").read()), ensure_ascii=False, separators=(",", ":")) + ";"
     open(os.path.join(out, "cappy.js"), "w", encoding="utf-8").write(cjs)
     html = re.sub(r"cappy\.js\?v=\w+", "cappy.js?v=" + hashlib.sha1(cjs.encode()).hexdigest()[:8], html)
     for datei in ("CNAME",):

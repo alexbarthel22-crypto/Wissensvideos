@@ -490,7 +490,7 @@
 },
 {
 "f": "Was gibt es auf dem Winter-Herz?",
-"k": "winter winterherz weihnachten weihnachtsinsel geschenk schnee eis schlittschuh rodeln karussell",
+"k": "winter winterherz weihnachten vorbei weihnachtsinsel geschenk schnee eis schlittschuh rodeln karussell",
 "a": "Jeden Tag ein Geschenk unterm Baum, Eisbahn, Rodeln, Karussell. Offen bis 23. Januar, Fähre dahin gratis.",
 "z": [
 "nav:winterherz"
@@ -516,7 +516,7 @@
 {
 "f": "Was ist im Muschelpalast?",
 "k": "muschelpalast palast schloss könig muschelplatz",
-"a": "Das Herz der Haupt-Insel. Davor ist der Muschelplatz mit Markt, Konzert und Quiz. Schau dich ruhig genau um. 👀",
+"a": "Das Herz der Haupt-Insel. Davor ist der Muschelplatz mit Markt, Konzert und Quiz.",
 "z": [
 "nav:palast"
 ]
@@ -718,10 +718,7 @@
 {
 "f": "Wo ist der Schatz?",
 "k": "schatz schatzsuche schatzkarte karte vergraben",
-"a": "Netter Versuch. 😏 Schau dich mal am Lagerfeuer um. Mehr sag ich nicht.",
-"z": [
-"nav:feuer"
-]
+"a": "Netter Versuch. 😏 Rätsel musst du selbst knacken."
 },
 {
 "f": "Wie werde ich schneller?",
@@ -1248,7 +1245,7 @@
 },
 {
 "f": "Was sollte ich jeden Tag machen?",
-"k": "täglich jeden tag routine lohnt checkliste langweilig langeweile tun",
+"k": "täglich jeden tag routine lohnt checkliste tun",
 "a": "Bonus abholen, 3 Aufgaben, Baum gießen, angeln, Paket öffnen. 10 Minuten, dicke Taler. 📈",
 "z": [
 "los",
@@ -1301,7 +1298,7 @@
 },
 {
 "f": "Erzähl einen Witz",
-"k": "witz lustig joke lachen langweilig",
+"k": "witz lustig joke lachen",
 "a": "Was macht ein Fisch im Matheunterricht? Er angelt sich eine Eins. 🥁 Ich hör schon auf."
 },
 {
@@ -1372,5 +1369,562 @@
 "f": "Muss ich meine Eltern fragen?",
 "k": "eltern mama papa fragen erlauben taschengeld",
 "a": "Vor jedem Kauf mit echtem Geld: ja, wenn du unter 18 bist. Spielen selbst kostet nichts."
+},
+{
+"f": "Hilf mir beim Rätsel",
+"k": "rätsel lösen lösung hilf knobeln hinweis tipp geheime tür versteck versteckt inschrift wappen lebkuchenmann lebkuchen suchen",
+"a": "Nö, das wäre ja geschummelt. 😏 Rätsel sind dein Job. Du packst das!"
+},
+{
+"f": "Was ist die Antwort im Quiz?",
+"k": "quiz antwort lösung quizfrage frage flaschenpost richtig richtige",
+"a": "Vorsagen? Ich? Niemals. 🤐"
+},
+{
+"f": "Wo sind die Mondmuscheln?",
+"k": "mondmuscheln mondmuschel wo liegen finden fünf",
+"a": "Bei Vollmond am Strand der Haupt-Insel. Suchen musst du sie selbst. 🌕"
+},
+{
+"f": "Wie komme ich an ein Geheimnis?",
+"k": "geheimnisse geheimnis entdecken secret easteregg easter egg",
+"a": "Augen auf und alles antippen. Mehr sag ich nicht. 🤫"
+},
+{
+"f": "Mir ist langweilig",
+"k": "langweilig langeweile bored nichts tun",
+"a": "Runde Golden Pearl? Ich feuer dich an! 🎉",
+"z": [
+"nav:gpearl",
+"los"
+]
+},
+{
+"f": "Was soll ich mir zuerst kaufen?",
+"k": "zuerst kaufen erstes sparen empfehlung lohnt wofür ausgeben investieren",
+"a": "Reuse oder Tuning, je 99 Taler. Bringt dir für immer was.",
+"z": [
+"nav:angeln",
+"nav:werkstatt"
+]
+},
+{
+"f": "Lohnt sich die Reuse?",
+"k": "reuse lohnt wert sinnvoll",
+"a": "Jap, wenn du dranbleibst. Sie fängt auch, wenn du schläfst.",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Lohnt sich das Gold-Ticket?",
+"k": "gold ticket silber lohnt wert fährenticket",
+"a": "Wenn du viel Fähre fährst: ja. Sonst reicht Silber.",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Wie viele Erfolge gibt es?",
+"k": "viele erfolge gibt anzahl insgesamt alle",
+"a": "Weit über 100. Viel Spaß, Sammler! 🏅",
+"z": [
+"erf"
+]
+},
+{
+"f": "Wie viele Sticker gibt es?",
+"k": "viele sticker gibt anzahl insgesamt alle",
+"a": "Dein Album zeigt dir genau, wie viele noch fehlen.",
+"z": [
+"konto"
+]
+},
+{
+"f": "Verfallen meine Taler?",
+"k": "verfallen taler ablaufen verlieren saison behalten",
+"a": "Nö, die bleiben. Spar ruhig.",
+"z": [
+"konto"
+]
+},
+{
+"f": "Wird das Spiel zurückgesetzt?",
+"k": "zurückgesetzt reset saison löschen gelöscht neustart alles",
+"a": "Davon weiß ich nix. Deine Sachen sind gespeichert."
+},
+{
+"f": "Kann ich offline spielen?",
+"k": "offline internet wlan ohne flugmodus",
+"a": "Nope, du brauchst Internet. Dein Ofen und deine Reuse laufen aber weiter."
+},
+{
+"f": "Verbraucht das viel Datenvolumen?",
+"k": "datenvolumen datenverbrauch mobile daten gb mb",
+"a": "Mit WLAN bist du auf der sicheren Seite."
+},
+{
+"f": "Gibt es Werbung?",
+"k": "werbung werbespots anzeigen ads",
+"a": "Nö, werbefrei. Gern geschehen."
+},
+{
+"f": "Kommt eine Nachricht, wenn etwas passiert?",
+"k": "benachrichtigung push nachricht erinnerung bescheid",
+"a": "Nope, einfach täglich kurz reinschauen. Ich warte. 🥹"
+},
+{
+"f": "Kann ich meine PIN ändern?",
+"k": "pin ändern wechseln neue andere",
+"a": "Schreib @muscheltal auf TikTok, dann kannst du eine neue setzen."
+},
+{
+"f": "Kann ich mich abmelden?",
+"k": "abmelden ausloggen logout account wechseln",
+"a": "Einen Knopf dafür gibts nicht. An einem fremden Gerät am besten im privaten Fenster spielen."
+},
+{
+"f": "Kann ich mit meinem Bruder am selben Handy spielen?",
+"k": "bruder schwester geschwister gleiches selbes handy teilen gemeinsam",
+"a": "Ein Browser = ein Name. Nehmt zwei Browser, dann gibts keinen Streit.",
+"z": [
+"pin"
+]
+},
+{
+"f": "Ist das Spiel sicher?",
+"k": "sicher virus gefährlich betrug fake abzocke seriös scam",
+"a": "Jap. Kostenlos, ohne Download, und dein TikTok-Passwort wollen wir nie wissen."
+},
+{
+"f": "Braucht ihr mein TikTok-Passwort?",
+"k": "tiktok passwort brauchen eingeben geben",
+"a": "Niemals! Nur deinen Namen und eine ausgedachte PIN. Dein Passwort gehört nur dir."
+},
+{
+"f": "Jemand will meine PIN wissen",
+"k": "will pin wissen fragt haben geben verraten jemand",
+"a": "Nicht verraten! Auch nicht für Taler. Wir fragen dich nie danach."
+},
+{
+"f": "Sehen andere meine Fragen?",
+"k": "sehen andere fragen liest mit gespeichert gespräch",
+"a": "Nö, was wir hier reden, bleibt auf deinem Gerät. 🤝"
+},
+{
+"f": "Woher kennst du meinen Namen?",
+"k": "woher kennst weisst meinen name namen heisse",
+"a": "Steckt in deinem TikTok-Namen. Bin halt ein schlaues Capybara. 😌"
+},
+{
+"f": "Du sagst meinen Namen falsch",
+"k": "falscher name falsch heisse anders nenn namen",
+"a": "Ups, sorry! Ich rate den aus deinem TikTok-Namen. Capybara-Fehler."
+},
+{
+"f": "Wer ist gerade online?",
+"k": "online gerade aktiv wer da",
+"a": "Kann ich dir leider nicht sagen. Klopf einfach mal an!",
+"z": [
+"los"
+]
+},
+{
+"f": "Kann ich jemanden blockieren?",
+"k": "blockieren blocken stumm jemanden",
+"a": "Im Spiel gibts keinen Chat, also nix zum Blocken. Nervt dich wer auf TikTok, blockier dort."
+},
+{
+"f": "Kann mich jemand beklauen?",
+"k": "beklauen klauen stehlen ausrauben diebe wegnehmen",
+"a": "Nö, deine Taler sind sicher. Nur die Möwe klaut, die ist halt so."
+},
+{
+"f": "Kann ich sterben?",
+"k": "sterben tot leben verlieren game over",
+"a": "Nope. Hier gibts nur gute Laune."
+},
+{
+"f": "Kann ich gegen andere kämpfen?",
+"k": "kämpfen kampf waffen schiessen krieg pvp",
+"a": "Nur im Duell im Golden Pearl. Ganz ohne Waffen, wie echte Ehrenleute.",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Kann ich in meine Hütte rein?",
+"k": "hütte rein drinnen innen betreten eintreten tür einrichten",
+"a": "Jap! Hütte antippen, dann „Hütte betreten“. Schön gemütlich."
+},
+{
+"f": "Kann ich jemand anderes Hütte besuchen?",
+"k": "besuchen andere hütte fremde freund hingehen",
+"a": "Klar, hinlaufen und anklopfen. Schuhe bitte ausziehen.",
+"z": [
+"los"
+]
+},
+{
+"f": "Wie viele Hütten passen auf die Inseln?",
+"k": "viele hütten passen platz insel voll",
+"a": "Haupt-Insel 500, die ist voll. Auf Kokos-Küste passen 1.500."
+},
+{
+"f": "Warum wohne ich auf Kokos-Küste?",
+"k": "warum wohne kokos insel hauptinsel andere verteilt",
+"a": "Die Haupt-Insel ist voll. Sei froh, hier sind die Palmen und die Partys. 🌴"
+},
+{
+"f": "Welche Insel ist die beste?",
+"k": "beste insel schönste lieblingsinsel welche",
+"a": "Kokos-Küste. Palmen, Party, Friseur. Ich hab gesprochen."
+},
+{
+"f": "Was ist auf Kokos-Küste?",
+"k": "kokos küste was dort gibt alles läden",
+"a": "Golden Pearl, Klamotten, Friseur, Gym, Freibad, Club. Quasi Urlaub.",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Was ist auf der Haupt-Insel?",
+"k": "hauptinsel haupt insel was dort gibt alles",
+"a": "Palast, Meerkauf, Tierheim, Werkstatt, Bäckerei und jede Menge Hütten.",
+"z": [
+"nav:palast"
+]
+},
+{
+"f": "Was mache ich im Kokos-Bad?",
+"k": "kokosbad bad freibad pool rutsche schwimmbad",
+"a": "Unser Freibad mit Rutsche. Arschbombe erlaubt.",
+"z": [
+"nav:kokosbad"
+]
+},
+{
+"f": "Was ist die Coco Bay?",
+"k": "cocobay coco bay strandbar bar cocktail",
+"a": "Strandbar auf Kokos-Küste. Donnerstags ist Sunset-Party.",
+"z": [
+"nav:cocobay"
+]
+},
+{
+"f": "Was ist das KOK(O)S?",
+"k": "kokos club kok disco tanzen",
+"a": "Der Club auf Kokos-Küste. Freitags 22–2 Uhr gehts ab. 🪩",
+"z": [
+"nav:kokos"
+]
+},
+{
+"f": "Was ist die Bizeps-Bucht?",
+"k": "bizeps bucht gym fitnessstudio muckibude",
+"a": "Unser Gym. Shake für 3 Taler, dann läufst du 24 Stunden schneller.",
+"z": [
+"nav:gym"
+]
+},
+{
+"f": "Was ist die Game Lagoon?",
+"k": "game lagoon gaming zocken konsole",
+"a": "Zocker-Bude auf Kokos-Küste. Sonntags 14–17 Uhr ist Turnier. 🎮",
+"z": [
+"nav:gaming"
+]
+},
+{
+"f": "Was ist Ocean Nails?",
+"k": "ocean nails nägel nagelstudio maniküre",
+"a": "Nagelstudio. Hingehen bringt Sticker, meine Krallen sind schon schick.",
+"z": [
+"nav:nagel"
+]
+},
+{
+"f": "Was ist CocoCare?",
+"k": "cococare coco care pflege beauty",
+"a": "Schau vorbei, ist auf Kokos-Küste. Ich sag nur: Glow.",
+"z": [
+"nav:cococare"
+]
+},
+{
+"f": "Was ist das Lagerfeuer?",
+"k": "lagerfeuer feuer marshmallow gemütlich",
+"a": "Gemütlichster Platz auf Kokos-Küste. Marshmallows musst du dir denken.",
+"z": [
+"nav:feuer"
+]
+},
+{
+"f": "Was ist die Strandvilla?",
+"k": "strandvilla villa luxus haus",
+"a": "Die Bonzen-Hütte am Strand. Gucken kostet nix.",
+"z": [
+"nav:villa"
+]
+},
+{
+"f": "Was ist das Hotel Sandkorn?",
+"k": "hotel sandkorn übernachten zimmer",
+"a": "Hotel auf der Haupt-Insel. Fünf Sterne, davon drei Seesterne.",
+"z": [
+"nav:hotel"
+]
+},
+{
+"f": "Welche Haustiere gibt es?",
+"k": "welche haustiere tiere arten gibt auswahl",
+"a": "Katzen, Hunde, Pinguine, Ponys, Hasen und natürlich die Könige: Capybaras.",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Kann ich mehrere Haustiere haben?",
+"k": "mehrere haustiere zwei tiere viele sammeln",
+"a": "Klar, sammel so viele du willst! Ab 3 verschiedenen gibts sogar einen Erfolg.",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Wie bekomme ich ein Capybara?",
+"k": "capybara kaufen bekommen adoptieren haben",
+"a": "Im Tierheim. Beste Entscheidung deines Lebens. 🧡",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Kann ich dich adoptieren?",
+"k": "dich adoptieren mitnehmen behalten kaufen cappy haustier",
+"a": "Ich bin unbezahlbar. 💅 Im Tierheim warten aber Verwandte von mir.",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Wie wechsle ich mein Fahrzeug?",
+"k": "fahrzeug wechseln wechsel roller umsteigen absteigen aufsteigen fuss",
+"a": "Beim Erkunden unten links auf den Fahrzeug-Knopf tippen.",
+"z": [
+"los"
+]
+},
+{
+"f": "Kann ich Auto fahren?",
+"k": "auto fahren führerschein lambo ferrari",
+"a": "Nope, aber Moped. Mit Tuning fühlt es sich an wie ein Lambo.",
+"z": [
+"nav:werkstatt"
+]
+},
+{
+"f": "Gibt es einen Rabatt?",
+"k": "rabatt angebot sparen billiger reduziert sale günstiger",
+"a": "Im Meerkauf ist jede Woche etwas im Angebot. Mit Job sparst du 10 % im eigenen Laden.",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Ich kann mir nichts leisten",
+"k": "leisten zu teuer teuer wenig arm preise",
+"a": "Kenn ich. 🥲 Aufgaben machen, Bonus abholen, dann klappts.",
+"z": [
+"konto"
+]
+},
+{
+"f": "Was ist das teuerste Item?",
+"k": "teuerste item teuerstes teuer kristall luxus",
+"a": "7.500 Taler, z. B. das Diamant-Dach. Fang schon mal an zu sparen. 💎",
+"z": [
+"shop"
+]
+},
+{
+"f": "Kann ich ein Item verschenken?",
+"k": "item verschenken kleidung schenken tauschen handeln trade",
+"a": "Items nicht, aber Taler und Gebäck."
+},
+{
+"f": "Gibt es Codes für Taler?",
+"k": "codes taler gratis free kostenlos gutscheincode",
+"a": "Ja, in den Videos von @muscheltal versteckt. Einlösen bei „Meine Muschel-Taler“ ganz unten.",
+"z": [
+"konto"
+]
+},
+{
+"f": "Was ist der beste Fisch?",
+"k": "beste fisch seltenste grösste wertvollste",
+"a": "Der, den du noch nicht hast. 🎣",
+"z": [
+"konto"
+]
+},
+{
+"f": "Warum beißt nichts an?",
+"k": "beisst nichts an anbeissen angel tippen verpasst",
+"a": "Warten, bis der Schwimmer zuckt, dann schnell tippen. Reflexe wie ein Otter!",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Wie groß kann ein Fisch werden?",
+"k": "gross fisch grösse cm rekord riesenfisch",
+"a": "Kommt auf die Art an. Mit Riesen-Köder stehen die Chancen besser.",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Wann ist mein Kuchen fertig?",
+"k": "kuchen fertig ofen wann torte muffin backzeit",
+"a": "Muffin 2, Muschelkuchen 4, Torte 8 Stunden.",
+"z": [
+"nav:backen"
+]
+},
+{
+"f": "Kann ich die Uhrzeit ändern?",
+"k": "uhrzeit ändern zeitzone zeit umstellen",
+"a": "Nope, hier gilt deutsche Zeit. Selbst für Capybaras."
+},
+{
+"f": "Welcher Tag ist heute?",
+"k": "tag datum heute uhr spät",
+"a": "Dafür hast du doch dein Handy in der Hand. 😅"
+},
+{
+"f": "Kann ich im Spiel Geld verdienen?",
+"k": "echtes geld verdienen reich job euro",
+"a": "Nur Muschel-Taler. Die Miete zahlst du damit leider nicht."
+},
+{
+"f": "Kann ich euch unterstützen?",
+"k": "unterstützen supporten helfen spenden fördern",
+"a": "Süß von dir! 🧡 Am meisten hilft: Freunde einladen und Videos liken.",
+"z": [
+"einladen"
+]
+},
+{
+"f": "Wo finde ich euch auf TikTok?",
+"k": "tiktok kanal seite folgen profil account",
+"a": "@muscheltal. Folgen, liken, Glocke an!"
+},
+{
+"f": "Welchen Namen hat die Insel?",
+"k": "inselname muschel tal",
+"a": "Alles zusammen heißt Muschel-Tal. Du bist mittendrin."
+},
+{
+"f": "Magst du Mandarinen?",
+"k": "mandarinen orangen lieblingsessen obst",
+"a": "Mögen? Ich trage sie als Hut. 🍊"
+},
+{
+"f": "Bist du ein Biber?",
+"k": "biber hamster ratte meerschweinchen bär hund",
+"a": "BITTE?! Capybara. Das ist was ganz anderes. 😤"
+},
+{
+"f": "Bist du ein Junge oder ein Mädchen?",
+"k": "junge mädchen mann frau geschlecht gender du",
+"a": "Ich bin ein Capybara. Das reicht mir völlig. 😌"
+},
+{
+"f": "Wo wohnst du?",
+"k": "wohnst du cappy zuhause lebst",
+"a": "Da, wo das Wasser warm ist."
+},
+{
+"f": "Hast du Freunde?",
+"k": "hast freunde cappy freund beste",
+"a": "Alle! Capybaras verstehen sich mit jedem. Mit dir auch. 🧡"
+},
+{
+"f": "Hast du Geschwister?",
+"k": "geschwister familie eltern cappy bruder",
+"a": "Ein paar wohnen im Tierheim. Bestell schöne Grüße!",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Kannst du singen?",
+"k": "singen sing lied musik rap rappen",
+"a": "🎵 Muschel, Muschel, Taler … Okay, ich hör auf."
+},
+{
+"f": "Kannst du meine Hausaufgaben machen?",
+"k": "hausaufgaben mathe schule lernen referat aufsatz",
+"a": "Ich kann nur Mandarinen zählen. Bis eins. 🍊"
+},
+{
+"f": "Wie geht es dir?",
+"k": "gehts dir geht cappy wie",
+"a": "Warmes Wasser, Mandarine sitzt. Könnte nicht besser sein. Und dir?"
+},
+{
+"f": "Mir geht es gut",
+"k": "gut super bestens prima mir gehts",
+"a": "Das hör ich gern! 🧡"
+},
+{
+"f": "Gute Nacht",
+"k": "gute nacht schlafen müde schlaf bett",
+"a": "Schlaf gut! Ich pass auf deine Hütte auf. 🌙"
+},
+{
+"f": "Guten Morgen",
+"k": "guten morgen aufgewacht wach früh",
+"a": "Morgen! ☀️ Login-Bonus schon abgeholt?",
+"z": [
+"konto"
+]
+},
+{
+"f": "Frohe Weihnachten",
+"k": "frohe weihnachten weihnacht xmas merry",
+"a": "Dir auch frohe Weihnachten! 🎄 Und viele Mandarinen."
+},
+{
+"f": "Frohes neues Jahr",
+"k": "frohes neues jahr silvester neujahr rutsch",
+"a": "Frohes Neues! 🎆 Vorsatz: mehr baden."
+},
+{
+"f": "Ich habe Geburtstag",
+"k": "geburtstag birthday geworden heute feiere",
+"a": "Alles Gute! 🎂 Du bekommst meine imaginäre Mandarine."
+},
+{
+"f": "Tut mir leid",
+"k": "leid sorry entschuldigung tschuldigung",
+"a": "Alles gut, Capybaras sind nie sauer. 🧡"
+},
+{
+"f": "Ja",
+"k": "ja jap jo klar yes okay ok",
+"a": "Nice! Frag einfach weiter."
+},
+{
+"f": "Nein",
+"k": "nein ne nö nope no",
+"a": "Auch okay. Ich bin hier, falls was ist."
+},
+{
+"f": "Haha",
+"k": "haha hahaha lol lmao xd hihi",
+"a": "Ich weiß, ich bin witzig. 😌"
 }
 ]
