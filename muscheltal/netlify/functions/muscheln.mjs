@@ -374,7 +374,7 @@ const RESET = [...["marina.cgnn", "ju1e_smt", "mimposible", "maja.gnw", "eeli_mx
 // Vollständiges Zurücksetzen eines Test-Kontos: alles, was der Name getan hat, wird gelöscht (Konto, Aufgaben, Ausrüstung,
 // Sticker, Fische, Sandburg-Beiträge, Likes, Anklopfen, Flaschenpost, Premium/Startangebot, Echtgeld-Testkäufe, Einladungs-Bonus
 // des Einladenden, einzigartige Items, alle Erfolge, Spenden). Danach startet der Name wieder bei 0 und kann neu beansprucht werden.
-const DA_HEUTE = new Map();
+const DA_HEUTE = new Map(), TAGDA = new Map();
 async function vollReset(store, n) {
   for (const k of await liste(store, "")) {
     const t = k.split("/");
@@ -1053,6 +1053,8 @@ const antwort = async (req) => {
   const c = JSON.parse((await store.get("c/" + nm)) || "null");
   if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0 }, 403);
   store.akteur = nm;
+  // 📅 25.12.: einmal am Tag merken, dass jemand da war – auch ohne abgeholten Tagesbonus (für die Betreiber-Statistik)
+  if (nm !== "test.muschel" && TAGDA.get(nm) !== heute) { TAGDA.set(nm, heute); await store.set("x/tagda/" + nm + "/" + heute, "1").catch(() => {}); }
   // 🟢 23.12.: gerade aktiv (nur für die Betreiber-Statistik): letzter Zeitpunkt, Beginn, Bereich – beim Verlassen gelöscht
   if (act === "hier") {
     const k = "x/hier/" + nm; if (nm === "test.muschel") return json({ ok: true }); if (d.weg) { await store.delete(k); return json({ ok: true }); }
