@@ -176,7 +176,7 @@ async function spieler() {
   for (const k of eL) { const [, n, K, z] = k.split("/"); if (Number(z) > 1e12 && tag(Number(z)) <= "2026-12-25" && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN", "NACHBAR", "LIVE", "LEUCHTFEUER", "THRON", "UNANTAST", "ENDGEGNER", "EWIG"].includes(K)) daT(n, tag(Number(z))); }
   const tage = {}, EK = {};// Erfolge je Name: Server-Erfolge (e/) und im Browser verdiente (Buchung „erf“), jeder nur einmal
   for (const k of bL) {
-    const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v; if (SELBST.has(art)) daT(n, id.slice(0, 10)); else if (art === "erf") (REST[n] = REST[n] || []).push(k);
+    const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v; if (SELBST.has(art)) daT(n, id.slice(0, 10)); else if (MSBUCH.has(art)) { const z = Number(id.slice(0, 13)); if (z > 1e12) daT(n, tag(z)); } else if (art === "erf") (REST[n] = REST[n] || []).push(k);
     if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); VT.push([d, "l", n, k]); }
     else if (art === "quest") { p.aufgaben++; VT.push([id.slice(0, 10), "q", n, k]); } else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") { p.einladungen++; (EIN[n] = EIN[n] || []).push(id); }
     else if (art === "erf" && v > 0 && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(id)) (EK[n] = EK[n] || new Set()).add(id);
@@ -219,8 +219,11 @@ async function vergleich(store, tageN, gestern, tagDaten, E, P) {
   return { art: heuteN ? "gestern bis zur gleichen Uhrzeit" : gestern ? "dem Tag davor" : "den " + n + " Tagen davor", jetzt: J, vor: V };
 }
 // 🆕 22.12.: die 10 zuletzt verknüpften Spieler mit allem, was sie laut Spieldaten gemacht haben (nur für den Betreiber, eigener Aufruf ?neueste=1)
+const MSBUCH = new Set(["boot", "gutfahrt", "spende", "verkauf"]);// Kennung beginnt mit der Uhrzeit in ms
 const js = t => { try { return JSON.parse(t || "null"); } catch (e) { return null; } };
 const viele = async (L, f) => { const o = []; for (let j = 0; j < L.length; j += 50) o.push(...await Promise.all(L.slice(j, j + 50).map(f))); return o; };
+// 25.12.: „zuletzt da“ zählt nur eigene Aktionen – was ohne die Person gebucht wird (Geschenk bekommen, Einladung erfüllt, Wochen-Preis, Erfolg durch andere), ist kein Besuch
+const PASSIV = new Set(["erf", "geschenk_in", "einladung", "eingeladen", "spielpreis", "euro", "euro-zurueck", "null"]);
 async function person(st, es, spiele, n, ts, max) {
     const [b, sti, fi, fa, ba, er, gesehen, klopf, duelle, ein] = await Promise.all([liste(st, "b/" + n + "/"), liste(st, "x/sticker/" + n + "/"), liste(st, "x/fisch/" + n + "/"), liste(st, "x/fahrt/" + n + "/"), liste(st, "x/gebacken/" + n + "/"), liste(es, "e/" + n + "/"), liste(st, "x/gesehen/" + n + "/"), liste(st, "x/klopft/" + n + "/"), liste(st, "x/duellvon/" + n + "/"), st.get("x/eingeladen/" + n)]);
     const L = [], Q = {}, tage = new Set(); let stand = 0;
@@ -236,7 +239,7 @@ async function person(st, es, spiele, n, ts, max) {
     await viele(spiele.filter(k => k.endsWith("/" + n)), async k => { const v = js(await st.get(k)); if (v) L.push([v.t || 0, "spiel", k.split("/")[3], v.s]); });
     L.sort((x, y) => y[0] - x[0]);
     const zahl = {}; for (const x of L) zahl[x[1]] = (zahl[x[1]] || 0) + 1;
-    return { name: "@" + n, seit: ts, zuletzt: L.length ? L[0][0] : ts, tage: tage.size, stand, zahl, fische: fi.length, besucht: gesehen.length, geklopft: klopf.length, duelle: duelle.length, von: (js(ein) || {}).von || "", anzahl: L.length, liste: L.slice(0, max) };
+    return { name: "@" + n, seit: ts, zuletzt: Math.max(ts, (L.find(x => !PASSIV.has(x[1])) || [0])[0]), tage: tage.size, stand, zahl, fische: fi.length, besucht: gesehen.length, geklopft: klopf.length, duelle: duelle.length, von: (js(ein) || {}).von || "", anzahl: L.length, liste: L.slice(0, max) };
 }
 // 🔎 25.12.: ein Spieler im Detail (?user=<Name>), nur für den Betreiber
 async function einUser(n) {
