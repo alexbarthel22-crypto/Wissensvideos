@@ -105,4 +105,4 @@ fx=np.stack([L,Rr],1);mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.sta
 assert ms==SR;mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.sqrt((mu**2).mean())*.085
 g=np.interp(t,[0,.95,1.10,DUR],[.25,.25,1.,1.])
 vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.58*e)[:,None]
-m=mu*g[:,None]*du+fx*(.55+.45*du)*.85;fo=np.ones(N);k=int(.05*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())
+m=mu*g[:,None]*du+fx*(.55+.45*du)*.85;fo=np.ones(N);k=int(.05*SR);fo[-k:]=np.linspace(1,0,k);frei=1-.80*np.maximum(*[np.interp(t,[z-.10,z-.03,z+.40,z+.55],[0,1,1,0]) for z in(TS,TH)]);m=m*frei[:,None];m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())

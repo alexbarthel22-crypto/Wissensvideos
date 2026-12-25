@@ -22,7 +22,7 @@ BI=[];KH=[]
 PI=[('a1','ti','🛖 Welche ist DEINE?',WO('A1','eine')+.05,C['y2']-.05,250),('a2','ms','muscheltal.de',C['y2']+.35,C['y3']-.05,236),('b1','ti','👇 Schreib EIN Wort',WO('B1','ein')-.05,WO('B1','hütte')-.06,240),
 ('c1','ms','muscheltal.de',C['y4']+.10,C['y5']-.04,250),('c2','ti','💛 Deine Hütte!',WO('C2','da')-.05,C['y6']-.05,240),
 ('d1','sc','👇 Jetzt kommentieren',WO('D1','kommentier')-.05,WO('D1','hütte')-.03,250),
-('e1','ti','💬 „HÜTTE“ kommentieren',WO('D1','hütte')+.05,DUR+1,236),('e2','sc','➕ Noch keine? Einfach folgen!',WO('D1','hütte')+.50,DUR+1,384)]
+('e1','ti','💬 „HÜTTE“ kommentieren',WO('D1','hütte')+.05,DUR+1,236),('e2','sc','➕ Noch keine? Einfach folgen!',WO('D1','hütte')+.22,DUR+1,384)]
 AL=[(q[0],q[3],q[4]) for q in PI]
 html=f"""<template>
   <style>
