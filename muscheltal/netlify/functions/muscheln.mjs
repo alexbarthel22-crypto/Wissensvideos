@@ -40,7 +40,7 @@ async function regattaSieger(store, h) {/* geheim: je Stunde aus einem Server-Ge
   if (!sec) { await store.set("x/regattasecret", crypto.randomUUID() + crypto.randomUUID()); sec = await store.get("x/regattasecret"); }
   return parseInt((await sha(sec + ":" + h)).slice(0, 8), 16) % 5;
 }
-const ERF_CLIENT = new Set(["CARDIO", "PFAU", "DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "JOBRADAR", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "ANGEKOMMEN"]);
+const ERF_CLIENT = new Set(["PLEITE", "CARDIO", "PFAU", "DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "JOBRADAR", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "ANGEKOMMEN"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "gym", "ev_pilates", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent", "nv_capy", "nv_otter", "nv_papagei", "nv_ballon", "nv_qualle", "nv_gluehw", "nv_geist"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
 // 🎣 Angelstellen: je Insel 15 eigene Fänge in den Güteklassen 0 Gewöhnlich … 8 Kosmisch (kein Einzigartig). Manche beißen nur zu
@@ -196,7 +196,7 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   BEGRUESS: 5, PATE1: 5, PATE2: 5, PATE3: 5, WECKRUF: 10, GUTNACHBAR: 5, GEGENLIEBE: 5, BUMMLER1: 5, BUMMLER2: 5, BUMMLER3: 5, BUMMLER4: 5, BUMMLER5: 5, TAUSCH: 5, VOLLHAUS: 10, GIESSBANDE: 10, RUECKENWIND: 0, LEUCHTFEUER: 0,
   // 23.12.: Angeln, Sternschnuppen, Meerkauf, Haustiere
   MONDFAENGER: 5, NEBELFAENGER: 5, WUNSCH: 5, GLUECKGLAS: 5, GEISTER: 5, GERETTET: 5, SCHNAEPP: 5, ZOO1: 5, ZOO2: 5, ZOO3: 10 };
-const ERFW = {JOBRADAR:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const ERFW = {PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -890,6 +890,13 @@ async function schildGeben(store, nm, c) {
   return frei;
 }
 async function ausruestungAlle(store) { return JSON.parse((await store.get("x/ausruestung")) || "{}"); }
+// 🎉 25.12.: Besonderes – Undercover, Zwilling, Perfektes Timing
+const undercover = async (store, nm, was) => {// was: frisur, outfit, haut – alle drei am selben Tag gewechselt
+  const p = "x/undercover/" + nm + "/" + tag() + "/"; await store.set(p + was, "1");
+  return (await liste(store, p)).length >= 3 && await erfFuer(store, nm, "UNDERCOVER");
+};
+const timingJetzt = () => { const u = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()); return u === "11:11" || u === "22:22"; };
+const gleichesOutfit = (a, b) => !!a && !!b && (a.komplett || b.komplett ? a.komplett === b.komplett : !!a.shirt && !!a.hose && a.shirt === b.shirt && a.hose === b.hose);
 const bisMitternacht = () => { const n = Date.now(), h = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date(n)).split(":").map(Number); return 86400000 - ((h[0] * 60 + h[1]) * 60 + h[2]) * 1000; };
 
 export default async (req) => {
@@ -1049,7 +1056,9 @@ const antwort = async (req) => {
   if (act === "hier") {
     const k = "x/hier/" + nm; if (nm === "test.muschel") return json({ ok: true }); if (d.weg) { await store.delete(k); return json({ ok: true }); }
     let a = null; try { a = JSON.parse((await store.get(k)) || "null"); } catch (e) {}
-    const n = Date.now(); await store.set(k, JSON.stringify({ t: n, s: a && n - a.t < 3e5 ? a.s : n, o: String(d.o || "").replace(/[^a-z_]/g, "").slice(0, 24) })); return json({ ok: true });
+    const n = Date.now(); await store.set(k, JSON.stringify({ t: n, s: a && n - a.t < 3e5 ? a.s : n, o: String(d.o || "").replace(/[^a-z_]/g, "").slice(0, 24) }));
+    const erfNeu = []; try { if (timingJetzt() && await erfFuer(store, nm, "TIMING")) erfNeu.push("TIMING"); } catch (e) {}
+    return json(erfNeu.length ? { ok: true, erfNeu } : { ok: true });
   }
   // 💼 23.12.: Bewohner mit Job – einmal am Tag merken, dass sie da waren (für ?jobruhe=1)
   if (JOBS[nm] && DA_HEUTE.get(nm) !== heute) { DA_HEUTE.set(nm, heute); await store.set("x/da/" + nm, String(Date.now())).catch(() => {}); }
@@ -1262,6 +1271,7 @@ const antwort = async (req) => {
     if (k === "NACHT" && berlinStunde() !== 3) return json({ ok: false, grund: "zeit" });// Nachteule nur zwischen 3 und 4 Uhr
     if (k === "FRUEH" && (berlinStunde() < 6 || berlinStunde() > 9)) return json({ ok: false, grund: "zeit" });// Frühaufsteher: nur rund um den Sonnenaufgang
     if (k === "TIEFSEE" && berlinStunde() >= 8 && berlinStunde() < 16) return json({ ok: false, grund: "zeit" });// Deep Talk: nur abends/nachts
+    if (k === "PLEITE") { const B = await buch(store, nm); if (B.reduce((x, e) => x + e.a, 0) !== 0 || !B.some(e => e.a < 0)) return json({ ok: false, grund: "stand" }); }// Pleitegeier: genau 0 und schon etwas ausgegeben
     if (k === "SCHNAPS") { const st = (await buch(store, nm)).reduce((x, e) => x + e.a, 0); if (!(st >= 111 && st <= 999 && st % 111 === 0)) return json({ ok: false, grund: "stand" }); }// Zahlen-Zauber: Kontostand muss gerade stimmen
     if (k === "CARDIO" && !(Number((await store.get("x/shake/" + nm)) || 0) - 864e5 > Date.now() - 300000)) return json({ ok: false, grund: "zeit" });// Cardio? Nein danke: nur kurz nach einem echten Shake
     if (k === "LEBKUCHEN" && !DEZEMBER()) return json({ ok: false, grund: "zeit" });// Lebkuchen-Finder: nur im Dezember (Winter-Herz)
@@ -1716,6 +1726,9 @@ const antwort = async (req) => {
     try { const ander = checkNachbarn(nm, d.nb); if (ander.length && ander.every(x => verschieden.has(x)) && (await erfGib("NACHBARCHECK"))) kn.push("NACHBARCHECK"); } catch (e) {}
     const erfNeu = [...kn]; try {// 22.12.: Begrüßungskomitee, Gute Nachbarschaft, Weltenbummler
       if (istNeu(an)) { await store.set("x/gruss/" + an + "/" + nm, String(Date.now())); if (await erfFuer(store, nm, "BEGRUESS")) erfNeu.push("BEGRUESS"); }
+      {// 👻 Ghosting: an 5 Tagen bei derselben Hütte geklopft, nie zurück
+        const an5 = (await liste(store, "x/klopft/" + nm + "/")).filter(x => x.endsWith("/" + an)).length;
+        if (an5 >= 5 && !(await liste(store, "x/klopft/" + an + "/")).some(x => x.endsWith("/" + nm)) && await erfFuer(store, nm, "GHOSTING")) erfNeu.push("GHOSTING"); }
       if (NACHBAR_GRUPPEN.some(g => g.includes(nm) && g.includes(an)) && await store.get("x/klopft/" + an + "/" + heute + "/" + nm)) { if (await erfFuer(store, nm, "GUTNACHBAR")) erfNeu.push("GUTNACHBAR"); await erfMeld(store, an, "GUTNACHBAR"); }
       if (INSEL[nm] != null && INSEL[an] != null && INSEL[an] !== INSEL[nm]) { const n = await bummlerN(store, nm, verschieden); for (const [z, id] of BUMMLER_ST) if (n >= z && await erfFuer(store, nm, id)) erfNeu.push(id); }
     } catch (e) {}
@@ -1729,7 +1742,9 @@ const antwort = async (req) => {
     if (!BEWOHNER.has(an) || an === nm) return json({ ok: false });
     await store.set("x/gesehen/" + nm + "/" + an, "1");
     const n = (await liste(store, "x/gesehen/" + nm + "/")).length;
-    return json({ ok: true, n, neu: n >= 50 && (await erfGib("DETEKTIV")) ? ["DETEKTIV"] : [] });
+    const neu = n >= 50 && (await erfGib("DETEKTIV")) ? ["DETEKTIV"] : [];
+    if (d.zw) try { const A = await ausruestungAlle(store); if (an !== "test.muschel" && gleichesOutfit(A[nm], A[an]) && (await erfGib("ZWILLING"))) neu.push("ZWILLING"); } catch (e) {}// 👯 25.12.: gleiches Shirt + gleiche Hose
+    return json({ ok: true, n, neu });
   }
   // 🏃 Leg-Day: Strecke beim Erkunden (Meter); höchstens so viel, wie man seit der letzten Meldung schaffen kann (8 m/s)
   if (act === "strecke") {
@@ -2029,15 +2044,17 @@ const antwort = async (req) => {
     return json({ ok: true, alt: alt && alt !== neu ? alt : null });
   }
   if (act === "haut") {// 🎨 21.12.: eigene Hautfarbe (0–7, -1 = wie bisher/Zufall); öffentlich, damit andere sie sehen
-    const ix = Math.floor(Number(d.haut)); if (!(ix >= -1 && ix <= 7)) return json({ ok: false, grund: "wert" });
+    const ix = Math.floor(Number(d.haut)); if (!(ix >= -1 && ix <= 7)) return json({ ok: false, grund: "wert" }); let hautNeu = false;
     for (let v = 0; v < 4; v++) {// nach dem Schreiben prüfen: speichern zwei Leute gleichzeitig, geht sonst eine Wahl verloren
       let G = {}; try { G = JSON.parse((await store.get("x/hauttoene")) || "{}"); } catch (e) {}
-      if (v && (ix < 0 ? !(nm in G) : G[nm] === ix)) return json({ ok: true, haut: ix });
+      if (v && (ix < 0 ? !(nm in G) : G[nm] === ix)) break;
+      if (!v) hautNeu = ix >= 0 && G[nm] !== ix;
       if (ix < 0) delete G[nm]; else G[nm] = ix;
       await store.set("x/hauttoene", JSON.stringify(G));
       await new Promise(r => setTimeout(r, 60 + Math.random() * 120));
     }
-    return json({ ok: true, haut: ix });
+    const erfNeu = []; try { if (hautNeu && await undercover(store, nm, "haut")) erfNeu.push("UNDERCOVER"); } catch (e) {}
+    return json({ ok: true, haut: ix, erfNeu });
   }
   if (act === "tiername") {// 🐾 20.12.: Spitzname für ein gekauftes Haustier (mit Schimpfwortfilter)
     const id = String(d.id || ""); if (!SHOP.items[id] || SHOP.items[id][0] !== "tier" || !besitz(await buch(store, nm)).includes(id)) return json({ ok: false, grund: "item" });
@@ -2063,7 +2080,9 @@ const antwort = async (req) => {
     await store.set("x/ausruestung", JSON.stringify(alle));
     const erfNeu = [];// 14.12.: „Glow-Up“ – 5 verschiedene Frisuren getragen
     try { if (id && SHOP.items[id][0] === "frisur") { await store.set("x/frisurtrug/" + nm + "/" + id, "1"); if ((await liste(store, "x/frisurtrug/" + nm + "/")).length >= 5 && (await erfGib("TYPWECHSEL"))) erfNeu.push("TYPWECHSEL"); } } catch (e) {}
-    try { if (slot === "frisur" && id && id !== vorher && (process.env.RB_TEST === "1" && d.test || bedingungOk("regen", await wetterJetzt(), 0)) && (await erfGib("BADHAIR"))) erfNeu.push("BADHAIR"); } catch (e) {}// 🌧️ 23.12.: Bad Hair Day – Frisur bei Regen gewechselt
+    try { if (slot === "frisur" && id && id !== vorher && (process.env.RB_TEST === "1" && d.test || bedingungOk("regen", await wetterJetzt(), 0)) && (await erfGib("BADHAIR"))) erfNeu.push("BADHAIR"); } catch (e) {}
+    try { if (id && id !== vorher && ["frisur", "shirt", "hose", "kopf", "brille", "schuhe", "komplett"].includes(slot) && await undercover(store, nm, slot === "frisur" ? "frisur" : "outfit")) erfNeu.push("UNDERCOVER"); } catch (e) {}
+    // 🌧️ 23.12.: Bad Hair Day – Frisur bei Regen gewechselt
     return json({ ok: true, aus: a, erfNeu });
   }
   // 21.12.: Selbstheilung – wer einen Schild-Code eingelöst hat, aber kein gespeichertes Namensschild hat (Code vor dem Update eingelöst), bekommt es nachgetragen
