@@ -2084,7 +2084,7 @@ const antwort = async (req) => {
     return json({ ok: true, erloes, stand, inv: besitz([...B, { art: "verkauf", id: "0000000000000-" + id, a: erloes }]), aus: a });
   }
   if (act === "einmal") {// 👀 23.12.: einmalige Fenster (Insel-Willkommen, Job) je Spieler merken – gilt auf jedem Gerät
-    const k = String(d.k || ""); if (!/^(iw|job|news|mit):[^<>"\/\\]{1,60}$/.test(k)) return json({ ok: false });
+    const k = String(d.k || ""); if (!/^(iw|job|news|mit|cp):[^<>"\/\\]{1,60}$/.test(k)) return json({ ok: false });
     const L = await gesehenVon(store, nm); if (!L.includes(k)) await store.set("x/einmal/" + nm, JSON.stringify([...L, k].slice(-40)));
     return json({ ok: true });
   }
