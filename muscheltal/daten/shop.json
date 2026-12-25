@@ -1966,6 +1966,16 @@
       "preis": 1800
     },
     {
+      "id": "tier_hund_11",
+      "name": "Riesenschnauzer",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 6,
+      "wert": "hund|11",
+      "icon": "🐕",
+      "preis": 340
+    },
+    {
       "id": "tier_pinguin_1",
       "name": "Pinguin",
       "kat": "tier",
