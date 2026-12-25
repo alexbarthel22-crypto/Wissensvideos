@@ -524,7 +524,18 @@
 {
 "f": "Was ist die goldene Hütte?",
 "k": "goldene hütte gold tausend 1000 mitzirikanroji",
-"a": "Die gehört @mitzirikanroji, unserem Einwohner Nr. 1.000. Bling bling, im Westen von Kokos-Küste."
+"a": "Die gehört @mitzirikanroji, unserem Einwohner Nr. 1.000. Bling bling, im Westen von Kokos-Küste.",
+"z": [
+"nav:hut:@mitzirikanroji"
+]
+},
+{
+"f": "Wo ist der Strand?",
+"k": "strand meer wasser baden",
+"a": "Einmal rund um jede Insel. Lauf los, bis der Sand kommt. 🏖️",
+"z": [
+"los"
+]
 },
 {
 "f": "Was ist das Golden Pearl?",
@@ -931,12 +942,18 @@
 {
 "f": "Wann läuft das Freiluftkino?",
 "k": "kino film freiluftkino popcorn",
-"a": "Freitag und Samstag 20:30–22:30 Uhr auf Kokos-Küste. 🍿"
+"a": "Freitag und Samstag 20:30–22:30 Uhr auf Kokos-Küste. 🍿",
+"z": [
+"nav:kino"
+]
 },
 {
 "f": "Wann ist Beach-Yoga?",
 "k": "yoga beachyoga",
-"a": "Samstags 7–8 Uhr. Ja, morgens. Respekt, wenn du das schaffst."
+"a": "Samstags 7–8 Uhr. Ja, morgens. Respekt, wenn du das schaffst.",
+"z": [
+"nav:cocobay"
+]
 },
 {
 "f": "Wann ist Pilates?",
