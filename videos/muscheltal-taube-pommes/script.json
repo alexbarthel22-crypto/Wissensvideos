@@ -25,12 +25,16 @@
     {
      "tag": "",
      "id": "L1",
-     "text": "MIEEEEETE!"
+     "text": "MIETE! SOFORT!"
     },
     {
      "tag": "",
      "id": "L2",
      "text": "Das ist Günther. Mein Vermieter."
+    },
+    {
+     "id": "L2b",
+     "text": "Miete!"
     },
     {
      "tag": "",
@@ -45,17 +49,21 @@
     {
      "tag": "",
      "id": "L5",
-     "text": "Pommes dreihundertneunundneunzig! Stromausfall."
+     "text": "Pommes dreihundertneunundneunzig! Wo ist die letzte?"
     },
     {
      "tag": "",
      "id": "L5b",
-     "text": "Ich hab Angst."
+     "text": "KARTOFFEL! Das war dein Cousin!"
+    },
+    {
+     "id": "L5c",
+     "text": "Lecker."
     },
     {
      "tag": "",
      "id": "L6",
-     "text": "Es klingelt. Ein Fisch. Vom Finanzamt."
+     "text": "Es klingelt. Ein Fisch. Vom Finanzamt. Mit Bodyguards."
     },
     {
      "tag": "",
@@ -70,7 +78,7 @@
     {
      "tag": "",
      "id": "L9",
-     "text": "Oma hat übertrieben. Jetzt sind wir im Weltall."
+     "text": "Oma hat übertrieben. Jetzt sind wir bei Elon Musk. Auf dem Mond."
     },
     {
      "tag": "",

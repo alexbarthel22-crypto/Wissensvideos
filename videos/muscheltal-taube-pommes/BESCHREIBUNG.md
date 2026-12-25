@@ -1,6 +1,7 @@
 # Beschreibung – Die Taube will Pommes
 
-Mein Vermieter ist eine Taube und will 400 Pommes. 🐦🍟 Ich hab nur eine Kartoffel.
+Mein Vermieter ist eine Taube und will 400 Pommes. 🐦🍟 Ich hab nur eine Kartoffel. Und die ist ein Kannibale. 🥔💀
+Dann kam das Finanzamt. Und dann der Mond.
 
 Zieh ein, bevor Günther klingelt:
 ➕ Folgen

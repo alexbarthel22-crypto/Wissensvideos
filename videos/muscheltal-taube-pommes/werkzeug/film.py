@@ -1,7 +1,7 @@
 """Muschel-Tal 3D-Film. Aufruf: python film.py <shot> <f0> <f1> <schritt> <ausgabeordner> [prozent] [samples]"""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *;import lib;from lib import _e;from figuren3d import *;from tiere3d import *;import csv,time
-from kit4 import *;from pelztiere import *;from bauten3d import *;from kokos3d import *;from neu3d import *
+from kit4 import *;from pelztiere import *;from bauten3d import *;from kokos3d import *;from neu3d import *;from mensch3d import *;from extra3d import *
 HIER=os.path.dirname(os.path.abspath(__file__));PROJ=os.path.dirname(HIER);FPS=24
 sc=bpy.context.scene
 for o in list(bpy.data.objects):bpy.data.objects.remove(o)
@@ -46,9 +46,9 @@ def insel(seed=0,base=135,snow=False,paths=True):
     m,N_,b,o=newmat('boden');P=N_.n('ShaderNodeTexCoord').outputs['Object'];mp=N_.n('ShaderNodeMapping',i={'Vector':P,'Scale':(1/(2*ex),)*3,'Location':(.5,.5,0)}).outputs[0]
     t=N_.n('ShaderNodeTexImage',i={'Vector':mp});t.image=im;t.extension='EXTEND';s=N_.n('ShaderNodeSeparateColor',i={0:t.outputs[0]}).outputs
     g1=N_.noise(P,.07,4);g2=N_.noise(P,3.,6);gras=N_.mix(N_.ss(g1,.35,.65),hx('#5fae3c'),hx('#8fcf55'));gras=N_.mix(N_.ss(g2,.3,.75),N_.mix(1.,gras,(.62,.7,.55),'MULTIPLY'),gras)
-    sn=N_.noise(P,5.,8);sd=N_.mix(N_.ss(sn,.25,.8),hx('#e3bf85'),hx('#fae3b4'));hh=N_.n('ShaderNodeSeparateXYZ',i={0:P}).outputs[2];sd=N_.mix(N_.ss(hh,.28,.02),sd,hx('#cba06a'))
-    c=N_.mix(s[1],gras,sd);pc=N_.mix(N_.ss(sn,.25,.8),hx('#a06a38'),hx('#c48a50')) if KOKOS[0] else N_.mix(N_.ss(sn,.25,.8),hx('#dcb67c'),hx('#f5dba8'));c=N_.mix(s[0],c,pc);c=N_.mix(s[2],c,hx('#5a3618') if KOKOS[0] else hx('#b98f5c'))
-    N_.set(b,'Base Color',c);b.inputs['Roughness'].default_value=.85;N_.set(b,'Normal',N_.bump(N_.math('MULTIPLY_ADD',N_.noise(P,1.6,4),.8,N_.noise(P,24.,5)),.5,.05))
+    sn=N_.noise(P,5.,8);sd=N_.mix(N_.ss(sn,.25,.8),hx('#e3bf85'),hx('#fae3b4'));hh=N_.n('ShaderNodeSeparateXYZ',i={0:P}).outputs[2];sd=N_.mix(N_.ss(N_.noise(P,.55,4),.35,.7),N_.mix(1.,sd,(.90,.86,.80),'MULTIPLY'),sd);k1=N_.noise(P,150.,3);k2=N_.noise(P,75.,2);korn=lambda q:N_.mix(N_.math('MULTIPLY',N_.ss(k2,.66,.72),.55),N_.mix(N_.math('MULTIPLY',N_.ss(k1,.57,.70),.42),N_.mix(N_.math('MULTIPLY',N_.ss(k1,.45,.32),.40),N_.mix(1.,q,(1.10,1.02,.90),'MULTIPLY'),(1.,.93,.76)),(.50,.31,.14)),(1.,.97,.90));sd=N_.mix(N_.ss(hh,.28,.02),sd,hx('#cba06a'))
+    c=N_.mix(s[1],gras,sd);pc=N_.mix(N_.ss(sn,.25,.8),hx('#a06a38'),hx('#c48a50')) if KOKOS[0] else N_.mix(N_.ss(sn,.25,.8),hx('#dcb67c'),hx('#f5dba8'));c=N_.mix(s[0],c,pc);c=N_.mix(s[2],c,hx('#5a3618') if KOKOS[0] else hx('#b98f5c'));c=N_.mix(N_.math('MAXIMUM',s[0],s[1]),c,korn(c))
+    N_.set(b,'Base Color',c);b.inputs['Roughness'].default_value=.85;N_.set(b,'Normal',N_.bump(k1,.35,.004,N_.bump(N_.math('MULTIPLY_ADD',N_.noise(P,1.6,4),.8,N_.noise(P,24.,5)),.5,.03)))
     N_.set(b,'Specular IOR Level',.25);me.materials.append(m);return ob(me)
 # ---------- Meer ----------
 def meer(tint=1.,seed=0,base=135,wave=1.,near=None):

@@ -70,9 +70,14 @@ def knusper(at,g=1.):
     for j in range(4):k=int(.03*SR);put(hp(rg.normal(0,1,k),1500)*np.exp(-np.arange(k)/SR*110)*.30*g,at+j*.014)
 def fall(at,d=.5,g=1.):k=int(d*SR);tt=np.arange(k)/SR;put(np.sin(2*np.pi*(1500*tt-900*tt*tt/d*.8))*env(k,.04,.1)*.07*g,at)
 def aus(at):k=int(.8*SR);tt=np.arange(k)/SR;ph=2*np.pi*np.cumsum(420*np.exp(-tt*3.2)+30)/SR;put(lp(np.sign(np.sin(ph))*.5+np.sin(ph),900)*np.exp(-tt*2.5)*.24,at);tapp(at,1.6)
-wellen(0,C['s9'],.07);wellen(C['s10'],C['s13'],.05);wellen(C['s14'],C['s17'],.10);wellen(C['s19'],DUR,.06)
-for q in('s2','s3','s5','s6','s8','s10','s14','s17','s19'):zisch(C[q],.8)
-schlag(.10,1.25);wumms(.42,.7);[tapp(.5+i*.07,.5) for i in range(6)];gurr(C['s2']+.05,.0);wumms(C['s2']+.02,.9)
+wellen(0,C['s13'],.05);wellen(C['s14'],C['s17'],.10);wellen(C['s19'],DUR,.06)
+for q in('s3','s5','s6','s8','s14','s19'):zisch(C[q],.8)
+def bumm(at,g=1.):   # tiefer Kino-Einschlag
+    k=int(1.5*SR);tt=np.arange(k)/SR;put((np.sin(2*np.pi*(44*tt+30*(1-np.exp(-tt*9))/9))*np.exp(-tt*2.6)+.25*lp(rg.normal(0,1,k),500)*np.exp(-tt*9))*.75*g,at)
+def tuerknall(at,g=1.):schlag(at,1.4*g);wumms(at,1.3*g);[knusper(at+q,1.3*g) for q in(0,.03,.07,.12)];[tapp(at+.10+rg.uniform(0,.45),.5*g) for _ in range(12)]
+def quietsch(at,g=1.):k=int(.09*SR);tt=np.arange(k)/SR;put(np.sin(2*np.pi*(900*tt+2600*tt*tt))*np.sin(np.pi*tt/.09)*.12*g,at)
+tuerknall(0,1.);TL=.29;schlag(TL,1.35);put(pauke(1.5,48),TL,1.1);raschel(TL+.03,.5,1.6);wumms(TL+.17,.9);wumms(WO('L1','sofort')-.03,.8)
+gurr(C['s2']+.02,.4);[quietsch(C['s2']+.18+.17*q,.55) for q in range(5)];plopp(WO('L2b','miete')-.22,380,1.4);feder(WO('L2b','miete')-.16,.5);plopp(WO('L2b','miete')+.78,240,1.1)
 t0=WO('L3','geld')+.06;schlag(t0,.45);fall(t0+.03,.45,1.);muenzen(t0,2,.03,1.)
 for k in range(16):knusper(C['s4']+.20+.085*k,1.)
 raschel(C['s5']+.10,.8,2.2);wumms(C['s5']+.92,.6)
@@ -80,11 +85,17 @@ muenzen(C['s6'],120,2.8,.55);[klatsch(C['s6']+.2+i*.35,.5) for i in range(7)]
 for i in range(9):raschel(C['s7']+i*.17,.12,.5)
 plopp(WO('L4','kartoffel')+.55,260,1.1);grille(C['sh1']-.45,1.3)
 # Huss-Sound: zwei nahtlose Runden, Schläge genau auf dem Aufprall der Kartoffel
-hu,hs=sf.read('assets/sfx/huss.wav');a=int(.30*hs);b=a+int(1.94*hs);r=np.concatenate([hu[a:b],hu[a:b]]);r=r/np.abs(r).max();r[:60]*=np.linspace(0,1,60);r[-400:]*=np.linspace(1,0,400);HU=r
+hu,hs=sf.read('assets/sfx/huss_solo.wav');a=int(.30*hs);b=a+int(1.94*hs);r=np.concatenate([hu[a:b],hu[a:b]]);r=r/np.abs(r).max();r[:60]*=np.linspace(0,1,60);r[-400:]*=np.linspace(1,0,400);HU=r
 for h in[.025+x+.97*b for b in range(4) for x in(.07,.28,.48)]:wumms(C['sh1']+h,.40);knusper(C['sh1']+h,.8)
 for i in range(14):tapp(C['s8']+.2+i*.13,.25)
-aus(WO('L5','stromausfall')+.02);aus(C['s9']+.02);[plopp(C['s9']+q,x,1.) for q,x in((.36,420),(.66,760))];gurr(C['s10']-.62,.9)
-klingel(WO('L6','es')-.30,1.);k=int(.45*SR);tt=np.arange(k)/SR;put(np.sin(2*np.pi*np.cumsum(240+130*np.sin(tt*9)+20*np.sin(tt*150))/SR)*env(k,.08,.1)*.06,C['s10']+.78)
+def kau(at,g=1.):knusper(at,.8*g);tapp(at+.05,.5*g)
+LE=lambda l:[z for z in T['lines'] if z['id']==l][0]['end'];[kau(q,1.) for q in np.arange(C['s8']+1.4,LE('L5')+.10,.30)];STO=[LE('L5')+q for q in(.12,.52,.92)];[bumm(q,.8+.2*j) for j,q in enumerate(STO)];grille(STO[0]+.18,.8);[kau(q,.8) for q in np.arange(C['s9b']+1.2,C['s9c']+.35,.30)];zisch(C['s9b'],1.);wumms(C['s9b']+.02,1.)
+k=int(.16*SR);tt=np.arange(k)/SR;put(lp(np.sin(2*np.pi*(190*tt-420*tt*tt)),900)*np.sin(np.pi*tt/.16)*.35,WO('L5c','lecker')-.13)
+klingel(C['s10']+.10,1.1);TO=WO('L6','ein')-.50;schlag(TO+.55,1.2);put(pauke(1.2,50),TO+.55,.9);raschel(TO+.58,.4,1.3)
+k=int((C['s13']-C['s11'])*SR);tt=np.arange(k)/SR;put(bp(np.sign(np.sin(2*np.pi*np.where((tt*2.5)%1<.5,740,560)*tt)),500,1600)*.030*env(k,.05,.3)*np.where(tt<1.25,1,.35),C['s11'])   # winziges Blaulicht-Tatütata
+for q in range(7):
+    for r_ in range(3):tapp(C['s11']+.30+q*.09+r_*.02,.45)
+[quiek(WO('L6','bodyguards')+.22+q,900,1.2) for q in(0,.10)];ST=WO('L7','versteuert')+.92;schlag(ST,1.3);bumm(ST,.8)
 [plopp(C['s11']+q,rg.integers(500,1100),.55) for q in np.arange(.1,1.7,.14)]
 grille(C['s12']+.10,1.4);grille(C['s12']+.62,1.4);raschel(WO('L8','freitag')-.2,.3,2.);schlag(WO('L8','freitag')+.05,.55)
 for q in(.55,.80,1.05,1.25):wumms(WO('L8','freitag')+q-.0,.55+.25*q)
@@ -97,7 +108,7 @@ while A+i*B<E:
     for q in(0,.25,.5,.75):k=int(.05*SR);put(hp(rg.normal(0,1,k),5200)*np.sin(np.linspace(0,np.pi,k))*(.16 if q==.5 else .09),A+(i+q)*B,1.)
     i+=1
 fall(C['s16']+1.10,.5,1.4);schlag(C['s16']+1.62,1.5);put(pauke(1.6,36),C['s16']+1.62,1.5);grollen(C['s16']+1.6,C['s17']+1.3,1.3)
-k=int(3.6*SR);tt=np.arange(k)/SR;put(lp(sum(np.sin(2*np.pi*q*tt+j) for j,q in enumerate((55,82.6,110.4))),300)*.03*env(k,.6,.8),C['s17']+.3)   # Weltraum-Summen
+k=int(3.6*SR);tt=np.arange(k)/SR;put(lp(sum(np.sin(2*np.pi*q*tt+j) for j,q in enumerate((55,82.6,110.4))),300)*.03*env(k,.6,.8),C['s17']+.3);bumm(WO('L9','mond')-.02,.6);zisch(WO('L9','jetzt'),1.)
 k=int(1.3*SR);tt=np.arange(k)/SR;put(bp(sum(np.sin(2*np.pi*np.cumsum(180+120*tt+14*np.sin(tt*31))/SR*h)/h for h in range(1,9)),400,2600)*(.5+.5*np.sin(2*np.pi*19*tt))**2*env(k,.2,.2)*.075,C['s18']-.75)   # Tür knarrt
 gurr(C['s18']+1.35,.8)
 schlag(C['s19']+.04,1.);fall(C['s19']+.08,.5,1.1);wumms(C['s19']+.62,.8);schlag(C['s19']+.86,.7);raschel(WO('L11','frei')-.1,.3,1.2);pling(WO('L11','frei')+.2,.9)

@@ -1,17 +1,10 @@
 # Echte Knie und Ellbogen: weiches Beugen der einteiligen Arme/Beine über Haken mit Gewichten; Sprint und Sturz mit richtiger Ballistik
-def beuge(J):
-    bpy.context.view_layer.update()
-    for nm,z0,z1,zg in(('legL',-.24,-.36,-.30),('legR',-.24,-.36,-.30),('armL',-.15,-.27,-.21),('armR',-.15,-.27,-.21)):
-        p=J[nm];ch=[c for c in p.children if c.type=='MESH'];x0=(-1 if nm[-1]=='L' else 1)*(.047 if nm[0]=='a' else 0);e=_e(T(x0,0,zg),p);J['k_'+nm]=(e,x0,zg);bpy.context.view_layer.update()
-        for o in ch:
-            o.data=o.data.copy();vg=o.vertex_groups.new(name='knie')
-            for v in o.data.vertices:
-                w=max(0,min(1,(z0-v.co.z)/(z0-z1)));w=w*w*(3-2*w)
-                if w>0:vg.add([v.index],w,'REPLACE')
-            m=o.modifiers.new('knie','HOOK');m.object=e;m.vertex_group='knie';m.falloff_type='NONE';m.matrix_inverse=e.matrix_world.inverted()@o.matrix_world
+def beuge(J):pass   # Knie und Ellbogen stecken jetzt im Skelett (mensch3d.py)
 def glied(J,i,nm,hx_,kn,ry=0.,rz=0.):
     """nm legL/legR/armL/armR; hx_ Schwung (negativ = nach vorn), kn Beugung >=0 (Knie nach hinten, Ellbogen nach vorn)"""
     s=-1 if nm[-1]=='L' else 1;b=nm[0]=='l';key(J[nm],i,T(s*(.09 if b else .185),0,.62 if b else 1.05,hx_,ry,rz));e,x0,z=J['k_'+nm];key(e,i,T(x0,0,z,kn if b else -kn))
+    if b:w=hx_+kn;key(J['fu'+nm[-1]],i,T(0,0,-.265,-w*sm(1.05,.75,abs(w))))
+def beinhoehe(h,k):return .30*math.cos(h)+.265*math.cos(h+k)+.055
 def sprint(J,i,ph,p,a,panik=1.,tief=.0,blick=(0,0,0)):
     """ein Doppelschritt = 2*pi; Flugphasen, Kniehub, Ellbogen angewinkelt, Oberkörper vor"""
     for nm,q in(('legL',0.),('legR',math.pi)):
