@@ -80,7 +80,7 @@
 {
 "f": "Wie verknüpfe ich meinen Namen?",
 "k": "verknüpfen anmelden einloggen registrieren account login verbinden konto erstellen",
-"a": "TikTok-Namen eingeben, 4 Ziffern als PIN ausdenken, fertig. PIN niemandem verraten, auch nicht der Bestie!",
+"a": "Unten auf „Name verknüpfen“ tippen, TikTok-Namen eingeben, 4 Ziffern als PIN ausdenken, fertig! 🔐 PIN niemandem verraten, auch nicht der Bestie!",
 "z": [
 "pin"
 ],
@@ -6041,7 +6041,7 @@
 {
 "f": "Was mache ich hier zuerst?",
 "k": "zuerst erstes anfang beginnen losspielen",
-"a": "Worauf du Lust hast! 🤩\n🎮 Lustige Minispiele zocken\n🎣 Seltene Fische angeln\n📋 3 Aufgaben machen und die ersten Taler holen",
+"a": "Worauf du Lust hast! 🤩\n🎮 Lustige Minispiele zocken\n🎣 Seltene Fische angeln\n📋 3 Aufgaben machen und die ersten Taler einsacken",
 "z": [
 "nav:gpearl",
 "nav:angeln",
@@ -6053,9 +6053,18 @@
 ]
 },
 {
+"f": "Wie spiele ich mit?",
+"k": "mitspielen mitmachen teilnehmen dabei",
+"a": "Geht ganz schnell und kostet nichts! 🎉\n1. Folge @muscheltal auf TikTok\n2. Meistens steht am nächsten Tag deine Hütte hier 🏠\n3. Namen verknüpfen und Taler einsacken",
+"z": [
+"pin",
+"tt"
+]
+},
+{
 "f": "Wie bekomme ich schnell Taler?",
 "k": "schnell sofort fix",
-"a": "Mach deine 3 Aufgaben, das sind heute bis zu 20 Taler! 📋 Unterwegs schwebende Taler einsammeln und Erfolge knacken. 🏅",
+"a": "Mach deine 3 Aufgaben und sack bis zu 20 Taler ein! 📋 Schwebende Taler unterwegs mitnehmen, Erfolge knacken, noch mehr einsacken. 🤑",
 "z": [
 "aufg",
 "erf"
