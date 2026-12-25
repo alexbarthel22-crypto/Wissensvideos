@@ -896,7 +896,8 @@ const undercover = async (store, nm, was) => {// was: frisur, outfit, haut – a
   return (await liste(store, p)).length >= 3 && await erfFuer(store, nm, "UNDERCOVER");
 };
 const timingJetzt = () => { const u = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()); return u === "11:11" || u === "22:22"; };
-const gleichesOutfit = (a, b) => !!a && !!b && (a.komplett || b.komplett ? a.komplett === b.komplett : !!a.shirt && !!a.hose && a.shirt === b.shirt && a.hose === b.hose);
+const KLEID = id => String(id || "").startsWith("mkleid_");// 👗 25.12.: Kleid liegt auf dem Platz „shirt“ und ersetzt das Unterteil
+const gleichesOutfit = (a, b) => !!a && !!b && (a.komplett || b.komplett ? a.komplett === b.komplett : !!a.shirt && a.shirt === b.shirt && (KLEID(a.shirt) || !!a.hose && a.hose === b.hose));
 const bisMitternacht = () => { const n = Date.now(), h = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date(n)).split(":").map(Number); return 86400000 - ((h[0] * 60 + h[1]) * 60 + h[2]) * 1000; };
 
 export default async (req) => {
@@ -2074,6 +2075,7 @@ const antwort = async (req) => {
     if (id && (!SHOP.items[id] || SHOP.items[id][1] !== slot || !besitz(await buch(store, nm)).includes(id))) return json({ ok: false });
     const a = JSON.parse((await store.get("a/" + nm)) || "{}"), vorher = a[slot] || null;
     if (id) a[slot] = id; else delete a[slot];
+    if (slot === "hose" && id && KLEID(a.shirt)) delete a.shirt;// Unterteil anziehen = Kleid aus
     await store.set("a/" + nm, JSON.stringify(a));
     const alle = await ausruestungAlle(store);
     if (Object.keys(a).length) alle[nm] = a; else delete alle[nm];

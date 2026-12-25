@@ -4308,6 +4308,446 @@
       "preis": 2400
     },
     {
+      "id": "mkleid_01",
+      "name": "Weißes Sommerkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#f6f4ee|||kleid",
+      "icon": "👗",
+      "preis": 25
+    },
+    {
+      "id": "mkleid_02",
+      "name": "Schwarzes Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#26262c|||kleid",
+      "icon": "👗",
+      "preis": 25
+    },
+    {
+      "id": "mkleid_03",
+      "name": "Marine-Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#24406e|||kleid",
+      "icon": "👗",
+      "preis": 25
+    },
+    {
+      "id": "mkleid_04",
+      "name": "Sandkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#d9bd8f|||kleid",
+      "icon": "👗",
+      "preis": 25
+    },
+    {
+      "id": "mkleid_05",
+      "name": "Rotes Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#e0323a|||kleid",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mkleid_06",
+      "name": "Gelbes Strandkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#ffd23f|||kleid",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mkleid_07",
+      "name": "Türkises Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#2fc0c8|||kleid",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mkleid_08",
+      "name": "Rosa Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#ff9fc4|||kleid",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mkleid_09",
+      "name": "Lila Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#9b5de5|||kleid",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mkleid_10",
+      "name": "Grünes Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#4fae4a|||kleid",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mkleid_11",
+      "name": "Pünktchenkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#e0323a|punkte|#ffffff|kleid",
+      "icon": "👗",
+      "preis": 100
+    },
+    {
+      "id": "mkleid_12",
+      "name": "Matrosenkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#ffffff|ringel|#2f5fa8|kleid",
+      "icon": "👗",
+      "preis": 100
+    },
+    {
+      "id": "mkleid_13",
+      "name": "Karokleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#ff8a2a|karo|#fff1d0|kleid",
+      "icon": "👗",
+      "preis": 100
+    },
+    {
+      "id": "mkleid_14",
+      "name": "Herzchenkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#ff8fb8|herzen|#ffffff|kleid",
+      "icon": "👗",
+      "preis": 175
+    },
+    {
+      "id": "mkleid_15",
+      "name": "Sternenkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#2a3f8f|sterne|#ffe27a|kleid",
+      "icon": "👗",
+      "preis": 175
+    },
+    {
+      "id": "mkleid_16",
+      "name": "Silberkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 5,
+      "wert": "#c4ccd6|glitzer|#ffffff|kleid",
+      "icon": "👗",
+      "preis": 220
+    },
+    {
+      "id": "mkleid_17",
+      "name": "Meerjungfrau-Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 6,
+      "wert": "#2fc0c8|verlauf|#9b5de5|kleid",
+      "icon": "👗",
+      "preis": 390
+    },
+    {
+      "id": "mkleid_18",
+      "name": "Abendrot-Kleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 6,
+      "wert": "#ff7a45|verlauf|#ff8fb8|kleid",
+      "icon": "👗",
+      "preis": 390
+    },
+    {
+      "id": "mkleid_19",
+      "name": "Goldenes Ballkleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 7,
+      "wert": "#e8b84a|glitzer|#fff1a8|kleid",
+      "icon": "👗",
+      "preis": 650
+    },
+    {
+      "id": "mkleid_20",
+      "name": "Mitternachtskleid",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 8,
+      "wert": "#0e1b4d|glitzer|#6ee7ff|kleid",
+      "icon": "👗",
+      "preis": 1500
+    },
+    {
+      "id": "mrock_01",
+      "name": "Jeansrock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#3f6596|||rock",
+      "icon": "👗",
+      "preis": 25
+    },
+    {
+      "id": "mrock_02",
+      "name": "Schwarzer Rock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 1,
+      "wert": "#26262c|||rock",
+      "icon": "👗",
+      "preis": 25
+    },
+    {
+      "id": "mrock_03",
+      "name": "Rosa Rock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#ff9fc4|||rock",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mrock_04",
+      "name": "Gelber Rock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#ffd23f|||rock",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mrock_05",
+      "name": "Grüner Rock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 2,
+      "wert": "#4fae4a|||rock",
+      "icon": "👗",
+      "preis": 50
+    },
+    {
+      "id": "mrock_06",
+      "name": "Karorock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#c8323a|karo|#2a1b12|rock",
+      "icon": "👗",
+      "preis": 100
+    },
+    {
+      "id": "mrock_07",
+      "name": "Streifenrock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 3,
+      "wert": "#ffffff|streifen|#3f78d8|rock",
+      "icon": "👗",
+      "preis": 100
+    },
+    {
+      "id": "mrock_08",
+      "name": "Pünktchenrock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 4,
+      "wert": "#26262c|punkte|#ffffff|rock",
+      "icon": "👗",
+      "preis": 175
+    },
+    {
+      "id": "mrock_09",
+      "name": "Glitzerrock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 5,
+      "wert": "#9b5de5|glitzer|#ffffff|rock",
+      "icon": "👗",
+      "preis": 220
+    },
+    {
+      "id": "mrock_10",
+      "name": "Wellenrock",
+      "kat": "mode",
+      "slot": "hose",
+      "stufe": 6,
+      "wert": "#3f78d8|verlauf|#8fe9d0|rock",
+      "icon": "👗",
+      "preis": 390
+    },
+    {
+      "id": "mpulli_01",
+      "name": "Weißer Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#f4f1ea|||pulli",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mpulli_02",
+      "name": "Schwarzer Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#2a2a30|||pulli",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mpulli_03",
+      "name": "Grauer Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#9aa0a8|||pulli",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mpulli_04",
+      "name": "Blauer Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 1,
+      "wert": "#35558c|||pulli",
+      "icon": "👕",
+      "preis": 25
+    },
+    {
+      "id": "mpulli_05",
+      "name": "Roter Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#d8343c|||pulli",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mpulli_06",
+      "name": "Senfgelber Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#e8b52e|||pulli",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mpulli_07",
+      "name": "Waldgrüner Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#3b7a48|||pulli",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mpulli_08",
+      "name": "Rosa Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#ff9fc4|||pulli",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mpulli_09",
+      "name": "Lila Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 2,
+      "wert": "#8a5cd0|||pulli",
+      "icon": "👕",
+      "preis": 50
+    },
+    {
+      "id": "mpulli_10",
+      "name": "Ringelpullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#ffffff|ringel|#e0323a|pulli",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mpulli_11",
+      "name": "Karo-Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 3,
+      "wert": "#b98d5c|karo|#fff1d0|pulli",
+      "icon": "👕",
+      "preis": 100
+    },
+    {
+      "id": "mpulli_12",
+      "name": "Sternenpullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 4,
+      "wert": "#24406e|sterne|#ffffff|pulli",
+      "icon": "👕",
+      "preis": 175
+    },
+    {
+      "id": "mpulli_13",
+      "name": "Glitzer-Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 5,
+      "wert": "#ff8fb8|glitzer|#ffffff|pulli",
+      "icon": "👕",
+      "preis": 220
+    },
+    {
+      "id": "mpulli_14",
+      "name": "Eismeer-Pullover",
+      "kat": "mode",
+      "slot": "shirt",
+      "stufe": 6,
+      "wert": "#3f78d8|verlauf|#bfe9ff|pulli",
+      "icon": "👕",
+      "preis": 390
+    },
+    {
       "id": "komplett_polarlicht",
       "name": "Polarlicht-Outfit",
       "kat": "mode",
