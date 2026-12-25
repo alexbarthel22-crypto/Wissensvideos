@@ -1588,3 +1588,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 
 - 25.12. abends: Cappy – alle 863 Spielantworten gelesen und mit den Serverregeln verglichen, 54 falsche oder unvollständige ersetzt (Limits, Serien, Rückgabe, Widersprüche); `CPNULL` nennt bei Serien-Erfolgen, wann sie wieder bei 0 starten.
 - 25.12. abends: Ranglisten-Aufstieg in der Einblendung unten hellgrün auf dunklem Grund (`.mktoast.auf`).
+
+- 25.12. abends: Statistik „An dich verwiesen“ zeigt je Fall Frage, Cappys Antwort, Grund und Uhrzeit (`cpVerweisSend` → `cv/…` in stat.mjs, ohne Namen, 30 Tage, max. 400); alte Zähler stehen ohne Einzelheiten darunter. Datenschutz angepasst.

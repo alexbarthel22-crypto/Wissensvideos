@@ -300,6 +300,16 @@ export default async (req) => {
       const k = "cq/" + createHash("sha256").update(q).digest("hex").slice(0, 24); let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {}
       await store.set(k, JSON.stringify({ q, a: Math.min(99999, ((v && v.a) || 0) + 1), g: Math.min(99999, ((v && v.g) || 0) + (d.g ? 1 : 0)), z: Date.now() })); return json({ ok: true });
     }
+    // 📩 25.12.: „An dich verwiesen“ → "cv/<Zeit>-<Zufall>" = {g: half|antwort, q: Frage (leer = Persönliches weggelassen oder Vorschlag angetippt), f: erkannte Frage, a: Cappys vorbereitete Antwort, z}; ohne Namen, höchstens 400, nach 30 Tagen gelöscht
+    if (d.cvweg !== undefined) { if (!(await darf(req))) return json({ fehler: "Passwort" }, 403); const id = String(d.cvweg); if (!/^\d{13}-[a-f0-9]{8}$/.test(id)) return json({ ok: false }, 400); await store.delete("cv/" + id); return json({ ok: true }); }
+    if (d.cv !== undefined) {
+      const f = String(d.f || ""); if (!["half", "antwort"].includes(d.cv) || (f && !Object.hasOwn(CPFRAGEN, f)) || (d.cv === "antwort" && !f)) return json({ ok: false });
+      let q = String(d.q || "").normalize("NFC").replace(/@\S+/g, "…").replace(/[^\p{L}\p{N} ?!.,'’…-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 120); if (/\d{4,}|(?:\d[ .-]?){6,}/.test(q)) q = "";
+      if (!q && !f) return json({ ok: false });
+      const a = f ? String(d.a || "").replace(/[\u0000-\u0009\u000b-\u001f<>]/g, " ").slice(0, 260) : "";
+      if ((await liste(store, "cv/")).length >= 400) return json({ ok: false });
+      await store.set("cv/" + Date.now() + "-" + createHash("sha256").update(q + f + Math.random()).digest("hex").slice(0, 8), JSON.stringify({ g: d.cv, q, f, a, z: Date.now() })); return json({ ok: true });
+    }
     if (d.cf !== undefined) {
       const q = String(d.cf).normalize("NFC").replace(/@\S+/g, "…").replace(/[^\p{L}\p{N} ?!.,'’…-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 100), n = q.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
       if (n.length < 4 || !/\p{L}{2}/u.test(n) || /\d{4,}|(?:\d[ .-]?){6,}/.test(q)) return json({ ok: false });
@@ -342,7 +352,8 @@ export default async (req) => {
   if (new URL(req.url).searchParams.get("cappy")) {// 🦫 offene Fragen: häufigste zuerst
     const L = []; await Promise.all((await liste(store, "cf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ id: k.slice(3), ...v }); }));
     const Q = []; await Promise.all((await liste(store, "cq/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 90 * 864e5) return store.delete(k); Q.push({ ...v, v: CPFRAGEN[v.q] || 0 }); }));
-    return json({ gefragt: Q.sort((a, b) => b.a - a.a || b.z - a.z), cappy: L.sort((a, b) => b.a - a.a || b.z - a.z) });
+    const V = []; await Promise.all((await liste(store, "cv/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); V.push({ id: k.slice(3), ...v }); }));
+    return json({ verwiesen: V.sort((a, b) => b.z - a.z), gefragt: Q.sort((a, b) => b.a - a.a || b.z - a.z), cappy: L.sort((a, b) => b.a - a.a || b.z - a.z) });
   }
   { const un = new URL(req.url).searchParams.get("user"); if (un) return json(await einUser(un.trim().toLowerCase().replace(/^@/, ""))); }
   if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await neueste() });
