@@ -1127,6 +1127,10 @@ def baue(rows, out):
     fjs = "window.FBILD_DATA=" + json.dumps(fq, ensure_ascii=False, separators=(",", ":")) + ";"
     open(os.path.join(out, "fischbilder.js"), "w", encoding="utf-8").write(fjs)
     html = re.sub(r"fischbilder\.js\?v=\w+", "fischbilder.js?v=" + hashlib.sha1(fjs.encode()).hexdigest()[:8], html)
+    # 🦫 Cappy (Hilfe-Bot): Antworten liegen in daten/cappy.json, geladen wird die Datei erst beim ersten Öffnen
+    cjs = "window.CAPPY_DATA=" + json.dumps(json.load(open(os.path.join(HIER, "daten", "cappy.json"), encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + ";"
+    open(os.path.join(out, "cappy.js"), "w", encoding="utf-8").write(cjs)
+    html = re.sub(r"cappy\.js\?v=\w+", "cappy.js?v=" + hashlib.sha1(cjs.encode()).hexdigest()[:8], html)
     for datei in ("CNAME",):
         quelle = os.path.join(HIER, "site", datei)
         if os.path.exists(quelle) and os.path.abspath(out) != os.path.join(HIER, "site"):
