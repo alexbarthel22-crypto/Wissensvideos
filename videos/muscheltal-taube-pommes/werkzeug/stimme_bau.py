@@ -6,11 +6,11 @@ from faster_whisper import WhisperModel
 M=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
 O=sys.argv[1];SR=44100;T0={}
 # Zeile: Aufnahme, Lautheit, Pause danach, Anzeigetext
-Z=[('L1',2,.26,.10,'MIEEEEETE!'),('L2',0,.19,.22,'Das ist Günther. Mein Vermieter.'),('L3',1,.19,.25,'Günther nimmt kein Geld. Günther nimmt nur Pommes. Ich schulde ihm vierhundert.'),
-('L4',0,.19,4.02,'Auf dieser Insel haben alle Muschel-Taler. Außer mir. Ich hab eine Kartoffel.'),('L5',0,.20,.75,'Pommes dreihundertneunundneunzig! Stromausfall.'),('L5b',1,.17,.75,'Ich hab Angst.'),
-('L6',1,.19,.22,'Es klingelt. Ein Fisch. Vom Finanzamt.'),('L7',1,.20,.45,'Sind diese Pommes versteuert?'),('L8',0,.19,6.35,'Moment. Heute ist FREITAG.'),('L9',1,.19,.75,'Oma hat übertrieben. Jetzt sind wir im Weltall.'),
+Z=[('L1',2,.27,.08,'MIETE! SOFORT!'),('L2',0,.19,.12,'Das ist Günther. Mein Vermieter.'),('L2b',1,.20,.28,'Miete!'),('L3',1,.19,.25,'Günther nimmt kein Geld. Günther nimmt nur Pommes. Ich schulde ihm vierhundert.'),
+('L4',0,.19,4.02,'Auf dieser Insel haben alle Muschel-Taler. Außer mir. Ich hab eine Kartoffel.'),('L5',0,.20,1.35,'Pommes dreihundertneunundneunzig! Wo ist die letzte?'),('L5b',0,.22,.40,'KARTOFFEL! Das war dein Cousin!'),('L5c',0,.18,.55,'Lecker.'),
+('L6',1,.19,.22,'Es klingelt. Ein Fisch. Vom Finanzamt. Mit Bodyguards.'),('L7',1,.20,.95,'Sind diese Pommes versteuert?'),('L8',0,.19,6.35,'Moment. Heute ist FREITAG.'),('L9',1,.19,.75,'Oma hat übertrieben. Jetzt sind wir bei Elon Musk. Auf dem Mond.'),
 ('L10',0,.17,.55,'Miete.'),('L11',0,.19,.45,'Meine Hütte ist jetzt frei! Folg mir, schreib „Hütte“ in die Kommentare und spiel mit auf muscheltal.de. Und bring Pommes mit.')]
-TEMPO=dict(L1=1.12,L3=1.08,L4=1.06,L6=1.08,L8=1.0,L10=.92,L11=1.08);HOCH=dict(L1=.92,L5b=1.42,L7=1.22,L10=.90)
+TEMPO=dict(L1=1.04,L2b=1.10,L5=1.10,L5b=1.08,L9=1.10,L3=1.08,L4=1.06,L6=1.08,L8=1.0,L10=.92,L11=1.08);HOCH=dict(L1=.93,L2b=1.35,L5c=1.22,L7=1.22,L10=.90)
 def eng(x,k=441):
     m=len(x)//k;e=np.sqrt((x[:m*k].reshape(m,k)**2).mean(1));st=e<np.percentile(e,95)*.05;on=np.where(~st)[0];a,b=max(0,on[0]-2),min(m,on[-1]+6);y=[];i=a
     while i<b:

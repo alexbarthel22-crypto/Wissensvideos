@@ -118,6 +118,7 @@ def feder(g,p,d,u,L,W,c,mt='cloth',bieg=.12):
         for k,h in((-1,-.10),(0,.10),(1,-.10)):vs.append(tuple(m+s_*w*k+u*W*h));f=(1.12 if k==0 else .86+.12*(i%2));co.append(tuple(min(1,q*f*(1-.15*t)) for q in c))
     for i in range(n):F+=[(i*3,i*3+1,i*3+4,i*3+3),(i*3+1,i*3+2,i*3+5,i*3+4)]
     g.add(vs,F,mt,co)
+KETTE=[None]
 def guenther(helm=False):
     """dicke Taube im Nadelstreifen, Höhe ~1,55; Gelenke root, body, head, kiefer, flL, flR, beinL, beinR"""
     root=_e();J={'root':root};b=_e(None,root);J['body']=b;navy=np.array(C('#27315a'))
@@ -137,6 +138,9 @@ def guenther(helm=False):
     p=fr(-.19,.83,.012);g.add([tuple(p+Vector(v)) for v in((-.045,0,0),(.045,0,0),(.050,-.004,.055),(.012,-.006,.030),(-.022,-.004,.066))],[(0,1,2,3,4)],'cloth','#ff5d8f',False)
     for q in range(7):feder(g,(.05*(q-3),.36,.52),((q-3)*.10,1.,-.42),(0,.4,1),.52,.062,'#59617c' if q%2 else '#6d7794')
     for q in range(5):feder(g,(.05*(q-2),.34,.55),((q-2)*.12,1.,-.32),(0,.4,1),.34,.060,'#8f9ab5')
+    if KETTE[0]:
+        for q in range(41):u=q/20-1;g.ell(tuple(fr(.172*u,.655+.335*abs(u)**1.7,.050 if abs(u)<.55 else .034)),(.0135,.0110,.0135),'gold','#ffcf4a',10)
+        p=fr(0,.600,.066);g.box(tuple(p),(.330,.028,.120),'shell','#14151d',.016);ob(__import__('figuren3d').text('MIETE',KETTE[0],.112,.009,.29,'#ffd35a'),T(p.x,p.y-.017,p.z,math.pi/2),b)
     ob(g.mesh('anzug'),None,b)
     for s,nm in((-1,'L'),(1,'R')):   # Flügel-Arme mit Ärmel
         e=_e(T(s*.29,-.02,.92),b);J['fl'+nm]=e;g=G();g.tube([(0,0,.02),(s*.09,0,-.10),(s*.12,-.02,-.24),(s*.12,-.04,-.34)],[.10,.105,.095,.088],'cloth',tuple(navy),16);g.tube([(s*.12+.088*math.cos(q/20*math.tau),-.04+.088*math.sin(q/20*math.tau),-.345) for q in range(20)],.016,'cloth','#ffffff',7,closed=True);g.ell((s*.205,-.03,-.335),.014,'gold','#ffc64a',8)
@@ -144,8 +148,9 @@ def guenther(helm=False):
         for q in range(4):t=(q-1.5)/1.5;feder(g,(s*(.135),-.04+.040*t,-.33),(s*.16,t*.5,-1.),(s,0,.15),.24,.046,'#a4aec6')
         ob(g.mesh('fluegel'),None,e)
         l=_e(T(s*.14,.03,.36),root);J['bein'+nm]=l;g=G();g.tube([(0,0,.04),(0,0,-.10)],[.105,.080],'cloth','#1c2442',16);g.tube([(0,0,-.08),(0,.015,-.20),(0,0,-.325)],[.030,.024,.030],'skin','#f0708a',12)
-        for a in(-.55,0,.55):q=Vector((math.sin(a),-math.cos(a),0));g.tube([(0,0,-.325),tuple(q*.09+Vector((0,0,-.325))),tuple(q*.19+Vector((0,0,-.340)))],[.030,.026,.016],'skin','#f0708a',10);g.ell(tuple(q*.205+Vector((0,0,-.342))),(.014,.022,.012),'eye','#3a2430',8)
-        g.tube([(0,0,-.325),(0,.10,-.340)],[.026,.014],'skin','#f0708a',10);[g.tube([(-.026,-.004+.0,-.13-.035*q),(.026,-.004,-.13-.035*q)],.027,'skin','#d95d78',8) for q in range(5)];ob(g.mesh('bein'),None,l)
+        [g.tube([(-.026,-.004+.0,-.13-.035*q),(.026,-.004,-.13-.035*q)],.027,'skin','#d95d78',8) for q in range(5)];g.box((0,-.050,-.349),(.180,.310,.022),'matte','#fff6ea',.010)
+        for q in(-1,1):g.ell((q*.034,-.150,-.268),(.0135,.010,.0160),'eye','#0a0608',12);g.ell((q*.034-.004,-.159,-.262),.004,'glow','#fff',6);g.tube([(q*.028,-.085,-.255),(q*.044,-.070,-.190),(q*.062+(.03 if q*s>0 else 0),-.075,-.135-(.02 if q*s>0 else 0))],[.020,.027,.010],'cloth','#ff9cc4',12);g.tube([(q*.030,-.099,-.240),(q*.045,-.090,-.190),(q*.058,-.092,-.155)],[.007,.012,.004],'cloth','#ffe3ee',8)
+        g.ell((0,-.182,-.290),(.014,.010,.010),'skin','#e0406e',10);ob(g.mesh('bein'),None,l);H=huelle([((0,-.095,-.305),(.084,.098,.048)),((0,.000,-.310),(.078,.100,.040)),((0,.020,-.285),(.070,.075,.040))],.010,6);nurmat(H,mat('cloth'));faerb(H,C('#ff86b6'));ob(H,None,l);fell(H,5200,lambda p:.017+0*p[:,0],lambda p:(p-np.array([0,-.04,-.32]))*np.array([1,.7,1.6]),lambda p,rg:(np.array(C('#ff9cc4'))*rg.uniform(.82,1.2,len(p))[:,None],(p[:,2]>-.335)&~((p[:,1]<-.135)&(np.abs(np.abs(p[:,0])-.034)<.017)&(p[:,2]>-.292))),l,.0015,5)
     # Hals und Kopf mit Gefieder
     h=_e(T(0,-.04,1.10),b);J['head']=h;H=huelle([((0,.01,.02),(.155,.155,.15)),((0,-.01,.20),(.150,.160,.145)),((0,-.10,.17),(.10,.09,.085))],.012,8);nurmat(H,mat('cloth'));faerb(H,C('#4b5673'));ob(H,None,h)
     EY=[np.array([s*.098,-.112,.225]) for s in(-1,1)]
@@ -175,13 +180,13 @@ def guenther(helm=False):
     if helm:
         g=G();g.ell((0,-.05,.18),(.36,.38,.36),'shell','#fff',44);ob(nurmat(g.mesh('hglas'),glasmat()),None,h);g=G();g.tube([(.265*math.cos(q/36*math.tau),-.03+.265*math.sin(q/36*math.tau),-.075) for q in range(36)],.040,'gold','#e8ecf4',12,closed=True);ob(g.mesh('hring'),None,h)
     else:
-        g=G();g.lathe([(.205,.0),(.215,.008),(.200,.018),(.122,.022),(.125,.040),(.122,.11),(.10,.15),(.05,.17),(.004,.174)],'cloth','#1a1c28',40);g.lathe([(.126,.024),(.129,.030),(.128,.052),(.125,.056)],'cloth','#e02440',40);ob(g.mesh('melone'),T(0,.012,.312,-.07,.05),h)
+        g=G();g.lathe([(.205,.0),(.215,.008),(.200,.018),(.122,.022),(.125,.040),(.122,.11),(.10,.15),(.05,.17),(.004,.174)],'cloth','#1a1c28',40);g.lathe([(.126,.024),(.129,.030),(.128,.052),(.125,.056)],'cloth','#e02440',40);J['hut']=_e(T(0,.012,.312,-.07,.05),h);ob(g.mesh('melone'),None,J['hut'])
     return J
-def gan(J,i,t,p,a,s=1.,schnabel=0.,lid=.35,wut=.6,fl=((.10,.05),(.10,.05)),kopf=(0,0,0),neig=0.,watschel=0.,hop=0.,sq=0.):
+def gan(J,i,t,p,a,s=1.,schnabel=0.,lid=.35,wut=.6,fl=((.10,.05),(.10,.05)),kopf=(0,0,0),neig=0.,watschel=0.,hop=0.,sq=0.,bein=(0,0),bz=(0,0)):
     """fl = (heben zur Seite, nach vorn) für links/rechts"""
     w=t*7.;key(J['root'],i,T(p[0],p[1],p[2]+hop+.03*watschel*abs(math.sin(w)),0,0,a,(s*(1+.6*sq),s*(1+.6*sq),s*(1-sq))));key(J['body'],i,T(0,0,0,neig,.09*watschel*math.sin(w),.05*math.sin(t*1.9)));key(J['head'],i,T(0,-.04,1.10,kopf[0]+.05*watschel*math.cos(2*w)+.012*math.sin(t*3),kopf[1],kopf[2]))
     key(J['kiefer'],i,T(0,-.150,.166,1.15*schnabel));
-    for q,(nm,sg) in enumerate((('L',-1),('R',1))):key(J['fl'+nm],i,T(sg*.29,-.02,.92,-fl[q][1],-sg*fl[q][0]));key(J['bein'+nm],i,T(sg*.14,.03,.36,.5*watschel*math.sin(w)*sg))
+    for q,(nm,sg) in enumerate((('L',-1),('R',1))):key(J['fl'+nm],i,T(sg*.29,-.02,.92,-fl[q][1],-sg*fl[q][0]));key(J['bein'+nm],i,T(sg*.14,.03,.36+bz[q],.5*watschel*math.sin(w)*sg+bein[q]))
     bl=max(0,1-abs((t+.7)%3.3-1.9)/.09);L=max(lid*.62,bl)
     for l,e,sg in J['lid']:key(l,i,T(*e,1.62*L-.35,-sg*.30*wut*(1-bl)))
     for q in'LR':b,sg=J['br'+q];key(b,i,T(sg*.082,-.165,.300-.022*wut-.016*(1-wut),0,sg*.50*wut))
@@ -218,9 +223,13 @@ def kartoffel():
     root=_e();J={'root':root};me=huelle([((0,0,0),(.150,.135,.190)),((.035,0,-.07),(.140,.130,.120)),((-.03,.01,.08),(.120,.115,.110))],.010,10);P=pkt(me);c=np.tile(C('#c9964f'),(len(P),1));rr=np.random.default_rng(3)
     for _ in range(16):d=rr.normal(0,1,3);d/=np.linalg.norm(d);q=P[(P@d).argmax()];k=np.exp(-(np.linalg.norm(P-q,axis=1)/.022)**2)[:,None];c=c*(1-.55*k)
     def f(m,n,b,o,Q):q=n.noise(Q,9.,6);co=n.n('ShaderNodeAttribute',attribute_name='Col').outputs[0];n.set(b,'Base Color',n.mix(n.ss(q,.35,.72),n.mix(1.,co,(.72,.62,.52),'MULTIPLY'),co));n.set(b,'Roughness',.62);n.set(b,'Subsurface Weight',.12);n.set(b,'Subsurface Radius',(.04,.02,.01));n.set(b,'Normal',n.bump(n.noise(Q,38.,5),.35,.006))
-    nurmat(me,eigen('knolle',f));faerb(me,c);ob(me,None,root);g=G();augen(g,.058,-.118,.055,.050);[g.tube([(s*.02,-.142,.128),(s*.058,-.146,.140),(s*.10,-.128,.122)],[.006,.009,.004],'cloth','#5a3510',7) for s in(-1,1)];ob(g.mesh('kauge'),None,root)
+    nurmat(me,eigen('knolle',f));faerb(me,c);ob(me,None,root);g=G();[g.ell((q*.058,-.118,.055),(.050,.036,.055),'eye','#ffffff',24) for q in(-1,1)];J['pup']=[]
+    for q in(-1,1):e=_e(T(),root);h=G();h.ell((q*.052,-.143,.054),(.028,.015,.031),'eye','#6b3a14',20);h.ell((q*.051,-.152,.054),(.017,.009,.019),'eye','#050304',16);h.ell((q*.051-.008,-.161,.065),(.0065,.0025,.0065),'glow','#fff',8);ob(h.mesh('pup'),None,e);J['pup'].append(e)
+    [g.tube([(s*.02,-.142,.128),(s*.058,-.146,.140),(s*.10,-.128,.122)],[.006,.009,.004],'cloth','#5a3510',7) for s in(-1,1)];ob(g.mesh('kauge'),None,root)
     m=_e(T(0,-.134,-.045),root);J['maul']=m;g=G();g.ell((0,0,0),(.036,.012,.024),'skin','#5a1420',16);g.ell((0,-.006,-.010),(.020,.009,.010),'skin','#ee6f7f',12);g.tube([(.037*math.cos(q/18*math.tau),-.004,.025*math.sin(q/18*math.tau)) for q in range(18)],.005,'skin','#8a5a2a',6,closed=True);ob(g.mesh('kmaul'),None,m)
     g=G();[g.tube([(.02*q,0,.18),(.02*q+.02*q,.0,.225),(.05*q,-.01,.25)],[.007,.008,.002],'leaf','#7ac04a',6) for q in(-1,.2,1)];ob(g.mesh('keim'),None,root);return J
+def kblick(K,i,dx=0.,dz=0.):
+    for e in K['pup']:key(e,i,T(.017*dx,.004*(dx*dx+dz*dz),.017*dz))
 def pomm(L=.62,W=.075,seed=1,g=None):
     rr=random.Random(seed);own=g is None;g=g or G();b=rr.uniform(-.09,.09);tw=rr.uniform(-.25,.25);vs=[];co=[];F=[];n=10;m=12
     for i in range(n+1):

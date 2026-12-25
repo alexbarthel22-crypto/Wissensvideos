@@ -1,0 +1,107 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 5: Einhorn im Dach",
+ "notes": "25.12.: drei Wünsche (Einhorn-Dach, 2x Team Meerkauf), Meerkauf neu, Schatzkarte, Avatar ändern, Aufruf EINZUG.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.605,
+   "lines": [
+    {
+     "id": "H1",
+     "tag": "",
+     "text": "ACHTUNG! EINHORN!"
+    },
+    {
+     "id": "H2",
+     "tag": "",
+     "text": "Buddiesmum wollte ein Einhorn aufs Dach. Jetzt STECKT es drin!"
+    },
+    {
+     "id": "H3",
+     "tag": "",
+     "text": "Kein Witz! Das Horn siehst du wirklich, auf muscheltal.de!"
+    },
+    {
+     "id": "T5",
+     "tag": "",
+     "text": "Tag FÜNF! Und eure Wünsche eskalieren komplett!"
+    },
+    {
+     "id": "M1",
+     "tag": "",
+     "text": "Dilara und Luisa wollen in den Meerkauf? ZACK! Eingestellt! Alle beide!"
+    },
+    {
+     "id": "M2",
+     "tag": "",
+     "text": "Und NEU: Da kannst du jetzt echt einkaufen! Zur Tür laufen, Regal ansehen, mit Muschel-Talern zahlen, fertig!"
+    },
+    {
+     "id": "S1",
+     "tag": "",
+     "text": "Köder. Tickets. Eine SCHAUFEL? Wozu denn bitte eine Schaufel?"
+    },
+    {
+     "id": "S2",
+     "tag": "",
+     "text": "Weil irgendwo auf Kokos-Küste eine Schatzkarte liegt. Psst! Mehr sag ich nicht!"
+    },
+    {
+     "id": "A1",
+     "tag": "",
+     "text": "Und jetzt zu DIR! Muschelpass öffnen, auf dein Bild tippen, Hautfarbe aussuchen!"
+    },
+    {
+     "id": "A2",
+     "tag": "",
+     "text": "Neue Haare? Ab zu Föhn & Flut! Okay, vielleicht nicht die!"
+    },
+    {
+     "id": "A3",
+     "tag": "",
+     "text": "Neues Outfit? Coast & Cotton!"
+    },
+    {
+     "id": "A4",
+     "tag": "",
+     "text": "Und Rahmen, Titel und Hintergrund für dein Profil gibt’s im Muschel-Shop!"
+    },
+    {
+     "id": "E1",
+     "tag": "",
+     "text": "Du willst mitspielen? Dann folg mir und kommentier: EINZUG! Deine Hütte wird über Nacht gebaut!"
+    },
+    {
+     "id": "E2",
+     "tag": "",
+     "text": "Und dann ab auf muscheltal.de!"
+    },
+    {
+     "id": "G1",
+     "tag": "",
+     "text": "Ähm. Entschuldigung? Kann mich mal jemand rausziehen?"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}
