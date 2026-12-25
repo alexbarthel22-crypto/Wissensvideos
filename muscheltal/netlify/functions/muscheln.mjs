@@ -1141,7 +1141,8 @@ const antwort = async (req) => {
     await setze("kauf", heute + "-schild_sunrise", 0);// 🌅 ins Inventar
     let hat = !!JSON.parse((await store.get("a/" + nm)) || "{}").schild;
     try { hat = hat || !!JSON.parse((await store.get("x/nschild")) || "{}")[nm]; } catch (e) {}
-    return json({ ok, frage: hat, taler: startTaler });// hat schon ein Schild → der Browser fragt: tragen oder ins Inventar
+    let aus = null; if (!hat) { aus = JSON.parse((await store.get("a/" + nm)) || "{}"); aus.schild = "schild_sunrise"; await store.set("a/" + nm, JSON.stringify(aus)); const alle = await ausruestungAlle(store); alle[nm] = aus; await store.set("x/ausruestung", JSON.stringify(alle)); }// 25.12.: noch kein Schild → gleich hier anlegen
+    return json({ ok, frage: hat, taler: startTaler, ...(aus ? { aus } : {}) });// hat schon ein Schild → der Browser fragt: tragen oder ins Inventar
   }
   if (act === "zurueck") {// 🤗 eigener Willkommen-zurück-Bonus, getrennt vom Login-Bonus
     const s = await serie(await buch(store, nm)), ok = !!s.zurueck && (await setze("zurueck", heute, s.zurueck));
