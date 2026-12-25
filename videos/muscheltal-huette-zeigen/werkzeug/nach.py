@@ -2,7 +2,7 @@
 import cv2,sys,os,json,subprocess,numpy as np
 from multiprocessing import Pool
 cv2.setNumThreads(1);W,H=1080,1920;REIHE=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"schnitt.json")))["reihe"]
-BL=dict(h1=.20,h2=.20,h3=.20,g1=.18,e2=.18);SAT=dict(g1=1.15);rg=np.random.default_rng(1)
+BL=dict(y3=.0,h1=.20,h2=.20,h3=.20,g1=.18,e2=.18);SAT=dict(g1=1.15,y3=1.35);rg=np.random.default_rng(1)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);VIG=1-.15*np.clip(((xx/W-.5)**2*1.3+(yy/H-.5)**2)*2.2-.12,0,1)[...,None]
 KO=[cv2.GaussianBlur(rg.normal(0,1,(H,W)).astype(np.float32),(0,0),.8)[...,None]*.011 for _ in range(6)]
 def mach(p,s,f):

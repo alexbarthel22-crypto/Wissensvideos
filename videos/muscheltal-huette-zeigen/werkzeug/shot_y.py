@@ -155,7 +155,9 @@ if SHOT=='y3':    # Riesen-Handy am Strand, Krabbe hüpft H-Ü-T-T-E
     WEG=[(-.9,0,1.03)]+[(ZT[k],XK[k],1.33) for k in range(5)]+[(TS-.04,1.0,3.55)]
     def f(i,t):
         m_=sum(t>=z for z in ZT)
-        for k,o_ in enumerate(TX):key(o_,i,T(-.08,-.062,1.30,math.pi/2,0,0,(1,1.31,1)) if k==(0 if m_==0 else m_) and t<TS else T(0,0,-60,s=.001))
+        for k,o_ in enumerate(TX):   # ein-/ausschalten statt wegschieben, sonst verwischt das Wort
+            if i<=0:key(o_,i,T(-.08,-.062,1.30,math.pi/2,0,0,(1,1.31,1)))
+            o_.hide_render=not(k==m_ and t<TS);o_.keyframe_insert('hide_render',frame=i)
         for k,r in enumerate(TT_):w=t-ZT[k];d=.20*sm(-.02,.03,w)*(1-sm(.10,.30,w));key(r,i,T(XK[k],Y0-.55,1.03-d*.9,0,0,0,(1+.12*d,1+.12*d,1-.6*d)))
         # Krabbe: Sprung von Taste zu Taste, zuletzt auf „Senden“
         q=max(j for j,z in enumerate(WEG) if z[0]<=t+1e-6 or j==0);z0,x0,h0=WEG[q];y0=Y0-.55
