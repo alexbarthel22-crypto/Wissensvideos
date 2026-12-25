@@ -20,7 +20,7 @@
 "a": "1. @muscheltal folgen\n2. TikTok-Namen verknüpfen, PIN ausdenken\n3. Loslaufen. Easy. 😎",
 "z": [
 "pin",
-"los"
+"start"
 ],
 "s": [
 "wie funktioniert das spiel",
@@ -57,7 +57,7 @@
 "k": "hütte fertig gebaut dauert lange warten einzug eingezogen einziehen noch keine sehe gefolgt",
 "a": "Meistens am nächsten Tag. Capybaras bauen halt gemütlich. Rumlaufen kannst du schon jetzt!",
 "z": [
-"los"
+"neu"
 ],
 "s": [
 "wie bekomme ich eine hütte",
@@ -331,7 +331,7 @@
 "k": "aufgaben aufgabe quest quests täglich erledigen mission missionen",
 "a": "3 am Tag, je 5 Taler, alle drei = 5 extra. Auf „Aufgaben“ tippen und Weg zeigen lassen.",
 "z": [
-"los"
+"aufg"
 ]
 },
 {
@@ -344,7 +344,7 @@
 "k": "aufgabe klappt zählt abschliessen erledigt button knopf quest",
 "a": "Geh ganz auf das Gelände, dann kommt rechts der grüne Knopf. Kommt keiner? Seite neu laden.",
 "z": [
-"los"
+"aufg"
 ]
 },
 {
@@ -621,7 +621,7 @@
 "k": "strand meer wasser baden",
 "a": "Einmal rund um jede Insel. Lauf los, bis der Sand kommt. 🏖️",
 "z": [
-"los"
+"nav:sandburg"
 ]
 },
 {
@@ -968,7 +968,7 @@
 "k": "anklopfen klopfen besuchen tür klingeln",
 "a": "Vor die Hütte laufen, antippen, „Anklopfen“. Klingelstreich, aber legal. Bis zu 20 Hütten am Tag.",
 "z": [
-"los"
+"nachbar"
 ]
 },
 {
@@ -1154,7 +1154,7 @@
 "k": "natur naturevents delfine wale schildkröten otter papagei möwe drachen picknick ballon glühwürmchen sehe tiere",
 "a": "Alle paar Minuten passiert irgendwo was, z. B. ein frecher Papagei. Im Navi unter „Gerade los“.",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -1162,7 +1162,7 @@
 "k": "möwe möwen vogel klaut",
 "a": "Die hat einen Taler geklaut. Antippen und zurückholen! Bis zu 3-mal am Tag.",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -1170,7 +1170,7 @@
 "k": "flaschenpost flasche post nachricht strand",
 "a": "Quizfrage aus dem Meer. Richtig = 1 Taler, bis zu 3-mal am Tag.",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -1178,7 +1178,7 @@
 "k": "regenbogen truhe ende bogen",
 "a": "Am Ende steht eine Truhe mit 3 Talern. Kein Witz, kein Kobold.",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -1400,7 +1400,7 @@
 "k": "andere anderen spieler mitspieler freunden spielen treffen leute bewohner live online multiplayer zusammen",
 "a": "Andere Bewohner laufen rum, aber nicht live. Antippen, Pass angucken, liken, beschenken.",
 "z": [
-"los"
+"nachbar"
 ],
 "s": [
 "kann ich mit freunden zusammen spielen",
@@ -1493,7 +1493,7 @@
 "k": "täglich jeden tag routine lohnt checkliste tun",
 "a": "Bonus abholen, 3 Aufgaben, Baum gießen, angeln, Paket öffnen. 10 Minuten, dicke Taler. 📈",
 "z": [
-"los",
+"aufg",
 "konto"
 ]
 },
@@ -1589,7 +1589,7 @@
 "k": "fliegen flugzeug fliege flügel",
 "a": "Fliegen geht nicht, aber mit einem getunten Moped fühlt es sich fast so an! 🛵",
 "z": [
-"los"
+"nav:werkstatt"
 ]
 },
 {
@@ -1671,7 +1671,7 @@
 "a": "Wie wäre es mit einer Runde im Golden Pearl? Ich feuer dich an! 🎉~Schau mal im Navi unter „Gerade los“, da passiert ständig was Schönes! 😊~Klopf bei jemandem an, da freut sich bestimmt wer! 🧡",
 "z": [
 "nav:gpearl",
-"los"
+"neu"
 ],
 "b": 1,
 "o": 1
@@ -1815,7 +1815,7 @@
 "k": "online gerade aktiv wer da",
 "a": "Kann ich dir leider nicht sagen. Klopf einfach mal an!",
 "z": [
-"los"
+"nachbar"
 ]
 },
 {
@@ -1851,7 +1851,7 @@
 "k": "besuchen andere hütte fremde freund hingehen",
 "a": "Klar, hinlaufen und anklopfen. Schuhe bitte ausziehen.",
 "z": [
-"los"
+"nachbar"
 ],
 "s": [
 "kann ich ins haus von anderen",
@@ -2425,7 +2425,7 @@
 "k": "haustier findet nichts buddelt nicht tier",
 "a": "Höchstens 3 Funde am Tag und dazwischen ein paar Minuten Pause. Lauf einfach weiter.",
 "z": [
-"los"
+"neu"
 ]
 },
 {
@@ -3158,7 +3158,7 @@
 "k": "möwe taler geklaut klaut dieb vogel",
 "a": "Kleine Diebin! Antippen, dann rückt sie den Taler wieder raus. 🐦",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3166,7 +3166,7 @@
 "k": "papagei dach frech antippen vogel",
 "a": "3-mal antippen, er fliegt von Dach zu Dach. Nerven aus Stahl nötig. 🦜",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3174,7 +3174,7 @@
 "k": "otter muschel knacken besuch",
 "a": "3-mal tippen und ihm beim Muschelknacken helfen. Starkes Team! 🦦",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3182,7 +3182,7 @@
 "k": "heißluftballon ballon päckchen abwurf",
 "a": "Er wirft ein Päckchen ab. Hinrennen und einsacken! 🎈",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3190,7 +3190,7 @@
 "k": "leuchtquallen quallen leuchten nachts tippen",
 "a": "3 Quallen antippen, während sie leuchten. Gibts nur nachts. 🪼",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3206,7 +3206,7 @@
 "k": "capybara picknick strand füttern capybaras",
 "a": "Meine Familie am Strand der Haupt-Insel! 🧡 Hinlaufen und alle drei füttern.",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3214,7 +3214,7 @@
 "k": "delfine delfin meer sehen springen",
 "a": "Die tauchen mal vor der Küste auf. Im Navi unter „Gerade los“ siehst du, wenn sie da sind. 🐬",
 "z": [
-"los"
+"jetzt"
 ],
 "s": [
 "wann kommen die delfine"
@@ -3225,7 +3225,7 @@
 "k": "wal wale walfisch sehen wann",
 "a": "Der schaut öfter mal vor den Inseln vorbei. Steht dann im Navi unter „Gerade los“. 🐋",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3233,7 +3233,7 @@
 "k": "babyschildkröte schildkröte strand begleiten meer retten",
 "a": "Begleite sie vom Strand bis ins Wasser. Bitte nicht hetzen, sie gibt alles. 🐢",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3241,7 +3241,7 @@
 "k": "regatta segelboote boote rennen",
 "a": "Segelboote auf dem Meer! Tipp aufs Boot, das deiner Meinung nach gewinnt. ⛵",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3249,7 +3249,7 @@
 "k": "schmetterlinge schmetterling fangen sonne",
 "a": "Die fliegen, wenn die Sonne scheint. Vorsichtig antippen. 🦋",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3262,7 +3262,7 @@
 "k": "natur event lange dauert zeit",
 "a": "Gut 2 Minuten. Reicht locker, wenn du nicht trödelst. 🏃",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3270,7 +3270,7 @@
 "k": "gerade los aktuell jetzt events läuft",
 "a": "Beim Erkunden Navi öffnen, ganz oben steht „Gerade los“. Antippen, hinrennen!",
 "z": [
-"los"
+"jetzt"
 ],
 "s": [
 "was läuft heute",
@@ -3284,7 +3284,7 @@
 "k": "nächstes event wann heute abend heute",
 "a": "Guck im Navi unter „Gerade los“ oder frag mich „Welche Events gibt es?“. Dann hast du den ganzen Wochenplan.",
 "z": [
-"los"
+"jetzt"
 ]
 },
 {
@@ -3560,7 +3560,7 @@
 "k": "heute machen tun tipp vorschlag plan",
 "a": "Login-Bonus, 3 Aufgaben, Baum gießen und eine schwere Runde. Danach darfst du chillen.",
 "z": [
-"los",
+"aufg",
 "nav:gpearl"
 ]
 },
@@ -3577,15 +3577,16 @@
 "k": "neu hier anfänger gerade angefangen noob",
 "a": "Willkommen! 🧡 Hol dir zuerst das große Paket vor deiner Hütte, dann mach deine 3 Aufgaben.",
 "z": [
-"los"
+"hut",
+"start"
 ]
 },
 {
 "f": "Was ist der Starter-Pfad?",
 "k": "starter pfad start 0/5 fünf schritte",
-"a": "Fisch fangen, Minispiel spielen, Aufgabe schaffen, Weltenbaum gießen, am 2. Tag wiederkommen. Dafür gibts ein Namensschild und 10 Taler! 🌟",
+"a": "Fisch fangen, Minispiel spielen, Aufgabe schaffen, mich etwas fragen, am 2. Tag wiederkommen. Dafür gibts ein Namensschild und 10 Taler! 🌟",
 "z": [
-"los"
+"start"
 ]
 },
 {
@@ -3762,7 +3763,7 @@
 "k": "wütend sauer genervt nervt aufregen",
 "a": "Verstehe ich. Einmal tief atmen, dann eine Runde ans Meer. Wellen helfen. 🌊",
 "z": [
-"los"
+"nav:sandburg"
 ]
 },
 {
@@ -3844,7 +3845,7 @@
 "k": "keine ahnung egal weiß nicht hm hmm",
 "a": "Ehrlich, das kenn ich. Soll ich dir einen Tipp geben?~Passiert mir auch, meistens kurz nach dem Baden. 🛁",
 "z": [
-"los"
+"neu"
 ],
 "b": 1,
 "o": 1
@@ -3964,7 +3965,7 @@
 "k": "blauer pfeil knopf navi kompass",
 "a": "Das ist das Navi! Antippen, Ziel aussuchen und der gelben Linie folgen. 🧭",
 "z": [
-"los"
+"navi"
 ]
 },
 {
@@ -4833,7 +4834,7 @@
 "k": "sport training joggen fitness gym turnen tanzen basketball schwimmverein",
 "a": "Stark, weiter so! 💪 Auf der Insel gibts dafür die Bizeps-Bucht mit Protein-Shake.",
 "z": [
-"nav:bizeps"
+"nav:gym"
 ],
 "s": [
 "ich spiele fußball",
@@ -4884,7 +4885,7 @@
 "k": "liebeskummer schluss gemacht verlassen ex getrennt",
 "a": "Das tut weh, fühl dich gedrückt. 🧡 Rede mit jemandem, der dir guttut. Und das Lagerfeuer hier wärmt auch ein bisschen.",
 "z": [
-"nav:lagerfeuer"
+"nav:feuer"
 ],
 "o": 1
 },
@@ -5084,7 +5085,7 @@
 "k": "geschichte erzähl märchen story gutenacht",
 "a": "Es war einmal ein Capybara, das alle Insel-Bewohner kannte. Eines Tages kam jemand Besonderes: du! 🧡 Wie geht es weiter? Das entscheidest du auf der Insel.",
 "z": [
-"los"
+"neu"
 ],
 "o": 1
 },
