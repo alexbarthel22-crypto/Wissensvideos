@@ -201,7 +201,7 @@
 },
 {
 "f": "Kann ich Muschel-Taler kaufen?",
-"k": "taler kaufen paket pakete echtgeld preis euro",
+"k": "taler kaufen paket pakete echtgeld preis euro echtem echtgeld geld echtes kaufen euro",
 "a": "Geht, ab 1,99 €, muss aber keiner. Zählt nicht für die Rangliste. Unter 18? Erst die Eltern fragen!",
 "z": [
 "shop"
@@ -322,7 +322,7 @@
 },
 {
 "f": "Wie kann ich angeln?",
-"k": "angeln angel nicht fisch fische fischen fangen angelsteg angelstelle rute",
+"k": "angeln angel nicht fisch fische fischen fangen angelsteg angelstelle rute fischen fischfang",
 "a": "Ans Ende vom Angelsteg laufen, dann gehts von selbst los. Vier Stege, jeder alle 6 Stunden.",
 "z": [
 "nav:angeln"
@@ -613,7 +613,7 @@
 },
 {
 "f": "Wo bekomme ich eine neue Frisur?",
-"k": "frisur haare haarschnitt kostet friseur haarfarbe schneiden frisör kaufen",
+"k": "frisur haare haarschnitt kostet friseur haarfarbe schneiden frisör kaufen haare ändern friseur",
 "a": "Bei Föhn & Flut auf Kokos-Küste, ab 25 Taler. Besser als Selberschneiden, trust me. ✂️",
 "z": [
 "nav:friseur"
@@ -1041,7 +1041,7 @@
 },
 {
 "f": "Wie wird das Wetter?",
-"k": "wetter sonne schnee nebel himmel vorhersage",
+"k": "wetter sonne schnee nebel himmel vorhersage wetter regnet morgen",
 "a": "Oben rechts auf LIVE tippen, da ist die Vorhersage."
 },
 {
@@ -1059,7 +1059,7 @@
 },
 {
 "f": "Was ist die Forschungsstation?",
-"k": "forschung forschungsstation forschungspunkte labor entdeckung",
+"k": "forschung forschungsstation forschungspunkte labor entdeckung forschen forschung geht funktioniert",
 "a": "Alle sammeln zusammen Punkte und entdecken Neues. Nerds an die Macht! 🔬",
 "z": [
 "forsch"
@@ -1306,22 +1306,22 @@
 {
 "f": "Was machst du so?",
 "k": "machst gerade hobby hobbys cappy lieblingsessen isst",
-"a": "Im warmen Wasser sitzen, Mandarinen balancieren, deine Fragen beantworten. Läuft bei mir."
+"a": "Im warmen Wasser sitzen, Mandarinen balancieren, deine Fragen beantworten. Läuft bei mir.~Gerade rede ich mit dir. Highlight des Tages!~Atmen. Blinzeln. Mandarine balancieren. Voll der Stress."
 },
 {
 "f": "Magst du mich?",
 "k": "magst liebe lieb liebst freund heiraten beste",
-"a": "Klar, du bist mein Lieblingsmensch. (Sag ich allen. 🤫)"
+"a": "Klar, du bist mein Lieblingsmensch. (Sag ich allen. 🤫)~Frag nicht so, natürlich! 🧡~Du bist auf Platz 1. Vor der Mandarine! 🍊"
 },
 {
 "f": "Erzähl einen Witz",
 "k": "witz lustig joke lachen",
-"a": "Was macht ein Fisch im Matheunterricht? Er angelt sich eine Eins. 🥁 Ich hör schon auf."
+"a": "Was macht ein Fisch im Matheunterricht? Er angelt sich eine Eins. 🥁 Ich hör schon auf.~Warum können Muscheln so schlecht teilen? Die machen immer dicht. 🐚~Was liegt am Strand und redet undeutlich? Eine Nuschel. 🥁~Was macht ein Clown im Büro? Faxen. Frag nicht, was ein Fax ist.~Wie nennt man einen Hai, der gern liest? Hai-Lights. 📚~Treffen sich zwei Magneten. Sagt der eine: Was soll ich heute bloß anziehen?~Was ist orange und wandert gern? Eine Wanderine. 🍊~Welcher Fisch kann nicht schwimmen? Der auf der Pizza. 🍕"
 },
 {
 "f": "6 7",
 "k": "67 six seven sixseven",
-"a": "Six seveeen. 🤷 Können wir jetzt über Taler reden?",
+"a": "Six seveeen. 🤷 Können wir jetzt über Taler reden?~Six seveeen, die Zweite. 🤷~Du hörst nicht auf, oder? 6 7. 😂",
 "z": [
 "konto"
 ]
@@ -1329,22 +1329,22 @@
 {
 "f": "Bist du dumm?",
 "k": "dumm blöd doof schlecht hässlich nervst idiot opfer",
-"a": "Aua. Ich hab Gefühle und eine Mandarine. 🥲 Frag nochmal anders, ich geb mir Mühe."
+"a": "Aua. Ich hab Gefühle und eine Mandarine. 🥲 Frag nochmal anders, ich geb mir Mühe.~Ich bin nicht dumm, ich bin entspannt. Großer Unterschied. 😌~Wow. Das sag ich meiner Mandarine. 🍊"
 },
 {
 "f": "Hallo!",
 "k": "hallo was geht gehts hi hey moin servus guten huhu yo jo wassup na digga bro",
-"a": "Yo! 👋 Was geht? Frag mich was übers Spiel."
+"a": "Yo! 👋 Was geht? Frag mich was übers Spiel.~Na, da bist du ja! 🧡 Worum gehts?~Hey hey! Schieß los.~Schon wieder hallo! 😄 Ich freu mich trotzdem."
 },
 {
 "f": "Danke!",
 "k": "danke dankeschön super toll cool nice korrekt ehre geil",
-"a": "Immer gern. Ehre! 🍊"
+"a": "Immer gern. Ehre! 🍊~Kein Ding! 🧡~Für dich doch immer.~Bitte bitte! Bist ein guter Mensch.~Gerne! Noch was auf dem Herzen?"
 },
 {
 "f": "Tschüss!",
 "k": "tschüss tschau ciao bye bis später gute nacht",
-"a": "Hau rein! Und vergiss den Login-Bonus morgen nicht. 👋"
+"a": "Hau rein! Und vergiss den Login-Bonus morgen nicht. 👋~Bis bald! Ich halt das Wasser warm. 🛁~Ciao Kakao! 👋~Mach’s gut, komm bald wieder! 🧡"
 },
 {
 "f": "Kann ich fliegen?",
@@ -1415,7 +1415,7 @@
 {
 "f": "Mir ist langweilig",
 "k": "langweilig langeweile bored nichts tun",
-"a": "Runde Golden Pearl? Ich feuer dich an! 🎉",
+"a": "Runde Golden Pearl? Ich feuer dich an! 🎉~Wetten, du schaffst die schwere Runde nicht? 😏~Klopf bei irgendwem an und lauf weg. Hab ich nie gesagt.",
 "z": [
 "nav:gpearl",
 "los"
@@ -1701,7 +1701,7 @@
 {
 "f": "Welche Haustiere gibt es?",
 "k": "welche haustiere tiere arten gibt auswahl",
-"a": "Katzen, Hunde, Pinguine, Ponys, Hasen und natürlich die Könige: Capybaras.",
+"a": "Hunde, Katzen, Hasen, Ponys, Ferkel, Pinguine, Robben, Schildkröten und natürlich die Könige: Capybaras. 👑",
 "z": [
 "nav:tierheim"
 ]
@@ -1899,7 +1899,7 @@
 {
 "f": "Wie geht es dir?",
 "k": "gehts dir geht cappy wie",
-"a": "Warmes Wasser, Mandarine sitzt. Könnte nicht besser sein. Und dir?"
+"a": "Warmes Wasser, Mandarine sitzt. Könnte nicht besser sein. Und dir?~Immer noch top! Capybaras haben keine schlechten Tage.~Super, jetzt wo du da bist. 🧡~Bisschen schrumpelig vom Baden, sonst eins a. 🛁"
 },
 {
 "f": "Mir geht es gut",
@@ -1909,7 +1909,7 @@
 {
 "f": "Gute Nacht",
 "k": "gute nacht schlafen müde schlaf bett",
-"a": "Schlaf gut! Ich pass auf deine Hütte auf. 🌙"
+"a": "Schlaf gut! Ich pass auf deine Hütte auf. 🌙~Träum was Schönes, am besten von Capybaras. 😴"
 },
 {
 "f": "Guten Morgen",
@@ -1942,16 +1942,1561 @@
 {
 "f": "Ja",
 "k": "ja jap jo klar yes okay ok",
-"a": "Nice! Frag einfach weiter."
+"a": "Nice! Frag einfach weiter.~Perfekt. Und jetzt?~Dachte ich mir. 😄 Was noch?~Läuft! Nächste Frage?"
 },
 {
 "f": "Nein",
 "k": "nein ne nö nope no",
-"a": "Auch okay. Ich bin hier, falls was ist."
+"a": "Auch okay. Ich bin hier, falls was ist.~Alles klar, kein Stress.~Okay, dann halt nicht. 😄~Verstanden. Sag Bescheid, wenn du was brauchst."
 },
 {
 "f": "Haha",
 "k": "haha hahaha lol lmao xd hihi",
-"a": "Ich weiß, ich bin witzig. 😌"
+"a": "Ich weiß, ich bin witzig. 😌~Hihi, freut mich! 😄~Schön, dass du lachst. Meine Mandarine wackelt auch schon. 🍊~Ich bin hier auch nur für die Lacher. 😎"
+},
+{
+"f": "Wie spiele ich Perlentaucher?",
+"k": "perlentaucher taucher tauchen spiel steuerung anleitung",
+"a": "Halten = hoch, loslassen = sinken. Perlen einsammeln, Quallen und Felsen aus dem Weg gehen. 🫧",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wie spiele ich Kokos-Turm?",
+"k": "kokos turm stapeln block spiel anleitung",
+"a": "Tippen, wenn der Block genau drüber ist. Je genauer, desto höher kommst du. 🥥",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wie spiele ich Muschel-Memory?",
+"k": "memory paare karten merken spiel anleitung",
+"a": "Alle 8 Paare finden, so schnell es geht. Mein Rekord? Vergessen. 🐚",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wie spiele ich Muschel-Speer?",
+"k": "speer werfen schleuder zielen spiel anleitung",
+"a": "Ziehen, zielen, loslassen. Bei Gleichstand gewinnt die schnellere Zeit. 🎯",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Was ist der Nacht-Tauchgang?",
+"k": "nacht tauchgang schwer dunkel licht",
+"a": "Perlentaucher im Dunkeln, nur mit Lichtkegel. Gruselig, aber geil. 🔦",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Was ist der Sturm-Turm?",
+"k": "sturm turm schwankt schwer wackelt",
+"a": "Kokos-Turm, nur dass der Turm schwankt. Mir wird schon beim Zugucken schlecht. 🌪️",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Was ist der Seeigel-Alarm?",
+"k": "seeigel alarm speer schwer punkte weg",
+"a": "Muschel-Speer mit Seeigel neben dem Ziel. Triffst du ihn, sind 25 Punkte weg. Autsch.",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Was ist Tausch-Memory?",
+"k": "tausch memory karten tauschen schwer",
+"a": "Memory, bei dem zwischendurch Karten die Plätze tauschen. Pure Bosheit. 😈",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wie komme ich auf die Wall of Fame?",
+"k": "wall fame komme drauf rekord bestenliste schwer",
+"a": "Hol dir in einer schweren Runde ein Top-Ergebnis. Dann hängst du da, für alle sichtbar. 👑",
+"z": [
+"nav:hof"
+]
+},
+{
+"f": "Wie lange geht eine schwere Runde?",
+"k": "schwere runde lange dauert wechsel mitternacht täglich",
+"a": "Immer einen Tag. Um 0 Uhr kommt das nächste Spiel dran.",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wann werden die Minispiel-Preise verteilt?",
+"k": "preise minispiele wochenpreis sieger sonntag verteilt abgerechnet",
+"a": "Sonntags um 20 Uhr: 30, 20 und 10 Taler für die Top 3 in jedem Spiel. 🏆",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Kosten die Minispiele etwas?",
+"k": "minispiele kosten einsatz kostenlos golden pearl gratis",
+"a": "Null. Spiel, bis dir der Daumen abfällt.",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wo ist das Minispiel?",
+"k": "minispiele minigames games spiele wo zocken",
+"a": "Alle Minispiele sind im Golden Pearl auf Kokos-Küste. 💎",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Was bringt mir ein Duell?",
+"k": "duell bringt gewinnen erfolg freund herausfordern",
+"a": "Angeberrechte. Und fürs erste gewonnene Duell den Erfolg „Duellant“. 😎",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Wie adoptiere ich ein Tier?",
+"k": "adoptieren adoption tierheim kaufen haustier wie",
+"a": "Ins Tierheim laufen, Tier aussuchen, liebhaben. Es läuft dir dann hinterher. 🐾",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Was kostet ein Haustier?",
+"k": "haustier tier kostet preis hund katze taler teuer",
+"a": "Ab 100 Taler. Die ganz seltenen gehen bis 1.800.",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Was bringt mir ein Haustier?",
+"k": "haustier bringt vorteil tier nutzen buddelt findet",
+"a": "Es buddelt beim Laufen Taler aus, bis zu 3-mal am Tag je 1. Antippen nicht vergessen! 🐕",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Mein Haustier buddelt",
+"k": "haustier buddelt schnüffelt graben sand tier findet",
+"a": "Da liegt ein Taler! Schnell antippen, bevor er weg ist. 💰"
+},
+{
+"f": "Warum findet mein Tier nichts?",
+"k": "haustier findet nichts buddelt nicht tier",
+"a": "Höchstens 3 Funde am Tag und dazwischen ein paar Minuten Pause. Lauf einfach weiter.",
+"z": [
+"los"
+]
+},
+{
+"f": "Welche Hunde gibt es?",
+"k": "welche hunde hunderassen rassen labrador mops corgi husky",
+"a": "Zum Beispiel Labrador, Dackel, Mops, Corgi, Husky und Shiba Inu. Alles sehr gute Jungs. 🐶",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Welche Katzen gibt es?",
+"k": "welche katzen katzenrassen siam bengal perser",
+"a": "Zum Beispiel Tigerkatze, Siam, Bengal, Maine Coon und Perser. Alle ignorieren dich gleich gut. 🐱",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Gibt es ein Einhorn?",
+"k": "einhorn pony pferd reiten glitzer",
+"a": "Jap, im Tierheim, 1.800 Taler. Reiten geht nicht, bewundern schon. 🦄",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Gibt es Schildkröten als Haustier?",
+"k": "schildkröte haustier adoptieren tierheim",
+"a": "Ja! Die sind langsam, aber treu. 🐢",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Gibt es Drachen als Haustier?",
+"k": "drache drachen dino löwe tiger haustier affe",
+"a": "Leider nein. Aber Capybaras! Das ist quasi besser. 😌",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Kann ich mein Haustier zurückgeben?",
+"k": "haustier zurückgeben verkaufen abgeben loswerden tier",
+"a": "Zurückgeben? Das arme Tier! 🥺 Mach es im Inventar einfach aus, dann ruht es sich aus.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Gibt es jeden Tag andere Tiere?",
+"k": "tierheim täglich angebot andere tiere wechsel neu",
+"a": "Jap, das Angebot im Tierheim wechselt. Traumtier nicht da? Morgen nochmal gucken.",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Gibt es Kleider?",
+"k": "kleid kleider rock röcke mode klamotten",
+"a": "Ja, ganz neu bei Coast & Cotton: Kleider, Röcke und Pullover. Slay. 💃",
+"z": [
+"nav:coast"
+]
+},
+{
+"f": "Gibt es Pullover?",
+"k": "pullover hoodie pulli warm oberteil winter",
+"a": "Klar, bei Coast & Cotton unter „Oberteile“. Kuschelig! 🧶",
+"z": [
+"nav:coast"
+]
+},
+{
+"f": "Gibt es Schuhe?",
+"k": "schuhe sneaker stiefel sandalen kaufen",
+"a": "Bei Coast & Cotton im Reiter „Schuhe“. Sand bleibt trotzdem drin.",
+"z": [
+"nav:coast"
+]
+},
+{
+"f": "Kann ich Klamotten nach Farbe suchen?",
+"k": "farbe filter klamotten farbfilter suchen rosa schwarz blau",
+"a": "Jap, bei Coast & Cotton gibts oben Farbfilter. Alles in Schwarz? Versteh ich.",
+"z": [
+"nav:coast"
+]
+},
+{
+"f": "Kann ich Klamotten anprobieren?",
+"k": "anprobieren klamotten probieren vorschau testen outfit",
+"a": "Tipp ein Teil an, dann siehst du es an dir. Ganz ohne Umkleide-Drama.",
+"z": [
+"nav:coast"
+]
+},
+{
+"f": "Warum sehe ich meine Hose nicht?",
+"k": "hose weg unterteil kleid verdeckt sehe nicht",
+"a": "Trägst du ein Kleid? Das liegt drüber. Zieh das Unterteil neu an, dann geht das Kleid aus.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Wie ziehe ich etwas an?",
+"k": "anziehen ausziehen outfit klamotten tragen anlegen ablegen ausrüsten",
+"a": "Ab ins Inventar, Teil antippen, anlegen. Fertig ist der Fit.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Kann ich eine Brille tragen?",
+"k": "brille sonnenbrille tragen kaufen",
+"a": "Klar, Brillen gibts im Muschel-Shop ab 45 Taler. Sonne optional. 😎",
+"z": [
+"shop"
+]
+},
+{
+"f": "Kann ich eine Mütze tragen?",
+"k": "mütze hut kappe krone cap kopf",
+"a": "Im Muschel-Shop liegen jeden Tag andere Sachen für den Kopf. Meine Mandarine ist unverkäuflich.",
+"z": [
+"shop"
+]
+},
+{
+"f": "Was kostet eine Frisur?",
+"k": "frisur kostet preis friseur haare teuer",
+"a": "Ab 25 Taler bei Föhn & Flut. Billiger als in echt. ✂️",
+"z": [
+"nav:friseur"
+]
+},
+{
+"f": "Kann ich meine Haarfarbe ändern?",
+"k": "haarfarbe haare färben blond rot braun schwarz bunt",
+"a": "Ja, bei Föhn & Flut eine Frisur in deiner Farbe aussuchen. 💇",
+"z": [
+"nav:friseur"
+]
+},
+{
+"f": "Bleibt meine alte Frisur?",
+"k": "alte frisur behalten zurück wechseln verloren",
+"a": "Gekauft ist gekauft, die findest du im Inventar wieder. Kein Bad-Hair-Day für immer.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Mir gefällt mein Avatar nicht",
+"k": "avatar hässlich gefällt nicht figur aussehen ändern",
+"a": "Glow-up-Plan:"
+},
+{
+"f": "1. Hautfarbe im Muschelpass",
+"k": "",
+"a": ""
+},
+{
+"f": "2. Haare bei Föhn & Flut",
+"k": "",
+"a": ""
+},
+{
+"f": "3. Klamotten bei Coast & Cotton",
+"k": "haut,nav:friseur,nav:coast",
+"a": ""
+},
+{
+"f": "Kann ich mein Geschlecht ändern?",
+"k": "geschlecht mann frau junge mädchen figur",
+"a": "Musst du nicht: Jeder kann alles tragen, Haare und Klamotten wie du willst. 🧡",
+"z": [
+"nav:friseur",
+"nav:coast"
+]
+},
+{
+"f": "Was kostet ein Moped?",
+"k": "moped kostet preis roller motorrad kaufen",
+"a": "Mopeds gibts ab 120 Taler im Muschel-Shop, wenn gerade eins im Angebot ist. 🛵",
+"z": [
+"shop"
+]
+},
+{
+"f": "Wo finde ich ein Moped?",
+"k": "moped finden kaufen nicht im shop",
+"a": "Im Muschel-Shop. Der wechselt täglich, also immer mal reingucken.",
+"z": [
+"shop"
+]
+},
+{
+"f": "Gibt es Skateboards?",
+"k": "skateboard skaten board kaufen",
+"a": "Ja, ab 45 Taler im Muschel-Shop. Kickflip auf eigene Gefahr. 🛹",
+"z": [
+"shop"
+]
+},
+{
+"f": "Gilt Tuning für alle Fahrzeuge?",
+"k": "tuning alle fahrzeuge gilt jedes einzeln",
+"a": "Nein, getunt wird immer das Fahrzeug, das du dir aussuchst. Dafür für immer.",
+"z": [
+"nav:werkstatt"
+]
+},
+{
+"f": "Sieht man das Tuning?",
+"k": "tuning sehen aussehen optisch verändert",
+"a": "Nö, sieht aus wie vorher. Merken tun es die anderen erst, wenn du weg bist. 💨",
+"z": [
+"nav:werkstatt"
+]
+},
+{
+"f": "Kann ich mit dem Fahrzeug auf die Fähre?",
+"k": "fahrzeug fähre moped mitnehmen insel",
+"a": "Klar, dein Fahrzeug hast du auf jeder Insel dabei.",
+"z": [
+"nav:steg_haupt"
+]
+},
+{
+"f": "Wer steht auf dem Schild „Wir suchen dich“?",
+"k": "wir suchen dich schild job stelle laden",
+"a": "Da ist ein Job frei! Schild antippen, dann siehst du alle freien Stellen. 👀",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Welche Jobs sind frei?",
+"k": "welche jobs frei offen stellen gesucht gerade",
+"a": "Die aktuellen freien Stellen stehen immer auf der Berufe-Seite. Ich hab leider schon einen.",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Wie viel verdient man mit einem Job?",
+"k": "job verdienen gehalt lohn viel taler beruf",
+"a": "2 bis 4 Taler extra an jedem Tag, an dem du dich einloggst. Leichtester Job der Welt.",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Wie funktioniert der Mitarbeiter-Rabatt?",
+"k": "mitarbeiter rabatt prozent eigener laden job",
+"a": "Du arbeitest in einem Laden mit Sachen zum Kaufen? Dann zahlst du dort 10 % weniger, außer bei reduzierten Sachen.",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Kann ich kündigen?",
+"k": "kündigen job aufhören wechseln beruf",
+"a": "Schreib @muscheltal auf TikTok. Kein Drama, passiert den Besten.",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Kann ich einen eigenen Laden haben?",
+"k": "eigener laden geschäft eröffnen café besitzen",
+"a": "Schreib deine Idee unter ein Video von @muscheltal. Wer weiß, vielleicht wird gebaut! 🏗️"
+},
+{
+"f": "Muss ich arbeiten?",
+"k": "muss arbeiten job pflicht schicht",
+"a": "Nö. Mit Job einfach einloggen, der Rest läuft von allein.",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Wer arbeitet im Laden?",
+"k": "wer arbeitet laden mitarbeiter team leitung chef",
+"a": "Alle Teams stehen auf der Berufe-Seite. Bei Aufgaben im Laden triffst du sie manchmal auch. 👋",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Was mache ich beim Tierheim?",
+"k": "tierheim pfotenkuss was besuchen",
+"a": "Tiere adoptieren, ab 100 Taler. Achtung, Niedlichkeits-Überdosis.",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Was mache ich in der Werkstatt?",
+"k": "werkstatt was machen besuchen",
+"a": "Fahrzeug tunen: 99 Taler, für immer 50 % schneller. 🔧",
+"z": [
+"nav:werkstatt"
+]
+},
+{
+"f": "Was mache ich in der Bäckerei?",
+"k": "bäckerei was machen besuchen ofen brot",
+"a": "Im Hof steht ein Ofen: kostenlos backen, später verkaufen. Duft gratis. 🥐",
+"z": [
+"nav:backen"
+]
+},
+{
+"f": "Was mache ich beim Meerkauf?",
+"k": "meerkauf supermarkt einkaufen machen",
+"a": "Köder, Tickets, Serien-Retter und mehr shoppen. Pfandautomat hab ich nicht gefunden.",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Was ist der Muschelplatz?",
+"k": "muschelplatz platz palast davor markt",
+"a": "Der große Platz vor dem Palast. Markt, Konzert, Quiz: Da ist immer was los.",
+"z": [
+"nav:palast"
+]
+},
+{
+"f": "Was ist die Dachterrasse?",
+"k": "dachterrasse dach aussicht sunken pearl oben",
+"a": "Oben auf Sunken Pearl, mit krassem Ausblick. Bringt auch einen Sticker.",
+"z": [
+"nav:sunkenpearl"
+]
+},
+{
+"f": "Wer darf in Sunken Pearl rein?",
+"k": "sunken pearl rein darf bewohner eingang",
+"a": "Nur wer hier wohnt. Also du, sobald du eingezogen bist. 🔑",
+"z": [
+"nav:sunkenpearl"
+]
+},
+{
+"f": "Was ist der Kiosk Kunterbunt?",
+"k": "kiosk kunterbunt eis süßes",
+"a": "Kiosk auf der Haupt-Insel. Eis geht immer. 🍦",
+"z": [
+"nav:kiosk"
+]
+},
+{
+"f": "Wo gibt es Pizza?",
+"k": "pizza porto essen hunger pizzeria italiener",
+"a": "Bei Porto Pizza. Ananas ist hier erlaubt, wir sind auf einer Insel. 🍕",
+"z": [
+"nav:pizza"
+]
+},
+{
+"f": "Wo gibt es Döner?",
+"k": "döner dönerbude essen hunger alles",
+"a": "An der Dönerbude. Mit alles, versteht sich. 🥙",
+"z": [
+"nav:doener"
+]
+},
+{
+"f": "Wo gibt es Bubble Tea?",
+"k": "bubble tea boba beach trinken",
+"a": "Bei Boba Beach. Blubb. 🧋",
+"z": [
+"nav:boba"
+]
+},
+{
+"f": "Wo gibt es Matcha?",
+"k": "matcha café grün trinken latte",
+"a": "Im Matcha Café auf Kokos-Küste. Sehr ästhetisch. 🍵",
+"z": [
+"nav:matcha"
+]
+},
+{
+"f": "Wo gibt es Eis?",
+"k": "eis eisdiele kugel kiosk",
+"a": "Am Kiosk Kunterbunt. Schmilzt nicht, ist ja ein Spiel. 🍦",
+"z": [
+"nav:kiosk"
+]
+},
+{
+"f": "Wo gibt es Açaí?",
+"k": "acai bowl stand beere",
+"a": "Am Açaí-Stand auf der Haupt-Insel. Lila und lecker. 🫐",
+"z": [
+"nav:acai"
+]
+},
+{
+"f": "Wo kann ich baden?",
+"k": "baden schwimmbad freibad pool rutsche whirlpool",
+"a": "Im Kokos-Bad auf Kokos-Küste, mit Rutsche. Mein Stammplatz! 🏊",
+"z": [
+"nav:kokosbad"
+]
+},
+{
+"f": "Wo ist das Gym?",
+"k": "gym fitness trainieren sport muskeln",
+"a": "In der Bizeps-Bucht. Leg-Day nicht vergessen. 💪",
+"z": [
+"nav:gym"
+]
+},
+{
+"f": "Wo ist der Club?",
+"k": "club disco feiern party tanzen kokos",
+"a": "Das KOK(O)S auf Kokos-Küste, Club-Nacht ist freitags 22–2 Uhr. 🪩",
+"z": [
+"nav:kokos"
+]
+},
+{
+"f": "Wo ist der Supermarkt?",
+"k": "supermarkt einkaufen laden lebensmittel",
+"a": "Heißt hier Meerkauf und hat immer offen. 🛒",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Wo ist das Tierheim?",
+"k": "tierheim wo hunde katzen tiere",
+"a": "Auf der Haupt-Insel. Taschentücher mitnehmen, zu süß. 🐾",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Wo ist die Eisbahn?",
+"k": "eisbahn schlittschuh eislaufen winter",
+"a": "Auf dem Winter-Herz, offen bis 23. Januar. Hinfallen gehört dazu. ⛸️",
+"z": [
+"nav:winterherz"
+],
+"w": 1
+},
+{
+"f": "Kann ich rodeln?",
+"k": "rodeln schlitten rodelhügel schnee",
+"a": "Jap, auf dem Winter-Herz. Huiii! 🛷",
+"z": [
+"nav:winterherz"
+],
+"w": 1
+},
+{
+"f": "Kann ich Karussell fahren?",
+"k": "karussell fahren winter",
+"a": "Ja, auf dem Winter-Herz. Mir wird da immer schwindelig. 🎠",
+"z": [
+"nav:winterherz"
+],
+"w": 1
+},
+{
+"f": "Wo ist das Weihnachtsgeschenk?",
+"k": "weihnachtsgeschenk geschenk baum winter herz täglich",
+"a": "Auf dem Winter-Herz unterm Baum, jeden Tag eins. Einfach davorstellen. 🎁",
+"z": [
+"nav:winterherz"
+],
+"w": 1
+},
+{
+"f": "Wann schließt das Winter-Herz?",
+"k": "winter herz schließt ende lange offen januar",
+"a": "Am 23. Januar ist Schluss. Dann ist mir auch wieder warm.",
+"z": [
+"nav:winterherz"
+],
+"w": 1
+},
+{
+"f": "Wie oft kann ich den Baum gießen?",
+"k": "baum gießen oft weltenbaum täglich wann wieder",
+"a": "Einmal am Tag, 4 Taler. Um 0 Uhr hat er wieder Durst. 🌳",
+"z": [
+"nav:weltenbaum"
+]
+},
+{
+"f": "Was passiert, wenn der Weltenbaum wächst?",
+"k": "weltenbaum wächst groß stufe passiert",
+"a": "Er wird Stufe für Stufe größer, je mehr alle gießen. Teamwork! 🌱",
+"z": [
+"nav:weltenbaum"
+]
+},
+{
+"f": "Wie viele Taler bringt ein Fisch?",
+"k": "fisch taler bringt wert angeln verdienen",
+"a": "Angeln füllt vor allem dein Album und zählt für Events. Mit der Reuse gibts fest 1 Taler dazu.",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Wie viele Fische gibt es?",
+"k": "viele fische arten album fischarten",
+"a": "Dein Fisch-Album zeigt dir jede Lücke. Alle zu haben ist echt eine Ansage. 🎣",
+"z": [
+"konto"
+]
+},
+{
+"f": "Wann fange ich Regen-Fische?",
+"k": "regen fische wetterfische fangen",
+"a": "Wenn es regnet, logisch. Dann beißen sie sogar 3-mal öfter. ☔",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Wie benutze ich Köder?",
+"k": "köder benutzen einsetzen premium riesen angeln",
+"a": "Kaufen, dann beim Angeln auswählen. Der Fisch merkt nix. 🤫",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Wie viele Köder kann ich kaufen?",
+"k": "köder viele kaufen limit tag",
+"a": "3 pro Sorte am Tag. Um 0 Uhr ist das Regal wieder voll.",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Wie benutze ich die Reuse?",
+"k": "reuse benutzen auslegen einholen abholen",
+"a": "Am Angelsteg auslegen, 8 Stunden chillen, am selben Steg wieder einholen.",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Kann ich mehrere Reusen haben?",
+"k": "mehrere reusen zwei steg gleichzeitig",
+"a": "Eine je Steg, jede kostet einmal 99 Taler.",
+"z": [
+"nav:angeln"
+]
+},
+{
+"f": "Geht mein Kuchen kaputt?",
+"k": "kuchen verbrennt kaputt ofen gebäck schlecht",
+"a": "Nö, bei uns verbrennt nix. Der wartet brav auf dich.",
+"z": [
+"nav:backen"
+]
+},
+{
+"f": "Kann ich zwei Sachen gleichzeitig backen?",
+"k": "zwei gleichzeitig backen ofen mehrere",
+"a": "Nope, eins nach dem anderen. Ist ein kleiner Ofen.",
+"z": [
+"nav:backen"
+]
+},
+{
+"f": "Was lohnt sich beim Backen am meisten?",
+"k": "backen lohnt meisten torte verkaufen taler gebäck",
+"a": "Torte: 8 Stunden, 10 Taler auf dem Markt. Über Nacht backen lassen! 🎂",
+"z": [
+"nav:backen"
+]
+},
+{
+"f": "Kann ich mein Gebäck essen?",
+"k": "gebäck essen vernaschen muffin futtern",
+"a": "Klar, im Inventar unter „Gebäck“. Beim ersten Mal gibts sogar einen Erfolg.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Was ist das Keksregal?",
+"k": "keksregal platz vorrat mehr gebäck",
+"a": "Einmal 40 Taler, dafür für immer 4 statt 3 Plätze für Gebäck. 🍪",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Was ist das Angebot der Woche?",
+"k": "angebot woche meerkauf reduziert günstiger",
+"a": "Jede Woche ist im Meerkauf etwas billiger. Schnäppchen-Alarm! 🏷️",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Was kostet die Fähre?",
+"k": "fähre kostet preis fahrt taler",
+"a": "2 Taler. Nach Hause fährst du kostenlos. ⛴️",
+"z": [
+"nav:steg_haupt"
+]
+},
+{
+"f": "Ich hänge auf einer Insel fest",
+"k": "hänge fest insel gestrandet zurück heim keine taler fähre",
+"a": "Keine Panik: Die Fahrt zu deiner Heimat-Insel ist immer kostenlos. ⛴️"
+},
+{
+"f": "Wie öffne ich das Paket?",
+"k": "paket öffnen hütte geschenk tippen",
+"a": "Zu deiner Hütte laufen und das Paket antippen. Auspacken macht eh am meisten Spaß. 📦"
+},
+{
+"f": "Mein Paket ist weg",
+"k": "paket weg verschwunden hütte geschenk nicht da",
+"a": "Pro Tag gibts eins. Schon ausgepackt? Dann steht morgen ein neues da."
+},
+{
+"f": "Was ist der Treue-Bonus?",
+"k": "treue bonus woche serie extra",
+"a": "Pro voller Woche am Stück gibts beim Login +1 Taler am Tag extra, bis zu +5. Dranbleiben lohnt sich! 🔥",
+"z": [
+"konto"
+]
+},
+{
+"f": "Was passiert nach Tag 7?",
+"k": "tag 7 sieben danach login bonus neu serie",
+"a": "Dann gehts wieder bei Tag 1 los, aber mit Treue-Bonus obendrauf.",
+"z": [
+"konto"
+]
+},
+{
+"f": "Was ist die Freundschafts-Serie?",
+"k": "freundschafts serie freunde tage nachbarn zusammen",
+"a": "Zählt, wie viele Tage am Stück du und deine Nachbarn eingeloggt wart. Ab 7 Tagen gibts einen Erfolg. 🫶"
+},
+{
+"f": "Was bekomme ich für eingeladene Freunde?",
+"k": "eingeladene freunde bekomme belohnung einladen taler starthilfe",
+"a": "20 Taler für jeden von euch. Dazu Erfolge wie „Inselbotschafter“, und nochmal welche, wenn dein Freund loslegt. 💌",
+"z": [
+"einladen"
+]
+},
+{
+"f": "Wie viele Freunde kann ich einladen?",
+"k": "viele freunde einladen limit maximal",
+"a": "So viele du willst. Je mehr, desto lauter die Insel. 🎉",
+"z": [
+"einladen"
+]
+},
+{
+"f": "Mein Freund ist noch nicht da",
+"k": "freund noch nicht da eingeladen wartet hütte freundin meine nicht",
+"a": "Er muss @muscheltal folgen, dann ist die Hütte meistens am nächsten Tag da. Danach Namen verknüpfen.",
+"z": [
+"einladen"
+]
+},
+{
+"f": "Kann ich neben meinem Freund wohnen?",
+"k": "neben freund wohnen nachbar zusammen beste freundin",
+"a": "Ja! Markier ihn unter einem @muscheltal-Video und schreib „Nachbarn“ dazu."
+},
+{
+"f": "Wie viele Taler kann ich verschenken?",
+"k": "viele taler verschenken limit schenken",
+"a": "Einmal am Tag 1, 5 oder 10. Mehr Herz als Geld. 🧡"
+},
+{
+"f": "Zählen geschenkte Taler für die Rangliste?",
+"k": "geschenkte taler rangliste zählen geschenk",
+"a": "Nö, nur selbst erspielte. Fair ist fair.",
+"z": [
+"rang"
+]
+},
+{
+"f": "Verliere ich Plätze, wenn ich Taler ausgebe?",
+"k": "ausgeben rangliste plätze verlieren shop kaufen",
+"a": "Nope, shoppen kostet keinen Platz. Gönn dir!",
+"z": [
+"rang"
+]
+},
+{
+"f": "Wie komme ich auf Platz 1?",
+"k": "platz eins 1 erster rangliste nummer gewinnen",
+"a": "Jeden Tag Bonus, Aufgaben, Taler sammeln und dranbleiben. Und dann den Thron verteidigen. 👑",
+"z": [
+"rang"
+]
+},
+{
+"f": "Was ist die LIVE-Rangliste?",
+"k": "live rangliste tiktok punkte",
+"a": "Die zeigt, wer im TikTok-LIVE von @muscheltal richtig abräumt. Eigene Liste, eigener Ruhm.",
+"z": [
+"rang"
+]
+},
+{
+"f": "Bekomme ich etwas für die Rangliste?",
+"k": "rangliste belohnung preis bekomme platz gewinn",
+"a": "Vor allem Ehre. Im Golden Pearl gibts für die Top 3 jede Woche echte Taler. Also echte Muschel-Taler.",
+"z": [
+"rang",
+"nav:gpearl"
+]
+},
+{
+"f": "Was ist die Möwe mit dem Taler?",
+"k": "möwe taler geklaut klaut dieb vogel",
+"a": "Kleine Diebin! Antippen, dann rückt sie den Taler wieder raus. 🐦",
+"z": [
+"los"
+]
+},
+{
+"f": "Was mache ich beim Papagei?",
+"k": "papagei dach frech antippen vogel",
+"a": "3-mal antippen, er fliegt von Dach zu Dach. Nerven aus Stahl nötig. 🦜",
+"z": [
+"los"
+]
+},
+{
+"f": "Was mache ich beim Otter?",
+"k": "otter muschel knacken besuch",
+"a": "3-mal tippen und ihm beim Muschelknacken helfen. Starkes Team! 🦦",
+"z": [
+"los"
+]
+},
+{
+"f": "Was mache ich beim Heißluftballon?",
+"k": "heißluftballon ballon päckchen abwurf",
+"a": "Er wirft ein Päckchen ab. Hinrennen und einsacken! 🎈",
+"z": [
+"los"
+]
+},
+{
+"f": "Was mache ich bei den Leuchtquallen?",
+"k": "leuchtquallen quallen leuchten nachts tippen",
+"a": "3 Quallen antippen, während sie leuchten. Gibts nur nachts. 🪼",
+"z": [
+"los"
+]
+},
+{
+"f": "Was mache ich bei den Glühwürmchen?",
+"k": "glühwürmchen lagerfeuer nachts muschel form",
+"a": "Genau dann tippen, wenn sie eine Muschel formen. Nur nachts am Lagerfeuer. ✨",
+"z": [
+"nav:feuer"
+]
+},
+{
+"f": "Was ist das Capybara-Picknick?",
+"k": "capybara picknick strand füttern capybaras",
+"a": "Meine Familie am Strand der Haupt-Insel! 🧡 Hinlaufen und alle drei füttern.",
+"z": [
+"los"
+]
+},
+{
+"f": "Wo sehe ich Delfine?",
+"k": "delfine delfin meer sehen springen",
+"a": "Die tauchen mal vor der Küste auf. Im Navi unter „Gerade los“ siehst du, wenn sie da sind. 🐬",
+"z": [
+"los"
+]
+},
+{
+"f": "Wo sehe ich den Wal?",
+"k": "wal wale walfisch sehen wann",
+"a": "Der schaut öfter mal vor den Inseln vorbei. Steht dann im Navi unter „Gerade los“. 🐋",
+"z": [
+"los"
+]
+},
+{
+"f": "Was mache ich mit der Babyschildkröte?",
+"k": "babyschildkröte schildkröte strand begleiten meer retten",
+"a": "Begleite sie vom Strand bis ins Wasser. Bitte nicht hetzen, sie gibt alles. 🐢",
+"z": [
+"los"
+]
+},
+{
+"f": "Was ist die Regatta?",
+"k": "regatta segelboote boote rennen",
+"a": "Segelboote auf dem Meer! Tipp aufs Boot, das deiner Meinung nach gewinnt. ⛵",
+"z": [
+"los"
+]
+},
+{
+"f": "Was machen die Schmetterlinge?",
+"k": "schmetterlinge schmetterling fangen sonne",
+"a": "Die fliegen, wenn die Sonne scheint. Vorsichtig antippen. 🦋",
+"z": [
+"los"
+]
+},
+{
+"f": "Ein Event ist schon vorbei",
+"k": "event vorbei verpasst wieder nächstes wann",
+"a": "Kein Stress, das nächste kommt garantiert. Natur-Events alle paar Minuten, die großen jede Woche."
+},
+{
+"f": "Wie lange dauert ein Natur-Event?",
+"k": "natur event lange dauert zeit",
+"a": "Gut 2 Minuten. Reicht locker, wenn du nicht trödelst. 🏃",
+"z": [
+"los"
+]
+},
+{
+"f": "Wo sehe ich, was gerade los ist?",
+"k": "gerade los aktuell jetzt events läuft",
+"a": "Beim Erkunden Navi öffnen, ganz oben steht „Gerade los“. Antippen, hinrennen!",
+"z": [
+"los"
+]
+},
+{
+"f": "Wann ist das nächste Event?",
+"k": "nächstes event wann heute abend heute",
+"a": "Guck im Navi unter „Gerade los“ oder frag mich „Welche Events gibt es?“. Dann hast du den ganzen Wochenplan.",
+"z": [
+"los"
+]
+},
+{
+"f": "Was ist das Palast-Fest?",
+"k": "palast fest feier wann palastfest",
+"a": "Die große Sause am Palast. Wann sie steigt, steht in den News. 🎉",
+"z": [
+"news"
+]
+},
+{
+"f": "Wann bekomme ich die Belohnung vom Angel Fieber?",
+"k": "angel fieber belohnung abholen geschafft geschenk",
+"a": "Wenn alle zusammen das Ziel schaffen und du mindestens 1 Fisch gefangen hast. Dann im Event abholen. 🎁",
+"z": [
+"event"
+]
+},
+{
+"f": "Wie lange geht das Angel Fieber?",
+"k": "angel fieber lange ende noch wann",
+"a": "Die Restzeit steht direkt auf der Event-Seite. Angel raus, los!",
+"z": [
+"event"
+]
+},
+{
+"f": "Wie sammle ich Forschungspunkte?",
+"k": "forschungspunkte forschung sammeln punkte",
+"a": "Fast alles zählt: angeln, Sticker, Erfolge, Aufgaben, Fähre, Golden Pearl, erkunden und spenden. 🔬",
+"z": [
+"forsch"
+]
+},
+{
+"f": "Was bringt mir die Forschung?",
+"k": "forschung bringt belohnung entdeckung",
+"a": "Alle schalten zusammen neue Entdeckungen frei. Und du kannst sagen, du bist Forscher. 🤓",
+"z": [
+"forsch"
+]
+},
+{
+"f": "Wie viele Follower fehlen noch?",
+"k": "follower fehlen insel nächste ziel",
+"a": "Der aktuelle Stand steht auf der Startseite. Jeder eingeladene Freund hilft! 🙌",
+"z": [
+"einladen"
+]
+},
+{
+"f": "Wie spende ich für ein Bauprojekt?",
+"k": "spenden bauprojekt bau geben inselkasse",
+"a": "Auf der Bau-Seite Projekt aussuchen und Taler reinwerfen. Danke im Namen aller Capybaras! 🧡",
+"z": [
+"bau"
+]
+},
+{
+"f": "Was ist Möbel & Möwen?",
+"k": "möbel möwen möbelhaus sofa einrichten",
+"a": "Ein Möbelhaus, das gerade gebaut wird. Den Stand siehst du auf der Bau-Seite. 🛋️",
+"z": [
+"bau"
+]
+},
+{
+"f": "Was ist das Insel-Museum?",
+"k": "museum insel bau ausstellung",
+"a": "Ein Bauprojekt auf der Haupt-Insel. Hilf mit Talern, dann wirds schneller fertig. 🏛️",
+"z": [
+"bau"
+]
+},
+{
+"f": "Wie sehe ich die Erfolge von anderen?",
+"k": "erfolge anderen sehen spieler pass",
+"a": "Muschelpass der Person öffnen, da steht alles. Stalken erlaubt. 👀"
+},
+{
+"f": "Wie viele Likes habe ich?",
+"k": "likes habe herz pass viele",
+"a": "Steht am Herz in deinem Muschelpass. ❤️",
+"z": [
+"pass"
+]
+},
+{
+"f": "Wie finde ich den Muschelpass von jemandem?",
+"k": "muschelpass jemandem anderen finden öffnen suchen",
+"a": "Oben den Namen suchen oder die Hütte antippen."
+},
+{
+"f": "Was sieht man auf meinem Muschelpass?",
+"k": "muschelpass sieht steht drauf profil",
+"a": "Name, Hütte, Nummer, Erfolge und dein Style. Also schick machen! ✨",
+"z": [
+"pass"
+]
+},
+{
+"f": "Kann ich meinen Muschelpass verschönern?",
+"k": "muschelpass verschönern hintergrund rahmen design",
+"a": "Klar: Hintergrund, Rahmen, Namensschild und Titel gibts im Muschel-Shop.",
+"z": [
+"shop"
+]
+},
+{
+"f": "Was ist das Sticker-Album?",
+"k": "sticker album sammeln heft",
+"a": "Da kleben alle Orte und Events, bei denen du warst. Fast wie Fußball-Bilder, nur besser. 📒",
+"z": [
+"konto"
+]
+},
+{
+"f": "Bekomme ich Taler für Sticker?",
+"k": "sticker taler bekomme belohnung",
+"a": "Sticker sind zum Sammeln, manche Erfolge hängen aber dran. Und die bringen Taler!",
+"z": [
+"erf"
+]
+},
+{
+"f": "Mein Erfolg kommt nicht",
+"k": "erfolg kommt nicht fehlt nicht bekommen",
+"a": "Seite einmal neu laden. Immer noch nix? Schreib @muscheltal auf TikTok, am besten mit Screenshot.",
+"z": [
+"erf"
+]
+},
+{
+"f": "Wo sehe ich meine Erfolge?",
+"k": "meine erfolge sehen wo liste pass",
+"a": "In deinem Muschelpass. Und alle, die es gibt, auf der Erfolge-Seite.",
+"z": [
+"pass",
+"erf"
+]
+},
+{
+"f": "Bringt jeder Erfolg Taler?",
+"k": "jeder erfolg taler bringt belohnung viel",
+"a": "Fast jeder: zwischen 5 und 25. Ein paar besondere gibts nur für die Ehre.",
+"z": [
+"erf"
+]
+},
+{
+"f": "Gibt es geheime Orte?",
+"k": "geheime orte versteckt secret geheimnis easter egg",
+"a": "Vielleicht. 😏 Vielleicht auch nicht. Schau dich halt gut um!"
+},
+{
+"f": "Was ist hinter der Tür?",
+"k": "geheimtür tür kammer palast geheim",
+"a": "Welche Tür? Ich hab nix gesagt. 😶"
+},
+{
+"f": "Gibt es das Geisterschiff wirklich?",
+"k": "geisterschiff geist schiff nacht spuk",
+"a": "Man erzählt sich so einiges … 👻 Mehr sag ich nicht."
+},
+{
+"f": "Wie finde ich die Schatzkarte?",
+"k": "schatzkarte schatz karte finden schatzsuche",
+"a": "Halt die Augen offen, mehr verrat ich nicht. 🗺️ Tipp: Ohne Schaufel wirds schwierig.",
+"z": [
+"nav:markt"
+]
+},
+{
+"f": "Wo ist meine Schatzkarte?",
+"k": "schatzkarte weg inventar nochmal ansehen meine",
+"a": "Im Inventar, bis du den Schatz gefunden hast.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Mein Bild ist schwarz",
+"k": "schwarz bild bildschirm leer lädt nicht weiß",
+"a": "Seite neu laden, dann Browser updaten. Klappt das nicht: Screenshot an @muscheltal auf TikTok."
+},
+{
+"f": "Die Seite lädt nicht",
+"k": "seite lädt nicht hängt langsam internet",
+"a": "Internet checken, Seite neu laden, fertig. Zur Not kurz einen anderen Browser nehmen."
+},
+{
+"f": "Mein Kauf ist nicht da",
+"k": "kauf nicht da item fehlt gekauft weg",
+"a": "Guck erst ins Inventar und lade einmal neu. Nix da? Schreib @muscheltal auf TikTok.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Ich habe aus Versehen etwas gekauft",
+"k": "versehen falsch gekauft rückgängig umtauschen",
+"a": "Im Inventar kannst du es für 20 % wieder verkaufen. Autsch, ich weiß.",
+"z": [
+"inv"
+]
+},
+{
+"f": "Kann ich meinen Spielstand löschen?",
+"k": "spielstand account daten löschen konto entfernen",
+"a": "Schreib uns, dann machen wir das: @muscheltal auf TikTok oder Mail an Muscheltal@gmail.com."
+},
+{
+"f": "Wie kontaktiere ich euch per Mail?",
+"k": "mail email kontakt adresse schreiben",
+"a": "Muscheltal@gmail.com. Oder auf TikTok an @muscheltal. 📬"
+},
+{
+"f": "In welchem Browser läuft es am besten?",
+"k": "browser safari chrome firefox besten",
+"a": "Safari oder Chrome, am besten die neueste Version."
+},
+{
+"f": "Kann ich auf zwei Geräten spielen?",
+"k": "zwei geräte handy tablet gleichzeitig spielen",
+"a": "Jap, überall mit Name + PIN anmelden. Dein Stand ist überall gleich."
+},
+{
+"f": "Gibt es das Spiel auf Englisch?",
+"k": "englisch english sprache language türkisch",
+"a": "Noch nicht, nur auf Deutsch. Capybarisch ist in Planung. 😌"
+},
+{
+"f": "Ist das Spiel schon fertig?",
+"k": "fertig beta neu spiel wächst",
+"a": "Muschel-Tal wächst ständig weiter. Und du bist von Anfang an dabei. 🌱",
+"z": [
+"news"
+]
+},
+{
+"f": "Was unterscheidet euch von anderen Spielen?",
+"k": "anders andere spiele besonders roblox minecraft",
+"a": "Hier steht deine echte Hütte mit deinem Namen, und ihr entscheidet mit, was gebaut wird. 🏝️",
+"z": [
+"bau"
+]
+},
+{
+"f": "Ich habe alles durchgespielt",
+"k": "durchgespielt alles geschafft fertig nichts mehr tun",
+"a": "Alle Erfolge, alle Sticker, Wall of Fame? 👀 Na also, da geht noch was.",
+"z": [
+"erf",
+"nav:hof"
+]
+},
+{
+"f": "Was soll ich heute machen?",
+"k": "heute machen tun tipp vorschlag plan",
+"a": "Login-Bonus, 3 Aufgaben, Baum gießen und eine schwere Runde. Danach darfst du chillen.",
+"z": [
+"los",
+"nav:gpearl"
+]
+},
+{
+"f": "Gib mir einen Tipp",
+"k": "tipp tipps trick tricks hinweis rat",
+"a": "Lass über Nacht eine Torte backen und verkauf sie auf dem Markt. Geld im Schlaf! 😴💰~Vier Angelstege, vier Timer. Wer rumfährt, fängt mehr. 🎣~Klopf bei neuen Bewohnern an, die ersten 48 Stunden zählen fürs „Begrüßungskomitee“. 🏅~Verpass keinen Login: Tag 7 bringt 32 Taler. 🔥",
+"z": [
+"nav:backen"
+]
+},
+{
+"f": "Ich bin neu hier",
+"k": "neu hier anfänger gerade angefangen noob",
+"a": "Willkommen! 🧡 Hol dir zuerst das große Paket vor deiner Hütte, dann mach deine 3 Aufgaben.",
+"z": [
+"los"
+]
+},
+{
+"f": "Was ist der Starter-Pfad?",
+"k": "starter pfad start 0/5 fünf schritte",
+"a": "5 kleine Schritte für den Anfang. Einfach antippen und abhaken, dann kennst du dich aus.",
+"z": [
+"los"
+]
+},
+{
+"f": "Du bist süß",
+"k": "süß cute niedlich hübsch knuffig",
+"a": "Ich weiß. 💅 Du aber auch!~Hör auf, ich werd rot unterm Fell. 😳~Sag das ruhig öfter! 🧡"
+},
+{
+"f": "Ich hab dich lieb",
+"k": "liebe lieb dich herz heirate",
+"a": "Awww! 🧡 Ich dich auch. Aber heiraten ist nicht, ich bin mit dem Whirlpool zusammen."
+},
+{
+"f": "Was ist dein Lieblingsessen?",
+"k": "lieblingsessen essen hunger magst frisst",
+"a": "Gras. Und noch was, aber das musst du selbst rausfinden. 🤫"
+},
+{
+"f": "Was ist deine Lieblingsfarbe?",
+"k": "lieblingsfarbe farbe magst",
+"a": "Mandarinen-Orange. Überraschung. 🍊"
+},
+{
+"f": "Wer ist dein Lieblingsspieler?",
+"k": "lieblingsspieler lieblings bewohner bester",
+"a": "Du natürlich. Aber psst. 🤫"
+},
+{
+"f": "Bist du echt?",
+"k": "echt ki ai roboter mensch bot chatgpt",
+"a": "Ich bin ein Hilfe-Bot. Aber mein Fell ist mega flauschig, versprochen."
+},
+{
+"f": "Kannst du mir Taler geben?",
+"k": "gib mir taler schenk geben cappy",
+"a": "Ich hab nur eine Mandarine. 🍊 Aber ich weiß, wie du an Taler kommst!",
+"z": [
+"erf",
+"einladen"
+]
+},
+{
+"f": "Erzähl mir etwas",
+"k": "erzähl geschichte story fakt",
+"a": "Fun Fact: Capybaras sind die größten Nagetiere der Welt. Und die entspanntesten. 😌~Fun Fact: Capybaras können bis zu 5 Minuten die Luft anhalten. Praktisch beim Tauchen. 🫧~Fun Fact: Seeotter halten beim Schlafen manchmal Pfötchen. 🦦~Fun Fact: Ein Oktopus hat drei Herzen. Trotzdem kein Date. 🐙"
+},
+{
+"f": "Sag was Lustiges",
+"k": "lustig lustiges witzig sag",
+"a": "Ich wollte mal joggen gehen. Dann war das Wasser warm. 🛁~Mein Fitnessplan: Montag baden, Dienstag baden, Mittwoch Pause vom Baden. In der Badewanne.~Ich hab heute schon 0 Schritte gemacht. Neuer Rekord! 🏅"
+},
+{
+"f": "Was geht?",
+"k": "geht läuft jo was wassup",
+"a": "Chillen, Mandarine halten, Fragen beantworten. Und bei dir?~Nicht viel, das Wasser ist warm. Und bei dir?"
+},
+{
+"f": "Mir ist kalt",
+"k": "kalt friere winter schnee",
+"a": "Pullover bei Coast & Cotton oder ab ans Lagerfeuer! 🔥",
+"z": [
+"nav:coast",
+"nav:feuer"
+]
+},
+{
+"f": "Ich bin müde",
+"k": "müde kaputt schlapp",
+"a": "Dann Handy weg und ab ins Bett. Die Insel läuft nicht weg. 🌙"
+},
+{
+"f": "Ich habe Hunger",
+"k": "hunger essen futter snack",
+"a": "Hier gibts Pizza, Döner und Boba. Satt macht dich aber nur dein Kühlschrank.",
+"z": [
+"nav:pizza",
+"nav:doener"
+]
+},
+{
+"f": "Wer ist der Präsident?",
+"k": "präsident könig kanzler hauptstadt land politik spanien frankreich italien deutschland berlin europa",
+"a": "Weltwissen ist nicht so mein Ding. Ich kenn nur eine Hauptstadt: den Muschelplatz. 😌~Da musst du ein Schulbuch fragen. Ich bin eher so der Insel-Experte. 🏝️"
+},
+{
+"f": "Magst du Fußball?",
+"k": "fußball ball tor bayern dortmund wm verein",
+"a": "Ich steh nur im Tor, wenn das Tor im Wasser steht. ⚽"
+},
+{
+"f": "Spielst du Roblox oder Minecraft?",
+"k": "roblox minecraft fortnite brawl stars fifa zocken",
+"a": "Meine Pfoten sind zu groß dafür. Aber im Golden Pearl feuer ich dich an! 🎮",
+"z": [
+"nav:gpearl"
+]
+},
+{
+"f": "Gibt es eine Schule?",
+"k": "schule lehrer unterricht klasse schulfrei",
+"a": "Hier? Nope, hier sind immer Ferien. 🏖️"
+},
+{
+"f": "Hast du ein Handy?",
+"k": "handy iphone nummer telefon whatsapp",
+"a": "Hatte eins. Ist in den Whirlpool gefallen. 📱🛁"
+},
+{
+"f": "Bist du auf Instagram?",
+"k": "instagram snapchat youtube social",
+"a": "Ich nicht, ich bin fotoscheu. Folge am besten @muscheltal auf TikTok!"
+},
+{
+"f": "Wie heißt du?",
+"k": "heißt heisst name nennt nennen du",
+"a": "Cappy! Von Capybara. Sehr kreativ, ich weiß. 🍊"
+},
+{
+"f": "Ich mag dich nicht",
+"k": "mag nicht hasse dich doof stinkst blöd hässlich nervst cringe",
+"a": "Aua. 🥲 Ich mag dich trotzdem.~Okay, das saß. Mandarine als Friedensangebot? 🍊~Ich dusch halt nicht, ich bade. Den ganzen Tag. 🛁"
+},
+{
+"f": "Warum ist die Banane krumm?",
+"k": "banane krumm sinn leben himmel blau warum philosophie",
+"a": "Weil sie vor dir den Hut zieht. Oder so. Über Mandarinen weiß ich mehr. 🍊"
+},
+{
+"f": "Mir ist schlecht",
+"k": "schlecht krank bauchweh kopfweh fieber übel arzt",
+"a": "Oh nein, gute Besserung! 🧡 Sag am besten einem Erwachsenen Bescheid und ruh dich aus."
+},
+{
+"f": "Ich bin traurig",
+"k": "traurig weinen heulen liebeskummer einsam allein unglücklich",
+"a": "Ach Mensch. 🧡 Magst du mit jemandem reden, dem du vertraust? Das hilft oft mehr als ein Capybara."
+},
+{
+"f": "Ich bin wütend",
+"k": "wütend sauer genervt nervt aufregen",
+"a": "Verstehe ich. Einmal tief atmen, dann eine Runde ans Meer. Wellen helfen. 🌊",
+"z": [
+"los"
+]
+},
+{
+"f": "Ich habe Angst",
+"k": "angst fürchte gruselig unsicher",
+"a": "Das ist okay. 🧡 Erzähl es am besten jemandem, dem du vertraust. Die „Nummer gegen Kummer“ hört auch zu: 116 111, kostenlos."
+},
+{
+"f": "Hast du eine Freundin?",
+"k": "freundin freund single verliebt beziehung crush",
+"a": "Ich bin mit dem Whirlpool in einer festen Beziehung. 🛁"
+},
+{
+"f": "Kann ich ein Haus anzünden?",
+"k": "anzünden feuer legen zerstören kaputt machen explodieren bombe",
+"a": "Nö! Hier wird nix kaputt gemacht. Feuer gibts nur am Lagerfeuer. 🔥",
+"z": [
+"nav:feuer"
+]
+},
+{
+"f": "Gibt es ein Flugzeug?",
+"k": "flugzeug helikopter hubschrauber fliegen jet",
+"a": "Nope. Fähre muss reichen, die hat auch besseren Service. ⛴️",
+"z": [
+"nav:steg_haupt"
+]
+},
+{
+"f": "Kann ich ein Boot fahren?",
+"k": "boot yacht schiff eigenes segeln jetski",
+"a": "Ein eigenes Boot gibts nicht. Aber die Fähre „Seestern“ nimmt dich mit. ⛴️",
+"z": [
+"nav:steg_haupt"
+]
+},
+{
+"f": "Kann ich meine Hütte verkaufen?",
+"k": "hütte verkaufen vermieten tauschen loswerden",
+"a": "Nein, die gehört dir, solange du @muscheltal folgst. Kein Makler nötig. 🏠"
+},
+{
+"f": "Kann ich meine Hütte vergrößern?",
+"k": "hütte vergrößern größer villa upgrade umbauen anbauen",
+"a": "Größer geht gerade nicht, schöner schon: Dach, Wand, Fahne und Deko gibts im Muschel-Shop.",
+"z": [
+"shop"
+]
+},
+{
+"f": "Kann ich eine Party machen?",
+"k": "party machen feiern geburtstagsfeier veranstalten",
+"a": "Trefft euch einfach beim nächsten Event, z. B. freitags im KOK(O)S. 🪩",
+"z": [
+"nav:kokos"
+]
+},
+{
+"f": "Kann ich etwas klauen?",
+"k": "klauen stehlen dieb rauben ausrauben überfallen",
+"a": "Hier klaut nur die Möwe. Und die kriegen wir auch noch. 🐦"
+},
+{
+"f": "Kann ich hacken?",
+"k": "hacken hack cheat mod glitch trick unendlich",
+"a": "Lass mal lieber. Fair macht mehr Spaß, und ich petze. 👀"
+},
+{
+"f": "Was reimt sich auf Muschel?",
+"k": "reim reimt gedicht rap muschel",
+"a": "Kuschel! 🧡 Ich sollte Dichter werden."
+},
+{
+"f": "Keine Ahnung",
+"k": "keine ahnung egal weiß nicht hm hmm",
+"a": "Ehrlich, das kenn ich. Soll ich dir einen Tipp geben?~Passiert mir auch, meistens kurz nach dem Baden. 🛁",
+"z": [
+"los"
+]
+},
+{
+"f": "Test",
+"k": "test testen probe asdf blabla bla",
+"a": "Test bestanden! ✅ Jetzt eine echte Frage?~Bla bla zurück! 😄 Womit kann ich helfen?"
+},
+{
+"f": "Omg",
+"k": "omg oha krass wow wtf digga bro alter wild",
+"a": "Ja, oder?! 🤯~Krass, sag ich auch immer. 😎"
+},
+{
+"f": "Du bist cool",
+"k": "cool nice toll super geil beste krass du bist stark",
+"a": "Danke, du aber auch! 😎~Das druck ich mir aus. 🧡"
+},
+{
+"f": "Wo kann ich fischen?",
+"k": "fischen fischfang wo angeln",
+"a": "An vier Angelstegen: Haupt-Insel, Kokos-Küste, Sunken Pearl und Weltenbaum-Insel. 🎣",
+"z": [
+"nav:angeln",
+"nav:angeln_kokos"
+]
+},
+{
+"f": "Wie ändere ich meine Haare?",
+"k": "haare ändern haarschnitt schneiden wechseln",
+"a": "Ab zu Föhn & Flut, Frisur aussuchen, fertig. Ganz ohne Friseur-Smalltalk. 💇",
+"z": [
+"nav:friseur"
+]
+},
+{
+"f": "Ab wie viel Jahren ist das Spiel?",
+"k": "jahren alter ab altersfreigabe",
+"a": "TikTok ist ab 13, und für deine Hütte brauchst du TikTok. Vor Käufen mit echtem Geld: Eltern fragen, wenn du unter 18 bist."
 }
 ]
