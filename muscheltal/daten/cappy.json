@@ -116,12 +116,14 @@
 {
 "f": "Jemand kennt meine PIN",
 "k": "kennt pin geklaut gehackt hacker fremder jemand konto verraten",
-"a": "Danke, dass du Bescheid sagst! Schreib schnell @muscheltal auf TikTok, dann bekommst du eine neue. 🧡"
+"a": "Danke, dass du Bescheid sagst! Schreib schnell @muscheltal auf TikTok, dann bekommst du eine neue. 🧡",
+"n": 1
 },
 {
 "f": "Jemand hat meinen Namen genommen",
 "k": "schon vergeben beansprucht genommen besetzt fremd name jemand anderes",
-"a": "Oh, das tut mir leid! Schreib @muscheltal von deinem TikTok-Account aus, dann wird das geklärt. 🧡"
+"a": "Oh, das tut mir leid! Schreib @muscheltal von deinem TikTok-Account aus, dann wird das geklärt. 🧡",
+"n": 1
 },
 {
 "f": "Neues Handy oder mein Name ist weg",
@@ -1427,7 +1429,8 @@
 {
 "f": "Ich habe eine Idee fürs Spiel",
 "k": "idee wunsch vorschlag feature einbauen hinzufügen",
-"a": "Ab damit in die Kommentare bei @muscheltal! Mandarinen-Automat hab ich schon vorgeschlagen."
+"a": "Ab damit in die Kommentare bei @muscheltal! Mandarinen-Automat hab ich schon vorgeschlagen.",
+"n": 1
 },
 {
 "f": "Was wird als Nächstes gebaut?",
@@ -1456,7 +1459,8 @@
 {
 "f": "Wie lautet der Geheimcode?",
 "k": "geheimcode code aktueller lautet heisst sag verrate",
-"a": "Steckt in den Videos von @muscheltal. Selber suchen, Detektiv! 🔎"
+"a": "Steckt in den Videos von @muscheltal. Selber suchen, Detektiv! 🔎",
+"n": 1
 },
 {
 "f": "Mein Code geht nicht",
@@ -1516,12 +1520,14 @@
 {
 "f": "Gibt es Cheats?",
 "k": "cheat cheats hack hacken unendlich mod trick code schummeln",
-"a": "Ja: jeden Tag einloggen. 😇 Mehr gibts nicht."
+"a": "Ja: jeden Tag einloggen. 😇 Mehr gibts nicht.",
+"n": 1
 },
 {
 "f": "Ich will nicht auf der Karte stehen",
 "k": "löschen name entfernen karte austragen daten konto account",
-"a": "Kein Problem. Schreib @muscheltal auf TikTok, dann wird dein Name entfernt."
+"a": "Kein Problem. Schreib @muscheltal auf TikTok, dann wird dein Name entfernt.",
+"n": 1
 },
 {
 "f": "Was passiert mit meinen Daten?",
@@ -1587,12 +1593,14 @@
 "ich werde gemobbt",
 "jemand mobbt mich",
 "die anderen ärgern mich"
-]
+],
+"n": 1
 },
 {
 "f": "Mir geht es nicht gut",
 "k": "traurig einsam depressiv angst weinen ritzen suizid umbringen selbstmord allein sterben schlecht kummer",
-"a": "Das tut mir leid. Rede bitte mit jemandem, dem du vertraust. Bei der „Nummer gegen Kummer“ hört dir jemand zu, kostenlos und anonym: 116 111. In einem Notfall: 112."
+"a": "Das tut mir leid. Rede bitte mit jemandem, dem du vertraust. Bei der „Nummer gegen Kummer“ hört dir jemand zu, kostenlos und anonym: 116 111. In einem Notfall: 112.",
+"n": 1
 },
 {
 "f": "Wo ist die LIVE-Insel?",
@@ -1707,19 +1715,22 @@
 {
 "f": "Wer bist du?",
 "k": "cappy bot ki heisst name dein roboter echt mensch",
-"a": "Cappy, Capybara, Mandarinen-Model. Ein Hilfe-Bot, aber mit Charakter."
+"a": "Cappy, Capybara, Mandarinen-Model. Ein Hilfe-Bot, aber mit Charakter.",
+"n": 1
 },
 {
 "f": "Wie alt bist du?",
 "k": "alt du geburtstag cappy",
 "a": "Jung im Herzen! 🧡 Danke, dass du fragst.",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Warum hast du eine Mandarine auf dem Kopf?",
 "k": "mandarine orange kopf cappy obst",
-"a": "Die passt so gut zu meinem Fell! 🍊 Danke, dass sie dir auffällt."
+"a": "Die passt so gut zu meinem Fell! 🍊 Danke, dass sie dir auffällt.",
+"n": 1
 },
 {
 "f": "Was machst du so?",
@@ -1730,18 +1741,21 @@
 "was machst du heute",
 "was machst du gerade"
 ],
-"b": 1
+"b": 1,
+"n": 1
 },
 {
 "f": "Magst du mich?",
 "k": "magst liebe lieb liebst freund heiraten beste",
 "a": "Klar, du bist mein Lieblingsmensch! 🧡~Und wie! Danke, dass du da bist. 🧡~Du bist auf Platz 1. Vor der Mandarine! 🍊",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Erzähl einen Witz",
 "k": "witz lustig joke lachen",
-"a": "Was macht ein Fisch im Matheunterricht? Er angelt sich eine Eins. 🥁 Ich hör schon auf.~Warum können Muscheln so schlecht teilen? Die machen immer dicht. 🐚~Was liegt am Strand und redet undeutlich? Eine Nuschel. 🥁~Was macht ein Clown im Büro? Faxen. Frag nicht, was ein Fax ist.~Wie nennt man einen Hai, der gern liest? Hai-Lights. 📚~Treffen sich zwei Magneten. Sagt der eine: Was soll ich heute bloß anziehen?~Was ist orange und wandert gern? Eine Wanderine. 🍊~Welcher Fisch kann nicht schwimmen? Der auf der Pizza. 🍕"
+"a": "Was macht ein Fisch im Matheunterricht? Er angelt sich eine Eins. 🥁 Ich hör schon auf.~Warum können Muscheln so schlecht teilen? Die machen immer dicht. 🐚~Was liegt am Strand und redet undeutlich? Eine Nuschel. 🥁~Was macht ein Clown im Büro? Faxen. Frag nicht, was ein Fax ist.~Wie nennt man einen Hai, der gern liest? Hai-Lights. 📚~Treffen sich zwei Magneten. Sagt der eine: Was soll ich heute bloß anziehen?~Was ist orange und wandert gern? Eine Wanderine. 🍊~Welcher Fisch kann nicht schwimmen? Der auf der Pizza. 🍕",
+"n": 1
 },
 {
 "f": "6 7",
@@ -1750,32 +1764,37 @@
 "z": [
 "konto"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Bist du dumm?",
 "k": "dumm blöd doof schlecht hässlich nervst idiot opfer",
 "a": "Ich lern jeden Tag dazu, auch dank dir! 🧡 Frag gern nochmal anders, ich geb mir Mühe.~Alles weiß ich nicht, aber ich helf dir so gut ich kann. 😊~Danke für deine Geduld mit mir! 🍊",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Hallo!",
 "k": "hallo was geht gehts hi hey moin servus guten huhu yo jo wassup na digga bro",
 "a": "Hallo, schön, dass du da bist! 🧡 Was möchtest du wissen?~Hey hey, ich freu mich! Wobei kann ich helfen?~Hallo du! 😊 Frag mich gern alles.",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Danke!",
 "k": "danke dankeschön super toll cool nice korrekt ehre geil",
 "a": "Sehr gern! Danke dir! 🧡~Danke, dass du so nett bist! 🧡~Für dich doch immer. 😊~Immer gern! Noch etwas auf dem Herzen?~Ich danke dir fürs Vorbeischauen! 🍊",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Tschüss!",
 "k": "tschüss tschau ciao bye bis später gute nacht",
 "a": "Hau rein! Und vergiss den Login-Bonus morgen nicht. 👋~Bis bald! Ich halt das Wasser warm. 🛁~Ciao Kakao! 👋~Mach’s gut, komm bald wieder! 🧡",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kann ich fliegen?",
@@ -1811,7 +1830,8 @@
 {
 "f": "Kann ich hier jemanden kennenlernen?",
 "k": "küssen flirten date dating heiraten crush kennenlernen liebe",
-"a": "Einen Chat gibts nicht, aber du kannst nett anklopfen, liken und beschenken. Das freut jeden! 🧡"
+"a": "Einen Chat gibts nicht, aber du kannst nett anklopfen, liken und beschenken. Das freut jeden! 🧡",
+"n": 1
 },
 {
 "f": "Was ist ein OG?",
@@ -1841,12 +1861,14 @@
 {
 "f": "Hilf mir beim Rätsel",
 "k": "rätsel lösen lösung hilf knobeln hinweis tipp geheime tür versteck versteckt inschrift wappen lebkuchenmann lebkuchen suchen",
-"a": "Lösen darf ich es leider nicht, sonst ist der Spaß weg. Aber du packst das, ich glaub an dich! 🧡"
+"a": "Lösen darf ich es leider nicht, sonst ist der Spaß weg. Aber du packst das, ich glaub an dich! 🧡",
+"n": 1
 },
 {
 "f": "Was ist die Antwort im Quiz?",
 "k": "quiz antwort lösung quizfrage frage flaschenpost richtig richtige",
-"a": "Die darf ich leider nicht verraten. Aber raten lohnt sich, du schaffst das! 🍀"
+"a": "Die darf ich leider nicht verraten. Aber raten lohnt sich, du schaffst das! 🍀",
+"n": 1
 },
 {
 "f": "Wo sind die Mondmuscheln?",
@@ -1867,7 +1889,8 @@
 "neu"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was soll ich mir zuerst kaufen?",
@@ -1985,7 +2008,8 @@
 {
 "f": "Jemand will meine PIN wissen",
 "k": "will pin wissen fragt haben geben verraten jemand",
-"a": "Nicht verraten! Auch nicht für Taler. Wir fragen dich nie danach."
+"a": "Nicht verraten! Auch nicht für Taler. Wir fragen dich nie danach.",
+"n": 1
 },
 {
 "f": "Sehen andere meine Fragen?",
@@ -1999,12 +2023,14 @@
 {
 "f": "Woher kennst du meinen Namen?",
 "k": "woher kennst weisst meinen name namen heisse",
-"a": "Na, du wohnst doch hier! 🏝️ Seine Nachbarn kennt man."
+"a": "Na, du wohnst doch hier! 🏝️ Seine Nachbarn kennt man.",
+"n": 1
 },
 {
 "f": "Du sagst meinen Namen falsch",
 "k": "falscher name falsch heisse anders nenn namen",
-"a": "Oh, sorry! 🧡 Danke, dass du es sagst."
+"a": "Oh, sorry! 🧡 Danke, dass du es sagst.",
+"n": 1
 },
 {
 "f": "Wer ist gerade online?",
@@ -2209,7 +2235,8 @@
 "a": "Oh, wie lieb! 🧡 Ich muss hier Fragen beantworten, aber im Tierheim warten Verwandte von mir auf dich.",
 "z": [
 "nav:tierheim"
-]
+],
+"n": 1
 },
 {
 "f": "Wie wechsle ich mein Fahrzeug?",
@@ -2247,7 +2274,8 @@
 "a": "Kenn ich. 🥲 Aufgaben machen, Bonus abholen, dann klappts.",
 "z": [
 "konto"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist das teuerste Item?",
@@ -2354,37 +2382,43 @@
 {
 "f": "Wie mache ich dich glücklich?",
 "k": "glücklich machen freude liebling mögen magst essen hunger füttern geschenk cappy",
-"a": "Süß, dass du fragst! 🧡 Das verrat ich aber nicht. Find es heraus!"
+"a": "Süß, dass du fragst! 🧡 Das verrat ich aber nicht. Find es heraus!",
+"n": 1
 },
 {
 "f": "Magst du Mandarinen?",
 "k": "mandarinen orangen lieblingsessen obst",
 "a": "Mögen? Ich trage sie als Hut. 🍊",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Bist du ein Biber?",
 "k": "biber hamster ratte meerschweinchen bär hund",
 "a": "Fast! 😄 Ich bin ein Capybara. Danke, dass du fragst!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Bist du ein Junge oder ein Mädchen?",
 "k": "junge mädchen mann frau geschlecht gender du",
-"a": "Ich bin einfach ein Capybara. 😌 Danke, dass du fragst!"
+"a": "Ich bin einfach ein Capybara. 😌 Danke, dass du fragst!",
+"n": 1
 },
 {
 "f": "Wo wohnst du?",
 "k": "wohnst du cappy zuhause lebst",
 "a": "Da, wo das Wasser warm ist. Am liebsten im Kokos-Bad! 🛁",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Hast du Freunde?",
 "k": "hast freunde cappy freund beste",
 "a": "Alle! Capybaras verstehen sich mit jedem. Mit dir auch. 🧡",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Hast du Geschwister?",
@@ -2393,19 +2427,22 @@
 "z": [
 "nav:tierheim"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kannst du singen?",
 "k": "singen sing lied musik rap rappen",
 "a": "🎵 Muschel, Muschel, Taler … Besser singen sie sonntags beim Konzert, 16–19 Uhr auf dem Muschelplatz!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kannst du meine Hausaufgaben machen?",
 "k": "hausaufgaben mathe schule lernen referat aufsatz",
 "a": "Da drück ich dir die Daumen, du schaffst das! 📚 Danach warten hier deine 3 Aufgaben, die sind leichter. 😄",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie geht es dir?",
@@ -2415,14 +2452,16 @@
 "wie geht es deiner mama"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Mir geht es gut",
 "k": "gut super bestens prima mir gehts",
 "a": "Das hör ich gern! 🧡",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Gute Nacht",
@@ -2433,7 +2472,8 @@
 "ich geh schlafen",
 "ich muss ins bett"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Guten Morgen",
@@ -2443,30 +2483,35 @@
 "konto"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Frohe Weihnachten",
 "k": "frohe weihnachten weihnacht xmas merry",
 "a": "Dir auch frohe Weihnachten! 🎄 Und viele Mandarinen.",
-"b": 1
+"b": 1,
+"n": 1
 },
 {
 "f": "Frohes neues Jahr",
 "k": "frohes neues jahr silvester neujahr rutsch",
 "a": "Frohes Neues! 🎆 Vorsatz: mehr baden.",
-"b": 1
+"b": 1,
+"n": 1
 },
 {
 "f": "Ich habe Geburtstag",
 "k": "geburtstag birthday geworden heute feiere",
 "a": "Alles, alles Gute! 🎂🧡 Back dir hier doch eine Torte, der Ofen an der Bäckerei ist kostenlos!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Tut mir leid",
 "k": "leid sorry entschuldigung tschuldigung",
-"a": "Alles gut, Capybaras sind nie sauer. 🧡"
+"a": "Alles gut, Capybaras sind nie sauer. 🧡",
+"n": 1
 },
 {
 "f": "Ja",
@@ -2484,20 +2529,23 @@
 "verstanden",
 "passt"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Nein",
 "k": "nein ne nö nope no",
 "a": "Auch okay! Ich bin hier, falls was ist. 🧡~Alles klar, kein Stress. 😊~Alles gut! Sag Bescheid, wenn du was brauchst.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Haha",
 "k": "haha hahaha lol lmao xd hihi",
 "a": "Hihi, freut mich! 😄~Schön, dass du lachst. Meine Mandarine wackelt auch schon. 🍊~Dein Lachen ist ansteckend! 🧡",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie spiele ich Perlentaucher?",
@@ -2647,7 +2695,8 @@
 {
 "f": "Mein Haustier buddelt",
 "k": "haustier buddelt schnüffelt graben sand tier findet",
-"a": "Da liegt ein Taler! Schnell antippen, bevor er weg ist. 💰"
+"a": "Da liegt ein Taler! Schnell antippen, bevor er weg ist. 💰",
+"n": 1
 },
 {
 "f": "Warum findet mein Tier nichts?",
@@ -2828,7 +2877,8 @@
 "haut",
 "nav:friseur",
 "nav:coast"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich mein Geschlecht ändern?",
@@ -3510,7 +3560,8 @@
 {
 "f": "Ein Event ist schon vorbei",
 "k": "event vorbei verpasst wieder nächstes wann",
-"a": "Kein Stress, das nächste kommt garantiert. Natur-Events alle paar Minuten, die großen jede Woche."
+"a": "Kein Stress, das nächste kommt garantiert. Natur-Events alle paar Minuten, die großen jede Woche.",
+"n": 1
 },
 {
 "f": "Wie lange dauert ein Natur-Event?",
@@ -3766,7 +3817,8 @@
 "a": "Das kann passieren! 🧡 Im Inventar kannst du es für 20 % wieder verkaufen.",
 "z": [
 "inv"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich meinen Spielstand löschen?",
@@ -3821,7 +3873,8 @@
 "z": [
 "erf",
 "nav:hof"
-]
+],
+"n": 1
 },
 {
 "f": "Was soll ich heute machen?",
@@ -3838,7 +3891,8 @@
 "a": "Lass über Nacht eine Torte backen und verkauf sie auf dem Markt. Geld im Schlaf! 😴💰~Vier Angelstege, vier Timer. Wer rumfährt, fängt mehr. 🎣~Klopf bei neuen Bewohnern an, die ersten 48 Stunden zählen fürs „Begrüßungskomitee“. 🏅~Verpass keinen Login: Tag 7 bringt 32 Taler. 🔥",
 "z": [
 "nav:backen"
-]
+],
+"n": 1
 },
 {
 "f": "Ich bin neu hier",
@@ -3851,7 +3905,8 @@
 "s": [
 "ich bin neu und komme aus köln",
 "ich bin neu"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist der Starter-Pfad?",
@@ -3866,7 +3921,8 @@
 "k": "süß cute niedlich hübsch knuffig",
 "a": "Danke, wie lieb von dir! 🧡 Du aber auch!~Jetzt werd ich rot unterm Fell. Danke! 😳~Du machst mir den Tag schön! 🧡",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich hab dich lieb",
@@ -3878,7 +3934,8 @@
 "hab dich lieb"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist dein Lieblingsessen?",
@@ -3888,18 +3945,21 @@
 "was isst du gerne",
 "was isst du"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist deine Lieblingsfarbe?",
 "k": "lieblingsfarbe farbe magst",
 "a": "Mandarinen-Orange! 🍊 Und deine? Bei Coast & Cotton findest du Klamotten in jeder Farbe.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wer ist dein Lieblingsspieler?",
 "k": "lieblingsspieler lieblings bewohner bester",
-"a": "Du natürlich. Aber psst. 🤫"
+"a": "Du natürlich. Aber psst. 🤫",
+"n": 1
 },
 {
 "f": "Bist du echt?",
@@ -3911,7 +3971,8 @@
 "bist du ein bot"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kannst du mir Taler geben?",
@@ -3934,20 +3995,23 @@
 "noch eins",
 "noch einen"
 ],
-"b": 1
+"b": 1,
+"n": 1
 },
 {
 "f": "Sag was Lustiges",
 "k": "lustig lustiges witzig sag",
 "a": "Ich wollte mal joggen gehen. Dann war das Wasser warm. 🛁~Mein Fitnessplan: Montag baden, Dienstag baden, Mittwoch Pause vom Baden. In der Badewanne.~Ich hab heute schon 0 Schritte gemacht. Neuer Rekord! 🏅",
-"b": 1
+"b": 1,
+"n": 1
 },
 {
 "f": "Was geht?",
 "k": "geht läuft jo was wassup",
 "a": "Chillen, Mandarine halten, Fragen beantworten. Und bei dir?~Nicht viel, das Wasser ist warm. Und bei dir?",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Mir ist kalt",
@@ -3957,13 +4021,15 @@
 "nav:coast",
 "nav:feuer"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin müde",
 "k": "müde kaputt schlapp",
 "a": "Dann ruh dich schön aus. 🌙 Tipp: vorher den Ofen anwerfen, dann ist morgen früh was fertig!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe Hunger",
@@ -3973,19 +4039,22 @@
 "nav:pizza",
 "nav:doener"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wer ist der Präsident?",
 "k": "präsident könig kanzler hauptstadt land politik spanien frankreich italien deutschland berlin europa",
 "a": "Aus Politik halte ich mich raus, ich bin nur ein Capybara. 😌 Dafür kenn ich hier jede Palme! 🌴",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Magst du Fußball?",
 "k": "fußball ball tor bayern dortmund wm verein",
 "a": "Ich feuer jeden an, der sich bewegt! ⚽ Hier trainierst du in der Bizeps-Bucht, mit Shake läufst du sogar schneller.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Spielst du Roblox oder Minecraft?",
@@ -3994,13 +4063,15 @@
 "z": [
 "nav:gpearl"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Gibt es eine Schule?",
 "k": "schule lehrer unterricht klasse schulfrei",
 "a": "Hier sind immer Ferien. 🏖️ Schlau wirst du trotzdem: dienstags 19–20 Uhr beim Quizabend!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Hast du ein Handy?",
@@ -4009,32 +4080,37 @@
 "s": [
 "hast du eine nummer"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Bist du auf Instagram?",
 "k": "instagram snapchat youtube social",
 "a": "Ich bin eher fotoscheu. 😊 Folge @muscheltal auf TikTok, da siehst du alles von der Insel!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie heißt du?",
 "k": "heißt heisst name nennt nennen du",
 "a": "Cappy! Von Capybara. Sehr kreativ, ich weiß. 🍊",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich mag dich nicht",
 "k": "mag nicht hasse dich doof stinkst blöd hässlich nervst cringe",
 "a": "Schade! 🧡 Ich mag dich trotzdem und helf dir gern.~Danke, dass du ehrlich bist. Kann ich etwas besser machen? 🍊",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Warum ist die Banane krumm?",
 "k": "banane krumm sinn leben himmel blau warum philosophie",
 "a": "Damit sie besser in den Smoothie passt! 🍌 Auf der Insel gibts dafür Kokos-Palmen, so weit du gucken kannst.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Mir ist schlecht",
@@ -4044,12 +4120,14 @@
 "ich hab bauchschmerzen",
 "ich habe kopfschmerzen",
 "mir tut der bauch weh"
-]
+],
+"n": 1
 },
 {
 "f": "Ich bin traurig",
 "k": "traurig weinen heulen liebeskummer einsam allein unglücklich",
-"a": "Ach Mensch. 🧡 Magst du mit jemandem reden, dem du vertraust? Das hilft oft mehr als ein Capybara."
+"a": "Ach Mensch. 🧡 Magst du mit jemandem reden, dem du vertraust? Das hilft oft mehr als ein Capybara.",
+"n": 1
 },
 {
 "f": "Ich bin wütend",
@@ -4062,18 +4140,21 @@
 "das nervt",
 "ich bin genervt",
 "ich raste aus"
-]
+],
+"n": 1
 },
 {
 "f": "Ich habe Angst",
 "k": "angst fürchte gruselig unsicher",
-"a": "Das ist okay. 🧡 Erzähl es am besten jemandem, dem du vertraust. Die „Nummer gegen Kummer“ hört auch zu: 116 111, kostenlos."
+"a": "Das ist okay. 🧡 Erzähl es am besten jemandem, dem du vertraust. Die „Nummer gegen Kummer“ hört auch zu: 116 111, kostenlos.",
+"n": 1
 },
 {
 "f": "Hast du eine Freundin?",
 "k": "freundin freund single verliebt beziehung crush",
 "a": "Ich hab ganz viele Freunde, und du bist einer davon! 🧡 Deine eigenen Freunde kannst du auch einladen.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kann ich ein Haus anzünden?",
@@ -4081,7 +4162,8 @@
 "a": "Lieber nicht, hier wohnen so nette Leute! 🧡 Gemütliches Feuer gibts am Lagerfeuer. 🔥",
 "z": [
 "nav:feuer"
-]
+],
+"n": 1
 },
 {
 "f": "Gibt es ein Flugzeug?",
@@ -4126,17 +4208,20 @@
 {
 "f": "Kann ich etwas klauen?",
 "k": "klauen stehlen dieb rauben ausrauben überfallen",
-"a": "Hier klaut nur die Möwe. Und die kriegen wir auch noch. 🐦"
+"a": "Hier klaut nur die Möwe. Und die kriegen wir auch noch. 🐦",
+"n": 1
 },
 {
 "f": "Kann ich hacken?",
 "k": "hacken hack cheat mod glitch trick unendlich",
-"a": "Lass uns lieber fair spielen, das macht allen mehr Spaß. Ich helf dir gern beim Talersammeln! 🧡"
+"a": "Lass uns lieber fair spielen, das macht allen mehr Spaß. Ich helf dir gern beim Talersammeln! 🧡",
+"n": 1
 },
 {
 "f": "Was reimt sich auf Muschel?",
 "k": "reim reimt gedicht rap muschel",
-"a": "Kuschel! 🧡 Und auf Taler? Maler! Bei Reimen auf „Weltenbaum“ hilf mir bitte."
+"a": "Kuschel! 🧡 Und auf Taler? Maler! Bei Reimen auf „Weltenbaum“ hilf mir bitte.",
+"n": 1
 },
 {
 "f": "Keine Ahnung",
@@ -4146,14 +4231,16 @@
 "neu"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Test",
 "k": "test testen probe asdf blabla bla",
 "a": "Test bestanden! ✅ Jetzt eine echte Frage?~Bla bla zurück! 😄 Womit kann ich helfen?",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Omg",
@@ -4167,14 +4254,16 @@
 "im ernst"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Du bist cool",
 "k": "cool nice toll super geil beste krass du bist stark",
 "a": "Danke, du aber auch! 😎~Das druck ich mir aus. 🧡",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wo kann ich fischen?",
@@ -4422,7 +4511,8 @@
 "z": [
 "nav:angeln",
 "nav:gpearl"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich eine Aufgabe tauschen?",
@@ -4443,7 +4533,8 @@
 "ich hab meinen bonus nicht bekommen",
 "wo ist mein bonus",
 "wo ist der login bonus"
-]
+],
+"n": 1
 },
 {
 "f": "Lohnt sich Tuning?",
@@ -4667,7 +4758,8 @@
 "s": [
 "meine eltern haben nichts davon gewusst",
 "ich hab ohne erlaubnis geld ausgegeben"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist das Leuchtfeuer?",
@@ -4792,7 +4884,8 @@
 ],
 "s": [
 "das spiel ist langweilig"
-]
+],
+"n": 1
 },
 {
 "f": "Ich liebe das Spiel",
@@ -4807,7 +4900,8 @@
 "das spiel macht spaß",
 "mega spiel"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Das Spiel ist schlecht",
@@ -4824,7 +4918,8 @@
 "ich hasse dieses spiel",
 "ich hasse das spiel",
 "das spiel nervt"
-]
+],
+"n": 1
 },
 {
 "f": "Du hast mir nicht geholfen",
@@ -4852,7 +4947,8 @@
 "du hilfst mir nicht",
 "du verstehst mich nicht",
 "das bringt mir nichts"
-]
+],
+"n": 1
 },
 {
 "f": "Ich verstehe das nicht",
@@ -4869,7 +4965,8 @@
 "kapier ich nicht",
 "wie meinst du das",
 "was meinst du"
-]
+],
+"n": 1
 },
 {
 "f": "Was kannst du alles?",
@@ -4896,7 +4993,8 @@
 "s": [
 "akku geht schnell leer",
 "das spiel frisst akku"
-]
+],
+"n": 1
 },
 {
 "f": "Ein Knopf geht nicht",
@@ -5005,7 +5103,8 @@
 {
 "f": "Bist du schwul?",
 "k": "schwul lesbisch bi trans hetero queer",
-"a": "Ich bin ein Capybara und mag alle, so wie sie sind. 🌈"
+"a": "Ich bin ein Capybara und mag alle, so wie sie sind. 🌈",
+"n": 1
 },
 {
 "f": "Was ist das schwerste am Spiel?",
@@ -5051,7 +5150,8 @@
 "bist du chatgpt",
 "was denkst du über ki"
 ],
-"b": 1
+"b": 1,
+"n": 1
 },
 {
 "f": "Warum sehe ich meine neuen Sachen nicht?",
@@ -5093,7 +5193,8 @@
 "wieviel uhr haben wir"
 ],
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie wird man reich?",
@@ -5115,7 +5216,8 @@
 "kannst du mathe",
 "hilf mir in mathe"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich schreibe morgen eine Klassenarbeit",
@@ -5124,7 +5226,8 @@
 "z": [
 "nav:angeln"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe schlechte Noten",
@@ -5138,7 +5241,8 @@
 "mein lehrer nervt",
 "schule nervt"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe Ferien",
@@ -5147,7 +5251,8 @@
 "z": [
 "nav:angeln"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wo soll ich Urlaub machen?",
@@ -5156,25 +5261,29 @@
 "z": [
 "nav:cocobay"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Welche Musik hörst du?",
 "k": "musik lied song rap band sänger sängerin spotify konzert",
 "a": "Am liebsten Meeresrauschen. 🌊 Und sonntags 16–19 Uhr das Konzert auf dem Muschelplatz!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Welchen Film soll ich schauen?",
 "k": "film serie netflix kino schauen anime disney",
 "a": "Hauptsache mit Popcorn! 🍿 Bei uns läuft freitags und samstags ab 20:30 Uhr das Freiluftkino.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was soll ich kochen?",
 "k": "kochen rezept essen abendessen nudeln pizza mittag",
 "a": "Nudeln gehen immer! 🍝 Oder du backst hier was, da brennt garantiert nichts an. 🧁",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was soll ich heute anziehen?",
@@ -5183,7 +5292,8 @@
 "z": [
 "nav:coast"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich mache Sport",
@@ -5196,7 +5306,8 @@
 "ich spiele fußball",
 "ich gehe ins gym"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe ein Haustier",
@@ -5210,31 +5321,36 @@
 "ich habe einen hund",
 "ich habe eine katze"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Mein Haustier ist gestorben",
 "k": "gestorben tot eingeschläfert hund katze verloren traurig",
 "a": "Das tut mir so leid. 🧡 Erzähl gern jemandem davon, den du lieb hast. Traurig sein ist völlig okay.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Meine Oma ist gestorben",
 "k": "oma opa gestorben tot verloren trauer beerdigung mama papa",
 "a": "Das tut mir sehr leid. 🧡 Rede mit jemandem, dem du vertraust. Die „Nummer gegen Kummer“ hört auch zu: 116 111, kostenlos und anonym.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin verliebt",
 "k": "verliebt crush liebe schwarm süß junge mädchen",
 "a": "Oh, wie aufregend! 🥰 Sei einfach du selbst. Und vielleicht werdet ihr hier ja Nachbarn?",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie sage ich meinem Crush, dass ich ihn mag?",
 "k": "crush sagen mag anschreiben gestehen",
 "a": "Ehrlich und lieb ist immer gut! 🧡 Oder erst mal klein: Verschenk hier einen Muffin.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe Liebeskummer",
@@ -5243,13 +5359,15 @@
 "z": [
 "nav:feuer"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe Streit mit meinen Freunden",
 "k": "streit freunde freundin gestritten sauer beste",
 "a": "Das ist doof. 🧡 Oft hilft es, in Ruhe zu reden und den ersten Schritt zu machen. Ein geschenkter Muffin hier vielleicht auch!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe Streit mit meinen Eltern",
@@ -5261,7 +5379,8 @@
 "ich hab hausarrest",
 "meine eltern nerven"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Meine Geschwister nerven",
@@ -5275,7 +5394,8 @@
 "meine schwester ärgert mich",
 "mein bruder nervt"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe keine Freunde",
@@ -5286,7 +5406,8 @@
 "ich bin einsam",
 "ich bin allein"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin krank",
@@ -5295,7 +5416,8 @@
 "z": [
 "nav:angeln"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin glücklich",
@@ -5304,19 +5426,22 @@
 "z": [
 "nav:gpearl"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin aufgeregt",
 "k": "aufgeregt nervös lampenfieber",
 "a": "Einmal tief durchatmen, du schaffst das! 🧡 Mir hilft immer ein Blick aufs Meer.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie ist das Wetter bei dir?",
 "k": "wetter bei dir euch draußen warm",
 "a": "Hier ist dasselbe Wetter wie in Deutschland, ganz echt! 🌦️ Und bei Regen beißen die seltenen Fische.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist dein Lieblingstier?",
@@ -5325,7 +5450,8 @@
 "z": [
 "nav:tierheim"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist dein Lieblingsspiel?",
@@ -5334,14 +5460,16 @@
 "z": [
 "nav:gpearl"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist deine Lieblingsinsel?",
 "k": "lieblingsinsel insel lieblings",
 "a": "Kokos-Küste, wegen dem Freibad! 🌴 Und deine?",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was willst du werden?",
@@ -5353,13 +5481,15 @@
 "s": [
 "was soll ich werden"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Welches Handy ist das beste?",
 "k": "handy iphone samsung android bestes kaufen",
 "a": "Das, mit dem du gut klarkommst! 📱 Muschel-Tal läuft auf allen.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wer gewinnt?",
@@ -5368,7 +5498,8 @@
 "z": [
 "nav:gpearl"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wer ist besser, Messi oder Ronaldo?",
@@ -5377,7 +5508,8 @@
 "z": [
 "nav:gpearl"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kennst du Taylor Swift?",
@@ -5390,19 +5522,22 @@
 "wer ist dein lieblingssänger",
 "wer ist dein lieblingsstar"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Glaubst du an Geister?",
 "k": "geister gespenster glaubst aliens ufo vampire",
 "a": "Ich hab nachts schon komische Sachen auf dem Meer gesehen … 👻 Mehr sag ich nicht!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Glaubst du an Gott?",
 "k": "gott glaubst religion kirche allah beten himmel",
 "a": "Das ist etwas ganz Persönliches, da halte ich mich raus. 🧡 Womit ich mich auskenne: Mandarinen und Angeln! 🎣",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Gibt es den Weihnachtsmann?",
@@ -5412,7 +5547,8 @@
 "nav:steg_haupt"
 ],
 "w": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was hast du zu Weihnachten bekommen?",
@@ -5422,7 +5558,8 @@
 "nav:steg_haupt"
 ],
 "w": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was wünschst du dir?",
@@ -5434,21 +5571,24 @@
 "s": [
 "was wünschst du dir zu weihnachten"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Sag mir was Nettes",
 "k": "nettes kompliment lieb aufmuntern motivier",
 "a": "Du bist genau richtig, so wie du bist! 🧡~Mit dir ist die Insel schöner. 🏝️~Heute schaffst du alles, was du dir vornimmst. 💪",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kannst du Englisch?",
 "k": "englisch english speak spanisch türkisch französisch sprache deutsch",
 "a": "A little bit! 😄 Am besten kann ich aber Deutsch und Capybarisch.",
 "b": 1,
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Erzähl mir eine Geschichte",
@@ -5457,13 +5597,15 @@
 "z": [
 "neu"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Stell mir ein Rätsel",
 "k": "rätsel stell quiz frage mir",
 "a": "Ich hab vier Stege, aber keine Brücke. Was bin ich? 🎣 Tipp: Fische kennen die Antwort. Mehr Rätsel gibts dienstags beim Quizabend!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wollen wir spielen?",
@@ -5476,7 +5618,8 @@
 "spiel mit mir",
 "spielst du mit mir"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kannst du mir helfen, einzuschlafen?",
@@ -5485,13 +5628,15 @@
 "s": [
 "ich kann nicht schlafen"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist der Sinn des Lebens?",
 "k": "sinn leben philosophie",
 "a": "Nett sein, warm baden und ab und zu ein Muffin. 🧁 Den backst du an der Bäckerei!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Warum ist der Himmel blau?",
@@ -5503,7 +5648,8 @@
 "s": [
 "warum ist das meer salzig"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was fressen Capybaras?",
@@ -5512,19 +5658,22 @@
 "z": [
 "nav:tierheim"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Weißt du, wo ich wohne?",
 "k": "weißt wo wohne ich echt adresse",
 "a": "Nur deine Hütte auf der Insel, sonst nichts. Und deine echte Adresse verrätst du im Internet bitte niemandem! 🔐",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kann ich dir meine Nummer geben?",
 "k": "nummer telefonnummer geben treffen adresse schicken",
 "a": "Lieb von dir, aber behalte so etwas im Internet immer für dich! 🧡 Reden können wir hier jederzeit.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was weißt du über mich?",
@@ -5580,7 +5729,8 @@
 "ich mag pizza",
 "ich liebe pizza"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie findest du mein Outfit?",
@@ -5594,7 +5744,8 @@
 "wie sehe ich aus",
 "bin ich hübsch"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Warum ist Wasser nass?",
@@ -5603,7 +5754,8 @@
 "z": [
 "nav:kokosbad"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie kaufe ich etwas?",
@@ -5664,7 +5816,8 @@
 "a": "Oh, knapp! Tipp genau dann, wenn der Schwimmer zuckt. Beim nächsten Mal hast du ihn! 🎣",
 "z": [
 "nav:angeln"
-]
+],
+"n": 1
 },
 {
 "f": "Welches Minispiel ist am einfachsten?",
@@ -5751,12 +5904,14 @@
 "a": "Oh, das tut mir leid! 🧡 Erzähl @muscheltal auf TikTok, was passiert ist, dann wird es angeschaut.",
 "z": [
 "tt"
-]
+],
+"n": 1
 },
 {
 "f": "Ich will nicht mehr spielen",
 "k": "nicht mehr spielen aufhören keine lust quit",
-"a": "Schade! Mach gern eine Pause, deine Taler und deine Hütte warten auf dich. 🧡"
+"a": "Schade! Mach gern eine Pause, deine Taler und deine Hütte warten auf dich. 🧡",
+"n": 1
 },
 {
 "f": "Hast du Gefühle?",
@@ -5765,7 +5920,8 @@
 "z": [
 "neu"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Hast du Kinder?",
@@ -5774,7 +5930,8 @@
 "z": [
 "nav:tierheim"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Bist du verheiratet?",
@@ -5783,7 +5940,8 @@
 "z": [
 "nav:kokos"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Willst du mein Freund sein?",
@@ -5792,7 +5950,8 @@
 "z": [
 "neu"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kann ich dich streicheln?",
@@ -5801,7 +5960,8 @@
 "z": [
 "nav:tierheim"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Bist du verliebt?",
@@ -5810,19 +5970,22 @@
 "z": [
 "nav:kokosbad"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin hässlich",
 "k": "hässlich hübsch dick zu dünn nicht schön aussehen",
 "a": "Stimmt nicht! Du bist gut, genau so wie du bist. 🧡 Wenn dich das belastet, rede mit jemandem, dem du vertraust.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin zu dick",
 "k": "dick fett abnehmen diät dünn gewicht",
 "a": "Du bist gut, genau so wie du bist. 🧡 Wenn dich das beschäftigt, rede mit jemandem, dem du vertraust.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Meine Freunde spielen das nicht",
@@ -5830,7 +5993,8 @@
 "a": "Dann bist du die erste Person mit gutem Geschmack! 😄 Schick ihnen deinen Link, ihr bekommt beide 20 Taler.",
 "z": [
 "einladen"
-]
+],
+"n": 1
 },
 {
 "f": "Kannst du mir etwas beibringen?",
@@ -5840,7 +6004,8 @@
 "nav:angeln",
 "nav:backen"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie wird man TikTok-Star?",
@@ -5849,7 +6014,8 @@
 "z": [
 "pass"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was machst du an Silvester?",
@@ -5858,13 +6024,15 @@
 "s": [
 "wie feierst du silvester"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist dein Lieblingslied?",
 "k": "lieblingslied song lied hit",
 "a": "🎵 Das Rauschen vom Meer. Live-Musik gibts sonntags 16–19 Uhr auf dem Muschelplatz!",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Magst du Schule?",
@@ -5876,7 +6044,8 @@
 "s": [
 "wie findest du schule"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich esse gerade",
@@ -5885,7 +6054,8 @@
 "z": [
 "nav:backen"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe geträumt",
@@ -5894,7 +6064,8 @@
 "z": [
 "nav:feuer"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe gewonnen",
@@ -5903,7 +6074,8 @@
 "z": [
 "nav:gpearl"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich habe verloren",
@@ -5912,7 +6084,8 @@
 "z": [
 "nav:gpearl"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was kostet eine Hütte?",
@@ -5970,7 +6143,8 @@
 "ein fremder schreibt mir",
 "jemand will meine adresse",
 "jemand will sich mit mir treffen"
-]
+],
+"n": 1
 },
 {
 "f": "Ich habe ein neues Handy",
@@ -5983,7 +6157,8 @@
 "ich hab ein neues handy bekommen",
 "ich habe ein neues iphone"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist die Hauptstadt von …?",
@@ -5997,7 +6172,8 @@
 "was ist die hauptstadt von frankreich",
 "wie heißt die hauptstadt von deutschland"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Magst du Tiere?",
@@ -6013,7 +6189,8 @@
 "ich mag hunde",
 "magst du katzen"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Mir ist warm",
@@ -6026,7 +6203,8 @@
 "mir ist heiß",
 "ich schwitze"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich muss gleich los",
@@ -6038,7 +6216,8 @@
 "ich muss gehen",
 "ich gehe jetzt"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Schreib mir ein Gedicht",
@@ -6051,7 +6230,8 @@
 "kannst du dichten",
 "sag ein gedicht"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Kannst du tanzen?",
@@ -6060,7 +6240,8 @@
 "z": [
 "nav:kokos"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Bist du auf TikTok?",
@@ -6071,13 +6252,15 @@
 ],
 "s": [
 "hast du tiktok"
-]
+],
+"n": 1
 },
 {
 "f": "Hast du schon mal Pizza gegessen?",
 "k": "schon mal gegessen probiert",
 "a": "Am liebsten Mandarine! 🍊 Pizza gibts drüben im Porto Pizza.",
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin im Auto",
@@ -6092,7 +6275,8 @@
 "ich fahre gerade auto",
 "ich bin unterwegs"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist Liebe?",
@@ -6101,7 +6285,8 @@
 "z": [
 "nachbar"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was ist dein Sternzeichen?",
@@ -6112,7 +6297,8 @@
 "ich bin skorpion",
 "ich bin widder"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Wie macht man Slime?",
@@ -6121,7 +6307,8 @@
 "z": [
 "nav:backen"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Ich bin 12",
@@ -6136,7 +6323,8 @@
 "ich bin 14",
 "ich bin 15"
 ],
-"o": 1
+"o": 1,
+"n": 1
 },
 {
 "f": "Was mache ich hier zuerst?",
@@ -7261,7 +7449,8 @@
 "s": [
 "kann ich heiraten im spiel",
 "kann man heiraten"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich mit Freunden zusammen spielen?",
@@ -7897,7 +8086,8 @@
 "s": [
 "mein name ist zu lang",
 "mein name ist abgeschnitten"
-]
+],
+"n": 1
 },
 {
 "f": "Was passiert, wenn ich wieder folge?",
@@ -7996,7 +8186,8 @@
 "wo muss ich buddeln",
 "wo liegt der schatz",
 "verrat mir den schatz"
-]
+],
+"n": 1
 },
 {
 "f": "Wer ist der beste Angler?",
@@ -8048,7 +8239,8 @@
 "wie bewerbe ich mich",
 "ich will einen job",
 "ich möchte arbeiten"
-]
+],
+"n": 1
 },
 {
 "f": "Bist du ein Hund?",
@@ -8060,7 +8252,8 @@
 "bist du ein bär",
 "bist du eine maus",
 "was für ein tier bist du"
-]
+],
+"n": 1
 },
 {
 "f": "Kannst du schwimmen?",
@@ -8069,7 +8262,8 @@
 "s": [
 "kannst du schwimmen",
 "kannst du tauchen"
-]
+],
+"n": 1
 },
 {
 "f": "Wie groß bist du?",
@@ -8079,7 +8273,8 @@
 "wie groß bist du",
 "was wiegst du",
 "wie schwer bist du"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich dich besuchen?",
@@ -8090,7 +8285,8 @@
 "wo ist deine hütte",
 "wo kann ich dich treffen",
 "wo finde ich dich"
-]
+],
+"n": 1
 },
 {
 "f": "Wann hast du Geburtstag?",
@@ -8100,7 +8296,8 @@
 "hast du geburtstag",
 "wann hast du geburtstag",
 "wann wurdest du geboren"
-]
+],
+"n": 1
 },
 {
 "f": "Kannst du kochen?",
@@ -8113,7 +8310,8 @@
 "kannst du gut kochen",
 "kannst du kochen",
 "kannst du backen"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich Influencer werden?",
@@ -8125,7 +8323,8 @@
 "s": [
 "kann ich influencer werden",
 "ich will berühmt werden"
-]
+],
+"n": 1
 },
 {
 "f": "Wie heißt dein Bruder?",
@@ -8136,7 +8335,8 @@
 "wie heißt deine schwester",
 "wer sind deine eltern",
 "hast du familie"
-]
+],
+"n": 1
 },
 {
 "f": "Was heißt das auf Englisch?",
@@ -8146,7 +8346,8 @@
 "was heißt muschel auf englisch",
 "kannst du übersetzen",
 "sprichst du andere sprachen"
-]
+],
+"n": 1
 },
 {
 "f": "Wie viele Follower habt ihr?",
@@ -8775,7 +8976,8 @@
 "ich hab ein problem mit meinem hund",
 "mein tier spinnt",
 "mein hund spinnt"
-]
+],
+"n": 1
 },
 {
 "f": "Gibt es Springbrunnen?",
@@ -8812,7 +9014,8 @@
 "ich hab aus versehen meine hütte verlassen",
 "ich habe aus versehen beendet",
 "ich hab aus versehen zugemacht"
-]
+],
+"n": 1
 },
 {
 "f": "Was gibt es heute im Shop?",
@@ -9009,7 +9212,8 @@
 "schule stresst mich",
 "ich habe schlechte noten",
 "ich hab eine schlechte note"
-]
+],
+"n": 1
 },
 {
 "f": "Ich hasse Mathe",
@@ -9022,7 +9226,8 @@
 "mathe ist blöd",
 "ich mag mathe nicht",
 "ich hasse schule"
-]
+],
+"n": 1
 },
 {
 "f": "Wer wird Weltmeister?",
@@ -9035,7 +9240,8 @@
 "wer wird meister",
 "wer gewinnt die wm",
 "wer gewinnt die em"
-]
+],
+"n": 1
 },
 {
 "f": "Muss ich folgen?",
@@ -9069,7 +9275,8 @@
 "s": [
 "warum ist die schrift komisch",
 "ich kann die schrift nicht lesen"
-]
+],
+"n": 1
 },
 {
 "f": "Du nervst",
@@ -9079,7 +9286,8 @@
 "lass mich in ruhe",
 "sei still",
 "geh weg"
-]
+],
+"n": 1
 },
 {
 "f": "Sieht man, wann ich online bin?",
