@@ -2,7 +2,7 @@
 {
 "f": "Was ist Muschel-Tal?",
 "k": "spiel worum geht muscheltal erklären das hier insel sinn ziel",
-"a": "Deine eigene Hütte auf einer Insel, nur weil du @muscheltal folgst. 🏝️ Rumlaufen, Taler sammeln, flexen.",
+"a": "Du bekommst deine eigene Hütte auf einer Insel! 🏝️ Süße Tiere, lustige Spiele, geheime Orte und über 100 Erfolge warten auf dich.",
 "z": [
 "los"
 ],
@@ -58,7 +58,10 @@
 {
 "f": "Wo ist meine Hütte?",
 "k": "hütte haus zuhause suchen wohne wohnen hause heim nachhause",
-"a": "Tipp auf „Meine Hütte“ oder such oben deinen Namen. Frisch gefolgt? Dann wird noch gehämmert. 🔨"
+"a": "Such oben deinen TikTok-Namen, dann siehst du sie sofort! 🔍 Nicht dabei? Folge @muscheltal, meistens steht sie am nächsten Tag. 🏠",
+"z": [
+"tt"
+]
 },
 {
 "f": "Wann ist meine Hütte fertig?",
@@ -6038,10 +6041,11 @@
 {
 "f": "Was mache ich hier zuerst?",
 "k": "zuerst erstes anfang beginnen losspielen",
-"a": "1. Hol dir den Login-Bonus. 🎁\n2. Mach deine 3 Aufgaben, das bringt bis zu 20 Taler.\n3. Kauf dir was Schönes für deine Figur oder Hütte.",
+"a": "Worauf du Lust hast! 🤩\n🎮 Lustige Minispiele zocken\n🎣 Seltene Fische angeln\n📋 3 Aufgaben machen und die ersten Taler holen",
 "z": [
-"aufg",
-"shop"
+"nav:gpearl",
+"nav:angeln",
+"aufg"
 ],
 "s": [
 "was mache ich zuerst",
@@ -6049,12 +6053,21 @@
 ]
 },
 {
+"f": "Wie bekomme ich schnell Taler?",
+"k": "schnell sofort fix",
+"a": "Mach deine 3 Aufgaben, das sind heute bis zu 20 Taler! 📋 Unterwegs schwebende Taler einsammeln und Erfolge knacken. 🏅",
+"z": [
+"aufg",
+"erf"
+]
+},
+{
 "f": "Was bringen mir Muschel-Taler?",
 "k": "wofür taler bringen ausgeben nutzen kaufen zweck",
-"a": "Damit kaufst du Outfits, Haustiere, Roller und Deko für deine Hütte. 🛍️ Je mehr du hast, desto höher stehst du in der Rangliste.",
+"a": "Damit holst du dir ein eigenes Tier! 🐶 Hund, Robbe oder sogar ein Capybara. Dazu coole Outfits, Roller und Deko für deine Hütte. 🛹",
 "z": [
-"shop",
-"rang"
+"nav:tierheim",
+"shop"
 ],
 "s": [
 "wofür sind die taler",

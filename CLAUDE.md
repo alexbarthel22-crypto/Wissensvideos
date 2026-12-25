@@ -37,3 +37,4 @@ Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtb
 
 **Jobs & Inaktivität (Alex, 23.12.):** Wer 2 Wochen nicht eingeloggt war, verliert seinen Job. Gezählt wird ab Spielstart (20.12.2026, 15 Uhr), also erstmals ab 3.1.2027; nie Verknüpfte zählen als nicht eingeloggt. **Nach jedem Update und nach jeder Followerliste** `https://muscheltal.de/api/muscheln?jobruhe=1` abrufen und Alex immer kurz sagen, ob jemand dazugehört (Name, Job, Tage) – auch wenn niemand. Den Job erst nach Alex' Ja entfernen.
 - **Schreibweise (23.12., Regel von Alex):** Es heißt „**auf Kokos-Küste**“, nie „auf der Kokos-Küste“ – der Name steht immer ohne Artikel („nach/von Kokos-Küste“, „an der Westküste von Kokos-Küste“). Nicht „Kokos-Insel“ schreiben. Gilt auch für News, Storys und Videos.
+- **Nach jeder Followerliste immer nennen (Alex, 25.12.):** alle Ausgezogenen mit Namen und ob sie einen Job hatten (umbenannte Konten getrennt nennen).
