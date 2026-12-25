@@ -535,7 +535,7 @@
       "2026-11-30T12:00"
     ],
     "swg.seliii": [
-      "Team",
+      "Leitung",
       "Tierheim Pfotenkuss"
     ],
     "j7summ3r": [
@@ -577,10 +577,6 @@
     "ajana.mrsli06": [
       "Team",
       "Strandbar"
-    ],
-    "lilas_85": [
-      "Team",
-      "Bäckerei"
     ],
     "prvt.lott1": [
       "Palast-Leitung",
@@ -764,10 +760,6 @@
       "Team",
       "Hotel Sandkorn"
     ],
-    "sxlin.a": [
-      "Leitung",
-      "Tierheim Pfotenkuss"
-    ],
     "annikakkinge": [
       "Team",
       "Dönerbude"
@@ -842,7 +834,8 @@
     ]
   },
   "eingeladen_von": {
-    "mick06976": "_bxsti7", "johanna_8.12": "_bxsti7"
+    "mick06976": "_bxsti7",
+    "johanna_8.12": "_bxsti7"
   },
   "umzug_haupt": [
     "buddiesmum91"
@@ -1025,7 +1018,9 @@
     ],
     [
       "wilma.bchmn",
-      "_bxsti7"
+      "_bxsti7",
+      "mick06976",
+      "johanna_8.12"
     ],
     [
       "marina.cgnn",
@@ -1196,20 +1191,8 @@
       "2026-12-07"
     ],
     [
-      "theyva.1",
-      "2026-12-07"
-    ],
-    [
-      "typisch_d",
-      "2026-12-07"
-    ],
-    [
       "lovemylive039",
       "itslenii0",
-      "2026-12-07"
-    ],
-    [
-      "lian73194",
       "2026-12-07"
     ],
     [
@@ -1231,10 +1214,6 @@
       "sunny7007007",
       "sunnyrainbow707",
       "2026-12-09"
-    ],
-    [
-      "elias.wbl7",
-      "2026-12-10"
     ],
     [
       "lottikarotti620",
@@ -1287,10 +1266,6 @@
       "2026-12-19"
     ],
     [
-      "berowwwszn",
-      "2026-12-19"
-    ],
-    [
       "mimi_die_spanierin_polin",
       "mireya_aylivamylife",
       "2026-12-19"
@@ -1331,11 +1306,6 @@
       "2026-12-21"
     ],
     [
-      "leopoldvoitasek",
-      "leo_derking4",
-      "2026-12-23"
-    ],
-    [
       "naila_73822983",
       "naila_383833",
       "2026-12-23"
@@ -1344,6 +1314,21 @@
       "elida123462",
       "elida340974",
       "2026-12-23"
+    ],
+    [
+      "adopt_meplayer_mm2452",
+      "susilala1236",
+      "2026-12-25"
+    ],
+    [
+      "germankid2013",
+      "ian_eichner",
+      "2026-12-25"
+    ],
+    [
+      "gwnysfriff",
+      "user_miamorysf",
+      "2026-12-25"
     ]
   ],
   "wochenziele": [
@@ -1371,6 +1356,14 @@
     "Coco Bay": {
       "Leitung": 1,
       "Team": 2
+    },
+    "Bäckerei": {
+      "Team": 3,
+      "Leitung": 1
+    },
+    "Tierheim Pfotenkuss": {
+      "Team": 3,
+      "Leitung": 1
     }
   }
 }

@@ -124,6 +124,8 @@ def entferne_ausgezogene(namen):
         if isinstance(x, dict):
             return {k: weg(v, k) for k, v in x.items() if k.lower().lstrip("@") not in namen}
         if isinstance(x, list):
+            if schluessel == "umbenannt":  # Paare [alt, neu, Datum]: ganz raus statt nur den Namen – sonst rutscht das Datum an die Stelle des neuen Namens
+                return [u for u in x if not (isinstance(u, list) and any(str(n).lower().lstrip("@") in namen for n in u[:2]))]
             neu = [weg(v, schluessel) for v in x if not (isinstance(v, str) and v.lower().lstrip("@") in namen)]
             return neu
         if isinstance(x, str):
