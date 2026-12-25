@@ -174,7 +174,7 @@
 {
 "f": "Wie laufe ich herum?",
 "k": "laufen gehen bewegen steuern steuerung erkunden joystick tippen halten figur",
-"a": "„Muschel-Tal erkunden“ tippen, dann Finger dahin halten, wo du hinwillst. Auf Tablets gibts unten rechts einen Joystick.",
+"a": "„Jetzt die Welt erkunden“ tippen, dann Finger dahin halten, wo du hinwillst. Auf Tablets gibts unten rechts einen Joystick.",
 "z": [
 "los"
 ],
@@ -7744,7 +7744,7 @@
 {
 "f": "Wie bewege ich mich?",
 "k": "bewegen bewege laufen steuern figur gehen kann nicht",
-"a": "„Muschel-Tal erkunden“ antippen und den Finger dahin halten, wo du hinwillst. Loslassen = stehen bleiben. 🚶",
+"a": "„Jetzt die Welt erkunden“ antippen und den Finger dahin halten, wo du hinwillst. Loslassen = stehen bleiben. 🚶",
 "z": [
 "neu"
 ],
@@ -9018,7 +9018,7 @@
 {
 "f": "Ich bin aus Versehen rausgegangen",
 "k": "aus versehen verlassen beendet geschlossen weg raus",
-"a": "Nichts passiert! Einfach wieder auf „Muschel-Tal erkunden“ tippen, alles ist gespeichert. 😊",
+"a": "Nichts passiert! Einfach wieder auf „Jetzt die Welt erkunden“ tippen, alles ist gespeichert. 😊",
 "z": [
 "neu"
 ],
