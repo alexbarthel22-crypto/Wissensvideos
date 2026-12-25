@@ -17,15 +17,23 @@ const tag = (t = Date.now()) => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ 
 const stunde = (t) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date(t)));
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
-// 10.12.: schneller – die Liste aller Buchungen (sehr viele Einträge) nur einmal laden und 60 s wiederverwenden
+// Liste aller Buchungen je Aufruf nur einmal laden. 🔴 25.12.: live – höchstens 2 s alt (vorher 60 s), damit Neuladen sofort alles zeigt
 const BK = { t: 0, p: null };
-function buchKeys(st) { if (!BK.p || Date.now() - BK.t > 60000) { BK.t = Date.now(); BK.p = buchListe(st).catch(e => { BK.p = null; throw e; }); } return BK.p; }
+function buchKeys(st) { if (!BK.p || Date.now() - BK.t > 2000) { BK.t = Date.now(); BK.p = buchListe(st).catch(e => { BK.p = null; throw e; }); } return BK.p; }
 /* ⚡ 24.12.: Statistik schneller – alles, was geht, gleichzeitig laden. TikTok-Namen beginnen nur mit a–z, 0–9, _ oder . */
 const ANF = [..."abcdefghijklmnopqrstuvwxyz0123456789_."];
 async function buchListe(st) { return (await Promise.all(ANF.map(z => liste(st, "b/" + z)))).flat().sort(); }
 const WERT = new Map();// Zeitpunkte von Buchungen ändern sich nie → im Speicher merken
 async function zeiten(st, L) { const o = L.filter(k => !WERT.has(k)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async k => { const t = Number(await st.get(k)) || 0; if (t) WERT.set(k, t); })); return L.map(k => WERT.get(k) || 0); }
 async function liste(store, prefix) { const out = []; let cursor; do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key).filter(k => !k.split("/").includes("test.muschel")));/* 🧪 Testspieler zählt nirgends mit */ cursor = r.cursor; } while (cursor); return out; }
+/* 🔴 25.12.: Besuche eines Tages live: Liste frisch holen, aber nur neue oder geänderte Einträge wirklich lesen (am „etag“ erkannt) – immer aktuell und trotzdem schnell */
+const SITZ = new Map();
+async function sitzungen(store, d) {
+  const alt = SITZ.get(d) || new Map(), neu = new Map(), hol = []; let cursor;
+  do { const r = await store.list({ prefix: "s/" + d + "/", cursor }); for (const b of r.blobs) { const a = alt.get(b.key); if (a && b.etag && a[0] === b.etag) neu.set(b.key, a); else hol.push(b); } cursor = r.cursor; } while (cursor);
+  for (let j = 0; j < hol.length; j += 200) await Promise.all(hol.slice(j, j + 200).map(async b => { let v = null; try { v = JSON.parse((await store.get(b.key)) || "null"); } catch (e) {} if (v) neu.set(b.key, [b.etag, v]); }));
+  SITZ.set(d, neu); while (SITZ.size > 3) SITZ.delete(SITZ.keys().next().value); return [...neu.values()].map(x => x[1]);
+}
 const W = /^[\p{L}\p{N}_:.\- &()]{1,40}$/u;
 // Eingehende Werte streng begrenzen (nur bekannte Felder, Zahlen gedeckelt, Schlüssel kurz)
 function sauber(d) {
@@ -156,7 +164,7 @@ async function zahlungen(st) {
   return Z.sort((a, b) => b.t - a.t);
 }
 async function spieler() {
-  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
   const [cL, bL, eL, ZA, dL] = await Promise.all([liste(st, "c/"), buchKeys(st), liste(es, "e/"), zahlungen(st), liste(st, "x/tagda/")]);
   const claimed = new Map(); for (const k of cL) claimed.set(k.slice(2), null);
   claimed.delete("test.muschel"); const EIN = {}, VT = [];
@@ -233,22 +241,22 @@ async function person(st, es, spiele, n, ts, max) {
 // 🔎 25.12.: ein Spieler im Detail (?user=<Name>), nur für den Betreiber
 async function einUser(n) {
   if (!/^[a-z0-9._]{1,40}$/.test(n) || n === "test.muschel") return { da: false };
-  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge"), c = js(await st.get("c/" + n));
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" }), c = js(await st.get("c/" + n));
   if (!c) return { da: false, bewohner: BEWOHNER.has(n) };
   const [p, Z, a, hier, prem, lf] = await Promise.all([liste(st, "x/spiel/").then(sp => person(st, es, sp, n, c.ts || 0, 400)), zahlungen(st), st.get("a/" + n), st.get("x/hier/" + n), liste(st, "x/premium/" + n), liste(es, "e/" + n + "/LEUCHTFEUER/")]), h = js(hier);
   return { da: true, bewohner: BEWOHNER.has(n), person: p, zahlungen: Z.filter(z => z.n === n).map(({ n: _, ...z }) => z), bekommen: Z.filter(z => z.an === n).map(z => ({ von: z.n, was: z.was, t: z.t })), traegt: Object.values(js(a) || {}).map(id => (SHOP.items[id] || [])[5]).filter(Boolean), online: h && Date.now() - h.t < 150000 ? { seit: h.s, ort: h.o } : null, premium: prem.some(k => k.split("/")[2] === n), leuchtfeuer: lf.length > 0 };
 }
 let NEUE = { t: 0, d: null };
 async function neueste() {
-  if (NEUE.d && Date.now() - NEUE.t < 60000) return NEUE.d;
-  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
+  if (NEUE.d && Date.now() - NEUE.t < 2000) return NEUE.d;
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
   const C = (await viele((await liste(st, "c/")).filter(k => k !== "c/test.muschel"), async k => ({ n: k.slice(2), ts: (js(await st.get(k)) || {}).ts || 0 }))).sort((a, b) => b.ts - a.ts).slice(0, 10);
   const spiele = await liste(st, "x/spiel/");
   const out = await Promise.all(C.map(({ n, ts }) => person(st, es, spiele, n, ts, 200)));
   NEUE = { t: Date.now(), d: out }; return out;
 }
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
-let LEER2 = null, AUFR = "", HEUTE = { t: 0, d: "", A: null };
+let LEER2 = null, AUFR = "";
 async function leeren2(store) {
   if (await store.get("x/bereinigt/voll-8")) return;// voll-8: erneut auf Wunsch (12.12.)
   await store.set("x/bereinigt/voll-2", String(Date.now())); await store.set("x/bereinigt/voll-3", String(Date.now())); await store.set("x/bereinigt/voll-4", String(Date.now())); await store.set("x/bereinigt/voll-5", String(Date.now())); await store.set("x/bereinigt/voll-6", String(Date.now())); await store.set("x/bereinigt/voll-7", String(Date.now())); await store.set("x/bereinigt/voll-8", String(Date.now()));
@@ -345,10 +353,8 @@ export default async (req) => {
   const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN, gestern ? heute : ""), gpRang(), codeListe(), einladungen().catch(() => null)]) : null;// läuft gleichzeitig mit den Tagen
   const TD = new Map(), tagDaten = d => { if (!TD.has(d)) TD.set(d, tagRechnen(d)); return TD.get(d); }, tagRechnen = async d => {
     if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if (o.qk || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
-    else if (HEUTE.d === d && Date.now() - HEUTE.t < 60000) return HEUTE.A;// heutige Summe 60 s wiederverwenden
-    const keys = await liste(store, "s/" + d + "/"), S = [];
-    for (let j = 0; j < keys.length; j += 200) S.push(...(await Promise.all(keys.slice(j, j + 200).map(k => store.get(k)))).filter(Boolean).map(x => JSON.parse(x)));
-    const A = auswerten(S); if (d < heute) await store.set("agg/" + d, JSON.stringify(A)); else HEUTE = { t: Date.now(), d, A };
+    const A = auswerten(await sitzungen(store, d));
+    if (d < tag(Date.now() - 864e5) || (d < heute && stunde(Date.now()) >= 3)) await store.set("agg/" + d, JSON.stringify(A));// Tagessumme erst ab 3 Uhr festschreiben (Besuche über Mitternacht zählen dann ganz mit)
     return A;
   };
   if (u.searchParams.get("hebel")) return json(await hebelDaten(store, tagDaten));
