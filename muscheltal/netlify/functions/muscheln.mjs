@@ -466,7 +466,7 @@ async function duellInfo(store, id) { let D = null; try { D = JSON.parse((await 
   const A = []; for (const k of await liste(store, "x/duellerg/" + id + "/")) { const v = Number(await store.get(k)); if (v >= 0) A.push({ n: "@" + k.split("/").pop(), s: v }); }
   A.sort((a, b) => D.k === "memory" ? a.s - b.s : b.s - a.s); return { ok: true, id, k: D.k, von: "@" + D.von, s: D.s, t: Number(D.t) || 0, geteilt: !!D.geteilt, antworten: A.slice(0, 20) }; }
 // 🎯 24.12.: Dein nächster Gegner = Platz direkt über dir (auf Platz 1: der Verfolger; noch ohne Ergebnis: der letzte Platz der Liste)
-const spGegner = (L, i) => { const g = i > 0 ? L[i - 1] : i === 0 ? L[1] : L[L.length - 1]; return g ? { n: g.n, s: g.s, vorn: i !== 0 } : null; };
+const spGegner = (L, i) => { const g = i > 0 ? L[i - 1] : i === 0 ? L[1] : L[L.length - 1]; return g ? { n: g.n, s: g.s, ...(g.d ? { d: g.d } : {}), vorn: i !== 0 } : null; };
 // 🔥 24.12.: Jeden Tag (0 Uhr) ist reihum ein anderes Minispiel zusätzlich „schwer“ spielbar – eigene Tagesliste x/spiels/<tag>/<spiel>/<name>, ohne Einfluss auf Wochenwertung, Wall of Fame, Rekorde und Duelle
 const SP_START = "2026-12-25";// 🔥 erster schwerer Tag
 const stag = () => { const d = tag(); return d < SP_START ? SP_START : d; };// Tag der schweren Runde: am Abend der Veröffentlichung (24.12.) läuft schon die vom 25.12., ohne Wechsel um 0 Uhr (Alex)
@@ -475,7 +475,7 @@ async function spTopTag(store, d) { const k = spTagesSpiel(d), zeit = k === "mem
   return L.sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || a.t - b.t); }
 async function spTagStand(store, nm) { const d = stag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1, kurz = ({ n, s }) => ({ n, s });
   return { tag: d, k: spTagesSpiel(d), top: L.slice(0, 3).map(kurz), ich: i >= 0 ? { s: L[i].s, platz: i + 1 } : null, gegner: spGegner(L, i), gestern: G[0] ? { k: spTagesSpiel(g), ...kurz(G[0]) } : null }; }
-async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s }) => ({ n, s })), ich: i >= 0 ? { s: L[i].s, platz: i + 1 } : null, gegner: spGegner(L, i) }; })); return { ok: true, woche: w, spiele: out }; }
+async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s, d }) => k === "schleuder" && d ? { n, s, d } : { n, s }), ich: i >= 0 ? { s: L[i].s, platz: i + 1, ...(k === "schleuder" && L[i].d ? { d: L[i].d } : {}) } : null, gegner: spGegner(L, i) }; })); return { ok: true, woche: w, spiele: out }; }
 async function zuruecksetzen(store) {
   for (const [n, nr, ab, opt] of RESET) {
     const mk = "x/reset/" + n + "/" + nr;
