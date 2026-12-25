@@ -25,7 +25,6 @@
 "s": [
 "wie funktioniert das spiel",
 "was muss ich machen",
-"was mache ich zuerst",
 "wie geht das spiel",
 "wie spielt man das",
 "was soll ich machen",
@@ -69,7 +68,6 @@
 "neu"
 ],
 "s": [
-"wie bekomme ich eine hütte",
 "wie lange dauert es bis ich eine hütte habe",
 "wann bekomme ich meine hütte",
 "wann krieg ich ein haus",
@@ -256,7 +254,6 @@
 ],
 "s": [
 "was bringt mir viel taler haben",
-"wofür brauche ich taler",
 "was mache ich mit talern"
 ]
 },
@@ -6037,5 +6034,47 @@
 "ich bin 15"
 ],
 "o": 1
+},
+{
+"f": "Was mache ich hier zuerst?",
+"k": "zuerst erstes anfang beginnen losspielen",
+"a": "1. Hol dir den Login-Bonus. 🎁\n2. Mach deine 3 Aufgaben, das bringt bis zu 20 Taler.\n3. Kauf dir was Schönes für deine Figur oder Hütte.",
+"z": [
+"aufg",
+"shop"
+],
+"s": [
+"was mache ich zuerst",
+"was soll ich zuerst machen"
+]
+},
+{
+"f": "Was bringen mir Muschel-Taler?",
+"k": "wofür taler bringen ausgeben nutzen kaufen zweck",
+"a": "Damit kaufst du Outfits, Haustiere, Roller und Deko für deine Hütte. 🛍️ Je mehr du hast, desto höher stehst du in der Rangliste.",
+"z": [
+"shop",
+"rang"
+],
+"s": [
+"wofür sind die taler",
+"wofür brauche ich taler",
+"was kann ich mit talern machen",
+"was bringen taler",
+"wofür sind muschel-taler"
+]
+},
+{
+"f": "Wie bekomme ich meine eigene Hütte?",
+"k": "eigene hütte bekommen haus kostenlos folgen",
+"a": "Folge @muscheltal auf TikTok, das kostet nichts. Meistens steht deine Hütte am nächsten Tag hier. 🏠",
+"z": [
+"tt"
+],
+"s": [
+"wie bekomme ich eine hütte",
+"wie kriege ich eine hütte",
+"wie bekomme ich ein haus"
+]
 }
 ]
