@@ -42,7 +42,7 @@ def einhorn(par=None,mitHorn=True):
 def ein(J,i,t,M,beine=(0,0,0,0),kopf=(0,0,0),maul=0.,blick=(0,0),schw=0.,neig=0.,gr=1.):
     key(J['root'],i,M);key(J['body'],i,T(0,0,0,neig));key(J['head'],i,T(0,-.50,1.50,*kopf));key(J['maul'],i,T(0,-.40,.015,0,0,0,(.5+.7*maul,1,max(.02,maul*1.25))));key(J['tail'],i,T(0,.70,1.12,schw,0,.35*math.sin(t*6)))
     for k in range(4):l,x,y=J['l%d'%k];key(l,i,T(x,y,.90,beine[k],0,0))
-    for nm in 'LR':e,s=J['iris'+nm];key(e,i,T(s*.120+blick[0]*.03,-.285,.255+blick[1]*.03,0,0,0,gr))
+    for nm in 'LR':e,s=J['iris'+nm];key(e,i,T(s*.120+blick[0]*.03,-.285-.074*(1-gr)-.004,.255+blick[1]*.03,0,0,0,gr))
 def regenbogen(pts,b=.09):
     g=G()
     for q,c in enumerate(REGEN):g.tube([tuple(Vector(p)+Vector(((q-2.5)*b*1.75,0,0))) for p in pts],[b*(.5+.5*min(1,k/3)) for k in range(len(pts))],'glow',c,10)

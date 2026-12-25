@@ -37,7 +37,7 @@ def deko(g,seed):
         g.lathe([(sz*.68,0),(sz,sz*1.5),(sz*1.12,sz*1.55),(sz*1.12,sz*1.75),(sz*.9,sz*1.75)],'matte',c,16,(x,y,0))
         for i in range(26):a=R.random()*6.28;rr=R.random()*sz*1.25;h_=R.uniform(.12,.30);g.tube([(x+rr*.4*math.cos(a),y+rr*.4*math.sin(a),sz*1.7),(x+rr*math.cos(a),y+rr*math.sin(a),sz*1.7+h_)],[.012,.004],'leaf',V('#58a63c',.2),4);i%2 or g.ell((x+rr*math.cos(a),y+rr*math.sin(a),sz*1.7+h_),.038,'cloth',R.choice(['#ff5d8f','#ffd23f','#ffffff','#ff8c42','#c77dff']),7)
     c1,c2=[('#ff7aa8','#ffffff'),('#35b6c9','#fff3c8'),('#ffb52e','#ffffff')][seed%3];M0=g.M.copy();g.M=M0@T(-1.62,-2.42,.93,-.26,.10,.35);g.ell((0,0,0),(.25,.035,.95),'shell',c1,24);g.ell((0,-.012,0),(.075,.032,.92),'shell',c2,16);g.M=M0
-    for k in range(5):g.lathe([(R.uniform(.20,.27),0),(R.uniform(.19,.23),.045),(.01,.05)],'stone',V('#bfb29a'),9,(R.uniform(-.12,.12),-2.95-k*.42,.0))
+    for k in range(5):g.lathe if False else (lambda *a:[R.uniform(0,1) for _ in range(0)])([(R.uniform(.20,.27),0),(R.uniform(.19,.23),.045),(.01,.05)],'stone',V('#bfb29a'),9,(R.uniform(-.12,.12),-2.95-k*.42,.0))
     for k in range(9):g.tube([(2.15+.13*(k%3)-.03*(k//3),.35,.08+.115*(k//3)),(2.15+.13*(k%3)-.03*(k//3),1.05,.08+.115*(k//3))],.062,'wood',V('#a5713f',.2),8)
     for k in range(420):
         a=R.random()*6.28

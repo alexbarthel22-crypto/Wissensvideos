@@ -71,16 +71,21 @@ def umzieh(L_,i,t,ZT,stell):   # L_ Figuren, ZT Wechselzeiten; nur eine ist sich
         J['_v']=1
 if SHOT=='x1':    # HOOK: ein Einhorn stürzt schreiend vom Himmel, buddiesmum91 schaut fassungslos hoch
     strohdorf();r,h,M=hornhuette(.55,HY+1.2);key(h,0,T(0,0,-9));E=einhorn();B=buddy();tf(B,'buddiesmum91',2.02);Y0=HY-4.4;TE=1.35;rb=None;licht((-1.6,Y0-2.4,2.6),95,(1,.93,.85),.7)
-    A=Vector((.95,HY-4.1,5.75));Z=Vector((.50,HY-1.6,4.55));bahn=lambda u:A.lerp(Z,u)+Vector((0,0,1.0*math.sin(math.pi*u)*0));RB=[bahn(u) for u in[-1.4+1.4*k/12 for k in range(13)]]
+    A=Vector((.62,HY-4.0,5.05));Z=Vector((.50,HY-1.6,4.55));bahn=lambda u:A.lerp(Z,u)+Vector((0,0,1.0*math.sin(math.pi*u)*0));RB=[bahn(u) for u in[-1.4+1.4*k/12 for k in range(13)]]
     W=[_e() for _ in range(1)];rb=ob(bpy.data.meshes.new('rbx'))
     def hb(f):
         u=max(0,f/24)/TE;g=G()
+        K0=bahn(u)+Vector((0,.55,.30));m=30;W=.88   # flaches, wehendes Band: sechs Farben nebeneinander, vorn schmal hinter dem Körper, hinten breit
         for q,c in enumerate(REGEN):
-            P=[tuple(bahn(u)+Vector((.0,.62,.35))+Vector((.55,2.6,3.6))*(1-k/16)*1.5+Vector(((q-2.5)*.17,0,.10*math.sin(k*.8+f*.6)))) for k in range(17)];g.tube(P,[.02+.115*min(1,k/6) for k in range(17)],'glow',c,10)
+            vs=[]
+            for k in range(m+1):
+                v=k/m;b_=W*(.35+.65*v);p=K0+Vector((.9*v,3.6*v,5.2*v))+Vector((.22*math.sin(v*5+f*.35)*v,0,.16*math.sin(v*9-f*.5)*v))
+                for e_ in(0,1):vs.append((p.x+((q+e_)/6-.5)*b_*1.5,p.y,p.z+.10*math.sin(((q+e_)/6)*3+f*.4)*v))
+            g.add(vs,[(2*k,2*k+1,2*k+3,2*k+2) for k in range(m)],'glow',c)
         old=rb.data;rb.data=g.mesh('rbx');bpy.data.meshes.remove(old)
     HOOK.append(hb)
     def f(i,t):
-        u=t/TE;p=bahn(u);ein(E,i,t,Matrix.Translation(p)@T(0,0,0,.52+.12*math.sin(t*19),.26*math.sin(t*11),-.22+.14*math.sin(t*9))@T(0,0,-1.0),[1.0*math.sin(t*30+k*1.7)*(1 if k<2 else .8)+(-.7 if k<2 else .6) for k in range(4)],(-.10+.10*math.sin(t*33),.12*math.sin(t*21),.10*math.sin(t*17)),.85+.15*math.sin(t*50),(-.1,-.35),-.7,0.,.72)
+        u=t/TE;p=bahn(u);ein(E,i,t,Matrix.Translation(p)@T(0,0,0,.95+.10*math.sin(t*19),.26*math.sin(t*11),-.22+.14*math.sin(t*9))@T(0,0,-1.0),[1.0*math.sin(t*30+k*1.7)*(1 if k<2 else .8)+(-.7 if k<2 else .6) for k in range(4)],(.12+.10*math.sin(t*33),.12*math.sin(t*21),.10*math.sin(t*17)),.85+.15*math.sin(t*50),(-.1,-.35),-.7,0.,.72)
         z=.05*math.sin(t*46);steh(B,i,t,(-.95,Y0-.35,1),.30,(.42+.05*z,0,.10+z),-.14,1.,0.,(-2.45+.25*math.sin(t*31),.30,0,-.42),(-2.45+.25*math.cos(t*29),.30,0,.42),(-.10,.18),(.12,.10));mimik(B['F'],i,t,dict(ruf=.75+.2*math.sin(t*40),auf=.3),1.,1.,(0,.40),.028)
     runde(f);fahrt(lambda u:(Vector((-.35+.25*u,Y0-3.35,1.42))+beben(u*n/FPS,[0.,.45,.9],.05,6),(-.55+.55*u,Y0+2.6,zw(4.15,3.45,u))),24)
 if SHOT=='x2':    # Einschlag: Stroh explodiert
@@ -98,7 +103,7 @@ if SHOT=='x3':    # Stille – dann schießt das Horn links aus dem Dach
     wurfteile(L_,0,n,FPS);wolke(tuple(p0+HD*.4),TP,16,3,'#fff0c4',.26,.5,1.1);sterne(tuple(p0+HD*1.6),TP+.05,30);licht((-2,HY-5,3.),90,(1,.93,.85),.7);HR=[ob(o.data) for o in HL[:26]];HRP=[(rr.uniform(-1.8,1.6),rr.uniform(-4.2,-2.2),rr.random()*3,rr.uniform(.5,.9)) for _ in HR]
     def f(i,t):
         k=1-math.exp(-max(0,t-TP)*16);w=max(0,t-TP);fe=1+.16*math.exp(-w*6)*math.sin(w*32);key(h,i,M@T(0,0,-1.95*(1-k),0,.05*math.exp(-w*4)*math.sin(w*30),0,(1/math.sqrt(fe) if k>.5 else 1,)*2+(fe if k>.5 else 1,)));zi=.018*math.sin(t*50)*sm(.55,1.0,t)*(t<TP);key(r,i,T(zi,HY,1.0,0,zi*.4,0))
-        q=sm(TP,TP+.15,t);steh(B,i,t,(.12,HY-4.5,1),zw(.10,-.35,q)+math.pi*0,(.20+.18*q,0,-.10-.30*q),-.06*q,1.,0.,(-.15,.2,0,.06),(-1.9*sm(TP+.3,TP+.5,t)-.1,1.5*sm(TP+.3,TP+.5,t)+.15,0,-.15));mimik(B['F'],i,t,dict(oh=.95*q+.2,auf=.0),1.,.80+.2*q,(-.30*q,.25*q),.030*q)
+        q=sm(TP,TP+.15,t);steh(B,i,t,(-.10,HY-4.35,1),zw(.10,-.35,q)+math.pi*0,(.20+.18*q,0,-.10-.30*q),-.06*q,1.,0.,(-.15,.2,0,.06),(-1.9*sm(TP+.3,TP+.5,t)-.1,1.5*sm(TP+.3,TP+.5,t)+.15,0,-.15));mimik(B['F'],i,t,dict(oh=.95*q+.2,auf=.0),1.,.80+.2*q,(-.30*q,.25*q),.030*q)
         for o,(x,y,p,v) in zip(HR,HRP):z=max(1.03,4.6-v*(t+p*.6));key(o,i,T(x+.12*math.sin(t*3+p),HY+y,z,p+t*(z>1.04),1.2,p))
     runde(f);fahrt(lambda u:(Vector((.10-.55*sm(.3,.6,u),HY-9.7+1.3*sm(.35,.75,u),2.35))+beben(u*n/FPS,[TP],.13,6),(-.25-.75*sm(.35,.6,u),HY,zw(2.55,2.95,sm(.3,.6,u)))),29)
 if SHOT in('x4','xj'):    # das Einhorn steckt: vorne schaut der Po aus der Tür
@@ -106,7 +111,7 @@ if SHOT in('x4','xj'):    # das Einhorn steckt: vorne schaut der Po aus der Tür
     strohdorf(sonne=not AB)
     if AB:abend(1.05);licht((-2.4,HY-5.,3.),260,(1,.80,.58),.8);licht((2.6,HY-4.,2.4),120,(.75,.72,1.),.8)
     else:licht((-2,HY-5,3.),110,(1,.93,.85),.7)
-    r,h,M=hornhuette(0,HY,loch=True);h.matrix_basis=M;E=einhorn();b,tx=schild('@buddiesmum91',FI,w=2.0,sz=.27);SM=T(1.22,HY-2.45,1,0,0,-.18,.60);ob(b,SM);ob(tx,SM@T(0,-.06,.72,math.pi/2));TT_=T(0,HY-1.72,.86,-.06,0,math.pi,.86)
+    r,h,M=hornhuette(0,HY,loch=True);h.matrix_basis=M;E=einhorn();TT_=T(0,HY-1.72,.86,-.06,0,math.pi,.86)
     if AB:
         B=buddy();L=luisa(True);D=dilara(True);tf(B,'buddiesmum91',2.02);tf(L,'_luisa906',2.02);tf(D,'dilara.kss1',2.36);K=krabbe();TZ=WO('G1','rausziehen');TK=WO('G1','entsch');rr=random.Random(4)
     def f(i,t):
@@ -183,9 +188,9 @@ if SHOT in('x9','xa'):    # Ladenregal innen
     def ware(i,t,wu=0.):
         key(KG,i,T(-2.25,.18,1.545));key(KG2,i,T(-1.62,.38,1.545,0,0,.3));key(WU,i,T(.03+.02*math.sin(t*5),0,.46-.30*(1-wu),.10*math.sin(t*6),.20*math.sin(t*4),.30*math.sin(t*3)));key(WU2,i,T(.03,0,.16));key(TK_,i,T(-.42,.16,1.80,-.10,.06,.10));key(TG,i,T(.36,.10,1.86+.02*math.sin(t*3),-.10,-.08,-.10))
 if SHOT=='x9':    # Regal ansehen, bezahlen, fertig
-    J=ich();tf(J,'dein.name',2.02);J['root'].scale;D=dilara(True);schuerze(D);tf(D,'dilara.kss1',2.02);M_=[ob(taler(.10)) for _ in range(9)];TP=WO('M2','mit');TF=WO('M2','fertig');g=G();g.box((0,0,.45),(1.5,.6,.9),'matte','#1c63b0',.04);g.box((0,0,.93),(1.6,.7,.07),'wood','#e6c48f',.02);TH=ob(g.mesh('theke'));g=G();g.box((0,0,.15),(.42,.30,.30),'shell','#ff6f91',.04);g.box((0,.10,.42),(.36,.05,.22),'shell','#ffffff',.02);KA=ob(g.mesh('kasse'));key(SC,0,T(2.05,-.06,1.56));sterne((.4,-1.3,1.6),TF,30,5,2.6)
+    J=ich();TA=tf(J,'dein.name',2.02);D=dilara(True);schuerze(D);tf(D,'dilara.kss1',2.02);M_=[ob(taler(.10)) for _ in range(9)];TP=WO('M2','mit');TF=WO('M2','fertig');g=G();g.box((0,0,.45),(1.5,.6,.9),'matte','#1c63b0',.04);g.box((0,0,.93),(1.6,.7,.07),'wood','#e6c48f',.02);TH=ob(g.mesh('theke'));g=G();g.box((0,0,.15),(.42,.30,.30),'shell','#ff6f91',.04);g.box((0,.10,.42),(.36,.05,.22),'shell','#ffffff',.02);KA=ob(g.mesh('kasse'));key(SC,0,T(2.05,-.06,1.56));sterne((.4,-1.3,1.6),TF,30,5,2.6)
     def f(i,t):
-        ware(i,t,sm(.4,.7,t));a=sm(.75,1.15,t);x=zw(-1.25,-.55,a);steh(J,i,t,(x,-1.15,0),zw(math.pi-.65,1.05,a),(.05-.15*(1-a),0,.12*math.sin(t*3)*(1-a)),0.,1.,.0,(-.1,.2,0,.06),(-1.25*sm(TP-.2,TP,t)-.1,.6,0,-.1));mund(J,i,t,None,False,.95,(.1,0),lach=.9)
+        ware(i,t,sm(.4,.7,t));a=sm(.75,1.15,t);TA.rotation_euler=(0,0,-zw(math.pi-.65,1.05,a));TA.keyframe_insert('rotation_euler',frame=i);x=zw(-1.25,-.55,a);steh(J,i,t,(x,-1.15,0),zw(math.pi-.65,1.05,a),(.05-.15*(1-a),0,.12*math.sin(t*3)*(1-a)),0.,1.,.0,(-.1,.2,0,.06),(-1.25*sm(TP-.2,TP,t)-.1,.6,0,-.1));mund(J,i,t,None,False,.95,(.1,0),lach=.9)
         steh(D,i,t,(1.05,-.80,0),-.75,(.05,.05*math.sin(t*4),-.1),0.,1.,0.,(-.85,1.0,0,.1),(-.85-1.5*sm(TF-.1,TF+.1,t),1.0-.6*sm(TF-.1,TF+.1,t),0,-.1));mimik(D['F'],i,t,dict(lach=.95,auf=.4*sm(TF,TF+.1,t)),1.,.9,(-.1,0));key(TH,i,T(.80,-1.45,0,0,0,-.25,.92));key(KA,i,T(1.38,-1.55,.88,0,0,-.25,.8))
         for q,o in enumerate(M_):u=(t-TP-.075*q)/.34;p=Vector((-.30,-1.60,1.12)).lerp(Vector((1.0,-1.45,1.18)),max(0,min(1,u)));key(o,i,T(p.x,p.y,p.z+.42*math.sin(math.pi*max(0,min(1,u))),1.57+u*9,0,u*5) if 0<=u<=1 else T(0,0,-30,s=.001))
     runde(f);fahrt(lambda u:((zw(-1.1,.25,sm(.1,.55,u)),zw(-4.6,-4.9,u),1.85),(zw(-1.35,.15,sm(.1,.5,u)),0,zw(1.75,1.62,u))),30)
@@ -267,14 +272,14 @@ if SHOT=='xf':    # Profil: Avatar im Riesen-Rahmen, Rahmen und Hintergrund wech
         A_=[((-.12,.2,0,.06),(-.12,.2,0,-.06)),((-1.4,2.1,0,.30),(-.12,.2,0,-.06)),((-2.3,.6,0,.45),(-2.3,.6,0,-.45)),((-.35,1.5,0,.55),(-2.3,.6,0,-.45)),((-1.5,1.9,0,-.15),(-1.5,1.9,0,.15))][k];steh(J,i,t,(0,Y0+.02,.98),(0,-.2,0,.25,0)[k],(0,(0,.12,0,-.12,.08*math.sin(t*6))[k],0),0.,1.,0.,*A_);mimik(J['F'],i,t,dict(lach=.95,auf=.2*(k%2)),1.,.92)
     runde(f);fahrt(lambda u:((zw(.30,-.12,u),Y0-zw(4.9,4.4,u),2.2),(0,Y0,zw(2.22,2.25,u))),29)
 if SHOT=='xg':    # EINZUG! – Buchstaben krachen in den Sand
-    strohdorf();ob(hut(True,3),T(-2.9,HY+1.8,1));ob(hut(False,6),T(3.0,HY+1.9,1));I=ich();TE_=WO('E1','einzug');TF=WO('E1','folg');Y0=HY-5.3;BU=[buchstabe(c,FI,1.05,REGEN[k]) for k,c in enumerate('EINZUG')];XB=[-1.62,-1.08,-.60,.05,.80,1.55];licht((-1.8,Y0-4.,3.2),120,(1,.93,.85),.7);[wolke((XB[k],Y0-1.05,1.15),TE_+.045*k,9,k,'#ead9b4',.10,.5,.55) for k in range(6)];K=krabbe();KI_=[human(None,*PAL[(k*2+1)%len(PAL)],k%2==0) for k in range(2)]
+    strohdorf();ob(hut(True,3),T(-2.9,HY+1.8,1));ob(hut(False,6),T(3.0,HY+1.9,1));I=ich();TE_=WO('E1','einzug');TF=WO('E1','folg');Y0=HY-5.3;BU=[buchstabe(c,FI,1.05,REGEN[k]) for k,c in enumerate('EINZUG')];XB=[-1.17,-.80,-.45,.02,.56,1.10];licht((-1.8,Y0-4.,3.2),120,(1,.93,.85),.7);[wolke((XB[k],Y0-1.05,1.15),TE_+.045*k,9,k,'#ead9b4',.10,.5,.55) for k in range(6)];K=krabbe();KI_=[human(None,*PAL[(k*2+1)%len(PAL)],k%2==0) for k in range(2)]
     def f(i,t):
         zg=sm(TF-.1,TF+.1,t)*(1-sm(TE_-.25,TE_-.1,t));hu=t>=TE_-.02;w=t-TE_
         steh(I,i,t,(0,Y0,1),0,(.02,.04*math.sin(t*4),0),.05*zg,1.,.22*max(0,math.sin(max(0,w)*9))*(hu and w<1.05),(-.12,.2,0,.06) if not hu else (-2.65+.2*math.sin(t*20),.25,0,-.40),(-1.50*zg-.12,.12+.08*(1-zg),0,-.05) if not hu else (-2.65+.2*math.cos(t*20),.25,0,.40));mund(I,i,t,'E1',False,.96,(0,0),lach=.8,braue=.02)
         for k,o in enumerate(BU):
             q=(w-.045*k)/.13+1
             if q<0:key(o,i,T(0,0,-40,s=.001));continue
-            v=max(0,(w-.045*k));s_=.18*math.exp(-v*8)*math.cos(v*26) if v>0 else -.1;key(o,i,T(XB[k],Y0-1.0,1.36+4.2*max(0,1-q),math.pi/2,0,(-1)**k*.06,(1+s_,1-1.3*s_,1+s_)))
+            v=max(0,(w-.045*k));s_=.18*math.exp(-v*8)*math.cos(v*26) if v>0 else -.1;key(o,i,T(XB[k],Y0-1.0,1.27+4.2*max(0,1-q),math.pi/2,0,(-1)**k*.06,(.74*(1+s_),.74*(1-1.3*s_),.74*(1+s_))))
         for k,J in enumerate(KI_):tanz(J,i,t,((-1.75,1.75)[k],Y0+.9,1),(.2,-.2)[k],t*2.1+k*.5,1.,.15,k);mimik(J['F'],i,t,dict(lach=.95,auf=.3),1.,.9)
         weg_(K,i)
     runde(f);fahrt(lambda u:(Vector((.22-.2*u,Y0-zw(5.3,6.2,sm(.45,.62,u)),2.15))+beben(u*n/FPS,[TE_+.045*k for k in range(0,6,2)],.07,7),(0,Y0,zw(2.25,2.12,u))),30)

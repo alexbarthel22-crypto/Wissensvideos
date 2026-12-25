@@ -49,7 +49,7 @@ html=f"""<template>
   </style>
   <div id="s01-root" data-composition-id="s01" data-width="1080" data-height="1920" data-duration="{DUR:.3f}">
     {''.join(a+b for a,b in KH)}{''.join(f'<div class="bi" id="s01-{i}" style="left:{x}px;top:{y}px;width:{b}px;height:{h}px"><img src="assets/{i}.png"></div>' for i,b,h,x,y,_,_ in BI)}
-    <div class="fi" id="s01-fi" style="left:330px;top:760px">👆</div>
+    <div class="fi" id="s01-fi" style="left:125px;top:345px">👇</div>
     {''.join(f'<div class="{k}" id="s01-{i}" style="top:{y}px">{s}</div>' for i,k,s,_,_,y in PI)}{H}
   </div>
   <script>
@@ -58,7 +58,7 @@ html=f"""<template>
       const tl = gsap.timeline({{ paused: true }}), $ = s => "#s01-" + s;
       {json.dumps(J)}.forEach(([i, a, e]) => {{ if (i) tl.fromTo($("w" + i), {{ opacity: 0, scale: .72 }}, {{ opacity: 1, scale: 1, duration: Math.max(.02, Math.min(.1, (e - a) * .5)), ease: "back.out(2)", immediateRender: false }}, a); else tl.set($("w0"), {{ opacity: 1 }}, 0); tl.set($("w" + i), {{ opacity: 0 }}, e); }});
       {json.dumps([[i,round(a,3),round(b,3)] for i,a,b in AL])}.forEach(([i, a, b]) => {{ tl.fromTo($(i), {{ opacity: 0, scale: .5 }}, {{ opacity: 1, scale: 1, duration: .26, ease: "back.out(1.8)", immediateRender: false }}, a); if (b < {DUR:.3f}) tl.to($(i), {{ opacity: 0, duration: .07 }}, b); }});
-      tl.fromTo($("fi"), {{ opacity: 0, x: 160, y: 200 }}, {{ opacity: 1, x: 0, y: 0, duration: .3, ease: "power2.out", immediateRender: false }}, {TP_:.3f}); tl.to($("fi"), {{ scale: .8, duration: .09, yoyo: true, repeat: 1 }}, {TP_+.42:.3f}); tl.set($("fi"), {{ opacity: 0 }}, {WO('A1','hautfarbe')-.22:.3f});
+      tl.fromTo($("fi"), {{ opacity: 0, x: 120, y: -140 }}, {{ opacity: 1, x: 0, y: 0, duration: .3, ease: "power2.out", immediateRender: false }}, {TP_:.3f}); tl.to($("fi"), {{ scale: .8, duration: .09, yoyo: true, repeat: 1 }}, {TP_+.42:.3f}); tl.set($("fi"), {{ opacity: 0 }}, {WO('A1','hautfarbe')-.22:.3f});
       window.__timelines["s01"] = tl;
     }})();
   </script>
