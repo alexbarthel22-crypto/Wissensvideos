@@ -1508,3 +1508,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - 3D-Film (`videos/muscheltal-tag5-3d`, 66 s) mit drei Zuschauer-Wünschen, alle schon live auf der Homepage: Einhorn-Dach bei @buddiesmum91 (rosa Horn links im Strohdach), @dilara.kss1 und @_luisa906 im Team Meerkauf.
 - Gezeigt/gesagt: Meerkauf ist neu (Tür → Regal → mit Muschel-Talern zahlen); Schatzkarte „irgendwo auf Kokos-Küste“ (Ort und Lösung werden nicht verraten); Avatar ändern: Hautfarbe über Muschelpass → aufs Bild tippen, Haare bei Föhn & Flut, Outfit bei Coast & Cotton, Rahmen/Titel/Hintergrund im Muschel-Shop.
 - Aufruf: folgen + „EINZUG“ kommentieren, die Hütte wird über Nacht gebaut.
+
+## Video „Kommentier HÜTTE“ (25.12.2026)
+- 19,5-s-3D-Film (`videos/muscheltal-huette-zeigen`), Haupt-Insel am Abend. Einziges Ziel: „HÜTTE“ kommentieren, Alex zeigt dann die Hütte. Gezeigte Bewohner (alle Haupt-Insel): @marie.pr024, @haithem.amo, @enna_louise.
+- Aussagen: Jeder Bewohner hat eine eigene Hütte mit Namen dran. Wer noch keine hat: folgen, dann wird sie über Nacht gebaut (Neue wohnen auf Kokos-Küste, die Haupt-Insel ist voll; im Video nicht gesagt).

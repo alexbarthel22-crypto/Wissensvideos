@@ -1,0 +1,397 @@
+{
+ "lines": [
+  {
+   "id": "A1",
+   "start": 0,
+   "end": 3.04,
+   "text": "STOPP! Eine von diesen Hütten gehört DIR!",
+   "words": [
+    {
+     "display": "STOPP!",
+     "text": "STOPP!",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.9
+    },
+    {
+     "display": "Eine",
+     "text": "Eine",
+     "group": 0,
+     "start": 0.9,
+     "end": 1.08
+    },
+    {
+     "display": "von",
+     "text": "von",
+     "group": 0,
+     "start": 1.08,
+     "end": 1.26
+    },
+    {
+     "display": "diesen",
+     "text": "diesen",
+     "group": 0,
+     "start": 1.26,
+     "end": 1.48
+    },
+    {
+     "display": "Hütten",
+     "text": "Hütten",
+     "group": 0,
+     "start": 1.48,
+     "end": 1.84
+    },
+    {
+     "display": "gehört",
+     "text": "gehört",
+     "group": 0,
+     "start": 1.84,
+     "end": 2.3
+    },
+    {
+     "display": "DIR!",
+     "text": "DIR!",
+     "group": 0,
+     "start": 2.3,
+     "end": 3.04
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "start": 3.16,
+   "end": 6.94,
+   "text": "Echt jetzt! Hier hat jeder seine eigene. Sogar mit Namen dran!",
+   "words": [
+    {
+     "display": "Echt",
+     "text": "Echt",
+     "group": 0,
+     "start": 3.16,
+     "end": 3.54
+    },
+    {
+     "display": "jetzt!",
+     "text": "jetzt!",
+     "group": 0,
+     "start": 3.54,
+     "end": 4.16
+    },
+    {
+     "display": "Hier",
+     "text": "Hier",
+     "group": 0,
+     "start": 4.16,
+     "end": 4.24
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 4.24,
+     "end": 4.4
+    },
+    {
+     "display": "jeder",
+     "text": "jeder",
+     "group": 0,
+     "start": 4.4,
+     "end": 4.76
+    },
+    {
+     "display": "seine",
+     "text": "seine",
+     "group": 0,
+     "start": 4.76,
+     "end": 5.04
+    },
+    {
+     "display": "eigene.",
+     "text": "eigene.",
+     "group": 0,
+     "start": 5.04,
+     "end": 5.74
+    },
+    {
+     "display": "Sogar",
+     "text": "Sogar",
+     "group": 0,
+     "start": 5.74,
+     "end": 6.04
+    },
+    {
+     "display": "mit",
+     "text": "mit",
+     "group": 0,
+     "start": 6.04,
+     "end": 6.18
+    },
+    {
+     "display": "Namen",
+     "text": "Namen",
+     "group": 0,
+     "start": 6.18,
+     "end": 6.5
+    },
+    {
+     "display": "dran!",
+     "text": "dran!",
+     "group": 0,
+     "start": 6.5,
+     "end": 6.94
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "start": 7.09,
+   "end": 11.29,
+   "text": "Du willst deine sehen? Dann schreib EIN Wort in die Kommentare: HÜTTE!",
+   "words": [
+    {
+     "display": "Du",
+     "text": "Du",
+     "group": 0,
+     "start": 7.09,
+     "end": 7.19
+    },
+    {
+     "display": "willst",
+     "text": "willst",
+     "group": 0,
+     "start": 7.19,
+     "end": 7.35
+    },
+    {
+     "display": "deine",
+     "text": "deine",
+     "group": 0,
+     "start": 7.35,
+     "end": 7.65
+    },
+    {
+     "display": "sehen?",
+     "text": "sehen?",
+     "group": 0,
+     "start": 7.65,
+     "end": 8.43
+    },
+    {
+     "display": "Dann",
+     "text": "Dann",
+     "group": 0,
+     "start": 8.43,
+     "end": 8.51
+    },
+    {
+     "display": "schreib",
+     "text": "schreib",
+     "group": 0,
+     "start": 8.51,
+     "end": 8.85
+    },
+    {
+     "display": "EIN",
+     "text": "EIN",
+     "group": 0,
+     "start": 8.85,
+     "end": 9.37
+    },
+    {
+     "display": "Wort",
+     "text": "Wort",
+     "group": 0,
+     "start": 9.37,
+     "end": 9.63
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 9.63,
+     "end": 9.83
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 9.83,
+     "end": 9.93
+    },
+    {
+     "display": "Kommentare:",
+     "text": "Kommentare:",
+     "group": 0,
+     "start": 9.93,
+     "end": 10.75
+    },
+    {
+     "display": "HÜTTE!",
+     "text": "HÜTTE!",
+     "group": 0,
+     "start": 10.75,
+     "end": 11.29
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "start": 11.51,
+   "end": 12.55,
+   "text": "Und ich zeig sie dir!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 11.51,
+     "end": 11.65
+    },
+    {
+     "display": "ich",
+     "text": "ich",
+     "group": 0,
+     "start": 11.65,
+     "end": 11.81
+    },
+    {
+     "display": "zeig",
+     "text": "zeig",
+     "group": 0,
+     "start": 11.81,
+     "end": 12.13
+    },
+    {
+     "display": "sie",
+     "text": "sie",
+     "group": 0,
+     "start": 12.13,
+     "end": 12.25
+    },
+    {
+     "display": "dir!",
+     "text": "dir!",
+     "group": 0,
+     "start": 12.25,
+     "end": 12.55
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "start": 13.1,
+   "end": 14.39,
+   "text": "ZACK! Da ist sie!",
+   "words": [
+    {
+     "display": "ZACK!",
+     "text": "ZACK!",
+     "group": 0,
+     "start": 13.1,
+     "end": 13.82
+    },
+    {
+     "display": "Da",
+     "text": "Da",
+     "group": 0,
+     "start": 13.82,
+     "end": 13.94
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 13.94,
+     "end": 14.16
+    },
+    {
+     "display": "sie!",
+     "text": "sie!",
+     "group": 0,
+     "start": 14.16,
+     "end": 14.39
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "start": 14.69,
+   "end": 16.96,
+   "text": "Also los! Kommentier: HÜTTE!",
+   "words": [
+    {
+     "display": "Also",
+     "text": "Also",
+     "group": 0,
+     "start": 14.69,
+     "end": 14.91
+    },
+    {
+     "display": "los!",
+     "text": "los!",
+     "group": 0,
+     "start": 14.91,
+     "end": 15.49
+    },
+    {
+     "display": "Kommentier:",
+     "text": "Kommentier:",
+     "group": 0,
+     "start": 15.49,
+     "end": 16.45
+    },
+    {
+     "display": "HÜTTE!",
+     "text": "HÜTTE!",
+     "group": 0,
+     "start": 16.45,
+     "end": 16.96
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "start": 17.21,
+   "end": 18.79,
+   "text": "Ich hab meine immer dabei!",
+   "words": [
+    {
+     "display": "Ich",
+     "text": "Ich",
+     "group": 0,
+     "start": 17.21,
+     "end": 17.35
+    },
+    {
+     "display": "hab",
+     "text": "hab",
+     "group": 0,
+     "start": 17.35,
+     "end": 17.49
+    },
+    {
+     "display": "meine",
+     "text": "meine",
+     "group": 0,
+     "start": 17.49,
+     "end": 17.73
+    },
+    {
+     "display": "immer",
+     "text": "immer",
+     "group": 0,
+     "start": 17.73,
+     "end": 18.15
+    },
+    {
+     "display": "dabei!",
+     "text": "dabei!",
+     "group": 0,
+     "start": 18.15,
+     "end": 18.79
+    }
+   ]
+  }
+ ],
+ "duration": 19.5
+}

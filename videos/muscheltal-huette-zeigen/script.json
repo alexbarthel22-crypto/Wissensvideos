@@ -1,0 +1,67 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Kommentier HÜTTE",
+ "notes": "25.12.: kurzer Aufruf-Film, Haupt-Insel am Abend. Ein Ziel: „HÜTTE“ kommentieren.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.45,
+   "lines": [
+    {
+     "id": "A1",
+     "tag": "",
+     "text": "STOPP! Eine von diesen Hütten gehört DIR!"
+    },
+    {
+     "id": "A2",
+     "tag": "",
+     "text": "Echt jetzt! Hier hat jeder seine eigene. Sogar mit Namen dran!"
+    },
+    {
+     "id": "B1",
+     "tag": "",
+     "text": "Du willst deine sehen? Dann schreib EIN Wort in die Kommentare: HÜTTE!"
+    },
+    {
+     "id": "C1",
+     "tag": "",
+     "text": "Und ich zeig sie dir!"
+    },
+    {
+     "id": "C2",
+     "tag": "",
+     "text": "ZACK! Da ist sie!"
+    },
+    {
+     "id": "D1",
+     "tag": "",
+     "text": "Also los! Kommentier: HÜTTE!"
+    },
+    {
+     "id": "G1",
+     "tag": "",
+     "text": "Ich hab meine immer dabei!"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}
