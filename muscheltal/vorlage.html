@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Muschel-Tal – die Insel aus Followern</title>
 <meta name="description" content="Jeder, der @muscheltal auf TikTok folgt, bekommt auf dieser Insel eine Hütte mit seinem Namen. Finde dich und deine Hütte!">
 <meta name="theme-color" content="#08605f">
@@ -12,7 +13,7 @@
  --ink:#2a1b12;--sand:#fff4e0;--peach:#ffd9b8;--lagoon:#0fb3b0;--deep:#08605f;--hib:#e8467c;--sun:#ffd23f;--leaf:#2e9e5b;--soft:#7a5a45;
  --sh:4px 4px 0 var(--ink);
  --f:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI",system-ui,sans-serif;
- color-scheme:light;
+ color-scheme:only light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
@@ -36,7 +37,7 @@ section>h2{font-size:28px;margin-bottom:14px}
 #map.drag{cursor:grabbing}
 .gast .hero{height:calc(66vh - var(--unten,64px));height:calc(66svh - var(--unten,64px));min-height:320px}
 @media (pointer:coarse){.hero{min-height:360px}}
-.logo{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:3px 14px 3px 3px;box-shadow:var(--sh);transform:rotate(-2deg)}
+.logo{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:3px 14px 3px 3px;box-shadow:var(--sh)}
 .logolink{color:inherit;text-decoration:none;display:block}
 .logo b{font-size:19px;letter-spacing:.5px;display:block;line-height:1.05}
 .logo small{display:block;font-size:11px;font-weight:800;opacity:.75;letter-spacing:.2px}
@@ -309,7 +310,7 @@ footer a{color:var(--soft)}
 .dock{max-width:560px}
 .mpcard .nm{word-break:normal;overflow-wrap:anywhere}
 @media (max-width:389px){
- .logo{transform:rotate(-2deg) scale(.86);transform-origin:left top}
+ .logo{transform:scale(.86);transform-origin:left top}
  .live{transform:scale(.86);transform-origin:right top;padding:3px 9px}
  .pg .chip{font-size:14px;padding:6px 8px}
  .mpc{padding:46px 14px 14px}/* oben Platz für das ✕ lassen (war auf Handys bis 389 px abgeschnitten) */.mpcard .bd{padding:4px 10px 12px}.mpcard dl{gap:8px}.mpcard dt{font-size:9.5px}.mpcard dd{font-size:14px}.mpcard .nm{font-size:19px}

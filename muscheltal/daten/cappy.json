@@ -3795,6 +3795,18 @@
 ]
 },
 {
+"f": "Warum sieht alles so dunkel aus?",
+"k": "dunkel dunkle farben dunkelmodus darkmode logo browser anders",
+"a": "Ist es im Spiel gerade Nacht, ist das normal. 🌙 Sehen auch Logo und Knöpfe braun aus? Dann färbt dein Browser die Seite um: Schalte in seinen Einstellungen den dunklen Modus für Webseiten aus oder nimm Chrome oder Safari.",
+"s": [
+"warum ist das logo so dunkel",
+"die farben sind komisch",
+"warum ist die seite so dunkel",
+"farben sehen falsch aus",
+"dunkelmodus ausschalten"
+]
+},
+{
 "f": "Die Seite lädt nicht",
 "k": "seite lädt nicht hängt langsam internet",
 "a": "Internet checken, Seite neu laden, fertig. Zur Not kurz einen anderen Browser nehmen.",
