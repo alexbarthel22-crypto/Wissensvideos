@@ -121,7 +121,7 @@ def human(par,sk='#f0b98d',hair='#4a2a17',shirt='#ff5d8f',pants='#2f6fb5',long=F
     if hat:g=G();g.lathe([(.29,.40),(.30,.43),(.30,.47),(.28,.49)],'snowm','#ffffff',24);g.tube([(0,0,.46),(0,.02,.6),(.05,.08,.72),(.16,.14,.74)],[.275,.2,.11,.05],'cloth','#d3203a',20);g.ell((.2,.16,.71),.06,'snowm','#ffffff',12);ob(g.mesh('head'),T(0,.004,.030,0,0,0,(.90,.95,.97)),h)
     haar(h,hair,long,hat,R.randrange(9999),2200 if FERN[0] else None)
     for s,nm in((-1,'L'),(1,'R')):
-        ob(_unterarm(s,sk),None,J['k_arm'+nm][0]);k=J['k_leg'+nm][0]
+        ob(_unterarm(s,sk),None,J['k_arm'+nm][0]);g=G();g.tube([(s*.004,0,-.06),(s*.030,0,-.14),(s*.047,0,-.21)],[.044,.044,.0435],'skin',sk,20);g.ell((s*.047,0,-.21),(.0445,.0450,.0445),'skin',sk,20);ob(g.mesh('oarm'),None,J['arm'+nm]);k=J['k_leg'+nm][0]
         if s<0:g=G();_ring(g,lambda a:(s*.008+.0375*math.cos(a),-.028+.0375*math.sin(a),-.178),18,.0075,'#ffcf3f','gold',7);ob(g.mesh('band'),None,J['k_armL'][0])
         g=G();g.ell((0,0,0),(.052,.052,.052),'skin',sk,18);g.tube([(0,0,0),(0,.012,-.075),(0,.006,-.150),(0,.012,-.225)],[.050,.052,.042,.036],'skin',sk,18);g.tube([(0,.010,-.165),(0,.014,-.245)],[.0425,.0415],'cloth','#fbf8f0',18);_ring(g,lambda a:(.042*math.cos(a),.010+.042*math.sin(a),-.168),20,.0055,'#fbf8f0');_ring(g,lambda a:(.0425*math.cos(a),.011+.0425*math.sin(a),-.188),20,.0040,shirt);ob(g.mesh('wade'),None,k)
         fu=_e(T(0,0,-.265),k);J['fu'+nm]=fu;A,B=schuh(shirt,s);ob(A,T(0,0,-.055),fu);ob(B,T(0,0,-.055),fu)

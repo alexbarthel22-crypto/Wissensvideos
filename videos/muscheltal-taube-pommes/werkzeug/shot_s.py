@@ -39,7 +39,7 @@ def anhand(i,J,s,o,M):
     sc.frame_set(i);bpy.context.view_layer.update();e=J['k_arm'+s][0];key(o,i,Matrix.LocRotScale(e.matrix_world@Vector((.008*(-1 if s=='L' else 1),-.06,-.29)),None,None)@M)
 PF_=['#12a594','#ff7a59','#3f8fe0','#e0508a','#f2b52e']
 def aussen(nah=True,haupt=True,tuer=False,xs=(-7.6,7.6),spuren=(),feld=None):
-    KETTE[0]=FT;tag();IN=insel();sandflaeche(IN,*(feld or (-6.2,6.2,HY-12.6,HY-2.05)),spuren=list(spuren)+spurweg(-2.7,HY-11.5,.25,9)+spurweg(2.4,HY-9.8,-.15,8));meer();H=[huettenmesh(k+3,PF_[k%5]) for k in range(4)];dorf(keep=lambda x,y:-100<y<-40 and abs(x)<60 and abs(x)>6,H=H);strand((-2.4,-.75),16,6,lambda x,y:abs(x)<12)
+    KETTE[0]=FT;tag();IN=insel();sandflaeche(IN,*(feld or (-6.2,6.2,HY-12.6,HY-2.05)),lambda X,Y:1.+.055*S__(HY-4.6,HY-3.9,Y),spuren=list(spuren)+spurweg(-2.7,HY-11.5,.25,9)+spurweg(2.4,HY-9.8,-.15,8));meer();H=[huettenmesh(k+3,PF_[k%5]) for k in range(4)];dorf(keep=lambda x,y:-100<y<-40 and abs(x)<60 and abs(x)>6,H=H);strand((-2.4,-.75),16,6,lambda x,y:abs(x)<12)
     HB=[Huette(T(x,HY+1.7,1,0,0,-.10*np.sign(x)),5+k,PF_[1+k],font=FT) for k,x in enumerate(xs)] if nah else [];h0=Huette(T(0,HY,1),1,font=FT) if haupt else None
     if h0:h0.auf(0,0.);tuer or key(h0.t,0,T(0,0,-9));tuer and flicken(h0.t)
     PP=[palm(7,k) for k in(1,2)];[ob(PP[k%2],T(x,y,1,0,0,k,.9)) for k,(x,y) in enumerate(((-4.6,HY+3.6),(4.7,HY+3.8),(-12.5,HY-.6),(12.4,HY-.4)))]
@@ -210,7 +210,7 @@ if SHOT=='s9b':   # KARTOFFEL! Das war dein Cousin!
     H0=aussen(nah=False);I=ich();K,PK=naschkartoffel();Y0=HY-5.7;haufen(.2,Y0+1.9,2.2,2.2,700);licht((-1.3,Y0-2.4,2.9),85,(1,.93,.85),.6);TD=WO('L5b','das')
     def f(i,t):
         s1=sm(-.02,.10,t);q=sm(TD-.18,TD+.12,t);z_=.03*math.sin(t*46)*(1-q)
-        steh(I,i,t,(-.10,Y0,1),.10*q,(.02+.20*q,z_,.05+.32*q),-.10+.30*q,1.,0.,(-1.36*(1-q)*s1-.75*q,2.02*(1-q)+.9*q,0,.34*(1-q)+.1*q),(-1.36*(1-q)*s1-1.32*q,2.02*(1-q)+.10*q,0,-.34*(1-q)+.02),(-.30*q,.55*q),(-.12*q,.38*q));mund(I,i,t,'L5b',trocken=False,off=1.,blick=(.10*q,-.25*q),lach=0.,angst=.9,br=.02)
+        steh(I,i,t,(-.10,Y0,1),.10*q,(.02+.20*q,z_,.05+.32*q),-.10+.30*q,1.,0.,(-1.36*(1-q)*s1-.75*q,2.02*(1-q)+.9*q,-.50*(1-q),.34*(1-q)+.1*q),(-1.36*(1-q)*s1-1.32*q,2.02*(1-q)+.10*q,.50*(1-q),-.34*(1-q)+.02),(-.30*q,.55*q),(-.12*q,.38*q));mund(I,i,t,'L5b',trocken=False,off=1.,blick=(.10*q,-.25*q),lach=0.,angst=.9,br=.02)
         nasche(K,PK,i,t,(.62,Y0-.42,1.205+.0),-.35+.9*q*0,1.05,1.,1.,-.9,.75)
     runde(f);fahrt(lambda u:(Vector((zw(.02,.12,u),Y0-zw(1.95,3.35,sm(.30,.52,u)),zw(2.36,2.15,sm(.3,.52,u))))+beben(u*n/FPS,[.02,.2,.4],.03,9),(zw(-.08,.14,sm(.3,.52,u)),Y0,zw(2.42,2.05,sm(.3,.52,u)))),33)
 if SHOT=='s9c':   # Lecker.
@@ -228,7 +228,7 @@ if SHOT=='s11':    # Finanzfisch mit Krabben-Bodyguards, dann ganz nah
     H0=aussen(nah=False);F_=fischglas(FT);KA=[krabbe(),krabbe()];Y0=HY-5.;licht((-.9,Y0-2.4,3.5),95,(1,.95,.9),.35);TB2=WO('L6','bodyguards');T7=WO('L7','sind');TV=WO('L7','versteuert');blau(F_,FPS,n);k1=T7-.10
     def f(i,t):
         a=.5+.5*math.sin(t*27);an_=sm(TB2-.10,TB2+.20,t);fan(F_,i,t,(0,Y0,1),.0,1.,a if redezeit('L7',t) else .05,.10*math.sin(t*3),.02*math.sin(t*8));j=max(0,1-abs(t-TV-.95)/.12)
-        for q,(K,sg) in enumerate(zip(KA,(-1,1))):kra(K,i,t,(sg*zw(2.9,.86,an_),Y0-.30,1+.10*abs(math.sin(t*16))*(1-an_)*(an_>0)),-sg*(.18+.9*(1-an_)),1.22,q*1.7,.25+.55*sm(TB2+.25,TB2+.4,t)*(1-sm(k1,k1+.2,t)))
+        for q,(K,sg) in enumerate(zip(KA,(-1,1))):kra(K,i,t,(sg*zw(2.9,.86,an_),Y0-.30,1+.10*abs(math.sin(t*16))*(1-an_)*(an_>0)),-sg*(.18+.9*(1-an_)),1.10,q*1.7,.25+.55*sm(TB2+.25,TB2+.4,t)*(1-sm(k1,k1+.2,t)))
     runde(f);tt=(n-1)/FPS;fahrt(lambda u:((.10,Y0-zw(zw(5.7,5.3,u),1.80,(k:=sm(k1-.05,k1+.55,u*tt)))-0*k,zw(1.95,2.92,k)),(.0,Y0-.56*k,zw(1.95,2.88,k))),35)
 if SHOT=='s12':    # Moment …
     H0=aussen(nah=False);I=ich();K=kartoffel();F_=fischglas(FT);G_=guenther();Y0=HY-5.8;haufen(-1.9,Y0+2.2,1.7,1.7,420);licht((-1.2,Y0-2.4,2.9),80,(1,.93,.85),.6);TH_=WO('L8','heute');blau(F_,FPS,n);KA=krabbe()
@@ -271,7 +271,7 @@ if SHOT=='s14':    # Papa Frita bricht aus dem Meer
     def f(i,t):
         u=max(0,t-.08);k=1-math.exp(-u*6.5)*math.cos(u*7);b=takt(t);A,B=tanzarm(b);pan(P_,i,(0,PYY,zw(-21,-3.4,k)),math.pi,7.4,.45+.55*wipp(t),.10*math.sin(math.pi*b)*sm(.5,.8,t),0.,(A[0]*min(1,k),A[1]),(B[0]*min(1,k),B[1]),(0,0),(0,0),0.,.10*(1-wipp(t))*sm(.5,.8,t))
         steh(I,i,t,(-.75,y0+1.6,1),math.pi+.1,(-.25,0,0),-.14,1.,0.,(-.5,.9,0,.3),(-.5,.9,0,-.3),(-.25,.45),(-.10,.35));gan(G_,i,t,(.85,y0+1.7,1),math.pi-.1,1.2,.0,.1,0.,((.6*sm(.2,.4,t),.1),(.6*sm(.2,.4,t),.1)),(-.25,0,0));key(K['root'],i,T(.05,y0+2.0,1.2+.25*abs(math.sin(t*10)),0,0,math.pi,1.1))
-    runde(f);fahrt(lambda u:(Vector((zw(.4,-.2,u),y0+zw(7.6,6.9,u),1.75))+beben(u*n/FPS,[.10,.3,.5],.12,6),(0,y0-8,zw(3.4,6.0,sm(0,.4,u)))),23)
+    runde(f);fahrt(lambda u:(Vector((zw(.4,-.2,u),y0+zw(7.6,6.9,u),1.75))+beben(u*n/FPS,[.10,.3,.5],.12,6),(0,y0-8,zw(3.2,5.6,sm(0,.4,u)))),21)
 if SHOT=='s15':    # alle tanzen
     I=ich();G_=guenther();F_=fischglas(FT);KK=[kartoffel()];JJ=[];XX=[(-2.0,-.9),(2.1,-.8),(-2.75,-2.6),(2.85,-2.5),(-1.35,-3.0),(1.45,-3.0)]
     for k,(x,y) in enumerate(XX):J=human(None,*PAL[(k*3+2)%len(PAL)],k%2==0);tafel(J,NAMEN[9+k],FI).location.z=(1.99,2.55,3.05)[k//2];JJ.append(J)
@@ -318,13 +318,13 @@ if SHOT=='s17':    # Jetzt sind wir bei Elon Musk. Auf dem Mond.
         wk=math.sin(t*10);steh(A_,i,t,(.72,-2.55,-.03),-.18,(0,.06*math.sin(t*5),.05),0.,1.,hp(.4)*k,(-.25,.35,0,.14),(-2.15,.35+.30*wk,0,-.62),(-.1,.2),(-.05,.25),0.,0.,False);mimik(A_['F'],i,t,0.)
         for o,(x,y,z,a,b) in zip(PO,PD):key(o,i,T(x+.2*math.sin(t+a),y,z+.15*math.sin(t*1.2+a),a+b*t,a*2+b*t*.7,a))
     runde(f)
-    ST.matrix_basis=T(1.38,-2.75,.10,0,.05,-.12,1.15)
-    tt=(n-1)/FPS;fahrt(lambda u:((zw(zw(-.85,.10,(k:=sm(TJ-.10,TJ+.45,u*tt))),.25,(q:=sm(TE+.4,TM+.3,u*tt))),zw(zw(-5.0,-6.1,k),-8.7,q),zw(1.55,1.75,q)),(zw(zw(-.85,.10,k),.12,q),-2.6,zw(1.32,2.15,q))),zw(31,31,0))
+    ST.matrix_basis=T(1.27,-2.80,.10,0,.05,-.12,1.15)
+    tt=(n-1)/FPS;fahrt(lambda u:((zw(zw(-.85,.36,(k:=sm(TJ-.10,TJ+.45,u*tt))),.25,(q:=sm(TE+.4,TM+.3,u*tt))),zw(zw(-5.0,-6.1,k),-8.7,q),zw(1.55,1.75,q)),(zw(zw(-.85,.36,k),.12,q),-2.6,zw(1.32,2.15,q))),zw(31,31,0))
 if SHOT=='s18':    # Mond: Miete. Der Astronaut hebt die Hände
     erde((-13,60,24),8.5);HU=Huette(T(0,0,-.05),1,font=FT);flicken(HU.t);G_=guenther(True);A_=astronaut(FT);licht((0,-1.2,1.9),55,(1.,.75,.45),.4);licht((-1.8,-6.,2.6),120,(.80,.88,1.),.7);TM=WO('L10','miete')
     for i in range(-1,n+1):HU.auf(i,-1.75*sm(.0,TM+.12,i/FPS))
     def f(i,t):
-        s=max(0,min(1,(t-TM)/.12))*max(0,1-(t-TM-.75)/.2) if t>TM else 0;gan(G_,i,t,(-.12,zw(-1.55,-2.78,sm(.02,TM+.15,t)),.06),0,1.02,s*(.35+.25*math.sin(t*22)),.22,.85,((.12,.12),(.12,.12)),(.06,.0,.25*sm(TM-.1,TM+.2,t)));h=sm(TM+.10,TM+.38,t);steh(A_,i,t,(1.02,-3.05,-.09),-.30,(.0,0,-.25+.2*h),-.06*h,1.,.05*h,(-.2-2.0*h,.3+.5*h,0,.10+.50*h),(-.2-2.0*h,.3+.5*h,0,-.10-.50*h));mimik(A_['F'],i,t,0.)
+        s=max(0,min(1,(t-TM)/.12))*max(0,1-(t-TM-.75)/.2) if t>TM else 0;gan(G_,i,t,(-.12,zw(-1.55,-2.78,sm(.02,TM+.15,t)),.06),0,1.02,s*(.35+.25*math.sin(t*22)),.22,.85,((.12,.12),(.12,.12)),(.06,.0,.25*sm(TM-.1,TM+.2,t)));h=sm(TM+.10,TM+.38,t);steh(A_,i,t,(.93,-3.95,-.13),-.30,(.0,0,-.25+.2*h),-.06*h,1.,.05*h,(-.2-2.0*h,.3+.5*h,0,.10+.50*h),(-.2-2.0*h,.3+.5*h,0,-.10-.50*h));mimik(A_['F'],i,t,0.)
     runde(f);fahrt(lambda u:((.25,zw(-9.2,-6.9,sm(0,1.,u)),zw(1.7,1.5,u)),(.30,-2.4,zw(1.65,1.45,sm(0,1,u)))),31)
 if SHOT=='s19':    # rausgeworfen, Hütte ist frei
     H0=aussen(tuer=True);I=ich();G_=guenther();K=kartoffel();Y0=HY-3.0;licht((-1.7,HY-9.6,3.2),120,(1,.93,.85),.7);B,TX=schild('dein.name',FI,w=2.3,sz=.36) if 0 else (None,None);S1=_e();b,t1=schild('Kartoffel-WG',FI,w=2.35,sz=.32);ob(b,None,S1);ob(t1,T(0,-.06,.72,math.pi/2),S1);t2=text('@dein.name',FI,.36,.012,2.1,'#d3203a');ob(t2,T(0,.13,.72,math.pi/2,0,math.pi),S1);g=G();g.box((0,.10,.72),(2.35,.03,.56),'matte','#fff3b8',.01);ob(g.mesh('rs'),None,S1);MT=G();MT.box((0,0,.02),(1.02,.72,.05),'straw','#8a5a30',.015);MT=ob(MT.mesh('matte'));TF_=WO('L11','frei');TH2=WO('L11','folg')
