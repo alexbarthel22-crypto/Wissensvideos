@@ -1580,3 +1580,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - Aussagen: Jeder Bewohner hat eine eigene Hütte mit Namen dran. Wer noch keine hat: folgen, dann wird sie über Nacht gebaut (Neue wohnen auf Kokos-Küste, die Haupt-Insel ist voll; im Video nicht gesagt).
 - **25.12.: Statistik-Rangliste Muschel-Taler** kommt immer aus `/api/muscheln?top=1` (wie im Spiel), nie aus dem Kontostand der Spieler (enthält gekaufte und geschenkte Taler).
 - **25.12.: Cappy-Hinweis** hängt an Cappys Knopf (scrollt nicht mit), nur solange es leuchtet (3 s). „Hey! Frag mich alles!“ genau einmal je Spieler, auf jedem Gerät (`cp:hallo` in x/einmal), erst nach allen Fenstern; kommt eins dazwischen, wartet Cappy von vorn.
+- **25.12.: Meldungen beim Erkunden** (`mkToast`) sitzen direkt über den Knöpfen unten und nie über Cappy; ist darunter zu wenig Platz, enden sie links davon.
