@@ -19,12 +19,12 @@
 {
 "f": "Kostet das Spiel etwas?",
 "k": "kosten kostenlos gratis geld bezahlen echtgeld umsonst abo",
-"a": "Nö, komplett kostenlos. Echtgeld ist freiwillig und bringt null Plätze in der Rangliste. Unter 18? Erst die Eltern fragen!"
+"a": "Nein, komplett kostenlos! 🧡 Echtgeld ist freiwillig und bringt keine Plätze in der Rangliste. Unter 18? Erst die Eltern fragen!"
 },
 {
 "f": "Ist das pay to win?",
 "k": "pay win p2w unfair fair vorteil kaufen gewinnen",
-"a": "Nope. Gekaufte Taler zählen nicht für die Rangliste. Skill und Fleiß, Digga. 💪",
+"a": "Nein, ganz fair! Gekaufte Taler zählen nicht für die Rangliste, hier zählt dein Einsatz. 💪",
 "z": [
 "rang"
 ]
@@ -53,7 +53,7 @@
 {
 "f": "Ich habe meine PIN vergessen",
 "k": "pin vergessen passwort zurücksetzen neue verloren weiss",
-"a": "Klassiker. 😅 Schreib @muscheltal auf TikTok, dann kannst du eine neue PIN setzen. Taler und Erfolge bleiben."
+"a": "Kein Problem, passiert jedem! 🧡 Schreib @muscheltal auf TikTok, dann kannst du eine neue PIN setzen. Taler und Erfolge bleiben."
 },
 {
 "f": "Meine PIN wird nicht angenommen",
@@ -66,17 +66,17 @@
 {
 "f": "Was ist eine gute PIN?",
 "k": "gute sichere pin sicher ausdenken",
-"a": "Nicht 1234. Bitte. Und auch nicht dein Geburtstag. 🙈"
+"a": "Super, dass du dran denkst! Nimm 4 Ziffern, die keiner errät, also lieber nicht 1234 oder deinen Geburtstag. 🔐"
 },
 {
 "f": "Jemand kennt meine PIN",
 "k": "kennt pin geklaut gehackt hacker fremder jemand konto verraten",
-"a": "Uff. Schreib schnell @muscheltal auf TikTok, dann bekommst du eine neue."
+"a": "Danke, dass du Bescheid sagst! Schreib schnell @muscheltal auf TikTok, dann bekommst du eine neue. 🧡"
 },
 {
 "f": "Jemand hat meinen Namen genommen",
 "k": "schon vergeben beansprucht genommen besetzt fremd name jemand anderes",
-"a": "Frech! Schreib @muscheltal von deinem TikTok-Account aus, dann wird das geklärt."
+"a": "Oh, das tut mir leid! Schreib @muscheltal von deinem TikTok-Account aus, dann wird das geklärt. 🧡"
 },
 {
 "f": "Neues Handy oder mein Name ist weg",
@@ -94,7 +94,7 @@
 {
 "f": "Gibt es eine App?",
 "k": "app appstore playstore download herunterladen installieren homebildschirm",
-"a": "Nope, läuft einfach im Browser. Pack dir muscheltal.de auf den Home-Bildschirm, sieht dann aus wie eine App. 😏"
+"a": "Brauchst du gar nicht, es läuft direkt im Browser. Pack muscheltal.de auf den Home-Bildschirm, dann sieht es aus wie eine App. 😊"
 },
 {
 "f": "Läuft das am PC?",
@@ -197,7 +197,7 @@
 {
 "f": "Kann ich Taler auszahlen?",
 "k": "auszahlen echtes geld umwandeln euro paypal verkaufen auszahlung",
-"a": "Leider nein. Muschel-Taler sind nur im Spiel was wert. Meine Mandarinen auch."
+"a": "Das geht leider nicht, Muschel-Taler sind nur im Spiel was wert. Dafür gibts hier viel Schönes dafür! 🧡"
 },
 {
 "f": "Kann ich Muschel-Taler kaufen?",
@@ -220,7 +220,7 @@
 {
 "f": "Meine Zahlung ist nicht angekommen",
 "k": "kauf angekommen fehlt bezahlt problem zahlung geld bekommen nichts",
-"a": "Kurz warten und die Seite neu laden. Immer noch nix? Schreib @muscheltal auf TikTok.",
+"a": "Kurz warten und die Seite neu laden. Immer noch nichts? Schreib @muscheltal auf TikTok.",
 "z": [
 "konto"
 ]
@@ -297,7 +297,7 @@
 {
 "f": "Verrätst du mir geheime Erfolge?",
 "k": "geheime geheim versteckte geheimnis geheimer verraten spoiler lösung",
-"a": "Niemals. 🤫 Meine Lippen sind versiegelt, meine Mandarine auch."
+"a": "Lieb gefragt! 🧡 Aber selbst entdecken macht viel mehr Spaß. Ich drück dir die Daumen!"
 },
 {
 "f": "Wie funktioniert die Rangliste?",
@@ -392,7 +392,7 @@
 {
 "f": "Wie backe ich etwas?",
 "k": "backen gebäck ofen muffin kuchen torte bäckerei teig muschelkuchen",
-"a": "Ab zum Ofen an der Bäckerei, kostet nix:\n🧁 Muffin 2 Std.\n🥧 Muschelkuchen 4 Std.\n🎂 Torte 8 Std.",
+"a": "Ab zum Ofen an der Bäckerei, kostet nichts:\n🧁 Muffin 2 Std.\n🥧 Muschelkuchen 4 Std.\n🎂 Torte 8 Std.",
 "z": [
 "nav:backen"
 ]
@@ -556,7 +556,7 @@
 {
 "f": "Was sind schwere Runden?",
 "k": "schwere schwer runde schweres hart schwierig flamme",
-"a": "Jeden Tag ein anderes Minispiel in der Hardcore-Version. Nix für Anfänger. 🔥",
+"a": "Jeden Tag ein anderes Minispiel in der Hardcore-Version. Trau dich, ich feuer dich an! 🔥",
 "z": [
 "nav:gpearl"
 ]
@@ -580,7 +580,7 @@
 {
 "f": "Was ist die Wall of Fame?",
 "k": "wall fame steintafel rekord hall",
-"a": "Da stehen die Allerbesten aller Zeiten, vor dem Golden Pearl. Dein Name fehlt noch, oder?",
+"a": "Da stehen die Allerbesten aller Zeiten, vor dem Golden Pearl. Vielleicht bald auch du! 🏆",
 "z": [
 "nav:hof"
 ]
@@ -588,7 +588,7 @@
 {
 "f": "Ist das Golden Pearl Glücksspiel?",
 "k": "glücksspiel casino einsatz wetten zufall",
-"a": "Nö. Kein Einsatz, kein Geld, nur Skill.",
+"a": "Nein. Kein Einsatz, kein Geld, nur Skill.",
 "z": [
 "nav:gpearl"
 ]
@@ -606,7 +606,7 @@
 {
 "f": "Wie ändere ich meine Hautfarbe?",
 "k": "hautfarbe haut hautton farbe",
-"a": "Muschelpass auf, aufs Bild mit dem Stift tippen. Kostet nix.",
+"a": "Muschelpass auf, aufs Bild mit dem Stift tippen. Kostet nichts.",
 "z": [
 "haut"
 ]
@@ -662,7 +662,7 @@
 {
 "f": "Muss ich mein Haustier füttern?",
 "k": "haustier füttern futter hunger stirbt sterben pflegen",
-"a": "Nö, das ist voll pflegeleicht. Verhungern kann hier niemand."
+"a": "Nein, das ist voll pflegeleicht. Verhungern kann hier niemand."
 },
 {
 "f": "Welche Läden gibt es?",
@@ -721,7 +721,7 @@
 {
 "f": "Wofür ist die Schaufel?",
 "k": "schaufel graben buddeln",
-"a": "Zum Graben, Sherlock. 🕵️ Gibts im Meerkauf für 5 Taler.",
+"a": "Zum Graben! 🕵️ Gibts im Meerkauf für 5 Taler.",
 "z": [
 "nav:markt"
 ]
@@ -729,7 +729,7 @@
 {
 "f": "Wo ist der Schatz?",
 "k": "schatz schatzsuche schatzkarte karte vergraben",
-"a": "Netter Versuch. 😏 Rätsel musst du selbst knacken."
+"a": "Schön, dass du mitsuchst! 🧡 Verraten darf ich nichts, aber ich glaub an dich."
 },
 {
 "f": "Wie werde ich schneller?",
@@ -829,7 +829,7 @@
 {
 "f": "Wie like ich jemanden?",
 "k": "like liken herz likes muschelpass",
-"a": "Muschelpass öffnen, aufs Herz tippen. Nochmal tippen = Like weg. Autsch."
+"a": "Muschelpass öffnen und aufs Herz tippen. Da freut sich bestimmt jemand! 🧡 Nochmal tippen nimmt es zurück."
 },
 {
 "f": "Was ist das Paket vor meiner Hütte?",
@@ -1194,7 +1194,7 @@
 {
 "f": "Kann man hier chatten?",
 "k": "chat chatten schreiben anderen spielern freunden nachricht reden unterhalten",
-"a": "Nope, kein Chat. Nur mich, und ich rede gern. 😌"
+"a": "Einen Chat gibts nicht, aber du kannst jederzeit mit mir reden. Ich freu mich! 😌"
 },
 {
 "f": "Jemand ist gemein zu mir",
@@ -1214,7 +1214,7 @@
 {
 "f": "Wann ist das nächste LIVE?",
 "k": "live wann nächste stream uhrzeit",
-"a": "Weiß ich nicht. Folge @muscheltal und schalte die Glocke an, dann verpasst du nix. 🔔"
+"a": "Den Termin kenn ich leider nicht. Folge @muscheltal und schalte die Glocke an, dann verpasst du nichts. 🔔"
 },
 {
 "f": "Wie komme ich ins Video?",
@@ -1245,7 +1245,7 @@
 {
 "f": "Wann kommt das nächste Update?",
 "k": "update nächstes wann kommt neues",
-"a": "Kommt oft was Neues, genaue Zeiten verrät mir keiner. Frechheit.",
+"a": "Schön, dass du dich freust! 🧡 Es kommt oft etwas Neues, den genauen Termin kenn ich aber nicht.",
 "z": [
 "news"
 ]
@@ -1296,12 +1296,12 @@
 {
 "f": "Wie alt bist du?",
 "k": "alt du geburtstag cappy",
-"a": "In Capybara-Jahren? Unverschämt. 💅"
+"a": "Jung im Herzen! 🧡 Danke, dass du fragst."
 },
 {
 "f": "Warum hast du eine Mandarine auf dem Kopf?",
 "k": "mandarine orange kopf cappy obst",
-"a": "Das ist Fashion. Verstehst du nicht."
+"a": "Die passt so gut zu meinem Fell! 🍊 Danke, dass sie dir auffällt."
 },
 {
 "f": "Was machst du so?",
@@ -1311,7 +1311,7 @@
 {
 "f": "Magst du mich?",
 "k": "magst liebe lieb liebst freund heiraten beste",
-"a": "Klar, du bist mein Lieblingsmensch. (Sag ich allen. 🤫)~Frag nicht so, natürlich! 🧡~Du bist auf Platz 1. Vor der Mandarine! 🍊"
+"a": "Klar, du bist mein Lieblingsmensch! 🧡~Und wie! Danke, dass du da bist. 🧡~Du bist auf Platz 1. Vor der Mandarine! 🍊"
 },
 {
 "f": "Erzähl einen Witz",
@@ -1321,7 +1321,7 @@
 {
 "f": "6 7",
 "k": "67 six seven sixseven",
-"a": "Six seveeen. 🤷 Können wir jetzt über Taler reden?~Six seveeen, die Zweite. 🤷~Du hörst nicht auf, oder? 6 7. 😂",
+"a": "Six seveeen! 🤷 Du bist witzig.~Six seveeen, die Zweite! 😂~6 7 geht immer, danke für den Lacher! 😄",
 "z": [
 "konto"
 ]
@@ -1329,17 +1329,17 @@
 {
 "f": "Bist du dumm?",
 "k": "dumm blöd doof schlecht hässlich nervst idiot opfer",
-"a": "Aua. Ich hab Gefühle und eine Mandarine. 🥲 Frag nochmal anders, ich geb mir Mühe.~Ich bin nicht dumm, ich bin entspannt. Großer Unterschied. 😌~Wow. Das sag ich meiner Mandarine. 🍊"
+"a": "Ich lern jeden Tag dazu, auch dank dir! 🧡 Frag gern nochmal anders, ich geb mir Mühe.~Alles weiß ich nicht, aber ich helf dir so gut ich kann. 😊~Danke für deine Geduld mit mir! 🍊"
 },
 {
 "f": "Hallo!",
 "k": "hallo was geht gehts hi hey moin servus guten huhu yo jo wassup na digga bro",
-"a": "Yo! 👋 Was geht? Frag mich was übers Spiel.~Na, da bist du ja! 🧡 Worum gehts?~Hey hey! Schieß los.~Schon wieder hallo! 😄 Ich freu mich trotzdem."
+"a": "Hallo, schön, dass du da bist! 🧡 Was möchtest du wissen?~Hey hey, ich freu mich! Wobei kann ich helfen?~Hallo du! 😊 Frag mich gern alles."
 },
 {
 "f": "Danke!",
 "k": "danke dankeschön super toll cool nice korrekt ehre geil",
-"a": "Immer gern. Ehre! 🍊~Kein Ding! 🧡~Für dich doch immer.~Bitte bitte! Bist ein guter Mensch.~Gerne! Noch was auf dem Herzen?"
+"a": "Sehr gern! Danke dir! 🧡~Danke, dass du so nett bist! 🧡~Für dich doch immer. 😊~Immer gern! Noch etwas auf dem Herzen?~Ich danke dir fürs Vorbeischauen! 🍊"
 },
 {
 "f": "Tschüss!",
@@ -1367,7 +1367,7 @@
 {
 "f": "Kann ich gebannt werden?",
 "k": "gebannt ban bann sperren rausgeworfen rauswurf strafe",
-"a": "Bleib fair und nett, dann passiert nix. Schummeln ist eh cringe."
+"a": "Bleib einfach fair und nett, dann passiert nichts. Und nett bist du ja schon! 😊"
 },
 {
 "f": "Kann ich hier jemanden kennenlernen?",
@@ -1395,12 +1395,12 @@
 {
 "f": "Hilf mir beim Rätsel",
 "k": "rätsel lösen lösung hilf knobeln hinweis tipp geheime tür versteck versteckt inschrift wappen lebkuchenmann lebkuchen suchen",
-"a": "Nö, das wäre ja geschummelt. 😏 Rätsel sind dein Job. Du packst das!"
+"a": "Lösen darf ich es leider nicht, sonst ist der Spaß weg. Aber du packst das, ich glaub an dich! 🧡"
 },
 {
 "f": "Was ist die Antwort im Quiz?",
 "k": "quiz antwort lösung quizfrage frage flaschenpost richtig richtige",
-"a": "Vorsagen? Ich? Niemals. 🤐"
+"a": "Die darf ich leider nicht verraten. Aber raten lohnt sich, du schaffst das! 🍀"
 },
 {
 "f": "Wo sind die Mondmuscheln?",
@@ -1415,7 +1415,7 @@
 {
 "f": "Mir ist langweilig",
 "k": "langweilig langeweile bored nichts tun",
-"a": "Runde Golden Pearl? Ich feuer dich an! 🎉~Wetten, du schaffst die schwere Runde nicht? 😏~Klopf bei irgendwem an und lauf weg. Hab ich nie gesagt.",
+"a": "Wie wäre es mit einer Runde im Golden Pearl? Ich feuer dich an! 🎉~Schau mal im Navi unter „Gerade los“, da passiert ständig was Schönes! 😊~Klopf bei jemandem an, da freut sich bestimmt wer! 🧡",
 "z": [
 "nav:gpearl",
 "los"
@@ -1465,7 +1465,7 @@
 {
 "f": "Verfallen meine Taler?",
 "k": "verfallen taler ablaufen verlieren saison behalten",
-"a": "Nö, die bleiben. Spar ruhig.",
+"a": "Nein, die bleiben. Spar ruhig.",
 "z": [
 "konto"
 ]
@@ -1473,12 +1473,12 @@
 {
 "f": "Wird das Spiel zurückgesetzt?",
 "k": "zurückgesetzt reset saison löschen gelöscht neustart alles",
-"a": "Davon weiß ich nix. Deine Sachen sind gespeichert."
+"a": "Davon weiß ich nichts. Deine Sachen sind gespeichert."
 },
 {
 "f": "Kann ich offline spielen?",
 "k": "offline internet wlan ohne flugmodus",
-"a": "Nope, du brauchst Internet. Dein Ofen und deine Reuse laufen aber weiter."
+"a": "Du brauchst Internet. Dein Ofen und deine Reuse arbeiten aber fleißig weiter, auch wenn du weg bist. 😊"
 },
 {
 "f": "Verbraucht das viel Datenvolumen?",
@@ -1488,12 +1488,12 @@
 {
 "f": "Gibt es Werbung?",
 "k": "werbung werbespots anzeigen ads",
-"a": "Nö, werbefrei. Gern geschehen."
+"a": "Nein, bei uns kannst du in Ruhe spielen. 🧡"
 },
 {
 "f": "Kommt eine Nachricht, wenn etwas passiert?",
 "k": "benachrichtigung push nachricht erinnerung bescheid",
-"a": "Nope, einfach täglich kurz reinschauen. Ich warte. 🥹"
+"a": "Nachrichten gibts nicht. Schau einfach täglich kurz rein, ich freu mich jedes Mal auf dich! 🧡"
 },
 {
 "f": "Kann ich meine PIN ändern?",
@@ -1531,7 +1531,7 @@
 {
 "f": "Sehen andere meine Fragen?",
 "k": "sehen andere fragen liest mit gespeichert gespräch",
-"a": "Nö, was wir hier reden, bleibt auf deinem Gerät. 🤝"
+"a": "Nein, was wir hier reden, bleibt auf deinem Gerät. 🤝"
 },
 {
 "f": "Woher kennst du meinen Namen?",
@@ -1554,17 +1554,17 @@
 {
 "f": "Kann ich jemanden blockieren?",
 "k": "blockieren blocken stumm jemanden",
-"a": "Im Spiel gibts keinen Chat, also nix zum Blocken. Nervt dich wer auf TikTok, blockier dort."
+"a": "Im Spiel gibts keinen Chat, da kann dir niemand schreiben. Nervt dich jemand auf TikTok, blockier die Person dort. 🧡"
 },
 {
 "f": "Kann mich jemand beklauen?",
 "k": "beklauen klauen stehlen ausrauben diebe wegnehmen",
-"a": "Nö, deine Taler sind sicher. Nur die Möwe klaut, die ist halt so."
+"a": "Nein, deine Taler sind sicher. Nur die Möwe klaut, die ist halt so."
 },
 {
 "f": "Kann ich sterben?",
 "k": "sterben tot leben verlieren game over",
-"a": "Nope. Hier gibts nur gute Laune."
+"a": "Nein. Hier gibts nur gute Laune."
 },
 {
 "f": "Kann ich gegen andere kämpfen?",
@@ -1685,7 +1685,7 @@
 {
 "f": "Was ist die Strandvilla?",
 "k": "strandvilla villa luxus haus",
-"a": "Die Bonzen-Hütte am Strand. Gucken kostet nix.",
+"a": "Die Traum-Hütte direkt am Strand. Gucken kostet nichts! 🏖️",
 "z": [
 "nav:villa"
 ]
@@ -1725,7 +1725,7 @@
 {
 "f": "Kann ich dich adoptieren?",
 "k": "dich adoptieren mitnehmen behalten kaufen cappy haustier",
-"a": "Ich bin unbezahlbar. 💅 Im Tierheim warten aber Verwandte von mir.",
+"a": "Oh, wie lieb! 🧡 Ich muss hier Fragen beantworten, aber im Tierheim warten Verwandte von mir auf dich.",
 "z": [
 "nav:tierheim"
 ]
@@ -1741,7 +1741,7 @@
 {
 "f": "Kann ich Auto fahren?",
 "k": "auto fahren führerschein lambo ferrari",
-"a": "Nope, aber Moped. Mit Tuning fühlt es sich an wie ein Lambo.",
+"a": "Nein, aber Moped. Mit Tuning fühlt es sich an wie ein Lambo.",
 "z": [
 "nav:werkstatt"
 ]
@@ -1818,12 +1818,12 @@
 {
 "f": "Kann ich die Uhrzeit ändern?",
 "k": "uhrzeit ändern zeitzone zeit umstellen",
-"a": "Nope, hier gilt deutsche Zeit. Selbst für Capybaras."
+"a": "Nein, hier gilt deutsche Zeit. Selbst für Capybaras."
 },
 {
 "f": "Welcher Tag ist heute?",
 "k": "tag datum heute uhr spät",
-"a": "Dafür hast du doch dein Handy in der Hand. 😅"
+"a": "Heute ist ein guter Tag, weil du da bist! 🧡 Das genaue Datum zeigt dir dein Handy."
 },
 {
 "f": "Kann ich im Spiel Geld verdienen?",
@@ -1861,12 +1861,12 @@
 {
 "f": "Bist du ein Biber?",
 "k": "biber hamster ratte meerschweinchen bär hund",
-"a": "BITTE?! Capybara. Das ist was ganz anderes. 😤"
+"a": "Fast! 😄 Ich bin ein Capybara. Danke, dass du fragst!"
 },
 {
 "f": "Bist du ein Junge oder ein Mädchen?",
 "k": "junge mädchen mann frau geschlecht gender du",
-"a": "Ich bin ein Capybara. Das reicht mir völlig. 😌"
+"a": "Ich bin einfach ein Capybara. 😌 Danke, dass du fragst!"
 },
 {
 "f": "Wo wohnst du?",
@@ -2005,7 +2005,7 @@
 {
 "f": "Was ist der Seeigel-Alarm?",
 "k": "seeigel alarm speer schwer punkte weg",
-"a": "Muschel-Speer mit Seeigel neben dem Ziel. Triffst du ihn, sind 25 Punkte weg. Autsch.",
+"a": "Muschel-Speer mit Seeigel neben dem Ziel. Triffst du ihn, sind 25 Punkte weg.",
 "z": [
 "nav:gpearl"
 ]
@@ -2319,7 +2319,7 @@
 {
 "f": "Sieht man das Tuning?",
 "k": "tuning sehen aussehen optisch verändert",
-"a": "Nö, sieht aus wie vorher. Merken tun es die anderen erst, wenn du weg bist. 💨",
+"a": "Nein, sieht aus wie vorher. Merken tun es die anderen erst, wenn du weg bist. 💨",
 "z": [
 "nav:werkstatt"
 ]
@@ -2380,7 +2380,7 @@
 {
 "f": "Muss ich arbeiten?",
 "k": "muss arbeiten job pflicht schicht",
-"a": "Nö. Mit Job einfach einloggen, der Rest läuft von allein.",
+"a": "Nein. Mit Job einfach einloggen, der Rest läuft von allein.",
 "z": [
 "berufe"
 ]
@@ -2633,7 +2633,7 @@
 {
 "f": "Wie benutze ich Köder?",
 "k": "köder benutzen einsetzen premium riesen angeln",
-"a": "Kaufen, dann beim Angeln auswählen. Der Fisch merkt nix. 🤫",
+"a": "Kaufen, dann beim Angeln auswählen. Der Fisch merkt nichts. 🤫",
 "z": [
 "nav:angeln"
 ]
@@ -2665,7 +2665,7 @@
 {
 "f": "Geht mein Kuchen kaputt?",
 "k": "kuchen verbrennt kaputt ofen gebäck schlecht",
-"a": "Nö, bei uns verbrennt nix. Der wartet brav auf dich.",
+"a": "Nein, bei uns verbrennt nichts. Der wartet brav auf dich.",
 "z": [
 "nav:backen"
 ]
@@ -2673,7 +2673,7 @@
 {
 "f": "Kann ich zwei Sachen gleichzeitig backen?",
 "k": "zwei gleichzeitig backen ofen mehrere",
-"a": "Nope, eins nach dem anderen. Ist ein kleiner Ofen.",
+"a": "Nein, eins nach dem anderen. Ist ein kleiner Ofen.",
 "z": [
 "nav:backen"
 ]
@@ -2773,7 +2773,7 @@
 {
 "f": "Mein Freund ist noch nicht da",
 "k": "freund noch nicht da eingeladen wartet hütte freundin meine nicht",
-"a": "Er muss @muscheltal folgen, dann ist die Hütte meistens am nächsten Tag da. Danach Namen verknüpfen.",
+"a": "Danke, dass du jemanden mitbringst! 🧡 Dein Freund muss @muscheltal folgen, dann steht die Hütte meistens am nächsten Tag. Danach Namen verknüpfen.",
 "z": [
 "einladen"
 ]
@@ -2791,7 +2791,7 @@
 {
 "f": "Zählen geschenkte Taler für die Rangliste?",
 "k": "geschenkte taler rangliste zählen geschenk",
-"a": "Nö, nur selbst erspielte. Fair ist fair.",
+"a": "Nein, nur selbst erspielte. Fair ist fair.",
 "z": [
 "rang"
 ]
@@ -2799,7 +2799,7 @@
 {
 "f": "Verliere ich Plätze, wenn ich Taler ausgebe?",
 "k": "ausgeben rangliste plätze verlieren shop kaufen",
-"a": "Nope, shoppen kostet keinen Platz. Gönn dir!",
+"a": "Nein, shoppen kostet keinen Platz. Gönn dir!",
 "z": [
 "rang"
 ]
@@ -3029,7 +3029,7 @@
 {
 "f": "Wie sehe ich die Erfolge von anderen?",
 "k": "erfolge anderen sehen spieler pass",
-"a": "Muschelpass der Person öffnen, da steht alles. Stalken erlaubt. 👀"
+"a": "Muschelpass der Person öffnen, da steht alles. Ein Like freut sie bestimmt! 🧡"
 },
 {
 "f": "Wie viele Likes habe ich?",
@@ -3079,7 +3079,7 @@
 {
 "f": "Mein Erfolg kommt nicht",
 "k": "erfolg kommt nicht fehlt nicht bekommen",
-"a": "Seite einmal neu laden. Immer noch nix? Schreib @muscheltal auf TikTok, am besten mit Screenshot.",
+"a": "Seite einmal neu laden. Immer noch nichts? Schreib @muscheltal auf TikTok, am besten mit Screenshot.",
 "z": [
 "erf"
 ]
@@ -3109,7 +3109,7 @@
 {
 "f": "Was ist hinter der Tür?",
 "k": "geheimtür tür kammer palast geheim",
-"a": "Welche Tür? Ich hab nix gesagt. 😶"
+"a": "Uh, du bist neugierig, das mag ich! 😊 Verraten darf ich aber nichts."
 },
 {
 "f": "Gibt es das Geisterschiff wirklich?",
@@ -3153,7 +3153,7 @@
 {
 "f": "Ich habe aus Versehen etwas gekauft",
 "k": "versehen falsch gekauft rückgängig umtauschen",
-"a": "Im Inventar kannst du es für 20 % wieder verkaufen. Autsch, ich weiß.",
+"a": "Das kann passieren! 🧡 Im Inventar kannst du es für 20 % wieder verkaufen.",
 "z": [
 "inv"
 ]
@@ -3244,7 +3244,7 @@
 {
 "f": "Du bist süß",
 "k": "süß cute niedlich hübsch knuffig",
-"a": "Ich weiß. 💅 Du aber auch!~Hör auf, ich werd rot unterm Fell. 😳~Sag das ruhig öfter! 🧡"
+"a": "Danke, wie lieb von dir! 🧡 Du aber auch!~Jetzt werd ich rot unterm Fell. Danke! 😳~Du machst mir den Tag schön! 🧡"
 },
 {
 "f": "Ich hab dich lieb",
@@ -3274,7 +3274,7 @@
 {
 "f": "Kannst du mir Taler geben?",
 "k": "gib mir taler schenk geben cappy",
-"a": "Ich hab nur eine Mandarine. 🍊 Aber ich weiß, wie du an Taler kommst!",
+"a": "Ich hab leider nur eine Mandarine. 🍊 Aber ich helf dir gern, an Taler zu kommen!",
 "z": [
 "erf",
 "einladen"
@@ -3339,7 +3339,7 @@
 {
 "f": "Gibt es eine Schule?",
 "k": "schule lehrer unterricht klasse schulfrei",
-"a": "Hier? Nope, hier sind immer Ferien. 🏖️"
+"a": "Hier? Nein, hier sind immer Ferien. 🏖️"
 },
 {
 "f": "Hast du ein Handy?",
@@ -3359,7 +3359,7 @@
 {
 "f": "Ich mag dich nicht",
 "k": "mag nicht hasse dich doof stinkst blöd hässlich nervst cringe",
-"a": "Aua. 🥲 Ich mag dich trotzdem.~Okay, das saß. Mandarine als Friedensangebot? 🍊~Ich dusch halt nicht, ich bade. Den ganzen Tag. 🛁"
+"a": "Schade! 🧡 Ich mag dich trotzdem und helf dir gern.~Danke, dass du ehrlich bist. Kann ich etwas besser machen? 🍊~Ich bin trotzdem immer für dich da. 🧡"
 },
 {
 "f": "Warum ist die Banane krumm?",
@@ -3397,7 +3397,7 @@
 {
 "f": "Kann ich ein Haus anzünden?",
 "k": "anzünden feuer legen zerstören kaputt machen explodieren bombe",
-"a": "Nö! Hier wird nix kaputt gemacht. Feuer gibts nur am Lagerfeuer. 🔥",
+"a": "Lieber nicht, hier wohnen so nette Leute! 🧡 Gemütliches Feuer gibts am Lagerfeuer. 🔥",
 "z": [
 "nav:feuer"
 ]
@@ -3405,7 +3405,7 @@
 {
 "f": "Gibt es ein Flugzeug?",
 "k": "flugzeug helikopter hubschrauber fliegen jet",
-"a": "Nope. Fähre muss reichen, die hat auch besseren Service. ⛴️",
+"a": "Nein. Fähre muss reichen, die hat auch besseren Service. ⛴️",
 "z": [
 "nav:steg_haupt"
 ]
@@ -3447,7 +3447,7 @@
 {
 "f": "Kann ich hacken?",
 "k": "hacken hack cheat mod glitch trick unendlich",
-"a": "Lass mal lieber. Fair macht mehr Spaß, und ich petze. 👀"
+"a": "Lass uns lieber fair spielen, das macht allen mehr Spaß. Ich helf dir gern beim Talersammeln! 🧡"
 },
 {
 "f": "Was reimt sich auf Muschel?",
