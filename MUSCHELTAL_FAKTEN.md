@@ -1596,3 +1596,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - 25.12. abends: Browser mit erzwungenem Dunkelmodus (Samsung Internet, Chrome „Auto Dark“) färbten Logo und Farben um → alle Seiten außer Statistik tragen jetzt `color-scheme: only light` (Meta + CSS). Logo oben links gerade statt schräg.
 - 26.12. (Alex): Cappy-Knopf ist IMMER rechts sichtbar, auch auf der Startseite und für Gäste (vorher nur beim Erkunden). Zu wenig Höhe → Knöpfe zweispaltig ohne Kompass (`.zoomc.eng`).
 - 26.12. (Alex): Cappy erkennt, wer noch nie „Welt erkunden“ getippt hat (`cpNie()`: Gerät `mt-walked` + Starter-Schritte 1–3 im Konto; bei Unklarheit gilt „war schon da“). Begrüßung mit Knopf „Muschel-Tal erkunden“, bei Antworten mit Ort/Aufgaben höchstens 3× ein kurzer Hinweis, wie man loskommt; Gäste erst Name verknüpfen.
+- 26.12.: @frosiafrosiafrosia ist im Team Coco Bay (Kokos-Küste); Team dort damit voll.
