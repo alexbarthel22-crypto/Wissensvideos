@@ -9948,9 +9948,16 @@
 {
 "f": "Was passiert bei einer falschen Antwort in der Flaschenpost?",
 "k": "falsch falsche antwort flaschenpost quiz",
-"a": "Kein Drama, dann gibts nur keinen Taler. Die nächste Flasche kommt bestimmt! 🍾",
+"a": "Dann gibts keinen Taler, und deine Serie für den Erfolg „Klugscheißer“ (10 richtige hintereinander) startet wieder bei 0. Die nächste Flasche kommt bestimmt! 🍾",
+"z": [
+"erf"
+],
 "s": [
-"was passiert bei falscher antwort bei der flaschenpost"
+"was passiert bei falscher antwort bei der flaschenpost",
+"wird der fortschritt bei klugscheißer zurückgesetzt",
+"wird klugscheißer zurückgesetzt",
+"wird der fortschritt bei der flaschenpost zurückgesetzt",
+"fängt klugscheißer wieder bei 0 an"
 ]
 },
 {
