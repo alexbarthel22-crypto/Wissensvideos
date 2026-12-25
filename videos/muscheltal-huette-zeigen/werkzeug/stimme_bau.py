@@ -6,10 +6,10 @@ from faster_whisper import WhisperModel
 M=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
 O=sys.argv[1];SR=44100;T0={}
 # Zeile: Aufnahme, Lautheit, Pause danach, Anzeigetext
-Z=[('A1',1,.27,.12,'STOPP! Eine von diesen Hütten gehört DIR!'),('A2',2,.21,.15,'Echt jetzt! Hier hat jeder seine eigene. Sogar mit Namen dran!'),
+Z=[('S9',0,.34,.06,'STOPP!'),('A1',2,.24,.12,'Eine von diesen Hütten gehört DIR!'),('A2',2,.21,.15,'Echt jetzt! Hier hat jeder seine eigene. Sogar mit Namen dran!'),
 ('B1',1,.21,.22,'Du willst deine sehen? Dann schreib EIN Wort in die Kommentare: HÜTTE!'),('C1',1,.21,.55,'Und ich zeig sie dir!'),('C2',2,.25,.30,'ZACK! Da ist sie!'),
-('D1',1,.24,.25,'Also los! Kommentier: HÜTTE!'),('G1',2,.20,.45,'Ich hab meine immer dabei!')]
-TEMPO=dict(A1=1.06,A2=1.10,B1=1.14,C2=1.0,G1=1.0);HOCH=dict(G1=1.12)
+('D1',1,.24,.25,'Also los! Kommentier: HÜTTE!')]
+TEMPO=dict(S9=1.0,A1=1.08,A2=1.10,B1=1.14,C2=1.0,G1=1.0);HOCH=dict(G1=1.12)
 def eng(x,k=441):
     m=len(x)//k;e=np.sqrt((x[:m*k].reshape(m,k)**2).mean(1));st=e<np.percentile(e,95)*.05;on=np.where(~st)[0];a,b=max(0,on[0]-2),min(m,on[-1]+6);y=[];i=a
     while i<b:

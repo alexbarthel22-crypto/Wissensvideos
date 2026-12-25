@@ -42,13 +42,20 @@ def flicken(par):
     for a in(.6,-.6):g.M=T(w*.74,-.082,1.52,0,a,0);g.box((0,0,0),(.24,.012,.075),'cloth','#f2c79e',.004);g.box((0,-.007,0),(.08,.008,.06),'cloth','#f8e0c4',.003)
     g.M=Matrix();ob(g.mesh('flick'),None,par)
 _sr=random.Random(11)
-def sandflaeche(insel_ob,x0,x1,y0,y1,basis=None,schritt=.030,spuren=(),flach=()):
+def sandflaeche(insel_ob,x0,x1,y0,y1,basis=None,schritt=.030,spuren=(),flach=(),mulden=0):
     """Echtes Sandrelief (Rippel, Mulden, Fußspuren, Krümel) mit dem Material der Insel; Standhöhe z=1,0"""
     nx,ny=int((x1-x0)/schritt),int((y1-y0)/schritt);X,Y=np.meshgrid(np.linspace(x0,x1,nx),np.linspace(y0,y1,ny));rg=np.random.default_rng(4)
     def rau(l,am,sd):
         from scipy.ndimage import gaussian_filter
         a=gaussian_filter(np.random.default_rng(sd).normal(0,1,X.shape),l/schritt,mode='wrap');return a/a.std()*am
     H=rau(.62,.010,1)+rau(.16,.0050,2)+rau(.055,.0030,3)+rau(.024,.0018,5);w1=rau(.8,.9,6);H+=.0038*np.sin((Y*1.+.25*X)*2*np.pi/.155+w1*2.2)*np.clip(.5+rau(1.1,.6,7),0,1)
+    if mulden:   # lockerer, begangener Strandsand: viele alte, verwehte Trittmulden
+        H*=.55;rm=random.Random(12)
+        for _ in range(mulden):
+            x,y=rm.uniform(x0,x1),rm.uniform(y0,y1);a=rm.random()*6.28;c,s=math.cos(a),math.sin(a);l=rm.uniform(.12,.21);b=l*rm.uniform(.45,.75);ti=rm.uniform(.010,.030);j0,j1=int((x-.6-x0)/schritt),int((x+.6-x0)/schritt);i0,i1=int((y-.6-y0)/schritt),int((y+.6-y0)/schritt);j0,i0=max(0,j0),max(0,i0)
+            if j1<=j0 or i1<=i0:continue
+            dx,dy=X[i0:i1,j0:j1]-x,Y[i0:i1,j0:j1]-y;q=np.sqrt(((dx*c+dy*s)/b)**2+((-dx*s+dy*c)/l)**2);H[i0:i1,j0:j1]+=-ti*np.exp(-(q/.85)**4)+ti*.45*np.exp(-((q-1.25)/.33)**2)*(1+.6*np.sin(np.arctan2(dy,dx)*3+a))
+        H+=rau(.09,.0045,9)
     sp=list(spuren)
     for x,y,a in sp:   # Fußspuren: Sohle eingedrückt, Rand aufgeworfen
         c,s=math.cos(a),math.sin(a);m=(np.abs(X-x)<.4)&(np.abs(Y-y)<.4);dx,dy=X[m]-x,Y[m]-y;u=dx*c+dy*s;v=-dx*s+dy*c;q=np.sqrt((u/.060)**2+(v/.135)**2);H[m]=H[m]*np.clip(q-.5,0,1)-.024*(1-S__(.80,1.05,q))+.011*np.exp(-((q-1.22)/.16)**2)+.003*np.sin(v*420)*(q<.85)

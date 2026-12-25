@@ -80,23 +80,29 @@ def flatter(p,q,g=1.):   # Flügelschläge
     x=p
     while x<q:k=int(.10*SR);u=np.linspace(0,1,k);put(bp(rg.normal(0,1,k),300,1800)*np.sin(np.pi*u)*.16*g,x);x+=.12
 wellen(0,DUR,.05)
-for q in('y2','y3','y4','y6','y7'):zisch(C[q],.9)
-# Hook: Hütte kracht herunter, Lichtstrahl springt immer schneller, Treffer
-fall(0,.17,1.6);haus(.17,1.35);bumm(.17,1.1);raschel(.2,.6,1.6);TD=WO('A1','dir')
-for k in range(11):z=.50+.155*k;put(glocke(76+k,.35),z,1.5);feder(z,.22);tapp(z+.30,.6)
+for q in('y3','y4','y6'):zisch(C[q],.9)
+# Hook: brennende Hütte rast heran, Explosion, Trümmer, Nachbarhütten krachen zurück, dann Lichtstrahl
+def feuer(p,q,g=1.):put(ein(rausch(q-p,90,1400)*(.6+.4*np.sin(np.arange(int((q-p)*SR))/SR*2*np.pi*17)),.03,.05),p,g)
+TI=.29;fall(0,.30,2.2);feuer(0,TI,1.3);k_=int(1.9*SR);u_=np.arange(k_)/SR
+put(np.tanh((lp(rg.normal(0,1,k_),2600)*np.exp(-u_*3.6)*2.4+np.sin(2*np.pi*(38*u_+34*(1-np.exp(-u_*8))/8))*np.exp(-u_*2.2)*1.5)*1.6)*.85,TI,1.25);schlag(TI,1.8);bumm(TI,1.7);bumm(TI+.10,.9);grollen(TI,TI+1.1,1.1);raschel(TI+.05,.9,2.)
+[knusper(TI+q,1.2) for q in(.05,.12,.2,.31)];[tapp(TI+.45+rg.uniform(0,.7),.9) for _ in range(22)];[wumms(TI+.78+.05*k,.8) for k in range(4)];hammer(TI+.72,1.5)
+TD=WO('A1','dir')
+for k in range(11):
+    z=1.16+.125*k
+    if z<TD-.12:put(glocke(76+k,.35),z,1.5);feder(z,.22);tapp(z+.30,.6)
 schlag(TD-.03,.9);zauber(TD,1.3);bumm(TD,.7);wumms(TD+.31,.9)
-TJ=WO('A2','jeder')
-for k,z in enumerate((C['y2']+.20,WO('A2','hier')-.05,TJ+.10)):plopp(z,360+110*k,2.);feder(z,.9);quiek(z+.12,1100+250*k,.8);raschel(z,.25,1.2)
-TN=WO('A2','sogar');[hammer(TN+.17+.16*k,1.6) for k in range(3)];[tapp(TN+.17+.16*k,1.4) for k in range(3)]
+T1=WO('A2','hier')-.10;T2=WO('A2','sogar')-.12
+for z in(C['y2'],T1-.04,T2-.04):zisch(z,1.4)
+quietsch(T1-.25,.8);[tapp(T1+.05+.19*k,1.) for k in range(5)];[tapp(T2+.18+.2*k,.9) for k in range(2)];pling(T2+.45,.6)
 TS=WO('B1','hütte');[tapp(C['y3']+.055*k,.7) for k in range(11)];quiek(C['y3']+.7,1300,1.2);feder(TS-2.35,.7)
-for k,z in enumerate((TS-1.95,TS-1.55,TS-1.15,TS-.78,TS-.42)):plopp(z,420+70*k,1.6);tapp(z,1.2);put(harfe(72+[0,2,4,7,9][k],.5),z,1.3);feder(z+.02,.3)
+for k,z in enumerate((TS-1.95,TS-1.55,TS-1.15,TS-.78,TS-.42)):put(glocke(84+[0,2,4,7,9][k],.5),z,1.4);plopp(z,420+70*k,1.6);tapp(z,1.2);put(harfe(72+[0,2,4,7,9][k],.5),z,1.3);feder(z+.02,.3)
 plopp(TS-.04,760,1.8);zauber(TS,1.2);klingel(TS+.02,.8);flatter(TS+.2,C['y4'],.8)
 flatter(C['y4'],C['y5'],1.4);put(ein(rausch(1.6,300,2600)*.09,.3,.2),C['y4']);[plopp(C['y4']+.25+.2*q,700+70*q,.5) for q in range(7)]
 TZ=C['y5']+.07;schlag(TZ,1.3);bumm(TZ,1.);feder(TZ+.05,1.);zauber(TZ+.1,1.3);hammer(TZ+.5,1.6);wumms(TZ+.5,.7);wumms(TZ+.62,.5);[klatsch(TZ+.7+.24*q,.7) for q in range(4)]
 [plopp(C['y6']+.10+.115*k,430+45*k,1.3) for k in range(12)];TH=WO('D1','hütte');[wumms(TH+.045*k-.04,.6) for k in range(5)];bumm(TH,.8);[klatsch(TH+.45+.2*q,.6) for q in range(3)]
-[tapp(C['y7']+.05*k,.5) for k in range(7)];TB=WO('G1','dabei')+.10;plopp(TB,520,2.);feder(TB,.7);quiek(TB+.25,1500,1.3);quiek(TB+.42,1900,1.3)
+zauber(TH+.5,.9)
 fx=np.stack([L,Rr],1);mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.stack([mu,mu],1)
 assert ms==SR;mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.sqrt((mu**2).mean())*.085
-g=np.interp(t,[0,C['y7'],C['y7']+.12,C['y7']+1.5,C['y7']+1.75,DUR],[1.,1.,.35,.35,1.,1.])
+g=np.interp(t,[0,.95,1.10,DUR],[.25,.25,1.,1.])
 vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.58*e)[:,None]
 m=mu*g[:,None]*du+fx*(.55+.45*du)*.85;fo=np.ones(N);k=int(.05*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())

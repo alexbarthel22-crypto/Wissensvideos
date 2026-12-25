@@ -191,14 +191,14 @@ def spur(pos,TI,tau,N,FPS,m=60,dt=.034,gr=1.):
     A=[(ob(me),TI-.02-k*dt,r.random()*6,r.uniform(.7,1.15),Vector((r.gauss(0,.35),r.gauss(0,.35),r.gauss(0,.35)))) for k in range(m)]
     g=G();g.ell((0,0,0),.055,'glow','#ffb347',6);fk=g.mesh('fk');B=[(ob(fk),r.uniform(-1.2,TI),r.uniform(.35,.8),Vector((r.gauss(0,1.9),r.gauss(0,1.9),r.gauss(0,1.9))),Vector((r.uniform(-1.9,1.9),r.uniform(-.8,.8),r.uniform(-2.6,0)))) for _ in range(150)]
     ST=[]
-    for c in('#e8311f','#7cc23a','#a4d84e','#fff3d2'):g=G();g.lathe([(.02,-.03),(.22,-.03),(.24,0),(.22,.03),(.02,.03)],'shell',c,14) if c=='#e8311f' else g.add([(-.26,-.12,0),(.26,-.10,.07),(.24,.12,-.05),(-.22,.13,.06)],[(0,1,2,3)],'shell',c);ST.append(g.mesh('sal'))
+    for c,l in(('#8a5a2c',.8),('#6b4322',.55),('#d8b25e',.6),('#c99a50',.45)):g=G();g.box((0,0,0),(.10 if l!=.6 else .02,.03,l),'wood',c,.006);ST.append(g.mesh('sal'))
     S_=[(ob(ST[k%4]),r.uniform(.0,TI),Vector((r.gauss(0,1.2),r.gauss(0,1.2),r.uniform(-1,2.4))),Vector((r.uniform(-2.2,2.2),r.uniform(-.8,.8),r.uniform(-.6,.6))),r.uniform(5,12)) for k in range(46)]
     def f(i,t_):
         t=tau(i)
         for o,t0,a,s,d in A:
             w=t-t0
-            if w<.17 or w>3.2:key(o,i,Matrix.Translation(pos(t0)-Vector((0,0,1.6))+d*(1+.8*max(0,w)))@T(s=.001));continue
-            q=gr*s*sm(.17,.40,w)*(1.0+2.1*(1-math.exp(-1.5*w)))*(1-sm(1.4,3.2,w));p=pos(t0)-Vector((0,0,1.6))+d*(1+.8*w)+Vector((.25*w,0,.35*w));key(o,i,T(p.x,p.y,p.z,a+w*.5,a,a-w*.4,max(.001,q)))
+            if w<.17 or w>1.5:key(o,i,Matrix.Translation(pos(t0)-Vector((0,0,1.6))+d*(1+.8*max(0,w)))@T(s=.001));continue
+            q=gr*s*sm(.17,.40,w)*(1.0+2.1*(1-math.exp(-1.5*w)))*(1-sm(.5,1.5,w));p=pos(t0)-Vector((0,0,1.6))+d*(1+.8*w)+Vector((.25*w,0,.35*w));key(o,i,T(p.x,p.y,p.z,a+w*.5,a,a-w*.4,max(.001,q)))
         for o,t0,l,v,d in B:
             w=t-t0
             if w<0 or w>l or t0>TI:key(o,i,Matrix.Translation(pos(t0)+d+v*max(0,min(w,l)))@T(s=.001));continue

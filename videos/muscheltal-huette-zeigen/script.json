@@ -23,9 +23,14 @@
    "hold": 0.45,
    "lines": [
     {
+     "id": "S9",
+     "tag": "",
+     "text": "STOPP!"
+    },
+    {
      "id": "A1",
      "tag": "",
-     "text": "STOPP! Eine von diesen Hütten gehört DIR!"
+     "text": "Eine von diesen Hütten gehört DIR!"
     },
     {
      "id": "A2",
@@ -51,11 +56,6 @@
      "id": "D1",
      "tag": "",
      "text": "Also los! Kommentier: HÜTTE!"
-    },
-    {
-     "id": "G1",
-     "tag": "",
-     "text": "Ich hab meine immer dabei!"
     }
    ],
    "sfx": []

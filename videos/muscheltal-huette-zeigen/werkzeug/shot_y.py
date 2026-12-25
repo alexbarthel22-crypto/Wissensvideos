@@ -70,6 +70,54 @@ def umzieh(L_,i,t,ZT,stell):   # L_ Figuren, ZT Wechselzeiten; nur eine ist sich
         if q!=k:weg_(J,i)
         J['_v']=1
 # ---------------- „Deine Hütte“: neue Bauteile ----------------
+import inspect,figuren3d as F3
+def huetteoffen(dome=False,seed=1):
+    """Hütte mit echter Türöffnung, warmem Innenraum und schwenkbarem Türblatt -> (Wand, Dach, Tür)"""
+    q=inspect.getsource(F3.hut);k=q.index("    for q in range(5):g.box(((q-2)*.19,-1.86,.95)");e=q.index("    for sg in(-1,1):g.tube([(sg*.56,-1.9,.1)");q=q[:k]+q[e:]
+    k=q.index("    for k in range(18):");e=q.index("    for sg in(-1,1):\n        g.tube([(sg*1.15,-2.55,0)");q=q[:k]+q[e:]
+    q=q.replace("g.lathe([(1.68,.1),(1.68,1.95)],'win','#ffffff',28,sm=True)","innen(g)").replace("def hut(","def hut2(")
+    def innen(g):
+        for j in range(56):
+            a0,a1=[(j+z)/56*math.tau-math.pi/2 for z in(0,1)];am=(j+.5)/56*math.tau;d=abs(((am+math.pi)%math.tau)-math.pi)
+            if d<.34:continue
+            g.add([(1.68*math.cos(a),1.68*math.sin(a),z) for z in(.1,1.95) for a in(a0,a1)],[(0,1,3,2)],'win' if abs(d-.95)<.24 else 'matte','#ffffff' if abs(d-.95)<.24 else '#b98652',False)
+        g.lathe([(.001,.19),(1.7,.19)],'wood','#a87442',32);g.lathe([(.001,.20),(.75,.20),(.78,.205)],'cloth','#d9695a',32);g.box((.0,1.25,.62),(1.25,.55,.12),'wood','#8a5a2c',.02);[g.box((sg*.5,1.25,.38),(.1,.45,.4),'wood','#7a4c26',.02) for sg in(-1,1)]
+        g.ell((-.35,1.2,.80),(.11,.11,.13),'shell','#35b6c9',14);[g.tube([(-.35,1.2,.88),(-.35+.10*math.cos(u),1.2+.06*math.sin(u),1.18)],.010,'leaf','#4f9a35',5) for u in(0,1.3,2.6,3.9,5.2)];[g.box((.05+.09*u,1.2,.80),(.07,.22,.26),'cloth',('#e0508a','#3f8fe0','#f2b52e','#12a594')[u],.01) for u in range(4)]
+        g.ell((0,.2,1.72),(.13,.13,.13),'glow','#ffd9a0',14);g.box((0,1.60,1.35),(.62,.04,.42),'matte','#fff3dc',.02);g.box((0,1.58,1.35),(.52,.04,.32),'shell','#4fb7d8',.01)
+    ns=dict(F3.__dict__);ns['innen']=innen;exec(q,ns);w,d=ns['hut2'](dome,seed,True);g=G()
+    for u in range(5):g.box((.09+u*.19,0,.95),(.18,.07,1.5),'wood',V(('#3f9b62'),.1),.02)
+    for z in(.5,1.4):g.box((.47,-.05,z),(.9,.04,.09),'wood','#2f7549',.015)
+    g.ell((.85,-.10,.95),.045,'gold','#ffcf5a',12);g.ell((.85,.08,.95),.045,'gold','#ffcf5a',12)
+    return w,d,g.mesh('tuerblatt')
+def hoffen(dome,seed,x,y,auf=1.9,HM=None):   # fertige Hütte an Ort und Stelle; liefert Türgelenk
+    w,d,t=HM or huetteoffen(dome,seed);r=_e(T(x,y,1));ob(w,None,r);ob(d,None,r);e=_e(T(-.47,-1.80,0,0,0,-auf),r);ob(t,None,e);licht((x,y-.1,2.35),70,(1,.74,.44),.18);return e
+def tuerkey(e,i,w):key(e,i,T(-.47,-1.80,0,0,0,-w))
+def geh(J,i,t,p,a,ph,k=1.,**w):   # ruhiger Gang, ein Doppelschritt = 2*pi
+    def b(q):return(-.44*k*math.sin(q),.10+.80*k*max(0,math.cos(q))**1.6)
+    steh(J,i,t,p,a,(-.03,0,-.06*k*math.sin(ph)),.03,1.,0.,(.42*k*math.sin(ph),.32,0,.05),w.get('R_') or (-.42*k*math.sin(ph),.32,0,-.05),b(ph),b(ph+math.pi),.025*k*math.sin(ph))
+def wink(t,v=11.):return(-2.55,.55+.30*math.sin(t*v),0,.20+.16*math.sin(t*v))
+def qualm():   # weiche Rauch-/Staubballen
+    def f(m,n,b,o,P):
+        fr=n.n('ShaderNodeLayerWeight',i={'Blend':.5}).outputs['Facing'];w=n.n('ShaderNodeObjectInfo').outputs['Color'];se=n.n('ShaderNodeSeparateColor',i={0:w}).outputs;q=n.ss(n.noise(P,3.2,5),.25,.75);al=n.math('MULTIPLY',n.math('MULTIPLY',n.ss(fr,.95,.25),n.math('MULTIPLY_ADD',q,.7,.3)),se[0]);n.set(b,'Base Color',n.mix(se[1],(.62,.48,.32),(.20,.17,.16)));n.set(b,'Roughness',1.);tr=n.n('ShaderNodeBsdfTransparent').outputs[0];mx=n.n('ShaderNodeMixShader',i={0:al,1:tr,2:b.outputs[0]});n.L.new(mx.outputs[0],o.inputs[0])
+    return eigen('qualm',f)
+def staubstoss(P,t0,m=60,R0=9.,seed=5,hoch=2.2,dauer=1.5,gr=1.):
+    """Druckwelle aus Sandstaub: rollt flach nach außen, dazu eine aufsteigende Wolke"""
+    rr=random.Random(seed);g=G();[g.ell((rr.uniform(-.35,.35),rr.uniform(-.35,.35),rr.uniform(-.25,.35)),rr.uniform(.45,.7),'matte','#888',18) for _ in range(5)];me=nurmat(g.mesh('qualm'),qualm())
+    for q in range(m):
+        o=ob(me);o.visible_shadow=False;ring=q<m*.62;a=rr.random()*6.28;v=R0*rr.uniform(.75,1.1) if ring else R0*rr.uniform(.05,.35);s0=gr*rr.uniform(.6,1.15);d=dauer*rr.uniform(.6,1.);z1=rr.uniform(.2,.7) if ring else hoch*rr.uniform(.6,1.8);du=rr.random()*(.2 if ring else .8)
+        for i in range(-1,n+1):
+            w=(i/FPS-t0)/d
+            if 0<=w<1:u=1-(1-w)**3.2;key(o,i,T(P[0]+v*u*math.cos(a),P[1]+(.75 if math.sin(a)>0 else .34)*v*u*math.sin(a),P[2]+z1*u+.15,q+w,q*2.,a,s0*(.35+1.5*u)));o.color=(min(1,w*14)*(1-w)**1.4*.62,du,0,1);o.keyframe_insert('color',frame=i)
+            else:key(o,i,T(0,0,-60,s=.001))
+def truemmer(P,t0,m=90,seed=8):   # Sandfontäne, Bretter und Stroh
+    rr=random.Random(seed);L_=[]
+    for q in range(m):
+        g=G();k=q%6
+        if k<3:g.ell((0,0,0),(rr.uniform(.03,.09),rr.uniform(.03,.08),rr.uniform(.03,.07)),'matte',V('#d2b382',.12),8)
+        elif k==3:g.box((0,0,0),(.07,.03,rr.uniform(.3,.7)),'wood',V('#8a5a2c',.15),.008)
+        else:g.tube([(0,0,0),(.02,0,rr.uniform(.2,.5))],.008,'straw','#d8b25e',5)
+        a=rr.random()*6.28;v=rr.uniform(1.5,8.5);L_.append((ob(g.mesh('tr')),t0,(P[0]+.8*math.cos(a),P[1]+.6*math.sin(a),P[2]),(v*math.cos(a),v*math.sin(a)*.8,rr.uniform(3.5,11.)),(rr.uniform(-14,14),rr.uniform(-9,9),rr.uniform(-9,9))))
+    wurfteile(L_,0,n,FPS)
 def strahlmat():
     def f(m,n,b,o,P):
         z=n.n('ShaderNodeSeparateXYZ',i={0:P}).outputs[2];fr=n.n('ShaderNodeLayerWeight',i={'Blend':.35}).outputs['Facing'];w=n.math('MULTIPLY',n.math('POWER',n.math('SUBTRACT',1.,fr),1.6),n.ss(z,16.,2.));e=n.n('ShaderNodeEmission',i={'Color':(1.,.62,.18,1.),'Strength':1.7}).outputs[0];tr=n.n('ShaderNodeBsdfTransparent').outputs[0]
@@ -102,55 +150,80 @@ def minihaus(par,s=.15):   # Hütte als Schneckenhaus auf dem Krabbenrücken; Da
     r=_e(T(0,.40,.44,-.06,0,0,s),par);ob(_mini[0][0],None,r);d=_e(None,r);ob(_mini[0][1],None,d);return d
 def abendlicht(x=0,y=None,k=1.):
     y=HY-5. if y is None else y;licht((x-2.8,y-3.2,3.6),330*k,(1,.78,.55),.9);licht((x+3.2,y-2.2,3.0),190*k,(.80,.70,1.),.9)
-def dorfplatz(feld=(-13,13,-25,-1.2),keep=None):   # Strand der Haupt-Insel am Abend, Dorf dahinter
-    abend(1.10);IN=insel();sm_=sandflaeche(IN,feld[0],feld[1],HY+feld[2],HY+feld[3],lambda X,Y:1.+.055*S__(HY-4.6,HY-3.9,Y),schritt=.036,spuren=spurweg(-3.4,HY-11.5,.25,7));m=IN.data.materials[0].copy()
+def dorfplatz(feld=(-13,13,-25,-1.2),keep=None,palmen=((-6.4,3.4),(6.5,3.0),(-11.5,-.6),(11.4,-.4)),gras_frei=3.4):   # Strand der Haupt-Insel am Abend, Dorf dahinter
+    abend(1.10);IN=insel();sm_=sandflaeche(IN,feld[0],feld[1],HY+feld[2],HY+feld[3],lambda X,Y:1.+.055*S__(HY-4.6,HY-3.9,Y),schritt=.034,mulden=1500,spuren=spurweg(-3.4,HY-11.5,.25,7));m=IN.data.materials[0].copy()
     for x in m.node_tree.nodes:   # überall Sand, keine Wiesenecken im Vordergrund
         if x.type=='TEX_IMAGE':im=bpy.data.images.new('nursand',4,4,float_buffer=True);im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(np.tile(np.array([0,1,0,1],np.float32),16));im.update();x.image=im
     sm_.materials.clear();sm_.materials.append(m);meer();dorf(keep=keep or (lambda x,y:-98<y<-40 and abs(x)<60))
-    PP=[palm(7,k) for k in(1,2)];[ob(PP[k%2],T(x,HY+y,1,0,0,k,.95)) for k,(x,y) in enumerate(((-6.4,3.4),(6.5,3.0),(-11.5,-.6),(11.4,-.4)))]
-    TT=[tuft(k,300,1.1,.24) for k in(1,2)];rr=random.Random(4);[ob(TT[q%2],T((-1)**q*rr.uniform(3.4,9.5),HY-rr.uniform(-1.6,1.2),.99,0,0,q)) for q in range(44)]
+    PP=[palm(7,k) for k in(1,2)];[ob(PP[k%2],T(x,HY+y,1,0,0,k,.95)) for k,(x,y) in enumerate(palmen)]
+    TT=[tuft(k,300,1.1,.24) for k in(1,2,3)];rr=random.Random(4);
+    for q in range(330):   # dichte Wiese zwischen den Hütten, zum Sand hin einzelne Büschel
+        x,y=rr.uniform(-14,14),rr.uniform(-1.4,13)
+        if y<2.4 and abs(x)<gras_frei:continue
+        ob(TT[q%3],T(x,HY+y,.985,0,0,q,rr.uniform(.85,1.2)))
+    KL=tuft(9,46,.22,.34,False);[ob(KL,T((-1)**q*rr.uniform(gras_frei+.2,12),HY-rr.uniform(1.2,3.6),1.0,0,0,q,rr.uniform(.6,1.1))) for q in range(26)]
 LEUTE=[('#f0c39c','#d9a441','#ff7a59','#2f4f8a',True,'f2'),('#8a5633','#2a1a10','#35b6c9','#f2efe6',False,'m1'),('#f3c9a0','#7a3d1c','#7ad04f','#3b3f6a',True,'f1'),('#d9a178','#1f140e','#ffb52e','#2b3a67',False,'m2')]
 def leut(k):a=LEUTE[k%4];return human(None,a[0],a[1],a[2],a[3],a[4],wer=a[5])
-if SHOT=='y1':    # HOOK: Hütte kracht vor die Kamera, dann sucht der Lichtstrahl
-    dorfplatz(keep=lambda x,y:-79<y<-40 and abs(x)<60);abendlicht(k=1.2);TD=WO('A1','dir');P=[(0,.6),(-5.9,3.2),(5.9,3.4),(-3.1,9.6),(3.3,9.9),(-8.8,10.8),(9.0,11.),(0,16.6),(-6.2,17.4),(6.3,17.2)];M_=[hut(False,1),hut(True,2),hut(False,3)];H=[ob(M_[k%3]) for k in range(len(P))];ST=strahl()
-    F_=[3,4,1,7,2,3,7,4,1,3,4];ZF=[.50+.155*k for k in range(len(F_))];FOLGE=list(zip(ZF,F_))+[(TD-.05,0)]
-    b,tx=schild('? ? ?',FI,w=2.0,sz=.42);SM=T(1.45,HY-3.0,1,0,0,-.12,.95);ob(b,SM);ob(tx,SM@T(0,-.06,.72,math.pi/2));wolke((0,HY-1.6,1.25),.17,34,2,'#ecd9b8',.42,.85,3.6);sterne((0,HY-2.,2.4),TD,40,5,3.6)
+if SHOT=='y1':    # HOOK: brennende Hütte schlägt ein wie ein Meteor, Druckwelle, dann sucht der Lichtstrahl
+    HOOK.append(lambda f:setattr(sc.cycles,'transparent_max_bounces',16));dorfplatz(keep=lambda x,y:-79<y<-40 and abs(x)<60);abendlicht(k=1.2);TE=.29;TD=WO('A1','dir');P=[(0,.6),(-5.9,3.2),(5.9,3.4),(-3.1,9.6),(3.3,9.9),(-8.8,10.8),(9.0,11.),(0,16.6),(-6.2,17.4),(6.3,17.2)];M_=[hut(False,1),hut(True,2),hut(False,3)];H=[ob(M_[k%3]) for k in range(len(P))];ST=strahl()
+    F_=[3,4,1,7,2,3,7,4,1,3,4,2];ZF=[1.16+.125*k for k in range(11)];FOLGE=[z for z in zip(ZF,F_) if z[0]<TD-.12]+[(TD-.05,0)]
+    b,tx=schild('? ? ?',FI,w=2.0,sz=.42);SM=T(1.45,HY-3.0,1,0,0,-.12,.95);fall(ob(b),SM,TE+.55,5.,.22,.2);fall(ob(tx),SM@T(0,-.06,.72,math.pi/2),TE+.55,5.,.22,0.)
+    fp=lambda t:Vector((-5.5,HY+7.,14.)).lerp(Vector((0,HY+.6,1.)),min(1,max(0,(t+.20)/(TE+.20)))**1.25)
+    hp=lambda t:fp(t)+Vector((0,-.4,2.6));tau=lambda i:i/FPS;spur(hp,TE,tau,n,FPS,60,.030,1.1);feuerball(hp,TE,tau,n,FPS);feuerball(lambda t:hp(t)+Vector((1.2,-1.2,.9)),TE+.05,tau,n,FPS);feuerball(lambda t:hp(t)+Vector((-1.3,-1.,1.6)),TE+.10,tau,n,FPS)
+    staubstoss((0,HY-.6,1.),TE+.03,80,12.,5,3.4,.82,1.2);truemmer((0,HY-1.6,1.1),TE,130);funken((0,HY-2.,1.8),90,3,'#ffb347',4.2,TE,.95,5.,.05);funken((0,HY-2.,1.5),60,4,'#ff6a2a',3.0,TE+.04,.8,5.,.06);BL_=licht((0,HY-3.4,2.6),0,(1,.55,.2),1.2);sterne((0,HY-2.,2.4),TD,40,5,3.6)
     def f(i,t):
+        bl=0 if t<TE-.02 else 16000*math.exp(-(t-TE)*7);BL_.data.energy=max(bl,1200*(t<TE));BL_.data.keyframe_insert('energy',frame=i);v=hp(t) if t<TE else Vector((0,HY-3.4,2.6));key(BL_,i,Matrix.Translation(v+Vector((0,-2.4 if t<TE else 0,0))))
         ak=[z for z in FOLGE if z[0]<=t];z0,k0=ak[-1] if ak else (0,None)
         for k,o in enumerate(H):
-            x,y=P[k];z=sq=0.
+            x,y=P[k];z=sq=rx=ry=0.
             for zt,q in FOLGE:
-                if q==k and 0<=t-zt<1.2:a_,b_=huepf(t,zt,.95+.05*P[k][1] if k else 1.0,.34 if k else .36);z=max(z,a_);sq=b_ if abs(b_)>abs(sq) else sq
-            if k==0 and t<.60:
-                u=min(1,(t+.04)/.20);z=6.5*(1-u*u) if u<1 else 0;sq=-.12 if u<1 else .30*math.exp(-(t-.16)*9)*math.cos((t-.16)*26)
-            elif t<.75:a_,b_=huepf(t,.20+.012*(y+3),.35,.28);z=max(z,a_);sq=sq or b_
-            hstell(o,i,x,HY+y,z,sq)
+                if q==k and 0<=t-zt<1.2:a_,b_=huepf(t,zt,.95+.05*y if k else 1.0,.34 if k else .36);z=max(z,a_);sq=b_ if abs(b_)>abs(sq) else sq
+            if k==0:
+                if t<TE:p=fp(t);u=min(1,(t+.20)/(TE+.20));key(o,i,T(p.x,p.y,p.z,.55*(1-u),-.75*(1-u),1.6*(1-u)));continue
+                w=t-TE
+                if w<.8:sq=.42*math.exp(-w*7)*math.cos(w*23);ry=.10*math.exp(-w*5)*math.sin(w*19)
+            else:   # Druckwelle reißt die Nachbarn hoch
+                w=t-TE-.045*math.hypot(x,y)*.55;d=.62
+                if 0<w<d+.5:
+                    hf=2.6/(1+.09*math.hypot(x,y))
+                    if w<d:u=w/d;z=max(z,4*hf*u*(1-u));ry=(.42 if x>0 else -.42)*math.sin(math.pi*u);rx=-.25*math.sin(math.pi*u);sq=-.08
+                    else:sq=.20*math.exp(-(w-d)*9)*math.cos((w-d)*26)
+            hstell(o,i,x,HY+y,z,sq,1.,0.,rx,ry)
         if k0 is None:key(ST,i,T(0,0,-60,s=.001))
         else:
-            vor=[z for z in FOLGE if z[0]<z0];x1,y1=P[k0];x0,y0=P[vor[-1][1]] if vor else P[k0];u=sm(0,.085,t-z0);key(ST,i,T(zw(x0,x1,u),HY+zw(y0,y1,u)-.4,1.02,0,0,0,(1,1,1)))
+            vor=[z for z in FOLGE if z[0]<z0];x1,y1=P[k0];x0,y0=P[vor[-1][1]] if vor else P[k0];u=sm(0,.085,t-z0);key(ST,i,T(zw(x0,x1,u),HY+zw(y0,y1,u)-.4,1.02))
     runde(f)
     def kam(u):
-        t=u*n/FPS;a=sm(.22,.95,t);c=sm(TD-.32,TD+.10,t);e=Vector((0,HY-10.8,2.1)).lerp(Vector((3.4-3.6*t,HY-17.6+1.1*t,9.4-1.3*t)),a).lerp(Vector((.45,HY-10.2,2.4)),c);z=Vector((0,HY,3.9)).lerp(Vector((0,HY+6.5,2.9)),a).lerp(Vector((.45,HY,3.55)),c);return e+beben(t,[.17,TD+.30],.20,6),z
+        t=u*n/FPS;k=1-math.exp(-max(0,t-TE)*5.5);a=sm(.80,1.45,t);c=sm(TD-.32,TD+.10,t);e=Vector((.5,HY-10.4,1.5)).lerp(Vector((.9,HY-14.2,2.7)),k).lerp(Vector((3.4-3.6*(t-.9),HY-17.6+1.1*t,9.4-1.3*(t-.8))),a).lerp(Vector((.45,HY-10.2,2.4)),c);z=Vector((-1.6,HY+1.,7.2)).lerp(Vector((0,HY,3.6)),sm(0,TE,t)).lerp(Vector((0,HY+6.5,2.9)),a).lerp(Vector((.45,HY,3.55)),c);return e+beben(t,[TE,TE+.10],.85,5)+beben(t,[TD+.30],.20,6),z+beben(t,[TE+.02],.5,5)
     fahrt(kam,27)
-if SHOT=='y2':    # jeder hat seine eigene: Dächer klappen hoch, Bewohner springen heraus
-    dorfplatz(keep=lambda x,y:-88<y<-40 and abs(x)<60);abendlicht(y=HY-6.,k=1.25);TJ=.20;TI2=WO('A2','hier')-.05;TI3=WO('A2','jeder')+.10;TN=WO('A2','sogar');X=[(0,.2,'marie.pr024',TJ-.05,0),(-4.35,6.6,'haithem.amo',TI2,.08),(4.35,6.9,'enna_louise',TI3,-.08)];HT=[hut(False,1,True),hut(True,2,True),hut(False,3,True)];A=[]
-    for k,(x,y,nm,tz,a) in enumerate(X):
-        r=_e();ob(HT[k][0],None,r);d=_e();ob(HT[k][1],None,d);J=leut(k);b,tx=schild('@'+nm,FI,w=2.6 if k==0 else 2.7,sz=.36);q=1.0;SM=T(x+(.0 if k==0 else (.40 if k==1 else -.40)),HY+y-(3.35 if k==0 else 3.3),1.0 if k==0 else 1.55,0,0,a,q);fall(ob(b),SM,TN-.05+.16*k,5.,.22,.16);fall(ob(tx),SM@T(0,-.06,.72,math.pi/2),TN-.05+.16*k,5.,.22,0.);A.append((r,d,J,x,HY+y,tz,a));sterne((x,HY+y-1,4.2),tz+.05,26,3+k,3.0)
+if SHOT=='y2':    # jeder hat seine eigene: drei Nachbarn an ihren Hütten, Kamera schwenkt von Tür zu Tür
+    X=[-7.4,0.,7.4];dorfplatz(keep=lambda x,y:-91<y<-40 and abs(x)<60,palmen=((-3.7,2.6),(3.8,2.9),(-11.8,1.),(11.6,1.4)),gras_frei=0.);T1=WO('A2','hier')-.10;T2=WO('A2','sogar')-.12;NM=['haithem.amo','marie.pr024','enna_louise'];HM=[huetteoffen(True,2),huetteoffen(False,1),huetteoffen(False,3)];D=[hoffen(0,0,X[k],HY,1.9,HM[k]) for k in range(3)];J=[leut(1),leut(0),leut(2)]
+    for k in range(3):
+        b,tx=schild('@'+NM[k],FI,w=2.55,sz=.36);SM=T(X[k]+.98,HY-2.95,1,0,0,-.10,.74);ob(b,SM);ob(tx,SM@T(0,-.06,.72,math.pi/2));y=HY-6.4;licht((X[k]-2.0,y-.4,2.9),260,(1,.80,.58),.8);licht((X[k]+2.4,y+.6,2.8),95,(.82,.74,1.),.8)
     def f(i,t):
-        for k,(r,d,J,x,y,tz,a) in enumerate(A):
-            w=t-tz;sq=.10*math.exp(-max(0,w)*7)*math.cos(w*26) if w>0 else .10*sm(-.18,0,w)+.02*math.sin(t*9+k);hstell(r,i,x,y,0,sq,1.,a)
-            h=0 if w<0 else 2.35*(1-math.exp(-w*7)*math.cos(w*11));kip=0 if w<0 else .10*math.sin(w*4.4);key(d,i,T(x,y,1+h+(-.12*sm(-.18,0,w) if w<0 else 0),0,kip,a+.5*sm(0,.8,w)))
-            up=-1.6 if w<0 else -1.6+2.75*(1-math.exp(-w*8)*math.cos(w*12));s_=math.sin(t*10+k*1.4);steh(J,i,t,(x,y-.25,.72+up),a,(-.05,.10*s_,0),0.,1.5,.05*abs(math.sin(t*7+k)),(-2.6-.28*s_,.25,0,-.42),(-2.6+.28*s_,.25,0,.42),boden=False);mimik(J['F'],i,t,dict(lach=1.,auf=.35+.25*math.sin(t*9+k)),1.,.95)
-    runde(f);fahrt(lambda u:(Vector((zw(-1.7,1.1,u),HY-zw(11.2,13.2,sm(0,.75,u)),zw(2.6,4.9,sm(0,.75,u))))+beben(u*n/FPS,[TJ,TI2,TI3,TN+.2],.07,7),(0,HY+1.5,zw(3.9,4.2,sm(.2,.5,u)))),27)
+        # links: lehnt entspannt neben der Tür, stößt sich ab und winkt
+        w=sm(.10,.45,t);steh(J[0],i,t,(X[0]-.62,HY-3.25,1),.14,(-.04,.06*math.sin(t*3),-.10),0.,1.,0.,(-.10,.25,0,.10),(zw(-.2,-2.55,w),.5+.30*w*math.sin(t*11),0,-.10*(1-w)+w*(.62+.20*math.sin(t*11))),(-.10,.12),(.05,.04),-.02);mimik(J[0]['F'],i,t,dict(lach=.95,auf=.25*w),1.,.86);tuerkey(D[0],i,.55)
+        # Mitte: kommt aus der offenen Tür nach vorn gelaufen und winkt
+        q=t-T1;g_=sm(-.05,1.05,q);ph=q*8.4;geht=1-sm(.80,1.08,q);w=sm(.75,1.05,q);tuerkey(D[1],i,zw(.05,1.95,sm(-.35,-.02,q)));y=zw(HY-1.0,HY-3.5,g_);hz=1.0+.17*(1-sm(HY-2.75,HY-2.6,-(-y)) if y<HY-2.6 else 1);hz=1.17 if y>HY-2.70 else 1.17-.17*sm(0,.25,(HY-2.70)-y)
+        geh(J[1],i,t,(X[1]-.55*g_-.0,y,hz),.05,ph,max(.0,geht),R_=(zw(-.42*geht*math.sin(ph),-2.55,w),.32+(.23+.30*math.sin(t*11))*w,0,w*(.62+.20*math.sin(t*11))-.05*(1-w)));mimik(J[1]['F'],i,t,dict(lach=.95,auf=.30*w),1.,.86)
+        # rechts: lehnt im Türrahmen, tritt auf die Stufe, zeigt stolz auf das Schild
+        q=t-T2;w=sm(.20,.55,q);tuerkey(D[2],i,1.9);steh(J[2],i,t,(X[2]-.30-.45*sm(.1,.6,q),zw(HY-2.15,HY-3.05,sm(.05,.6,q)),1.17-.17*sm(.35,.6,q)),.12+.12*w,(-.03,.04*math.sin(t*4),.22*w),0.,1.,0.,(-.12,.30,0,.10),(-.95*w-.10,.18,0,.55*w-.04),(-.30*math.sin(math.pi*sm(.05,.6,q)),.55*math.sin(math.pi*sm(.05,.6,q))),(.06,.05),.02);mimik(J[2]['F'],i,t,dict(lach=.95,auf=.28*w),1.,.86)
+    runde(f)
+    def kam(u):
+        t=u*n/FPS;a=sm(T1-.17,T1+.10,t);c=sm(T2-.17,T2+.10,t);x=X[0]+(X[1]-X[0])*a+(X[2]-X[1])*c;l=t-(T1 if a>.5 else 0)-(T2-T1 if c>.5 else 0);return(x+.50-.22*l,HY-9.0+.35*l,2.15),(x+.27,HY-1.,2.55)
+    fahrt(kam,28)
 if SHOT=='y3':    # Riesen-Handy am Strand, Krabbe hüpft H-Ü-T-T-E
-    dorfplatz();Y0=HY-6.4;abendlicht(y=Y0,k=1.);TS=WO('B1','hütte');o,fl=handy(FT,FI);HM=T(0,Y0+1.75,1.0,-.07,0,0,(3.1,3.1,2.36));key(o,0,HM);gr=neon('#e9ebf0',.55);hg=neon('#dfe3ea',.7);ro=neon('#ff2f5f',1.6)
+    dorfplatz();Y0=HY-6.4;abendlicht(y=Y0,k=1.);TS=WO('B1','hütte');o,fl=handy(FT,FI);HM=T(0,Y0+1.75,1.0,-.07,0,0,(3.1,3.1,2.36));key(o,0,HM);gr=neon('#b9bfcc',.35);hg=neon('#c9ced9',.4);ro=neon('#ff2f5f',1.6)
     ob(text('Kommentare',FT,.125,.004,.7,'#1a1c24'),T(0,-.058,1.86,math.pi/2,0,0,(1,1.31,1)),o)
     for k in range(2):fl(-.36,1.70-.13*k,.09,.115,neon(('#ff9ec0','#8fd3ff','#ffd98a')[k],.8),.044,-.056);fl(-.02,1.725-.13*k,.50-.09*k,.035,gr,.015,-.056);fl(-.09,1.675-.13*k,.36+.06*k,.03,hg,.012,-.056)
     for k in range(4):z=1.02-.24*k;fl(-.34,z,.15,.115*1.3/1.31*1.0,neon(('#b9a5ff','#9be8b4','#ffc08f','#ff9ec0')[k],.8),.055,-.056);fl(.06,z+.035,.52-.10*(k%2),.045,gr,.02,-.056);fl(-.02,z-.035,.36+.08*(k%3),.038,hg,.016,-.056)
     fl(-.08,1.30,.70,.32,gr,.10,-.056);fl(-.08,1.30,.67,.29,neon('#ffffff',1.0),.09,-.058);SB=_e(None,o);kn=fl(.365,1.30,.15,.20,ro,.07,-.060);kn.parent=SB;ob(text('➤' if 0 else '>',FT,.13,.004,.12,'#ffffff'),T(.367,-.064,1.30,math.pi/2,0,0,(1,1.31,1)),SB)
-    WT=['','H','HÜ','HÜT','HÜTT','HÜTTE'];TX=[ob(text(w or '|',FT,.185,.004,.60,'#e0156e' if w else '#9aa0ac'),None,o) for w in WT]
+    WT=['','H','HÜ','HÜT','HÜTT','HÜTTE'];TX=[ob(text(w or '|',FT,.185,.004,.60,'#c80050' if w else '#9aa0ac'),None,o) for w in WT]
     ZT=[TS-1.95,TS-1.55,TS-1.15,TS-.78,TS-.42];XK=[-1.36,-.68,0,.68,1.36];TT_=[]
     for k,c in enumerate('HÜTTE'):r=_e();g=G();g.box((0,0,.15),(.60,.60,.30),'shell',('#ff5d8f','#ffb52e','#35b6c9','#7a5cff','#4fc46a')[k],.08);ob(g.mesh('taste'),None,r);ob(text(c,FT,.40,.02,.5,'#ffffff'),T(0,-.01,.305),r);ob(text(c,FT,.24,.01,.5,'#ffffff'),T(0,-.305,.15,math.pi/2),r);TT_.append(r)
+    LT=[]
+    for k,c in enumerate('HÜTTE'):   # leuchtende Zwillinge der Tasten samt Lichtschein
+        q=('#ff1f6e','#ff9a00','#00c8ea','#6a3cff','#25d050')[k];g=G();g.box((0,0,.15),(.62,.62,.31),'shell',q,.08);o1=ob(nurmat(g.mesh('hell'),neon(q,1.15)),None,TT_[k]);o2=ob(text(c,FT,.40,.02,.5,'#ffffff',neon('#ffffff',2.)),T(0,-.01,.312),TT_[k]);o3=ob(text(c,FT,.24,.01,.5,'#ffffff',neon('#ffffff',2.)),T(0,-.318,.15,math.pi/2),TT_[k]);l=licht((XK[k],Y0-1.15,1.45),0,lib.C(q)[:3] if len(lib.C(q))>2 else (1,1,1),.35);LT.append((o1,o2,o3,l))
     K=krabbe();minihaus(K['body']);B=blase();sterne((0,Y0+1.2,3.4),TS+.02,44,5,3.4)
     WEG=[(-.9,0,1.03)]+[(ZT[k],XK[k],1.33) for k in range(5)]+[(TS-.04,1.0,3.55)]
     def f(i,t):
@@ -158,6 +231,10 @@ if SHOT=='y3':    # Riesen-Handy am Strand, Krabbe hüpft H-Ü-T-T-E
         for k,o_ in enumerate(TX):   # ein-/ausschalten statt wegschieben, sonst verwischt das Wort
             if i<=0:key(o_,i,T(-.08,-.062,1.30,math.pi/2,0,0,(1,1.31,1)))
             o_.hide_render=not(k==m_ and t<TS);o_.keyframe_insert('hide_render',frame=i)
+        for k,(o1,o2,o3,l) in enumerate(LT):
+            w=t-ZT[k];an=w>=-.02 and w<.42 or (t>=TS and (t-TS)<.9 and int((t-TS)*10+k)%2==0)
+            for q in(o1,o2,o3):q.hide_render=not an;q.keyframe_insert('hide_render',frame=i)
+            l.data.energy=(85*max(.35,1-1.5*max(0,w)) if w<.42 else 30) if an else 0;l.data.keyframe_insert('energy',frame=i)
         for k,r in enumerate(TT_):w=t-ZT[k];d=.20*sm(-.02,.03,w)*(1-sm(.10,.30,w));key(r,i,T(XK[k],Y0-.55,1.03-d*.9,0,0,0,(1+.12*d,1+.12*d,1-.6*d)))
         # Krabbe: Sprung von Taste zu Taste, zuletzt auf „Senden“
         q=max(j for j,z in enumerate(WEG) if z[0]<=t+1e-6 or j==0);z0,x0,h0=WEG[q];y0=Y0-.55
@@ -181,13 +258,13 @@ if SHOT=='y4':    # der Kommentar flattert über die ganze Insel
         for o,z,a,b in tr:w=t-z;key(o,i,Matrix.Translation(p(z)+Vector((a,.4,b-.8*w*w)))@Matrix.Scale(max(.01,.9-.85*w),4) if 0<=w<1. else T(0,0,-60,s=.001))
     runde(f);fahrt(lambda u:(p(max(0,u*D-.10))*1.+Vector((-.8*math.sin(u*3),-5.2,1.5)),p(u*D)+Vector((0,5.,-1.0))),25)
 if SHOT=='y5':    # ZACK: Kommentar landet, Licht an, Schild, Tür, Freude
-    dorfplatz(keep=lambda x,y:-90<y<-40 and abs(x)<60);abendlicht(y=HY-5.5,k=1.);TZ=.07;H=ob(hut(False,3));H2=[ob(hut(True,2),T(-6.4,HY+4.4,1)),ob(hut(False,1),T(6.4,HY+4.6,1))];ST=strahl();B=blase();J=ich();b,tx=schild('@dein.name',FI,w=2.5,sz=.40);SM=T(1.5,HY-2.75,1,0,0,-.20,1.);fall(ob(b),SM,TZ+.30,5.,.20,.18);fall(ob(tx),SM@T(0,-.06,.72,math.pi/2),TZ+.30,5.,.20,0.)
+    dorfplatz(keep=lambda x,y:-90<y<-40 and abs(x)<60);abendlicht(y=HY-5.5,k=1.);TZ=.07;HO=huetteoffen(False,3);H=_e();[ob(q,None,H) for q in HO[:2]];TU=_e(None,H);ob(HO[2],None,TU);licht((0,HY+.5,2.35),70,(1,.74,.44),.18);H2=[ob(hut(True,2),T(-6.4,HY+4.4,1)),ob(hut(False,1),T(6.4,HY+4.6,1))];ST=strahl();B=blase();J=ich();b,tx=schild('@dein.name',FI,w=2.5,sz=.40);SM=T(1.5,HY-2.75,1,0,0,-.20,1.);fall(ob(b),SM,TZ+.30,5.,.20,.18);fall(ob(tx),SM@T(0,-.06,.72,math.pi/2),TZ+.30,5.,.20,0.)
     wolke((0,HY-1.9,3.0),TZ,26,4,'#ffd0e2',.34,.6,2.6);sterne((0,HY-2.4,3.4),TZ,60,5,4.2);sterne((-1.6,HY-3,1.4),TZ+.5,36,8,3.4);KR=[krabbe()];[minihaus(k_['body']) for k_ in KR]
     def f(i,t):
-        w=t-TZ;hstell(H,i,0,HY+.6,0,.26*math.exp(-w*6)*math.cos(w*24) if w>0 else 0);key(ST,i,T(0,HY+1.7,1.02,0,0,0,(1.25,1.25,1)) if w>0 else T(0,0,-60,s=.001))
+        w=t-TZ;tuerkey(TU,i,zw(.02,1.95,sm(TZ+.02,TZ+.16,t)));hstell(H,i,0,HY+.6,0,.26*math.exp(-w*6)*math.cos(w*24) if w>0 else 0);key(ST,i,T(0,HY+1.7,1.02,0,0,0,(1.25,1.25,1)) if w>0 else T(0,0,-60,s=.001))
         u=min(1,(t+.10)/.17);flieg(B,i,t,Matrix.Translation(Vector((-.6,HY-8.,5.2)).lerp(Vector((0,HY-1.6,3.3)),u))@T(0,0,0,.3,0,0,1.) if w<=0 else T(0,0,-60,s=.001))
         a=sm(TZ+.18,TZ+.62,t);l=math.sin(math.pi*a);b_=max(0,t-TZ-.62)*2.3
-        if a<1:steh(J,i,t,(-.95*a,zw(HY-1.35,HY-4.4,a),1+.75*l),-.05,(-.1,0,0),-.10*l,1.,0.,(-2.4*a,.3,0,-.4),(-2.4*a,.3,0,.4),(-.5*l,.9*l),(-.2*l,.5*l),boden=a in(0,1))
+        if a<1:steh(J,i,t,(-.95*a,zw(HY-1.0,HY-4.4,a),1+.75*l),-.05,(-.1,0,0),-.10*l,1.,0.,(-2.4*a,.3,0,-.4),(-2.4*a,.3,0,.4),(-.5*l,.9*l),(-.2*l,.5*l),boden=a in(0,1))
         else:tanz(J,i,t,(-.95,HY-4.4,1),0.,b_,1.,.22)
         mimik(J['F'],i,t,dict(lach=1.,auf=.65),1.,1.)
         for k,k_ in enumerate(KR):kra(k_,i,t,((.22,1.05)[k],HY-(6.1,5.2)[k],1+.16*abs(math.sin(t*9+k))),(.1,-.35)[k],.85,k,1.4+.5*math.sin(t*15+k))
@@ -201,11 +278,4 @@ if SHOT=='y6':    # Aufruf: überall ploppen Kommentare auf, HÜTTE kracht in de
         for k,o in enumerate(BU):
             w=t-(TH+.045*k-.04);u=w/.15+1;v=max(0,w);e=.20*math.exp(-v*8)*math.cos(v*26) if v>0 else -.10
             key(o,i,T(XB[k],Y0-.2,1.90+7*max(0,1-u*u),math.pi/2,0,(-1)**k*.05,(1+e,1-1.2*e,1+e)) if u>=0 else T(0,0,-60,s=.001))
-    runde(f);fahrt(lambda u:(Vector((zw(1.6,-.2,u),HY-zw(16.0,16.6,u),zw(6.2,4.7,u)))+beben(u*n/FPS,[TH+.045*k for k in range(0,5,2)],.16,7),(0,HY+1.5,zw(4.1,4.0,u))),26)
-if SHOT=='y7':    # Krabbe mit Mini-Hütte: „Ich hab meine immer dabei!“ – Dach auf, Baby-Krabbe schaut heraus
-    dorfplatz();Y0=HY-7.;licht((-1.7,Y0-2.2,2.6),150,(1,.80,.58),.5);licht((1.8,Y0-1.2,2.4),80,(.8,.72,1.),.5);K=krabbe();D=minihaus(K['body']);BK=krabbe();BK['root'].parent=K['body'];TD=WO('G1','dabei')
-    def f(i,t):
-        r=redezeit('G1',t);a=sm(0,.35,t);kra(K,i,t,(zw(-1.5,0,a),Y0,1.03+.035*abs(math.sin(t*15))*(a<1)+.03*abs(math.sin(t*12))*bool(r)),.30+.06*math.sin(t*5),1.75,0.,.5+(.9+.3*math.sin(t*12))*sm(TD-.2,TD,t),-.05)
-        w=t-TD-.10;h=0 if w<0 else 2.5*(1-math.exp(-w*7)*math.cos(w*11));key(D,i,T(0,0,h,0,.12*math.sin(max(0,w)*5),.4*sm(0,.6,w)))
-        up=-.12 if w<0 else -.12+.36*(1-math.exp(-w*8)*math.cos(w*12));kra(BK,i,t,(.02*math.sin(t*5)*(w>0),.36,.44+up),0,.30,1.,1.6+.5*math.sin(t*16))
-    runde(f);fahrt(lambda u:((zw(-.40,.0,u),Y0-zw(4.0,3.8,u),zw(1.8,2.15,u)),(-.02,Y0+.1,zw(2.0,2.15,u))),30)
+    runde(f);fahrt(lambda u:(Vector((zw(.7,-.1,u),HY-zw(16.9,17.3,u),zw(6.2,4.7,u)))+beben(u*n/FPS,[TH+.045*k for k in range(0,5,2)],.16,7),(0,HY+1.5,zw(4.1,4.0,u))),26)

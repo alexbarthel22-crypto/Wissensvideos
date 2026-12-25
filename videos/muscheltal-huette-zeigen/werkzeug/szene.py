@@ -17,19 +17,19 @@ for a,b in zip(W,W[1:]):b['start']=max(b['start'],a['start']+.1)
 H='';J=[]
 for i,w in enumerate(W):
     s='muscheltal.de' if 'muscheltal' in w['display'] else w['display'].strip('„“.,:');e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR);kl=s.lower().strip('!?:').replace(' ','')
-    H+=f'<div class="w{" hi" if kl in HI else ""}" id="s01-w{i}" style="font-size:{min(150,int(1480/max(1,len(s))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
+    H+=f'<div class="w{" hi" if kl in HI else ""}" id="s01-w{i}" style="font-size:{(230 if i==0 else min(150,int(1480/max(1,len(s)))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 BI=[];KH=[]
-PI=[('a1','ti','🛖 Welche ist DEINE?',C['y1']+.95,C['y2']-.05,250),('a2','ms','muscheltal.de',C['y2']+.35,C['y3']-.05,236),('b1','ti','👇 Schreib EIN Wort',WO('B1','ein')-.05,WO('B1','hütte')-.06,240),
+PI=[('a1','ti','🛖 Welche ist DEINE?',WO('A1','eine')+.05,C['y2']-.05,250),('a2','ms','muscheltal.de',C['y2']+.35,C['y3']-.05,236),('b1','ti','👇 Schreib EIN Wort',WO('B1','ein')-.05,WO('B1','hütte')-.06,240),
 ('c1','ms','muscheltal.de',C['y4']+.10,C['y5']-.04,250),('c2','ti','💛 Deine Hütte!',WO('C2','da')-.05,C['y6']-.05,240),
-('d1','sc','👇 Jetzt kommentieren',WO('D1','kommentier')-.05,C['y7']-.05,250),
-('e1','ti','💬 „HÜTTE“ kommentieren',C['y7']+.08,DUR+1,236),('e2','sc','➕ Noch keine? Einfach folgen!',C['y7']+.55,DUR+1,384)]
+('d1','sc','👇 Jetzt kommentieren',WO('D1','kommentier')-.05,WO('D1','hütte')-.03,250),
+('e1','ti','💬 „HÜTTE“ kommentieren',WO('D1','hütte')+.05,DUR+1,236),('e2','sc','➕ Noch keine? Einfach folgen!',WO('D1','hütte')+.50,DUR+1,384)]
 AL=[(q[0],q[3],q[4]) for q in PI]
 html=f"""<template>
   <style>
     /*__COMMON_CSS__*/
     @font-face {{ font-family:"Lilita One"; src:url("assets/fonts/LilitaOne-Regular.woff2") format("woff2"); }}
     .w {{ position:absolute; left:60px; right:60px; top:1470px; height:180px; display:flex; align-items:center; justify-content:center; font-family:"Lilita One",sans-serif; line-height:1; color:#fff; -webkit-text-stroke:22px #0b0f1c; paint-order:stroke fill; white-space:nowrap; opacity:0; filter:drop-shadow(0 10px 0 rgba(0,0,0,.35)); }}
-    .w.hi {{ color:#ffe14a; }}
+    .w.hi {{ color:#ffe14a; }} #s01-w0 {{ color:#ff2a2a; -webkit-text-stroke:30px #fff; top:1440px; }}
     .ms,.sc,.ti,.stp {{ position:absolute; left:0; right:0; margin:0 auto; width:fit-content; box-sizing:border-box; display:flex; align-items:center; justify-content:center; white-space:nowrap; font-family:"Lilita One",sans-serif; line-height:1; opacity:0; border-radius:99px; }}
     .ms {{ height:138px; padding:0 58px 6px; background:linear-gradient(180deg,#ffe27a,#ffb52e); box-shadow:0 0 0 7px #fff,0 16px 36px rgba(0,20,50,.38); color:#4a2300; font-size:86px; }}
     .sc {{ height:112px; padding:0 46px 5px; background:#fff; color:#d6146c; font-size:60px; box-shadow:0 12px 30px rgba(0,20,50,.35); }}
@@ -50,6 +50,7 @@ html=f"""<template>
       const tl = gsap.timeline({{ paused: true }}), $ = s => "#s01-" + s;
       {json.dumps(J)}.forEach(([i, a, e]) => {{ if (i) tl.fromTo($("w" + i), {{ opacity: 0, scale: .72 }}, {{ opacity: 1, scale: 1, duration: Math.max(.02, Math.min(.1, (e - a) * .5)), ease: "back.out(2)", immediateRender: false }}, a); else tl.set($("w0"), {{ opacity: 1 }}, 0); tl.set($("w" + i), {{ opacity: 0 }}, e); }});
       {json.dumps([[i,round(a,3),round(b,3)] for i,a,b in AL])}.forEach(([i, a, b]) => {{ tl.fromTo($(i), {{ opacity: 0, scale: .5 }}, {{ opacity: 1, scale: 1, duration: .26, ease: "back.out(1.8)", immediateRender: false }}, a); if (b < {DUR:.3f}) tl.to($(i), {{ opacity: 0, duration: .07 }}, b); }});
+      tl.fromTo($("w0"), {{ scale: 1.9, rotation: -5 }}, {{ scale: 1.25, rotation: -3, duration: .16, ease: "power3.out" }}, 0); for (let k = 0; k < 14; k++) tl.set($("w0"), {{ x: (k % 2 ? -1 : 1) * (22 - k), y: (k % 3 - 1) * 12 }}, .28 + k * .042);
       window.__timelines["s01"] = tl;
     }})();
   </script>

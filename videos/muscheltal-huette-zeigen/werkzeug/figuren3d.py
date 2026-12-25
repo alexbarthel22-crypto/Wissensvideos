@@ -125,15 +125,18 @@ def palm(h=8,seed=1,xmas=False):
                     g.add([o-w,o+w,mm-w*1.3,mm+w*1.3,e],[(0,1,3,2),(2,3,4)],'leaf',V(col,.16))
     return g.mesh('palm')
 def tuft(seed=1,n=240,s=1.6,h=.28,flowers=True):
-    R.seed(seed);g=G()
+    """Wiesenstück: schmale, gebogene Halme in Büscheln, grün bis strohfarben, wenige kleine Blumen"""
+    R.seed(seed);g=G();n=int(n*4.2);B=[(R.uniform(-s,s),R.uniform(-s,s),R.uniform(.6,1.25)) for _ in range(max(6,n//26))]
     for i in range(n):
-        x,y=R.uniform(-s,s),R.uniform(-s,s);a=R.random()*math.tau;l=h*R.uniform(.5,1.2);b=R.uniform(.05,.18);w=.016;dx,dy=math.cos(a),math.sin(a);c=V(R.choice(['#6fbf3f','#86cf4c','#5aa836','#9bd95a']),.12);cd=tuple(q*.45 for q in c)
-        g.add([(x-dy*w,y+dx*w,0),(x+dy*w,y-dx*w,0),(x+dx*b*.4-dy*w*.8,y+dy*b*.4+dx*w*.8,l*.6),(x+dx*b*.4+dy*w*.8,y+dy*b*.4-dx*w*.8,l*.6),(x+dx*b,y+dy*b,l)],[(0,1,3,2),(2,3,4)],'leaf',[cd,cd,c,c,c])
+        bx,by,bh=R.choice(B);x,y=bx+R.gauss(0,.085),by+R.gauss(0,.085);a=math.atan2(y-by,x-bx)+R.gauss(0,.7);l=h*bh*R.uniform(.55,1.25);k=R.uniform(.25,.95);w=R.uniform(.0045,.0085);dx,dy=math.cos(a),math.sin(a);c=V(R.choices(['#4f8a2c','#6a9f38','#3f7526','#86a84a','#b7a75e'],[4,4,3,2,1])[0],.14);cd=tuple(q*.32 for q in c);ct=tuple(min(1,q*1.15) for q in c);v=[];col=[]
+        for u,wu in((0,1.),(.35,.95),(.7,.65)):
+            r_=l*k*u*u*.75;z=l*(u-.22*k*u*u);v+=[(x+dx*r_-dy*w*wu,y+dy*r_+dx*w*wu,z),(x+dx*r_+dy*w*wu,y+dy*r_-dx*w*wu,z)];q=min(1,u*2.2);cc=tuple(cd[m]+(c[m]-cd[m])*q for m in range(3));col+=[cc,cc]
+        v.append((x+dx*l*k*.75,y+dy*l*k*.75,l*(1-.22*k)));col.append(ct);g.add(v,[(0,1,3,2),(2,3,5,4),(4,5,6)],'leaf',col)
     if flowers:
-        for i in range(5):
-            x,y=R.uniform(-s,s),R.uniform(-s,s);z=R.uniform(.2,.34);c=R.choice(['#ffffff','#ff7ab0','#ffd23f','#c9a2ff']);g.tube([(x,y,0),(x,y,z)],.008,'leaf','#4f9a35',4)
-            for k in range(5):g.ell((x+.035*math.cos(k*1.257),y+.035*math.sin(k*1.257),z),(.028,.028,.012),'cloth',c,6)
-            g.ell((x,y,z+.01),.018,'cloth','#ffc420',6)
+        for i in range(3):
+            x,y=R.uniform(-s,s),R.uniform(-s,s);z=R.uniform(.16,.27);c=R.choice(['#ffffff','#ffffff','#f7c6d9','#ffe27a']);g.tube([(x,y,0),(x+.01,y,z)],.0035,'leaf','#4b7d30',4)
+            for k in range(8):g.ell((x+.01+.017*math.cos(k*.785),y+.017*math.sin(k*.785),z),(.011,.011,.004),'cloth',c,5)
+            g.ell((x+.01,y,z+.004),.008,'cloth','#f2b51e',6)
     return g.mesh('tuft')
 def bush(seed=1,col='#3f9440'):
     R.seed(seed);g=G()
