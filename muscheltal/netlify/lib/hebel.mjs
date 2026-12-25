@@ -5,7 +5,7 @@ const FEHLER_AB = "2026-12-25";// Alex, 24.12.: alle Fehlermeldungen seit Spiels
 const fehlerN = T => Object.entries((T && T.ereignisse) || {}).reduce((a, [k, v]) => a + (k.startsWith("fehler") ? v : 0), 0);
 const plus = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const TUN = new Set(["quest", "angeln", "reuse", "giessen", "natur", "treibgut", "tierfund", "stern", "shell", "shake", "schenken", "spieltag", "moewe", "flasche", "drache", "regatta", "gebaeck", "kauf", "koeder", "retter"]);
-const DA = new Set([...TUN, "login", "geschenk", "advgeschenk", "zurueck", "qbonus"]);
+const DA = new Set([...TUN, "login", "geschenk", "neupaket", "advgeschenk", "zurueck", "qbonus"]);
 // was man am ersten Tag machen kann: Kürzel → [Arten, „wer am ersten Tag …“, Aufforderung]
 const TAT = { quest: [["quest"], "eine Aufgabe erledigt", "die erste Aufgabe"], angeln: [["angeln", "reuse"], "angelt", "den ersten Fisch"], giessen: [["giessen"], "den Weltenbaum gießt", "das erste Gießen am Weltenbaum"], kauf: [["kauf"], "etwas im Shop kauft", "den ersten Kauf im Shop"] };
 // Maßnahmen je Hebel: stärkste zuerst, je eine außerhalb (o = wo) und eine im Spiel; alles ohne Kosten. t = was tun, w = warum gerade das, m = Minuten Aufwand. Schon Ausprobiertes macht der nächsten Platz
@@ -17,7 +17,6 @@ const MASS = {
       M("TikTok-Nachricht", "Schreib den Leuten in „💌 Zurückholen“ einzeln, jedes Mal anders und ohne Link: „Hey, neben deiner Hütte ist jemand eingezogen. Schon gesehen?“ Nur, wenn es stimmt.", "Persönlich schlägt Rundnachricht. Wer dir nicht folgt, bekommt nur eine Anfrage – die erste Nachricht muss sitzen. Gleiche Texte an viele wirken wie Spam.", 15),
       M("Instagram & Snapchat Story", "Jeden Abend eine Story „Morgen im Muschel-Tal“ mit genau einer Sache und dem Link als Sticker.", "Ein fester Grund für morgen, und du erreichst Leute, denen TikTok dein Video nicht zeigt.", 5)],
     spiel: [
-      M("Spiel", "Nachtpaket: Neue stellen am ersten Tag ein Paket vor ihre Hütte. Es öffnet sich erst am nächsten Tag, mit sichtbarem Countdown und Überraschung.", "Ein angefangenes Paket ist ein Grund, genau morgen wiederzukommen.", 0),
       M("Spiel", "Erste Aufgabe und erstes Minispiel für Neue deutlich leichter machen, sodass jeder sofort gewinnt.", "In einem Versuch mit über 300.000 Spielern hielt ein leichterer Einstieg die Leute länger im Spiel.", 0)] },
   tag1: { titel: "Neue sollen gleich am ersten Tag etwas erleben",
     aussen: [
