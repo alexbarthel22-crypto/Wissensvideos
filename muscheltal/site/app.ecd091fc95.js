@@ -2445,6 +2445,8 @@ const world=c=>c.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(W/2-cam.x*cam.z),DPR*
 
 // ---------- Live: Uhrzeit, Sonnenstand, echtes Wetter (Open-Meteo, ohne Schlüssel) ----------
 // Testen/Aufnehmen fürs Video: ?zeit=tag|nacht|daemmerung  ?wetter=sonne|heiter|wolken|nebel|regen|schnee|gewitter
+/* 25.12.: unsichtbar in der Statistik-Seite geladen (Werbebild) → ohne Konto, ohne Besuchszählung */
+const WERB=(()=>{try{return window.name==='werbebild'&&parent!==window&&parent.location.origin===location.origin;}catch(e){return false;}})();
 const QP=new URLSearchParams(location.search),VKAKT=['verknüpfen','beanspruchen'].includes(QP.get('aktion'));
 const WX={code:0,wind:8,sunrise:0,sunset:0};
 {const f={sonne:0,heiter:2,wolken:3,nebel:45,regen:63,schnee:73,gewitter:95}[QP.get('wetter')];if(f!==undefined)WX.code=f,WX.fixed=1;}
@@ -8534,6 +8536,25 @@ function passBild(p,o){o=o||{};const W2=1080,H2=1920,cv=document.createElement('
  c.textAlign='center';c.fillStyle='#e8467c';rr(c,110,1690,860,140,70);c.fill();c.lineWidth=7;c.strokeStyle='#2a1b12';c.stroke();c.fillStyle='#fff';c.font='900 56px '+F;c.fillText('Zieh auch ein! 🐚',W2/2,1752);c.font='800 34px '+F;c.fillText('Folg '+ACC+' auf TikTok',W2/2,1802);
  c.fillStyle='#2a1b12';c.font='900 40px '+F;c.fillText('muscheltal.de',W2/2,1880);
  return cv;}
+/* 📣 25.12. Werbebild für TikTok & Co. (Statistik-Seite): große Hütte, Figur, Tier und muscheltal.de; oben 230 px und unten 270 px bleiben frei */
+function werbeBild(name){const p=byName.get('@'+String(name).trim().toLowerCase().replace(/^@+/,''));if(!p||p.test||p.gb===SCH||p.name.toLowerCase()==='@test.muschel')return null;
+ const W2=1080,H2=1920,F=FONT,cv=document.createElement('canvas');cv.width=W2;cv.height=H2;const c=cv.getContext('2d'),A=(p.k!=null&&AUSK[p.k])||ausH(p.name)||{},gy=1185;
+ teilSzene(c,W2,H2,790,1010);c.textAlign='center';c.lineJoin='round';
+ teilDeko(c,W2,{moewen:[[150,560,1.2],[250,620,.8]],boot:[930,800],sand:[['🐚',60,1400,52,-.3],['⭐',1020,1405,50,.4],['🐚',150,1790,60,.4],['🦀',930,1800,70,0]],schneeBis:760});
+ for(const [x,y,k,n] of[[70,1130,30,0],[1010,1120,27,1]]){c.save();c.translate(x,y);c.scale(k,k);try{palmeFein(c,n,false);}catch(e){}c.restore();}
+ const sch=(x,y,a,b)=>{c.fillStyle='rgba(90,60,25,.24)';c.beginPath();c.ellipse(x,y,a,b,0,0,TAU);c.fill();};
+ sch(420,gy+150,370,38);
+ c.save();try{c.translate(420,gy);c.scale(31,31);hutBody(c,{i:p.isl&&p.isl.i===1?1:0},{p:{x:0,y:0},isl:p.isl,nr:p.nr,wall:p.wall||'#f4e3c3',round:!!p.round,win:true,name:'',wd:p.name,A},60,false,false);}catch(e){}c.restore();
+ const L={...(p.L||(p.L=look(p.k))),h:1,ph:0,noOcc:1,A,bikec:MOPEDC},fz=A.fahrzeug,tier=A.tier?String(A.tier).split('|'):null,px=fz?830:850,py=gy+65;
+ sch(px,py+150,fz?170:95,20);c.save();try{c.translate(px,py);c.scale(38,38);if(fz)drawMover(c,L,0,0,1,false,'moped');else person(c,L,0,true,.4);}catch(e){}c.restore();
+ if(tier){const k=38/Math.max(1,(TGR[tier[0]]||1)*.9),tx=fz?560:640;sch(tx,gy+214,100,15);c.save();try{c.translate(tx,gy+130);c.scale(k,k);tierZ(c,{x:0,y:-1.4,art:tier[0],st:+tier[1],view:'side',dir:-1,mv:false,sitz:1,t:1.2,sz:1});}catch(e){}c.restore();}
+ c.textAlign='center';c.font='900 112px '+F;c.lineWidth=24;c.strokeStyle='#2a1b12';c.strokeText('MUSCHEL-TAL',W2/2,345);c.fillStyle='#ffd23f';c.fillText('MUSCHEL-TAL',W2/2,345);
+ {let fs=60;c.font='900 '+fs+'px '+F;while(c.measureText(p.name).width>820&&fs>26){fs-=2;c.font='900 '+fs+'px '+F;}c.font='900 38px '+F;const l1='🏠 Hier wohnt',w1=c.measureText(l1).width;c.font='900 '+fs+'px '+F;const w=Math.max(w1,c.measureText(p.name).width)+90,y=385;c.fillStyle='#2a1b12';rr(c,W2/2-w/2+8,y+8,w,150,40);c.fill();c.fillStyle='#fffaf0';rr(c,W2/2-w/2,y,w,150,40);c.fill();c.lineWidth=7;c.stroke();c.fillStyle='#e8467c';c.font='900 38px '+F;c.fillText(l1,W2/2,y+54);c.fillStyle='#2a1b12';c.font='900 '+fs+'px '+F;c.fillText(p.name,W2/2,y+118);}
+ c.fillStyle='#2a1b12';rr(c,100,1442,900,206,54);c.fill();c.fillStyle='#e8467c';rr(c,90,1432,900,206,54);c.fill();c.lineWidth=8;c.strokeStyle='#2a1b12';c.stroke();
+ c.fillStyle='#fff';c.font='900 40px '+F;c.fillText('Hol dir deine eigene Hütte, kostenlos!',W2/2,1494);
+ c.font='900 100px '+F;c.lineWidth=18;c.strokeText('muscheltal.de',W2/2,1598);c.fillStyle='#ffd23f';c.fillText('muscheltal.de',W2/2,1598);
+ return cv;}
+if(WERB)window.werbebildMachen=async n=>{await ladeAus();await document.fonts.ready;werbeBild(n);await new Promise(r=>setTimeout(r,500));/* Bilder von Emoji/Deko sind beim zweiten Zeichnen geladen */const cv=werbeBild(n);return cv&&new Promise(r=>cv.toBlob(r,'image/png'));};
 // Inselkasse: Grundbetrag (seit 16.12. 0 pro Einwohner) + Bonus aus geteilten Storys (Server, Netlify-Funktion)
 const WOCHE=7*864e5;
 const kasseZeigen=()=>{$('nMu').textContent=fmt(kasseStand());};
@@ -8937,7 +8958,7 @@ const SERIE_TX=['Willkommen in Muschel-Tal! 🥹🐚','Tag 2 – die Insel hat d
 {let roh=null;try{roh=localStorage.getItem('mt-claim');}catch(e){}if(!roh)try{localStorage.removeItem('mt-me');}catch(e){}/* 20.12.: ohne Verknüpfung nach dem Neuladen keinen zuletzt angetippten Namen merken */if(!roh)fetch('/api/muscheln',{method:'POST',headers:{'content-type':'application/json'},body:'{"act":"wer"}',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.ok||!d.n)return;try{if(localStorage.getItem('mt-claim'))return;localStorage.setItem('mt-claim',JSON.stringify({n:d.n.toLowerCase(),t:d.t,ts:Date.now()}));localStorage.setItem('mt-me',d.n);localStorage.setItem('mt-willkommen','1');}catch(e){}
  const neu=()=>{try{WKLOCK=false;if($('wkq'))$('pg').hidden=true;MK.bea.set(d.n.toLowerCase(),true);MK.d=null;meinNameZurueck();walkLabel();mkStand();mkToast('👋 Willkommen zurück, '+d.n+'! Du bist angemeldet.');}catch(e){setTimeout(neu,300);}};setTimeout(neu,0);}).catch(()=>{});}
 let MKCR=null,MKCV=null;/* Umbenannte Bewohner: gespeicherte Anmeldung/„ich bin“ auf den neuen Namen umstellen */try{for(const u of (I.umbenannt||[])){const A='@'+u[0],N='@'+u[1];const c=JSON.parse(localStorage.getItem('mt-claim')||'null');if(c&&String(c.n).toLowerCase()===A){c.n=N;localStorage.setItem('mt-claim',JSON.stringify(c));}if((localStorage.getItem('mt-me')||'').toLowerCase()===A)localStorage.setItem('mt-me',N);}}catch(e){}
-const mkClaim=()=>{try{const raw=localStorage.getItem('mt-claim');if(raw!==MKCR){MKCR=raw;MKCV=JSON.parse(raw||'null');}return MKCV;}catch(e){return null;}};/* nur neu lesen, wenn sich etwas geändert hat */
+const mkClaim=()=>{if(WERB)return null;try{const raw=localStorage.getItem('mt-claim');if(raw!==MKCR){MKCR=raw;MKCV=JSON.parse(raw||'null');}return MKCV;}catch(e){return null;}};/* nur neu lesen, wenn sich etwas geändert hat */
 const mkOwn=p=>{const c=mkClaim();return !!(c&&p&&c.n===p.name.toLowerCase());};
 const mkMe=()=>{const c=mkClaim();return c?byName.get(c.n):null;};
 const MKTF=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'});let MKTS='',MKTT=0;const mkTag=()=>{const n=Date.now();if(n-MKTT>1000){MKTT=n;MKTS=MKTF.format(new Date(n));}return MKTS;};
@@ -10502,7 +10523,7 @@ addEventListener('pageshow',e=>{if(e.persisted)zurueckZumIch();});
 
 // ---------- Anonyme Statistik (ohne Cookies, ohne Speicher auf dem Gerät, ohne Namen) ----------
 // Sammelt nur Summen einer Sitzung (zufällige Nummer im Arbeitsspeicher) und schickt sie gebündelt an /api/stat.
-(()=>{if(navigator.webdriver)return;try{if(localStorage.getItem('mt-nostat'))return;}catch(e){}// Geräte des Betreibers zählen nicht mit
+(()=>{if(navigator.webdriver||WERB)return;try{if(localStorage.getItem('mt-nostat'))return;}catch(e){}// Geräte des Betreibers zählen nicht mit
 const ST={sid:(crypto.randomUUID?crypto.randomUUID():String(Math.random())).replace(/[^a-z0-9]/gi,'').slice(0,32).toLowerCase(),t0:Date.now(),dauer:0,sicht:0,bereiche:{},ereignisse:{besuch:1},orte:{},heat:{},zoom:{},ende:'',laden:Math.round(performance.now()),fps:0,konto:0,seite:'start',neu:(()=>{try{const n=performance.getEntriesByType('navigation')[0];return n&&n.type==='reload'?0:1;}catch(e){return 1;}})()};// Neuladen = kein neuer Besuch
 /* 19.12.: Ein Besuch = ein Tab. Neuladen oder Zurückkommen (auch wenn iOS die Seite im Hintergrund verworfen hat) setzt dieselbe Sitzung fort (sessionStorage, 30 Min.) – „Verlassen“ zählt so nur noch, wenn der Tab wirklich weg ist */
 try{const sv=JSON.parse(sessionStorage.getItem('mt-st')||'null');if(sv&&sv.sid&&Date.now()-(sv._la||0)<1800000){Object.assign(ST,sv);}}catch(e){}
