@@ -8856,7 +8856,10 @@ const GELF=['doener','bar','villa','acai','baeckerei','nagel','tierheim','hotel'
 const aufGelaende=(x,f)=>GELF.some(k=>inGel(gelRect(k),x,f,.5))||GEB.some(g=>!GELW.has(g.typ)&&inGel([g.x0,g.y0,g.x1,g.y1],x,f,.5));
 function walkGelaende(){const inG=aufGelaende(WK.x,fussY());if(inG&&WK.mode==='moped'){WK.mode='walk';WK.autoFuss=true;mkToast('🚶 Auf dem Gelände geht’s zu Fuß weiter');}else if(!inG&&WK.autoFuss){WK.mode='moped';WK.autoFuss=false;}else return;wmText();}
 // Fortbewegung: Knopf zeigt das im Inventar gewählte Fahrzeug (ohne Auswahl: Moped)
-function mopedV(){/* E-Roller = Grundtempo, Moped aus dem Shop ist 8 % schneller */try{const id=MK.d&&MK.d.aus&&MK.d.aus.fahrzeug,it=id&&SIT[id];if(it&&teil(it.wert)[0]==='moped')return 62.4;}catch(e){}return 62.4/1.08;}
+/* 🔧 25.12.: Tuning in der Werkstatt: je Fahrzeug einmal, dauerhaft 50 % schneller; optisch unverändert */const TUNX=[1,1.5],TUNP=[0,150];
+function fzId(){return(MK.d&&MK.d.aus&&MK.d.aus.fahrzeug)||'start';}
+const tunSt=()=>(MK.d&&MK.d.tune&&MK.d.tune[fzId()])||0;
+function mopedV(){/* E-Roller = Grundtempo, Moped aus dem Shop ist 10 % schneller */let v=62.4/1.08;try{const id=MK.d&&MK.d.aus&&MK.d.aus.fahrzeug,it=id&&SIT[id];if(it&&teil(it.wert)[0]==='moped')v*=1.1;v*=TUNX[tunSt()]||1;}catch(e){}return v;}
 function fzLabel(){const id=MK.d&&MK.d.aus&&MK.d.aus.fahrzeug,it=id&&SIT[id];const f=it?teil(it.wert)[0]:'';return f==='scooter'?'🛴 E-Scooter':f==='skate'?'🛹 Skateboard':f==='moped'?'🛵 Moped':'🛴 E-Roller';}
 function wmText(){const b=$('walkmode');if(b)b.textContent=WK.mode==='walk'?fzLabel():'🚶 Zu Fuß';}
 $('walkmode').onclick=()=>{if(WK.mode==='walk'&&aufGelaende(WK.x,fussY())){mkToast('🚶 Auf dem Gelände geht’s nur zu Fuß – Fahrzeuge gibt’s erst wieder draußen');return;}WK.autoFuss=false;WK.mode=WK.mode==='walk'?'moped':'walk';wmText();};
@@ -9356,7 +9359,7 @@ let INVF='alle';
 function shopZeig(){const box=$('mkshop'),ib=$('mkinv');if(!box)return;const si=box.querySelector('.shin');
  if(!SHD){si.innerHTML='Gerade keine Verbindung – bitte gleich nochmal versuchen.';}
  else si.innerHTML='<div class="shtm"><span>Jeden Tag um 0:00&nbsp;Uhr neue Items</span><b id="shuhr">🔄 '+shopUhr()+'</b></div>'
-  +Object.keys(SHOPK).map(k=>{const ids=SHD.ids.filter(id=>SIT[id]&&SIT[id].kat===k);return ids.length?'<div class="shk">'+SHOPK[k]+(k==='fahrt'?'<small style="display:block;font-size:11.5px;font-weight:700;opacity:.8">🛵 Moped: 8 % schneller als dein E-Roller</small>':'')+'</div><div class="shg">'+ids.map(id=>shopKarte(id)).join('')+'</div>':'';}).join('')
+  +Object.keys(SHOPK).map(k=>{const ids=SHD.ids.filter(id=>SIT[id]&&SIT[id].kat===k);return ids.length?'<div class="shk">'+SHOPK[k]+(k==='fahrt'?'<small style="display:block;font-size:11.5px;font-weight:700;opacity:.8">🛵 Moped: 10 % schneller als dein E-Roller</small>':'')+'</div><div class="shg">'+ids.map(id=>shopKarte(id)).join('')+'</div>':'';}).join('')
   +'<div class="shleg">'+SHPD.st.map(([n,f],i)=>'<span'+(i===9?' class="silb"':'')+' style="background:'+f+(i===0||i===7||i===9?';color:#2a1b12;text-shadow:none':'')+'">'+n+'</span>').join('')+'</div>'+sonderBlock(['huette','fahrt','outfit','pass']);
  if(!ib)return;const inv=((MK.d&&MK.d.inv)||[]).filter(id=>SIT[id]&&(SIT[id].kat!=='frisur'||(SHPD.sonder&&SHPD.sonder[id]))/* 💇 Frisuren nur beim Friseur, außer Sonderangebot */),ii=ib.querySelector('.inin'),GB=(OFN()&&OFN().vorrat)||[],MB=meerBesitz();
  if(!inv.length&&!GB.length&&!MB.length){ii.innerHTML='<div class="empty"><div class="bx">🎒</div><b>Noch leer</b><span class="inv1">Kauf dir oben dein erstes Item!</span></div>';return;}
@@ -9407,7 +9410,7 @@ function itemInfo(it){const [ty]=teil(it.wert),w=it.wert;
   case'fahne':return'Eine Fahne ganz oben auf deinem Hüttendach, mit '+ty+'-Motiv. Weht im Wind.';
   case'deko':return(DEKOTXT[ty]||'Deko für deine Hütte.')+' Alle sehen es auf der Karte.';
   case'xmas':return'Weihnachts-Deko vom Winter-Herz mit eigenem Platz rechts neben deiner Hütte – deine andere Deko bleibt stehen. Steht vom 1.12. bis 6.1., danach bleibt sie in deinem Inventar.';
-  case'tier':return'Ein Haustier aus dem Tierheim Pfotenkuss: Wählst du es in deinem Inventar aus, läuft es beim Erkunden immer hinter dir her.';case'fahrzeug':return ty==='moped'?'Ein Moped für dich: Beim Erkunden fährst du damit statt mit dem E-Roller – 8 % schneller, in allen Richtungen.':(ty==='scooter'?'Ein E-Scooter':'Ein Skateboard')+' für dich: Beim Erkunden fährst du damit statt mit dem E-Roller – genauso schnell, in allen Richtungen.';
+  case'tier':return'Ein Haustier aus dem Tierheim Pfotenkuss: Wählst du es in deinem Inventar aus, läuft es beim Erkunden immer hinter dir her.';case'fahrzeug':return ty==='moped'?'Ein Moped für dich: Beim Erkunden fährst du damit statt mit dem E-Roller – 10 % schneller, in allen Richtungen.':(ty==='scooter'?'Ein E-Scooter':'Ein Skateboard')+' für dich: Beim Erkunden fährst du damit statt mit dem E-Roller – genauso schnell, in allen Richtungen.';
   case'shirt':return'Ein neues Shirt für deine Figur – überall auf der Karte und im Muschelpass. Bei der Arbeit trägst du weiter deine Arbeitskleidung.';
   case'schuhe':return'Neue Schuhe für deine Figur – überall auf der Karte und im Muschelpass.';
   case'komplett':return'Ein ganzes Outfit in Polarlicht-Farben mit funkelnder Aura – ersetzt Shirt, Hose und Schuhe. Nur 1× auf der Welt.';
@@ -9819,6 +9822,14 @@ function mkShake(){let b=$('mkshake');const dx=WK.x-GYM.x,f=WK.y+4.4-GYM.cy,da=W
   if(r&&r.ok){CARDIOBIS=Date.now()+120000;MK.d.shakeBis=r.bis;MK.d.stand=r.stand;b.remove();mkChip();mkCard();mkToast('🥤 Lecker! 24 Stunden lang bist du zu Fuß 20 % schneller',5000);
    const n=(r.neu||[]).filter(k=>/^GYMRAT/.test(k));if(n.length){n.forEach(k=>{gibErf(WK.me,k);erfPopNach(k);});}}
   else if(r&&r.grund==='geld')zuWenigPop(3,'einen Shake');else if(r&&r.grund==='schon'){MK.d.shakeBis=r.bis;mkToast('🥤 Dein Shake wirkt noch');}else mkToast('Bitte nochmal versuchen');};}
+/* 🔧 25.12.: Tuning am Rolltor der Moped-Werkstatt */
+const TUNSVG='<svg viewBox="0 0 64 56" width="50" height="44" aria-hidden="true"><path d="M3 41a29 29 0 0 1 58 0v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fff8e6" stroke="#2a1b12" stroke-width="3"/><path d="M8 40A24 24 0 0 1 20 19.2" fill="none" stroke="#3fc06a" stroke-width="8"/><path d="M20 19.2A24 24 0 0 1 44 19.2" fill="none" stroke="#ffb020" stroke-width="8"/><path d="M44 19.2A24 24 0 0 1 56 40" fill="none" stroke="#e8433c" stroke-width="8"/><path d="M32 40L48.2 34.7" stroke="#2a1b12" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="40" r="5" fill="#e8467c" stroke="#2a1b12" stroke-width="2.5"/></svg>';
+function mkTune(){let b=$('mktune');const g=GEB.find(q=>q.typ==='werkstatt'),da=WK.on&&!BOOT&&g&&MK.d&&mkClaim()&&mkMe()===WK.me&&Math.hypot(WK.x-(g.cx-8*(g.dir||1)),WK.y+4.4-(g.cy+1))<14;
+ if(!da){if(b)b.remove();return;}if(b)return;b=document.createElement('button');b.id='mktune';b.type='button';b.className='qact';b.innerHTML='<b>🔧 Fahrzeug tunen</b><span>'+(tunSt()?'Schon getunt: 50 % schneller':'Für immer 50 % schneller fahren')+'</span>';$('walkui').prepend(b);b.onclick=tunePop;}
+function tunePop(){const d=MK.d;if(!d)return;const fz=fzId(),hat=tunSt()>0,p=TUNP[1],nm=(SIT[fz]&&SIT[fz].name)||'E-Roller';
+ popup('<h2>🔧 Tuning</h2><p class="cft" style="margin:0">Du hast '+fmt(d.stand||0)+'&nbsp;🐚</p><div class="meerl"><div class="meerk"><div class="mki">'+TUNSVG+'</div><div class="mkt"><b>'+esc(nm)+'</b><p>50 % schneller</p></div><button class="cbtn'+(hat?'':kannK(p))+'" type="button" id="tunk"'+(hat?' disabled':'')+' aria-label="'+(hat?'Schon getunt':'Tunen für '+p+' Muschel-Taler')+'">'+(hat?'✓':preisH(p))+'</button></div></div><p class="lhint" style="margin:10px 0 0">Gilt für immer, aber nur für dieses Fahrzeug.</p>');
+ $('tunk').onclick=async()=>{const b=$('tunk');if(kannK(p)===' knein'){zuWenigPop(p,'das Tuning');return;}b.disabled=true;b.textContent='⏳ …';const r=await mk('tunen',{fz,stufe:1});if(r&&r.tune)MK.d.tune=r.tune;if(r&&typeof r.stand==='number')MK.d.stand=r.stand;const k=$('mktune');if(k)k.remove();
+  if(r&&r.ok){mkChip();mkCard();tunePop();mkToast('🔧 Getunt! Du fährst jetzt 50 % schneller',4000);}else if(r&&r.grund==='geld')zuWenigPop(p,'das Tuning');else{tunePop();mkToast(r&&r.grund==='schon'?'🔧 Dieses Fahrzeug ist schon getunt':'Bitte nochmal versuchen');}};}
 /* 🛒 23.12.: Einkaufen im Meerkauf – nur vor der Tür, mit verknüpftem Namen */
 function mkMeer(){let b=$('mkmeer');const dx=WK.x-MKT.cx,f=WK.y+4.4*((WK.L||{}).h||1)-MKT.cy,da=WK.on&&!BOOT&&exDa(MKT)&&MK.d&&mkClaim()&&mkMe()===WK.me&&Math.abs(dx)<9&&f>-4&&f<8;/* direkt vor der Eingangstür */
  if(!da){if(b)b.remove();return;}if(b)return;b=document.createElement('button');b.id='mkmeer';b.type='button';b.className='qact';b.innerHTML='<b>🛒 Meerkauf-Regal ansehen</b><span>🎟️ Ticket · 🪱 Köder · 🛟 Serien-Retter · 🍪 Keksregal</span>';$('walkui').prepend(b);b.onclick=meerPop;}
@@ -9999,7 +10010,7 @@ function mkOver(){const c=ctx;if(MK.fx){const F=MK.fx,t=(performance.now()-F.t0)
   else{const k=(u-.82)/.18;c.globalAlpha=1-k;c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=.25;for(let q=0;q<7;q++){const a=q/7*TAU,r1=r*(.9+k*.8),r2=r*(1.2+k*1.3);c.beginPath();c.moveTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);c.lineTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2);c.stroke();}}});c.restore();}}
  if(MK.bub){const B=MK.bub,t=(performance.now()-B.t0)/1000;const L=TAPS.find(x=>x[2]===B.p);if(t>1.8||!L)MK.bub=null;else{c.save();world(c);c.globalAlpha=Math.min(1,(1.8-t)*4);const x=L[0]+1.2,y=L[1]-10.5;c.font='900 2.6px '+FONT;const w=c.measureText('Danke! 🤍').width+3.4;c.fillStyle='#fff';c.strokeStyle='#2a1b12';c.lineWidth=.35;c.beginPath();c.roundRect(x-1,y-4.2,w,4.6,2.2);c.fill();c.stroke();
   c.beginPath();c.moveTo(x+.4,y+.3);c.lineTo(L[0]+.2,L[1]-7.2);c.lineTo(x+2.6,y+.3);c.closePath();c.fill();c.stroke();c.fillStyle='#fff';c.fillRect(x+.5,y-.3,2,.8);c.fillStyle='#2a1b12';c.textAlign='left';c.fillText('Danke! 🤍',x+.7,y-1.1);c.restore();}}}
-setInterval(()=>{if(!WK.on){const b=$('mkact');if(b)b.remove();const s=$('mkshake');if(s)s.remove();const m=$('mkmeer');if(m)m.remove();return;}mkNahe();mkHinUpd();mkShellCheck();mkShake();mkMeer();mkMarktV();mkPilates();},250);
+setInterval(()=>{if(!WK.on){const b=$('mkact');if(b)b.remove();const s=$('mkshake');if(s)s.remove();const m=$('mkmeer');if(m)m.remove();const u=$('mktune');if(u)u.remove();return;}mkNahe();mkHinUpd();mkShellCheck();mkShake();mkTune();mkMeer();mkMarktV();mkPilates();},250);
 
 // ---------- Anbindung an bestehende Abläufe ----------
 {const _zp=zeigePass;zeigePass=function(p,third,walk){_zp(p,third,walk);mkPass(p,third,walk);if(walk)mkTipp(p,walk);};}
