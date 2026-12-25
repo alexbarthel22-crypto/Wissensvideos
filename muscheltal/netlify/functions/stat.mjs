@@ -3,6 +3,7 @@
 // nur im Arbeitsspeicher) – keine Namen, keine IP-Adressen. Gespeichert als "s/<Tag>/<Sitzung>" (wird bei jeder Meldung überschrieben).
 // Betreiber: GET mit Passwort (eigenes Passwort, nur als SHA-256-Hash hier) → Auswertung + Übersicht der
 // beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
+import { CPFRAGEN } from "../lib/cappyfragen.mjs";
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
@@ -285,12 +286,19 @@ export default async (req) => {
     }
     // 🦫 25.12.: Fragen, auf die Cappy keine Antwort wusste → "cf/<Prüfsumme>" = {q, a: Anzahl, e, z, s: Spielbezug}; ohne Namen, höchstens 800 Fragen, nach 30 Tagen gelöscht
     if (d.cfweg !== undefined) { if (!(await darf(req))) return json({ fehler: "Passwort" }, 403); const id = String(d.cfweg); if (!/^[a-f0-9]{24}$/.test(id)) return json({ ok: false }, 400); await store.delete("cf/" + id); return json({ ok: true }); }
+    // 🦫 25.12.: „Oft gefragt“ → "cq/<Prüfsumme>" = {q: vorbereitete Frage, a: Anzahl, g: davon selbst getippt, z}; nur bekannte Fragen, nie der eigene Text, 90 Tage nach der letzten Frage gelöscht
+    if (d.cq !== undefined) {
+      const q = String(d.cq); if (!Object.hasOwn(CPFRAGEN, q)) return json({ ok: false });
+      const k = "cq/" + createHash("sha256").update(q).digest("hex").slice(0, 24); let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {}
+      await store.set(k, JSON.stringify({ q, a: Math.min(99999, ((v && v.a) || 0) + 1), g: Math.min(99999, ((v && v.g) || 0) + (d.g ? 1 : 0)), z: Date.now() })); return json({ ok: true });
+    }
     if (d.cf !== undefined) {
       const q = String(d.cf).normalize("NFC").replace(/@\S+/g, "…").replace(/[^\p{L}\p{N} ?!.,'’…-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 100), n = q.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
       if (n.length < 4 || !/\p{L}{2}/u.test(n) || /\d{4,}|(?:\d[ .-]?){6,}/.test(q)) return json({ ok: false });
       const id = createHash("sha256").update(n).digest("hex").slice(0, 24); let v = null; try { v = JSON.parse((await store.get("cf/" + id)) || "null"); } catch (e) {}
-      if (!v && (await liste(store, "cf/")).length >= 800) return json({ ok: false });
-      await store.set("cf/" + id, JSON.stringify({ q: (v && v.q) || q, a: Math.min(9999, ((v && v.a) || 0) + 1), e: (v && v.e) || Date.now(), z: Date.now(), s: d.s ? 1 : 0 })); return json({ ok: true });
+      const G = new Set((v && v.g) || []); if (d.b && ["iPhone", "iPad", "Android", "Mac", "Windows"].includes(d.g)) G.add(d.g);/* 🔧 b = Fehlermeldung, g = Gerätearten */
+      if (!v && (await liste(store, "cf/")).length >= (d.b ? 1200 : 800)) return json({ ok: false });
+      await store.set("cf/" + id, JSON.stringify({ q: (v && v.q) || q, a: Math.min(9999, ((v && v.a) || 0) + 1), e: (v && v.e) || Date.now(), z: Date.now(), s: d.s ? 1 : 0, ...(d.b || (v && v.b) ? { b: 1, g: [...G] } : {}) })); return json({ ok: true });
     }
     const sid = String(d.sid || ""); if (!/^[a-z0-9]{8,40}$/.test(sid)) return json({ ok: false }, 400);
     const s = sauber(d); await store.set("s/" + tag(s.t0 || Date.now()) + "/" + sid, JSON.stringify(s));
@@ -325,7 +333,8 @@ export default async (req) => {
   }
   if (new URL(req.url).searchParams.get("cappy")) {// 🦫 offene Fragen: häufigste zuerst
     const L = []; await Promise.all((await liste(store, "cf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ id: k.slice(3), ...v }); }));
-    return json({ cappy: L.sort((a, b) => b.a - a.a || b.z - a.z) });
+    const Q = []; await Promise.all((await liste(store, "cq/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 90 * 864e5) return store.delete(k); Q.push({ ...v, v: CPFRAGEN[v.q] || 0 }); }));
+    return json({ gefragt: Q.sort((a, b) => b.a - a.a || b.z - a.z), cappy: L.sort((a, b) => b.a - a.a || b.z - a.z) });
   }
   { const un = new URL(req.url).searchParams.get("user"); if (un) return json(await einUser(un.trim().toLowerCase().replace(/^@/, ""))); }
   if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await neueste() });
