@@ -21,7 +21,7 @@ for i,w in enumerate(W):
 def kom(i,b,h,name,x,top):return f'<div class="kk" id="s01-{i}" style="left:{x}px;top:{top}px;width:{b}px;height:{h}px"><img src="assets/{i}.png"></div>',f'<div class="kn" id="s01-{i}n" style="left:{x+34}px;top:{top+h+14}px">{name}</div>'
 Z=WO('M1','zack');E_=WO('E1','einzug')
 KO=[('komb',900,264,'@buddiesmum91',60,236,C['x3']+.04,C['x5']-.06),('komd',790,241,'@dilara.kss1',50,226,C['x7']+.06,Z-.03),('koml',790,307,'@_luisa906',190,582,C['x7']+.22,Z-.03)]
-BI=[('spiel',800,498,60,330,WO('H3','horn')-.15,C['x6']-.08),('regal',620,910,230,300,WO('M2','regal')-.12,WO('M2','mit')-.10),('pass',820,650,70,236,WO('A1','muschelpass')-.10,WO('A1','hautfarbe')-.22),('haut',500,443,60,236,WO('A1','hautfarbe')-.18,C['xd']-.06)]
+BI=[('spiel',800,517,60,290,WO('H3','horn')-.15,C['x6']-.08),('regal',620,910,230,300,WO('M2','regal')-.12,WO('M2','mit')-.10),('pass',820,650,70,236,WO('A1','muschelpass')-.10,WO('A1','hautfarbe')-.22),('haut',500,443,60,236,WO('A1','hautfarbe')-.18,C['xd']-.06)]
 PI=[('a1','ti','So sieht’s im Spiel aus 👇',WO('H3','horn')-.10,C['x6']-.08,226),('a2','ms','muscheltal.de',WO('H3','muscheltal')-.05,C['x6']-.08,868),('b1','ti','🌴 TAG 5',C['x6']+.05,C['x7']-.05,250),
 ('c1','stp','EINGESTELLT!',WO('M1','eingest')-.08,C['x8']-.05,1080),('c2','ms','muscheltal.de',WO('M1','alle')-.05,C['x8']-.05,232),('d1','ti','🛒 NEU: der Meerkauf',WO('M2','neu')-.05,C['x9']-.05,240),
 ('d2','sc','1️⃣ Zur Tür laufen',C['x9']+.02,WO('M2','regal')-.14,250),('d3','sc','3️⃣ Mit Muschel-Talern zahlen',WO('M2','mit')-.06,C['xa']-.05,250),

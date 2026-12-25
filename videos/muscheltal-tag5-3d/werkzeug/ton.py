@@ -92,7 +92,7 @@ T0=WO('A1','hautfarbe')-.45;pling(WO('A1','dir'),.8);plopp(WO('A1','muschelpass'
 Z0=WO('A2','flut')-.70;foehn(C['xd']+.2,Z0+1.3,1.);[zauber(Z0+.42*q,.45) for q in range(3)];TO=WO('A2','okay');feder(TO-.42,1.2);plopp(TO-.42,240,1.5);wumms(TO+.55,.8);put(glocke(57,.4),TO+.55,1.6)
 [ (zisch(C['xe']+q+.1,.8),plopp(C['xe']+q,560+80*j,1.)) for j,q in enumerate((.42,.84,1.26))];quiek(C['xe']+1.66,900,2.4);quiek(C['xe']+1.80,700,2.2)
 TR=WO('A4','rahmen');[ (plopp(q,520+70*j,1.1),pling(q+.03,.55)) for j,q in enumerate((TR,TR+.6,WO('A4','hinter')+.05,WO('A4','hinter')+.75))]
-plopp(WO('E1','folg'),620,1.2);TE=WO('E1','einzug');[wumms(TE+.045*q,.9) for q in range(6)];bumm(TE,1.1);[klatsch(TE+.25+.25*q,.6) for q in range(4)]
+plopp(WO('E1','folg'),620,1.2);TE=WO('E1','einzug');[wumms(TE+.045*q-.06,.32) for q in range(6)];bumm(TE-.06,.30);[klatsch(TE+.75+.25*q,.5) for q in range(3)]
 [grille(C['xh']+q,.5) for q in(.1,.9)];[hammer(C['xh']+.05+.075*q,1.1) for q in range(8)];schlag(C['xh']+.62,.9);zauber(C['xh']+.64,1.);wumms(C['xh']+1.32,.9)
 pling(WO('E2','muscheltal'),1.3);[klatsch(C['xi']+.23*q,.8) for q in range(10)]
 [grille(C['xj']+q,.6) for q in(.05,2.95)];wieher(C['xj']+2.75,.55,.35,700);[quietsch(WO('G1','rausziehen')+.55+.17*q,.6) for q in range(3)];plopp(DUR-.20,200,2.)
