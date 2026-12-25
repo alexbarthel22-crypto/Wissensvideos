@@ -96,9 +96,10 @@ const KOEDER = { premium: 1, riesen: 1 }, KOEDER_MAX = 3;
 const MEER = { retter: [16, 2], premium: [10, 1], regal: [40, 3], riesen: [10, 1] };// [Preis, Rabatt im Angebot]
 const meerAngebot = heute => Object.keys(MEER)[(Math.floor(Date.parse(woche(heute) + "T12:00:00Z") / 6048e5)) % 4];
 const meerPreis = (k, heute) => MEER[k][0] - (meerAngebot(heute) === k ? MEER[k][1] : 0);
+const meerM = (nm, k, heute) => meerAngebot(heute) === k ? meerPreis(k, heute) : mitP(nm, "Meerkauf", MEER[k][0]);// Angebot der Woche: kein Mitarbeiter-Rabatt obendrauf
 const meerInfo = heute => ({ k: meerAngebot(heute), p: Object.fromEntries(Object.keys(MEER).map(k => [k, [meerPreis(k, heute), MEER[k][0]]])) });
 const koederN = async (st, nm, k) => Number((await st.get("x/koeder/" + nm + "/" + k)) || 0) || 0;
-const TUNPREIS = [0, 120];// gleiche Preise wie TUNP in vorlage.html
+const TUNPREIS = [0, 99];// gleiche Preise wie TUNP in vorlage.html
 const tuneVon = B => { const o = {}; for (const e of B) if (e.art === "tuning") { const i = e.id.lastIndexOf("."), f = e.id.slice(0, i), s = Number(e.id.slice(i + 1)); if (s > (o[f] || 0)) o[f] = s; } return o; };
 const koederTag = (B, heute) => { const o = { tag: heute }; for (const k in KOEDER) o[k] = B.filter(e => e.art === "koeder" && e.id.startsWith(heute + "-") && e.id.endsWith("-" + k)).length; return o; };// 24.12.: heute gekauft, ab 0 Uhr wieder 0
 const koederAlle = async (st, nm) => { const K = Object.keys(KOEDER), N = await Promise.all(K.map(k => koederN(st, nm, k))); return Object.fromEntries(K.map((k, i) => [k, N[i]])); };
@@ -133,6 +134,10 @@ function quizFrage(nm, fl) {
 async function liste(store, prefix) { const out = []; let cursor; do { const r = await store.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor); return out; }
 
 // Job-Zuschlag pro Login-Tag: Team +2, Leitung +3, Ämter (Bürgermeister/in, Palast-Leitung …) +4
+/* 🏷️ 25.12.: Mitarbeiter-Rabatt: 10 % auf alles im eigenen Laden (aufgerundet zugunsten der Person), nicht auf schon Reduziertes. Gleiche Rechnung wie mitP in vorlage.html */
+const RABORT = { mode: "Coast & Cotton", frisur: "Föhn & Flut", tier: "Tierheim Pfotenkuss" };// Shop-Kategorie → Laden
+const rab10 = p => p > 1 ? p - Math.ceil(p / 10) : p;
+const mitP = (nm, ort, p) => { const J = ort && job(nm); return J && J.ort === ort ? rab10(p) : p; };
 function job(nm) {
   const j = JOBS[nm]; if (!j) return null;
   if (j[2] && Date.parse(j[2] + ":00+01:00") <= Date.now()) return null;
@@ -1872,7 +1877,7 @@ const antwort = async (req) => {
   }
   if (act === "koeder") {// 🪱 23.12.: Köder im Meerkauf (Preis siehe MEER), höchstens 3 je Sorte und Tag (ab 0 Uhr neu); der Vorrat im Inventar ist unbegrenzt
     const k = String(d.sorte || ""); if (!Object.hasOwn(KOEDER, k)) return json({ ok: false, grund: "sorte" });
-    const pr = meerPreis(k, heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
+    const pr = meerM(nm, k, heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
     const n = await koederN(store, nm, k), B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     const kh = koederTag(B, heute); if (kh[k] >= KOEDER_MAX) return json({ ok: false, grund: "voll", stand, koederH: kh, koeder: await koederAlle(store, nm) });
     if (stand < pr) return json({ ok: false, grund: "geld", stand });
@@ -1925,7 +1930,7 @@ const antwort = async (req) => {
     return json({ ok: true, ...R, hat });
   }
   if (act === "retter") {// 🛟 23.12.: Serien-Retter (Preis siehe MEER), man besitzt höchstens 1; erst wenn er eingesprungen ist, gibt es sofort wieder einen
-    const pr = meerPreis("retter", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
+    const pr = meerM(nm, "retter", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (Number((await store.get("x/retter/" + nm)) || 0) > 0) return json({ ok: false, grund: "voll", stand, retter: 1 });
     if (stand < pr) return json({ ok: false, grund: "geld", stand });
@@ -1934,7 +1939,7 @@ const antwort = async (req) => {
     const erfNeu = await schnapp("retter"); return json({ ok: true, erfNeu, stand: stand - pr + (erfNeu.length ? ERFW_NEU.SCHNAEPP : 0), retter: 1 });
   }
   if (act === "regal") {// 🍪 23.12.: Keksregal (einmalig, Preis siehe MEER): Vorratskammer 4 statt 3 Plätze
-    const pr = meerPreis("regal", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
+    const pr = meerM(nm, "regal", heute); if (d.preis != null && +d.preis !== pr) return json({ ok: false, grund: "preis", markt: meerInfo(heute) });
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (B.some(e => e.art === "regal")) return json({ ok: false, grund: "schon", stand });
     if (stand < pr) return json({ ok: false, grund: "geld", stand });
@@ -1964,12 +1969,13 @@ const antwort = async (req) => {
   if (act === "schaufel") {// 24.12.: Schaufel im Meerkauf, einmalig 5 Muschel-Taler; liegt nur im Inventar (nicht einsetzbar, nicht verkäuflich)
     const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (B.some(e => e.art === "schaufel")) return json({ ok: false, grund: "schon", stand, schaufel: 1 });
-    if (stand < 5) return json({ ok: false, grund: "geld", stand });
-    if (!(await setze("schaufel", "schaufel", -5))) return json({ ok: false, grund: "schon", stand, schaufel: 1 });
-    return json({ ok: true, stand: stand - 5, schaufel: 1 });
+    const pr = mitP(nm, "Meerkauf", 5);
+    if (stand < pr) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("schaufel", "schaufel", -pr))) return json({ ok: false, grund: "schon", stand, schaufel: 1 });
+    return json({ ok: true, stand: stand - pr, schaufel: 1 });
   }
   if (act === "ticket") {// 🎟️ 23.12.: Fähren-Ticket im Meerkauf, einmalig und für immer: Silber 60 (jede Fahrt 1), Gold 130 (alle Fahrten kostenlos; mit Silber nur noch 70)
-    const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0), hat = ticketVon(B), gold = d.sorte === "gold", preis = gold ? (hat === 1 ? 70 : 130) : 60;
+    const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0), hat = ticketVon(B), gold = d.sorte === "gold", preis = mitP(nm, "Meerkauf", gold ? (hat === 1 ? 70 : 130) : 60);
     if (hat >= (gold ? 2 : 1)) return json({ ok: false, grund: "schon", stand, ticket: hat });
     if (Number(d.preis) !== preis) return json({ ok: false, grund: "preis", stand, ticket: hat });
     if (stand < preis) return json({ ok: false, grund: "geld", stand, ticket: hat });
@@ -1981,15 +1987,17 @@ const antwort = async (req) => {
     if (fz !== "start" && !((SHOP.items[fz] || [])[0] === "fahrzeug" && besitz(B).includes(fz))) return json({ ok: false, grund: "fahrzeug", stand });
     const st = (T[fz] || 0) + 1;
     if (st > 1 || Number(d.stufe) !== st) return json({ ok: false, grund: "schon", tune: T, stand });
-    if (stand < TUNPREIS[st]) return json({ ok: false, grund: "geld", stand });
-    if (!(await setze("tuning", fz + "." + st, -TUNPREIS[st]))) return json({ ok: false, stand });
-    return json({ ok: true, stand: stand - TUNPREIS[st], tune: { ...T, [fz]: st } });
+    const pr = mitP(nm, "Werkstatt", TUNPREIS[st]);
+    if (stand < pr) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("tuning", fz + "." + st, -pr))) return json({ ok: false, stand });
+    return json({ ok: true, stand: stand - pr, tune: { ...T, [fz]: st } });
   }
   if (act === "shake") {// 🥤 22.12.: Shake an der Gymbar: 3 Muschel-Taler, 24 h zu Fuß 20 % schneller; Erfolg „Gym-Rat“ in Stufen 1/3/5/8/10 Tage
     const bis0 = Number((await store.get("x/shake/" + nm)) || 0), B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0);
     if (bis0 > Date.now()) return json({ ok: false, grund: "schon", bis: bis0, stand });
-    if (stand < 3) return json({ ok: false, grund: "geld", stand });
-    if (!(await setze("shake", heute + "-" + Date.now(), -3))) return json({ ok: false, stand });
+    const pr = mitP(nm, "Bizeps-Bucht", 3);
+    if (stand < pr) return json({ ok: false, grund: "geld", stand });
+    if (!(await setze("shake", heute + "-" + Date.now(), -pr))) return json({ ok: false, stand });
     const bis = Date.now() + 864e5; await store.set("x/shake/" + nm, String(bis));
     const B1 = await buch(store, nm), neu = [], tage = new Set(B1.filter(e => e.art === "shake").map(e => e.id.slice(0, 10)));
     for (const g of [1, 3, 5, 8, 10]) if (tage.size >= g && (await erfGib("GYMRAT" + g))) neu.push("GYMRAT" + g);// Stufen nach Tagen
@@ -2038,18 +2046,19 @@ const antwort = async (req) => {
     if (!L.includes(id)) return json({ ok: false, grund: "angebot" });
     const stand = B.reduce((s, e) => s + e.a, 0);
     if (besitz(B).includes(id)) return json({ ok: false, grund: "schon", stand });
-    if (stand < it[3]) return json({ ok: false, grund: "geld", stand });
+    const pr = mitP(nm, RABORT[it[0]], it[3]);
+    if (stand < pr) return json({ ok: false, grund: "geld", stand });
     if (it[2] === 10) {// Einzigartig: nur der erste Käufer bekommt es
       const ek = "x/einzig/" + id; if (await store.get(ek)) return json({ ok: false, grund: "weg", stand });
       await store.set(ek, nm); await new Promise(r => setTimeout(r, 300));
       if ((await store.get(ek)) !== nm) return json({ ok: false, grund: "weg", stand });
     }
-    await store.set("b/" + nm + "/kauf/" + heute + "-" + id + "/" + (-it[3]), String(Date.now()));
+    await store.set("b/" + nm + "/kauf/" + heute + "-" + id + "/" + (-pr), String(Date.now()));
     const erfNeu = it[0] === "tier" && (await erfGib("TIERFREUND")) ? ["TIERFREUND"] : [];
     if (it[0] === "tier") for (const [z, k] of ZOO) if (new Set([...B.filter(e => e.art === "kauf").map(e => e.id.slice(11)).filter(x => x.startsWith("tier_")), id]).size >= z && (await erfGib(k))) erfNeu.push(k);// 🐾 „Kleiner Zoo“
     /* 16.12.: Erfolge „Muschel-Shopper I–V“ – insgesamt 100/500/1.000/2.500/5.000 🐚 im Shop ausgegeben */
-    try { const ausg = it[3] - B.filter(e => e.art === "kauf").reduce((s2, e) => s2 + e.a, 0); for (const [g, k] of [[100, "SHOPPER1"], [500, "SHOPPER2"], [1000, "SHOPPER3"], [2500, "SHOPPER4"], [5000, "SHOPPER5"]]) if (ausg >= g && (await erfGib(k))) erfNeu.push(k); } catch (e) {}
-    return json({ ok: true, erfNeu, stand: stand - it[3] + erfNeu.reduce((s2, k) => s2 + (erfTaler(k)), 0), inv: [...besitz(B), id] });
+    try { const ausg = pr - B.filter(e => e.art === "kauf").reduce((s2, e) => s2 + e.a, 0); for (const [g, k] of [[100, "SHOPPER1"], [500, "SHOPPER2"], [1000, "SHOPPER3"], [2500, "SHOPPER4"], [5000, "SHOPPER5"]]) if (ausg >= g && (await erfGib(k))) erfNeu.push(k); } catch (e) {}
+    return json({ ok: true, erfNeu, stand: stand - pr + erfNeu.reduce((s2, k) => s2 + (erfTaler(k)), 0), inv: [...besitz(B), id] });
   }
   if (act === "itemverkauf") {// 💰 19.12.: Gegenstand im Inventar verkaufen = 20 % vom Kaufpreis aufs Konto, zählt nicht für die Rangliste
     const id = String(d.id || ""), it = SHOP.items[id];
@@ -2058,7 +2067,7 @@ const antwort = async (req) => {
     const B = await buch(store, nm), gek = B.filter(e => e.art === "kauf" && e.id.slice(11) === id).sort((x, y) => (x.id < y.id ? -1 : 1));
     const ver = B.filter(e => e.art === "verkauf" && e.id.slice(14) === id).length;
     if (gek.length <= ver) return json({ ok: false, grund: "nicht" });
-    const bezahlt = -gek[ver].a, erloes = Math.floor(bezahlt * 0.2);
+    const bez0 = -gek[ver].a, bezahlt = RABORT[it[0]] && bez0 === rab10(it[3]) ? it[3] : bez0/* mit Mitarbeiter-Rabatt gekauft: trotzdem 20 % vom normalen Preis, wie angezeigt */, erloes = Math.floor(bezahlt * 0.2);
     if (!(bezahlt > 0) || erloes < 1) return json({ ok: false, grund: "item" });
     await store.set("b/" + nm + "/verkauf/" + Date.now() + "-" + id + "/" + erloes, String(Date.now()));
     const a = JSON.parse((await store.get("a/" + nm)) || "{}");
@@ -2067,7 +2076,7 @@ const antwort = async (req) => {
     return json({ ok: true, erloes, stand, inv: besitz([...B, { art: "verkauf", id: "0000000000000-" + id, a: erloes }]), aus: a });
   }
   if (act === "einmal") {// 👀 23.12.: einmalige Fenster (Insel-Willkommen, Job) je Spieler merken – gilt auf jedem Gerät
-    const k = String(d.k || ""); if (!/^(iw|job|news):[^<>"\/\\]{1,60}$/.test(k)) return json({ ok: false });
+    const k = String(d.k || ""); if (!/^(iw|job|news|mit):[^<>"\/\\]{1,60}$/.test(k)) return json({ ok: false });
     const L = await gesehenVon(store, nm); if (!L.includes(k)) await store.set("x/einmal/" + nm, JSON.stringify([...L, k].slice(-40)));
     return json({ ok: true });
   }
