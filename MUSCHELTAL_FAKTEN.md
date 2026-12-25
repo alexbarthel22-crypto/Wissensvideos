@@ -1529,3 +1529,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **25.12.: Gebäck** Muffin 4, Muschelkuchen 7, Torte 10 🐚. Verkauf jetzt Mi 6–12 Uhr (Wochenmarkt, jeder Stand) UND Sa 10–18 Uhr (Flohmarkt, nur am eigenen Gebäckstand `gebStand`, Platz `terminPlaetze().gb`). Marktstände verdecken Figuren dahinter (`standVorn`).
 - **25.12.: Aufgaben in Läden** nennen eine Person aus dem Team („@lona.js gibt dir frische Zimtschnecken“): `qWer(id)` wählt täglich wechselnd aus Leitung/Team, nie man selbst; Texte in `QTUT` – neue Laden-Aufgabe = neuer Eintrag dort.
 - **25.12.: Wirtschafts-Prüfung:** gelegentlich ca. 20, regelmäßig ca. 45–50, sehr aktiv ca. 70 🐚/Tag. Entschieden: Erfolge höchstens 25 🐚, Reuse bleibt 99.
+- **25.12.:** Sprechblase der Person passt zum Laden (`QSAG`, sonst „Bitteschön!“); Hinweise (`mkToast`) liegen beim Erkunden immer über den Knöpfen.
