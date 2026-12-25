@@ -1585,3 +1585,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **25.12.: „Du hast mir nicht geholfen“** (`cpHalfNicht`): Cappy entschuldigt sich, bietet bis zu 3 ähnliche Fragen zur Frage davor an und meldet diese als „Half nicht - …“ bei den offenen Fragen der Statistik (ohne Namen).
 - **25.12.: Cappy-Vorschläge nur zum Spiel:** `"n":1` in daten/cappy.json = wird beantwortet, aber nie vorgeschlagen.
 - **25.12.: Fehlermeldungen an Cappy** landen still in der Statistik (kein „Ist notiert“ mehr), Cappy verweist auf TikTok. Reine Spielfragen mit „falsch/fehlt/kaputt“ gelten nicht als Fehler (`cpIstBug`).
+
+- 25.12. abends: Cappy – alle 863 Spielantworten gelesen und mit den Serverregeln verglichen, 54 falsche oder unvollständige ersetzt (Limits, Serien, Rückgabe, Widersprüche); `CPNULL` nennt bei Serien-Erfolgen, wann sie wieder bei 0 starten.
+- 25.12. abends: Ranglisten-Aufstieg in der Einblendung unten hellgrün auf dunklem Grund (`.mktoast.auf`).

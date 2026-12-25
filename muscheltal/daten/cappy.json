@@ -334,7 +334,7 @@
 {
 "f": "Ich habe einen Tag verpasst",
 "k": "verpasst vergessen serie verloren streak gerissen tag login",
-"a": "Halb so wild: Du rutschst nur eine Stufe zurück. Der Serien-Retter fängt dich einmal auf.",
+"a": "Halb so wild! Dein Login-Bonus rutscht nur eine Stufe zurück. Treue-Bonus und Erfolge wie „Wochen-Muschel“ zählen aber wieder von vorn. Der Serien-Retter fängt einen verpassten Tag auf. 🛟",
 "z": [
 "nav:markt"
 ],
@@ -346,7 +346,7 @@
 {
 "f": "Was ist der Serien-Retter?",
 "k": "serienretter serien retter rettung serie rettungsring",
-"a": "Rettet deine Login-Serie, wenn du mal einen Tag vergisst. 16 Taler im Meerkauf, immer nur einer auf einmal.",
+"a": "Rettet deine Login-Serie, wenn du genau einen Tag vergisst. Er springt von selbst ein und ist danach verbraucht. 16 Taler im Meerkauf, immer nur einer auf einmal.",
 "z": [
 "nav:markt"
 ],
@@ -384,7 +384,7 @@
 {
 "f": "Was sind schwebende Muschel-Taler?",
 "k": "schwebende muscheln schweben einsammeln boden glitzern",
-"a": "Die glitzern auf den Inseln rum. Hinlaufen, haben. Max. 10 pro Stunde, 20 am Tag.",
+"a": "Die glitzern auf den Inseln rum, je 1 Taler. Hinlaufen, haben. Höchstens 10 pro Stunde und 20 am Tag, alle Inseln zusammen.",
 "z": [
 "los"
 ],
@@ -445,7 +445,7 @@
 {
 "f": "Wie kann ich angeln?",
 "k": "angeln angel nicht fisch fische fischen fangen angelsteg angelstelle rute fischen fischfang",
-"a": "Ans Ende vom Angelsteg laufen, dann gehts von selbst los. Vier Stege, jeder alle 6 Stunden.",
+"a": "Ans Ende vom Angelsteg laufen, auswerfen und warten. Taucht der Schwimmer unter, schnell einholen! Vier Stege, nach jedem Fang 6 Stunden Pause.",
 "z": [
 "nav:angeln"
 ]
@@ -485,7 +485,7 @@
 {
 "f": "Was bringen Köder?",
 "k": "köder premium riesen gross riesig würmer wurm kaufen woher",
-"a": "Premium = seltenere Fische, Riesen = größere. Je 10 Taler im Meerkauf, bis zu 3 pro Sorte am Tag.",
+"a": "Premium = seltenere Fische, Riesen = größere. Je 10 Taler im Meerkauf, höchstens 3 pro Sorte am Tag. Einer reicht für einen Fang.",
 "z": [
 "nav:markt"
 ],
@@ -502,7 +502,7 @@
 {
 "f": "Was ist die Reuse?",
 "k": "reuse korb netz automatisch fischfalle offline",
-"a": "Angelt für dich, während du chillst. 8 Stunden = 1 Fisch + 1 Taler. Einmalig 99 Taler je Steg.",
+"a": "Angelt für dich, während du chillst: auslegen, nach 8 Stunden 1 Fisch + 1 Taler abholen, wieder auslegen. Einmalig 99 Taler je Steg. Normal angeln kannst du dort trotzdem.",
 "z": [
 "nav:angeln"
 ]
@@ -551,7 +551,7 @@
 {
 "f": "Wie verschenke ich Gebäck?",
 "k": "gebäck verschenken schenken muffin kuchen torte geschenk",
-"a": "Im Inventar unter „Gebäck“. Landet als Paket vor der Hütte. Cuter gehts nicht.",
+"a": "Im Inventar unter „Gebäck“. Es landet als Paket vor der Hütte. Pro Person einmal am Tag, und die Person muss ihren Namen verknüpft haben. 🧁",
 "z": [
 "inv"
 ]
@@ -594,7 +594,7 @@
 {
 "f": "Was ist der Fähren-Gutschein?",
 "k": "gutschein fährengutschein freifahrt freifahrten",
-"a": "3 Freifahrten, werden automatisch benutzt. Steckt im großen Paket vor deiner Hütte.",
+"a": "3 Freifahrten aus dem großen Paket vor deiner Hütte. Sie werden automatisch benutzt, Fahrten nach Hause und zum Winter-Herz zählen nicht mit. Mit Gold-Ticket fährst du eh schon umsonst.",
 "z": [
 "inv"
 ]
@@ -748,7 +748,7 @@
 {
 "f": "Wie fordere ich jemanden zum Duell?",
 "k": "duell duelle herausfordern gegen freund kämpfen battle 1v1",
-"a": "Runde im Golden Pearl spielen, danach Duell verschicken. Gleiche Strecke, keine Ausreden.",
+"a": "Runde im Golden Pearl spielen, danach Duell verschicken. Beide haben genau die gleiche Strecke, und beim Gegner zählt der erste Versuch.",
 "z": [
 "nav:gpearl"
 ],
@@ -1019,7 +1019,7 @@
 {
 "f": "Was bringt der Protein-Shake?",
 "k": "shake protein gym bizeps bucht fitness muskeln trainieren",
-"a": "24 Stunden lang 20 % schneller zu Fuß, für 3 Taler in der Bizeps-Bucht. Gains! 💪",
+"a": "24 Stunden lang zu Fuß 20 % schneller, für 3 Taler in der Bizeps-Bucht. Auf dem Fahrzeug bringt er nichts. Gains! 💪",
 "z": [
 "nav:gym"
 ],
@@ -1043,7 +1043,7 @@
 {
 "f": "Kann ich Sachen wieder verkaufen?",
 "k": "verkaufen zurückgeben umtauschen loswerden inventar sachen",
-"a": "Jap, im Inventar. Gibt aber nur 20 % zurück. Also gut überlegen!",
+"a": "Jap, im Inventar für 20 % vom Preis. Einzigartige Sachen, Erinnerungsstücke und alles aus Echtgeld-Käufen bleiben bei dir. Also gut überlegen!",
 "z": [
 "inv"
 ]
@@ -1080,7 +1080,7 @@
 {
 "f": "Wie schenke ich jemandem Taler?",
 "k": "schenken verschenken taler geschenk geben senden schicken überweisen",
-"a": "Muschelpass der Person öffnen, „Muschel-Taler schenken“. Einmal am Tag 1, 5 oder 10. Richtig lieb von dir! 🧡",
+"a": "Muschelpass der Person öffnen, „Muschel-Taler schenken“. Einmal am Tag an eine Person: 1, 5 oder 10. Für die Rangliste zählt es nicht. Richtig lieb von dir! 🧡",
 "s": [
 "kann ich taler an freunde schicken",
 "kann ich taler verschicken",
@@ -1091,7 +1091,7 @@
 {
 "f": "Wie klopfe ich an?",
 "k": "anklopfen klopfen besuchen tür klingeln",
-"a": "Vor die Hütte laufen, antippen, „Anklopfen“. Klingelstreich, aber legal. Bis zu 20 Hütten am Tag.",
+"a": "Vor die Hütte laufen, antippen, „Anklopfen“. Bei jeder Hütte einmal am Tag, bei bis zu 20 Hütten. Die Person sieht es beim nächsten Besuch.",
 "z": [
 "nachbar"
 ]
@@ -1109,7 +1109,7 @@
 {
 "f": "Was ist das Paket vor meiner Hütte?",
 "k": "paket geschenk tagesgeschenk päckchen countdown willkommenspaket gross",
-"a": "Jeden Tag 1 Taler zum Schnappen! 🎁 Neu hier oder lange weg? Dann wartet zuerst das große: 4 Taler + 3 Freifahrten."
+"a": "Jeden Tag 1 Taler zum Schnappen! 🎁 Neu hier oder 2 Tage weg? Dann steht zuerst das große da: 4 Taler + 3 Freifahrten. Das tägliche kommt am Tag danach."
 },
 {
 "f": "Was ist der Muschelpass?",
@@ -1305,7 +1305,7 @@
 {
 "f": "Was ist die Flaschenpost?",
 "k": "flaschenpost flasche post nachricht strand",
-"a": "Quizfrage aus dem Meer. Richtig = 1 Taler, bis zu 3-mal am Tag.",
+"a": "Quizfrage aus dem Meer, bis zu 3-mal am Tag. Richtig = 1 Taler. Falsch = kein Taler, und deine Serie für „Klugscheißer“ startet neu. Pro Flasche hast du einen Versuch. 🍾",
 "z": [
 "jetzt"
 ]
@@ -1313,7 +1313,7 @@
 {
 "f": "Was bringt der Regenbogen?",
 "k": "regenbogen truhe ende bogen",
-"a": "Am Ende steht eine Truhe mit 3 Talern zum Einsacken! 🌈",
+"a": "Am Ende steht eine Truhe mit 3 Talern! Pro Regenbogen kannst du sie einmal öffnen. 🌈",
 "z": [
 "jetzt"
 ]
@@ -1321,7 +1321,7 @@
 {
 "f": "Was machen Sternschnuppen?",
 "k": "sternschnuppe sternschnuppen los rubbeln nacht",
-"a": "In 1–2 Nächten pro Woche: antippen, Los freirubbeln, Taler einsacken. 🌠"
+"a": "In 1–2 Nächten pro Woche zwischen 19 und 6 Uhr: antippen, Los freirubbeln, 1 oder 2 Taler einsacken. Bis zu 2-mal pro Nacht. 🌠"
 },
 {
 "f": "Was passiert bei Vollmond?",
@@ -1395,7 +1395,7 @@
 {
 "f": "Was bringt mir ein Job?",
 "k": "job bringt lohn gehalt verdienst vorteil rabatt mitarbeiterrabatt",
-"a": "2 bis 4 Taler extra an jedem Login-Tag, dazu 10 % Rabatt im eigenen Laden. Ohne Überstunden.",
+"a": "2 bis 4 Taler extra an jedem Tag, an dem du deinen Login-Bonus abholst. Verkauft dein Laden etwas, sparst du dort 10 %, außer bei reduzierter Ware.",
 "z": [
 "berufe"
 ],
@@ -1895,7 +1895,7 @@
 {
 "f": "Was soll ich mir zuerst kaufen?",
 "k": "zuerst kaufen erstes sparen empfehlung lohnt wofür ausgeben investieren",
-"a": "Reuse oder Tuning, je 99 Taler. Bringt dir für immer was.",
+"a": "Viel unterwegs? Tuning für 99 Taler, dann bist du für immer 50 % schneller. Lust auf Gesellschaft? Ein Tier ab 100 Taler, das findet sogar Taler für dich! 🐾",
 "z": [
 "nav:angeln",
 "nav:werkstatt"
@@ -1904,7 +1904,7 @@
 {
 "f": "Lohnt sich die Reuse?",
 "k": "reuse lohnt wert sinnvoll",
-"a": "Jap, wenn du dranbleibst. Sie fängt auch, wenn du schläfst.",
+"a": "Pro Einholen gibts 1 Taler und 1 Fisch. Die 99 Taler hast du also erst nach 99-mal wieder drin. Super fürs Fisch-Album, zum Reichwerden eher langsam!",
 "z": [
 "nav:angeln"
 ]
@@ -2074,7 +2074,7 @@
 {
 "f": "Kann ich jemand anderes Hütte besuchen?",
 "k": "besuchen andere hütte fremde freund hingehen",
-"a": "Klar, hinlaufen und anklopfen. Schuhe bitte ausziehen.",
+"a": "Hinlaufen und anklopfen geht, bei bis zu 20 Hütten am Tag. Rein kannst du nur in deine eigene. 🚪",
 "z": [
 "nachbar"
 ],
@@ -2141,7 +2141,7 @@
 {
 "f": "Was ist die Bizeps-Bucht?",
 "k": "bizeps bucht gym fitnessstudio muckibude",
-"a": "Unser Gym. Shake für 3 Taler, dann läufst du 24 Stunden schneller.",
+"a": "Unser Gym. Shake für 3 Taler, dann läufst du 24 Stunden lang zu Fuß 20 % schneller. Sonntags 10–11:30 Uhr ist Pilates.",
 "z": [
 "nav:gym"
 ]
@@ -2263,7 +2263,7 @@
 {
 "f": "Gibt es einen Rabatt?",
 "k": "rabatt angebot sparen billiger reduziert sale günstiger",
-"a": "Im Meerkauf ist jede Woche etwas im Angebot. Mit Job sparst du 10 % im eigenen Laden.",
+"a": "Im Meerkauf ist jede Woche etwas im Angebot. Arbeitest du in einem Laden, sparst du dort 10 %, außer bei reduzierter Ware.",
 "z": [
 "nav:markt"
 ]
@@ -2316,7 +2316,7 @@
 {
 "f": "Warum beißt nichts an?",
 "k": "beisst nichts an anbeissen angel tippen verpasst",
-"a": "Warten, bis der Schwimmer zuckt, dann schnell tippen. Reflexe wie ein Otter!",
+"a": "Warten, bis der Schwimmer untertaucht, dann schnell einholen. Entwischt er dir, darfst du sofort nochmal. Ohne Fang gibts keine Wartezeit!",
 "z": [
 "nav:angeln"
 ],
@@ -2663,7 +2663,7 @@
 {
 "f": "Was bringt mir ein Duell?",
 "k": "duell bringt gewinnen erfolg freund herausfordern",
-"a": "Angeberrechte. Und fürs erste gewonnene Duell den Erfolg „Duellant“. 😎",
+"a": "Angeberrechte und den Erfolg „Duellant“ fürs erste gewonnene. 3 Siege hintereinander bringen „Duell-Serie“, eine Niederlage setzt sie auf 0. 😎",
 "z": [
 "nav:gpearl"
 ]
@@ -2753,7 +2753,7 @@
 {
 "f": "Kann ich mein Haustier zurückgeben?",
 "k": "haustier zurückgeben verkaufen abgeben loswerden tier",
-"a": "Zurückgeben? Das arme Tier! 🥺 Mach es im Inventar einfach aus, dann ruht es sich aus.",
+"a": "Du kannst es im Inventar verkaufen und bekommst 20 % vom Preis zurück. Oder leg es nur ab, dann ruht es sich aus und bleibt bei dir. 🧡",
 "z": [
 "inv"
 ]
@@ -2964,7 +2964,7 @@
 {
 "f": "Wie funktioniert der Mitarbeiter-Rabatt?",
 "k": "mitarbeiter rabatt prozent eigener laden job",
-"a": "Du arbeitest in einem Laden mit Sachen zum Kaufen? Dann zahlst du dort 10 % weniger, außer bei reduzierten Sachen.",
+"a": "Arbeitest du in einem Laden mit Sachen zum Kaufen, zahlst du dort 10 % weniger, außer bei reduzierter Ware. Wird automatisch abgezogen! 💼",
 "z": [
 "berufe"
 ]
@@ -3183,7 +3183,7 @@
 {
 "f": "Wo ist das Weihnachtsgeschenk?",
 "k": "weihnachtsgeschenk geschenk baum winter herz täglich",
-"a": "Auf dem Winter-Herz unterm Baum, jeden Tag eins. Einfach davorstellen. 🎁",
+"a": "Auf dem Winter-Herz unterm Baum, jeden Tag eins, bis 23. Januar. Drin ist Weihnachtsdeko oder 5 bis 10 Taler. 🎁",
 "z": [
 "nav:winterherz"
 ],
@@ -3217,7 +3217,7 @@
 {
 "f": "Wie viele Taler bringt ein Fisch?",
 "k": "fisch taler bringt wert angeln verdienen",
-"a": "Angeln füllt vor allem dein Album und zählt für Events. Mit der Reuse gibts fest 1 Taler dazu.",
+"a": "Meistens keine, aber manchmal hängen 1 bis 3 Taler mit dran! Jeder Fang zählt fürs Album und für Events. Mit der Reuse gibts immer genau 1 Taler. 🎣",
 "z": [
 "nav:angeln"
 ]
@@ -3257,7 +3257,7 @@
 {
 "f": "Wie benutze ich die Reuse?",
 "k": "reuse benutzen auslegen einholen abholen",
-"a": "Am Angelsteg auslegen, 8 Stunden chillen, am selben Steg wieder einholen.",
+"a": "Am Angelsteg auslegen, 8 Stunden chillen, am selben Steg einholen und neu auslegen. Von allein legt sie sich nicht wieder aus.",
 "z": [
 "nav:angeln"
 ]
@@ -3305,7 +3305,7 @@
 {
 "f": "Was ist das Keksregal?",
 "k": "keksregal platz vorrat mehr gebäck",
-"a": "Einmal 40 Taler, dafür für immer 4 statt 3 Plätze für Gebäck. 🍪",
+"a": "Für 40 Taler hast du für immer 4 statt 3 Plätze für Gebäck. Mehr als eins gibts nicht. 🍪",
 "z": [
 "nav:markt"
 ]
@@ -3357,7 +3357,7 @@
 {
 "f": "Was ist der Treue-Bonus?",
 "k": "treue bonus woche serie extra",
-"a": "Pro voller Woche am Stück gibts beim Login +1 Taler am Tag extra, bis zu +5. Dranbleiben lohnt sich! 🔥",
+"a": "Pro voller Woche ohne Pause gibts beim Login +1 Taler am Tag extra, bis zu +5. Verpasst du einen Tag ohne Serien-Retter, fängt er wieder bei 0 an. 🔥",
 "z": [
 "konto"
 ]
@@ -3373,7 +3373,7 @@
 {
 "f": "Was ist die Freundschafts-Serie?",
 "k": "freundschafts serie freunde tage nachbarn zusammen",
-"a": "Zählt, wie viele Tage am Stück du und deine Nachbarn eingeloggt wart. Ab 7 Tagen gibts einen Erfolg. 🫶"
+"a": "Zählt, wie viele Tage am Stück du und ein Nachbar beide eingeloggt wart. Bei 7 und 30 Tagen gibts einen Erfolg. Fehlt einer von euch, startet sie neu. 🫶"
 },
 {
 "f": "Was bekomme ich für eingeladene Freunde?",
@@ -3411,7 +3411,7 @@
 {
 "f": "Wie viele Taler kann ich verschenken?",
 "k": "viele taler verschenken limit schenken",
-"a": "Einmal am Tag 1, 5 oder 10. Mehr Herz als Geld. 🧡"
+"a": "Einmal am Tag 1, 5 oder 10, also an eine Person pro Tag. Mehr Herz als Geld. 🧡"
 },
 {
 "f": "Zählen geschenkte Taler für die Rangliste?",
@@ -3461,7 +3461,7 @@
 {
 "f": "Was ist die Möwe mit dem Taler?",
 "k": "möwe taler geklaut klaut dieb vogel",
-"a": "Kleine Diebin! Antippen, dann rückt sie den Taler wieder raus. 🐦",
+"a": "Kleine Diebin! Antippen, dann bekommst du 1 Taler. Das klappt bis zu 3-mal am Tag. 🐦",
 "z": [
 "jetzt"
 ]
@@ -3544,7 +3544,7 @@
 {
 "f": "Was ist die Regatta?",
 "k": "regatta segelboote boote rennen",
-"a": "Segelboote auf dem Meer! Tipp aufs Boot, das deiner Meinung nach gewinnt. ⛵",
+"a": "Einmal pro Stunde segeln 5 Boote um die Wette. Tipp beim Start auf deinen Favoriten: Gewinnt er, gibts 2 Taler, bis zu 3-mal am Tag. Tippen kostet nichts! ⛵",
 "z": [
 "jetzt"
 ]
@@ -3647,7 +3647,7 @@
 {
 "f": "Wie spende ich für ein Bauprojekt?",
 "k": "spenden bauprojekt bau geben inselkasse",
-"a": "Auf der Bau-Seite Projekt aussuchen und Taler reinwerfen. Danke im Namen aller Capybaras! 🧡",
+"a": "Auf der Bau-Seite Projekt aussuchen und Taler reinwerfen. Zurückholen geht nicht, dafür gibts Erfolge ab 100 und 500 gespendeten Talern. Danke dir! 🧡",
 "z": [
 "bau"
 ],
@@ -4598,7 +4598,7 @@
 {
 "f": "Wo finde ich Treibgut?",
 "k": "treibgut strand sturm gewitter kiste",
-"a": "Nach starkem Wind oder Gewitter liegt es am Strand. Einfach hinlaufen und öffnen! 🏖️",
+"a": "Bei Sturm oder Gewitter am Strand von Haupt-Insel und Kokos-Küste. Hinlaufen und öffnen, bis zu 6 am Tag! 🏖️",
 "s": [
 "wo ist treibgut"
 ]
@@ -5086,7 +5086,7 @@
 {
 "f": "Was mache ich beim Duell, wenn keiner antwortet?",
 "k": "duell gegner antwortet nicht wartet keine reaktion",
-"a": "Dein Gegner sieht das Duell beim nächsten Besuch. Schreib ihm doch kurz auf TikTok! ⚔️",
+"a": "Dein Gegner sieht das Duell beim nächsten Besuch. Nach 7 Tagen ohne Antwort verschwindet es aus deiner Liste, du verlierst dadurch nichts. ⚔️",
 "s": [
 "mein gegner antwortet nicht",
 "wie lange gilt ein duell"
@@ -6924,7 +6924,7 @@
 {
 "f": "Wie lange hält ein Köder?",
 "k": "köder hält verbraucht oft benutzen",
-"a": "Ein Köder reicht für einmal Angeln. Dein Vorrat im Inventar wird aber nie schlecht. 🪱",
+"a": "Einer reicht für einen Fang. Entwischt dir der Fisch, bleibt er dir. Und im Inventar werden Köder nie schlecht. 🪱",
 "z": [
 "nav:markt"
 ],
@@ -8366,7 +8366,7 @@
 {
 "f": "Wie funktioniert das Angeln genau?",
 "k": "angeln genau funktioniert anleitung schritt erklären",
-"a": "1. Zum Angelsteg laufen\n2. Bis ans Ende gehen\n3. Köder aussuchen oder ohne los\n4. Fang bestaunen! 🎣",
+"a": "1. Ans Ende vom Angelsteg laufen\n2. Köder aussuchen oder ohne auswerfen\n3. Taucht der Schwimmer unter: schnell einholen!\nZu früh oder zu spät? Einfach nochmal. Erst nach einem Fang sind 6 Stunden Pause. 🎣",
 "z": [
 "nav:angeln"
 ],
@@ -8527,7 +8527,7 @@
 {
 "f": "Wie viele Klamotten gibt es?",
 "k": "viele hosen klamotten schuhe oberteile auswahl anzahl",
-"a": "So viele, dass die Entscheidung schwerfällt! Das Angebot wechselt, mit dem Farbfilter findest du schnell was. 🛍️",
+"a": "Über 160 Teile bei Coast & Cotton, und alle sind immer da! Mit dem Farbfilter findest du schnell was. 🛍️",
 "z": [
 "nav:coast"
 ],
@@ -8704,7 +8704,7 @@
 {
 "f": "Kann ich ein Like zurücknehmen?",
 "k": "like zurücknehmen entfernen rückgängig herz",
-"a": "Einmal verschenkt, bleibt es da. Ist doch auch lieb so! ❤️",
+"a": "Ja, einfach nochmal aufs Herz tippen, dann ist es wieder weg. ❤️",
 "s": [
 "kann ich likes zurücknehmen",
 "wie entferne ich ein like"
@@ -8827,7 +8827,7 @@
 {
 "f": "Wie oft bekomme ich ein Geschenk?",
 "k": "geschenk oft täglich wann wieder winter",
-"a": "Jeden Tag eins auf dem Winter-Herz, solange es offen ist. Um 0 Uhr liegt ein neues da! 🎁",
+"a": "Jeden Tag eins auf dem Winter-Herz, bis 23. Januar. Mal Weihnachtsdeko, mal 5 oder 10 Taler. Nicht abgeholte verfallen um 0 Uhr! 🎁",
 "z": [
 "nav:winterherz"
 ],
@@ -9145,7 +9145,7 @@
 {
 "f": "Meine Login-Serie ist weg",
 "k": "serie weg verloren zurückgesetzt login tage",
-"a": "Ohne Retter rutschst du eine Stufe zurück, wenn ein Tag fehlt. Ab morgen kletterst du wieder hoch! 💪",
+"a": "Fehlt ein Tag, rutscht dein Bonus eine Stufe zurück. Treue-Bonus und Erfolge fürs tägliche Einloggen starten neu, Erfolge, die du schon hast, bleiben. Mit dem Serien-Retter passiert dir das nicht! 💪",
 "z": [
 "konto",
 "nav:markt"
@@ -9159,7 +9159,7 @@
 {
 "f": "Kann ich mehrere Shakes trinken?",
 "k": "zwei mehrere shakes trinken shake doppelt",
-"a": "Einer reicht für 24 Stunden, doppelt schneller wirst du nicht. Morgen gibts Nachschub! 🥤",
+"a": "Immer nur einer, er wirkt 24 Stunden. Danach kannst du dir den nächsten holen! 🥤",
 "z": [
 "nav:gym"
 ],
@@ -9345,7 +9345,7 @@
 {
 "f": "Was lohnt sich mehr, Angeln oder Backen?",
 "k": "besser angeln backen lohnt mehr vergleich",
-"a": "Backen bringt Taler, Angeln Fische fürs Album und Erfolge. Am besten beides: Kuchen rein und ab zum Steg! 🎣",
+"a": "Backen bringt sicher Taler, beim Angeln gibts nur manchmal 1 bis 3, dafür Fische fürs Album und Erfolge. Am besten beides: Kuchen rein und ab zum Steg! 🎣",
 "z": [
 "nav:backen",
 "nav:angeln"
@@ -9435,7 +9435,7 @@
 {
 "f": "Was verdiene ich mit meinem Job?",
 "k": "verdiene job lohn gehalt bäcker verkäufer taler",
-"a": "2 bis 4 Taler extra an jedem Tag, an dem du dich einloggst. Dazu oft Mitarbeiter-Rabatt! 💼",
+"a": "2 bis 4 Taler extra an jedem Tag, an dem du deinen Login-Bonus abholst. Verkauft dein Laden etwas, gibts dort 10 % Rabatt. 💼",
 "z": [
 "berufe"
 ],
@@ -9793,7 +9793,7 @@
 {
 "f": "Was passiert, wenn ich mein Gebäck nicht abhole?",
 "k": "gebäck abholen vergessen verbrennt ofen liegen verbrannt",
-"a": "Nichts Schlimmes, es verbrennt nicht! Es wartet im Ofen auf dich. Solange kannst du dort nur nichts Neues backen. 🥐",
+"a": "Es verbrennt nicht und wartet im Ofen auf dich. Solange kannst du aber nichts Neues backen. Ist deine Vorratskammer voll, mach vor dem Abholen erst Platz. 🥐",
 "z": [
 "nav:backen"
 ],
@@ -9867,7 +9867,7 @@
 {
 "f": "Was ist die Login-Serie?",
 "k": "serie login tage am stück flamme",
-"a": "Komm jeden Tag vorbei, dann wird der Bonus immer größer: von 3 bis 32 Taler an Tag 7! 🔥",
+"a": "Komm jeden Tag vorbei, dann wächst der Bonus von 3 bis 32 Taler an Tag 7! Danach gehts wieder bei 3 los. Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
 "z": [
 "konto"
 ],
@@ -9961,9 +9961,23 @@
 ]
 },
 {
+"f": "Kann ich Fortschritt bei Erfolgen verlieren?",
+"k": "fortschritt verlieren zurückgesetzt erfolg null serie hintereinander",
+"a": "Erfolge, die du hast, bleiben für immer! 🏅 Nur Serien starten nach einer Pause oder Niederlage neu, z. B. „Klugscheißer“, „Duell-Serie“ oder „Wochen-Muschel“. Alles andere zählt einfach weiter.",
+"z": [
+"erf"
+],
+"s": [
+"wird der fortschritt bei erfolgen zurückgesetzt",
+"welche erfolge werden zurückgesetzt",
+"kann ich erfolge wieder verlieren",
+"verliere ich meine erfolge"
+]
+},
+{
 "f": "Was ist Treibgut?",
 "k": "treibgut kisten fässer strand sturm angespült",
-"a": "Kisten und Fässer, die bei starkem Wind angespült werden. Antippen und überraschen lassen, bis zu 6 am Tag! 📦"
+"a": "Kisten und Fässer, die bei Sturm am Strand landen. Manche sind leer, in anderen steckt 1 Taler oder ein seltenes Fundstück. Bis zu 6 am Tag! 📦"
 },
 {
 "f": "Was ist ein Fundstück?",
@@ -10286,7 +10300,7 @@
 {
 "f": "Was ist das Rückkehrer-Paket?",
 "k": "rückkehrer paket lange weg wieder da",
-"a": "Warst du 2 Tage oder länger weg? Dann liegen 4 Taler und 3 Freifahrten vor deiner Hütte. Schön, dass du wieder da bist! 📦"
+"a": "Warst du 2 Tage oder länger weg? Dann gibts beim Reinkommen 10 Taler, und vor deiner Hütte liegt ein Paket mit 4 Talern und 3 Freifahrten. Schön, dass du wieder da bist! 📦"
 },
 {
 "f": "Wer zahlt den Rabatt für Mitarbeiter?",
@@ -10327,7 +10341,7 @@
 {
 "f": "Was ist im Willkommenspaket?",
 "k": "willkommenspaket paket neue spieler inhalt öffnen wann",
-"a": "4 Taler und 3 Freifahrten mit der Fähre! Am Morgen nach dem Verknüpfen darfst du es aufreißen. 📦",
+"a": "4 Taler und 3 Freifahrten mit der Fähre! Du darfst es am Morgen nach dem Verknüpfen aufreißen. Das tägliche Paket kommt am Tag danach. 📦",
 "s": [
 "was ist im paket für neue spieler",
 "wann kann ich das willkommenspaket öffnen",
@@ -10379,7 +10393,7 @@
 {
 "f": "Was passiert mit dem Tuning, wenn ich mein Fahrzeug verkaufe?",
 "k": "tuning getunt verkaufen fahrzeug weg",
-"a": "Verkauf dein getuntes Fahrzeug lieber nicht, das Tuning gibts nicht extra zurück. Behalten lohnt sich! 🔧",
+"a": "Fürs Tuning gibts nichts zurück, nur 20 % vom Fahrzeug. Kaufst du genau dieses Fahrzeug später nochmal, ist es aber noch getunt! 🔧",
 "z": [
 "inv"
 ],
