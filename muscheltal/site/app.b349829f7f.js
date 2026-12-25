@@ -8597,7 +8597,7 @@ $('faq').innerHTML=[/* 25.12. (Alex): nur noch die zwei wichtigsten Fragen – a
  /* 25.12. (Alex): Punkt für Eltern – Fakten müssen zu datenschutz.html und agb.html passen */
  ['Für Eltern: Was spielt mein Kind hier?','','<div class="elt"><p>Muschel-Tal ist eine kleine Inselwelt im Browser. Wer @muscheltal auf TikTok folgt, bekommt eine eigene Hütte, erkundet Inseln, angelt, backt und spielt Minispiele.</p>'
   +'<div class="eltsi"><b>🛡️ Die Sicherheit eures Kindes steht an erster Stelle</b><ul><li><b>Kein Chat:</b> Fremde können eurem Kind im Spiel nicht schreiben.</li><li><b>Kaum Daten:</b> Zum Spielen reichen TikTok-Name und eine ausgedachte PIN. Nach echtem Namen, Adresse oder TikTok-Passwort fragen wir dabei nie.</li><li><b>Sichtbar</b> sind für andere nur der TikTok-Name und Spielinhalte wie Hütte, Figur und Erfolge.</li><li><b>Keine Gewalt</b>, keine Fremdwerbung, kein Verkauf von Daten.</li></ul></div>'
-  +'<p>💶 Mitspielen ist <mark>kostenlos</mark>, ohne Abo. Käufe mit echtem Geld sind freiwillig, unter 18 braucht es dafür eure Erlaubnis. Einen Platz in der Rangliste kann man nicht kaufen.</p>'
+  +'<p>💶 Mitspielen ist <mark>kostenlos</mark>, ohne Abo. <b>Niemand muss Geld ausgeben, um im Spiel voranzukommen.</b> Käufe mit echtem Geld sind freiwillig, unter 18 braucht es dafür eure Erlaubnis.</p>'
   +'<p>⏰ Für den täglichen Bonus reicht eine kurze Runde. Wie lange gespielt wird, entscheidet ihr.</p>'
   +'<p>🗑️ Euer Kind soll nicht mitspielen? Schreibt an <a href="mailto:Muscheltal@gmail.com">Muscheltal@gmail.com</a>, dann löschen wir Hütte und Daten umgehend.</p>'
   +'<p><b>Danke, dass euer Kind bei uns mitspielen darf! 🧡</b></p></div>']
