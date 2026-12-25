@@ -140,24 +140,36 @@ async function einladungen() {
   const geteilt = {}; await Promise.all((await liste(st, "x/teil/")).map(async k => { try { const v = JSON.parse((await st.get(k)) || "{}"); if (v.n > 0) geteilt["@" + k.slice(7)] = [v.n, v.ts]; } catch (e) {} }));
   return { klicks, offen, geteilt };
 }
+// 💶 25.12.: jede Echtgeld-Zahlung einzeln, beim Bezahlenden: {n, cent, zahl, t, was, an}. Erstattungen stehen als eigener Eintrag mit Minus
+async function zahlungen(st) {
+  const Z = [], [bL, rL, gL, sL] = await Promise.all([buchKeys(st), liste(st, "x/rabatt/"), liste(st, "x/geschenkt/"), liste(st, "x/sonder/")]);
+  const RAB = {}; for (const k of rL) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
+  const VON = {}; await Promise.all(gL.map(async k => { try { const v = JSON.parse(await st.get(k)); if (v && v.von) VON[k.split("/")[3]] = v.von; } catch (e) {} }));
+  const pak = m => Object.entries(PAKETE).map(([i, x]) => ({ id: i, ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === m || x.alt === m), E = [];
+  for (const k of bL) { const [, n, art, id, a] = k.split("/"), v = Number(a) || 0; if (art !== "euro" && art !== "euro-zurueck") continue; const q = pak(Math.abs(v));
+    if (art === "euro") E.push({ k, n: VON[id] || n, an: VON[id] && VON[id] !== n ? n : "", cent: RAB[id] || (q ? q.cent : 0), zahl: 1, was: v + " Muschel-Taler" });
+    else E.push({ k, n, an: "", cent: q ? -q.cent : 0, zahl: q ? -1 : 0, was: "Erstattung (" + -v + " Muschel-Taler)" }); }
+  (await zeiten(st, E.map(x => x.k))).forEach((t, i) => { const { k, ...x } = E[i]; Z.push({ ...x, t }); });
+  await Promise.all(sL.map(async k => { try { const v = JSON.parse(await st.get(k)); if (!v || v.set && !v.first) return; const id = k.split("/")[2]; Z.push({ n: v.nm, an: "", cent: v.set ? v.setCent || 0 : v.cent, zahl: 1, t: v.t || 0, was: v.set ? ((SHOP.bundles || {})[v.set] || {}).name + " (Set)" : (SHOP.items[id] || [])[5] || id }); } catch (e) {} }));
+  return Z.sort((a, b) => b.t - a.t);
+}
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
-  const [cL, rL, bL, eL] = await Promise.all([liste(st, "c/"), liste(st, "x/rabatt/"), buchKeys(st), liste(es, "e/")]);
+  const [cL, bL, eL, ZA] = await Promise.all([liste(st, "c/"), buchKeys(st), liste(es, "e/"), zahlungen(st)]);
   const claimed = new Map(); for (const k of cL) claimed.set(k.slice(2), null);
   claimed.delete("test.muschel"); const EIN = {}, VT = [];
-  const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, serieBest: 0, einladAktiv: 0, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0 };
-  const RAB = {}; for (const k of rL) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
+  const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, serieBest: 0, einladAktiv: 0, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0, euroN: 0, l7: 0 };
+  for (const z of ZA) if (P[z.n]) { P[z.n].euro += z.cent; P[z.n].euroN += z.zahl; }// 25.12.: alle Echtgeld-Käufe (Taler-Pakete, Premium-Gegenstände, Geschenke) beim Bezahlenden
   const tage = {}, EK = {};// Erfolge je Name: Server-Erfolge (e/) und im Browser verdiente (Buchung „erf“), jeder nur einmal
   for (const k of bL) {
     const [, n, art, id, a] = k.split("/"), p = P[n]; if (!p) continue; const v = Number(a) || 0; p.stand += v;
     if (art === "login") { p.logins++; const d = id.slice(0, 10); (tage[n] = tage[n] || new Set()).add(d); if (d > p.letzter) p.letzter = d; if (!p.erster || d < p.erster) p.erster = d; VT.push([d, "l", n, k]); }
     else if (art === "quest") { p.aufgaben++; VT.push([id.slice(0, 10), "q", n, k]); } else if (art === "kauf") { p.kaeufe++; p.ausgegeben -= v; } else if (art === "tresor") p.tresor = true; else if (art === "code") p.code++; else if (art === "einladung") { p.einladungen++; (EIN[n] = EIN[n] || []).push(id); }
     else if (art === "erf" && v > 0 && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(id)) (EK[n] = EK[n] || new Set()).add(id);
-    else if (art === "euro") { const q = Object.entries(PAKETE).map(([i, x]) => ({ ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === v || x.alt === v); p.euro += RAB[id] || (q ? q.cent : 0); }
   }
   for (const k of eL) { const [, n, K] = k.split("/"); if (P[n] && !["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LEBKUCHEN"].includes(K)) (EK[n] = EK[n] || new Set()).add(K); }
   for (const [n, s] of Object.entries(EK)) if (P[n]) { P[n].erfolge = s.size; P[n].erfolgListe = [...s].sort(); }
-  for (const [n, s] of Object.entries(tage)) { let d = [...s].sort().pop(), z = 0; while (s.has(d)) { z++; const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - 1); d = t.toISOString().slice(0, 10); } P[n].serie = z; { let b = 0, r = 0, v = 0; for (const x of [...s].sort()) { const t = Date.parse(x + "T12:00:00Z"); r = v && t - v === 864e5 ? r + 1 : 1; v = t; if (r > b) b = r; } P[n].serieBest = b; } }
+  for (const [n, s] of Object.entries(tage)) { let d = [...s].sort().pop(), z = 0; while (s.has(d)) { z++; const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - 1); d = t.toISOString().slice(0, 10); } P[n].serie = z; { const ab = tag(Date.now() - 6 * 864e5); P[n].l7 = [...s].filter(x => x >= ab).length; } { let b = 0, r = 0, v = 0; for (const x of [...s].sort()) { const t = Date.parse(x + "T12:00:00Z"); r = v && t - v === 864e5 ? r + 1 : 1; v = t; if (r > b) b = r; } P[n].serieBest = b; } }
   { const ab = tag(Date.now() - 6 * 864e5); for (const [n, L] of Object.entries(EIN)) P[n].einladAktiv = L.filter(x => P[x] && P[x].letzter >= ab).length; }// 👯 eingeladene Freunde, die in den letzten 7 Tagen da waren
   VTR = VT;
   { /* 18.12.: aktive Nutzer = mind. 1 Login in den 30 Tagen bis zum jeweiligen Tag (letzte 60 Tage) */ const R = [], h = new Date(); for (let i = 59; i >= 0; i--) { const t = new Date(h.getTime() - i * 864e5), d = t.toISOString().slice(0, 10), v = new Date(t.getTime() - 29 * 864e5).toISOString().slice(0, 10); let c = 0; for (const s of Object.values(tage)) { for (const x of s) if (x >= v && x <= d) { c++; break; } } R.push([d, c]); } AKTR = R; }
@@ -189,15 +201,9 @@ async function vergleich(store, tageN, gestern, tagDaten, E, P) {
   return { art: heuteN ? "gestern bis zur gleichen Uhrzeit" : gestern ? "dem Tag davor" : "den " + n + " Tagen davor", jetzt: J, vor: V };
 }
 // 🆕 22.12.: die 10 zuletzt verknüpften Spieler mit allem, was sie laut Spieldaten gemacht haben (nur für den Betreiber, eigener Aufruf ?neueste=1)
-let NEUE = { t: 0, d: null };
-async function neueste() {
-  if (NEUE.d && Date.now() - NEUE.t < 60000) return NEUE.d;
-  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
-  const viele = async (L, f) => { const o = []; for (let j = 0; j < L.length; j += 50) o.push(...await Promise.all(L.slice(j, j + 50).map(f))); return o; };
-  const js = t => { try { return JSON.parse(t || "null"); } catch (e) { return null; } };
-  const C = (await viele((await liste(st, "c/")).filter(k => k !== "c/test.muschel"), async k => ({ n: k.slice(2), ts: (js(await st.get(k)) || {}).ts || 0 }))).sort((a, b) => b.ts - a.ts).slice(0, 10);
-  const spiele = await liste(st, "x/spiel/");
-  const out = await Promise.all(C.map(async ({ n, ts }) => {
+const js = t => { try { return JSON.parse(t || "null"); } catch (e) { return null; } };
+const viele = async (L, f) => { const o = []; for (let j = 0; j < L.length; j += 50) o.push(...await Promise.all(L.slice(j, j + 50).map(f))); return o; };
+async function person(st, es, spiele, n, ts, max) {
     const [b, sti, fi, fa, ba, er, gesehen, klopf, duelle, ein] = await Promise.all([liste(st, "b/" + n + "/"), liste(st, "x/sticker/" + n + "/"), liste(st, "x/fisch/" + n + "/"), liste(st, "x/fahrt/" + n + "/"), liste(st, "x/gebacken/" + n + "/"), liste(es, "e/" + n + "/"), liste(st, "x/gesehen/" + n + "/"), liste(st, "x/klopft/" + n + "/"), liste(st, "x/duellvon/" + n + "/"), st.get("x/eingeladen/" + n)]);
     const L = [], Q = {}, tage = new Set(); let stand = 0;
     for (const d of new Set(b.map(k => k.split("/")).filter(t => t[2] === "quest").map(t => t[3].slice(0, 10)))) Q[d] = js(await st.get("q/" + n + "/" + d)) || [];
@@ -212,8 +218,23 @@ async function neueste() {
     await viele(spiele.filter(k => k.endsWith("/" + n)), async k => { const v = js(await st.get(k)); if (v) L.push([v.t || 0, "spiel", k.split("/")[3], v.s]); });
     L.sort((x, y) => y[0] - x[0]);
     const zahl = {}; for (const x of L) zahl[x[1]] = (zahl[x[1]] || 0) + 1;
-    return { name: "@" + n, seit: ts, zuletzt: L.length ? L[0][0] : ts, tage: tage.size, stand, zahl, fische: fi.length, besucht: gesehen.length, geklopft: klopf.length, duelle: duelle.length, von: (js(ein) || {}).von || "", anzahl: L.length, liste: L.slice(0, 200) };
-  }));
+    return { name: "@" + n, seit: ts, zuletzt: L.length ? L[0][0] : ts, tage: tage.size, stand, zahl, fische: fi.length, besucht: gesehen.length, geklopft: klopf.length, duelle: duelle.length, von: (js(ein) || {}).von || "", anzahl: L.length, liste: L.slice(0, max) };
+}
+// 🔎 25.12.: ein Spieler im Detail (?user=<Name>), nur für den Betreiber
+async function einUser(n) {
+  if (!/^[a-z0-9._]{1,40}$/.test(n) || n === "test.muschel") return { da: false };
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge"), c = js(await st.get("c/" + n));
+  if (!c) return { da: false, bewohner: BEWOHNER.has(n) };
+  const [p, Z, a, hier, prem, lf] = await Promise.all([liste(st, "x/spiel/").then(sp => person(st, es, sp, n, c.ts || 0, 400)), zahlungen(st), st.get("a/" + n), st.get("x/hier/" + n), liste(st, "x/premium/" + n), liste(es, "e/" + n + "/LEUCHTFEUER/")]), h = js(hier);
+  return { da: true, bewohner: BEWOHNER.has(n), person: p, zahlungen: Z.filter(z => z.n === n).map(({ n: _, ...z }) => z), bekommen: Z.filter(z => z.an === n).map(z => ({ von: z.n, was: z.was, t: z.t })), traegt: Object.values(js(a) || {}).map(id => (SHOP.items[id] || [])[5]).filter(Boolean), online: h && Date.now() - h.t < 150000 ? { seit: h.s, ort: h.o } : null, premium: prem.some(k => k.split("/")[2] === n), leuchtfeuer: lf.length > 0 };
+}
+let NEUE = { t: 0, d: null };
+async function neueste() {
+  if (NEUE.d && Date.now() - NEUE.t < 60000) return NEUE.d;
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore("erfolge");
+  const C = (await viele((await liste(st, "c/")).filter(k => k !== "c/test.muschel"), async k => ({ n: k.slice(2), ts: (js(await st.get(k)) || {}).ts || 0 }))).sort((a, b) => b.ts - a.ts).slice(0, 10);
+  const spiele = await liste(st, "x/spiel/");
+  const out = await Promise.all(C.map(({ n, ts }) => person(st, es, spiele, n, ts, 200)));
   NEUE = { t: Date.now(), d: out }; return out;
 }
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
@@ -284,6 +305,7 @@ export default async (req) => {
     const L = []; await Promise.all((await liste(store, "nf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ n: k.slice(3), ...v, da: BEWOHNER.has(k.slice(3)) }); }));
     return json({ nichtgefunden: L.sort((a, b) => b.z - a.z) });
   }
+  { const un = new URL(req.url).searchParams.get("user"); if (un) return json(await einUser(un.trim().toLowerCase().replace(/^@/, ""))); }
   if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await neueste() });
   const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
