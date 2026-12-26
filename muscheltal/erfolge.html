@@ -450,7 +450,7 @@ function hilfLink(inh){let n='';try{n=String((JSON.parse(localStorage.getItem('m
 /* 23.12.: Menüs einklappbar; Zähler „geschafft/gesamt“; geöffnete Menüs merkt sich der Browser für diesen Besuch */
 function grpZahl(){const an=document.querySelector('.grid .e.hab,.grid .e.nein');document.querySelectorAll('.grp').forEach(d=>{const L=[...d.querySelectorAll('.grid .e:not(.plan)')],b=d.querySelector('.gz');if(b.dataset.q)return;b.textContent=d.querySelector('.kat')?(an?L.filter(e=>e.classList.contains('hab')).length+'/'+L.length:String(L.length)):L.length?String(L.length):'';});}
 (()=>{let O=[];try{O=JSON.parse(sessionStorage.getItem('mt-erfgrp')||'[]');}catch(e){}const G=[...document.querySelectorAll('.grp')];G.forEach((d,i)=>{if(O.includes(i))d.open=true;d.addEventListener('toggle',()=>{try{sessionStorage.setItem('mt-erfgrp',JSON.stringify(G.map((x,j)=>x.open?j:-1).filter(j=>j>=0)));}catch(e){}if(d.open)window.dispatchEvent(new Event('resize'));});});grpZahl();})();
-/* 24.12.: ?bereich=natur (Inselblatt) → nur diesen Bereich aufklappen und zeigen */
+/* 24.12.: ?bereich=natur → nur diesen Bereich aufklappen und zeigen */
 (()=>{const g=document.getElementById((new URLSearchParams(location.search).get('bereich')||'').replace(/[^a-z]/g,'')||'-');if(!g||!g.classList.contains('grp'))return;document.querySelectorAll('.grp').forEach(d=>{d.open=d===g;});const hin=()=>g.scrollIntoView({block:'start'});hin();setTimeout(hin,900);})();
 /* 23.12.: Erfolg im Muschelpass angetippt (?erfolg=…) → Bereich aufklappen, Kachel zeigen, Erklärung öffnen; geheime verraten bei anderen nichts */
 (()=>{const k=(new URLSearchParams(location.search).get('erfolg')||'').toUpperCase();if(!/^[A-Z]+\d*$/.test(k))return;

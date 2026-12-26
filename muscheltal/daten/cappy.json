@@ -1673,8 +1673,8 @@
 },
 {
 "f": "Was gibt es Neues?",
-"k": "news neues neuigkeiten update inselblatt",
-"a": "Steht alles in den News, mit Bildern. Schau mal rein! 📰",
+"k": "news neues neuigkeiten update",
+"a": "Alles Neue erfährst du direkt von mir! ✨ Mit Bildern steht es in den News. 📰",
 "z": [
 "news"
 ],
@@ -6629,7 +6629,7 @@
 {
 "f": "Was ist das Inselblatt?",
 "k": "inselblatt zeitung blatt fenster neuigkeiten",
-"a": "Unsere kleine Insel-Zeitung! 🗞️ Sie ploppt auf, wenn es etwas richtig Wichtiges gibt.",
+"a": "Das gibt es nicht mehr. Alles Neue erzähle ich dir jetzt direkt hier im Chat! 🧡",
 "z": [
 "news"
 ],
