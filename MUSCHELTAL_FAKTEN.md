@@ -1661,3 +1661,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Hebel:** „Start-Tutorial komplett überarbeitet“ steht als erledigte Maßnahme in `FEST` (`tag1` + `verkn`), Messung ab 27.12. (erster ganzer Tag nach Veröffentlichung; bei späterer Veröffentlichung `ab` anpassen).
 - **26.12.:** Cappy-Chat wächst mit (`cpPasst`): letzte Frage oben, Antwort ganz sichtbar. E-Roller-Blinken per Klasse `.erbl`, unabhängig davon, ob man schon läuft.
 - **26.12.:** Erklär-Blasen und „Verstanden“ liegen auf der Seite (`#coach` absolut, Seiten-Koordinaten) und wandern beim Scrollen genau mit ihren Knöpfen.
+- **26.12.: Konfetti flüssig:** Web-Animationen statt Canvas (`konfetti()`), 110 Stück; hinter offenem Fenster ruht die Karte solange (`KONFBIS`).
