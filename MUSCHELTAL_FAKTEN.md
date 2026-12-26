@@ -1632,3 +1632,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: daniel491668** zieht von Instagram ein (von Alex gemeldet, in `instagram.json` eingetragen).
 - **26.12.: Willkommens-Fenster größer und kürzer; TikTok- oder Instagram-Name überall** – Texte sagen nur noch „Name“ bzw. „TikTok oder Instagram“. Heißt jemand auf beiden verschieden (`instagram.json` → `gleich`), finden Suche, Willkommen und PIN-Anmeldung die Hütte mit beiden Namen (`insta_gleich`, `instaName`).
 - **26.12.: Erklär-Blasen beim ersten Erkunden für alle Knöpfe** (`coachWalk`: Muschelpass, Aufgaben, Navi, Cappy, Roller, Zur Karte, Musik, Zoom; ersetzt „nur die 3 wichtigsten“). Blasen, die eine wichtigere überlappen würden, bleiben weg.
+- **26.12.: malik_sctzzz** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
