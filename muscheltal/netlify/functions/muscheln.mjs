@@ -747,14 +747,14 @@ const NICHT_RANG = new Set(["ERSTER", "GRUENDER", "TESTER", "ERSTFOL", "OG", "LE
 // Nicht als „erspielt“ gezählt: gekaufte (Echtgeld), erstattete, geschenkte, Einlade-Belohnung und Verkauf aus dem Inventar.
 const NICHT_ERSPIELT = new Set(["code", "euro", "euro-zurueck", "geschenk_in", "einladung", "eingeladen", "verkauf", "null", "neupaket"]);
 // 🎁 25.12.: Willkommens-Paket für neue Spieler – einmalig statt des ersten Tagesgeschenks, öffnet am Morgen nach dem Verknüpfen (6 Uhr), 4 Taler (zählen nicht für die Rangliste); null = keins (mehr)
-const neuPaket = (B, ts) => { if (!(ts >= Date.parse("2026-12-25T00:00:00+01:00")) || B.some(e => e.art === "neupaket" || e.art === "geschenk")) return null; const m = new Date(Date.parse(tag(ts) + "T12:00:00Z") + 864e5).toISOString().slice(0, 10); return { ab: berlinMs(m + "T06:00") }; };
+const neuPaket = (B, ts) => { if (!(ts >= Date.parse("2026-12-25T00:00:00+01:00")) || B.some(e => e.art === "neupaket" || e.art === "geschenk")) return null; const m = new Date(Date.parse(tag(ts - 6 * 36e5)/* 26.12. (Alex): nie länger als 24 Stunden – wer nachts vor 6 Uhr kommt, darf schon am selben Morgen öffnen */ + "T12:00:00Z") + 864e5).toISOString().slice(0, 10); return { ab: berlinMs(m + "T06:00") }; };
 // 25.12.: dasselbe Paket für alle, die mindestens 2 ganze Tage weg waren (x/wpaket/<Name> = öffnet am nächsten Morgen) – wird beim ersten Besuch des Tages geprüft
 async function rueckPaket(store, nm, heute, ts) {
   if (await store.get("x/wpaket/" + nm)) return;
   const [B, T, E] = await Promise.all([buch(store, nm), liste(store, "x/tagda/" + nm + "/"), liste(getStore({ name: "erfolge", consistency: "strong" }), "e/" + nm + "/")]); if (neuPaket(B, ts)) return;
   const plus = (t, n) => new Date(Date.parse(t + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
   const L = [...T.map(k => k.split("/").pop()), ...B.filter(e => !["geschenk_in", "spielpreis", "eingeladen", "einladung"].includes(e.art)).map(e => e.id.slice(0, 10)), ...E.map(k => Number(k.split("/")[3])).concat(ts).filter(z => z > 1e12).map(z => tag(z))].filter(t => /^\d{4}-\d\d-\d\d$/.test(t) && t < heute).sort();
-  if (L.length && L[L.length - 1] <= plus(heute, -3)) await store.set("x/wpaket/" + nm, JSON.stringify({ ab: berlinMs(plus(heute, 1) + "T06:00"), z: 1 }));
+  if (L.length && L[L.length - 1] <= plus(heute, -3)) await store.set("x/wpaket/" + nm, JSON.stringify({ ab: berlinMs(plus(tag(Date.now() - 6 * 36e5), 1) + "T06:00"), z: 1 }));
 }
 // 🎟️ 25.12.: Fähren-Gutschein aus dem Paket = 3 kostenlose Fahrten; zählt nur bei Fahrten, die sonst Taler kosten, verfällt nie
 const GUTF = 3, gutRest = B => ticketVon(B) === 2 ? 0 : Math.max(0, B.filter(e => e.art === "gutschein").length * GUTF - B.filter(e => e.art === "gutfahrt").length);
@@ -1087,7 +1087,7 @@ const antwort = async (req) => {
   store.akteur = nm;
   // 📅 25.12.: einmal am Tag merken, dass jemand da war – auch ohne abgeholten Tagesbonus (für die Betreiber-Statistik)
   if (nm !== "test.muschel" && TAGDA.get(nm) !== heute) { TAGDA.set(nm, heute); const k = "x/tagda/" + nm + "/" + heute; try { if (!(await store.get(k))) { await store.set(k, "1"); await rueckPaket(store, nm, heute, Number(c.ts)); } } catch (e) {} }
-  const paketDa = async B => { const N = neuPaket(B, Number(c.ts)); if (N) return N; try { return JSON.parse((await store.get("x/wpaket/" + nm)) || "null"); } catch (e) { return null; } };
+  const paketDa = async B => { const N = neuPaket(B, Number(c.ts)); if (N) return N; try { const P = JSON.parse((await store.get("x/wpaket/" + nm)) || "null"); if (P && P.ab - Date.now() > 864e5) { P.ab -= 864e5; await store.set("x/wpaket/" + nm, JSON.stringify(P)); }/* 26.12.: alte, zu lange Countdowns kürzen */ return P; } catch (e) { return null; } };
   // 🟢 23.12.: gerade aktiv (nur für die Betreiber-Statistik): letzter Zeitpunkt, Beginn, Bereich – beim Verlassen gelöscht
   if (act === "hier") {
     const k = "x/hier/" + nm; if (nm === "test.muschel") return json({ ok: true }); if (d.weg) { await store.delete(k); return json({ ok: true }); }

@@ -1710,7 +1710,8 @@
 "wo kann ich essen",
 "wo gibt es essen",
 "wo kann man was essen"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist das Café Miau?",
@@ -1810,7 +1811,8 @@
 "a": "Fliegen geht nicht, aber mit einem getunten Moped fühlt es sich fast so an! 🛵",
 "z": [
 "nav:werkstatt"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich Screenshots machen?",
@@ -2064,7 +2066,8 @@
 {
 "f": "Kann ich sterben?",
 "k": "sterben tot leben verlieren game over",
-"a": "Nein. Hier gibts nur gute Laune."
+"a": "Nein. Hier gibts nur gute Laune.",
+"n": 1
 },
 {
 "f": "Kann ich gegen andere kämpfen?",
@@ -2072,7 +2075,8 @@
 "a": "Nur beim Duell im Golden Pearl. Ganz fair, mit flinken Fingern statt Fäusten. 🎮",
 "z": [
 "nav:gpearl"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich in meine Hütte rein?",
@@ -2262,11 +2266,39 @@
 },
 {
 "f": "Kann ich Auto fahren?",
-"k": "auto fahren führerschein lambo ferrari",
-"a": "Nein, aber Moped. Mit Tuning fühlt es sich an wie ein Lambo.",
+"k": "auto führerschein lambo ferrari porsche",
+"a": "Autos gibt es hier nicht, dafür Mopeds, E-Roller und Skateboards. Getunt fühlt sich ein Moped an wie ein Lambo! 🛵",
 "z": [
 "nav:werkstatt"
+],
+"n": 1
+},
+{
+"f": "Kann ich schneller fahren?",
+"k": "schneller fahren fährt fahrzeug moped roller tempo speed flotter",
+"a": "Klar geht das! 🚀 Lass dein Fahrzeug in der Werkstatt tunen: 50 % schneller, einmalig 99 Taler, für immer. Mopeds sind außerdem 10 % flotter als E-Roller und Skateboards.",
+"z": [
+"nav:werkstatt"
+],
+"s": [
+"wie fahre ich schneller",
+"wie kann ich schneller fahren",
+"geht das schneller mit dem fahrzeug",
+"kann mein moped schneller fahren",
+"kann mein roller schneller",
+"wie wird mein moped schneller"
 ]
+},
+{
+"f": "Was bist du?",
+"k": "was bist du für einer eigentlich wesen",
+"a": "Ich bin Cappy, ein Capybara mit Mandarine auf dem Kopf! 🍊 Ich weiß alles über Muschel-Tal und helf dir rund um die Uhr.",
+"s": [
+"was bist du eigentlich",
+"was bist du für ein wesen",
+"was bist du denn"
+],
+"n": 1
 },
 {
 "f": "Gibt es einen Rabatt?",
@@ -2352,18 +2384,21 @@
 {
 "f": "Kann ich die Uhrzeit ändern?",
 "k": "uhrzeit ändern zeitzone zeit umstellen",
-"a": "Nein, hier gilt deutsche Zeit. Selbst für Capybaras."
+"a": "Nein, hier gilt deutsche Zeit. Selbst für Capybaras.",
+"n": 1
 },
 {
 "f": "Welcher Tag ist heute?",
 "k": "tag datum heute uhr spät",
 "a": "Heute ist ein guter Tag, weil du da bist! 🧡",
-"b": 1
+"b": 1,
+"n": 1
 },
 {
 "f": "Kann ich im Spiel Geld verdienen?",
 "k": "echtes geld verdienen reich job euro",
-"a": "Echtes Geld nicht, aber jede Menge Muschel-Taler! 🐚"
+"a": "Echtes Geld nicht, aber jede Menge Muschel-Taler! 🐚",
+"n": 1
 },
 {
 "f": "Kann ich euch unterstützen?",
@@ -2385,7 +2420,8 @@
 {
 "f": "Welchen Namen hat die Insel?",
 "k": "inselname muschel tal",
-"a": "Alles zusammen heißt Muschel-Tal. Du bist mittendrin."
+"a": "Alles zusammen heißt Muschel-Tal. Du bist mittendrin.",
+"n": 1
 },
 {
 "f": "Wie mache ich dich glücklich?",
@@ -2756,7 +2792,8 @@
 "a": "Leider nein. Aber Capybaras! Das ist quasi besser. 😌",
 "z": [
 "nav:tierheim"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich mein Haustier zurückgeben?",
@@ -2895,7 +2932,8 @@
 "z": [
 "nav:friseur",
 "nav:coast"
-]
+],
+"n": 1
 },
 {
 "f": "Was kostet ein Moped?",
@@ -3065,10 +3103,11 @@
 {
 "f": "Was ist der Kiosk Kunterbunt?",
 "k": "kiosk kunterbunt eis süßes",
-"a": "Kiosk auf der Haupt-Insel. Eis geht immer. 🍦",
+"a": "Ein bunter Kiosk auf der Haupt-Insel. Eis geht immer. 🍦",
 "z": [
 "nav:kiosk"
-]
+],
+"n": 1
 },
 {
 "f": "Wo gibt es Pizza?",
@@ -3076,7 +3115,8 @@
 "a": "Bei Porto Pizza. Ananas ist hier erlaubt, wir sind auf einer Insel. 🍕",
 "z": [
 "nav:pizza"
-]
+],
+"n": 1
 },
 {
 "f": "Wo gibt es Döner?",
@@ -3084,7 +3124,8 @@
 "a": "An der Dönerbude. Mit alles, versteht sich. 🥙",
 "z": [
 "nav:doener"
-]
+],
+"n": 1
 },
 {
 "f": "Wo gibt es Bubble Tea?",
@@ -3092,7 +3133,8 @@
 "a": "Bei Boba Beach. Blubb. 🧋",
 "z": [
 "nav:boba"
-]
+],
+"n": 1
 },
 {
 "f": "Wo gibt es Matcha?",
@@ -3100,7 +3142,8 @@
 "a": "Im Matcha Café auf Kokos-Küste. Sehr ästhetisch. 🍵",
 "z": [
 "nav:matcha"
-]
+],
+"n": 1
 },
 {
 "f": "Wo gibt es Eis?",
@@ -3108,7 +3151,8 @@
 "a": "Am Kiosk Kunterbunt. Schmilzt nicht, ist ja ein Spiel. 🍦",
 "z": [
 "nav:kiosk"
-]
+],
+"n": 1
 },
 {
 "f": "Wo gibt es Açaí?",
@@ -3116,7 +3160,8 @@
 "a": "Am Açaí-Stand auf der Haupt-Insel. Lila und lecker. 🫐",
 "z": [
 "nav:acai"
-]
+],
+"n": 1
 },
 {
 "f": "Wo kann ich baden?",
@@ -3177,7 +3222,8 @@
 "z": [
 "nav:winterherz"
 ],
-"w": 1
+"w": 1,
+"n": 1
 },
 {
 "f": "Kann ich Karussell fahren?",
@@ -3186,7 +3232,8 @@
 "z": [
 "nav:winterherz"
 ],
-"w": 1
+"w": 1,
+"n": 1
 },
 {
 "f": "Wo ist das Weihnachtsgeschenk?",
@@ -3884,7 +3931,8 @@
 "a": "Hier steht deine echte Hütte mit deinem Namen, und ihr entscheidet mit, was gebaut wird. 🏝️",
 "z": [
 "bau"
-]
+],
+"n": 1
 },
 {
 "f": "Ich habe alles durchgespielt",
@@ -4191,7 +4239,8 @@
 "a": "Noch nicht, aber unsere Fähre bringt dich überall hin. Mit Seeluft! ⛴️",
 "z": [
 "nav:steg_haupt"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich ein Boot fahren?",
@@ -4223,7 +4272,8 @@
 "a": "Trefft euch einfach beim nächsten Event, z. B. freitags im KOK(O)S. 🪩",
 "z": [
 "nav:kokos"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich etwas klauen?",
@@ -4655,7 +4705,8 @@
 "s": [
 "gibt es an ostern was",
 "gibt es ein halloween event"
-]
+],
+"n": 1
 },
 {
 "f": "Welche Insel kommt als Nächstes?",
@@ -4856,7 +4907,8 @@
 "s": [
 "was ist der muscheltal discord",
 "habt ihr einen discord"
-]
+],
+"n": 1
 },
 {
 "f": "Gibt es Merch?",
@@ -4864,7 +4916,8 @@
 "a": "Noch nicht, aber die Idee mag ich! Einen Capybara-Hoodie würd ich sofort tragen. 🍊",
 "z": [
 "tt"
-]
+],
+"n": 1
 },
 {
 "f": "Ich bin Creator, können wir zusammenarbeiten?",
@@ -4876,7 +4929,8 @@
 "s": [
 "macht ihr werbung für mich",
 "ich bin influencer"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich mithelfen?",
@@ -4893,7 +4947,8 @@
 {
 "f": "Seit wann gibt es Muschel-Tal?",
 "k": "seit wann gibt muscheltal start eröffnet alt",
-"a": "Das Spiel ist am 20. Dezember 2026 gestartet. Du bist also richtig früh dabei! 🎉"
+"a": "Das Spiel ist am 20. Dezember 2026 gestartet. Du bist also richtig früh dabei! 🎉",
+"n": 1
 },
 {
 "f": "Ich finde das Spiel langweilig",
@@ -5064,7 +5119,8 @@
 "kann ich tanzen",
 "kann ich winken",
 "kann ich springen"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich etwas pflanzen?",
@@ -5072,7 +5128,8 @@
 "a": "Eigene Pflanzen gibts nicht, aber einen Baum für alle: Gieß mit uns den Weltenbaum! 🌳",
 "z": [
 "nav:weltenbaum"
-]
+],
+"n": 1
 },
 {
 "f": "Wie groß wird der Weltenbaum?",
@@ -5160,7 +5217,8 @@
 {
 "f": "Kann ich Bilder oder Sprachnachrichten schicken?",
 "k": "bild sprachnachricht foto schicken audio senden",
-"a": "Mir kannst du nur schreiben, das aber so viel du willst! 😊"
+"a": "Mir kannst du nur schreiben, das aber so viel du willst! 😊",
+"n": 1
 },
 {
 "f": "Bist du eine KI?",
@@ -5820,7 +5878,8 @@
 "s": [
 "wie fange ich einen hai",
 "wo sind die haie"
-]
+],
+"n": 1
 },
 {
 "f": "Welcher Fisch ist am seltensten?",
@@ -5908,7 +5967,8 @@
 "z": [
 "nav:hotel",
 "hut"
-]
+],
+"n": 1
 },
 {
 "f": "Wie lange habt ihr daran gearbeitet?",
@@ -5916,7 +5976,8 @@
 "a": "Richtig lange, und es geht jeden Tag weiter. Schön, dass du es ausprobierst! 🧡",
 "z": [
 "news"
-]
+],
+"n": 1
 },
 {
 "f": "Das ist unfair",
@@ -6137,7 +6198,8 @@
 ],
 "s": [
 "wo ist der leuchtturm"
-]
+],
+"n": 1
 },
 {
 "f": "Gibt es ein Krankenhaus oder eine Polizei?",
@@ -6152,7 +6214,8 @@
 "wo ist die kirche",
 "wo ist der supermarkt",
 "wo ist die feuerwehr"
-]
+],
+"n": 1
 },
 {
 "f": "Jemand will Bilder von mir",
@@ -6842,7 +6905,8 @@
 "gibt es rollschuhe",
 "gibt es inliner",
 "kann ich fahrrad fahren"
-]
+],
+"n": 1
 },
 {
 "f": "Was kostet ein E-Roller?",
@@ -7638,7 +7702,8 @@
 ],
 "s": [
 "was mache ich am acai stand"
-]
+],
+"n": 1
 },
 {
 "f": "Was gibt es im Tierheim außer Tieren?",
@@ -7700,7 +7765,8 @@
 "s": [
 "kann ich mich hinsetzen",
 "kann ich sitzen"
-]
+],
+"n": 1
 },
 {
 "f": "Wo ist der schönste Ort?",
@@ -7714,7 +7780,8 @@
 "wo kann ich schöne fotos machen",
 "was ist der schönste ort",
 "wo hat man die beste aussicht"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist das Schildkröten-Atoll?",
@@ -7837,7 +7904,8 @@
 "gibt es affen",
 "gibt es wölfe",
 "gibt es tiger"
-]
+],
+"n": 1
 },
 {
 "f": "Kommen noch neue Tiere oder Sachen dazu?",
@@ -7874,7 +7942,8 @@
 "s": [
 "warum heißt es muschel tal",
 "woher kommt der name muscheltal"
-]
+],
+"n": 1
 },
 {
 "f": "Wo ist mein Fähren-Ticket?",
@@ -7946,7 +8015,8 @@
 "warum antwortet mir keiner auf tiktok",
 "warum bekomme ich keine antwort",
 "keiner antwortet mir"
-]
+],
+"n": 1
 },
 {
 "f": "Wem gehört die Strandvilla?",
@@ -8068,7 +8138,8 @@
 "kann ich meine augenfarbe ändern",
 "gibt es make up",
 "gibt es piercings"
-]
+],
+"n": 1
 },
 {
 "f": "Kann meine Figur größer werden?",
@@ -8081,7 +8152,8 @@
 "kann ich größer werden",
 "kann ich wachsen",
 "kann ich kleiner werden"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich meinen Namen im Spiel ändern?",
@@ -8154,7 +8226,8 @@
 "kann ich eigene musik hören",
 "kann ich nebenbei musik hören",
 "kann ich spotify hören"
-]
+],
+"n": 1
 },
 {
 "f": "Wie viel Akku braucht das Spiel?",
@@ -8164,7 +8237,8 @@
 "wie viel akku braucht das spiel",
 "mein akku ist schnell leer",
 "verbraucht das viel akku"
-]
+],
+"n": 1
 },
 {
 "f": "Ich sehe nur Wasser",
@@ -8433,7 +8507,8 @@
 "was ist der steg",
 "was mache ich am steg",
 "wofür ist der steg"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist, wenn ich etwas falsch mache?",
@@ -8502,7 +8577,8 @@
 "gibt es high heels",
 "gibt es sandalen",
 "gibt es sneaker"
-]
+],
+"n": 1
 },
 {
 "f": "Gibt es Krawatten oder Schals?",
@@ -8517,7 +8593,8 @@
 "gibt es handschuhe",
 "gibt es socken",
 "gibt es gürtel"
-]
+],
+"n": 1
 },
 {
 "f": "Was bringt mir Kleidung?",
@@ -8641,7 +8718,8 @@
 "gibt es eine achterbahn",
 "gibt es ein riesenrad",
 "gibt es einen freizeitpark"
-]
+],
+"n": 1
 },
 {
 "f": "Kann ich rutschen oder ins Wasser springen?",
@@ -8654,7 +8732,8 @@
 "kann ich rutschen",
 "kann ich ins wasser springen",
 "kann ich in den pool"
-]
+],
+"n": 1
 },
 {
 "f": "Wo ist die Yacht?",
@@ -8695,7 +8774,8 @@
 "kann meine figur sterben",
 "muss ich etwas trinken",
 "kann ich sterben"
-]
+],
+"n": 1
 },
 {
 "f": "Wie oft muss ich spielen?",
@@ -8881,7 +8961,8 @@
 "kann ich einen schneemann bauen",
 "kann ich schneebälle werfen",
 "gibt es schnee"
-]
+],
+"n": 1
 },
 {
 "f": "Regnet es gerade im Spiel?",
@@ -9010,7 +9091,8 @@
 "was ist der springbrunnen",
 "wo ist der springbrunnen",
 "wo ist ein brunnen"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist das für ein Gebäude?",
@@ -9198,7 +9280,8 @@
 "s": [
 "wo kann ich kaffee trinken",
 "gibt es kaffee"
-]
+],
+"n": 1
 },
 {
 "f": "Wo sind die Toiletten?",
@@ -9208,7 +9291,8 @@
 "wo ist das klo",
 "ich muss aufs klo",
 "gibt es toiletten"
-]
+],
+"n": 1
 },
 {
 "f": "Gibt es eine Bank oder Post?",
@@ -9222,7 +9306,8 @@
 "wo ist die post",
 "gibt es eine bank",
 "gibt es eine post"
-]
+],
+"n": 1
 },
 {
 "f": "Ich habe Stress in der Schule",
@@ -9283,7 +9368,8 @@
 "s": [
 "wie viel verdient ihr mit dem spiel",
 "wie finanziert ihr euch"
-]
+],
+"n": 1
 },
 {
 "f": "Die Schrift sieht komisch aus",
@@ -9517,7 +9603,8 @@
 "habt ihr instagram",
 "seid ihr auf snapchat",
 "habt ihr snapchat"
-]
+],
+"n": 1
 },
 {
 "f": "Wie viel habe ich gespendet?",
@@ -10024,7 +10111,8 @@
 "s": [
 "was ist ebbe",
 "was ist die flut"
-]
+],
+"n": 1
 },
 {
 "f": "Wird es im Spiel Nacht?",
@@ -10339,7 +10427,8 @@
 "was kann man bei der dönerbude kaufen",
 "kann ich pizza kaufen",
 "kann ich einen döner kaufen"
-]
+],
+"n": 1
 },
 {
 "f": "Was ist die Schlossinsel?",
@@ -10391,7 +10480,8 @@
 "s": [
 "wer ist cappy",
 "was ist dieser cappy"
-]
+],
+"n": 1
 },
 {
 "f": "Wo finde ich Cappy?",
