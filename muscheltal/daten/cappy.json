@@ -212,9 +212,58 @@
 "k": "navi navigation kompass wohin karte route linie ort verlaufen",
 "a": "Navi-Knopf rechts (blauer Pfeil), Ort suchen, Linie folgen. Oder frag mich: „Wo ist …?“",
 "s": [
-"wie benutze ich das navi",
-"wo ist das navi",
-"wie funktioniert das navi"
+"wo war das navi",
+"wo war nochmal das navi",
+"wie navigiere ich"
+]
+},
+{
+"f": "Wie fahre ich mit dem E-Roller?",
+"k": "e-roller roller scooter fahren losfahren aufsteigen absteigen benutzen",
+"a": "Beim Erkunden unten links auf „E-Roller“ tippen, dann wie beim Laufen Finger halten. Nochmal tippen und du gehst wieder zu Fuß. 🛴",
+"s": [
+"wie fahr ich mit dem e-roller los",
+"wie steige ich auf den e-roller",
+"wie benutze ich den e-roller",
+"wie steige ich ab"
+]
+},
+{
+"f": "Was machen die Knöpfe beim Erkunden?",
+"k": "knöpfe knopf buttons button erklärung erklärungen hinweise nochmal symbole tutorial",
+"a": "🪪 Muschelpass: hier shoppst du\n📋 Aufgaben: deine 3 für heute\n🧭 Blauer Pfeil: Navi, führt dich überall hin\n🦫 Ich: frag alles!\n🛴 E-Roller: losfahren\n🗺️ Beenden: zurück zur Karte",
+"s": [
+"erklär mir nochmal die knöpfe",
+"was macht welcher knopf",
+"zeig mir die erklärung nochmal",
+"zeig mir nochmal die erklärungen",
+"was bedeuten die knöpfe",
+"was bedeuten die symbole",
+"wo muss ich drücken",
+"wo finde ich was",
+"erklär mir die buttons",
+"wie ging das nochmal",
+"kannst du das nochmal erklären",
+"was machen die buttons",
+"tutorial nochmal"
+]
+},
+{
+"f": "Wie komme ich dorthin?",
+"k": "dorthin dahin hinkommen hin weg",
+"a": "Tipp rechts auf den blauen Pfeil (Navi), such dir den Ort aus und folg der Linie. Oder sag mir einfach, wohin, zum Beispiel „Wo ist der Strand?“ 🧭",
+"z": [
+"navi"
+],
+"s": [
+"wie komme ich dahin",
+"wie komme ich dort hin",
+"wie komme ich da hin",
+"wo ist das",
+"wo geht das",
+"wie komm ich dahin",
+"wie komm ich dorthin",
+"wie finde ich das"
 ]
 },
 {
@@ -4024,6 +4073,13 @@
 "a": "Alle 3 Tagesaufgaben an einem Tag schaffen, deinen Muschelpass anschauen, mich etwas fragen, am 2. Tag wiederkommen. Dafür gibts ein Namensschild und 10 Taler! 🌟",
 "z": [
 "start"
+],
+"s": [
+"was muss ich beim start machen",
+"wie bekomme ich start 4 von 4",
+"wo ist der start knopf hin",
+"warum ist der start knopf weg",
+"was fehlt mir beim start"
 ]
 },
 {
