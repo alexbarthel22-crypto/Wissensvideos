@@ -489,7 +489,7 @@
 {
 "f": "Verrätst du mir geheime Erfolge?",
 "k": "geheime geheim versteckte geheimnis geheimer verraten spoiler lösung",
-"a": "Die bleiben geheim, selbst entdecken macht viel mehr Spaß! 🤫 Halt die Augen offen, zum Beispiel nachts oder an Orten, wo du noch nie warst. Tipps zu normalen Erfolgen geb ich dir gern!",
+"a": "Die bleiben geheim, selbst entdecken macht viel mehr Spaß! 🤫 Halt die Augen offen, zum Beispiel nachts oder an Orten, wo du noch nie warst. Im TikTok-LIVE von @muscheltal gibt es auch Hinweise. 🔴 Tipps zu normalen Erfolgen geb ich dir gern!",
 "z": [
 "erf"
 ]
@@ -3969,6 +3969,20 @@
 "wo ist die krake",
 "wo ist der oktopus",
 "wo ist der tintenfisch"
+]
+},
+{
+"f": "Gibt es im LIVE Hinweise?",
+"k": "live stream livestream hinweise tipps lösung erfolge geheime",
+"a": "Ja! 🔴 Im TikTok-LIVE von @muscheltal gibt es auch Hinweise zu Erfolgen. Folge und schalte die Glocke an, dann verpasst du keins. 🔔",
+"z": [
+"tt"
+],
+"s": [
+"wo bekomme ich hinweise für erfolge",
+"wo gibt es hinweise zu erfolgen",
+"gibt es hinweise im livestream",
+"gibt es im livestream tipps"
 ]
 },
 {
