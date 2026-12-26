@@ -4506,13 +4506,8 @@
 "warum hab ich keine hütte",
 "meine hütte ist nicht da",
 "ich bin nicht auf der karte",
-"ich finde mein haus nicht",
-"ich finde meine hütte nicht",
 "ich hab gestern gefolgt und bin nicht da",
-"ich folge seit gestern",
-"wieso ist meine hütte weg",
-"wiso ist meine hütte weg",
-"meine hütte ist weg"
+"ich folge seit gestern"
 ]
 },
 {
@@ -10821,10 +10816,18 @@
 },
 {
 "f": "Ich finde meine Hütte nicht",
-"k": "finde hütte nicht wo meine verlaufen",
-"a": "Ich bring dich hin! Und falls du gerade erst eingezogen bist: Am nächsten Morgen steht sie. 🏠",
+"k": "finde hütte nicht wo meine verlaufen weg verschwunden",
+"a": "Die finden wir! 🔍 Tipp oben auf der Karte deinen genauen Namen ein und wähl ihn aus, dann siehst du deine Hütte.\n\nDein Name kommt nicht? Dann folge @muscheltal auf TikTok oder Instagram, am nächsten Morgen steht sie. 🏠 Folgst du schon länger, schreib kurz hin, dann schauen wir nach.",
 "z": [
-"hut"
+"tt"
+],
+"s": [
+"ich finde mein haus nicht",
+"wieso ist meine hütte weg",
+"wiso ist meine hütte weg",
+"meine hütte ist weg",
+"ich sehe meine hütte nicht",
+"meine hütte ist verschwunden"
 ]
 },
 {
