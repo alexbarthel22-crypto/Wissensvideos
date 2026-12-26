@@ -1,7 +1,7 @@
 {
- "stand": "26. Dezember 2026, 13:25 Uhr",
+ "stand": "26. Dezember 2026, 13:31 Uhr",
  "tag": 6,
- "einwohner": 1236,
+ "einwohner": 1237,
  "muscheln": 0,
  "aemter": [
   [
@@ -8692,6 +8692,13 @@
   {
    "nr": 1236,
    "name": "@malik_sctzzz",
+   "insel": "Kokos-Küste",
+   "seit": "26.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1237,
+   "name": "@argiro4122013",
    "insel": "Kokos-Küste",
    "seit": "26.12.2026",
    "markierung": ""
