@@ -1228,6 +1228,8 @@ def baue(rows, out):
     web["wohnorte"] = {k: o for k, o in (web.get("wohnorte") or {}).items() if k.lower().lstrip("@") not in weg}
     _ez = json.load(open(os.path.join(HIER, "daten", "einzug.json"), encoding="utf-8"))
     web["jobs_offen"] = sorted(offene_stellen(insel))  # Job-Schilder auf dem Gelände
+    # 26.12.: Ideen-Tafeln vor den Gebäuden (insel.json "ideen": Ort -> Name(n); immer der echte Username). Zieht die Person aus, verschwindet die Tafel; bei zwei Namen bleibt nur, wer noch da ist.
+    web["ideen"] = {o: w for o, v in (insel.get("ideen") or {}).items() if (w := [n for n in (v if isinstance(v, list) else [v]) if n and n.lower().lstrip("@") in _da])}
     web.pop("stellen_soll", None)
     _jp = open(VORLAGE, encoding="utf-8").read().split("const JOBP={", 1)[1].split("};", 1)[0]
     for o in web["jobs_offen"]:
