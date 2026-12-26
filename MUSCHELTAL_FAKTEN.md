@@ -1673,3 +1673,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.:** Knopf-Erklärungen dezent (dunkle kleine Schilder ohne Rahmen), nur „Tippe hier zum Erkunden“ leuchtet goldgelb samt Knopf. „Dein Start“ und „Deine Figur“ passen immer ganz ins Bild (`pgPass`). LIVE-Anzeige weicht dem Logo aus (`livePass`). Wechsel zu männlich legt lange gekaufte Frisuren ab (bleiben im Inventar).
 - **26.12.:** Knopf-Erklärungen: dunkel mit goldenem Rand und leichtem Schein. Wer die Figur nachzeichnet (z. B. `lblHit`), muss danach `signOver` aufrufen, sonst steht sie vor dem Gebäude-Schild.
 - **26.12.:** Frisch verknüpft und noch nie erkundet: Tipp irgendwo auf die Karte startet das Erkunden mit den Erklärungen (`erstTipp`), danach reagiert die Karte normal.
+- **26.12.: marie.lena1004** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
