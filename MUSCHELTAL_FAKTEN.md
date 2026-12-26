@@ -1653,3 +1653,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.:** Im Login-Bonus ist der heutige Tag grün mit großem Haken; im verschlossenen Paket steht der Satz immer in einer Zeile.
 - **26.12.: _luo_xiao_hei_** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.:** Figur fest als Frau oder Mann: `GFEST` in `vorlage.html` (ganzer Name → 'f'/'m'), z. B. _luo_xiao_hei_ als Frau; feste Start-Frisur dazu in `GFRI` (lange Haare). Gekaufte Frisuren gehen vor.
+- **26.12. (Alex):** Knöpfe an Gebäuden (Shops, Spiele, Fähre, Fernrohr …) erscheinen nur für verknüpfte Bewohner mit der eigenen Figur; während der Knopf-Erklärungen für niemanden.
