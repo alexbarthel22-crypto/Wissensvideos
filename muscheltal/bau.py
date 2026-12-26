@@ -1339,6 +1339,8 @@ def baue(rows, out):
                        "sticker": {k: i + " " + t for k, i, t in re.findall(r"\['(\w+)','([^']+)','([^']+)'", sb)},
                        "fisch": {k: i + " " + t for k, i, t in re.findall(r"\['(\w+)','([^']+)','([^']+)',\d", fb)},
                        "insel": {**{str(i): x["name"] for i, x in enumerate(json.load(open(os.path.join(HIER, "daten", "insel.json"), encoding="utf-8"))["inseln"])}, "97": "Weltenbaum", "98": "Winter-Herz", "99": "Sunken Pearl"}}
+                ij = json.load(open(os.path.join(HIER, "daten", "insel.json"), encoding="utf-8"))  # Spenden-Ziel „0_2_-1“ → Bauprojekt; fertige Gebäude mit dabei
+                nm3["bau"] = {re.sub("[:,]", "_", g["key"]): g.get("emoji", "") + " " + g["name"] for g in ij.get("gebaeude", []) + ij.get("baustellen", [])}
                 txt = txt.replace("/*NEUN*/{}", json.dumps(nm3, ensure_ascii=False))
             if datei == "erfolge.html":  # Erfolgs-Artworks statt Emojis
                 from erfolg_art import A as ERFART
