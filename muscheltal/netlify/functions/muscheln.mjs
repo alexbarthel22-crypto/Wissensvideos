@@ -775,6 +775,13 @@ function erfAnzahl(n, bKeys, eKeys) {
   for (const k of eKeys) dazu(k.split("/")[2]);
   return S.size;
 }
+// 27.12.: Pfeile in der Erfolge-Rangliste – Stand zu Beginn des gestrigen Tages (wie bei den Talern), aus den Zeitpunkten der Erfolge gerechnet
+const tagBeginn = d => { let t = Date.parse(d + "T00:00:00Z") - 2 * 36e5; if (berlinTag(t) !== d) t += 36e5; return t; };
+function erfVorher(n, bKeys, eKeys, bis) {
+  const TS = {}; for (const k of eKeys) { const [, , K, ts] = k.split("/"), t = Number(ts) || 0; if (TS[K] == null || t < TS[K]) TS[K] = t; }
+  const alt = id => TS[id] == null || TS[id] < bis;
+  return erfAnzahl(n, bKeys.filter(k => { const t = k.split("/"); return t[2] !== "erf" || alt(t[3]); }), eKeys.filter(k => alt(k.split("/")[2])));
+}
 // 📡 23.12.: laufende Werte aller verknüpften Namen (x/werte): {name: [erspielte Taler, Erfolge]}. Neu gerechnet werden nur Namen mit
 // einer Marke (lib/bewegung.mjs); alle 30 Min. und bei Tageswechsel wird zur Sicherheit komplett neu gezählt.
 const WERTE_FRISCH = 8000, WERTE_VOLL = 30 * 60000, MARKE_ALT = 3 * 60000;
@@ -784,12 +791,12 @@ async function werteNeu(store) {
   let C = null; try { C = JSON.parse((await store.get("x/werte")) || "null"); } catch (e) {}
   if (C && C.v === 1 && C.tag === heute && jetzt - C.t < WERTE_FRISCH) return C;
   const es = getStore({ name: "erfolge", consistency: "strong" }), marken = (await liste(store, "x/bew/")).map(k => { const [, , ts, n, f] = k.split("/"); return { k, ts: Number(ts) || 0, n, f: f === "1" }; });
-  if (!C || C.v !== 1 || C.tag !== heute || jetzt - C.voll > WERTE_VOLL) {
+  if (!C || C.v !== 1 || C.tag !== heute || !C.vorE || jetzt - C.voll > WERTE_VOLL) {
     const [cL, bL, eL, vor, hat] = await Promise.all([liste(store, "c/"), liste(store, "b/"), liste(es, "e/"), store.get("r/" + gestern(heute)), store.get("r/" + heute)]);
-    const W = {}, B = {}, E = {};
+    const W = {}, B = {}, E = {}, V = {}, bis = tagBeginn(gestern(heute));
     for (const k of bL) { const n = k.split("/")[1]; (B[n] = B[n] || []).push(k); } for (const k of eL) { const n = k.split("/")[1]; (E[n] = E[n] || []).push(k); }
-    for (const c of cL) { const n = c.slice(2); if (n !== "test.muschel" && BEWOHNER.has(n)) W[n] = [verdient(B[n] || []), erfAnzahl(n, B[n] || [], E[n] || [])]; }
-    C = { v: 1, tag: heute, voll: jetzt, w: W, vor: JSON.parse(vor || "null") };
+    for (const c of cL) { const n = c.slice(2); if (n !== "test.muschel" && BEWOHNER.has(n)) W[n] = [verdient(B[n] || []), erfAnzahl(n, B[n] || [], E[n] || [])]; if (W[n]) V[n] = [0, erfVorher(n, B[n] || [], E[n] || [], bis)]; }
+    C = { v: 1, tag: heute, voll: jetzt, w: W, vor: JSON.parse(vor || "null"), vorE: reihe(V, 1).slice(0, 100).map(x => x[0]) };
     if (!hat) await store.set("r/" + heute, JSON.stringify(reihe(W, 0).slice(0, 50).map(x => x[0])));
   } else {
     const namen = [...new Set(marken.map(m => m.n))].filter(n => n !== "_spiel" && n !== "test.muschel" && BEWOHNER.has(n));
@@ -825,7 +832,7 @@ async function liveStand(store) {
   const [C, kasse, lr] = await Promise.all([werte(store), kasseStand().catch(() => null), store.get("liverang")]), m = reihe(C.w, 0), e = reihe(C.w, 1);
   let lrt = 0; try { lrt = JSON.parse(lr || "null").ts || 0; } catch (x) {}
   return { ok: true, t: C.t, bew: C.bew || [], kasse, lr: lrt, sp: C.sp, einwohner: BEWOHNER.size, beansprucht: Object.keys(C.w).length,
-    m: { top: talerTop(m, C.vor), w: m.map(x => x[1]) }, e: { top: e.slice(0, 20).map(([n, v]) => ({ n: "@" + n, stand: v })), w: e.map(x => x[1]) } };
+    m: { top: talerTop(m, C.vor), w: m.map(x => x[1]) }, e: { top: talerTop(e, C.vorE), w: e.map(x => x[1]) } };
 }
 // Freunde einladen: Klick auf den Einladungslink wird mit Zeitpunkt beim Server vermerkt (Token). Beim Beanspruchen zählt
 // die Einladung nur, wenn der Neue erst NACH dem Klick eingezogen ist, nicht sich selbst einlädt und noch nie gezählt wurde.
@@ -972,8 +979,8 @@ const antwort = async (req) => {
   if (req.method === "GET" && url.searchParams.get("hof")) return json(await hofStand(store));
   if (req.method === "GET" && url.searchParams.get("live")) return new Response(JSON.stringify(await liveStand(store)), { headers: { "content-type": "application/json", "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, durable, s-maxage=10, stale-while-revalidate=20" } });// 📡
   if (req.method === "GET" && url.searchParams.get("erftop")) {
-    const order = await erfDaten(store), me = (url.searchParams.get("name") || "").trim().toLowerCase().replace(/^@/, "");
-    const top = order.slice(0, 20).map(([n, v]) => ({ n: "@" + n, stand: v }));
+    const order = await erfDaten(store), vorE = (await werte(store)).vorE, me = (url.searchParams.get("name") || "").trim().toLowerCase().replace(/^@/, "");
+    const top = talerTop(order, vorE);
     let platz = null, stand = null; if (me) { const i = order.findIndex(x => x[0] === me); if (i >= 0) { platz = i + 1; stand = order[i][1]; } }
     return json({ top, platz, stand, bis10: platz && platz > 20 && top[19] ? top[19].stand - stand + 1 : null, anzahl: order.length });
   }
