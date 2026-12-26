@@ -1757,7 +1757,7 @@
 {
 "f": "Wer hat das Spiel gemacht?",
 "k": "gemacht entwickler erfinder programmiert gehört macher erstellt schöpfer",
-"a": "Die Leute hinter @muscheltal. Ich war für die Mandarinen zuständig.",
+"a": "Dahinter steckt nur eine Person, ich glaube, er heißt Alex! 🤔 Ich bilde mir ein, ich hab ihn mal auf Sunken Pearl gesehen, aber nur von ganz weit weg. Ich selbst war für die Mandarinen zuständig.",
 "s": [
 "wer steckt dahinter",
 "wie heißt der entwickler",
@@ -6788,7 +6788,7 @@
 {
 "f": "Wer steckt hinter Muschel-Tal?",
 "k": "steckt hinter betreiber macher gründer alex erfinder entwickler",
-"a": "Der Account @muscheltal, mit ganz viel Herz! 🤍 Schreib gern mal hin.",
+"a": "Ich glaube, dahinter steckt ein Alex. 👀 Auf Sunken Pearl stand mal jemand ganz weit hinten, das war er bestimmt! Oder eine Palme. Schreiben kannst du ihm über @muscheltal auf TikTok oder Instagram. 🤍",
 "z": [
 "tt"
 ],
@@ -6796,8 +6796,28 @@
 "wem gehört muscheltal",
 "wer betreibt muscheltal",
 "wer ist alex",
-"wer hat muscheltal erfunden"
+"wer hat muscheltal erfunden",
+"wie heißt der macher",
+"wie heißt der betreiber",
+"wer macht muscheltal",
+"wer steckt hinter dem spiel",
+"wer ist der besitzer",
+"wer ist muscheltal",
+"wer steckt hinter dem account"
 ]
+},
+{
+"f": "Hast du Alex schon mal gesehen?",
+"k": "alex gesehen getroffen wirklich echt",
+"a": "Ich bilds mir zumindest ein! 👀 Auf Sunken Pearl, von ganz weit weg. Ich hab gewunken, er war dann aber schon verschwunden.",
+"s": [
+"kennst du alex",
+"hast du alex gesehen",
+"hast du den macher gesehen",
+"kennst du den entwickler",
+"hast du alex getroffen"
+],
+"n": 1
 },
 {
 "f": "Was ist die Berufe-Seite?",
