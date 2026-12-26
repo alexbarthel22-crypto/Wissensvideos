@@ -1,0 +1,64 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Kokos-Alarm",
+ "notes": "26.12.: Neufassung von „Kommentier HÜTTE“ mit Kokos-Hütten, roter Alarm-Rahmen. Ein Ziel: folgen und einziehen. Höchstens 20 s.",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.567,
+   "lines": [
+    {
+     "id": "S9",
+     "text": "ALARM!"
+    },
+    {
+     "id": "A1",
+     "text": "Da fällt DEIN HAUS vom HIMMEL!"
+    },
+    {
+     "id": "A2",
+     "text": "Eine Kokosnuss mit TÜR! Und mit DEINEM Namen dran!"
+    },
+    {
+     "id": "B1",
+     "text": "Jeden Tag ziehen hier neue Leute ein!"
+    },
+    {
+     "id": "C1",
+     "text": "Du willst auch eine? Dann FOLG mir!"
+    },
+    {
+     "id": "C2",
+     "text": "Heute Nacht wird gebaut"
+    },
+    {
+     "id": "C3",
+     "text": "und morgen früh steht deine Hütte!"
+    },
+    {
+     "id": "D1",
+     "text": "Also FOLG mir und zieh EIN!"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}
