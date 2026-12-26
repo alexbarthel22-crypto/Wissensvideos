@@ -1664,3 +1664,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Konfetti flüssig:** Web-Animationen statt Canvas (`konfetti()`), 110 Stück; hinter offenem Fenster ruht die Karte solange (`KONFBIS`).
 - **26.12.: Statistik „Spieler: zuletzt aktiv und neu“:** Umschalter; „Zuletzt aktiv“ (`?neueste=aktiv`) aus `x/hier`, `x/zul/<Tag>/<Name>` (Zeitpunkt des Verlassens, älter als gestern wird gelöscht) und Tagesbonus-Uhrzeit. Vorher standen dort nur zuletzt verknüpfte Namen.
 - **26.12.: Fenster nach dem Verknüpfen:** `okBild` zeichnet die eigene Figur winkend vor der eigenen Hütte (Strand, Sonnenuntergang), Name als Schild mit Haken, „Willkommen zu Hause!“.
+- **26.12.:** Hinweis „👇 Tippe hier zum Erkunden!“ über dem Erkunden-Knopf bleibt (beim Scrollen, auch beim nächsten Besuch), bis man das erste Mal erkundet (`mt-coach-k` wird erst in `walkStart` gesetzt).
