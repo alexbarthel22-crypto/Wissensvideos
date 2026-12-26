@@ -303,6 +303,8 @@ async function forschDazu(store, nm, heute, p, q) {
   } catch (e) {}
   return Math.max(0, add);
 }
+// 26.12. (Alex): zweite Änderung des Figuren-Geschlechts auf Anfrage von Hand: { "name": "f" | "m" | "d" }
+const FIG_HAND = {};
 let FORSCHC = { t: 0, d: null }; const FPDAY = new Map();// abgeschlossene Tage ändern sich nie
 // 🎯 10.12.: Gemeinsame Ziele/Events aller Bewohner (insel.json → wochenziele).
 // Mit „start“ (YYYY-MM-DDTHH:MM, Berliner Zeit) ist es ein einmaliges Event über „tage“ Tage; start = null → startet erst mit dem Spielstart (noch gesperrt).
@@ -1010,7 +1012,7 @@ const antwort = async (req) => {
     if (!(h >= 0) || h < hJ - 1 || h > hJ || jetzt < regattaStart(h) + 82) return new Response(JSON.stringify({ w: null }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
     return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: JSON.parse((await store.get("x/figuren")) || "{}"), _opt: await optikAlt(store), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: { ...JSON.parse((await store.get("x/figuren")) || "{}"), ...FIG_HAND }, _opt: await optikAlt(store), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("jobruhe")) {
     // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (gezählt ab Spielstart 20.12. 15 Uhr bzw. Einzug) – Hinweis für Alex bei
     // jedem Update und jeder Followerliste. Nie Verknüpfte zählen als nicht eingeloggt (4. Wert = verknüpft 1/0).
@@ -2125,7 +2127,7 @@ const antwort = async (req) => {
     return json({ ok: true, alt: alt && alt !== neu ? alt : null });
   }
   if (act === "figur") {// 26.12.: Geschlecht der Figur, genau 1× änderbar
-    const g = d.g === "f" ? "f" : d.g === "m" ? "m" : ""; if (!g) return json({ ok: false, grund: "wert" });
+    const g = ["f", "m", "d"].includes(d.g) ? d.g : ""; if (!g) return json({ ok: false, grund: "wert" });
     const k1 = "x/figur/" + nm, schon = await store.get(k1); if (schon && schon !== g) return json({ ok: false, grund: "schon", g: schon });
     if (!schon) await store.set(k1, g);
     for (let v = 0; v < 4; v++) {// wie bei der Hautfarbe: nach dem Schreiben prüfen

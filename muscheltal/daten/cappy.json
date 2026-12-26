@@ -3015,8 +3015,43 @@
 },
 {
 "f": "Kann ich mein Geschlecht ändern?",
-"k": "geschlecht mann frau junge mädchen figur weiblich männlich",
-"a": "Ja, aber nur 1×! Muschelpass auf, aufs Bild mit dem Stift tippen, auswählen, bestätigen. Kostet nichts. Haare und Klamotten kann jeder tragen, wie er mag. 🧡",
+"k": "geschlecht mann frau junge mädchen figur weiblich männlich divers",
+"a": "Ja, 1× selbst: Muschelpass auf, aufs Bild mit dem Stift tippen, weiblich, männlich oder divers auswählen, bestätigen. Kostet nichts. Willst du es später nochmal ändern, schreib @muscheltal auf TikTok oder an Muscheltal@gmail.com. 🧡",
+"z": [
+"haut"
+],
+"s": [
+"kann ich divers sein",
+"gibt es divers",
+"ich bin divers",
+"ich bin nichtbinär",
+"geschlecht nochmal ändern",
+"geschlecht zweites mal ändern",
+"ich bin ein junge kein mädchen",
+"ich bin ein mädchen kein junge",
+"meine figur ist falsch"
+],
+"n": 1
+},
+{
+"f": "Bekomme ich zwei Hütten, wenn ich auf TikTok und Instagram folge?",
+"k": "beiden beides zwei hütten accounts konten doppelt instagram tiktok",
+"a": "Nein, du bekommst immer nur eine Hütte und ein Spielkonto, und zwar mit deinem TikTok-Namen. 🏠 Heißt du auf Instagram ganz anders und siehst zwei Hütten? Dann schreib kurz @muscheltal.",
+"z": [
+"tt"
+],
+"s": [
+"ich folge auf beiden",
+"ich folge auf tiktok und instagram",
+"kriege ich zwei accounts",
+"habe ich zwei hütten",
+"bekomme ich zwei hütten"
+]
+},
+{
+"f": "Woher kommt das Geschlecht meiner Figur?",
+"k": "geschlecht figur woher automatisch name warum",
+"a": "Steckt in deinem Namen ein Vorname, wird es automatisch danach ausgewählt. Passt nicht? Im Muschelpass kannst du es 1× selbst ändern: weiblich, männlich oder divers. 🧡",
 "z": [
 "haut"
 ],
@@ -3025,11 +3060,9 @@
 "wieso bin ich ein mann",
 "warum bin ich weiblich",
 "warum bin ich männlich",
-"ich bin ein junge kein mädchen",
-"ich bin ein mädchen kein junge",
-"meine figur ist falsch"
-],
-"n": 1
+"warum ist meine figur ein mädchen",
+"warum ist meine figur ein junge"
+]
 },
 {
 "f": "Was kostet ein Moped?",
