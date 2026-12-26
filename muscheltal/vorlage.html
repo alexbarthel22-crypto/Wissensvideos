@@ -9455,7 +9455,9 @@ function zeigeErfolge(p,k){const own=typeof mkOwn==='function'&&mkOwn(p),q=[own?
 const zuMeinenErfolgen=p=>{$('pg').hidden=true;zeigeErfolge(p);};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-erf]');if(!a)return;e.preventDefault();const p=byName.get(a.dataset.erf.toLowerCase());if(p)zeigeErfolge(p,a.dataset.ek);});
 // ---------- Selbst durch Muschel-Tal laufen (zu Fuß oder mit dem Moped, 4× so schnell) ----------
-const WK={on:false,x:0,y:0,dir:1,vert:false,front:true,moving:false,mode:'walk',me:null,L:null,keys:new Set(),pt:null,last:0};
+/* 26.12.: Blickrichtung liegt in einem Zahlen-Feld statt in festen Startwerten. Video von @buddiesmum91 (Samsung-Browser): die Figur schaute beim Fahren und Laufen immer nach rechts – genau die Werte, die nur walkTick ändert, blieben auf dem Startwert stehen (vermutlich hält der Browser nie geänderte Startwerte für unveränderlich). Nicht zurückbauen. */
+const WKR=new Int8Array([1,0,1]);
+const WK={on:false,x:0,y:0,get dir(){return WKR[0];},set dir(v){WKR[0]=v;},get vert(){return WKR[1]===1;},set vert(v){WKR[1]=v?1:0;},get front(){return WKR[2]===1;},set front(v){WKR[2]=v?1:0;},moving:false,mode:'walk',me:null,L:null,keys:new Set(),pt:null,last:0};
 function inRect(x,y,a,b,c,d){return x>=a&&x<=b&&y>=c&&y<=d;}
 // Hindernisse (Gegenstände) als Kreise in Weltkoordinaten – beim Erkunden kann man nicht hindurchlaufen
 // Zeitbudget je Bild für neue Wegberechnungen (Rest folgt in den nächsten Bildern – verhindert Ruckler)
