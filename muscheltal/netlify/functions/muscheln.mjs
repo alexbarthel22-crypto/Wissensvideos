@@ -945,7 +945,7 @@ const antwort = async (req) => {
   if (req.method === "GET" && url.searchParams.get("wochenziele")) { const S = await wzStand(store); return jsonCdn({ ok: true, ziele: wzListe(S) }); }
   if (req.method === "GET" && url.searchParams.get("forschung")) { const F = await forschStand(store, tag()); return jsonCdn({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX }); }
   if (req.method === "GET" && url.searchParams.get("duell")) { const id = String(url.searchParams.get("duell")).replace(/[^a-z0-9]/g, "").slice(0, 12); return json(await duellInfo(store, id)); }
-  if (req.method === "GET" && url.searchParams.get("spielrang")) { try { await spPreise(store); } catch (e) {} { const [R, T] = await Promise.all([spRang(store, null), spTagStand(store, null)]); return json({ ...R, schwer: T }); } }
+  if (req.method === "GET" && url.searchParams.get("spielrang")) { { const [R, T] = await Promise.all([spRang(store, null), spTagStand(store, null), spPreise(store).catch(() => {})]); return json({ ...R, schwer: T }); } }
   if (req.method === "GET" && url.searchParams.get("hof")) return json(await hofStand(store));
   if (req.method === "GET" && url.searchParams.get("live")) return new Response(JSON.stringify(await liveStand(store)), { headers: { "content-type": "application/json", "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, durable, s-maxage=10, stale-while-revalidate=20" } });// 📡
   if (req.method === "GET" && url.searchParams.get("erftop")) {
@@ -1629,7 +1629,7 @@ const antwort = async (req) => {
     const neu = n + 1 >= 5 && (await erfGib("STURM")) ? ["STURM"] : [], B = await buch(store, nm);
     return json({ ok: true, art, betrag, fund, neu, stand: B.reduce((s, e) => s + e.a, 0), fische: fund ? (await liste(store, "x/fisch/" + nm + "/")).map(q => q.split("/")[3]) : undefined });
   }
-  if (act === "spielRang") { try { await spPreise(store); } catch (e) {} { const [R, T] = await Promise.all([spRang(store, nm), spTagStand(store, nm)]); return json({ ...R, schwer: T }); } }
+  if (act === "spielRang") { /* 26.12.: gleichzeitig statt nacheinander – die Preise betreffen nur abgeschlossene Wochen */ { const [R, T] = await Promise.all([spRang(store, nm), spTagStand(store, nm), spPreise(store).catch(() => {})]); return json({ ...R, schwer: T }); } }
   if (act === "duellNeu") {
     let L = null; try { L = JSON.parse((await store.get("x/spielletzt/" + nm)) || "null"); } catch (e) {}
     if (!L || Date.now() - L.t > 30 * 60000) return json({ ok: false, grund: "lauf" });
