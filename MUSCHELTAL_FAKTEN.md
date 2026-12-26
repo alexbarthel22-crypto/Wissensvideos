@@ -1627,3 +1627,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: miriamm.296** arbeitet im Team vom KOK(O)S.
 - **26.12.: Job-Schilder und Ideen-Tafeln sperren nichts mehr (Alex: „sollen niemals zuvor begehbare Fläche blockieren“)** – alle 24 Job-Plätze (`JOBP`) und 6 Tafel-Plätze (`IDEEP`) stehen auf Zaun, Wand, Möbeln oder Stegkante, wo man ohnehin nie laufen konnte; aus `schildSperre` entfernt. Neue Plätze immer so wählen: Fußlinie über die ganze Breite `canWalk`=false und keine Überschneidung mit anderen Schildern.
 - **26.12.: lucanagel27** zieht ein (von Alex gemeldet).
+- **26.12.: mia_carolina8, jamieliam05** ziehen von Instagram ein (von Alex gemeldet, in `instagram.json` eingetragen).
