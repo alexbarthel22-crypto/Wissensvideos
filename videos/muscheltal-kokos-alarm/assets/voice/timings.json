@@ -1,0 +1,391 @@
+{
+ "lines": [
+  {
+   "id": "S9",
+   "start": 0,
+   "end": 0.7,
+   "text": "ALARM!",
+   "words": [
+    {
+     "display": "ALARM!",
+     "text": "ALARM!",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.7
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "start": 1.15,
+   "end": 3.46,
+   "text": "Da fällt DEIN HAUS vom HIMMEL!",
+   "words": [
+    {
+     "display": "Da",
+     "text": "Da",
+     "group": 0,
+     "start": 1.15,
+     "end": 1.31
+    },
+    {
+     "display": "fällt",
+     "text": "fällt",
+     "group": 0,
+     "start": 1.31,
+     "end": 1.63
+    },
+    {
+     "display": "DEIN",
+     "text": "DEIN",
+     "group": 0,
+     "start": 1.63,
+     "end": 2.29
+    },
+    {
+     "display": "HAUS",
+     "text": "HAUS",
+     "group": 0,
+     "start": 2.29,
+     "end": 2.77
+    },
+    {
+     "display": "vom",
+     "text": "vom",
+     "group": 0,
+     "start": 2.77,
+     "end": 2.97
+    },
+    {
+     "display": "HIMMEL!",
+     "text": "HIMMEL!",
+     "group": 0,
+     "start": 2.97,
+     "end": 3.46
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "start": 3.91,
+   "end": 7.42,
+   "text": "Eine Kokosnuss mit TÜR! Und mit DEINEM Namen dran!",
+   "words": [
+    {
+     "display": "Eine",
+     "text": "Eine",
+     "group": 0,
+     "start": 3.91,
+     "end": 4.11
+    },
+    {
+     "display": "Kokosnuss",
+     "text": "Kokosnuss",
+     "group": 0,
+     "start": 4.11,
+     "end": 4.71
+    },
+    {
+     "display": "mit",
+     "text": "mit",
+     "group": 0,
+     "start": 4.71,
+     "end": 4.87
+    },
+    {
+     "display": "TÜR!",
+     "text": "TÜR!",
+     "group": 0,
+     "start": 4.87,
+     "end": 5.67
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 5.67,
+     "end": 5.97
+    },
+    {
+     "display": "mit",
+     "text": "mit",
+     "group": 0,
+     "start": 5.97,
+     "end": 6.19
+    },
+    {
+     "display": "DEINEM",
+     "text": "DEINEM",
+     "group": 0,
+     "start": 6.19,
+     "end": 6.65
+    },
+    {
+     "display": "Namen",
+     "text": "Namen",
+     "group": 0,
+     "start": 6.65,
+     "end": 6.97
+    },
+    {
+     "display": "dran!",
+     "text": "dran!",
+     "group": 0,
+     "start": 6.97,
+     "end": 7.42
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "start": 7.54,
+   "end": 9.33,
+   "text": "Jeden Tag ziehen hier neue Leute ein!",
+   "words": [
+    {
+     "display": "Jeden",
+     "text": "Jeden",
+     "group": 0,
+     "start": 7.54,
+     "end": 7.82
+    },
+    {
+     "display": "Tag",
+     "text": "Tag",
+     "group": 0,
+     "start": 7.82,
+     "end": 8.08
+    },
+    {
+     "display": "ziehen",
+     "text": "ziehen",
+     "group": 0,
+     "start": 8.08,
+     "end": 8.28
+    },
+    {
+     "display": "hier",
+     "text": "hier",
+     "group": 0,
+     "start": 8.28,
+     "end": 8.46
+    },
+    {
+     "display": "neue",
+     "text": "neue",
+     "group": 0,
+     "start": 8.46,
+     "end": 8.66
+    },
+    {
+     "display": "Leute",
+     "text": "Leute",
+     "group": 0,
+     "start": 8.66,
+     "end": 8.96
+    },
+    {
+     "display": "ein!",
+     "text": "ein!",
+     "group": 0,
+     "start": 8.96,
+     "end": 9.33
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "start": 9.48,
+   "end": 11.55,
+   "text": "Du willst auch eine? Dann FOLG mir!",
+   "words": [
+    {
+     "display": "Du",
+     "text": "Du",
+     "group": 0,
+     "start": 9.48,
+     "end": 9.58
+    },
+    {
+     "display": "willst",
+     "text": "willst",
+     "group": 0,
+     "start": 9.58,
+     "end": 9.72
+    },
+    {
+     "display": "auch",
+     "text": "auch",
+     "group": 0,
+     "start": 9.72,
+     "end": 9.96
+    },
+    {
+     "display": "eine?",
+     "text": "eine?",
+     "group": 0,
+     "start": 9.96,
+     "end": 10.56
+    },
+    {
+     "display": "Dann",
+     "text": "Dann",
+     "group": 0,
+     "start": 10.56,
+     "end": 10.76
+    },
+    {
+     "display": "FOLG",
+     "text": "FOLG",
+     "group": 0,
+     "start": 10.76,
+     "end": 11.2
+    },
+    {
+     "display": "mir!",
+     "text": "mir!",
+     "group": 0,
+     "start": 11.2,
+     "end": 11.55
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "start": 11.9,
+   "end": 13.44,
+   "text": "Heute Nacht wird gebaut",
+   "words": [
+    {
+     "display": "Heute",
+     "text": "Heute",
+     "group": 0,
+     "start": 11.9,
+     "end": 12.18
+    },
+    {
+     "display": "Nacht",
+     "text": "Nacht",
+     "group": 0,
+     "start": 12.18,
+     "end": 12.44
+    },
+    {
+     "display": "wird",
+     "text": "wird",
+     "group": 0,
+     "start": 12.44,
+     "end": 12.72
+    },
+    {
+     "display": "gebaut",
+     "text": "gebaut",
+     "group": 0,
+     "start": 12.72,
+     "end": 13.44
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "start": 13.52,
+   "end": 15.88,
+   "text": "und morgen früh steht deine Hütte!",
+   "words": [
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 13.52,
+     "end": 13.68
+    },
+    {
+     "display": "morgen",
+     "text": "morgen",
+     "group": 0,
+     "start": 13.68,
+     "end": 14.08
+    },
+    {
+     "display": "früh",
+     "text": "früh",
+     "group": 0,
+     "start": 14.08,
+     "end": 14.44
+    },
+    {
+     "display": "steht",
+     "text": "steht",
+     "group": 0,
+     "start": 14.44,
+     "end": 14.82
+    },
+    {
+     "display": "deine",
+     "text": "deine",
+     "group": 0,
+     "start": 14.82,
+     "end": 15.28
+    },
+    {
+     "display": "Hütte!",
+     "text": "Hütte!",
+     "group": 0,
+     "start": 15.28,
+     "end": 15.88
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "start": 16.08,
+   "end": 18.35,
+   "text": "Also FOLG mir und zieh EIN!",
+   "words": [
+    {
+     "display": "Also",
+     "text": "Also",
+     "group": 0,
+     "start": 16.08,
+     "end": 16.3
+    },
+    {
+     "display": "FOLG",
+     "text": "FOLG",
+     "group": 0,
+     "start": 16.3,
+     "end": 16.88
+    },
+    {
+     "display": "mir",
+     "text": "mir",
+     "group": 0,
+     "start": 16.88,
+     "end": 17.04
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 17.04,
+     "end": 17.42
+    },
+    {
+     "display": "zieh",
+     "text": "zieh",
+     "group": 0,
+     "start": 17.42,
+     "end": 18.16
+    },
+    {
+     "display": "EIN!",
+     "text": "EIN!",
+     "group": 0,
+     "start": 18.16,
+     "end": 18.35
+    }
+   ]
+  }
+ ],
+ "duration": 18.916666666666668
+}
