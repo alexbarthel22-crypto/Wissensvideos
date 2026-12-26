@@ -799,7 +799,7 @@
 {
 "f": "Wie ändere ich meine Hautfarbe?",
 "k": "hautfarbe haut hautton farbe",
-"a": "Muschelpass auf, aufs Bild mit dem Stift tippen. Kostet nichts.",
+"a": "Muschelpass auf, aufs Bild mit dem Stift tippen, Farbe wählen, bestätigen. Kostet nichts. Haare und Outfit gibts in den Läden auf den Inseln.",
 "z": [
 "haut"
 ],
@@ -4003,8 +4003,8 @@
 },
 {
 "f": "Was ist der Starter-Pfad?",
-"k": "starter pfad start 0/5 fünf schritte",
-"a": "Fisch fangen, Minispiel spielen, Aufgabe schaffen, mich etwas fragen, am 2. Tag wiederkommen. Dafür gibts ein Namensschild und 10 Taler! 🌟",
+"k": "starter pfad start 0/4 vier schritte",
+"a": "Alle 3 Tagesaufgaben an einem Tag schaffen, deinen Muschelpass anschauen, mich etwas fragen, am 2. Tag wiederkommen. Dafür gibts ein Namensschild und 10 Taler! 🌟",
 "z": [
 "start"
 ]
@@ -9844,17 +9844,6 @@
 ],
 "s": [
 "was ist neues tragen"
-]
-},
-{
-"f": "Was heißt „Wie bisher (Zufall)“ bei der Hautfarbe?",
-"k": "bisher zufall hautfarbe würfel",
-"a": "Dann nimmst du die Hautfarbe, die du am Anfang bekommen hast. 🎲",
-"z": [
-"haut"
-],
-"s": [
-"was bedeutet wie bisher zufall"
 ]
 },
 {

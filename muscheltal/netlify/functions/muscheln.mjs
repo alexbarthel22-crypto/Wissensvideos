@@ -1108,8 +1108,9 @@ const antwort = async (req) => {
   const startPfad = async (B0) => {
     if (!(c.ts >= Date.parse("2026-12-22T00:00:00+01:00")) && !START_EXTRA.includes(nm)) return null;
     const B = B0 || await buch(store, nm); if (B.some(e => e.art === "starter")) return null;
-    const [f, m, cf] = await Promise.all([liste(store, "x/fisch/" + nm + "/"), liste(store, "x/spielt/" + nm + "/"), store.get("x/cpfrage/" + nm)]);
-    return [f.length > 0, m.length > 0, B.some(e => e.art === "quest"), !!cf || B.some(e => e.art === "giessen" && e.id.slice(0, 10) <= "2026-12-25"), new Set(B.filter(e => e.art === "login").map(e => e.id.slice(0, 10))).size > 1];
+    const [ps, cf] = await Promise.all([store.get("x/passda/" + nm), store.get("x/cpfrage/" + nm)]);
+    // 26.12.: 4 Schritte – alle 3 Tagesaufgaben an einem Tag, eigenen Muschelpass ansehen, Cappy fragen, 2. Login-Tag
+    return [B.some(e => e.art === "qbonus"), !!ps, !!cf || B.some(e => e.art === "giessen" && e.id.slice(0, 10) <= "2026-12-25"), new Set(B.filter(e => e.art === "login").map(e => e.id.slice(0, 10))).size > 1];
   };
   if (act === "pinSetzen") {
     // Muschel-PIN nachträglich festlegen (für alle, die vor der PIN beansprucht haben) oder ändern
@@ -2007,6 +2008,7 @@ const antwort = async (req) => {
     if (!(await setze("tuning", fz + "." + st, -pr))) return json({ ok: false, stand });
     return json({ ok: true, stand: stand - pr, tune: { ...T, [fz]: st } });
   }
+  if (act === "passGesehen") { await store.set("x/passda/" + nm, "1"); return json({ ok: true }); }// 26.12.: Starter-Schritt „Schau dir deinen Muschelpass an“
   if (act === "cappyFrage") { await store.set("x/cpfrage/" + nm, "1"); return json({ ok: true }); }// 25.12.: Starter-Schritt „Frag Cappy etwas“ (ersetzt „Weltenbaum gießen“; wer bis 25.12. gegossen hat, behält den Haken) – nur dass gefragt wurde, nicht was
   if (act === "cappy") {// 🧡 25.12.: Cappy im Chat glücklich gemacht (das Wort wird nirgends im Spiel verraten): genau einmal je Spieler 1 Taler und der Erfolg „Cappys Liebling“. Der Text wird nur geprüft, nicht gespeichert
     if (!/melon|\u{1F349}|\u{1F348}/iu.test(String(d.t || "").slice(0, 200))) return json({ ok: false, grund: "text" });

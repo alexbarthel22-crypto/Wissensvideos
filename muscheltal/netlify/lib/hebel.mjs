@@ -55,7 +55,7 @@ const MASS = {
       M("Reddit & Spiele-Verzeichnisse", "Stell das Spiel in einem Forum für Browserspiele als dein eigenes Projekt vor. Lies vorher die Regeln zur Eigenwerbung.", "Dort suchen Leute gezielt nach kostenlosen Spielen zum sofort Ausprobieren.", 30)] },
 };
 // schon laufende Neuerungen, deren Wirkung von selbst gemessen wird
-export const FEST = [{ id: "start05", k: "tag1", ab: "2026-12-25", text: "„Start 0/5“ leuchtet für Neue", fest: 1 }, { id: "update2512", k: "stamm", ab: "2026-12-25", text: "Schatzsuche und tägliches schweres Spiel", fest: 1 }, { id: "cappy", k: "stamm", ab: "2026-12-26", text: "Cappy beantwortet Fragen und sagt täglich, was offen ist", fest: 1 }];
+export const FEST = [{ id: "start05", k: "tag1", ab: "2026-12-25", text: "„Start 0/5“ leuchtet für Neue", fest: 1 }, { id: "update2512", k: "stamm", ab: "2026-12-25", text: "Schatzsuche und tägliches schweres Spiel", fest: 1 }, { id: "cappy", k: "stamm", ab: "2026-12-26", text: "Cappy beantwortet Fragen und sagt täglich, was offen ist", fest: 1 }, { id: "tutorial2612", k: "tag1", ab: "2026-12-27", text: "Start-Tutorial komplett überarbeitet", fest: 1 }, { id: "tutorial2612v", k: "verkn", ab: "2026-12-27", text: "Start-Tutorial komplett überarbeitet", fest: 1 }];
 export const HEBEL = Object.keys(MASS);
 const einsetzen = (t, tat) => t.replace("{tat}", (TAT[tat] || TAT.quest)[2]);
 export function massText(k, art, v, tat) { const L = (MASS[k] || {})[art]; return L ? einsetzen(L[v % L.length].t, tat) : ""; }

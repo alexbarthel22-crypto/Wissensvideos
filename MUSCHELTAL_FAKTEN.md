@@ -1655,3 +1655,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.:** Figur fest als Frau oder Mann: `GFEST` in `vorlage.html` (ganzer Name → 'f'/'m'), z. B. _luo_xiao_hei_ als Frau; feste Start-Frisur dazu in `GFRI` (lange Haare). Gekaufte Frisuren gehen vor.
 - **26.12. (Alex):** Knöpfe an Gebäuden (Shops, Spiele, Fähre, Fernrohr …) erscheinen nur für verknüpfte Bewohner mit der eigenen Figur; während der Knopf-Erklärungen für niemanden.
 - **26.12. (Alex):** Wer ohne Verknüpfung erkundet, bekommt nach 10 Sekunden einmal pro Besuch das Fenster „Spiel richtig mit!“ (`gastPop`): Namen verknüpfen, sonst folgen, Hütte steht am nächsten Tag.
+- **26.12.: nisanur.slym** zieht ein (TikTok), von Alex gemeldet.
+- **26.12. (Alex): „Dein Start“ hat 4 Schritte („Start 0/4“):** alle 3 Tagesaufgaben an einem Tag (mit Fortschritt 0/3), eigenen Muschelpass ansehen (`passGesehen`, `x/passda/`), Cappy fragen, morgen wiederkommen. Angeln und Minispiel sind raus. Hinweise unten kommen nach den ersten 3 Schritten (`erst4Fehlt`).
+- **26.12.:** Hautfarbe: Antippen = Vorschau, „Bestätigen“ speichert. Bei der Lauf-Erklärung blinken E-Roller-Zeile und -Knopf 2×. Hinter offenen Fenstern scrollt die Startseite nicht mehr (CSS `html:has(...)` + `touchmove` auf `#pg`/`#mp`).
+- **26.12.: Hebel:** „Start-Tutorial komplett überarbeitet“ steht als erledigte Maßnahme in `FEST` (`tag1` + `verkn`), Messung ab 27.12. (erster ganzer Tag nach Veröffentlichung; bei späterer Veröffentlichung `ab` anpassen).
