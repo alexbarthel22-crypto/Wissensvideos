@@ -42,11 +42,17 @@ function sauber(d) {
   return {
     t0: zahl(d.t0, 4e12), dauer: zahl(d.dauer, 86400), sicht: zahl(d.sicht, 86400), geraet: ["handy", "tablet", "computer"].includes(d.geraet) ? d.geraet : "?",
     quelle: W.test(String(d.quelle || "")) ? String(d.quelle) : "?", seite: W.test(String(d.seite || "")) ? String(d.seite) : "?",
-    bereiche: map(d.bereiche, 86400, 20), ereignisse: map(d.ereignisse, 1e4, 200), orte: map(d.orte, 86400, 60), heat: map(d.heat, 86400, 400),
+    bereiche: map(d.bereiche, 86400, 20), ereignisse: map(d.ereignisse, 1e4, 500)/* 26.12.: 200 war bei langen Besuchen zu knapp, späte Ereignisse fielen weg */, orte: map(d.orte, 86400, 60), heat: map(d.heat, 86400, 400),
     ende: W.test(String(d.ende || "")) ? String(d.ende) : "", letzt: W.test(String(d.letzt || "")) ? String(d.letzt).slice(0, 40) : "", laden: zahl(d.laden, 6e4), fps: zahl(d.fps, 240), zoom: map(d.zoom, 86400, 10), konto: d.konto ? 1 : 0, neu: d.neu === 0 ? 0 : 1
   };
 }
 const add = (a, b) => { for (const [k, v] of Object.entries(b || {})) a[k] = (a[k] || 0) + v; return a; };
+// 26.12. (Alex: Quallen geschafft, Statistik 0): Der Browser meldet Mitmachen nicht immer. Darum gilt mindestens, was der Server je Tag als Belohnung gespeichert hat → { Tag: { lq: Anzahl } }
+export async function neServer(st) {
+  const N = {}, z = (d, t) => { if (/^\d{4}-\d\d-\d\d$/.test(d)) { const o = N[d] = N[d] || {}; o[t] = (o[t] || 0) + 1; } };
+  await Promise.all([["natur", 0], ["moewe", "m"], ["drache", "dk"], ["schmett", "sc"]].map(async ([p, t]) => { for (const k of await liste(st, "x/" + p + "/")) { const [, , , d, id] = k.split("/"); if (d) z(d, t || String(id).split("-")[0]); } }));
+  return N;
+}
 function auswerten(S) {
   const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {} };
   const T = ["besuch", "suche", "pass_auf", "konto_auf", "erkunden", "aufgabe", "kauf"];
@@ -390,13 +396,14 @@ export default async (req) => {
     return A;
   };
   if (u.searchParams.get("hebel")) return json(await hebelDaten(store, tagDaten));
-  const ergeb = await Promise.all(tagListe.map(tagDaten));
+  const neSrv = neServer(getStore({ name: "muscheln", consistency: "strong" })).catch(() => ({})), ergeb = await Promise.all(tagListe.map(tagDaten));
   tagListe.forEach((d, i) => { out.tage.push({ tag: d, ...ergeb[i] }); alle.push(ergeb[i]); });
   // Summe über den Zeitraum
   const G = { sitzungen: 0, seiten: {}, sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {}, kurz: 0, lang: 0 };
   for (const A of alle) { G.sitzungen += A.sitzungen; G.sicht += A.sicht; G.kurz += A.kurz; G.lang += A.lang; G.konto += A.konto; G.aktiv += A.aktiv || 0; for (const k of ["geraet", "quelle", "bereiche", "ereignisse", "orte", "heat", "ende", "endeNach", "endeLetzt", "zoom", "trichter", "premium", "seiten"]) add(G[k], A[k] || {}); A.stunden.forEach((v, i) => G.stunden[i] += v); (A.endeStunde || []).forEach((v, i) => G.endeStunde[i] += v); }
   G.dauerSchnitt = G.sitzungen ? Math.round(G.sicht / G.sitzungen) : 0;
   for (const A of alle) for (const [k, v] of Object.entries(A.qk || {})) G.qk[k] = add(G.qk[k] || {}, v);
+  { const N = await neSrv; tagListe.forEach((d, i) => { if (d < "2026-12-25") return; const E = ergeb[i].ereignisse || {}; for (const [t, n] of Object.entries(N[d] || {})) { const m = E["ne_mit_" + t] || 0, da = E["ne_da_" + t] || 0, mit = Math.max(m, n); add(G.ereignisse, { ["ne_mit_" + t]: mit - m, ["ne_da_" + t]: Math.max(da, mit) - da }); } }); }
   out.gesamt = G;
   if (sp) { const [a, b, gp, cl, ein] = await sp; out.einladungen = ein; out.spieler = a; out.echtgeld = b; out.gpRang = gp; out.codes = cl; out.aktivReihe = AKTR; try { out.vergleich = await vergleich(store, tageN, gestern, tagDaten, b, a); } catch (e) { out.vergleich = null; } }
   // Aufräumen laut Datenschutzerklärung: Einzelwerte älter als 14 Monate löschen (Tagessummen "agg/" bleiben)

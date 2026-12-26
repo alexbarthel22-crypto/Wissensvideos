@@ -1690,3 +1690,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Cappy fragt nach 2 Minuten Stillstand** ohne jede Eingabe beim Erkunden „Kann ich dir helfen? 🧡“ (auch Neue und Gäste), weg bei der ersten Eingabe, Tippen öffnet den Chat.
 - **Fehler 26.12. „Z getImageData The object is in an invalid state“:** iPhone-Bildspeicher voll, ein Bild fiel aus. Behoben: `speicherKnapp()` gibt ungenutzte Zwischenbilder frei, senkt `MSPMAX` und zeichnet weiter; alte Tier-Bilder geben ihren Speicher sofort zurück. Statistik-Ereignis `speicher_knapp`.
 - **Herzen sind weiß (26.12., Alex):** überall 🤍 statt 🧡, auch bei Cappy und in neuen Texten.
+- **Fehler 26.12. „Quallen geschafft, Statistik zeigt 0“:** Mitmachen bei Natur-Ereignissen kam nur vom Browser. Jetzt gilt mindestens die Zahl der Server-Belohnungen je Tag (`neServer` in stat.mjs: natur, Möwe, Drachen, Schmetterlinge), rückwirkend ab 25.12.
