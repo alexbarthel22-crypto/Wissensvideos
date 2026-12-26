@@ -1650,3 +1650,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Login-Bonus** hat ein eigenes Kopfbild (`LOGSVG`), Tag 7 ist doppelt breit und golden mit Truhe. Im Tutorial wartet die eigene Figur winkend neben der Hütte (`tutWartet`), bis man das erste Mal erkundet.
 - **26.12.: stagkgun6** zieht ein, von Alex gemeldet.
 - **26.12.: Erstes Fenster** hat ein eigenes Kopfbild (`WKSVG`); das Namensfeld heißt je nach Herkunft „Dein TikTok-Name“, „Dein Instagram-Name“ oder „Dein Name“. „Ja, das ist mein Name“ ist vorausgewählt. Während der Knopf-Erklärungen ist das Logo ausgeblendet (keine Überlappung). Lauf-Erklärung: kleine Karte mit E-Roller-Hinweis.
+- **26.12.:** Im Login-Bonus ist der heutige Tag grün mit großem Haken; im verschlossenen Paket steht der Satz immer in einer Zeile.
+- **26.12.: _luo_xiao_hei_** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
