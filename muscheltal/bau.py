@@ -1003,11 +1003,12 @@ def berufe(sauber, insel, out):
             teile.append(f'<details class="ins"><summary>{iemo} {iname} <small>{len(gruppen[iname])} Orte · {n} Jobs</small></summary>' + "\n".join(gruppen[iname]) + '</details>')
     seite = head + "\n" + keep + """
 details.ins{margin-bottom:14px}
-details.ins>summary{list-style:none;cursor:pointer;background:var(--hib);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;font-size:22px;font-weight:900;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+details.ins>summary{list-style:none;cursor:pointer;background:var(--hib);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;font-size:22px;font-weight:900;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 details.ins>summary::-webkit-details-marker{display:none}
 details.ins>summary:after{content:"▾";margin-left:auto}
 details.ins[open]>summary:after{content:"▴"}
 details.ins>summary small{font-size:14px;opacity:.9}
+@media(max-width:420px){details.ins>summary{font-size:clamp(17px,5.1vw,22px);gap:6px;padding:14px 12px}details.ins>summary small{font-size:clamp(11px,3.2vw,14px)}}
 details.ins[open]>summary{margin-bottom:14px}
 details.ins[hidden]{display:none}
 .hint{background:#fff;border:3px dashed var(--ink);border-radius:18px;padding:14px;margin:4px 0 18px;font-weight:800;text-align:center}

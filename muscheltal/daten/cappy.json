@@ -471,9 +471,28 @@
 ]
 },
 {
+"f": "Wie füge ich etwas ein?",
+"k": "einfügen einfuegen einsetzen kopieren kopiert text bewerbung paste",
+"a": "Lange ins Textfeld drücken und „Einsetzen“ oder „Einfügen“ antippen. 📋 Geht es um deine Bewerbung? Der Text ist schon kopiert, füg ihn einfach in der Nachricht an @muscheltal ein.",
+"z": [
+"berufe"
+],
+"s": [
+"wie einfügen",
+"wie füge ich ein",
+"wie einsetzen",
+"wie füge ich den text ein",
+"wie kopiere ich den text",
+"wo füge ich das ein"
+]
+},
+{
 "f": "Verrätst du mir geheime Erfolge?",
 "k": "geheime geheim versteckte geheimnis geheimer verraten spoiler lösung",
-"a": "Lieb gefragt! 🤍 Aber selbst entdecken macht viel mehr Spaß. Ich drück dir die Daumen!"
+"a": "Die bleiben geheim, selbst entdecken macht viel mehr Spaß! 🤫 Halt die Augen offen, zum Beispiel nachts oder an Orten, wo du noch nie warst. Tipps zu normalen Erfolgen geb ich dir gern!",
+"z": [
+"erf"
+]
 },
 {
 "f": "Wie funktioniert die Rangliste?",
@@ -4080,6 +4099,13 @@
 "z": [
 "aufg",
 "nav:gpearl"
+],
+"s": [
+"was soll ich jetzt machen",
+"was soll ich machen",
+"was jetzt",
+"was mache ich jetzt",
+"und jetzt"
 ]
 },
 {
