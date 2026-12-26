@@ -1383,13 +1383,21 @@
 {
 "f": "Wie bekomme ich einen Job?",
 "k": "job jobs arbeit arbeiten beruf bewerben stelle gesucht mitarbeiter schild",
-"a": "Freie Stellen stehen auf der Berufe-Seite. Schreib dann unter das neueste @muscheltal-Video, dass du Bock drauf hast.",
+"a": "Freie Stellen stehen auf der Berufe-Seite. Tipp dort auf „gesucht“, dein Bewerbungstext wird gleich kopiert. Dann „Jetzt bewerben“ und bei @muscheltal einfügen. 💌",
 "z": [
 "berufe"
 ],
 "s": [
 "wie bekomme ich einen job in der dönerbude",
 "ich will arbeiten"
+]
+},
+{
+"f": "Was bedeutet „Beworben“?",
+"k": "beworben bewerbung status abgeschickt angenommen antwort",
+"a": "Du hast bei der Stelle auf „Jetzt bewerben“ getippt. Das siehst nur du. Hast du den Text bei @muscheltal auch abgeschickt? Dann heißt es Daumen drücken! 🍀",
+"z": [
+"berufe"
 ]
 },
 {
@@ -8240,7 +8248,7 @@
 {
 "f": "Ich will in einem Laden arbeiten",
 "k": "arbeiten will bewerben bewerbung stelle bäckerei meerkauf",
-"a": "Cool! Schau auf die Berufe-Seite, wo gesucht wird, und schreib deinen Wunschjob in die Kommentare bei @muscheltal. 💼",
+"a": "Cool! Schau auf die Berufe-Seite, wo gesucht wird. Antippen, „Jetzt bewerben“ und den fertigen Text bei @muscheltal einfügen. 💼",
 "z": [
 "berufe",
 "tt"

@@ -787,6 +787,51 @@ def offene_stellen(insel):
     return aus
 
 
+# 26.12. (Alex): Bewerbungstext je Ort (wo, 1-2 Stärken) – zusammen höchstens 150 Zeichen, damit er auch als TikTok-Kommentar passt. Neue Gebäude hier eintragen
+BEWERBUNG = {
+    "Dönerbude": ("in der Dönerbude", "Ich bin flink und bleib auch bei langen Schlangen freundlich."),
+    "Strandbar": ("in der Strandbar", "Ich mixe gern Getränke und hab immer gute Laune."),
+    "Açaí-Stand": ("am Açaí-Stand", "Ich liebe frisches Obst und richte alles hübsch an."),
+    "Werkstatt": ("in der Werkstatt", "Ich schraube gern und finde jeden Fehler."),
+    "Bäckerei": ("in der Bäckerei", "Ich backe richtig gern und bin auch früh morgens gut drauf."),
+    "Ocean Nails": ("bei Ocean Nails", "Ich bin kreativ und hab eine ruhige Hand."),
+    "Tierheim Pfotenkuss": ("im Tierheim Pfotenkuss", "Ich liebe Tiere und kümmere mich geduldig um sie."),
+    "Hotel Sandkorn": ("im Hotel Sandkorn", "Ich bin ordentlich und sorge dafür, dass sich alle wohlfühlen."),
+    "Meerkauf": ("im Meerkauf", "Ich bin ordentlich und helfe allen gern beim Einkaufen."),
+    "Coco Bay": ("in der Coco Bay", "Ich mixe gern Cocktails und bringe gute Stimmung mit."),
+    "Kokos-Bad": ("im Kokos-Bad", "Ich schwimme gut und passe aufmerksam auf alle auf."),
+    "Coast & Cotton": ("bei Coast & Cotton", "Ich liebe Mode und berate andere gern."),
+    "KOK(O)S": ("im KOK(O)S", "Ich mixe gern Drinks und sorge für richtig gute Stimmung."),
+    "CocoCare": ("bei CocoCare", "Ich kenn mich mit Pflege aus und berate andere gern."),
+    "Game Lagoon": ("in der Game Lagoon", "Ich zocke für mein Leben gern und erkläre Spiele gut."),
+    "Café Miau": ("im Café Miau", "Ich liebe Katzen und serviere immer mit einem Lächeln."),
+    "Föhn & Flut": ("bei Föhn & Flut", "Ich hab ein Händchen für Haare und höre gern zu."),
+    "Matcha Café": ("im Matcha Café", "Ich liebe Matcha und bereite alles sorgfältig zu."),
+    "Bizeps-Bucht": ("in der Bizeps-Bucht", "Ich bin sportlich und motiviere andere richtig gern."),
+    "Golden Pearl": ("im Golden Pearl", "Ich kenne die Minispiele gut und helfe allen gern weiter."),
+    "Muschelpalast": ("im Muschelpalast", "Ich bin zuverlässig und hab gute Ideen für die Insel."),
+    "Kiosk Kunterbunt": ("im Kiosk Kunterbunt", "Ich liebe Eis und Süßes und bin zu allen freundlich."),
+    "Boba Beach": ("bei Boba Beach", "Ich liebe Bubble Tea und bin schnell und freundlich."),
+    "Porto Pizza": ("bei Porto Pizza", "Ich backe gern Pizza und behalte auch bei Trubel den Überblick."),
+}
+
+
+def bewerbungen(ort, text):
+    """Ausschreibung („Leitung und 2 fürs Team gesucht“) -> [(Rolle, fertiger Bewerbungstext)]."""
+    import re as _re
+    wo, kann = BEWERBUNG.get(ort, (f"bei {ort}", "Ich bin zuverlässig und arbeite gern mit anderen zusammen."))
+    aus = []
+    for t in _re.sub(r" gesucht$", "", text).split(" und "):
+        t = _re.sub(r"^\d+×?\s*", "", t).strip()
+        rolle = "Team" if t in ("Personal", "fürs Team") else t
+        satz = f"Hey! 👋 Ich möchte mich {wo} {'fürs Team' if rolle == 'Team' else 'als ' + rolle} bewerben. {kann}"
+        if len(satz) > 150:
+            print(f"ACHTUNG – Bewerbungstext zu lang für einen TikTok-Kommentar ({len(satz)}): {ort}")
+        if rolle not in [a[0] for a in aus]:
+            aus.append((rolle, satz))
+    return aus
+
+
 def berufe(sauber, insel, out):
     """berufe.html: alle Einwohner mit Job, nach Arbeitsort; Ort und Name verlinkt auf die Karte."""
     import html as H
@@ -838,7 +883,7 @@ def berufe(sauber, insel, out):
         if not t:
             return ""
         return (f'<div class="sps" role="button" tabindex="0" data-ps="1"><b{' style="white-space:normal"' if len(t) > 23 else ''}>🔎 {t}</b><span>Tippen</span></div>'
-                f'<p class="psh" hidden>📣 Du hast Lust, hier mitzuarbeiten? Schreib uns eine <b>Nachricht</b> oder einen <b>Kommentar auf TikTok</b> bei <a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> – wir melden uns bei dir!</p>')
+                f'<div class="psh" hidden data-o="{H.escape(ort)}" data-b="{H.escape(json.dumps(bewerbungen(ort, t), ensure_ascii=False))}"></div>')
     gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
@@ -877,7 +922,8 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .sps{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff3c4;border:2px dashed #e8a21a;border-radius:12px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:900}
 .sps span{font-size:13px;font-weight:900;color:#fff;background:#e8a21a;border-radius:999px;padding:2px 10px}
 .psh{margin:0;background:#fffaf0;border:2px solid #e8a21a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4}
-.psh a{color:var(--hib)}
+.psh a{color:var(--hib)}.psh p{margin:0 0 10px}.psh .bk{color:#1c7a45;font-weight:900;font-size:15px}.psh .bt{background:#fff;border:2px dashed #e0cfae;border-radius:10px;padding:9px 11px;font-weight:700;user-select:all;-webkit-user-select:all}.psh .br{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}.psh .br button{font:800 14px var(--f);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}.psh .br button.an{background:#ffd23f}
+.psh .bew{display:block;text-align:center;background:var(--hib);color:#fff;text-decoration:none;font-size:17px;font-weight:900;border:3px solid var(--ink);border-radius:14px;padding:11px;box-shadow:3px 3px 0 var(--ink)}.psh .bew:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.psh .bok{text-align:center;background:#dff5e6;color:#1c7a45;font-size:17px;font-weight:900;border:3px solid #1c7a45;border-radius:14px;padding:11px;margin:0 0 8px}.psh .bno{display:block;margin:0 auto;background:none;border:0;font:800 14px var(--f);color:#7a5a45;text-decoration:underline;padding:8px;cursor:pointer}.sps.bw{background:#dff5e6;border-color:#1c7a45}.sps.bw span{background:#1c7a45}
 .sps[hidden],.psh[hidden]{display:none}
 .sps b{white-space:nowrap;min-width:0;font-size:clamp(11.6px,calc(5.9vw - 7.2px),17px)!important}.sps span{flex:none;font-size:clamp(11px,3.3vw,13px)!important}.sps{flex-wrap:nowrap!important;gap:8px!important}
 .jobda{border-style:solid;animation:jobda 1.1s ease-in-out 4}@keyframes jobda{50%{box-shadow:0 0 0 7px rgba(255,190,40,.55);background:#ffe27a}}@media (prefers-reduced-motion:reduce){.jobda{animation:none}}
@@ -893,19 +939,30 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
  <div class="such"><input id="bs" type="search" placeholder="Beruf, Ort oder Name suchen …" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="bx" hidden aria-label="Suche leeren">✕</button></div>
  <div class="filt"><button type="button" id="bj" aria-pressed="false">🔎 Nur Orte mit Jobsuche <small>(__NSUCHT__)</small></button></div>
  <p class="leer" id="bl" hidden>Nichts gefunden 🐚</p>
- <p class="hint">💬 Du willst auch einen Job auf Muschel-Tal? Schreib es in die Kommentare unter dem neuesten Video von <a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok!</p>
+ <p class="hint">💼 Du willst auch einen Job auf Muschel-Tal? Tipp bei einem Ort auf <b>🔎 gesucht</b>, dein Bewerbungstext ist dann schon fertig!</p>
 """ + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💬 Auf TikTok kommentieren</a>
 </main>
 <script>/* Jobs mit Ablaufdatum: nach dem letzten Tag automatisch ausblenden */
 (()=>{let h;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));h=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;}catch(e){h=new Date().toISOString().slice(0,16);}
 document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=(b.length>10?b:b+'T24:00'))a.remove();});document.querySelectorAll('section').forEach(s=>{if(!s.querySelector('.p,.sps'))s.remove();});})();</script>
+<script>/* 26.12. (Alex): Bewerben – beim Aufklappen wird der fertige Text kopiert, „Jetzt bewerben“ öffnet @muscheltal auf TikTok (TikTok erlaubt keinen Link direkt in eine neue Nachricht). „Beworben“ steht nur im eigenen Browser, 30 Tage lang */
+const BEW=(()=>{const K='mt-bew',esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let wer='';try{wer=String((JSON.parse(localStorage.getItem('mt-claim')||'null')||{}).n||'').toLowerCase();}catch(e){}
+ const lies=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){return{};}},key=(o,r)=>wer+'|'+o+'|'+r,hat=(o,r)=>Date.now()-(lies()[key(o,r)]||0)<2592e6,merk=(o,r)=>{try{const L=lies();for(const k in L)if(Date.now()-L[k]>2592e6)delete L[k];L[key(o,r)]=Date.now();localStorage.setItem(K,JSON.stringify(L));}catch(e){}};
+ const alt=t=>{try{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}},kopier=async t=>{try{await navigator.clipboard.writeText(t);return true;}catch(e){return alt(t);}};
+ const B=h=>JSON.parse(h.dataset.b),wahl=h=>B(h)[+h.dataset.i||0];
+ function zeig(h,ok,neu){const L=B(h),i=+h.dataset.i||0,[r,t]=L[i],o=h.dataset.o,fertig=hat(o,r)&&!neu;h.innerHTML=(L.length>1?'<p>Welcher Job soll es sein?</p><div class="br">'+L.map((x,k)=>'<button type="button" data-i="'+k+'"'+(k===i?' class="an"':'')+' aria-pressed="'+(k===i)+'">'+esc(x[0])+(hat(o,x[0])?' ✅':'')+'</button>').join('')+'</div>':'')+(fertig?'<div class="bok">✅ Beworben</div><p style="text-align:center;margin:0">Daumen sind gedrückt! 🍀 Das siehst nur du.</p><button class="bno" type="button">Nochmal bewerben</button>':'<p class="bk">'+(ok?'📋 Dein Bewerbungstext ist schon kopiert!':'📋 Das ist dein Bewerbungstext:')+'</p><p class="bt">'+esc(t)+'</p><p>Tipp auf „Jetzt bewerben“, geh bei @muscheltal auf <b>„Nachricht“</b> und füg den Text ein. Fertig! 🎉<br><small>Nachricht geht bei dir nicht? Dann schreib ihn als Kommentar unter das neueste Video.</small></p><a class="bew" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💌 Jetzt bewerben</a>');}
+ const reihe=()=>document.querySelectorAll('.psh[data-b]').forEach(h=>{const e=h.previousElementSibling,n=B(h).filter(x=>hat(h.dataset.o,x[0])).length;e.classList.toggle('bw',n>0);e.lastElementChild.textContent=n?'✅ Beworben':'Tippen';});
+ const auf=(h,neu)=>{const [r,t]=wahl(h);if(hat(h.dataset.o,r)&&!neu){zeig(h);return;}zeig(h,false,neu);kopier(t).then(ok=>{if(ok)zeig(h,true,neu);});};
+ let offen=null;const zurueck=()=>{if(!offen)return;const h=offen;offen=null;zeig(h);reihe();};
+ document.addEventListener('click',e=>{const h=e.target.closest('.psh[data-b]');if(!h)return;const b=e.target.closest('.br button');if(b){h.dataset.i=b.dataset.i;auf(h);return;}if(e.target.closest('.bno')){auf(h,true);return;}if(e.target.closest('.bew')){const [r,t]=wahl(h);kopier(t);merk(h.dataset.o,r);offen=h;setTimeout(zurueck,1500);}});
+ addEventListener('pageshow',reihe);document.addEventListener('visibilitychange',()=>{if(!document.hidden)zurueck();});reihe();return{auf};})();</script>
 <script>/* Suche: Berufe, Orte und Mitarbeiter (ohne @, Groß-/Kleinschreibung egal) */
 (()=>{const i=document.getElementById('bs'),x=document.getElementById('bx'),l=document.getElementById('bl');
  const f=()=>{const q=i.value.trim().toLowerCase().replace(/^@/,''),bj=document.getElementById('bj'),nur=!!(bj&&bj.classList.contains('on'));x.hidden=!q;let n=0;
   document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.querySelectorAll('.sps').forEach(e=>{const h=!!q&&!ortTreffer;e.hidden=h;if(!h)k++;if(h&&e.nextElementSibling)e.nextElementSibling.hidden=true;});if(nur&&!s.querySelector('.sps')){s.hidden=true;return;}s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q||nur)g.open=k;});l.hidden=n>0;};
- document.addEventListener('click',e=>{const t=e.target.closest('.sps');if(t){const h=t.nextElementSibling;if(h)h.hidden=!h.hidden;}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sps')){e.preventDefault();e.target.click();}});i.addEventListener('input',f);{const bj=document.getElementById('bj');if(bj)bj.onclick=()=>{const on=bj.classList.toggle('on');bj.setAttribute('aria-pressed',on?'true':'false');f();};}x.onclick=()=>{i.value='';f();i.focus();};
- {const j=(new URLSearchParams(location.search).get('job')||'').toLowerCase(),s=j&&[...document.querySelectorAll('section')].find(s=>s.dataset.ort===j);if(s){const g=s.closest('details.ins');if(g)g.open=true;const e=s.querySelector('.sps'),h=e&&e.nextElementSibling;if(h)h.hidden=false;(e||s).classList.add('jobda');const z=()=>(e||s).scrollIntoView({block:'center'});z();addEventListener('load',z);}}})();</script>
+ document.addEventListener('click',e=>{const t=e.target.closest('.sps');if(t){const h=t.nextElementSibling;if(h){h.hidden=!h.hidden;if(!h.hidden)BEW.auf(h);}}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sps')){e.preventDefault();e.target.click();}});i.addEventListener('input',f);{const bj=document.getElementById('bj');if(bj)bj.onclick=()=>{const on=bj.classList.toggle('on');bj.setAttribute('aria-pressed',on?'true':'false');f();};}x.onclick=()=>{i.value='';f();i.focus();};
+ {const j=(new URLSearchParams(location.search).get('job')||'').toLowerCase(),s=j&&[...document.querySelectorAll('section')].find(s=>s.dataset.ort===j);if(s){const g=s.closest('details.ins');if(g)g.open=true;const e=s.querySelector('.sps');/* nicht von selbst aufklappen: erst das Antippen darf den Text kopieren (Browser-Regel) */(e||s).classList.add('jobda');const z=()=>(e||s).scrollIntoView({block:'center'});z();addEventListener('load',z);}}})();</script>
 </body>
 </html>
 """
