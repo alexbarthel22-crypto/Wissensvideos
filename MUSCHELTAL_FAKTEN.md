@@ -1643,3 +1643,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: grxgor_mtb** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: laralovelucylenny** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: Login-Bonus-Fenster ohne Scrollen** (`pgPass`), Muschelpass/Aufgaben liegen beim Start des Erkundens nicht mehr kurz übereinander, Steuer-Hinweis kommt erst nach „Verstanden“.
+- **26.12.: Einblendungen, die von selbst kommen (Regel, Alex):** erst nach 5 Minuten Spielzeit (`SPIELZ`, `mt-spz`), nie zwei zugleich, nie kurz hintereinander (Events 60 s, Erfolge/Umzug/Job 30 s, Sticker/Cappy 15 s Abstand; 15 s nach jedem geschlossenen Fenster). Immer `hinToast`/`hinWarte`/`autoFrei` + `autoDa` nutzen, nie direkt `mkToast`/`popup`. Mehrere wartende Erfolge kommen in einem Fenster (`erfSammel`, gemerkt in `mt-erfq`). Login-Bonus kommt vor Job-Fenstern. Antworten auf eigenes Tippen kommen weiter sofort.
+- **26.12.: Steuerung** wird nach „Verstanden“ mit einem Finger auf der Karte gezeigt (`laufLehr`), verschwindet nach etwa 1 s Laufen. Erklär-Blasen stehen fest, „Verstanden“ blinkt nur noch über einen Leucht-Ring.
+- **26.12.: gulcannkesgin** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
