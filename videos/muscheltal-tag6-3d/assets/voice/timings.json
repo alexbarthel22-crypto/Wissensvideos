@@ -1,0 +1,1101 @@
+{
+ "lines": [
+  {
+   "id": "H1",
+   "start": 0,
+   "end": 3.96,
+   "text": "MEINE MANDARINE! SIE IST WEG!",
+   "words": [
+    {
+     "display": "MEINE",
+     "text": "MEINE",
+     "group": 0,
+     "start": 0.0,
+     "end": 0.56
+    },
+    {
+     "display": "MANDARINE!",
+     "text": "MANDARINE!",
+     "group": 0,
+     "start": 0.56,
+     "end": 2.34
+    },
+    {
+     "display": "SIE",
+     "text": "SIE",
+     "group": 0,
+     "start": 2.34,
+     "end": 2.72
+    },
+    {
+     "display": "IST",
+     "text": "IST",
+     "group": 0,
+     "start": 2.72,
+     "end": 3.1
+    },
+    {
+     "display": "WEG!",
+     "text": "WEG!",
+     "group": 0,
+     "start": 3.1,
+     "end": 3.96
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "start": 4.06,
+   "end": 8.28,
+   "text": "Eingebrochen! Mitten in der Nacht! Jemand hat Cappys Mandarine GEKLAUT!",
+   "words": [
+    {
+     "display": "Eingebrochen!",
+     "text": "Eingebrochen!",
+     "group": 0,
+     "start": 4.06,
+     "end": 4.94
+    },
+    {
+     "display": "Mitten",
+     "text": "Mitten",
+     "group": 0,
+     "start": 4.94,
+     "end": 5.3
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 5.3,
+     "end": 5.44
+    },
+    {
+     "display": "der",
+     "text": "der",
+     "group": 0,
+     "start": 5.44,
+     "end": 5.56
+    },
+    {
+     "display": "Nacht!",
+     "text": "Nacht!",
+     "group": 0,
+     "start": 5.56,
+     "end": 6.14
+    },
+    {
+     "display": "Jemand",
+     "text": "Jemand",
+     "group": 0,
+     "start": 6.14,
+     "end": 6.46
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 6.46,
+     "end": 6.64
+    },
+    {
+     "display": "Cappys",
+     "text": "Cappys",
+     "group": 0,
+     "start": 6.64,
+     "end": 7.02
+    },
+    {
+     "display": "Mandarine",
+     "text": "Mandarine",
+     "group": 0,
+     "start": 7.02,
+     "end": 7.62
+    },
+    {
+     "display": "GEKLAUT!",
+     "text": "GEKLAUT!",
+     "group": 0,
+     "start": 7.62,
+     "end": 8.28
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "start": 8.44,
+   "end": 11.05,
+   "text": "Keiner. Verlässt. Die Insel.",
+   "words": [
+    {
+     "display": "Keiner.",
+     "text": "Keiner.",
+     "group": 0,
+     "start": 8.44,
+     "end": 8.98
+    },
+    {
+     "display": "Verlässt.",
+     "text": "Verlässt.",
+     "group": 0,
+     "start": 8.98,
+     "end": 10.14
+    },
+    {
+     "display": "Die",
+     "text": "Die",
+     "group": 0,
+     "start": 10.14,
+     "end": 10.38
+    },
+    {
+     "display": "Insel.",
+     "text": "Insel.",
+     "group": 0,
+     "start": 10.38,
+     "end": 11.05
+    }
+   ]
+  },
+  {
+   "id": "T6",
+   "start": 11.33,
+   "end": 18.4,
+   "text": "Tag SECHS! Auf muscheltal.de beantwortet dir Cappy jede Frage zum Spiel. Nur eine nicht: WER WAR DAS?!",
+   "words": [
+    {
+     "display": "Tag",
+     "text": "Tag",
+     "group": 0,
+     "start": 11.33,
+     "end": 11.49
+    },
+    {
+     "display": "SECHS!",
+     "text": "SECHS!",
+     "group": 0,
+     "start": 11.49,
+     "end": 12.01
+    },
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 12.01,
+     "end": 12.13
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 12.13,
+     "end": 13.19
+    },
+    {
+     "display": "beantwortet",
+     "text": "beantwortet",
+     "group": 0,
+     "start": 13.19,
+     "end": 13.85
+    },
+    {
+     "display": "dir",
+     "text": "dir",
+     "group": 0,
+     "start": 13.85,
+     "end": 13.95
+    },
+    {
+     "display": "Cappy",
+     "text": "Cappy",
+     "group": 0,
+     "start": 13.95,
+     "end": 14.31
+    },
+    {
+     "display": "jede",
+     "text": "jede",
+     "group": 0,
+     "start": 14.31,
+     "end": 14.61
+    },
+    {
+     "display": "Frage",
+     "text": "Frage",
+     "group": 0,
+     "start": 14.61,
+     "end": 14.99
+    },
+    {
+     "display": "zum",
+     "text": "zum",
+     "group": 0,
+     "start": 14.99,
+     "end": 15.23
+    },
+    {
+     "display": "Spiel.",
+     "text": "Spiel.",
+     "group": 0,
+     "start": 15.23,
+     "end": 15.95
+    },
+    {
+     "display": "Nur",
+     "text": "Nur",
+     "group": 0,
+     "start": 15.95,
+     "end": 16.09
+    },
+    {
+     "display": "eine",
+     "text": "eine",
+     "group": 0,
+     "start": 16.09,
+     "end": 16.45
+    },
+    {
+     "display": "nicht:",
+     "text": "nicht:",
+     "group": 0,
+     "start": 16.45,
+     "end": 17.11
+    },
+    {
+     "display": "WER",
+     "text": "WER",
+     "group": 0,
+     "start": 17.11,
+     "end": 17.39
+    },
+    {
+     "display": "WAR",
+     "text": "WAR",
+     "group": 0,
+     "start": 17.39,
+     "end": 17.95
+    },
+    {
+     "display": "DAS?!",
+     "text": "DAS?!",
+     "group": 0,
+     "start": 17.95,
+     "end": 18.4
+    }
+   ]
+  },
+  {
+   "id": "S1",
+   "start": 18.54,
+   "end": 23.96,
+   "text": "Spur eins: Pfotenabdrücke! Sie führen ins Tierheim. Zum neuen Riesenschnauzer!",
+   "words": [
+    {
+     "display": "Spur",
+     "text": "Spur",
+     "group": 0,
+     "start": 18.54,
+     "end": 18.96
+    },
+    {
+     "display": "eins:",
+     "text": "eins:",
+     "group": 0,
+     "start": 18.96,
+     "end": 19.96
+    },
+    {
+     "display": "Pfotenabdrücke!",
+     "text": "Pfotenabdrücke!",
+     "group": 0,
+     "start": 19.96,
+     "end": 20.86
+    },
+    {
+     "display": "Sie",
+     "text": "Sie",
+     "group": 0,
+     "start": 20.86,
+     "end": 20.96
+    },
+    {
+     "display": "führen",
+     "text": "führen",
+     "group": 0,
+     "start": 20.96,
+     "end": 21.24
+    },
+    {
+     "display": "ins",
+     "text": "ins",
+     "group": 0,
+     "start": 21.24,
+     "end": 21.48
+    },
+    {
+     "display": "Tierheim.",
+     "text": "Tierheim.",
+     "group": 0,
+     "start": 21.48,
+     "end": 22.2
+    },
+    {
+     "display": "Zum",
+     "text": "Zum",
+     "group": 0,
+     "start": 22.2,
+     "end": 22.42
+    },
+    {
+     "display": "neuen",
+     "text": "neuen",
+     "group": 0,
+     "start": 22.42,
+     "end": 22.78
+    },
+    {
+     "display": "Riesenschnauzer!",
+     "text": "Riesenschnauzer!",
+     "group": 0,
+     "start": 22.78,
+     "end": 23.96
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "start": 24.14,
+   "end": 27.34,
+   "text": "Mund auf! Iiih! Das ist eine SOCKE!",
+   "words": [
+    {
+     "display": "Mund",
+     "text": "Mund",
+     "group": 0,
+     "start": 24.14,
+     "end": 24.4
+    },
+    {
+     "display": "auf!",
+     "text": "auf!",
+     "group": 0,
+     "start": 24.4,
+     "end": 25.0
+    },
+    {
+     "display": "Iiih!",
+     "text": "Iiih!",
+     "group": 0,
+     "start": 25.0,
+     "end": 25.82
+    },
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 25.82,
+     "end": 25.94
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 25.94,
+     "end": 26.08
+    },
+    {
+     "display": "eine",
+     "text": "eine",
+     "group": 0,
+     "start": 26.08,
+     "end": 26.32
+    },
+    {
+     "display": "SOCKE!",
+     "text": "SOCKE!",
+     "group": 0,
+     "start": 26.32,
+     "end": 27.34
+    }
+   ]
+  },
+  {
+   "id": "S1b",
+   "start": 27.46,
+   "end": 29.25,
+   "text": "Unschuldig. Aber eklig.",
+   "words": [
+    {
+     "display": "Unschuldig.",
+     "text": "Unschuldig.",
+     "group": 0,
+     "start": 27.46,
+     "end": 28.32
+    },
+    {
+     "display": "Aber",
+     "text": "Aber",
+     "group": 0,
+     "start": 28.32,
+     "end": 28.52
+    },
+    {
+     "display": "eklig.",
+     "text": "eklig.",
+     "group": 0,
+     "start": 28.52,
+     "end": 29.25
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 29.45,
+   "end": 33.05,
+   "text": "DA! Ein Schatten! Auf einem getunten Roller! 50 Prozent schneller!",
+   "words": [
+    {
+     "display": "DA!",
+     "text": "DA!",
+     "group": 0,
+     "start": 29.45,
+     "end": 29.87
+    },
+    {
+     "display": "Ein",
+     "text": "Ein",
+     "group": 0,
+     "start": 29.87,
+     "end": 30.01
+    },
+    {
+     "display": "Schatten!",
+     "text": "Schatten!",
+     "group": 0,
+     "start": 30.01,
+     "end": 30.59
+    },
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 30.59,
+     "end": 30.71
+    },
+    {
+     "display": "einem",
+     "text": "einem",
+     "group": 0,
+     "start": 30.71,
+     "end": 30.87
+    },
+    {
+     "display": "getunten",
+     "text": "getunten",
+     "group": 0,
+     "start": 30.87,
+     "end": 31.27
+    },
+    {
+     "display": "Roller!",
+     "text": "Roller!",
+     "group": 0,
+     "start": 31.27,
+     "end": 31.79
+    },
+    {
+     "display": "50",
+     "text": "50",
+     "group": 0,
+     "start": 31.79,
+     "end": 32.05
+    },
+    {
+     "display": "Prozent",
+     "text": "Prozent",
+     "group": 0,
+     "start": 32.05,
+     "end": 32.45
+    },
+    {
+     "display": "schneller!",
+     "text": "schneller!",
+     "group": 0,
+     "start": 32.45,
+     "end": 33.05
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "start": 33.15,
+   "end": 34.69,
+   "text": "HINTERHER!",
+   "words": [
+    {
+     "display": "HINTERHER!",
+     "text": "HINTERHER!",
+     "group": 0,
+     "start": 33.15,
+     "end": 34.69
+    }
+   ]
+  },
+  {
+   "id": "S2b",
+   "start": 35.19,
+   "end": 36.94,
+   "text": "Cappy hat nicht getunt.",
+   "words": [
+    {
+     "display": "Cappy",
+     "text": "Cappy",
+     "group": 0,
+     "start": 35.19,
+     "end": 35.49
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 35.49,
+     "end": 35.77
+    },
+    {
+     "display": "nicht",
+     "text": "nicht",
+     "group": 0,
+     "start": 35.77,
+     "end": 36.09
+    },
+    {
+     "display": "getunt.",
+     "text": "getunt.",
+     "group": 0,
+     "start": 36.09,
+     "end": 36.94
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "start": 37.24,
+   "end": 39.57,
+   "text": "Quer über den Flohmarkt! Vorsicht, die MUFFINS!",
+   "words": [
+    {
+     "display": "Quer",
+     "text": "Quer",
+     "group": 0,
+     "start": 37.24,
+     "end": 37.42
+    },
+    {
+     "display": "über",
+     "text": "über",
+     "group": 0,
+     "start": 37.42,
+     "end": 37.6
+    },
+    {
+     "display": "den",
+     "text": "den",
+     "group": 0,
+     "start": 37.6,
+     "end": 37.7
+    },
+    {
+     "display": "Flohmarkt!",
+     "text": "Flohmarkt!",
+     "group": 0,
+     "start": 37.7,
+     "end": 38.28
+    },
+    {
+     "display": "Vorsicht,",
+     "text": "Vorsicht,",
+     "group": 0,
+     "start": 38.28,
+     "end": 38.88
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 38.88,
+     "end": 38.94
+    },
+    {
+     "display": "MUFFINS!",
+     "text": "MUFFINS!",
+     "group": 0,
+     "start": 38.94,
+     "end": 39.57
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "start": 39.92333333333333,
+   "end": 41.68333333333333,
+   "text": "Huss! Huss! HUSS!",
+   "words": [
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 39.923,
+     "end": 40.103
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 40.133,
+     "end": 40.313
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 40.333,
+     "end": 40.513
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 40.893,
+     "end": 41.073
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 41.103,
+     "end": 41.283
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 41.303,
+     "end": 41.483
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "start": 42.03,
+   "end": 47.63,
+   "text": "Und am Steg, mitten im Angel Fieber, da hängt sie. Am HAKEN!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 42.03,
+     "end": 42.17
+    },
+    {
+     "display": "am",
+     "text": "am",
+     "group": 0,
+     "start": 42.17,
+     "end": 42.43
+    },
+    {
+     "display": "Steg,",
+     "text": "Steg,",
+     "group": 0,
+     "start": 42.43,
+     "end": 43.43
+    },
+    {
+     "display": "mitten",
+     "text": "mitten",
+     "group": 0,
+     "start": 43.43,
+     "end": 43.69
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 43.69,
+     "end": 43.99
+    },
+    {
+     "display": "Angel",
+     "text": "Angel",
+     "group": 0,
+     "start": 43.99,
+     "end": 44.29
+    },
+    {
+     "display": "Fieber,",
+     "text": "Fieber,",
+     "group": 0,
+     "start": 44.29,
+     "end": 45.03
+    },
+    {
+     "display": "da",
+     "text": "da",
+     "group": 0,
+     "start": 45.03,
+     "end": 45.57
+    },
+    {
+     "display": "hängt",
+     "text": "hängt",
+     "group": 0,
+     "start": 45.57,
+     "end": 46.05
+    },
+    {
+     "display": "sie.",
+     "text": "sie.",
+     "group": 0,
+     "start": 46.05,
+     "end": 46.57
+    },
+    {
+     "display": "Am",
+     "text": "Am",
+     "group": 0,
+     "start": 46.57,
+     "end": 46.81
+    },
+    {
+     "display": "HAKEN!",
+     "text": "HAKEN!",
+     "group": 0,
+     "start": 46.81,
+     "end": 47.63
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "start": 47.78,
+   "end": 50.13,
+   "text": "Mein Schatz! Mama kommt!",
+   "words": [
+    {
+     "display": "Mein",
+     "text": "Mein",
+     "group": 0,
+     "start": 47.78,
+     "end": 48.0
+    },
+    {
+     "display": "Schatz!",
+     "text": "Schatz!",
+     "group": 0,
+     "start": 48.0,
+     "end": 49.08
+    },
+    {
+     "display": "Mama",
+     "text": "Mama",
+     "group": 0,
+     "start": 49.08,
+     "end": 49.34
+    },
+    {
+     "display": "kommt!",
+     "text": "kommt!",
+     "group": 0,
+     "start": 49.34,
+     "end": 50.13
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "start": 51.28,
+   "end": 54.02,
+   "text": "Okay. Das war ein Fisch. Und das war der Steg.",
+   "words": [
+    {
+     "display": "Okay.",
+     "text": "Okay.",
+     "group": 0,
+     "start": 51.28,
+     "end": 52.0
+    },
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 52.0,
+     "end": 52.08
+    },
+    {
+     "display": "war",
+     "text": "war",
+     "group": 0,
+     "start": 52.08,
+     "end": 52.26
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 52.26,
+     "end": 52.38
+    },
+    {
+     "display": "Fisch.",
+     "text": "Fisch.",
+     "group": 0,
+     "start": 52.38,
+     "end": 53.02
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 53.02,
+     "end": 53.18
+    },
+    {
+     "display": "das",
+     "text": "das",
+     "group": 0,
+     "start": 53.18,
+     "end": 53.34
+    },
+    {
+     "display": "war",
+     "text": "war",
+     "group": 0,
+     "start": 53.34,
+     "end": 53.48
+    },
+    {
+     "display": "der",
+     "text": "der",
+     "group": 0,
+     "start": 53.48,
+     "end": 53.58
+    },
+    {
+     "display": "Steg.",
+     "text": "Steg.",
+     "group": 0,
+     "start": 53.58,
+     "end": 54.02
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "start": 54.37,
+   "end": 59.43,
+   "text": "Also: WAS sollen wir hier als Nächstes BAUEN? Schreib es JETZT in die Kommentare!",
+   "words": [
+    {
+     "display": "Also:",
+     "text": "Also:",
+     "group": 0,
+     "start": 54.37,
+     "end": 54.91
+    },
+    {
+     "display": "WAS",
+     "text": "WAS",
+     "group": 0,
+     "start": 54.91,
+     "end": 55.27
+    },
+    {
+     "display": "sollen",
+     "text": "sollen",
+     "group": 0,
+     "start": 55.27,
+     "end": 55.77
+    },
+    {
+     "display": "wir",
+     "text": "wir",
+     "group": 0,
+     "start": 55.77,
+     "end": 55.95
+    },
+    {
+     "display": "hier",
+     "text": "hier",
+     "group": 0,
+     "start": 55.95,
+     "end": 56.13
+    },
+    {
+     "display": "als",
+     "text": "als",
+     "group": 0,
+     "start": 56.13,
+     "end": 56.31
+    },
+    {
+     "display": "Nächstes",
+     "text": "Nächstes",
+     "group": 0,
+     "start": 56.31,
+     "end": 57.03
+    },
+    {
+     "display": "BAUEN?",
+     "text": "BAUEN?",
+     "group": 0,
+     "start": 57.03,
+     "end": 57.81
+    },
+    {
+     "display": "Schreib",
+     "text": "Schreib",
+     "group": 0,
+     "start": 57.81,
+     "end": 58.05
+    },
+    {
+     "display": "es",
+     "text": "es",
+     "group": 0,
+     "start": 58.05,
+     "end": 58.21
+    },
+    {
+     "display": "JETZT",
+     "text": "JETZT",
+     "group": 0,
+     "start": 58.21,
+     "end": 58.67
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 58.67,
+     "end": 58.75
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 58.75,
+     "end": 58.85
+    },
+    {
+     "display": "Kommentare!",
+     "text": "Kommentare!",
+     "group": 0,
+     "start": 58.85,
+     "end": 59.43
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "start": 59.53,
+   "end": 62.41,
+   "text": "Und dann ab auf muscheltal.de, mitspielen!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 59.53,
+     "end": 59.75
+    },
+    {
+     "display": "dann",
+     "text": "dann",
+     "group": 0,
+     "start": 59.75,
+     "end": 59.93
+    },
+    {
+     "display": "ab",
+     "text": "ab",
+     "group": 0,
+     "start": 59.93,
+     "end": 60.23
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 60.23,
+     "end": 60.41
+    },
+    {
+     "display": "muscheltal.de,",
+     "text": "muscheltal.de,",
+     "group": 0,
+     "start": 60.41,
+     "end": 61.67
+    },
+    {
+     "display": "mitspielen!",
+     "text": "mitspielen!",
+     "group": 0,
+     "start": 61.67,
+     "end": 62.41
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "start": 62.76,
+   "end": 65.29,
+   "text": "Und dich … dich finde ich.",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 62.76,
+     "end": 62.98
+    },
+    {
+     "display": "dich",
+     "text": "dich",
+     "group": 0,
+     "start": 62.98,
+     "end": 63.94
+    },
+    {
+     "display": "…",
+     "text": "…",
+     "group": 0,
+     "start": 63.94,
+     "end": 63.94
+    },
+    {
+     "display": "dich",
+     "text": "dich",
+     "group": 0,
+     "start": 63.94,
+     "end": 64.22
+    },
+    {
+     "display": "finde",
+     "text": "finde",
+     "group": 0,
+     "start": 64.22,
+     "end": 64.7
+    },
+    {
+     "display": "ich.",
+     "text": "ich.",
+     "group": 0,
+     "start": 64.7,
+     "end": 65.29
+    }
+   ]
+  }
+ ],
+ "duration": 65.91666666666667
+}

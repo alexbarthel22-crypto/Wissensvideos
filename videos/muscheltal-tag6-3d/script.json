@@ -1,0 +1,122 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 6: Wer hat Cappys Mandarine geklaut?",
+ "notes": "26.12.: Trickfilm-Krimi mit Cappy, News: Frag Cappy, Riesenschnauzer, Roller-Tuning, Flohmarkt/Gebäckstand, Angel Fieber; Aufruf: Was als Nächstes bauen?",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.627,
+   "lines": [
+    {
+     "id": "H1",
+     "tag": "",
+     "text": "MEINE MANDARINE! SIE IST WEG!"
+    },
+    {
+     "id": "H2",
+     "tag": "",
+     "text": "Eingebrochen! Mitten in der Nacht! Jemand hat Cappys Mandarine GEKLAUT!"
+    },
+    {
+     "id": "C1",
+     "tag": "",
+     "text": "Keiner. Verlässt. Die Insel."
+    },
+    {
+     "id": "T6",
+     "tag": "",
+     "text": "Tag SECHS! Auf muscheltal.de beantwortet dir Cappy jede Frage zum Spiel. Nur eine nicht: WER WAR DAS?!"
+    },
+    {
+     "id": "S1",
+     "tag": "",
+     "text": "Spur eins: Pfotenabdrücke! Sie führen ins Tierheim. Zum neuen Riesenschnauzer!"
+    },
+    {
+     "id": "C2",
+     "tag": "",
+     "text": "Mund auf! Iiih! Das ist eine SOCKE!"
+    },
+    {
+     "id": "S1b",
+     "tag": "",
+     "text": "Unschuldig. Aber eklig."
+    },
+    {
+     "id": "S2",
+     "tag": "",
+     "text": "DA! Ein Schatten! Auf einem getunten Roller! 50 Prozent schneller!"
+    },
+    {
+     "id": "C3",
+     "tag": "",
+     "text": "HINTERHER!"
+    },
+    {
+     "id": "S2b",
+     "tag": "",
+     "text": "Cappy hat nicht getunt."
+    },
+    {
+     "id": "S3",
+     "tag": "",
+     "text": "Quer über den Flohmarkt! Vorsicht, die MUFFINS!"
+    },
+    {
+     "id": "C4",
+     "tag": "",
+     "text": "(Original-Sound assets/sfx/huss_solo.wav, nicht gesprochen)"
+    },
+    {
+     "id": "S4",
+     "tag": "",
+     "text": "Und am Steg, mitten im Angel Fieber, da hängt sie. Am HAKEN!"
+    },
+    {
+     "id": "C5",
+     "tag": "",
+     "text": "Mein Schatz! Mama kommt!"
+    },
+    {
+     "id": "S5",
+     "tag": "",
+     "text": "Okay. Das war ein Fisch. Und das war der Steg."
+    },
+    {
+     "id": "E1",
+     "tag": "",
+     "text": "Also: WAS sollen wir hier als Nächstes BAUEN? Schreib es JETZT in die Kommentare!"
+    },
+    {
+     "id": "E2",
+     "tag": "",
+     "text": "Und dann ab auf muscheltal.de, mitspielen!"
+    },
+    {
+     "id": "G1",
+     "tag": "",
+     "text": "Und dich … dich finde ich."
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

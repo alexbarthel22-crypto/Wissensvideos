@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .grp { position: absolute; left: 0; width: 100%; top: 1150px; height: 220px; overflow: visible; }
+    .inner { position: absolute; left: 70px; right: 70px; top: 0; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 80px; line-height: 1.04;
+      letter-spacing: -0.01em; transform-origin: 50% 40%; }
+    .w { color: #7d8197; text-shadow: 0 5px 0 rgba(0,0,0,.55); }
+  </style>
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="65.917" data-width="1080" data-height="1920"
+       data-layout-allow-caption-zone>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
