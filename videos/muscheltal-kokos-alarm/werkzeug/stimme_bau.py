@@ -6,10 +6,10 @@ from faster_whisper import WhisperModel
 M=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
 O=sys.argv[1];SR=44100;T0={}
 # Zeile: Aufnahme, Lautheit, Pause danach, Anzeigetext
-Z=[('S9',2,.34,.05,'ALARM!'),('A1',0,.28,.55,'Da fällt DEIN HAUS vom HIMMEL!'),('A2',2,.23,.12,'Eine Kokosnuss mit TÜR! Und mit DEINEM Namen dran!'),
+Z=[('S9',7,.22,'1.15','ALARM!'),('A1',7,.22,'3.91','Da fällt DEIN HAUS vom HIMMEL!'),('A2',2,.23,.12,'Eine Kokosnuss mit TÜR! Und mit DEINEM Namen dran!'),
 ('B1',2,.22,.15,'Jeden Tag ziehen hier neue Leute ein!'),('C1',1,.23,.35,'Du willst auch eine? Dann FOLG mir!'),('C2',2,.17,.08,'Heute Nacht wird gebaut'),('C3',0,.24,.20,'und morgen früh steht deine Hütte!'),
 ('D1',2,.25,.55,'Also FOLG mir und zieh EIN!')]
-TEMPO=dict(S9=1.0,A1=1.05,A2=1.03,B1=1.0,C1=1.08,C2=1.08,C3=1.10,D1=1.08);HOCH={}
+TEMPO=dict(S9=1.0,A1=1.0,A2=1.03,B1=1.0,C1=1.08,C2=1.08,C3=1.10,D1=1.08);HOCH={}
 def eng(x,k=441):
     m=len(x)//k;e=np.sqrt((x[:m*k].reshape(m,k)**2).mean(1));st=e<np.percentile(e,95)*.05;on=np.where(~st)[0];a,b=max(0,on[0]-2),min(m,on[-1]+6);y=[];i=a
     while i<b:
@@ -42,6 +42,7 @@ for n,v,lz,p,tx in Z:
     if 0:   # Whisper verschluckt das erste „Noch eine!“: an den Atempausen ausrichten
         k=441;e=np.sqrt((x[:len(x)//k*k].reshape(-1,k)**2).mean(1));print('L3 Pegel',''.join('#' if v>.06 else '-' if v>.02 else '.' for v in e))
     print(n,'gehört:',a)
+    if isinstance(p,str):p=max(.02,float(p)-t-len(x)/SR)   # nächste Zeile beginnt zu fester Zeit
     L=len(x)/SR;T['lines'].append(dict(id=n,start=round(t,3),end=round(t+L,3),text=tx,words=ws));al+=[x,np.zeros(int(p*SR))];t+=(len(x)+int(p*SR))/SR
 sf.write('assets/voice/roh.wav',np.concatenate(al),SR);T['duration']=round(t,3);json.dump(T,open('assets/voice/timings_roh.json','w'),ensure_ascii=False,indent=1);print('Dauer',round(t,2))
 for l in T['lines']:print(l['id'],round(l['start'],2),round(l['end'],2),' '.join(f"{w['display']}@{w['start']:.2f}" for w in l['words']))

@@ -85,18 +85,20 @@ def knall(at,g=1.):
     k=int(1.8*SR);u=np.arange(k)/SR;put(np.tanh((lp(rg.normal(0,1,k),2600)*np.exp(-u*3.8)*2.4+np.sin(2*np.pi*(38*u+34*(1-np.exp(-u*8))/8))*np.exp(-u*2.3)*1.5)*1.6)*.85,at,1.1*g);schlag(at,1.4*g);bumm(at,1.3*g);[knusper(at+q,1.*g) for q in(.05,.13,.22)]
 def sirene(p,q,g=1.):   # heulender Alarm, ein Heuler je Puls des roten Rahmens
     k=int((q-p)*SR);u=np.arange(k)/SR;w=(u/.56)%1;fr=620+520*np.sin(np.pi*w)**.8;ph=2*np.pi*np.cumsum(fr)/SR;v=sum(np.sin(ph*h)/h**.8 for h in range(1,8));put(np.tanh(bp(v,500,3400)*.9)*env(k,.01,.12)*.26*g,p)
-TE=.27;TH=WO('A1','himmel');sirene(0,1.12,1.5);sirene(1.12,C['h2']+.45,.62);fall(0,.27,2.);feuer(0,TE,1.4);knall(TE,1.15)
-for z in(.92,1.32,1.72,2.10):fall(z-.38,.38,1.3);knall(z,.50)
-[tapp(.5+.085*q,.8) for q in range(24)];feuer(TH-.42,C['h2'],2.2);fall(TH-.42,.7,2.4);knall(C['h2'],1.35);[tapp(C['h2']+.35+rg.uniform(0,.5),.8) for _ in range(12)]
-TT=WO('A2','tür');TN=WO('A2','deinem');plopp(TT-.36,300,3.);feder(TT-.32,1.1);zauber(TT-.30,1.);raschel(TT-.30,.5,1.6);quietsch(TT,1.2);wumms(TT+.15,1.);wumms(TT+.62,.8);hammer(TN+.19,1.8);wumms(TN+.20,1.2);feder(TN+.22,.5)
-for q,z in enumerate((.02,.30,.52,.72,.86,1.0,1.12,1.24,1.34,1.44)):z+=C['h3'];g_=1. if q<3 else .55;fall(z-.28,.28,.9*g_);wumms(z,1.3*g_);plopp(z+.03,330+40*q,2.*g_);feder(z+.05,.5*g_);q<3 and hammer(z+.35,1.2)
+TE=.62;KL=(1.15,1.55,1.95);sirene(0,1.12,.75);sirene(1.12,C['h2']+.45,.26);fall(0,TE,2.4);put(ein(rausch(TE,200,1800),.05,.05),0,.55);knall(TE,.80)
+for z in KL:fall(z-.45,.45,1.1);knall(z,.26)
+[tapp(.35+.085*q,.6) for q in range(26)];put(ein(rausch(.7,150,1600),.5,.05),C['h2']-.70,.8);fall(C['h2']-.70,.7,2.);knall(C['h2'],1.0);[tapp(C['h2']+.35+rg.uniform(0,.5),.8) for _ in range(12)]
+TT=WO('A2','tür');TN=WO('A2','deinem');raschel(TT-.40,.4,1.4);quietsch(TT,1.3);wumms(TT+.20,1.);zauber(TT+.05,1.2);wumms(TT+.62,.8);hammer(TN+.19,1.8);wumms(TN+.20,1.2);feder(TN+.22,.5)
+for q,z in enumerate((.02,.30,.52,.72,.86,1.0,1.12,1.24,1.34,1.44)):z+=C['h3'];g_=1. if q<3 else .55;fall(z-.28,.28,.9*g_);wumms(z,1.3*g_);feder(z+.05,.4*g_);q<3 and hammer(z+.35,1.2)
 TF=WO('C1','folg');[tapp(C['h4']+.06*k,.7) for k in range(12)];feder(TF-.44,1.);schlag(TF,1.);plopp(TF,760,2.4);klingel(TF+.03,1.1);zauber(TF+.05,1.3);[klatsch(TF+.2+.21*q,.6) for q in range(3)]
 [grille(C['h5']+.05+.45*q,.9) for q in range(4)]
 for z in(.10,.26,.48,.64,.86,1.02,1.24,1.40):hammer(C['h5']+z,1.7)
 TA=WO('C3','steht')-.12;TW=WO('C3','hütte');[quiek(C['h6']+.10+.13*q,2100+250*(q%3),.8) for q in range(6)];quietsch(TA,1.2);wumms(TA+.13,1.);zauber(TA+.1,1.1);wumms(TA+.55,.8);feder(TW,.8);zauber(TW,1.3);[klatsch(TW+.05+.2*q,.7) for q in range(3)]
-TG=WO('D1','folg');[wumms(TG+.035*k-.02,.7) for k in range(7)];bumm(TG,1.);klatsch(TG+.4,.7);klatsch(TG+.62,.7);sirene(TG,DUR,.55);feuer(DUR-.62,DUR,2.2);fall(DUR-.62,.62,2.4)
+TG=WO('D1','folg');[wumms(TG+.035*k-.02,.7) for k in range(7)];bumm(TG,1.);klatsch(TG+.4,.7);klatsch(TG+.62,.7);sirene(TG,DUR,.55);put(ein(rausch(.62,150,1600),.4,.05),DUR-.62,.9);fall(DUR-.62,.62,2.4)
 fx=np.stack([L,Rr],1);mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.stack([mu,mu],1)
 assert ms==SR;mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.sqrt((mu**2).mean())*.085
 g=np.interp(t,[0,DUR],[1.,1.])
-vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.58*e)[:,None]
-m=mu*g[:,None]*du+fx*(.55+.45*du)*.85;fo=np.ones(N);k=int(.05*SR);fo[-k:]=np.linspace(1,0,k);frei=1-.45*np.maximum(*[np.interp(t,[z-.08,z-.02,z+.35,z+.5],[0,1,1,0]) for z in(TF,TG)]);m=m*frei[:,None];m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())
+vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.70*e)[:,None]
+m=mu*g[:,None]*du+fx*(.30+.70*du)*.85;fo=np.ones(N);k=int(.05*SR);fo[-k:]=np.linspace(1,0,k);frei=1-.45*np.maximum(*[np.interp(t,[z-.08,z-.02,z+.35,z+.5],[0,1,1,0]) for z in(TF,TG)]);m=m*frei[:,None];st_=np.ones(N)
+for a,b,v in[(l['start'],l['end'],{'S9':.46,'A1':.44,'B1':.70}[l['id']]) for l in T['lines'] if l['id'] in('S9','A1','B1')]:st_=np.minimum(st_,np.interp(t,[a-.05,a,b,b+.06],[1,v,v,1]))
+m=m*lp(st_,12,1)[:,None];m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())

@@ -1,6 +1,6 @@
 # Beschreibung – Kokos-Alarm: Dein Haus fällt vom Himmel! (26.12.)
 
-🚨 ALARM! Da fällt DEIN HAUS vom Himmel! 🥥🔥 Eine Kokosnuss mit Tür. Und mit deinem Namen dran!
+🚨 ALARM! Da fällt DEIN HAUS vom Himmel! 🥥🏡 Eine Kokosnuss mit Tür. Und mit deinem Namen dran!
 
 ➕ Folg mir, dann wird heute Nacht gebaut 🔨 und morgen früh steht deine Hütte 🏡
 🌴 Danach spielst du mit auf **muscheltal.de** (Link in Bio)
