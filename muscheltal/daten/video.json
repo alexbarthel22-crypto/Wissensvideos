@@ -1,7 +1,7 @@
 {
- "stand": "26. Dezember 2026, 03:20 Uhr",
+ "stand": "26. Dezember 2026, 03:23 Uhr",
  "tag": 6,
- "einwohner": 1223,
+ "einwohner": 1227,
  "muscheln": 0,
  "aemter": [
   [
@@ -8601,6 +8601,34 @@
   {
    "nr": 1223,
    "name": "@si3g.m",
+   "insel": "Kokos-Küste",
+   "seit": "26.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1224,
+   "name": "@user6180255639578",
+   "insel": "Kokos-Küste",
+   "seit": "26.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1225,
+   "name": "@bi_xavier2009",
+   "insel": "Kokos-Küste",
+   "seit": "26.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1226,
+   "name": "@enno8556",
+   "insel": "Kokos-Küste",
+   "seit": "26.12.2026",
+   "markierung": ""
+  },
+  {
+   "nr": 1227,
+   "name": "@neymar2013braca",
    "insel": "Kokos-Küste",
    "seit": "26.12.2026",
    "markierung": ""
