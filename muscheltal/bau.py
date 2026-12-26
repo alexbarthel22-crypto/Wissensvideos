@@ -622,6 +622,29 @@ def namen_verlinken(out, bewohner):
                 open(p, "w", encoding="utf-8").write(t.replace("</body>", "<!-- namen_verlinken -->" + js + "\n</body>", 1))
 
 
+# 26.12. (Alex): News verlinken passend – (Muster in Titel oder Text, Knopf-Text, Ziel). Reihenfolge = Vorrang, höchstens 2 je News. Neue Orte hier eintragen (Name wie im Navi)
+NEWS_LINKS = [
+    (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
+    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
+] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
+    (r"Café Miau", "Café Miau"), (r"Golden Pearl", "Golden Pearl"), (r"KOK\(O\)S", "KOK(O)S"), (r"Sandburg(en-Platz)?\b(?!-)", "Sandburg"), (r"Sunken Pearl", "Sunken Pearl"), (r"Weltenbaum", "Weltenbaum"), (r"Angelst|angeln|Angelstelle", "Angelsteg"), (r"Freiluftkino", "Freiluftkino"), (r"Game Lagoon", "Game Lagoon"),
+    (r"Kiosk", "Kiosk Kunterbunt"), (r"Boba", "Boba Beach"), (r"Strandbar", "Strandbar"), (r"Porto Pizza", "Porto Pizza"), (r"Tierheim (Pfotenkuss|zuerst)", "Tierheim Pfotenkuss"), (r"CocoCare", "CocoCare"), (r"Werkstatt", "Werkstatt"), (r"Bäckerei", "Bäckerei"), (r"Coco Bay", "Coco Bay"),
+    (r"Kokos-Bad", "Kokos-Bad"), (r"Kokos-Anleger", "Kokos-Anleger"), (r"Boots-Anlegestelle", "Haupt-Insel-Anleger"), (r"Ocean Nails", "Ocean Nails"), (r"Açaí", "Açaí-Stand"), (r"Strandvilla steht", "Strandvilla"), (r"Dönerbude", "Dönerbude"), (r"Palast", "Muschelpalast")]]
+
+
+def news_links(titel, text):
+    import re, html as H
+    from urllib.parse import quote
+    L, t = [], titel + " " + text
+    for wo in (titel, t):  # steht im Titel schon etwas Passendes, reicht das
+        if L:
+            break
+        for m, k, z in NEWS_LINKS:
+            if len(L) < 2 and re.search(m, wo) and k not in [x[0] for x in L]:
+                L.append((k, z if "." in z else "./?ort=" + quote(z, safe="")))
+    return '<div class="nl">' + "".join(f'<a href="{z}">{H.escape(k)}</a>' for k, z in L) + "</div>" if L else ""
+
+
 def nachrichten(insel, out):
     """news.html: alles, was in Muschel-Tal passiert ist – neueste zuerst, nach Datum."""
     import html as H
@@ -647,7 +670,7 @@ def nachrichten(insel, out):
         alt = gestartet and d < SPIELSTART
         tag = (d - SPIELSTART).days if gestartet else ((d - start).days + 1 if start else 0)
         kopf = f"{t}. {MONATE[m - 1]} {j}" + (f" <span>Tag {tag}</span>" if tag >= 1 and not alt else "")
-        karten = "".join(f'<div class="n"><div class="em">{H.escape(e[1])}</div><div><h3>{H.escape(e[2])}</h3><p>{H.escape(e[3])}</p></div></div>' for e in liste)
+        karten = "".join(f'<div class="n"><div class="em">{H.escape(e[1])}</div><div><h3>{H.escape(e[2])}</h3><p>{H.escape(e[3])}</p>{news_links(e[2], e[3])}</div></div>' for e in liste)
         (vorher if alt else teile).append(f"<section><h2>{kopf}</h2>{karten}</section>")
     seite = head + "\n" + keep + """
 section h2{font-size:18px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
@@ -656,6 +679,7 @@ section h2 span{background:var(--sun);border:2px solid var(--ink);border-radius:
 .n .em{width:46px;height:46px;border-radius:50%;background:var(--sand);border:2px solid var(--ink);display:grid;place-items:center;font-size:24px}
 .n h3{margin:2px 0 2px;font-size:18px;line-height:1.25}
 .n p{margin:0;color:var(--soft);font-weight:700;font-size:15px}
+.nl{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.nl a{background:#e3f4f1;color:#0b5e57;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px;line-height:1.2;text-decoration:none;white-space:nowrap}
 .alt{margin:22px 0 6px}.alt summary{cursor:pointer;list-style:none;display:block;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:900;font-size:16px;box-shadow:3px 3px 0 var(--ink)}.alt summary::-webkit-details-marker{display:none}.alt[open] summary{margin-bottom:6px}
 </style>
 </head>
