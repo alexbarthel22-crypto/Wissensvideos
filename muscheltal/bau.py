@@ -4,6 +4,7 @@
   python3 muscheltal/bau.py                     # Seite aus daten/ neu bauen
   python3 muscheltal/bau.py --import user_data_tiktok.json   # neue Follower aus TikTok-Export anhängen, dann bauen
   python3 muscheltal/bau.py --liste Follower.txt              # komplette Followerliste (Datum/Anmeldename): neue anhängen, Entfolgte ziehen aus
+  python3 muscheltal/bau.py --liste Follower.txt --insta followers_1.html   # TikTok und Instagram zusammen (26.12.)
   python3 muscheltal/bau.py --demo 3000 --out /tmp/demo       # Vorschau mit Testnamen (nie veröffentlichen)
 
 Reihenfolge in daten/einwohner.csv = Folge-Reihenfolge = Einwohner-Nr. Wer entfolgt, zieht aus und wird komplett
@@ -171,6 +172,83 @@ def umzug_wunsch(rows, weg):
                 print(f"Umzugswunsch: @{n} zieht in die frei gewordene Hütte {r['platz']} auf der Haupt-Insel")
 
 
+INSTA = os.path.join(HIER, "daten", "instagram.json")
+
+
+def insta_daten():
+    """26.12.: daten/instagram.json: follower {name: Folge-Zeit}, gleich {instagram: tiktok} = dieselbe Person, behält den TikTok-Namen, warten = nie automatisch gleichgesetzt"""
+    return json.load(open(INSTA, encoding="utf-8")) if os.path.exists(INSTA) else {"follower": {}, "gleich": {}}
+
+
+def insta_bewohner():
+    """Wer wegen Instagram wohnen bleibt, auch wenn er in der TikTok-Liste fehlt: Instagram-Namen und ihre zugeordneten TikTok-Namen"""
+    d = insta_daten()
+    return {d["gleich"].get(n, n).lower() for n in d["follower"]}
+
+
+def lies_insta(pfad):
+    """Instagram-Export (followers_1.html oder .json) → {name: Folge-Zeit}"""
+    txt = open(pfad, encoding="utf-8").read()
+    if txt.lstrip()[:1] in "[{":
+        j = json.loads(txt)
+        j = j if isinstance(j, list) else next((v for v in j.values() if isinstance(v, list)), [])
+        return {s["value"].lower(): str(s.get("timestamp", "")) for e in j for s in e.get("string_list_data") or [] if s.get("value")}
+    return {n.lower(): z.strip() for n, z in re.findall(r'instagram\.com/(?:_u/)?([A-Za-z0-9._]+)/?"[^>]*>[^<]*</a></div><div>([^<]*)<', txt)}
+
+
+def importiere_insta(pfad, rows):
+    """Komplette Instagram-Followerliste: Neue ziehen ein, wer dort fehlt und auch nicht auf TikTok folgt, zieht aus.
+    Gleiche Buchstaben wie ein TikTok-Bewohner (nur Punkte, Striche oder Zahlen anders) = dieselbe Person, TikTok-Name gilt."""
+    neu = lies_insta(pfad)
+    if len(neu) < 10:
+        sys.exit("Instagram-Liste nicht erkannt (zu wenige Einträge) – nichts geändert.")
+    d, aus = insta_daten(), ausgeschlossen()
+    neu = {n: z for n, z in neu.items() if n not in aus}
+    fz = os.path.join(HIER, "daten", "folgezeit.json")
+    tiktok = set(json.load(open(fz, encoding="utf-8"))) if os.path.exists(fz) else set()
+    gleich = {i: t for i, t in d["gleich"].items() if i in neu}
+    da = {r["name"].lower().lstrip("@") for r in rows}
+    # Umbenannt auf Instagram: gleiche Folge-Zeit, alter Name weg → alles bleibt
+    paare = []
+    for a, z in d["follower"].items():
+        if a in neu or a in tiktok or a not in da:
+            continue
+        kand = [n for n, y in neu.items() if y == z and n not in d["follower"] and n not in da]
+        if len(kand) == 1 and sum(1 for y in d["follower"].values() if y == z) == 1:
+            for r in rows:
+                if r["name"].lower().lstrip("@") == a:
+                    r["name"] = kand[0]
+            da.discard(a)
+            da.add(kand[0])
+            paare.append((a, kand[0]))
+            print(f"Umbenannt (Instagram): @{a} → @{kand[0]} (alles bleibt, nur der Name ändert sich)")
+    if paare:
+        umbenennen_insel(paare)
+    kern = lambda n: re.sub(r"[^a-z]", "", n)
+    for n in neu:
+        if n in gleich or n in da or n in d["follower"]:
+            continue
+        k = [t for t in da & tiktok if kern(t) == kern(n) and len(kern(n)) >= 6]
+        if len(k) == 1:
+            gleich[n] = k[0]
+            print(f"Instagram @{n} = TikTok @{k[0]} (behält den TikTok-Namen)")
+    json.dump({**d, "follower": neu, "gleich": gleich}, open(INSTA, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    bleibt = insta_bewohner() | tiktok
+    alt = {d["gleich"].get(n, n).lower() for n in d["follower"]}
+    weg_rows = [r for r in rows if r["name"].lower().lstrip("@") in alt - bleibt]
+    if weg_rows:
+        rows[:] = [r for r in rows if r not in weg_rows]
+        entferne_ausgezogene([r["name"] for r in weg_rows])
+        umzug_wunsch(rows, weg_rows)
+    h, ein = dt.date.today(), 0
+    for n in reversed(list(neu)):  # Export: neueste zuerst → älteste ziehen zuerst ein
+        if n not in da and n not in gleich:
+            rows.append({"name": n, "datum": f"{h.day}.{h.month}.{h.year}", "markierung": "", "platz": "", "gruender": ""})
+            da.add(n)
+            ein += 1
+    print(f"Instagram: {len(neu)} Follower, {ein} neu eingezogen, {len(weg_rows)} ausgezogen{': ' + ', '.join('@' + r['name'] for r in weg_rows) if weg_rows else ''}")
+
+
 def importiere_liste(pfad, rows):
     """Komplette Followerliste im Format 'Datum: 2026-11-07 22:54:52 UTC / Anmeldename: name'.
     Neue werden (älteste zuerst) hinten angehängt, wer fehlt, zieht aus, wer wieder folgt, zieht hinten neu ein."""
@@ -182,7 +260,7 @@ def importiere_liste(pfad, rows):
     aus = ausgeschlossen()
     paare = [p for p in paare if p[4].lower().lstrip("@") not in aus]
     paare.sort(key=lambda p: p[:4])
-    drin = {p[4].lower().lstrip("@") for p in paare}
+    drin = {p[4].lower().lstrip("@") for p in paare} | insta_bewohner()  # 26.12.: Instagram-Follower bleiben wohnen
     heute = dt.date.today()
     # Umbenennungen: wer mit sekundengenau derselben Folge-Zeit wie ein bisheriger Bewohner unter neuem Namen auftaucht,
     # ist derselbe Mensch → alles bleibt (Hütte, Nummer, Muschel-Taler, Erfolge, Verknüpfung …), nur der Name ändert sich
@@ -1299,6 +1377,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--import", dest="imp", help="TikTok-Datenexport (JSON)")
     ap.add_argument("--liste", help="komplette Followerliste als Text (Datum + Anmeldename)")
+    ap.add_argument("--insta", help="komplette Instagram-Followerliste (followers_1.html oder .json)")
     ap.add_argument("--demo", type=int, help="Testnamen statt echter Liste")
     ap.add_argument("--out", default=os.path.join(HIER, "site"))
     a = ap.parse_args()
@@ -1318,6 +1397,8 @@ def main():
     if a.liste:
         importiere_liste(a.liste, rows)
         einladungen_eintragen(rows)
+    if a.insta:
+        importiere_insta(a.insta, rows)
     if a.imp:
         importiere(a.imp, rows)
         speichere_csv(rows)
