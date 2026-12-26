@@ -66,8 +66,8 @@ if SHOT=='h1':   # HOOK: Kokosnuss-Meteore schlagen ein, alle rennen, die größ
         o=ob(NU);NN.append((o,z,Vector((x,HY+y+8,19)),Vector((x,HY+y,.6))));funken((x,HY+y-2,2.2),40,20+q,'#ffb347',3.6,z,.8,5.,.06);staubstoss((x,HY+y-1.2,1.),z,8,5.,30+q,2.4,.6,.9);k_=licht((x,HY+y-3,3.),0,(1,.45,.15),1.)
         for i in range(-1,n+1):t=i/FPS;k_.data.energy=9000*math.exp(-(t-z)*6) if t>=z else 0;k_.data.keyframe_insert('energy',frame=i)
     for z,(x,y) in KL:   # Feuerschweif und Explosion für jede weitere Nuss
-        a_,b_=Vector((x,HY+y+8,19)),Vector((x,HY+y,2.2));bahn=lambda t,a_=a_,b_=b_,z=z:a_+Vector((0,0,min(80,(z-.40-t)*300))) if t<z-.40 else a_.lerp(b_,min(1,(t-z+.40)/.40)**1.1);feuerball(bahn,z,lambda i:i/FPS,n,FPS)
-    T3=TH+.30;N3=ob(NU);g3=lambda t:Vector((1.6,HY+9,17+min(80,(TH-.42-t)*300))) if t<TH-.42 else Vector((1.6,HY+9,17)).lerp(Vector((.35,HY-9.3,1.55)),max(0,min(1,(t-(TH-.42))/(T3-TH+.42)))**1.5)
+        a_,b_=Vector((x,HY+y+8,19)),Vector((x,HY+y,2.2));bahn=lambda t,a_=a_,b_=b_,z=z:Vector((0,0,-80)) if t<z-.40 else a_.lerp(b_,min(1,(t-z+.40)/.40)**1.1);feuerball(bahn,z,lambda i:i/FPS,n,FPS)
+    T3=TH+.30;N3=ob(NU);g3=lambda t:Vector((0,0,-80)) if t<TH-.42 else Vector((1.6,HY+9,17)).lerp(Vector((.35,HY-9.3,1.55)),max(0,min(1,(t-(TH-.42))/(T3-TH+.42)))**1.5)
     ta=lambda i:i/FPS;[feuerball(lambda t,q=q:g3(t)+Vector(q),T3,ta,n,FPS,False) for q in((0,1.6,2.6),(.9,2.2,3.2))];L3=licht((0,0,0),0,(1,.45,.15),1.)
     J=[leut(k) for k in(1,0,2,5)];NM=['miolone','stella_16303','marla.1912','lucanagel27'];[tafel(j,NM[k],FI) for k,j in enumerate(J)];ST=[(-1.55,-1.2,.34,4.3),(1.35,-.9,.42,4.6),(-3.2,.2,.62,4.4),(3.0,.4,.72,4.2)];AL_=[licht((-3.6,HY-7.4,3.2),0,(1,.03,.03),.7),licht((3.6,HY-7.0,3.2),0,(1,.03,.03),.7)];K=krabbe();minihaus(K['body'])
     def f(i,t):
@@ -76,7 +76,7 @@ if SHOT=='h1':   # HOOK: Kokosnuss-Meteore schlagen ein, alle rennen, die größ
         else:q=.26*math.exp(-w*7)*math.cos(w*24);key(N1,i,T(-1.1,HY+1.,.55,-.10,.16+.08*math.exp(-w*5)*math.sin(w*19),.10,(1+.5*q,1+.5*q,1-q)))
         for q,(o,z,a,b) in enumerate(NN):
             u=(t-(z-.40))/.40
-            if u<0:key(o,i,T(0,0,-60,s=.001));0
+            if u<0:key(o,i,T(a.x,a.y,a.z,s=.001));0
             elif u<1:v=a.lerp(b,u**1.1);key(o,i,T(v.x,v.y,v.z,t*9,t*7,q));
             else:c=.2*math.exp(-(t-z)*7)*math.cos((t-z)*24);key(o,i,T(b.x,b.y,b.z,-.1,.15*(-1)**q,0,(1+.5*c,1+.5*c,1-c)));0
         for k,o in enumerate(H):   # Druckwellen reißen die Hütten hoch
@@ -91,7 +91,7 @@ if SHOT=='h1':   # HOOK: Kokosnuss-Meteore schlagen ein, alle rennen, die größ
             if w<0:key(j['root'],i,T(0,0,-60,s=.001))
             else:renn(j,i,t,(x*(1+.10*w),HY+y-s_,1),-.10*x*.4,k+w*17.);mimik(j['F'],i,t,dict(ruf=.95,auf=.5),1.,1.,(0,0),.03)
         kra(K,i,t,(-.1+.5*math.sin(t*5),HY-2.2-3.1*max(0,t-.5),1.+.10*abs(math.sin(t*22))),.2*math.sin(t*9),1.35,0.,1.3+.5*math.sin(t*20)) if t>.5 else key(K['root'],i,T(0,0,-60,s=.001))
-        p=g3(t);key(N3,i,T(p.x,p.y,p.z,.35-1.2*(T3-t),.4*(T3-t),.2) if t>TH-.42 else T(0,0,-60,s=.001));key(L3,i,Matrix.Translation(p+Vector((0,-3.2,1.2))));L3.data.energy=1600 if t>TH-.42 else 0;L3.data.keyframe_insert('energy',frame=i)
+        p=g3(t);key(N3,i,T(p.x,p.y,p.z,.35-1.2*(T3-t),.4*(T3-t),.2) if t>TH-.42 else T(1.6,HY+9,17,s=.001));key(L3,i,Matrix.Translation(p+Vector((0,-3.2,1.2))));L3.data.energy=1600 if t>TH-.42 else 0;L3.data.keyframe_insert('energy',frame=i)
     runde(f)
     def kam(u):
         t=u*n/FPS;k=1-math.exp(-max(0,t-TE)*5.);a=sm(.75,TH-.3,t);c=sm(TH-.35,TH+.1,t);e=Vector((.4,HY-10.2,1.5)).lerp(Vector((.7,HY-13.4,2.3)),k).lerp(Vector((.1,HY-16.4,2.0)),a);z=Vector((-1.9,HY+1.,6.6)).lerp(Vector((-.6,HY,3.6)),sm(0,TE,t)).lerp(Vector((0,HY+2,4.0)),a).lerp(Vector((.2,HY,4.6)),c);return e+beben(t,[TE,TE+.10]+[z_ for z_,_ in KL],.34,6)+beben(t,[TE],.5,5),z+beben(t,[TE+.02]+[z_ for z_,_ in KL],.22,6)
@@ -181,12 +181,12 @@ if SHOT=='h6':   # am nächsten Morgen: Tür auf, Freude
 if SHOT=='h7':   # Aufruf: FOLGEN! kracht in den Sand, Alarm geht wieder los, nächste Kokosnuss kommt
     dorfplatz(keep=lambda x,y:-76<y<-40 and abs(x)<60);Y0=HY-7.2;abendlicht(y=Y0,k=1.25);TF=WO('D1','folg');TE_=WO('D1','ein');P=kplatz();M_=[kokoshuette(1),kokoshuette(2),kokoshuette(3)];H=[ob(M_[k%3]) for k in range(len(P))];W='FOLGEN!';XB=[-2.72,-1.78,-.86,.0,.92,1.86,2.62];BU=[ob(text(c,FT,1.62,.20,9,'#ffffff',farb('#ef1430'),.03)) for c in W];[wolke((XB[k],Y0+.35,1.1),TF+.035*k-.02,6,3+k,'#c9a877',.18,.5,1.2) for k in range(7)];sterne((0,Y0,2.6),TF+.05,60,6,4.6);AL_=[licht((-4.2,Y0-2.4,3.2),0,(1,.03,.03),.7),licht((4.2,Y0-2.,3.2),0,(1,.03,.03),.7)]
     J=[ich(),leut(0),leut(1),leut(2),leut(4),leut(5)];X=[(0,1.5),(-1.7,1.7),(1.7,1.7),(-3.3,2.0),(3.3,2.0),(4.7,2.5)];NM=[None,NEU[0],NEU[1],NEU[2],NEU[3],NEU[4]];[tafel(j,NM[k] or 'dein.name',FI) for k,j in enumerate(J)]
-    D=n/FPS;NU=nuss();N3=ob(NU);TZ=D+.02;g3=lambda t:Vector((-6.,HY+16,22+min(80,(TZ-.62-t)*300))) if t<TZ-.62 else Vector((-6.,HY+16,22)).lerp(Vector((-.1,HY-14.6,3.7)),max(0,min(1,(t-(TZ-.62))/.62))**1.5);ta=lambda i:i/FPS;[feuerball(lambda t,q=q:g3(t)+Vector(q),TZ,ta,n,FPS,False) for q in((-.3,1.6,2.8),(-.9,2.4,3.6))];L3=licht((0,0,0),0,(1,.45,.15),1.)
+    D=n/FPS;NU=nuss();N3=ob(NU);TZ=D+.02;g3=lambda t:Vector((0,0,-80)) if t<TZ-.62 else Vector((-6.,HY+16,22)).lerp(Vector((-.1,HY-14.6,3.7)),max(0,min(1,(t-(TZ-.62))/.62))**1.5);ta=lambda i:i/FPS;[feuerball(lambda t,q=q:g3(t)+Vector(q),TZ,ta,n,FPS,False) for q in((-.3,1.6,2.8),(-.9,2.4,3.6))];L3=licht((0,0,0),0,(1,.45,.15),1.)
     def f(i,t):
         alarmlicht(i,t,AL_)
         for k,o in enumerate(H):a_,b_=huepf(t,.04+.05*k,.55,.32);c_,d_=huepf(t,TF+.10+.012*P[k][1],.5,.30);e_,g_=huepf(t,TE_+.01*P[k][1],.5,.30);hstell(o,i,P[k][0],HY+P[k][1],max(a_,c_,e_),b_ if t<TF else d_ if t<TE_ else g_)
         for k,o in enumerate(BU):
             w=t-(TF+.035*k-.03);u=w/.15+1;v=max(0,w);e=.20*math.exp(-v*8)*math.cos(v*26) if v>0 else -.10;j_=.16*abs(math.sin(max(0,t-TE_)*9-k*.5))*(t>TE_);key(o,i,T(XB[k],Y0-.2,1.66+j_+7*max(0,1-u*u),math.pi/2,0,(-1)**k*.05,(1+e,1-1.2*e,1+e)) if u>=0 else T(0,0,-60,s=.001))
         for k,j in enumerate(J):tanz(j,i,t,(X[k][0],Y0+X[k][1],1+.0),-.04*X[k][0],t*2.5+.13*k,1.,.26);mimik(j['F'],i,t,dict(lach=1.,auf=.65),1.,1.)
-        p=g3(t);an=t>TZ-.62;key(N3,i,T(p.x,p.y,p.z,.35-1.2*(TZ-t),.4*(TZ-t),.2) if an else T(0,0,-60,s=.001));key(L3,i,Matrix.Translation(p+Vector((0,-3.2,1.2))));L3.data.energy=1600 if an else 0;L3.data.keyframe_insert('energy',frame=i)
+        p=g3(t);an=t>TZ-.62;key(N3,i,T(p.x,p.y,p.z,.35-1.2*(TZ-t),.4*(TZ-t),.2) if an else T(-6.,HY+16,22,s=.001));key(L3,i,Matrix.Translation(p+Vector((0,-3.2,1.2))));L3.data.energy=1600 if an else 0;L3.data.keyframe_insert('energy',frame=i)
     runde(f);fahrt(lambda u:(Vector((zw(.7,-.1,u),HY-zw(17.6,18.2,u),zw(3.4,3.0,u)))+beben(u*n/FPS,[TF+.035*k for k in range(0,7,2)],.16,7),(0,HY+1.5,zw(4.0,4.3,u))),26)
