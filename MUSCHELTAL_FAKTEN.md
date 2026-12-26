@@ -1615,3 +1615,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: 5 von Hand eingezogen (jetzt 1.228):** user6180255639578, bi_xavier2009, enno8556, neymar2013braca, ekrem.sm.
 - **Update 26.12.: 1.223 Einwohner:** 50 neu von Instagram (alle auf Kokos-Küste, niemand umgezogen), 4 sind schon TikTok-Bewohner: 76._vivx = @76._vivi, shadowstreamer05 = @shadowstreamer44, bruecke2803 = @bruecke.2803, skoelnn = @s.koelnn_. Unsicher und deshalb eigene Hütte: marlon.5248/marlon_2_acc, life.by.kerem/kerem90025, marla.1912/marla222.2.
 - **26.12.: Navigation zu Events** endet, sobald man beim Event steht (Restweg < 14, Ballon-Päckchen < 5) oder es erledigt hat (`naviEvAus`).
+- **26.12.: Alle Navigationen** enden am Ziel und auch, wenn man kurz davor (Restweg < 22) stehen bleibt; Aufgaben, sobald ihr Knopf erscheint. Im Navi-Menü nochmal auf das aktuelle Ziel tippen beendet die Navigation (`naviTipp`).
