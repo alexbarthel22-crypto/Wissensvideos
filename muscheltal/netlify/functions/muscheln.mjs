@@ -224,6 +224,8 @@ function checkNachbarn(nm, nb) {
   const g = NACHBAR_GRUPPEN.find(q => q.includes(nm)); if (g && g.length > 1) return g.filter(x => x !== nm);
   return [...new Set((Array.isArray(nb) ? nb : []).slice(0, 2).map(x => String(x).toLowerCase().replace(/^@/, "")))].filter(x => x !== nm && BEWOHNER.has(x) && INSEL[x] != null && INSEL[x] === INSEL[nm]);
 }
+/* 🏡 26.12.: Gute Nachbarschaft für alle – eingetragene Gruppe oder die Hütten rundherum (auch schräg; Liste vom Browser, der die Karte kennt, höchstens 8 derselben Insel) */
+const rundum = (nm, um) => [...new Set([...NACHBAR_GRUPPEN.filter(g => g.includes(nm)).flat(), ...(Array.isArray(um) ? um : []).slice(0, 8).map(x => String(x).toLowerCase().replace(/^@/, "")).filter(x => INSEL[x] != null && INSEL[x] === INSEL[nm])])].filter(x => x !== nm && BEWOHNER.has(x));
 async function bummlerN(store, nm, W) {
   const pre = "x/bummlerw/" + nm + "/", bk = "x/bummlerb/" + nm, weg = x => x && INSEL[x] != null && INSEL[nm] != null && INSEL[x] !== INSEL[nm];
   if (!W) W = new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))));
@@ -1809,7 +1811,7 @@ const antwort = async (req) => {
       if (istNeu(an)) { await store.set("x/gruss/" + an + "/" + nm, String(Date.now())); if (await erfFuer(store, nm, "BEGRUESS")) erfNeu.push("BEGRUESS"); }
       {// 👻 Ghosting: an 5 Tagen bei derselben Hütte geklopft, nie zurück
         if (await ghostN(store, nm, an) >= 5 && await erfFuer(store, nm, "GHOSTING")) erfNeu.push("GHOSTING"); }
-      if (NACHBAR_GRUPPEN.some(g => g.includes(nm) && g.includes(an)) && await store.get("x/klopft/" + an + "/" + heute + "/" + nm)) { if (await erfFuer(store, nm, "GUTNACHBAR")) erfNeu.push("GUTNACHBAR"); await erfMeld(store, an, "GUTNACHBAR"); }
+      if (rundum(nm, d.um).includes(an) && await store.get("x/klopft/" + an + "/" + heute + "/" + nm)) { if (await erfFuer(store, nm, "GUTNACHBAR")) erfNeu.push("GUTNACHBAR"); await erfMeld(store, an, "GUTNACHBAR"); }
       if (INSEL[nm] != null && INSEL[an] != null && INSEL[an] !== INSEL[nm]) { const n = await bummlerN(store, nm, verschieden); for (const [z, id] of BUMMLER_ST) if (n >= z && await erfFuer(store, nm, id)) erfNeu.push(id); }
     } catch (e) {}
     return json({ ok: true, neu: [], erfNeu, begruesst: istNeu(an) });/* 24.12.: auch Klopf-Erfolge mit Pop-up statt nur kurzer Meldung */
@@ -1943,6 +1945,10 @@ const antwort = async (req) => {
       NEBELFAENGER: async () => von(NBFISCHE, await arten("x/fisch/")), MONDFAENGER: async () => von(VMFISCHE, await arten("x/fisch/")),
       MEISTERANGLER: async () => { const H = await arten("x/fisch/"), I = {}; for (const [id, [, i]] of Object.entries(FISCHE)) (I[i] = I[i] || []).push(id); return Object.values(I).map(L => von(L, H)).sort((a, b) => b.n / b.z - a.n / a.z)[0]; },
       SCHNAEPP: async () => { const H = await arten("x/schnapp/"); if ((await viele("b/" + nm + "/regal/"))) H.add("regal"); if (Number((await store.get("x/retter/" + nm)) || 0) > 0) H.add("retter"); return von(Object.keys(MEER), H); },
+      GUTNACHBAR: async () => {// früher schon am selben Tag gegenseitig geklopft → nachtragen (beide)
+        const R = new Set(rundum(nm, d.um)); if (!R.size) return null; let n = 0;
+        for (const k of await liste(store, "x/klopft/" + nm + "/")) { const [, , , t, an] = k.split("/"); if (an && R.has(an) && await store.get("x/klopft/" + an + "/" + t + "/" + nm)) { n = 1; await erfMeld(store, an, "GUTNACHBAR"); break; } }
+        return n; },
       MOEWE: () => viele("x/moewe/" + nm + "/"), DRACHE: () => viele("x/drache/" + nm + "/"),
       REGPROFI: () => viele("x/regattaw/" + nm + "/"), SCHMETT5: async () => (await arten("x/schmett/")).size, SEEBAER: () => viele("x/fahrt/" + nm + "/"),
       PENDLER: async () => (await liste(store, "x/fahrt/" + nm + "/")).filter(k => tag(Number(k.split("/").pop())) === heute).length,
@@ -1977,7 +1983,7 @@ const antwort = async (req) => {
     const w = await F[G](); if (w === null) return json({ ok: true, ohne: true, hat });
     const R = typeof w === "object" ? w : { n: w };
     // Ziel erreicht, aber der Erfolg fehlt noch (z. B. Zählung später angepasst) → jetzt vergeben, Pop-up beim nächsten Besuch
-    const Z1 = { STIEFEL: 5, MOEWE: 5, DRACHE: 5, REGPROFI: 10, SCHMETT5: 5, SEEBAER: 10, PENDLER: 5, FREUND: 100, GROSSHERZ: 500, TYPWECHSEL: 5, DUELLSERIE: 3, KLUG: 10, REKORD: 5, ANGELMARA: 100, SPENDABEL: 10, REGENBOGEN: 3, TORTENFAN: 3, LABORRATTE: 7, KLOPF: 20, STURM: 5, HERZ: 25, DETEKTIV: 50, FORSCHALL: 9 };
+    const Z1 = { GUTNACHBAR: 1, STIEFEL: 5, MOEWE: 5, DRACHE: 5, REGPROFI: 10, SCHMETT5: 5, SEEBAER: 10, PENDLER: 5, FREUND: 100, GROSSHERZ: 500, TYPWECHSEL: 5, DUELLSERIE: 3, KLUG: 10, REKORD: 5, ANGELMARA: 100, SPENDABEL: 10, REGENBOGEN: 3, TORTENFAN: 3, LABORRATTE: 7, KLOPF: 20, STURM: 5, HERZ: 25, DETEKTIV: 50, FORSCHALL: 9 };
     for (const [z, id] of G === "BUMMLER" ? BUMMLER_ST : Object.hasOwn(einmal, G) && (R.z || Z1[G]) ? [[R.z || Z1[G], G]] : []) if (R.n >= z && !hat.includes(id)) { try { await erfMeld(store, nm, id); } catch (e) {} hat.push(id); }
     return json({ ok: true, ...R, hat });
   }
@@ -2246,6 +2252,8 @@ const antwort = async (req) => {
     // 🔍 22.12.: Alex' Entscheidung – @buddiesmum91 bekommt den Detektiv einmalig nachgetragen (Pässe beim Erkunden wurden bis dahin nicht gezählt)
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/detektiv-" + nm; if (!(await store.get(mk))) { if (await erfGib("DETEKTIV")) erfNeu.push("DETEKTIV"); await store.set(mk, String(Date.now())); } } catch (e) {}
     await rueckenwindNachtrag(store);// 💝 frühere Echtgeld-Käufe (läuft nur ein einziges Mal)
+    // 🏡 26.12.: Alex' Entscheidung – Luana und Buddys Mom haben gegenseitig geklopft, der Erfolg kam nicht an → einmalig nachtragen
+    if (nm === "luana.mus1c" || nm === "buddiesmum91") WARTE.push((async () => { try { if (await erfFuer(store, nm, "GUTNACHBAR")) { erfNeu.push("GUTNACHBAR"); erfMeldL.push("GUTNACHBAR"); } } catch (e) {} })());
     // 💝 23.12.: Alex' Entscheidung – @buddiesmum91 „Rückenwind“ + „Wunschdenken“ kamen nicht an → einmalig nachtragen
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/rueckenwind-" + nm; if (!(await store.get(mk))) { for (const k of ["RUECKENWIND", "WUNSCH"]) if (await erfGib(k)) erfNeu.push(k); await store.set(mk, String(Date.now())); } } catch (e) {}
     let freunde = []; WARTE.push((async () => { try { freunde = await freundSerien(store, nm, heute); if (freunde.some(f => f.tage >= 7) && (await erfGib("FREUNDE7"))) erfNeu.push("FREUNDE7"); if (freunde.some(f => f.tage >= 30) && (await erfGib("FREUNDE30"))) erfNeu.push("FREUNDE30"); } catch (e) {} })());// 👯 14.12.
