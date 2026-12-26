@@ -8,7 +8,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
-import { EINGELADEN_VON, BEWOHNER } from "../lib/bewohner.mjs";
+import { EINGELADEN_VON, BEWOHNER, INSTA } from "../lib/bewohner.mjs";
 import { START, FEST, HEBEL, massText, lesen, hebel, reich, wirkung } from "../lib/hebel.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
@@ -256,30 +256,39 @@ async function einUser(n) {
   return { da: true, bewohner: BEWOHNER.has(n), person: p, zahlungen: Z.filter(z => z.n === n).map(({ n: _, ...z }) => z), bekommen: Z.filter(z => z.an === n).map(z => ({ von: z.n, was: z.was, t: z.t })), traegt: Object.values(js(a) || {}).map(id => (SHOP.items[id] || [])[5]).filter(Boolean), online: h && Date.now() - h.t < 150000 ? { seit: h.s, ort: h.o } : null, premium: prem.some(k => k.split("/")[2] === n), leuchtfeuer: lf.length > 0 };
 }
 let NEUE = { t: 0, d: null };
+/* ⚡ 26.12. abends: Die Liste braucht nur Zahlen – die stecken schon in den Schlüsselnamen. Der Verlauf (hunderte Einzelabrufe je Person) wird erst beim Aufklappen über ?user= geholt */
+async function kurz(st, es, spiele, n) {
+  const [c0, b, sti, fi, fa, ba, er, gesehen, klopf, duelle, ein] = await Promise.all([st.get("c/" + n), ...["b/" + n + "/", "x/sticker/" + n + "/", "x/fisch/" + n + "/", "x/fahrt/" + n + "/", "x/gebacken/" + n + "/"].map(p => liste(st, p)), liste(es, "e/" + n + "/"), ...["x/gesehen/", "x/klopft/", "x/duellvon/"].map(p => liste(st, p + n + "/")), st.get("x/eingeladen/" + n)]);
+  const zahl = {}, tage = new Set(), hab = new Set(); let stand = 0, login = "";
+  for (const k of b) { const [, , art, id, a] = k.split("/"); stand += Number(a) || 0; if (art === "null") continue; zahl[art] = (zahl[art] || 0) + 1; if (art === "erf") hab.add(id); if (art === "login") { tage.add(id.slice(0, 10)); if (k > login) login = k; } }
+  zahl.erf = (zahl.erf || 0) + er.filter(k => !hab.has(k.split("/")[2])).length; zahl.sticker = sti.length; zahl.fahrt = fa.length; zahl.backen = ba.length; zahl.spiel = spiele.filter(k => k.endsWith("/" + n)).length;
+  return { name: "@" + n, seit: (js(c0) || {}).ts || 0, login, tage: tage.size, stand, zahl, fische: fi.length, besucht: gesehen.length, geklopft: klopf.length, duelle: duelle.length, von: (js(ein) || {}).von || "" };
+}
+/* Wer war zuletzt da: x/hier = gerade offen, x/zul/<Tag> = Seite verlassen (heute und gestern) */
+async function zuletztDa(st) {
+  const n = Date.now(), Z = new Map(), an = new Set(), T = [tag(n), tag(n - 864e5)], nimm = (k, t) => { if (k !== "test.muschel" && t > (Z.get(k) || 0)) Z.set(k, t); };
+  const [H, U] = await Promise.all([liste(st, "x/hier/"), liste(st, "x/zul/")]);
+  await Promise.all([viele(H, async k => { const a = js(await st.get(k)); if (a) { nimm(k.slice(7), a.t); if (n - a.t < 150000) an.add(k.slice(7)); } }), viele(U, async k => { if (T.includes(k.split("/")[2])) nimm(k.slice(17), Number(await st.get(k)) || 0); else await st.delete(k); })]);
+  return { Z, an, T };
+}
+const CTS = new Map();// Verknüpfungszeit je Name (ändert sich praktisch nie; die 10 angezeigten werden immer frisch gelesen)
 async function neueste() {
   if (NEUE.d && Date.now() - NEUE.t < 2000) return NEUE.d;
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
-  const C = (await viele((await liste(st, "c/")).filter(k => k !== "c/test.muschel"), async k => ({ n: k.slice(2), ts: (js(await st.get(k)) || {}).ts || 0 }))).sort((a, b) => b.ts - a.ts).slice(0, 10);
-  const spiele = await liste(st, "x/spiel/");
-  const out = await Promise.all(C.map(({ n, ts }) => person(st, es, spiele, n, ts, 200)));
+  const [C, spiele, D] = await Promise.all([liste(st, "c/"), liste(st, "x/spiel/"), zuletztDa(st)]);
+  const o = C.map(k => k.slice(2)).filter(n => n !== "test.muschel" && !CTS.has(n)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async n => { const t = (js(await st.get("c/" + n)) || {}).ts || 0; if (t) CTS.set(n, t); }));
+  const top = C.map(k => k.slice(2)).filter(n => CTS.has(n)).sort((a, b) => CTS.get(b) - CTS.get(a)).slice(0, 10);
+  const out = await Promise.all(top.map(async n => { const { login, ...p } = await kurz(st, es, spiele, n); return { ...p, zuletzt: Math.max(p.seit, D.Z.get(n) || (login && Number(await st.get(login))) || 0), online: D.an.has(n) }; }));
   NEUE = { t: Date.now(), d: out }; return out;
 }
-// 🕒 26.12.: die 10 zuletzt aktiven Spieler – gerade online (x/hier), sonst Zeitpunkt beim Verlassen (x/zul/<Tag>/<Name>), sonst Uhrzeit des Tagesbonus
 let AKTIVE = { t: 0, d: null };
 async function aktive() {
   if (AKTIVE.d && Date.now() - AKTIVE.t < 2000) return AKTIVE.d;
-  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" }), n = Date.now(), Z = new Map(), an = new Set();
-  const nimm = (k, t) => { if (k !== "test.muschel" && t > (Z.get(k) || 0)) Z.set(k, t); };
-  const [H, U, B] = await Promise.all([liste(st, "x/hier/"), liste(st, "x/zul/"), liste(st, "b/")]);
-  await viele(H, async k => { const a = js(await st.get(k)); if (a) { nimm(k.slice(7), a.t); if (n - a.t < 150000) an.add(k.slice(7)); } });
-  const T = [tag(n), tag(n - 864e5)];
-  await viele(U.filter(k => !T.includes(k.split("/")[2])), k => st.delete(k));
-  const LG = new Map(); for (const k of B) { const [, w, art, id] = k.split("/"); if (art === "login") { const d = id.slice(0, 10); if (T.includes(d)) LG.set(d + "/" + w, k); } }
-  for (const d of T) { if (Z.size >= 14 && d === T[1]) break;
-    await viele(U.filter(k => k.startsWith("x/zul/" + d + "/")), async k => nimm(k.slice(17), Number(await st.get(k)) || 0));
-    await viele([...LG].filter(([k]) => k.startsWith(d) && !Z.has(k.slice(11))), async ([k, v]) => nimm(k.slice(11), Number(await st.get(v)) || 0)); }
-  const spiele = await liste(st, "x/spiel/"), top = [...Z].sort((a, b) => b[1] - a[1]).slice(0, 14);
-  const out = (await Promise.all(top.map(async ([w, t]) => { const p = await person(st, es, spiele, w, (js(await st.get("c/" + w)) || {}).ts || 0, 200); return { ...p, zuletzt: Math.max(t, p.zuletzt), online: an.has(w) }; }))).sort((a, b) => b.online - a.online || b.zuletzt - a.zuletzt).slice(0, 10);
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
+  const [{ Z, an, T }, spiele] = await Promise.all([zuletztDa(st), liste(st, "x/spiel/")]);
+  if (Z.size < 10) { const LG = new Map(); for (const k of await buchKeys(st)) { const [, w, art, id] = k.split("/"); if (art === "login" && T.includes(id.slice(0, 10)) && !Z.has(w)) LG.set(w, k); } await viele([...LG], async ([w, k]) => Z.set(w, Number(await st.get(k)) || 0)); }
+  const top = [...Z].sort((a, b) => an.has(b[0]) - an.has(a[0]) || b[1] - a[1]).slice(0, 10);
+  const out = await Promise.all(top.map(async ([w, t]) => { const { login, ...p } = await kurz(st, es, spiele, w); return { ...p, zuletzt: t, online: an.has(w) }; }));
   AKTIVE = { t: Date.now(), d: out }; return out;
 }
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
@@ -393,6 +402,7 @@ export default async (req) => {
     return json({ verwiesen: V.sort((a, b) => b.z - a.z), gefragt: Q.sort((a, b) => b.a - a.a || b.z - a.z), cappy: L.sort((a, b) => b.a - a.a || b.z - a.z) });
   }
   { const un = new URL(req.url).searchParams.get("user"); if (un) return json(await einUser(un.trim().toLowerCase().replace(/^@/, ""))); }
+  if (new URL(req.url).searchParams.get("namen")) return json({ namen: [...BEWOHNER].filter(n => n !== "test.muschel"), insta: INSTA });
   if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await (new URL(req.url).searchParams.get("neueste") === "aktiv" ? aktive() : neueste()) });
   const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
