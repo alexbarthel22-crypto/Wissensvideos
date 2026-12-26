@@ -1666,3 +1666,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Fenster nach dem Verknüpfen:** `okBild` zeichnet die eigene Figur winkend vor der eigenen Hütte (Strand, Sonnenuntergang), Name als Schild mit Haken, „Willkommen zu Hause!“.
 - **26.12.:** Hinweis „👇 Tippe hier zum Erkunden!“ über dem Erkunden-Knopf bleibt (beim Scrollen, auch beim nächsten Besuch), bis man das erste Mal erkundet (`mt-coach-k` wird erst in `walkStart` gesetzt).
 - **26.12.: Geschlecht der Figur:** erkennbarer Vorname im Usernamen bestimmt es (Listen erweitert, Männer nur noch kurze Startfrisuren). Im Muschelpass → Bild antippen („Deine Figur“) kann jeder Hautfarbe beliebig oft und Geschlecht genau **1×** ändern (act `figur`, `x/figuren`, `x/figur/<Name>`). Sonderfälle in `GFEST`. Lauf-Hinweis zeigt auf den freien Weg vor der Figur.
+- **26.12.: joulienele** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
