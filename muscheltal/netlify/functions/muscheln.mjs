@@ -392,7 +392,7 @@ async function vollReset(store, n) {
     const t = k.split("/");
     if (k.startsWith("x/reset/") || k.startsWith("x/zurueck/") || k.startsWith("x/nullung/")) continue;
     let weg = (["c", "a", "s", "b", "q"].includes(t[0]) && t[1] === n) || (t[0] === "x" && t.slice(2).includes(n)) || (t[0] === "b" && t[2] === "einladung" && t[3] === n);
-    if (!weg && t[0] === "x" && (t[1] === "einzig" || t[1] === "euro")) { const v = String((await store.get(k)) || ""); weg = v === n || v.includes('"nm":"' + n + '"'); }
+    if (!weg && t[0] === "x" && (t[1] === "einzig" || t[1] === "euro" || t[1] === "unterst")) { const v = String((await store.get(k)) || ""); weg = v === n || v.includes('"nm":"' + n + '"'); }
     if (weg) await store.delete(k);
   }
   const es = getStore("erfolge");
@@ -568,7 +568,7 @@ async function allesZurueck(store) {
   const L = (await liste(store, "")).filter(k => !k.startsWith("x/zurueck-alle/"));
   await jeParallel(L, async k => {
     const t = k.split("/"), d = datum(k);
-    if (t[0] === "x" && ["reset", "zurueck", "nullung", "aufraeumen", "start", "euro", "shop", "tierheim", "bereinigt", "einzig", "einzig-res", "sonder", "ausruestung", "gesehen", "strecke", "fstreak", "einlmeld"].includes(t[1])) return;
+    if (t[0] === "x" && ["reset", "zurueck", "nullung", "aufraeumen", "start", "euro", "unterst", "unterstpi", "shop", "tierheim", "bereinigt", "einzig", "einzig-res", "sonder", "ausruestung", "gesehen", "strecke", "fstreak", "einlmeld"].includes(t[1])) return;
     if (d && d < T) return;// alles vor dem 18.11. bleibt sicher
     let w = false;
     if (t[0] === "c") { const c = js(await store.get(k)); w = !!c && drin(num(c.ts)); }

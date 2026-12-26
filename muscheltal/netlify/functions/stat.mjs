@@ -129,6 +129,10 @@ async function echtgeld(tageN, bisTag) {
     if (!v.set) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + itId, paketName: "💎 " + (itD ? itD[5] : itId) + " · " + shN, cent: v.cent, muscheln: 0 });
     else if (v.first) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + v.set, paketName: "🎁 " + ((SHOP.bundles || {})[v.set] || {}).name + " (Set) · " + shN, cent: v.setCent || ((SHOP.bundles || {})[v.set] || {}).cent || v.cent, muscheln: 0 });
   }
+  /* 💛 26.12.: freiwillige Unterstützung, getrennt vom Umsatz der Käufe */
+  const UK = await liste(st, "x/unterst/"), U = E.unterst = { n: 0, cent: 0, gesN: 0, gesCent: 0, liste: [] };
+  for (const v of (await viele(UK, k => st.get(k))).map(js)) { if (!v) continue; const c = v.cent - (v.zur || 0); if (c > 0) { U.gesN++; U.gesCent += c; } if (!imZR(v.t)) continue; if (c > 0) { U.n++; U.cent += c; } U.liste.push({ name: v.nm ? "@" + v.nm : "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); }
+  U.liste.sort((a, b) => b.zeit - a.zeit); U.liste = U.liste.slice(0, 30);
   E.kaeufer = KZR.size; E.wiederkaeufer = [...KZR].filter(n => proKunde[n] > 1).length;// nur Käufer im Zeitraum
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
   // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen

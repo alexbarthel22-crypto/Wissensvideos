@@ -87,7 +87,10 @@ export default async (req) => {
       const ut = /^ut-((?:[0-9a-f]{2}){1,40})$/.exec(String(o.client_reference_id || ""));
       if (o.payment_link) {
         const un = ut ? ut[1].match(/../g).map(x => String.fromCharCode(parseInt(x, 16))).join("") : "";
-        if (!(o.amount_total > 0) || !/^[a-z0-9._]{1,40}$/.test(un) || !BEWOHNER.has(un)) return json({ ok: true, grund: "ohne Name" });
+        const kenn = /^[a-z0-9._]{1,40}$/.test(un) && BEWOHNER.has(un);
+        /* 💛 26.12.: für die Statistik (eigener Kasten, zählt nicht zum Umsatz der Käufe): x/unterst/<Stripe-Kennung> = {nm, cent, t, zur} */
+        if (o.amount_total > 0 && /^[A-Za-z0-9_]{5,120}$/.test(o.id || "") && !(await store.get("x/unterst/" + o.id))) { await store.set("x/unterst/" + o.id, JSON.stringify({ nm: kenn ? un : "", cent: o.amount_total, t: (Number(o.created) || 0) * 1000 || Date.now(), zur: 0 })); if (o.payment_intent) await store.set("x/unterstpi/" + o.payment_intent, o.id); }
+        if (!(o.amount_total > 0) || !kenn) return json({ ok: true, grund: "ohne Name" });
         await erfolgGeben(store, un, "LEUCHTFEUER");
         return json({ ok: true });
       }
@@ -131,7 +134,11 @@ export default async (req) => {
     if (ev.type === "charge.refunded" || ev.type === "charge.dispute.created") {
       const pi = o.payment_intent;
       const k = pi && JSON.parse((await store.get("x/euro/" + pi)) || "null");
-      if (!k) return json({ ok: true, grund: "unbekannt" });
+      if (!k) {
+        const us = pi && await store.get("x/unterstpi/" + pi), u = us && JSON.parse((await store.get("x/unterst/" + us)) || "null");
+        if (u) { await store.set("x/unterst/" + us, JSON.stringify({ ...u, zur: ev.type === "charge.refunded" ? Math.min(u.cent, o.amount_refunded || 0) : u.cent })); return json({ ok: true }); }
+        return json({ ok: true, grund: "unbekannt" });
+      }
       const anteil = ev.type === "charge.refunded" ? Math.min(1, (o.amount_refunded || 0) / k.cent) : 1;
       if (k.item) {// 💎 Sonderangebot/Komplettset zurück: Items entziehen, Ausrüstung abnehmen
         if (anteil >= .99) {
