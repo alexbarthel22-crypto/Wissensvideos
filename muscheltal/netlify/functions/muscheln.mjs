@@ -1090,7 +1090,7 @@ const antwort = async (req) => {
   const paketDa = async B => { const N = neuPaket(B, Number(c.ts)); if (N) return N; try { const P = JSON.parse((await store.get("x/wpaket/" + nm)) || "null"); if (P && P.ab - Date.now() > 864e5) { P.ab -= 864e5; await store.set("x/wpaket/" + nm, JSON.stringify(P)); }/* 26.12.: alte, zu lange Countdowns kürzen */ return P; } catch (e) { return null; } };
   // 🟢 23.12.: gerade aktiv (nur für die Betreiber-Statistik): letzter Zeitpunkt, Beginn, Bereich – beim Verlassen gelöscht
   if (act === "hier") {
-    const k = "x/hier/" + nm; if (nm === "test.muschel") return json({ ok: true }); if (d.weg) { await store.delete(k); return json({ ok: true }); }
+    const k = "x/hier/" + nm; if (nm === "test.muschel") return json({ ok: true }); if (d.weg) { await Promise.all([store.set("x/zul/" + heute + "/" + nm, String(Date.now())), store.delete(k)]); return json({ ok: true }); }// 26.12.: x/zul = zuletzt da (Statistik „Zuletzt aktiv“), nach 2 Tagen gelöscht
     let a = null; try { a = JSON.parse((await store.get(k)) || "null"); } catch (e) {}
     const n = Date.now(); await store.set(k, JSON.stringify({ t: n, s: a && n - a.t < 3e5 ? a.s : n, o: String(d.o || "").replace(/[^a-z_]/g, "").slice(0, 24) }));
     const erfNeu = []; try { if (timingJetzt() && await erfFuer(store, nm, "TIMING")) erfNeu.push("TIMING"); } catch (e) {}

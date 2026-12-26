@@ -258,6 +258,24 @@ async function neueste() {
   const out = await Promise.all(C.map(({ n, ts }) => person(st, es, spiele, n, ts, 200)));
   NEUE = { t: Date.now(), d: out }; return out;
 }
+// 🕒 26.12.: die 10 zuletzt aktiven Spieler – gerade online (x/hier), sonst Zeitpunkt beim Verlassen (x/zul/<Tag>/<Name>), sonst Uhrzeit des Tagesbonus
+let AKTIVE = { t: 0, d: null };
+async function aktive() {
+  if (AKTIVE.d && Date.now() - AKTIVE.t < 2000) return AKTIVE.d;
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" }), n = Date.now(), Z = new Map(), an = new Set();
+  const nimm = (k, t) => { if (k !== "test.muschel" && t > (Z.get(k) || 0)) Z.set(k, t); };
+  const [H, U, B] = await Promise.all([liste(st, "x/hier/"), liste(st, "x/zul/"), liste(st, "b/")]);
+  await viele(H, async k => { const a = js(await st.get(k)); if (a) { nimm(k.slice(7), a.t); if (n - a.t < 150000) an.add(k.slice(7)); } });
+  const T = [tag(n), tag(n - 864e5)];
+  await viele(U.filter(k => !T.includes(k.split("/")[2])), k => st.delete(k));
+  const LG = new Map(); for (const k of B) { const [, w, art, id] = k.split("/"); if (art === "login") { const d = id.slice(0, 10); if (T.includes(d)) LG.set(d + "/" + w, k); } }
+  for (const d of T) { if (Z.size >= 14 && d === T[1]) break;
+    await viele(U.filter(k => k.startsWith("x/zul/" + d + "/")), async k => nimm(k.slice(17), Number(await st.get(k)) || 0));
+    await viele([...LG].filter(([k]) => k.startsWith(d) && !Z.has(k.slice(11))), async ([k, v]) => nimm(k.slice(11), Number(await st.get(v)) || 0)); }
+  const spiele = await liste(st, "x/spiel/"), top = [...Z].sort((a, b) => b[1] - a[1]).slice(0, 14);
+  const out = (await Promise.all(top.map(async ([w, t]) => { const p = await person(st, es, spiele, w, (js(await st.get("c/" + w)) || {}).ts || 0, 200); return { ...p, zuletzt: Math.max(t, p.zuletzt), online: an.has(w) }; }))).sort((a, b) => b.online - a.online || b.zuletzt - a.zuletzt).slice(0, 10);
+  AKTIVE = { t: Date.now(), d: out }; return out;
+}
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
 let LEER2 = null, AUFR = "";
 async function leeren2(store) {
@@ -345,7 +363,7 @@ export default async (req) => {
   // 🟢 23.12.: wer gerade spielt (?jetzt=1) – letzte Meldung höchstens 2,5 Min. alt; Älteres wird dabei aufgeräumt
   if (new URL(req.url).searchParams.get("jetzt")) {
     const st = getStore({ name: "muscheln", consistency: "strong" }), n = Date.now(), L = [];
-    await Promise.all((await liste(st, "x/hier/")).map(async k => { let a = null; try { a = JSON.parse((await st.get(k)) || "null"); } catch (e) {} if (a && n - a.t < 150000) L.push({ name: "@" + k.slice(7), seit: a.s, bereich: a.o }); else if (!a || n - a.t > 6e5) await st.delete(k); }));
+    await Promise.all((await liste(st, "x/hier/")).map(async k => { let a = null; try { a = JSON.parse((await st.get(k)) || "null"); } catch (e) {} if (a && n - a.t < 150000) L.push({ name: "@" + k.slice(7), seit: a.s, bereich: a.o }); else if (!a || n - a.t > 6e5) { if (a && n - a.t < 1728e5) await st.set("x/zul/" + tag(a.t) + "/" + k.slice(7), String(a.t)); await st.delete(k); } }));
     return json({ jetzt: L.sort((a, b) => a.seit - b.seit) });
   }
   if (new URL(req.url).searchParams.get("nichtgefunden")) {// 🔎 neueste zuerst; nach 30 Tagen gelöscht; da = inzwischen eingezogen
@@ -359,7 +377,7 @@ export default async (req) => {
     return json({ verwiesen: V.sort((a, b) => b.z - a.z), gefragt: Q.sort((a, b) => b.a - a.a || b.z - a.z), cappy: L.sort((a, b) => b.a - a.a || b.z - a.z) });
   }
   { const un = new URL(req.url).searchParams.get("user"); if (un) return json(await einUser(un.trim().toLowerCase().replace(/^@/, ""))); }
-  if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await neueste() });
+  if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await (new URL(req.url).searchParams.get("neueste") === "aktiv" ? aktive() : neueste()) });
   const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
   const alle = [];
