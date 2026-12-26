@@ -1648,3 +1648,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: gulcannkesgin** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12. (Alex, Korrektur):** Hinweise unten (Events, Rangliste, Orte) erst nach den ersten 4 Start-Aufgaben (`erst4Fehlt`), Gäste nach 5 Minuten. Erfolgsfenster, Sticker und Cappy weiter ab 5 Minuten. Abstände bleiben.
 - **26.12.: Login-Bonus** hat ein eigenes Kopfbild (`LOGSVG`), Tag 7 ist doppelt breit und golden mit Truhe. Im Tutorial wartet die eigene Figur winkend neben der Hütte (`tutWartet`), bis man das erste Mal erkundet.
+- **26.12.: stagkgun6** zieht ein, von Alex gemeldet.
