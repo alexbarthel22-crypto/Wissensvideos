@@ -17,7 +17,7 @@
 {
 "f": "Wie fange ich an?",
 "k": "anfangen starten start mitmachen mitspielen losspielen anfänger anleitung tutorial hilfe help spiele spielen",
-"a": "1. @muscheltal folgen\n2. TikTok-Namen verknüpfen, PIN ausdenken\n3. Losflitzen. Easy peasy! 😎",
+"a": "1. @muscheltal folgen\n2. Namen verknüpfen, PIN ausdenken\n3. Losflitzen. Easy peasy! 😎",
 "z": [
 "pin",
 "start"
@@ -60,7 +60,7 @@
 {
 "f": "Wo ist meine Hütte?",
 "k": "hütte haus zuhause suchen wohne wohnen hause heim nachhause",
-"a": "Such oben deinen TikTok-Namen, zack, da ist sie! 🔍 Noch nicht dabei? Folge @muscheltal, am nächsten Morgen steht sie. 🏠",
+"a": "Such oben deinen Namen von TikTok oder Instagram, zack, da ist sie! 🔍 Noch nicht dabei? Folge @muscheltal, am nächsten Morgen steht sie. 🏠",
 "z": [
 "tt"
 ]
@@ -82,7 +82,7 @@
 {
 "f": "Wie verknüpfe ich meinen Namen?",
 "k": "verknüpfen anmelden einloggen registrieren account login verbinden konto erstellen",
-"a": "Unten auf „Name verknüpfen“ tippen, TikTok-Namen eingeben, 4 Ziffern als PIN ausdenken, fertig! 🔐 PIN niemandem verraten, auch nicht der Bestie!",
+"a": "Unten auf „Name verknüpfen“ tippen, Namen von TikTok oder Instagram eingeben, 4 Ziffern als PIN ausdenken, fertig! 🔐 PIN niemandem verraten, auch nicht der Bestie!",
 "z": [
 "pin"
 ],
@@ -220,7 +220,7 @@
 {
 "f": "Wie finde ich einen Freund?",
 "k": "freund freundin hütte jemanden suchen person username spieler",
-"a": "Such oben auf der Karte den TikTok-Namen. Beim Erkunden kennt das Navi auch Hütten.",
+"a": "Such oben auf der Karte den Namen. Beim Erkunden kennt das Navi auch Hütten.",
 "s": [
 "wie finde ich meine freunde",
 "wo wohnt mein freund"
@@ -1565,7 +1565,7 @@
 {
 "f": "Was passiert mit meinen Daten?",
 "k": "daten datenschutz privat sicher öffentlich gespeichert sieht",
-"a": "Dein TikTok-Name steht öffentlich auf der Karte. Alles Genaue findest du ganz unten auf der Startseite unter „Datenschutz“.",
+"a": "Dein Name von TikTok oder Instagram steht öffentlich auf der Karte. Alles Genaue findest du ganz unten auf der Startseite unter „Datenschutz“.",
 "s": [
 "klaut ihr meine daten",
 "was speichert ihr"
@@ -4432,7 +4432,7 @@
 {
 "f": "Brauche ich eine E-Mail-Adresse?",
 "k": "email mail adresse telefonnummer anmelden",
-"a": "Nein, nur deinen TikTok-Namen und eine PIN mit 4 Ziffern. Mehr will hier keiner wissen. 😊",
+"a": "Nein, nur deinen Namen von TikTok oder Instagram und eine PIN mit 4 Ziffern. Mehr will hier keiner wissen. 😊",
 "z": [
 "pin"
 ]
@@ -5111,7 +5111,7 @@
 {
 "f": "Ich komme nicht mehr rein",
 "k": "rein einloggen anmelden gesperrt geht nicht login",
-"a": "Gib deinen TikTok-Namen und deine PIN ein, dann ist alles wieder da. PIN vergessen? @muscheltal hilft schnell! 🧡",
+"a": "Gib deinen Namen und deine PIN ein, dann ist alles wieder da. PIN vergessen? @muscheltal hilft schnell! 🧡",
 "z": [
 "pin",
 "tt"
@@ -8840,7 +8840,7 @@
 {
 "f": "Kann ich anonym oder unsichtbar spielen?",
 "k": "anonym unsichtbar verstecken heimlich inkognito",
-"a": "Als Gast sieht dich keiner. Mit Hütte stehst du mit deinem TikTok-Namen auf der Karte. 🥸",
+"a": "Als Gast sieht dich keiner. Mit Hütte stehst du mit deinem Namen auf der Karte. 🥸",
 "s": [
 "kann ich mich verstecken",
 "kann ich anonym spielen",
