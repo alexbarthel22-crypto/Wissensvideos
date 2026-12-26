@@ -1699,3 +1699,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12. Fehler (gemeldet: luana.mus1c + buddiesmum91): „Gute Nachbarschaft“ kam nicht.** Zählte nur für eingetragene `nachbarn`-Gruppen. Jetzt zählen alle 8 Hütten rundherum (`nbRund`/`rundum`), frühere Tage werden für alle nachgetragen (`gnPruef`), den beiden wird der Erfolg fest gutgeschrieben.
 - **26.12.: „Dein Start“ passt immer ohne Scrollen** (`pgPass` bis 42 %, quer 2 Spalten, auch nach Drehen/Größenwechsel).
 - **26.12.: Cappy versteht Fragen an sich selbst** (`cpUeber`, Tabellen `CPUEB`/`CPUEBX`): „Was magst du am liebsten?“ usw. bekommen eine passende Antwort plus Gegenfrage; neue solche Fragen dort ergänzen.
+- **26.12.: PIN vergessen, @pauligbfhaz** (hat Alex selbst angeschrieben): Verknüpfung über `FREIGEBEN` gelöst, Taler, Erfolge und Käufe bleiben; die Person verknüpft sich nach dem Update neu.

@@ -400,7 +400,7 @@ async function vollReset(store, n) {
 }
 // PIN vergessen: Name wieder freigeben (nur die Beanspruchung wird gelöscht – Muschel-Taler, Erfolge, Käufe bleiben).
 // Danach kann der Spieler seinen Namen neu beanspruchen und eine neue PIN wählen. [Name, Lauf-Nr.] – läuft je Eintrag einmal.
-const FREIGEBEN = [["l_i09", 1]];// 20.11.: Verknüpfung von @l_i09 entfernt (Nutzerwunsch)
+const FREIGEBEN = [["l_i09", 1], ["pauligbfhaz", 1]];// 20.11.: @l_i09 (Nutzerwunsch); 26.12.: @pauligbfhaz (PIN vergessen, hat Alex selbst angeschrieben)
 async function freigeben(store) {
   for (const [n, nr] of FREIGEBEN) {
     const mk = "x/frei/" + n + "/" + nr;
