@@ -5,7 +5,7 @@
 // beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
 import { CPFRAGEN } from "../lib/cappyfragen.mjs";
 import { getStore } from "@netlify/blobs";
-import { createHash } from "node:crypto";
+import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
 import { SHOP } from "../lib/shop.mjs";
 import { EINGELADEN_VON, BEWOHNER } from "../lib/bewohner.mjs";
@@ -320,6 +320,16 @@ export default async (req) => {
       await store.set("nf/" + n, JSON.stringify({ a: Math.min(9999, ((v && v.a) || 0) + 1), e: (v && v.e) || Date.now(), z: Date.now(), o })); return json({ ok: true });
     }
     // 🦫 25.12.: Fragen, auf die Cappy keine Antwort wusste → "cf/<Prüfsumme>" = {q, a: Anzahl, e, z, s: Spielbezug}; ohne Namen, höchstens 800 Fragen, nach 30 Tagen gelöscht
+    // 🔑 26.12.: „PIN zurücksetzen“ – Einmal-Code für 24 Stunden; bis er benutzt wird, gilt die alte PIN weiter. Gespeichert wird nur der Fingerabdruck des Codes
+    if (d.pinreset !== undefined) {
+      if (!(await darf(req))) return json({ fehler: "Passwort" }, 403);
+      const n = String(d.pinreset).trim().toLowerCase().replace(/^@/, ""); if (!/^[a-z0-9._]{1,40}$/.test(n) || n === "echter.alex") return json({ ok: false, grund: "name" });
+      const st = getStore({ name: "muscheln", consistency: "strong" }); if (!(await st.get("c/" + n))) return json({ ok: false, grund: "frei" });
+      for (const k of await liste(st, "x/pinreset/")) { let v = null; try { v = JSON.parse(await st.get(k)); } catch (e) {} if (!v || v.bis < Date.now()) await st.delete(k); }
+      const Z = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = Array.from({ length: 6 }, () => Z[randomInt(Z.length)]).join("");
+      await st.set("x/pinreset/" + n, JSON.stringify({ h: createHash("sha256").update(n + "|" + code).digest("hex"), bis: Date.now() + 864e5, v: 0 }));
+      return json({ ok: true, n, code });
+    }
     if (d.cfweg !== undefined) { if (!(await darf(req))) return json({ fehler: "Passwort" }, 403); const id = String(d.cfweg); if (!/^[a-f0-9]{24}$/.test(id)) return json({ ok: false }, 400); await store.delete("cf/" + id); return json({ ok: true }); }
     // 🦫 25.12.: „Oft gefragt“ → "cq/<Prüfsumme>" = {q: vorbereitete Frage, a: Anzahl, g: davon selbst getippt, z}; nur bekannte Fragen, nie der eigene Text, 90 Tage nach der letzten Frage gelöscht
     if (d.cq !== undefined) {

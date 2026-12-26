@@ -400,7 +400,7 @@ async function vollReset(store, n) {
 }
 // PIN vergessen: Name wieder freigeben (nur die Beanspruchung wird gelöscht – Muschel-Taler, Erfolge, Käufe bleiben).
 // Danach kann der Spieler seinen Namen neu beanspruchen und eine neue PIN wählen. [Name, Lauf-Nr.] – läuft je Eintrag einmal.
-const FREIGEBEN = [["l_i09", 1], ["pauligbfhaz", 1]];// 20.11.: @l_i09 (Nutzerwunsch); 26.12.: @pauligbfhaz (PIN vergessen, hat Alex selbst angeschrieben)
+const FREIGEBEN = [["l_i09", 1]];// 20.11.: Verknüpfung von @l_i09 entfernt (Nutzerwunsch); seit 26.12. besser: „PIN zurücksetzen“ auf der Statistik-Seite
 async function freigeben(store) {
   for (const [n, nr] of FREIGEBEN) {
     const mk = "x/frei/" + n + "/" + nr;
@@ -1078,6 +1078,19 @@ const antwort = async (req) => {
     const t = crypto.randomUUID() + "-" + crypto.randomUUID();
     c.hs = [...(Array.isArray(c.hs) ? c.hs : []), await sha(t)].slice(-5);
     await store.set("c/" + n, JSON.stringify(c));
+    return mitCookie(json({ ok: true, n: "@" + n, t }), n, t);
+  }
+  if (act === "pinNeu") {
+    // 🔑 26.12.: PIN vergessen – Alex erzeugt auf der Statistik-Seite einen Einmal-Code (x/pinreset/<Name> = {h, bis, v}). Hier wird nur PIN + Schlüssel in c/<Name> ausgetauscht, sonst nichts angefasst
+    const n = String(d.name || "").trim().toLowerCase().replace(/^@/, ""), pin = String(d.pin || ""), code = String(d.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!/^[a-z0-9._]{1,40}$/.test(n) || !/^\d{4}$/.test(pin) || code.length !== 6) return json({ ok: false, grund: "eingabe" });
+    const k = "x/pinreset/" + n, R = JSON.parse((await store.get(k)) || "null"), roh = await store.get("c/" + n), c = JSON.parse(roh || "null");
+    if (!R || !c) return json({ ok: false, grund: "code" });
+    if (Date.now() > R.bis || R.v >= 5) { await store.delete(k); return json({ ok: false, grund: "abgelaufen" }); }
+    if (R.h !== (await sha(n + "|" + code))) { R.v++; await store.set(k, JSON.stringify(R)); return json({ ok: false, grund: R.v >= 5 ? "abgelaufen" : "code", rest: Math.max(0, 5 - R.v) }); }
+    const t = crypto.randomUUID() + "-" + crypto.randomUUID();
+    await store.set("c/" + n, JSON.stringify({ ...c, h: await sha(t), hs: [], pin: await sha(n + "|" + pin) }));
+    await store.delete(k); await store.delete("x/pinfail/" + n).catch(() => {});
     return mitCookie(json({ ok: true, n: "@" + n, t }), n, t);
   }
   if (!NAME.test(name)) return json({ fehler: "Name" }, 400);
