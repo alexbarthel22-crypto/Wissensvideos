@@ -16,17 +16,17 @@ def haengt(M,par=None):
 if SHOT=='p1':    # Angel Fieber: an allen Ruten vorbei bis zum Haken mit der Mandarine
     L_=leute((0,1,2,3,4),(1,4));XX=[XE-11.6+2.15*q for q in range(5)];T1=WO('S4','da');T2=WO('S4','haken');RU=[]
     for q,J in enumerate(L_):e=_e();ob_=angel(e,2.4);RU.append((e,_e(T(0,-2.4,.96),e)))
-    MD=haengt(None);PO=[_e() for _ in L_];FI_=ob(fisch(),T(0,0,-50));g=G();g.ell((0,0,0),(.07,.07,.09),'shell','#e3122e',14);[ob(g.mesh('pose'),None,PO[q]) for q in range(4)];HP=lambda t:Vector((XX[4],-3.75+.10*math.sin(t*2.2),2.12+.04*math.sin(t*3)))
+    MD=haengt(None);PO=[_e() for _ in L_];FI_=ob(fisch(),T(0,0,-50));g=G();g.ell((0,0,0),(.07,.07,.09),'shell','#e3122e',14);[ob(g.mesh('pose'),None,PO[q]) for q in range(4)];HP=lambda t:Vector((XX[4]+.78,-3.75+.10*math.sin(t*2.2),2.12+.04*math.sin(t*3)))
     def f(i,t):
         for q,J in enumerate(L_):
-            r=.05*math.sin(t*2.4+q*1.7)+(.22*max(0,math.sin(t*7))*S_(.3,.6,t)*(1-S_(1.9,2.2,t)) if q==1 else 0);sc=S_(T1,T1+.35,t);steh(J,i,t,(XX[q],-1.05,ZP),.10*math.sin(t*1.3+q),(.12-.05*sc,0,(.55*sc if q<4 else 0)+.15*math.sin(t*1.7+q)*(1-sc)),L=(-1.0+r*.4,.75,0,.30),R_=(-1.0+r*.4,.75,0,-.30));mund(J,i,t,trocken=False,lach=.8*(1-sc),oh=.8*sc,off=.9+.15*sc);key(RU[q][0],i,T(XX[q],-1.45,ZP+.92,-r-.05,0,.10*math.sin(t*1.3+q)))
+            r=.05*math.sin(t*2.4+q*1.7)+(.22*max(0,math.sin(t*7))*S_(.3,.6,t)*(1-S_(1.9,2.2,t)) if q==1 else 0);sc=S_(T1,T1+.35,t);steh(J,i,t,(XX[q],-1.05,ZP),.10*math.sin(t*1.3+q),(.12-.05*sc,0,(.55*sc if q<4 else 0)+.15*math.sin(t*1.7+q)*(1-sc)),L=(-1.0+r*.4,.75,0,.30),R_=(-1.0+r*.4,.75,0,-.30));mund(J,i,t,trocken=False,lach=.8*(1-sc),oh=.8*sc,off=.9+.15*sc);key(RU[q][0],i,T(XX[q],-1.45,ZP+.92,-r-.05,0,.10*math.sin(t*1.3+q)*(q<4)+(.33 if q==4 else 0)))
             if q<4:key(PO[q],i,T(XX[q],-4.6-.3*(q%2),.05+.04*math.sin(t*3+q)-(.12*max(0,math.sin(t*7)) if q==1 else 0)))
         key(MD,i,T(*HP(t),.0,.12*math.sin(t*2.6),t*.7))
     runde(f)
     for q in range(4):schnur(lambda q=q:RU[q][1].matrix_world.translation.copy(),lambda q=q:PO[q].matrix_world.translation+Vector((0,0,.08)))
     schnur(lambda:RU[4][1].matrix_world.translation.copy(),lambda:MD.matrix_world@Vector((0,0,.29)));gl=licht((XX[4]-.9,-5.3,2.6),75,(1.,.72,.36),.3)
     def k(u):
-        t=u*(n-1)/FPS;a=S_(0.,T1+.15,t);z=S_(T2-.05,T2+.10,t);x=XX[0]-1.4+(XX[4]-XX[0]+.9)*a;E=Vector((x,-6.9+.5*a,2.45));Z=Vector((x+1.0-.6*a,-1.3-1.2*a,2.12));H=Vector((XX[4],-3.75,2.08));Z=Z.lerp(H,S_(T1-.2,T1+.45,t));E=E.lerp(H+Vector((-.35,-2.6,.12)),S_(T1-.1,T1+.8,t)*.75);E=E.lerp(H+Vector((-.10,-1.25,.03)),z);return E,Z.lerp(H,z)
+        t=u*(n-1)/FPS;a=S_(0.,T1+.15,t);z=S_(T2-.05,T2+.10,t);x=XX[0]-1.4+(XX[4]-XX[0]+.9)*a;E=Vector((x,-6.9+.5*a,2.45));Z=Vector((x+1.0-.6*a,-1.3-1.2*a,2.12));H=Vector((XX[4]+.66,-3.75,2.08));Z=Z.lerp(H,S_(T1-.2,T1+.45,t));E=E.lerp(H+Vector((-.35,-2.6,.12)),S_(T1-.1,T1+.8,t)*.75);E=E.lerp(H+Vector((-.10,-1.25,.03)),z);return E,Z.lerp(H,z)
     fahrt(k,29)
 if SHOT=='p2':    # Zeitlupe: Cappy galoppiert über den Steg, Herzen in den Augen
     J=cappy(dicht=1.1);L_=leute((0,1,2,3),(1,));licht((XE-1.2,-1.4,3.),150,(1.,.80,.6),.5);HZ=[]

@@ -1578,3 +1578,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 ## Video „Kommentier HÜTTE“ (25.12.2026)
 - 18-s-3D-Film (`videos/muscheltal-huette-zeigen`), Haupt-Insel am Abend. Einziges Ziel: „HÜTTE“ kommentieren, Alex zeigt dann die Hütte. Gezeigte Bewohner (alle Haupt-Insel): @marie.pr024, @haithem.amo, @enna_louise.
 - Aussagen: Jeder Bewohner hat eine eigene Hütte mit Namen dran. Wer noch keine hat: folgen, dann wird sie über Nacht gebaut (Neue wohnen auf Kokos-Küste, die Haupt-Insel ist voll; im Video nicht gesagt).
+
+## Video „Tag 6: Wer hat Cappys Mandarine geklaut?!“ (26.12.2026)
+66 s, neuer 3D-Film (`videos/muscheltal-tag6-3d`), Krimi mit Cappy als Detektivin. Aussagen: Cappy beantwortet auf muscheltal.de jede Frage zum Spiel; neuer Riesenschnauzer im Tierheim; Roller-Tuning in der Werkstatt („50 Prozent schneller“); Flohmarkt; Angel Fieber am Steg. **Offen gelassen:** Wer der Schatten auf dem getunten Roller ist (am Ende schleicht er mit einer ganzen Kiste Mandarinen vorbei) → Auflösung in einem späteren Video. **Aufruf im Video:** „Was sollen wir als Nächstes bauen?“ (gezeigt: Riesenrad, Riesenrutsche, Rakete – nur Beispiele, nichts davon ist versprochen). Der Steg geht nur im Film kaputt, auf der Homepage steht er noch.

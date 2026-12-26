@@ -15,7 +15,7 @@ if SHOT=='m2':    # der Schatten wird riesig: hinter Cappy sitzt der neue Riesen
     def f(i,t):
         schn(D,i,t,(.35,SY+.3,1.),-.06,1.55,maul=.0,kopf=(.24,0,.12*math.sin(t*2)),lid=.08,braue=.8,blick=(.55*math.sin(t*3.6),.1),wedel=1.);u=S_(.0,.75,t);w=S_(1.15,1.45,t);y=SY-4.3+1.5*u
         cap(J,i,t,(-.62,y,1.),math.pi-.15,kopf=(.50*(1-w)-.62*w,0,0),braue=.6*w,gang=t*8 if u<1 else None,amp=.4,sq=.06*math.exp(-((t-1.45)*9)**2),blinz=False);blatt(J,i,t,.4+w,.52)
-    runde(f);fahrt(lambda u:((.9-.7*u,SY-7.3+.5*u,1.55+.3*u),(0,SY-.6,1.85+1.0*S_(.30,.68,u))),26)
+    runde(f);fahrt(lambda u:((.9-.7*u,SY-7.3+.5*u,1.55+.3*u),(0,SY-.6,1.85+1.0*S_(.30,.68,u))),23.5)
 if SHOT=='m3':    # Mund auf … Socke
     heim();D=schnauzer();J=cappy(dicht=1.);muetzchen(J);SO=ob(socke());TA=WO('C2','auf')+.12;TI_=WO('C2','iiih');TS=WO('C2','socke');TU=WO('S1b','unsch');DX,CX=.74,-.98;aD,aC=-.62,.70;dr=[]
     for q in range(3):g=G();g.tube([(0,0,0),(.004,0,-.12),(0,0,-.26-.06*q)],[.010,.007,.014],'shell','#fff',8);dr.append(ob(nurmat(g.mesh('sabber'),wassermat())))

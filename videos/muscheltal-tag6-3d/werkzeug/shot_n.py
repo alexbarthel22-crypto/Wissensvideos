@@ -1,7 +1,7 @@
 exec(open(HIER+'/vorspann6.py').read())
 if SHOT=='n1':    # gelbe Augen im Dunkeln, dann schießt der Schatten auf dem getunten Roller vorbei
     markt();platzlicht(.85);X=schatten();RO=tuningroller();FL=flammen(RO);L_=leute((0,3),(3,));T0=WO('S2','auf')-.05;T1=T0+.62
-    P=[(-.35,4.6),(-.3,1.2),(.1,-3.),(.95,-8.9),(3.2,-14.5),(7.5,-19.),(14.,-21.5),(24.,-22.5)];ZP=[T0+x for x in(0,.34,.55,.72,.95,1.3,1.75,2.4)]
+    P=[(-.30,3.2),(-.25,.4),(.1,-3.2),(.95,-8.9),(3.2,-14.5),(7.5,-19.),(14.,-21.5),(24.,-22.5)];ZP=[T0+x for x in(0,.34,.55,.72,.95,1.3,1.75,2.4)]
     def ort(t):
         if t<=ZP[0]:return Vector(P[0])
         for q in range(len(P)-1):

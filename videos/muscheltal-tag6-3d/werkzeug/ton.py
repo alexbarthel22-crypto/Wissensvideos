@@ -111,6 +111,6 @@ q=C['q3'];aus(q);[grille(q+x,.5) for x in(.2,.9,1.6,2.6)];spann(q+.2,40,.55);TF=
 
 fx=np.stack([L,Rr],1);mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.stack([mu,mu],1)
 assert ms==SR;mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.sqrt((mu**2).mean())*.085
-g=np.interp(t,[0,TG-.05,TG+.05,C['k3']-.05,C['k3'],C['l1']-.05,C['l1'],TB-.10,TB,C['m1'],TA-.3,TA-.2,C['n1'],C['n1']+.1,T0-.05,T0,C['n3']-.02,C['n3'],C['o1']-.05,C['o1'],C['o2']-.05,C['o2'],C['p1'],WO('S4','da')-.2,WO('S4','da'),C['p3']-.02,C['p3']+.05,TS-.9,TS,C['q1']-.05,C['q1'],C['q3']-.05,C['q3']+.05,DUR],[1.,1.,.2,.1,.0,.0,1.,1.,.10,.55,.55,.2,.2,.1,.1,1.15,1.15,.0,.0,1.15,1.15,.35,.45,.45,.30,.30,.15,.15,.0,.0,1.1,1.1,.05,.05])
-vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.58*e)[:,None]
-m=mu*g[:,None]*du+fx*(.55+.45*du)*.85;fo=np.ones(N);k=int(.05*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())
+g=np.interp(t,[0,TG-.05,TG+.05,C['k3']-.05,C['k3'],C['l1']-.05,C['l1'],TB-.10,TB,C['m1'],TA-.3,TA-.2,C['n1'],C['n1']+.1,T0-.05,T0,C['n3']-.02,C['n3'],C['o1']-.05,C['o1'],C['o2']-.05,C['o2'],C['p1'],WO('S4','da')-.2,WO('S4','da'),C['p3']-.02,C['p3']+.05,TS-.9,TS,C['q1']-.05,C['q1'],C['q3']-.05,C['q3']+.05,DUR],[1.,1.,.2,.1,.0,.0,1.,1.,.10,.55,.55,.2,.2,.1,.1,1.15,1.15,.0,.0,.85,.85,.35,.45,.45,.30,.30,.15,.15,.0,.0,1.1,1.1,.05,.05])
+vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.72*e)[:,None]
+m=mu*g[:,None]*du+fx*(.30+.70*du)*.85;fo=np.ones(N);k=int(.05*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())

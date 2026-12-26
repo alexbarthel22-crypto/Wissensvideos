@@ -167,7 +167,7 @@ def schnur(A,B_fn,off=(0,0,0)):   # Angelschnur zwischen zwei bewegten Punkten; 
     def f(i):
         bpy.context.view_layer.update();a,b=A(),B_fn();me.clear_geometry();vs=[];m=14
         for q in range(m+1):
-            p=a.lerp(b,q/m)-Vector((0,0,.10*4*q/m*(1-q/m)));vs+=[p+Vector((-.006,0,-.006)),p+Vector((.006,0,-.006)),p+Vector((0,0,.008))]
+            p=a.lerp(b,q/m)-Vector((0,0,.10*4*q/m*(1-q/m)));vs+=[p+Vector((-.0028,0,-.0028)),p+Vector((.0028,0,-.0028)),p+Vector((0,0,.0035))]
         me.from_pydata(vs,[],[(q*3+j,q*3+(j+1)%3,q*3+3+(j+1)%3,q*3+3+j) for q in range(m) for j in range(3)]);me.update()
     HOOK.append(f);return o
 def muetzchen(J,sherlock=True):   # Detektivmütze für Cappy

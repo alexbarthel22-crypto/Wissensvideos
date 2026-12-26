@@ -7,8 +7,8 @@ if SHOT=='o1':    # quer durch den Gebäckstand: Muffins fliegen in Zeitlupe auf
     MU=[];rr=random.Random(6)
     for q in range(34):x=rr.uniform(-1.2,1.2);z=1.92+.27*(q%3);MU.append((ob(muffin(q)),Vector((x*.9,YT+rr.uniform(-.25,.2),z)),Vector((x*1.1+rr.gauss(0,.7),-rr.uniform(1.2,5.2),rr.uniform(3.,6.4))),Vector((rr.uniform(-7,7),rr.uniform(-7,7),rr.uniform(-5,5)))))
     def f(i,t):
-        w=zl(t)-TB;y=HY+6.-(12.2)*(t/TB) if t<TB else YT-7.5*w;z=1. if t<TB-.02 else 1.+.60+3.6*w-3.2*w*w;rx=0 if t<TB-.05 else -.35+.55*w;M=T(.1,y,z,rx,0,0,1.15);key(RO,i,M);rollerfahrt(X,i,t,(0,0,0),0,0,1.);key(X['root'],i,M@T(0,0,.18,s=.92));key(FL,i,T(0,.60,.13,s=(1,1.1+.25*math.sin(t*60),1)))
-        k=S_(TB-.02,TB+.30,t);key(ST,i,T(0,YT+.0-.4*k,1.+.25*math.sin(math.pi*k),.55*k,0,0) if t<TB else T(0,YT-.5*k,1.+.20*math.sin(math.pi*k),1.25*k,.0,.12*k))
+        w=zl(t)-TB;y=HY+6.-(12.2)*(t/TB) if t<TB else YT-7.5*w;z=1.+1.0*S_(TB-.24,TB,t) if w<0 else 2.+3.2*w-3.2*w*w;rx=0 if t<TB-.05 else -.35+.55*w;M=T(.1,y,z,rx,0,0,1.15);key(RO,i,M);rollerfahrt(X,i,t,(0,0,0),0,0,1.);key(X['root'],i,M@T(0,0,.18,s=.92));key(FL,i,T(0,.60,.13,s=(1,1.1+.25*math.sin(t*60),1)))
+        wk=max(0,t-TB);k=min(1,wk*12)*math.exp(-wk*3.2);key(ST,i,T(0,YT-.10*S_(TB,TB+.2,t),1.+.10*abs(math.sin(wk*13))*k,.20*math.sin(wk*13)*k,0,.05*math.sin(wk*9)*k))
         for o,p,v,r in MU:
             if w<0:key(o,i,T(p.x,p.y,p.z-.02,0,0,p.x*9))
             else:q=p+v*w+Vector((0,0,-4.5*w*w));key(o,i,T(q.x,q.y,max(1.03,q.z),r.x*w,r.y*w,r.z*w))
