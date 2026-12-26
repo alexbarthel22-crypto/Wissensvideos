@@ -1640,3 +1640,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Verknüpfen-Fenster ohne Scrollen** (kompakt, PIN-Felder nebeneinander, `pgPass()` verkleinert bei Platzmangel); „Namen verknüpfen“ und „Los geht’s“ wackeln (`.wobs`). Erklär-Blasen stehen ruhig, „Start 0/5“ erscheint erst nach „Verstanden“.
 - **26.12.: elixx__offiziell** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: ma.ximilian1541** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **26.12.: grxgor_mtb** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
