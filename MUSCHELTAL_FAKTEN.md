@@ -1641,3 +1641,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: elixx__offiziell** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: ma.ximilian1541** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: grxgor_mtb** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **26.12.: laralovelucylenny** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **26.12.: Login-Bonus-Fenster ohne Scrollen** (`pgPass`), Muschelpass/Aufgaben liegen beim Start des Erkundens nicht mehr kurz übereinander, Steuer-Hinweis kommt erst nach „Verstanden“.
