@@ -1,6 +1,6 @@
 # „Kokos-Alarm“ (26.12.): alle Einstellungen. Zeiten = Sekunden ab Szenenbeginn, C_ = Beginn im Film
 exec(open(HIER+'/gemeinsam_y.py').read());sc.cycles.transparent_max_bounces=6
-HOOK.append(lambda f:setattr(sc.cycles,'transparent_max_bounces',14))
+HOOK.append(lambda f:setattr(sc.cycles,'transparent_max_bounces',int(os.environ.get('TB','10'))))
 KH=[None]
 _dorf=dorf
 def dorf(**k):
@@ -59,11 +59,11 @@ def kplatz(**k):
     P=[(0,1.),(-6.2,3.4),(6.2,3.6),(-3.3,9.8),(3.4,10.2),(-9.6,10.6),(9.6,11.),(0,16.8),(-6.6,17.6),(6.6,17.4)];return P
 if SHOT=='h1':   # HOOK: Kokosnuss-Meteore schlagen ein, alle rennen, die größte kommt direkt auf uns zu
     dorfplatz(keep=lambda x,y:-79<y<-40 and abs(x)<60);abendlicht(k=1.1);TE=.27;TH=WO('A1','himmel');P=kplatz()[1:];M_=[kokoshuette(1),kokoshuette(2)];H=[ob(M_[k%2]) for k in range(len(P))];NU=nuss();N1=ob(NU)
-    f1=meteor(N1,TE,(-4.4,HY+6.,12.5),(-1.1,HY+1.0,.55),1.,56,kugeln=((0,0,0),(1.2,-1.2,.8),(-1.3,-1.,1.4)))
-    staubstoss((-1.1,HY-.4,1.),TE+.02,74,12.,5,3.4,.85,1.2);truemmer((-1.1,HY-1.4,1.1),TE,120);funken((-1.1,HY-1.8,1.8),90,3,'#ffb347',4.4,TE,.95,5.,.05);BL_=licht((0,HY-3,2.6),0,(1,.5,.18),1.2)
+    f1=meteor(N1,TE,(-4.4,HY+6.,12.5),(-1.1,HY+1.0,.55),.8,22,kugeln=((0,0,0),(1.2,-1.2,.8),(-1.3,-1.,1.4)))
+    staubstoss((-1.1,HY+.6,1.),TE+.02,26,10.,5,2.6,.50,.85);truemmer((-1.1,HY-1.4,1.1),TE,120);funken((-1.1,HY-1.8,1.8),90,3,'#ffb347',4.4,TE,.95,5.,.05);BL_=licht((0,HY-3,2.6),0,(1,.5,.18),1.2)
     KL=[(.92,(5.4,8.)),(1.32,(-6.4,9.)),(1.72,(1.6,12.)),(2.10,(-2.6,7.5))];NN=[]   # weitere Einschläge dahinter
     for q,(z,(x,y)) in enumerate(KL):
-        o=ob(NU);NN.append((o,z,Vector((x,HY+y+8,19)),Vector((x,HY+y,.6))));funken((x,HY+y-2,2.2),40,20+q,'#ffb347',3.6,z,.8,5.,.06);staubstoss((x,HY+y-1.2,1.),z,16,5.,30+q,3.0,.9,1.1);k_=licht((x,HY+y-3,3.),0,(1,.45,.15),1.)
+        o=ob(NU);NN.append((o,z,Vector((x,HY+y+8,19)),Vector((x,HY+y,.6))));funken((x,HY+y-2,2.2),40,20+q,'#ffb347',3.6,z,.8,5.,.06);staubstoss((x,HY+y-1.2,1.),z,8,5.,30+q,2.4,.6,.9);k_=licht((x,HY+y-3,3.),0,(1,.45,.15),1.)
         for i in range(-1,n+1):t=i/FPS;k_.data.energy=9000*math.exp(-(t-z)*6) if t>=z else 0;k_.data.keyframe_insert('energy',frame=i)
     for z,(x,y) in KL:   # Feuerschweif und Explosion für jede weitere Nuss
         a_,b_=Vector((x,HY+y+8,19)),Vector((x,HY+y,2.2));bahn=lambda t,a_=a_,b_=b_,z=z:Vector((0,0,-80)) if t<z-.40 else a_.lerp(b_,min(1,(t-z+.40)/.40)**1.1);feuerball(bahn,z,lambda i:i/FPS,n,FPS)
