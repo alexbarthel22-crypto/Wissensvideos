@@ -3712,7 +3712,7 @@
 {
 "f": "Wo sehe ich den Wal?",
 "k": "wal wale walfisch sehen wann",
-"a": "Der schaut öfter mal vor den Inseln vorbei. Steht dann im Navi unter „Gerade los“. 🐋",
+"a": "Der schaut mehrmals pro Stunde vor den Inseln vorbei. Steht dann im Navi unter „Gerade los“. Der erste Wal am Tag bringt 1 Taler! 🐋",
 "z": [
 "jetzt"
 ]
@@ -3720,7 +3720,7 @@
 {
 "f": "Was mache ich mit der Babyschildkröte?",
 "k": "babyschildkröte schildkröte strand begleiten meer retten",
-"a": "Begleite sie vom Strand bis ins Wasser. Bitte nicht hetzen, sie gibt alles. 🐢",
+"a": "Tipp sie an, wenn sie vom Strand ins Meer krabbelt. Die erste am Tag bringt 1 Taler! Bitte nicht hetzen, sie gibt alles. 🐢",
 "z": [
 "jetzt"
 ]
@@ -7561,7 +7561,7 @@
 {
 "f": "Wie oft kommt der Wal?",
 "k": "wal oft kommt wann springt",
-"a": "Immer mal wieder, das ist jedes Mal eine Überraschung. Unten kommt ein Hinweis: antippen und hinlaufen! 🐋",
+"a": "Etwa 3-mal pro Stunde, mal vor der Haupt-Insel, mal vor Kokos-Küste. Unten kommt ein Hinweis: antippen und hinlaufen! 1 Taler gibts für den ersten am Tag. 🐋",
 "z": [
 "jetzt"
 ],
@@ -10226,7 +10226,7 @@
 {
 "f": "Wann kommen Schildkröten?",
 "k": "schildkröten wann schlüpfen kommen strand event",
-"a": "Immer mal wieder am Tag. Unter „Gerade los“ steht, wenn sie da sind. Tippen und hinlaufen! 🐢",
+"a": "Etwa 3-mal pro Stunde. Unter „Gerade los“ steht, wenn sie da sind. Tippen und hinlaufen! 🐢",
 "z": [
 "jetzt"
 ]

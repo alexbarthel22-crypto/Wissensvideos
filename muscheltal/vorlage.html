@@ -3258,16 +3258,16 @@ const nachtStd=h=>sunPos(TEPOCH+(h+.5)*36e5).el<-3;
 function geistStd(abend){const n=Math.floor(Date.parse(abend+'T12:00:00Z')/864e5),m=+abend.slice(5,7),L=m>=5&&m<=8?[23,0,1]:[20,21,22,23,0,1];return L[Math.floor(hash(n,613)*L.length)];}
 function zeitplan(h){if(ZPC.has(h))return ZPC.get(h);const P={},nacht=nachtStd(h),B=berlinH(h),N=nacht?20:24,D=3600/N,K=[];
  const dazu=(k,n)=>{for(let i=0;i<n;i++)K.push([n>1?k+'-'+i:k,(i+.1+.8*hash(h*31+i*7,k.charCodeAt(0)*97+(k.charCodeAt(1)||0)))/n]);};
- dazu('w0',3);dazu('w1',3);dazu('s0',3);dazu('s1',3);dazu('f',2);dazu('ot',1);dazu('ca',1);
- const ti=B.H>=20;if(nacht){dazu('lq',2);dazu('gw',1);K.push([ti?'ti':'lq-2',hash(h,811)]);}else{dazu('m',2);dazu('pa',1);dazu('ba',1);dazu('sc',1);dazu('dk',1);K.push([ti?'ti':'dl0',hash(h,812)]);}
+ /* 26.12. (Alex): Wal und Schildkröte nur noch je 3× pro Stunde (Inseln im Wechsel 2 + 1), dafür Otter, Capybaras, Papageien und Glühwürmchen je 3× */const g=h%2;dazu('w'+g,2);dazu('w'+(1-g),1);dazu('s'+(1-g),2);dazu('s'+g,1);dazu('f',2);dazu('ot',3);dazu('ca',3);
+ const ti=B.H>=20;if(nacht){dazu('lq',2);dazu('gw',3);K.push([ti?'ti':'lq-2',hash(h,811)]);}else{dazu('m',2);dazu('pa',3);dazu('ba',1);dazu('sc',1);dazu('dk',1);K.push([ti?'ti':'dl0',hash(h,812)]);}
  K.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));const L=K.map(x=>x[0]);
  for(let r=0;r<3;r++)for(let i=1;i<L.length;i++)if(L[i][0]===L[i-1][0]){const j=i+1<L.length?i+1:0;[L[i],L[j]]=[L[j],L[i]];}/* gleiche Art nicht direkt hintereinander */
  if(!nacht)L.splice(Math.floor(hash(h,77)*24),0,'rg');/* ⛵ fester, dem Server bekannter Platz */
- if(nacht&&(B.H>=19||B.H<6)&&sternNacht(B.abend))['w0-1','s1-1','w1-2','s0-2'].forEach((k,i)=>{L[L.indexOf(k)]='t'+i;});
- if(nacht&&B.H===geistStd(B.abend))L[L.indexOf('w0-0')]='gs';
+ if(nacht&&(B.H>=19||B.H<6)&&sternNacht(B.abend))['ot-2','ca-2','gw-2','ot-1'].forEach((k,i)=>{L[L.indexOf(k)]='t'+i;});
+ if(nacht&&B.H===geistStd(B.abend))L[L.indexOf('ca-1')]='gs';
  L.forEach((k,i)=>{const s=h*3600+i*D+6;P[/^[fm]-/.test(k)?k.replace('-',''):k]=s;if(k==='dk')P.dl1=s;if(k==='sc')P.dl2=s;});/* kein Wind bzw. keine Sonne → an diesem Platz kommen Delfine */
  if(ZPC.size>30)ZPC.clear();ZPC.set(h,P);return P;}
-function walPlan(v,h){const key=v.i+':'+h;if(WALC.has(key))return WALC.get(key);const L=[];for(let k=0;k<3;k++){const r=i=>hash(h*13+v.i*977+k*31,700+i);const start=zeitplan(h)['w'+v.i+'-'+k];// je Drittelstunde einmal, Zeit aus dem gemeinsamen Zeitplan
+function walPlan(v,h){const key=v.i+':'+h;if(WALC.has(key))return WALC.get(key);const L=[];for(let k=0;k<3;k++){const r=i=>hash(h*13+v.i*977+k*31,700+i);const start=zeitplan(h)['w'+v.i+(k||h%2===v.i?'-'+k:'')];if(start==null)continue;// je Drittelstunde einmal, Zeit aus dem gemeinsamen Zeitplan
  let x=0,y=0,ok=false;for(let tr=0;tr<40&&!ok;tr++){const q=i=>hash(h*13+v.i*977+k*31+tr*7919,720+i),a=q(2)*TAU,d=coastAt(v,a)+BEX+18+q(3)*16;[x,y]=polar(v,a,d);ok=walFrei(x,y);}
  if(ok)L.push({v,start,x,y,dir:r(4)<.5?-1:1});}WALC.set(key,L);if(WALC.size>12)WALC.delete(WALC.keys().next().value);return L;}
 function walAktiv(){if(eventSperre())return[];const n=TNOW(),h=Math.floor(n/3600),out=[];for(const v of ISL){if(v.i>1||(v.i===1&&!v.open))continue;for(const hh of[h-1,h])for(const w of walPlan(v,hh)){const t=n-w.start;if(t>=0&&t<WALDAUER)out.push({...w,t});}}return out;}
@@ -3309,8 +3309,10 @@ function verknuepfenStart(){if(mkClaim()&&mkMe()){mkToast('✅ Dein Name ist sch
 function mitmachen(emo,titel){if(mkClaim()&&mkMe()){try{window.neMit&&window.neMit(emo);}catch(e){}return mkMe();}let k=null;try{k=byName.get((localStorage.getItem('mt-me')||'').toLowerCase());}catch(e){}k=k||(WK.on&&WK.me)||sel;
  if(k&&k.gb!==SCH)popup('<div class="big">'+emo+'</div><h2>'+titel+'</h2><p>Um mitzumachen, verknüpfe zuerst deinen Namen.</p><button class="cbtn hot vkwack" type="button" data-mk="verkn">🔐 Namen verknüpfen</button>');
  else popup('<div class="big">'+emo+'</div><h2>'+titel+'</h2><p>Um mitzumachen, brauchst du eine eigene Hütte: Folge '+esc(ACC)+' auf TikTok – am nächsten Morgen steht deine Hütte.</p><a class="btn hib" href="'+ACCURL+'" target="_blank" rel="noopener">➕ '+esc(ACC)+' folgen und einziehen</a>');return null;}
-function walTap(){const p=mitmachen('🐋','Ein Wal!');if(!p)return;naviEvAus('wal');
- const neu=gibErf(p,'WAL');if(neu){erfPop('WAL');return;}popup('<div class="big">🐋</div><h2>'+(neu?'Neuer Erfolg! 🎉':'Wieder ein Wal! 🐋')+'</h2><p>'+(neu?esc(p.name)+', du hast einen springenden Wal entdeckt: <b>„Wal-Watcher“</b>':esc(p.name)+' ist schon Wal-Watcher.')+'</p><button class="btn hib" id="zuerf">🏅 Zu meinen Erfolgen</button>');$('zuerf').onclick=()=>{$('pg').hidden=true;zuMeinenErfolgen(p);};if(sel===p&&$('ppass'))$('ppass').innerHTML=passCard(p);}
+/* 26.12. (Alex): Der erste Wal und die erste Schildkröte des Tages bringen je 1 Muschel-Taler */
+async function tierGruss(t){const r=await mk('gruss',{t});if(!r||!r.ok)return '';if(MK.d&&r.stand!=null)MK.d.stand=r.stand;try{mkCard();}catch(e){}const s=t==='w'?'🐋 Dein erster Wal heute: +1 🐚':'🐢 Deine erste Schildkröte heute: +1 🐚';mkToast(s);return '<p style="font-size:22px;margin:6px 0"><b style="white-space:nowrap">+1&nbsp;🐚</b></p>';}
+async function walTap(){const p=mitmachen('🐋','Ein Wal!');if(!p)return;naviEvAus('wal');
+ const neu=gibErf(p,'WAL');if(neu){erfPop('WAL');tierGruss('w');return;}const gr=await tierGruss('w');popup('<div class="big">🐋</div><h2>'+(neu?'Neuer Erfolg! 🎉':'Wieder ein Wal! 🐋')+'</h2><p>'+(neu?esc(p.name)+', du hast einen springenden Wal entdeckt: <b>„Wal-Watcher“</b>':esc(p.name)+' ist schon Wal-Watcher.')+'</p>'+gr+'<button class="btn hib" id="zuerf">🏅 Zu meinen Erfolgen</button>');$('zuerf').onclick=()=>{$('pg').hidden=true;zuMeinenErfolgen(p);};if(sel===p&&$('ppass'))$('ppass').innerHTML=passCard(p);}
 // Hinweis, wenn gerade ein Wal springt (einmal je Sprung)
 setInterval(()=>{if(document.hidden)return;const L=walAktiv().filter(w=>w.t<4);if(!L.length)return;const w=L[0],k=w.v.i+':'+w.start;if(WALGEMELDET===k)return;WALGEMELDET=k;try{hinToast('🐋 Oh? An der '+walRichtung(w)+'-Küste '+(w.v.i?'von Kokos-Küste':'der Haupt-Insel')+' taucht ein Wal auf!',6000,WK.on?()=>naviStart('nev:wal'+k.replace(':','')):null);}catch(e){}},1000);
 // Nebel über noch nicht freigeschalteten Inseln: steht fest (keine Bewegung), lässt nur Umrisse erahnen
@@ -3329,7 +3331,7 @@ function nebel(c,v){const R=v.R;c.save();
 
 // ---------- 🐢 Babyschildkröte: 3× pro Stunde je Insel krabbelt eine kleine Schildkröte gut 2 Minuten lang vom Strand ins Meer ----------
 const SKDAUER=138,/* 16.12.: 5 Min., Schildkröte 2× so groß */SKC=new Map();
-function skPlan(v,h){const key=v.i+':'+h;if(SKC.has(key))return SKC.get(key);const L=[];for(let k=0;k<3;k++){const r=i=>hash(h*17+v.i*613+k*29,940+i),start=zeitplan(h)['s'+v.i+'-'+k];
+function skPlan(v,h){const key=v.i+':'+h;if(SKC.has(key))return SKC.get(key);const L=[];for(let k=0;k<3;k++){const r=i=>hash(h*17+v.i*613+k*29,940+i),start=zeitplan(h)['s'+v.i+(k||h%2!==v.i?'-'+k:'')];if(start==null)continue;
  let ok=false,a=0,r0=0;for(let tr=0;tr<40&&!ok;tr++){a=hash(h*17+v.i*613+k*29+tr*389,950)*TAU;r0=coastAt(v,a)+4;const [x,y]=polar(v,a,r0);ok=canWalk(x,y)&&walHindernisse().every(([hx,hy])=>Math.hypot(x-hx,y-hy)>30);}
  if(ok)L.push({v,start,a,r0});}SKC.set(key,L);if(SKC.size>12)SKC.delete(SKC.keys().next().value);return L;}
 function skAktiv(){if(eventSperre())return[];const n=TNOW(),h=Math.floor(n/3600),out=[];for(const v of ISL){if(v.i>1||(v.i===1&&!v.open))continue;for(const hh of[h-1,h])for(const w of skPlan(v,hh)){const t=n-w.start;if(t>=0&&t<SKDAUER){const u=t/SKDAUER,d=w.r0+u*(BEX+16),[x,y]=polar(w.v,w.a,d);out.push({...w,t,u,x,y,d});}}}return out;}
@@ -3342,8 +3344,8 @@ function skZeichnen(c){for(const w of skAktiv()){const ang=Math.atan2(Math.sin(w
  c.fillStyle='#3f7a3f';c.beginPath();c.ellipse(0,0,1.45,1.75,0,0,TAU);c.fill();c.strokeStyle='#a9d98a';c.lineWidth=.16;c.beginPath();c.moveTo(0,-1.5);c.lineTo(0,1.5);c.moveTo(-1.2,-.4);c.lineTo(1.2,-.4);c.moveTo(-1.1,.6);c.lineTo(1.1,.6);c.stroke();
  c.restore();if(imW){c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=.35;c.beginPath();c.ellipse(w.x,w.y,2.4,.9,0,0,TAU);c.stroke();}}}
 function skAt(wx,wy){for(const w of skAktiv())if(Math.hypot(wx-w.x,wy-w.y)<Math.max(7,16/cam.z))return w;return null;}
-function skTap(){const p=mitmachen('🐢','Eine Babyschildkröte!');if(!p)return;naviEvAus('sk');
- const neu=gibErf(p,'SCHILD');if(neu){erfPop('SCHILD');return;}popup('<div class="big">🐢</div><h2>'+(neu?'Neuer Erfolg! 🎉':'Gut aufgepasst! 🐢')+'</h2><p>'+(neu?esc(p.name)+', du hast die kleine Schildkröte sicher bis ins Meer begleitet: <b>„Turtle Power“</b>':'Die Kleine hat es dank dir ins Meer geschafft. '+esc(p.name)+' ist schon Turtle Power.')+'</p><button class="btn hib" id="zuerf">🏅 Zu meinen Erfolgen</button>');$('zuerf').onclick=()=>{$('pg').hidden=true;zuMeinenErfolgen(p);};if(sel===p&&$('ppass'))$('ppass').innerHTML=passCard(p);}
+async function skTap(){const p=mitmachen('🐢','Eine Babyschildkröte!');if(!p)return;naviEvAus('sk');
+ const neu=gibErf(p,'SCHILD');if(neu){erfPop('SCHILD');tierGruss('s');return;}const gr=await tierGruss('s');popup('<div class="big">🐢</div><h2>'+(neu?'Neuer Erfolg! 🎉':'Gut aufgepasst! 🐢')+'</h2><p>'+(neu?esc(p.name)+', du hast die kleine Schildkröte sicher bis ins Meer begleitet: <b>„Turtle Power“</b>':'Die Kleine hat es dank dir ins Meer geschafft. '+esc(p.name)+' ist schon Turtle Power.')+'</p>'+gr+'<button class="btn hib" id="zuerf">🏅 Zu meinen Erfolgen</button>');$('zuerf').onclick=()=>{$('pg').hidden=true;zuMeinenErfolgen(p);};if(sel===p&&$('ppass'))$('ppass').innerHTML=passCard(p);}
 
 // ---------- 🌠 Sternschnuppe (nur in 1–2 zufälligen Nächten pro Woche): 4× pro Stunde zieht eine über den Himmel; antippen → Rubbellos mit 1–2 Muschel-Taler (höchstens 2× pro Nacht) ----------
 const STDAUER=7;
@@ -3494,12 +3496,15 @@ const NVT=QP.get('nv'),NVL=new Map(),NVWEG=new Set(),NVTIP=new Map(),NVMELD=new 
 const NVBOOT=['#e8433c','#ffd23f','#3fa0e8','#2f9a4a','#9b5de5'],NVBN=['Rot','Gelb','Blau','Grün','Lila'];
 function nvInsel(h,k,s){return(ISL[1]&&ISL[1].open&&hash(h*19+k*53+s,950)<.4)?ISL[1]:MAIN;}
 function nvPunkt(v,h,k,s,add,fn){for(let tr=0;tr<40;tr++){const q=i=>hash(h*13+k*31+tr*7919+s,960+i),a=q(1)*TAU,[x,y]=polar(v,a,coastAt(v,a)+BEX+add+q(2)*10);if(fn(x,y))return{x,y,a};}return null;}
+const RGS=new Map();function rgStrecken(v){let r=RGS.get(v.i);if(r)return r;const N=90,frei=[];for(let k=0;k<N;k++){const a=k/N*TAU;let ok=true;for(let ln=0;ln<5&&ok;ln++){const [x,y]=polar(v,a,coastAt(v,a)+BEX+34+ln*8);ok=walFrei(x,y);}frei.push(ok);}
+ for(const span of[1.1,.95,.8,.65,.5]){const n=Math.ceil(span/TAU*N),L=[];for(let k=0;k<N;k++){let ok=true;for(let u=0;u<=n&&ok;u++)ok=frei[(k+u)%N];if(ok)L.push(k/N*TAU);}if(L.length){r={span,L};break;}}
+ r=r||{span:0,L:[]};RGS.set(v.i,r);return r;}
 function nvPlan(h){if(NVL.has(h))return NVL.get(h);const Z=zeitplan(h),L=[];
  for(let k=0;k<3;k++){const v=nvInsel(h,k,1),p=nvPunkt(v,h,k,1,20,walFrei);if(p)L.push({t:'dl',v,x:p.x,y:p.y,dir:hash(h*3+k,970)<.5?-1:1,start:Z['dl'+k],alt:k,dauer:138,id:h*10+k});}
  {const v=nvInsel(h,0,2),p=nvPunkt(v,h,0,2,-12,()=>true);if(p)L.push({t:'dk',v,x:p.x,y:p.y,start:Z.dk,dauer:138,id:h*10});}
  {const v=nvInsel(h,0,3),a=hash(h*7,975)*TAU,[x,y]=polar(v,a,coastAt(v,a)*.55);L.push({t:'sc',v,x,y,start:Z.sc,dauer:138,id:h*10});}
- {const v=nvInsel(h,0,4);for(let tr=0;tr<40;tr++){const a0=hash(h*11+tr*7919,980)*TAU,span=1.1;let ok=true;for(let u=0;u<=8&&ok;u++)for(let ln=0;ln<5&&ok;ln++){const a=a0+span*u/8,[x,y]=polar(v,a,coastAt(v,a)+BEX+34+ln*8);if(!walFrei(x,y))ok=false;}
-  if(ok){L.push({t:'rg',v,a0,span,start:Z.rg,dauer:140,id:h});break;}}}
+ /* 26.12.: Die Strecke wird jetzt rundum gesucht (erst lang, dann kürzer, sonst andere Insel) – vorher fiel die Regatta in etwa 3 von 4 Stunden aus, weil 40 Zufallsversuche selten passten */
+ {const v0=nvInsel(h,0,4),nr=v0===MAIN?ISL[1]:MAIN,v=[v0,...(nr&&nr.open?[nr]:[])].find(v=>rgStrecken(v).L.length);if(v){const {span,L:A}=rgStrecken(v);L.push({t:'rg',v,a0:A[Math.floor(hash(h*11,980)*A.length)],span,start:Z.rg,dauer:140,id:h});}}
  {const a=hash(h*5,985)*TAU,cs=SPV.coast?coastAt(SPV,a):SPV.R,[x,y]=polar(SPV,a,cs+BEX+16);L.push({t:'ti',v:SPV,x,y,start:Z.ti,dauer:138,id:h*10});}
  try{neuPlan(h,Z,L);}catch(e){}NVL.set(h,L);if(NVL.size>12)NVL.delete(NVL.keys().next().value);return L;}
 /* 23.12.: Tag/Nacht steckt schon im Zeitplan; ohne Wind (Drachen) bzw. Sonne (Schmetterlinge) kommen am selben Platz Delfine */
@@ -3589,7 +3594,7 @@ const NEUEV={ca:{i:0,a:2.471,add:-6,d:138,ort:'am Südwest-Strand der Haupt-Inse
  gs:{i:0,a:3.487,add:66,d:138,ort:'vor der West-Küste der Haupt-Insel',em:'👻',nm:'Geisterschiff',st:'nv_geist',tip:'',wann:'einmal pro Nacht'}};
 const NVS=new Map(),nvS=e=>{const k=e.t+e.id;let s=NVS.get(k);if(!s){s={n:0,L:new Set()};if(NVS.size>40)NVS.clear();NVS.set(k,s);}return s;};
 let NVPAH=null;const nvHuetten=()=>{if(NVPAH&&NVPAH.length===3)return NVPAH;const H=PEOPLE.filter(p=>p.p&&!p.gb&&p.isl===MAIN),L=[];for(const [x,y] of[[-40,126],[40,126],[80,108]]){let b=null,bd=1e9;for(const p of H){const d=Math.hypot(p.p.x-MAIN.x-x,p.p.y-MAIN.y-y);if(d<bd&&!L.some(q=>q.x===p.p.x&&q.y===p.p.y)){bd=d;b=p.p;}}if(b)L.push({x:b.x,y:b.y});}return NVPAH=L;};
-function neuPlan(h,Z,L){for(const [k,E] of Object.entries(NEUEV)){const v=ISL[E.i];if(!v||(E.i&&!v.open))continue;for(let n=0;n<(k==='lq'?3:1);n++){const st=Z[k==='lq'?'lq-'+n:k];if(st==null)continue;let x,y;
+function neuPlan(h,Z,L){for(const [k,E] of Object.entries(NEUEV)){const v=ISL[E.i];if(!v||(E.i&&!v.open))continue;for(let n=0;n<3;n++){const st=Z[k+'-'+n]??(n?null:Z[k]);if(st==null)continue;let x,y;
   if(k==='pa'){const H=nvHuetten();if(H.length<3)continue;({x,y}=H[1]);}else if(k==='gw'){let z=null;try{z=mkZiel2('feuer');}catch(e){}if(!z)continue;x=z.x+6;y=z.y+44;}else[x,y]=polar(v,E.a,coastAt(v,E.a)+BEX+E.add);
   L.push({t:k,v,x,y,a:E.a||0,start:st,dauer:E.d,id:h*10+n});}}}
 /* nachts etwas dunkler stempeln, damit die Figuren zur Umgebung passen */

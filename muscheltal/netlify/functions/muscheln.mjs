@@ -1400,8 +1400,15 @@ const antwort = async (req) => {
     return json({ ok: true, tage: tage.size, erfNeu });
   }
   // 🍉🦦🦜🎈🪼✨👻 Natur-Events 3 (23.12.): Kennung = Stunde*10+Nr; je Event höchstens 3 Belohnungen am Tag, dazu der Sticker; Geisterschiff nur in seiner Stunde, ohne Taler
+  // 🐋🐢 26.12.: erster Wal und erste Schildkröte des Tages = je 1 Muschel-Taler
+  if (act === "gruss") {
+    const t = String(d.t); if (t !== "w" && t !== "s") return json({ ok: false });
+    const xk = "x/gruss/" + nm + "/" + heute + "/" + t; if (await store.get(xk)) return json({ ok: false, grund: "schon" });
+    await store.set(xk, "1"); await setze("natur", heute + "-" + t + "-gruss", 1);
+    const B = await buch(store, nm); return json({ ok: true, stand: B.reduce((s, e) => s + e.a, 0) });
+  }
   if (act === "natur") {
-    const N = { ca: ["nv_capy", 1], ot: ["nv_otter", 1], pa: ["nv_papagei", 1], ba: ["nv_ballon", 1], lq: ["nv_qualle", 3], gw: ["nv_gluehw", 1], gs: ["nv_geist", 1] }[String(d.t)], t = String(d.t), id = Math.floor(Number(d.id)), hh = Math.floor(id / 10), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
+    const N = { ca: ["nv_capy", 3], ot: ["nv_otter", 3], pa: ["nv_papagei", 3], ba: ["nv_ballon", 1], lq: ["nv_qualle", 3], gw: ["nv_gluehw", 3], gs: ["nv_geist", 1] }[String(d.t)], t = String(d.t), id = Math.floor(Number(d.id)), hh = Math.floor(id / 10), hJetzt = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 3.6e6);
     if (!N || !(id >= 0) || !(id % 10 < N[1]) || hh > hJetzt || hh < hJetzt - 1 || (hh < hJetzt && Date.now() % 36e5 > 12e4)) return json({ ok: false, grund: "weg" });
     if (t === "gs" && !geistStunde(hh)) return json({ ok: false, grund: "weg" });
     const pre = "x/natur/" + nm + "/" + heute + "/" + t + "-", xk = pre + id;

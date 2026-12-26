@@ -50,7 +50,7 @@ const add = (a, b) => { for (const [k, v] of Object.entries(b || {})) a[k] = (a[
 // 26.12. (Alex: Quallen geschafft, Statistik 0): Der Browser meldet Mitmachen nicht immer. Darum gilt mindestens, was der Server je Tag als Belohnung gespeichert hat → { Tag: { lq: Anzahl } }
 export async function neServer(st) {
   const N = {}, z = (d, t) => { if (/^\d{4}-\d\d-\d\d$/.test(d)) { const o = N[d] = N[d] || {}; o[t] = (o[t] || 0) + 1; } };
-  await Promise.all([["natur", 0], ["moewe", "m"], ["drache", "dk"], ["schmett", "sc"]].map(async ([p, t]) => { for (const k of await liste(st, "x/" + p + "/")) { const [, , , d, id] = k.split("/"); if (d) z(d, t || String(id).split("-")[0]); } }));
+  await Promise.all([["natur", 0], ["gruss", 0], ["moewe", "m"], ["drache", "dk"], ["schmett", "sc"]].map(async ([p, t]) => { for (const k of await liste(st, "x/" + p + "/")) { const [, , , d, id] = k.split("/"); if (d) z(d, t || String(id).split("-")[0]); } }));
   return N;
 }
 function auswerten(S) {
