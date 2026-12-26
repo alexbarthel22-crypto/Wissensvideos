@@ -17,7 +17,7 @@
 {
 "f": "Wie fange ich an?",
 "k": "anfangen starten start mitmachen mitspielen losspielen anfänger anleitung tutorial hilfe help spiele spielen",
-"a": "1. @muscheltal folgen\n2. Namen verknüpfen, PIN ausdenken\n3. Losflitzen. Easy peasy! 😎",
+"a": "1. @muscheltal auf TikTok oder Instagram folgen, eins reicht\n2. Namen verknüpfen, PIN ausdenken\n3. Losflitzen. Easy peasy! 😎",
 "z": [
 "pin",
 "start"
@@ -155,16 +155,21 @@
 {
 "f": "Brauche ich TikTok?",
 "k": "brauche tiktok ohne account instagram snapchat",
-"a": "Nicht unbedingt! Für eine eigene Hütte folgst du @muscheltal auf TikTok oder Instagram. Gucken geht auch so.",
+"a": "Nicht unbedingt! Für eine eigene Hütte folgst du @muscheltal auf TikTok oder Instagram, eins von beiden reicht. Gucken geht auch so.",
 "s": [
-"ich hab kein tiktok",
-"geht das ohne tiktok"
+"kann ich auch auf instagram folgen",
+"muss ich auf beiden folgen",
+"reicht instagram",
+"geht das auch mit instagram",
+"muss ich auf tiktok folgen",
+"muss ich auf tiktok und instagram folgen",
+"ich habe nur instagram"
 ]
 },
 {
 "f": "Wie alt muss ich sein?",
 "k": "alt alter jahre erlaubt kinder ab",
-"a": "TikTok selbst ist ab 13. Und bevor du echtes Geld ausgibst: erst die Eltern fragen, wenn du unter 18 bist."
+"a": "TikTok und Instagram sind ab 13. Und bevor du echtes Geld ausgibst: erst die Eltern fragen, wenn du unter 18 bist."
 },
 {
 "f": "Kann ich zwei Hütten haben?",
@@ -1506,7 +1511,7 @@
 {
 "f": "Kann ich mitbestimmen?",
 "k": "mitbestimmen abstimmung abstimmen gesetz gesetze regeln entscheiden",
-"a": "Safe! Es gibt Abstimmungen unter den TikToks, und Gesetze kannst du in die Kommentare schreiben."
+"a": "Safe! Es gibt Abstimmungen unter den Videos, und Gesetze kannst du in die Kommentare schreiben."
 },
 {
 "f": "Ich habe eine Idee fürs Spiel",
@@ -3540,7 +3545,7 @@
 {
 "f": "Mein Freund ist noch nicht da",
 "k": "freund noch nicht da eingeladen wartet hütte freundin meine nicht",
-"a": "Danke, dass du jemanden mitbringst! 🧡 Sobald dein Freund @muscheltal folgt, steht die Hütte am nächsten Morgen. Danach nur noch Namen verknüpfen.",
+"a": "Danke, dass du jemanden mitbringst! 🧡 Sobald dein Freund @muscheltal auf TikTok oder Instagram folgt, steht die Hütte am nächsten Morgen. Danach nur noch Namen verknüpfen.",
 "z": [
 "einladen"
 ],
@@ -4480,7 +4485,7 @@
 {
 "f": "Mein Name wird nicht gefunden",
 "k": "name nicht gefunden suche unbekannt existiert",
-"a": "Schau, ob er genau wie auf TikTok geschrieben ist, mit Punkten und Strichen. Folgst du erst seit heute? Dann ist er morgen früh da! 🌅",
+"a": "Schau, ob er genau wie auf TikTok oder Instagram geschrieben ist, mit Punkten und Strichen. Folgst du erst seit heute? Dann ist er morgen früh da! 🌅",
 "z": [
 "tt"
 ],
@@ -6269,7 +6274,7 @@
 {
 "f": "Was kostet eine Hütte?",
 "k": "hütte kostet preis kaufen haus",
-"a": "Nichts! Folge @muscheltal auf TikTok, dann wird dir eine gebaut. 🏠"
+"a": "Nichts! Folge @muscheltal auf TikTok oder Instagram (eins reicht), dann wird dir eine gebaut. 🏠"
 },
 {
 "f": "Wo ist die Rangliste?",
@@ -6524,7 +6529,7 @@
 {
 "f": "Wie spiele ich mit?",
 "k": "mitspielen mitmachen teilnehmen dabei",
-"a": "Geht ruckzuck und kostet nichts! 🎉\n1. Folge @muscheltal auf TikTok\n2. Am nächsten Morgen steht deine Hütte 🏠\n3. Namen verknüpfen und Taler einsacken",
+"a": "Geht ruckzuck und kostet nichts! 🎉\n1. Folge @muscheltal auf TikTok oder Instagram (eins reicht)\n2. Am nächsten Morgen steht deine Hütte 🏠\n3. Namen verknüpfen und Taler einsacken",
 "z": [
 "pin",
 "tt"
@@ -6558,7 +6563,7 @@
 {
 "f": "Wie bekomme ich meine eigene Hütte?",
 "k": "eigene hütte bekommen haus kostenlos folgen",
-"a": "Folge @muscheltal auf TikTok, das kostet nichts. Am nächsten Morgen steht deine Hütte hier, versprochen! 🏠",
+"a": "Folge @muscheltal auf TikTok oder Instagram. Eins reicht und kostet nichts. Am nächsten Morgen steht deine Hütte hier, versprochen! 🏠",
 "z": [
 "tt"
 ],
@@ -6737,7 +6742,7 @@
 {
 "f": "Wer steckt hinter Muschel-Tal?",
 "k": "steckt hinter betreiber macher gründer alex erfinder entwickler",
-"a": "Der TikTok-Account @muscheltal, mit ganz viel Herz! 🧡 Schreib gern mal hin.",
+"a": "Der Account @muscheltal, mit ganz viel Herz! 🧡 Schreib gern mal hin.",
 "z": [
 "tt"
 ],
@@ -8258,7 +8263,7 @@
 {
 "f": "Kann ich meinen Namen im Spiel ändern?",
 "k": "namen ändern spitznamen anderer name spielname",
-"a": "Hier heißt du immer wie auf TikTok. Benennst du dich dort um, zieht der neue Name mit der nächsten Liste ein. 📛",
+"a": "Hier heißt du immer wie dort, wo du @muscheltal folgst: auf TikTok oder Instagram. Benennst du dich dort um, zieht der neue Name mit der nächsten Liste ein. 📛",
 "z": [
 "tt"
 ],
@@ -8963,7 +8968,7 @@
 {
 "f": "Warum hat mein Freund keine Hütte?",
 "k": "freund keine hütte warum fehlt nicht da",
-"a": "Folgt er @muscheltal auf TikTok? Wenn ja: Am nächsten Morgen steht die Hütte! 🏠",
+"a": "Folgt er @muscheltal auf TikTok oder Instagram? Eins reicht. Wenn ja: Am nächsten Morgen steht die Hütte! 🏠",
 "z": [
 "tt"
 ],
@@ -9451,7 +9456,7 @@
 {
 "f": "Muss ich folgen?",
 "k": "muss folgen warum nicht ohne follower",
-"a": "Umschauen darfst du dich auch so! Für eine eigene Hütte musst du @muscheltal folgen. 🏠",
+"a": "Umschauen darfst du dich auch so! Für eine eigene Hütte folgst du @muscheltal auf TikTok oder Instagram, eins reicht. 🏠",
 "z": [
 "tt"
 ],
