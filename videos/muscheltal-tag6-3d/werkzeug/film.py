@@ -177,7 +177,7 @@ ANZ[0]=int(os.environ.get('HAARE','22000'));EXPO=0.;HOOK=[]
 exec(open(HIER+'/shot_'+SHOT[0]+'.py').read())
 # ---------- Rendern ----------
 r=sc.render;r.engine='CYCLES';sc.cycles.device='CPU';r.resolution_x=1080;r.resolution_y=1920;r.resolution_percentage=PCT;r.fps=FPS
-c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.06;c.adaptive_min_samples=6;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL';c.denoising_prefilter='FAST'
+c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.06;c.adaptive_min_samples=4;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL';c.denoising_prefilter='FAST'
 c.max_bounces=3;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=2;c.transparent_max_bounces=6;c.sample_clamp_indirect=4;c.caustics_reflective=False;c.caustics_refractive=False;c.use_light_tree=True;c.blur_glossy=1.
 r.use_persistent_data=True;r.use_motion_blur=True;r.motion_blur_shutter=.45;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=EXPO
 r.image_settings.file_format='PNG';r.image_settings.color_depth='16';os.makedirs(OUT,exist_ok=True)

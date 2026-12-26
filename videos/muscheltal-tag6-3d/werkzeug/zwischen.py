@@ -1,6 +1,6 @@
 """Zwischenbilder für ruhige Szenen aus dem Bildfluss (jedes 2. Bild ist gerendert). zwischen.py <bilder>; zwischen.py <bilder> warte = Zahl fehlender Pflichtbilder"""
 import sys,os,json,numpy as np
-D=sys.argv[1];SCHNELL=dict(k1=14,n1=70,n2=8,p3=999);RE=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/schnitt.json'))['reihe'];p=lambda s,f:f'{D}/{s}_{f:04d}.png'
+D=sys.argv[1];SCHNELL=dict(k1=14);RE=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/schnitt.json'))['reihe'];p=lambda s,f:f'{D}/{s}_{f:04d}.png'
 if len(sys.argv)>2:print(sum(not os.path.exists(p(s,f)) for s,_,n in RE for f in range(n) if f%2==0 or f<SCHNELL.get(s,0)));sys.exit()
 import cv2;from multiprocessing import Pool
 cv2.setNumThreads(1)
