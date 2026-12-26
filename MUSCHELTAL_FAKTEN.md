@@ -1590,7 +1590,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - 25.12. abends: Ranglisten-Aufstieg in der Einblendung unten hellgrün auf dunklem Grund (`.mktoast.auf`).
 
 - 25.12. abends: Statistik „An dich verwiesen“ zeigt je Fall Frage, Cappys Antwort, Grund und Uhrzeit (`cpVerweisSend` → `cv/…` in stat.mjs, ohne Namen, 30 Tage, max. 400); alte Zähler stehen ohne Einzelheiten darunter. Datenschutz angepasst.
-- 25.12. abends: Cappy-Statistik zählt Tester nie (`cpNieZ`: Testlink, Anmeldung als @test.muschel oder Betreiber-Gerät `mt-nostat`), auch keine Fehlermeldungen, Verweise und Namenssuchen.
+- 25.12. abends: Cappy-Statistik zählt NUR @test.muschel nie (`cpNieZ`: als @test.muschel angemeldet oder Testlink ohne verknüpften Namen; 26.12. Alex: echte Spieler zählen immer), auch keine Fehlermeldungen, Verweise und Namenssuchen.
 - 25.12. abends: Statistik „Zuletzt da“ und die Uhrzeit darunter zählen beide nur eigene Aktionen (`PASSIV` in stat.mjs: Geschenk bekommen, Einladung, Preise, Erfolge zählen nicht); Fähre, Spende und Verkauf zählen jetzt als Besuch.
 
 - 25.12. abends: Browser mit erzwungenem Dunkelmodus (Samsung Internet, Chrome „Auto Dark“) färbten Logo und Farben um → alle Seiten außer Statistik tragen jetzt `color-scheme: only light` (Meta + CSS). Logo oben links gerade statt schräg.
