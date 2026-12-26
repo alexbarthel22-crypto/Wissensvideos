@@ -20,7 +20,7 @@ for i,w in enumerate(W):
     H+=f'<div class="w{" hi" if kl in HI else ""}" id="s01-w{i}" style="font-size:{(215 if i==0 else min(150,int(1480/max(1,len(s)))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 BI=[];KH=[]
 TF=WO('C1','folg');TG=WO('D1','folg');TN=WO('A2','deinem')
-PI=[('a1','ms','muscheltal.de',TN+.26,C['h3']-.05,240),('b1','ti','👀 1.200+ wohnen schon hier',C['h3']+.62,TF-.46,240),('c1','sc','👉 Einfach folgen!',TF+.12,C['h5']-.05,250),
+PI=[('a1','ms','muscheltal.de',TN+.26,C['h3']-.05,240),('b1','ti','👀 1.200+ wohnen schon hier',C['h3']+1.14,TF-.46,240),('c1','sc','👉 Einfach folgen!',TF+.12,C['h5']-.05,250),
 ('n1','ti','🔨 Über Nacht gebaut',C['h5']+.10,C['h6']-.05,240),('m1','ms','muscheltal.de',C['h6']+.10,C['h7']-.05,240),
 ('e1','ti','👉 Folgen & einziehen!',TG+.34,DUR-.66,232),('e2','ms','muscheltal.de',TG+.55,DUR-.66,388)]
 AL=[(q[0],q[3],q[4]) for q in PI]
