@@ -1636,3 +1636,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Texte und Links je nach Herkunft (`quelle.js`, Alex):** von TikTok = TikTok-Texte und -Links, von Instagram = Instagram, sonst beides; Links zu @muscheltal fragen bei unbekannter Herkunft kurz „TikTok oder Instagram?“. Erkannt an App-Browser, Verweis-Seite oder `?utm_source=`/`?quelle=`; gemerkt in `mt-quelle`. Neue Texte einfach „auf TikTok“ schreiben (Fenster und Cappy passen sich an, sonst `qT()`); „auf TikTok“ mit geschütztem Leerzeichen bleibt immer TikTok (LIVE, Abstimmungen).
 - **26.12.: argiro4122013** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: bernur_2016** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **26.12.: Am allerersten Login-Tag kein zweites Fenster nach dem Abholen** (`mkLoginPop`, erkannt an `start[4]`), nur kurzer Hinweis; ab dem 2. Login-Tag wie bisher.
