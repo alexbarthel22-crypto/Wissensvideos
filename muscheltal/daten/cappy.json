@@ -4529,9 +4529,17 @@
 ]
 },
 {
+"f": "Bleiben meine Taler, wenn ich mich verknüpfe?",
+"k": "gast taler gesammelt behalten verloren verknüpfen vorher übernommen fortschritt erfolge sticker",
+"a": "Ja! Alles, was du vorher auf diesem Gerät als Gast gesammelt hast, landet direkt in deinem Konto: Taler, Erfolge und Sticker. Bleib dafür im selben Browser. 🎒",
+"z": [
+"pin"
+]
+},
+{
 "f": "Kann ich als Gast spielen?",
 "k": "gast ohne anmelden anmeldung verknüpfen ausprobieren",
-"a": "Umschauen und rumlaufen geht auch als Gast. Für Taler, Aufgaben und Shop brauchst du deinen Namen, damit alles gespeichert wird.",
+"a": "Klar! Rumlaufen und bis zu 20 Taler sammeln geht auch als Gast. Verknüpf dann deinen Namen, sonst sind sie weg. Für Aufgaben, Events und Shop brauchst du ihn sowieso.",
 "z": [
 "pin"
 ],

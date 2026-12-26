@@ -40,6 +40,7 @@ async function regattaSieger(store, h) {/* geheim: je Stunde aus einem Server-Ge
   if (!sec) { await store.set("x/regattasecret", crypto.randomUUID() + crypto.randomUUID()); sec = await store.get("x/regattasecret"); }
   return parseInt((await sha(sec + ":" + h)).slice(0, 8), 16) % 5;
 }
+const GAST_ERF = new Set(["AUF", "UNTER", "SCOOT", "BRUCH", "PIZZA", "FAULPELZ", "NACHT", "FRUEH", "TIEFSEE", "REGENGANG", "COZY", "LEBKUCHEN", "MOND", "AHNEN", "WETTERLEUCHT", "PFAU"]);// 26.12.: als Gast möglich, beim Verknüpfen übernommen
 const ERF_CLIENT = new Set(["PLEITE", "CARDIO", "PFAU", "DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "JOBRADAR", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "ANGEKOMMEN"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "gym", "ev_pilates", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent", "nv_capy", "nv_otter", "nv_papagei", "nv_ballon", "nv_qualle", "nv_gluehw", "nv_geist"]);
 const SERIE = [3, 5, 8, 12, 17, 23, 32];
@@ -1315,6 +1316,19 @@ const antwort = async (req) => {
     // 24.11.: zusätzlich höchstens 20 schwebende Muschel-Taler pro Tag (ca. 2 Stunden Spielzeit)
     if ((await liste(store, "b/" + nm + "/shell/" + heute + "-")).length >= 20) return json({ ok: false, grund: "tag" });
     return json({ ok: await setze("shell", heute + "-" + hh + "-" + m[2] + "-" + m[3], 1) });
+  }
+  // 🎒 26.12.: Was ein Gast vor dem Verknüpfen gesammelt hat. Taler laufen als normale schwebende Muscheln (gleiche Kennung, 10 pro Stunde, 20 am Tag), darum lässt sich nichts doppelt buchen
+  if (act === "gast") {
+    const neuK = Date.now() - Number(c.ts || 0) < 864e5, tage = new Set(); for (let i = 0; i <= (neuK ? 7 : 1); i++) tage.add(berlinTag(Date.now() - i * 864e5));
+    const h = berlinStunde(), Z = {}; let taler = 0, n = 0;
+    for (const x of Array.isArray(d.sh) ? d.sh.slice(0, 40) : []) {
+      const tg = String((x || [])[0]), m = /^(\d{1,2})-(\d)-(\d)$/.exec(String((x || [])[1] || "")); if (!m || !tage.has(tg) || Number(m[1]) > 23 || (tg === heute && Number(m[1]) > h) || n >= 20) continue;
+      if (!Z[tg]) Z[tg] = (await liste(store, "b/" + nm + "/shell/" + tg + "-")).map(k => k.split("/")[3]);
+      const hh = String(m[1]).padStart(2, "0"), id = tg + "-" + hh + "-" + m[2] + "-" + m[3]; if (Z[tg].length >= 20 || Z[tg].includes(id) || Z[tg].filter(k => k.startsWith(tg + "-" + hh + "-")).length >= 10) continue;
+      if (await setze("shell", id, 1)) { taler++; n++; Z[tg].push(id); }
+    }
+    const E = [...new Set(Array.isArray(d.e) ? d.e.map(String) : [])].filter(k => GAST_ERF.has(k)).slice(0, 16); let erf = 0; for (const k of E) if (!(k === "LEBKUCHEN" && !DEZEMBER()) && await setze("erf", k, erfTaler(k))) erf++;
+    const B = await buch(store, nm); return json({ ok: true, taler, erf, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   if (act === "erf") {
     const k = String(d.key || "").toUpperCase();
