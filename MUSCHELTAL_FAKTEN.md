@@ -1607,3 +1607,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - 26.12. (Alex): Cappys Einleitung greift immer den Satz des Users auf (`cpSatz`, `cpTalerIntro` in vorlage.html), z. B. „Schenk mir Taler“ → „Verschenken? Würd ich so gern, aber meine Pfoten sind leer!“. Neue Satzarten dort ergänzen.
 - 26.12. (Alex), Cappy: nennt nie etwas als Taler-Quelle, was heute schon erledigt ist (`cpLive`, `cpGeldL`, `cpFertigA`); Erfolgs-Wunsch → drei fehlende (`cpErfA`); „X ist süß“ über andere Personen → `cpDritte`; Chat neu geöffnet → Offenes wird aufgefrischt (`CPSTAND`). Vorschlagsfragen nur mit echtem Nutzen fürs Spiel (Essen, Karussell usw. stehen in keinvor).
 - 26.12. (Alex): Willkommens-/Rückkehrer-Paket öffnet sich nach höchstens 24 Stunden: immer das nächste Mal 6 Uhr (wer nachts vor 6 Uhr kommt, öffnet am selben Morgen).
+- **26.12.: Angel Fieber um 7 Tage verlängert** (bis 3.1.2027, 14:59): `verlaengerung.tage` 7 + `sofort:true` → gilt gleich ab Veröffentlichung (Extrablatt „+7 Tage“ einmal je Spieler), Stand läuft weiter.
+- **26.12.: Reuse:** 1 Fisch immer, 1 Taler nur noch zu 50 % (ersetzt „fest 1 Taler“). Texte an der Angelstelle stark gekürzt.
+- **26.12.: Navigation** endet am Ziel, auch bei Aufgaben (außer Bürgermeister, der läuft herum), und sobald man den Ort wieder verlässt (`drin`/`raus` in mkHinUpd: Restweg < 42, dann > 75).
+- **26.12.: Rangliste → Pass → „Zu … Hütte“/„betreten“** schließt die Rangliste; beim Erkunden startet die Navigation zur Hütte.

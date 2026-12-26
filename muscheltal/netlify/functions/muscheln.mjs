@@ -328,7 +328,7 @@ async function wzZaehlen(store, z, pid) {
 /* ⏰ 24.12.: insel.json → verlaengerung {tage, text}: Ist das Ziel am Ende nicht geschafft, läuft das Event von selbst weiter. Entschieden wird genau einmal je Event (x/wzverl/…: 1 = verlängert, 0 = rechtzeitig geschafft) */
 const VERLC = new Map();
 async function wzVerl(store, z, t) {
-  const v = z.verlaengerung, n = Date.now(); if (!v || !t.e || !t.pid || n < t.e) return t;
+  const v = z.verlaengerung, n = Date.now(); if (!v || !t.e || !t.pid || (n < t.e && !v.sofort)) return t;// sofort (26.12.): gilt gleich ab Veröffentlichung, nicht erst am alten Ende
   const k = "x/wzverl/" + t.pid + "-" + z.id; let f = VERLC.get(k);
   if (!f) { f = await store.get(k); if (f === null) { f = (await wzZaehlen(store, z, t.pid)).gesamt < z.ziel ? "1" : "0"; await store.set(k, f); } VERLC.set(k, f); }
   if (f !== "1") return t; const e = t.e + v.tage * 864e5;
@@ -1552,7 +1552,7 @@ const antwort = async (req) => {
     return json({ ok, betrag: ok ? 1 : 0, heute: H.length, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   // 🧺 Reuse (2.12.): einmal kaufen (99 🐚, feste Ware, kein Zufall beim Preis), an einer Angelstelle auslegen, nach 8 Stunden einholen:
-  // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + fest 1 🐚. Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
+  // 1 Fisch (wie beim Angeln, kommt ins Fisch-Album) + zu 50 % 1 🐚 (26.12.). Je Person 1 Reuse, immer nur an einer Stelle; blockiert das normale Angeln nicht.
   if (act === "reuse") {
     const was = String(d.was || ""), i = [0, 1, 2, 3].includes(Number(d.insel)) ? Number(d.insel) : -1;
     if (i < 0) return json({ ok: false, grund: "stelle" });
@@ -1575,10 +1575,10 @@ const antwort = async (req) => {
       if (!aus) return json({ ok: false, grund: "nichts", reuse: await reuseInfo(store, nm, B0) });
       if (Date.now() < aus.t + REUSE_DAUER) return json({ ok: false, grund: "frueh", reuse: await reuseInfo(store, nm, B0) });
       await store.delete(rk);
-      const f = await fischZiehen(aus.i), ok = await setze("reuse", heute + "-" + aus.i + "_" + f + "~" + Date.now(), 1);
+      const f = await fischZiehen(aus.i), rb = zz() < 0.5 ? 1 : 0, ok = await setze("reuse", heute + "-" + aus.i + "_" + f + "~" + Date.now(), rb);
       if (ok) { const neuArt = (await store.get("x/fisch/" + nm + "/" + f)) === null; await store.set("x/fisch/" + nm + "/" + f, String(Date.now())); try { await forschDazu(store, nm, heute, 1 + (neuArt ? 5 : 0), neuArt ? ["fisch", "neu"] : "fisch"); } catch (e) {} try { await wzDazu(store, nm, heute, "fisch"); } catch (e) {} }
       const B = await buch(store, nm);
-      return json({ ok, fisch: ok ? f : null, betrag: ok ? 1 : 0, insel: aus.i, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]), reuse: await reuseInfo(store, nm, B) });
+      return json({ ok, fisch: ok ? f : null, betrag: ok ? rb : 0, insel: aus.i, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]), reuse: await reuseInfo(store, nm, B) });
     }
     return json({ ok: false, grund: "was" });
   }

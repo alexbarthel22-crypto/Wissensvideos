@@ -502,7 +502,7 @@
 {
 "f": "Was ist die Reuse?",
 "k": "reuse korb netz automatisch fischfalle offline",
-"a": "Angelt für dich, während du chillst: auslegen, nach 8 Stunden 1 Fisch + 1 Taler abholen, wieder auslegen. Einmalig 99 Taler je Steg. Normal angeln kannst du dort trotzdem.",
+"a": "Angelt für dich, während du chillst: auslegen, nach 8 Stunden 1 Fisch abholen, wieder auslegen. In der Hälfte der Fälle ist noch 1 Taler dabei. Einmalig 99 Taler je Steg. Normal angeln kannst du dort trotzdem.",
 "z": [
 "nav:angeln"
 ]
@@ -1914,7 +1914,7 @@
 {
 "f": "Lohnt sich die Reuse?",
 "k": "reuse lohnt wert sinnvoll",
-"a": "Pro Einholen gibts 1 Taler und 1 Fisch. Die 99 Taler hast du also erst nach 99-mal wieder drin. Super fürs Fisch-Album, zum Reichwerden eher langsam!",
+"a": "Pro Einholen gibts 1 Fisch und mit 50 % Chance 1 Taler. Die 99 Taler hast du also erst nach rund 200-mal wieder drin. Super fürs Fisch-Album, zum Reichwerden eher langsam!",
 "z": [
 "nav:angeln"
 ]
@@ -3272,7 +3272,7 @@
 {
 "f": "Wie viele Taler bringt ein Fisch?",
 "k": "fisch taler bringt wert angeln verdienen",
-"a": "Meistens keine, aber manchmal hängen 1 bis 3 Taler mit dran! Jeder Fang zählt fürs Album und für Events. Mit der Reuse gibts immer genau 1 Taler. 🎣",
+"a": "Meistens keine, aber manchmal hängen 1 bis 3 Taler mit dran! Jeder Fang zählt fürs Album und für Events. Bei der Reuse ist es in der Hälfte der Fälle 1 Taler. 🎣",
 "z": [
 "nav:angeln"
 ]
@@ -3667,7 +3667,7 @@
 {
 "f": "Wie lange geht das Angel Fieber?",
 "k": "angel fieber lange ende noch wann",
-"a": "Die Restzeit steht direkt auf der Event-Seite. Angel raus, los!",
+"a": "Es wurde um 7 Tage verlängert, bis zum 3. Januar um 14:59 Uhr. Die Restzeit steht auch auf der Event-Seite. Angel raus, los!",
 "z": [
 "event"
 ],
