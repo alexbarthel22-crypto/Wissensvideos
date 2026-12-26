@@ -921,6 +921,19 @@ async function schildGeben(store, nm, c) {
   if (G[nm]) { delete G[nm]; await store.set("x/nschild", JSON.stringify(G)); }
   return frei;
 }
+// 26.12.: Wer vor dem neuen Start-Look schon Kleidung/Frisur/Kopf/Brille gekauft oder geschenkt bekommen hat, behält sein bisheriges Aussehen.
+// Wird genau einmal aus den Kontobüchern ermittelt und bleibt danach fest.
+let OPTIK = null;
+async function optikAlt(store) {
+  if (OPTIK) return OPTIK;
+  try {
+    const da = await store.get("x/optikalt"); if (da) return (OPTIK = JSON.parse(da));
+    const S = new Set(), P = ["frisur", "shirt", "hose", "schuhe", "komplett", "kopf", "brille"];
+    for (const k of await liste(store, "b/")) { const t = k.split("/"); if (t[2] !== "kauf") continue; const it = SHOP.items[t[3].slice(11)]; if (it && P.includes(it[1])) S.add(t[1]); }
+    for (const [n, a] of Object.entries(await ausruestungAlle(store))) if (P.some(p => a[p])) S.add(n);
+    await store.set("x/optikalt", JSON.stringify([...S])); return (OPTIK = [...S]);
+  } catch (e) { return []; }
+}
 async function ausruestungAlle(store) { return JSON.parse((await store.get("x/ausruestung")) || "{}"); }
 // 🎉 25.12.: Besonderes – Undercover, Zwilling, Perfektes Timing
 const undercover = async (store, nm, was) => {// was: frisur, outfit, haut – alle drei am selben Tag gewechselt
@@ -997,7 +1010,7 @@ const antwort = async (req) => {
     if (!(h >= 0) || h < hJ - 1 || h > hJ || jetzt < regattaStart(h) + 82) return new Response(JSON.stringify({ w: null }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
     return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: JSON.parse((await store.get("x/figuren")) || "{}"), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: JSON.parse((await store.get("x/figuren")) || "{}"), _opt: await optikAlt(store), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("jobruhe")) {
     // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (gezählt ab Spielstart 20.12. 15 Uhr bzw. Einzug) – Hinweis für Alex bei
     // jedem Update und jeder Followerliste. Nie Verknüpfte zählen als nicht eingeloggt (4. Wert = verknüpft 1/0).

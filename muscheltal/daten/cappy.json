@@ -2940,6 +2940,15 @@
 ]
 },
 {
+"f": "Warum sieht meine Figur auf einmal anders aus?",
+"k": "figur anders aussehen neu outfit start klamotten zufällig",
+"a": "Alle haben ein frisches Start-Outfit bekommen! 👕 Neu einkleiden kannst du dich bei Coast & Cotton, neue Haare gibts bei Föhn & Flut. Gekauftes bleibt natürlich deins.",
+"z": [
+"nav:friseur",
+"nav:coast"
+]
+},
+{
 "f": "Mir gefällt mein Avatar nicht",
 "k": "avatar hässlich gefällt nicht figur aussehen ändern",
 "a": "Kein Problem, das ändern wir! ✨\n1. Hautfarbe und (1×) Geschlecht im Muschelpass\n2. Haare bei Föhn & Flut\n3. Klamotten bei Coast & Cotton",
