@@ -658,7 +658,7 @@ async function umbenennen(store) {
     /* 20.12.: nur Schlüssel mit dem alten Namen umziehen (parallel); Werte anderer Schlüssel nur in der Ausrüstungs-Sammelliste ersetzen – früher wurde der GANZE Speicher nacheinander gelesen (Zeitüberschreitung, alle Anfragen hingen) */
     const zieh = async (st, k) => { const t = k.split("/"); if (!t.includes(a)) { const v = await st.get(k); const w = neuWert(v); if (w !== v) await st.set(k, w); return; } const v = await st.get(k); await st.set(t.map(x => x === a ? n : x).join("/"), neuWert(v)); await st.delete(k); };
     const alle = await liste(store, "");
-    await jeParallel(alle.filter(k => !k.startsWith("x/umbenannt/") && (k.split("/").includes(a) || ["x/ausruestung", "x/hauttoene", "x/nschild", "x/tnamen"].includes(k))), k => zieh(store, k));
+    await jeParallel(alle.filter(k => !k.startsWith("x/umbenannt/") && (k.split("/").includes(a) || ["x/ausruestung", "x/hauttoene", "x/figuren", "x/nschild", "x/tnamen"].includes(k))), k => zieh(store, k));
     const es = getStore("erfolge"); await jeParallel(await liste(es, "e/" + a + "/"), k => zieh(es, k));
     const kasse = getStore({ name: "inselkasse", consistency: "strong" }); for (const pre of ["s/" + a + "/", "b/" + a + "/"]) await jeParallel(await liste(kasse, pre), k => zieh(kasse, k));
     await store.set(mk, String(Date.now()));
@@ -997,7 +997,7 @@ const antwort = async (req) => {
     if (!(h >= 0) || h < hJ - 1 || h > hJ || jetzt < regattaStart(h) + 82) return new Response(JSON.stringify({ w: null }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
     return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), _tn: JSON.parse((await store.get("x/tnamen")) || "{}"), _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: JSON.parse((await store.get("x/figuren")) || "{}"), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("jobruhe")) {
     // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (gezählt ab Spielstart 20.12. 15 Uhr bzw. Einzug) – Hinweis für Alex bei
     // jedem Update und jeder Followerliste. Nie Verknüpfte zählen als nicht eingeloggt (4. Wert = verknüpft 1/0).
@@ -2110,6 +2110,18 @@ const antwort = async (req) => {
     const k = "x/inselstand/" + nm; let alt = await store.get(k); if (!alt && UMZUG[nm]) alt = UMZUG[nm];
     if (alt !== neu) await store.set(k, neu);
     return json({ ok: true, alt: alt && alt !== neu ? alt : null });
+  }
+  if (act === "figur") {// 26.12.: Geschlecht der Figur, genau 1× änderbar
+    const g = d.g === "f" ? "f" : d.g === "m" ? "m" : ""; if (!g) return json({ ok: false, grund: "wert" });
+    const k1 = "x/figur/" + nm, schon = await store.get(k1); if (schon && schon !== g) return json({ ok: false, grund: "schon", g: schon });
+    if (!schon) await store.set(k1, g);
+    for (let v = 0; v < 4; v++) {// wie bei der Hautfarbe: nach dem Schreiben prüfen
+      let G = {}; try { G = JSON.parse((await store.get("x/figuren")) || "{}"); } catch (e) {}
+      if (G[nm] === g) break;
+      G[nm] = g; await store.set("x/figuren", JSON.stringify(G));
+      await new Promise(r => setTimeout(r, 60 + Math.random() * 120));
+    }
+    return json({ ok: true, g });
   }
   if (act === "haut") {// 🎨 21.12.: eigene Hautfarbe (0–7, -1 = wie bisher/Zufall); öffentlich, damit andere sie sehen
     const ix = Math.floor(Number(d.haut)); if (!(ix >= -1 && ix <= 7)) return json({ ok: false, grund: "wert" }); let hautNeu = false;

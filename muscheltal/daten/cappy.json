@@ -2942,7 +2942,7 @@
 {
 "f": "Mir gefällt mein Avatar nicht",
 "k": "avatar hässlich gefällt nicht figur aussehen ändern",
-"a": "Kein Problem, das ändern wir! ✨\n1. Hautfarbe im Muschelpass\n2. Haare bei Föhn & Flut\n3. Klamotten bei Coast & Cotton",
+"a": "Kein Problem, das ändern wir! ✨\n1. Hautfarbe und (1×) Geschlecht im Muschelpass\n2. Haare bei Föhn & Flut\n3. Klamotten bei Coast & Cotton",
 "z": [
 "haut",
 "nav:friseur",
@@ -2952,11 +2952,19 @@
 },
 {
 "f": "Kann ich mein Geschlecht ändern?",
-"k": "geschlecht mann frau junge mädchen figur",
-"a": "Musst du nicht: Jeder kann alles tragen, Haare und Klamotten wie du willst. 🧡",
+"k": "geschlecht mann frau junge mädchen figur weiblich männlich",
+"a": "Ja, aber nur 1×! Muschelpass auf, aufs Bild mit dem Stift tippen, auswählen, bestätigen. Kostet nichts. Haare und Klamotten kann jeder tragen, wie er mag. 🧡",
 "z": [
-"nav:friseur",
-"nav:coast"
+"haut"
+],
+"s": [
+"wieso bin ich eine frau",
+"wieso bin ich ein mann",
+"warum bin ich weiblich",
+"warum bin ich männlich",
+"ich bin ein junge kein mädchen",
+"ich bin ein mädchen kein junge",
+"meine figur ist falsch"
 ],
 "n": 1
 },
