@@ -35,18 +35,20 @@ def schnauzer():
     """sitzender schwarzer Riesenschnauzer, 2,4 m hoch: Kastenkopf, buschige Brauen, grauer Bart, Kippohren, Weihnachtsschleife. Blick -Y"""
     J={};root=_e();J['root']=root;b=_e(None,root);J['body']=b;sw,gr,hl=_A('#26262e'),_A('#8b8d97'),_A('#c9ccd4')
     B=[((0,.50,.46),(.50,.52,.46)),((0,.12,.86),(.40,.40,.52)),((0,-.06,1.18),(.33,.32,.36))]
-    for s in(-1,1):B+=[((s*.24,-.22,.50),(.125,.13,.46)),((s*.24,-.30,.09),(.14,.20,.095)),((s*.44,.34,.28),(.20,.38,.28)),((s*.46,-.02,.09),(.13,.24,.09))]
+    BE=lambda s:[((s*.24,-.22,.50),(.125,.13,.46)),((s*.24,-.30,.09),(.14,.20,.095))]
+    for s in(-1,1):B+=(BE(s) if s<0 else [((.24,-.14,.86),(.14,.15,.18))])+[((s*.44,.34,.28),(.20,.38,.28)),((s*.46,-.02,.09),(.13,.24,.09))]
     me=huelle(B,.032,8);ob(_faerb(me,'#1a1a20'),None,b)
     def cb(p,rg):n=len(p);u=rg.random(n)[:,None];c=sw*(1-u*.25)+gr*u*.25;q=np.clip((.42-p[:,2])/.25,0,1)[:,None]*(p[:,1]<.1)[:,None];c=c*(1-q*.6)+gr*q*.6;return c*rg.uniform(.7,1.3,n)[:,None],p[:,2]>.012
-    fell(me,80000,lambda p:.055+.03*(p[:,2]<.35),lambda p:np.tile([0,.5,-1.],(len(p),1)),cb,b,.0028,1)
+    fell(me,95000,lambda p:.050+.045*(p[:,2]<.35)+.03*((p[:,1]<-.2)&(p[:,2]>.7)),lambda p:np.stack([.25*np.sin(p[:,2]*31+p[:,1]*17),.5+.2*np.sin(p[:,0]*37),-1.+0*p[:,0]],1),cb,b,.0026,1)
+    pf=_e(T(.24,-.16,.90),b);J['pfote']=pf;mp=huelle([((x-.24,y+.16,z-.90),q) for (x,y,z),q in BE(1)],.024,8);ob(_faerb(mp,'#1a1a20'),None,pf);fell(mp,20000,lambda p:.050+.045*(p[:,2]<-.55),lambda p:np.tile([0,.5,-1.],(len(p),1)),lambda p,rg:cb(p+np.array([.24,-.16,.90]),rg),pf,.0026,21)
     t=_e(T(0,.98,.40),b);J['tail']=t;m=huelle([((0,.05*k,.07*k),(.075-.004*k,)*3) for k in range(6)],.016,3);ob(_faerb(m,'#1a1a20'),None,t);fell(m,5000,lambda p:.06+0*p[:,0],lambda p:np.tile([0,.7,.8],(len(p),1)),lambda p,rg:(sw*rg.uniform(.7,1.4,len(p))[:,None],np.ones(len(p),bool)),t,.0026,3)
-    h=_e(T(0,-.12,1.56),b);J['head']=h;H=[((0,.02,.14),(.29,.28,.26)),((0,-.24,.04),(.19,.24,.165)),((0,-.38,.03),(.165,.13,.14))]+[((s*.12,-.20,-.02),(.13,.18,.13)) for s in(-1,1)]
+    h=_e(T(0,-.12,1.56),b);J['head']=h;H=[((0,.03,.15),(.255,.29,.235)),((0,-.26,.045),(.165,.27,.145)),((0,-.46,.035),(.150,.14,.128))]+[((s*.105,-.22,-.01),(.115,.22,.12)) for s in(-1,1)]
     mh=huelle(H,.018,6);ob(_faerb(mh,'#1a1a20'),None,h);co=pkt(mh);ti=lambda x,z:co[np.hypot(co[:,0]-x,co[:,2]-z)<.03][:,1].min();ER=.062;ex,ez=.135,.215;ey=ti(ex,ez)+.028;EY=[np.array([s*ex,ey,ez]) for s in(-1,1)];ny=ti(0,.09)
     def ch(p,rg):
         n=len(p);c=np.tile(sw,(n,1));q=np.clip((-.16-p[:,1])/.10,0,1)[:,None]*np.clip((.17-p[:,2])/.05,0,1)[:,None];c=c*(1-q)+gr*q;k=np.ones(n,bool)
         for e in EY:k&=np.linalg.norm(p-e,axis=1)>ER+.005
-        k&=~((np.hypot(p[:,0]/.07,(p[:,2]-.10)/.055)<1)&(p[:,1]<-.3));return c*rg.uniform(.75,1.3,n)[:,None],k
-    fell(mh,60000,lambda p:.022+.055*np.clip((-.18-p[:,1])/.1,0,1)*np.clip((.06-p[:,2])/.05,0,1),lambda p:np.stack([p[:,0]*2.,.35+0*p[:,0],-.9+(p[:,2]>.15)*1.1],1),ch,h,.0022,2)
+        k&=~((np.hypot(p[:,0]/.07,(p[:,2]-.10)/.055)<1)&(p[:,1]<-.4));return c*rg.uniform(.75,1.3,n)[:,None],k
+    fell(mh,60000,lambda p:.022+.085*np.clip((-.20-p[:,1])/.1,0,1)*np.clip((.07-p[:,2])/.05,0,1),lambda p:np.stack([p[:,0]*2.,.35+0*p[:,0],-.9+(p[:,2]>.15)*1.1],1),ch,h,.0022,2)
     J['lid']=[];J['auge']=[];J['braue']=[]
     for i,s in enumerate((-1,1)):
         e=EY[i];g=G();g.ell(e,(ER,ER*.95,ER*1.05),'eye','#fffaf0',28);ob(g.mesh('ball'),None,h);a=_e(T(*e),h);J['auge'].append((a,e));g=G();q=np.array([0,-ER*.40,0]);g.ell(q,(ER*.74,ER*.60,ER*.78),'eye','#7a4a1c',28);g.ell(q+np.array([0,-ER*.17,0]),(ER*.50,ER*.46,ER*.54),'eye','#050201',24);g.ell(q+np.array([-.016,-ER*.58,.022]),(.014,.005,.016),'glow','#ffffff',12);ob(g.mesh('iris'),None,a)
@@ -56,23 +58,31 @@ def schnauzer():
         for u in range(8):
             for v in range(18):k=u*19+v;F.append((k,k+1,k+20,k+19))
         g.add(vs,F,'cloth','#33333c');ob(g.mesh('lid'),None,l)
-        w=_e(T(e[0],ti(ex,ez+.075)-.012,ez+.085),h);J['braue'].append((w,s,tuple(w.location)));g=G();rq=random.Random(i)
-        for q in range(120):x=rq.uniform(-.075,.075);l_=rq.uniform(.7,1.2);g.tube([(x,.02,rq.uniform(-.015,.02)),(x+s*.02,-.045*l_,.02),(x+s*.035,-.10*l_,-.015),(x+s*.045,-.125*l_,-.055)],[.0065,.006,.004,.0008],'cloth',V('#a3a6b0',.18),5)
-        ob(g.mesh('braue'),None,w)
-        o=_e(T(s*.225,.04,.36,0,s*.15,0),h);J['ohr%d'%i]=(o,s);m=huelle([((0,.01,.02),(.075,.040,.07)),((s*.02,-.05,.065),(.070,.065,.040)),((s*.035,-.115,.02),(.052,.030,.055)),((s*.045,-.135,-.05),(.030,.022,.045))],.012,4);ob(_faerb(m,'#1a1a20'),None,o);fell(m,7000,lambda p:.022+0*p[:,0],lambda p:np.tile([0,-.2,-1.],(len(p),1)),lambda p,rg:(sw*rg.uniform(.7,1.4,len(p))[:,None],np.ones(len(p),bool)),o,.002,5+i)
+        w=_e(T(e[0],ti(ex,ez+.075)-.012,ez+.085),h);J['braue'].append((w,s,tuple(w.location)));mb=huelle([((s*x_,.012-.0*x_,.012-3.2*x_*x_),(.034,.024,.017)) for x_ in(-.045,-.015,.015,.045)],.007,4);ob(_faerb(mb,'#6f717b'),None,w);fell(mb,5200,lambda p:.050+.045*np.clip((p[:,0]*s+.07)/.14,0,1),lambda p,s=s:np.stack([.45*s+3.*p[:,0],-.9+0*p[:,0],-.35-.0*p[:,0]],1),lambda p,rg:((gr+(hl-gr)*rg.random((len(p),1)))*rg.uniform(.75,1.15,len(p))[:,None],np.ones(len(p),bool)),w,.0019,31+i)
+        o=_e(T(s*.225,.04,.36,0,s*.15,0),h);J['ohr%d'%i]=(o,s);m=huelle([((s*-.010,.0,.0),(.055,.075,.055)),((s*.022,-.012,.040),(.050,.078,.026)),((s*.066,-.030,.012),(.026,.076,.046)),((s*.088,-.046,-.050),(.021,.064,.050)),((s*.100,-.058,-.112),(.018,.046,.045)),((s*.106,-.066,-.165),(.014,.028,.036)),((s*.108,-.070,-.205),(.011,.013,.022))],.0095,4);ob(_faerb(m,'#1a1a20'),None,o);fell(m,11000,lambda p:.017+0*p[:,0],lambda p:np.tile([0,-.2,-1.],(len(p),1)),lambda p,rg:(sw*rg.uniform(.7,1.4,len(p))[:,None],np.ones(len(p),bool)),o,.002,5+i)
     g=G();g.ell((0,ny+.0,.10),(.068,.045,.046),'eye','#101014',22);ob(g.mesh('nase'),None,h)
     # Maul mit Kiefer und Bart
-    g=G();g.ell((0,-.30,-.095),(.135,.15,.045),'matte','#3a0c14',24);ob(g.mesh('rachen'),None,h)
-    k=_e(T(0,-.08,-.06),h);J['kiefer']=k;m=huelle([((0,-.22,-.060),(.135,.17,.055)),((0,-.05,-.03),(.15,.12,.06))],.016,5);ob(_faerb(m,'#6f717b'),None,k)
-    fell(m,26000,lambda p:.05+.17*np.clip((-.16-p[:,1])/.14,0,1)*(p[:,2]<-.055),lambda p:np.stack([p[:,0]*1.2,-.12+0*p[:,0],-1.+0*p[:,0]],1),lambda p,rg:((gr+(hl-gr)*rg.random((len(p),1))*.8)*rg.uniform(.75,1.15,len(p))[:,None],(p[:,2]<-.045)|(np.abs(p[:,0])>.12)),k,.0026,9)
-    g=G();g.ell((0,-.24,-.012),(.085,.13,.022),'skin','#ff7f95',18);[g.lathe([(.016,0),(.012,.03),(.001,.055)],'shell','#fffdf4',10,(s*.085,-.34,-.02)) for s in(-1,1)];ob(g.mesh('zunge'),None,k)
+    g=G();g.ell((0,-.36,-.085),(.128,.19,.045),'matte','#3a0c14',24);ob(g.mesh('rachen'),None,h)
+    k=_e(T(0,-.08,-.06),h);J['kiefer']=k;m=huelle([((0,-.29,-.060),(.128,.215,.052)),((0,-.05,-.03),(.145,.12,.06))],.015,5);ob(_faerb(m,'#6f717b'),None,k)
+    fell(m,52000,lambda p:.045+.135*np.clip((-.20-p[:,1])/.14,0,1)*(p[:,2]<-.050),lambda p:np.stack([p[:,0]*.7+.05*np.sin(p[:,0]*60),-.22+.05*np.sin(p[:,0]*47),-1.+0*p[:,0]],1),lambda p,rg:((gr+(hl-gr)*rg.random((len(p),1))*.8)*rg.uniform(.75,1.15,len(p))[:,None],(p[:,2]<-.045)|(np.abs(p[:,0])>.12)),k,.0021,9)
+    g=G();[g.lathe([(.017,0),(.013,.03),(.001,.060)],'shell','#fffdf4',10,(s*.085,-.44,-.02)) for s in(-1,1)];[g.ell((s*(.03+.0*q),-.475+.012*abs(q),-.005),(.013,.010,.018),'shell','#fffdf4',8) for q in(0,) for s in(-1,0,1)];ob(g.mesh('zaehne'),None,k);zu=_e(T(0,-.16,-.004),k);J['zunge']=zu;g=G();g.tube([(0,.04,-.01),(0,-.10,.012),(0,-.22,.008),(0,-.30,-.02)],[.050,.066,.062,.022],'skin','#ff7f95',14);ob(g.mesh('zunge'),None,zu)
     c=_e(T(0,-.05,1.36,.20),b);g=G();g.lathe([(.335,-.035),(.355,0),(.335,.035)],'cloth','#d3203a',36);g.ell((0,-.37,-.02),(.05,.045,.05),'shell','#ffc64a',16)
     for s in(-1,1):g.ell((s*.13,-.36,.0),(.12,.045,.085),'cloth','#e3263a',18,(0,s*.35,0));g.tube([(s*.03,-.38,-.03),(s*.09,-.40,-.16),(s*.13,-.40,-.27)],[.02,.038,.045],'cloth','#c41c34',8)
     ob(g.mesh('schleife'),None,c);return J
-def schn(J,i,t,p,a,s=1.,maul=0.,kopf=(0,0,0),lid=.1,braue=0.,blick=(0,0),wedel=0.,neig=0.,sq=0.):
-    key(J['root'],i,T(p[0],p[1],p[2],0,0,a,(s*(1+.4*sq),s*(1+.4*sq),s*(1-sq))));br=.008*math.sin(t*2.6);key(J['body'],i,T(0,0,0,neig,0,0,(1+br,1+br,1+br)));key(J['head'],i,T(0,-.12,1.56,kopf[0]+.015*math.sin(t*2),kopf[1],kopf[2]));key(J['kiefer'],i,T(0,-.08,-.06,.62*maul));key(J['tail'],i,T(0,.98,.40,0,.0,(.55*math.sin(t*15))*wedel))
+def schn(J,i,t,p,a,s=1.,maul=0.,kopf=(0,0,0),lid=.1,braue=0.,blick=(0,0),wedel=0.,neig=0.,sq=0.,pfote=0.,hechel=0.,schuettel=0.,dreh=0.):
+    """hechel = Hecheln mit Zunge, pfote 0..1 = Pfötchen heben, schuettel = Hundeschütteln (Kopf voraus, Körper zieht nach, Ohren schlackern)"""
+    he=hechel*math.sin(t*math.tau*3.4);sw=schuettel*math.sin(t*math.tau*5.2);swk=schuettel*math.sin(t*math.tau*5.2-.9);wa=math.sin(t*12.5)*wedel
+    key(J['root'],i,T(p[0],p[1],p[2],0,0,a+.02*wa,(s*(1+.4*sq),s*(1+.4*sq),s*(1-sq))));br=.013*math.sin(t*2.6)+.012*he;key(J['body'],i,T(.012*wa,0,0,neig+.012*he,.14*swk+.018*math.sin(t*1.1),.05*swk+.02*wa,(1+br,1+1.4*br,1+.5*br)))
+    kx=kopf[0]+.022*math.sin(t*2.1)+.015*math.sin(t*3.7+1)+.030*he;ky=kopf[1]+.55*sw+.015*math.sin(t*1.7);kz=kopf[2]+.02*math.sin(t*1.3+2)+.10*sw
+    key(J['head'],i,T(0,-.12,1.56+.012*he,kx,ky,kz));m=max(0,maul+.10*he);key(J['kiefer'],i,T(0,-.08,-.06,.62*m,0,-.12*sw));key(J['zunge'],i,T(0,-.16-.10*hechel*min(1,m*2),-.004,.10*hechel+.22*hechel*(.5+.5*math.sin(t*math.tau*3.4-.8)),0,.05*math.sin(t*9)*hechel+.3*sw));key(J['tail'],i,T(0,.98,.40,0,.0,.62*wa))
+    key(J['pfote'],i,T(.24,-.16,.90,-1.05*pfote-.06*pfote*math.sin(t*9),0,.10*pfote))
+    # Ohren: träge Masse an Federn, folgen der Kopfbewegung verspätet; dazu einzelnes Zucken
+    k0=J.get('_k',(kx,ky,kz)) if i>0 else (kx,ky,kz);J['_k']=(kx,ky,kz);vx,vy,vz=[(q-w)*FPS for q,w in zip((kx,ky,kz),k0)]
     bz=max(0,1-abs((t+.4)%2.7-2.4)/.07);L=max(lid,bz)
-    for k in(0,1):l,e,sg=J['lid'][k];key(l,i,T(*e,1.45*L-.62*(1-L),sg*.18*braue,0));a_,e=J['auge'][k];key(a_,i,T(*e,-blick[1]*.5,0,blick[0]*.5));w,sg,q=J['braue'][k];key(w,i,T(q[0],q[1],q[2]+.03*max(0,braue)-.02*max(0,-braue),0,sg*.35*braue,0));o,sg=J['ohr%d'%k];key(o,i,T(sg*.225,.04,.36,.12*math.sin(t*5+k)*wedel,sg*(.15+.10*max(0,braue)),0))
+    for k in(0,1):
+        l,e,sg=J['lid'][k];key(l,i,T(*e,1.45*L-.62*(1-L),sg*.18*braue,0));a_,e=J['auge'][k];key(a_,i,T(*e,-blick[1]*.5,0,blick[0]*.5));w,sg,q=J['braue'][k];key(w,i,T(q[0],q[1],q[2]+.03*max(0,braue)-.02*max(0,-braue)+.008*math.sin(t*2.3+k*2),.05*sw,sg*.35*braue,.25*sw))
+        o,sg=J['ohr%d'%k];ex,ev=J.get('_o%d'%k,(0.,0.)) if i>0 else (0.,0.);F=-.050*vx*6-sg*.045*vy*6-170*ex-9*ev;ev+=F/FPS;ex=max(-.7,min(1.1,ex+ev/FPS));J['_o%d'%k]=(ex,ev);zu_=.30*max(0,1-abs((t*(1+.13*k)+k*.9)%2.3-1.1)/.09)
+        key(o,i,T(sg*.175,.05,.335,ex*.9+.6*zu_-.08*max(0,braue),-sg*(.10+.18*abs(ex)+.5*abs(sw)+.25*zu_)+.45*sw,-sg*.10))
 # ---------------- Riesenfisch ----------------
 def riesenfisch():
     """7 m langer, dicker Zackenbarsch mit Glotzaugen, dicken Lippen und Weihnachtsmütze; Blick -Y, Mitte im Ursprung"""

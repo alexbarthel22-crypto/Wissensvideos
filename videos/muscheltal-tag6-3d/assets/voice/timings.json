@@ -636,30 +636,51 @@
   },
   {
    "id": "C4",
-   "start": 40.02,
-   "end": 41.78,
+   "start": 39.92333333333333,
+   "end": 41.68333333333333,
    "text": "Huss! Huss! HUSS!",
    "words": [
     {
-     "display": "Huss!",
+     "display": "HUSS!",
      "text": "Huss!",
      "group": 0,
-     "start": 40.02,
-     "end": 40.5
-    },
-    {
-     "display": "Huss!",
-     "text": "Huss!",
-     "group": 0,
-     "start": 40.5,
-     "end": 41.16
+     "start": 39.923,
+     "end": 40.103
     },
     {
      "display": "HUSS!",
-     "text": "HUSS!",
+     "text": "Huss!",
      "group": 0,
-     "start": 41.16,
-     "end": 41.78
+     "start": 40.133,
+     "end": 40.313
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 40.333,
+     "end": 40.513
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 40.893,
+     "end": 41.073
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 41.103,
+     "end": 41.283
+    },
+    {
+     "display": "HUSS!",
+     "text": "Huss!",
+     "group": 0,
+     "start": 41.303,
+     "end": 41.483
     }
    ]
   },

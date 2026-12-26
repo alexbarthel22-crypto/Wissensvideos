@@ -8,16 +8,16 @@ if SHOT in('l1','l2'):
     if SHOT=='l1':    # jede Frage wird weggestempelt
         FR=[('Wie angle ich?',-1),('Wo gibt’s Taler?',1),('Wo ist der Meerkauf?',-1),('Wie adoptier ich?',1)];B=[blase(s,'#2f7fe0',1.62,.50,False)[0] for s,_ in FR];HK=[];T1=WO('T6','jede')
         for q in range(4):g=G();g.ell((0,0,0),(.42,.10,.42),'shell','#2fbf5f',30);g.tube([(-.20,-.12,.0),(-.05,-.13,-.16),(.24,-.12,.20)],[.055,.06,.055],'shell','#ffffff',12);HK.append(ob(g.mesh('hk')))
-        ZT=[.95,1.85,2.75,3.45]
+        ZT=[.95,1.85,2.75,3.45];ZB=3.24
         def f(i,t):
             sl=0
             for q,(b,h,z) in enumerate(zip(B,HK,ZT)):
-                s=FR[q][1];u=S_(z-.75,z-.30,t);w=t-z;X=Vector((s*1.2,DY-1.3,1.35)).lerp(Vector((s*.46,DY-.25,2.98+.50*(q%2))),u);pop=min(1,max(.001,(t-z+.85)/.18));key(b,i,T(*X,0,0,-s*.12+.04*math.sin(t*6),max(.001,(pop if w<0 else max(0,1-w/.10))*.86)))
-                e=0 if w<0 else (1+1.1*math.exp(-w*9)*math.cos(w*20)*(w<.5))*(1-S_(.55,.68,w));key(h,i,T(X.x,X.y-.1,X.z,0,0,-s*.1,max(.001,e)));sl+=math.exp(-((t-z)*13)**2)*s
+                s=FR[q][1];u=S_(z-.75,z-.30,t);w=t-z;X=Vector((s*1.2,DY-1.3,1.35)).lerp(Vector((s*.34,DY-.25,ZB)),u);pop=min(1,max(.001,(t-z+.85)/.18));key(b,i,T(*X,0,0,-s*.12+.04*math.sin(t*6),max(.001,(pop if w<0 else max(0,1-w/.10))*.86)))
+                e=0 if w<0 else (1+.32*math.exp(-w*9)*math.cos(w*20)*(w<.5))*(1-S_(.55,.68,w));key(h,i,T(X.x,X.y-.1,X.z,0,0,-s*.1,max(.001,e*.62)));sl+=math.exp(-((t-z)*13)**2)*s
             cap(J,i,t,(0,CY,1.18),.10*sl,maul=.25+.5*abs(sl)+.2*max(0,math.sin(t*17)),kopf=(-.10-.12*abs(sl),.16*sl,.34*sl),braue=.55,blick=(.5*sl,.3),hop=.10*abs(sl));blatt(J,i,t,.3,.52)
             for q,L in enumerate(L_):
                 p=((-1.12,.55,1.15),(1.16,.50,-1.15),(1.75,1.5,-.8))[q];h=.5+.5*math.sin(t*5+q*2);steh(L,i,t,(p[0],CY+p[1],1.),p[2],(-.12,0,0),L=(-2.5-.2*h,.5,0,-.1) if q%2==0 else (-.3,.9,0,.1),R_=(-2.5-.2*h,.5,0,.1) if q%2 else (-.3,.9,0,-.1),dz=.05*abs(math.sin(t*7+q)));mund(L,i,t,trocken=False,off=.95,**redet(t+q))
-        runde(f);fahrt(lambda u:((.5-1.0*u,CY-6.0+.7*u,2.6),(0,CY-.7,2.35)),32)
+        runde(f);fahrt(lambda u:((.5-1.0*u,CY-6.4+.5*u,2.75),(0,CY-.7,2.62)),32)
     else:             # riesige rote Frage kracht runter
         TB=WO('T6','wer');B,_=blase('WER WAR DAS?!','#e3122e',2.75,.95,False);RD=licht((0,CY-3.2,4.2),0,(1.,.12,.10),1.)
         def f(i,t):

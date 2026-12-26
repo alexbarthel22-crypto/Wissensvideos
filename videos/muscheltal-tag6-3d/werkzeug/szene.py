@@ -22,10 +22,10 @@ for i,w in enumerate(W):
     s='muscheltal.de' if 'muscheltal' in w['display'] else w['display'].strip('„“.,:');e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR);kl=s.lower().strip('!?:').replace(' ','')
     H+=f'<div class="w{" hi" if kl in HI else ""}" id="s01-w{i}" style="font-size:{min(150,int(1480/max(1,len(s))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 TB=WO('T6','wer');TK=WO('E1','schreib')
-PI=[('a1','ti','🌴 TAG 6',C['l1']+.05,TB-.08,226),('a2','ms','muscheltal.de',WO('T6','muscheltal')-.05,TB-.08,370),
+PI=[('a1','ti','🌴 TAG 6',C['l1']+.05,TB-.55,226),('a2','ms','muscheltal.de',WO('T6','muscheltal')-.05,TB-.55,370),
 ('b1','ti','🔍 SPUR 1',C['m1']+.03,C['m2']-.05,250),('b2','ti','🆕 Riesenschnauzer',WO('S1','riesen')-.10,C['m3']-.04,480),('c1','ti','🔍 SPUR 2',C['n1']+.03,WO('S2','getunt')-.08,250),('c2','ti','🆕 Tuning in der Werkstatt',WO('S2','getunt')-.05,C['n2']-.04,250),
-('d1','ti','🔍 SPUR 3: Flohmarkt',C['o1']+.03,C['o2']-.04,250),('e1','ti','🎣 Angel Fieber',WO('S4','angel')-.08,WO('S4','da')-.10,250),
-('f2','ti','👇 Ab in die Kommentare!',WO('E1','schreib')+.05,C['q2']-.05,226),('g1','ms','muscheltal.de',WO('E2','muscheltal')-.30,C['q3']-.05,250),('g2','sc','🔗 Link in Bio',WO('E2','muscheltal')+.25,C['q3']-.05,410)]
+('d1','ti','🔍 SPUR 3: Flohmarkt',C['o1']+.03,WO('S3','vorsicht')-.30,250),('e1','ti','🎣 Angel Fieber',WO('S4','angel')-.08,WO('S4','da')-.10,250),
+('g1','ms','muscheltal.de',WO('E2','muscheltal')-.30,C['q3']-.05,250),('g2','sc','🔗 Link in Bio',WO('E2','muscheltal')+.25,C['q3']-.05,410)]
 KH=[];BI=[];AL=[(q[0],q[3],q[4]) for q in PI]
 html=f"""<template>
   <style>

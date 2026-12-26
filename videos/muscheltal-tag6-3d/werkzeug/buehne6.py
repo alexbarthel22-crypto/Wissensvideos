@@ -2,7 +2,7 @@
 exec(open(HIER+'/gemein4.py').read());exec(open(HIER+'/gelenk4.py').read())
 RE=json.load(open(HIER+'/schnitt.json'))['reihe'];C0={};_q=0
 for a_,_,m_ in RE:C0[a_]=_q/24;_q+=m_
-C_=C0[SHOT];TI=json.load(open(PROJ+'/assets/voice/timings_roh.json'))
+C_=C0.get(SHOT,0);TI=json.load(open(PROJ+'/assets/voice/timings_roh.json'))
 def WO(l,w):return [x['start'] for z in TI['lines'] if z['id']==l for x in z['words'] if x['display'].lower().strip('„“').startswith(w)][0]-C_
 def redezeit(l,t):   # spricht Zeile l gerade?
     for z in TI['lines']:

@@ -14,14 +14,14 @@ if SHOT=='o1':    # quer durch den Gebäckstand: Muffins fliegen in Zeitlupe auf
             else:q=p+v*w+Vector((0,0,-4.5*w*w));key(o,i,T(q.x,q.y,max(1.03,q.z),r.x*w,r.y*w,r.z*w))
         for q,L in enumerate(L_):s=(-1,1)[q];e=S_(TB-.55,TB-.1,t);steh(L,i,t,(s*(.62+.72*e),YT+.95+.25*e,1.),.2*s,(-.1,0,0),-.25*e,L=(-2.5*e-.2,.4,0,-.3),R_=(-2.5*e-.2,.4,0,.3),dz=.18*math.sin(math.pi*e));mund(L,i,t,lach=.4*(1-e),ruf=.9*e,off=1.05,br=.02)
     runde(f);fahrt(lambda u:((.15,HY-11.0-.3*u,1.75),(0,HY-6.,2.25+.45*S_(.4,.7,u))),27)
-if SHOT=='o2':    # Huss! Huss! HUSS! – Tauben räumen die Muffins von Cappy ab
+if SHOT=='o2':    # Original-Sound Huss huss huss: Tauben räumen die Muffins von Cappy ab
     flohmarkt();J=cappy(blatt=False,dicht=1.1);CY=HY-6.;Wt=[x['start']-C_ for z in TI['lines'] if z['id']=='C4' for x in z['words']];TA=[guenther() for _ in range(3)];mk=ob(muffin(0),T(0,.03,.335,.10),J['head']);ob(muffin(3),T(0,.42,1.03,0,.1,0),J['body']);ob(muffin(4),T(.17,.60,.95,0,.35,0),J['body'])
     g=G();[g.ell((.0+.05*math.sin(q*2),-.47+.01*q,.085+.012*q),(.05,.03,.026),'shell','#ff9fc8',14) for q in range(3)];ob(g.mesh('sahne'),None,J['head'])
     [ob(muffin(q),T(x,CY+y,1.05,1.45,0,q)) for q,(x,y) in enumerate(((-.9,-1.5),(.8,-1.7),(-.35,-2.0),(1.25,-.7),(-1.3,-.4),(.3,-1.45)))]
     PO=[(-.74,-.85,1.0,.45),(.76,-.80,1.0,-.50),(0,.50,2.22,.0)]
     def f(i,t):
-        st=[math.exp(-((t-w-.10)*11)**2) for w in Wt];s=sum(st);v=[-1,1,0][sum(t>=w-.05 for w in Wt)-1] if t>Wt[0]-.05 else 0;fz=S_(Wt[2]+.02,Wt[2]+.62,t)
-        cap(J,i,t,(0,CY,1.),0,maul=max(spr('C4',t),1.05*s),kopf=(.04-.10*st[2],.10*v*s,.55*v*S_(0,.12,s)*(t<Wt[2]) -.0),braue=-1.,lid=.22,blick=(.6*v,-.2) if t<Wt[2] else (0,.5),hop=.16*st[2],sq=-.05*s,ohr=2,blinz=False)
+        st=[math.exp(-((t-w-.05)*15)**2) for w in Wt];s=sum(st);v=[-1,1,0,-1,1,0][sum(t>=w-.03 for w in Wt)-1] if t>Wt[0]-.03 else 0;fz=S_(Wt[5]+.03,Wt[5]+.60,t)
+        cap(J,i,t,(0,CY,1.),0,maul=.10+.30*s,kopf=(.04+.10*(st[2]+st[5]),.13*v*s,.38*v*min(1,s*1.5)),braue=-1.,lid=.22,blick=(.6*v,-.2 if v else .5),hop=.10*st[5],sq=-.05*s,ohr=2,blinz=False)
         for q,(x,y,z,a) in enumerate(PO):
-            sc=[st[0],st[1],st[2]][q]*(1-fz);fw=fz>0;fl=math.sin(t*30+q);d=(-1,1,.15)[q];gan(TA[q],i,t,(x+d*(.18*sc+1.3*fz),CY+y+.9*fz,z+.10*sc+2.2*fz**1.3),a*(1-fz)+d*1.2*fz,.62,schnabel=.8*sc+.5*fz,lid=.15,wut=.3,fl=((.15+.9*sc+(1.1+.8*fl)*(fz>0),.1),)*2,kopf=(.45*max(0,math.sin(t*9+q*2))*(1-sc)*(not fw),0,0),hop=0)
+            sc=(st[q]+st[q+3])*(1-fz);fw=fz>0;fl=math.sin(t*30+q);d=(-1,1,.15)[q];gan(TA[q],i,t,(x+d*(.18*sc+1.3*fz),CY+y+.9*fz,z+.10*sc+2.2*fz**1.3),a*(1-fz)+d*1.2*fz,.62,schnabel=.8*sc+.5*fz,lid=.15,wut=.3,fl=((.15+.9*sc+(1.1+.8*fl)*(fz>0),.1),)*2,kopf=(.45*max(0,math.sin(t*9+q*2))*(1-sc)*(not fw),0,0),hop=0)
     runde(f);fahrt(lambda u:((.25-.35*u,CY-3.85+.25*u,2.05),(0,CY-.2,1.98)),29)
