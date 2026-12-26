@@ -1638,3 +1638,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: bernur_2016** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: Am allerersten Login-Tag kein zweites Fenster nach dem Abholen** (`mkLoginPop`, Server-Feld `login1` = noch nie einen Login-Bonus geholt), nur kurzer Hinweis; ab dem 2. Login-Tag wie bisher.
 - **26.12.: Verknüpfen-Fenster ohne Scrollen** (kompakt, PIN-Felder nebeneinander, `pgPass()` verkleinert bei Platzmangel); „Namen verknüpfen“ und „Los geht’s“ wackeln (`.wobs`). Erklär-Blasen stehen ruhig, „Start 0/5“ erscheint erst nach „Verstanden“.
+- **26.12.: elixx__offiziell** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **26.12.: ma.ximilian1541** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
