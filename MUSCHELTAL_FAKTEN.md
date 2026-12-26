@@ -1671,3 +1671,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.:** Suchfeld auf der Karte: „@TikTok-Name“, „@Instagram-Name“ oder „TikTok/Insta-Name“ je nach Herkunft (`QW`).
 - **26.12.:** Event-Hinweise kommen ab 5 Min. Spielzeit oder schon früher, sobald bei „Dein Start“ die ersten 3 Punkte erledigt sind (`startFertig`). Verknüpft-Fenster: Hinweis „Deinen Look kannst du später im Spiel ändern“.
 - **26.12.:** Knopf-Erklärungen dezent (dunkle kleine Schilder ohne Rahmen), nur „Tippe hier zum Erkunden“ leuchtet goldgelb samt Knopf. „Dein Start“ und „Deine Figur“ passen immer ganz ins Bild (`pgPass`). LIVE-Anzeige weicht dem Logo aus (`livePass`). Wechsel zu männlich legt lange gekaufte Frisuren ab (bleiben im Inventar).
+- **26.12.:** Knopf-Erklärungen: dunkel mit goldenem Rand und leichtem Schein. Wer die Figur nachzeichnet (z. B. `lblHit`), muss danach `signOver` aufrufen, sonst steht sie vor dem Gebäude-Schild.
