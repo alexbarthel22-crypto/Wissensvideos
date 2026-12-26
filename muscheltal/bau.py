@@ -778,6 +778,8 @@ addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,
 const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&(r.pathname==='/'||r.pathname.endsWith('/index.html'))&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();</script>"""
     # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe führt zur Lupe unten auf der Startseite
     lupe = re.search(r"const LUPE_SVG='(.*?)';", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1)
+    # 26.12.: quelle.js – Texte und Links je nach Herkunft (TikTok, Instagram, beides)
+    quelle = open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read()
     FUSS = ('<footer class="ft"><a class="cpfuss" href="./?aktion=cappy">🦫 Hilfe oder eine Frage? <b>Frag Cappy!</b></a><a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok<a class="ftl" href="./#foot" aria-label="Lupe">' + lupe + '</a>'
             '<div class="legal-fuss"><a href="regeln.html">📜 Regeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></div></footer>'
             '<style>footer.ft a.cpfuss{display:block;width:max-content;max-width:100%;margin:0 auto 18px;padding:10px 18px;border:2.5px solid #2a1b12;border-radius:999px;background:#fff3d6;box-shadow:0 3px 0 #2a1b12;color:#2a1b12!important;text-decoration:none!important;font-size:15px;font-weight:700!important;box-sizing:border-box}footer.ft{padding:30px 16px 14px;margin:0;text-align:center;color:#7a5a45;font-size:14px;font-weight:600;line-height:1.5;background:none;border:0}footer.ft a{color:#7a5a45;font-weight:600;text-decoration:underline}footer.ft .ftl{display:block;margin:16px auto 0;width:30px;height:30px;opacity:.28;animation:lupeblink 6s ease-in-out infinite}footer.ft .ftl svg{width:100%;height:100%;display:block}footer.ft .legal-fuss{font-size:13px;margin-top:8px;opacity:.8}@keyframes lupeblink{0%,84%,100%{opacity:.28;filter:none;transform:none}90%{opacity:1;filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #ffb000);transform:scale(1.15) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){footer.ft .ftl{animation:none}}</style>')
@@ -794,6 +796,8 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
             t = t.replace("</body>", STAT_UNTER.replace("@SEITE@", name[:-5]) + "</body>", 1)
         if name != "index.html" and 'class="legal-fuss"' not in t:  # Impressum/Datenschutz von jeder Seite erreichbar
             t = t.replace("</body>", FUSS + "</body>", 1)
+        if name != "index.html":
+            t = t.replace("</body>", "<script>(()=>{" + quelle + "qSeite(document.body);window.qT=qT;})();</script></body>", 1)
         open(f, "w", encoding="utf-8").write(t)
 
 # Anonyme Besuchs-Statistik für Unterseiten (wie auf der Startseite: zufällige Nummer nur im Arbeitsspeicher, zählt ab 3 s sichtbar)
@@ -1019,7 +1023,7 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
  <p class="leer" id="bl" hidden>Nichts gefunden 🐚</p>
  <p class="hint">💼 Du willst auch einen Job auf Muschel-Tal? Tipp bei einem Ort auf <b>🔎 gesucht</b>, dein Bewerbungstext ist dann schon fertig!</p>
 """ + "\n".join(teile) + """
- <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💬 Auf TikTok kommentieren</a>
+ <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💬 Jetzt kommentieren</a>
 </main>
 <script>/* Jobs mit Ablaufdatum: nach dem letzten Tag automatisch ausblenden */
 (()=>{let h;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));h=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;}catch(e){h=new Date().toISOString().slice(0,16);}
@@ -1239,6 +1243,7 @@ def baue(rows, out):
     data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    html = html.replace("/*QUELLE_JS*/", open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read())
     html = html.replace("/*__DATEN__*/null", js)
     html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
