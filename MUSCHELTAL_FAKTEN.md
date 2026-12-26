@@ -1602,3 +1602,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - 26.12. (Alex): Aufgabe „Muschelpass teilen“: Klick auf „Muschelpass“ lässt das Teilen-Symbol oben rechts 9 s golden pulsieren (`.mpshi.zeigher`).
 - 26.12. (Alex): „← Zur Karte“ bleibt auf allen Unterseiten (Erfolge, News, Berufe, Regeln …) beim Scrollen oben links stehen (`.top a` fixed, fester dunkler Hintergrund).
 - 26.12. (Alex): Golden Pearl – die schwere Tagesrunde steht sofort da (`spSchwerJetzt` rechnet das Spiel aus Datum + `SPTAGF`; Reihenfolge muss gleich `SP_TAG` in muscheln.mjs sein), Ranglisten werden schon am Eingang vorgeladen (`spVorab`), der Server lädt gleichzeitig statt nacheinander.
+- 26.12.: @test.muschel sieht im Golden Pearl den Platz, den es hätte (`mitTest`, nur in der eigenen Antwort), steht aber weiter in keiner Rangliste. Duelle gibt es nur in der normalen Runde, nicht in der schweren.

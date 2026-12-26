@@ -473,6 +473,11 @@ async function duellInfo(store, id) { let D = null; try { D = JSON.parse((await 
   const A = []; for (const k of await liste(store, "x/duellerg/" + id + "/")) { const v = Number(await store.get(k)); if (v >= 0) A.push({ n: "@" + k.split("/").pop(), s: v }); }
   A.sort((a, b) => D.k === "memory" ? a.s - b.s : b.s - a.s); return { ok: true, id, k: D.k, von: "@" + D.von, s: D.s, t: Number(D.t) || 0, geteilt: !!D.geteilt, antworten: A.slice(0, 20) }; }
 // 🎯 24.12.: Dein nächster Gegner = Platz direkt über dir (auf Platz 1: der Verfolger; noch ohne Ergebnis: der letzte Platz der Liste)
+// 🧪 26.12. (Alex): Der Testspieler steht in keiner Liste, sieht für sich selbst aber, auf welchem Platz er wäre (nur in seiner eigenen Antwort)
+async function mitTest(store, L, nm, k, key) {
+  if (nm !== TST) return L; let v = null; try { v = JSON.parse((await store.get(key)) || "null"); } catch (e) {} if (!v) return L;
+  return [...L, { n: "@" + TST, s: v.s, t: v.t, d: v.d }].sort((a, b) => (k === "memory" ? a.s - b.s : b.s - a.s) || (k === "schleuder" && a.d && b.d ? a.d - b.d : 0) || a.t - b.t);
+}
 const spGegner = (L, i) => { const g = i > 0 ? L[i - 1] : i === 0 ? L[1] : L[L.length - 1]; return g ? { n: g.n, s: g.s, ...(g.d ? { d: g.d } : {}), vorn: i !== 0 } : null; };
 // 🔥 24.12.: Jeden Tag (0 Uhr) ist reihum ein anderes Minispiel zusätzlich „schwer“ spielbar – eigene Tagesliste x/spiels/<tag>/<spiel>/<name>, ohne Einfluss auf Wochenwertung, Wall of Fame, Rekorde und Duelle
 const SP_START = "2026-12-25";// 🔥 erster schwerer Tag
@@ -480,9 +485,9 @@ const stag = () => { const d = tag(); return d < SP_START ? SP_START : d; };// T
 const SP_TAG = ["turm", "schleuder", "memory", "taucher"], spTagesSpiel = d => SP_TAG[Math.floor(Date.parse(d + "T12:00:00Z") / 864e5) % 4];
 async function spTopTag(store, d) { const k = spTagesSpiel(d), zeit = k === "memory"; const L = (await Promise.all((await liste(store, "x/spiels/" + d + "/" + k + "/")).filter(q => !q.endsWith("/" + TST)).map(async q => { try { const v = JSON.parse((await store.get(q)) || "null"); return v ? { n: "@" + q.split("/").pop(), s: v.s, t: v.t } : null; } catch (e) { return null; } }))).filter(x => x && BEWOHNER.has(x.n.slice(1)));
   return L.sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || a.t - b.t); }
-async function spTagStand(store, nm) { const d = stag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1, kurz = ({ n, s }) => ({ n, s });
-  return { tag: d, k: spTagesSpiel(d), top: L.slice(0, 3).map(kurz), ich: i >= 0 ? { s: L[i].s, platz: i + 1 } : null, gegner: spGegner(L, i), gestern: G[0] ? { k: spTagesSpiel(g), ...kurz(G[0]) } : null }; }
-async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), i = nm ? L.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s, d }) => k === "schleuder" && d ? { n, s, d } : { n, s }), ich: i >= 0 ? { s: L[i].s, platz: i + 1, ...(k === "schleuder" && L[i].d ? { d: L[i].d } : {}) } : null, gegner: spGegner(L, i) }; })); return { ok: true, woche: w, spiele: out }; }
+async function spTagStand(store, nm) { const d = stag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), E = await mitTest(store, L, nm, spTagesSpiel(d), "x/spiels/" + d + "/" + spTagesSpiel(d) + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1, kurz = ({ n, s }) => ({ n, s });
+  return { tag: d, k: spTagesSpiel(d), top: L.slice(0, 3).map(kurz), ich: i >= 0 ? { s: E[i].s, platz: i + 1 } : null, gegner: spGegner(E, i), gestern: G[0] ? { k: spTagesSpiel(g), ...kurz(G[0]) } : null }; }
+async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), E = await mitTest(store, L, nm, k, "x/spiel/" + w + "/" + k + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s, d }) => k === "schleuder" && d ? { n, s, d } : { n, s }), ich: i >= 0 ? { s: E[i].s, platz: i + 1, ...(k === "schleuder" && E[i].d ? { d: E[i].d } : {}) } : null, gegner: spGegner(E, i) }; })); return { ok: true, woche: w, spiele: out }; }
 async function zuruecksetzen(store) {
   for (const [n, nr, ab, opt] of RESET) {
     const mk = "x/reset/" + n + "/" + nr;
@@ -1693,7 +1698,8 @@ const antwort = async (req) => {
       try { if (neu && L.sch !== stag()) await hofsNachtrag(store, nm, k, L.sch, s); } catch (e) {}
       try { if (neu && i === 0 && L.sch === stag()) { const q = await hofSchwer(store), r = q.s[k].r; her = !!(q.her && q.her.n === "@" + nm); vorn = her && !r; if (her && r && r.n !== "@" + nm && (await erfGib("KAMPFANSAGE"))) erfNeu.push("KAMPFANSAGE"); } } catch (e) {}
       if (erfNeu.length) B = await buch(store, nm);
-      return json({ ok: true, her, vorn, erfNeu, schwer: true, neu, best: neu ? s : a.s, platz: i + 1 || null, gegner: spGegner(T, i), bonus, ...(B ? { stand: B.reduce((x, e) => x + e.a, 0) } : {}) });
+      const E = await mitTest(store, T, nm, k, sk), j = nm === TST ? E.findIndex(x => x.n === "@" + nm) : i;
+      return json({ ok: true, her, vorn, erfNeu, schwer: true, neu, best: neu ? s : a.s, platz: j + 1 || null, gegner: spGegner(E, j), bonus, ...(B ? { stand: B.reduce((x, e) => x + e.a, 0) } : {}) });
     }
     const w = spWoche(), bk = "x/spiel/" + w + "/" + k + "/" + nm; let alt = null; try { alt = JSON.parse((await store.get(bk)) || "null"); } catch (e) {}
     const schneller = k === "schleuder" && alt && s === alt.s && dauerServer < (alt.d || 9e9);
@@ -1715,7 +1721,8 @@ const antwort = async (req) => {
       if (gegner) { if (duell.gewonnen) { if ((await store.get("x/duellverl/" + nm + "/" + gegner)) !== null && (await erfGib("RACHE"))) erfNeu.push("RACHE"); } else await store.set("x/duellverl/" + nm + "/" + gegner, "1"); if (duell.gewonnen) await store.set("x/duellverl/" + gegner + "/" + nm, "1"); } } } catch (e) {}// 1.12.: erstes gewonnenes Duell
     try { await forschDazu(store, nm, heute, 1, "spiel"); } catch (e) {}// 🔬 1 Punkt je beendetem Golden-Pearl-Spiel
     let her = false, vorn = false; try { if (besser && platz === 1) { const H = (await hofMeisseln(store)) || { s: {} }, h = await hofHer(store, H, k, w, T), r = (H.s[k] || []).find(hofWohnt); her = !!h && h.n === "@" + nm; vorn = her && !r; if (her && r && r.n !== "@" + nm && (await erfGib("KAMPFANSAGE"))) erfNeu.push("KAMPFANSAGE"); } } catch (e) {}
-    return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: platz || null, duell, gegner: spGegner(T, platz - 1), her, vorn });
+    const E = await mitTest(store, T, nm, k, bk), pl = nm === TST ? E.findIndex(x => x.n === "@" + nm) + 1 : platz;
+    return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: pl || null, duell, gegner: spGegner(E, pl - 1), her, vorn });
   }
   if (act === "neupaket") {
     const B0 = await buch(store, nm), P = await paketDa(B0); if (!P) return json({ ok: false, grund: "schon" }); if (Date.now() < P.ab) return json({ ok: false, grund: "zeit", ab: P.ab });
