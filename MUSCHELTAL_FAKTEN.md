@@ -1669,3 +1669,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: joulienele** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: Start-Outfits:** jeder Bewohner startet fest zufällig mit Outfit (Kleidung Stufe 1–2: Shirts, Pullis, Hosen, Kleider, Röcke, Schuhe) und Frisur (Stufe 1–3), passend zum Geschlecht (`startLook`, feste Listen `SO_*`/`FRN_*`). Wer vor dem Update schon Kleidung/Frisur/Kopf/Brille gekauft oder geschenkt bekommen hat, behält das alte Aussehen (`OPTALT`, Server `x/optikalt`, einmalig ermittelt). Start-Outfits liegen nicht im Inventar.
 - **26.12.:** Suchfeld auf der Karte: „@TikTok-Name“, „@Instagram-Name“ oder „TikTok/Insta-Name“ je nach Herkunft (`QW`).
+- **26.12.:** Event-Hinweise kommen ab 5 Min. Spielzeit oder schon früher, sobald bei „Dein Start“ die ersten 3 Punkte erledigt sind (`startFertig`). Verknüpft-Fenster: Hinweis „Deinen Look kannst du später im Spiel ändern“.
