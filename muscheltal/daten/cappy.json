@@ -6086,6 +6086,24 @@
 ]
 },
 {
+"f": "Welche neuen Fänge gibt es?",
+"k": "neue fänge neuer fang neue fische angeln neu dazugekommen",
+"a": "Sieben neue! 🎣\nSunken Pearl: Perlboot, Seepferdchen, Fetzenfisch, Baby-Kraken und Galaxie-Perle.\nWeltenbaum-Insel: Urzeit-Bernstein und Weltenbaum-Samen.\nFrag mich nach einem davon, dann sag ich dir, wann er beißt.",
+"z": [
+"nav:angeln_sp",
+"nav:angeln_wb"
+],
+"s": [
+"welche neuen fische gibt es",
+"gibt es neue fische",
+"gibt es neue fänge",
+"neue fische",
+"neue fänge",
+"was kann man neu angeln",
+"welche fische sind neu"
+]
+},
+{
 "f": "Gibt es Haie?",
 "k": "hai haie weißer delfin orca raubfisch",
 "a": "Im Wasser schwimmt so einiges! 🦈 Welche Fische du schon hast, zeigt dir dein Fisch-Album.",
