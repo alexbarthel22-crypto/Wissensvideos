@@ -1735,3 +1735,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12.: arielleslittlesis** ausgezogen (von Alex gemeldet), kein Job.
 - **27.12. Fehler Stiefelsammler:** Stiefel aus der Reuse zählten nicht mit (`stiefelN` nur `angeln`). Jetzt Angel + Reuse; wer schon 5 hat, bekommt den Erfolg beim nächsten Laden nach.
 - **27.12. Angel-Rangliste** (Reiter „Fänge“, `RANGART='f'`, `?fischtop=1`, Zwischenstand `x/fischrang` 60 s): Anzahl verschiedener Fänge aus `x/fisch/<name>/`, jede Art zählt 1×, Höchstwert = Zahl der Fische in `FISCH`. Pfeile im Vergleich zum Vortag.
+- **27.12. Ranglisten** (Taler, Erfolge, Angel, LIVE) zeigen nur noch die Top 10 mit Bild. Eigener Platz pink mit „DU“ (`RDU`, `.rr.me`, `.pd.me`); außerhalb der Top 10 hängt die eigene Zeile unten an mit „noch N bis Platz 10“.
