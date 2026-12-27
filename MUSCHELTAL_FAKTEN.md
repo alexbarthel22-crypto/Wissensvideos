@@ -1716,3 +1716,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 
 ## Story-Bild „Heute Abend: Wall of Fame · Heute Nacht: Sternschnuppen“ (27.12.2026)
 `videos/muscheltal-story-heute-abend` (3D, `szenen_w1_w2.py` für das Werkzeug aus `muscheltal-tag7-3d`, Bildhöhe 1000). Aussagen: erste Wertung der Wall of Fame So 27.12., 20 Uhr am Golden Pearl (Rekord = Erfolg + Taler); Sternschnuppen-Nacht 27./28.12., 19–6 Uhr, antippen und Los rubbeln. Das Konzert (16–19 Uhr) steht nicht im Bild.
+
+## Story-Bild „In 3 Schritten bist du in Muschel-Tal dabei“ (27.12.2026)
+`videos/muscheltal-story-3-schritte` (3D-Szenen `szenen_y1_y3.py`, zeitlos wiederverwendbar): 1 Folgen (TikTok oder Instagram) · 2 Am nächsten Morgen steht die Hütte · 3 muscheltal.de öffnen, Namen eingeben, PIN ausdenken. Entspricht dem Startfenster der Homepage (geprüft am 27.12.).
