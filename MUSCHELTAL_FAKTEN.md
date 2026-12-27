@@ -1721,3 +1721,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12.: nakima.__** zieht ein, von Alex gemeldet.
 - **27.12.:** Bilder, Sticker und Emojis lassen sich auf keiner Seite mehr durch langes Drücken anheben, ziehen oder speichern (zentral in `quelle.js`).
 - **27.12.: Erfolg „Traumjob gesucht“** (BEWERBER, 5 Taler): erste Job-Bewerbung über den TikTok- oder Instagram-Knopf auf der Berufe-Seite. Knöpfe je nach Herkunft, sonst beide. Gäste nehmen ihn beim Verknüpfen mit. Ob die Nachricht wirklich abgeschickt wurde, lässt sich nicht prüfen.
+- **27.12. Fehler behoben:** Beim Erkunden stand auf fremden Muschelpässen „Mein Sticker-Album“, wenn man vorher den eigenen Pass offen hatte (`zeigePass` setzte den Knopf im Lauf-Zweig nicht neu).
