@@ -283,7 +283,7 @@
 {
 "f": "Wie verdiene ich Muschel-Taler?",
 "k": "taler verdienen bekommen sammeln muscheln geld mehr schnell coins münzen farmen woher reich pleite arm keine",
-"a": "💰 Login-Bonus: bis 32\n📋 3 Aufgaben: 5 + 5 + 5, alle fertig +5\n🐚 Schwebende Taler: bis 20 am Tag\n🏅 Erfolge: 5 bis 25\n🌳 Weltenbaum gießen: +4\n💌 Freunde einladen: +20",
+"a": "💰 Login-Bonus: bis 40\n📋 3 Aufgaben: 5 + 5 + 5, alle fertig +5\n🐚 Schwebende Taler: bis 20 am Tag\n🏅 Erfolge: 5 bis 25\n🌳 Weltenbaum gießen: +4\n💌 Freunde einladen: +20",
 "z": [
 "konto"
 ],
@@ -373,7 +373,7 @@
 {
 "f": "Wie funktioniert der Login-Bonus?",
 "k": "login bonus serie täglich belohnung abholen tag streak tagesbonus",
-"a": "Jeden Tag reinschneien und einsacken: 3, 5, 8, 12, 17, 23 und an Tag 7 stolze 32 Taler! 🤑",
+"a": "Jeden Tag reinschneien und einsacken: In Woche 1 steigt es von 3 auf 32 Taler, in Woche 2 von 8 auf stolze 40 an Tag 14! 🤑",
 "z": [
 "konto"
 ],
@@ -3566,9 +3566,17 @@
 ]
 },
 {
-"f": "Was passiert nach Tag 7?",
-"k": "tag 7 sieben danach login bonus neu serie",
+"f": "Was passiert nach Tag 14?",
+"k": "vierzehn 14 danach login bonus neu serie ende",
 "a": "Dann gehts wieder bei Tag 1 los, aber mit Treue-Bonus obendrauf.",
+"z": [
+"konto"
+]
+},
+{
+"f": "Was passiert nach Tag 7?",
+"k": "tag 7 sieben danach login bonus neu serie woche 2",
+"a": "Da startet Woche 2: 8, 10, 12, 14, 16, 20 und an Tag 14 satte 40 Taler! 🤑 Danach gehts wieder bei Tag 1 los.",
 "z": [
 "konto"
 ]
@@ -4158,7 +4166,7 @@
 {
 "f": "Gib mir einen Tipp",
 "k": "tipp tipps trick tricks hinweis rat",
-"a": "Lass über Nacht eine Torte backen und verkauf sie auf dem Markt. Geld im Schlaf! 😴💰~Vier Angelstege, vier Timer. Wer rumfährt, fängt mehr. 🎣~Klopf bei neuen Bewohnern an, die ersten 48 Stunden zählen fürs „Begrüßungskomitee“. 🏅~Verpass keinen Login: Tag 7 bringt 32 Taler. 🔥",
+"a": "Lass über Nacht eine Torte backen und verkauf sie auf dem Markt. Geld im Schlaf! 😴💰~Vier Angelstege, vier Timer. Wer rumfährt, fängt mehr. 🎣~Klopf bei neuen Bewohnern an, die ersten 48 Stunden zählen fürs „Begrüßungskomitee“. 🏅~Verpass keinen Login: Tag 7 bringt 32 und Tag 14 sogar 40 Taler. 🔥",
 "z": [
 "nav:backen"
 ],
@@ -7537,7 +7545,7 @@
 {
 "f": "Wie viel gibt der Login-Bonus?",
 "k": "login bonus viel gibt tag taler sieben 7",
-"a": "3, 5, 8, 12, 17, 23 und an Tag 7 satte 32 Taler. Zusammen glatte 100 pro Woche! 🤑",
+"a": "Woche 1: 3, 5, 8, 12, 17, 23 und 32 Taler. Woche 2: 8, 10, 12, 14, 16, 20 und 40. Zusammen 220 in 14 Tagen! 🤑",
 "z": [
 "konto"
 ],
@@ -10276,7 +10284,7 @@
 {
 "f": "Was ist die Login-Serie?",
 "k": "serie login tage am stück flamme",
-"a": "Komm jeden Tag vorbei, dann wächst der Bonus von 3 bis 32 Taler an Tag 7! Danach gehts wieder bei 3 los. Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
+"a": "Komm jeden Tag vorbei, dann wächst der Bonus bis 32 Taler an Tag 7 und 40 Taler an Tag 14! Danach gehts wieder bei 3 los. Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
 "z": [
 "konto"
 ],

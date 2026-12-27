@@ -1746,3 +1746,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 ## Story-Bild „Frag Cappy!“ (27.12.2026)
 - `videos/muscheltal-story-cappy-hilft/`: Cappy am Strand neben dem echten Chatfenster (Original-Antwort zu „Wie bekomme ich eine Hütte?“). Aussagen: rund um die Uhr, hilft bei allen Fragen zum Spiel, Mitspielen auf muscheltal.de. Kartenausschnitt „Hier findest du mich!“: Cappy-Knopf rechts am Kartenrand unter dem Kompass.
 - Hinweis auf „Cappys Liebling“: kleines Suchbild-Motiv links in der Palme, dazu nur „Psst … was ist hier versteckt? Schreib es Cappy!“. Das Wort und der Erfolg werden im Bild nicht genannt (Wunsch von Alex).
+
+- **27.12. Login-Bonus über 14 Tage (gilt statt 7):** Woche 1: 3 · 5 · 8 · 12 · 17 · 23 · 32, Woche 2: 8 · 10 · 12 · 14 · 16 · 20 · 40 (zusammen 220), danach wieder Tag 1 (`SERIE` in muscheln.mjs und vorlage.html gleich halten). Im Fenster zeigt `meilBox` den nächsten Erfolg für Tage am Stück (7/14/30/100/365, echte Tage aus `serie.lauf`, nicht der Bonus-Tag). Neuer Erfolg „Zwei-Wochen-Muschel“ (`TAG14`, 10 Taler), wird beim nächsten Login nachgeholt.
+- Login-Fenster zeigt den Treue-Bonus jetzt als eigene Zeile; Knopf und Karte nennen die echte Summe.

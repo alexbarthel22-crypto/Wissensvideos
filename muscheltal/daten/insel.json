@@ -127,7 +127,8 @@
     "info": "Neuwahl & Jobwechsel"
   },
   "ereignisse": [
-    [
+    ["27.12.2026", "🐚", "Login-Bonus läuft jetzt 14 Tage", "Nach Tag 7 startet Woche 2, und an Tag 14 wartet die Truhe mit 40 Muschel-Talern. Für 14 Tage am Stück gibt es einen neuen Erfolg."],
+  [
       "27.12.2026",
       "🏆",
       "Neue Angel-Rangliste",
