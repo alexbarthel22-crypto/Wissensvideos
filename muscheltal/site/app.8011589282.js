@@ -7980,6 +7980,8 @@ if(WK.on)try{tfFundZ(c);tfFlugZ(c);wbGussZ(c);}catch(e){}try{paketZ(c);}catch(e)
 // ---------- Animationsschleife (pausiert, wenn Karte nicht sichtbar) ----------
 let onScreen=true,last=0;
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{onScreen=e[0].isIntersecting;},{threshold:0}).observe($('hero'));
+/* ⬆️ 28.12. (Alex): Ist die Karte (fast) aus dem Bild gescrollt, führt oben ein Knopf sofort zurück */
+if('IntersectionObserver' in window){const b=document.createElement('button');b.id='hochb';b.type='button';b.textContent='⬆️ Zurück zur Insel';b.tabIndex=-1;b.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});b.blur();};document.body.appendChild(b);new IntersectionObserver(e=>{const an=e[e.length-1].intersectionRatio<.3;b.classList.toggle('an',an);b.tabIndex=an?0:-1;},{threshold:[0,.3,.35]}).observe($('hero'));}
 // Bildrate passt sich dem Gerät an: bis 60 Bilder/s (auch auf 120-Hz-Displays max. 60), bei schwachen Geräten 30
 const FR={hi:true,ema:6,gap:16.7,lang:0,t:0};
 // 🎚️ Automatische Qualität (24.11.): jedes Gerät bekommt die beste Qualität, die es flüssig schafft.

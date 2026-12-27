@@ -80,6 +80,7 @@ body:has(#coach:not(.frei)) :is(#mpchip,#mkchip,#navi,#cappyk,#walkmode,#walkend
 .chip.hot{background:var(--hib);color:#fff}
 .chip.sun{background:var(--sun)}
 .chip.mpb{background:var(--lagoon);color:#fff}
+/* ⬆️ 28.12. (Alex): beim Scrollen sofort zurück zum Erkunden */#hochb{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:50;transform:translate(-50%,-90px);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border:3px solid #2a1b12;border-radius:999px;background:#ffd23f;color:#2a1b12;box-shadow:0 4px 0 #2a1b12,0 8px 18px rgba(20,12,6,.28);font:inherit;font-weight:900;font-size:16px;line-height:1.1;white-space:nowrap;cursor:pointer;touch-action:manipulation}#hochb.an{transform:translate(-50%,0);visibility:visible;transition:transform .25s ease}#hochb:active{transform:translate(-50%,3px);box-shadow:0 1px 0 #2a1b12}@media (prefers-reduced-motion:reduce){#hochb,#hochb.an{transition:none}}
 .mp{position:fixed;inset:0;z-index:85;background:rgba(8,40,60,.55);display:grid;place-items:center;padding:16px}
 /* 19.12.: iPhone/Safari – 100vh ist dort höher als der sichtbare Bereich (Adressleiste) → dvh/-webkit-fill-available, Fenster samt X bleibt komplett sichtbar */@supports (height:100dvh){.mp{height:100dvh;inset:0 0 auto 0}.mpc{max-height:calc(100dvh - 32px)!important}}@supports not (height:100dvh){.mp{height:-webkit-fill-available}.mpc{max-height:calc(100% - 8px)!important}}
 .mp[hidden]{display:none}
@@ -8654,6 +8655,8 @@ if(WK.on)try{tfFundZ(c);tfFlugZ(c);wbGussZ(c);}catch(e){}try{paketZ(c);}catch(e)
 // ---------- Animationsschleife (pausiert, wenn Karte nicht sichtbar) ----------
 let onScreen=true,last=0;
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{onScreen=e[0].isIntersecting;},{threshold:0}).observe($('hero'));
+/* ⬆️ 28.12. (Alex): Ist die Karte (fast) aus dem Bild gescrollt, führt oben ein Knopf sofort zurück */
+if('IntersectionObserver' in window){const b=document.createElement('button');b.id='hochb';b.type='button';b.textContent='⬆️ Zurück zur Insel';b.tabIndex=-1;b.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});b.blur();};document.body.appendChild(b);new IntersectionObserver(e=>{const an=e[e.length-1].intersectionRatio<.3;b.classList.toggle('an',an);b.tabIndex=an?0:-1;},{threshold:[0,.3,.35]}).observe($('hero'));}
 // Bildrate passt sich dem Gerät an: bis 60 Bilder/s (auch auf 120-Hz-Displays max. 60), bei schwachen Geräten 30
 const FR={hi:true,ema:6,gap:16.7,lang:0,t:0};
 // 🎚️ Automatische Qualität (24.11.): jedes Gerät bekommt die beste Qualität, die es flüssig schafft.
