@@ -1764,3 +1764,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12.: talia.ksr** arbeitet im Team vom Golden Pearl, **johanna_8.12** im Team vom Tierheim Pfotenkuss (beide bekommen auch „Traumjob gesucht“).
 - **27.12.: Haustier-Angebot startet mit dem nächsten Update für alle** (`angebot: true`). Corgi „Milo“ (Nr. 1) gehört dem Testspieler: `_geheim` in bau.py hält ihn aus allen öffentlichen Daten, nur der Testspieler bekommt ihn vom Server (Feld `xi`), `?aus=1` zeigt den Testspieler nie. **Nicht erwähnen.**
 - **27.12.: 5 neue Ausschreibungen** (je 1 fürs Team): Föhn & Flut, Game Lagoon, Porto Pizza, Kokos-Bad, Kiosk Kunterbunt, mit Job-Schildern.
+- **27.12.: Cappy-News Nr. 3** (Haustier, 14 Tage Login-Bonus, Angel-Rangliste, freie Jobs). Cappy leuchtet damit einmal je Update bei allen Verknüpften nach dem Anmelden, auch schon auf der Karte und mit offenen Startpunkten (nur ganz neue Spieler im Tutorial nicht).
