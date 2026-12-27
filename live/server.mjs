@@ -25,7 +25,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-24 b';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-27 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -1283,6 +1283,12 @@ const server = http.createServer((req, res) => {
       BILDER.set(q, b); if (BILDER.size > 100) BILDER.delete(BILDER.keys().next().value); fertig(b); }).catch(() => fertig(null));
     return;
   }
+  if (url.pathname === '/lautstaerke') {                     // Regler im Ton-Tab – nur direkt am Mac, nie über den öffentlichen Link
+    if (vomTunnel(req) || !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '')) { res.writeHead(403); return res.end(); }
+    const w = url.searchParams.get('wert'), ok = w != null && req.method === 'POST' && (/^(stumm|an)$/.test(w) || (/^\d{1,3}$/.test(w) && +w <= 100));
+    const senden = r => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(r || { laut: null, stumm: false })); };
+    if (process.platform !== 'darwin') return senden(null); TONWACHE.laut(ok ? w : null).then(senden, () => senden(null)); return;
+  }
   if (url.pathname === '/tonausgabe') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(TONWACHE.stand())); }
   if (url.pathname.startsWith('/ton/')) {
     const f = path.join(TON_DIR, path.basename(url.pathname));
@@ -1447,4 +1453,4 @@ for (const art of ['uncaughtException', 'unhandledRejection']) process.on(art, e
   console.log('⚠️  Interner Fehler (Programm läuft weiter):', e?.stack?.split('\n').slice(0, 3).join(' | ') || e);
   if (spricht && Date.now() - sprichtSeit > 3000) fertig();
 });
-for (const sig of ['SIGINT', 'SIGHUP', 'SIGTERM']) process.on(sig, () => { geaendert = true; speichern(); process.exit(0); });
+for (const sig of ['SIGINT', 'SIGHUP', 'SIGTERM']) process.on(sig, () => { geaendert = true; speichern(); TONWACHE.zurueck(); process.exit(0); });

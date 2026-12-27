@@ -251,3 +251,6 @@ Alle Zuschauer, die im echten LIVE etwas tun (beitreten, kommentieren, liken, fo
 Mit demselben Schlüssel schickt die App alle 2 Minuten (nur bei Änderungen) und am Stream-Ende die **Top 10 insgesamt** und die **Top 10 des aktuellen/letzten Streams** (gesammelte Muschel-Taler in diesem Stream) an `https://muscheltal.de/api/live`. Die Homepage zeigt sie unter „🔴 LIVE-Rangliste“ (Startseite + Knopf „🏆 Rangliste“ auf der LIVE-Insel). Ein neuer Stream beginnt beim Verbinden, wenn der letzte vor über 30 Min. endete.
 
 **Orte-Liste:** `orte-dach.txt` enthält ca. 11.000 Städte, Gemeinden und Dörfer aus Deutschland, Österreich, der Schweiz, Liechtenstein und Luxemburg (Daten: GeoNames, CC BY 4.0, über das npm-Paket cities.json). `orte-mehrdeutig.txt` listet Ortsnamen, die auch normale Wörter sind („Sand“, „Wald“, „Regen“) – die zählen nur mit „aus …“, „Team …“ oder „von …“. Bundesländer, Kantone und Regionen (Bayern, NRW, Tirol, Ostsee …) stehen zusätzlich in `staedte.mjs`.
+
+## Lautstärke am MacBook
+Bei „Gerät mit mehreren Ausgängen“ sperrt macOS die Lautstärketasten. Dafür gibt es im Ton-Tab einen Regler; er ändert nur die Lautsprecher, nicht den Ton für die Zuschauer. Beim Beenden stellt das Programm die vorige Ausgabe wieder her, wenn es selbst umgestellt hat.

@@ -2286,6 +2286,18 @@ if (TONSEITE) {                                                   // Ton-Tab: ke
     <div id="tonstat" style="font-size:20px;opacity:.85">Einmal klicken – dann diesen Tab offen lassen (darf im Hintergrund sein).</div></div>`);
   document.getElementById('tonknopf').onclick = () => tonStarten();
   document.getElementById('tonstat').insertAdjacentHTML('afterend', '<div id="tonaus" style="font-size:22px;max-width:900px;line-height:1.4;padding:16px 26px;border-radius:18px;display:none"></div>');
+  // Lautstärke am MacBook: ändert nur, was du selbst hörst
+  document.getElementById('tonaus').insertAdjacentHTML('afterend', `<div id="laut" style="display:none;background:rgba(255,255,255,.12);border-radius:18px;padding:18px 26px;font-size:22px">
+    <div>Lautstärke am MacBook: <span id="lautzahl"></span></div>
+    <div style="display:flex;gap:16px;align-items:center;margin-top:12px"><button id="lautaus" style="font-size:28px;border:0;border-radius:12px;padding:8px 14px;cursor:pointer">🔊</button>
+    <input id="lautregler" type="range" min="0" max="100" step="5" aria-label="Lautstärke am MacBook" style="width:min(420px,60vw);height:34px;accent-color:#ffd23f;cursor:pointer"></div>
+    <div style="font-size:17px;opacity:.85;margin-top:10px">Ändert nur, was du hörst. Für die Zuschauer bleibt es gleich laut.</div></div>`);
+  const LR = document.getElementById('lautregler'); let lautStumm = false, lautBis = 0, lautWart = 0;
+  const lautZeigen = r => { document.getElementById('laut').style.display = ''; if (r.laut == null) { document.getElementById('lautzahl').textContent = 'hier nicht regelbar – öffne „Audio-MIDI-Setup“ und stelle dort die Lautsprecher ein'; return; } lautStumm = r.stumm; if (Date.now() > lautBis) LR.value = r.laut; document.getElementById('lautzahl').textContent = lautStumm ? 'stumm' : LR.value + ' %'; document.getElementById('lautaus').textContent = lautStumm ? '🔇' : '🔊'; };
+  const lautHolen = async w => { try { lautZeigen(await (await fetch('/lautstaerke' + (w == null ? '' : '?wert=' + w), { method: w == null ? 'GET' : 'POST' })).json()); } catch {} };
+  LR.oninput = () => { lautBis = Date.now() + 2500; document.getElementById('lautzahl').textContent = LR.value + ' %'; clearTimeout(lautWart); lautWart = setTimeout(() => lautHolen(LR.value), 120); };
+  document.getElementById('lautaus').onclick = () => lautHolen(lautStumm ? 'an' : 'stumm');
+  lautHolen(); setInterval(() => { if (!document.hidden && Date.now() > lautBis) lautHolen(); }, 8000);
   const ausgabeZeigen = async () => {                              // geht der Ton wirklich Richtung Stream?
     try {
       const z = await (await fetch('/tonausgabe')).json(), d = document.getElementById('tonaus'); if (z.ok == null) return;
