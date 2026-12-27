@@ -627,7 +627,7 @@ HT_FRAGEN = ("Kann ich mein eigenes Haustier", "Wie bekomme ich den Erfolg Herze
 NEWS_LINKS = [
     (r"Angel-Rangliste", "🏆 Zur Rangliste", "./index.html#rangliste"),
     (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
-    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
+    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
 ] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
     (r"Café Miau", "Café Miau"), (r"Golden Pearl", "Golden Pearl"), (r"KOK\(O\)S", "KOK(O)S"), (r"Sandburg(en-Platz)?\b(?!-)", "Sandburg"), (r"Sunken Pearl", "Sunken Pearl"), (r"Weltenbaum", "Weltenbaum"), (r"Angelst|angeln|Angelstelle", "Angelsteg"), (r"Freiluftkino", "Freiluftkino"), (r"Game Lagoon", "Game Lagoon"),
     (r"Kiosk", "Kiosk Kunterbunt"), (r"Boba", "Boba Beach"), (r"Strandbar", "Strandbar"), (r"Porto Pizza", "Porto Pizza"), (r"Tierheim (Pfotenkuss|zuerst)", "Tierheim Pfotenkuss"), (r"CocoCare", "CocoCare"), (r"Werkstatt", "Werkstatt"), (r"Bäckerei", "Bäckerei"), (r"Coco Bay", "Coco Bay"),
@@ -868,7 +868,9 @@ def fest_pruefen(insel):
 # Sobald so viele Leute dort arbeiten (insel.json „jobs“), verschwinden Ausschreibung und Schild von selbst.
 SUCHT_ORTE = {"Bizeps-Bucht": ("1 Trainer/in gesucht", 3),
               "Golden Pearl": ("Personal gesucht", 3), "KOK(O)S": ("1 Barkeeper/in gesucht", 3),
-              "Boba Beach": ("Personal gesucht", 4)}
+              "Boba Beach": ("Personal gesucht", 4),
+              "Föhn & Flut": ("Personal gesucht", 3), "Game Lagoon": ("Personal gesucht", 4), "Porto Pizza": ("Personal gesucht", 4),  # 27.12. (Alex)
+              "Kokos-Bad": ("Personal gesucht", 4), "Kiosk Kunterbunt": ("Personal gesucht", 4)}
 
 
 def offene_stellen(insel):
@@ -1186,15 +1188,16 @@ def baue(rows, out):
     # 🐾 eigene Haustiere (daten/haustiere.json): normaler Gegenstand der Art „Haustier“, Einzigartig, nur für den Käufer
     eigen, _namen, _nr = json.load(open(os.path.join(HIER, "daten", "haustiere.json"), encoding="utf-8"))["tiere"], {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}, set()
     ht_an = bool(json.load(open(os.path.join(HIER, "daten", "haustiere.json"), encoding="utf-8")).get("angebot"))  # Angebot „eigenes Haustier“ für alle sichtbar?
+    _geheim = {f"tier_eigen_{t['nr']}" for t in eigen if t["fuer"].lower() == "test.muschel"}  # 🧪 nie in den öffentlichen Daten, bekommt nur der Testspieler vom Server (Feld xi)
     for t in eigen:
         if t["nr"] in _nr or not re.fullmatch(r"[\w .'\-!?]{1,16}", t["name"]):
             raise SystemExit(f"haustiere.json: Nr. doppelt oder Name ungültig: {t}")
         _nr.add(t["nr"])
-        if t["fuer"].lower().lstrip("@") not in _namen:
+        if t["fuer"].lower().lstrip("@") not in _namen | {"test.muschel"}:
             print(f"ACHTUNG – eigenes Haustier: @{t['fuer']} ist kein Bewohner")
         shop["items"].append({"id": f"tier_eigen_{t['nr']}", "name": t["name"], "kat": "tier", "slot": "tier", "stufe": 10, "wert": f"eigen|{t['nr']}|{t['zeichnung']}", "icon": "🐾", "preis": 0})
     with open(os.path.join(lib, "shop.mjs"), "w", encoding="utf-8") as f:
-        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}, ensure_ascii=False) + ";\nexport const HAUSTIER_AN = " + ("true" if ht_an else "false") + ";\nexport const HAUSTIERE = " + json.dumps([[f"tier_eigen_{t['nr']}", t["fuer"].lower().lstrip("@"), t["name"]] for t in eigen], ensure_ascii=False) + ";\n")
+        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}, ensure_ascii=False) + ";\nexport const HAUSTIER_AN = " + ("true" if ht_an else "false") + ";\nexport const HAUSTIERE = " + json.dumps([[f"tier_eigen_{t['nr']}", t["fuer"].lower().lstrip("@"), t["name"], f"eigen|{t['nr']}|{t['zeichnung']}"] for t in eigen], ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "codes.mjs"), "w", encoding="utf-8") as f:
         f.write("// automatisch aus daten/codes.json erzeugt (bau.py) – nicht von Hand ändern\nexport const CODES = " + json.dumps(codes, ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "bewohner.mjs"), "w", encoding="utf-8") as f:
@@ -1287,7 +1290,7 @@ def baue(rows, out):
     for o in web["jobs_offen"]:
         if f"'{o}':" not in _jp:
             print(f"ACHTUNG – Job-Schild ohne Platz: {o} (in JOBP eintragen)")
-    data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", ""), "ht": 1 if ht_an else 0}}
+    data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"] if i["id"] not in _geheim], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", ""), "ht": 1 if ht_an else 0}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*QUELLE_JS*/", open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read())
