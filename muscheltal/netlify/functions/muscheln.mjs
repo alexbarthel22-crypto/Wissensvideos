@@ -957,7 +957,9 @@ const besitz = (B) => { const c = {}; for (const e of B) { if (e.art === "kauf")
 const SCHAETZE = { wb1: { x: 2312, y: -326, taler: 8 } };
 const SCHATZ_LOHN = [[1, "rahmen_schatz"], [1, "titel_schatz1"]];
 const schatzVon = B => ({ karte: B.filter(e => e.art === "schatzkarte").map(e => e.id), fund: B.filter(e => e.art === "schatz").map(e => e.id) });
-const SCHILD_FEST = new Set(["schild_sunrise", "rahmen_schatz", "titel_schatz1", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
+// 🎁 27.12.: Treue-Geschenke, je einmal ab so vielen Tagen am Stück; gibt es nur hier (Zeichnungen: treue_art.py)
+const TREUEG = [[8, "schild_stammgast"], [15, "kopf_perlencap"], [29, "titel_seele"], [43, "fahne_flamme"], [57, "schuhe_leucht"], [85, "rahmen_korallenriff"], [113, "deko_brunnen"], [141, "brille_muschel"], [183, "tier_seedrache_1"], [225, "pass_leuchtbucht"], [267, "dach_muschel"], [309, "fz_manta"], [365, "komplett_legende"], [365, "schild_legende"]];
+const SCHILD_FEST = new Set([...TREUEG.map(x => x[1]), "schild_sunrise", "rahmen_schatz", "titel_schatz1", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
 // 🎄 23.12.: Code-Namensschild ist ein richtiger Inventar-Gegenstand (vorher nur in x/nschild – ein anderes Schild verdeckte es, zurückwechseln ging nicht). Trägt man noch keins, wird es angelegt.
 async function schildGeben(store, nm, c) {
   const id = "schild_" + c.schild; if (!SHOP.items[id]) return false;
@@ -1255,7 +1257,11 @@ const antwort = async (req) => {
     const treue = Math.min(10, Math.floor(lauf / SERIE.length));
     const zuletzt = [heute, gestern(heute), gestern(gestern(heute))];
     const zurueck = !h && !g && !g2 && L.length && !B.some(e => e.art === "zurueck" && zuletzt.some(t => e.id.startsWith(t))) ? 10 : 0;// 🤗 22.12.: mindestens 2 ganze Tage weg → +10 Willkommen-zurück
-    return { tag: t, abgeholt: !!h, betrag: SERIE[t - 1], lauf: lauf + 1, treue, job: J, zurueck, retter, gerettet, tage };
+    // 🎁 Treue-Geschenke: zählt die längste Serie, die jemand je hatte (heute mitgezählt); einmal bekommen, für immer behalten
+    let n = 0, beste = 0, vd = ""; for (const x of [...new Set([...tage, heute])].sort()) { const v1 = gestern(x); n = vd && (v1 === vd || (gerettet.has(v1) && gestern(v1) === vd)) ? n + 1 : 1; vd = x; if (n > beste) beste = n; }
+    const hab = new Set(besitz(B)), fehlt = TREUEG.filter(([, id]) => !hab.has(id)), gesch = fehlt.filter(([z]) => z <= beste).map(x => x[1]), nx = fehlt.find(([z]) => z > beste);
+    const naechst = h && gesch.length ? [lauf + 2, gesch[0]] : nx || null;// heute schon abgeholt und noch etwas offen → morgen
+    return { gesch, naechst, tag: t, abgeholt: !!h, betrag: SERIE[t - 1], lauf: lauf + 1, treue, job: J, zurueck, retter, gerettet, tage };
   };
 
   if (act === "teilen") {// 👯 24.12.: eigener Einladungslink geteilt/kopiert – nur Anzahl + Zeitpunkt für die Statistik, höchstens 1× pro Minute
@@ -1308,6 +1314,12 @@ const antwort = async (req) => {
         neu.push(k);
       }
     }
+    const trg = { gesch: [], auto: [] };// 🎁 Treue-Geschenke; ist der Platz noch leer, gleich anlegen
+    if (ok && s.gesch.length) try {
+      const a = JSON.parse((await store.get("a/" + nm)) || "{}");
+      for (const id of s.gesch) if (await setze("kauf", heute + "-" + id, 0)) { trg.gesch.push(id); const sl = SHOP.items[id][1]; if (!a[sl] && !(sl === "komplett" && (a.shirt || a.hose || a.schuhe))) { a[sl] = id; trg.auto.push(id); } }
+      if (trg.auto.length) { await store.set("a/" + nm, JSON.stringify(a)); const alle = await ausruestungAlle(store); alle[nm] = a; await store.set("x/ausruestung", JSON.stringify(alle)); trg.aus = a; }
+    } catch (e) {}
     if (ok) try {// 22.12.: Weckruf (Schenker weckt Abwesenden) + Pate (begrüßter Neuling schafft 7 Tage am Stück)
       for (const k of await liste(store, "x/weck/" + nm + "/")) { await erfMeld(store, k.split("/")[3], "WECKRUF"); await store.delete(k); }
       if (neu.includes("TAG7")) for (const k of await liste(store, "x/gruss/" + nm + "/")) {
@@ -1318,7 +1330,7 @@ const antwort = async (req) => {
     } catch (e) {}
     if (await nachbarErf(store, nm)) neu.push("NACHBAR");
     if (await liveErf(store, nm)) neu.push("LIVE");
-    return json({ ok, tag: s.tag, betrag: s.betrag, treue: s.treue, job: J, summe: sum, neu });
+    return json({ ok, tag: s.tag, betrag: s.betrag, treue: s.treue, job: J, summe: sum, neu, ...trg });
   }
   if (act === "quests") {
     // Aufgaben des Tages: Wer gestern keine erledigt hat, behält die alten; sonst gelten die neu vorgeschlagenen

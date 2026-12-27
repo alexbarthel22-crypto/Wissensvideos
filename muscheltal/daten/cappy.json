@@ -10333,6 +10333,38 @@
 ]
 },
 {
+"f": "Was sind Treue-Geschenke?",
+"k": "treue geschenk geschenke belohnung stammgast tage am stück exklusiv silhouette umriss",
+"a": "Sachen, die es nirgends zu kaufen gibt! Das erste kommt an Tag 8 am Stück, das nächste an Tag 15. Danach folgen noch viele weitere. Welche? Psst, geheim! 🤫🎁",
+"z": [
+"konto"
+]
+},
+{
+"f": "Wann bekomme ich mein nächstes Geschenk?",
+"k": "wann nächstes geschenk treue bekomme tag",
+"a": "Beim Abholen vom Login-Bonus siehst du, wie viele Tage noch fehlen. Los geht es an Tag 8 am Stück. 🎁",
+"z": [
+"konto"
+]
+},
+{
+"f": "Verliere ich meine Geschenke bei einer Pause?",
+"k": "verliere geschenke pause serie weg treue gerissen behalten",
+"a": "Nein, was du hast, gehört dir für immer! Nur für das nächste Geschenk zählst du wieder von vorn. 🎁",
+"z": [
+"konto"
+]
+},
+{
+"f": "Wo kann ich die Perlen-Cap kaufen?",
+"k": "perlen cap kaufen kappe manta gleiter seedrache muschel dach brunnen flammen fahne wo bekomme",
+"a": "Gar nicht! So etwas gibt es nur geschenkt, für viele Tage am Stück. Also: Komm jeden Tag kurz vorbei! 🔥",
+"z": [
+"konto"
+]
+},
+{
 "f": "Wie viel bringt ein Geheimcode?",
 "k": "geheimcode bringt viel belohnung code",
 "a": "Meistens ein paar Taler und manchmal etwas zum Anziehen für deinen Pass. Einlösen lohnt sich! 🔑",

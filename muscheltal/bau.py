@@ -1296,6 +1296,8 @@ def baue(rows, out):
     html = html.replace("/*QUELLE_JS*/", open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read())
     html = html.replace("/*__DATEN__*/null", js)
     html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
+    import treue_art
+    html = html.replace("/*__TREUE__*/", treue_art.js())
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
     # 24.12.: Erfolgs-Kategorien (für den Hintergrund im Erfolgs-Fenster) direkt aus den Bereichen der Erfolge-Seite lesen
     _kn = [("Entdecken", "entdecken"), ("Tiere", "natur"), ("Unterwegs", "unterwegs"), ("Spiel", "spiel"), ("Gemeinschaft", "gemein"), ("Events", "events"), ("Shoppen", "shop"), ("Fleiß", "fleiss"), ("Besonderes", "besonders")]
