@@ -427,14 +427,18 @@ async function freigeben(store) {
 // Turm: jeder Tipp = 1 Block → höchstens 8 Tipps pro Sekunde; Memory: Zeit in ms (+2 s je Fehler), schneller als 5 s geht nicht
 const SPIELE = { /* 24.12.: keine Mindestdauer mehr – wer schnell tippt, verliert auch mal in unter 0,3 s; die Punktegrenze schützt weiter */taucher: { min: 0, grenze: T => 1.25 * (0.54 * 6000 * (Math.exp(T / 40) - 1)) + 150 }, turm: { min: 0, grenze: T => 15 * T + 5 }/* 15.12.: schnelles Tippen schafft >8 Blöcke/s – vorher fälschlich „unplausibel“ */, memory: { min: 5000 }, schleuder: { min: 4000, grenze: T => 505 } };// Schleuder: 10 Schüsse à höchstens 50 Punkte, mindestens 4 s
 const stiefelN = B => B.filter(e => (e.art === "angeln" || e.art === "reuse") && /_stiefel(~|$)/.test(e.id)).length;/* 27.12.: Reuse zählt mit */// 🥾 gefangene Stiefel laut Kontobuch
+/* 27.12. (Alex): gleiche Punktzahl → die kürzere Zeit liegt vorn (alle Punkte-Spiele, normal, schwer, Wall of Fame, Duelle). Fehlt bei alten Ergebnissen die Zeit, zählt wer zuerst da war */
+const spVgl = k => (a, b) => (k === "memory" ? a.s - b.s : b.s - a.s) || (k !== "memory" && a.d && b.d ? a.d - b.d : 0) || a.t - b.t;
+const spD = (k, x) => k !== "memory" && x && x.d ? { d: x.d } : {};
+const duellSieg = (k, s, dz, D) => k === "memory" ? s < D.s : s > D.s || (s === D.s && !!dz && !!D.d && dz < D.d);
 const SP_PREIS = [20, 10, 5];// Platz 1–3 je Spiel (wird im Spiel nicht verraten)
 function spWoche(t = Date.now()) { /* 18.12.: Ausnahme zum Spielstart – die erste Wertung läuft vom 20.12. bis So 27.12. 20 Uhr, danach wöchentlich wie gewohnt */ if (t >= berlinMs("2026-12-20T00:00") && t < berlinMs("2026-12-27T20:00")) return woche("2026-12-21"); const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date(t)).map(x => [x.type, x.value])), d = tag(t); return p.weekday === "Sun" && +p.hour >= 20 ? woche(new Date(new Date(d + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10)) : woche(d); }// ab So 20 Uhr zählt schon die neue Woche
 async function spTop(store, w, k) {
   const L = (await Promise.all((await liste(store, "x/spiel/" + w + "/" + k + "/")).filter(key => !key.endsWith("/test.muschel")).map(async key => { try { const v = JSON.parse((await store.get(key)) || "null"); return v ? { n: "@" + key.split("/").pop(), s: v.s, t: v.t, d: v.d } : null; } catch (e) { return null; } }))).filter(Boolean);/* 23.12. (Tempo): gleichzeitig laden */
-  const zeit = k === "memory"; L.sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || (k === "schleuder" ? (a.d || 9e9) - (b.d || 9e9) : 0) || a.t - b.t); return L; }// 20.12.: Speer – bei gleicher Punktzahl (max. 500) gewinnt die schnellere Zeit
+  return L.sort(spVgl(k)); }
 // 🏆 Wall of Fame (23.12.): bester Spieler aller Zeiten je Spiel. Jede fertige Woche (So 20 Uhr) wird einmalig in x/hof eingetragen; gespeichert Top 10 (Nachrücker, falls jemand auszieht), gezeigt wird nur Platz 1
-const hofMix = (k, A, B) => { const zeit = k === "memory", M = new Map(); for (const x of [...A, ...B]) { const a = M.get(x.n), v = (zeit ? a && x.s - a.s : a && a.s - x.s) || (a && k === "schleuder" ? (x.d || 9e9) - (a.d || 9e9) : 0) || (a ? x.t - a.t : 0); if (!a || v < 0) M.set(x.n, x); }
-  return [...M.values()].sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || (k === "schleuder" ? (a.d || 9e9) - (b.d || 9e9) : 0) || a.t - b.t); };
+const hofMix = (k, A, B) => { const vgl = spVgl(k), M = new Map(); for (const x of [...A, ...B]) { const a = M.get(x.n); if (!a || vgl(x, a) < 0) M.set(x.n, x); }
+  return [...M.values()].sort(vgl); };
 const hofWohnt = x => BEWOHNER.has(x.n.slice(1));// Ausgezogene erscheinen nicht mehr (Datenschutz)
 // Erfolg an jemanden vergeben, der gerade nicht selbst anfragt (einmalig, mit Talern und Meldung beim nächsten Besuch)
 async function erfStill(store, nm, k) { const es = getStore("erfolge"), ep = "e/" + nm + "/" + k + "/"; if ((await es.list({ prefix: ep })).blobs.length) return; await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/" + k + "/"; if (!(await liste(store, bp)).length) await store.set(bp + erfTaler(k), String(Date.now())); await store.set("x/erfmeld/" + nm + "/" + k, "1"); }
@@ -449,7 +453,7 @@ async function hofMeisseln(store) {
     H.w = [...H.w, w].slice(-12); }
   if (EW.length) { const es = getStore("erfolge"); for (const nm of new Set(EW)) { const ep = "e/" + nm + "/EWIG/"; if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/EWIG/"; if (!(await liste(store, bp)).length) await store.set(bp + erfTaler("EWIG"), String(Date.now())); await store.set("x/erfmeld/" + nm + "/EWIG", "1"); } } }
   if (neu) { await store.set("x/hof", JSON.stringify(H)); for (const [n, q] of EX) await erfStill(store, n, q); } return H; }
-async function hofStand(store) { const H = (await hofMeisseln(store)) || { s: {} }, out = {}; for (const k of Object.keys(SPIELE)) out[k] = (H.s[k] || []).filter(hofWohnt).slice(0, 1).map(({ n, s, t }) => ({ n, s, t }));
+async function hofStand(store) { const H = (await hofMeisseln(store)) || { s: {} }, out = {}; for (const k of Object.keys(SPIELE)) out[k] = (H.s[k] || []).filter(hofWohnt).slice(0, 1).map(x => ({ n: x.n, s: x.s, t: x.t, ...spD(k, x) }));
   /* ⚔️ 24.12.: Herausforderer = liegt diese Woche auf Platz 1 und wäre damit So 20 Uhr auf der Tafel */
   const w = spWoche(), her = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const h = await hofHer(store, H, k, w); if (h) her[k] = h; })); return { ok: true, hof: out, her, sch: await hofSchwer(store).catch(() => null) }; }
 // 🔥 24.12.: Meister der schweren Runden – bester Wert aller Zeiten je schwerem Spiel. Jeder abgeschlossene Tag wird einmalig in x/hofs eingetragen (bis 14 Tage zurück), heute = Herausforderer
@@ -459,17 +463,17 @@ async function hofsMeisseln(store) {
   const T = await Promise.all(offen.map(x => spTopTag(store, x))); offen.forEach((x, i) => { const k = spTagesSpiel(x); if (T[i].length) H.s[k] = hofMix(k, H.s[k] || [], T[i].slice(0, 10)).slice(0, 10); H.d.push(x); neu = true; if (T[i].length) { const m = H.s[k].find(hofWohnt); if (m) EX.push([m.n.slice(1), "ENDGEGNER"]); } for (const q of SP_TAG) hofWechsel(H, q, x, EX); });
   if (neu) { H.d = H.d.sort().slice(-20); await store.set("x/hofs", JSON.stringify(H)); for (const [n, q] of EX) await erfStill(store, n, q); } return H; }
 // 🌙 24.12.: vor Mitternacht begonnen, danach beendet: ist der Tag schon eingetragen, kommt das Ergebnis trotzdem noch auf die Wall of Fame
-async function hofsNachtrag(store, nm, k, d, s) {
+async function hofsNachtrag(store, nm, k, d, s, dz) {
   if (nm === TST) return; const H = await hofsMeisseln(store); if (!H.d.includes(d)) return; const EX = [];
-  H.s[k] = hofMix(k, H.s[k] || [], [{ n: "@" + nm, s, t: Date.now() }]).slice(0, 10); const m = H.s[k].find(hofWohnt);
+  H.s[k] = hofMix(k, H.s[k] || [], [{ n: "@" + nm, s, t: Date.now(), d: dz }]).slice(0, 10); const m = H.s[k].find(hofWohnt);
   if (m && m.n === "@" + nm) EX.push([nm, "ENDGEGNER"]); hofWechsel(H, k, d, EX);
   await store.set("x/hofs", JSON.stringify(H)); for (const [n, q] of EX) await erfStill(store, n, q); }
 async function hofSchwer(store) {
   const H = await hofsMeisseln(store), d = stag(), vor = (x, i) => new Date(Date.parse(x + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10);
   const k = spTagesSpiel(d), her = await hofHer(store, H, k, null, await spTopTag(store, d)), out = {};
-  for (const q of SP_TAG) { let n = 0; while (vor(d, -n) < SP_START || spTagesSpiel(vor(d, -n)) !== q) n++; const x = (H.s[q] || []).filter(hofWohnt)[0]; out[q] = { r: x ? { n: x.n, s: x.s, t: x.t } : null, wann: vor(d, -n) }; }
+  for (const q of SP_TAG) { let n = 0; while (vor(d, -n) < SP_START || spTagesSpiel(vor(d, -n)) !== q) n++; const x = (H.s[q] || []).filter(hofWohnt)[0]; out[q] = { r: x ? { n: x.n, s: x.s, t: x.t, ...spD(q, x) } : null, wann: vor(d, -n) }; }
   return { heute: k, her, s: out }; }
-async function hofHer(store, H, k, w, L) { const x = (L || (await spTop(store, w, k))).filter(hofWohnt)[0], a = (H.s[k] || []).filter(hofWohnt)[0]; if (!x || (a && hofMix(k, [a], [{ ...x, n: "!" }])[0].n !== "!")) return null; return { n: x.n, s: x.s, t: x.t }; }
+async function hofHer(store, H, k, w, L) { const x = (L || (await spTop(store, w, k))).filter(hofWohnt)[0], a = (H.s[k] || []).filter(hofWohnt)[0]; if (!x || (a && hofMix(k, [a], [{ ...x, n: "!" }])[0].n !== "!")) return null; return { n: x.n, s: x.s, t: x.t, ...spD(k, x) }; }
 async function spPreise(store) {
   try { await hofMeisseln(store); } catch (e) {}
   try { await hofsMeisseln(store); } catch (e) {}
@@ -478,31 +482,31 @@ async function spPreise(store) {
   for (let k = 1; k <= 4; k++) { const w = woche(new Date(new Date(jetzt + "T12:00:00Z").getTime() - k * 7 * 864e5).toISOString().slice(0, 10)), mk = "x/spielpreis/" + w;
     if (await store.get(mk)) continue; await store.set(mk, String(Date.now()));
     const S1 = [];
-    for (const sp of Object.keys(SPIELE)) { const L = await spTop(store, w, sp); if (L.length) S1.push(L[0].n.slice(1)); for (let i = 0; i < 3 && i < L.length; i++) { const nm = L[i].n.slice(1), pre = "b/" + nm + "/spielpreis/" + w + "-" + sp + "-" + (i + 1) + "/"; if (!(await liste(store, pre)).length) { await store.set(pre + SP_PREIS[i], String(Date.now())); await store.set("x/preismeld/" + nm + "/" + w + "-" + sp, JSON.stringify({ sp, platz: i + 1, m: SP_PREIS[i], s: L[i].s })); }
+    for (const sp of Object.keys(SPIELE)) { const L = await spTop(store, w, sp); if (L.length) S1.push(L[0].n.slice(1)); for (let i = 0; i < 3 && i < L.length; i++) { const nm = L[i].n.slice(1), pre = "b/" + nm + "/spielpreis/" + w + "-" + sp + "-" + (i + 1) + "/"; if (!(await liste(store, pre)).length) { await store.set(pre + SP_PREIS[i], String(Date.now())); await store.set("x/preismeld/" + nm + "/" + w + "-" + sp, JSON.stringify({ sp, platz: i + 1, m: SP_PREIS[i], s: L[i].s, ...spD(sp, L[i]) })); }
       if (i === 0) { const es = getStore("erfolge"), ep = "e/" + nm + "/WOCHENSIEGER/"; if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/WOCHENSIEGER/"; if (!(await liste(store, bp)).length) await store.set(bp + erfTaler("WOCHENSIEGER"), String(Date.now())); await store.set("x/erfmeld/" + nm + "/WOCHENSIEGER", "1"); } } } }
     /* 21.12.: Grand Slam – in derselben Woche in ALLEN Spielen Platz 1 (+25 Muschel-Taler, einmalig) */
     if (S1.length === Object.keys(SPIELE).length && S1.every(x => x === S1[0])) { const nm = S1[0], es = getStore("erfolge"), ep = "e/" + nm + "/GRANDSLAM/"; if (!(await es.list({ prefix: ep })).blobs.length) { await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/GRANDSLAM/"; if (!(await liste(store, bp)).length) await store.set(bp + "25", String(Date.now())); await store.set("x/erfmeld/" + nm + "/GRANDSLAM", "1"); } } }
 }
 // ⚔️ Duelle: Herausforderung mit derselben Strecke (gleicher Startwert); Gegner spielen am Golden Pearl, beide sehen das Ergebnis
 async function duellInfo(store, id) { let D = null; try { D = JSON.parse((await store.get("x/duell/" + id)) || "null"); } catch (e) {} if (!D || D.von === TST) return { ok: false, grund: "weg" }; if (!SPIELE[D.k]) return { ok: false, grund: "weg" };
-  const A = []; for (const k of await liste(store, "x/duellerg/" + id + "/")) { const v = Number(await store.get(k)); if (v >= 0) A.push({ n: "@" + k.split("/").pop(), s: v }); }
-  A.sort((a, b) => D.k === "memory" ? a.s - b.s : b.s - a.s); return { ok: true, id, k: D.k, von: "@" + D.von, s: D.s, t: Number(D.t) || 0, geteilt: !!D.geteilt, antworten: A.slice(0, 20) }; }
+  const A = []; for (const k of await liste(store, "x/duellerg/" + id + "/")) { const [v, dz] = String(await store.get(k)).split("|").map(Number); if (v >= 0) A.push({ n: "@" + k.split("/").pop(), s: v, t: 0, ...spD(D.k, { d: dz }), besser: duellSieg(D.k, v, dz, D) }); }
+  A.sort(spVgl(D.k)); return { ok: true, id, k: D.k, von: "@" + D.von, s: D.s, ...spD(D.k, D), t: Number(D.t) || 0, geteilt: !!D.geteilt, antworten: A.slice(0, 20) }; }
 // 🎯 24.12.: Dein nächster Gegner = Platz direkt über dir (auf Platz 1: der Verfolger; noch ohne Ergebnis: der letzte Platz der Liste)
 // 🧪 26.12. (Alex): Der Testspieler steht in keiner Liste, sieht für sich selbst aber, auf welchem Platz er wäre (nur in seiner eigenen Antwort)
 async function mitTest(store, L, nm, k, key) {
   if (nm !== TST) return L; let v = null; try { v = JSON.parse((await store.get(key)) || "null"); } catch (e) {} if (!v) return L;
-  return [...L, { n: "@" + TST, s: v.s, t: v.t, d: v.d }].sort((a, b) => (k === "memory" ? a.s - b.s : b.s - a.s) || (k === "schleuder" && a.d && b.d ? a.d - b.d : 0) || a.t - b.t);
+  return [...L, { n: "@" + TST, s: v.s, t: v.t, d: v.d }].sort(spVgl(k));
 }
 const spGegner = (L, i) => { const g = i > 0 ? L[i - 1] : i === 0 ? L[1] : L[L.length - 1]; return g ? { n: g.n, s: g.s, ...(g.d ? { d: g.d } : {}), vorn: i !== 0 } : null; };
 // 🔥 24.12.: Jeden Tag (0 Uhr) ist reihum ein anderes Minispiel zusätzlich „schwer“ spielbar – eigene Tagesliste x/spiels/<tag>/<spiel>/<name>, ohne Einfluss auf Wochenwertung, Wall of Fame, Rekorde und Duelle
 const SP_START = "2026-12-25";// 🔥 erster schwerer Tag
 const stag = () => { const d = tag(); return d < SP_START ? SP_START : d; };// Tag der schweren Runde: am Abend der Veröffentlichung (24.12.) läuft schon die vom 25.12., ohne Wechsel um 0 Uhr (Alex)
 const SP_TAG = ["turm", "schleuder", "memory", "taucher"], spTagesSpiel = d => SP_TAG[Math.floor(Date.parse(d + "T12:00:00Z") / 864e5) % 4];
-async function spTopTag(store, d) { const k = spTagesSpiel(d), zeit = k === "memory"; const L = (await Promise.all((await liste(store, "x/spiels/" + d + "/" + k + "/")).filter(q => !q.endsWith("/" + TST)).map(async q => { try { const v = JSON.parse((await store.get(q)) || "null"); return v ? { n: "@" + q.split("/").pop(), s: v.s, t: v.t } : null; } catch (e) { return null; } }))).filter(x => x && BEWOHNER.has(x.n.slice(1)));
-  return L.sort((a, b) => (zeit ? a.s - b.s : b.s - a.s) || a.t - b.t); }
-async function spTagStand(store, nm) { const d = stag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), E = await mitTest(store, L, nm, spTagesSpiel(d), "x/spiels/" + d + "/" + spTagesSpiel(d) + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1, kurz = ({ n, s }) => ({ n, s });
-  return { tag: d, k: spTagesSpiel(d), top: L.slice(0, 3).map(kurz), ich: i >= 0 ? { s: E[i].s, platz: i + 1 } : null, gegner: spGegner(E, i), gestern: G[0] ? { k: spTagesSpiel(g), ...kurz(G[0]) } : null }; }
-async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), E = await mitTest(store, L, nm, k, "x/spiel/" + w + "/" + k + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s, d }) => k === "schleuder" && d ? { n, s, d } : { n, s }), ich: i >= 0 ? { s: E[i].s, platz: i + 1, ...(k === "schleuder" && E[i].d ? { d: E[i].d } : {}) } : null, gegner: spGegner(E, i) }; })); return { ok: true, woche: w, spiele: out }; }
+async function spTopTag(store, d) { const k = spTagesSpiel(d); const L = (await Promise.all((await liste(store, "x/spiels/" + d + "/" + k + "/")).filter(q => !q.endsWith("/" + TST)).map(async q => { try { const v = JSON.parse((await store.get(q)) || "null"); return v ? { n: "@" + q.split("/").pop(), s: v.s, t: v.t, d: v.d } : null; } catch (e) { return null; } }))).filter(x => x && BEWOHNER.has(x.n.slice(1)));
+  return L.sort(spVgl(k)); }
+async function spTagStand(store, nm) { const d = stag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), E = await mitTest(store, L, nm, spTagesSpiel(d), "x/spiels/" + d + "/" + spTagesSpiel(d) + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1, kurz = q => x => ({ n: x.n, s: x.s, ...spD(q, x) }), kh = spTagesSpiel(d), kg = spTagesSpiel(g);
+  return { tag: d, k: spTagesSpiel(d), top: L.slice(0, 3).map(kurz(kh)), ich: i >= 0 ? { s: E[i].s, platz: i + 1, ...spD(kh, E[i]) } : null, gegner: spGegner(E, i), gestern: G[0] ? { k: kg, ...kurz(kg)(G[0]) } : null }; }
+async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), E = await mitTest(store, L, nm, k, "x/spiel/" + w + "/" + k + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(x => ({ n: x.n, s: x.s, ...spD(k, x) })), ich: i >= 0 ? { s: E[i].s, platz: i + 1, ...spD(k, E[i]) } : null, gegner: spGegner(E, i) }; })); return { ok: true, woche: w, spiele: out }; }
 /* 🐾 27.12.: eigene Haustiere (daten/haustiere.json) ziehen mit dem Update ein: ins Inventar, Name gesetzt, sofort angelegt. Je Tier genau einmal (x/eigentier/<id> = {nm, t, neu}); neu = 1, bis der Besitzer das Fenster gesehen hat */
 async function eigeneTiere(store) {
   for (const [id, n, name] of HAUSTIERE) {
@@ -1775,12 +1779,12 @@ const antwort = async (req) => {
   if (act === "duellNeu") {
     let L = null; try { L = JSON.parse((await store.get("x/spielletzt/" + nm)) || "null"); } catch (e) {}
     if (!L || Date.now() - L.t > 30 * 60000) return json({ ok: false, grund: "lauf" });
-    if (L.duell) return json({ ok: true, id: L.duell, k: L.k, s: L.s });// derselbe Lauf = dasselbe Duell (mehrfach tippen erzeugt keine neuen)
+    if (L.duell) return json({ ok: true, id: L.duell, k: L.k, s: L.s, ...spD(L.k, L) });// derselbe Lauf = dasselbe Duell (mehrfach tippen erzeugt keine neuen)
     if ((await liste(store, "x/duellvon/" + nm + "/" + heute + "-")).length >= 20) return json({ ok: false, grund: "genug" });// 20 verschickte Duelle pro Tag (vorbereitete zählen nicht)
     const id = Math.random().toString(36).slice(2, 10);
-    await store.set("x/duell/" + id, JSON.stringify({ k: L.k, seed: L.seed, s: L.s, von: nm, t: Date.now() }));// 1.12.: nur vorbereitet – in „Meine Duelle“ erst nach „duellGeteilt“
+    await store.set("x/duell/" + id, JSON.stringify({ k: L.k, seed: L.seed, s: L.s, ...spD(L.k, L), von: nm, t: Date.now() }));// 1.12.: nur vorbereitet – in „Meine Duelle“ erst nach „duellGeteilt“
     await store.set("x/spielletzt/" + nm, JSON.stringify({ ...L, duell: id }));
-    return json({ ok: true, id, k: L.k, s: L.s });
+    return json({ ok: true, id, k: L.k, s: L.s, ...spD(L.k, L) });
   }
   if (act === "duellGeteilt") {
     // 1.12.: Duell wurde wirklich verschickt (Teilen-Menü oder Link kopiert) → erst jetzt in „Meine Duelle“
@@ -1827,26 +1831,26 @@ const antwort = async (req) => {
     if (k === "memory" ? s < 5000 : s > R0.grenze((dauer + 1000) / 1000)) return json({ ok: false, grund: "unplausibel" });
     if (L.sch) {// 🔥 schwere Tagesrunde: zählt für den Tag, an dem sie begonnen wurde
       const sk = "x/spiels/" + L.sch + "/" + k + "/" + nm; let a = null; try { a = JSON.parse((await store.get(sk)) || "null"); } catch (e) {}
-      const neu = !a || (k === "memory" ? s < a.s : s > a.s); if (neu) await store.set(sk, JSON.stringify({ s, t: Date.now() }));
+      const neu = !a || (k === "memory" ? s < a.s : s > a.s || (s === a.s && dauerServer < (a.d || 9e9))); if (neu) await store.set(sk, JSON.stringify({ s, t: Date.now(), d: dauerServer }));
       const bonus = (await setze("spieltag", L.sch, 1)) ? 1 : 0; try { await forschDazu(store, nm, heute, 1, "spiel"); } catch (e) {}
       const T = await spTopTag(store, L.sch), i = T.findIndex(x => x.n === "@" + nm); let B = bonus ? await buch(store, nm) : null; let her = false, vorn = false; const erfNeu = [];
       try { await store.set("x/spielts/" + nm + "/" + k, "1"); if (await erfGib("HAERTE")) erfNeu.push("HAERTE"); if ((await liste(store, "x/spielts/" + nm + "/")).length >= SP_TAG.length && (await erfGib("HAERTE4"))) erfNeu.push("HAERTE4");
         await store.set("x/spielt/" + nm + "/" + k, "1"); if ((await liste(store, "x/spielt/" + nm + "/")).length >= Object.keys(SPIELE).length && (await erfGib("ALLROUNDER"))) erfNeu.push("ALLROUNDER"); } catch (e) {}// zählt auch für „Start 0/5“ und „Zocker-Gen“
-      try { if (neu && L.sch !== stag()) await hofsNachtrag(store, nm, k, L.sch, s); } catch (e) {}
+      try { if (neu && L.sch !== stag()) await hofsNachtrag(store, nm, k, L.sch, s, dauerServer); } catch (e) {}
       try { if (neu && i === 0 && L.sch === stag()) { const q = await hofSchwer(store), r = q.s[k].r; her = !!(q.her && q.her.n === "@" + nm); vorn = her && !r; if (her && r && r.n !== "@" + nm && (await erfGib("KAMPFANSAGE"))) erfNeu.push("KAMPFANSAGE"); } } catch (e) {}
       if (erfNeu.length) B = await buch(store, nm);
       const E = await mitTest(store, T, nm, k, sk), j = nm === TST ? E.findIndex(x => x.n === "@" + nm) : i;
-      return json({ ok: true, her, vorn, erfNeu, schwer: true, neu, best: neu ? s : a.s, platz: j + 1 || null, gegner: spGegner(E, j), bonus, ...(B ? { stand: B.reduce((x, e) => x + e.a, 0) } : {}) });
+      return json({ ok: true, her, vorn, erfNeu, schwer: true, neu, ...spD(k, { d: dauerServer }), bestD: k === "memory" ? 0 : neu ? dauerServer : a.d || 0, best: neu ? s : a.s, platz: j + 1 || null, gegner: spGegner(E, j), bonus, ...(B ? { stand: B.reduce((x, e) => x + e.a, 0) } : {}) });
     }
     const w = spWoche(), bk = "x/spiel/" + w + "/" + k + "/" + nm; let alt = null; try { alt = JSON.parse((await store.get(bk)) || "null"); } catch (e) {}
-    const schneller = k === "schleuder" && alt && s === alt.s && dauerServer < (alt.d || 9e9);
+    const schneller = k !== "memory" && alt && s === alt.s && dauerServer < (alt.d || 9e9);
     const besser = !alt || (k === "memory" ? s < alt.s : s > alt.s) || schneller;
     if (besser) await store.set(bk, JSON.stringify({ s, t: Date.now(), d: dauerServer }));
     const T = await spTop(store, w, k), platz = T.findIndex(x => x.n === "@" + nm) + 1;
-    await store.set("x/spielletzt/" + nm, JSON.stringify({ k, seed: L.seed, s, t: Date.now() }));
+    await store.set("x/spielletzt/" + nm, JSON.stringify({ k, seed: L.seed, s, d: dauerServer, t: Date.now() }));
     let duell = null;
-    if (L.duell) { try { const D0 = JSON.parse((await store.get("x/duell/" + L.duell)) || "null"); if (D0) await store.set("x/duellmeld/" + D0.von + "/" + L.duell + "-" + nm, JSON.stringify({ k, n: "@" + nm, s, von_s: D0.s, gewonnen: k === "memory" ? s < D0.s : s > D0.s })); } catch (e) {}
-      const dk = "x/duellerg/" + L.duell + "/" + nm, a = await store.get(dk); if (a === null || (k === "memory" ? s < Number(a) : s > Number(a))) await store.set(dk, String(s)); const I = await duellInfo(store, L.duell); if (I.ok) duell = { von: I.von, s: I.s, mein: s, gewonnen: k === "memory" ? s < I.s : s > I.s }; }
+    if (L.duell) { try { const D0 = JSON.parse((await store.get("x/duell/" + L.duell)) || "null"); if (D0) await store.set("x/duellmeld/" + D0.von + "/" + L.duell + "-" + nm, JSON.stringify({ k, n: "@" + nm, s, ...spD(k, { d: dauerServer }), von_s: D0.s, von_d: k !== "memory" && D0.d || 0, gewonnen: duellSieg(k, s, dauerServer, D0) })); } catch (e) {}
+      const dk = "x/duellerg/" + L.duell + "/" + nm, a = await store.get(dk), [as, ad] = String(a).split("|").map(Number); if (a === null || duellSieg(k, s, dauerServer, { s: as, d: ad })) await store.set(dk, s + "|" + dauerServer); const I = await duellInfo(store, L.duell); if (I.ok) duell = { von: I.von, s: I.s, ...spD(k, I), mein: s, gewonnen: duellSieg(k, s, dauerServer, I) }; }
     const erfNeu = [];
     try { await store.set("x/spielt/" + nm + "/" + k, "1"); if ((await liste(store, "x/spielt/" + nm + "/")).length >= Object.keys(SPIELE).length && (await erfGib("ALLROUNDER"))) erfNeu.push("ALLROUNDER");
       const ak = "x/spielbest/" + nm + "/" + k, ab = await store.get(ak), aw = ab === null ? null : Number(ab);
@@ -1859,7 +1863,7 @@ const antwort = async (req) => {
     try { await forschDazu(store, nm, heute, 1, "spiel"); } catch (e) {}// 🔬 1 Punkt je beendetem Golden-Pearl-Spiel
     let her = false, vorn = false; try { if (besser && platz === 1) { const H = (await hofMeisseln(store)) || { s: {} }, h = await hofHer(store, H, k, w, T), r = (H.s[k] || []).find(hofWohnt); her = !!h && h.n === "@" + nm; vorn = her && !r; if (her && r && r.n !== "@" + nm && (await erfGib("KAMPFANSAGE"))) erfNeu.push("KAMPFANSAGE"); } } catch (e) {}
     const E = await mitTest(store, T, nm, k, bk), pl = nm === TST ? E.findIndex(x => x.n === "@" + nm) + 1 : platz;
-    return json({ ok: true, neu: besser, erfNeu, best: besser ? s : alt.s, platz: pl || null, duell, gegner: spGegner(E, pl - 1), her, vorn });
+    return json({ ok: true, neu: besser, erfNeu, ...spD(k, { d: dauerServer }), bestD: k === "memory" ? 0 : besser ? dauerServer : alt.d || 0, best: besser ? s : alt.s, platz: pl || null, duell, gegner: spGegner(E, pl - 1), her, vorn });
   }
   if (act === "neupaket") {
     const B0 = await buch(store, nm), P = await paketDa(B0); if (!P) return json({ ok: false, grund: "schon" }); if (Date.now() < P.ab) return json({ ok: false, grund: "zeit", ab: P.ab });
