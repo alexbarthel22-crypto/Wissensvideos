@@ -2523,6 +2523,14 @@
 ]
 },
 {
+"f": "Ist das Haustier von jemandem echt?",
+"k": "echtes haustier echt tier wirklich gibt es passant antippen buddy",
+"a": "Manche ja! 🐾 Einige Tiere hier gibt es wirklich, sie wurden nach Fotos gezeichnet. Tipp ein Tier an, dann siehst du es. Dein eigenes bekommst du im Tierheim.",
+"z": [
+"nav:tierheim"
+]
+},
+{
 "f": "Wie bekomme ich den Erfolg Herzenstier?",
 "k": "herzenstier eigenes haustier gekauft erfolg",
 "a": "Hol dir im Tierheim dein eigenes Haustier, gezeichnet nach deinen Fotos. Dafür gibt es 10 Taler.",
