@@ -95,10 +95,14 @@ async function fischZiehen(insel, bonus = 0) {// bonus: 🪱 Premium-Köder – 
 const KOEDER = { premium: 1, riesen: 1 }, KOEDER_MAX = 3;
 // 🏷️ Meerkauf-Preise und Angebot der Woche: jeden Montag ist reihum ein anderer Artikel günstiger
 const MEER = { retter: [16, 2], premium: [10, 1], regal: [40, 3], riesen: [10, 1] };// [Preis, Rabatt im Angebot]
-const meerAngebot = heute => Object.keys(MEER)[(Math.floor(Date.parse(woche(heute) + "T12:00:00Z") / 6048e5)) % 4];
+const MEERW = ["retter", "premium", "ticket", "regal", "riesen"];// 27.12.: 5 Wochen reihum, mit eigener Ticket-Woche (+3: laufende und nächste Woche bleiben, wie sie waren)
+const TICKP = { silber: [54, 60], gold: [117, 130], goldS: [63, 70] };// Fähren-Tickets [im Angebot, normal]; goldS = mit Silber
+const meerAngebot = heute => MEERW[(Math.floor(Date.parse(woche(heute) + "T12:00:00Z") / 6048e5) + 3) % 5];
+const tickPreis = (k, heute) => TICKP[k][meerAngebot(heute) === "ticket" ? 0 : 1];
+const tickM = (nm, k, heute) => meerAngebot(heute) === "ticket" ? tickPreis(k, heute) : mitP(nm, "Meerkauf", TICKP[k][1]);
 const meerPreis = (k, heute) => MEER[k][0] - (meerAngebot(heute) === k ? MEER[k][1] : 0);
 const meerM = (nm, k, heute) => meerAngebot(heute) === k ? meerPreis(k, heute) : mitP(nm, "Meerkauf", MEER[k][0]);// Angebot der Woche: kein Mitarbeiter-Rabatt obendrauf
-const meerInfo = heute => ({ k: meerAngebot(heute), p: Object.fromEntries(Object.keys(MEER).map(k => [k, [meerPreis(k, heute), MEER[k][0]]])) });
+const meerInfo = heute => ({ k: meerAngebot(heute), p: Object.fromEntries(Object.keys(MEER).map(k => [k, [meerPreis(k, heute), MEER[k][0]]]).concat(Object.keys(TICKP).map(k => [k, [tickPreis(k, heute), TICKP[k][1]]]))) });
 const koederN = async (st, nm, k) => Number((await st.get("x/koeder/" + nm + "/" + k)) || 0) || 0;
 const TUNPREIS = [0, 99];// gleiche Preise wie TUNP in vorlage.html
 const tuneVon = B => { const o = {}; for (const e of B) if (e.art === "tuning") { const i = e.id.lastIndexOf("."), f = e.id.slice(0, i), s = Number(e.id.slice(i + 1)); if (s > (o[f] || 0)) o[f] = s; } return o; };
@@ -2090,9 +2094,9 @@ const antwort = async (req) => {
     return json({ ok: true, stand: stand - pr, schaufel: 1 });
   }
   if (act === "ticket") {// 🎟️ 23.12.: Fähren-Ticket im Meerkauf, einmalig und für immer: Silber 60 (jede Fahrt 1), Gold 130 (alle Fahrten kostenlos; mit Silber nur noch 70)
-    const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0), hat = ticketVon(B), gold = d.sorte === "gold", preis = mitP(nm, "Meerkauf", gold ? (hat === 1 ? 70 : 130) : 60);
+    const B = await buch(store, nm), stand = B.reduce((s, e) => s + e.a, 0), hat = ticketVon(B), gold = d.sorte === "gold", preis = tickM(nm, gold ? (hat === 1 ? "goldS" : "gold") : "silber", heute);
     if (hat >= (gold ? 2 : 1)) return json({ ok: false, grund: "schon", stand, ticket: hat });
-    if (Number(d.preis) !== preis) return json({ ok: false, grund: "preis", stand, ticket: hat });
+    if (Number(d.preis) !== preis) return json({ ok: false, grund: "preis", stand, ticket: hat, markt: meerInfo(heute) });
     if (stand < preis) return json({ ok: false, grund: "geld", stand, ticket: hat });
     if (!(await setze("ticket", gold ? "gold" : "silber", -preis))) return json({ ok: false, grund: "schon", stand, ticket: ticketVon(await buch(store, nm)) });
     return json({ ok: true, stand: stand - preis, ticket: gold ? 2 : 1 });

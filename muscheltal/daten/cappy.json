@@ -659,7 +659,7 @@
 {
 "f": "Was bringt das Fähren-Ticket?",
 "k": "ticket fährenticket silber gold dauerkarte wieviel preis",
-"a": "Gilt für immer. Silber (60): Fahrt kostet 1. Gold (130, mit Silber nur 70): alles umsonst.",
+"a": "Gilt für immer. Silber (60): Fahrt kostet 1. Gold (130, mit Silber nur 70): alles umsonst. Alle 5 Wochen sind Tickets das Angebot der Woche: Silber 54, Gold 117. 🏷️",
 "z": [
 "nav:markt"
 ]
@@ -3516,7 +3516,7 @@
 {
 "f": "Was ist das Angebot der Woche?",
 "k": "angebot woche meerkauf reduziert günstiger",
-"a": "Jede Woche ist im Meerkauf etwas billiger. Schnäppchen-Alarm! 🏷️",
+"a": "Jeden Montag wird im Meerkauf etwas anderes billiger: Serien-Retter, Premium-Köder, Fähren-Tickets, Keksregal und Riesen-Köder wechseln sich ab. Schnäppchen-Alarm! 🏷️",
 "z": [
 "nav:markt"
 ],
