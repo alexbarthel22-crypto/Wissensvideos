@@ -1739,3 +1739,10 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12. Ämter (Alex):** Bürgermeister/in wird **ausgelost unter allen aktiven Spielern** (in den letzten 7 Tagen mindestens 1× eingeloggt), nicht mehr per Top-Kommentar. Beide Ämter lost Alex selbst in den Videos aus (kein Werkzeug in der Statistik einbauen). **Den Termin des Palast-Fests bestimmt die Palast-Leitung**, Alex sagt ihn im Chat → `palastfest.start` in insel.json; der feste Montag 17 Uhr ist raus.
 - **27.12. Fehler Klopfen/Muschelpass träge:** Antippen beim Erkunden zählte nur unter 300 ms und 10 px, gemessen nach Rechenzeit, und die Trefferstelle verrutschte, weil Figur und Karte schon losliefen. Jetzt echte Fingerzeit (`e.timeStamp`, 420 ms, 18 px) und Stelle beim Aufsetzen. Klopf-Fenster kommt sofort (`KLOPFTXT`), Server liest Klopf-Namen aus den Schlüsseln statt einzeln.
 - **27.12.:** Knopf „Events & Forschung“ trägt klein „mit Natur & Wetter“; im Events-Fenster eigener Abschnitt mit Knopf zu „Wetter & Himmel“ (`#evwx`).
+
+## Story-Bild „Heute Nacht: Leuchtquallen · Morgen früh: Sonnenaufgang“ (26.12.2026)
+`videos/muscheltal-story-nacht-morgen` (3D, Szenen `szenen_u1_u2.py` für das Werkzeug aus `muscheltal-tag6-3d`). Aussagen mit Wann/Wo/Was: Event Leuchtquallen (2–3× pro Stunde bis 7:30 Uhr, Haupt-Insel Nordost-Küste, 3 antippen = Taler + Erfolg „Erleuchtung“), Erfolg Sonnenaufgang (27.12., 8:36–9:21 Uhr, auf allen Inseln beim Erkunden, +10 Taler). Sternschnuppen-Nächte laut Formel: 27./28.12. und 29./30.12. (nicht 26./27.12.).
+
+## Story-Bild „Frag Cappy!“ (27.12.2026)
+- `videos/muscheltal-story-cappy-hilft/`: Cappy am Strand neben dem echten Chatfenster (Original-Antwort zu „Wie bekomme ich eine Hütte?“). Aussagen: rund um die Uhr, hilft bei allen Fragen zum Spiel, Mitspielen auf muscheltal.de. Kartenausschnitt „Hier findest du mich!“: Cappy-Knopf rechts am Kartenrand unter dem Kompass.
+- Hinweis auf „Cappys Liebling“: kleines Suchbild-Motiv links in der Palme, dazu nur „Psst … was ist hier versteckt? Schreib es Cappy!“. Das Wort und der Erfolg werden im Bild nicht genannt (Wunsch von Alex).
