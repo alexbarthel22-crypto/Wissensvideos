@@ -1731,3 +1731,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12. Erfolg „Angekommen“ hat ein besonders schönes Bild** (Hütte am Strand im Sonnenuntergang, Goldrand): `erfolg_art.py`, ohne `veredeln`; im Pop-up füllt es den ganzen Kreis (`.erfm.voll`).
 - **27.12. Pop-up „Angekommen“** (nur dieser erste Erfolg) sagt zusätzlich: „Erfolge bringen dir Taler. Sammle ganz viele!“
 - **27.12.: seraina_mausi** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **27.12. Fisch-Album: jeder Fang ist antippbar** (`fischTipp`, `FWO`, `FWANN`). Fehlende Fänge zeigen Wo, Wann, Wie und Seltenheit, aber nie, was es ist (auch nicht, ob es ein Fisch oder Gegenstand ist). Neue Bedingungen immer auch in `FWANN` eintragen. Gefangene: weiße Karte mit grünem Haken, offene ausgegraut, Zähler je Angelstelle.

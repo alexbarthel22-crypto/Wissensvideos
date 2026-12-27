@@ -3428,7 +3428,7 @@
 {
 "f": "Wie viele Fische gibt es?",
 "k": "viele fische arten album fischarten",
-"a": "Dein Fisch-Album zeigt dir jede Lücke. Alle zu haben ist echt eine Ansage. 🎣",
+"a": "60 Fänge gibt es! Dein Fisch-Album zeigt dir jede Lücke. Tipp dort auf ein Fragezeichen, dann verrät es dir, wo und wann es beißt. 🎣",
 "z": [
 "konto"
 ]
@@ -4874,7 +4874,7 @@
 {
 "f": "Welche Fische gibt es nachts?",
 "k": "fische nachts nacht abends dunkel",
-"a": "Nachts beißen Fische, die tagsüber schlafen. Im Fisch-Album steht bei jedem, wann er kommt. 🌙",
+"a": "Nachts beißen Fische, die tagsüber schlafen. Tipp im Fisch-Album auf ein Fragezeichen, dann siehst du, wo und wann es beißt. 🌙",
 "z": [
 "konto"
 ],
@@ -10154,7 +10154,7 @@
 {
 "f": "Was ist der seltenste Fisch?",
 "k": "seltenster seltenste fisch rar legendär",
-"a": "Einige beißen nur nachts, bei Vollmond, Regen oder Sturm. Welche das sind, findest du im Fisch-Album heraus! 🎣",
+"a": "Einige beißen nur nachts, bei Vollmond, Regen oder Sturm. Tipp im Fisch-Album auf die Fragezeichen, da stehen Tipps! 🎣",
 "z": [
 "nav:angeln"
 ],
