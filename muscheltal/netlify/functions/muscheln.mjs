@@ -2312,6 +2312,7 @@ const antwort = async (req) => {
       if (og.length) { const t0 = Number(await store.get(og[0])) || 0; if (t0 && Date.now() >= t0 + 24 * 3600e3 && (await erfGib("OG"))) erfNeu.push("OG"); } } catch (e) {} })());
     // 🔍 22.12.: Alex' Entscheidung – @buddiesmum91 bekommt den Detektiv einmalig nachgetragen (Pässe beim Erkunden wurden bis dahin nicht gezählt)
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/detektiv-" + nm; if (!(await store.get(mk))) { if (await erfGib("DETEKTIV")) erfNeu.push("DETEKTIV"); await store.set(mk, String(Date.now())); } } catch (e) {}
+    if (nm === "buddiesmum91") try { const mk = "x/bereinigt/bewerber-" + nm; if (!(await store.get(mk))) { if (await erfGib("BEWERBER")) erfNeu.push("BEWERBER"); await store.set(mk, String(Date.now())); } } catch (e) {}// 27.12. (Alex): „Traumjob gesucht“ einmalig geschenkt
     await rueckenwindNachtrag(store);// 💝 frühere Echtgeld-Käufe (läuft nur ein einziges Mal)
     // 🏡 26.12.: Alex' Entscheidung – Luana und Buddys Mom haben gegenseitig geklopft, der Erfolg kam nicht an → einmalig nachtragen
     if (nm === "luana.mus1c" || nm === "buddiesmum91") WARTE.push((async () => { try { if (await erfFuer(store, nm, "GUTNACHBAR")) { erfNeu.push("GUTNACHBAR"); erfMeldL.push("GUTNACHBAR"); } } catch (e) {} })());
