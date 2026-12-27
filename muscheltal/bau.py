@@ -1182,8 +1182,17 @@ def baue(rows, out):
     codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10), "schild": str(c.get("schild") or "")} for c in codes if c.get("code")]
     # Muschel-Shop: Katalog für Server (Tagesangebot, Kauf) und Seite (DATA.shop)
     shop = json.load(open(os.path.join(HIER, "daten", "shop.json"), encoding="utf-8"))
+    # 🐾 eigene Haustiere (daten/haustiere.json): normaler Gegenstand der Art „Haustier“, Einzigartig, nur für den Käufer
+    eigen, _namen, _nr = json.load(open(os.path.join(HIER, "daten", "haustiere.json"), encoding="utf-8"))["tiere"], {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}, set()
+    for t in eigen:
+        if t["nr"] in _nr or not re.fullmatch(r"[\w .'\-!?]{1,16}", t["name"]):
+            raise SystemExit(f"haustiere.json: Nr. doppelt oder Name ungültig: {t}")
+        _nr.add(t["nr"])
+        if t["fuer"].lower().lstrip("@") not in _namen:
+            print(f"ACHTUNG – eigenes Haustier: @{t['fuer']} ist kein Bewohner")
+        shop["items"].append({"id": f"tier_eigen_{t['nr']}", "name": t["name"], "kat": "tier", "slot": "tier", "stufe": 10, "wert": f"eigen|{t['nr']}|{t['zeichnung']}", "icon": "🐾", "preis": 0})
     with open(os.path.join(lib, "shop.mjs"), "w", encoding="utf-8") as f:
-        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}, ensure_ascii=False) + ";\n")
+        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}, ensure_ascii=False) + ";\nexport const HAUSTIERE = " + json.dumps([[f"tier_eigen_{t['nr']}", t["fuer"].lower().lstrip("@"), t["name"]] for t in eigen], ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "codes.mjs"), "w", encoding="utf-8") as f:
         f.write("// automatisch aus daten/codes.json erzeugt (bau.py) – nicht von Hand ändern\nexport const CODES = " + json.dumps(codes, ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "bewohner.mjs"), "w", encoding="utf-8") as f:

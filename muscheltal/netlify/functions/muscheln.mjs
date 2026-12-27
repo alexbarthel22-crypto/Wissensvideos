@@ -12,7 +12,7 @@ import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, EINGELADEN_
 import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
 import { UMZUG } from "../lib/umzug.mjs";
-import { SHOP } from "../lib/shop.mjs";
+import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
 
@@ -501,6 +501,19 @@ async function spTopTag(store, d) { const k = spTagesSpiel(d), zeit = k === "mem
 async function spTagStand(store, nm) { const d = stag(), g = new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10), [L, G] = await Promise.all([spTopTag(store, d), spTopTag(store, g)]), E = await mitTest(store, L, nm, spTagesSpiel(d), "x/spiels/" + d + "/" + spTagesSpiel(d) + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1, kurz = ({ n, s }) => ({ n, s });
   return { tag: d, k: spTagesSpiel(d), top: L.slice(0, 3).map(kurz), ich: i >= 0 ? { s: E[i].s, platz: i + 1 } : null, gegner: spGegner(E, i), gestern: G[0] ? { k: spTagesSpiel(g), ...kurz(G[0]) } : null }; }
 async function spRang(store, nm) { const w = spWoche(), out = {}; await Promise.all(Object.keys(SPIELE).map(async k => { const L = await spTop(store, w, k), E = await mitTest(store, L, nm, k, "x/spiel/" + w + "/" + k + "/" + nm), i = nm ? E.findIndex(x => x.n === "@" + nm) : -1; out[k] = { top: L.slice(0, 3).map(({ n, s, d }) => k === "schleuder" && d ? { n, s, d } : { n, s }), ich: i >= 0 ? { s: E[i].s, platz: i + 1, ...(k === "schleuder" && E[i].d ? { d: E[i].d } : {}) } : null, gegner: spGegner(E, i) }; })); return { ok: true, woche: w, spiele: out }; }
+/* 🐾 27.12.: eigene Haustiere (daten/haustiere.json) ziehen mit dem Update ein: ins Inventar, Name gesetzt, sofort angelegt. Je Tier genau einmal (x/eigentier/<id> = {nm, t, neu}); neu = 1, bis der Besitzer das Fenster gesehen hat */
+async function eigeneTiere(store) {
+  for (const [id, n, name] of HAUSTIERE) {
+    const mk = "x/eigentier/" + id; if (await store.get(mk)) continue;
+    if (!(await buch(store, n)).some(e => e.art === "kauf" && e.id.endsWith("-" + id))) await store.set("b/" + n + "/kauf/" + tag() + "-" + id + "/0", String(Date.now()));
+    await store.set("x/einzig/" + id, n);
+    const les = async (k) => { try { return JSON.parse((await store.get(k)) || "{}"); } catch (e) { return {}; } };
+    const T0 = await les("x/tname/" + n), G = await les("x/tnamen"), a = await les("a/" + n); T0[id] = name; G[n] = T0; a.tier = id;
+    await store.set("x/tname/" + n, JSON.stringify(T0)); await store.set("x/tnamen", JSON.stringify(G)); await store.set("a/" + n, JSON.stringify(a));
+    const alle = await ausruestungAlle(store); alle[n] = a; await store.set("x/ausruestung", JSON.stringify(alle));
+    await store.set(mk, JSON.stringify({ nm: n, t: Date.now(), neu: 1 }));
+  }
+}
 async function zuruecksetzen(store) {
   for (const [n, nr, ab, opt] of RESET) {
     const mk = "x/reset/" + n + "/" + nr;
@@ -714,7 +727,7 @@ async function nullen(store) {
 }
 function vorarbeit(store) {
   const t = tag();
-  if (VOR.tag !== t) VOR = { tag: t, p: (async () => { await umbenennen(store); await nullAlles(store); await nullen(store); await zuruecksetzen(store); await zurueckAuf(store); await freigeben(store); await speerNeu(store); await aufraeumen(store); })().catch(() => { VOR.tag = ""; }) };
+  if (VOR.tag !== t) VOR = { tag: t, p: (async () => { await umbenennen(store); await nullAlles(store); await nullen(store); await zuruecksetzen(store); await zurueckAuf(store); await freigeben(store); await speerNeu(store); await aufraeumen(store); await eigeneTiere(store);/* immer zuletzt */ })().catch(() => { VOR.tag = ""; }) };
   /* 20.12.: Wartung blockiert Anfragen höchstens 6 s (läuft danach im Hintergrund weiter) */
   return Promise.race([VOR.p.then(() => ALLE_OK || allesZurueck(store)), new Promise(r => setTimeout(r, 6000))]).catch(() => {});
 }
@@ -2243,6 +2256,11 @@ const antwort = async (req) => {
     const erfNeu = []; try { if (hautNeu && await undercover(store, nm, "haut")) erfNeu.push("UNDERCOVER"); } catch (e) {}
     return json({ ok: true, haut: ix, erfNeu });
   }
+  if (act === "haustierda") {// 🐾 Fenster „ist eingezogen“ gesehen
+    const k = "x/eigentier/" + String(d.id || ""); if (!HAUSTIERE.some(h => h[0] === d.id)) return json({ ok: false });
+    let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || !besitz(await buch(store, nm)).includes(d.id)) return json({ ok: false });
+    if (v.neu) await store.set(k, JSON.stringify({ ...v, neu: 0 })); return json({ ok: true });
+  }
   if (act === "tiername") {// 🐾 20.12.: Spitzname für ein gekauftes Haustier (mit Schimpfwortfilter)
     const id = String(d.id || ""); if (!SHOP.items[id] || SHOP.items[id][0] !== "tier" || !besitz(await buch(store, nm)).includes(id)) return json({ ok: false, grund: "item" });
     const name = String(d.tname || "").normalize("NFC").replace(/\s+/g, " ").trim();
@@ -2352,7 +2370,7 @@ const antwort = async (req) => {
       gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, koederH: koederTag(B, heute), tune: tuneVon(B), ticket: ticketVon(B), schaufel: B.some(e => e.art === "schaufel") ? 1 : 0, schatz: schatzVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
       start: startL, startT: startTaler, login1: !B.some(e => e.art === "login"),// 26.12.: noch nie einen Login-Bonus geholt
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}")
+      freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}"), tierNeu: (await Promise.all(besitz(B).filter(x => x.startsWith("tier_eigen_")).map(async x => { try { const v = JSON.parse((await store.get("x/eigentier/" + x)) || "null"); return v && v.neu ? x : null; } catch (e) { return null; } }))).filter(Boolean)
     }), nm, String(d.token || ""));
   }
   return json({ fehler: "Aktion" }, 400);
