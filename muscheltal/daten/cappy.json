@@ -1122,7 +1122,7 @@
 {
 "f": "Wie werde ich schneller?",
 "k": "schneller schnell tempo geschwindigkeit speed langsam",
-"a": "Aufs Fahrzeug steigen, in der Werkstatt tunen (99 Taler, +50 %, für immer) und brumm. 🛵",
+"a": "Aufs Fahrzeug steigen, in der Werkstatt tunen (95 Taler, +50 %, für immer) und brumm. 🛵",
 "z": [
 "nav:werkstatt"
 ],
@@ -1135,7 +1135,7 @@
 {
 "f": "Was ist Tuning?",
 "k": "tuning tunen werkstatt fahrzeug aufmotzen wieviel preis",
-"a": "Macht ein Fahrzeug für immer 50 % schneller. 99 Taler in der Werkstatt.",
+"a": "Macht ein Fahrzeug für immer 50 % schneller. 95 Taler in der Werkstatt.",
 "z": [
 "nav:werkstatt"
 ],
@@ -2188,7 +2188,7 @@
 {
 "f": "Was soll ich mir zuerst kaufen?",
 "k": "zuerst kaufen erstes sparen empfehlung lohnt wofür ausgeben investieren",
-"a": "Viel unterwegs? Tuning für 99 Taler, dann bist du für immer 50 % schneller. Lust auf Gesellschaft? Ein Tier ab 100 Taler, das findet sogar Taler für dich! 🐾",
+"a": "Viel unterwegs? Tuning für 95 Taler, dann bist du für immer 50 % schneller. Lust auf Gesellschaft? Ein Tier ab 100 Taler, das findet sogar Taler für dich! 🐾",
 "z": [
 "nav:angeln",
 "nav:werkstatt"
@@ -2609,7 +2609,7 @@
 {
 "f": "Kann ich schneller fahren?",
 "k": "schneller fahren fährt fahrzeug moped roller tempo speed flotter",
-"a": "Klar geht das! 🚀 Lass dein Fahrzeug in der Werkstatt tunen: 50 % schneller, einmalig 99 Taler, für immer. Mopeds sind außerdem 10 % flotter als E-Roller und Skateboards.",
+"a": "Klar geht das! 🚀 Lass dein Fahrzeug in der Werkstatt tunen: 50 % schneller, einmalig 95 Taler, für immer. Mopeds sind außerdem 10 % flotter als E-Roller und Skateboards.",
 "z": [
 "nav:werkstatt"
 ],
@@ -3455,7 +3455,7 @@
 {
 "f": "Was mache ich in der Werkstatt?",
 "k": "werkstatt was machen besuchen",
-"a": "Fahrzeug tunen: 99 Taler, für immer 50 % schneller. 🔧",
+"a": "Fahrzeug tunen: 95 Taler, für immer 50 % schneller. 🔧",
 "z": [
 "nav:werkstatt"
 ]
@@ -5175,7 +5175,7 @@
 {
 "f": "Lohnt sich Tuning?",
 "k": "tuning lohnt sinnvoll wert",
-"a": "Wenn du viel unterwegs bist: ja! Einmal 99 Taler, dafür ist das Fahrzeug für immer 50 % schneller. 🔧",
+"a": "Wenn du viel unterwegs bist: ja! Einmal 95 Taler, dafür ist das Fahrzeug für immer 50 % schneller. 🔧",
 "z": [
 "nav:werkstatt"
 ]
@@ -8482,7 +8482,7 @@
 {
 "f": "Was kann ich mit 100 Talern machen?",
 "k": "100 taler machen kaufen reicht",
-"a": "Ein eigenes Haustier holen! 🐶 Oder dein Fahrzeug tunen oder eine Reuse kaufen, je 99 Taler.",
+"a": "Ein eigenes Haustier holen! 🐶 Oder dein Fahrzeug für 95 Taler tunen oder eine Reuse für 99 Taler kaufen.",
 "z": [
 "nav:tierheim"
 ],

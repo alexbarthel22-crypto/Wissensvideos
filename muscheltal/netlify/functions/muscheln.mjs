@@ -107,7 +107,7 @@ const meerPreis = (k, heute) => MEER[k][0] - (meerAngebot(heute) === k ? MEER[k]
 const meerM = (nm, k, heute) => meerAngebot(heute) === k ? meerPreis(k, heute) : mitP(nm, "Meerkauf", MEER[k][0]);// Angebot der Woche: kein Mitarbeiter-Rabatt obendrauf
 const meerInfo = heute => ({ k: meerAngebot(heute), p: Object.fromEntries(Object.keys(MEER).map(k => [k, [meerPreis(k, heute), MEER[k][0]]]).concat(Object.keys(TICKP).map(k => [k, [tickPreis(k, heute), TICKP[k][1]]]))) });
 const koederN = async (st, nm, k) => Number((await st.get("x/koeder/" + nm + "/" + k)) || 0) || 0;
-const TUNPREIS = [0, 99];// gleiche Preise wie TUNP in vorlage.html
+const TUNPREIS = [0, 95];// gleiche Preise wie TUNP in vorlage.html
 const tuneVon = B => { const o = {}; for (const e of B) if (e.art === "tuning") { const i = e.id.lastIndexOf("."), f = e.id.slice(0, i), s = Number(e.id.slice(i + 1)); if (s > (o[f] || 0)) o[f] = s; } return o; };
 const koederTag = (B, heute) => { const o = { tag: heute }; for (const k in KOEDER) o[k] = B.filter(e => e.art === "koeder" && e.id.startsWith(heute + "-") && e.id.endsWith("-" + k)).length; return o; };// 24.12.: heute gekauft, ab 0 Uhr wieder 0
 const koederAlle = async (st, nm) => { const K = Object.keys(KOEDER), N = await Promise.all(K.map(k => koederN(st, nm, k))); return Object.fromEntries(K.map((k, i) => [k, N[i]])); };
