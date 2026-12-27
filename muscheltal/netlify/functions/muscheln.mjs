@@ -820,7 +820,7 @@ async function werte(store) {
 const reihe = (W, i) => Object.entries(W).map(([n, v]) => [n, v[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
 const erfDaten = async store => reihe((await werte(store)).w, 1);
 async function rangDaten(store) { const C = await werte(store); return { order: reihe(C.w, 0), vor: C.vor, beansprucht: Object.keys(C.w).length }; }
-// 🎣 27.12.: Fisch-Rangliste – jeder verschiedene Fang zählt einmal. Zwischenstand 60 s; „heute“ = Reihenfolge zu Tagesbeginn, „vor“ = die vom Vortag (Pfeile)
+// 🎣 27.12.: Angel-Rangliste – jeder verschiedene Fang zählt einmal. Zwischenstand 60 s; „heute“ = Reihenfolge zu Tagesbeginn, „vor“ = die vom Vortag (Pfeile)
 async function fischRang(store, me) {
   const heute = tag(), zaehl = L => new Set(L.filter(f => FISCHE[f])).size; let C = null; try { C = JSON.parse((await store.get("x/fischrang")) || "null"); } catch (e) {}
   if (!C || C.tag !== heute || Date.now() - C.t > 60000) {
