@@ -373,7 +373,7 @@
 {
 "f": "Wie funktioniert der Login-Bonus?",
 "k": "login bonus serie täglich belohnung abholen tag streak tagesbonus",
-"a": "Jeden Tag reinschneien und einsacken! An Tag 7 gibt es 22 und an Tag 14 stolze 35 Taler. Danach startet die nächste Runde, und jeder Tag bringt 1 Taler mehr. 🤑",
+"a": "Jeden Tag reinschneien und einsacken! An Tag 7 gibt es 22 und an Tag 14 stolze 35 Taler, danach jede Runde 1 Taler mehr pro Tag. Und an manchen Tagen wartet eine geheime Belohnung, die man nirgends kaufen kann! 🤫🎁",
 "z": [
 "konto"
 ],
@@ -2083,11 +2083,6 @@
 "a": "Schreib @muscheltal auf TikTok, dann kannst du eine neue setzen."
 },
 {
-"f": "Kann ich mich abmelden?",
-"k": "abmelden ausloggen logout account wechseln",
-"a": "Einen Knopf dafür gibts nicht. An einem fremden Gerät am besten im privaten Fenster spielen."
-},
-{
 "f": "Kann ich mit meinem Bruder am selben Handy spielen?",
 "k": "bruder schwester geschwister gleiches selbes handy teilen gemeinsam",
 "a": "Ein Browser = ein Name. Nehmt zwei Browser, dann gibts keinen Streit.",
@@ -3585,7 +3580,7 @@
 {
 "f": "Was passiert nach Tag 14?",
 "k": "vierzehn 14 danach login bonus neu serie ende",
-"a": "Da startet die nächste Runde bei Tag 1, und jeder Tag bringt 1 Taler mehr als in der Runde davor. Das geht bis zu +10 Taler pro Tag! 🔥",
+"a": "Da startet die nächste Runde bei Tag 1, und jeder Tag bringt 1 Taler mehr als in der Runde davor. Das geht bis +10 pro Tag! 🔥 Und an Tag 15 wartet die nächste geheime Belohnung. 🤫🎁",
 "z": [
 "konto"
 ]
@@ -3593,7 +3588,7 @@
 {
 "f": "Was passiert nach Tag 7?",
 "k": "tag 7 sieben danach login bonus neu serie woche 2",
-"a": "Da startet Woche 2: 8, 9, 10, 11, 12, 15 und an Tag 14 satte 35 Taler! 🤑 Danach beginnt die nächste Runde mit 1 Taler mehr pro Tag.",
+"a": "An Tag 8 wartet eine geheime Belohnung! 🤫🎁 Dazu 8, 9, 10, 11, 12, 15 und an Tag 14 satte 35 Taler. Danach beginnt die nächste Runde mit 1 Taler mehr pro Tag.",
 "z": [
 "konto"
 ]
@@ -9132,7 +9127,7 @@
 {
 "f": "Wie oft muss ich spielen?",
 "k": "oft muss spielen tage täglich jeden pflicht",
-"a": "So oft du Lust hast! Wer jeden Tag kurz reinschaut, sackt am meisten Login-Bonus ein. 😊",
+"a": "So oft du Lust hast! Jeden Tag kurz reinschauen lohnt sich aber: mehr Login-Bonus und geheime Belohnungen ab Tag 8! 🤫🎁",
 "z": [
 "konto"
 ],
@@ -10315,7 +10310,7 @@
 {
 "f": "Was bringt tägliches Einloggen?",
 "k": "erfolge täglich einloggen login serie tage am stück wochen muschel 3 7 14 21 30 50 75 100",
-"a": "Den Login-Bonus und Erfolge bei 3, 7, 14, 21, 30, 50, 75, 100, 150, 200 und 365 Tagen am Stück. Je länger, desto mehr: von 5 bis 25 Taler! 🏅",
+"a": "Den Login-Bonus und Erfolge bei 3, 7, 14, 21, 30, 50, 75, 100, 150, 200 und 365 Tagen am Stück. Je länger, desto mehr: von 5 bis 25 Taler! 🏅 Dazu gibt es geheime Belohnungen, die erste an Tag 8. 🤫🎁",
 "z": [
 "konto",
 "erf"
@@ -10324,12 +10319,37 @@
 {
 "f": "Was ist die Login-Serie?",
 "k": "serie login tage am stück flamme",
-"a": "Komm jeden Tag vorbei: 22 Taler an Tag 7, 35 an Tag 14, und jede weitere Runde bringt pro Tag 1 Taler mehr. Dazu gibt es Erfolge ab 3 Tagen am Stück. Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
+"a": "Komm jeden Tag vorbei: 22 Taler an Tag 7, 35 an Tag 14, und jede weitere Runde bringt pro Tag 1 Taler mehr. Dazu gibt es Erfolge und ab Tag 8 geheime Belohnungen. 🤫 Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
 "z": [
 "konto"
 ],
 "s": [
 "was ist die serie"
+]
+},
+{
+"f": "Wie kann ich mich ausloggen?",
+"k": "ausloggen auslogge logge aus logout abmelden abmeldung melde ab schließen schließe spiel beenden gespeichert account wechseln",
+"a": "Ausloggen gibt es nicht. Schließ das Spiel einfach. Alles ist gespeichert und beim nächsten Besuch wieder da! 👋",
+"s": [
+"wie logge ich mich aus",
+"wo kann ich mich abmelden",
+"abmelden",
+"ausloggen",
+"logout",
+"wie melde ich mich ab",
+"wie komme ich aus meinem account raus",
+"wo ist der logout knopf",
+"gibt es einen abmelde knopf",
+"ist alles gespeichert wenn ich das spiel schließe"
+]
+},
+{
+"f": "Gibt es geheime Belohnungen?",
+"k": "geheime belohnung belohnungen geheim überraschung jeden tag spielen lohnt sich warum täglich",
+"a": "Oh ja! Wer viele Tage am Stück vorbeischaut, bekommt Sachen, die es nirgends zu kaufen gibt. Die erste wartet an Tag 8, die nächste an Tag 15. Mehr verrate ich nicht! 🤫🎁",
+"z": [
+"konto"
 ]
 },
 {
@@ -10696,11 +10716,6 @@
 "s": [
 "warum ist ein artikel ausverkauft"
 ]
-},
-{
-"f": "Wie melde ich mich ab?",
-"k": "abmelden ausloggen logout melde ab",
-"a": "Einen Abmelde-Knopf gibts nicht, du kannst die Seite einfach schließen. Dein Stand ist mit deiner PIN geschützt! 🔐"
 },
 {
 "f": "Wann muss ich ausziehen?",
