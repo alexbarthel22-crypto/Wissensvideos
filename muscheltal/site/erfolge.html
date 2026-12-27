@@ -500,5 +500,10 @@ const qAuf=()=>{if(QW){window.open(QW==='ig'?QIG:QTT,'_blank','noopener');return
  o.innerHTML='<div style="box-sizing:border-box;width:100%;max-width:300px;background:#fff4e0;border:4px solid #2a1b12;border-radius:24px;padding:20px;text-align:center;color:#2a1b12;font-family:inherit"><b style="font-size:21px">Wo bist du unterwegs?</b><a data-q="1" target="_blank" rel="noopener" href="'+QTT+'" style="'+b+'background:#1d1d26">TikTok</a><a data-q="1" target="_blank" rel="noopener" href="'+QIG+'" style="'+b+'background:linear-gradient(90deg,#f0803c,#d62f7a,#8a3ab9)">Instagram</a><button type="button" style="margin-top:16px;border:0;background:none;color:#7a5a45;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer">Zurück</button></div>';
  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('a,button'))setTimeout(()=>o.remove(),0);e.stopPropagation();});document.body.appendChild(o);};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.dataset.q||QW==='tt')return;if(a.getAttribute('href').replace(/\/$/,'')!==QTT)return;e.preventDefault();qAuf();});
+
+/* 27.12. (Alex): Bilder lassen sich nicht durch langes Drücken anheben, ziehen oder speichern (iPhone hebt sonst Sticker und Emojis heraus) – gilt auf allen Seiten */
+(()=>{const st=document.createElement('style');st.textContent='html,body{-webkit-touch-callout:none}img,svg,canvas,a{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}img,svg{-webkit-user-select:none;user-select:none}a img,button img,[role=button] img,.stk img{pointer-events:none}';(document.head||document.documentElement).appendChild(st);
+document.addEventListener('dragstart',e=>e.preventDefault(),true);
+document.addEventListener('contextmenu',e=>{const t=e.target;if(t&&t.closest&&t.closest('img,svg,canvas,.stk,a:has(img),button'))e.preventDefault();},true);})();
 qSeite(document.body);window.qT=qT;})();</script></body>
 </html>

@@ -26,6 +26,11 @@ const qAuf=()=>{if(QW){window.open(QW==='ig'?QIG:QTT,'_blank','noopener');return
  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('a,button'))setTimeout(()=>o.remove(),0);e.stopPropagation();});document.body.appendChild(o);};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.dataset.q||QW==='tt')return;if(a.getAttribute('href').replace(/\/$/,'')!==QTT)return;e.preventDefault();qAuf();});
 
+/* 27.12. (Alex): Bilder lassen sich nicht durch langes Drücken anheben, ziehen oder speichern (iPhone hebt sonst Sticker und Emojis heraus) – gilt auf allen Seiten */
+(()=>{const st=document.createElement('style');st.textContent='html,body{-webkit-touch-callout:none}img,svg,canvas,a{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}img,svg{-webkit-user-select:none;user-select:none}a img,button img,[role=button] img,.stk img{pointer-events:none}';(document.head||document.documentElement).appendChild(st);
+document.addEventListener('dragstart',e=>e.preventDefault(),true);
+document.addEventListener('contextmenu',e=>{const t=e.target;if(t&&t.closest&&t.closest('img,svg,canvas,.stk,a:has(img),button'))e.preventDefault();},true);})();
+
 const ACC=I.account, ACCURL='https://www.tiktok.com/'+ACC, /* geteilte Texte und Bilder nennen immer beides: der Freund kann woanders unterwegs sein */ACCTXT=ACC+' auf\u00a0TikTok oder Instagram', FONT=getComputedStyle(document.body).fontFamily;
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TAU=Math.PI*2, S=20, BINS=90;
