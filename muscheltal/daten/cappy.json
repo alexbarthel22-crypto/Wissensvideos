@@ -42,6 +42,9 @@
 "f": "Kostet das Spiel etwas?",
 "k": "kosten kostenlos gratis geld bezahlen echtgeld umsonst abo",
 "a": "Nein, komplett kostenlos! 🤍 Echtgeld ist freiwillig und bringt keine Plätze in der Rangliste. Unter 18? Erst die Eltern fragen!",
+"z": [
+"eltern"
+],
 "s": [
 "kann ich auch ohne geld spielen",
 "kostet das echtes geld",
@@ -98,7 +101,10 @@
 {
 "f": "Ich habe meine PIN vergessen",
 "k": "pin vergessen passwort zurücksetzen neue verloren weiss",
-"a": "Kein Problem, passiert jedem! 🤍 Schreib @muscheltal auf TikTok, dann bekommst du einen Code für eine neue PIN. Taler und Erfolge bleiben."
+"a": "Kein Problem, passiert jedem! 🤍 Schreib @muscheltal auf TikTok, dann bekommst du einen Code für eine neue PIN. Taler und Erfolge bleiben.",
+"z": [
+"tt"
+]
 },
 {
 "f": "Meine PIN wird nicht angenommen",
@@ -111,7 +117,10 @@
 {
 "f": "Was ist eine gute PIN?",
 "k": "gute sichere pin sicher ausdenken",
-"a": "Super, dass du dran denkst! Nimm 4 Ziffern, die keiner errät, also lieber nicht 1234 oder deinen Geburtstag. 🔐"
+"a": "Super, dass du dran denkst! Nimm 4 Ziffern, die keiner errät, also lieber nicht 1234 oder deinen Geburtstag. 🔐",
+"z": [
+"pin"
+]
 },
 {
 "f": "Jemand kennt meine PIN",
@@ -140,7 +149,10 @@
 {
 "f": "Bleibe ich angemeldet?",
 "k": "bleibe angemeldet schliessen tab speichern gespeichert speichert morgen automatisch",
-"a": "Ja, dein Browser merkt sich dich. Falls du doch mal abgemeldet bist, gibst du einfach Name und PIN ein, und alles ist wieder da. 🤍"
+"a": "Ja, dein Browser merkt sich dich. Falls du doch mal abgemeldet bist, gibst du einfach Name und PIN ein, und alles ist wieder da. 🤍",
+"z": [
+"pin"
+]
 },
 {
 "f": "Gibt es eine App?",
@@ -161,6 +173,9 @@
 "f": "Brauche ich TikTok?",
 "k": "brauche tiktok ohne account instagram snapchat",
 "a": "Nicht unbedingt! Für eine eigene Hütte folgst du @muscheltal auf TikTok oder Instagram, eins von beiden reicht. Gucken geht auch so.",
+"z": [
+"tt"
+],
 "s": [
 "kann ich auch auf instagram folgen",
 "muss ich auf beiden folgen",
@@ -174,12 +189,18 @@
 {
 "f": "Wie alt muss ich sein?",
 "k": "alt alter jahre erlaubt kinder ab",
-"a": "TikTok und Instagram sind ab 13. Und bevor du echtes Geld ausgibst: erst die Eltern fragen, wenn du unter 18 bist."
+"a": "TikTok und Instagram sind ab 13. Und bevor du echtes Geld ausgibst: erst die Eltern fragen, wenn du unter 18 bist.",
+"z": [
+"eltern"
+]
 },
 {
 "f": "Kann ich zwei Hütten haben?",
 "k": "zwei zweite mehrere hütten accounts doppelt",
-"a": "Eine Hütte pro Person, damit für alle Platz ist. Dafür kannst du deine richtig schön machen! 🏠"
+"a": "Eine Hütte pro Person, damit für alle Platz ist. Dafür kannst du deine richtig schön machen! 🏠",
+"z": [
+"shop"
+]
 },
 {
 "f": "Wie laufe ich herum?",
@@ -221,6 +242,9 @@
 "f": "Wie finde ich einen Ort?",
 "k": "navi navigation kompass wohin karte route linie ort verlaufen",
 "a": "Navi-Knopf rechts (blauer Pfeil), Ort suchen, Linie folgen. Oder frag mich: „Wo ist …?“",
+"z": [
+"navi"
+],
 "s": [
 "wo war das navi",
 "wo war nochmal das navi",
@@ -231,6 +255,9 @@
 "f": "Wie fahre ich mit dem E-Roller?",
 "k": "e-roller roller scooter fahren losfahren aufsteigen absteigen benutzen",
 "a": "Beim Erkunden unten links auf „E-Roller“ tippen, dann wie beim Laufen Finger halten. Nochmal tippen und du gehst wieder zu Fuß. 🛴",
+"z": [
+"inv"
+],
 "s": [
 "wie fahr ich mit dem e-roller los",
 "wie steige ich auf den e-roller",
@@ -242,6 +269,9 @@
 "f": "Was machen die Knöpfe beim Erkunden?",
 "k": "knöpfe knopf buttons button erklärung erklärungen hinweise nochmal symbole tutorial",
 "a": "🪪 Muschelpass: hier shoppst du\n📋 Aufgaben: deine 3 für heute\n🧭 Blauer Pfeil: Navi, führt dich überall hin\n🦫 Ich: frag alles!\n🛴 E-Roller: losfahren\n🗺️ Beenden: zurück zur Karte",
+"z": [
+"navi"
+],
 "s": [
 "erklär mir nochmal die knöpfe",
 "was macht welcher knopf",
@@ -280,6 +310,9 @@
 "f": "Wie finde ich einen Freund?",
 "k": "freund freundin hütte jemanden suchen person username spieler",
 "a": "Such oben auf der Karte den Namen. Beim Erkunden kennt das Navi auch Hütten.",
+"z": [
+"navi"
+],
 "s": [
 "wie finde ich meine freunde",
 "wo wohnt mein freund"
@@ -347,7 +380,10 @@
 {
 "f": "Kann ich Taler auszahlen?",
 "k": "auszahlen echtes geld umwandeln euro paypal verkaufen auszahlung",
-"a": "Das geht leider nicht, Muschel-Taler gelten nur auf der Insel. Dafür gibts hier viel Schönes zum Ausgeben! 🤍"
+"a": "Das geht leider nicht, Muschel-Taler gelten nur auf der Insel. Dafür gibts hier viel Schönes zum Ausgeben! 🤍",
+"z": [
+"shop"
+]
 },
 {
 "f": "Kann ich Muschel-Taler kaufen?",
@@ -365,7 +401,11 @@
 {
 "f": "Bekomme ich mein Geld zurück?",
 "k": "geld zurück erstattung rückgabe widerruf versehentlich gekauft storno",
-"a": "Schreib uns auf TikTok an @muscheltal oder per Mail, die Adresse steht im Impressum. Wir schauen uns das an."
+"a": "Schreib uns auf TikTok an @muscheltal oder per Mail, die Adresse steht im Impressum. Wir schauen uns das an.",
+"z": [
+"tt",
+"impressum"
+]
 },
 {
 "f": "Meine Zahlung ist nicht angekommen",
@@ -444,7 +484,10 @@
 {
 "f": "Wann gibt es neue Aufgaben?",
 "k": "neue aufgaben wann zurückgesetzt reset uhrzeit mitternacht",
-"a": "Jede Nacht um 0 Uhr. Ja, du solltest da schlafen. 😴"
+"a": "Jede Nacht um 0 Uhr. Ja, du solltest da schlafen. 😴",
+"z": [
+"aufg"
+]
 },
 {
 "f": "Meine Aufgabe geht nicht",
@@ -589,7 +632,11 @@
 {
 "f": "Was sind Nebel- und Vollmond-Fische?",
 "k": "nebelfisch vollmondfisch nebel vollmond sturm fische wetterfische",
-"a": "Diven. Die kommen nur bei ihrem Wetter: Nebel, Sturm oder nachts bei Vollmond."
+"a": "Diven. Die kommen nur bei ihrem Wetter: Nebel, Sturm oder nachts bei Vollmond.",
+"z": [
+"wetter",
+"nav:angeln"
+]
 },
 {
 "f": "Was ist die Reuse?",
@@ -614,7 +661,10 @@
 {
 "f": "Kann ich Fische essen oder verkaufen?",
 "k": "fische essen verkaufen kochen grillen",
-"a": "Nee, die sind fürs Album. Bitte nicht dem Otter erzählen."
+"a": "Nee, die sind fürs Album. Bitte nicht dem Otter erzählen.",
+"z": [
+"konto"
+]
 },
 {
 "f": "Wie backe ich etwas?",
@@ -702,7 +752,10 @@
 {
 "f": "Welche Inseln gibt es?",
 "k": "inseln insel welche orte haupt sunken weltenbaum hauptinsel übersicht",
-"a": "🏝️ Haupt-Insel\n🥥 Kokos-Küste\n🫧 Sunken Pearl\n🌳 Weltenbaum-Insel{W}\nAlle mit der Fähre erreichbar."
+"a": "🏝️ Haupt-Insel\n🥥 Kokos-Küste\n🫧 Sunken Pearl\n🌳 Weltenbaum-Insel{W}\nAlle mit der Fähre erreichbar.",
+"z": [
+"nav:steg_haupt"
+]
 },
 {
 "f": "Wann öffnen die neuen Inseln?",
@@ -716,6 +769,9 @@
 "f": "Kann ich auf die Haupt-Insel ziehen?",
 "k": "umziehen umzug andere insel hauptinsel wechseln wohnung ziehen",
 "a": "Selbst umziehen geht nicht. Wird drüben was frei, rückt jemand nach. Wohnungsmarkt halt.",
+"z": [
+"nav:steg_haupt"
+],
 "s": [
 "wie komme ich auf die haupt insel wohnen",
 "ich will auf der haupt insel wohnen"
@@ -971,7 +1027,10 @@
 {
 "f": "Muss ich mein Haustier füttern?",
 "k": "haustier füttern futter hunger stirbt sterben pflegen",
-"a": "Nein, das ist voll pflegeleicht. Verhungern kann hier niemand."
+"a": "Nein, das ist voll pflegeleicht. Verhungern kann hier niemand.",
+"z": [
+"nav:tierheim"
+]
 },
 {
 "f": "Welche Läden gibt es?",
@@ -1039,7 +1098,10 @@
 {
 "f": "Haben die Läden zu?",
 "k": "offen öffnungszeiten geöffnet geschlossen zu wann laden sonntag",
-"a": "Nein, unsere Läden haben nie zu. Du kannst Tag und Nacht einkaufen, ganz wann du magst! 🛍️"
+"a": "Nein, unsere Läden haben nie zu. Du kannst Tag und Nacht einkaufen, ganz wann du magst! 🛍️",
+"z": [
+"nav:markt"
+]
 },
 {
 "f": "Wofür ist die Schaufel?",
@@ -1165,6 +1227,9 @@
 "f": "Wie werden wir Nachbarn?",
 "k": "nachbar nachbarn nebeneinander wohnen wohnt neben freund freundin weit nachbarschaft",
 "a": "Freunde unter einem @muscheltal-Video markieren und „Nachbarn“ dazuschreiben. Ist Platz, wohnt ihr nebeneinander.",
+"z": [
+"tt"
+],
 "s": [
 "wie bekomme ich nachbarn"
 ]
@@ -1173,6 +1238,9 @@
 "f": "Wie schenke ich jemandem Taler?",
 "k": "schenken verschenken taler geschenk geben senden schicken überweisen",
 "a": "Muschelpass der Person öffnen, „Muschel-Taler schenken“. Einmal am Tag an eine Person: 1, 5 oder 10. Für die Rangliste zählt es nicht. Richtig lieb von dir! 🤍",
+"z": [
+"nachbar"
+],
 "s": [
 "kann ich taler an freunde schicken",
 "kann ich taler verschicken",
@@ -1191,17 +1259,26 @@
 {
 "f": "Wie sehe ich, wer bei mir war?",
 "k": "wer geklopft besucht besuch meiner angeklopft",
-"a": "Beim nächsten Besuch sagt dir das Spiel, wer angeklopft hat."
+"a": "Beim nächsten Besuch sagt dir das Spiel, wer angeklopft hat.",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Wie like ich jemanden?",
 "k": "like liken herz likes muschelpass",
-"a": "Muschelpass öffnen und aufs Herz tippen. Da freut sich bestimmt jemand! 🤍 Nochmal tippen nimmt es zurück."
+"a": "Muschelpass öffnen und aufs Herz tippen. Da freut sich bestimmt jemand! 🤍 Nochmal tippen nimmt es zurück.",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Was ist das Paket vor meiner Hütte?",
 "k": "paket geschenk tagesgeschenk päckchen countdown willkommenspaket gross",
-"a": "Jeden Tag 1 Taler zum Schnappen! 🎁 Neu hier oder 2 Tage weg? Dann steht zuerst das große da: 4 Taler + 3 Freifahrten. Das tägliche kommt am Tag danach."
+"a": "Jeden Tag 1 Taler zum Schnappen! 🎁 Neu hier oder 2 Tage weg? Dann steht zuerst das große da: 4 Taler + 3 Freifahrten. Das tägliche kommt am Tag danach.",
+"z": [
+"hut"
+]
 },
 {
 "f": "Was ist der Muschelpass?",
@@ -1242,7 +1319,10 @@
 {
 "f": "Was bedeutet das NEU-Schild?",
 "k": "neu schild neuer bewohner hütte 48",
-"a": "Da ist jemand frisch eingezogen (erste 48 Stunden). Klopf an, sei nett!"
+"a": "Da ist jemand frisch eingezogen (erste 48 Stunden). Klopf an, sei nett!",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Wie bekomme ich Sticker?",
@@ -1260,6 +1340,9 @@
 "f": "Mein Sticker kommt nicht",
 "k": "sticker kommt bekomme keinen fehlt gelände",
 "a": "Lauf am besten direkt auf das Gelände, nur dran vorbei reicht leider nicht. Klappt es dann immer noch nicht, lade die Seite einmal neu. 🧩",
+"z": [
+"konto"
+],
 "s": [
 "mein sticker ist weg"
 ]
@@ -1268,6 +1351,9 @@
 "f": "Welche Events gibt es?",
 "k": "events event termine wann woche veranstaltung programm kalender los heute uhrzeit",
 "a": "Di 19–20: Quizabend\nMi 6–12: Wochenmarkt\nDo 18–21: Sunset-Party\nFr 20–20:30: Feuerwerk\nFr 22–2: Club-Nacht\nFr + Sa 20:30–22:30: Kino\nSa 7–8: Beach-Yoga\nSa 10–18: Flohmarkt\nSo 10–11:30: Pilates\nSo 14–17: Turnier\nSo 16–19: Konzert",
+"z": [
+"jetzt"
+],
 "s": [
 "welche events gibt es diese woche",
 "wochenplan",
@@ -1369,6 +1455,9 @@
 "f": "Was sind die Tafeln vor den Gebäuden?",
 "k": "tafel tafeln holztafel ideentafel glühbirne idee gebäude schild gewünscht",
 "a": "Das sind unsere Ideen-Tafeln! 💡 Dort steht, wer sich das Gebäude gewünscht hat. Tipp 5 verschiedene an, dann gehört dir der Erfolg „Ideen-Scout“.\nDu hast auch eine Idee? Schreib sie in die Kommentare auf TikTok oder Instagram, vielleicht steht dort bald dein Name.",
+"z": [
+"bau"
+],
 "s": [
 "was ist die kleine tafel vor dem laden",
 "was bedeutet idee von",
@@ -1381,6 +1470,9 @@
 "f": "Wer hat sich die Gebäude gewünscht?",
 "k": "wer hat gewünscht gebäude wunsch idee erfunden ausgedacht",
 "a": "Viele Gebäude kommen von euch!\nSteht davor eine kleine Holztafel mit Glühbirne, liest du dort, wessen Idee es war. 💡",
+"z": [
+"bau"
+],
 "s": [
 "wer hat sich das gewünscht",
 "von wem ist die idee",
@@ -1401,7 +1493,10 @@
 {
 "f": "Was bringen mir Events?",
 "k": "events bringen lohnt warum hingehen belohnung",
-"a": "Eigene Sticker, Erfolge und Angeberrechte. Einfach vorbeilaufen."
+"a": "Eigene Sticker, Erfolge und Angeberrechte. Einfach vorbeilaufen.",
+"z": [
+"jetzt"
+]
 },
 {
 "f": "Was sind Natur-Events?",
@@ -1438,12 +1533,19 @@
 {
 "f": "Was machen Sternschnuppen?",
 "k": "sternschnuppe sternschnuppen los rubbeln nacht",
-"a": "In 1–2 Nächten pro Woche zwischen 19 und 6 Uhr: antippen, Los freirubbeln, 1 oder 2 Taler einsacken. Bis zu 2-mal pro Nacht. 🌠"
+"a": "In 1–2 Nächten pro Woche zwischen 19 und 6 Uhr: antippen, Los freirubbeln, 1 oder 2 Taler einsacken. Bis zu 2-mal pro Nacht. 🌠",
+"z": [
+"jetzt",
+"wetter"
+]
 },
 {
 "f": "Was passiert bei Vollmond?",
 "k": "vollmond mond mondmuscheln mondmuschel nacht",
-"a": "5 Mondmuscheln leuchten am Strand der Haupt-Insel und besondere Fische beißen. Uhuuu!"
+"a": "5 Mondmuscheln leuchten am Strand der Haupt-Insel und besondere Fische beißen. Uhuuu!",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Was passiert bei Regen?",
@@ -1457,6 +1559,9 @@
 "f": "Was passiert bei Sturm oder Gewitter?",
 "k": "sturm gewitter blitz wind treibgut",
 "a": "Treibgut am Strand und besondere Fische. Ich bleib solange im Whirlpool.",
+"z": [
+"wetter"
+],
 "s": [
 "was gibt es bei sturm"
 ]
@@ -1464,12 +1569,18 @@
 {
 "f": "Wie wird das Wetter?",
 "k": "wetter sonne schnee nebel himmel vorhersage wetter regnet morgen",
-"a": "Tipp oben rechts auf LIVE, dort findest du die Vorhersage. So weißt du auch, wann sich Regen-Fische lohnen! 🌦️"
+"a": "Tipp oben rechts auf LIVE, dort findest du die Vorhersage. So weißt du auch, wann sich Regen-Fische lohnen! 🌦️",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Warum ist es dunkel?",
 "k": "dunkel nacht nachts hell tag sonne",
 "a": "Weil hier echte Uhrzeit gilt. Bei dir Nacht = hier Nacht. Geh schlafen. 😴",
+"z": [
+"wetter"
+],
 "s": [
 "warum ist nacht",
 "wann wird es wieder hell",
@@ -1533,6 +1644,9 @@
 "f": "Warum habe ich meinen Job verloren?",
 "k": "job verloren weg inaktiv gefeuert entlassen kündigung",
 "a": "Das passiert, wenn man 2 Wochen nicht eingeloggt war oder uns nicht mehr folgt. Du kannst dich aber jederzeit wieder bewerben! 💼",
+"z": [
+"berufe"
+],
 "s": [
 "mein job ist weg"
 ]
@@ -1541,6 +1655,9 @@
 "f": "Wie werde ich Bürgermeister?",
 "k": "bürgermeister bürgermeisterin wahl gewählt amt auslosung los lostopf",
 "a": "Das entscheidet das Los! 🎖️ Mit im Lostopf bist du, wenn du in den letzten 7 Tagen mindestens einmal eingeloggt warst.",
+"z": [
+"berufe"
+],
 "s": [
 "kann ich mich als bürgermeister bewerben",
 "ich will bürgermeister werden"
@@ -1549,7 +1666,10 @@
 {
 "f": "Kann ich mitbestimmen?",
 "k": "mitbestimmen abstimmung abstimmen gesetz gesetze regeln entscheiden",
-"a": "Safe! Es gibt Abstimmungen unter den Videos, und Gesetze kannst du in die Kommentare schreiben."
+"a": "Safe! Es gibt Abstimmungen unter den Videos, und Gesetze kannst du in die Kommentare schreiben.",
+"z": [
+"tt"
+]
 },
 {
 "f": "Ich habe eine Idee fürs Spiel",
@@ -1599,6 +1719,9 @@
 "f": "Was passiert, wenn ich entfolge?",
 "k": "entfolgen entfolge ausziehen auszug verlieren unfollow",
 "a": "Dann ziehst du aus. Hütte weg, Job weg, Capybara traurig. 🥺",
+"z": [
+"tt"
+],
 "s": [
 "was ist wenn ich entfolge und wieder folge",
 "verliere ich alles wenn ich entfolge"
@@ -1631,12 +1754,18 @@
 {
 "f": "Ich habe einen Fehler gefunden",
 "k": "fehler bug kaputt geht funktioniert absturz problem komisch glitch",
-"a": "Erst Seite neu laden. Noch da? Screenshot an @muscheltal auf TikTok. Du Held!"
+"a": "Erst Seite neu laden. Noch da? Screenshot an @muscheltal auf TikTok. Du Held!",
+"z": [
+"tt"
+]
 },
 {
 "f": "Wie bekomme ich Hilfe?",
 "k": "kontakt support kontaktieren erreichen mail betreiber admin melden",
 "a": "Frag mich! Oder schreib @muscheltal auf TikTok, da sitzt ein echter Mensch.",
+"z": [
+"tt"
+],
 "s": [
 "ich brauche hilfe",
 "hilf mir"
@@ -1658,6 +1787,9 @@
 "f": "Was passiert mit meinen Daten?",
 "k": "daten datenschutz privat sicher öffentlich gespeichert sieht",
 "a": "Dein Name von TikTok oder Instagram steht öffentlich auf der Karte. Alles Genaue findest du ganz unten auf der Startseite unter „Datenschutz“.",
+"z": [
+"datenschutz"
+],
 "s": [
 "klaut ihr meine daten",
 "was speichert ihr"
@@ -1680,6 +1812,9 @@
 "f": "Mein TikTok-Name hat sich geändert",
 "k": "umbenannt umbenennen name geändert neuer tiktok namen ändern",
 "a": "Schreib @muscheltal alten + neuen Namen, dann schauen wir uns das an.",
+"z": [
+"tt"
+],
 "s": [
 "ich will meinen namen wechseln",
 "ich will meinen namen ändern",
@@ -1730,12 +1865,18 @@
 {
 "f": "Wo ist die LIVE-Insel?",
 "k": "live liveinsel stream livestream",
-"a": "Die gibts nur im TikTok-LIVE von @muscheltal. Hier hab ich sie auch nicht gefunden."
+"a": "Die gibts nur im TikTok-LIVE von @muscheltal. Hier hab ich sie auch nicht gefunden.",
+"z": [
+"tt"
+]
 },
 {
 "f": "Wann ist das nächste LIVE?",
 "k": "live wann nächste stream uhrzeit",
 "a": "Den Termin kenn ich leider nicht. Folge @muscheltal und schalte die Glocke an, dann verpasst du nichts. 🔔",
+"z": [
+"tt"
+],
 "s": [
 "wann geht ihr live",
 "seid ihr heute live",
@@ -1745,12 +1886,19 @@
 {
 "f": "Wie komme ich ins Video?",
 "k": "video vorkommen tiktok berühmt erwähnt markiert",
-"a": "Kommentieren, mitmachen, auffallen. Bewohner tauchen da öfter mal auf."
+"a": "Kommentieren, mitmachen, auffallen. Bewohner tauchen da öfter mal auf.",
+"z": [
+"tt"
+]
 },
 {
 "f": "Wie gewinne ich eine Villa?",
 "k": "villa gewinnen gewinnspiel verlosung verlost preis",
-"a": "Bei @muscheltal wird immer wieder was verlost. Videos gucken und mitmachen!"
+"a": "Bei @muscheltal wird immer wieder was verlost. Videos gucken und mitmachen!",
+"z": [
+"nav:villa",
+"tt"
+]
 },
 {
 "f": "Wie bekomme ich etwas auf mein Dach?",
@@ -1787,6 +1935,9 @@
 "f": "Wie viele Leute wohnen hier?",
 "k": "viele leute einwohner bewohner wohnen spieler anzahl",
 "a": "Schau auf die Startseite, da steht die Zahl. Zu viele für einen Whirlpool.",
+"z": [
+"bewohner"
+],
 "s": [
 "wie viele leute spielen das",
 "wie viele spieler gibt es"
@@ -1935,6 +2086,9 @@
 "f": "Kann ich Screenshots machen?",
 "k": "screenshot screenshots foto bild aufnehmen selfie",
 "a": "Klar, ganz normal mit deinem Handy. Markier @muscheltal, wenn du es postest!",
+"z": [
+"tt"
+],
 "s": [
 "kann ich fotos machen"
 ]
@@ -1952,7 +2106,10 @@
 {
 "f": "Kann ich gebannt werden?",
 "k": "gebannt ban bann sperren rausgeworfen rauswurf strafe",
-"a": "Bleib einfach fair und nett, dann passiert nichts. Und nett bist du ja schon! 😊"
+"a": "Bleib einfach fair und nett, dann passiert nichts. Und nett bist du ja schon! 😊",
+"z": [
+"regeln"
+]
 },
 {
 "f": "Kann ich hier jemanden kennenlernen?",
@@ -1975,6 +2132,9 @@
 "f": "Was sollen meine Eltern wissen?",
 "k": "eltern info infos sicher sicherheit mutter vater wissen zeigen",
 "a": "Zeig ihnen unten auf der Startseite „Für Eltern“. Da steht alles: kostenlos, kein Chat, kaum Daten. 🤍",
+"z": [
+"eltern"
+],
 "s": [
 "ist das spiel für kinder",
 "ist das für kinder geeignet"
@@ -1983,7 +2143,10 @@
 {
 "f": "Muss ich meine Eltern fragen?",
 "k": "eltern mama papa fragen erlauben taschengeld",
-"a": "Vor jedem Kauf mit echtem Geld: ja, wenn du unter 18 bist. Spielen selbst kostet nichts."
+"a": "Vor jedem Kauf mit echtem Geld: ja, wenn du unter 18 bist. Spielen selbst kostet nichts.",
+"z": [
+"eltern"
+]
 },
 {
 "f": "Hilf mir beim Rätsel",
@@ -2000,7 +2163,10 @@
 {
 "f": "Wo sind die Mondmuscheln?",
 "k": "mondmuscheln mondmuschel wo liegen finden fünf",
-"a": "Bei Vollmond am Strand der Haupt-Insel. Suchen musst du sie selbst. 🌕"
+"a": "Bei Vollmond am Strand der Haupt-Insel. Suchen musst du sie selbst. 🌕",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Wie komme ich an ein Geheimnis?",
@@ -2074,7 +2240,10 @@
 {
 "f": "Wird das Spiel zurückgesetzt?",
 "k": "zurückgesetzt reset saison löschen gelöscht neustart alles",
-"a": "Davon weiß ich nichts, mach dir keine Sorgen. Deine Taler, Erfolge und Sachen sind alle sicher gespeichert. 🤍"
+"a": "Davon weiß ich nichts, mach dir keine Sorgen. Deine Taler, Erfolge und Sachen sind alle sicher gespeichert. 🤍",
+"z": [
+"konto"
+]
 },
 {
 "f": "Kann ich offline spielen?",
@@ -2099,7 +2268,10 @@
 {
 "f": "Kann ich meine PIN ändern?",
 "k": "pin ändern wechseln neue andere",
-"a": "Schreib @muscheltal auf TikTok, dann kannst du eine neue setzen."
+"a": "Schreib @muscheltal auf TikTok, dann kannst du eine neue setzen.",
+"z": [
+"tt"
+]
 },
 {
 "f": "Kann ich mit meinem Bruder am selben Handy spielen?",
@@ -2113,6 +2285,9 @@
 "f": "Ist das Spiel sicher?",
 "k": "sicher virus gefährlich betrug fake abzocke seriös scam",
 "a": "Jap. Kostenlos, ohne Download, und dein Passwort von TikTok oder Instagram wollen wir nie wissen.",
+"z": [
+"eltern"
+],
 "s": [
 "ist das gefährlich",
 "ist das betrug",
@@ -2125,7 +2300,10 @@
 {
 "f": "Braucht ihr mein TikTok-Passwort?",
 "k": "tiktok passwort brauchen eingeben geben",
-"a": "Niemals! Nur deinen Namen und eine ausgedachte PIN. Dein Passwort gehört nur dir."
+"a": "Niemals! Nur deinen Namen und eine ausgedachte PIN. Dein Passwort gehört nur dir.",
+"z": [
+"datenschutz"
+]
 },
 {
 "f": "Jemand will meine PIN wissen",
@@ -2137,6 +2315,9 @@
 "f": "Sehen andere meine Fragen?",
 "k": "sehen andere fragen liest mit gespeichert gespräch",
 "a": "Nein, andere Spieler sehen sie nie. 🤝 Nur wenn ich nicht weiterhelfen kann oder du einen Fehler meldest, geht die Frage ohne deinen Namen ans Team, damit ich dazulerne.",
+"z": [
+"datenschutz"
+],
 "s": [
 "speichert ihr meine nachrichten",
 "liest jemand mit"
@@ -2168,12 +2349,18 @@
 {
 "f": "Kann ich jemanden blockieren?",
 "k": "blockieren blocken stumm jemanden",
-"a": "Im Spiel gibts keinen Chat, da kann dir niemand schreiben. Nervt dich jemand auf TikTok, blockier die Person dort. 🤍"
+"a": "Im Spiel gibts keinen Chat, da kann dir niemand schreiben. Nervt dich jemand auf TikTok, blockier die Person dort. 🤍",
+"z": [
+"eltern"
+]
 },
 {
 "f": "Kann mich jemand beklauen?",
 "k": "beklauen klauen stehlen ausrauben diebe wegnehmen",
-"a": "Nein, deine Taler sind sicher. Nur die Möwe schnappt sich mal einen, und den holst du dir zurück! 🐦"
+"a": "Nein, deine Taler sind sicher. Nur die Möwe schnappt sich mal einen, und den holst du dir zurück! 🐦",
+"z": [
+"jetzt"
+]
 },
 {
 "f": "Kann ich sterben?",
@@ -2193,7 +2380,10 @@
 {
 "f": "Kann ich in meine Hütte rein?",
 "k": "hütte rein drinnen innen betreten eintreten tür einrichten",
-"a": "Jap! Hütte antippen, dann „Hütte betreten“. Schön gemütlich."
+"a": "Jap! Hütte antippen, dann „Hütte betreten“. Schön gemütlich.",
+"z": [
+"hut"
+]
 },
 {
 "f": "Kann ich jemand anderes Hütte besuchen?",
@@ -2215,12 +2405,18 @@
 {
 "f": "Warum wohne ich auf Kokos-Küste?",
 "k": "warum wohne kokos insel hauptinsel andere verteilt",
-"a": "Die Haupt-Insel ist voll. Sei froh, hier sind die Palmen und die Partys. 🌴"
+"a": "Die Haupt-Insel ist voll. Sei froh, hier sind die Palmen und die Partys. 🌴",
+"z": [
+"nav:cocobay"
+]
 },
 {
 "f": "Welche Insel ist die beste?",
 "k": "beste insel schönste lieblingsinsel welche",
-"a": "Kokos-Küste. Palmen, Party, Friseur. Ich hab gesprochen."
+"a": "Kokos-Küste. Palmen, Party, Friseur. Ich hab gesprochen.",
+"z": [
+"nav:cocobay"
+]
 },
 {
 "f": "Was ist auf Kokos-Küste?",
@@ -2461,6 +2657,10 @@
 "f": "Kann ich ein Item verschenken?",
 "k": "item verschenken kleidung schenken tauschen handeln trade",
 "a": "Gegenstände leider nicht. Aber mit Muschel-Talern oder selbst gebackenem Gebäck kannst du jemandem eine echte Freude machen! 🎁",
+"z": [
+"nav:backen",
+"nachbar"
+],
 "s": [
 "kann ich tiere verschenken",
 "kann ich klamotten verschenken"
@@ -2544,7 +2744,10 @@
 {
 "f": "Wo finde ich euch auf TikTok?",
 "k": "tiktok kanal seite folgen profil account",
-"a": "Unser Account heißt @muscheltal. Folg uns gern und mach die Glocke an, dann verpasst du kein Video und kein LIVE! 🤍"
+"a": "Unser Account heißt @muscheltal. Folg uns gern und mach die Glocke an, dann verpasst du kein Video und kein LIVE! 🤍",
+"z": [
+"tt"
+]
 },
 {
 "f": "Welchen Namen hat die Insel?",
@@ -2582,6 +2785,9 @@
 "f": "Wo wohnst du?",
 "k": "wohnst du cappy zuhause lebst",
 "a": "Da, wo das Wasser warm ist. Am liebsten im Kokos-Bad! 🛁",
+"z": [
+"nav:kokosbad"
+],
 "o": 1,
 "n": 1
 },
@@ -2614,6 +2820,9 @@
 "f": "Kannst du meine Hausaufgaben machen?",
 "k": "hausaufgaben mathe schule lernen referat aufsatz",
 "a": "Da drück ich dir die Daumen, du schaffst das! 📚 Danach warten hier deine 3 Aufgaben, die sind leichter. 😄",
+"z": [
+"aufg"
+],
 "o": 1,
 "n": 1
 },
@@ -3205,7 +3414,11 @@
 {
 "f": "Kann ich einen eigenen Laden haben?",
 "k": "eigener laden geschäft eröffnen café besitzen",
-"a": "Schreib deine Idee unter ein Video von @muscheltal. Wer weiß, vielleicht wird gebaut! 🏗️"
+"a": "Schreib deine Idee unter ein Video von @muscheltal. Wer weiß, vielleicht wird gebaut! 🏗️",
+"z": [
+"tt",
+"bau"
+]
 },
 {
 "f": "Muss ich arbeiten?",
@@ -3469,6 +3682,7 @@
 "k": "regen fische wetterfische fangen",
 "a": "Wenn es regnet, logisch. Dann beißen sie sogar 3-mal öfter. ☔",
 "z": [
+"wetter",
 "nav:angeln"
 ]
 },
@@ -3569,6 +3783,9 @@
 "f": "Ich hänge auf einer Insel fest",
 "k": "hänge fest insel gestrandet zurück heim keine taler fähre",
 "a": "Keine Panik: Die Fahrt zu deiner Heimat-Insel ist immer kostenlos. ⛴️",
+"z": [
+"navi"
+],
 "s": [
 "ich komm nicht mehr zurück",
 "ich komme nicht mehr weg",
@@ -3581,12 +3798,18 @@
 {
 "f": "Wie öffne ich das Paket?",
 "k": "paket öffnen hütte geschenk tippen",
-"a": "Zu deiner Hütte laufen und das Paket antippen. Auspacken macht eh am meisten Spaß. 📦"
+"a": "Zu deiner Hütte laufen und das Paket antippen. Auspacken macht eh am meisten Spaß. 📦",
+"z": [
+"hut"
+]
 },
 {
 "f": "Mein Paket ist weg",
 "k": "paket weg verschwunden hütte geschenk nicht da",
-"a": "Jeden Tag gibt es ein Paket. Wenn du es heute schon ausgepackt hast, steht morgen wieder ein neues vor deiner Hütte! 🎁"
+"a": "Jeden Tag gibt es ein Paket. Wenn du es heute schon ausgepackt hast, steht morgen wieder ein neues vor deiner Hütte! 🎁",
+"z": [
+"hut"
+]
 },
 {
 "f": "Was ist der Wochen-Bonus?",
@@ -3615,7 +3838,10 @@
 {
 "f": "Was ist die Freundschafts-Serie?",
 "k": "freundschafts serie freunde tage nachbarn zusammen",
-"a": "Zählt, wie viele Tage am Stück du und ein Nachbar beide eingeloggt wart. Bei 7 und 30 Tagen gibts einen Erfolg. Fehlt einer von euch, startet sie neu. 🫶"
+"a": "Zählt, wie viele Tage am Stück du und ein Nachbar beide eingeloggt wart. Bei 7 und 30 Tagen gibts einen Erfolg. Fehlt einer von euch, startet sie neu. 🫶",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Was bekomme ich für eingeladene Freunde?",
@@ -3648,12 +3874,18 @@
 {
 "f": "Kann ich neben meinem Freund wohnen?",
 "k": "neben freund wohnen nachbar zusammen beste freundin",
-"a": "Ja! Markier ihn unter einem @muscheltal-Video und schreib „Nachbarn“ dazu."
+"a": "Ja! Markier ihn unter einem @muscheltal-Video und schreib „Nachbarn“ dazu.",
+"z": [
+"tt"
+]
 },
 {
 "f": "Wie viele Taler kann ich verschenken?",
 "k": "viele taler verschenken limit schenken",
-"a": "Einmal am Tag 1, 5 oder 10, also an eine Person pro Tag. Mehr Herz als Geld. 🤍"
+"a": "Einmal am Tag 1, 5 oder 10, also an eine Person pro Tag. Mehr Herz als Geld. 🤍",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Zählen geschenkte Taler für die Rangliste?",
@@ -3917,7 +4149,10 @@
 {
 "f": "Wie sehe ich die Erfolge von anderen?",
 "k": "erfolge anderen sehen spieler pass",
-"a": "Muschelpass der Person öffnen, da steht alles. Ein Like freut sie bestimmt! 🤍"
+"a": "Muschelpass der Person öffnen, da steht alles. Ein Like freut sie bestimmt! 🤍",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Wie viele Likes habe ich?",
@@ -3934,7 +4169,10 @@
 {
 "f": "Wie finde ich den Muschelpass von jemandem?",
 "k": "muschelpass jemandem anderen finden öffnen suchen",
-"a": "Such oben nach dem Namen oder tipp auf der Karte einfach die Hütte an. Dann öffnet sich der Muschelpass. 😊"
+"a": "Such oben nach dem Namen oder tipp auf der Karte einfach die Hütte an. Dann öffnet sich der Muschelpass. 😊",
+"z": [
+"bewohner"
+]
 },
 {
 "f": "Was sieht man auf meinem Muschelpass?",
@@ -4075,6 +4313,9 @@
 "f": "Mein Bild ist schwarz",
 "k": "schwarz bild bildschirm leer lädt nicht weiß",
 "a": "Seite neu laden, dann Browser updaten. Klappt das nicht: Screenshot an @muscheltal auf TikTok.",
+"z": [
+"tt"
+],
 "s": [
 "mein bildschirm ist weiß",
 "alles ist weiß",
@@ -4125,6 +4366,9 @@
 "f": "Kann ich meinen Spielstand löschen?",
 "k": "spielstand account daten löschen konto entfernen",
 "a": "Schreib uns, dann machen wir das: @muscheltal auf TikTok oder Mail an Muscheltal@gmail.com.",
+"z": [
+"tt"
+],
 "s": [
 "wie lösche ich alles",
 "wie lösche ich mein konto",
@@ -4134,7 +4378,11 @@
 {
 "f": "Wie kontaktiere ich euch per Mail?",
 "k": "mail email kontakt adresse schreiben",
-"a": "Muscheltal@gmail.com. Oder auf TikTok an @muscheltal. 📬"
+"a": "Muscheltal@gmail.com. Oder auf TikTok an @muscheltal. 📬",
+"z": [
+"tt",
+"impressum"
+]
 },
 {
 "f": "In welchem Browser läuft es am besten?",
@@ -4144,7 +4392,10 @@
 {
 "f": "Kann ich auf zwei Geräten spielen?",
 "k": "zwei geräte handy tablet gleichzeitig spielen",
-"a": "Jap, überall mit Name + PIN anmelden. Dein Stand ist überall gleich."
+"a": "Jap, überall mit Name + PIN anmelden. Dein Stand ist überall gleich.",
+"z": [
+"pin"
+]
 },
 {
 "f": "Gibt es das Spiel auf Englisch?",
@@ -4268,6 +4519,9 @@
 "f": "Was ist deine Lieblingsfarbe?",
 "k": "lieblingsfarbe farbe magst",
 "a": "Mandarinen-Orange! 🍊 Und deine? Bei Coast & Cotton findest du Klamotten in jeder Farbe.",
+"z": [
+"nav:coast"
+],
 "o": 1,
 "n": 1
 },
@@ -4501,7 +4755,10 @@
 {
 "f": "Kann ich meine Hütte verkaufen?",
 "k": "hütte verkaufen vermieten tauschen loswerden",
-"a": "Nein, die gehört dir, solange du @muscheltal folgst. Kein Makler nötig. 🏠"
+"a": "Nein, die gehört dir, solange du @muscheltal folgst. Kein Makler nötig. 🏠",
+"z": [
+"shop"
+]
 },
 {
 "f": "Kann ich meine Hütte vergrößern?",
@@ -4603,7 +4860,10 @@
 {
 "f": "Ab wie viel Jahren ist das Spiel?",
 "k": "jahren alter ab altersfreigabe",
-"a": "TikTok und Instagram sind ab 13, und für deine Hütte folgst du dort @muscheltal. Vor Käufen mit echtem Geld: Eltern fragen, wenn du unter 18 bist."
+"a": "TikTok und Instagram sind ab 13, und für deine Hütte folgst du dort @muscheltal. Vor Käufen mit echtem Geld: Eltern fragen, wenn du unter 18 bist.",
+"z": [
+"eltern"
+]
 },
 {
 "f": "Ich folge schon, habe aber keine Hütte",
@@ -4646,7 +4906,10 @@
 {
 "f": "Wie bekomme ich Gute Nachbarschaft?",
 "k": "gute nachbarschaft erfolg nachbar klopfen gegenseitig beieinander",
-"a": "Klopf bei einem Nachbarn an und bring ihn dazu, am selben Tag bei dir zu klopfen. Alle Hütten rund um deine zählen, auch schräg. Den Erfolg kriegt ihr dann beide. 🏡"
+"a": "Klopf bei einem Nachbarn an und bring ihn dazu, am selben Tag bei dir zu klopfen. Alle Hütten rund um deine zählen, auch schräg. Den Erfolg kriegt ihr dann beide. 🏡",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Kann ich als Gast spielen?",
@@ -4685,6 +4948,9 @@
 "f": "Was sind die gelben Linien?",
 "k": "gelbe linie linien weg boden",
 "a": "Das ist deine Navi-Linie. Lauf ihr einfach nach, sie bringt dich genau ans Ziel. 💛",
+"z": [
+"navi"
+],
 "s": [
 "was ist die goldene linie"
 ]
@@ -4727,6 +4993,9 @@
 "f": "Kann ich mir den Platz meiner Hütte aussuchen?",
 "k": "platz hütte aussuchen umziehen woanders position",
 "a": "Aussuchen geht leider nicht. Neben Freunden wohnen klappt aber oft: unter einem @muscheltal-Video markieren und „Nachbarn“ schreiben. 🏡",
+"z": [
+"tt"
+],
 "s": [
 "kann ich meinen platz aussuchen"
 ]
@@ -4758,12 +5027,18 @@
 {
 "f": "Warum schneit es?",
 "k": "schneit schnee schneien winter",
-"a": "Das Wetter im Spiel ist echtes Wetter aus Deutschland. Also ab nach draußen mit der Figur! ❄️"
+"a": "Das Wetter im Spiel ist echtes Wetter aus Deutschland. Also ab nach draußen mit der Figur! ❄️",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Ist das Wetter echt?",
 "k": "wetter echt live deutschland zufall",
-"a": "Ja! Das Wetter im Spiel kommt live aus Deutschland. Verrückt, oder? 🌦️"
+"a": "Ja! Das Wetter im Spiel kommt live aus Deutschland. Verrückt, oder? 🌦️",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Wie steige ich vom Fahrzeug ab?",
@@ -4777,6 +5052,9 @@
 "f": "Warum macht beim Anklopfen keiner auf?",
 "k": "anklopfen klopfen aufmachen tür öffnet niemand",
 "a": "Rein geht es leider nicht. Aber die Person sieht dein Klopfen beim nächsten Besuch und freut sich! ✊",
+"z": [
+"nachbar"
+],
 "s": [
 "warum macht keiner auf"
 ]
@@ -4784,7 +5062,10 @@
 {
 "f": "Was bringt Anklopfen?",
 "k": "anklopfen klopfen bringt nutzen",
-"a": "Du sagst damit lieb Hallo. Die Person sieht beim nächsten Besuch, dass du da warst. 🤍"
+"a": "Du sagst damit lieb Hallo. Die Person sieht beim nächsten Besuch, dass du da warst. 🤍",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Wie bekomme ich mehr Likes?",
@@ -4843,7 +5124,10 @@
 {
 "f": "Kann ich eine Aufgabe tauschen?",
 "k": "aufgabe tauschen andere wechseln überspringen",
-"a": "Tauschen geht nicht, aber um 0 Uhr gibts frische Aufgaben. Hängst du irgendwo fest? Ich helf dir gern! 🤍"
+"a": "Tauschen geht nicht, aber um 0 Uhr gibts frische Aufgaben. Hängst du irgendwo fest? Ich helf dir gern! 🤍",
+"z": [
+"aufg"
+]
 },
 {
 "f": "Ich habe den Login-Bonus weggeklickt",
@@ -4925,6 +5209,9 @@
 "f": "Wo finde ich Treibgut?",
 "k": "treibgut strand sturm gewitter kiste",
 "a": "Bei Sturm oder Gewitter am Strand von Haupt-Insel und Kokos-Küste. Hinlaufen und öffnen, bis zu 6 am Tag! 🏖️",
+"z": [
+"wetter"
+],
 "s": [
 "wo ist treibgut"
 ]
@@ -5108,6 +5395,9 @@
 "f": "Was macht der Bürgermeister?",
 "k": "bürgermeister bürgermeisterin aufgabe macht amt",
 "a": "Der Bürgermeister oder die Bürgermeisterin vertritt eine Woche lang die Insel und darf Ideen einbringen. 🎖️",
+"z": [
+"berufe"
+],
 "s": [
 "was kann der bürgermeister",
 "was darf der bürgermeister"
@@ -5124,7 +5414,10 @@
 {
 "f": "Welche Gesetze gibt es?",
 "k": "gesetze gesetz regeln gelten",
-"a": "Die Regeln stehen auf der Regel-Seite. Das Wichtigste: nett sein! 🤍"
+"a": "Die Regeln stehen auf der Regel-Seite. Das Wichtigste: nett sein! 🤍",
+"z": [
+"regeln"
+]
 },
 {
 "f": "Kann ich zwei Jobs haben?",
@@ -5302,7 +5595,11 @@
 {
 "f": "Was kannst du alles?",
 "k": "kannst alles können fragen hilfe themen",
-"a": "Ich kenn alle Orte, Preise, Events, Erfolge und Spiele. Und ich bring dich hin. Frag einfach los! 🤍"
+"a": "Ich kenn alle Orte, Preise, Events, Erfolge und Spiele. Und ich bring dich hin. Frag einfach los! 🤍",
+"z": [
+"navi",
+"neu"
+]
 },
 {
 "f": "Kann ich mit einem Menschen reden?",
@@ -5391,6 +5688,9 @@
 "f": "Wie groß wird der Weltenbaum?",
 "k": "weltenbaum groß wächst wasser stand braucht",
 "a": "Je mehr alle gießen, desto größer wird er. Den aktuellen Stand siehst du direkt am Baum. 🌳",
+"z": [
+"nav:weltenbaum"
+],
 "s": [
 "wie viel wasser braucht der baum noch",
 "warum ist der baum so groß",
@@ -5420,6 +5720,9 @@
 "f": "Was mache ich beim Duell, wenn keiner antwortet?",
 "k": "duell gegner antwortet nicht wartet keine reaktion",
 "a": "Dein Gegner sieht das Duell beim nächsten Besuch. Nach 7 Tagen ohne Antwort verschwindet es aus deiner Liste, du verlierst dadurch nichts. ⚔️",
+"z": [
+"nav:gpearl"
+],
 "s": [
 "mein gegner antwortet nicht",
 "wie lange gilt ein duell"
@@ -5429,6 +5732,9 @@
 "f": "Kann ich ein Duell ablehnen?",
 "k": "duell ablehnen nicht wollen absagen",
 "a": "Klar, einfach auf „Ablehnen“ tippen. Du verlierst dadurch nichts. 😊",
+"z": [
+"nav:gpearl"
+],
 "s": [
 "muss ich ein duell annehmen"
 ]
@@ -5506,17 +5812,26 @@
 {
 "f": "Wann ist die nächste Sternschnuppe?",
 "k": "sternschnuppe nächste wann nacht",
-"a": "Sternschnuppen gibts nur in ein bis zwei Nächten pro Woche. Tipp oben rechts auf LIVE, da siehst du die nächsten Tage. 🌠"
+"a": "Sternschnuppen gibts nur in ein bis zwei Nächten pro Woche. Tipp oben rechts auf LIVE, da siehst du die nächsten Tage. 🌠",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Wann ist Vollmond?",
 "k": "vollmond wann nächster mond",
-"a": "Dann beißen besondere Fische, 20 bis 6 Uhr. 🌕"
+"a": "Dann beißen besondere Fische, 20 bis 6 Uhr. 🌕",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Wann regnet es wieder?",
 "k": "regnet regen wann nächster sturm gewitter nebel",
-"a": "Das Wetter hier ist echt! Tipp oben rechts auf LIVE, da siehst du heute und die nächsten zwei Tage. 🌧️"
+"a": "Das Wetter hier ist echt! Tipp oben rechts auf LIVE, da siehst du heute und die nächsten zwei Tage. 🌧️",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Wie spät ist es?",
@@ -5801,6 +6116,9 @@
 "f": "Was ist deine Lieblingsinsel?",
 "k": "lieblingsinsel insel lieblings",
 "a": "Kokos-Küste, wegen dem Freibad! 🌴 Und deine?",
+"z": [
+"nav:kokosbad"
+],
 "b": 1,
 "o": 1,
 "n": 1
@@ -6510,7 +6828,10 @@
 {
 "f": "Was kostet eine Hütte?",
 "k": "hütte kostet preis kaufen haus",
-"a": "Nichts! Folge @muscheltal auf TikTok oder Instagram (eins reicht), dann wird dir eine gebaut. 🏠"
+"a": "Nichts! Folge @muscheltal auf TikTok oder Instagram (eins reicht), dann wird dir eine gebaut. 🏠",
+"z": [
+"tt"
+]
 },
 {
 "f": "Wo ist die Rangliste?",
@@ -6956,6 +7277,9 @@
 "f": "Welche Regeln gibt es?",
 "k": "regeln verboten erlaubt regelwerk benehmen",
 "a": "Kurz gesagt: folgen = einziehen, nett sein, zusammen bauen. Alle Regeln stehen unten auf der Startseite unter „Regeln“. 📜",
+"z": [
+"regeln"
+],
 "s": [
 "wo finde ich die regeln",
 "gibt es regeln",
@@ -6968,6 +7292,9 @@
 "f": "Wo ist das Impressum?",
 "k": "impressum agb datenschutz rechtliches kontakt anbieter",
 "a": "Ganz unten auf der Startseite: Regeln, Impressum, Datenschutz und AGB. 📄",
+"z": [
+"impressum"
+],
 "s": [
 "wo sind die agb",
 "was steht in den agb",
@@ -7026,6 +7353,9 @@
 "f": "Wo sehe ich alle Bewohner?",
 "k": "einwohnerliste bewohner alle liste einwohner seite namen",
 "a": "Auf der Einwohner-Seite stehen alle mit Nummer. Namen antippen, schon fliegst du zur Hütte! 👥",
+"z": [
+"bewohner"
+],
 "s": [
 "was ist die einwohnerliste",
 "wie sehe ich alle bewohner",
@@ -7048,6 +7378,9 @@
 "f": "Was ist ein Tester?",
 "k": "tester testen vor dem start geholfen",
 "a": "Die Tester haben das Spiel vor dem Start ausprobiert. Dafür gabs einen eigenen Erfolg als Dankeschön! 💙",
+"z": [
+"erf"
+],
 "s": [
 "kann ich tester werden",
 "wie werde ich tester",
@@ -7320,6 +7653,9 @@
 "f": "Was ist der Gebäckstand?",
 "k": "gebäckstand gebäck stand flohmarkt verkaufen",
 "a": "Da verkaufst du samstags 10–18 Uhr auf dem Flohmarkt dein Gebäck. Mittwochs 6–12 Uhr gehts auf dem Wochenmarkt. 🧺",
+"z": [
+"nav:backen"
+],
 "s": [
 "was ist der gebäckstand",
 "wo ist der gebäckstand",
@@ -7616,6 +7952,9 @@
 "f": "Verliere ich meine Hütte, wenn ich nicht spiele?",
 "k": "inaktiv hütte verlieren weg gelöscht lange nicht spielen pause",
 "a": "Nein! Solange du @muscheltal folgst, bleibt deine Hütte stehen. Nur ein Job geht nach 2 Wochen ohne Login weg. 🏠",
+"z": [
+"hut"
+],
 "s": [
 "verliere ich meine hütte wenn ich inaktiv bin",
 "werde ich gelöscht wenn ich nicht spiele",
@@ -7669,6 +8008,9 @@
 "f": "Kann mein Kind aus Versehen Geld ausgeben?",
 "k": "kind versehen geld ausgeben eltern sicher bezahlen",
 "a": "Bezahlt wird nur auf einer eigenen Seite, nach einem extra Häkchen. Aus Versehen passiert da nichts. Mehr unten auf der Startseite bei „Für Eltern“. 🤍",
+"z": [
+"eltern"
+],
 "s": [
 "kann mein kind aus versehen geld ausgeben",
 "kann mein kind geld ausgeben",
@@ -7679,6 +8021,9 @@
 "f": "Ist das Spiel für Kinder geeignet?",
 "k": "kinder geeignet kindgerecht altersfreigabe gewalt gefährlich",
 "a": "Keine Gewalt, kein Chat mit Fremden, komplett kostenlos spielbar. Alles für Eltern steht unten auf der Startseite. 🤍",
+"z": [
+"eltern"
+],
 "s": [
 "gibt es gewalt im spiel",
 "gibt es altersfreigabe",
@@ -7775,6 +8120,9 @@
 "f": "Wie oft kommt die Möwe?",
 "k": "möwe oft kommt wann erscheint",
 "a": "Bis zu 3-mal in der Stunde klaut sie irgendwo. Zurückholen kannst du am Tag 3 Taler. 🐦",
+"z": [
+"jetzt"
+],
 "s": [
 "wie oft kommt die möwe",
 "wann kommt die möwe",
@@ -7811,6 +8159,9 @@
 "f": "Was ist der Regenbogen-Schatz wert?",
 "k": "regenbogen schatz truhe wert taler",
 "a": "3 Taler! Lauf nach dem Regen schnell ans Ende vom Regenbogen. 🌈",
+"z": [
+"wetter"
+],
 "s": [
 "was ist der regenbogen schatz wert",
 "was ist in der truhe",
@@ -7847,6 +8198,9 @@
 "f": "Wie komme ich zum Quizabend?",
 "k": "quiz teilnehmen mitmachen hin quizabend",
 "a": "Dienstag zwischen 19 und 20 Uhr zum Muschelplatz laufen, anmelden musst du dich nicht. 🧠",
+"z": [
+"nav:palast"
+],
 "s": [
 "wie komme ich zum quiz",
 "wie mache ich beim quiz mit",
@@ -7914,6 +8268,9 @@
 "f": "Wo ist mein Freund gerade?",
 "k": "freund gerade standort sehe finden",
 "a": "Live siehst du das nicht. Aber seine Hütte findest du immer: oben auf der Karte den Namen suchen! 🔍",
+"z": [
+"bewohner"
+],
 "s": [
 "wie sehe ich wo mein freund ist",
 "wo ist mein freund",
@@ -7925,6 +8282,9 @@
 "f": "Kann ich mein Tier verschenken?",
 "k": "tier verschenken geben freund weitergeben",
 "a": "Dein Tier bleibt bei dir, das hat dich viel zu lieb! 🐾 Verschenken kannst du Taler und Gebäck.",
+"z": [
+"nav:tierheim"
+],
 "s": [
 "kann ich ein tier verschenken",
 "kann ich meinen hund verschenken",
@@ -8033,6 +8393,9 @@
 "f": "Was war beim Spielstart?",
 "k": "spielstart start 20 dezember eröffnung anfang",
 "a": "Am 20.12.2026 um 15 Uhr gings los, und alle stürmten die Inseln. Wer da war, hat den OG-Erfolg! 🎉",
+"z": [
+"news"
+],
 "s": [
 "was war beim spielstart",
 "wann war spielstart",
@@ -9334,6 +9697,9 @@
 "f": "Regnet es gerade im Spiel?",
 "k": "regnet regen gerade wetter schneit sonne jetzt",
 "a": "Bei uns ist echtes Wetter! Rechts auf der Karte siehst du, was gerade los ist und was noch kommt. 🌦️",
+"z": [
+"wetter"
+],
 "s": [
 "schneit es gerade",
 "scheint die sonne",
@@ -9861,6 +10227,9 @@
 "f": "Wie fange ich die Möwe?",
 "k": "möwe fangen verjagen klauen zurückholen taler dieb",
 "a": "Schnell sein und antippen, bevor sie abhaut! Dann hast du deinen Taler zurück. 🐦",
+"z": [
+"jetzt"
+],
 "s": [
 "die möwe hat mich beklaut",
 "wie hole ich meinen taler zurück",
@@ -10047,6 +10416,9 @@
 "f": "Was bedeutet das LIVE oben rechts?",
 "k": "live oben rechts uhrzeit anzeige symbol",
 "a": "Uhrzeit und echtes Wetter, live auf der Insel! Antippen zeigt dir „Wetter & Himmel“ mit Vorhersage. 🌦️",
+"z": [
+"wetter"
+],
 "s": [
 "was bedeutet live mit der uhrzeit oben"
 ]
@@ -10079,7 +10451,10 @@
 {
 "f": "Wo finde ich alle Einwohner?",
 "k": "einwohner liste seite alle bewohner namen",
-"a": "Unten im Menü auf „Insel-Infos“, dann „Einwohner“. Da steht jeder mit seinem Zuhause. 👥"
+"a": "Unten im Menü auf „Insel-Infos“, dann „Einwohner“. Da steht jeder mit seinem Zuhause. 👥",
+"z": [
+"bewohner"
+]
 },
 {
 "f": "Was ist „Gerade auf den Inseln“?",
@@ -10113,6 +10488,9 @@
 "f": "Was ist „Wetter & Himmel“?",
 "k": "wetter himmel menü vorhersage",
 "a": "Oben rechts auf LIVE tippen: Vorhersage, Mond und was der Himmel bald zeigt. 🌙",
+"z": [
+"wetter"
+],
 "s": [
 "was ist im menü wetter & himmel"
 ]
@@ -10250,7 +10628,10 @@
 {
 "f": "Was ist der Unterschied zwischen Flohmarkt und Wochenmarkt?",
 "k": "unterschied flohmarkt wochenmarkt",
-"a": "Wochenmarkt: mittwochs 6–12 Uhr. Flohmarkt: samstags 10–18 Uhr. Auf beiden kannst du Gebäck verkaufen! 🧺"
+"a": "Wochenmarkt: mittwochs 6–12 Uhr. Flohmarkt: samstags 10–18 Uhr. Auf beiden kannst du Gebäck verkaufen! 🧺",
+"z": [
+"nav:palast"
+]
 },
 {
 "f": "Was passiert, wenn ich mein Gebäck nicht abhole?",
@@ -10290,17 +10671,26 @@
 {
 "f": "Wie oft kann ich anklopfen?",
 "k": "oft anklopfen klopfen tag limit",
-"a": "Bei jeder Hütte einmal am Tag, bei bis zu 20 Hütten. Das wird eine Runde! 🚪"
+"a": "Bei jeder Hütte einmal am Tag, bei bis zu 20 Hütten. Das wird eine Runde! 🚪",
+"z": [
+"nachbar"
+]
 },
 {
 "f": "Was ist in meiner Hütte drin?",
 "k": "meiner hütte innen drin zimmer",
-"a": "Dein eigenes Zimmer mit Blick nach draußen. Hütte antippen, „Hütte betreten“, gemütlich machen! 🛋️"
+"a": "Dein eigenes Zimmer mit Blick nach draußen. Hütte antippen, „Hütte betreten“, gemütlich machen! 🛋️",
+"z": [
+"hut"
+]
 },
 {
 "f": "Was ist „Meine Wohnung“?",
 "k": "meine wohnung sunken pearl knopf",
-"a": "So heißt dein Zuhause, wenn du im Sunken Pearl wohnst. Reingehen klappt wie bei einer Hütte! 🫧"
+"a": "So heißt dein Zuhause, wenn du im Sunken Pearl wohnst. Reingehen klappt wie bei einer Hütte! 🫧",
+"z": [
+"nav:sunkenpearl"
+]
 },
 {
 "f": "Wie bekomme ich eine Wohnung im Sunken Pearl?",
@@ -10313,7 +10703,10 @@
 {
 "f": "Was macht der Fahrstuhl?",
 "k": "fahrstuhl aufzug etagen etage stockwerk hoch",
-"a": "Der bringt dich im Sunken Pearl in die anderen Etagen, bis hoch zur Dachterrasse. Ding! 🛗"
+"a": "Der bringt dich im Sunken Pearl in die anderen Etagen, bis hoch zur Dachterrasse. Ding! 🛗",
+"z": [
+"nav:sunkenpearl"
+]
 },
 {
 "f": "Wo hält die Fähre?",
@@ -10505,12 +10898,18 @@
 {
 "f": "Was ist Treibgut?",
 "k": "treibgut kisten fässer strand sturm angespült",
-"a": "Kisten und Fässer, die bei Sturm am Strand landen. Manche sind leer, in anderen steckt 1 Taler oder ein seltenes Fundstück. Bis zu 6 am Tag! 📦"
+"a": "Kisten und Fässer, die bei Sturm am Strand landen. Manche sind leer, in anderen steckt 1 Taler oder ein seltenes Fundstück. Bis zu 6 am Tag! 📦",
+"z": [
+"wetter"
+]
 },
 {
 "f": "Was ist ein Fundstück?",
 "k": "fundstück fund treibgut fischalbum",
-"a": "Ein seltener Schatz aus dem Treibgut. Er kommt direkt in dein Fisch-Album! 🐟"
+"a": "Ein seltener Schatz aus dem Treibgut. Er kommt direkt in dein Fisch-Album! 🐟",
+"z": [
+"konto"
+]
 },
 {
 "f": "Wann kommt das Polarlicht?",
@@ -10707,12 +11106,18 @@
 {
 "f": "Was ist der Premium-Shop?",
 "k": "premium shop echtgeld pakete",
-"a": "Dort gibts Taler-Pakete und besondere Teile für echtes Geld. Komplett freiwillig! Unter 18? Erst die Eltern fragen. 💎"
+"a": "Dort gibts Taler-Pakete und besondere Teile für echtes Geld. Komplett freiwillig! Unter 18? Erst die Eltern fragen. 💎",
+"z": [
+"shop"
+]
 },
 {
 "f": "Brauche ich die Erlaubnis meiner Eltern?",
 "k": "erlaubnis eltern kaufen brauche fragen minderjährig",
 "a": "Ja, wenn du unter 18 bist und etwas mit echtem Geld kaufen willst. Bitte immer vorher fragen! Spielen ist kostenlos. 🤍",
+"z": [
+"eltern"
+],
 "s": [
 "brauche ich die erlaubnis meiner eltern zum kaufen"
 ]
@@ -10740,6 +11145,9 @@
 "f": "Wann muss ich ausziehen?",
 "k": "ausziehen auszug wann zieht aus",
 "a": "Nur wenn du @muscheltal nicht mehr folgst. Folgst du weiter, bleibt deine Hütte stehen! 🏠",
+"z": [
+"tt"
+],
 "s": [
 "wann zieht man aus"
 ]
@@ -10824,7 +11232,10 @@
 {
 "f": "Was ist das Rückkehrer-Paket?",
 "k": "rückkehrer paket lange weg wieder da",
-"a": "Warst du 2 Tage oder länger weg? Dann gibts beim Reinkommen 10 Taler, und vor deiner Hütte liegt ein Paket mit 4 Talern und 3 Freifahrten. Schön, dass du wieder da bist! 📦"
+"a": "Warst du 2 Tage oder länger weg? Dann gibts beim Reinkommen 10 Taler, und vor deiner Hütte liegt ein Paket mit 4 Talern und 3 Freifahrten. Schön, dass du wieder da bist! 📦",
+"z": [
+"hut"
+]
 },
 {
 "f": "Wer zahlt den Rabatt für Mitarbeiter?",
@@ -10868,6 +11279,9 @@
 "f": "Was ist im Willkommenspaket?",
 "k": "willkommenspaket paket neue spieler inhalt öffnen wann",
 "a": "4 Taler und 3 Freifahrten mit der Fähre! Du darfst es am Morgen nach dem Verknüpfen aufreißen. Das tägliche Paket kommt am Tag danach. 📦",
+"z": [
+"hut"
+],
 "s": [
 "was ist im paket für neue spieler",
 "wann kann ich das willkommenspaket öffnen",
@@ -11131,6 +11545,10 @@
 "f": "Um wie viel Uhr beginnt der neue Tag?",
 "k": "uhr wechselt tag neuer beginnt mitternacht reset",
 "a": "Um 0 Uhr deutscher Zeit. Dann gibts neue Aufgaben und neuen Bonus! ⏰",
+"z": [
+"aufg",
+"bonus"
+],
 "s": [
 "um wie viel uhr wechselt der tag"
 ]

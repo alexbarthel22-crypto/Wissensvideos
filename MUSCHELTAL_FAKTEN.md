@@ -1780,3 +1780,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12. Statistik:** Cappys Fragen nach Themen (`CFTH`), Filter ⌨️ selbst getippt / 💬 Vorschlag angetippt. Kleine Zahlen in den Überschriften nur für: neue Einnahmen (bis der Bereich geöffnet wird), offene Haustier-Zeichnungen, Cappy-Fehler/offene Fragen, auffällig viele Spielfehler.
 - **27.12.: elefantenrose** zieht ein, von Alex gemeldet.
 - **27.12. Cappy-Stil (Alex, gilt immer):** Antworten nett und ausführlich, aber nicht zu ausführlich: erst klar auf die Frage antworten (Ja/Nein), dann 1–2 hilfreiche Sätze. Keine knappen Merksätze wie „Ein Browser = ein Name“.
+- **27.12. Cappy verlinkt immer (Alex, Dauerregel):** Nennt eine Antwort einen Ort oder eine Seite, gehört der passende Knopf dazu (`z`). Neue Ziele: `regeln`, `impressum`, `datenschutz`, `bewohner`, `wetter`, `eltern`, `bonus`. Bei neuen Antworten immer prüfen.
