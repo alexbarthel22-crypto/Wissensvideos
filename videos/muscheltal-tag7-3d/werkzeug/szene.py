@@ -23,8 +23,8 @@ for i,w in enumerate(W):
     H+=f'<div class="w{" hi" if kl in HI else ""}" id="s01-w{i}" style="font-size:{min(150,int(1480/max(1,len(s))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 b1=C['b1']
 PI=[('a1','al','🚨 TAG 7 🚨',.12,C['b1']-.05,226),('a2','ti','1 WOCHE ONLINE',C['a3']+.02,C['b1']-.05,390),
-('w1','bl','<b>@miriamm.296</b>„Kann ich Barkeeper bei KOK(O)S sein???“',C['c1']+.05,WO('W1','zack')-.03,240),('w2','ti','✅ Wunsch erfüllt!',WO('W1','zack')+.04,C['c2']-.04,250),
-('w3','bl','<b>@frosiafrosiafrosia</b>„Kann ich bei Coco Bay arbeiten?“',C['d1']+.05,WO('W2','zack')-.03,240),('w4','ti','✅ Wunsch erfüllt!',WO('W2','zack')+.04,C['e1']-.04,250),
+('u1','bl','<b>@miriamm.296</b>„Kann ich Barkeeper bei KOK(O)S sein???“',C['c1']+.05,WO('W1','zack')-.03,240),('u2','ti','✅ Wunsch erfüllt!',WO('W1','zack')+.04,C['c2']-.04,1500),
+('u3','bl','<b>@frosiafrosiafrosia</b>„Kann ich bei Coco Bay arbeiten?“',C['d1']+.05,WO('W2','zack')-.03,240),('u4','ti','✅ Wunsch erfüllt!',WO('W2','zack')+.04,C['e1']-.04,1500),
 ('e1','ti','🏠 So ziehst du ein',C['e1']+.03,C['f1']-.05,226),
 ('f1','ms','muscheltal.de',WO('A1','muscheltal')-.05,C['f2']-.05,226),('f2','sc','🎣 Angel Fieber · mach mit!',WO('A1','angel')-.05,C['f2']-.05,386),('f3','ti','🌌 Kosmischer Fang',WO('A2','kosm')-.05,C['g1']-.05,226),
 ('g1','ti','👑 Bürgermeister gesucht',WO('P1','bürger')-.05,C['g2']-.05,226),
