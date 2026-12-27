@@ -148,6 +148,11 @@
 "a": "Brauchst du gar nicht, es läuft direkt im Browser. Pack muscheltal.de auf den Home-Bildschirm, dann sieht es aus wie eine App. 😊"
 },
 {
+"f": "Was ist der Balken „Unser Weg zur eigenen App“?",
+"k": "balken app weg eigene fortschritt unterstützen fortschrittsbalken ziel",
+"a": "Der zeigt, wie nah wir unserer eigenen Muschel-Tal-App sind! 📱 Er wächst mit jeder Unterstützung und jedem Kauf. Alles freiwillig, spielen kannst du auch so kostenlos."
+},
+{
 "f": "Läuft das am PC?",
 "k": "pc computer spiel auf laptop tablet ipad iphone android konsole playstation switch",
 "a": "Handy, Tablet, PC: läuft alles. Toaster hab ich noch nicht getestet."
@@ -375,7 +380,7 @@
 "k": "login bonus serie täglich belohnung abholen tag streak tagesbonus",
 "a": "Jeden Tag reinschneien und einsacken! An Tag 7 gibt es 22 und an Tag 14 stolze 35 Taler, danach jede Runde 1 Taler mehr pro Tag. Und an manchen Tagen wartet eine geheime Belohnung, die man nirgends kaufen kann! 🤫🎁",
 "z": [
-"konto"
+"bonus"
 ],
 "s": [
 "wo sehe ich meine login serie",
@@ -3588,7 +3593,7 @@
 "k": "treue treuebonus runde runden bonus woche serie extra",
 "a": "Für alle 14 Tage ohne Pause gibts beim Login +1 Taler am Tag extra, bis zu +10. Verpasst du einen Tag ohne Serien-Retter, fängt er wieder bei 0 an. 🔥",
 "z": [
-"konto"
+"bonus"
 ]
 },
 {
@@ -3596,7 +3601,7 @@
 "k": "vierzehn 14 danach login bonus neu serie ende",
 "a": "Da startet die nächste Runde bei Tag 1, und jeder Tag bringt 1 Taler mehr als in der Runde davor. Das geht bis +10 pro Tag! 🔥 Und an Tag 15 wartet die nächste geheime Belohnung. 🤫🎁",
 "z": [
-"konto"
+"bonus"
 ]
 },
 {
@@ -3604,7 +3609,7 @@
 "k": "tag 7 sieben danach login bonus neu serie woche 2",
 "a": "An Tag 8 wartet eine geheime Belohnung! 🤫🎁 Dazu 8, 9, 10, 11, 12, 15 und an Tag 14 satte 35 Taler. Danach beginnt die nächste Runde mit 1 Taler mehr pro Tag.",
 "z": [
-"konto"
+"bonus"
 ]
 },
 {
@@ -4845,7 +4850,7 @@
 "k": "login bonus weggeklickt weg abholen später",
 "a": "Kein Problem, der wartet auf dich! Tipp auf „Meine Muschel-Taler“ und dort auf „Abholen“. 🐚",
 "z": [
-"konto"
+"bonus"
 ],
 "s": [
 "mein login bonus ist weg",
@@ -7582,7 +7587,7 @@
 "k": "login bonus viel gibt tag taler sieben 7",
 "a": "Woche 1: 3, 4, 6, 8, 10, 12 und 22 Taler. Woche 2: 8, 9, 10, 11, 12, 15 und 35. Danach gibt es pro Runde jeden Tag 1 Taler mehr! 🤑",
 "z": [
-"konto"
+"bonus"
 ],
 "s": [
 "wie viel taler gibt der login bonus",
@@ -9610,7 +9615,7 @@
 "k": "serie weg verloren zurückgesetzt login tage",
 "a": "Fehlt ein Tag, rutscht dein Bonus eine Stufe zurück. Wochen-Bonus und Erfolge fürs tägliche Einloggen starten neu, Erfolge, die du schon hast, bleiben. Mit dem Serien-Retter passiert dir das nicht! 💪",
 "z": [
-"konto",
+"bonus",
 "nav:markt"
 ],
 "s": [
@@ -10326,7 +10331,7 @@
 "k": "erfolge täglich einloggen login serie tage am stück wochen muschel 3 7 14 21 30 50 75 100",
 "a": "Den Login-Bonus und Erfolge bei 3, 7, 14, 21, 30, 50, 75, 100, 150, 200 und 365 Tagen am Stück. Je länger, desto mehr: von 5 bis 25 Taler! 🏅 Dazu gibt es geheime Belohnungen, die erste an Tag 8. 🤫🎁",
 "z": [
-"konto",
+"bonus",
 "erf"
 ]
 },
@@ -10335,7 +10340,7 @@
 "k": "serie login tage am stück flamme",
 "a": "Komm jeden Tag vorbei: 22 Taler an Tag 7, 35 an Tag 14, und jede weitere Runde bringt pro Tag 1 Taler mehr. Dazu gibt es Erfolge und ab Tag 8 geheime Belohnungen. 🤫 Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
 "z": [
-"konto"
+"bonus"
 ],
 "s": [
 "was ist die serie"
@@ -10363,7 +10368,7 @@
 "k": "geheime belohnung belohnungen geheim überraschung jeden tag spielen lohnt sich warum täglich",
 "a": "Oh ja! Wer viele Tage am Stück vorbeischaut, bekommt Sachen, die es nirgends zu kaufen gibt. Die erste wartet an Tag 8, die nächste an Tag 15. Mehr verrate ich nicht! 🤫🎁",
 "z": [
-"konto"
+"bonus"
 ]
 },
 {
@@ -10371,7 +10376,7 @@
 "k": "treue geschenk geschenke belohnung stammgast tage am stück exklusiv silhouette umriss",
 "a": "Sachen, die es nirgends zu kaufen gibt! Das erste kommt an Tag 8 am Stück, das nächste an Tag 15. Danach folgen noch viele weitere. Welche? Psst, geheim! 🤫🎁",
 "z": [
-"konto"
+"bonus"
 ]
 },
 {
@@ -10379,7 +10384,7 @@
 "k": "wann nächstes geschenk treue bekomme tag",
 "a": "Beim Abholen vom Login-Bonus siehst du, wie viele Tage noch fehlen. Los geht es an Tag 8 am Stück. 🎁",
 "z": [
-"konto"
+"bonus"
 ]
 },
 {

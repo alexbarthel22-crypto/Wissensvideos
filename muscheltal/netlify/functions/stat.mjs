@@ -7,7 +7,7 @@ import { CPFRAGEN } from "../lib/cappyfragen.mjs";
 import { getStore } from "@netlify/blobs";
 import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
-import { SHOP } from "../lib/shop.mjs";
+import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { EINGELADEN_VON, BEWOHNER, INSTA } from "../lib/bewohner.mjs";
 import { START, FEST, HEBEL, massText, lesen, hebel, reich, wirkung } from "../lib/hebel.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
@@ -93,7 +93,7 @@ async function codeListe() {
 }
 async function echtgeld(tageN, bisTag) {
   const st = getStore({ name: "muscheln", consistency: "strong" });
-  const proM = {}; for (const [id, p] of Object.entries(PAKETE)) { proM[p.muscheln] = { id, cent: p.cent }; if (PAKETE_ALT[id]) proM[PAKETE_ALT[id]] = { id, cent: p.cent }; }
+  const proM = {}; for (const [id, p] of Object.entries(PAKETE)) { proM[p.muscheln] = { id, cent: p.cent }; for (const m of PAKETE_ALT[id] || []) proM[m] = { id, cent: p.cent }; }
   const K = [], zur = {};
   for (const k of await buchKeys(st)) {
     const [, n, art, id, a] = k.split("/");
@@ -104,6 +104,7 @@ async function echtgeld(tageN, bisTag) {
   const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }// 🎓 mit Rabatt bezahlt
   /* 25.12.: ganze Kalendertage wie bei den Besuchen (vorher die letzten 24 Stunden – kurz nach 0 Uhr zählte deshalb noch der Vorabend mit) */ const von = tag(Date.now() - (tageN - 1) * 864e5), imZR = t => tag(t) >= von && !(bisTag && tag(t) >= bisTag), KZR = new Set(), E = { kaeufe: 0, umsatzCent: 0, kaeufer: 0, wiederkaeufer: 0, startangebot: 0, pakete: {}, tage: {}, stunden: Array(24).fill(0), erstattetMuscheln: 0, entsperrt: 0, liste: [] };
   const proKunde = {};
+  E.letzte = K.map(x => x.zeit || 0);/* 🔴 27.12.: Zeitpunkte aller Einnahmen (für die kleine Zahl in der Überschrift) */
   for (const x of K) {
     const p0 = proM[x.muscheln] || { id: "?", cent: 0 }, p = RAB[x.sid] ? { id: p0.id, cent: RAB[x.sid] } : p0; x.paket = p.id; x.cent = p.cent; x.tag = x.zeit ? tag(x.zeit) : "";
     proKunde[x.name] = (proKunde[x.name] || 0) + 1;
@@ -119,7 +120,7 @@ async function echtgeld(tageN, bisTag) {
   for (const [i, k] of sonK.entries()) {
     let v = null; try { v = JSON.parse(sonV[i]); } catch (e) {} if (!v) continue;
     const nme = "@" + v.nm, zaehl = !v.set || v.first; if (zaehl) proKunde[nme] = (proKunde[nme] || 0) + 1;
-    if (v.t && !imZR(v.t)) continue;
+    if (zaehl) E.letzte.push(v.t || 0); if (v.t && !imZR(v.t)) continue;
     KZR.add(nme);
     if (zaehl) E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; if (zaehl) P.n++; P.cent += v.cent;
     const itId = k.split("/")[2], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || (itD ? itD[5] : itId);
@@ -131,13 +132,15 @@ async function echtgeld(tageN, bisTag) {
   }
   /* 💛 26.12.: freiwillige Unterstützung, getrennt vom Umsatz der Käufe */
   const UK = await liste(st, "x/unterst/"), U = E.unterst = { n: 0, cent: 0, gesN: 0, gesCent: 0, liste: [] };
-  for (const v of (await viele(UK, k => st.get(k))).map(js)) { if (!v) continue; const c = v.cent - (v.zur || 0); if (c > 0) { U.gesN++; U.gesCent += c; } if (!imZR(v.t)) continue; if (c > 0) { U.n++; U.cent += c; } U.liste.push({ name: v.nm ? "@" + v.nm : "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); }
+  for (const v of (await viele(UK, k => st.get(k))).map(js)) { if (!v) continue; const c = v.cent - (v.zur || 0); if (c > 0) { U.gesN++; U.gesCent += c; E.letzte.push(v.t || 0); } if (!imZR(v.t)) continue; if (c > 0) { U.n++; U.cent += c; } U.liste.push({ name: v.nm ? "@" + v.nm : "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); }
   U.liste.sort((a, b) => b.zeit - a.zeit); U.liste = U.liste.slice(0, 30);
   /* 🐾 27.12.: Aufträge „Dein eigenes Haustier“ – Liste immer vollständig (nicht nur im Zeitraum), Umsatz im Zeitraum */
   { const H = await liste(st, "x/haustier/"); E.haustiere = [];
-    for (const v of (await viele(H, k => st.get(k))).map(js)) { if (!v) continue; const n = "@" + v.nm, c = v.cent - (v.zur || 0); E.haustiere.push({ name: n, tier: v.tier || "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); if (c <= 0) continue; proKunde[n] = (proKunde[n] || 0) + 1; if (!imZR(v.t)) continue;
+    for (const v of (await viele(H, k => st.get(k))).map(js)) { if (!v) continue; const n = "@" + v.nm, c = v.cent - (v.zur || 0); E.haustiere.push({ name: n, tier: v.tier || "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); if (c <= 0) continue; E.letzte.push(v.t || 0); proKunde[n] = (proKunde[n] || 0) + 1; if (!imZR(v.t)) continue;
       KZR.add(n); E.kaeufe++; E.umsatzCent += c; const P = E.pakete.haustier = E.pakete.haustier || { n: 0, cent: 0 }; P.n++; P.cent += c; const tg = tag(v.t); E.tage[tg] = (E.tage[tg] || 0) + c; E.stunden[stunde(v.t)]++; E.liste.push({ name: n, tag: tg, zeit: v.t, paket: "haustier", paketName: "🐾 Eigenes Haustier „" + v.tier + "“", cent: c, muscheln: 0 }); }
-    E.haustiere.sort((a, b) => b.zeit - a.zeit); E.haustiere = E.haustiere.slice(0, 200); }
+    E.haustiere.sort((a, b) => b.zeit - a.zeit); E.haustiere = E.haustiere.slice(0, 200);
+    /* 🐾 noch zu zeichnen: bezahlte Aufträge minus schon eingezogene Tiere, je Person die ältesten zuerst erledigt */ const da = {}; for (const h of HAUSTIERE) da[h[1]] = (da[h[1]] || 0) + 1; for (const h of [...E.haustiere].reverse()) { if (h.cent - h.zur <= 0) continue; const n = h.name.slice(1); if (da[n] > 0) da[n]--; else h.offen = 1; } }
+  E.letzte = E.letzte.sort((a, b) => b - a).slice(0, 60);
   E.kaeufer = KZR.size; E.wiederkaeufer = [...KZR].filter(n => proKunde[n] > 1).length;// nur Käufer im Zeitraum
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
   // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen
@@ -170,7 +173,7 @@ async function zahlungen(st) {
   const Z = [], [bL, rL, gL, sL] = await Promise.all([buchKeys(st), liste(st, "x/rabatt/"), liste(st, "x/geschenkt/"), liste(st, "x/sonder/")]);
   const RAB = {}; for (const k of rL) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
   const VON = {}; await Promise.all(gL.map(async k => { try { const v = JSON.parse(await st.get(k)); if (v && v.von) VON[k.split("/")[3]] = v.von; } catch (e) {} }));
-  const pak = m => Object.entries(PAKETE).map(([i, x]) => ({ id: i, ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === m || x.alt === m), E = [];
+  const pak = m => Object.entries(PAKETE).map(([i, x]) => ({ id: i, ...x, alt: PAKETE_ALT[i] || [] })).find(x => x.muscheln === m || x.alt.includes(m)), E = [];
   for (const k of bL) { const [, n, art, id, a] = k.split("/"), v = Number(a) || 0; if (art !== "euro" && art !== "euro-zurueck") continue; const q = pak(Math.abs(v));
     if (art === "euro") E.push({ k, n: VON[id] || n, an: VON[id] && VON[id] !== n ? n : "", cent: RAB[id] || (q ? q.cent : 0), zahl: 1, was: v + " Muschel-Taler" });
     else E.push({ k, n, an: "", cent: q ? -q.cent : 0, zahl: q ? -1 : 0, was: "Erstattung (" + -v + " Muschel-Taler)" }); }

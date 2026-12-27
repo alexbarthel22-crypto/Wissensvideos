@@ -625,6 +625,7 @@ def namen_verlinken(out, bewohner):
 # 26.12. (Alex): News verlinken passend – (Muster in Titel oder Text, Knopf-Text, Ziel). Reihenfolge = Vorrang, höchstens 2 je News. Neue Orte hier eintragen (Name wie im Navi)
 HT_FRAGEN = ("Kann ich mein eigenes Haustier", "Wie bekomme ich den Erfolg Herzenstier")  # Cappy-Antworten nur, wenn das Angebot sichtbar ist
 NEWS_LINKS = [
+    (r"Login-Bonus", "🔥 Zum Login-Bonus", "./?aktion=bonus"),
     (r"Angel-Rangliste", "🏆 Zur Rangliste", "./index.html#rangliste"),
     (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
     (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),

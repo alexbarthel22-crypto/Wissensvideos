@@ -12,6 +12,7 @@ import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, EINGELADEN_
 import { liveVergeben } from "./live.mjs";
 import { CODES } from "../lib/codes.mjs";
 import { UMZUG } from "../lib/umzug.mjs";
+import { wegProzent } from "../lib/weg.mjs";
 import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
@@ -1063,7 +1064,7 @@ const antwort = async (req) => {
     if (!(h >= 0) || h < hJ - 1 || h > hJ || jetzt < regattaStart(h) + 82) return new Response(JSON.stringify({ w: null }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
     return new Response(JSON.stringify({ w: await regattaSieger(store, h) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   }
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), [TST]: undefined, _tn: { ...JSON.parse((await store.get("x/tnamen")) || "{}"), [TST]: undefined }/* 🧪 Ausrüstung des Testspielers sieht niemand */, _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: { ...JSON.parse((await store.get("x/figuren")) || "{}"), ...FIG_HAND }, _opt: await optikAlt(store), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), [TST]: undefined, _weg: await wegProzent(store)/* 📱 Balken zur App, nur Prozent */, _tn: { ...JSON.parse((await store.get("x/tnamen")) || "{}"), [TST]: undefined }/* 🧪 Ausrüstung des Testspielers sieht niemand */, _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: { ...JSON.parse((await store.get("x/figuren")) || "{}"), ...FIG_HAND }, _opt: await optikAlt(store), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("jobruhe")) {
     // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (gezählt ab Spielstart 20.12. 15 Uhr bzw. Einzug) – Hinweis für Alex bei
     // jedem Update und jeder Followerliste. Nie Verknüpfte zählen als nicht eingeloggt (4. Wert = verknüpft 1/0).

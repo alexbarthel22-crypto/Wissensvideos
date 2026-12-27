@@ -13,16 +13,16 @@ const haustierAn = () => HAUSTIER_AN || process.env.HAUSTIER_TEST === "1";
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
 export const PAKETE = {
-  p150: { cent: 199, muscheln: 110 },// 20.12.: alle Pakete +10 % Muschel-Taler (auf volle 10 gerundet)
+  p150: { cent: 199, muscheln: 115 },// 20.12.: alle Pakete +10 % Muschel-Taler (auf volle 10 gerundet); 27.12.: 1,99 € +5, 4,99 € +10
   p250: { cent: 299, muscheln: 180 },
-  p450: { cent: 499, muscheln: 310 },
+  p450: { cent: 499, muscheln: 320 },
   p800: { cent: 799, muscheln: 530 },
   p1100: { cent: 999, muscheln: 690 },
   p1750: { cent: 1499, muscheln: 1100 },
   start: { cent: 399, muscheln: 330, einmal: true },// Startangebot: nur einmal je Name
 };
-// alte Mengen (vor dem 20.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
-export const PAKETE_ALT = { p150: 100, p250: 160, p450: 280, p800: 480, p1100: 630, p1750: 1000, start: 300 };
+// alte Mengen (vor dem 20.12. und vor dem 27.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
+export const PAKETE_ALT = { p150: [100, 110], p250: [160], p450: [280, 310], p800: [480], p1100: [630], p1750: [1000], start: [300] };
 // 🎉 Follower-Rabatt (22.12.): 10 % auf alle Echtgeld-Preise, freigeschaltet per Knopf im Shop
 export const nachlass = (cent) => Math.round(cent * .9);
 const SEITE = "https://muscheltal.de";
@@ -153,6 +153,7 @@ export default async (req) => {
         if (u) { await store.set("x/unterst/" + us, JSON.stringify({ ...u, zur: ev.type === "charge.refunded" ? Math.min(u.cent, o.amount_refunded || 0) : u.cent })); return json({ ok: true }); }
         return json({ ok: true, grund: "unbekannt" });
       }
+      { const zur = ev.type === "charge.refunded" ? Math.min(k.cent, o.amount_refunded || 0) : k.cent; if (zur !== k.zur) await store.set("x/euro/" + pi, JSON.stringify({ ...k, zur })); }// 📱 für den App-Balken (weg.mjs)
       if (k.haustier) { const hk = "x/haustier/" + k.sid, h = JSON.parse((await store.get(hk)) || "null"); if (h) await store.set(hk, JSON.stringify({ ...h, zur: ev.type === "charge.refunded" ? Math.min(h.cent, o.amount_refunded || 0) : h.cent })); if (h && (ev.type !== "charge.refunded" || (o.amount_refunded || 0) >= h.cent)) await store.delete("x/htkauf/" + h.nm + "/" + k.sid); return json({ ok: true, haustier: true }); }
       const anteil = ev.type === "charge.refunded" ? Math.min(1, (o.amount_refunded || 0) / k.cent) : 1;
       if (k.item) {// 💎 Sonderangebot/Komplettset zurück: Items entziehen, Ausrüstung abnehmen
