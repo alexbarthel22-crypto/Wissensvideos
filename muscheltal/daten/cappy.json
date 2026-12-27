@@ -140,7 +140,7 @@
 {
 "f": "Bleibe ich angemeldet?",
 "k": "bleibe angemeldet schliessen tab speichern gespeichert speichert morgen automatisch",
-"a": "Jap, dein Browser merkt sich dich. Und gespeichert wird alles von selbst."
+"a": "Ja, dein Browser merkt sich dich. Falls du doch mal abgemeldet bist, gibst du einfach Name und PIN ein, und alles ist wieder da. 🤍"
 },
 {
 "f": "Gibt es eine App?",
@@ -199,7 +199,7 @@
 {
 "f": "Wie zoome ich?",
 "k": "zoom zoomen grösser kleiner näher ran raus",
-"a": "Mit zwei Fingern oder den Knöpfen + und − rechts."
+"a": "Zieh die Karte mit zwei Fingern auseinander oder zusammen. Mit den Knöpfen + und − rechts klappt es auch! 🔍"
 },
 {
 "f": "Warum komme ich hier nicht durch?",
@@ -324,7 +324,7 @@
 {
 "f": "Wie viele Muschel-Taler habe ich?",
 "k": "kontostand stand wieviel viele meine habe guthaben viel",
-"a": "Steht unter „Meine Muschel-Taler“.",
+"a": "Dein Kontostand steht oben bei „Meine Muschel-Taler“. Dort siehst du auch, wofür du Taler bekommen und ausgegeben hast. 🐚",
 "z": [
 "konto"
 ],
@@ -602,7 +602,7 @@
 {
 "f": "Wo sehe ich meine Fische?",
 "k": "fischalbum fisch album gefangen sammlung",
-"a": "Im Fisch-Album bei „Meine Muschel-Taler“.",
+"a": "In deinem Fisch-Album bei „Meine Muschel-Taler“. Tipp einen Fang an, dann bekommst du auch Hinweise zu denen, die dir noch fehlen! 🎣",
 "z": [
 "konto"
 ],
@@ -627,7 +627,7 @@
 {
 "f": "Backt der Ofen offline weiter?",
 "k": "ofen offline weiter backt verbrennt verbrannt anbrennen",
-"a": "Jap, backt weiter, auch wenn du schläfst.",
+"a": "Ja, der Ofen backt weiter, auch wenn du schläfst oder gerade nicht spielst. Dein Gebäck wartet dann ganz brav auf dich! 🧁",
 "z": [
 "nav:backen"
 ]
@@ -868,7 +868,7 @@
 {
 "f": "Ist das Golden Pearl Glücksspiel?",
 "k": "glücksspiel casino einsatz wetten zufall",
-"a": "Nein. Kein Einsatz, kein Geld, nur Skill.",
+"a": "Nein, ganz und gar nicht. Du setzt dort nichts ein und zahlst nichts. Es sind kleine Geschicklichkeitsspiele, bei denen nur dein Können zählt. 🤍",
 "z": [
 "nav:gpearl"
 ]
@@ -999,7 +999,7 @@
 {
 "f": "Warum finde ich ein Item nicht mehr?",
 "k": "item weg verschwunden shop gestern wieder nochmal finde",
-"a": "Der Shop wechselt täglich. Bleib dran, vieles kommt wieder.",
+"a": "Das Angebot im Shop wechselt jeden Tag um 0 Uhr. Schau einfach öfter vorbei, vieles kommt wieder! 🛍️",
 "z": [
 "shop"
 ]
@@ -1039,12 +1039,12 @@
 {
 "f": "Haben die Läden zu?",
 "k": "offen öffnungszeiten geöffnet geschlossen zu wann laden sonntag",
-"a": "Nie. Shoppen geht um 3 Uhr nachts. Sollte es aber nicht. 😴"
+"a": "Nein, unsere Läden haben nie zu. Du kannst Tag und Nacht einkaufen, ganz wann du magst! 🛍️"
 },
 {
 "f": "Wofür ist die Schaufel?",
 "k": "schaufel graben buddeln",
-"a": "Zum Graben! 🕵️ Gibts im Meerkauf für 5 Taler.",
+"a": "Damit gräbst du nach Schätzen! 🕵️ Du bekommst sie im Meerkauf für 5 Taler.",
 "z": [
 "nav:markt"
 ]
@@ -1123,7 +1123,7 @@
 {
 "f": "Wo ist mein Inventar?",
 "k": "inventar gekauft sachen rucksack anlegen ausrüsten ausziehen tasche",
-"a": "Unter „Meine Muschel-Taler“. Da ziehst du alles an und aus.",
+"a": "Du findest es unter „Meine Muschel-Taler“. Dort kannst du alles anziehen, ablegen und auch dein Tier auswählen. 🎒",
 "z": [
 "inv"
 ],
@@ -1259,7 +1259,7 @@
 {
 "f": "Mein Sticker kommt nicht",
 "k": "sticker kommt bekomme keinen fehlt gelände",
-"a": "Du musst richtig aufs Gelände, nicht nur dran vorbei. Rein da!",
+"a": "Lauf am besten direkt auf das Gelände, nur dran vorbei reicht leider nicht. Klappt es dann immer noch nicht, lade die Seite einmal neu. 🧩",
 "s": [
 "mein sticker ist weg"
 ]
@@ -1464,7 +1464,7 @@
 {
 "f": "Wie wird das Wetter?",
 "k": "wetter sonne schnee nebel himmel vorhersage wetter regnet morgen",
-"a": "Oben rechts auf LIVE tippen, da ist die Vorhersage."
+"a": "Tipp oben rechts auf LIVE, dort findest du die Vorhersage. So weißt du auch, wann sich Regen-Fische lohnen! 🌦️"
 },
 {
 "f": "Warum ist es dunkel?",
@@ -1481,7 +1481,7 @@
 {
 "f": "Was ist das Angel Fieber?",
 "k": "angelfieber angel fieber gemeinsames ziel zusammen",
-"a": "Mega-Event: Alle angeln für ein Ziel. Jeder Fisch zählt!",
+"a": "Das ist unser großes Angel-Event! Alle angeln zusammen für ein gemeinsames Ziel, und jeder einzelne Fisch zählt. Mach gern mit! 🎣",
 "z": [
 "event"
 ],
@@ -1532,7 +1532,7 @@
 {
 "f": "Warum habe ich meinen Job verloren?",
 "k": "job verloren weg inaktiv gefeuert entlassen kündigung",
-"a": "2 Wochen nicht eingeloggt oder entfolgt = Job weg. Business is business.",
+"a": "Das passiert, wenn man 2 Wochen nicht eingeloggt war oder uns nicht mehr folgt. Du kannst dich aber jederzeit wieder bewerben! 💼",
 "s": [
 "mein job ist weg"
 ]
@@ -1576,7 +1576,7 @@
 {
 "f": "Wo gebe ich den Geheimcode ein?",
 "k": "geheimcode code video einlösen geheimwort eingeben",
-"a": "Bei „Meine Muschel-Taler“ ganz unten.",
+"a": "Bei „Meine Muschel-Taler“ ganz unten ist ein Feld dafür. Code eintippen, auf „Einlösen“ tippen, und schon sind die Taler da! 🐚",
 "z": [
 "konto"
 ]
@@ -1590,7 +1590,7 @@
 {
 "f": "Mein Code geht nicht",
 "k": "code ungültig abgelaufen falsch klappt schon benutzt",
-"a": "Vertippt, abgelaufen oder schon benutzt. Pro Tag hast du 10 Versuche.",
+"a": "Schau nochmal, ob du dich vertippt hast. Vielleicht ist der Code auch abgelaufen oder du hast ihn schon benutzt. Pro Tag hast du 10 Versuche. 🍀",
 "z": [
 "konto"
 ]
@@ -1607,7 +1607,7 @@
 {
 "f": "Wie mache ich die Musik an oder aus?",
 "k": "musik ton sound laut leise aus stumm nervt",
-"a": "Rechts auf der Karte auf den Lautsprecher tippen.",
+"a": "Tipp rechts auf der Karte auf den Lautsprecher. Noch einmal tippen, und sie ist wieder an oder aus. 🔊",
 "s": [
 "kann ich den ton ausmachen",
 "ton aus",
@@ -1942,7 +1942,7 @@
 {
 "f": "Wie komme ich wieder raus?",
 "k": "beenden raus verlassen zurück stoppen aufhören schliessen",
-"a": "Unten auf „Beenden“ tippen. Gespeichert ist alles.",
+"a": "Tipp unten auf „Beenden“, dann bist du wieder auf der großen Karte. Keine Sorge, alles ist gespeichert! 🤍",
 "s": [
 "wie beende ich das erkunden",
 "wie schließe ich ein fenster",
@@ -2039,7 +2039,7 @@
 {
 "f": "Lohnt sich das Gold-Ticket?",
 "k": "gold ticket silber lohnt wert fährenticket",
-"a": "Wenn du viel Fähre fährst: ja. Sonst reicht Silber.",
+"a": "Wenn du oft mit der Fähre fährst, lohnt es sich auf jeden Fall. Fährst du nur ab und zu, reicht dir auch das Silber-Ticket. ⛴️",
 "z": [
 "nav:markt"
 ]
@@ -2055,7 +2055,7 @@
 {
 "f": "Wie viele Sticker gibt es?",
 "k": "viele sticker gibt anzahl insgesamt alle",
-"a": "Dein Album zeigt dir genau, wie viele noch fehlen.",
+"a": "In deinem Sticker-Album siehst du genau, wie viele es gibt und welche dir noch fehlen. Dort steht auch, auf welcher Insel du suchen musst! 🧩",
 "z": [
 "konto"
 ],
@@ -2066,7 +2066,7 @@
 {
 "f": "Verfallen meine Taler?",
 "k": "verfallen taler ablaufen verlieren saison behalten",
-"a": "Nein, die bleiben. Spar ruhig.",
+"a": "Nein, deine Taler bleiben dir. Du kannst sie in Ruhe sparen, bis du etwas findest, das du richtig gern haben möchtest. 🤍",
 "z": [
 "konto"
 ]
@@ -2074,7 +2074,7 @@
 {
 "f": "Wird das Spiel zurückgesetzt?",
 "k": "zurückgesetzt reset saison löschen gelöscht neustart alles",
-"a": "Davon weiß ich nichts. Deine Sachen sind gespeichert."
+"a": "Davon weiß ich nichts, mach dir keine Sorgen. Deine Taler, Erfolge und Sachen sind alle sicher gespeichert. 🤍"
 },
 {
 "f": "Kann ich offline spielen?",
@@ -2084,12 +2084,12 @@
 {
 "f": "Verbraucht das viel Datenvolumen?",
 "k": "datenvolumen datenverbrauch mobile daten gb mb",
-"a": "Mit WLAN bist du auf der sicheren Seite. 😊"
+"a": "Mit WLAN bist du auf der sicheren Seite. 😊 Unterwegs geht es auch, behalte dann am besten dein Datenvolumen etwas im Blick."
 },
 {
 "f": "Gibt es Werbung?",
 "k": "werbung werbespots anzeigen ads",
-"a": "Nein, bei uns kannst du in Ruhe spielen. 🤍"
+"a": "Nein, bei uns gibt es keine Werbung. Du kannst ganz in Ruhe spielen und die Insel genießen. 🤍"
 },
 {
 "f": "Kommt eine Nachricht, wenn etwas passiert?",
@@ -2157,7 +2157,7 @@
 {
 "f": "Wer ist gerade online?",
 "k": "online gerade aktiv wer da",
-"a": "Kann ich dir leider nicht sagen. Klopf einfach mal an!",
+"a": "Das kann ich dir leider nicht sagen. Klopf einfach mal bei deinen Nachbarn an, sie sehen es dann beim nächsten Besuch! 🏡",
 "z": [
 "nachbar"
 ],
@@ -2249,7 +2249,7 @@
 {
 "f": "Was ist die Coco Bay?",
 "k": "cocobay coco bay strandbar bar cocktail",
-"a": "Strandbar auf Kokos-Küste. Donnerstags ist Sunset-Party.",
+"a": "Das ist unsere Strandbar auf Kokos-Küste. Donnerstags von 18 bis 21 Uhr ist dort Sunset-Party, komm gern vorbei! 🌅",
 "z": [
 "nav:cocobay"
 ]
@@ -2289,7 +2289,7 @@
 {
 "f": "Was ist CocoCare?",
 "k": "cococare coco care pflege beauty",
-"a": "Schau vorbei, ist auf Kokos-Küste. Ich sag nur: Glow.",
+"a": "Das ist unsere Drogerie auf Kokos-Küste. Schau gern mal vorbei, für deinen Besuch gibt es auch einen Sticker! ✨",
 "z": [
 "nav:cococare"
 ]
@@ -2460,7 +2460,7 @@
 {
 "f": "Kann ich ein Item verschenken?",
 "k": "item verschenken kleidung schenken tauschen handeln trade",
-"a": "Items nicht, aber Taler und Gebäck.",
+"a": "Gegenstände leider nicht. Aber mit Muschel-Talern oder selbst gebackenem Gebäck kannst du jemandem eine echte Freude machen! 🎁",
 "s": [
 "kann ich tiere verschenken",
 "kann ich klamotten verschenken"
@@ -2477,7 +2477,7 @@
 {
 "f": "Was ist der beste Fisch?",
 "k": "beste fisch seltenste grösste wertvollste",
-"a": "Der, den du noch nicht hast. 🎣",
+"a": "Der, den du noch nicht hast! 🎣 In deinem Fisch-Album siehst du, welche dir noch fehlen. Besonders selten sind die mythischen.",
 "z": [
 "konto"
 ]
@@ -2505,7 +2505,7 @@
 {
 "f": "Wann ist mein Kuchen fertig?",
 "k": "kuchen fertig ofen wann torte muffin backzeit",
-"a": "Muffin 2, Muschelkuchen 4, Torte 8 Stunden.",
+"a": "Ein Muffin braucht 2 Stunden, ein Muschelkuchen 4 und eine Torte 8. Du musst nicht dabei bleiben, das Gebäck wartet auf dich! 🧁",
 "z": [
 "nav:backen"
 ]
@@ -2544,7 +2544,7 @@
 {
 "f": "Wo finde ich euch auf TikTok?",
 "k": "tiktok kanal seite folgen profil account",
-"a": "@muscheltal. Folgen, liken, Glocke an!"
+"a": "Unser Account heißt @muscheltal. Folg uns gern und mach die Glocke an, dann verpasst du kein Video und kein LIVE! 🤍"
 },
 {
 "f": "Welchen Namen hat die Insel?",
@@ -2820,7 +2820,7 @@
 {
 "f": "Kosten die Minispiele etwas?",
 "k": "minispiele kosten einsatz kostenlos golden pearl gratis",
-"a": "Null Komma nix! Zock, bis die Daumen qualmen. 🎮",
+"a": "Nein, alle Minispiele sind kostenlos. Du kannst sie so oft spielen, wie du magst! 🎮",
 "z": [
 "nav:gpearl"
 ]
@@ -3022,7 +3022,7 @@
 {
 "f": "Was kostet eine Frisur?",
 "k": "frisur kostet preis friseur haare teuer",
-"a": "Ab 25 Taler bei Föhn & Flut. Billiger als in echt. ✂️",
+"a": "Frisuren gibt es ab 25 Talern bei Föhn & Flut auf Kokos-Küste. Schau dich in Ruhe um, da ist für jeden etwas dabei! ✂️",
 "z": [
 "nav:friseur"
 ]
@@ -3210,7 +3210,7 @@
 {
 "f": "Muss ich arbeiten?",
 "k": "muss arbeiten job pflicht schicht",
-"a": "Nein. Mit Job einfach einloggen, der Rest läuft von allein.",
+"a": "Nein, arbeiten musst du nicht. Mit einem Job bekommst du beim täglichen Login einfach ein paar Taler extra! 💼",
 "z": [
 "berufe"
 ]
@@ -3483,7 +3483,7 @@
 {
 "f": "Wie viele Köder kann ich kaufen?",
 "k": "köder viele kaufen limit tag",
-"a": "3 pro Sorte am Tag. Um 0 Uhr ist das Regal wieder voll.",
+"a": "Du kannst am Tag 3 Köder pro Sorte kaufen. Um 0 Uhr ist das Regal im Meerkauf wieder für dich aufgefüllt! 🎣",
 "z": [
 "nav:markt"
 ]
@@ -3499,7 +3499,7 @@
 {
 "f": "Kann ich mehrere Reusen haben?",
 "k": "mehrere reusen zwei steg gleichzeitig",
-"a": "Eine je Steg, jede kostet einmal 99 Taler.",
+"a": "Ja, an jedem Angelsteg kannst du eine haben. Jede kostet einmalig 99 Taler und fängt dann immer wieder für dich! 🧺",
 "z": [
 "nav:angeln"
 ]
@@ -3515,7 +3515,7 @@
 {
 "f": "Kann ich zwei Sachen gleichzeitig backen?",
 "k": "zwei gleichzeitig backen ofen mehrere",
-"a": "Nein, eins nach dem anderen. Ist ein kleiner Ofen.",
+"a": "Leider nicht, in den Ofen passt immer nur eine Sache. Sobald dein Gebäck fertig ist, kannst du gleich das nächste backen! 🧁",
 "z": [
 "nav:backen"
 ]
@@ -3560,7 +3560,7 @@
 {
 "f": "Was kostet die Fähre?",
 "k": "fähre kostet preis fahrt taler",
-"a": "2 Taler. Nach Hause fährst du kostenlos. ⛴️",
+"a": "Eine Fahrt kostet 2 Taler, und zurück zu deiner Heimat-Insel fährst du immer kostenlos. ⛴️",
 "z": [
 "nav:steg_haupt"
 ]
@@ -3586,7 +3586,7 @@
 {
 "f": "Mein Paket ist weg",
 "k": "paket weg verschwunden hütte geschenk nicht da",
-"a": "Pro Tag gibts eins. Schon ausgepackt? Dann steht morgen ein neues da."
+"a": "Jeden Tag gibt es ein Paket. Wenn du es heute schon ausgepackt hast, steht morgen wieder ein neues vor deiner Hütte! 🎁"
 },
 {
 "f": "Was ist der Wochen-Bonus?",
@@ -3658,7 +3658,7 @@
 {
 "f": "Zählen geschenkte Taler für die Rangliste?",
 "k": "geschenkte taler rangliste zählen geschenk",
-"a": "Nein, nur selbst erspielte. Fair ist fair.",
+"a": "Nein, für die Rangliste zählen nur Taler, die du selbst erspielt hast. So bleibt es für alle fair. 🏆 Ausgeben kannst du geschenkte Taler natürlich trotzdem!",
 "z": [
 "rang"
 ]
@@ -3666,7 +3666,7 @@
 {
 "f": "Verliere ich Plätze, wenn ich Taler ausgebe?",
 "k": "ausgeben rangliste plätze verlieren shop kaufen",
-"a": "Nein, shoppen kostet keinen Platz. Gönn dir!",
+"a": "Nein, keine Sorge! Ausgeben kostet dich keinen Platz in der Rangliste. Gönn dir ruhig etwas Schönes! 🤍",
 "z": [
 "rang"
 ]
@@ -3922,7 +3922,7 @@
 {
 "f": "Wie viele Likes habe ich?",
 "k": "likes habe herz pass viele",
-"a": "Steht am Herz in deinem Muschelpass. ❤️",
+"a": "Die Zahl steht direkt am Herz in deinem Muschelpass. ❤️ Teil deinen Pass gern mit Freunden, dann werden es bestimmt noch mehr!",
 "z": [
 "pass"
 ],
@@ -3934,7 +3934,7 @@
 {
 "f": "Wie finde ich den Muschelpass von jemandem?",
 "k": "muschelpass jemandem anderen finden öffnen suchen",
-"a": "Oben den Namen suchen oder die Hütte antippen."
+"a": "Such oben nach dem Namen oder tipp auf der Karte einfach die Hütte an. Dann öffnet sich der Muschelpass. 😊"
 },
 {
 "f": "Was sieht man auf meinem Muschelpass?",
@@ -4066,7 +4066,7 @@
 {
 "f": "Wo ist meine Schatzkarte?",
 "k": "schatzkarte weg inventar nochmal ansehen meine",
-"a": "Im Inventar, bis du den Schatz gefunden hast.",
+"a": "Sie liegt in deinem Inventar, bis du den Schatz gefunden hast. Schau sie dir gut an und lauf los! 🗺️",
 "z": [
 "inv"
 ]
@@ -4139,7 +4139,7 @@
 {
 "f": "In welchem Browser läuft es am besten?",
 "k": "browser safari chrome firefox besten",
-"a": "Safari oder Chrome, am besten die neueste Version."
+"a": "Am besten läuft es in Safari oder Chrome, möglichst in der neuesten Version. Wenn mal etwas hakt, hilft oft ein Browser-Update. 😊"
 },
 {
 "f": "Kann ich auf zwei Geräten spielen?",
@@ -5129,7 +5129,7 @@
 {
 "f": "Kann ich zwei Jobs haben?",
 "k": "zwei jobs mehrere zweiter job",
-"a": "Ein Job pro Person, damit für alle etwas da ist. 💼",
+"a": "Nein, jeder kann nur einen Job haben, damit für alle etwas da ist. 💼 Auf der Berufe-Seite siehst du, welche Stellen gerade frei sind!",
 "z": [
 "berufe"
 ]
@@ -6515,7 +6515,7 @@
 {
 "f": "Wo ist die Rangliste?",
 "k": "rangliste wo liste öffnen finden",
-"a": "Hier entlang! 🏆",
+"a": "Hier geht es direkt hin! 🏆 Dort siehst du die Top 10, und dein eigener Platz ist extra hervorgehoben.",
 "z": [
 "rang"
 ]
@@ -9988,7 +9988,7 @@
 {
 "f": "Wann hat der Laden offen?",
 "k": "wann offen auf öffnungszeiten friseur laden tierheim",
-"a": "Immer, rund um die Uhr! Auch nachts um drei. 🌙",
+"a": "Unsere Läden haben immer offen, rund um die Uhr. Du kannst also auch nachts um drei noch gemütlich stöbern! 🌙",
 "z": [
 "navi"
 ],
@@ -10025,7 +10025,7 @@
 {
 "f": "Was ist der Lautsprecher-Knopf?",
 "k": "lautsprecher knopf button symbol ton musik",
-"a": "Musik an, Musik aus. Einfach antippen! 🔊",
+"a": "Damit schaltest du die Musik an oder aus. Einfach antippen, so wie es dir gerade gefällt! 🔊",
 "s": [
 "was macht der lautsprecher knopf"
 ]
@@ -10766,7 +10766,7 @@
 {
 "f": "Wo ist die Bauprojekte-Seite?",
 "k": "bauprojekte seite wo bau",
-"a": "Unter „Insel-Infos“ oder direkt hier! 🏗️",
+"a": "Du findest sie unter „Insel-Infos“ auf der Startseite oder direkt hier. Dort siehst du, was als Nächstes gebaut wird! 🏗️",
 "z": [
 "bau"
 ]
