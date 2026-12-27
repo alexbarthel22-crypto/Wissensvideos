@@ -629,7 +629,7 @@ NEWS_LINKS = [
     (r"Angel-Rangliste", "🏆 Zur Rangliste", "./index.html#rangliste"),
     (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
     (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
-] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
+] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Palm Court", "Palm Court"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
     (r"Café Miau", "Café Miau"), (r"Golden Pearl", "Golden Pearl"), (r"KOK\(O\)S", "KOK(O)S"), (r"Sandburg(en-Platz)?\b(?!-)", "Sandburg"), (r"Sunken Pearl", "Sunken Pearl"), (r"Weltenbaum", "Weltenbaum"), (r"Angelst|angeln|Angelstelle", "Angelsteg"), (r"Freiluftkino", "Freiluftkino"), (r"Game Lagoon", "Game Lagoon"),
     (r"Kiosk", "Kiosk Kunterbunt"), (r"Boba", "Boba Beach"), (r"Strandbar", "Strandbar"), (r"Porto Pizza", "Porto Pizza"), (r"Tierheim (Pfotenkuss|zuerst)", "Tierheim Pfotenkuss"), (r"CocoCare", "CocoCare"), (r"Werkstatt", "Werkstatt"), (r"Bäckerei", "Bäckerei"), (r"Coco Bay", "Coco Bay"),
     (r"Kokos-Bad", "Kokos-Bad"), (r"Kokos-Anleger", "Kokos-Anleger"), (r"Boots-Anlegestelle", "Haupt-Insel-Anleger"), (r"Ocean Nails", "Ocean Nails"), (r"Açaí", "Açaí-Stand"), (r"Strandvilla steht", "Strandvilla"), (r"Dönerbude", "Dönerbude"), (r"Palast", "Muschelpalast")]]
@@ -917,6 +917,7 @@ BEWERBUNG = {
     "Game Lagoon": ("in der Game Lagoon", "Ich zocke für mein Leben gern und erkläre Spiele gut."),
     "Café Miau": ("im Café Miau", "Ich liebe Katzen und serviere immer mit einem Lächeln."),
     "Föhn & Flut": ("bei Föhn & Flut", "Ich hab ein Händchen für Haare und höre gern zu."),
+    "Palm Court": ("auf dem Palm Court", "Ich spiele gern Tennis und bringe anderen geduldig etwas bei."),
     "Matcha Café": ("im Matcha Café", "Ich liebe Matcha und bereite alles sorgfältig zu."),
     "Bizeps-Bucht": ("in der Bizeps-Bucht", "Ich bin sportlich und motiviere andere richtig gern."),
     "Golden Pearl": ("im Golden Pearl", "Ich kenne die Minispiele gut und helfe allen gern weiter."),
@@ -968,7 +969,7 @@ def berufe(sauber, insel, out):
     emo.setdefault("Café Miau", "🐱")
     emo.setdefault("Game Lagoon", "🎮")
     emo.setdefault("Strand", "🛟")
-    for o, e in (("Föhn & Flut", "✂️"), ("Matcha Café", "🍵"), ("Golden Pearl", "💎"), ("Hotel Sandkorn", "🏨")):
+    for o, e in (("Föhn & Flut", "✂️"), ("Matcha Café", "🍵"), ("Palm Court", "🎾"), ("Golden Pearl", "💎"), ("Hotel Sandkorn", "🏨")):
         emo.setdefault(o, e)
     import datetime as _dt
     try:
@@ -985,7 +986,7 @@ def berufe(sauber, insel, out):
     for o in SUCHT:
         orte.setdefault(o, [])  # offene Stellen auch zeigen, wenn dort noch niemand arbeitet
     rang = {"Bürgermeisterin": 0, "Bürgermeister": 0, "Bürgermeister/in": 0, "Leitung": 1, "Palast-Leitung": 1}
-    KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Golden Pearl", "Bizeps-Bucht"}
+    KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Palm Court", "Golden Pearl", "Bizeps-Bucht"}
     INSELN = [("Haupt-Insel", "🏝️"), ("Kokos-Küste", "🥥"), ("Sunken Pearl", "🫧"), ("Weltenbaum-Insel", "🌳")]
     insel_von = lambda o: "Kokos-Küste" if o in KOKOS_ORTE else "Sunken Pearl" if o == "Sunken Pearl" else "Haupt-Insel"
     # 20.12.: „Personal gesucht“-Zeile (Tippen zeigt den Hinweis zum Melden auf TikTok)

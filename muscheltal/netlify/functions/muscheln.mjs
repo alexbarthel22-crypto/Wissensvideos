@@ -41,10 +41,10 @@ async function regattaSieger(store, h) {/* geheim: je Stunde aus einem Server-Ge
   if (!sec) { await store.set("x/regattasecret", crypto.randomUUID() + crypto.randomUUID()); sec = await store.get("x/regattasecret"); }
   return parseInt((await sha(sec + ":" + h)).slice(0, 8), 16) % 5;
 }
-const JOBNEU = new Set(["ajana.mrsli06", "buddiesmum91", "wilma.bchmn", "lara_lara199", "e.l0780", "sam5961059", "_bxsti7", "nxemi.blk", "_luisa906", "benjiweimerskirc", "keineahnung1.7", "jj8090.30", "litreally_nightwing", "dilara.kss1", "frosiafrosiafrosia", "miriamm.296", "swg.seliii", "talia.ksr", "johanna_8.12"]);// 27.12.: bekommen „Traumjob gesucht“ einmalig beim nächsten Login
+const JOBNEU = new Set(["ajana.mrsli06", "buddiesmum91", "wilma.bchmn", "lara_lara199", "e.l0780", "sam5961059", "_bxsti7", "nxemi.blk", "_luisa906", "benjiweimerskirc", "keineahnung1.7", "jj8090.30", "litreally_nightwing", "dilara.kss1", "frosiafrosiafrosia", "miriamm.296", "swg.seliii", "talia.ksr", "johanna_8.12", "ilvana.esn45"]);// 27.12.: bekommen „Traumjob gesucht“ einmalig beim nächsten Login
 const GAST_ERF = new Set(["AUF", "UNTER", "SCOOT", "BRUCH", "PIZZA", "FAULPELZ", "NACHT", "FRUEH", "TIEFSEE", "REGENGANG", "COZY", "LEBKUCHEN", "MOND", "AHNEN", "WETTERLEUCHT", "PFAU", "BEWERBER"]);// 26.12.: als Gast möglich, beim Verknüpfen übernommen
 const ERF_CLIENT = new Set(["PLEITE", "CARDIO", "PFAU", "DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "JOBRADAR", "BEWERBER", "IDEENSCOUT", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "ANGEKOMMEN"]);
-const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "gym", "ev_pilates", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent", "nv_capy", "nv_otter", "nv_papagei", "nv_ballon", "nv_qualle", "nv_gluehw", "nv_geist"]);
+const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "palmcourt", "gym", "ev_pilates", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent", "nv_capy", "nv_otter", "nv_papagei", "nv_ballon", "nv_qualle", "nv_gluehw", "nv_geist"]);
 const SERIE = [3, 4, 6, 8, 10, 12, 22, 8, 9, 10, 11, 12, 15, 35];// 27.12.: 14 Tage; ab Tag 15 wieder von vorn, je volle 14 Tage am Stück +1 pro Tag (höchstens +10)
 const SERTAGE = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365];// Erfolge TAG<n>
 // 🎣 Angelstellen: je Insel eigene Fänge in den Güteklassen 0 Gewöhnlich … 8 Kosmisch (kein Einzigartig). Manche beißen nur zu
@@ -150,7 +150,7 @@ function job(nm) {
   const j = JOBS[nm]; if (!j) return null;
   if (j[2] && Date.parse(j[2] + ":00+01:00") <= Date.now()) return null;
   const b = (j[0] || "").toLowerCase(), o = j[1] || "";
-  const z = /bürgermeister|palast/.test(b) || /palast/i.test(o) && b !== "team" ? 4 : b === "leitung" ? 3 : 2;
+  const z = /bürgermeister|palast/.test(b) || /palast/i.test(o) && b !== "team" ? 4 : /^(leitung|inhaber)/.test(b) ? 3 : 2;
   return { beruf: j[0] || "", ort: o, z };
 }
 // Kontobuch lesen: Einträge mit Art, Kennung, Betrag
