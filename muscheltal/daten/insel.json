@@ -123,12 +123,9 @@
   "tag_aktuell": 9,
   "palastfest": {
     "start": null,
-    "woechentlich": {
-      "tag": 1,
-      "zeit": "17:00"
-    },
+    "woechentlich": null,
     "dauer": 60,
-    "info": "Neuwahl & Jobwechsel"
+    "info": "Feiern & seltene Fische angeln"
   },
   "ereignisse": [
     ["26.12.2026", "🎣", "Angel Fieber verlängert", "Es gibt 7 Tage mehr Zeit: Bis 3. Januar um 14:59 Uhr könnt ihr zusammen die 333 Fische schaffen."],

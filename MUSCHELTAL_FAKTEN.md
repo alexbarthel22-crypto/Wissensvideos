@@ -125,7 +125,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 2. Jeder Einwohner bringt 5 Muscheln; was gebaut wird, entscheidet ihr auf TikTok.
 3. Ihr stimmt ab, was gebaut wird (Abstimmungen unter den Videos).
 4. Ihr macht die Gesetze (Vorschläge in den Kommentaren, viele Likes = wird berücksichtigt).
-5. Jede Woche ein neuer Bürgermeister (Top-Kommentar gewinnt).
+5. Jede Woche ein neuer Bürgermeister (seit 27.12. ausgelost unter allen aktiven Spielern, nicht mehr Top-Kommentar).
 6. Preise für alle Bewohner (Villen, Umzüge, Designs, Outfits …).
 7. Wer entfolgt, zieht aus; auf der Haupt-Insel rückt der Nächste nach Einwohner-Nummer nach.
 - **Tag-Zähler: Tag 1 = 8.11.2026**, danach zählt er jeden Tag automatisch hoch (9.11. = Tag 2 …).
@@ -1711,3 +1711,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 ## Story-Bild „Frag Cappy!“ (27.12.2026)
 - `videos/muscheltal-story-cappy-hilft/`: Cappy am Strand neben dem echten Chatfenster (Original-Antwort zu „Wie bekomme ich eine Hütte?“). Aussagen: rund um die Uhr, hilft bei allen Fragen zum Spiel, Mitspielen auf muscheltal.de. Kartenausschnitt „Hier findest du mich!“: Cappy-Knopf rechts am Kartenrand unter dem Kompass.
 - Hinweis auf „Cappys Liebling“: kleines Suchbild-Motiv links in der Palme, dazu nur „Psst … was ist hier versteckt? Schreib es Cappy!“. Das Wort und der Erfolg werden im Bild nicht genannt (Wunsch von Alex).
+- **27.12. (Alex): Ämter neu geregelt.** Bürgermeister-Amt und Palast-Leitung werden **ausgelost unter allen Bewohnern, die aktiv spielen** (kein Top-Kommentar, keine Wahl mehr). Das Bürgermeister-Amt darf **eine Woche lang eine Sache/Regel** im Spiel bestimmen (fast alles, letztes Wort Alex). Die **Palast-Leitung bestimmt, wann das Palast-Fest ist** → der feste Montagstermin 17 Uhr ist gestrichen (`insel.json` `palastfest.woechentlich: null`); sobald die neue Leitung einen Termin nennt, `palastfest.start` eintragen. Beim Fest: Event, Sticker (Event-Profi) und Kronen-Karpfen. Video Tag 7 kündigt das so an; „bestimmte Erfolge beim Fest“ gibt es bisher nur über den Sticker/Event-Profi.
+- **Leuchtturm:** im Video Tag 7 nur als Idee zum Abstimmen gezeigt, noch nicht im Spiel.

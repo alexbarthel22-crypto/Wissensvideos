@@ -1502,7 +1502,7 @@
 {
 "f": "Wie werde ich Bürgermeister?",
 "k": "bürgermeister bürgermeisterin wahl gewählt amt",
-"a": "Schreib in die Kommentare bei @muscheltal, was du im Amt machen würdest. Der Top-Kommentar gewinnt.",
+"a": "Das Amt wird ausgelost – unter allen Bewohnern, die aktiv mitspielen. Also einfach fleißig einloggen und mitmachen! Bewerben musst du dich nicht. 🎖️",
 "s": [
 "kann ich mich als bürgermeister bewerben",
 "ich will bürgermeister werden"
@@ -3780,7 +3780,7 @@
 {
 "f": "Was ist das Palast-Fest?",
 "k": "palast fest feier wann palastfest",
-"a": "Die große Sause am Palast. Wann sie steigt, steht in den News. 🎉",
+"a": "Die große Sause am Muschelpalast: Es wird gefeiert, du kannst den Sticker „Palast-Fest“ einsacken (zählt für den Erfolg „Event-Profi“), und nur dann beißt der göttliche Kronen-Karpfen. Es gibt keinen festen Tag mehr: Wann gefeiert wird, bestimmt die Palast-Leitung. 🎉",
 "z": [
 "news"
 ]
@@ -4992,7 +4992,7 @@
 {
 "f": "Wie werde ich Palast-Leitung?",
 "k": "palast leitung palastleitung amt schloss",
-"a": "Die wird neu vergeben, sobald die Stelle frei ist. Achte auf Videos und LIVEs von @muscheltal! 🏰",
+"a": "Auch dieses Amt wird ausgelost – unter allen Bewohnern, die aktiv mitspielen. Wer es bekommt, bestimmt, wann das Palast-Fest steigt! 🏰",
 "z": [
 "tt"
 ]
@@ -5000,7 +5000,7 @@
 {
 "f": "Was macht der Bürgermeister?",
 "k": "bürgermeister bürgermeisterin aufgabe macht amt",
-"a": "Der Bürgermeister oder die Bürgermeisterin vertritt eine Woche lang die Insel und darf Ideen einbringen. 🎖️",
+"a": "Wer das Amt hat, darf eine Woche lang eine Sache oder Regel im Spiel bestimmen. Eine! Fast alles geht, das letzte Wort hat aber @muscheltal. 🎖️",
 "s": [
 "was kann der bürgermeister",
 "was darf der bürgermeister"
@@ -5009,7 +5009,7 @@
 {
 "f": "Wann ist die nächste Wahl?",
 "k": "wahl nächste wählen bürgermeister neuwahl",
-"a": "Das wird immer auf TikTok bei @muscheltal angekündigt. Glocke an, dann verpasst du nichts! 🔔",
+"a": "Gewählt wird nicht mehr: Bürgermeister-Amt und Palast-Leitung werden unter allen ausgelost, die aktiv mitspielen. Wann gezogen wird, erfährst du auf TikTok bei @muscheltal. 🎟️",
 "z": [
 "tt"
 ]
@@ -8461,7 +8461,7 @@
 {
 "f": "Wie lange ist man Bürgermeister?",
 "k": "bürgermeister lange amt dauer woche",
-"a": "Meistens eine Woche, dann ist jemand Neues dran. 🎖️",
+"a": "Eine Woche, dann ist jemand Neues dran. 🎖️",
 "z": [
 "tt"
 ],
