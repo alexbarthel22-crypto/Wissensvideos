@@ -1708,5 +1708,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 `videos/muscheltal-story-nacht-morgen` (3D, Szenen `szenen_u1_u2.py` für das Werkzeug aus `muscheltal-tag6-3d`). Aussagen mit Wann/Wo/Was: Event Leuchtquallen (2–3× pro Stunde bis 7:30 Uhr, Haupt-Insel Nordost-Küste, 3 antippen = Taler + Erfolg „Erleuchtung“), Erfolg Sonnenaufgang (27.12., 8:36–9:21 Uhr, auf allen Inseln beim Erkunden, +10 Taler). Sternschnuppen-Nächte laut Formel: 27./28.12. und 29./30.12. (nicht 26./27.12.).
 
 ## Story-Bild „Frag Cappy!“ (27.12.2026)
-- `videos/muscheltal-story-cappy-hilft/`: Cappy am Strand neben dem echten Chatfenster (Original-Antwort zu „Wie bekomme ich eine Hütte?“). Aussagen: rund um die Uhr, hilft bei allen Fragen zum Spiel, Mitspielen auf muscheltal.de.
+- `videos/muscheltal-story-cappy-hilft/`: Cappy am Strand neben dem echten Chatfenster (Original-Antwort zu „Wie bekomme ich eine Hütte?“). Aussagen: rund um die Uhr, hilft bei allen Fragen zum Spiel, Mitspielen auf muscheltal.de. Kartenausschnitt „Hier findest du mich!“: Cappy-Knopf rechts am Kartenrand unter dem Kompass.
 - Hinweis auf „Cappys Liebling“: kleines Suchbild-Motiv links in der Palme, dazu nur „Psst … was ist hier versteckt? Schreib es Cappy!“. Das Wort und der Erfolg werden im Bild nicht genannt (Wunsch von Alex).
