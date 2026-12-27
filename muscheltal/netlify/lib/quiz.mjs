@@ -15,7 +15,6 @@ export const QUIZ = [
   { q: "Was steht vor dem Hotel Sandkorn?", a: ["Ein Sandburg-Brunnen", "Ein Leuchtturm", "Eine Achterbahn"], r: 0 },
   { q: "Wie heißt das Tierheim?", a: ["Pfotenkuss", "Pfotenglück", "Schnauzenhaus"], r: 0 },
   { q: "Wie heißt das Nagelstudio?", a: ["Ocean Nails", "Nail Beach", "Muschel Nails"], r: 0 },
-  { q: "Wie heißt der Kiosk am Nordsteg?", a: ["Kiosk Kunterbunt", "Kiosk Sonnenschein", "Strandkiosk"], r: 0 },
   { q: "Wie heißt der Supermarkt?", a: ["Meerkauf", "Inselkauf", "Strandmarkt"], r: 0 },
   { q: "Was gibt es bei Boba Beach?", a: ["Bubble Tea", "Pizza", "Döner"], r: 0 },
   { q: "Wie heißt die Währung in Muschel-Tal?", a: ["Muschel-Taler", "Perlen-Euro", "Sand-Dollar"], r: 0 },
@@ -27,6 +26,14 @@ export const QUIZ = [
   { q: "Wie heißt das Katzencafé?", a: ["Café Miau", "Pfötchen-Café", "Schnurr-Bar"], r: 0 },
   { q: "Wie heißt die Fähre zwischen den Inseln?", a: ["Seestern", "Möwe", "Sturmvogel"], r: 0 },
   { q: "Was gibt es im Açaí-Stand?", a: ["Smoothie-Bowls", "Pommes", "Burger"], r: 0 },
-  { q: "Wie heißt der Gaming-Laden auf Kokos-Küste?", a: ["Game Lagoon", "Spiel-Oase", "Zocker-Bucht"], r: 0 },
   { q: "Was gibt es bei Porto Pizza?", a: ["Pizza", "Sushi", "Eis"], r: 0 },
+  // 27.12. (Alex): Cappy & Grundlagen – einfach, auch für Neue. Je Kategorie höchstens 8 Fragen
+  { q: "Was für ein Tier ist Cappy?", a: ["Ein Capybara", "Ein Biber", "Ein Otter"], r: 0 },
+  { q: "Was trägt Cappy auf dem Kopf?", a: ["Eine Mandarine", "Eine Krone", "Eine Muschel"], r: 0 },
+  { q: "Wen kannst du im Spiel alles fragen?", a: ["Cappy", "Den Leuchtturmwärter", "Niemanden"], r: 0 },
+  { q: "Was bekommst du, wenn du folgst und einziehst?", a: ["Eine eigene Hütte", "Ein Auto", "Ein Schloss"], r: 0 },
+  { q: "Wie heißt dein Ausweis in Muschel-Tal?", a: ["Muschelpass", "Strandkarte", "Inselticket"], r: 0 },
+  { q: "Womit kannst du über die Insel fahren?", a: ["Mit dem E-Roller", "Mit dem Zug", "Mit der Kutsche"], r: 0 },
+  { q: "Wie kommst du auf die andere Insel?", a: ["Mit der Fähre", "Mit dem Flugzeug", "Durch einen Tunnel"], r: 0 },
+  { q: "Was kannst du am Steg machen?", a: ["Angeln", "Tanken", "Ski fahren"], r: 0 },
 ];
