@@ -2461,7 +2461,7 @@
 {
 "f": "Was ist der Palm Court?",
 "k": "palm court tennis tennisplatz tennisschläger trainerin ilvana",
-"a": "Das ist unser Tennisplatz im Süden von Kokos-Küste! 🎾 Er gehört ilvana.esn45, die dort auch trainiert. Schau vorbei und sag Señor Smash Hallo.",
+"a": "Das ist unser Tennisplatz im Süden von Kokos-Küste! 🎾 Er gehört ilvana.esn45, die dort auch trainiert. Du kannst dort Pong gegen Señor Smash spielen und auf die Punktetafel kommen.",
 "z": [
 "nav:palmcourt"
 ],
@@ -2474,9 +2474,25 @@
 ]
 },
 {
+"f": "Wie geht das Tennisspiel?",
+"k": "pong tennisspiel spielregeln rückschlag punktetafel kokosnuss tennis punkte",
+"a": "Zieh deinen Schläger mit dem Finger nach links und rechts. 🎾 Jeder Rückschlag bringt 1 Punkt, eine Kokosnuss 5 und ein Ball an Señor Smash vorbei 10. Du hast 3 Bälle.\nTipp: Nach einem Schmetterball ist er kurz außer Puste, dann schlag schräg!",
+"z": [
+"nav:palmcourt"
+]
+},
+{
+"f": "Was bekomme ich auf dem Palm Court?",
+"k": "palm court taler belohnung tennis rekord smash schlagen",
+"a": "Ab 30 Punkten gibts einmal am Tag 3 Taler. Wenn du den Rekord von Señor Smash knackst, wartet ein Erfolg mit 25 Talern auf dich! 🎾",
+"z": [
+"nav:palmcourt"
+]
+},
+{
 "f": "Wer ist Señor Smash?",
 "k": "senor señor smash tennislegende legende tennisspieler",
-"a": "Die Tennis-Legende der Inseln! 🎾 Er steht auf dem Palm Court und behauptet, seit 1985 kein Match verloren zu haben. Tipp ihn dort einfach mal an.",
+"a": "Die Tennis-Legende der Inseln! 🎾 Er steht auf dem Palm Court und hält dort den Rekord mit 150 Punkten. Geh hin und fordere ihn heraus!",
 "z": [
 "nav:palmcourt"
 ]
