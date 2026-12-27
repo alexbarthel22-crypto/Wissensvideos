@@ -1,0 +1,121 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 7: Alarm! Eine Woche online",
+ "notes": "27.12.: Trickfilm mit Cappy. Text und Wortzeiten: werkzeug/stimme.py, stimme_bau.py",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.167,
+   "lines": [
+    {
+     "id": "H1",
+     "tag": "",
+     "text": "ALAAARM!!! ALAAARM!!!"
+    },
+    {
+     "id": "H2",
+     "tag": "",
+     "text": "EINE WOCHE online! Und die Insel ist AUSSER KONTROLLE!"
+    },
+    {
+     "id": "C1",
+     "tag": "",
+     "text": "Ich hab nur EIN Nickerchen gemacht!"
+    },
+    {
+     "id": "T7",
+     "tag": "",
+     "text": "Das verrückteste Spiel auf TikTok! Und ihr seid komplett AUSGERASTET!"
+    },
+    {
+     "id": "W1",
+     "tag": "",
+     "text": "Und eure Wünsche? Miriamm wollte hinter die Bar im KOK(O)S. ZACK! Erfüllt!"
+    },
+    {
+     "id": "C2",
+     "tag": "",
+     "text": "Einen Mandarinensaft. Geschüttelt."
+    },
+    {
+     "id": "W2",
+     "tag": "",
+     "text": "Frosia wollte zur Coco Bay. ZACK! Schon im Team!"
+    },
+    {
+     "id": "E1",
+     "tag": "",
+     "text": "Und so ziehst DU ein: Folgen. Schlafen. Und am nächsten Morgen steht DEINE Hütte!"
+    },
+    {
+     "id": "A1",
+     "tag": "",
+     "text": "Auf muscheltal.de läuft das Angel Fieber: Alle angeln zusammen, jeder Fang zählt!"
+    },
+    {
+     "id": "A2",
+     "tag": "",
+     "text": "Und wer holt den ersten KOSMISCHEN Fang?! Extrem selten."
+    },
+    {
+     "id": "P1",
+     "tag": "",
+     "text": "Der Palast ist LEER! Gesucht: ein Bürgermeister! Eine Woche lang bestimmt der EINE Regel im Spiel!"
+    },
+    {
+     "id": "C5",
+     "tag": "",
+     "text": "Egal WAS?!"
+    },
+    {
+     "id": "P1b",
+     "tag": "",
+     "text": "Fast. Das letzte Wort hab ich."
+    },
+    {
+     "id": "P2",
+     "tag": "",
+     "text": "Und eine Palast-Leitung! Die sagt, WANN das Palast-Fest steigt. Mit Event, Erfolgen und seltenen Fischen!"
+    },
+    {
+     "id": "P3",
+     "tag": "",
+     "text": "Beide werden ausgelost. Unter allen, die aktiv mitspielen!"
+    },
+    {
+     "id": "B1",
+     "tag": "",
+     "text": "Und was bauen wir als Nächstes? Einen LEUCHTTURM? Schreib DEINE Idee in die Kommentare!"
+    },
+    {
+     "id": "B2",
+     "tag": "",
+     "text": "Und dann ab auf muscheltal.de!"
+    },
+    {
+     "id": "G1",
+     "tag": "",
+     "text": "Hm. Und was macht dieser Knopf?"
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

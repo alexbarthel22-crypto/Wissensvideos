@@ -1,0 +1,1255 @@
+{
+ "lines": [
+  {
+   "id": "H1",
+   "start": 0,
+   "end": 2.23,
+   "text": "ALAAARM!!! ALAAARM!!!",
+   "words": [
+    {
+     "display": "ALAAARM!!!",
+     "text": "ALAAARM!!!",
+     "group": 0,
+     "start": 0.0,
+     "end": 1.1
+    },
+    {
+     "display": "ALAAARM!!!",
+     "text": "ALAAARM!!!",
+     "group": 0,
+     "start": 1.1,
+     "end": 2.23
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "start": 2.29,
+   "end": 5.98,
+   "text": "EINE WOCHE online! Und die Insel ist AUSSER KONTROLLE!",
+   "words": [
+    {
+     "display": "EINE",
+     "text": "EINE",
+     "group": 0,
+     "start": 2.29,
+     "end": 2.61
+    },
+    {
+     "display": "WOCHE",
+     "text": "WOCHE",
+     "group": 0,
+     "start": 2.61,
+     "end": 3.01
+    },
+    {
+     "display": "online!",
+     "text": "online!",
+     "group": 0,
+     "start": 3.01,
+     "end": 3.51
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 3.51,
+     "end": 3.77
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 3.77,
+     "end": 3.95
+    },
+    {
+     "display": "Insel",
+     "text": "Insel",
+     "group": 0,
+     "start": 3.95,
+     "end": 4.25
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 4.25,
+     "end": 4.67
+    },
+    {
+     "display": "AUSSER",
+     "text": "AUSSER",
+     "group": 0,
+     "start": 4.67,
+     "end": 5.29
+    },
+    {
+     "display": "KONTROLLE!",
+     "text": "KONTROLLE!",
+     "group": 0,
+     "start": 5.29,
+     "end": 5.98
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "start": 6.08,
+   "end": 8.4,
+   "text": "Ich hab nur EIN Nickerchen gemacht!",
+   "words": [
+    {
+     "display": "Ich",
+     "text": "Ich",
+     "group": 0,
+     "start": 6.08,
+     "end": 6.22
+    },
+    {
+     "display": "hab",
+     "text": "hab",
+     "group": 0,
+     "start": 6.22,
+     "end": 6.32
+    },
+    {
+     "display": "nur",
+     "text": "nur",
+     "group": 0,
+     "start": 6.32,
+     "end": 6.5
+    },
+    {
+     "display": "EIN",
+     "text": "EIN",
+     "group": 0,
+     "start": 6.5,
+     "end": 7.04
+    },
+    {
+     "display": "Nickerchen",
+     "text": "Nickerchen",
+     "group": 0,
+     "start": 7.04,
+     "end": 7.58
+    },
+    {
+     "display": "gemacht!",
+     "text": "gemacht!",
+     "group": 0,
+     "start": 7.58,
+     "end": 8.4
+    }
+   ]
+  },
+  {
+   "id": "T7",
+   "start": 8.55,
+   "end": 12.07,
+   "text": "Das verrückteste Spiel auf TikTok! Und ihr seid komplett AUSGERASTET!",
+   "words": [
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 8.55,
+     "end": 8.71
+    },
+    {
+     "display": "verrückteste",
+     "text": "verrückteste",
+     "group": 0,
+     "start": 8.71,
+     "end": 9.25
+    },
+    {
+     "display": "Spiel",
+     "text": "Spiel",
+     "group": 0,
+     "start": 9.25,
+     "end": 9.43
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 9.43,
+     "end": 9.59
+    },
+    {
+     "display": "TikTok!",
+     "text": "TikTok!",
+     "group": 0,
+     "start": 9.59,
+     "end": 10.07
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 10.07,
+     "end": 10.11
+    },
+    {
+     "display": "ihr",
+     "text": "ihr",
+     "group": 0,
+     "start": 10.11,
+     "end": 10.35
+    },
+    {
+     "display": "seid",
+     "text": "seid",
+     "group": 0,
+     "start": 10.35,
+     "end": 10.53
+    },
+    {
+     "display": "komplett",
+     "text": "komplett",
+     "group": 0,
+     "start": 10.53,
+     "end": 10.95
+    },
+    {
+     "display": "AUSGERASTET!",
+     "text": "AUSGERASTET!",
+     "group": 0,
+     "start": 10.95,
+     "end": 12.07
+    }
+   ]
+  },
+  {
+   "id": "W1",
+   "start": 12.19,
+   "end": 15.34,
+   "text": "Und eure Wünsche? Miriamm wollte hinter die Bar im KOK(O)S. ZACK! Erfüllt!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 12.19,
+     "end": 12.31
+    },
+    {
+     "display": "eure",
+     "text": "eure",
+     "group": 0,
+     "start": 12.31,
+     "end": 12.47
+    },
+    {
+     "display": "Wünsche?",
+     "text": "Wünsche?",
+     "group": 0,
+     "start": 12.47,
+     "end": 12.99
+    },
+    {
+     "display": "Miriamm",
+     "text": "Miriamm",
+     "group": 0,
+     "start": 12.99,
+     "end": 13.33
+    },
+    {
+     "display": "wollte",
+     "text": "wollte",
+     "group": 0,
+     "start": 13.33,
+     "end": 13.43
+    },
+    {
+     "display": "hinter",
+     "text": "hinter",
+     "group": 0,
+     "start": 13.43,
+     "end": 13.63
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 13.63,
+     "end": 13.79
+    },
+    {
+     "display": "Bar",
+     "text": "Bar",
+     "group": 0,
+     "start": 13.79,
+     "end": 13.95
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 13.95,
+     "end": 14.05
+    },
+    {
+     "display": "KOK(O)S.",
+     "text": "KOK(O)S.",
+     "group": 0,
+     "start": 14.05,
+     "end": 14.47
+    },
+    {
+     "display": "ZACK!",
+     "text": "ZACK!",
+     "group": 0,
+     "start": 14.47,
+     "end": 14.99
+    },
+    {
+     "display": "Erfüllt!",
+     "text": "Erfüllt!",
+     "group": 0,
+     "start": 14.99,
+     "end": 15.34
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "start": 15.56,
+   "end": 17.88,
+   "text": "Einen Mandarinensaft. Geschüttelt.",
+   "words": [
+    {
+     "display": "Einen",
+     "text": "Einen",
+     "group": 0,
+     "start": 15.56,
+     "end": 15.96
+    },
+    {
+     "display": "Mandarinensaft.",
+     "text": "Mandarinensaft.",
+     "group": 0,
+     "start": 15.96,
+     "end": 17.22
+    },
+    {
+     "display": "Geschüttelt.",
+     "text": "Geschüttelt.",
+     "group": 0,
+     "start": 17.22,
+     "end": 17.88
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "start": 18.28,
+   "end": 21.33,
+   "text": "Frosia wollte zur Coco Bay. ZACK! Schon im Team!",
+   "words": [
+    {
+     "display": "Frosia",
+     "text": "Frosia",
+     "group": 0,
+     "start": 18.28,
+     "end": 18.82
+    },
+    {
+     "display": "wollte",
+     "text": "wollte",
+     "group": 0,
+     "start": 18.82,
+     "end": 19.08
+    },
+    {
+     "display": "zur",
+     "text": "zur",
+     "group": 0,
+     "start": 19.08,
+     "end": 19.34
+    },
+    {
+     "display": "Coco",
+     "text": "Coco",
+     "group": 0,
+     "start": 19.34,
+     "end": 19.6
+    },
+    {
+     "display": "Bay.",
+     "text": "Bay.",
+     "group": 0,
+     "start": 19.6,
+     "end": 20.14
+    },
+    {
+     "display": "ZACK!",
+     "text": "ZACK!",
+     "group": 0,
+     "start": 20.14,
+     "end": 20.62
+    },
+    {
+     "display": "Schon",
+     "text": "Schon",
+     "group": 0,
+     "start": 20.62,
+     "end": 20.78
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 20.78,
+     "end": 20.94
+    },
+    {
+     "display": "Team!",
+     "text": "Team!",
+     "group": 0,
+     "start": 20.94,
+     "end": 21.33
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "start": 21.73,
+   "end": 26.49,
+   "text": "Und so ziehst DU ein: Folgen. Schlafen. Und am nächsten Morgen steht DEINE Hütte!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 21.73,
+     "end": 21.89
+    },
+    {
+     "display": "so",
+     "text": "so",
+     "group": 0,
+     "start": 21.89,
+     "end": 22.13
+    },
+    {
+     "display": "ziehst",
+     "text": "ziehst",
+     "group": 0,
+     "start": 22.13,
+     "end": 22.57
+    },
+    {
+     "display": "DU",
+     "text": "DU",
+     "group": 0,
+     "start": 22.57,
+     "end": 22.81
+    },
+    {
+     "display": "ein:",
+     "text": "ein:",
+     "group": 0,
+     "start": 22.81,
+     "end": 23.39
+    },
+    {
+     "display": "Folgen.",
+     "text": "Folgen.",
+     "group": 0,
+     "start": 23.39,
+     "end": 23.99
+    },
+    {
+     "display": "Schlafen.",
+     "text": "Schlafen.",
+     "group": 0,
+     "start": 23.99,
+     "end": 24.57
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 24.57,
+     "end": 24.61
+    },
+    {
+     "display": "am",
+     "text": "am",
+     "group": 0,
+     "start": 24.61,
+     "end": 24.73
+    },
+    {
+     "display": "nächsten",
+     "text": "nächsten",
+     "group": 0,
+     "start": 24.73,
+     "end": 24.91
+    },
+    {
+     "display": "Morgen",
+     "text": "Morgen",
+     "group": 0,
+     "start": 24.91,
+     "end": 25.21
+    },
+    {
+     "display": "steht",
+     "text": "steht",
+     "group": 0,
+     "start": 25.21,
+     "end": 25.49
+    },
+    {
+     "display": "DEINE",
+     "text": "DEINE",
+     "group": 0,
+     "start": 25.49,
+     "end": 26.01
+    },
+    {
+     "display": "Hütte!",
+     "text": "Hütte!",
+     "group": 0,
+     "start": 26.01,
+     "end": 26.49
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "start": 26.89,
+   "end": 31.7,
+   "text": "Auf muscheltal.de läuft das Angel Fieber: Alle angeln zusammen, jeder Fang zählt!",
+   "words": [
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 26.89,
+     "end": 27.07
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 27.07,
+     "end": 28.05
+    },
+    {
+     "display": "läuft",
+     "text": "läuft",
+     "group": 0,
+     "start": 28.05,
+     "end": 28.37
+    },
+    {
+     "display": "das",
+     "text": "das",
+     "group": 0,
+     "start": 28.37,
+     "end": 28.63
+    },
+    {
+     "display": "Angel",
+     "text": "Angel",
+     "group": 0,
+     "start": 28.63,
+     "end": 28.95
+    },
+    {
+     "display": "Fieber:",
+     "text": "Fieber:",
+     "group": 0,
+     "start": 28.95,
+     "end": 29.45
+    },
+    {
+     "display": "Alle",
+     "text": "Alle",
+     "group": 0,
+     "start": 29.45,
+     "end": 29.65
+    },
+    {
+     "display": "angeln",
+     "text": "angeln",
+     "group": 0,
+     "start": 29.65,
+     "end": 29.97
+    },
+    {
+     "display": "zusammen,",
+     "text": "zusammen,",
+     "group": 0,
+     "start": 29.97,
+     "end": 30.59
+    },
+    {
+     "display": "jeder",
+     "text": "jeder",
+     "group": 0,
+     "start": 30.59,
+     "end": 30.81
+    },
+    {
+     "display": "Fang",
+     "text": "Fang",
+     "group": 0,
+     "start": 30.81,
+     "end": 31.15
+    },
+    {
+     "display": "zählt!",
+     "text": "zählt!",
+     "group": 0,
+     "start": 31.15,
+     "end": 31.7
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "start": 31.85,
+   "end": 35.51,
+   "text": "Und wer holt den ersten KOSMISCHEN Fang?! Extrem selten.",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 31.85,
+     "end": 32.03
+    },
+    {
+     "display": "wer",
+     "text": "wer",
+     "group": 0,
+     "start": 32.03,
+     "end": 32.25
+    },
+    {
+     "display": "holt",
+     "text": "holt",
+     "group": 0,
+     "start": 32.25,
+     "end": 32.57
+    },
+    {
+     "display": "den",
+     "text": "den",
+     "group": 0,
+     "start": 32.57,
+     "end": 32.67
+    },
+    {
+     "display": "ersten",
+     "text": "ersten",
+     "group": 0,
+     "start": 32.67,
+     "end": 33.11
+    },
+    {
+     "display": "KOSMISCHEN",
+     "text": "KOSMISCHEN",
+     "group": 0,
+     "start": 33.11,
+     "end": 34.19
+    },
+    {
+     "display": "Fang?!",
+     "text": "Fang?!",
+     "group": 0,
+     "start": 34.19,
+     "end": 34.63
+    },
+    {
+     "display": "Extrem",
+     "text": "Extrem",
+     "group": 0,
+     "start": 34.63,
+     "end": 35.01
+    },
+    {
+     "display": "selten.",
+     "text": "selten.",
+     "group": 0,
+     "start": 35.01,
+     "end": 35.51
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "start": 36.11,
+   "end": 42.06,
+   "text": "Der Palast ist LEER! Gesucht: ein Bürgermeister! Eine Woche lang bestimmt der EINE Regel im Spiel!",
+   "words": [
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 36.11,
+     "end": 36.23
+    },
+    {
+     "display": "Palast",
+     "text": "Palast",
+     "group": 0,
+     "start": 36.23,
+     "end": 36.81
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 36.81,
+     "end": 37.07
+    },
+    {
+     "display": "LEER!",
+     "text": "LEER!",
+     "group": 0,
+     "start": 37.07,
+     "end": 37.87
+    },
+    {
+     "display": "Gesucht:",
+     "text": "Gesucht:",
+     "group": 0,
+     "start": 37.87,
+     "end": 38.37
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 38.37,
+     "end": 38.43
+    },
+    {
+     "display": "Bürgermeister!",
+     "text": "Bürgermeister!",
+     "group": 0,
+     "start": 38.43,
+     "end": 39.15
+    },
+    {
+     "display": "Eine",
+     "text": "Eine",
+     "group": 0,
+     "start": 39.15,
+     "end": 39.33
+    },
+    {
+     "display": "Woche",
+     "text": "Woche",
+     "group": 0,
+     "start": 39.33,
+     "end": 39.55
+    },
+    {
+     "display": "lang",
+     "text": "lang",
+     "group": 0,
+     "start": 39.55,
+     "end": 39.75
+    },
+    {
+     "display": "bestimmt",
+     "text": "bestimmt",
+     "group": 0,
+     "start": 39.75,
+     "end": 40.11
+    },
+    {
+     "display": "der",
+     "text": "der",
+     "group": 0,
+     "start": 40.11,
+     "end": 40.61
+    },
+    {
+     "display": "EINE",
+     "text": "EINE",
+     "group": 0,
+     "start": 40.61,
+     "end": 41.11
+    },
+    {
+     "display": "Regel",
+     "text": "Regel",
+     "group": 0,
+     "start": 41.11,
+     "end": 41.59
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 41.59,
+     "end": 41.75
+    },
+    {
+     "display": "Spiel!",
+     "text": "Spiel!",
+     "group": 0,
+     "start": 41.75,
+     "end": 42.06
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "start": 42.18,
+   "end": 43.7,
+   "text": "Egal WAS?!",
+   "words": [
+    {
+     "display": "Egal",
+     "text": "Egal",
+     "group": 0,
+     "start": 42.18,
+     "end": 42.68
+    },
+    {
+     "display": "WAS?!",
+     "text": "WAS?!",
+     "group": 0,
+     "start": 42.68,
+     "end": 43.7
+    }
+   ]
+  },
+  {
+   "id": "P1b",
+   "start": 43.88,
+   "end": 45.25,
+   "text": "Fast. Das letzte Wort hab ich.",
+   "words": [
+    {
+     "display": "Fast.",
+     "text": "Fast.",
+     "group": 0,
+     "start": 43.88,
+     "end": 44.4
+    },
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 44.4,
+     "end": 44.46
+    },
+    {
+     "display": "letzte",
+     "text": "letzte",
+     "group": 0,
+     "start": 44.46,
+     "end": 44.7
+    },
+    {
+     "display": "Wort",
+     "text": "Wort",
+     "group": 0,
+     "start": 44.7,
+     "end": 44.92
+    },
+    {
+     "display": "hab",
+     "text": "hab",
+     "group": 0,
+     "start": 44.92,
+     "end": 45.08
+    },
+    {
+     "display": "ich.",
+     "text": "ich.",
+     "group": 0,
+     "start": 45.08,
+     "end": 45.25
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "start": 45.65,
+   "end": 51.36,
+   "text": "Und eine Palast-Leitung! Die sagt, WANN das Palast-Fest steigt. Mit Event, Erfolgen und seltenen Fischen!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 45.65,
+     "end": 45.81
+    },
+    {
+     "display": "eine",
+     "text": "eine",
+     "group": 0,
+     "start": 45.81,
+     "end": 46.07
+    },
+    {
+     "display": "Palast-Leitung!",
+     "text": "Palast-Leitung!",
+     "group": 0,
+     "start": 46.07,
+     "end": 46.87
+    },
+    {
+     "display": "Die",
+     "text": "Die",
+     "group": 0,
+     "start": 46.87,
+     "end": 47.05
+    },
+    {
+     "display": "sagt,",
+     "text": "sagt,",
+     "group": 0,
+     "start": 47.05,
+     "end": 47.27
+    },
+    {
+     "display": "WANN",
+     "text": "WANN",
+     "group": 0,
+     "start": 47.27,
+     "end": 47.83
+    },
+    {
+     "display": "das",
+     "text": "das",
+     "group": 0,
+     "start": 47.83,
+     "end": 47.97
+    },
+    {
+     "display": "Palast-Fest",
+     "text": "Palast-Fest",
+     "group": 0,
+     "start": 47.97,
+     "end": 48.57
+    },
+    {
+     "display": "steigt.",
+     "text": "steigt.",
+     "group": 0,
+     "start": 48.57,
+     "end": 49.05
+    },
+    {
+     "display": "Mit",
+     "text": "Mit",
+     "group": 0,
+     "start": 49.05,
+     "end": 49.15
+    },
+    {
+     "display": "Event,",
+     "text": "Event,",
+     "group": 0,
+     "start": 49.15,
+     "end": 49.69
+    },
+    {
+     "display": "Erfolgen",
+     "text": "Erfolgen",
+     "group": 0,
+     "start": 49.69,
+     "end": 50.19
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 50.19,
+     "end": 50.39
+    },
+    {
+     "display": "seltenen",
+     "text": "seltenen",
+     "group": 0,
+     "start": 50.39,
+     "end": 50.97
+    },
+    {
+     "display": "Fischen!",
+     "text": "Fischen!",
+     "group": 0,
+     "start": 50.97,
+     "end": 51.36
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "start": 51.91,
+   "end": 55.38,
+   "text": "Beide werden ausgelost. Unter allen, die aktiv mitspielen!",
+   "words": [
+    {
+     "display": "Beide",
+     "text": "Beide",
+     "group": 0,
+     "start": 51.91,
+     "end": 52.25
+    },
+    {
+     "display": "werden",
+     "text": "werden",
+     "group": 0,
+     "start": 52.25,
+     "end": 52.43
+    },
+    {
+     "display": "ausgelost.",
+     "text": "ausgelost.",
+     "group": 0,
+     "start": 52.43,
+     "end": 53.21
+    },
+    {
+     "display": "Unter",
+     "text": "Unter",
+     "group": 0,
+     "start": 53.21,
+     "end": 53.41
+    },
+    {
+     "display": "allen,",
+     "text": "allen,",
+     "group": 0,
+     "start": 53.41,
+     "end": 53.89
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 53.89,
+     "end": 53.99
+    },
+    {
+     "display": "aktiv",
+     "text": "aktiv",
+     "group": 0,
+     "start": 53.99,
+     "end": 54.53
+    },
+    {
+     "display": "mitspielen!",
+     "text": "mitspielen!",
+     "group": 0,
+     "start": 54.53,
+     "end": 55.38
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "start": 55.63,
+   "end": 59.7,
+   "text": "Und was bauen wir als Nächstes? Einen LEUCHTTURM? Schreib DEINE Idee in die Kommentare!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 55.63,
+     "end": 55.81
+    },
+    {
+     "display": "was",
+     "text": "was",
+     "group": 0,
+     "start": 55.81,
+     "end": 55.99
+    },
+    {
+     "display": "bauen",
+     "text": "bauen",
+     "group": 0,
+     "start": 55.99,
+     "end": 56.17
+    },
+    {
+     "display": "wir",
+     "text": "wir",
+     "group": 0,
+     "start": 56.17,
+     "end": 56.27
+    },
+    {
+     "display": "als",
+     "text": "als",
+     "group": 0,
+     "start": 56.27,
+     "end": 56.37
+    },
+    {
+     "display": "Nächstes?",
+     "text": "Nächstes?",
+     "group": 0,
+     "start": 56.37,
+     "end": 57.03
+    },
+    {
+     "display": "Einen",
+     "text": "Einen",
+     "group": 0,
+     "start": 57.03,
+     "end": 57.35
+    },
+    {
+     "display": "LEUCHTTURM?",
+     "text": "LEUCHTTURM?",
+     "group": 0,
+     "start": 57.35,
+     "end": 58.35
+    },
+    {
+     "display": "Schreib",
+     "text": "Schreib",
+     "group": 0,
+     "start": 58.35,
+     "end": 58.53
+    },
+    {
+     "display": "DEINE",
+     "text": "DEINE",
+     "group": 0,
+     "start": 58.53,
+     "end": 58.79
+    },
+    {
+     "display": "Idee",
+     "text": "Idee",
+     "group": 0,
+     "start": 58.79,
+     "end": 59.01
+    },
+    {
+     "display": "in",
+     "text": "in",
+     "group": 0,
+     "start": 59.01,
+     "end": 59.11
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 59.11,
+     "end": 59.19
+    },
+    {
+     "display": "Kommentare!",
+     "text": "Kommentare!",
+     "group": 0,
+     "start": 59.19,
+     "end": 59.7
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "start": 59.82,
+   "end": 61.89,
+   "text": "Und dann ab auf muscheltal.de!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 59.82,
+     "end": 59.96
+    },
+    {
+     "display": "dann",
+     "text": "dann",
+     "group": 0,
+     "start": 59.96,
+     "end": 60.08
+    },
+    {
+     "display": "ab",
+     "text": "ab",
+     "group": 0,
+     "start": 60.08,
+     "end": 60.42
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 60.42,
+     "end": 60.64
+    },
+    {
+     "display": "muscheltal.de!",
+     "text": "muscheltal.de!",
+     "group": 0,
+     "start": 60.64,
+     "end": 61.89
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "start": 62.39,
+   "end": 64.75,
+   "text": "Hm. Und was macht dieser Knopf?",
+   "words": [
+    {
+     "display": "Hm.",
+     "text": "Hm.",
+     "group": 0,
+     "start": 62.39,
+     "end": 63.29
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 63.29,
+     "end": 63.53
+    },
+    {
+     "display": "was",
+     "text": "was",
+     "group": 0,
+     "start": 63.53,
+     "end": 63.85
+    },
+    {
+     "display": "macht",
+     "text": "macht",
+     "group": 0,
+     "start": 63.85,
+     "end": 64.09
+    },
+    {
+     "display": "dieser",
+     "text": "dieser",
+     "group": 0,
+     "start": 64.09,
+     "end": 64.29
+    },
+    {
+     "display": "Knopf?",
+     "text": "Knopf?",
+     "group": 0,
+     "start": 64.29,
+     "end": 64.75
+    }
+   ]
+  }
+ ],
+ "duration": 64.91666666666667
+}
