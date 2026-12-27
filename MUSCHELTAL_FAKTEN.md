@@ -1730,3 +1730,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12. Werkstatt war die Idee von @bruecke.2803 (laut Alex, von TikTok)** → Ideen-Tafel links am Rolltor. Damit gibt es 6 Ideen-Tafeln, „Ideen-Scout“ braucht weiter 5.
 - **27.12. Erfolg „Angekommen“ hat ein besonders schönes Bild** (Hütte am Strand im Sonnenuntergang, Goldrand): `erfolg_art.py`, ohne `veredeln`; im Pop-up füllt es den ganzen Kreis (`.erfm.voll`).
 - **27.12. Pop-up „Angekommen“** (nur dieser erste Erfolg) sagt zusätzlich: „Erfolge bringen dir Taler. Sammle ganz viele!“
+- **27.12.: seraina_mausi** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
