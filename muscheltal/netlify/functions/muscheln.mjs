@@ -1355,6 +1355,19 @@ const antwort = async (req) => {
       q = q.map((x, k) => leer.includes(x) && !fertig.includes(k) && neu.length ? neu.shift() : x);
       await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
+    // 27.12. (Alex): „Laden ansehen“ – ab 28.12. bekommt jede/r einmal sicher eine solche Aufgabe (nicht am allerersten Spieltag), danach zufällig; nie dieselbe an zwei Tagen hintereinander
+    if (heute >= "2026-12-28" && q.length && Array.isArray(d.shop)) {
+      const SH = ["shop_fr", "shop_mo", "shop_th", "shop_meer", "shop_tune"], L = d.shop.filter(x => SH.includes(x)), vor = q.join();
+      const g = JSON.parse((await store.get("q/" + nm + "/" + gestern(heute))) || "null") || [], fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
+      const frei = () => L.find(x => !g.includes(x) && !q.includes(x));
+      q.forEach((x, k) => { if (SH.includes(x) && g.includes(x) && !fertig.includes(k)) q[k] = frei() || "pass"; });
+      if (!(await store.get("x/shopq/" + nm)) && (await liste(store, "q/" + nm + "/")).some(k => !String(k.key || k).endsWith(heute))) {
+        const i = q.findIndex((x, k) => !fertig.includes(k));
+        if (!q.some(x => SH.includes(x)) && i >= 0 && frei()) q[i] = frei();
+        if (q.some(x => SH.includes(x))) await store.set("x/shopq/" + nm, heute);
+      }
+      if (q.join() !== vor) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
+    }
     // 22.12.: alle bekommen die Aufgabe im neuen Gym (ersetzt die erste noch offene)
     if (heute === "2026-12-22" && q.length && !q.includes("gym") && (await liste(store, "q/" + nm + "/")).some(k => !String(k.key || k).endsWith(heute))) {// nicht am ersten Spieltag
       const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));

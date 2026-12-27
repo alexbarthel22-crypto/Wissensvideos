@@ -423,6 +423,20 @@
 ]
 },
 {
+"f": "Wie geht die Aufgabe im Laden?",
+"k": "laden shop sortiment anschauen ansehen stöbern regal frisuren mode aufgabe kaufen muss",
+"a": "Geh zum Laden und tipp auf den Knopf, der aufleuchtet. Einmal reinschauen reicht, kaufen musst du nichts! 🛍️",
+"z": [
+"aufg"
+],
+"s": [
+"muss ich bei der laden aufgabe was kaufen",
+"aufgabe sortiment ansehen",
+"muss ich im laden etwas kaufen",
+"laden aufgabe zählt nicht"
+]
+},
+{
 "f": "Wann gibt es neue Aufgaben?",
 "k": "neue aufgaben wann zurückgesetzt reset uhrzeit mitternacht",
 "a": "Jede Nacht um 0 Uhr. Ja, du solltest da schlafen. 😴"
@@ -430,7 +444,7 @@
 {
 "f": "Meine Aufgabe geht nicht",
 "k": "aufgabe klappt zählt abschliessen erledigt button knopf quest",
-"a": "Geh ganz auf das Gelände, dann kommt rechts der grüne Knopf. Kommt keiner? Seite neu laden.",
+"a": "Geh ganz auf das Gelände, dann kommt unten der Knopf dafür. Kommt keiner? Seite neu laden.",
 "z": [
 "aufg"
 ]
