@@ -2305,6 +2305,23 @@
 ]
 },
 {
+"f": "Kann ich mein eigenes Haustier ins Spiel bringen?",
+"k": "eigenes haustier echtes tier mein hund meine katze zeichnen fotos eigener",
+"a": "Ja! 🐾 Im Tierheim zeichnen wir dein echtes Haustier für 1,99 €. Schick uns nach dem Kauf mindestens 3 Fotos, spätestens 1 Tag später läuft es mit dir. Das geht mit jedem Tier. Frag vorher deine Eltern, wenn du unter 18 bist.",
+"z": [
+"nav:tierheim"
+]
+},
+{
+"f": "Wie bekomme ich den Erfolg Herzenstier?",
+"k": "herzenstier eigenes haustier gekauft erfolg",
+"a": "Hol dir im Tierheim dein eigenes Haustier, gezeichnet nach deinen Fotos. Dafür gibt es 10 Taler.",
+"z": [
+"nav:tierheim",
+"erf"
+]
+},
+{
 "f": "Welche Haustiere gibt es?",
 "k": "welche haustiere tiere arten gibt auswahl",
 "a": "Hunde, Katzen, Hasen, Ponys, Ferkel, Pinguine, Robben, Schildkröten und natürlich die Könige: Capybaras. 👑",

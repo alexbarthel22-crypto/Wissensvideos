@@ -5,10 +5,10 @@
 import { getStore } from "@netlify/blobs";
 import { mitMarken } from "../lib/bewegung.mjs";
 import { BEWOHNER } from "../lib/bewohner.mjs";
-import { SHOP } from "../lib/shop.mjs";
+import { SHOP, HAUSTIER_AN } from "../lib/shop.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
-// 🐾 27.12.: „Dein eigenes Haustier“ (1,99 €, nie mit Rabatt). Gezeichnet wird von Hand nach den Fotos; HAUSTIER_AN erst auf true, wenn das Angebot veröffentlicht wird
-export const HAUSTIER_CENT = 199, HAUSTIER_AN = false;
+// 🐾 27.12.: „Dein eigenes Haustier“ (1,99 €, nie mit Rabatt). Gezeichnet wird von Hand nach den Fotos; Schalter: „angebot“ in daten/haustiere.json
+export const HAUSTIER_CENT = 199;
 const haustierAn = () => HAUSTIER_AN || process.env.HAUSTIER_TEST === "1";
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
@@ -106,6 +106,7 @@ export default async (req) => {
         if (await store.get("x/haustier/" + o.id)) return json({ ok: true, grund: "schon" });
         await rueckenwind(store, nm);
         await store.set("x/haustier/" + o.id, JSON.stringify({ nm, tier: String(o.metadata.tier || "").slice(0, 16), cent: o.amount_total, t: (Number(o.created) || 0) * 1000 || Date.now(), zur: 0 }));
+        await store.set("x/htkauf/" + nm + "/" + o.id, "1");// 🏅 „Herzenstier“ beim nächsten Laden
         if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: o.amount_total, sid: o.id, von: nm, haustier: true }));
         return json({ ok: true });
       }
@@ -152,7 +153,7 @@ export default async (req) => {
         if (u) { await store.set("x/unterst/" + us, JSON.stringify({ ...u, zur: ev.type === "charge.refunded" ? Math.min(u.cent, o.amount_refunded || 0) : u.cent })); return json({ ok: true }); }
         return json({ ok: true, grund: "unbekannt" });
       }
-      if (k.haustier) { const hk = "x/haustier/" + k.sid, h = JSON.parse((await store.get(hk)) || "null"); if (h) await store.set(hk, JSON.stringify({ ...h, zur: ev.type === "charge.refunded" ? Math.min(h.cent, o.amount_refunded || 0) : h.cent })); return json({ ok: true, haustier: true }); }
+      if (k.haustier) { const hk = "x/haustier/" + k.sid, h = JSON.parse((await store.get(hk)) || "null"); if (h) await store.set(hk, JSON.stringify({ ...h, zur: ev.type === "charge.refunded" ? Math.min(h.cent, o.amount_refunded || 0) : h.cent })); if (h && (ev.type !== "charge.refunded" || (o.amount_refunded || 0) >= h.cent)) await store.delete("x/htkauf/" + h.nm + "/" + k.sid); return json({ ok: true, haustier: true }); }
       const anteil = ev.type === "charge.refunded" ? Math.min(1, (o.amount_refunded || 0) / k.cent) : 1;
       if (k.item) {// 💎 Sonderangebot/Komplettset zurück: Items entziehen, Ausrüstung abnehmen
         if (anteil >= .99) {
