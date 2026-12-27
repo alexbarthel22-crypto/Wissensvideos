@@ -895,7 +895,8 @@
   },
   "eingeladen_von": {
     "mick06976": "_bxsti7",
-    "johanna_8.12": "_bxsti7"
+    "johanna_8.12": "_bxsti7",
+    "ida_bcm": "louis_a133"
   },
   "umzug_haupt": [
     "buddiesmum91"
@@ -1056,6 +1057,10 @@
     ]
   },
   "nachbarn": [
+    [
+      "louis_a133",
+      "ida_bcm"
+    ],
     [
       "priv.greto.2",
       "leana_aaaaaaaa"
