@@ -1778,3 +1778,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12. App-Balken** „Unser Weg zur eigenen App“ unter „Muschel-Tal unterstützen“: Ziel 50 €, Start 5,98 €, wächst von selbst (`netlify/lib/weg.mjs`: Käufe + Unterstützung minus Erstattungen, ohne Test). Nach außen geht nur der Prozentwert; im Spiel nie Zahlen zeigen.
 - **27.12. Startangebot:** Entsperren wird gefeiert (`startFeier`), danach goldener Schein; bei „weniger Bewegung“ nur der Schein.
 - **27.12. Statistik:** Cappys Fragen nach Themen (`CFTH`), Filter ⌨️ selbst getippt / 💬 Vorschlag angetippt. Kleine Zahlen in den Überschriften nur für: neue Einnahmen (bis der Bereich geöffnet wird), offene Haustier-Zeichnungen, Cappy-Fehler/offene Fragen, auffällig viele Spielfehler.
+- **27.12.: elefantenrose** zieht ein, von Alex gemeldet.
