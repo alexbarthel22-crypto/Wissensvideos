@@ -6,6 +6,10 @@ import { getStore } from "@netlify/blobs";
 import { mitMarken } from "../lib/bewegung.mjs";
 import { BEWOHNER } from "../lib/bewohner.mjs";
 import { SHOP } from "../lib/shop.mjs";
+import { unerlaubt } from "../lib/wortfilter.mjs";
+// 🐾 27.12.: „Dein eigenes Haustier“ (1,99 €, nie mit Rabatt). Gezeichnet wird von Hand nach den Fotos; HAUSTIER_AN erst auf true, wenn das Angebot veröffentlicht wird
+export const HAUSTIER_CENT = 199, HAUSTIER_AN = false;
+const haustierAn = () => HAUSTIER_AN || process.env.HAUSTIER_TEST === "1";
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
 export const PAKETE = {
@@ -96,6 +100,15 @@ export default async (req) => {
       }
       const nm = String((o.metadata && o.metadata.name) || "").toLowerCase();
       const rab = !!(o.metadata && o.metadata.rabatt === "1"), preis = (x) => rab ? nachlass(x) : x;
+      // 🐾 Eigenes Haustier: Auftrag für die Statistik merken (x/haustier/<Stripe-Kennung> = {nm, tier, cent, t, zur})
+      if (o.metadata && o.metadata.haustier === "1") {
+        if (!/^[a-z0-9._]{1,40}$/.test(nm) || o.amount_total !== HAUSTIER_CENT || !/^[A-Za-z0-9_]{5,120}$/.test(o.id || "")) return json({ ok: false, grund: "daten" });
+        if (await store.get("x/haustier/" + o.id)) return json({ ok: true, grund: "schon" });
+        await rueckenwind(store, nm);
+        await store.set("x/haustier/" + o.id, JSON.stringify({ nm, tier: String(o.metadata.tier || "").slice(0, 16), cent: o.amount_total, t: (Number(o.created) || 0) * 1000 || Date.now(), zur: 0 }));
+        if (o.payment_intent) await store.set("x/euro/" + o.payment_intent, JSON.stringify({ nm, m: 0, cent: o.amount_total, sid: o.id, von: nm, haustier: true }));
+        return json({ ok: true });
+      }
       // 💎 Sonderangebot (Seltenheit Einzigartig, je Person 1×): Item statt Muschel-Taler gutschreiben
       const itId = o.metadata && o.metadata.item, itm = itId && SHOP.items[itId], setD = itId && (SHOP.bundles || {})[itId];
       if (setD) {// 🎁 Komplettset: alle Gegenstände auf einmal (je Person nur, was noch fehlt)
@@ -139,6 +152,7 @@ export default async (req) => {
         if (u) { await store.set("x/unterst/" + us, JSON.stringify({ ...u, zur: ev.type === "charge.refunded" ? Math.min(u.cent, o.amount_refunded || 0) : u.cent })); return json({ ok: true }); }
         return json({ ok: true, grund: "unbekannt" });
       }
+      if (k.haustier) { const hk = "x/haustier/" + k.sid, h = JSON.parse((await store.get(hk)) || "null"); if (h) await store.set(hk, JSON.stringify({ ...h, zur: ev.type === "charge.refunded" ? Math.min(h.cent, o.amount_refunded || 0) : h.cent })); return json({ ok: true, haustier: true }); }
       const anteil = ev.type === "charge.refunded" ? Math.min(1, (o.amount_refunded || 0) / k.cent) : 1;
       if (k.item) {// 💎 Sonderangebot/Komplettset zurück: Items entziehen, Ausrüstung abnehmen
         if (anteil >= .99) {
@@ -163,13 +177,18 @@ export default async (req) => {
   if (d.act !== "checkout") return json({ fehler: "Aktion" }, 400);
   const name = String(d.name || "").trim().toLowerCase(), nm = name.replace(/^@/, "");
   if (!/^@[a-z0-9._]{1,40}$/.test(name) || !BEWOHNER.has(nm)) return json({ fehler: "Name" }, 400);
+  const ht = d.haustier === true, tier = ht ? String(d.tier || "").normalize("NFC").replace(/\s+/g, " ").trim() : "";
+  if (ht && !haustierAn()) return json({ fehler: "Item" }, 400);
+  if (ht && (!tier || tier.length > 16 || !/^[\p{L}\p{N} .'\-!?]+$/u.test(tier))) return json({ fehler: "Tiername", grund: "zeichen" }, 400);
+  if (ht && unerlaubt(tier)) return json({ fehler: "Tiername", grund: "wort" }, 400);
   const setD = d.item ? (SHOP.bundles || {})[String(d.item)] : null;
   const itm = setD ? ["set", "", 10, 0, setD.cent, setD.name] : d.item ? SHOP.items[String(d.item)] : null, itId = itm ? String(d.item) : "";
+  if (ht && (d.item || d.paket || d.an)) return json({ fehler: "Paket" }, 400);
   if (d.item && (!itm || !itm[4])) return json({ fehler: "Item" }, 400);
   if (itm && SHOP.bis && Date.now() > Date.parse(SHOP.bis)) return json({ fehler: "abgelaufen" }, 410); // Sonderangebote nur bis zum Datum in daten/shop.json → sonder_bis
-  const p0 = itm ? { cent: itm[4], muscheln: 0, item: itId } : PAKETE[d.paket];
+  const p0 = ht ? { cent: HAUSTIER_CENT, muscheln: 0 } : itm ? { cent: itm[4], muscheln: 0, item: itId } : PAKETE[d.paket];
   if (!p0) return json({ fehler: "Paket" }, 400);
-  const rabatt = d.rabatt === true, p = rabatt ? { ...p0, cent: nachlass(p0.cent) } : p0;
+  const rabatt = d.rabatt === true && !ht, p = rabatt ? { ...p0, cent: nachlass(p0.cent) } : p0;
   // Beanspruchung, Startangebot und Steuersatz gleichzeitig prüfen/laden (schneller zur Bezahlseite)
   const [cRoh, schonStart, hash, ustVorab] = await Promise.all([store.get("c/" + nm), p.einmal ? store.get("x/start/" + nm) : null, sha(String(d.token || "")), process.env.STRIPE_SECRET_KEY ? ustSatz(store) : null]);
   const c = JSON.parse(cRoh || "null");
@@ -210,6 +229,15 @@ export default async (req) => {
     success_url: SEITE + "/?kauf=ok&sid={CHECKOUT_SESSION_ID}" + (itm ? "&item=" + itId : ""),// Stripe setzt die Kauf-Nummer ein (für die Feier nach der Gutschrift)
     cancel_url: SEITE + "/?kauf=abbruch",
   });
+  if (ht) {// 🐾 eigene Texte: wird erst nach den Fotos gezeichnet, nicht sofort freigeschaltet
+    f.set("line_items[0][price_data][product_data][name]", "Dein eigenes Haustier „" + tier + "“ – Muschel-Tal");
+    f.set("line_items[0][price_data][product_data][description]", "Wir zeichnen dein Tier nach deinen Fotos für " + name + " (digital, ohne Geldwert, nicht übertragbar). Fertig spätestens 1 Tag, nachdem deine Fotos da sind.");
+    for (const v of ["metadata", "payment_intent_data[metadata]"]) { f.set(v + "[haustier]", "1"); f.set(v + "[tier]", tier); f.delete(v + "[paket]"); }
+    f.set("custom_text[submit][message]", "Du hast ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung beginnen, und bestätigt, dass du dadurch dein Widerrufsrecht verlierst. Es gelten unsere AGB: muscheltal.de/agb.html");
+    f.set("invoice_creation[invoice_data][description]", "Eigenes Haustier „" + tier + "“ (digital, nach deinen Fotos gezeichnet) für " + name + " auf muscheltal.de – fertig spätestens 1 Tag nach Eingang der Fotos.");
+    f.set("invoice_creation[invoice_data][footer]", f.get("invoice_creation[invoice_data][footer]").replace(" (sofortige Gutschrift der Muschel-Taler bzw. Freischaltung des digitalen Gegenstands)", "").replace(" Das Widerrufsrecht ist mit der Gutschrift bzw. Freischaltung erloschen (§ 356 Abs. 5 BGB).", " Das Widerrufsrecht erlischt mit Beginn der Ausführung (§ 356 Abs. 5 BGB)."));
+    f.set("success_url", SEITE + "/?kauf=ok&sid={CHECKOUT_SESSION_ID}&item=haustier");
+  }
   const ust = ustVorab;
   if (ust) f.set("line_items[0][tax_rates][0]", ust);
   const r = await fetch(API() + "/v1/checkout/sessions", { method: "POST", headers: { authorization: "Bearer " + process.env.STRIPE_SECRET_KEY, "content-type": "application/x-www-form-urlencoded" }, body: f });

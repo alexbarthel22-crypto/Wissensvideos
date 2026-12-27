@@ -133,6 +133,11 @@ async function echtgeld(tageN, bisTag) {
   const UK = await liste(st, "x/unterst/"), U = E.unterst = { n: 0, cent: 0, gesN: 0, gesCent: 0, liste: [] };
   for (const v of (await viele(UK, k => st.get(k))).map(js)) { if (!v) continue; const c = v.cent - (v.zur || 0); if (c > 0) { U.gesN++; U.gesCent += c; } if (!imZR(v.t)) continue; if (c > 0) { U.n++; U.cent += c; } U.liste.push({ name: v.nm ? "@" + v.nm : "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); }
   U.liste.sort((a, b) => b.zeit - a.zeit); U.liste = U.liste.slice(0, 30);
+  /* 🐾 27.12.: Aufträge „Dein eigenes Haustier“ – Liste immer vollständig (nicht nur im Zeitraum), Umsatz im Zeitraum */
+  { const H = await liste(st, "x/haustier/"); E.haustiere = [];
+    for (const v of (await viele(H, k => st.get(k))).map(js)) { if (!v) continue; const n = "@" + v.nm, c = v.cent - (v.zur || 0); E.haustiere.push({ name: n, tier: v.tier || "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); if (c <= 0) continue; proKunde[n] = (proKunde[n] || 0) + 1; if (!imZR(v.t)) continue;
+      KZR.add(n); E.kaeufe++; E.umsatzCent += c; const P = E.pakete.haustier = E.pakete.haustier || { n: 0, cent: 0 }; P.n++; P.cent += c; const tg = tag(v.t); E.tage[tg] = (E.tage[tg] || 0) + c; E.stunden[stunde(v.t)]++; E.liste.push({ name: n, tag: tg, zeit: v.t, paket: "haustier", paketName: "🐾 Eigenes Haustier „" + v.tier + "“", cent: c, muscheln: 0 }); }
+    E.haustiere.sort((a, b) => b.zeit - a.zeit); E.haustiere = E.haustiere.slice(0, 200); }
   E.kaeufer = KZR.size; E.wiederkaeufer = [...KZR].filter(n => proKunde[n] > 1).length;// nur Käufer im Zeitraum
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
   // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen
