@@ -1349,7 +1349,7 @@
 {
 "f": "Was sind die Tafeln vor den Gebäuden?",
 "k": "tafel tafeln holztafel ideentafel glühbirne idee gebäude schild gewünscht",
-"a": "Das sind unsere Ideen-Tafeln! 💡 Dort steht, wer sich das Gebäude gewünscht hat. Tipp drauf für mehr.\nDu hast auch eine Idee? Schreib sie in die Kommentare auf TikTok, vielleicht steht dort bald dein Name.",
+"a": "Das sind unsere Ideen-Tafeln! 💡 Dort steht, wer sich das Gebäude gewünscht hat. Tipp 5 verschiedene an, dann gehört dir der Erfolg „Ideen-Scout“.\nDu hast auch eine Idee? Schreib sie in die Kommentare auf TikTok, vielleicht steht dort bald dein Name.",
 "s": [
 "was ist die kleine tafel vor dem laden",
 "was bedeutet idee von",
@@ -6101,6 +6101,46 @@
 "neue fänge",
 "was kann man neu angeln",
 "welche fische sind neu"
+]
+},
+{
+"f": "Wie bekomme ich den Erfolg Jackpot am Haken?",
+"k": "jackpot haken göttlich kosmisch göttlicher kosmischer fang",
+"a": "Angle etwas Göttliches oder Kosmisches! 🎣\nMorgens beißt es an der Haupt-Insel, nachts auf Kokos-Küste, bei Sturm auf Sunken Pearl. Der Premium-Köder hilft ein bisschen.",
+"z": [
+"nav:angeln"
+],
+"s": [
+"wie bekomme ich jackpot am haken",
+"jackpot am haken",
+"wie geht jackpot am haken"
+]
+},
+{
+"f": "Wie bekomme ich den Erfolg Raketenstart?",
+"k": "raketenstart rakete rangliste plätze klettern aufsteigen",
+"a": "Klettere an einem Tag 5 Plätze in der Erfolge-Rangliste hoch! 🚀\nHol dir dafür am besten mehrere Erfolge am selben Tag. Es zählt ab dem Tag nach deinem ersten Erfolg.",
+"z": [
+"erf"
+],
+"s": [
+"wie bekomme ich raketenstart",
+"raketenstart",
+"wie geht raketenstart",
+"wie geht der erfolg raketenstart"
+]
+},
+{
+"f": "Wie bekomme ich den Erfolg Kleingeldjäger?",
+"k": "kleingeldjäger kleingeld schwebende taler sammeln",
+"a": "Sammle insgesamt 25 schwebende Taler! 🪙\nEinfach beim Erkunden hinlaufen. Bis zu 20 schaffst du am Tag, also klappt es schon am zweiten.",
+"z": [
+"erf"
+],
+"s": [
+"wie bekomme ich kleingeldjäger",
+"kleingeldjäger",
+"wie geht der erfolg kleingeldjäger"
 ]
 },
 {
