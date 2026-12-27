@@ -624,6 +624,7 @@ def namen_verlinken(out, bewohner):
 
 # 26.12. (Alex): News verlinken passend – (Muster in Titel oder Text, Knopf-Text, Ziel). Reihenfolge = Vorrang, höchstens 2 je News. Neue Orte hier eintragen (Name wie im Navi)
 NEWS_LINKS = [
+    (r"Fisch-Rangliste", "🏆 Zur Rangliste", "./index.html#rangliste"),
     (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
     (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
 ] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),

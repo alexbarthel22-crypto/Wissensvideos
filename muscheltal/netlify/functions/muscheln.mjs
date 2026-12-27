@@ -419,7 +419,7 @@ async function freigeben(store) {
 // Taucher: Tempo 150+Weg/40 → Weg ≤ 6000·(e^(T/40)−1); je 230 px höchstens 4 Perlen à 25 → ≤ 0,54 Punkte pro px
 // Turm: jeder Tipp = 1 Block → höchstens 8 Tipps pro Sekunde; Memory: Zeit in ms (+2 s je Fehler), schneller als 5 s geht nicht
 const SPIELE = { /* 24.12.: keine Mindestdauer mehr – wer schnell tippt, verliert auch mal in unter 0,3 s; die Punktegrenze schützt weiter */taucher: { min: 0, grenze: T => 1.25 * (0.54 * 6000 * (Math.exp(T / 40) - 1)) + 150 }, turm: { min: 0, grenze: T => 15 * T + 5 }/* 15.12.: schnelles Tippen schafft >8 Blöcke/s – vorher fälschlich „unplausibel“ */, memory: { min: 5000 }, schleuder: { min: 4000, grenze: T => 505 } };// Schleuder: 10 Schüsse à höchstens 50 Punkte, mindestens 4 s
-const stiefelN = B => B.filter(e => e.art === "angeln" && /_stiefel(~|$)/.test(e.id)).length;// 🥾 gefangene Stiefel laut Kontobuch
+const stiefelN = B => B.filter(e => (e.art === "angeln" || e.art === "reuse") && /_stiefel(~|$)/.test(e.id)).length;/* 27.12.: Reuse zählt mit */// 🥾 gefangene Stiefel laut Kontobuch
 const SP_PREIS = [20, 10, 5];// Platz 1–3 je Spiel (wird im Spiel nicht verraten)
 function spWoche(t = Date.now()) { /* 18.12.: Ausnahme zum Spielstart – die erste Wertung läuft vom 20.12. bis So 27.12. 20 Uhr, danach wöchentlich wie gewohnt */ if (t >= berlinMs("2026-12-20T00:00") && t < berlinMs("2026-12-27T20:00")) return woche("2026-12-21"); const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date(t)).map(x => [x.type, x.value])), d = tag(t); return p.weekday === "Sun" && +p.hour >= 20 ? woche(new Date(new Date(d + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10)) : woche(d); }// ab So 20 Uhr zählt schon die neue Woche
 async function spTop(store, w, k) {
@@ -820,6 +820,19 @@ async function werte(store) {
 const reihe = (W, i) => Object.entries(W).map(([n, v]) => [n, v[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
 const erfDaten = async store => reihe((await werte(store)).w, 1);
 async function rangDaten(store) { const C = await werte(store); return { order: reihe(C.w, 0), vor: C.vor, beansprucht: Object.keys(C.w).length }; }
+// 🎣 27.12.: Fisch-Rangliste – jeder verschiedene Fang zählt einmal. Zwischenstand 60 s; „heute“ = Reihenfolge zu Tagesbeginn, „vor“ = die vom Vortag (Pfeile)
+async function fischRang(store, me) {
+  const heute = tag(), zaehl = L => new Set(L.filter(f => FISCHE[f])).size; let C = null; try { C = JSON.parse((await store.get("x/fischrang")) || "null"); } catch (e) {}
+  if (!C || C.tag !== heute || Date.now() - C.t > 60000) {
+    const M = {}; for (const k of await liste(store, "x/fisch/")) { const [, , n, f] = k.split("/"); if (n !== TST && BEWOHNER.has(n)) (M[n] = M[n] || []).push(f); }
+    const w = Object.fromEntries(Object.entries(M).map(([n, L]) => [n, [zaehl(L)]])), O = reihe(w, 0).map(x => x[0]);
+    C = { t: Date.now(), tag: heute, w, vor: C && C.tag !== heute ? C.heute : (C && C.vor) || O, heute: C && C.tag === heute ? C.heute : O };
+    await store.set("x/fischrang", JSON.stringify(C));
+  }
+  const w = { ...C.w }; for (const n of Object.keys(w)) if (!BEWOHNER.has(n)) delete w[n];
+  if (me && me !== TST && BEWOHNER.has(me)) w[me] = [zaehl((await liste(store, "x/fisch/" + me + "/")).map(k => k.split("/")[3]))];// eigener Stand immer frisch
+  return { order: reihe(w, 0), vor: C.vor };
+}
 const talerTop = (order, vor) => order.slice(0, 20).map(([n, v], i) => { const j = vor ? vor.indexOf(n) : -1; return { n: "@" + n, stand: v, d: vor ? (j < 0 ? "neu" : j - i) : null }; });
 async function kasseStand() {
   const ks = getStore({ name: "inselkasse", consistency: "strong" });
@@ -986,6 +999,10 @@ const antwort = async (req) => {
     const top = talerTop(order, vorE);
     let platz = null, stand = null; if (me) { const i = order.findIndex(x => x[0] === me); if (i >= 0) { platz = i + 1; stand = order[i][1]; } }
     return json({ top, platz, stand, bis10: platz && platz > 20 && top[19] ? top[19].stand - stand + 1 : null, anzahl: order.length });
+  }
+  if (req.method === "GET" && url.searchParams.get("fischtop")) {
+    const me = (url.searchParams.get("name") || "").trim().toLowerCase().replace(/^@/, ""), { order, vor } = await fischRang(store, me), top = talerTop(order, vor), i = me ? order.findIndex(x => x[0] === me) : -1;
+    return json({ top, platz: i >= 0 ? i + 1 : null, stand: i >= 0 ? order[i][1] : null, bis10: i >= 20 ? top[19].stand - order[i][1] + 1 : null, anzahl: order.length });
   }
   if (req.method === "GET" && url.searchParams.get("top")) {
     // Taler-Rangliste: Top 10 der beanspruchten Namen nach Kontostand, Pfeile im Vergleich zu gestern, optional eigener Platz
@@ -1652,6 +1669,7 @@ const antwort = async (req) => {
       const f = await fischZiehen(aus.i), rb = zz() < 0.5 ? 1 : 0, ok = await setze("reuse", heute + "-" + aus.i + "_" + f + "~" + Date.now(), rb);
       if (ok) { const neuArt = (await store.get("x/fisch/" + nm + "/" + f)) === null; await store.set("x/fisch/" + nm + "/" + f, String(Date.now())); try { await forschDazu(store, nm, heute, 1 + (neuArt ? 5 : 0), neuArt ? ["fisch", "neu"] : "fisch"); } catch (e) {} try { await wzDazu(store, nm, heute, "fisch"); } catch (e) {} }
       const erfNeu = ok && FISCHE[f][0] >= JACKPOT_AB && (await erfGib("JACKPOT")) ? ["JACKPOT"] : [], B = await buch(store, nm);
+      if (ok && f === "stiefel" && stiefelN(B) >= 5 && (await erfGib("STIEFEL"))) erfNeu.push("STIEFEL");
       return json({ ok, erfNeu, fisch: ok ? f : null, betrag: ok ? rb : 0, insel: aus.i, stand: B.reduce((s, e) => s + e.a, 0), fische: (await liste(store, "x/fisch/" + nm + "/")).map(k => k.split("/")[3]), reuse: await reuseInfo(store, nm, B) });
     }
     return json({ ok: false, grund: "was" });
@@ -2302,7 +2320,7 @@ const antwort = async (req) => {
     { // 🌠🐾 23.12.: Bedingung schon vor dem Erfolg erfüllt → bei jedem Besuch nachtragen (nicht erst beim nächsten Login-Bonus)
       const hat = new Set(B.filter(e => e.art === "erf").map(e => e.id)), zoo = tiereN(B), K = ZOO.filter(([z]) => zoo >= z).map(x => x[1]);
       if (B.some(e => e.art === "stern")) K.push("WUNSCH");
-      if (fisL.some(k => (FISCHE[k.split("/")[3]] || [0])[0] >= JACKPOT_AB)) K.push("JACKPOT"); if (B.filter(e => e.art === "shell").length >= KLEING_ZIEL) K.push("KLEINGELD");
+      if (fisL.some(k => (FISCHE[k.split("/")[3]] || [0])[0] >= JACKPOT_AB)) K.push("JACKPOT"); if (B.filter(e => e.art === "shell").length >= KLEING_ZIEL) K.push("KLEINGELD"); if (stiefelN(B) >= 5) K.push("STIEFEL");// 27.12.: holt auch Reusen-Stiefel nach
       let dazu = 0; for (const k of K) if (!hat.has(k)) { try { if (await erfGib(k)) { erfNeu.push(k); dazu++; } } catch (e) {} }
       if (await rakete()) { erfNeu.push("RAKETE"); dazu++; }
       if (dazu) B = await buch(store, nm);

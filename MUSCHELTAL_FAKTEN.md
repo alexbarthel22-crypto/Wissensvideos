@@ -1732,3 +1732,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **27.12. Pop-up „Angekommen“** (nur dieser erste Erfolg) sagt zusätzlich: „Erfolge bringen dir Taler. Sammle ganz viele!“
 - **27.12.: seraina_mausi** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **27.12. Fisch-Album: jeder Fang ist antippbar** (`fischTipp`, `FWO`, `FWANN`). Fehlende Fänge zeigen Wo, Wann, Wie und Seltenheit, aber nie, was es ist (auch nicht, ob es ein Fisch oder Gegenstand ist). Neue Bedingungen immer auch in `FWANN` eintragen. Gefangene: weiße Karte mit grünem Haken, offene ausgegraut, Zähler je Angelstelle.
+- **27.12.: arielleslittlesis** ausgezogen (von Alex gemeldet), kein Job.
+- **27.12. Fehler Stiefelsammler:** Stiefel aus der Reuse zählten nicht mit (`stiefelN` nur `angeln`). Jetzt Angel + Reuse; wer schon 5 hat, bekommt den Erfolg beim nächsten Laden nach.
+- **27.12. Fisch-Rangliste** (Reiter „Fänge“, `RANGART='f'`, `?fischtop=1`, Zwischenstand `x/fischrang` 60 s): Anzahl verschiedener Fänge aus `x/fisch/<name>/`, jede Art zählt 1×, Höchstwert = Zahl der Fische in `FISCH`. Pfeile im Vergleich zum Vortag.

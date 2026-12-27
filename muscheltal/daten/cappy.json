@@ -6220,6 +6220,22 @@
 ]
 },
 {
+"f": "Gibt es eine Fisch-Rangliste?",
+"k": "fisch rangliste fische angler fänge meisten verschiedene angeln beste liste",
+"a": "Ja! 🎣 In der Rangliste zählt im Reiter „Fänge“ jeder verschiedene Fang genau einmal. Zehnmal derselbe Fisch bringt dich also nicht hoch, neue Arten schon!",
+"z": [
+"rang"
+]
+},
+{
+"f": "Wer hat die meisten Fische gefangen?",
+"k": "meisten fische gefangen wer bester angler anglerin verschiedene",
+"a": "Das steht in der Rangliste im Reiter „Fänge“. 🎣 Dort zählt jede Art einmal.",
+"z": [
+"rang"
+]
+},
+{
 "f": "Wer hat die meisten Erfolge?",
 "k": "meisten erfolge wer liste",
 "a": "Das steht in der Rangliste, dort gibts eine eigene Liste für Erfolge. 🏅",
