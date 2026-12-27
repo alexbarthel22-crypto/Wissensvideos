@@ -388,7 +388,7 @@
 {
 "f": "Ich habe einen Tag verpasst",
 "k": "verpasst vergessen serie verloren streak gerissen tag login",
-"a": "Halb so wild! Dein Login-Bonus rutscht nur eine Stufe zurück. Runden-Bonus und Erfolge wie „Wochen-Muschel“ zählen aber wieder von vorn. Der Serien-Retter fängt einen verpassten Tag auf. 🛟",
+"a": "Halb so wild! Dein Login-Bonus rutscht nur eine Stufe zurück. Wochen-Bonus und Erfolge wie „Wochen-Muschel“ zählen aber wieder von vorn. Der Serien-Retter fängt einen verpassten Tag auf. 🛟",
 "z": [
 "nav:markt"
 ],
@@ -3570,7 +3570,7 @@
 "a": "Pro Tag gibts eins. Schon ausgepackt? Dann steht morgen ein neues da."
 },
 {
-"f": "Was ist der Runden-Bonus?",
+"f": "Was ist der Wochen-Bonus?",
 "k": "treue treuebonus runde runden bonus woche serie extra",
 "a": "Für alle 14 Tage ohne Pause gibts beim Login +1 Taler am Tag extra, bis zu +10. Verpasst du einen Tag ohne Serien-Retter, fängt er wieder bei 0 an. 🔥",
 "z": [
@@ -9594,7 +9594,7 @@
 {
 "f": "Meine Login-Serie ist weg",
 "k": "serie weg verloren zurückgesetzt login tage",
-"a": "Fehlt ein Tag, rutscht dein Bonus eine Stufe zurück. Runden-Bonus und Erfolge fürs tägliche Einloggen starten neu, Erfolge, die du schon hast, bleiben. Mit dem Serien-Retter passiert dir das nicht! 💪",
+"a": "Fehlt ein Tag, rutscht dein Bonus eine Stufe zurück. Wochen-Bonus und Erfolge fürs tägliche Einloggen starten neu, Erfolge, die du schon hast, bleiben. Mit dem Serien-Retter passiert dir das nicht! 💪",
 "z": [
 "konto",
 "nav:markt"
