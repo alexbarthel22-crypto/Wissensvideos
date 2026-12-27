@@ -123,10 +123,6 @@
   "tag_aktuell": 9,
   "palastfest": {
     "start": null,
-    "woechentlich": {
-      "tag": 1,
-      "zeit": "17:00"
-    },
     "dauer": 60,
     "info": "Neuwahl & Jobwechsel"
   },

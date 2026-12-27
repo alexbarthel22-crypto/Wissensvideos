@@ -276,6 +276,12 @@ async function zuletztDa(st) {
   return { Z, an, T };
 }
 const CTS = new Map();// Verknüpfungszeit je Name (ändert sich praktisch nie; die 10 angezeigten werden immer frisch gelesen)
+async function aktive7(st) {
+  const ab = tag(Date.now() - 6 * 864e5), [C, B, D] = await Promise.all([liste(st, "c/"), buchKeys(st), zuletztDa(st)]), da = new Set(), ART = new Set(["login", "quest", "angeln", "reuse", "giessen"]);
+  for (const k of B) { const [, n, art, id] = k.split("/"); if (ART.has(art) && /^\d{4}-\d\d-\d\d/.test(id) && id.slice(0, 10) >= ab) da.add(n); }
+  for (const [n, t] of D.Z) if (t >= Date.now() - 7 * 864e5) da.add(n);
+  return C.map(k => k.slice(2)).filter(n => da.has(n) && BEWOHNER.has(n) && n !== "test.muschel" && n !== "echter.alex").sort();
+}
 async function neueste() {
   if (NEUE.d && Date.now() - NEUE.t < 2000) return NEUE.d;
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
@@ -342,6 +348,12 @@ export default async (req) => {
       const Z = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = Array.from({ length: 6 }, () => Z[randomInt(Z.length)]).join("");
       await st.set("x/pinreset/" + n, JSON.stringify({ h: createHash("sha256").update(n + "|" + code).digest("hex"), bis: Date.now() + 864e5, v: 0 }));
       return json({ ok: true, n, code });
+    }
+    // 🎖️ 27.12.: Bürgermeister/in auslosen – unter allen verknüpften Bewohnern, die in den letzten 7 Tagen mindestens einmal da waren
+    if (d.auslosen !== undefined) {
+      if (!(await darf(req))) return json({ fehler: "Passwort" }, 403);
+      const L = await aktive7(getStore({ name: "muscheln", consistency: "strong" })); if (!L.length) return json({ ok: false });
+      return json({ ok: true, n: L[randomInt(L.length)], namen: L });
     }
     if (d.cfweg !== undefined) { if (!(await darf(req))) return json({ fehler: "Passwort" }, 403); const id = String(d.cfweg); if (!/^[a-f0-9]{24}$/.test(id)) return json({ ok: false }, 400); await store.delete("cf/" + id); return json({ ok: true }); }
     // 🦫 25.12.: „Oft gefragt“ → "cq/<Prüfsumme>" = {q: vorbereitete Frage, a: Anzahl, g: davon selbst getippt, z}; nur bekannte Fragen, nie der eigene Text, 90 Tage nach der letzten Frage gelöscht

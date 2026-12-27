@@ -1520,8 +1520,8 @@
 },
 {
 "f": "Wie werde ich Bürgermeister?",
-"k": "bürgermeister bürgermeisterin wahl gewählt amt",
-"a": "Schreib in die Kommentare bei @muscheltal, was du im Amt machen würdest. Der Top-Kommentar gewinnt.",
+"k": "bürgermeister bürgermeisterin wahl gewählt amt auslosung los lostopf",
+"a": "Das entscheidet das Los! 🎖️ Mit im Lostopf bist du, wenn du in den letzten 7 Tagen mindestens einmal eingeloggt warst.",
 "s": [
 "kann ich mich als bürgermeister bewerben",
 "ich will bürgermeister werden"
@@ -3799,7 +3799,7 @@
 {
 "f": "Was ist das Palast-Fest?",
 "k": "palast fest feier wann palastfest",
-"a": "Die große Sause am Palast. Wann sie steigt, steht in den News. 🎉",
+"a": "Die große Sause am Palast! 🎉 Den Termin bestimmt die Palast-Leitung. Sobald er feststeht, steht er in den News.",
 "z": [
 "news"
 ]
@@ -5077,7 +5077,7 @@
 {
 "f": "Wann ist die nächste Wahl?",
 "k": "wahl nächste wählen bürgermeister neuwahl",
-"a": "Das wird immer auf TikTok bei @muscheltal angekündigt. Glocke an, dann verpasst du nichts! 🔔",
+"a": "Das wird immer auf TikTok bei @muscheltal angekündigt. 🔔 Ausgelost wird unter allen, die in den letzten 7 Tagen mindestens einmal eingeloggt waren.",
 "z": [
 "tt"
 ]
