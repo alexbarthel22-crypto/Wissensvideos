@@ -44,7 +44,8 @@ const JOBNEU = new Set(["ajana.mrsli06", "buddiesmum91", "wilma.bchmn", "lara_la
 const GAST_ERF = new Set(["AUF", "UNTER", "SCOOT", "BRUCH", "PIZZA", "FAULPELZ", "NACHT", "FRUEH", "TIEFSEE", "REGENGANG", "COZY", "LEBKUCHEN", "MOND", "AHNEN", "WETTERLEUCHT", "PFAU", "BEWERBER"]);// 26.12.: als Gast möglich, beim Verknüpfen übernommen
 const ERF_CLIENT = new Set(["PLEITE", "CARDIO", "PFAU", "DELFIN", "SCHMETTER", "TINTE", "LUPE", "AUF", "UNTER", "JOBRADAR", "BEWERBER", "IDEENSCOUT", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "ANGEKOMMEN"]);
 const STICKER = new Set(["palast", "doener", "bar", "villa", "acai", "werkstatt", "baeckerei", "nagel", "markt", "kiosk", "boba", "pizza", "tierheim", "hotel", "yacht", "cocobay", "kokosbad", "coast", "kokos", "cococare", "katzencafe", "friseur", "matcha", "gym", "ev_pilates", "sunkenpearl", "angeln_sp", "angeln_wb", "dach", "angeln_kokos", "gaming", "feuer", "anleger", "gpearl", "ev_wochenmarkt", "ev_flohmarkt", "ev_konzert", "ev_feuerwerk", "sandburg", "angeln", "ev_kino", "ev_quiz", "ev_sunset", "ev_yoga", "ev_turnier", "ev_clubnacht", "ev_palastfest", "seestern", "geheimtuer", "advent", "nv_capy", "nv_otter", "nv_papagei", "nv_ballon", "nv_qualle", "nv_gluehw", "nv_geist"]);
-const SERIE = [3, 5, 8, 12, 17, 23, 32, 8, 10, 12, 14, 16, 20, 40];// 27.12.: 14 Tage statt 7
+const SERIE = [3, 4, 6, 8, 10, 12, 22, 8, 9, 10, 11, 12, 15, 35];// 27.12.: 14 Tage; ab Tag 15 wieder von vorn, je volle 14 Tage am Stück +1 pro Tag (höchstens +10)
+const SERTAGE = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365];// Erfolge TAG<n>
 // 🎣 Angelstellen: je Insel eigene Fänge in den Güteklassen 0 Gewöhnlich … 8 Kosmisch (kein Einzigartig). Manche beißen nur zu
 // bestimmter Tageszeit (Berlin) oder bei bestimmtem Wetter (Hamburg, vom Server geprüft). Nur selten gibt es zusätzlich 1–3 Muschel-Taler.
 const WETTERFANG = new Set(["regen", "sturm", "sonne"]);
@@ -212,7 +213,7 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   // 27.12.: göttlicher/kosmischer Fang, 25 schwebende Taler, 5 Plätze an einem Tag
   HERZTIER: 10, KOSMOS: 10, JACKPOT: 15, KLEINGELD: 5, RAKETE: 5 };
 const KLEING_ZIEL = 25, RAKETE_ZIEL = 5, JACKPOT_AB = 7;
-const ERFW = {CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,TAG14:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const ERFW = {CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG3:5,TAG14:15,TAG21:15,TAG30:20,TAG50:20,TAG75:20,TAG100:25,TAG150:25,TAG200:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -1248,10 +1249,10 @@ const antwort = async (req) => {
     if (retter) gerettet.add(gestern(heute));
     // verpasster Tag: nur eine Stufe zurück (statt Tag 1)
     const t = h ? Number(h.id.split("_")[1]) || 1 : (gTag ? gTag % SERIE.length + 1 : retter ? g2Tag % SERIE.length + 1 : (g2Tag || 1));
-    // Treue-Bonus: +1 Muschel je volle Woche ohne Unterbrechung (bis gestern), höchstens +5 – damit nach Tag 7 nicht alles von vorn beginnt
+    // Runden-Bonus (Feld „treue“, 27.12.): +1 Taler pro Tag je volle 14 Tage ohne Unterbrechung (bis gestern), höchstens +10
     const tage = new Set(L.map(e => e.id.slice(0, 10)));
     let lauf = 0, d0 = gestern(heute); while ((tage.has(d0) || gerettet.has(d0)) && lauf < 400) { if (tage.has(d0)) lauf++; d0 = gestern(d0); }
-    const treue = Math.min(5, Math.floor(lauf / 7));
+    const treue = Math.min(10, Math.floor(lauf / SERIE.length));
     const zuletzt = [heute, gestern(heute), gestern(gestern(heute))];
     const zurueck = !h && !g && !g2 && L.length && !B.some(e => e.art === "zurueck" && zuletzt.some(t => e.id.startsWith(t))) ? 10 : 0;// 🤗 22.12.: mindestens 2 ganze Tage weg → +10 Willkommen-zurück
     return { tag: t, abgeholt: !!h, betrag: SERIE[t - 1], lauf: lauf + 1, treue, job: J, zurueck, retter, gerettet, tage };
@@ -1295,11 +1296,7 @@ const antwort = async (req) => {
       if (s.retter) K.push("GERETTET");// 🛟 23.12.: Serien-Retter hat gerade die Serie bewahrt
       if (B.some(e => e.art === "stern")) K.push("WUNSCH");// schon vor dem Erfolg eine Sternschnuppe gefangen
       for (const [z, k] of ZOO) if (tiereN(B) >= z) K.push(k);// schon vorher genug Haustiere adoptiert
-      if (lauf >= 7) K.push("TAG7");
-      if (lauf >= 14) K.push("TAG14");
-      if (lauf >= 30) K.push("TAG30");
-      if (lauf >= 100) K.push("TAG100");
-      if (lauf >= 365) K.push("TAG365");
+      for (const z of SERTAGE) if (lauf >= z) K.push("TAG" + z);
       if (md === "12-24") K.push("HEILIG");
       if (md === "12-31") K.push("SILVESTER");
       const es = getStore("erfolge");

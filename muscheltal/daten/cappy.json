@@ -283,7 +283,7 @@
 {
 "f": "Wie verdiene ich Muschel-Taler?",
 "k": "taler verdienen bekommen sammeln muscheln geld mehr schnell coins münzen farmen woher reich pleite arm keine",
-"a": "💰 Login-Bonus: bis 40\n📋 3 Aufgaben: 5 + 5 + 5, alle fertig +5\n🐚 Schwebende Taler: bis 20 am Tag\n🏅 Erfolge: 5 bis 25\n🌳 Weltenbaum gießen: +4\n💌 Freunde einladen: +20",
+"a": "💰 Login-Bonus: bis 35\n📋 3 Aufgaben: 5 + 5 + 5, alle fertig +5\n🐚 Schwebende Taler: bis 20 am Tag\n🏅 Erfolge: 5 bis 25\n🌳 Weltenbaum gießen: +4\n💌 Freunde einladen: +20",
 "z": [
 "konto"
 ],
@@ -373,7 +373,7 @@
 {
 "f": "Wie funktioniert der Login-Bonus?",
 "k": "login bonus serie täglich belohnung abholen tag streak tagesbonus",
-"a": "Jeden Tag reinschneien und einsacken: In Woche 1 steigt es von 3 auf 32 Taler, in Woche 2 von 8 auf stolze 40 an Tag 14! 🤑",
+"a": "Jeden Tag reinschneien und einsacken! An Tag 7 gibt es 22 und an Tag 14 stolze 35 Taler. Danach startet die nächste Runde, und jeder Tag bringt 1 Taler mehr. 🤑",
 "z": [
 "konto"
 ],
@@ -388,7 +388,7 @@
 {
 "f": "Ich habe einen Tag verpasst",
 "k": "verpasst vergessen serie verloren streak gerissen tag login",
-"a": "Halb so wild! Dein Login-Bonus rutscht nur eine Stufe zurück. Treue-Bonus und Erfolge wie „Wochen-Muschel“ zählen aber wieder von vorn. Der Serien-Retter fängt einen verpassten Tag auf. 🛟",
+"a": "Halb so wild! Dein Login-Bonus rutscht nur eine Stufe zurück. Runden-Bonus und Erfolge wie „Wochen-Muschel“ zählen aber wieder von vorn. Der Serien-Retter fängt einen verpassten Tag auf. 🛟",
 "z": [
 "nav:markt"
 ],
@@ -3575,9 +3575,9 @@
 "a": "Pro Tag gibts eins. Schon ausgepackt? Dann steht morgen ein neues da."
 },
 {
-"f": "Was ist der Treue-Bonus?",
-"k": "treue bonus woche serie extra",
-"a": "Pro voller Woche ohne Pause gibts beim Login +1 Taler am Tag extra, bis zu +5. Verpasst du einen Tag ohne Serien-Retter, fängt er wieder bei 0 an. 🔥",
+"f": "Was ist der Runden-Bonus?",
+"k": "treue treuebonus runde runden bonus woche serie extra",
+"a": "Für alle 14 Tage ohne Pause gibts beim Login +1 Taler am Tag extra, bis zu +10. Verpasst du einen Tag ohne Serien-Retter, fängt er wieder bei 0 an. 🔥",
 "z": [
 "konto"
 ]
@@ -3585,7 +3585,7 @@
 {
 "f": "Was passiert nach Tag 14?",
 "k": "vierzehn 14 danach login bonus neu serie ende",
-"a": "Dann gehts wieder bei Tag 1 los, aber mit Treue-Bonus obendrauf.",
+"a": "Da startet die nächste Runde bei Tag 1, und jeder Tag bringt 1 Taler mehr als in der Runde davor. Das geht bis zu +10 Taler pro Tag! 🔥",
 "z": [
 "konto"
 ]
@@ -3593,7 +3593,7 @@
 {
 "f": "Was passiert nach Tag 7?",
 "k": "tag 7 sieben danach login bonus neu serie woche 2",
-"a": "Da startet Woche 2: 8, 10, 12, 14, 16, 20 und an Tag 14 satte 40 Taler! 🤑 Danach gehts wieder bei Tag 1 los.",
+"a": "Da startet Woche 2: 8, 9, 10, 11, 12, 15 und an Tag 14 satte 35 Taler! 🤑 Danach beginnt die nächste Runde mit 1 Taler mehr pro Tag.",
 "z": [
 "konto"
 ]
@@ -4183,7 +4183,7 @@
 {
 "f": "Gib mir einen Tipp",
 "k": "tipp tipps trick tricks hinweis rat",
-"a": "Lass über Nacht eine Torte backen und verkauf sie auf dem Markt. Geld im Schlaf! 😴💰~Vier Angelstege, vier Timer. Wer rumfährt, fängt mehr. 🎣~Klopf bei neuen Bewohnern an, die ersten 48 Stunden zählen fürs „Begrüßungskomitee“. 🏅~Verpass keinen Login: Tag 7 bringt 32 und Tag 14 sogar 40 Taler. 🔥",
+"a": "Lass über Nacht eine Torte backen und verkauf sie auf dem Markt. Geld im Schlaf! 😴💰~Vier Angelstege, vier Timer. Wer rumfährt, fängt mehr. 🎣~Klopf bei neuen Bewohnern an, die ersten 48 Stunden zählen fürs „Begrüßungskomitee“. 🏅~Verpass keinen Login: Tag 7 bringt 22 und Tag 14 sogar 35 Taler. 🔥",
 "z": [
 "nav:backen"
 ],
@@ -7571,7 +7571,7 @@
 {
 "f": "Wie viel gibt der Login-Bonus?",
 "k": "login bonus viel gibt tag taler sieben 7",
-"a": "Woche 1: 3, 5, 8, 12, 17, 23 und 32 Taler. Woche 2: 8, 10, 12, 14, 16, 20 und 40. Zusammen 220 in 14 Tagen! 🤑",
+"a": "Woche 1: 3, 4, 6, 8, 10, 12 und 22 Taler. Woche 2: 8, 9, 10, 11, 12, 15 und 35. Danach gibt es pro Runde jeden Tag 1 Taler mehr! 🤑",
 "z": [
 "konto"
 ],
@@ -9599,7 +9599,7 @@
 {
 "f": "Meine Login-Serie ist weg",
 "k": "serie weg verloren zurückgesetzt login tage",
-"a": "Fehlt ein Tag, rutscht dein Bonus eine Stufe zurück. Treue-Bonus und Erfolge fürs tägliche Einloggen starten neu, Erfolge, die du schon hast, bleiben. Mit dem Serien-Retter passiert dir das nicht! 💪",
+"a": "Fehlt ein Tag, rutscht dein Bonus eine Stufe zurück. Runden-Bonus und Erfolge fürs tägliche Einloggen starten neu, Erfolge, die du schon hast, bleiben. Mit dem Serien-Retter passiert dir das nicht! 💪",
 "z": [
 "konto",
 "nav:markt"
@@ -10313,9 +10313,18 @@
 ]
 },
 {
+"f": "Was bringt tägliches Einloggen?",
+"k": "erfolge täglich einloggen login serie tage am stück wochen muschel 3 7 14 21 30 50 75 100",
+"a": "Den Login-Bonus und Erfolge bei 3, 7, 14, 21, 30, 50, 75, 100, 150, 200 und 365 Tagen am Stück. Je länger, desto mehr: von 5 bis 25 Taler! 🏅",
+"z": [
+"konto",
+"erf"
+]
+},
+{
 "f": "Was ist die Login-Serie?",
 "k": "serie login tage am stück flamme",
-"a": "Komm jeden Tag vorbei, dann wächst der Bonus bis 32 Taler an Tag 7 und 40 Taler an Tag 14! Danach gehts wieder bei 3 los. Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
+"a": "Komm jeden Tag vorbei: 22 Taler an Tag 7, 35 an Tag 14, und jede weitere Runde bringt pro Tag 1 Taler mehr. Dazu gibt es Erfolge ab 3 Tagen am Stück. Verpasst du einen Tag, rutschst du eine Stufe zurück. 🔥",
 "z": [
 "konto"
 ],
