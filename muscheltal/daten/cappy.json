@@ -8470,6 +8470,14 @@
 ]
 },
 {
+"f": "Wer macht Live-Musik an der Strandbar?",
+"k": "livemusik live musik sängerin musikerin bühne popmusik konzert singt strandbar ce_bear_",
+"a": "Das ist ce_bear_! 🎤 Sie singt Popmusik auf der kleinen Bühne am Steg der Strandbar. Schau vorbei und hör zu! Manchmal ist das sogar eine Tagesaufgabe.",
+"z": [
+"nav:bar"
+]
+},
+{
 "f": "Was mache ich an der Strandbar?",
 "k": "strandbar bar cocktail drink getränk",
 "a": "Meerblick genießen und Sticker schnappen! Manchmal wartet dort auch eine Aufgabe. 🍹",
