@@ -210,9 +210,9 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   // 23.12.: Angeln, Sternschnuppen, Meerkauf, Haustiere
   MONDFAENGER: 5, NEBELFAENGER: 5, WUNSCH: 5, GLUECKGLAS: 5, GEISTER: 5, GERETTET: 5, SCHNAEPP: 5, ZOO1: 5, ZOO2: 5, ZOO3: 10,
   // 27.12.: göttlicher/kosmischer Fang, 25 schwebende Taler, 5 Plätze an einem Tag
-  JACKPOT: 15, KLEINGELD: 5, RAKETE: 5 };
+  KOSMOS: 10, JACKPOT: 15, KLEINGELD: 5, RAKETE: 5 };
 const KLEING_ZIEL = 25, RAKETE_ZIEL = 5, JACKPOT_AB = 7;
-const ERFW = {CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,JACKPOT:15,KLEINGELD:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,TAG14:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const ERFW = {CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,KOSMOS:10,JACKPOT:15,KLEINGELD:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG30:15,TAG100:25,TAG365:25,AUFG500:25,FREUNDE7:10,TAG14:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -2186,6 +2186,7 @@ const antwort = async (req) => {
     }
     await store.set("b/" + nm + "/kauf/" + heute + "-" + id + "/" + (-pr), String(Date.now()));
     const erfNeu = it[0] === "tier" && (await erfGib("TIERFREUND")) ? ["TIERFREUND"] : [];
+    if (it[2] === 9 && (await erfGib("KOSMOS"))) erfNeu.push("KOSMOS");// 🌠 27.12.: erster kosmischer Gegenstand
     if (it[0] === "tier") for (const [z, k] of ZOO) if (new Set([...B.filter(e => e.art === "kauf").map(e => e.id.slice(11)).filter(x => x.startsWith("tier_")), id]).size >= z && (await erfGib(k))) erfNeu.push(k);// 🐾 „Kleiner Zoo“
     /* 16.12.: Erfolge „Muschel-Shopper I–V“ – insgesamt 100/500/1.000/2.500/5.000 🐚 im Shop ausgegeben */
     try { const ausg = pr - B.filter(e => e.art === "kauf").reduce((s2, e) => s2 + e.a, 0); for (const [g, k] of [[100, "SHOPPER1"], [500, "SHOPPER2"], [1000, "SHOPPER3"], [2500, "SHOPPER4"], [5000, "SHOPPER5"]]) if (ausg >= g && (await erfGib(k))) erfNeu.push(k); } catch (e) {}
@@ -2330,7 +2331,7 @@ const antwort = async (req) => {
     { // 🌠🐾 23.12.: Bedingung schon vor dem Erfolg erfüllt → bei jedem Besuch nachtragen (nicht erst beim nächsten Login-Bonus)
       const hat = new Set(B.filter(e => e.art === "erf").map(e => e.id)), zoo = tiereN(B), K = ZOO.filter(([z]) => zoo >= z).map(x => x[1]);
       if (B.some(e => e.art === "stern")) K.push("WUNSCH");
-      if (fisL.some(k => (FISCHE[k.split("/")[3]] || [0])[0] >= JACKPOT_AB)) K.push("JACKPOT"); if (B.filter(e => e.art === "shell").length >= KLEING_ZIEL) K.push("KLEINGELD"); if (stiefelN(B) >= 5) K.push("STIEFEL");// 27.12.: holt auch Reusen-Stiefel nach
+      if (fisL.some(k => (FISCHE[k.split("/")[3]] || [0])[0] >= JACKPOT_AB)) K.push("JACKPOT"); if (B.some(e => e.art === "kauf" && (SHOP.items[e.id.slice(11)] || [])[2] === 9)) K.push("KOSMOS");/* auch gefunden, geschenkt oder früher gekauft */ if (B.filter(e => e.art === "shell").length >= KLEING_ZIEL) K.push("KLEINGELD"); if (stiefelN(B) >= 5) K.push("STIEFEL");// 27.12.: holt auch Reusen-Stiefel nach
       let dazu = 0; for (const k of K) if (!hat.has(k)) { try { if (await erfGib(k)) { erfNeu.push(k); dazu++; } } catch (e) {} }
       if (await rakete()) { erfNeu.push("RAKETE"); dazu++; }
       if (dazu) B = await buch(store, nm);
