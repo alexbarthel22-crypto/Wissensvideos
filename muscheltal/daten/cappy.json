@@ -438,7 +438,7 @@
 {
 "f": "Was sind schwebende Muschel-Taler?",
 "k": "schwebende muscheln schweben einsammeln boden glitzern",
-"a": "Die glitzern auf den Inseln rum, je 1 Taler. Hinlaufen, haben. Höchstens 10 pro Stunde und 20 am Tag, alle Inseln zusammen.",
+"a": "Die schweben auf den Inseln rum, je 1 Taler. Hinlaufen, haben! 🪙 Nach jedem dauert es ein paar Minuten, bis in deiner Nähe der nächste auftaucht. Höchstens 10 pro Stunde und 20 am Tag, alle Inseln zusammen.",
 "z": [
 "los"
 ],
@@ -8163,6 +8163,11 @@
 "wo sehe ich meine punkte",
 "wo steht mein punktestand"
 ]
+},
+{
+"f": "Warum finde ich keine schwebenden Taler?",
+"k": "finde keine schwebenden taler mehr kommen wann nächste neue weg",
+"a": "Es schwebt immer nur einer, irgendwo in deiner Nähe. 🪙 Nach dem Einsammeln dauert es 2 bis 6 Minuten bis zum nächsten, und nur solange du unterwegs bist. Also einfach weiterlaufen! Nach 10 in einer Stunde oder 20 am Tag ist Pause."
 },
 {
 "f": "Was sind die Muscheln in der Luft?",

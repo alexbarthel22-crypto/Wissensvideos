@@ -1372,7 +1372,9 @@ const antwort = async (req) => {
     if ((await liste(store, "b/" + nm + "/shell/" + heute + "-" + hh + "-")).length >= 10) return json({ ok: false, grund: "limit" });
     // 24.11.: zusätzlich höchstens 20 schwebende Muschel-Taler pro Tag (ca. 2 Stunden Spielzeit)
     if ((await liste(store, "b/" + nm + "/shell/" + heute + "-")).length >= 20) return json({ ok: false, grund: "tag" });
-    const ok = await setze("shell", heute + "-" + hh + "-" + m[2] + "-" + m[3], 1);
+    // 27.12.: höchstens alle 100 s ein schwebender Taler (im Spiel liegen mindestens 2 Minuten dazwischen)
+    if (Date.now() - Number((await store.get("x/shellzeit/" + nm)) || 0) < 1e5) return json({ ok: false, grund: "pause" });
+    const ok = await setze("shell", heute + "-" + hh + "-" + m[2] + "-" + m[3], 1); if (ok) await store.set("x/shellzeit/" + nm, String(Date.now()));
     // 🪙 27.12.: „Kleingeldjäger“ – 25 schwebende Taler insgesamt
     try { if (ok && !(await liste(store, "b/" + nm + "/erf/KLEINGELD/")).length && (await liste(store, "b/" + nm + "/shell/")).length >= KLEING_ZIEL && (await erfGib("KLEINGELD"))) return json({ ok, erfNeu: ["KLEINGELD"], stand: (await buch(store, nm)).reduce((s, e) => s + e.a, 0) }); } catch (e) {}
     return json({ ok });
