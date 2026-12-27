@@ -54,7 +54,7 @@ export async function neServer(st) {
   return N;
 }
 function auswerten(S) {
-  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {} };
+  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {}, ka: 1/* Kaufweg je Art */ };
   const T = ["besuch", "suche", "pass_auf", "konto_auf", "erkunden", "aufgabe", "kauf"];
   for (const s of S) {
     // Neu geladen (gleicher Tab, F5/Neuladen) zählt nicht als neuer Besuch: Zeit, Bereiche, Orte usw. zählen mit, Besuch/Gerät/Quelle nicht
@@ -74,9 +74,13 @@ function auswerten(S) {
     for (const k of T) if (hat[k]) A.trichter[k] = (A.trichter[k] || 0) + 1;
     // Premium-Shop (Echtgeld): Weg pro Sitzung – Shop gesehen → entsperrt → Paket angetippt → Haken gesetzt → zur Bezahlung → bezahlt/abgebrochen
     // 23.12.: Echtgeld-Gegenstände (sonder_…) zählen genauso; ohne Haken kommt niemand zur Kasse → Kasse zählt immer auch als Haken
-    const kasse = e.pak_kasse || e.sonder_kasse, auf = e.pak_auf || e.sonder_auf;
+    const kasse = e.pak_kasse || e.sonder_kasse, auf = e.pak_auf || e.sonder_auf || e.sonder_auf_haustier;
     const pr = { gesehen: e.prem_gesehen || e.prem_gesehen_offen || auf || Object.keys(e).some(k => k.startsWith("sah_")), entsperrt: e.prem_entsperrt, paket: auf, haken: e.pak_haken || e.sonder_haken || kasse, kasse, bezahlt: e.kauf_ok, abbruch: e.kauf_abbruch, fehler: e.pak_fehler || e.sonder_fehler };
     for (const [k, v] of Object.entries(pr)) if (v) A.premium[k] = (A.premium[k] || 0) + 1;
+    /* 27.12.: derselbe Weg getrennt nach Taler (t), Gegenständen (g) und eigenem Haustier (h) */
+    { const ks = Object.keys(e), gAuf = ks.some(k => k.startsWith("sonder_auf_") && k !== "sonder_auf_haustier"), hAuf = !!e.sonder_auf_haustier, hK = !!e.kasse_haustier || (!!e.sonder_kasse && hAuf && !gAuf), gK = !!e.sonder_kasse && gAuf && (!e.kasse_haustier || e.sonder_kasse > e.kasse_haustier);
+      const W = { t_gesehen: e.prem_gesehen || e.prem_gesehen_offen || e.pak_auf || e.pak_kasse, t_auf: e.pak_auf || e.pak_kasse, t_kasse: e.pak_kasse, g_gesehen: gAuf || ks.some(k => k.startsWith("sah_") && k !== "sah_haustier"), g_auf: gAuf, g_kasse: gK, h_gesehen: e.sah_haustier || hAuf, h_auf: hAuf, h_kasse: hK };
+      for (const [k, v] of Object.entries(W)) if (v) A.premium[k] = (A.premium[k] || 0) + 1; }
   }
   const med = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
   A.dauerMedian = med(A.dauer); A.dauerSchnitt = A.dauer.length ? Math.round(A.dauer.reduce((s, x) => s + x, 0) / A.dauer.length) : 0;
@@ -147,7 +151,12 @@ async function echtgeld(tageN, bisTag) {
   if (!(await st.get("x/bereinigt/premium-1"))) { for (const k of await liste(st, "x/premium/")) await st.delete(k); await st.set("x/bereinigt/premium-1", String(Date.now())); }
   // 15.12.: nur Entsperrungen im gewählten Zeitraum (vorher alle seit Beginn)
   { const ks = await liste(st, "x/premium/"), v = await Promise.all(ks.map(k => st.get(k))); const auf = ks.filter((k, i) => Number(v[i]) && imZR(Number(v[i]))).map(k => "@" + k.slice(10)); E.entsperrt = auf.length; E.entKauf = auf.filter(n => KZR.has(n)).length; }
-  E.liste.sort((a, b) => b.zeit - a.zeit); E.liste = E.liste.slice(0, 100);
+  E.liste.sort((a, b) => b.zeit - a.zeit);
+  /* 27.12.: Taler, Gegenstände und eigenes Haustier getrennt ausgewertet (vor dem Kürzen der Liste) */
+  E.arten = {}; for (const a of ["taler", "gegen", "haustier"]) E.arten[a] = { n: 0, cent: 0, k: new Set(), tage: {}, stunden: Array(24).fill(0) };
+  for (const x of E.liste) { const a = E.arten[x.art = x.paket === "haustier" ? "haustier" : String(x.paket).startsWith("sonder:") ? "gegen" : "taler"]; a.n++; a.cent += x.cent; a.k.add(x.name); if (x.tag) a.tage[x.tag] = (a.tage[x.tag] || 0) + x.cent; if (x.zeit) a.stunden[stunde(x.zeit)]++; }
+  for (const a of Object.values(E.arten)) { a.kaeufer = a.k.size; delete a.k; }
+  { const n = { taler: 0, gegen: 0, haustier: 0 }; E.liste = E.liste.filter((x, i) => ++n[x.art] <= 100); }
   return E;
 }
 let AKTR = null, VTR = [];
@@ -422,7 +431,7 @@ export default async (req) => {
   const tagListe = []; for (let i = tageN - 1; i >= (gestern ? 1 : 0); i--) tagListe.push(tag(Date.now() - i * 864e5));
   const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN, gestern ? heute : ""), gpRang(), codeListe(), einladungen().catch(() => null)]) : null;// läuft gleichzeitig mit den Tagen
   const TD = new Map(), tagDaten = d => { if (!TD.has(d)) TD.set(d, tagRechnen(d)); return TD.get(d); }, tagRechnen = async d => {
-    if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if (o.qk || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
+    if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if ((o.qk && (o.ka || d < "2026-12-20")) || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
     const A = auswerten(await sitzungen(store, d));
     if (d < tag(Date.now() - 864e5) || (d < heute && stunde(Date.now()) >= 3)) await store.set("agg/" + d, JSON.stringify(A));// Tagessumme erst ab 3 Uhr festschreiben (Besuche über Mitternacht zählen dann ganz mit)
     return A;
