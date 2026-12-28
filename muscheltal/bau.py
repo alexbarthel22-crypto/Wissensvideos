@@ -802,9 +802,10 @@ def schnell(out):
     vor = """<script>(()=>{const done=new Set(),pre=u=>{if(done.has(u))return;done.add(u);try{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);fetch(u,{credentials:'same-origin'}).catch(()=>{});}catch(e){}};
 const h=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)pre(u.pathname);};
 addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,{passive:true});addEventListener('touchstart',h,{passive:true});
-const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&(r.pathname==='/'||r.pathname.endsWith('/index.html'))&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();</script>"""
+})();</script>"""
     # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe führt zur Lupe unten auf der Startseite
     lupe = re.search(r"const LUPE_SVG='(.*?)';", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1)
+    leiste = OLEISTE_JS.replace("@LEISTE@", open(os.path.join(HIER, "leiste.js"), encoding="utf-8").read())
     cappy = re.search(r"const cpBild=\(\)=>'(<svg.*?</svg>)'", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1).replace("#(", "(").replace('f#"', 'f"').replace('m#"', 'm"').replace('o#"', 'o"').replace("f#)", "f)").replace("m#)", "m)").replace("o#)", "o)")
     # 26.12.: quelle.js – Texte und Links je nach Herkunft (TikTok, Instagram, beides)
     quelle = open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read()
@@ -826,11 +827,9 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
             ti = re.sub(r"&shy;", "", re.search(r'<header class="top">.*?<h1>(.*?)</h1>', t, re.S).group(1))
             recht_s = name in ("agb.html", "datenschutz.html", "impressum.html")  # Rechtstexte behalten ihre volle Überschrift auf der Seite
             ti = {"AGB und Widerrufsbelehrung": "📜 AGB", "🏗️ Aktuelle Bauprojekte": "🏗️ Bauprojekte", "Datenschutzerklärung": "🔐 Datenschutz", "Impressum": "🐚 Impressum"}.get(ti, ti)
-            em, tx = ti.split(" ", 1)
-            t = t.replace('<header class="top">', '<header class="top' + ("" if recht_s else " obt") + '">', 1).replace('<a href="./">← Zur Karte</a>', '<a href="./" aria-label="Weiter erkunden">← <em>Erkunden</em></a>', 1)
-            t = t.replace("</header>", '</header><div id="oleiste" aria-hidden="true"><span><i>' + em + "</i><b>" + tx + '</b></span></div><a id="ocappy" href="./?aktion=cappy" aria-label="Cappy fragen: Hilfe zum Spiel"><i>' + cappy + '</i></a>', 1)
+            t = t.replace('<header class="top">', '<header class="top' + ("" if recht_s else " obt") + '">', 1).replace('<a href="./">← Zur Karte</a>', "", 1)
+            t = t.replace("</header>", '</header><nav class="obl" id="oleiste" aria-label="Menü"><a class="obz" href="./">← Erkunden</a><a class="obi" href="./" aria-label="Zur Insel" hidden>🏝️</a><div class="obt" aria-hidden="true"></div><a class="obc" href="./?aktion=cappy" aria-label="Cappy fragen: Hilfe zum Spiel"><i>' + cappy + "</i></a></nav>" + leiste.replace("@TITEL@", ti), 1)
             t = t.replace("</head>", OLEISTE_CSS + "</head>", 1)
-            t = t.replace("</body>", OLEISTE_JS + "</body>", 1)
         if name != "index.html" and 'class="legal-fuss"' not in t:  # Impressum/Datenschutz von jeder Seite erreichbar
             t = t.replace("</body>", FUSS + "</body>", 1)
         if name != "index.html":
@@ -838,10 +837,16 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
         open(f, "w", encoding="utf-8").write(t)
 
 # 28.12.: feste Leiste der Unterseiten (erscheint beim Scrollen); Cappy sitzt immer rechts oben an derselben Stelle
-OLEISTE_CSS = r"""<style>#oleiste{position:fixed;z-index:7;left:0;right:0;top:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 64px 3px 151px;display:flex;align-items:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56' viewBox='0 0 120 56'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.2' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M0 47q15-9 30 0t30 0 30 0 30 0'/%3E%3Cpath d='M20 12q7-5 14 0t14 0M82 20q7-5 14 0t14 0'/%3E%3C/g%3E%3C/svg%3E") 0 100%/120px 56px repeat-x,linear-gradient(100deg,#0fb3b0,#0a8fd0);border-bottom:3px solid #2a1b12}#oleiste span{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-weight:900;font-size:24px;line-height:1.05;letter-spacing:.2px;text-align:center;white-space:nowrap}#oleiste b{-webkit-text-stroke:5px #2a1b12;paint-order:stroke fill;text-shadow:0 3px 0 #2a1b12}#oleiste i{font-style:normal;flex:none;font-size:1.1em;filter:drop-shadow(0 2px 0 rgba(42,27,18,.55))}
-header.top{padding-top:calc(72px + env(safe-area-inset-top,0px))!important}header.top>small,header.top.obt>h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}
-.top a[href="./"]{top:calc(8px + env(safe-area-inset-top,0px))!important;box-sizing:border-box;min-height:38px;display:flex;align-items:center;gap:5px;padding:4px 14px!important;border:3px solid #2a1b12!important;background:#ffd23f!important;color:#2a1b12!important;box-shadow:0 3px 0 #2a1b12!important;font-size:16px!important;left:12px!important}#ocappy{position:fixed;z-index:8;right:12px;top:calc(4px + env(safe-area-inset-top,0px));box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border:3px solid #2a1b12;border-radius:50%;background:#fff;box-shadow:0 2px 0 #2a1b12;-webkit-tap-highlight-color:transparent}#ocappy i{display:block;width:34px;height:34px}#ocappy svg{display:block;width:100%;height:100%}html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}@media(max-width:360px){#oleiste{padding-left:62px}.top a[href="./"] em{display:none}}.top a[href="./"] em{font-style:normal}@media print{#oleiste,#ocappy{display:none}}</style>"""
-OLEISTE_JS = r"""<script>(()=>{const t=document.querySelector('#oleiste span');if(!t)return;const p=(t,z)=>{t.style.fontSize='';t.style.visibility='';let f=24;while(t.scrollWidth>t.clientWidth+.5&&f>z){f-=.5;t.style.fontSize=f+'px';}t.style.visibility=t.scrollWidth>t.clientWidth+1?'hidden':'';},f=()=>p(t,14);f();addEventListener('resize',f);addEventListener('load',f);})();</script>"""
+OLEISTE_CSS = "<style>" + open(os.path.join(HIER, "leiste.css"), encoding="utf-8").read() + """#oleiste{z-index:7}header.top{padding-top:calc(72px + env(safe-area-inset-top,0px))!important}header.top>small,header.top.obt>h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}</style>"""
+# Zurück-Knopf der Unterseiten: Name der Seite, von der man kam (auch ein auf der Karte offenes Menü), sonst „Erkunden“
+OLEISTE_JS = """<script>(()=>{
+@LEISTE@
+const l=document.getElementById('oleiste'),z=l.querySelector('.obz'),S=(k,v)=>{try{sessionStorage.setItem(k,v);}catch(e){}};let von='',karte=false,V=null;
+try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&history.length>1&&r.pathname!==location.pathname){const m=/([a-z]+)(\\.html)?$/.exec(r.pathname);if(r.pathname==='/'||m&&m[1]==='index'){karte=true;V=JSON.parse(sessionStorage.getItem('mt-von')||'null');von=V&&V.n||'';}else if(m)von=OBSEITE[m[1]]||'';}}catch(e){}
+const f=()=>obSetz(l,'@TITEL@',von||'Erkunden',!!von);f();let b=innerWidth;addEventListener('resize',()=>{if(innerWidth!==b){b=innerWidth;f();}});
+z.onclick=e=>{if(!von&&!karte)return;e.preventDefault();S('mt-zu',von?(karte?'menue':''):'insel');history.back();};
+/* 🏝️: zurück bis zur noch geladenen Karte, sonst neu öffnen */l.querySelector('.obi').onclick=e=>{try{const v=JSON.parse(sessionStorage.getItem('mt-von')||'null'),c=window.navigation&&navigation.currentEntry;if(v&&v.i>=0&&c&&v.i<c.index&&new URL(navigation.entries()[v.i].url).pathname==='/'){e.preventDefault();S('mt-zu','insel');history.go(v.i-c.index);}}catch(x){}};
+})();</script>"""
 
 # Anonyme Besuchs-Statistik für Unterseiten (wie auf der Startseite: zufällige Nummer nur im Arbeitsspeicher, zählt ab 3 s sichtbar)
 STAT_UNTER = """<script>(()=>{if(navigator.webdriver)return;try{if(localStorage.getItem('mt-nostat'))return;}catch(e){}
@@ -1313,6 +1318,7 @@ def baue(rows, out):
     data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"] if i["id"] not in _geheim], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", ""), "ht": 1 if ht_an else 0}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    html = html.replace("/*LEISTE_JS*/", open(os.path.join(HIER, "leiste.js"), encoding="utf-8").read()).replace("/*LEISTE_CSS*/", open(os.path.join(HIER, "leiste.css"), encoding="utf-8").read())
     html = html.replace("/*QUELLE_JS*/", open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read())
     html = html.replace("/*__DATEN__*/null", js)
     html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
