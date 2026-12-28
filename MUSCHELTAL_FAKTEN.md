@@ -1719,3 +1719,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 
 ## Story-Bild „In 3 Schritten bist du in Muschel-Tal dabei“ (27.12.2026)
 `videos/muscheltal-story-3-schritte` (3D-Szenen `szenen_y1_y3.py`, zeitlos wiederverwendbar): 1 Folgen (TikTok oder Instagram) · 2 Am nächsten Morgen steht die Hütte · 3 muscheltal.de öffnen, Namen eingeben, PIN ausdenken. Entspricht dem Startfenster der Homepage (geprüft am 27.12.).
+
+## Video Tag 8 (28.12.2026, in Arbeit): Auslosung der Ämter
+Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28.12. da waren (Liste von Alex, `videos/muscheltal-tag8-3d/auslosung.json`): **Bürgermeister-Amt @sofie9668** (Kokos-Küste), **Palast-Leitung @lucia.krschbr** (Haupt-Insel). Auf der Homepage erst eintragen, wenn Alex es sagt (Video verrät die Namen zuerst).
