@@ -21,7 +21,7 @@ for i,w in enumerate(W):
     s='muscheltal.de' if 'muscheltal' in w['display'] else w['display'].strip('„“.,:');e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR);kl=s.lower().strip('!?:').replace(' ','')
     H+=f'<div class="w{" hi" if kl in HI else ""}" id="s01-w{i}" style="top:{1478 if any(C[k]<=w['start']<C[z] for k,z in (('b3','c1'),('c4','d1'))) else 1290}px;font-size:{min(150,int(1480/max(1,len(s))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 PI=[('a1','al','👑 WER REGIERT?',.0,C['a2']-.05,236),
-('i1','ti','🏝️ Muschel-Tal: Insel zum Mitspielen',C['i1']+.05,C['i2']-.05,226),('i2','sc','🏠 Folgen = eigene Hütte',C['i2']+.05,C['b1']-.05,226),
+('i1','ti','🏝️ Insel zum Mitspielen',C['i1']+.05,C['i2']-.05,226),('i2','sc','🏠 Folgen = eigene Hütte',C['i2']+.05,C['b1']-.05,226),
 ('b1','ti','🎱 Auslosung: ALLE aktiven Spieler',C['b1']+.05,C['b2']-.05,226),
 ('b2','ti','👑 Los 1: Bürgermeister-Amt',C['b2']+.02,C['b4']-.02,226),
 ('b5','ti','👑 1 Woche · 1 eigene Regel',WO('L4','bestimmst')-.05,WO('L4','bitte')-.06,226),('b6','sc','📩 Schreib @muscheltal!',WO('L4','bitte')-.02,C['c1']-.05,226),
