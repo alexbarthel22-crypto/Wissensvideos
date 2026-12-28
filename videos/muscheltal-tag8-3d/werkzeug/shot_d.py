@@ -28,8 +28,11 @@ if SHOT=='d1':    # Der Platz fällt Streifen für Streifen ans Meer, das Netz s
         for q,(e,l,sx,sy) in enumerate(PC['masten']):u=S_(TP+.30+.07*q,TP+.50+.07*q,t);key(e,i,T(sx*8.2,TYM+sy*12.6,1.0+8.*0,0,0,0,(1,1,max(.001,u*(1+.12*math.exp(-max(0,t-TP-.5-.07*q)*6)*math.sin(max(0,t-TP-.5-.07*q)*22))))))
     runde(f)
     HOOK.append(konfetti((0,TYM,1.),(18,30,12),300,7,1.4,TP));fahrt(lambda u:((5.5-7.*u,TYM+24.5-3.*u,11.8+.8*u),(0,TYM-2.5,1.)),25)
+def farbruhe():    # Platz und Rasen färben die Gesichter nicht grün ein
+    for o in bpy.data.objects:
+        if o.type=='MESH' and o.parent is None and max(o.dimensions.x,o.dimensions.y)>9:o.visible_diffuse=False
 if SHOT=='d2':    # Ilvana wirft den Ball hoch und schlägt auf
-    tag(-2.4,.62,4.8);gelaende();PC=tennisplatz(2);A=ilvana();rk=racket('#ff5f8f');inhand(A,'R',rk);BA=ob(tennisball(.075));YB=TYM+11.2;TS=.98;licht((-2.2,YB-4.5,3.6),240,(1.,.84,.64),.8)
+    tag(-2.4,.62,4.8);gelaende();PC=tennisplatz(2);A=ilvana();rk=racket('#ff5f8f');inhand(A,'R',rk);BA=ob(tennisball(.075));YB=TYM+11.2;TS=.98;licht((-1.6,YB-4.2,2.9),620,(1.,.80,.62),1.);farbruhe()
     g=G();g.tube([(.165*math.cos(a),.02+.175*math.sin(a),.0) for a in(k/40*math.tau for k in range(40))],.016,'cloth','#ff5f8f',8,closed=True);ob(g.mesh('hb'),T(0,0,.20,-.18),A['head']);J=cappy(dicht=1.);L_=[figur(q,NM8[q]) for q in(1,6,3)]
     def f(i,t):
         u=S_(.0,.45,t);s=S_(TS-.16,TS+.03,t);d=S_(TS+.03,TS+.4,t);R=(-.6-1.9*u+ -.55*S_(.3,TS-.1,t)+ .15*s+2.3*d,.25+1.9*S_(.35,TS-.15,t)*(1-s),0,.12);Lh=(-.5-2.3*S_(.05,.45,t)*(1-S_(TS-.1,TS+.2,t)),.15,0,.05);dz=.22*S_(TS-.12,TS+.02,t)*(1-S_(TS+.05,TS+.3,t));steh(A,i,t,(-.25,YB,1.05),.22-.25*s,(-.45*u*(1-d),0,0),-.12*u+.32*s,1.15,dz,Lh,R,(-.2,.25),(.25,.35),boden=dz<.01);mund(A,i,t,trocken=False,lach=1.,ruf=.5*s,off=1.05)
@@ -41,7 +44,7 @@ if SHOT=='d2':    # Ilvana wirft den Ball hoch und schlägt auf
         for q,Z in enumerate(L_):x=(-2.2,-3.0,2.9)[q];tanz(Z,i,t,(x,YB+1.4+.3*q,1.05),-.1*x,t*2.3+q*.2,.8,.12,0);mund(Z,i,t,trocken=False,lach=1.,ruf=.5)
     runde(f);fahrt(lambda u:((.8-.5*u,YB-3.9+.3*u,1.70),(-.05,YB,2.22)),29)
 if SHOT=='d3':    # Spieler retourniert Ball um Ball, die Punktetafel springt auf den Rekord
-    tag(-2.4,.62,4.8);gelaende();PC=tennisplatz(2);YB=TYM+8.6;NMS=['carla.qdflg','melinaa.hrm'];A=figur(5,NMS[0]);B=figur(0,NMS[1]);rk=racket('#25b7ff');inhand(A,'R',rk);rk2=racket('#ffb21f');inhand(B,'R',rk2);BA=ob(tennisball(.09));TR=WO('T2','rekord')-.05;licht((-2.2,YB-4.5,3.6),260,(1.,.84,.64),.8);SP=ob(bpy.data.meshes.new('spb'));SP.visible_shadow=False
+    tag(-2.4,.62,4.8);gelaende();PC=tennisplatz(2);YB=TYM+8.6;NMS=['carla.qdflg','melinaa.hrm'];A=figur(5,NMS[0]);B=figur(0,NMS[1]);rk=racket('#25b7ff');inhand(A,'R',rk);rk2=racket('#ffb21f');inhand(B,'R',rk2);BA=ob(tennisball(.09));TR=WO('T2','rekord')-.05;licht((-1.6,YB-4.4,3.0),620,(1.,.80,.62),1.);farbruhe();SP=ob(bpy.data.meshes.new('spb'));SP.visible_shadow=False
     r=_e(T(3.9,YB+3.2,1.05,0,0,-.35));g=G();g.box((0,0,2.1),(3.3,.22,1.75),'wood','#7a4c26',.06);g.box((0,-.10,2.1),(3.05,.08,1.50),'matte','#10363a',.03);[g.tube([(s*1.3,.05,0),(s*1.3,.05,1.4)],.07,'wood','#7a4c26',10) for s in(-1,1)];ob(g.mesh('taf'),None,r);ob(text('REKORD',FT,.42,.012,2.,'#ffe14a'),T(0,-.15,2.55,math.pi/2),r);Z_=[]
     for v,a,b in((90,-1,.55),(120,.55,TR-.25),(149,TR-.25,TR),(150,TR,99)):o=ob(text(str(v),FT,.85,.02,2.4,'#ffffff' if v<150 else '#ffcf3a'),T(0,-.15,1.78,math.pi/2),r);Z_.append((o,a,b))
     HOOK.append(funken((3.9,YB+2.9,3.2),80,4,'#ffe28a',1.8,TR,1.,1.4,.035));SL=[(.30,.55),(.98,-.75),(1.62,.45),(2.2,-.5)]
