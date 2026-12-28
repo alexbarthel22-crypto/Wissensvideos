@@ -871,6 +871,7 @@ SUCHT_ORTE = {"Bizeps-Bucht": ("1 Trainer/in gesucht", 3),
               "Golden Pearl": ("Personal gesucht", 3), "KOK(O)S": ("1 Barkeeper/in gesucht", 3),
               "Boba Beach": ("Personal gesucht", 4),
               "Föhn & Flut": ("Personal gesucht", 3), "Game Lagoon": ("Personal gesucht", 4), "Porto Pizza": ("Personal gesucht", 4),  # 27.12. (Alex)
+              "Palm Court": ("1 Balljunge/Ballmädchen gesucht", 2),  # 28.12. (Alex)
               "Kokos-Bad": ("Personal gesucht", 4), "Kiosk Kunterbunt": ("Personal gesucht", 4)}
 
 
@@ -917,7 +918,7 @@ BEWERBUNG = {
     "Game Lagoon": ("in der Game Lagoon", "Ich zocke für mein Leben gern und erkläre Spiele gut."),
     "Café Miau": ("im Café Miau", "Ich liebe Katzen und serviere immer mit einem Lächeln."),
     "Föhn & Flut": ("bei Föhn & Flut", "Ich hab ein Händchen für Haare und höre gern zu."),
-    "Palm Court": ("auf dem Palm Court", "Ich spiele gern Tennis und bringe anderen geduldig etwas bei."),
+    "Palm Court": ("auf dem Palm Court", "Ich bin flink, liebe Tennis und verliere keinen Ball aus den Augen."),
     "Matcha Café": ("im Matcha Café", "Ich liebe Matcha und bereite alles sorgfältig zu."),
     "Bizeps-Bucht": ("in der Bizeps-Bucht", "Ich bin sportlich und motiviere andere richtig gern."),
     "Golden Pearl": ("im Golden Pearl", "Ich kenne die Minispiele gut und helfe allen gern weiter."),
