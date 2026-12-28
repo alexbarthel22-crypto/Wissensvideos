@@ -4,7 +4,7 @@
 // Betreiber: GET mit Passwort (eigenes Passwort, nur als SHA-256-Hash hier) → Auswertung + Übersicht der
 // beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
 import { CPFRAGEN } from "../lib/cappyfragen.mjs";
-import { auffuellen, brett, helfer, BRETT } from "../lib/vermisst.mjs";
+import { auffuellen, brett, helfer, BRETT, LOHN } from "../lib/vermisst.mjs";
 import { getStore } from "@netlify/blobs";
 import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
@@ -359,6 +359,16 @@ async function vermisstBrett(store) {
   const L = await Promise.all(B.slice(0, BRETT).map(async x => ({ n: x.n, ...(IG.has(x.n) ? { ig: 1 } : {}), h: (await helfer(st, x.n)).length })));
   VBC = { t: Date.now(), v: { ok: true, brett: L } }; return VBC.v;
 }
+/* 🔎 28.12. (Alex): Zahlen zum Vermissten-Brett für die Statistik-Seite (nur mit Passwort): wer hängt da, wer sucht, was wurde gelöst */
+async function vermisstZahlen(store) {
+  await vermisstBrett(store);
+  const st = getStore({ name: "muscheln", consistency: "strong" }), h = tag(), ok = n => BEWOHNER.has(n) && n !== "test.muschel";
+  const [B, E, Z] = await Promise.all([brett(st), liste(st, "x/vermerf/"), liste(st, "x/vermalt/")]);
+  const W = await Promise.all(Z.map(async k => [k.slice(10), Number(await st.get(k)) || 0])), ZM = new Map(W), T = new Map(), F = [];
+  for (const k of E) { const [, , von, r] = k.split("/"), n = r.slice(0, r.lastIndexOf("-")); if (!ok(von)) continue; T.set(von, (T.get(von) || 0) + 1); F.push({ von, n, t: ZM.get(n) || 0 }); }
+  return { brett: await Promise.all(B.map(async x => ({ n: x.n, tage: Math.round((Date.parse(h + "T12:00:00Z") - Date.parse(x.l + "T12:00:00Z")) / 864e5), h: (await helfer(st, x.n)).filter(ok) }))),
+    zurueck: W.length, geloest: F.length, taler: F.length * 2 * LOHN, faelle: F.sort((a, b) => b.t - a.t).slice(0, 10), top: [...T].sort((a, b) => b[1] - a[1]).slice(0, 5) };
+}
 export default async (req) => {
   const store = getStore({ name: "statistik", consistency: "strong" });
   if (!LEER2) LEER2 = leeren2(store).catch(() => { LEER2 = null; });
@@ -442,6 +452,7 @@ export default async (req) => {
     await Promise.all((await liste(st, "x/hier/")).map(async k => { let a = null; try { a = JSON.parse((await st.get(k)) || "null"); } catch (e) {} if (a && n - a.t < 150000) L.push({ name: "@" + k.slice(7), seit: a.s, bereich: a.o }); else if (!a || n - a.t > 6e5) { if (a && n - a.t < 1728e5) await st.set("x/zul/" + tag(a.t) + "/" + k.slice(7), String(a.t)); await st.delete(k); } }));
     return json({ jetzt: L.sort((a, b) => a.seit - b.seit) });
   }
+  if (new URL(req.url).searchParams.get("verm")) return json(await vermisstZahlen(store));
   if (new URL(req.url).searchParams.get("video")) return json(await videoListe(store));
   if (new URL(req.url).searchParams.get("nichtgefunden")) {// 🔎 neueste zuerst; nach 30 Tagen gelöscht; da = inzwischen eingezogen
     const L = []; await Promise.all((await liste(store, "nf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ n: k.slice(3), ...v, da: BEWOHNER.has(k.slice(3)) }); }));
