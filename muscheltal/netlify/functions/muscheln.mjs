@@ -15,7 +15,7 @@ import { UMZUG } from "../lib/umzug.mjs";
 import { wegProzent } from "../lib/weg.mjs";
 import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
-import { rueckkehr, annehmen, abgeben, meine, gewaehlt } from "../lib/vermisst.mjs";
+import { geloest, rueckkehr, annehmen, abgeben, meine, gewaehlt } from "../lib/vermisst.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
 
 // Schlüssel gilt: der vom Beanspruchen (h) oder einer aus einer Anmeldung mit Name + PIN (hs, höchstens 5 Geräte)
@@ -215,7 +215,7 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   // 27.12.: göttlicher/kosmischer Fang, 25 schwebende Taler, 5 Plätze an einem Tag
   SMASH: 15, HERZTIER: 10, KOSMOS: 10, JACKPOT: 15, KLEINGELD: 5, RAKETE: 5 };
 const KLEING_ZIEL = 25, RAKETE_ZIEL = 5, JACKPOT_AB = 7;
-const ERFW = {FINDER:5,CAPFUND:5,COZY:5,CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,SMASH:15,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG3:5,TAG14:15,TAG21:15,TAG30:20,TAG50:20,TAG75:20,TAG100:25,TAG150:25,TAG200:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const ERFW = {FINDER1:5,FINDER2:5,FINDER3:10,FINDER4:10,FINDER5:25,CAPFUND:5,COZY:5,CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,SMASH:15,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG3:5,TAG14:15,TAG21:15,TAG30:20,TAG50:20,TAG75:20,TAG100:25,TAG150:25,TAG200:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -2094,6 +2094,7 @@ const antwort = async (req) => {
     const F = { ...einmal,
       ZOO: async () => tiereN(await buch(store, nm)),
       MARATHON: async () => Math.floor((JSON.parse((await store.get("x/strecke/" + nm)) || "{}").m || 0) / 100) / 10,// 🏃 km, eine Nachkommastelle
+      FINDER: () => geloest(store, nm),
       PATE: () => viele("x/pate/" + nm + "/"), STARTHILFE: () => viele("x/starthilfe-von/" + nm + "/"), BOTSCHAFTER: () => viele("b/" + nm + "/einladung/"),
       GIESSER: () => viele("x/giesstage/" + nm + "/"), GEBBOTE: () => viele("x/paketlog/" + nm + "/"), BAECKER: () => viele("x/gebacken/" + nm + "/"),
       GYMRAT: async () => new Set((await buch(store, nm)).filter(e => e.art === "shake").map(e => e.id.slice(0, 10))).size,
@@ -2304,7 +2305,7 @@ const antwort = async (req) => {
     return json({ ok: true, haut: ix, erfNeu });
   }
   // 🔎 28.12. (Alex): Vermissten-Brett – Anzeige annehmen/abgeben, eigene Anzeigen, Fenster nach der Rückkehr
-  if (act === "vermisst") return json({ ok: true, mein: await meine(store, nm) });
+  if (act === "vermisst") return json({ ok: true, mein: await meine(store, nm), n: await geloest(store, nm) });
   if (act === "vermAn" || act === "vermAb") { const n = String(d.n || "").toLowerCase().replace(/^@/, ""); if (nm === TST) return json({ ok: false, grund: "test" }); if (!BEWOHNER.has(n)) return json({ ok: false, grund: "weg" }); return json(await (act === "vermAn" ? annehmen : abgeben)(store, nm, n)); }
   if (act === "vermDa") return json({ ok: true, von: await gewaehlt(store, getStore("erfolge"), nm, String(d.von || "").toLowerCase().replace(/^@/, "")) });
   if (act === "vermOk") { for (const k of await liste(store, "x/vermneu/" + nm + "/")) await store.delete(k); return json({ ok: true }); }

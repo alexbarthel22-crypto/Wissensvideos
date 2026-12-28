@@ -3,6 +3,9 @@
 // "x/vermisst" = [{n: Name, l: letzter Tag, t: seit wann am Brett}] · "x/verman/<vermisst>/<Helfer>" = Zeitpunkt der Annahme
 // "x/vermda/<vermisst>" = {t, H: [Helfer], von?} (Fenster für den Rückkehrer) · "x/vermneu/<Helfer>/<vermisst>" (Fenster für den Helfer) · "x/vermalt/<Name>" = letzte Rückkehr
 export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 25, PAUSE = 30 * 864e5;
+/* Erfolg „Finderlohn“: gelöste Fälle, Kennung, Taler */
+export const STUFEN = [[1, "FINDER1", 5], [3, "FINDER2", 5], [5, "FINDER3", 10], [7, "FINDER4", 10], [10, "FINDER5", 25]];
+export const geloest = async (st, n) => (await alle(st, "x/vermerf/" + n + "/")).length;
 const js = (s, d = null) => { try { return JSON.parse(s) ?? d; } catch (e) { return d; } };
 const alle = async (st, prefix) => { const out = []; let cursor; do { const r = await st.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor); return out; };
 export const brett = async st => js(await st.get("x/vermisst"), []) || [];
@@ -19,8 +22,8 @@ export async function belohnen(st, erf, n, von) {
   await st.set("b/" + von + "/vermisst/" + n + "-" + t + "/" + LOHN, String(t));
   await st.set("b/" + n + "/vermisst/" + von + "-" + t + "/" + LOHN, String(t));
   await st.set("x/vermneu/" + von + "/" + n, String(t));
-  const pre = "e/" + von + "/FINDER/";
-  if (!(await erf.list({ prefix: pre })).blobs.length) { await erf.set(pre + t, "1"); await st.set("b/" + von + "/erf/FINDER/5", String(t)); await st.set("x/erfmeld/" + von + "/FINDER", "1"); }
+  await st.set("x/vermerf/" + von + "/" + n + "-" + t, String(t)); const anz = await geloest(st, von);
+  for (const [z, id, w] of STUFEN) { const pre = "e/" + von + "/" + id + "/"; if (anz >= z && !(await erf.list({ prefix: pre })).blobs.length) { await erf.set(pre + t, "1"); await st.set("b/" + von + "/erf/" + id + "/" + w, String(t)); await st.set("x/erfmeld/" + von + "/" + id, "1"); } }
 }
 /* Die vermisste Person spielt wieder: Anzeige weg. Ein Helfer → Belohnung sofort, mehrere → sie sagt selbst, wer es war (sonst nach 3 Tagen der erste) */
 export async function rueckkehr(st, erf, n, darf = () => true) {

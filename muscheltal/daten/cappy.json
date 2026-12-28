@@ -8649,8 +8649,8 @@
 },
 {
 "f": "Was ist das Vermissten-Brett?",
-"k": "vermisst vermissten brett anzeige anzeigen vermisstenanzeige board suchen tafel palast finderlohn erfolg zurückholen lange nicht da",
-"a": "Am Vermissten-Brett vor dem Muschelpalast hängen 10 Bewohner, die am längsten nicht mehr da waren. 🔎 Nimm eine Anzeige an und hol die Person zurück. Spielt sie wieder, bekommt ihr beide 25 Muschel-Taler und du den Erfolg „Finderlohn“.",
+"k": "vermisst vermissten steckbrief steckbriefe wanted fall fälle brett anzeige anzeigen vermisstenanzeige board suchen tafel palast finderlohn erfolg zurückholen lange nicht da",
+"a": "Am Vermissten-Brett vor dem Muschelpalast hängen 10 Bewohner, die am längsten nicht mehr da waren. 🔎 Übernimm einen Fall und hol die Person zurück. Spielt sie wieder, bekommt ihr beide 25 Muschel-Taler. Dazu gibts den Erfolg „Finderlohn“ in 5 Stufen: 1, 3, 5, 7 und 10 gelöste Fälle.",
 "z": [
 "verm"
 ]
@@ -8658,7 +8658,7 @@
 {
 "f": "Wie hole ich jemanden zurück ins Muschel-Tal?",
 "k": "jemanden zurückholen vermisste person anzeige annehmen freund spielt nicht mehr inaktiv tipps anschreiben",
-"a": "Nimm zuerst die Anzeige am Vermissten-Brett an. Dann schreib der Person kurz und nett, folge ihr oder frag sie persönlich, wenn ihr euch kennt. Einmal fragen reicht! 🤍 Loggt sie sich ein, kommt die Belohnung automatisch.",
+"a": "Übernimm zuerst den Fall am Vermissten-Brett. Dann schreib der Person kurz und nett, folge ihr oder like ein Video. Einmal fragen reicht! 🤍 Loggt sie sich ein, kommt die Belohnung automatisch.",
 "z": [
 "verm"
 ]
@@ -8666,7 +8666,7 @@
 {
 "f": "Wie viele Anzeigen kann ich annehmen?",
 "k": "wie viele anzeigen gleichzeitig vermisst annehmen abgeben mehrere drei",
-"a": "Bis zu 3 gleichzeitig. Eine Anzeige, die du nicht mehr möchtest, kannst du jederzeit wieder abgeben.",
+"a": "Bis zu 3 Fälle gleichzeitig. Einen Fall, den du nicht mehr möchtest, kannst du jederzeit wieder abgeben.",
 "z": [
 "verm"
 ]
@@ -8674,7 +8674,7 @@
 {
 "f": "Wie komme ich vom Vermissten-Brett weg?",
 "k": "ich hänge am vermissten brett mein name steht vermisst entfernen löschen weg nicht mehr stehen",
-"a": "Ganz einfach: Sobald du dich mit deinem Namen einloggst, verschwindet deine Anzeige. Möchtest du dort gar nicht stehen, schreib @muscheltal kurz eine Nachricht. 🤍",
+"a": "Ganz einfach: Sobald du dich mit deinem Namen einloggst, verschwindet dein Steckbrief. Möchtest du dort gar nicht stehen, schreib @muscheltal kurz eine Nachricht. 🤍",
 "z": [
 "tt"
 ]
