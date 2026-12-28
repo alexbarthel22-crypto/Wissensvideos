@@ -8690,7 +8690,7 @@
 {
 "f": "Was ist das Vermissten-Brett?",
 "k": "vermisst vermissten steckbrief steckbriefe wanted fall fälle brett anzeige anzeigen vermisstenanzeige board suchen tafel palast finderlohn erfolg zurückholen lange nicht da",
-"a": "Am Vermissten-Brett vor dem Muschelpalast hängen 10 Bewohner, die am längsten nicht mehr da waren. 🔎 Übernimm einen Fall und hol die Person zurück. Spielt sie wieder, bekommt ihr beide 30 Muschel-Taler. Dazu gibts den Erfolg „Finderlohn“ in 5 Stufen: 1, 3, 5, 7 und 10 gelöste Fälle.",
+"a": "Am Vermissten-Brett vor dem Muschelpalast hängen 10 Bewohner, die am längsten nicht mehr da waren. 🔎 Übernimm einen Fall und hol die Person zurück. Spielt sie wieder, bekommt ihr beide 30 Muschel-Taler. Dazu gibts den Erfolg „Finderlohn“ in 5 Stufen: 1, 3, 5, 7 und 10 gelöste Fälle. Übernimmt 14 Tage lang niemand einen Fall, hängt dort jemand anderes.",
 "z": [
 "verm"
 ]

@@ -1,8 +1,8 @@
 // 🔎 Vermissten-Brett am Muschelpalast (28.12.2026, Alex): 10 verknüpfte Bewohner, die am längsten nicht da waren.
-// Eine Anzeige bleibt, bis die Person wieder spielt; erst dann rückt jemand nach. Niemand steht gleichzeitig hier und in der Video-Liste der Statistik.
+// Eine Anzeige bleibt, bis die Person wieder spielt oder 14 Tage lang niemand den Fall übernommen hat; dann rückt jemand nach. Niemand steht gleichzeitig hier und in der Video-Liste der Statistik.
 // "x/vermisst" = [{n: Name, l: letzter Tag, t: seit wann am Brett}] · "x/verman/<vermisst>/<Helfer>" = Zeitpunkt der Annahme
 // "x/vermda/<vermisst>" = {t, H: [Helfer], von?} (Fenster für den Rückkehrer) · "x/vermneu/<Helfer>/<vermisst>" (Fenster für den Helfer) · "x/vermalt/<Name>" = letzte Rückkehr
-export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 30, MAX_HELFER = 10, PAUSE = 30 * 864e5;
+export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 30, MAX_HELFER = 10, PAUSE = 30 * 864e5, TAUSCH = 14 * 864e5;
 /* Erfolg „Finderlohn“: gelöste Fälle, Kennung, Taler */
 export const STUFEN = [[1, "FINDER1", 5], [3, "FINDER2", 5], [5, "FINDER3", 10], [7, "FINDER4", 10], [10, "FINDER5", 25]];
 export const geloest = async (st, n) => (await alle(st, "x/vermerf/" + n + "/")).length;
@@ -11,10 +11,10 @@ const alle = async (st, prefix) => { const out = []; let cursor; do { const r = 
 export const brett = async st => js(await st.get("x/vermisst"), []) || [];
 export const helfer = async (st, n) => (await Promise.all((await alle(st, "x/verman/" + n + "/")).map(async k => [k.split("/")[3], Number(await st.get(k)) || 0]))).sort((a, b) => a[1] - b[1]).map(x => x[0]);
 /* Auswahl: am längsten weg zuerst; tabu = Video-Liste der Statistik */
-export function nachruecken(B, P, heute, tabu, darf) {
+export function nachruecken(B, P, heute, tabu, darf, max = BRETT) {
   const ab = new Date(Date.parse(heute + "T12:00:00Z") - MIN_TAGE * 864e5).toISOString().slice(0, 10), da = new Set(B.map(x => x.n));
   const neu = P.map(p => ({ n: p.name.slice(1), l: p.letzter })).filter(x => x.l && x.l <= ab && !da.has(x.n) && !tabu.has(x.n) && darf(x.n)).sort((a, b) => a.l < b.l ? -1 : a.l > b.l ? 1 : a.n < b.n ? -1 : 1);
-  return B.concat(neu.slice(0, Math.max(0, BRETT - B.length)).map(x => ({ ...x, t: Date.now() })));
+  return B.concat(neu.slice(0, Math.max(0, max - B.length)).map(x => ({ ...x, t: Date.now() })));
 }
 /* Belohnung für beide, Erfolg „Finderlohn“ für den Helfer (erf = Erfolgs-Speicher) */
 /* seit = Zeitpunkt der Anzeige: feste Kennung, damit ein zweiter Durchlauf (Abbruch, zwei Geräte gleichzeitig) nie doppelt auszahlt */
@@ -58,12 +58,24 @@ export async function auffuellen(st, erf, holeP, heute, tabu, darf) {
   for (const k of await alle(st, "x/vermda/")) { const d = js(await st.get(k)); if (d && !d.von && Date.now() - d.t > 3 * 864e5) await gewaehlt(st, erf, k.slice(9), d.H[0]); }
   for (const x of await brett(st)) if ((await alle(st, "x/tagda/" + x.n + "/")).some(k => k.split("/")[3] > x.l)) await rueckkehr(st, erf, x.n, darf);// Sicherheitsnetz: war schon wieder da, hängt aber noch am Brett
   let B = await brett(st); const alt = JSON.stringify(B); B = B.filter(x => darf(x.n));
-  if (B.length < BRETT) {
+  // 29.12. (Alex): 14 Tage lang hat niemand den Fall übernommen → jemand anderes, der lange fehlt, kommt dran (nur wenn es Ersatz gibt; sonst morgen wieder prüfen: p)
+  const still = []; for (const x of B) if (Date.now() - x.t > TAUSCH && x.p !== heute && !(await alle(st, "x/verman/" + x.n + "/")).length) still.push(x);
+  if (B.length < BRETT || still.length) {
     const P = await holeP(), M = new Map(P.map(p => [p.name.slice(1), p.letzter]));
     for (const x of B) if ((M.get(x.n) || "") > x.l) await rueckkehr(st, erf, x.n, darf);
     B = B.filter(x => !((M.get(x.n) || "") > x.l));
     const frisch = new Set(); await Promise.all((await alle(st, "x/vermalt/")).map(async k => { if (Date.now() - Number(await st.get(k)) < PAUSE) frisch.add(k.slice(10)); }));
-    B = nachruecken(B, P, heute, tabu, n => darf(n) && !frisch.has(n));
+    /* schon einmal ohne Erfolg getauscht: 60 Tage Pause, damit andere drankommen */
+    const pause = new Set(); await Promise.all((await alle(st, "x/vermweg/")).map(async k => { if (Date.now() - Number(await st.get(k)) < 60 * 864e5) pause.add(k.slice(10)); else await st.delete(k); }));
+    const da = n => darf(n) && !frisch.has(n) && !pause.has(n);
+    B = nachruecken(B, P, heute, tabu, da);
+    for (const x of still) {
+      const i = B.findIndex(y => y.n === x.n); if (i < 0) continue;
+      const neu = nachruecken(B, P, heute, tabu, da, B.length + 1)[B.length];
+      if (!neu) { B[i] = { ...x, p: heute }; continue; }
+      if ((await alle(st, "x/verman/" + x.n + "/")).length) continue;// gerade eben doch übernommen
+      B.splice(i, 1); B.push(neu); pause.add(x.n); await st.set("x/vermweg/" + x.n, String(Date.now()));
+    }
   }
   if (JSON.stringify(B) !== alt) await st.set("x/vermisst", JSON.stringify(B));
   return B;
