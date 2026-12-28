@@ -762,7 +762,7 @@ def auslagern(out):
     """Schnelleres Laden: Programmcode der Karte als eigene Datei app.<hash>.js (verkleinert, falls terser da ist).
     Der Browser speichert sie dauerhaft (Netlify-Header: immutable) – beim nächsten Besuch wird sie nicht neu geladen
     und kann vorkompiliert ausgeführt werden. Die täglich wechselnden Daten bleiben klein in der Seite (JSON.parse)."""
-    import hashlib, subprocess, glob
+    import hashlib, subprocess, glob, tempfile
     f = os.path.join(out, "index.html")
     t = open(f, encoding="utf-8").read()
     a = t.find("<script>\nconst DATA=")
@@ -774,17 +774,33 @@ def auslagern(out):
     datalinie, code = body[:z], body[z + 1:]
     roh = datalinie[len("const DATA="):].rstrip(";")
     daten = "<script>const DATA=JSON.parse(" + json.dumps(roh, ensure_ascii=False).replace("</", "<\\/") + ");</script>"
-    try:  # verkleinern (auf Netlify per npm installiert; lokal optional)
-        js = subprocess.run(["node", "-e", "const {minify}=require('terser');let s='';process.stdin.on('data',d=>s+=d).on('end',()=>minify(s,{compress:{keep_fargs:true,keep_fnames:true},mangle:{keep_fnames:true},format:{comments:false}}).then(r=>process.stdout.write(r.code)).catch(e=>{console.error(e.message);process.exit(1);}))"],
-                            input=code, capture_output=True, text=True, timeout=180, cwd=os.path.dirname(HIER)).stdout
-        if len(js) < len(code) * .5:
-            js = code
-    except Exception:
-        js = code
-    h = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
+    def klein(roh_js):  # verkleinern (auf Netlify per npm installiert; lokal optional)
+        try:
+            k = subprocess.run(["node", "-e", "const {minify}=require('terser');let s='';process.stdin.on('data',d=>s+=d).on('end',()=>minify(s,{compress:{keep_fargs:true,keep_fnames:true},mangle:{keep_fnames:true},format:{comments:false}}).then(r=>process.stdout.write(r.code)).catch(e=>{console.error(e.message);process.exit(1);}))"],
+                               input=roh_js, capture_output=True, text=True, timeout=180, cwd=os.path.dirname(HIER)).stdout
+            return k if len(k) >= len(roh_js) * .5 else roh_js
+        except Exception:
+            return roh_js
+    # 28.12.: in zwei Pakete teilen (teilen.cjs): Karte zuerst, Fenster/Cappy/Spiele/Erfolgsbilder direkt danach. Klappt das nicht, bleibt alles in einem Paket.
+    teil1, teil2 = code, ""
+    with tempfile.TemporaryDirectory() as tmp:
+        p = [os.path.join(tmp, x) for x in ("alles.js", "1.js", "2.js")]
+        open(p[0], "w", encoding="utf-8").write(code)
+        try:
+            e2 = subprocess.run(["node", os.path.join(HIER, "teilen.cjs")] + p, capture_output=True, text=True, timeout=120)
+            print((e2.stdout + (e2.stderr if e2.returncode == 0 else "Pakete: nicht geteilt (acorn fehlt?)")).strip())
+            if e2.returncode == 0:
+                teil1, teil2 = (open(x, encoding="utf-8").read() for x in p[1:])
+        except Exception as f2:
+            print("Pakete: nicht geteilt", f2)
+    js, js2 = klein(teil1), klein(teil2) if teil2 else ""
+    h, h2 = (hashlib.sha1(x.encode("utf-8")).hexdigest()[:10] for x in (js, js2))
     for alt in glob.glob(os.path.join(out, "app.*.js")):
         os.remove(alt)
     open(os.path.join(out, "app." + h + ".js"), "w", encoding="utf-8").write(js)
+    if js2:
+        open(os.path.join(out, "app.p2." + h2 + ".js"), "w", encoding="utf-8").write(js2)
+        daten = "<script>window.P2SRC='app.p2." + h2 + ".js'</script>" + daten
     t = t[:a] + daten + '\n<script src="app.' + h + '.js" defer></script>' + t[e + len("</script>"):]
     # schneller Start: Programmcode schon im Kopf anfordern (parallel zum Rest der Seite)
     t = t.replace("</head>", '<link rel="preload" href="app.' + h + '.js" as="script">\n</head>', 1)

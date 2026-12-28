@@ -519,7 +519,8 @@ def baue(out):
         n=os.path.basename(s)
         if n in ('statistik.html','sperre.html'): continue
         t=open(s,encoding='utf-8').read();t=re.sub(r'<script>window\.PKREADY=.*?</script><script async src="app\.pk\.\w+\.js"></script>','',t)
-        t=t.replace('</head>',f'<script>window.PKREADY=new Promise(r=>window.PKOK=r)</script><script async src="app.pk.{h}.js"></script></head>',1)
+        # Startseite: erst der Programmcode, dann die Pop-up-Bilder (nachLaden in vorlage.html)
+        t=t.replace('</head>',f'<script>window.PKREADY=new Promise(r=>window.PKOK=r)</script>'+(f"<script>window.PKSRC='app.pk.{h}.js'</script>" if n=='index.html' else f'<script async src="app.pk.{h}.js"></script>')+'</head>',1)
         open(s,'w',encoding='utf-8').write(t)
     # 23.12.: Regel „alles im neuen Stil“ – fehlende Bilder melden (reine Schriftzeichen ausgenommen)
     q=os.path.dirname(os.path.abspath(__file__));N={k.replace('\ufe0f','') for k in A};fehlt=set()
