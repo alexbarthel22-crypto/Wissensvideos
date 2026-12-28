@@ -2,7 +2,7 @@
 // Eine Anzeige bleibt, bis die Person wieder spielt; erst dann rückt jemand nach. Niemand steht gleichzeitig hier und in der Video-Liste der Statistik.
 // "x/vermisst" = [{n: Name, l: letzter Tag, t: seit wann am Brett}] · "x/verman/<vermisst>/<Helfer>" = Zeitpunkt der Annahme
 // "x/vermda/<vermisst>" = {t, H: [Helfer], von?} (Fenster für den Rückkehrer) · "x/vermneu/<Helfer>/<vermisst>" (Fenster für den Helfer) · "x/vermalt/<Name>" = letzte Rückkehr
-export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 25, PAUSE = 30 * 864e5;
+export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 30, MAX_HELFER = 12, PAUSE = 30 * 864e5;
 /* Erfolg „Finderlohn“: gelöste Fälle, Kennung, Taler */
 export const STUFEN = [[1, "FINDER1", 5], [3, "FINDER2", 5], [5, "FINDER3", 10], [7, "FINDER4", 10], [10, "FINDER5", 25]];
 export const geloest = async (st, n) => (await alle(st, "x/vermerf/" + n + "/")).length;
@@ -17,36 +17,38 @@ export function nachruecken(B, P, heute, tabu, darf) {
   return B.concat(neu.slice(0, Math.max(0, BRETT - B.length)).map(x => ({ ...x, t: Date.now() })));
 }
 /* Belohnung für beide, Erfolg „Finderlohn“ für den Helfer (erf = Erfolgs-Speicher) */
-export async function belohnen(st, erf, n, von) {
-  const t = Date.now();
+/* seit = Zeitpunkt der Anzeige: feste Kennung, damit ein zweiter Durchlauf (Abbruch, zwei Geräte gleichzeitig) nie doppelt auszahlt */
+export async function belohnen(st, erf, n, von, seit = Date.now()) {
+  const t = seit;
   await st.set("b/" + von + "/vermisst/" + n + "-" + t + "/" + LOHN, String(t));
   await st.set("b/" + n + "/vermisst/" + von + "-" + t + "/" + LOHN, String(t));
   await st.set("x/vermneu/" + von + "/" + n, String(t));
   await st.set("x/vermerf/" + von + "/" + n + "-" + t, String(t)); const anz = await geloest(st, von);
-  for (const [z, id, w] of STUFEN) { const pre = "e/" + von + "/" + id + "/"; if (anz >= z && !(await erf.list({ prefix: pre })).blobs.length) { await erf.set(pre + t, "1"); await st.set("b/" + von + "/erf/" + id + "/" + w, String(t)); await st.set("x/erfmeld/" + von + "/" + id, "1"); } }
+  for (const [z, id, w] of STUFEN) { const pre = "e/" + von + "/" + id + "/"; if (anz >= z && !(await erf.list({ prefix: pre })).blobs.length) { await erf.set(pre + Date.now(), "1"); await st.set("b/" + von + "/erf/" + id + "/" + w, String(t)); await st.set("x/erfmeld/" + von + "/" + id, "1"); } }
 }
 /* Die vermisste Person spielt wieder: Anzeige weg. Ein Helfer → Belohnung sofort, mehrere → sie sagt selbst, wer es war (sonst nach 3 Tagen der erste) */
 export async function rueckkehr(st, erf, n, darf = () => true) {
   const B = await brett(st); if (!B.some(x => x.n === n)) return false;
-  await st.set("x/vermisst", JSON.stringify(B.filter(x => x.n !== n)));
+  const seit = B.find(x => x.n === n).t;/* Reihenfolge wichtig: erst Belohnung, dann aufräumen, Brett zuletzt – bricht es ab, holt auffuellen() alles nach */
   const H = (await helfer(st, n)).filter(h => h !== n && darf(h));
-  await Promise.all((await alle(st, "x/verman/" + n + "/")).map(k => st.delete(k)));
+  if (H.length === 1) await belohnen(st, erf, n, H[0], seit);
+  if (H.length) await st.set("x/vermda/" + n, JSON.stringify({ t: Date.now(), seit, H, ...(H.length === 1 ? { von: H[0] } : {}) }));
   await st.set("x/vermalt/" + n, String(Date.now()));
-  if (!H.length) return true;
-  if (H.length === 1) await belohnen(st, erf, n, H[0]);
-  await st.set("x/vermda/" + n, JSON.stringify({ t: Date.now(), H, ...(H.length === 1 ? { von: H[0] } : {}) }));
+  await Promise.all((await alle(st, "x/verman/" + n + "/")).map(k => st.delete(k)));
+  await st.set("x/vermisst", JSON.stringify((await brett(st)).filter(x => x.n !== n)));
   return true;
 }
 /* Fenster beim Rückkehrer: gesehen (nur ein Helfer) oder gewählt (mehrere) */
 export async function gewaehlt(st, erf, n, von) {
   const k = "x/vermda/" + n, d = js(await st.get(k)); if (!d) return null;
-  if (!d.von) { if (!d.H.includes(von)) return null; await st.delete(k); await belohnen(st, erf, n, von); return von; }
+  if (!d.von) { if (!d.H.includes(von)) return null; await belohnen(st, erf, n, von, d.seit || d.t); await st.delete(k); return von; }
   await st.delete(k); return d.von;
 }
 export async function annehmen(st, nm, n) {
   const B = await brett(st); if (n === nm || !B.some(x => x.n === n) || B.some(x => x.n === nm)) return { ok: false, grund: "weg" };
   const M = await meine(st, nm, B); if (M.includes(n)) return { ok: true, mein: M };
   if (M.length >= MAX_OFFEN) return { ok: false, grund: "voll", mein: M };
+  if ((await alle(st, "x/verman/" + n + "/")).length >= MAX_HELFER) return { ok: false, grund: "besetzt", mein: M };
   await st.set("x/verman/" + n + "/" + nm, String(Date.now())); return { ok: true, mein: M.concat(n) };
 }
 export async function abgeben(st, nm, n) { await st.delete("x/verman/" + n + "/" + nm); return { ok: true, mein: await meine(st, nm) }; }
@@ -54,6 +56,7 @@ export async function meine(st, nm, B) { B = B || await brett(st); return (await
 /* Brett auffüllen und aufräumen (aus stat.mjs, dort liegt „zuletzt da“ aller Bewohner). holeP lädt die Spielerliste nur, wenn etwas fehlt */
 export async function auffuellen(st, erf, holeP, heute, tabu, darf) {
   for (const k of await alle(st, "x/vermda/")) { const d = js(await st.get(k)); if (d && !d.von && Date.now() - d.t > 3 * 864e5) await gewaehlt(st, erf, k.slice(9), d.H[0]); }
+  for (const x of await brett(st)) if ((await alle(st, "x/tagda/" + x.n + "/")).some(k => k.split("/")[3] > x.l)) await rueckkehr(st, erf, x.n, darf);// Sicherheitsnetz: war schon wieder da, hängt aber noch am Brett
   let B = await brett(st); const alt = JSON.stringify(B); B = B.filter(x => darf(x.n));
   if (B.length < BRETT) {
     const P = await holeP(), M = new Map(P.map(p => [p.name.slice(1), p.letzter]));
