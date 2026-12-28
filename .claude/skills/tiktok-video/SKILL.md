@@ -9,6 +9,13 @@ Alle Videos sind **immer auf Deutsch** (Sprecher, Untertitel, Bildschirmtexte) u
 
 Vorher den HyperFrames-Skill laden (`/hyperframes:hyperframes`); dessen Contract gilt. Die HyperFrames-CLI immer über `tools/hf.sh` aufrufen (fixiert eine auf npm verfügbare Version).
 
+## Personen im Video sehen GENAU aus wie im Spiel (Regel von Alex, 28.12.2026, ausnahmslos)
+- Jeder echte Bewohner, der in einem Video vorkommt, sieht exakt aus wie im Spiel: Hautfarbe, Haarfarbe, Frisur, Kopfsachen, Brille, Oberteil, Hose, Schuhe, Größe, Haustier, Fahrzeug, dazu die Hütte mit Dach, Wand, Fahne, Deko und Dach-Wunsch. Nichts raten, nichts weglassen, nichts dazuerfinden.
+- **Vor jedem Video:** `node tools/spielfiguren.cjs <Zielordner> name1 name2 …` zeichnet alle mit dem echten Spiel-Code und den Live-Daten (PNG ohne Hintergrund: vorn, winkt, seite, hinten, gesicht, huette, tier, fahrzeug, dazu `uebersicht.png` und `steckbrief.json` mit Farben und Gegenständen). Zuerst `git pull`.
+- 2D: diese Bilder direkt benutzen. 3D: jede Einzelheit nach diesen Bildern und den Farbwerten nachbauen und das Ergebnis vor dem Rendern neben `uebersicht.png` vergleichen.
+- Kurz vor dem Rendern neu erzeugen, denn Spieler ziehen sich um.
+- **Vermisste:** Alex schickt aus der Statistikseite („Fürs nächste Video“) bis zu 10 Namen. Alle kommen im nächsten Video vor und werden erwähnt. Freundlich und lustig („Wir vermissen dich!“), nie vorwurfsvoll, ohne zu sagen, wie viele Tage jemand fehlt.
+
 ## Ablauf für ein neues Video
 
 1. **Setup** (einmal pro Sitzung): `bash tools/setup.sh --coqui` im Hintergrund starten (PyTorch ~5 GB, ~40 min bei 1 MB/s). Bis dahin mit Piper (`voice-de-kerstin-low`) bauen und prüfen, am Ende mit Coqui neu vertonen.
