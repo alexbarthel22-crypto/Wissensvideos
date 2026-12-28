@@ -1822,3 +1822,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12.:** Bei Männchen, Spielhaltung und Liegen liegen die Vorderpfoten vor dem Brustfell und sind immer zu sehen (`PW` in `mal`).
 - **28.12.:** Das Fenster „Dein Liebling zieht ein!“ leuchtet bei jedem Öffnen des Tierheims einmal gut 4 Sekunden auf (`ETGL`, `.etan`).
 - **28.12. Cappy-News Nr. 4** (`CPNEU`): Tennis-Match und Eigenes Haustier (beide leuchten), Cappy finden. Kleinigkeiten wie die Live-Musik gehören nicht in die Cappy-News (Alex).
+- **28.12. Ämter-Aufgaben:** „Sag Bürgermeister/in … Hallo“ (`bm`) und „Hilf Palast-Leitung beim Gießen der Beete“ (`beet`) werden wieder verteilt, sobald das jeweilige Amt besetzt ist; ohne Amt keine Aufgabe. Die Person im Amt bekommt die eigene Aufgabe nie. Einmal eintragen in insel.json `jobs` reicht.
