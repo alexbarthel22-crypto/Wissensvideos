@@ -1,6 +1,6 @@
 """Zwischenbilder für ruhige Szenen aus dem Bildfluss (jedes 2. Bild ist gerendert). zwischen.py <bilder>; zwischen.py <bilder> warte = Zahl fehlender Pflichtbilder"""
 import sys,os,json,numpy as np
-D=sys.argv[1];SCHNELL=dict(a1=(30,68),a2=(0,36),b1=(74,97),b4=(0,50),c2=(10,37),c3=(0,30),d1=(0,61),d2=(16,41),d3=(0,55),d5=(84,139),f1=(45,80),f2=(0,64));RE=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/schnitt.json'))['reihe'];p=lambda s,f:f'{D}/{s}_{f:04d}.png'
+D=sys.argv[1];VOLL='a1 a2 b1 b2 b4 b5 c1 c3 c4 e1 f1'.split();SCHNELL=dict(a1=(30,68),a2=(0,36),b1=(74,97),b4=(0,50),c2=(10,37),c3=(0,30),d1=(0,61),d2=(16,41),d3=(0,55),d5=(84,139),f1=(45,80),f2=(0,64));SCHNELL.update({s:(0,999) for s in VOLL});RE=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/schnitt.json'))['reihe'];p=lambda s,f:f'{D}/{s}_{f:04d}.png'
 if len(sys.argv)>2:print(sum(not os.path.exists(p(s,f)) for s,_,n in RE for f in range(n) if f%2==0 or SCHNELL.get(s,(0,0))[0]<=f<SCHNELL.get(s,(0,0))[1]));sys.exit()
 import cv2;from multiprocessing import Pool
 cv2.setNumThreads(1)

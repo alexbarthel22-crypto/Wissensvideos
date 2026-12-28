@@ -24,11 +24,11 @@ PI=[('a1','al','👑 WER REGIERT?',.0,C['a2']-.05,236),
 ('b1','ti','🎱 Auslosung: 143 aktive Spieler',C['b1']+.05,C['b2']-.05,226),
 ('b2','ti','👑 Los 1: Bürgermeister-Amt',C['b2']+.02,C['b4']-.02,226),
 ('b5','ti','👑 1 Woche · 1 eigene Regel',WO('L4','bestimmst')-.05,WO('L4','bitte')-.06,226),('b6','sc','📩 Schreib @muscheltal!',WO('L4','bitte')-.02,C['c1']-.05,226),
-('c1','ti','🏰 Los 2: Palast-Leitung',WO('P1','leitet')-.05,C['c3']-.05,226),
+('c1','ti','🏰 Los 2: Palast-Leitung',C['c2']+.02,C['c3']-.05,226),
 ('c4','ti','🎆 Bestimmt das Palast-Fest',WO('P3','wann')-.05,WO('P3','auch')-.06,226),('c5','sc','📩 Schreib @muscheltal!',WO('P3','auch')-.02,C['d1']-.05,226),
 ('d1','al','🎾 NEUER ORT!',C['d1']+.05,C['d2']-.05,236),('d2','ti','Trainerin: @ilvana.esn45',C['d2']+.03,C['d3']-.05,226),('d3','ti','🎾 Palm Court · Kokos-Küste',C['d3']+.03,C['d4']-.05,226),
 ('d5','ti','🎾 Schlag IHN auf dem Tennisplatz',C['d7']+.05,C['e1']-.05,226),
-('e1','sc','🎤 @ce_bear_',C['e1']+.04,C['e2']-.04,226),('e2','sc','🍹 @talia.ksr',C['e2']+.04,C['e3']-.04,226),('e3','sc','🐶 @johanna_8.12',C['e3']+.04,C['f1']-.05,226),
+('e1','sc','🎤 @ce_bear_',C['e1']+.04,C['e2']-.04,226),('e2','sc','🍹 @talia.ksr',C['e2']+.04,C['e3']-.04,1540),('e3','sc','🐶 @johanna_8.12',C['e3']+.04,C['f1']-.05,226),
 ('f1','ti','💬 Markier deinen Freund!',WO('E1','markier')-.05,C['f2']-.05,226),('f3','sc','🔗 Einladungslink auf muscheltal.de',WO('E1','direkt')-.05,WO('E1','markier')-.10,226),
 ('f2','ms','muscheltal.de',WO('E2','auf')-.05,C['f3']-.05,226)]
 KH=[];BI=[];AL=[(q[0],q[3],q[4]) for q in PI]
