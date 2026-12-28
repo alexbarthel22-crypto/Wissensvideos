@@ -35,15 +35,10 @@ if SHOT=='e2':    # Talia hinter der Theke im Golden Pearl
         d=S_(0,.5,t);steh(A,i,t,(-.10+.12*math.sin(t*3),.62,1.10),.12*math.sin(t*2.6),(-.08,.08*math.sin(t*4),0),0,1.15,0,(-.75,.9,0,.1),(-2.05,.75,0,.95));mund(A,i,t,trocken=False,lach=1.,ruf=.3,off=1.05,blick=(0,0));sc.frame_set(i);bpy.context.view_layer.update();h_=A['k_armR'][0].matrix_world@Vector((0,-.05,-.30));key(TB,i,T(h_.x,h_.y,h_.z+.05,.05*math.sin(t*5),.04*math.cos(t*4),.6*t));key(PE,i,T(0,2.05,4.0+.03*math.sin(t*4),0,0,t))
         for q,Z in enumerate(L_):steh(Z,i,t,((-1.55,1.6)[q],-1.0,1.),math.pi+(-.45,.45)[q],(-.05,0,(-.25,.25)[q]),0,1.,0,(-.4,.6,0,.1),(-2.2-.25*math.sin(t*10),.4,0,.2));mund(Z,i,t,trocken=False,lach=1.)
     runde(f);fahrt(lambda u:((.9-.8*u,-4.6+.35*u,2.55),(0,.7,2.95)),28)
-if SHOT=='e3':    # Johanna? Nur eine winkende Hand ragt aus dem Welpenberg
+if SHOT=='e3':    # Johanna steht lachend und winkend hinter dem Welpenberg
     from pelztiere import pelztier,leben
     tag(-2.4,.62,4.8);insel();dorf(keep=lambda x,y:-84<y<-36 and abs(x)<40 and not(abs(x)<7 and y<-52));meer();YT=-63.5;tierheim(FT,FI).matrix_basis=T(0,YT,1.)
-    YW=YT-5.6;A=person('#f0c39c','#b5502a','#7ad04f','#2f4f8a',True,name='johanna_8.12',wer='f1',tag8=True);rr=random.Random(5);W=[];PZ=[];TAGS[-1]=(A,TAGS[-1][1],1.80)
-    def weg8(o):
-        for ch in o.children:
-            if ch is J8:continue
-            if ch is not TAGS[-1][1]:ch.hide_render=True;weg8(ch)
-    J8=A['armR'];weg8(A['root'])
+    YW=YT-5.6;A=person('#f0c39c','#b5502a','#7ad04f','#2f4f8a',True,name='johanna_8.12',wer='f1',tag8=True);rr=random.Random(5);W=[];PZ=[];TAGS[-1]=(A,TAGS[-1][1],1.97)
     for q in range(17):
         if q<8:a=q/8*math.tau;r_,z=.78,0.
         elif q<14:a=(q-8)/6*math.tau+.3;r_,z=.48,.38
@@ -51,7 +46,7 @@ if SHOT=='e3':    # Johanna? Nur eine winkende Hand ragt aus dem Welpenberg
         W.append(pelztier('hund' if q%5 else 'hase','sitz' if q%3 else 'steh',.40,None,q%2,q+3));PZ.append((r_*math.cos(a),r_*math.sin(a)*.85,z,a))
     LJ=[pelztier('hund','steh',.45,None,q%2,40+q) for q in range(3)];licht((-2.2,YW-4.,3.6),260,(1.,.84,.64),.8);TJ=WO('W1','johanna?') if any('johanna?' in w['display'].lower() for w in LI['W1']['words']) else .8
     def f(i,t):
-        steh(A,i,t,(.03,YW-.10,.98),.2,(-.1,0,0),0,1.5,0,(-.3,.8,0,.1),(-3.0,.12,0,.12+.42*math.sin(t*11)),boden=False);mund(A,i,t,trocken=False,lach=1.)
+        steh(A,i,t,(.03,YW+.98,1.42),.0,(-.1,0,0),0,1.5,0,(-.3,.5,0,.1),(-2.75,-.75,0,.12+.42*math.sin(t*11)),boden=False);mund(A,i,t,trocken=False,lach=1.)
         for q,J in enumerate(W):x,y,z,a=PZ[q];leben(J,i,t,(x,YW+y,1.02+z+.03*math.sin(t*9+q)),a+math.pi/2+.15*math.sin(t*3+q),q*.9,1.18,.05*(q%3==0),.2*math.sin(t*2+q),.15*math.sin(t*3+q))
         for q,J in enumerate(LJ):
             t0=.25+.45*q;u=max(0,min(1,(t-t0)/.55));s=(-1,1,-1)[q];p=Vector((s*2.9,YW-1.3,1.02)).lerp(Vector((s*.40,YW-.5+.15*q,1.95)),u);p.z+=.9*math.sin(math.pi*u);leben(J,i,t,tuple(p),-s*(math.pi/2)*(1-.5*u),q,1.18)
