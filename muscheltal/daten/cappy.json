@@ -46,10 +46,9 @@
 "eltern"
 ],
 "s": [
-"kann ich auch ohne geld spielen",
-"kostet das echtes geld",
-"muss ich geld bezahlen",
-"brauche ich geld"
+"muss man was bezahlen",
+"muss ich etwas bezahlen",
+"muss man geld ausgeben"
 ]
 },
 {
@@ -4214,7 +4213,7 @@
 {
 "f": "Wie sammle ich Forschungspunkte?",
 "k": "forschungspunkte forschung sammeln punkte",
-"a": "Fast alles zählt: angeln, Sticker, Erfolge, Aufgaben, Fähre, Golden Pearl, erkunden und spenden. 🔬",
+"a": "Fast alles zählt: angeln, Sticker, Erfolge, Aufgaben, Golden Pearl, erkunden, spenden und mit mir chatten: Jede Frage, die du mir tippst, gibt 1 Punkt. 🔬",
 "z": [
 "forsch"
 ]
@@ -5362,9 +5361,9 @@
 {
 "f": "Gibt es an Silvester etwas?",
 "k": "silvester neujahr jahreswechsel feuerwerk 31 dezember",
-"a": "Komm an Silvester unbedingt vorbei, das Winter-Herz macht sich extra schick! 🎆 Mehr verrat ich noch nicht.",
+"a": "Ja, große Party auf allen Inseln! 🎆 Vom 30. Dezember, 18 Uhr, bis 1. Januar, 22 Uhr fliegen Muschel-Raketen, und die Hütten sind geschmückt. Komm unbedingt vorbei!",
 "z": [
-"nav:steg_haupt"
+"event"
 ],
 "w": 1,
 "s": [
@@ -7351,12 +7350,12 @@
 {
 "f": "Wie lange dauert die Überfahrt?",
 "k": "fahrt überfahrt fährfahrt dauert lange fähre",
-"a": "Nur ein paar Augenblicke, dann bist du schon drüben. 🌊",
+"a": "Nur 5 bis 6 Sekunden, dann bist du schon drüben. 🌊",
 "z": [
 "nav:steg_haupt"
 ],
 "s": [
-"wie lange dauert die fährfahrt",
+"wie schnell ist die fähre",
 "wie lange fährt die fähre"
 ]
 },
@@ -8705,11 +8704,200 @@
 ]
 },
 {
+"f": "Wann bekomme ich die Taler für einen Vermissten-Fall?",
+"k": "vermisst taler 30 belohnung wann bekomme fall zurück gelöst",
+"a": "Sobald die Person wieder eingeloggt spielt, bekommt ihr beide 30 Taler! 🔎 Haben mehrere geholfen, sucht sie aus, wer die Belohnung bekommt. Wählt sie niemanden, geht sie nach 3 Tagen an die erste Person, die den Fall übernommen hat.",
+"z": [
+"verm"
+],
+"s": [
+"wie bekomme ich die 30 taler für vermisste",
+"wann bekomme ich die taler wenn jemand zurück kommt",
+"wann kriege ich die 30 taler",
+"bekomme ich die taler sofort nach dem login",
+"wer bekommt die belohnung für vermisste"
+]
+},
+{
+"f": "Was passiert, wenn mehrere dieselbe Person suchen?",
+"k": "mehrere leute dieselbe person suchen gleicher fall helfer zusammen",
+"a": "Kein Problem, bis zu 10 Leute können denselben Fall übernehmen. 🔎 Kommt die Person zurück, sucht sie aus, wer sie zurückgeholt hat. Diese Person und sie selbst bekommen dann je 30 Taler.",
+"z": [
+"verm"
+],
+"s": [
+"was passiert wenn mehrere leute denselben suchen",
+"können mehrere den gleichen fall übernehmen",
+"wie viele helfer pro fall"
+]
+},
+{
+"f": "Wie spiele ich Tennis?",
+"k": "tennis spielen pong steuern schläger ball punkte geht",
+"a": "Geh auf den Palm Court und tipp Señor Smash an. 🎾 Zieh deinen Schläger mit dem Daumen hin und her und triff den Ball. Je länger die Runde dauert, desto schwerer wird es!",
+"z": [
+"nav:palmcourt"
+],
+"s": [
+"wie geht tennis",
+"wie steuere ich den schläger",
+"wie geht das tennis spiel",
+"wie funktioniert tennis",
+"wie spielt man pong"
+]
+},
+{
+"f": "Wie komme ich auf die Punktetafel?",
+"k": "punktetafel tafel palm court tennis bestenliste rekord name stehen platz",
+"a": "Sammle beim Tennis so viele Punkte, dass du unter den besten 5 landest. 🎾 Dein Name steht dann sofort nach der Runde auf der Tafel. Ganz oben wartet Señor Smash mit 150 Punkten.",
+"z": [
+"nav:palmcourt"
+],
+"s": [
+"wie komme ich auf die tafel beim palm court",
+"wie komme ich auf die tennis rangliste",
+"wer steht auf der punktetafel"
+]
+},
+{
+"f": "Wann ist mein eigenes Haustier da?",
+"k": "eigenes haustier wann da fertig dauert lange fotos gekauft einzug",
+"a": "Spätestens 1 Tag, nachdem deine Fotos bei uns sind! 🐾 Es zieht mit einem Update ein und läuft dann direkt neben dir. Noch keine Fotos geschickt? Wir brauchen mindestens 3.",
+"z": [
+"nav:tierheim"
+],
+"s": [
+"wie lange dauert es bis mein haustier da ist",
+"wann kommt mein haustier",
+"wo bleibt mein gekauftes haustier",
+"wann zieht mein haustier ein"
+]
+},
+{
+"f": "Was macht mein Haustier, wenn ich stehen bleibe?",
+"k": "haustier stehen bleiben schnüffelt sitzt verhalten macht tier",
+"a": "Ganz, was es will! 🐾 Mal setzt es sich, mal schaut es sich um. Tipp es an, dann freut es sich, und zwar jedes Mal ein bisschen anders.",
+"s": [
+"warum schnüffelt mein hund nicht mehr",
+"warum setzt sich mein tier hin",
+"was passiert wenn ich mein haustier antippe"
+]
+},
+{
+"f": "Bekomme ich Forschungspunkte, wenn ich mit dir chatte?",
+"k": "forschungspunkte chatten schreiben fragen cappy punkte dir",
+"a": "Ja! 🔬 Jede Frage, die du mir selbst tippst, gibt 1 Forschungspunkt. Die gleiche Frage nochmal zählt nicht. Fähre fahren bringt dafür keine Punkte mehr.",
+"z": [
+"forsch"
+],
+"s": [
+"bekomme ich punkte wenn ich dir schreibe",
+"gibt fähre fahren forschungspunkte",
+"gibt chatten mit dir punkte",
+"warum gibt die fähre keine forschungspunkte"
+]
+},
+{
+"f": "Wie viele Forschungspunkte gehen am Tag?",
+"k": "forschungspunkte viele tag maximal grenze höchstens limit",
+"a": "Bis zu 100 am Tag. 🔬 Am meisten bringt eine neue Fischart mit 5 Punkten, danach Erfolge mit 3 und Sticker mit 2.",
+"z": [
+"forsch"
+],
+"s": [
+"wie viele forschungspunkte am tag",
+"wie viele forschungspunkte kann ich am tag sammeln",
+"maximale forschungspunkte"
+]
+},
+{
+"f": "Wo wohnen Freunde, die ich eingeladen habe?",
+"k": "eingeladene freunde wohnen wo neben geworben nachbarn",
+"a": "Am liebsten direkt neben dir! 🏠 Ist dort gerade kein Platz frei, wohnen sie auf Kokos-Küste. Such oben einfach den Namen, dann siehst du die Hütte.",
+"z": [
+"einladen"
+],
+"s": [
+"wo wohnen meine freunde die ich eingeladen habe",
+"wohnt mein eingeladener freund neben mir"
+]
+},
+{
+"f": "Wie melde ich mich mit meiner PIN an?",
+"k": "pin anmelden einloggen melde login name eingeben",
+"a": "Tipp auf „Name verknüpfen“ oder im Willkommen-Fenster auf „Mit PIN anmelden“. Dann deinen Namen und deine 4 Ziffern eingeben, fertig! 🔐",
+"z": [
+"pin"
+],
+"s": [
+"wie melde ich mich mit pin an",
+"wo gebe ich meine pin ein",
+"wie logge ich mich mit der pin ein",
+"mit pin anmelden"
+]
+},
+{
+"f": "Welchen Namen muss ich eingeben?",
+"k": "welcher name username eingeben einloggen tiktok instagram benutzername",
+"a": "Deinen Username von TikTok oder Instagram, also von dort, wo du @muscheltal folgst. Groß oder klein und das @ sind egal. 🤍",
+"z": [
+"pin"
+],
+"s": [
+"welcher name muss beim einloggen rein",
+"was muss ich bei username eingeben",
+"muss ich tiktok oder instagram namen eingeben",
+"welcher username"
+]
+},
+{
+"f": "Wo sehe ich meine Sticker?",
+"k": "wo sticker sehe finde album meine",
+"a": "In deinem Sticker-Album! 🧩 Du findest es auf der Startseite unter „Meine Sammlung“. Dort siehst du auch, welche dir noch fehlen.",
+"z": [
+"konto"
+],
+"s": [
+"wo sind meine sticker",
+"wo finde ich mein sticker album",
+"wo ist das sticker album"
+]
+},
+{
+"f": "Wie bekomme ich das Silvester-Namensschild?",
+"k": "silvester schild namensschild feuerwerk bekomme",
+"a": "Mit dem Neujahrs-Geheimcode aus den Videos von @muscheltal! 🎆 Er bringt dir das Feuerwerk-Schild, einen Glückskeks und 1 Glücks-Taler. Einlösen kannst du ihn bis 23. Januar.",
+"z": [
+"konto"
+],
+"s": [
+"was bringt das silvester schild",
+"woher haben andere das feuerwerk schild",
+"wie bekomme ich das feuerwerk schild"
+]
+},
+{
+"f": "Wie komme ich zurück zum Erkunden?",
+"k": "zurück erkunden insel menü knopf raus",
+"a": "Tipp oben links auf „Erkunden“, dann stehst du sofort wieder auf der Insel. 🏝️ Du bist in mehreren Menüs? Dann bringt dich die kleine Insel daneben direkt zurück.",
+"s": [
+"wie komme ich zurück auf die insel",
+"was macht der knopf erkunden",
+"wie komme ich aus dem menü raus",
+"wie komme ich wieder auf die insel"
+]
+},
+{
 "f": "Wie viele Anzeigen kann ich annehmen?",
 "k": "wie viele anzeigen gleichzeitig vermisst annehmen abgeben mehrere drei",
 "a": "Bis zu 3 Fälle gleichzeitig. Einen Fall, den du nicht mehr möchtest, kannst du jederzeit wieder abgeben.",
 "z": [
 "verm"
+],
+"s": [
+"wie viele vermissten fälle kann ich übernehmen",
+"wie viele fälle kann ich übernehmen",
+"wie viele fälle gleichzeitig"
 ]
 },
 {
@@ -9221,9 +9409,9 @@
 {
 "f": "Wie lange ist man Bürgermeister?",
 "k": "bürgermeister lange amt dauer woche",
-"a": "Meistens eine Woche, dann ist jemand Neues dran. 🎖️",
+"a": "Meistens eine Woche, dann ist jemand Neues dran. Wie lange das Amt gerade noch läuft, steht ganz oben auf der Berufe-Seite. 🎖️",
 "z": [
-"tt"
+"berufe"
 ],
 "s": [
 "wie lange ist man bürgermeister",
@@ -9298,14 +9486,10 @@
 "k": "wo läufst laufen cappy insel finden finde ich dich wo ist cappy suchen spaziert entdecken entdeckt standort",
 "a": "Ich bin jeden Tag auf einer anderen Insel unterwegs: einen Tag Haupt-Insel, am nächsten Kokos-Küste. 🍊 Ich wechsle jede Nacht um 01:30 Uhr und spaziere über die Wege zwischen den Hütten. Achte auf mein goldenes Leuchten und tipp mich an, dann bekommst du beim ersten Mal den Erfolg „Cappy entdeckt“ und 5 Taler!",
 "s": [
-"wo bist du gerade",
-"wo bist du",
-"cappy entdeckt",
-"erfolg cappy entdeckt",
-"wie bekomme ich den erfolg cappy entdeckt",
-"auf welcher insel bist du",
-"wie finde ich dich",
-"wo finde ich dich"
+"wann bist du auf der kokos-küste",
+"wann bist du auf kokos-küste",
+"wann bist du auf der hauptinsel",
+"wann wechselst du die insel"
 ]
 },
 {

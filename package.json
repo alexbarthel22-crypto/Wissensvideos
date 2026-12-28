@@ -4,6 +4,7 @@
   "description": "Netlify: Funktionen der Muschel-Tal-Seite (@netlify/blobs) und Verkleinern des Programmcodes beim Bauen (terser).",
   "dependencies": {
     "@netlify/blobs": "^8.1.0",
-    "terser": "5.36.0"
+    "terser": "5.36.0",
+    "acorn": "8.19.2"
   }
 }

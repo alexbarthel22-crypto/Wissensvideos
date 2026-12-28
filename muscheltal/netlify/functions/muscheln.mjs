@@ -33,6 +33,7 @@ async function keksNr(store, nm) {
   }
   return zufall();
 }
+const CPFZ = new Map();// letzte getippte Cappy-Frage je Name (nur Zeit)
 const TST = "test.muschel", ohneTest = L => L.filter(k => !k.split("/").includes(TST));// 🧪 24.12.: Testspieler zählt nirgends mit (Events, Forschung, Weltenbaum, Sandburg, Inselkasse, Duelle, Einladungen)
 const testOk = async d => (await sha(String(d.test || ""))) === "cd83e68f662ac07d487af405bd46f7fa90f75dd338ac4b4da95d441131ab07e7";
 const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includes(h)));
@@ -319,7 +320,7 @@ async function starthilfe(store, nm) {
   return e.von;
 }
 const SOFORT = new Map();// 23.12.: Erfolge, die „nebenbei“ entstehen (z. B. beim Forschen) – kommen gleich mit der laufenden Antwort als erfNeu mit
-// q = Art der Forschungspunkte (quest, erf, fisch, neu, sticker, faehre, spiel, zeit, spende) – alle 9 einmal gesammelt = „Rundum-Forscher“
+// q = Art der Forschungspunkte (quest, erf, fisch, neu, sticker, cappy, spiel, zeit, spende; bis 28.12. faehre statt cappy) – 9 Arten gesammelt = „Rundum-Forscher“
 async function forschDazu(store, nm, heute, p, q) {
   if (!(p > 0) || !nm || nm === TST) return 0; p = Math.floor(p);
   const k = "x/fpt/" + heute + "/" + nm, cur = Number(await store.get(k)) || 0, add = Math.min(p, FORSCH_MAX - cur);
@@ -2046,7 +2047,6 @@ const antwort = async (req) => {
       const offen = [99, ...(DEZEMBER() ? [98] : []), ...ab.map((a, i) => i).filter(i => BEWOHNER.size > ab[i])];
       if (offen.every(i => da.has(i)) && (await erfGib("HUEPFER"))) erfNeu.push("HUEPFER");
     } catch (e) {}
-    try { await forschDazu(store, nm, heute, 1, "faehre"); } catch (e) {}// 🔬 1 Punkt je Fährfahrt
     return json({ ok: true, preis, gut: gutRest(B) - (mitGut ? 1 : 0), stand: stand - preis + erfNeu.reduce((x, k) => x + erfTaler(k), 0), erfNeu });
   }
   if (act === "forschZeit") {
@@ -2201,7 +2201,12 @@ const antwort = async (req) => {
     return json({ ok: true, stand: stand - pr, tune: { ...T, [fz]: st } });
   }
   if (act === "passGesehen") { await store.set("x/passda/" + nm, "1"); return json({ ok: true }); }// 26.12.: Starter-Schritt „Schau dir deinen Muschelpass an“
-  if (act === "cappyFrage") { await store.set("x/cpfrage/" + nm, "1"); return json({ ok: true }); }// 25.12.: Starter-Schritt „Frag Cappy etwas“ (ersetzt „Weltenbaum gießen“; wer bis 25.12. gegossen hat, behält den Haken) – nur dass gefragt wurde, nicht was
+  if (act === "cappyFrage") {
+    await store.set("x/cpfrage/" + nm, "1");
+    // 🔬 28.12. (Alex): jede selbst getippte Frage = 1 Forschungspunkt (statt Fährfahrt; Tagesgrenze wie immer, höchstens alle 3 Sek.). Der Text wird nie mitgeschickt
+    if (d.getippt === 1 && Date.now() - (CPFZ.get(nm) || 0) > 3000) { CPFZ.set(nm, Date.now()); if (CPFZ.size > 3000) CPFZ.clear(); try { await forschDazu(store, nm, heute, 1, "cappy"); } catch (e) {} }
+    return json({ ok: true });
+  }// 25.12.: Starter-Schritt „Frag Cappy etwas“ (ersetzt „Weltenbaum gießen“; wer bis 25.12. gegossen hat, behält den Haken) – nur dass gefragt wurde, nicht was
   if (act === "cappy") {// 🤍 25.12.: Cappy im Chat glücklich gemacht (das Wort wird nirgends im Spiel verraten): genau einmal je Spieler 1 Taler und der Erfolg „Cappys Liebling“. Der Text wird nur geprüft, nicht gespeichert
     if (!/melon|\u{1F349}|\u{1F348}/iu.test(String(d.t || "").slice(0, 200))) return json({ ok: false, grund: "text" });
     const ok = await setze("cappy", "cappy", 1), erfNeu = [];
