@@ -1401,6 +1401,16 @@ const antwort = async (req) => {
       const i = q.findIndex((x, k) => !fertig.includes(k));
       if (i >= 0) { q[i] = "gym"; await store.set("q/" + nm + "/" + heute, JSON.stringify(q)); }
     }
+    // 🔎 28.12. (Alex): Wer bis dahin verknüpft war, bekommt beim nächsten Besuch ab 29.12. genau einmal „Steckbriefe am Vermissten-Brett ansehen“
+    if (heute >= "2026-12-29" && d.vmb && q.length && Number(c.ts) < tagBeginn("2026-12-29") && !(await store.get("x/vmq/" + nm))) {
+      let da = q.includes("vermisst");
+      if (!da) {
+        const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())), offen = q.map((x, k) => k).filter(k => !fertig.includes(k));
+        const i = offen.find(k => !q[k].startsWith("shop_")) ?? offen[0];
+        if (i != null) { q[i] = "vermisst"; da = true; await store.set("q/" + nm + "/" + heute, JSON.stringify(q)); }
+      }
+      if (da) await store.set("x/vmq/" + nm, heute);
+    }
     return json({ ok: true, quests: q });
   }
   if (act === "quest") {
