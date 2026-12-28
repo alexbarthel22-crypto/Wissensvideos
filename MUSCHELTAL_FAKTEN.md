@@ -125,7 +125,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 2. Jeder Einwohner bringt 5 Muscheln; was gebaut wird, entscheidet ihr auf TikTok.
 3. Ihr stimmt ab, was gebaut wird (Abstimmungen unter den Videos).
 4. Ihr macht die Gesetze (Vorschläge in den Kommentaren, viele Likes = wird berücksichtigt).
-5. Jede Woche ein neuer Bürgermeister (Top-Kommentar gewinnt).
+5. Jede Woche ein neuer Bürgermeister (seit 27.12. ausgelost unter allen aktiven Spielern, nicht mehr Top-Kommentar).
 6. Preise für alle Bewohner (Villen, Umzüge, Designs, Outfits …).
 7. Wer entfolgt, zieht aus; auf der Haupt-Insel rückt der Nächste nach Einwohner-Nummer nach.
 - **Tag-Zähler: Tag 1 = 8.11.2026**, danach zählt er jeden Tag automatisch hoch (9.11. = Tag 2 …).
@@ -1247,7 +1247,7 @@ Vor jeder Arbeit: `git pull origin claude/sweet-hamilton-2bxep9` (Videos und Hom
 - Neue Form: Insel-Feed mit Benachrichtigungs-Flut (echte Erfolge vom 20./21.12. aus /api/erfolge, nur nicht-geheime Erfolge, + echte neue Einzüge), keine genauen Statistik-Zahlen (Nutzerwunsch).
 - Ranglisten (Stand 21.12. mittags, nur Namen gezeigt): Taler 1. @buddiesmum91 · 2. @luana.mus1c · 3. @miolone · 4. @e.l0780 · 5. (ausgezogen); Erfolge 1. @buddiesmum91 · 2. @luana.mus1c · 3. @miolone · 4. @miav.l.09 · 5. @swg.seliii.
 - Wünsche umgesetzt (Nutzerangabe): **Capybaras zum Adoptieren im Tierheim Pfotenkuss** (Wunsch @jamalo825 „Jamal“, DM-Screenshot im Video); **(ausgezogen) („Lilas“) arbeitet in der Bäckerei und bekommt Gehalt im Spiel** (DM-Screenshot im Video). → Homepage: Capybara im Tierheim ist live; (ausgezogen) im Bäckerei-Team prüfen.
-- **Geheimcode WEIHNACHT26** (im Video gezeigt und gesprochen), gültig bis **31.12.** (nicht im Video gesagt), Belohnung „Überraschung“ – programmiert Alex selbst. Eingabe: Karte → „Deine Muschel-Taler“ → Seite „🐚 Meine Muschel-Taler“ → Kasten „🔑 Geheimcode aus dem Video“ (echter Screenshot im Video). ⚠️ codes.json hier noch leer – Code muss serverseitig eingetragen werden.
+- **Geheimcode WEIHNACHT26** (im Video gezeigt und gesprochen), gültig bis **10.1.2027** laut codes.json (nicht im Video gesagt), Belohnung „Überraschung“ – programmiert Alex selbst. Eingabe: Karte → „Deine Muschel-Taler“ → Seite „🐚 Meine Muschel-Taler“ → Kasten „🔑 Geheimcode aus dem Video“ (echter Screenshot im Video). ⚠️ codes.json hier noch leer – Code muss serverseitig eingetragen werden.
 - Aufruf: Wünsche kommentieren → werden eingebaut; Geheimnisse-Teaser; Werbung muscheltal.de / Link in Bio / Zieh ein.
 
 - **Yacht „White Pearl“ entfernt (21.12.):** nicht mehr im Spiel (Zeichnung, Aufgabe, Sticker, Quizfrage weg). @liese975 und @pia._.nbg haben Hütten auf der Haupt-Insel (Plätze 500/501, über die Grundzahl 500 hinaus – das Raster dafür verschiebt niemanden sonst).
@@ -1682,6 +1682,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **26.12.: Cappy geht auf Meinungen und Erlebnisse ein** (`cpMeinung`: langweilig/schwer/teuer/toll je Thema in `CPTOP`, gefangen, gewonnen, geschafft, gekauft, Platz X, Freund hat mehr, spielt mit): erster Satz greift genau das auf, dann ein passender Tipp. Zählt nie als Fehlermeldung. Neue Spielbereiche in `CPTOP` ergänzen.
 - **26.12.: elena.15803** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **26.12.: Gäste-Hinweis „Spiel richtig mit!“** (`gastPop`, nach 10 s Erkunden ohne Verknüpfung, 1× je Besuch): Folgen-Knopf nach Herkunft, nur TikTok oder nur Instagram, bei unklarer Herkunft beide (`folgKn`).
+- **27.12.: seraina_mausi** (Instagram, in `instagram.json` eingetragen) und **nakima.__** (TikTok) ziehen auf Kokos-Küste ein, von Alex gemeldet. Einwohner: 1.251.
 
 ## Video „Tag 6: Wer hat Cappys Mandarine geklaut?!“ (26.12.2026)
 66 s, neuer 3D-Film (`videos/muscheltal-tag6-3d`), Krimi mit Cappy als Detektivin. Aussagen: Cappy beantwortet auf muscheltal.de jede Frage zum Spiel; neuer Riesenschnauzer im Tierheim; Roller-Tuning in der Werkstatt („50 Prozent schneller“); Flohmarkt; Angel Fieber am Steg. **Offen gelassen:** Wer der Schatten auf dem getunten Roller ist (am Ende schleicht er mit einer ganzen Kiste Mandarinen vorbei) → Auflösung in einem späteren Video. **Aufruf im Video:** „Was sollen wir als Nächstes bauen?“ (gezeigt: Riesenrad, Riesenrutsche, Rakete – nur Beispiele, nichts davon ist versprochen). Der Steg geht nur im Film kaputt, auf der Homepage steht er noch.
@@ -1746,6 +1747,17 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 ## Story-Bild „Frag Cappy!“ (27.12.2026)
 - `videos/muscheltal-story-cappy-hilft/`: Cappy am Strand neben dem echten Chatfenster (Original-Antwort zu „Wie bekomme ich eine Hütte?“). Aussagen: rund um die Uhr, hilft bei allen Fragen zum Spiel, Mitspielen auf muscheltal.de. Kartenausschnitt „Hier findest du mich!“: Cappy-Knopf rechts am Kartenrand unter dem Kompass.
 - Hinweis auf „Cappys Liebling“: kleines Suchbild-Motiv links in der Palme, dazu nur „Psst … was ist hier versteckt? Schreib es Cappy!“. Das Wort und der Erfolg werden im Bild nicht genannt (Wunsch von Alex).
+- **27.12. (Alex): Ämter neu geregelt.** Bürgermeister-Amt und Palast-Leitung werden **ausgelost unter allen Bewohnern, die aktiv spielen** (kein Top-Kommentar, keine Wahl mehr). Das Bürgermeister-Amt darf **eine Woche lang eine Sache/Regel** im Spiel bestimmen (fast alles, letztes Wort Alex). Die **Palast-Leitung bestimmt, wann das Palast-Fest ist** → der feste Montagstermin 17 Uhr ist gestrichen (`insel.json` `palastfest.woechentlich: null`); sobald die neue Leitung einen Termin nennt, `palastfest.start` eintragen. Beim Fest: Event, Sticker (Event-Profi) und Kronen-Karpfen. Video Tag 7 kündigt das so an; „bestimmte Erfolge beim Fest“ gibt es bisher nur über den Sticker/Event-Profi.
+- **Leuchtturm:** im Video Tag 7 nur als Idee zum Abstimmen gezeigt, noch nicht im Spiel.
+
+## Story-Bild „Heute Abend: Wall of Fame · Heute Nacht: Sternschnuppen“ (27.12.2026)
+`videos/muscheltal-story-heute-abend` (3D, `szenen_w1_w2.py` für das Werkzeug aus `muscheltal-tag7-3d`, Bildhöhe 1000). Aussagen: erste Wertung der Wall of Fame So 27.12., 20 Uhr am Golden Pearl (Rekord = Erfolg + Taler); Sternschnuppen-Nacht 27./28.12., 19–6 Uhr, antippen und Los rubbeln. Das Konzert (16–19 Uhr) steht nicht im Bild.
+
+## Story-Bild „In 3 Schritten bist du in Muschel-Tal dabei“ (27.12.2026)
+`videos/muscheltal-story-3-schritte` (3D-Szenen `szenen_y1_y3.py`, zeitlos wiederverwendbar): 1 Folgen (TikTok oder Instagram) · 2 Am nächsten Morgen steht die Hütte · 3 muscheltal.de öffnen, Namen eingeben, PIN ausdenken. Entspricht dem Startfenster der Homepage (geprüft am 27.12.).
+
+## Video Tag 8 (28.12.2026, fertig): Auslosung der Ämter
+Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28.12. da waren (Liste von Alex, `videos/muscheltal-tag8-3d/auslosung.json`): **Bürgermeister-Amt @sofie9668** (Kokos-Küste), **Palast-Leitung @lucia.krschbr** (Haupt-Insel). Auf der Homepage erst eintragen, wenn Alex es sagt (Video verrät die Namen zuerst).
 
 - **27.12. Login-Bonus über 14 Tage (gilt statt 7):** Woche 1: 3 · 5 · 8 · 12 · 17 · 23 · 32, Woche 2: 8 · 10 · 12 · 14 · 16 · 20 · 40 (zusammen 220), danach wieder Tag 1 (`SERIE` in muscheln.mjs und vorlage.html gleich halten). Im Fenster zeigt `meilBox` den nächsten Erfolg für Tage am Stück (7/14/30/100/365, echte Tage aus `serie.lauf`, nicht der Bonus-Tag). **Regel (Alex):** Im Fenster immer nur 7 Tage zeigen (`serWo`), Tag 8 bis 14 erst nach den ersten 7 Login-Tagen. Neuer Erfolg „Zwei-Wochen-Muschel“ (`TAG14`, 10 Taler), wird beim nächsten Login nachgeholt.
 - Login-Fenster zeigt den Treue-Bonus jetzt als eigene Zeile; Knopf und Karte nennen die echte Summe.
@@ -1905,3 +1917,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **29.12. E-Roller im Inventar (Alex, gemeldet von @buddiesmum91):** Der E-Roller vom Anfang war nie ein Inventar-Teil, nach einem Moped-Kauf fehlte er deshalb. Jetzt steht er bei allen im Inventar, sobald man ein anderes Fahrzeug hat oder er getunt ist (`STARTR`, `rollerKarte`), „Anlegen“ wechselt hin und her. Tuning lag immer sicher auf dem Server (`start`) und gilt weiter; getunte Fahrzeuge zeigen „🔧 Getunt“.
 - **29.12. Fehler Anlegen:** Schlug „Anlegen“ einmal fehl, blieb der Knopf gesperrt. Behoben. Alle Teile (510) am Server und alle Hütten-Teile im Spiel geprüft: anlegbar.
 - **29.12. Vermissten-Tipps als Ideen (Alex):** Fenster „TIPPS“ und die Punkte im Fall sind Vorschläge, keine Anweisungen; passt auf alle Größen ohne Scrollen, quer zweispaltig.
+- **Fassung (28.12., `videos/muscheltal-tag8-3d/`):** ca. 71 s. Aussagen: Bürgermeister-Amt @sofie9668 (eine Woche EINE Regel), Palast-Leitung @lucia.krschbr (wann das Palast-Fest steigt), beide sollen sich dringend melden; neuer Ort Tennisplatz „Palm Court“ mit @ilvana.esn45 als Trainerin („Spiel selbst mit! Knack den Rekord!“); Señor Smash nur als Schatten (seit 1985 ungeschlagen), Auflösung nur auf der Homepage; @ce_bear_ (gesprochen „Celine“) Live-Musik an der Strandbar, @talia.ksr Golden Pearl, @johanna_8.12 Tierheim. Im Video KEINE Turniere und kein eigener Trainingsmodus (gibt es auf der Homepage nicht). Offene Fäden: goldener Ball, Schatten hinter Cappy.
