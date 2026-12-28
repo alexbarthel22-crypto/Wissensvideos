@@ -1856,3 +1856,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12.: diese.miasophie** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **28.12.: mila.wueee** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **28.12. Glühbirnen-Fenster:** An der Hütte steht „Hier wohnt ein kluger Kopf“ mit Knopf „Dorthin navigieren“ zum Gebäude; zählt nicht als entdeckte Ideen-Tafel (Ideen-Scout). Alle Ideen-Fenster passen ohne Scrollen (`pgPass`).
+- **28.12. Videos (Alex, ausnahmslos):** Bewohner sehen in Videos genau aus wie im Spiel (Haut, Haare, Outfit, Haustier, Fahrzeug, Hütte mit Deko). Vorlage immer mit `node tools/spielfiguren.cjs <Zielordner> namen…` erzeugen, Details im Skill `tiktok-video`.
+- **28.12. Statistikseite, ganz unten „Fürs nächste Video: 10 Vermisste“:** 10 Spieler, die mindestens 7 Tage nicht da waren, täglich 21 Uhr neu (`videoListe` in stat.mjs, gespeichert `vl/<Tag>`, 60 Tage), Knopf zum Kopieren. In 14 Tagen niemand doppelt, solange genug andere da sind. Diese Namen kommen ins nächste Video.

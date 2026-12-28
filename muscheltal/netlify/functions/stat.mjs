@@ -330,6 +330,23 @@ async function hebelDaten(store, tagDaten) {
   const M = await marken(store), gr = tag(Date.now() - 7 * 864e5), alt = M.filter(m => m.ab <= gr);// eine Maßnahme läuft 7 Tage, erst danach kommt der nächste Vorschlag
   return { tag: heute, bis, hebel: hebel(HEB.P, HEB.A, bis, alt), reich: reich(alt), wirkung: wirkung(HEB.P, HEB.A, bis, [...M].reverse().slice(0, 12).concat(FEST)), aktiv: M.filter(m => m.ab > gr).map(m => [m.k, m.art, m.id]) };
 }
+/* 🎬 28.12. (Alex): „Fürs nächste Video“ – jeden Abend 21 Uhr (Berlin) 10 Spieler, die seit mindestens 7 Tagen nicht da waren.
+   Festgeschrieben unter "vl/<Tag>" = [[Name, letzter Tag], …]. Wer in den letzten 14 Tagen schon drauf stand, kommt erst wieder dran, wenn sonst niemand übrig ist.
+   Zuerst, wer am meisten gespielt hat. Wer inzwischen wieder da war, bekommt beim Anzeigen zurück: 1. Nach 60 Tagen gelöscht */
+export function videoWahl(P, stich, frueher, darf = () => true) {
+  const ab = new Date(Date.parse(stich + "T12:00:00Z") - 7 * 864e5).toISOString().slice(0, 10), pkt = p => 3 * Math.min(p.logins, 10) + 2 * Math.min(p.aufgaben, 15) + 1.5 * Math.min(p.erfolge, 20) + 2 * Math.min(p.kaeufe, 8) + 5 * Math.min(p.einladungen, 3) + (p.euro ? 15 : 0);
+  return P.filter(p => p.letzter && p.letzter <= ab && darf(p.name.slice(1))).sort((a, b) => { const x = frueher.get(a.name) || "", y = frueher.get(b.name) || ""; return x < y ? -1 : x > y ? 1 : pkt(b) - pkt(a) || (a.name < b.name ? -1 : 1); }).slice(0, 10).map(p => [p.name, p.letzter]);
+}
+async function videoListe(store) {
+  const n = Date.now(), stich = stunde(n) >= 21 ? tag(n) : tag(Date.parse(tag(n) + "T12:00:00Z") - 864e5), minus = (d, k) => new Date(Date.parse(d + "T12:00:00Z") - k * 864e5).toISOString().slice(0, 10);
+  const [P, K] = await Promise.all([spieler(), liste(store, "vl/")]); let L = js(await store.get("vl/" + stich));
+  if (!L || !L.length) {
+    const F = new Map(); for (const k of K.sort()) { const d = k.slice(3); if (d < minus(stich, 60)) { await store.delete(k); continue; } if (d >= minus(stich, 14) && d < stich) for (const [w] of js(await store.get(k)) || []) F.set(w, d); }
+    L = videoWahl(P, stich, F, w => BEWOHNER.has(w) && !["test.muschel", "echter.alex", "alex.erklaert", "muscheltal"].includes(w)); if (L.length) await store.set("vl/" + stich, JSON.stringify(L));
+  }
+  const M = new Map(P.map(p => [p.name, p])), h = tag(n);
+  return { stand: stich, liste: L.filter(([w]) => BEWOHNER.has(w.slice(1))).map(([w, l]) => { const z = (M.get(w) || {}).letzter || l; return { name: w, tage: Math.round((Date.parse(h + "T12:00:00Z") - Date.parse(l + "T12:00:00Z")) / 864e5), zurueck: z > l ? 1 : 0 }; }) };
+}
 export default async (req) => {
   const store = getStore({ name: "statistik", consistency: "strong" });
   if (!LEER2) LEER2 = leeren2(store).catch(() => { LEER2 = null; });
@@ -412,6 +429,7 @@ export default async (req) => {
     await Promise.all((await liste(st, "x/hier/")).map(async k => { let a = null; try { a = JSON.parse((await st.get(k)) || "null"); } catch (e) {} if (a && n - a.t < 150000) L.push({ name: "@" + k.slice(7), seit: a.s, bereich: a.o }); else if (!a || n - a.t > 6e5) { if (a && n - a.t < 1728e5) await st.set("x/zul/" + tag(a.t) + "/" + k.slice(7), String(a.t)); await st.delete(k); } }));
     return json({ jetzt: L.sort((a, b) => a.seit - b.seit) });
   }
+  if (new URL(req.url).searchParams.get("video")) return json(await videoListe(store));
   if (new URL(req.url).searchParams.get("nichtgefunden")) {// 🔎 neueste zuerst; nach 30 Tagen gelöscht; da = inzwischen eingezogen
     const L = []; await Promise.all((await liste(store, "nf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ n: k.slice(3), ...v, da: BEWOHNER.has(k.slice(3)) }); }));
     return json({ nichtgefunden: L.sort((a, b) => b.z - a.z) });
