@@ -1822,7 +1822,7 @@ const antwort = async (req) => {
   if (act === "palmEnde") {
     const lk = "x/palmlauf/" + nm; let L = null; try { L = JSON.parse((await store.get(lk)) || "null"); } catch (e) {}
     if (!L || L.id !== String(d.id || "")) return json({ ok: false, grund: "lauf" }); await store.delete(lk);
-    const dz = Date.now() - L.t, s = Math.max(0, Math.min(99999, Math.floor(Number(d.score) || 0))); if (s > 25 + 2.7 * (dz / 1000)) return json({ ok: false, grund: "unplausibel" });
+    const dz = Date.now() - L.t, s = Math.max(0, Math.min(99999, Math.floor(Number(d.score) || 0))); if (s > 25 + 3.5 * (dz / 1000)) return json({ ok: false, grund: "unplausibel" });
     const alt = (await palmAlle(store)).filter(x => x.nm === nm), a = alt[0], neu = s > 0 && (!a || s > a.s || (s === a.s && dz < a.d));
     if (neu) { const kk = "x/palm/" + String(99999 - s).padStart(5, "0") + "-" + String(Math.min(dz, 9999999)).padStart(7, "0") + "-" + nm; await store.set(kk, String(Date.now())); for (const x of alt) if (x.k !== kk) await store.delete(x.k); }
     const erfNeu = []; let bonus = 0; if (s >= 30 && (await setze("palmtag", heute, 3))) bonus = 3; if (s > PALMREK && (await erfGib("SMASH"))) erfNeu.push("SMASH");
