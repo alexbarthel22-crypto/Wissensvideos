@@ -949,30 +949,7 @@
     "georg.traden1": "doener",
     "buddiesmum91": "einhorn"
   },
-  "ideen": {
-    "Werkstatt": [
-      "bruecke.2803"
-    ],
-    "Bizeps-Bucht": [
-      "sam5961059"
-    ],
-    "Porto Pizza": [
-      "charlie._.pink"
-    ],
-    "Kiosk Kunterbunt": [
-      "ju1e_smt"
-    ],
-    "Meerkauf": [
-      "mia_04_"
-    ],
-    "Ocean Nails": [
-      "lisann.lmp",
-      "al1na.mai5"
-    ],
-    "Palm Court": [
-      "ilvana.esn45"
-    ]
-  },
+  "ideen": {"Werkstatt": ["bruecke.2803"], "Bizeps-Bucht": ["sam5961059"], "Porto Pizza": ["charlie._.pink"], "Kiosk Kunterbunt": ["ju1e_smt"], "Meerkauf": ["mia_04_"], "Ocean Nails": ["lisann.lmp", "al1na.mai5"], "Palm Court": ["ilvana.esn45"], "CocoCare": ["ami652396"], "KOK(O)S": ["luisedbr.11"], "Matcha Café": ["laura.ngynn"], "Açaí-Stand": ["vidafilipa"]},
   "pool": [
     "so.so_403",
     "luisedbr.11"

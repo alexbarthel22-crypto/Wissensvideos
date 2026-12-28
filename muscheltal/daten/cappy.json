@@ -1467,6 +1467,14 @@
 ]
 },
 {
+"f": "Was bekomme ich, wenn meine Idee gebaut wird?",
+"k": "idee gebaut belohnung bekomme gewünscht ideengeber danke taler für idee",
+"a": "Eine eigene Tafel mit deinem Namen vor dem Gebäude, ein großes Dankeschön und 10 Muschel-Taler! 💡 Die zählen nicht für die Rangliste. Schreib deine Idee einfach in die Kommentare bei @muscheltal.",
+"z": [
+"tt"
+]
+},
+{
 "f": "Wer hat sich die Gebäude gewünscht?",
 "k": "wer hat gewünscht gebäude wunsch idee erfunden ausgedacht",
 "a": "Viele Gebäude kommen von euch!\nSteht davor eine kleine Holztafel mit Glühbirne, liest du dort, wessen Idee es war. 💡",
@@ -9762,7 +9770,7 @@
 {
 "f": "Was kann man hier alles antippen?",
 "k": "antippen antippbar tippen gegenstände sachen gebäude gelände glitzert funkelt funkeln kleinigkeiten katze ball überraschung was passiert",
-"a": "Ganz viel! Auf jedem Gelände reagieren ein paar Dinge auf dich: Katzen schnurren, Bälle hüpfen, Brunnen spritzen. 🐱 Achte beim Erkunden auf das kleine Funkeln, dort lohnt sich ein Tipp. Ist nur zum Spaß, ganz ohne Taler."
+"a": "Ganz viel! Auf jedem Gelände reagieren ein paar Dinge auf dich: Katzen schnurren, Bälle hüpfen, Brunnen spritzen. 🐱 Probier beim Erkunden einfach alles aus! Ist nur zum Spaß, ganz ohne Taler."
 },
 {
 "f": "Warum ist alles so unscharf?",
