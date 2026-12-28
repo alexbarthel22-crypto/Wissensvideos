@@ -788,7 +788,7 @@
 {
 "f": "Was gibt es auf dem Winter-Herz?",
 "k": "winter winterherz weihnachten vorbei weihnachtsinsel geschenk schnee eis schlittschuh rodeln karussell",
-"a": "Jeden Tag ein Geschenk unterm Baum, Eisbahn, Rodeln, Karussell. Offen bis 23. Januar, Fähre dahin gratis.",
+"a": "Jeden Tag ein Geschenk vor der Bühne, dazu Eisbahn, Rodeln, Karussell, Iglus und Huskys. ❄️ Offen bis 23. Januar, und die Fähre dahin ist gratis.",
 "z": [
 "nav:winterherz"
 ],
@@ -1715,6 +1715,47 @@
 "a": "Bei „Meine Muschel-Taler“ ganz unten ist ein Feld dafür. Code eintippen, auf „Einlösen“ tippen, und schon sind die Taler da! 🐚",
 "z": [
 "konto"
+]
+},
+{
+"f": "Was ist der Glückskeks?",
+"k": "glückskeks keks spruch öffnen wo inventar neujahr",
+"a": "Ein kleiner Neujahrsgruß! 🥠 Du bekommst ihn mit einem Geheimcode aus den Videos von @muscheltal. Danach liegt er in deinem Inventar, drin steckt einer von 100 Sprüchen.",
+"z": [
+"inv",
+"konto"
+]
+},
+{
+"f": "Was ist der Glücks-Taler?",
+"k": "glückstaler glücks taler neujahr neues jahr code",
+"a": "Ein Taler, der dir Glück fürs neue Jahr bringen soll! 🍀 Er steckt in einem Geheimcode aus den Videos von @muscheltal.",
+"z": [
+"konto"
+]
+},
+{
+"f": "Wann gibt es Feuerwerk?",
+"k": "feuerwerk silvester raketen wann party böller neujahr",
+"a": "Ja, das gibts! 🎆 Vom 30. Dezember, 18 Uhr, bis 1. Januar, 22 Uhr steigen auf allen Inseln ab und zu Muschel-Raketen auf. Die Hütten sind dann auch für die Party geschmückt.",
+"z": [
+"event"
+]
+},
+{
+"f": "Welche Geschenke gibt es auf dem Winter-Herz?",
+"k": "welche geschenke winter herz deko liste inhalt was drin",
+"a": "Acht Winter-Stücke für deine Hütte: Schneemann, Eiskristall, Eislaterne, Schneekugel, Schlitten, Pinguin, Kiefer und Riesen-Kakao. 🎁 An den anderen Tagen gibts 5 oder 10 Taler, bis 23. Januar.",
+"z": [
+"nav:winterherz"
+]
+},
+{
+"f": "Gibt es Huskys?",
+"k": "husky huskys hunde stall winter rentier rentiere",
+"a": "Ja, zwei Stück! 🐾 Sie wohnen im Husky-Stall auf dem Winter-Herz. Tipp sie mal an, sie freuen sich.",
+"z": [
+"nav:winterherz"
 ]
 },
 {
@@ -2942,7 +2983,7 @@
 {
 "f": "Frohe Weihnachten",
 "k": "frohe weihnachten weihnacht xmas merry",
-"a": "Dir auch frohe Weihnachten! 🎄 Und viele Mandarinen.",
+"a": "Danke, das wünsche ich dir auch noch nachträglich! 🤍 Und jetzt schon mal guten Rutsch, mit vielen Mandarinen.",
 "b": 1,
 "n": 1
 },
@@ -3706,7 +3747,7 @@
 {
 "f": "Wo ist das Weihnachtsgeschenk?",
 "k": "weihnachtsgeschenk geschenk baum winter herz täglich",
-"a": "Auf dem Winter-Herz unterm Baum, jeden Tag eins, bis 23. Januar. Drin ist Weihnachtsdeko oder 5 bis 10 Taler. 🎁",
+"a": "Auf dem Winter-Herz vor der großen Bühne, jeden Tag eins, bis 23. Januar. Drin ist Winter-Deko für deine Hütte oder 5 bis 10 Taler. 🎁",
 "z": [
 "nav:winterherz"
 ],
@@ -6290,7 +6331,7 @@
 {
 "f": "Gibt es den Weihnachtsmann?",
 "k": "weihnachtsmann nikolaus christkind osterhase gibt echt",
-"a": "Ich hab ihn noch nie erwischt! 🎅 Aber auf dem Winter-Herz liegt jeden Tag ein Geschenk unterm Baum.",
+"a": "Ich hab ihn noch nie erwischt! 🎅 Aber auf dem Winter-Herz wartet jeden Tag ein Geschenk vor der Bühne.",
 "z": [
 "nav:steg_haupt"
 ],
@@ -9838,7 +9879,7 @@
 {
 "f": "Wie oft bekomme ich ein Geschenk?",
 "k": "geschenk oft täglich wann wieder winter",
-"a": "Jeden Tag eins auf dem Winter-Herz, bis 23. Januar. Mal Weihnachtsdeko, mal 5 oder 10 Taler. Nicht abgeholte verfallen um 0 Uhr! 🎁",
+"a": "Jeden Tag eins auf dem Winter-Herz, bis 23. Januar. Mal Winter-Deko, mal 5 oder 10 Taler. Nicht abgeholte verfallen um 0 Uhr! 🎁",
 "z": [
 "nav:winterherz"
 ],
@@ -11176,9 +11217,9 @@
 ]
 },
 {
-"f": "Was ist der Lebkuchenmann?",
-"k": "lebkuchenmann lebkuchen lebkuchenfigur",
-"a": "Der hat sich auf dem Winter-Herz versteckt. Wo, musst du selbst herausfinden! 🍪",
+"f": "Wer ist Mini-Frosti?",
+"k": "mini frosti schneemann klein versteckt lebkuchenmann lebkuchen lebkuchenfigur",
+"a": "Ein winziger Schneemann, der sich auf dem Winter-Herz versteckt hat. Wo, musst du selbst herausfinden! ⛄",
 "z": [
 "nav:winterherz"
 ]
@@ -11592,7 +11633,7 @@
 {
 "f": "Kann ich einen Weihnachtsbaum an meine Hütte stellen?",
 "k": "weihnachtsbaum tannenbaum hütte stellen deko weihnachten",
-"a": "Ja! Weihnachtsdeko steckt manchmal im Geschenk vor der Bühne auf dem Winter-Herz. Jeden Tag eins, bis 23. Januar! 🎁",
+"a": "Ja, eine verschneite Kiefer! 🌲 Sie steckt mit anderer Winter-Deko in den Geschenken vor der Bühne auf dem Winter-Herz. Jeden Tag eins, bis 23. Januar!",
 "z": [
 "nav:winterherz"
 ],

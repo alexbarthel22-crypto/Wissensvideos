@@ -52,8 +52,8 @@
       "gewicht": 0.4
     },
     {
-      "name": "Weihnachtsgeschenk",
-      "farbe": "#c0262d",
+      "name": "Winter-Geschenk",
+      "farbe": "#2f7fc8",
       "gewicht": 0
     },
     {
@@ -67,7 +67,7 @@
     "fahrt": "🛵 Fortbewegung",
     "outfit": "👕 Outfit",
     "pass": "🪪 Muschelpass",
-    "weihnacht": "🎄 Weihnachten"
+    "weihnacht": "❄️ Winter"
   },
   "items": [
     {
@@ -1671,6 +1671,16 @@
       "preis": 0
     },
     {
+      "id": "schild_silvester",
+      "name": "Namensschild Feuerwerk 2027",
+      "kat": "pass",
+      "slot": "schild",
+      "stufe": 3,
+      "wert": "silvester",
+      "icon": "🎆",
+      "preis": 0
+    },
+    {
       "id": "rahmen_schatz",
       "name": "Profilrahmen Dublonen",
       "kat": "pass",
@@ -2758,6 +2768,86 @@
       "stufe": 11,
       "wert": "lichterbogen|#ffd23f",
       "icon": "✨",
+      "preis": 0
+    },
+    {
+      "id": "xmas_schneemann",
+      "name": "Schneemann",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "wschneemann|#5fb0f0",
+      "icon": "⛄",
+      "preis": 0
+    },
+    {
+      "id": "xmas_eiskristall",
+      "name": "Eiskristall",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "weis|#7fc4f4",
+      "icon": "❄️",
+      "preis": 0
+    },
+    {
+      "id": "xmas_eislaterne",
+      "name": "Eislaterne",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "wlaterne|#8fd0f2",
+      "icon": "🏮",
+      "preis": 0
+    },
+    {
+      "id": "xmas_schneekugel",
+      "name": "Schneekugel",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "wkugel|#6a55c0",
+      "icon": "🔮",
+      "preis": 0
+    },
+    {
+      "id": "xmas_schlitten",
+      "name": "Holzschlitten",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "wschlitten|#3f86d8",
+      "icon": "🛷",
+      "preis": 0
+    },
+    {
+      "id": "xmas_pinguin",
+      "name": "Kleiner Pinguin",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "wpinguin|#ffd23f",
+      "icon": "🐧",
+      "preis": 0
+    },
+    {
+      "id": "xmas_winterkiefer",
+      "name": "Verschneite Kiefer",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "wkiefer|#2f8a4a",
+      "icon": "🌲",
+      "preis": 0
+    },
+    {
+      "id": "xmas_kakao",
+      "name": "Riesen-Kakao",
+      "kat": "weihnacht",
+      "slot": "xmas",
+      "stufe": 11,
+      "wert": "wkakao|#e8467c",
+      "icon": "☕",
       "preis": 0
     },
     {

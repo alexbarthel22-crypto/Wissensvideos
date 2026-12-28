@@ -10,6 +10,7 @@ function festStartStr(P,n){if(P.start)return P.start;const w=P.woechentlich;if(!
 const festJetzt = () => { const P = PALASTFEST || {}, n = Date.now(), st = festStartStr(P, n); if (!st) return false; const s = berlinMs(st); return n >= s && n < s + (P.dauer || 60) * 60000; };
 import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, EINGELADEN_VON, UMBENANNT, NEUAB, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
 import { liveVergeben } from "./live.mjs";
+import { KEKSE } from "../lib/keks.mjs";
 import { CODES } from "../lib/codes.mjs";
 import { UMZUG } from "../lib/umzug.mjs";
 import { wegProzent } from "../lib/weg.mjs";
@@ -32,7 +33,7 @@ const jsonCdn = (d) => new Response(JSON.stringify(d), { status: 200, headers: {
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => { if (process.env.ADVENT_TEST === "1") return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 12 || (g("month") === 1 && g("day") <= 23); };// 🎄 Winter-Herz nur im Dezember
-const XMASZEIT = () => { if (DEZEMBER()) return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 1 && g("day") <= 6; };// 🎄 Weihnachts-Platz an der Hütte: 1.12. bis 6.1.
+const XMASZEIT = () => DEZEMBER();// ❄️ Winter-Platz an der Hütte: 1.12. bis 23.1. (28.12., Alex: angelegte Deko bleibt stehen)
 function zufallHash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }// gleiche Formel wie hash() in der App (Regatta-Sieger)
 // 👻 Geisterschiff: eine Stunde pro Nacht (gleiche Formel wie geistStd() in der App); h = Stunden seit 1.1.2026 UTC
 const geistStunde = h => { const ms = Date.UTC(2026, 0, 1) + h * 36e5, z = new Date(ms).toLocaleString("sv-SE", { timeZone: "Europe/Berlin" }), H = +z.slice(11, 13), ab = new Date(ms - (H < 12 ? 12 * 36e5 : 0)).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), n = Math.floor(Date.parse(ab + "T12:00:00Z") / 864e5), m = +ab.slice(5, 7), L = m >= 5 && m <= 8 ? [23, 0, 1] : [20, 21, 22, 23, 0, 1]; return H === L[Math.floor(zufallHash(n, 613) * L.length)]; };
@@ -681,7 +682,7 @@ const ghostN = async (store, nm, nur) => {
   return 0;
 };
 const gesehenVon = async (store, nm) => { let L = []; try { L = JSON.parse((await store.get("x/einmal/" + nm)) || "[]"); } catch (e) {} return [...new Set([...(GESEHEN0[nm] || []), ...L])]; };
-const TEXT = { vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "🎄 Adventskalender: Tagesgeschenk" };
+const TEXT = { vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "❄️ Winter-Geschenk des Tages" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -1469,7 +1470,14 @@ const antwort = async (req) => {
     const betrag = Number(c.muscheln) || 10;// 21.12.: Betrag je Code aus daten/codes.json (Standard 10; zählt nie für die Rangliste)
     const ok = await setze("code", k, betrag);
     const an = ok && c.schild ? await schildGeben(store, nm, c) : false;// rot-grünes Weihnachts-Namensschild ins Inventar; trägt man schon eins, fragt der Browser
-    return json({ ok, grund: ok ? null : "schon", betrag, schild: ok && c.schild ? c.schild : undefined, frage: ok && c.schild ? !an : undefined });
+    return json({ ok, grund: ok ? null : "schon", betrag, keks: ok && c.keks ? 1 : undefined, schild: ok && c.schild ? c.schild : undefined, frage: ok && c.schild ? !an : undefined });
+  }
+  // 🥠 28.12. (Alex): Glückskeks aus dem Code – liegt im Inventar, geht genau einmal auf; der Spruch bleibt danach lesbar
+  if (act === "keks") {
+    const bk = await buch(store, nm); if (!CODES.some(c => c.keks && bk.some(e => e.art === "code" && e.id === c.code))) return json({ ok: false, grund: "keiner" });
+    let z = await store.get("x/keks/" + nm);
+    if (z == null) { z = String(Math.floor(Math.random() * KEKSE.length)); await store.set("x/keks/" + nm, z); }
+    return json({ ok: true, spruch: KEKSE[Number(z)] || KEKSE[0], nr: Number(z) + 1 });
   }
   if (act === "tresor") {
     const pre = "b/" + nm + "/tresor/einmal/";
@@ -2220,7 +2228,7 @@ const antwort = async (req) => {
     if (!DEZEMBER()) return json({ ok: false, grund: "zeit" });
     const B = await buch(store, nm);
     if (B.some(e => e.art === "advgeschenk" && e.id === heute)) return json({ ok: false, grund: "schon" });
-    const XMAS = ["xmas_tanne", "xmas_geschenke", "xmas_kranz", "xmas_zuckerstange", "xmas_stern", "xmas_nussknacker", "xmas_rentier", "xmas_lichterbogen"];
+    const XMAS = ["xmas_schneemann", "xmas_eiskristall", "xmas_eislaterne", "xmas_schneekugel", "xmas_schlitten", "xmas_pinguin", "xmas_winterkiefer", "xmas_kakao"];// 28.12. (Alex): 8 neue Winter-Stücke statt der Weihnachts-Deko; schon geschenkte alte Stücke bleiben im Inventar
     const tagD = Number(String(heute).slice(8, 10)) || 1, naechst = XMAS.find(id => !besitz(B).includes(id));
     const item = tagD % 2 === 1 && naechst ? naechst : null, betrag = item ? 0 : (tagD % 7 === 0 ? 10 : 5);
     if (!(await setze("advgeschenk", heute, betrag))) return json({ ok: false, grund: "schon" });
@@ -2426,6 +2434,7 @@ const antwort = async (req) => {
       start: startL, startT: startTaler, login1: !B.some(e => e.art === "login"),// 26.12.: noch nie einen Login-Bonus geholt
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       vermDa: JSON.parse((await store.get("x/vermda/" + nm)) || "null") || undefined, vermNeu: (await liste(store, "x/vermneu/" + nm + "/")).map(k => k.split("/")[3]),
+      keks: CODES.some(c => c.keks && B.some(e => e.art === "code" && e.id === c.code)) ? ((await store.get("x/keks/" + nm)) == null ? 1 : 2) : undefined,// 🥠 1 = noch zu, 2 = geöffnet
       ideeNeu: IDEENGEBER.includes(nm) && !(await store.get("x/ideeda/" + nm)) ? 1 : undefined, freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}"), xi: nm === TST ? HAUSTIERE.filter(h => h[1] === TST).map(h => [h[0], h[2], h[3]]) : undefined, tierNeu: (await Promise.all(besitz(B).filter(x => x.startsWith("tier_eigen_")).map(async x => { try { const v = JSON.parse((await store.get("x/eigentier/" + x)) || "null"); return v && v.neu ? x : null; } catch (e) { return null; } }))).filter(Boolean)
     }), nm, String(d.token || ""));
   }

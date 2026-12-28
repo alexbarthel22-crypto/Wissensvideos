@@ -8,6 +8,15 @@
       "muscheln": 5,
       "schild": "weihnacht",
       "video": "Weihnachts-Video: 5 Muscheln + rot-grünes Namensschild"
+    },
+    {
+      "code": "MUSCHELTAL2027",
+      "von": "2026-12-28",
+      "bis": "2027-01-23",
+      "muscheln": 1,
+      "schild": "silvester",
+      "keks": 1,
+      "video": "Neujahrs-Video: 1 Glücks-Taler, Glückskeks und Feuerwerk-Namensschild"
     }
   ]
 }

@@ -1047,12 +1047,18 @@ def berufe(sauber, insel, out):
             aemter = (f'<section class="aemter" data-ort="muschelpalast"><div class="pl">{zeilen}</div><details class="amt"><summary>Amtszeit &amp; Vorteile</summary><ul>{zeit}'
                       '<li>🐚 +4 Taler pro Login-Tag</li><li>🎖️ Entscheidet etwas für die Insel</li><li>👑 Bestimmt das Palast-Fest</li>'
                       '<li>🎬 Auslosung im Video: Logg dich jede Woche ein!</li></ul></details></section>')
+    import berufe_art
+    if aemter:  # 🎨 28.12. (Alex): jeder Ort mit eigenem Bild und eigenen Farben (berufe_art.py)
+        aemter = aemter.replace('data-ort="muschelpalast">', 'data-ort="muschelpalast">' + berufe_art.bild("Muschelpalast")[3], 1)
+    # 🏷️ 28.12. (Alex): Orte mit Mitarbeiter-Rabatt (Quelle: RABWAS in vorlage.html) zeigen ihn dezent im Banner
+    rabatt = set(re.findall(r"'([^']+)':'", re.search(r"RABWAS=\{(.*?)\}", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read())[1]))
     gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
+        bgf, bgr, bem, bsvg = berufe_art.bild(ort)
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
-        li = "".join(f'<a class="p{" chef" if x[0] in rang else ""}" data-s="{H.escape((x[1] + " " + x[0]).lower())}" href="./?n={quote("@" + x[1])}"{f' data-bis="{x[2]}"' if x[2] else ""}><b>{H.escape("👑 " if x[0] == "Palast-Leitung" else "⭐ " if rang.get(x[0]) == 1 else "🎖️ " if rang.get(x[0]) == 0 else "")}@{H.escape(x[1])}</b><span>{H.escape(x[0])}{H.escape(" · bis Mo " + ".".join(str(int(t)) for t in reversed(x[2][:10].split("-")[1:])) + "." + (", " + str(int(x[2][11:13])) + " Uhr" if len(x[2]) > 10 else "")) if x[2] else ""}</span>{'<small class="zus">📜 Zu jedem Wochenanfang eine Amtshandlung</small>' if rang.get(x[0]) == 0 else ""}</a>' for x in leute)
+        li = "".join(f'<a class="p{" chef" if x[0] in rang else ""}" data-s="{H.escape((x[1] + " " + x[0]).lower())}" href="./?n={quote("@" + x[1])}"{f' data-bis="{x[2]}"' if x[2] else ""}><b>{"👑 " if x[0] == "Palast-Leitung" else "⭐ " if rang.get(x[0]) == 1 else "🎖️ " if rang.get(x[0]) == 0 else ("🎤" if "usik" in x[0] else "🏆" if "Trainer" in x[0] else "🎾" if "Ball" in x[0] else "🚪" if "steher" in x[0] else bem) + " "}@{H.escape(x[1])}</b><span>{H.escape(x[0])}{H.escape(" · bis Mo " + ".".join(str(int(t)) for t in reversed(x[2][:10].split("-")[1:])) + "." + (", " + str(int(x[2][11:13])) + " Uhr" if len(x[2]) > 10 else "")) if x[2] else ""}</span>{'<small class="zus">📜 Zu jedem Wochenanfang eine Amtshandlung</small>' if rang.get(x[0]) == 0 else ""}</a>' for x in leute)
         li += sucht_zeile(ort)
-        gruppen.setdefault(insel_von(ort), []).append(f'<section data-ort="{H.escape(ort.lower())}"><a class="ort" href="./?ort={quote(ort)}">{emo.get(ort, "📍")} {H.escape(ort)} <small>auf der Karte ansehen →</small></a><div class="pl">{li}</div></section>')
+        gruppen.setdefault(insel_von(ort), []).append(f'<section class="oz" style="--of:{bgf};--or:{bgr}" data-ort="{H.escape(ort.lower())}">{bsvg}<a class="ort" href="./?ort={quote(ort)}">{emo.get(ort, "📍")} {H.escape(ort)} <small>auf der Karte ansehen →</small>{'<small class="rb">🏷️ 10&nbsp;% Rabatt fürs Team</small>' if ort in rabatt else ""}</a><div class="pl">{li}</div></section>')
     teile = []
     for iname, iemo in INSELN:
         if iname in gruppen:
@@ -1083,6 +1089,10 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .such:before{content:"🔎";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
 .such button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f0e2c8;border-radius:50%;width:28px;height:28px;font:900 15px var(--f);cursor:pointer;color:var(--ink)}
 .p[hidden],section[hidden]{display:none}
+section.oz{background:var(--of);overflow:hidden}.oz .ort .rb{flex-basis:auto;margin:3px auto 2px;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 10px;font-size:12px;opacity:1}.obild{display:block;height:auto;aspect-ratio:360/110;border-bottom:3px solid var(--ink);margin:-14px -14px 0;width:calc(100% + 28px)}.aemter{overflow:hidden}.aemter .obild{margin:-12px -12px 12px;width:calc(100% + 24px)}
+.oz .ort{position:relative;justify-content:center;width:fit-content;max-width:100%;margin:-13px auto 12px;background:var(--or);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:5px 16px 6px;font-size:20px;line-height:1.2;text-align:center;gap:0 8px;box-shadow:2px 2px 0 var(--ink)}.oz .ort small{flex-basis:100%;color:#fff;font-size:12.5px;font-weight:800;opacity:.92}
+.oz .p{background:#fff;border-color:var(--or)}.oz .p>span{background:var(--or)}
+details.ins:not([open]) .obild{display:none}
 .aemter{background:linear-gradient(#fff7da,#fff);border-color:#d79a10;padding:12px}.aemter .p.chef{border-color:#e8b93a;background:#fff3c4}.amt{margin-top:8px}.amt summary{list-style:none;cursor:pointer;text-align:center;font-size:14px;font-weight:900;color:#0a6fa8;padding:8px 4px 2px}.amt summary::-webkit-details-marker{display:none}.amt summary:after{content:" ▾"}.amt[open] summary:after{content:" ▴"}.amt ul{list-style:none;margin:6px 4px 2px;padding:0;display:grid;gap:7px;font-size:15px;font-weight:700;line-height:1.35}.amtz em{font-style:normal;white-space:nowrap;background:#ffd23f;border:2px solid var(--ink);border-radius:999px;padding:0 9px;font-size:13px}.amtz em:empty{display:none}
 .sps{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff3c4;border:2px dashed #e8a21a;border-radius:12px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:900}
 .sps span{font-size:13px;font-weight:900;color:#fff;background:#e8a21a;border-radius:999px;padding:2px 10px}
@@ -1104,7 +1114,7 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
  <div class="such"><input id="bs" type="search" placeholder="Beruf, Ort oder Name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="bx" hidden aria-label="Suche leeren">✕</button></div>
  <div class="filt"><button type="button" id="bj" aria-pressed="false">🔎 Nur Orte mit Jobsuche <small>(__NSUCHT__)</small></button></div>
  <p class="leer" id="bl" hidden>Nichts gefunden 🐚</p>
-""" + aemter + """
+""" + aemter + berufe_art.vorrat() + """
  <p class="hint">💼 Du willst auch einen Job auf Muschel-Tal? Tipp bei einem Ort auf <b>🔎 gesucht</b>, dein Bewerbungstext ist dann schon fertig!</p>
 """ + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💬 Jetzt kommentieren</a>
@@ -1243,7 +1253,7 @@ def baue(rows, out):
         codes = json.load(open(os.path.join(HIER, "daten", "codes.json"), encoding="utf-8")).get("codes") or []
     except Exception:
         codes = []
-    codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10), "schild": str(c.get("schild") or "")} for c in codes if c.get("code")]
+    codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10), "schild": str(c.get("schild") or ""), "keks": 1 if c.get("keks") else 0} for c in codes if c.get("code")]
     # Muschel-Shop: Katalog für Server (Tagesangebot, Kauf) und Seite (DATA.shop)
     shop = json.load(open(os.path.join(HIER, "daten", "shop.json"), encoding="utf-8"))
     # 🐾 eigene Haustiere (daten/haustiere.json): normaler Gegenstand der Art „Haustier“, Einzigartig, nur für den Käufer

@@ -10,7 +10,7 @@ FISH=lambda x,y,c='#ff9a3c',s=1:f'<g transform="translate({x} {y}) scale({s})"><
 HEART=lambda x,y,s,c='#ff5c8a':f'<path transform="translate({x} {y}) scale({s})" d="M0 6C-9-1-9-9-4-10c2-.5 3.5.5 4 2 .5-1.5 2-2.5 4-2 5 1 5 9-4 16z" fill="{c}" stroke-width="{2.4/s:.2f}"/>'
 CAL=lambda top,txt,col='#ff5c5c':f'<rect x="10" y="12" width="44" height="42" rx="6" fill="#fff"/><path d="M10 26V18a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v8z" fill="{col}"/><path d="M22 8v8M42 8v8"/>'+T(32,48,txt,17,K)+top
 A={
-'LEBKUCHEN':S('<circle cx="32" cy="16" r="9" fill="#c9773a"/><path d="M24 26h16l12 6-3 6-9-4v8l6 14-6 3-6-11-6 11-6-3 6-14v-8l-9 4-3-6z" fill="#c9773a"/><path d="M28 15h0M36 15h0M29 20q3 2 6 0" stroke="#fff"/><circle cx="32" cy="32" r="1.6" fill="#fff" stroke="none"/><circle cx="32" cy="38" r="1.6" fill="#fff" stroke="none"/>'),
+'LEBKUCHEN':S('<circle cx="32" cy="47" r="12" fill="#fff"/><circle cx="32" cy="28" r="9" fill="#fff"/><path d="M22 20h20M25 20v-9h14v9z" fill="#2f4a78"/><path d="M24 36q8 4 16 0" fill="none" stroke="#3f8fe0" stroke-width="4"/><path d="M20 42l-9-7M44 42l9-7" fill="none"/><path d="M32 29l8 2-8 1z" fill="#ff9a3c" stroke-width="1"/>'),
 'SEEBAER':S(WAVE+'<path d="M8 40h48l-6 10H14z" fill="#fff"/><rect x="16" y="28" width="28" height="12" fill="#ff5c5c"/><rect x="22" y="18" width="10" height="10" fill="#ffd23f"/><path d="M20 34h0M28 34h0M36 34h0" stroke-width="3.5"/>'),
 'HUEPFER':S(WAVE+'<path d="M2 52q8-10 18 0zM40 52q10-12 22 0z" fill="#f3d58a"/><path d="M12 46V30M50 46V30" /><path d="M12 30q-8-2-9 4M12 30q8-3 10 3M50 30q-8-2-9 4M50 30q8-3 10 3" fill="none" stroke="#2f9a4a" stroke-width="3"/><path d="M16 24q16-22 30 0" fill="none" stroke-dasharray="3 5"/>'),
 'REGENGANG':S('<path d="M8 32a24 22 0 0 1 48 0q-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0z" fill="#4a7bd5"/><path d="M32 32v18q0 6-6 6" fill="none"/><path d="M12 8v4M24 4v4M44 6v4M54 12v4" stroke="#4fb3e8" stroke-width="3"/>'),
@@ -119,7 +119,7 @@ A={
 # ---------- Zusatz-Details je Erfolg (werden vor dem Veredeln eingefügt) ----------
 W_='#ffffff'
 EXTRA = {
- 'LEBKUCHEN': '<path d="M26 30l3 2 3-2 3 2 3-2M24 48l3-2 3 2M34 48l3-2 3 2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="32" cy="44" r="1.6" fill="#ff5c8a" stroke="none"/>',
+ 'LEBKUCHEN': '<circle cx="28.500" cy="26" r="1.5" fill="#2a1208" stroke="none"/><circle cx="35.500" cy="26" r="1.5" fill="#2a1208" stroke="none"/><circle cx="32" cy="44" r="1.500" fill="#2a1208" stroke="none"/><circle cx="32" cy="50" r="1.500" fill="#2a1208" stroke="none"/>',
  'SEEBAER': '<circle cx="27" cy="23" r="1.6" fill="#fff" stroke="none"/><path d="M27 18v-6" /><path d="M27 12l6 2-6 2z" fill="#ff5c5c" stroke-width="1"/>',
  'PIZZA': '<circle cx="24" cy="18" r="2" fill="#57b85a" stroke="none"/><circle cx="34" cy="20" r="1.6" fill="#57b85a" stroke="none"/><circle cx="34" cy="46" r="1.6" fill="#57b85a" stroke="none"/><path d="M40 20q2 3 0 6" fill="none" stroke="#ffe9a8" stroke-width="1.5"/>',
  'RACHE': '<path d="M26 44l2 3 2-3M34 44l2 3 2-3" fill="#fff" stroke-width="1"/><circle cx="18" cy="40" r="3" fill="#ff8fb8" stroke="none" opacity=".7"/><circle cx="46" cy="40" r="3" fill="#ff8fb8" stroke="none" opacity=".7"/>',
