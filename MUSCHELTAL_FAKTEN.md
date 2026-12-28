@@ -1756,7 +1756,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 ## Story-Bild „In 3 Schritten bist du in Muschel-Tal dabei“ (27.12.2026)
 `videos/muscheltal-story-3-schritte` (3D-Szenen `szenen_y1_y3.py`, zeitlos wiederverwendbar): 1 Folgen (TikTok oder Instagram) · 2 Am nächsten Morgen steht die Hütte · 3 muscheltal.de öffnen, Namen eingeben, PIN ausdenken. Entspricht dem Startfenster der Homepage (geprüft am 27.12.).
 
-## Video Tag 8 (28.12.2026, in Arbeit): Auslosung der Ämter
+## Video Tag 8 (28.12.2026, fertig): Auslosung der Ämter
 Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28.12. da waren (Liste von Alex, `videos/muscheltal-tag8-3d/auslosung.json`): **Bürgermeister-Amt @sofie9668** (Kokos-Küste), **Palast-Leitung @lucia.krschbr** (Haupt-Insel). Auf der Homepage erst eintragen, wenn Alex es sagt (Video verrät die Namen zuerst).
 
 - **27.12. Login-Bonus über 14 Tage (gilt statt 7):** Woche 1: 3 · 5 · 8 · 12 · 17 · 23 · 32, Woche 2: 8 · 10 · 12 · 14 · 16 · 20 · 40 (zusammen 220), danach wieder Tag 1 (`SERIE` in muscheln.mjs und vorlage.html gleich halten). Im Fenster zeigt `meilBox` den nächsten Erfolg für Tage am Stück (7/14/30/100/365, echte Tage aus `serie.lauf`, nicht der Bonus-Tag). **Regel (Alex):** Im Fenster immer nur 7 Tage zeigen (`serWo`), Tag 8 bis 14 erst nach den ersten 7 Login-Tagen. Neuer Erfolg „Zwei-Wochen-Muschel“ (`TAG14`, 10 Taler), wird beim nächsten Login nachgeholt.
