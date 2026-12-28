@@ -1885,3 +1885,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. Cappy „Was ist neu“:** Wer auch das vorige Update verpasst hat, sieht je 2 Punkte aus den letzten beiden Updates (`cpWasNeu`), alle anderen die 4 neuesten. Der Antworttext „Was ist neu im Update?“ in cappy.json (nur Reserve, der Chat zeigt die Liste aus `CPNEU`) muss bei jedem Update mit angepasst werden.
 - **28.12.: emi_clpp** zieht ein, von Alex gemeldet.
 - **28.12.:** Taler-Karte auf der Startseite ist genau so breit wie der Erkunden-Knopf darüber.
+- **28.12. Taler-Karte (Alex):** zwei gleich große Knöpfe: „Shoppen“ (direkt zum Shop) und „Verdienen“ (`verdPop`: nur Offenes mit Betrag, höchstens 6 Zeilen; ist der Login-Bonus offen, steht dort „Abholen“). Neue Taler-Quellen dort ergänzen.
