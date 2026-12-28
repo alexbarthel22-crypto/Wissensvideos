@@ -1831,3 +1831,7 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. Anrede:** Hat man im Profil ein Geschlecht gewählt, passen sich Titel, Erfolge und Berufe an (`anrede.js`: `ANR(text,'f'|'m'|'d')`, divers = „Schatzjäger:in“). Ohne eigene Wahl bleibt alles wie vorher. Karte: `anrede()` stellt die eigenen Namen um, `erfN(k,p)`/`berufT(p)` für andere Bewohner; Erfolge- und Berufe-Seite holen `?fg=1`. Neue Personenwörter in der Liste `M` in anrede.js ergänzen.
 - **28.12.: mokis.brown.sec** zieht ein, von Alex gemeldet.
 - **28.12. Fehler behoben (nach dem Update):** Die Box „Deine Serie“ war beim Öffnen über den Login-Bonus rund 2,6 Sekunden verschoben. Ursache: Das Aufleuchten nutzte `mkglow`, das ist aber die Klasse für kleine Knöpfe (inline-flex, nowrap). Jetzt eigene Klasse `serleucht`. Neue Leucht-Effekte immer mit eigenem Klassennamen.
+- **28.12.: bluemchen.07** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **28.12.: 034_benni** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **28.12.: m.mentense2015** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **28.12.: maur.ice1895** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
