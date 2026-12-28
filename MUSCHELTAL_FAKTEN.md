@@ -1835,3 +1835,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12.: 034_benni** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **28.12.: m.mentense2015** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **28.12.: maur.ice1895** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **28.12. Ideen-Tafel Palm Court:** Idee von @ilvana.esn45, Tafel vorn rechts am Zaun (`IDEEP`, `ideen` in insel.json), gegenüber vom Job-Schild.

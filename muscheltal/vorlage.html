@@ -11963,7 +11963,7 @@ function jobNacht(c,nl){if(cam.z*S<5||GROWK!=null)return;for(const j of jobListe
 function jobFront(c,x,y,tn){if(S*cam.z<=6)return;const f=y+4.4;for(const j of jobListe()){if(Math.abs(x-j.x)>9*j.s||f>=j.y||f<j.y-13*j.s||!j.da())continue;tintDraw(c,tn,j.x-7*j.s,j.y-13.6*j.s,j.x+7*j.s,j.y+1.4*j.s,o=>jobMal(o,j));}}
 function jobAt(wx,wy){if(cam.z*S<5)return null;const m=Math.max(0,(22/cam.z-6)/2);for(const j of jobListe())if(j.da()&&Math.abs(wx-j.x)<6.4*j.s+m&&wy>j.y-13*j.s-m&&wy<j.y+1.5+m)return j;return null;}
 /* 💡 26.12.: Ideen-Tafeln – kleine Holztafel vor Gebäuden, die sich jemand gewünscht hat (insel.json „ideen“); Tippen erklärt es und lädt ein, selbst Ideen zu kommentieren. Neue Gebäude aus Wünschen: dort eintragen + Platz in IDEEP */
-const IDEEP={'Werkstatt':[-28.2,-4.4],'Bizeps-Bucht':[18,41.6],'Porto Pizza':[22,17.2],'Kiosk Kunterbunt':[-29.5,17.2],'Boba Beach':[10,17.2],'Meerkauf':[-24.4,12.6],'Ocean Nails':[-15,25.4]};
+const IDEEP={'Werkstatt':[-28.2,-4.4],'Bizeps-Bucht':[18,41.6],'Porto Pizza':[22,17.2],'Kiosk Kunterbunt':[-29.5,17.2],'Boba Beach':[10,17.2],'Meerkauf':[-24.4,12.6],'Ocean Nails':[-15,25.4],'Palm Court':[22,31]};
 const ideeNamen=j=>j.who.map(n=>'@'+n.replace(/^@/,''));
 /* 27.12. (Alex): Namensschild unter den Füßen eines Gastes darf nie auf einem Job-Schild oder einer Ideen-Tafel liegen – sonst sieht es aus, als stünde dort jemand */
 function tafelDa(x,ly){for(const L of[jobListe(),ideeListe()])for(const j of L)if(Math.abs(x-j.x)<6*j.s+8.5&&ly+3.2>j.y-13*j.s&&ly<j.y+1.5&&j.da())return true;return false;}
