@@ -827,7 +827,7 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
             recht_s = name in ("agb.html", "datenschutz.html", "impressum.html")  # Rechtstexte behalten ihre volle Überschrift auf der Seite
             ti = {"AGB und Widerrufsbelehrung": "📜 AGB", "🏗️ Aktuelle Bauprojekte": "🏗️ Bauprojekte", "Datenschutzerklärung": "🔐 Datenschutz", "Impressum": "🐚 Impressum"}.get(ti, ti)
             em, tx = ti.split(" ", 1)
-            t = t.replace('<header class="top">', '<header class="top' + ("" if recht_s else " obt") + '">', 1).replace('<a href="./">← Zur Karte</a>', '<a href="./" aria-label="Zur Karte">← <em>Zur Karte</em></a>', 1)
+            t = t.replace('<header class="top">', '<header class="top' + ("" if recht_s else " obt") + '">', 1).replace('<a href="./">← Zur Karte</a>', '<a href="./" aria-label="Weiter erkunden">← <em>Erkunden</em></a>', 1)
             t = t.replace("</header>", '</header><div id="oleiste" aria-hidden="true"><span><i>' + em + "</i><b>" + tx + '</b></span></div><a id="ocappy" href="./?aktion=cappy" aria-label="Cappy fragen: Hilfe zum Spiel"><i>' + cappy + '</i></a>', 1)
             t = t.replace("</head>", OLEISTE_CSS + "</head>", 1)
             t = t.replace("</body>", OLEISTE_JS + "</body>", 1)
