@@ -1371,14 +1371,14 @@ const antwort = async (req) => {
       // 1.12.: Die allerersten Aufgaben nach dem Verknüpfen enthalten immer „Minispiel im Golden Pearl“
       if (!alt && q.length >= 2 && !q.includes("gpspiel") && !(await liste(store, "q/" + nm + "/")).length) q[1] = "gpspiel";
       if (q.includes("hof") && q !== alt) { const hk = "x/hofq/" + nm, l = await store.get(hk);// 🏆 „Wall of Fame ansehen“: höchstens 1× in 7 Tagen
-        if (l && Date.parse(heute) - Date.parse(l) < 7 * 864e5) { const e2 = ["pass", "anleger", "teilen"].find(x => !q.includes(x)); q = q.map(x => x === "hof" ? e2 : x); } else await store.set(hk, heute); }
+        if (l && Date.parse(heute) - Date.parse(l) < 7 * 864e5) { const e2 = ["pass", "anleger"].find(x => !q.includes(x)); q = q.map(x => x === "hof" ? e2 : x); } else await store.set(hk, heute); }
       if (q.length) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
     // 22.12.: Aufgaben für unbesetzte Ämter (Bürgermeister/in, Palast-Leitung) durch andere ersetzen, solange sie noch offen sind
     const leer = ["bm", "beet", "palast"].filter(k => Array.isArray(d.leer) && d.leer.includes(k));
     if (q.some(x => leer.includes(x))) {
       const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
-      const neu = (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => String(x).slice(0, 80)).concat("pass", "teilen", "anleger").filter(x => !leer.includes(x) && !q.includes(x));
+      const neu = (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => String(x).slice(0, 80)).concat("pass", "anleger", "shop_meer").filter(x => !leer.includes(x) && !q.includes(x));
       q = q.map((x, k) => leer.includes(x) && !fertig.includes(k) && neu.length ? neu.shift() : x);
       await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
