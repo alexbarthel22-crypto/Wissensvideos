@@ -1,0 +1,64 @@
+// 🔎 Vermissten-Brett am Muschelpalast (28.12.2026, Alex): 10 verknüpfte Bewohner, die am längsten nicht da waren.
+// Eine Anzeige bleibt, bis die Person wieder spielt; erst dann rückt jemand nach. Niemand steht gleichzeitig hier und in der Video-Liste der Statistik.
+// "x/vermisst" = [{n: Name, l: letzter Tag, t: seit wann am Brett}] · "x/verman/<vermisst>/<Helfer>" = Zeitpunkt der Annahme
+// "x/vermda/<vermisst>" = {t, H: [Helfer], von?} (Fenster für den Rückkehrer) · "x/vermneu/<Helfer>/<vermisst>" (Fenster für den Helfer) · "x/vermalt/<Name>" = letzte Rückkehr
+export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 25, PAUSE = 30 * 864e5;
+const js = (s, d = null) => { try { return JSON.parse(s) ?? d; } catch (e) { return d; } };
+const alle = async (st, prefix) => { const out = []; let cursor; do { const r = await st.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor); return out; };
+export const brett = async st => js(await st.get("x/vermisst"), []) || [];
+export const helfer = async (st, n) => (await Promise.all((await alle(st, "x/verman/" + n + "/")).map(async k => [k.split("/")[3], Number(await st.get(k)) || 0]))).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+/* Auswahl: am längsten weg zuerst; tabu = Video-Liste der Statistik */
+export function nachruecken(B, P, heute, tabu, darf) {
+  const ab = new Date(Date.parse(heute + "T12:00:00Z") - MIN_TAGE * 864e5).toISOString().slice(0, 10), da = new Set(B.map(x => x.n));
+  const neu = P.map(p => ({ n: p.name.slice(1), l: p.letzter })).filter(x => x.l && x.l <= ab && !da.has(x.n) && !tabu.has(x.n) && darf(x.n)).sort((a, b) => a.l < b.l ? -1 : a.l > b.l ? 1 : a.n < b.n ? -1 : 1);
+  return B.concat(neu.slice(0, Math.max(0, BRETT - B.length)).map(x => ({ ...x, t: Date.now() })));
+}
+/* Belohnung für beide, Erfolg „Finderlohn“ für den Helfer (erf = Erfolgs-Speicher) */
+export async function belohnen(st, erf, n, von) {
+  const t = Date.now();
+  await st.set("b/" + von + "/vermisst/" + n + "-" + t + "/" + LOHN, String(t));
+  await st.set("b/" + n + "/vermisst/" + von + "-" + t + "/" + LOHN, String(t));
+  await st.set("x/vermneu/" + von + "/" + n, String(t));
+  const pre = "e/" + von + "/FINDER/";
+  if (!(await erf.list({ prefix: pre })).blobs.length) { await erf.set(pre + t, "1"); await st.set("b/" + von + "/erf/FINDER/5", String(t)); await st.set("x/erfmeld/" + von + "/FINDER", "1"); }
+}
+/* Die vermisste Person spielt wieder: Anzeige weg. Ein Helfer → Belohnung sofort, mehrere → sie sagt selbst, wer es war (sonst nach 3 Tagen der erste) */
+export async function rueckkehr(st, erf, n, darf = () => true) {
+  const B = await brett(st); if (!B.some(x => x.n === n)) return false;
+  await st.set("x/vermisst", JSON.stringify(B.filter(x => x.n !== n)));
+  const H = (await helfer(st, n)).filter(h => h !== n && darf(h));
+  await Promise.all((await alle(st, "x/verman/" + n + "/")).map(k => st.delete(k)));
+  await st.set("x/vermalt/" + n, String(Date.now()));
+  if (!H.length) return true;
+  if (H.length === 1) await belohnen(st, erf, n, H[0]);
+  await st.set("x/vermda/" + n, JSON.stringify({ t: Date.now(), H, ...(H.length === 1 ? { von: H[0] } : {}) }));
+  return true;
+}
+/* Fenster beim Rückkehrer: gesehen (nur ein Helfer) oder gewählt (mehrere) */
+export async function gewaehlt(st, erf, n, von) {
+  const k = "x/vermda/" + n, d = js(await st.get(k)); if (!d) return null;
+  if (!d.von) { if (!d.H.includes(von)) return null; await st.delete(k); await belohnen(st, erf, n, von); return von; }
+  await st.delete(k); return d.von;
+}
+export async function annehmen(st, nm, n) {
+  const B = await brett(st); if (n === nm || !B.some(x => x.n === n) || B.some(x => x.n === nm)) return { ok: false, grund: "weg" };
+  const M = await meine(st, nm, B); if (M.includes(n)) return { ok: true, mein: M };
+  if (M.length >= MAX_OFFEN) return { ok: false, grund: "voll", mein: M };
+  await st.set("x/verman/" + n + "/" + nm, String(Date.now())); return { ok: true, mein: M.concat(n) };
+}
+export async function abgeben(st, nm, n) { await st.delete("x/verman/" + n + "/" + nm); return { ok: true, mein: await meine(st, nm) }; }
+export async function meine(st, nm, B) { B = B || await brett(st); return (await Promise.all(B.map(async x => (await st.get("x/verman/" + x.n + "/" + nm)) ? x.n : null))).filter(Boolean); }
+/* Brett auffüllen und aufräumen (aus stat.mjs, dort liegt „zuletzt da“ aller Bewohner). holeP lädt die Spielerliste nur, wenn etwas fehlt */
+export async function auffuellen(st, erf, holeP, heute, tabu, darf) {
+  for (const k of await alle(st, "x/vermda/")) { const d = js(await st.get(k)); if (d && !d.von && Date.now() - d.t > 3 * 864e5) await gewaehlt(st, erf, k.slice(9), d.H[0]); }
+  let B = await brett(st); const alt = JSON.stringify(B); B = B.filter(x => darf(x.n));
+  if (B.length < BRETT) {
+    const P = await holeP(), M = new Map(P.map(p => [p.name.slice(1), p.letzter]));
+    for (const x of B) if ((M.get(x.n) || "") > x.l) await rueckkehr(st, erf, x.n, darf);
+    B = B.filter(x => !((M.get(x.n) || "") > x.l));
+    const frisch = new Set(); await Promise.all((await alle(st, "x/vermalt/")).map(async k => { if (Date.now() - Number(await st.get(k)) < PAUSE) frisch.add(k.slice(10)); }));
+    B = nachruecken(B, P, heute, tabu, n => darf(n) && !frisch.has(n));
+  }
+  if (JSON.stringify(B) !== alt) await st.set("x/vermisst", JSON.stringify(B));
+  return B;
+}

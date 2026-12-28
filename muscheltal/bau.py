@@ -1252,6 +1252,7 @@ def baue(rows, out):
     with open(os.path.join(lib, "bewohner.mjs"), "w", encoding="utf-8") as f:
         _bew = {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}
         f.write("// automatisch aus daten/einwohner.csv erzeugt (bau.py) – nicht von Hand ändern\nexport const BEWOHNER = new Set(" + json.dumps(sorted({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}), ensure_ascii=False) + ");\n"
+                + "export const VERMISST_NIE = " + json.dumps(sorted(x.lower() for x in insel.get("vermisst_nie", []))) + ";\n"  # 🔎 möchten nicht ans Vermissten-Brett
                 + "export const INSTA = " + json.dumps(sorted(n for n in insta_daten()["follower"] if n not in insta_daten()["gleich"] and n in _bew), ensure_ascii=False) + ";\n"  # 📸 über Instagram eingezogen (Suche auf der Statistik-Seite)
                 + "export const NACHBARN = new Set(" + json.dumps(sorted({str(n).lower().lstrip("@") for g in (insel.get("nachbarn") or []) for n in g}), ensure_ascii=False) + ");\n"
                 + "export const NACHBAR_GRUPPEN = " + json.dumps([[str(n).lower().lstrip("@") for n in g] for g in (insel.get("nachbarn") or [])], ensure_ascii=False) + ";\n"  # 👯 Freundschafts-Serie  # Erfolg „Nachbar“ erst, wenn alle aus der Gruppe eingezogen sind

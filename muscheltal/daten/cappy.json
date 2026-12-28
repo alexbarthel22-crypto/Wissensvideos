@@ -8648,6 +8648,38 @@
 "a": "Genau dort, wo du aufgehört hast! 👣 Deine Figur wartet da und winkt dir zu. Tipp sie an oder drück auf „Weiter erkunden“, dann gehts sofort weiter."
 },
 {
+"f": "Was ist das Vermissten-Brett?",
+"k": "vermisst vermissten brett anzeige anzeigen vermisstenanzeige board suchen tafel palast finderlohn erfolg zurückholen lange nicht da",
+"a": "Am Vermissten-Brett vor dem Muschelpalast hängen 10 Bewohner, die am längsten nicht mehr da waren. 🔎 Nimm eine Anzeige an und hol die Person zurück. Spielt sie wieder, bekommt ihr beide 25 Muschel-Taler und du den Erfolg „Finderlohn“.",
+"z": [
+"verm"
+]
+},
+{
+"f": "Wie hole ich jemanden zurück ins Muschel-Tal?",
+"k": "jemanden zurückholen vermisste person anzeige annehmen freund spielt nicht mehr inaktiv tipps anschreiben",
+"a": "Nimm zuerst die Anzeige am Vermissten-Brett an. Dann schreib der Person kurz und nett, folge ihr oder frag sie persönlich, wenn ihr euch kennt. Einmal fragen reicht! 🤍 Loggt sie sich ein, kommt die Belohnung automatisch.",
+"z": [
+"verm"
+]
+},
+{
+"f": "Wie viele Anzeigen kann ich annehmen?",
+"k": "wie viele anzeigen gleichzeitig vermisst annehmen abgeben mehrere drei",
+"a": "Bis zu 3 gleichzeitig. Eine Anzeige, die du nicht mehr möchtest, kannst du jederzeit wieder abgeben.",
+"z": [
+"verm"
+]
+},
+{
+"f": "Wie komme ich vom Vermissten-Brett weg?",
+"k": "ich hänge am vermissten brett mein name steht vermisst entfernen löschen weg nicht mehr stehen",
+"a": "Ganz einfach: Sobald du dich mit deinem Namen einloggst, verschwindet deine Anzeige. Möchtest du dort gar nicht stehen, schreib @muscheltal kurz eine Nachricht. 🤍",
+"z": [
+"tt"
+]
+},
+{
 "f": "Wie bewege ich mich?",
 "k": "bewegen bewege laufen steuern figur gehen kann nicht",
 "a": "„Weiter erkunden“ (beim ersten Mal „Jetzt die Welt erkunden“) antippen und den Finger dahin halten, wo du hinwillst. Loslassen = stehen bleiben. 🚶",

@@ -4,11 +4,12 @@
 // Betreiber: GET mit Passwort (eigenes Passwort, nur als SHA-256-Hash hier) → Auswertung + Übersicht der
 // beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
 import { CPFRAGEN } from "../lib/cappyfragen.mjs";
+import { auffuellen, brett, helfer, BRETT } from "../lib/vermisst.mjs";
 import { getStore } from "@netlify/blobs";
 import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
 import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
-import { EINGELADEN_VON, BEWOHNER, INSTA } from "../lib/bewohner.mjs";
+import { EINGELADEN_VON, BEWOHNER, INSTA, VERMISST_NIE } from "../lib/bewohner.mjs";
 import { START, FEST, HEBEL, massText, lesen, hebel, reich, wirkung } from "../lib/hebel.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
@@ -339,13 +340,24 @@ export function videoWahl(P, stich, frueher, darf = () => true) {
 }
 async function videoListe(store) {
   const n = Date.now(), stich = stunde(n) >= 21 ? tag(n) : tag(Date.parse(tag(n) + "T12:00:00Z") - 864e5), minus = (d, k) => new Date(Date.parse(d + "T12:00:00Z") - k * 864e5).toISOString().slice(0, 10);
-  const [P, K] = await Promise.all([spieler(), liste(store, "vl/")]); let L = js(await store.get("vl/" + stich));
+  const [P, K, VB] = await Promise.all([spieler(), liste(store, "vl/"), brett(getStore({ name: "muscheln", consistency: "strong" }))]), amBrett = new Set(VB.map(x => x.n)); let L = js(await store.get("vl/" + stich));
   if (!L || !L.length) {
     const F = new Map(); for (const k of K.sort()) { const d = k.slice(3); if (d < minus(stich, 60)) { await store.delete(k); continue; } if (d >= minus(stich, 14) && d < stich) for (const [w] of js(await store.get(k)) || []) F.set(w, d); }
-    L = videoWahl(P, stich, F, w => BEWOHNER.has(w) && !["test.muschel", "echter.alex", "alex.erklaert", "muscheltal"].includes(w)); if (L.length) await store.set("vl/" + stich, JSON.stringify(L));
+    L = videoWahl(P, stich, F, w => BEWOHNER.has(w) && !amBrett.has(w)/* 🔎 nie gleichzeitig am Vermissten-Brett */ && !["test.muschel", "echter.alex", "alex.erklaert", "muscheltal"].includes(w)); if (L.length) await store.set("vl/" + stich, JSON.stringify(L));
   }
   const M = new Map(P.map(p => [p.name, p])), h = tag(n);
   return { stand: stich, liste: L.filter(([w]) => BEWOHNER.has(w.slice(1))).map(([w, l]) => { const z = (M.get(w) || {}).letzter || l; return { name: w, tage: Math.round((Date.parse(h + "T12:00:00Z") - Date.parse(l + "T12:00:00Z")) / 864e5), zurueck: z > l ? 1 : 0 }; }) };
+}
+/* 🔎 28.12. (Alex): Vermissten-Brett am Muschelpalast (öffentlich: nur Name, Plattform und wie viele schon helfen). Zuerst steht die Video-Liste fest, dann füllt sich das Brett ohne diese Namen */
+let VBC = { t: 0, v: null };
+async function vermisstBrett(store) {
+  if (VBC.v && Date.now() - VBC.t < 30000) return VBC.v;
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" }), IG = new Set(INSTA.map(x => String(x).toLowerCase()));
+  const darfB = n => BEWOHNER.has(n) && !VERMISST_NIE.includes(n) && !["test.muschel", "echter.alex", "alex.erklaert", "muscheltal"].includes(n);
+  const V = await videoListe(store), tabu = new Set(V.liste.map(x => x.name.slice(1)));
+  const B = await auffuellen(st, es, spieler, tag(Date.now()), tabu, darfB);
+  const L = await Promise.all(B.slice(0, BRETT).map(async x => ({ n: x.n, ...(IG.has(x.n) ? { ig: 1 } : {}), h: (await helfer(st, x.n)).length })));
+  VBC = { t: Date.now(), v: { ok: true, brett: L } }; return VBC.v;
 }
 export default async (req) => {
   const store = getStore({ name: "statistik", consistency: "strong" });
@@ -406,6 +418,7 @@ export default async (req) => {
     const s = sauber(d); await store.set("s/" + tag(s.t0 || Date.now()) + "/" + sid, JSON.stringify(s));
     return json({ ok: true });
   }
+  if (new URL(req.url).searchParams.get("brett")) return new Response(JSON.stringify(await vermisstBrett(store)), { headers: { "content-type": "application/json", "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, s-maxage=60" } });
   // Auswertung nur mit Passwort
   if ((await sha(req.headers.get("x-pw") || "")) !== PW_HASH && (req.headers.get("x-tok") || "") !== (await sha(PW_HASH + ":merken"))) return json({ fehler: "Passwort" }, 403);// 10.12.: gemerkter Schlüssel (angemeldet bleiben)
   // Einmalig (18.11.): Testkäufe aus der Statistik entfernen – Kauf-Schritte (Haken, zur Bezahlung, bezahlt/abgebrochen, Fehler)
