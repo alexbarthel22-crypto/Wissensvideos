@@ -1855,3 +1855,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12.: david.eduard24** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **28.12.: diese.miasophie** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
 - **28.12.: mila.wueee** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **28.12. Glühbirnen-Fenster:** An der Hütte steht „Hier wohnt ein kluger Kopf“ mit Knopf „Dorthin navigieren“ zum Gebäude; zählt nicht als entdeckte Ideen-Tafel (Ideen-Scout). Alle Ideen-Fenster passen ohne Scrollen (`pgPass`).
