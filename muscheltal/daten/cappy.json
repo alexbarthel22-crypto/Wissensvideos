@@ -1720,7 +1720,7 @@
 {
 "f": "Was ist der Glückskeks?",
 "k": "glückskeks keks spruch öffnen wo inventar neujahr",
-"a": "Ein kleiner Neujahrsgruß! 🥠 Du bekommst ihn mit einem Geheimcode aus den Videos von @muscheltal. Danach liegt er in deinem Inventar, drin steckt einer von 100 Sprüchen.",
+"a": "Ein kleiner Neujahrsgruß! 🥠 Du bekommst ihn mit einem Geheimcode aus den Videos von @muscheltal. Danach liegt er in deinem Inventar, drin steckt dein Spruch fürs neue Jahr. Teilst du ihn in deiner Story, gibts einmal 5 Taler dazu.",
 "z": [
 "inv",
 "konto"
@@ -1737,7 +1737,7 @@
 {
 "f": "Wann gibt es Feuerwerk?",
 "k": "feuerwerk silvester raketen wann party böller neujahr",
-"a": "Ja, das gibts! 🎆 Vom 30. Dezember, 18 Uhr, bis 1. Januar, 22 Uhr steigen auf allen Inseln ab und zu Muschel-Raketen auf. Die Hütten sind dann auch für die Party geschmückt.",
+"a": "Ja, das gibts! 🎆 Vom 30. Dezember, 18 Uhr, bis 1. Januar, 22 Uhr steigen auf allen Inseln etwa jede Minute Muschel-Raketen auf. Die Hütten sind dann auch für die Party geschmückt.",
 "z": [
 "event"
 ]

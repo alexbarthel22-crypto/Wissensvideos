@@ -1,101 +1,101 @@
-// 🥠 28.12. (Alex): 100 Sprüche für den Glückskeks (Code MUSCHELTAL2027). Handgeschrieben; die Reihenfolge nicht ändern, gespeichert wird nur die Nummer. Neue Sprüche hinten anhängen.
-export const KEKSE = `Dieses Jahr findest du etwas, das du gar nicht gesucht hast.
-Heute ist ein guter Tag für den ersten Schritt.
-Wer lacht, hat schon gewonnen.
-Eine alte Freundschaft meldet sich bald wieder.
-Deine beste Idee kommt dir unter der Dusche.
-Mut fühlt sich am Anfang wie Bauchkribbeln an.
-Bald sagt dir jemand etwas richtig Nettes.
-Kleine Schritte sind auch Schritte.
-Du bist für jemanden der Lieblingsmensch.
-2027 wird dein Jahr. Der Keks hat gesprochen.
-Ein Snack löst nicht alles, aber vieles.
-Das Glück mag Leute, die anderen helfen.
-Vertrau deinem Bauchgefühl, es übt schon lange.
-Der nächste Sonnenuntergang gehört dir.
-Wer fragt, findet den Weg schneller.
-Jemand denkt gerade an dich.
-Ein Fehler ist nur ein Umweg mit Aussicht.
-Du kannst mehr, als du gerade glaubst.
-Gute Nachrichten sind schon unterwegs.
-Tanz ruhig, auch wenn keine Musik läuft.
-Deine Geduld zahlt sich bald aus.
-Manchmal ist Ausruhen das Mutigste.
-Ein neues Hobby wartet schon auf dich.
-Lächle jemanden an, es kommt zurück.
-Du musst nicht perfekt sein, nur du.
-Heute darfst du stolz auf dich sein.
-Große Wellen fangen klein an.
-In dir steckt ein kleiner Seeheld.
-Das Meer hat Zeit. Du auch.
-Eine Überraschung kommt, wenn du nicht hinschaust.
-Dein Lachen steckt andere an.
-Wer teilt, hat am Ende mehr Spaß.
-Bald erzählst du eine richtig gute Geschichte.
-Bleib neugierig, das steht dir gut.
-Heute klappt etwas auf Anhieb.
-Jeder Profi war mal Anfänger.
-Trink ein Glas Wasser. Der Keks sorgt sich.
-Ein Kompliment von dir rettet jemandem den Tag.
-Du findest bald etwas Verlorenes wieder.
-Nach Regen kommt Regenbogen.
-Dein Mut ist größer als deine Ausreden.
-Eine Reise beginnt mit einer Tasche Snacks.
-Wer schläft, sammelt Kraft für Abenteuer.
-Sag öfter Ja zu Dingen, die dir Freude machen.
-Und sag Nein, wenn es sich falsch anfühlt.
-Du wirst bald gebraucht, und zwar genau du.
-Ein Lied macht deinen Tag heute besser.
-Das Beste an dir kann man nicht kaufen.
-Eine ehrliche Antwort bringt dich weiter.
-Morgen fällt dir etwas leichter als heute.
-Dein Zimmer verrät: Du hast viele Talente.
-Glück ist, wenn das WLAN hält.
-Jemand bewundert dich heimlich.
-Mach heute etwas zum ersten Mal.
-Freunde sind Familie, die man sich aussucht.
-Ein Spaziergang bringt dich auf neue Gedanken.
-Du darfst deine Meinung ändern.
-Der Keks sieht Konfetti in deiner Zukunft.
-Was du übst, wird leicht.
-Lass dir Zeit. Muscheln wachsen auch langsam.
-Perlen entstehen, weil eine Muschel nicht aufgibt.
-Heute ist Schokolade eine gute Entscheidung.
-Eine Umarmung ist oft die beste Antwort.
-Du bist weiter, als du vor einem Jahr warst.
-Wer staunen kann, langweilt sich nie.
-Ein kleiner Zettel macht jemandem große Freude.
-Deine Zukunft hat gute Laune.
-Leg das Handy weg. Nein, erst den Keks fertig lesen.
-Aufgeben kann man morgen. Und morgen gilt das wieder.
-Bald triffst du jemanden mit deinem Humor.
-Dein nächster Plan geht auf.
-Wer zuhört, erfährt die besten Geheimnisse.
-Auch ein stiller Tag ist ein guter Tag.
-Du bist ein Hauptgewinn auf zwei Beinen.
-Trau dich, die erste Nachricht zu schreiben.
-Das Glück klopft leise. Hör gut hin.
-Eine Capybara würde sich neben dich setzen.
-Ordnung ist gut, Chaos hat die besseren Geschichten.
-Heute zählt nur, dass du es versuchst.
-Deine Stärke zeigt sich, wenn es wackelt.
-Jemand freut sich schon auf dich.
-Ein guter Tag beginnt mit einem guten Frühstück.
-Du hast heute mehr Glück als ein Kleeblatt.
-Schau nach oben, der Himmel gibt sich Mühe.
-Was dich besonders macht, ist kein Fehler.
-Das nächste Foto von dir wird richtig gut.
-Sei nett zu dir. Du wohnst da.
-Ein altes Lied bringt dir eine schöne Erinnerung.
-Träume groß, der Keks passt auf.
-Heute darfst du zweimal nachnehmen.
-Du lernst bald etwas, das dich begeistert.
-Gemeinsam ist man weniger müde.
-Deine Hilfe kommt genau zur richtigen Zeit.
-Nicht jeder Tag glänzt, aber dieser funkelt.
-Ein Wunsch von dir hat schon Rückenwind.
-Danke sagen macht zwei Menschen froh.
-Du bringst andere zum Strahlen.
-Heute Abend schläfst du besonders gut.
-Dieses Jahr wird leichter, als du denkst.
-Du hast den besten Keks erwischt. Pssst!`.split("\n");
+// 🥠 28.12. (Alex): 100 Sprüche für den Glückskeks, im Stil echter Glückskekse. Handgeschrieben; Reihenfolge nicht ändern, gespeichert wird nur die Nummer. Neue hinten anhängen.
+export const KEKSE = `Geduld ist der Schlüssel zu vielen Türen.
+Ein Lächeln öffnet jedes Herz.
+Das Glück kommt zu denen, die es nicht erzwingen.
+Eine lange Reise beginnt mit dem ersten Schritt.
+Bald erreicht dich eine gute Nachricht.
+Wer Gutes tut, dem begegnet Gutes.
+Ein alter Freund wird sich bei dir melden.
+In der Ruhe liegt die Kraft.
+Ein lang gehegter Wunsch geht in Erfüllung.
+Vertraue deinem Herzen, es kennt den Weg.
+Der Mutige wird belohnt.
+Dir steht eine schöne Überraschung bevor.
+Wer den Regenbogen sehen will, muss den Regen mögen.
+Kleine Taten bewirken große Dinge.
+Dein Fleiß wird bald Früchte tragen.
+Heute ist ein guter Tag, um Neues zu beginnen.
+Wahre Freundschaft ist kostbarer als Gold.
+Auf jeden Sturm folgt Sonnenschein.
+Eine neue Begegnung wird dein Leben bereichern.
+Wer sucht, der findet, oft an unerwarteter Stelle.
+Das Glück liegt in den kleinen Dingen.
+Deine Freundlichkeit kehrt zu dir zurück.
+Ein kluger Rat kommt aus unerwarteter Richtung.
+Was du heute säst, wirst du morgen ernten.
+Du wirst bald auf eine schöne Reise gehen.
+Wer teilt, wird reich beschenkt.
+Deine Träume zeigen dir die Richtung.
+Der richtige Moment kommt schneller, als du denkst.
+Hinter jeder Wolke wartet die Sonne.
+Zufriedenheit ist der größte Reichtum.
+Ein Neuanfang bringt dir Glück.
+Hab Mut, und die Welt kommt dir entgegen.
+Bald wird sich eine Tür für dich öffnen.
+Wer langsam geht, kommt weit.
+Ein freundliches Wort wärmt drei Winter lang.
+Dein nächstes Vorhaben steht unter einem guten Stern.
+Höre auf deine innere Stimme.
+Das Leben schenkt dir bald einen besonderen Augenblick.
+Jeder Tag ist ein neuer Anfang.
+Aus einer kleinen Idee entsteht etwas Großes.
+Glück ist das Einzige, das sich verdoppelt, wenn man es teilt.
+Wer lacht, lebt leichter.
+Du wirst für deine Geduld belohnt.
+Die schönsten Wege findet man oft durch Umwege.
+Ein Geheimnis wird sich bald lüften.
+Deine Stärke liegt in deiner Gelassenheit.
+Wer nach den Sternen greift, verliert die Angst vor der Höhe.
+Eine helfende Hand ist näher, als du glaubst.
+Dir steht eine Zeit voller Freude bevor.
+Auch der höchste Berg wird Schritt für Schritt bestiegen.
+Ein guter Freund ist wie ein vierblättriges Kleeblatt.
+Deine Ausdauer führt dich ans Ziel.
+Lass los, was dich schwer macht.
+Das Beste kommt, wenn du nicht damit rechnest.
+Wer ehrlich ist, schläft ruhig.
+Ein Traum wird bald Wirklichkeit.
+Schenke Vertrauen, und du wirst Vertrauen ernten.
+Harmonie wird deinen Tag erfüllen.
+Aus Fehlern wachsen die besten Erfahrungen.
+Bald wirst du etwas Wertvolles entdecken.
+Der Klügere wählt den Frieden.
+Deine Arbeit wird Anerkennung finden.
+Wo ein Wille ist, ist auch ein Weg.
+Eine kleine Geste macht heute einen großen Unterschied.
+Das neue Jahr hält ein Geschenk für dich bereit.
+Wer zuhört, lernt mehr als der, der spricht.
+Folge deiner Neugier, sie führt dich zu Schätzen.
+Deine Familie ist dein größter Schatz.
+Ein stilles Wasser birgt oft die schönste Perle.
+Heute wird dir jemand eine Freude machen.
+Dankbarkeit macht aus wenig viel.
+Eine wichtige Entscheidung fällt dir bald leicht.
+Wer an sich glaubt, hat den halben Weg geschafft.
+Das Glück ist dir näher, als du denkst.
+Blicke nach vorn, dort wartet das Licht.
+Ein offenes Herz findet überall ein Zuhause.
+Deine Hoffnung ist berechtigt.
+Bald darfst du etwas feiern.
+Wer Frieden schenkt, findet Frieden.
+Jemand denkt gerade voller Zuneigung an dich.
+Der Wind dreht sich zu deinen Gunsten.
+Gute Freunde sind Sterne in der Nacht.
+Ein mutiges Wort verändert alles.
+Was zu dir gehört, findet zu dir.
+Neue Wege führen dich zu neuem Glück.
+Dein Lachen ist der Sonnenschein anderer Menschen.
+Wer sich Zeit nimmt, gewinnt Zeit.
+Ein Kapitel endet, ein schöneres beginnt.
+Du trägst alles in dir, was du brauchst.
+Bescheidenheit ist eine Zierde, die nie vergeht.
+Eine glückliche Wendung steht dir bevor.
+Wer Samen der Freude streut, erntet Freundschaft.
+Deine Mühe war nicht umsonst.
+Der heutige Tag bringt dir Klarheit.
+Ein Versprechen wird eingelöst.
+Tief in dir liegt die Antwort.
+Schon bald erfüllt dich etwas mit Stolz.
+Die Liebe findet immer einen Weg.
+Alles kommt zur rechten Zeit.
+Das Glück begleitet dich durch das ganze Jahr.`.split("\n");
