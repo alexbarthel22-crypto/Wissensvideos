@@ -1878,3 +1878,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. Geworbene neben ihren Werbern (Alex):** 4d3l1xx wohnt jetzt direkt neben luana.mus1c auf der Haupt-Insel, dafür ist nur niicoleee67 in eine frei gewordene Hütte umgezogen. Alle anderen geworbenen Paare wohnten schon zusammen.
 - **28.12. Kokos-Küste stabil:** `platz_fest` in insel.json hält die Hüttenplätze fest, vorher rutschten bei jedem Zuwachs Hütten weiter. Bei einem neuen Bauplatz dort den Wert auf den aktuellen Stand setzen.
 - **28.12. 300 Glückskeks-Sprüche (Alex):** `netlify/lib/keks.mjs` hat 300 Sprüche, die ersten 300 Öffnenden bekommen garantiert verschiedene (`keksNr`, Vergabe unter `x/keksnr/`), danach zufällig. Der Testspieler verbraucht keinen.
+- **28.12.: liaxx_1807** zieht ein, von Alex gemeldet.
