@@ -12070,7 +12070,7 @@ function linieIn0(x0,y0,x1,y1){const a=W/2/cam.z+2,b=H/2/cam.z+2;return x1>cam.x
 function vmFront(c,x,y,tn){const f=y+4.4;if(S*cam.z<=6||!vmDa()||Math.abs(x-VMP.x)>16||f>=VMP.y||f<VMP.y-23)return;tintDraw(c,tn,VMP.x-15,VMP.y-23.5,VMP.x+15,VMP.y+2,o=>vmMal(o));}
 const vmAt=(wx,wy)=>S*cam.z>=5&&vmDa()&&Math.abs(wx-VMP.x)<13.5&&wy>VMP.y-21&&wy<VMP.y+1;
 /* Füße (y+4,4) dürfen nicht im Brett stehen; dahinter und davor ist frei */const vmSperre=(x,y)=>Math.abs(x-VMP.x)<13.2&&Math.abs(y+4.4-VMP.y)<.9;
-/* Name passt immer in die Karte */const vmNm=n=>'<b style="'+(n.length>15?'font-size:10.5px;white-space:normal;overflow-wrap:anywhere':'font-size:'+Math.min(13,138/(n.length+1)).toFixed(1)+'px')+'">@'+esc(n).replace(/([_.])(?=.)/g,'$1<wbr>')+'</b>';
+/* Name passt immer in die Karte */const vmNm=n=>{const g=Math.min(13,(Math.min(innerWidth,390)-266)*1.02/(n.length+1));return'<b style="'+(g<9?'font-size:10.5px;white-space:normal;overflow-wrap:anywhere':'font-size:'+g.toFixed(1)+'px')+'">@'+esc(n).replace(/([_.])(?=.)/g,'$1<wbr>')+'</b>';};
 const vmBild=(n,g)=>'<img src="'+vmURL(byName.get('@'+n))+'" alt="" width="'+g+'" height="'+g+'">';
 /* Erfolg „Finderlohn“ in 5 Stufen */const VMST=[1,3,5,7,10],vmN=()=>VM.n||0;
 function vmStufen(){const n=vmN(),nx=VMST.find(z=>z>n),i=VMST.indexOf(nx);return'<div class="vms"><div class="vmsr">'+VMST.map((z,k)=>'<span class="'+(n>=z?'da':nx===z?'ja':'')+'">'+erfMed('FINDER'+(k+1))+'<b>'+z+'</b></span>').join('')+'</div><p>'+(nx?'Noch <b>'+(nx-n)+(nx-n===1?' Fall':' Fälle')+'</b> bis <b>„Finderlohn '+['I','II','III','IV','V'][i]+'“</b> (+'+ERFW['FINDER'+(i+1)]+'&nbsp;🐚)':'<b>Alle 5 Stufen geschafft!</b> 🏆')+'</p></div>';}
