@@ -2104,20 +2104,21 @@ const PCREK=150,PG={H:140,PY:126,SY:18,HB:8,DB:1.9,R:2.5,AUF:.68};
 const pgBY=g=>g.by-g.h*8,pgBR=g=>PG.R*(1+g.h*.42);
 const pgNY=g=>g.nuss.y+Math.sin(g.t*4)*.6;
 function pgTrifft(g,x,y){const l=PG.HB-PG.DB,dx=Math.max(0,Math.abs(g.bx-x)-l),dy=pgBY(g)-y;return dx*dx+dy*dy<=(PG.DB+pgBR(g))**2;}
-const pongNeu=(rng=Math.random)=>({rng,px:50,ziel:50,sx:50,f:null,bx:50,by:72,h:0,sp:0,leben:3,punkte:0,gew:0,sh:0,next:4,feuer:false,mued:0,warte:1.5,nuss:null,nt:5,fx:[],aus:false,t:0,vor:0});
-function pongFlug(g,x1,hoch){g.f={h0:g.h||.3,x0:g.bx,y0:g.by,x1,y1:hoch?PG.SY:PG.PY,hoch,T:Math.hypot(x1-g.bx,(hoch?PG.SY:PG.PY)-g.by)/g.sp,t:0,auf:false,re:.17+g.rng()*.12,w:(g.rng()+g.rng()-1)*(3+g.sp*.045)};}
+const pongNeu=(rng=Math.random)=>({rng,px:50,ziel:50,sx:50,f:null,bx:50,by:72,h:0,sp:0,leben:3,punkte:0,gew:0,sh:0,next:2+Math.floor(rng()*5),feuer:false,mued:0,warte:1.5,nuss:null,nt:5,fx:[],aus:false,t:0,vor:0});
+/* 28.12. (Alex): unberechenbar – jeder seiner Wege hat eine eigene Form (form), Schwächemomente kommen zufällig (auch ohne Schmetterball davor), seine Schläge sind mal kurz und langsam, mal schnell (tempo) */
+function pongFlug(g,x1,hoch,tempo=1){if(hoch){const m=g.rng()<(g.nachSm?.3:.13);g.nachSm=false;g.mued=m?1.4+g.rng()*1.4:0;g.form=.86+g.rng()*.36;}g.f={h0:g.h||.3,x0:g.bx,y0:g.by,x1,y1:hoch?PG.SY:PG.PY,hoch,T:Math.hypot(x1-g.bx,(hoch?PG.SY:PG.PY)-g.by)/(g.sp*tempo),t:0,auf:false,re:.1+g.rng()*.22,w:(g.rng()+g.rng()-1)*(3+g.sp*.045)};}
 function pongOrt(g){const f=g.f,u=f.t/f.T,e=u<1?u*1.16-.16*u*u:1+(u-1)*.84,a=PG.AUF;g.bx=f.x0+(f.x1-f.x0)*e;g.by=f.y0+(f.y1-f.y0)*e;const v=u/a,z=(u-a)/(1-a);g.h=u<a?f.h0*(1-v)+(g.feuer&&!f.hoch?1.5:3.6)*v*(1-v):Math.max(0,.3*z+1.5*z*(1-z)-(z>1?z-1:0));return u;}
 /* Ball genau bis zur ersten Berührung zurücksetzen (sinkt auch bei hohem Tempo nicht in den Schläger ein) */
 function pgKante(g,dt,x,y){const f=g.f,t1=f.t;let a=t1-dt,b=t1;f.t=a;pongOrt(g);if(!pgTrifft(g,x,y))for(let i=0;i<7;i++){const m=(a+b)/2;f.t=m;pongOrt(g);if(pgTrifft(g,x,y))b=m;else a=m;}f.t=b;pongOrt(g);}
 function pongSchritt(g,dt){if(g.aus)return;g.t+=dt;const H=PG.HB,kl=x=>Math.max(H,Math.min(100-H,x));g.px+=Math.max(-1100*dt,Math.min(1100*dt,kl(g.ziel)-g.px));g.mued=Math.max(0,g.mued-dt);
  if(g.warte>0){g.warte-=dt;g.sx+=(50-g.sx)*Math.min(1,dt*4);if(g.warte<=0){g.bx=g.sx;g.by=PG.SY;g.h=.3;g.sp=Math.min(84+g.gew*13,225);g.feuer=false;g.sh=0;pongFlug(g,25+g.rng()*50,false);}return;}
  const f=g.f;f.t+=dt;const u=pongOrt(g);if(!f.auf&&u>=PG.AUF&&u<1){f.auf=true;g.fx.push({x:g.bx,y:g.by,t:0,ring:1});}
- const vs=(f.hoch?66+Math.min(80,g.gew*8):34)*(g.mued>0?.5:1),z=f.hoch?(f.t>f.re?f.x1+f.w:g.sx):50;g.sx=kl(g.sx+Math.max(-vs*dt,Math.min(vs*dt,z-g.sx)));
+ const vs=(f.hoch?66+Math.min(80,g.gew*8):34)*(g.mued>0?.5:g.form||1),z=f.hoch?(f.t>f.re?f.x1+f.w:g.sx):50;g.sx=kl(g.sx+Math.max(-vs*dt,Math.min(vs*dt,z-g.sx)));
  if(!g.nuss){g.nt-=dt;if(g.nt<=0)g.nuss={x:15+g.rng()*70,y:48+g.rng()*46,t:9};}else{g.nuss.t-=dt;if(Math.hypot(g.bx-g.nuss.x,pgBY(g)-pgNY(g))<4.6+pgBR(g)/* auch die Kokosnuss nur bei echter Berührung */){g.punkte+=5;g.fx.push({x:g.nuss.x,y:g.nuss.y,t:0,s:'+5',n:1});g.nuss=null;g.nt=6+g.rng()*4;}else if(g.nuss.t<=0){g.nuss=null;g.nt=5;}}
  const py=PG.PY+2,sy=PG.SY-2;
  if(!f.hoch){if(u>.8&&pgBY(g)<=py&&pgTrifft(g,g.px,py)){pgKante(g,dt,g.px,py);g.kont=true;const r=Math.max(-1,Math.min(1,(g.bx-g.px)/(H+PG.R*.6)));if(g.feuer){g.sp/=1.3;g.feuer=false;}g.sp=Math.min(g.sp*1.075,300);g.punkte++;g.fx.push({x:g.bx,y:PG.PY-4,t:0,s:'+1'});g.vor=.16;pongFlug(g,Math.max(5,Math.min(95,g.bx+r*74)),true);}
   else if(g.by>PG.H+8){g.leben--;g.fx.push({x:Math.max(16,Math.min(84,g.bx)),y:PG.PY-14,t:0,s:g.leben?'Daneben!':'Aus!',f:1});if(g.leben<=0)g.aus=true;else g.warte=1.3;}}
- else{if(u>.8&&pgBY(g)>=sy&&pgTrifft(g,g.sx,sy)){pgKante(g,dt,g.sx,sy);g.kont=true;g.sh++;let zx=g.px>50?8+g.rng()*42:50+g.rng()*42;if(g.rng()<.28)zx=8+g.rng()*84;if(g.sh>=g.next){g.sh=0;g.next=3+Math.floor(g.rng()*3);g.feuer=true;g.mued=2.6;g.sp*=1.3;g.fx.push({x:Math.max(20,Math.min(80,g.sx)),y:PG.SY+16,t:0,s:'SMASH!',f:1});}pongFlug(g,zx,false);}
+ else{if(u>.8&&pgBY(g)>=sy&&pgTrifft(g,g.sx,sy)){pgKante(g,dt,g.sx,sy);g.kont=true;g.sh++;let zx=g.px>50?8+g.rng()*42:50+g.rng()*42;if(g.rng()<.28)zx=8+g.rng()*84;if(g.sh>=g.next){g.sh=0;g.next=1+Math.floor(g.rng()*7);g.feuer=true;g.nachSm=true;g.sp*=1.3;g.fx.push({x:Math.max(20,Math.min(80,g.sx)),y:PG.SY+16,t:0,s:'SMASH!',f:1});}pongFlug(g,zx,false,g.feuer?1:g.rng()<.16?.72:.9+g.rng()*.28);}
   else if(g.by<-6){g.punkte+=10;g.gew++;g.fx.push({x:Math.max(18,Math.min(82,g.bx)),y:PG.SY+18,t:0,s:'+10',n:1,g:1});g.warte=1.3;}}
  g.vor=Math.max(0,g.vor-dt);}
 /* Punktetafel: die 5 besten Punktzahlen aller Zeiten, Señor Smash steht mit seinem Rekord mit drauf */
