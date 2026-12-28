@@ -127,6 +127,7 @@
     "info": "Neuwahl & Jobwechsel"
   },
   "ereignisse": [
+    ["28.12.2026", "🎖️", "Neue Ämter: @sofie9668 & @lucia.krschbr", "@sofie9668 ist neue Bürgermeisterin von Muschel-Tal und @lucia.krschbr leitet den Muschelpalast. Beide sind bis Montag, 4.1.2027, 12 Uhr im Amt. Du findest sie vor dem Muschelpalast: Sag Hallo!"],
     ["28.12.2026", "🍊", "Cappy läuft über die Insel", "Cappy kennt ihr aus den Videos und aus dem Chat, jetzt spaziert Cappy selbst durchs Muschel-Tal: einen Tag über die Haupt-Insel, am nächsten über Kokos-Küste. Gewechselt wird jede Nacht um 01:30 Uhr. Findest du Cappy, tipp Cappy an und hol dir den Erfolg „Cappy entdeckt“!"], [
       "28.12.2026",
       "🎤",
@@ -907,6 +908,16 @@
     "johanna_8.12": [
       "Team",
       "Tierheim Pfotenkuss"
+    ],
+    "sofie9668": [
+      "Bürgermeisterin",
+      "Muschelpalast",
+      "2027-01-04T12:00"
+    ],
+    "lucia.krschbr": [
+      "Palast-Leitung",
+      "Muschelpalast",
+      "2027-01-04T12:00"
     ]
   },
   "eingeladen_von": {

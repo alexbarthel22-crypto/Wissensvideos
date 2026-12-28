@@ -1018,6 +1018,22 @@ def berufe(sauber, insel, out):
             return ""
         return (f'<div class="sps" role="button" tabindex="0" data-ps="1"><b{' style="white-space:normal"' if len(t) > 23 else ''}>🔎 {t}</b><span>Tippen</span></div>'
                 f'<div class="psh" hidden data-o="{H.escape(ort)}" data-b="{H.escape(json.dumps(bewerbungen(ort, t), ensure_ascii=False))}"></div>')
+    # 28.12. (Alex): beide Ämter immer ganz oben mit Restzeit, Vorteilen und „So wirst du das auch“
+    aemter = ""
+    if "Muschelpalast" in orte:
+        AMT = {"👑": ("der Termin für das Palast-Fest, den nur du bestimmst", "Die Palast-Leitung wird in einem Video von @muscheltal unter den Bewohnern ausgelost."),
+               "🎖️": ("eine Amtshandlung: Du entscheidest etwas für die ganze Insel", "Ausgelost wird in einem Video von @muscheltal. Im Lostopf bist du automatisch, wenn du in den letzten 7 Tagen mindestens einmal eingeloggt warst.")}
+        for beruf, n, bis in sorted(orte.pop("Muschelpalast"), key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()])):
+            em = "👑" if beruf == "Palast-Leitung" else "🎖️" if rang.get(beruf) == 0 else ""
+            if not em:
+                continue
+            extra, weg = AMT[em]
+            ende = _dt.datetime.strptime(bis, "%Y-%m-%dT%H:%M") if bis and len(bis) > 10 else None
+            aemter += (f'<div class="amt"{f' data-bis="{bis}"' if bis else ""}><a class="p chef" data-s="{H.escape((n + " " + beruf + " amt muschelpalast").lower())}" href="./?n={quote("@" + n)}"><b>{em} @{H.escape(n)}</b><span>{H.escape(beruf)}</span></a>'
+                       + (f'<p class="amtz">⏳ Bis {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][ende.weekday()]}, {ende.day}.{ende.month}., {ende.hour} Uhr<em data-rest="{ZoneInfo and ende.replace(tzinfo=ZoneInfo("Europe/Berlin")).isoformat()}"></em></p>' if ende else "")
+                       + f'<p><b>Deine Vorteile im Amt:</b> +4 🐚 extra an jedem Login-Tag, ein Platz vor dem Muschelpalast und {extra}.</p><p><b>So wirst du das auch:</b> {weg}</p></div>')
+        if aemter:
+            aemter = f'<section class="aemter" data-ort="muschelpalast"><a class="ort" href="./?ort=Muschelpalast">🏰 Muschelpalast <small>auf der Karte ansehen →</small></a>{aemter}</section>'
     gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
@@ -1047,13 +1063,14 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .pl{display:grid;gap:8px}
 .p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;background:var(--sand);border:2px solid #f0e2c8;border-radius:12px;padding:8px 12px;color:var(--ink);text-decoration:none}
 .p b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-.p span{flex:none;font-size:14px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:2px 10px}
-.p.chef span{background:var(--hib)}
+.p>span{flex:none;font-size:14px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:2px 10px}
+.p.chef>span{background:var(--hib)}
 .p .zus{flex-basis:100%;font-size:13px;font-weight:800;color:#7a5a45}
 .such{position:relative;margin:0 0 16px}.such input{width:100%;font:800 17px var(--f);padding:13px 44px 13px 44px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);outline:none;color:var(--ink)}
 .such:before{content:"🔎";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
 .such button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f0e2c8;border-radius:50%;width:28px;height:28px;font:900 15px var(--f);cursor:pointer;color:var(--ink)}
 .p[hidden],section[hidden]{display:none}
+.aemter{background:linear-gradient(#fff7da,#fff);border-color:#d79a10}.amt+.amt{margin-top:16px;padding-top:16px;border-top:2px dashed #e6cf9a}.amt p{margin:9px 2px 0;font-size:15px;line-height:1.4;font-weight:600}.amt p b{font-weight:900}.amt .amtz{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-weight:900}.amtz em{font-style:normal;background:#ffd23f;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px}.amtz em:empty{display:none}.amt .p.chef{border-color:#e8b93a;background:#fff3c4}
 .sps{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff3c4;border:2px dashed #e8a21a;border-radius:12px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:900}
 .sps span{font-size:13px;font-weight:900;color:#fff;background:#e8a21a;border-radius:999px;padding:2px 10px}
 .psh{margin:0;background:#fffaf0;border:2px solid #e8a21a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4}
@@ -1071,13 +1088,15 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 <header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>💼 Berufe</h1><p>Wer in Muschel-Tal wo arbeitet – tipp auf einen Ort oder Namen, um auf der Karte hinzukommen.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
- <div class="such"><input id="bs" type="search" placeholder="Beruf, Ort oder Name suchen …" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="bx" hidden aria-label="Suche leeren">✕</button></div>
+ <div class="such"><input id="bs" type="search" placeholder="Beruf, Ort oder Name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="bx" hidden aria-label="Suche leeren">✕</button></div>
  <div class="filt"><button type="button" id="bj" aria-pressed="false">🔎 Nur Orte mit Jobsuche <small>(__NSUCHT__)</small></button></div>
  <p class="leer" id="bl" hidden>Nichts gefunden 🐚</p>
+""" + aemter + """
  <p class="hint">💼 Du willst auch einen Job auf Muschel-Tal? Tipp bei einem Ort auf <b>🔎 gesucht</b>, dein Bewerbungstext ist dann schon fertig!</p>
 """ + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💬 Jetzt kommentieren</a>
 </main>
+<script>/* 28.12.: Restzeit der Ämter */(()=>{const f=()=>document.querySelectorAll('[data-rest]').forEach(e=>{const m=Math.floor((Date.parse(e.dataset.rest)-Date.now())/6e4);if(m<=0){e.textContent='';return;}const t=Math.floor(m/1440),h=Math.floor(m%1440/60);e.textContent='noch '+(t?t+(t===1?' Tag':' Tage')+(h?' '+h+' Std.':''):h?h+' Std. '+m%60+' Min.':m+' Min.');});f();setInterval(f,6e4);})();</script>
 <script>/* Jobs mit Ablaufdatum: nach dem letzten Tag automatisch ausblenden */
 (()=>{let h;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));h=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;}catch(e){h=new Date().toISOString().slice(0,16);}
 document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=(b.length>10?b:b+'T24:00'))a.remove();});document.querySelectorAll('section').forEach(s=>{if(!s.querySelector('.p,.sps'))s.remove();});})();</script>
@@ -1109,6 +1128,10 @@ const BEW=(()=>{const K='mt-bew',esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<'
 </body>
 </html>
 """
+    # 28.12. (Alex): Berufsbezeichnung nach dem selbst gewählten Geschlecht (nur wenn eine Bezeichnung dabei ist, die sich ändert)
+    seite = seite.replace("</body>", "<script>" + open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read() + """
+fetch('/api/muscheln?fg=1').then(r=>r.ok?r.json():{}).then(o=>{const G={};for(const k in o)G[k.toLowerCase().replace(/^@/,'')]=o[k];document.querySelectorAll('a.p').forEach(a=>{let n='';try{n=new URL(a.href).searchParams.get('n').toLowerCase().replace(/^@/,'');}catch(e){}const s=G[n]&&a.querySelector(':scope>span');if(!s)return;const v=ANR(s.textContent,G[n]);if(v!==s.textContent){s.textContent=v;a.dataset.s+=' '+v.toLowerCase();}});}).catch(()=>{});</script>
+</body>""")
     seite = seite.replace("__NSUCHT__", str(sum(1 for o in orte if o in SUCHT)))
     open(os.path.join(out, "berufe.html"), "w", encoding="utf-8").write(seite)
 
@@ -1320,6 +1343,7 @@ def baue(rows, out):
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*LEISTE_JS*/", open(os.path.join(HIER, "leiste.js"), encoding="utf-8").read()).replace("/*LEISTE_CSS*/", open(os.path.join(HIER, "leiste.css"), encoding="utf-8").read())
     html = html.replace("/*QUELLE_JS*/", open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read())
+    html = html.replace("/*ANREDE_JS*/", open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read())
     html = html.replace("/*__DATEN__*/null", js)
     html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
     import treue_art
@@ -1372,6 +1396,7 @@ def baue(rows, out):
         quelle = os.path.join(HIER, datei)
         if os.path.exists(quelle):
             txt = open(quelle, encoding="utf-8").read()
+            txt = txt.replace("/*ANREDE_JS*/", open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read())
             if datei == "erfolge.html" and not ht_an:  # „Herzenstier“ erst zeigen, wenn man es auch schaffen kann
                 txt = re.sub(r'\n <div class="e" id="herztier">.*', "", txt)
             if datei == "agb.html" and not ht_an:

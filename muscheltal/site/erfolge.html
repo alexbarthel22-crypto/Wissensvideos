@@ -414,7 +414,19 @@ function wendeAn(mine){if(!CN)return;mine={...mine};geheimZeigen(mine);
  const ks=Object.keys(mine);document.querySelectorAll('.grid .e:not(.plan)').forEach(el=>{el.classList.remove('hab','nein');const pc=el.querySelector('.pct');if(!pc)return;const k=pc.dataset.k,st=/\d$/.test(k),base=k.replace(/\d+$/,''),re=new RegExp('^'+base+'\\d*$'),n=st?ks.filter(x=>new RegExp('^'+base+'\\d+$').test(x)).length:(ks.some(x=>re.test(x))?1:0),mx=STMAX(base);
   const t=document.createElement('div');t.className='habtag';
   if(!n){el.classList.add('nein');return;}
-  el.classList.add('hab');t.textContent=st?(n>=mx?'✓ '+mx+'/'+mx:'✓ '+n+'/'+mx):'✓';if(st&&n<mx)t.classList.add('teil');pc.appendChild(t);});grpZahl();}
+  el.classList.add('hab');t.textContent=st?(n>=mx?'✓ '+mx+'/'+mx:'✓ '+n+'/'+mx):'✓';if(st&&n<mx)t.classList.add('teil');pc.appendChild(t);});grpZahl();try{anredeAn();}catch(e){}}
+/* 28.12. (Alex): Namen der Erfolge in der Form des gewählten Geschlechts (eigene Seite oder Seite eines anderen Bewohners) */
+/* 28.12.2026 (Alex): Titel, Erfolge und Berufe passen sich an das im Profil gewählte Geschlecht an (nur wenn man es selbst gewählt hat).
+   f = weiblich, m = männlich, d = divers (Schatzjäger:in); ohne Wahl bleibt alles wie bisher. Gemeinsam für Karte, Erfolge- und Berufe-Seite. */
+const ANR=(()=>{const E='(?![a-zäöüß\\u00ad/:])',M='([Jj]äger|[Ss]ammler|[Rr]eiter|[Rr]äuber|flieger|fänger|bummler|[Kk]urier|[Pp]endler|[Aa]ngler|[Ss]hopper|bäcker|[Dd]ealer|[Ff]orscher|schwärmer|[Ii]nfluencer|fischer|aufsteher|scheißer|brecher|botschafter|gießer|[Gg]ründer|Tester|[Ff]inder|hüpfer|[Ff]reund|[Ss]pieler|[Dd]etektiv|[Dd]uellant|pilot|[Pp]irat|gegner|Hüter|Bürgermeister|Trainer|Inhaber|[Mm]usiker|Türsteher|Follower)',
+ A=new RegExp(M+E,'g'),R=new RegExp(M+'in'+E,'g'),S=new RegExp(M+'[/:]in'+E,'g'),C=new Map();
+ return(t,g)=>{if(!t||!(g==='f'||g==='m'||g==='d'))return t;const k=g+t;let v=C.get(k);if(v!=null)return v;
+  v=String(t).replace(S,'$1').replace(R,'$1').replace(/Flüsterin/g,'Flüsterer');
+  if(g!=='m'){const i=g==='f'?'in':':in';v=v.replace(A,'$1'+i).replace(/Flüsterer(?![a-zäöüß])/g,g==='f'?'Flüsterin':'Flüster:in').replace(/(^|[^A-Za-zÄÖÜäöüß])Pate(?![a-zäöüß])/g,'$1Pat'+i).replace(/bote(?![a-zäöüß])/g,'bot'+i).replace(/Paparazzo/g,g==='f'?'Paparazza':'Paparazzi').replace(/^Erster Follower/,g==='f'?'Erste Follower':'Erste:r Follower');}
+  C.set(k,v);return v;};})();
+
+let ANRG='';function anredeAn(){if(!ANRG)return;document.querySelectorAll('.e h2,.gehk h2').forEach(h=>{for(const n of h.childNodes)if(n.nodeType===3){const v=ANR(n.data,ANRG);if(v!==n.data)n.data=v;}});}
+if(CN)fetch('/api/muscheln?fg=1').then(r=>r.ok?r.json():{}).then(o=>{for(const k in o)if(k.toLowerCase().replace(/^@/,'')===CN)ANRG=o[k];anredeAn();}).catch(()=>{});
 zeige({});
 /* 20.12.: letzten Stand sofort zeigen (Reihenfolge, Anteile, geschafft/offen) – sonst springt die Seite erst nach dem Laden um */
 try{const C=JSON.parse(localStorage.getItem('mt-erfseite')||'null');if(C&&C.nm===(CN||'')&&Date.now()-C.t<864e5){zeige(C.z);if(CN)wendeAn(C.mine||{});}}catch(e){}

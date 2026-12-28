@@ -388,7 +388,11 @@ function wendeAn(mine){if(!CN)return;mine={...mine};geheimZeigen(mine);
  const ks=Object.keys(mine);document.querySelectorAll('.grid .e:not(.plan)').forEach(el=>{el.classList.remove('hab','nein');const pc=el.querySelector('.pct');if(!pc)return;const k=pc.dataset.k,st=/\d$/.test(k),base=k.replace(/\d+$/,''),re=new RegExp('^'+base+'\\d*$'),n=st?ks.filter(x=>new RegExp('^'+base+'\\d+$').test(x)).length:(ks.some(x=>re.test(x))?1:0),mx=STMAX(base);
   const t=document.createElement('div');t.className='habtag';
   if(!n){el.classList.add('nein');return;}
-  el.classList.add('hab');t.textContent=st?(n>=mx?'✓ '+mx+'/'+mx:'✓ '+n+'/'+mx):'✓';if(st&&n<mx)t.classList.add('teil');pc.appendChild(t);});grpZahl();}
+  el.classList.add('hab');t.textContent=st?(n>=mx?'✓ '+mx+'/'+mx:'✓ '+n+'/'+mx):'✓';if(st&&n<mx)t.classList.add('teil');pc.appendChild(t);});grpZahl();try{anredeAn();}catch(e){}}
+/* 28.12. (Alex): Namen der Erfolge in der Form des gewählten Geschlechts (eigene Seite oder Seite eines anderen Bewohners) */
+/*ANREDE_JS*/
+let ANRG='';function anredeAn(){if(!ANRG)return;document.querySelectorAll('.e h2,.gehk h2').forEach(h=>{for(const n of h.childNodes)if(n.nodeType===3){const v=ANR(n.data,ANRG);if(v!==n.data)n.data=v;}});}
+if(CN)fetch('/api/muscheln?fg=1').then(r=>r.ok?r.json():{}).then(o=>{for(const k in o)if(k.toLowerCase().replace(/^@/,'')===CN)ANRG=o[k];anredeAn();}).catch(()=>{});
 zeige({});
 /* 20.12.: letzten Stand sofort zeigen (Reihenfolge, Anteile, geschafft/offen) – sonst springt die Seite erst nach dem Laden um */
 try{const C=JSON.parse(localStorage.getItem('mt-erfseite')||'null');if(C&&C.nm===(CN||'')&&Date.now()-C.t<864e5){zeige(C.z);if(CN)wendeAn(C.mine||{});}}catch(e){}

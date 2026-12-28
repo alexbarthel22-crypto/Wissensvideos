@@ -5464,9 +5464,9 @@
 {
 "f": "Wie werde ich Palast-Leitung?",
 "k": "palast leitung palastleitung amt schloss",
-"a": "Die wird neu vergeben, sobald die Stelle frei ist. Achte auf Videos und LIVEs von @muscheltal! 🏰",
+"a": "Das Los entscheidet! 🏰 Die Palast-Leitung wird in einem Video von @muscheltal ausgelost. Wer gerade im Amt ist und wie lange noch, steht ganz oben auf der Berufe-Seite.",
 "z": [
-"tt"
+"berufe"
 ]
 },
 {
@@ -9581,9 +9581,25 @@
 ]
 },
 {
+"f": "Welche Vorteile hat man als Bürgermeister?",
+"k": "vorteile bürgermeister bürgermeisterin amt bringt lohn palast leitung",
+"a": "Einige! 🎖️ Du bekommst an jedem Login-Tag 4 Muschel-Taler extra, stehst vor dem Muschelpalast und darfst etwas für die ganze Insel entscheiden. Die Palast-Leitung bestimmt den Termin vom Palast-Fest.",
+"z": [
+"berufe"
+]
+},
+{
+"f": "Warum heißt mein Titel jetzt anders?",
+"k": "titel erfolg name weiblich männlich form geschlecht ändert schatzjägerin schatzjäger",
+"a": "Titel, Erfolge und Berufe passen sich an das Geschlecht an, das du im Profil gewählt hast. 🤍 Aus Schatzjäger wird dann zum Beispiel Schatzjägerin.",
+"z": [
+"haut"
+]
+},
+{
 "f": "Wer ist gerade Bürgermeister?",
 "k": "bürgermeister wer wo gerade aktuell amt",
-"a": "Das steht auf der Berufe-Seite, falls gerade jemand im Amt ist. 🎖️",
+"a": "Das steht ganz oben auf der Berufe-Seite, zusammen mit der Restzeit im Amt. 🎖️",
 "z": [
 "berufe"
 ],
