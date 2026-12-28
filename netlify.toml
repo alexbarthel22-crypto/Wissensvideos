@@ -22,6 +22,11 @@
 
 # Beispiel-Foto im Tierheim (neues Bild = neuer Dateiname)
 [[headers]]
+  for = "/shopbilder.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
   for = "/corgi-foto.webp"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
