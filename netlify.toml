@@ -20,6 +20,12 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# Beispiel-Foto im Tierheim (neues Bild = neuer Dateiname)
+[[headers]]
+  for = "/corgi-foto.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Programmcode der Karte (app.<hash>.js): Name ändert sich bei jeder Änderung → dauerhaft im Browser speichern
 [[headers]]
   for = "/app.*"

@@ -7,8 +7,8 @@ import { CPFRAGEN } from "../lib/cappyfragen.mjs";
 import { getStore } from "@netlify/blobs";
 import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
-import { SHOP } from "../lib/shop.mjs";
-import { EINGELADEN_VON, BEWOHNER } from "../lib/bewohner.mjs";
+import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
+import { EINGELADEN_VON, BEWOHNER, INSTA } from "../lib/bewohner.mjs";
 import { START, FEST, HEBEL, massText, lesen, hebel, reich, wirkung } from "../lib/hebel.mjs";
 const SHOPNAME = { huette: "Muschel-Shop (Meine Muschel-Taler)", fahrt: "Muschel-Shop (Meine Muschel-Taler)", outfit: "Muschel-Shop (Meine Muschel-Taler)", pass: "Muschel-Shop (Meine Muschel-Taler)", tier: "Tierheim Pfotenkuss", frisur: "Friseur Föhn & Flut", mode: "Boutique Coast & Cotton" };
 const PW_HASH = "e227d80e4bfb21510b4165198616f10483652d45a3b6c32872dedeab805994a5";
@@ -54,7 +54,7 @@ export async function neServer(st) {
   return N;
 }
 function auswerten(S) {
-  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {} };
+  const A = { sitzungen: 0, seiten: {}, dauer: [], sicht: 0, geraet: {}, quelle: {}, bereiche: {}, ereignisse: {}, orte: {}, heat: {}, ende: {}, endeNach: {}, endeLetzt: {}, endeStunde: Array(24).fill(0), stunden: Array(24).fill(0), laden: [], fps: [], zoom: {}, konto: 0, aktiv: 0, trichter: {}, premium: {}, qk: {}, ka: 1/* Kaufweg je Art */ };
   const T = ["besuch", "suche", "pass_auf", "konto_auf", "erkunden", "aufgabe", "kauf"];
   for (const s of S) {
     // Neu geladen (gleicher Tab, F5/Neuladen) zählt nicht als neuer Besuch: Zeit, Bereiche, Orte usw. zählen mit, Besuch/Gerät/Quelle nicht
@@ -74,9 +74,13 @@ function auswerten(S) {
     for (const k of T) if (hat[k]) A.trichter[k] = (A.trichter[k] || 0) + 1;
     // Premium-Shop (Echtgeld): Weg pro Sitzung – Shop gesehen → entsperrt → Paket angetippt → Haken gesetzt → zur Bezahlung → bezahlt/abgebrochen
     // 23.12.: Echtgeld-Gegenstände (sonder_…) zählen genauso; ohne Haken kommt niemand zur Kasse → Kasse zählt immer auch als Haken
-    const kasse = e.pak_kasse || e.sonder_kasse, auf = e.pak_auf || e.sonder_auf;
+    const kasse = e.pak_kasse || e.sonder_kasse, auf = e.pak_auf || e.sonder_auf || e.sonder_auf_haustier;
     const pr = { gesehen: e.prem_gesehen || e.prem_gesehen_offen || auf || Object.keys(e).some(k => k.startsWith("sah_")), entsperrt: e.prem_entsperrt, paket: auf, haken: e.pak_haken || e.sonder_haken || kasse, kasse, bezahlt: e.kauf_ok, abbruch: e.kauf_abbruch, fehler: e.pak_fehler || e.sonder_fehler };
     for (const [k, v] of Object.entries(pr)) if (v) A.premium[k] = (A.premium[k] || 0) + 1;
+    /* 27.12.: derselbe Weg getrennt nach Taler (t), Gegenständen (g) und eigenem Haustier (h) */
+    { const ks = Object.keys(e), gAuf = ks.some(k => k.startsWith("sonder_auf_") && k !== "sonder_auf_haustier"), hAuf = !!e.sonder_auf_haustier, hK = !!e.kasse_haustier || (!!e.sonder_kasse && hAuf && !gAuf), gK = !!e.sonder_kasse && gAuf && (!e.kasse_haustier || e.sonder_kasse > e.kasse_haustier);
+      const W = { t_gesehen: e.prem_gesehen || e.prem_gesehen_offen || e.pak_auf || e.pak_kasse, t_auf: e.pak_auf || e.pak_kasse, t_kasse: e.pak_kasse, g_gesehen: gAuf || ks.some(k => k.startsWith("sah_") && k !== "sah_haustier"), g_auf: gAuf, g_kasse: gK, h_gesehen: e.sah_haustier || hAuf, h_auf: hAuf, h_kasse: hK };
+      for (const [k, v] of Object.entries(W)) if (v) A.premium[k] = (A.premium[k] || 0) + 1; }
   }
   const med = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
   A.dauerMedian = med(A.dauer); A.dauerSchnitt = A.dauer.length ? Math.round(A.dauer.reduce((s, x) => s + x, 0) / A.dauer.length) : 0;
@@ -93,7 +97,7 @@ async function codeListe() {
 }
 async function echtgeld(tageN, bisTag) {
   const st = getStore({ name: "muscheln", consistency: "strong" });
-  const proM = {}; for (const [id, p] of Object.entries(PAKETE)) { proM[p.muscheln] = { id, cent: p.cent }; if (PAKETE_ALT[id]) proM[PAKETE_ALT[id]] = { id, cent: p.cent }; }
+  const proM = {}; for (const [id, p] of Object.entries(PAKETE)) { proM[p.muscheln] = { id, cent: p.cent }; for (const m of PAKETE_ALT[id] || []) proM[m] = { id, cent: p.cent }; }
   const K = [], zur = {};
   for (const k of await buchKeys(st)) {
     const [, n, art, id, a] = k.split("/");
@@ -104,6 +108,7 @@ async function echtgeld(tageN, bisTag) {
   const RAB = {}; for (const k of await liste(st, "x/rabatt/")) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }// 🎓 mit Rabatt bezahlt
   /* 25.12.: ganze Kalendertage wie bei den Besuchen (vorher die letzten 24 Stunden – kurz nach 0 Uhr zählte deshalb noch der Vorabend mit) */ const von = tag(Date.now() - (tageN - 1) * 864e5), imZR = t => tag(t) >= von && !(bisTag && tag(t) >= bisTag), KZR = new Set(), E = { kaeufe: 0, umsatzCent: 0, kaeufer: 0, wiederkaeufer: 0, startangebot: 0, pakete: {}, tage: {}, stunden: Array(24).fill(0), erstattetMuscheln: 0, entsperrt: 0, liste: [] };
   const proKunde = {};
+  E.letzte = K.map(x => x.zeit || 0);/* 🔴 27.12.: Zeitpunkte aller Einnahmen (für die kleine Zahl in der Überschrift) */
   for (const x of K) {
     const p0 = proM[x.muscheln] || { id: "?", cent: 0 }, p = RAB[x.sid] ? { id: p0.id, cent: RAB[x.sid] } : p0; x.paket = p.id; x.cent = p.cent; x.tag = x.zeit ? tag(x.zeit) : "";
     proKunde[x.name] = (proKunde[x.name] || 0) + 1;
@@ -119,7 +124,7 @@ async function echtgeld(tageN, bisTag) {
   for (const [i, k] of sonK.entries()) {
     let v = null; try { v = JSON.parse(sonV[i]); } catch (e) {} if (!v) continue;
     const nme = "@" + v.nm, zaehl = !v.set || v.first; if (zaehl) proKunde[nme] = (proKunde[nme] || 0) + 1;
-    if (v.t && !imZR(v.t)) continue;
+    if (zaehl) E.letzte.push(v.t || 0); if (v.t && !imZR(v.t)) continue;
     KZR.add(nme);
     if (zaehl) E.kaeufe++; E.umsatzCent += v.cent; const P = E.pakete["sonder"] = E.pakete["sonder"] || { n: 0, cent: 0 }; if (zaehl) P.n++; P.cent += v.cent;
     const itId = k.split("/")[2], itD = SHOP.items[itId], shN = (itD && SHOPNAME[itD[0]]) || (itD ? itD[5] : itId);
@@ -129,13 +134,29 @@ async function echtgeld(tageN, bisTag) {
     if (!v.set) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + itId, paketName: "💎 " + (itD ? itD[5] : itId) + " · " + shN, cent: v.cent, muscheln: 0 });
     else if (v.first) E.liste.push({ name: nme, tag: tg, zeit: v.t || 0, paket: "sonder:" + v.set, paketName: "🎁 " + ((SHOP.bundles || {})[v.set] || {}).name + " (Set) · " + shN, cent: v.setCent || ((SHOP.bundles || {})[v.set] || {}).cent || v.cent, muscheln: 0 });
   }
+  /* 💛 26.12.: freiwillige Unterstützung, getrennt vom Umsatz der Käufe */
+  const UK = await liste(st, "x/unterst/"), U = E.unterst = { n: 0, cent: 0, gesN: 0, gesCent: 0, liste: [] };
+  for (const v of (await viele(UK, k => st.get(k))).map(js)) { if (!v) continue; const c = v.cent - (v.zur || 0); if (c > 0) { U.gesN++; U.gesCent += c; E.letzte.push(v.t || 0); } if (!imZR(v.t)) continue; if (c > 0) { U.n++; U.cent += c; } U.liste.push({ name: v.nm ? "@" + v.nm : "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); }
+  U.liste.sort((a, b) => b.zeit - a.zeit); U.liste = U.liste.slice(0, 30);
+  /* 🐾 27.12.: Aufträge „Dein eigenes Haustier“ – Liste immer vollständig (nicht nur im Zeitraum), Umsatz im Zeitraum */
+  { const H = await liste(st, "x/haustier/"); E.haustiere = [];
+    for (const v of (await viele(H, k => st.get(k))).map(js)) { if (!v) continue; const n = "@" + v.nm, c = v.cent - (v.zur || 0); E.haustiere.push({ name: n, tier: v.tier || "", zeit: v.t, cent: v.cent, zur: v.zur || 0 }); if (c <= 0) continue; E.letzte.push(v.t || 0); proKunde[n] = (proKunde[n] || 0) + 1; if (!imZR(v.t)) continue;
+      KZR.add(n); E.kaeufe++; E.umsatzCent += c; const P = E.pakete.haustier = E.pakete.haustier || { n: 0, cent: 0 }; P.n++; P.cent += c; const tg = tag(v.t); E.tage[tg] = (E.tage[tg] || 0) + c; E.stunden[stunde(v.t)]++; E.liste.push({ name: n, tag: tg, zeit: v.t, paket: "haustier", paketName: "🐾 Eigenes Haustier „" + v.tier + "“", cent: c, muscheln: 0 }); }
+    E.haustiere.sort((a, b) => b.zeit - a.zeit); E.haustiere = E.haustiere.slice(0, 200);
+    /* 🐾 noch zu zeichnen: bezahlte Aufträge minus schon eingezogene Tiere, je Person die ältesten zuerst erledigt */ const da = {}; for (const h of HAUSTIERE) da[h[1]] = (da[h[1]] || 0) + 1; for (const h of [...E.haustiere].reverse()) { if (h.cent - h.zur <= 0) continue; const n = h.name.slice(1); if (da[n] > 0) da[n]--; else h.offen = 1; } }
+  E.letzte = E.letzte.sort((a, b) => b - a).slice(0, 60);
   E.kaeufer = KZR.size; E.wiederkaeufer = [...KZR].filter(n => proKunde[n] > 1).length;// nur Käufer im Zeitraum
   E.erstattetMuscheln = -Object.values(zur).reduce((s, v) => s + v, 0);
   // Einmalig (6.12.): Premium-Entsperrungen aus der Testphase hinter der Sperrseite zurücksetzen
   if (!(await st.get("x/bereinigt/premium-1"))) { for (const k of await liste(st, "x/premium/")) await st.delete(k); await st.set("x/bereinigt/premium-1", String(Date.now())); }
   // 15.12.: nur Entsperrungen im gewählten Zeitraum (vorher alle seit Beginn)
   { const ks = await liste(st, "x/premium/"), v = await Promise.all(ks.map(k => st.get(k))); const auf = ks.filter((k, i) => Number(v[i]) && imZR(Number(v[i]))).map(k => "@" + k.slice(10)); E.entsperrt = auf.length; E.entKauf = auf.filter(n => KZR.has(n)).length; }
-  E.liste.sort((a, b) => b.zeit - a.zeit); E.liste = E.liste.slice(0, 100);
+  E.liste.sort((a, b) => b.zeit - a.zeit);
+  /* 27.12.: Taler, Gegenstände und eigenes Haustier getrennt ausgewertet (vor dem Kürzen der Liste) */
+  E.arten = {}; for (const a of ["taler", "gegen", "haustier"]) E.arten[a] = { n: 0, cent: 0, k: new Set(), tage: {}, stunden: Array(24).fill(0) };
+  for (const x of E.liste) { const a = E.arten[x.art = x.paket === "haustier" ? "haustier" : String(x.paket).startsWith("sonder:") ? "gegen" : "taler"]; a.n++; a.cent += x.cent; a.k.add(x.name); if (x.tag) a.tage[x.tag] = (a.tage[x.tag] || 0) + x.cent; if (x.zeit) a.stunden[stunde(x.zeit)]++; }
+  for (const a of Object.values(E.arten)) { a.kaeufer = a.k.size; delete a.k; }
+  { const n = { taler: 0, gegen: 0, haustier: 0 }; E.liste = E.liste.filter((x, i) => ++n[x.art] <= 100); }
   return E;
 }
 let AKTR = null, VTR = [];
@@ -161,7 +182,7 @@ async function zahlungen(st) {
   const Z = [], [bL, rL, gL, sL] = await Promise.all([buchKeys(st), liste(st, "x/rabatt/"), liste(st, "x/geschenkt/"), liste(st, "x/sonder/")]);
   const RAB = {}; for (const k of rL) { const [, , sid, c] = k.split("/"); RAB[sid] = Number(c) || 0; }
   const VON = {}; await Promise.all(gL.map(async k => { try { const v = JSON.parse(await st.get(k)); if (v && v.von) VON[k.split("/")[3]] = v.von; } catch (e) {} }));
-  const pak = m => Object.entries(PAKETE).map(([i, x]) => ({ id: i, ...x, alt: PAKETE_ALT[i] })).find(x => x.muscheln === m || x.alt === m), E = [];
+  const pak = m => Object.entries(PAKETE).map(([i, x]) => ({ id: i, ...x, alt: PAKETE_ALT[i] || [] })).find(x => x.muscheln === m || x.alt.includes(m)), E = [];
   for (const k of bL) { const [, n, art, id, a] = k.split("/"), v = Number(a) || 0; if (art !== "euro" && art !== "euro-zurueck") continue; const q = pak(Math.abs(v));
     if (art === "euro") E.push({ k, n: VON[id] || n, an: VON[id] && VON[id] !== n ? n : "", cent: RAB[id] || (q ? q.cent : 0), zahl: 1, was: v + " Muschel-Taler" });
     else E.push({ k, n, an: "", cent: q ? -q.cent : 0, zahl: q ? -1 : 0, was: "Erstattung (" + -v + " Muschel-Taler)" }); }
@@ -256,30 +277,39 @@ async function einUser(n) {
   return { da: true, bewohner: BEWOHNER.has(n), person: p, zahlungen: Z.filter(z => z.n === n).map(({ n: _, ...z }) => z), bekommen: Z.filter(z => z.an === n).map(z => ({ von: z.n, was: z.was, t: z.t })), traegt: Object.values(js(a) || {}).map(id => (SHOP.items[id] || [])[5]).filter(Boolean), online: h && Date.now() - h.t < 150000 ? { seit: h.s, ort: h.o } : null, premium: prem.some(k => k.split("/")[2] === n), leuchtfeuer: lf.length > 0 };
 }
 let NEUE = { t: 0, d: null };
+/* ⚡ 26.12. abends: Die Liste braucht nur Zahlen – die stecken schon in den Schlüsselnamen. Der Verlauf (hunderte Einzelabrufe je Person) wird erst beim Aufklappen über ?user= geholt */
+async function kurz(st, es, spiele, n) {
+  const [c0, b, sti, fi, fa, ba, er, gesehen, klopf, duelle, ein] = await Promise.all([st.get("c/" + n), ...["b/" + n + "/", "x/sticker/" + n + "/", "x/fisch/" + n + "/", "x/fahrt/" + n + "/", "x/gebacken/" + n + "/"].map(p => liste(st, p)), liste(es, "e/" + n + "/"), ...["x/gesehen/", "x/klopft/", "x/duellvon/"].map(p => liste(st, p + n + "/")), st.get("x/eingeladen/" + n)]);
+  const zahl = {}, tage = new Set(), hab = new Set(); let stand = 0, login = "";
+  for (const k of b) { const [, , art, id, a] = k.split("/"); stand += Number(a) || 0; if (art === "null") continue; zahl[art] = (zahl[art] || 0) + 1; if (art === "erf") hab.add(id); if (art === "login") { tage.add(id.slice(0, 10)); if (k > login) login = k; } }
+  zahl.erf = (zahl.erf || 0) + er.filter(k => !hab.has(k.split("/")[2])).length; zahl.sticker = sti.length; zahl.fahrt = fa.length; zahl.backen = ba.length; zahl.spiel = spiele.filter(k => k.endsWith("/" + n)).length;
+  return { name: "@" + n, seit: (js(c0) || {}).ts || 0, login, tage: tage.size, stand, zahl, fische: fi.length, besucht: gesehen.length, geklopft: klopf.length, duelle: duelle.length, von: (js(ein) || {}).von || "" };
+}
+/* Wer war zuletzt da: x/hier = gerade offen, x/zul/<Tag> = Seite verlassen (heute und gestern) */
+async function zuletztDa(st) {
+  const n = Date.now(), Z = new Map(), an = new Set(), T = [tag(n), tag(n - 864e5)], nimm = (k, t) => { if (k !== "test.muschel" && t > (Z.get(k) || 0)) Z.set(k, t); };
+  const [H, U] = await Promise.all([liste(st, "x/hier/"), liste(st, "x/zul/")]);
+  await Promise.all([viele(H, async k => { const a = js(await st.get(k)); if (a) { nimm(k.slice(7), a.t); if (n - a.t < 150000) an.add(k.slice(7)); } }), viele(U, async k => { if (T.includes(k.split("/")[2])) nimm(k.slice(17), Number(await st.get(k)) || 0); else await st.delete(k); })]);
+  return { Z, an, T };
+}
+const CTS = new Map();// Verknüpfungszeit je Name (ändert sich praktisch nie; die 10 angezeigten werden immer frisch gelesen)
 async function neueste() {
   if (NEUE.d && Date.now() - NEUE.t < 2000) return NEUE.d;
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
-  const C = (await viele((await liste(st, "c/")).filter(k => k !== "c/test.muschel"), async k => ({ n: k.slice(2), ts: (js(await st.get(k)) || {}).ts || 0 }))).sort((a, b) => b.ts - a.ts).slice(0, 10);
-  const spiele = await liste(st, "x/spiel/");
-  const out = await Promise.all(C.map(({ n, ts }) => person(st, es, spiele, n, ts, 200)));
+  const [C, spiele, D] = await Promise.all([liste(st, "c/"), liste(st, "x/spiel/"), zuletztDa(st)]);
+  const o = C.map(k => k.slice(2)).filter(n => n !== "test.muschel" && !CTS.has(n)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async n => { const t = (js(await st.get("c/" + n)) || {}).ts || 0; if (t) CTS.set(n, t); }));
+  const top = C.map(k => k.slice(2)).filter(n => CTS.has(n)).sort((a, b) => CTS.get(b) - CTS.get(a)).slice(0, 10);
+  const out = await Promise.all(top.map(async n => { const { login, ...p } = await kurz(st, es, spiele, n); return { ...p, zuletzt: Math.max(p.seit, D.Z.get(n) || (login && Number(await st.get(login))) || 0), online: D.an.has(n) }; }));
   NEUE = { t: Date.now(), d: out }; return out;
 }
-// 🕒 26.12.: die 10 zuletzt aktiven Spieler – gerade online (x/hier), sonst Zeitpunkt beim Verlassen (x/zul/<Tag>/<Name>), sonst Uhrzeit des Tagesbonus
 let AKTIVE = { t: 0, d: null };
 async function aktive() {
   if (AKTIVE.d && Date.now() - AKTIVE.t < 2000) return AKTIVE.d;
-  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" }), n = Date.now(), Z = new Map(), an = new Set();
-  const nimm = (k, t) => { if (k !== "test.muschel" && t > (Z.get(k) || 0)) Z.set(k, t); };
-  const [H, U, B] = await Promise.all([liste(st, "x/hier/"), liste(st, "x/zul/"), liste(st, "b/")]);
-  await viele(H, async k => { const a = js(await st.get(k)); if (a) { nimm(k.slice(7), a.t); if (n - a.t < 150000) an.add(k.slice(7)); } });
-  const T = [tag(n), tag(n - 864e5)];
-  await viele(U.filter(k => !T.includes(k.split("/")[2])), k => st.delete(k));
-  const LG = new Map(); for (const k of B) { const [, w, art, id] = k.split("/"); if (art === "login") { const d = id.slice(0, 10); if (T.includes(d)) LG.set(d + "/" + w, k); } }
-  for (const d of T) { if (Z.size >= 14 && d === T[1]) break;
-    await viele(U.filter(k => k.startsWith("x/zul/" + d + "/")), async k => nimm(k.slice(17), Number(await st.get(k)) || 0));
-    await viele([...LG].filter(([k]) => k.startsWith(d) && !Z.has(k.slice(11))), async ([k, v]) => nimm(k.slice(11), Number(await st.get(v)) || 0)); }
-  const spiele = await liste(st, "x/spiel/"), top = [...Z].sort((a, b) => b[1] - a[1]).slice(0, 14);
-  const out = (await Promise.all(top.map(async ([w, t]) => { const p = await person(st, es, spiele, w, (js(await st.get("c/" + w)) || {}).ts || 0, 200); return { ...p, zuletzt: Math.max(t, p.zuletzt), online: an.has(w) }; }))).sort((a, b) => b.online - a.online || b.zuletzt - a.zuletzt).slice(0, 10);
+  const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
+  const [{ Z, an, T }, spiele] = await Promise.all([zuletztDa(st), liste(st, "x/spiel/")]);
+  if (Z.size < 10) { const LG = new Map(); for (const k of await buchKeys(st)) { const [, w, art, id] = k.split("/"); if (art === "login" && T.includes(id.slice(0, 10)) && !Z.has(w)) LG.set(w, k); } await viele([...LG], async ([w, k]) => Z.set(w, Number(await st.get(k)) || 0)); }
+  const top = [...Z].sort((a, b) => an.has(b[0]) - an.has(a[0]) || b[1] - a[1]).slice(0, 10);
+  const out = await Promise.all(top.map(async ([w, t]) => { const { login, ...p } = await kurz(st, es, spiele, w); return { ...p, zuletzt: t, online: an.has(w) }; }));
   AKTIVE = { t: Date.now(), d: out }; return out;
 }
 // Einmalig (Veröffentlichung nach 18.11., erneut nach 20.11. = voll-3, erneut nach 21.11. = voll-4, erneut nach 23.11. = voll-5): Statistik nochmal komplett zurücksetzen – läuft beim ersten Aufruf nach dem Deploy
@@ -393,6 +423,7 @@ export default async (req) => {
     return json({ verwiesen: V.sort((a, b) => b.z - a.z), gefragt: Q.sort((a, b) => b.a - a.a || b.z - a.z), cappy: L.sort((a, b) => b.a - a.a || b.z - a.z) });
   }
   { const un = new URL(req.url).searchParams.get("user"); if (un) return json(await einUser(un.trim().toLowerCase().replace(/^@/, ""))); }
+  if (new URL(req.url).searchParams.get("namen")) return json({ namen: [...BEWOHNER].filter(n => n !== "test.muschel"), insta: INSTA });
   if (new URL(req.url).searchParams.get("neueste")) return json({ neueste: await (new URL(req.url).searchParams.get("neueste") === "aktiv" ? aktive() : neueste()) });
   const u = new URL(req.url), gestern = u.searchParams.get("gestern") === "1", tageN = gestern ? 2 : Math.max(1, Math.min(360, Number(u.searchParams.get("tage")) || 7)), heute = tag();
   const out = { tage: [], gesamt: null };
@@ -400,7 +431,7 @@ export default async (req) => {
   const tagListe = []; for (let i = tageN - 1; i >= (gestern ? 1 : 0); i--) tagListe.push(tag(Date.now() - i * 864e5));
   const sp = u.searchParams.get("spieler") ? Promise.all([spieler(), echtgeld(tageN, gestern ? heute : ""), gpRang(), codeListe(), einladungen().catch(() => null)]) : null;// läuft gleichzeitig mit den Tagen
   const TD = new Map(), tagDaten = d => { if (!TD.has(d)) TD.set(d, tagRechnen(d)); return TD.get(d); }, tagRechnen = async d => {
-    if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if (o.qk || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
+    if (d !== heute) { const c = await store.get("agg/" + d); if (c) { const o = JSON.parse(c); if ((o.qk && (o.ka || d < "2026-12-20")) || d < "2026-12-12") return o; } }// ältere Tagessummen ohne „je Quelle“ einmal neu rechnen
     const A = auswerten(await sitzungen(store, d));
     if (d < tag(Date.now() - 864e5) || (d < heute && stunde(Date.now()) >= 3)) await store.set("agg/" + d, JSON.stringify(A));// Tagessumme erst ab 3 Uhr festschreiben (Besuche über Mitternacht zählen dann ganz mit)
     return A;

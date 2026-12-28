@@ -623,10 +623,13 @@ def namen_verlinken(out, bewohner):
 
 
 # 26.12. (Alex): News verlinken passend – (Muster in Titel oder Text, Knopf-Text, Ziel). Reihenfolge = Vorrang, höchstens 2 je News. Neue Orte hier eintragen (Name wie im Navi)
+HT_FRAGEN = ("Kann ich mein eigenes Haustier", "Wie bekomme ich den Erfolg Herzenstier")  # Cappy-Antworten nur, wenn das Angebot sichtbar ist
 NEWS_LINKS = [
+    (r"Login-Bonus", "🔥 Zum Login-Bonus", "./?aktion=bonus"),
+    (r"Angel-Rangliste", "🏆 Zur Rangliste", "./index.html#rangliste"),
     (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
-    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
-] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
+    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
+] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Palm Court", "Palm Court"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
     (r"Café Miau", "Café Miau"), (r"Golden Pearl", "Golden Pearl"), (r"KOK\(O\)S", "KOK(O)S"), (r"Sandburg(en-Platz)?\b(?!-)", "Sandburg"), (r"Sunken Pearl", "Sunken Pearl"), (r"Weltenbaum", "Weltenbaum"), (r"Angelst|angeln|Angelstelle", "Angelsteg"), (r"Freiluftkino", "Freiluftkino"), (r"Game Lagoon", "Game Lagoon"),
     (r"Kiosk", "Kiosk Kunterbunt"), (r"Boba", "Boba Beach"), (r"Strandbar", "Strandbar"), (r"Porto Pizza", "Porto Pizza"), (r"Tierheim (Pfotenkuss|zuerst)", "Tierheim Pfotenkuss"), (r"CocoCare", "CocoCare"), (r"Werkstatt", "Werkstatt"), (r"Bäckerei", "Bäckerei"), (r"Coco Bay", "Coco Bay"),
     (r"Kokos-Bad", "Kokos-Bad"), (r"Kokos-Anleger", "Kokos-Anleger"), (r"Boots-Anlegestelle", "Haupt-Insel-Anleger"), (r"Ocean Nails", "Ocean Nails"), (r"Açaí", "Açaí-Stand"), (r"Strandvilla steht", "Strandvilla"), (r"Dönerbude", "Dönerbude"), (r"Palast", "Muschelpalast")]]
@@ -799,9 +802,11 @@ def schnell(out):
     vor = """<script>(()=>{const done=new Set(),pre=u=>{if(done.has(u))return;done.add(u);try{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);fetch(u,{credentials:'same-origin'}).catch(()=>{});}catch(e){}};
 const h=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)pre(u.pathname);};
 addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,{passive:true});addEventListener('touchstart',h,{passive:true});
-const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&(r.pathname==='/'||r.pathname.endsWith('/index.html'))&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();</script>"""
+})();</script>"""
     # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe führt zur Lupe unten auf der Startseite
     lupe = re.search(r"const LUPE_SVG='(.*?)';", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1)
+    leiste = OLEISTE_JS.replace("@LEISTE@", open(os.path.join(HIER, "leiste.js"), encoding="utf-8").read())
+    cappy = re.search(r"const cpBild=\(\)=>'(<svg.*?</svg>)'", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1).replace("#(", "(").replace('f#"', 'f"').replace('m#"', 'm"').replace('o#"', 'o"').replace("f#)", "f)").replace("m#)", "m)").replace("o#)", "o)")
     # 26.12.: quelle.js – Texte und Links je nach Herkunft (TikTok, Instagram, beides)
     quelle = open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read()
     FUSS = ('<footer class="ft"><a class="cpfuss" href="./?aktion=cappy">🦫 Hilfe oder eine Frage? <b>Frag Cappy!</b></a><a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok<a class="ftl" href="./#foot" aria-label="Lupe">' + lupe + '</a>'
@@ -818,11 +823,30 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
         t = t.replace("</body>", vor + "</body>", 1) if "</body>" in t else t + vor
         if name != "index.html" and "/api/stat" not in t:  # Unterseiten zählen als eigener Besuch (Neuladen nicht)
             t = t.replace("</body>", STAT_UNTER.replace("@SEITE@", name[:-5]) + "</body>", 1)
+        if name != "index.html":  # 28.12. (Alex): feste Leiste oben, Cappy immer an derselben Stelle rechts, nichts wird verdeckt
+            ti = re.sub(r"&shy;", "", re.search(r'<header class="top">.*?<h1>(.*?)</h1>', t, re.S).group(1))
+            recht_s = name in ("agb.html", "datenschutz.html", "impressum.html")  # Rechtstexte behalten ihre volle Überschrift auf der Seite
+            ti = {"AGB und Widerrufsbelehrung": "📜 AGB", "🏗️ Aktuelle Bauprojekte": "🏗️ Bauprojekte", "Datenschutzerklärung": "🔐 Datenschutz", "Impressum": "🐚 Impressum"}.get(ti, ti)
+            t = t.replace('<header class="top">', '<header class="top' + ("" if recht_s else " obt") + '">', 1).replace('<a href="./">← Zur Karte</a>', "", 1)
+            t = t.replace("</header>", '</header><nav class="obl" id="oleiste" aria-label="Menü"><a class="obz" href="./">← Erkunden</a><a class="obi" href="./" aria-label="Zur Insel" hidden>🏝️</a><div class="obt" aria-hidden="true"></div><a class="obc" href="./?aktion=cappy" aria-label="Cappy fragen: Hilfe zum Spiel"><i>' + cappy + "</i></a></nav>" + leiste.replace("@TITEL@", ti), 1)
+            t = t.replace("</head>", OLEISTE_CSS + "</head>", 1)
         if name != "index.html" and 'class="legal-fuss"' not in t:  # Impressum/Datenschutz von jeder Seite erreichbar
             t = t.replace("</body>", FUSS + "</body>", 1)
         if name != "index.html":
-            t = t.replace("</body>", "<script>(()=>{" + quelle + "qSeite(document.body);window.qT=qT;})();</script></body>", 1)
+            t = t.replace("</body>", "<script>(()=>{" + quelle + "qSeite(document.body);window.qT=qT;window.QW=QW;window.QTT=QTT;window.QIG=QIG;})();</script></body>", 1)
         open(f, "w", encoding="utf-8").write(t)
+
+# 28.12.: feste Leiste der Unterseiten (erscheint beim Scrollen); Cappy sitzt immer rechts oben an derselben Stelle
+OLEISTE_CSS = "<style>" + open(os.path.join(HIER, "leiste.css"), encoding="utf-8").read() + """#oleiste{z-index:7}header.top{padding-top:calc(72px + env(safe-area-inset-top,0px))!important}header.top>small,header.top.obt>h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}</style>"""
+# Zurück-Knopf der Unterseiten: Name der Seite, von der man kam (auch ein auf der Karte offenes Menü), sonst „Erkunden“
+OLEISTE_JS = """<script>(()=>{
+@LEISTE@
+const l=document.getElementById('oleiste'),z=l.querySelector('.obz'),S=(k,v)=>{try{sessionStorage.setItem(k,v);}catch(e){}};let von='',karte=false,V=null;
+try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&history.length>1&&r.pathname!==location.pathname){const m=/([a-z]+)(\\.html)?$/.exec(r.pathname);if(r.pathname==='/'||m&&m[1]==='index'){karte=true;V=JSON.parse(sessionStorage.getItem('mt-von')||'null');von=V&&V.n||'';}else if(m)von=OBSEITE[m[1]]||'';}}catch(e){}
+const f=()=>obSetz(l,'@TITEL@',von||'Erkunden',!!von);f();let b=innerWidth;addEventListener('resize',()=>{if(innerWidth!==b){b=innerWidth;f();}});
+z.onclick=e=>{if(!von&&!karte)return;e.preventDefault();S('mt-zu',von?(karte?'menue':''):'insel');history.back();};
+/* 🏝️: zurück bis zur noch geladenen Karte, sonst neu öffnen */l.querySelector('.obi').onclick=e=>{try{const v=JSON.parse(sessionStorage.getItem('mt-von')||'null'),c=window.navigation&&navigation.currentEntry;if(v&&v.i>=0&&c&&v.i<c.index&&new URL(navigation.entries()[v.i].url).pathname==='/'){e.preventDefault();S('mt-zu','insel');history.go(v.i-c.index);}}catch(x){}};
+})();</script>"""
 
 # Anonyme Besuchs-Statistik für Unterseiten (wie auf der Startseite: zufällige Nummer nur im Arbeitsspeicher, zählt ab 3 s sichtbar)
 STAT_UNTER = """<script>(()=>{if(navigator.webdriver)return;try{if(localStorage.getItem('mt-nostat'))return;}catch(e){}
@@ -866,7 +890,10 @@ def fest_pruefen(insel):
 # Sobald so viele Leute dort arbeiten (insel.json „jobs“), verschwinden Ausschreibung und Schild von selbst.
 SUCHT_ORTE = {"Bizeps-Bucht": ("1 Trainer/in gesucht", 3),
               "Golden Pearl": ("Personal gesucht", 3), "KOK(O)S": ("1 Barkeeper/in gesucht", 3),
-              "Boba Beach": ("Personal gesucht", 4)}
+              "Boba Beach": ("Personal gesucht", 4),
+              "Föhn & Flut": ("Personal gesucht", 3), "Game Lagoon": ("Personal gesucht", 4), "Porto Pizza": ("Personal gesucht", 4),  # 27.12. (Alex)
+              "Palm Court": ("1 Balljunge/Ballmädchen gesucht", 2),  # 28.12. (Alex)
+              "Kokos-Bad": ("Personal gesucht", 4), "Kiosk Kunterbunt": ("Personal gesucht", 4)}
 
 
 def offene_stellen(insel):
@@ -912,6 +939,7 @@ BEWERBUNG = {
     "Game Lagoon": ("in der Game Lagoon", "Ich zocke für mein Leben gern und erkläre Spiele gut."),
     "Café Miau": ("im Café Miau", "Ich liebe Katzen und serviere immer mit einem Lächeln."),
     "Föhn & Flut": ("bei Föhn & Flut", "Ich hab ein Händchen für Haare und höre gern zu."),
+    "Palm Court": ("auf dem Palm Court", "Ich bin flink, liebe Tennis und verliere keinen Ball aus den Augen."),
     "Matcha Café": ("im Matcha Café", "Ich liebe Matcha und bereite alles sorgfältig zu."),
     "Bizeps-Bucht": ("in der Bizeps-Bucht", "Ich bin sportlich und motiviere andere richtig gern."),
     "Golden Pearl": ("im Golden Pearl", "Ich kenne die Minispiele gut und helfe allen gern weiter."),
@@ -963,7 +991,7 @@ def berufe(sauber, insel, out):
     emo.setdefault("Café Miau", "🐱")
     emo.setdefault("Game Lagoon", "🎮")
     emo.setdefault("Strand", "🛟")
-    for o, e in (("Föhn & Flut", "✂️"), ("Matcha Café", "🍵"), ("Golden Pearl", "💎"), ("Hotel Sandkorn", "🏨")):
+    for o, e in (("Föhn & Flut", "✂️"), ("Matcha Café", "🍵"), ("Palm Court", "🎾"), ("Golden Pearl", "💎"), ("Hotel Sandkorn", "🏨")):
         emo.setdefault(o, e)
     import datetime as _dt
     try:
@@ -980,7 +1008,7 @@ def berufe(sauber, insel, out):
     for o in SUCHT:
         orte.setdefault(o, [])  # offene Stellen auch zeigen, wenn dort noch niemand arbeitet
     rang = {"Bürgermeisterin": 0, "Bürgermeister": 0, "Bürgermeister/in": 0, "Leitung": 1, "Palast-Leitung": 1}
-    KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Golden Pearl", "Bizeps-Bucht"}
+    KOKOS_ORTE = {"Coco Bay", "Kokos-Bad", "Coast & Cotton", "KOK(O)S", "CocoCare", "Café Miau", "Game Lagoon", "Föhn & Flut", "Matcha Café", "Palm Court", "Golden Pearl", "Bizeps-Bucht"}
     INSELN = [("Haupt-Insel", "🏝️"), ("Kokos-Küste", "🥥"), ("Sunken Pearl", "🫧"), ("Weltenbaum-Insel", "🌳")]
     insel_von = lambda o: "Kokos-Küste" if o in KOKOS_ORTE else "Sunken Pearl" if o == "Sunken Pearl" else "Haupt-Insel"
     # 20.12.: „Personal gesucht“-Zeile (Tippen zeigt den Hinweis zum Melden auf TikTok)
@@ -990,6 +1018,23 @@ def berufe(sauber, insel, out):
             return ""
         return (f'<div class="sps" role="button" tabindex="0" data-ps="1"><b{' style="white-space:normal"' if len(t) > 23 else ''}>🔎 {t}</b><span>Tippen</span></div>'
                 f'<div class="psh" hidden data-o="{H.escape(ort)}" data-b="{H.escape(json.dumps(bewerbungen(ort, t), ensure_ascii=False))}"></div>')
+    # 28.12. (Alex): beide Ämter immer ganz oben mit Restzeit, Vorteilen und „So wirst du das auch“
+    # Auf den ersten Blick nur, wer was ist; alles andere kurz und eingeklappt (Alex)
+    aemter = ""
+    if "Muschelpalast" in orte:
+        zeilen, ende = "", None
+        for beruf, n, bis in sorted(orte.pop("Muschelpalast"), key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()])):
+            em = "👑" if beruf == "Palast-Leitung" else "🎖️" if rang.get(beruf) == 0 else ""
+            if not em:
+                continue
+            if bis and len(bis) > 10:
+                ende = _dt.datetime.strptime(bis, "%Y-%m-%dT%H:%M")
+            zeilen += f'<a class="p chef"{f' data-bis="{bis}"' if bis else ""} data-s="{H.escape((n + " " + beruf + " amt muschelpalast").lower())}" href="./?n={quote("@" + n)}"><b>{em} @{H.escape(n)}</b><span>{H.escape(beruf)}</span></a>'
+        if zeilen:
+            zeit = f'<li class="amtz">⏳ Bis {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][ende.weekday()]}, {ende.day}.{ende.month}., {ende.hour} Uhr <em data-rest="{ende.replace(tzinfo=ZoneInfo("Europe/Berlin")).isoformat()}"></em></li>' if ende else ""
+            aemter = (f'<section class="aemter" data-ort="muschelpalast"><div class="pl">{zeilen}</div><details class="amt"><summary>Amtszeit &amp; Vorteile</summary><ul>{zeit}'
+                      '<li>🐚 +4 Taler pro Login-Tag</li><li>🎖️ Entscheidet etwas für die Insel</li><li>👑 Bestimmt das Palast-Fest</li>'
+                      '<li>🎬 Auslosung im Video: Logg dich jede Woche ein!</li></ul></details></section>')
     gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
@@ -1003,11 +1048,12 @@ def berufe(sauber, insel, out):
             teile.append(f'<details class="ins"><summary>{iemo} {iname} <small>{len(gruppen[iname])} Orte · {n} Jobs</small></summary>' + "\n".join(gruppen[iname]) + '</details>')
     seite = head + "\n" + keep + """
 details.ins{margin-bottom:14px}
-details.ins>summary{list-style:none;cursor:pointer;background:var(--hib);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;font-size:22px;font-weight:900;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+details.ins>summary{list-style:none;cursor:pointer;background:var(--hib);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;font-size:22px;font-weight:900;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 details.ins>summary::-webkit-details-marker{display:none}
 details.ins>summary:after{content:"▾";margin-left:auto}
 details.ins[open]>summary:after{content:"▴"}
 details.ins>summary small{font-size:14px;opacity:.9}
+@media(max-width:420px){details.ins>summary{font-size:clamp(17px,5.1vw,22px);gap:6px;padding:14px 12px}details.ins>summary small{font-size:clamp(11px,3.2vw,14px)}}
 details.ins[open]>summary{margin-bottom:14px}
 details.ins[hidden]{display:none}
 .hint{background:#fff;border:3px dashed var(--ink);border-radius:18px;padding:14px;margin:4px 0 18px;font-weight:800;text-align:center}
@@ -1018,18 +1064,19 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .pl{display:grid;gap:8px}
 .p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;background:var(--sand);border:2px solid #f0e2c8;border-radius:12px;padding:8px 12px;color:var(--ink);text-decoration:none}
 .p b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-.p span{flex:none;font-size:14px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:2px 10px}
-.p.chef span{background:var(--hib)}
+.p>span{flex:none;font-size:14px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:2px 10px}
+.p.chef>span{background:var(--hib)}
 .p .zus{flex-basis:100%;font-size:13px;font-weight:800;color:#7a5a45}
 .such{position:relative;margin:0 0 16px}.such input{width:100%;font:800 17px var(--f);padding:13px 44px 13px 44px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);outline:none;color:var(--ink)}
 .such:before{content:"🔎";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
 .such button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f0e2c8;border-radius:50%;width:28px;height:28px;font:900 15px var(--f);cursor:pointer;color:var(--ink)}
 .p[hidden],section[hidden]{display:none}
+.aemter{background:linear-gradient(#fff7da,#fff);border-color:#d79a10;padding:12px}.aemter .p.chef{border-color:#e8b93a;background:#fff3c4}.amt{margin-top:8px}.amt summary{list-style:none;cursor:pointer;text-align:center;font-size:14px;font-weight:900;color:#0a6fa8;padding:8px 4px 2px}.amt summary::-webkit-details-marker{display:none}.amt summary:after{content:" ▾"}.amt[open] summary:after{content:" ▴"}.amt ul{list-style:none;margin:6px 4px 2px;padding:0;display:grid;gap:7px;font-size:15px;font-weight:700;line-height:1.35}.amtz em{font-style:normal;white-space:nowrap;background:#ffd23f;border:2px solid var(--ink);border-radius:999px;padding:0 9px;font-size:13px}.amtz em:empty{display:none}
 .sps{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff3c4;border:2px dashed #e8a21a;border-radius:12px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:900}
 .sps span{font-size:13px;font-weight:900;color:#fff;background:#e8a21a;border-radius:999px;padding:2px 10px}
 .psh{margin:0;background:#fffaf0;border:2px solid #e8a21a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4}
 .psh a{color:var(--hib)}.psh p{margin:0 0 10px}.psh .bk{color:#1c7a45;font-weight:900;font-size:15px}.psh .bt{background:#fff;border:2px dashed #e0cfae;border-radius:10px;padding:9px 11px;font-weight:700;user-select:all;-webkit-user-select:all}.psh .br{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}.psh .br button{font:800 14px var(--f);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}.psh .br button.an{background:#ffd23f}
-.psh .bew{display:block;text-align:center;background:var(--hib);color:#fff;text-decoration:none;font-size:17px;font-weight:900;border:3px solid var(--ink);border-radius:14px;padding:11px;box-shadow:3px 3px 0 var(--ink)}.psh .bew:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.psh .bok{text-align:center;background:#dff5e6;color:#1c7a45;font-size:17px;font-weight:900;border:3px solid #1c7a45;border-radius:14px;padding:11px;margin:0 0 8px}.psh .bno{display:block;margin:0 auto;background:none;border:0;font:800 14px var(--f);color:#7a5a45;text-decoration:underline;padding:8px;cursor:pointer}.sps.bw{background:#dff5e6;border-color:#1c7a45}.sps.bw span{background:#1c7a45}
+.psh .bew{display:block;text-align:center;background:var(--hib);color:#fff;text-decoration:none;font-size:17px;font-weight:900;border:3px solid var(--ink);border-radius:14px;padding:11px;box-shadow:3px 3px 0 var(--ink)}.psh .bew+.bew{margin-top:10px}.psh .bew.ig{background:linear-gradient(90deg,#f0803c,#d62f7a,#8a3ab9)}.psh .berf{text-align:center;background:#fff3c4;border:3px solid #e8a21a;border-radius:14px;padding:10px 12px;margin:0 0 8px;font-size:16px}.psh .berf span{display:block;font-weight:800;font-size:15px;margin-top:2px}.psh .bew:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.psh .bok{text-align:center;background:#dff5e6;color:#1c7a45;font-size:17px;font-weight:900;border:3px solid #1c7a45;border-radius:14px;padding:11px;margin:0 0 8px}.psh .bno{display:block;margin:0 auto;background:none;border:0;font:800 14px var(--f);color:#7a5a45;text-decoration:underline;padding:8px;cursor:pointer}.sps.bw{background:#dff5e6;border-color:#1c7a45}.sps.bw span{background:#1c7a45}
 .sps[hidden],.psh[hidden]{display:none}
 .sps b{white-space:nowrap;min-width:0;font-size:clamp(11.6px,calc(5.9vw - 7.2px),17px)!important}.sps span{flex:none;font-size:clamp(11px,3.3vw,13px)!important}.sps{flex-wrap:nowrap!important;gap:8px!important}
 .jobda{border-style:solid;animation:jobda 1.1s ease-in-out 4}@keyframes jobda{50%{box-shadow:0 0 0 7px rgba(255,190,40,.55);background:#ffe27a}}@media (prefers-reduced-motion:reduce){.jobda{animation:none}}
@@ -1042,26 +1089,36 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 <header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>💼 Berufe</h1><p>Wer in Muschel-Tal wo arbeitet – tipp auf einen Ort oder Namen, um auf der Karte hinzukommen.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
- <div class="such"><input id="bs" type="search" placeholder="Beruf, Ort oder Name suchen …" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="bx" hidden aria-label="Suche leeren">✕</button></div>
+ <div class="such"><input id="bs" type="search" placeholder="Beruf, Ort oder Name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="bx" hidden aria-label="Suche leeren">✕</button></div>
  <div class="filt"><button type="button" id="bj" aria-pressed="false">🔎 Nur Orte mit Jobsuche <small>(__NSUCHT__)</small></button></div>
  <p class="leer" id="bl" hidden>Nichts gefunden 🐚</p>
+""" + aemter + """
  <p class="hint">💼 Du willst auch einen Job auf Muschel-Tal? Tipp bei einem Ort auf <b>🔎 gesucht</b>, dein Bewerbungstext ist dann schon fertig!</p>
 """ + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💬 Jetzt kommentieren</a>
 </main>
+<script>/* 28.12.: Restzeit der Ämter */(()=>{const f=()=>document.querySelectorAll('[data-rest]').forEach(e=>{const m=Math.floor((Date.parse(e.dataset.rest)-Date.now())/6e4);if(m<=0){e.textContent='';return;}const t=Math.floor(m/1440),h=Math.floor(m%1440/60);e.textContent='noch '+(t?t+(t===1?' Tag':' Tage')+(h?' '+h+' Std.':''):h?h+' Std. '+m%60+' Min.':m+' Min.');});f();setInterval(f,6e4);})();</script>
 <script>/* Jobs mit Ablaufdatum: nach dem letzten Tag automatisch ausblenden */
 (()=>{let h;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));h=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;}catch(e){h=new Date().toISOString().slice(0,16);}
 document.querySelectorAll('[data-bis]').forEach(a=>{const b=a.dataset.bis;if(h>=(b.length>10?b:b+'T24:00'))a.remove();});document.querySelectorAll('section').forEach(s=>{if(!s.querySelector('.p,.sps'))s.remove();});})();</script>
-<script>/* 26.12. (Alex): Bewerben – beim Aufklappen wird der fertige Text kopiert, „Jetzt bewerben“ öffnet @muscheltal auf TikTok (TikTok erlaubt keinen Link direkt in eine neue Nachricht). „Beworben“ steht nur im eigenen Browser, 30 Tage lang */
+<script>/* 26.12. (Alex): Bewerben – beim Aufklappen wird der fertige Text kopiert, „Jetzt bewerben“ öffnet @muscheltal auf TikTok bzw. Instagram, je nach Herkunft, sonst beide Knöpfe (TikTok erlaubt keinen Link direkt in eine neue Nachricht). „Beworben“ steht nur im eigenen Browser, 30 Tage lang */
 const BEW=(()=>{const K='mt-bew',esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let wer='';try{wer=String((JSON.parse(localStorage.getItem('mt-claim')||'null')||{}).n||'').toLowerCase();}catch(e){}
  const lies=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){return{};}},key=(o,r)=>wer+'|'+o+'|'+r,hat=(o,r)=>Date.now()-(lies()[key(o,r)]||0)<2592e6,merk=(o,r)=>{try{const L=lies();for(const k in L)if(Date.now()-L[k]>2592e6)delete L[k];L[key(o,r)]=Date.now();localStorage.setItem(K,JSON.stringify(L));}catch(e){}};
  const alt=t=>{try{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}},kopier=async t=>{try{await navigator.clipboard.writeText(t);return true;}catch(e){return alt(t);}};
  const B=h=>JSON.parse(h.dataset.b),wahl=h=>B(h)[+h.dataset.i||0];
- function zeig(h,ok,neu){const L=B(h),i=+h.dataset.i||0,[r,t]=L[i],o=h.dataset.o,fertig=hat(o,r)&&!neu;h.innerHTML=(L.length>1?'<p>Welcher Job soll es sein?</p><div class="br">'+L.map((x,k)=>'<button type="button" data-i="'+k+'"'+(k===i?' class="an"':'')+' aria-pressed="'+(k===i)+'">'+esc(x[0])+(hat(o,x[0])?' ✅':'')+'</button>').join('')+'</div>':'')+(fertig?'<div class="bok">✅ Beworben</div><p style="text-align:center;margin:0">Daumen sind gedrückt! 🍀 Das siehst nur du.</p><button class="bno" type="button">Nochmal bewerben</button>':'<p class="bk">'+(ok?'📋 Dein Bewerbungstext ist schon kopiert!':'📋 Das ist dein Bewerbungstext:')+'</p><p class="bt">'+esc(t)+'</p><p>Tipp auf „Jetzt bewerben“, geh bei @muscheltal auf <b>„Nachricht“</b> und füg den Text ein. Fertig! 🎉<br><small>Nachricht geht bei dir nicht? Dann schreib ihn als Kommentar unter das neueste Video.</small></p><a class="bew" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💌 Jetzt bewerben</a>');}
+ function zeig(h,ok,neu){const L=B(h),i=+h.dataset.i||0,[r,t]=L[i],o=h.dataset.o,fertig=hat(o,r)&&!neu;h.innerHTML=(L.length>1?'<p>Welcher Job soll es sein?</p><div class="br">'+L.map((x,k)=>'<button type="button" data-i="'+k+'"'+(k===i?' class="an"':'')+' aria-pressed="'+(k===i)+'">'+esc(x[0])+(hat(o,x[0])?' ✅':'')+'</button>').join('')+'</div>':'')+(fertig?'<div class="bok">✅ Beworben</div>'+erfZ()+'<p style="text-align:center;margin:0">Daumen sind gedrückt! 🍀 Das siehst nur du.</p><button class="bno" type="button">Nochmal bewerben</button>':'<p class="bk">'+(ok?'📋 Dein Bewerbungstext ist schon kopiert!':'📋 Das ist dein Bewerbungstext:')+'</p><p class="bt">'+esc(t)+'</p><p>Tipp unten auf den Knopf, geh bei @muscheltal auf <b>„Nachricht“</b> und füg den Text ein. Fertig! 🎉<br><small>Nachricht geht bei dir nicht? Dann schreib ihn als Kommentar unter das neueste Video.</small></p>'+(QW?knopf(QW,'💌 Jetzt bewerben'):knopf('tt','💌 Auf TikTok bewerben')+knopf('ig','💌 Auf Instagram bewerben')));}
+ const knopf=(q,t)=>'<a class="bew '+q+'" data-q="1" href="'+(q==='ig'?QIG:QTT)+'" target="_blank" rel="noopener">'+t+'</a>';
+ /* 🏅 27.12. (Alex): erste Bewerbung = Erfolg „Traumjob gesucht“ (5 Taler), gebucht beim Tippen auf den TikTok-/Instagram-Knopf. Das große Erfolgs-Fenster kommt danach auf der Karte (Warteschlange mt-erfq); Gäste nehmen ihn beim Verknüpfen mit (mt-gast) */
+ let erfN='';const J=(k,v)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||v;}catch(e){return v;}},W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+ const erfGib=()=>{const E='BEWERBER',c=J('mt-claim',null);if(!c||!c.n){const g=J('mt-gast',{});g.e=g.e||{};if(!g.e[E]){g.e[E]=Date.now();W('mt-gast',g);erfN='g';}return;}
+  const n=String(c.n).toLowerCase(),L=J('mt-erf',{});if((L[n]||{})[E])return;const ts=Date.now(),q=()=>{const x=J('mt-erfq',null);return x&&x.n===c.n?x.L||[]:[];},ab=()=>{const M=J('mt-erf',{});if(M[n])delete M[n][E];W('mt-erf',M);W('mt-erfq',{n:c.n,L:q().filter(k=>k!==E)});erfN='';};
+  (L[n]=L[n]||{})[E]=ts;W('mt-erf',L);W('mt-erfq',{n:c.n,L:[...q().filter(k=>k!==E),E]});erfN='m';const P=(u,d)=>fetch(u,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify(d)});
+  P('/api/erfolge',{name:n,key:E,ts}).catch(()=>{});P('/api/muscheln',{act:'erf',name:c.n,token:c.t,key:E}).then(async r=>{if(!r.ok)return ab();const d=await r.json();if(!d||d.ok!==true){erfN='';W('mt-erfq',{n:c.n,L:q().filter(k=>k!==E)});}}).catch(ab);};
+ const erfZ=()=>{const x=erfN;erfN='';return x?'<div class="berf">🏅 <b>Neuer Erfolg: „Traumjob gesucht“</b><span>'+(x==='m'?'+5 Muschel-Taler für dich!':'Verknüpfe deinen Namen, dann gehören er und 5 Muschel-Taler dir.')+'</span></div>':'';};
  const reihe=()=>document.querySelectorAll('.psh[data-b]').forEach(h=>{const e=h.previousElementSibling,n=B(h).filter(x=>hat(h.dataset.o,x[0])).length;e.classList.toggle('bw',n>0);e.lastElementChild.textContent=n?'✅ Beworben':'Tippen';});
  const auf=(h,neu)=>{const [r,t]=wahl(h);if(hat(h.dataset.o,r)&&!neu){zeig(h);return;}zeig(h,false,neu);kopier(t).then(ok=>{if(ok)zeig(h,true,neu);});};
  let offen=null;const zurueck=()=>{if(!offen)return;const h=offen;offen=null;zeig(h);reihe();};
- document.addEventListener('click',e=>{const h=e.target.closest('.psh[data-b]');if(!h)return;const b=e.target.closest('.br button');if(b){h.dataset.i=b.dataset.i;auf(h);return;}if(e.target.closest('.bno')){auf(h,true);return;}if(e.target.closest('.bew')){const [r,t]=wahl(h);kopier(t);merk(h.dataset.o,r);offen=h;setTimeout(zurueck,1500);}});
+ document.addEventListener('click',e=>{const h=e.target.closest('.psh[data-b]');if(!h)return;const b=e.target.closest('.br button');if(b){h.dataset.i=b.dataset.i;auf(h);return;}if(e.target.closest('.bno')){auf(h,true);return;}if(e.target.closest('.bew')){const [r,t]=wahl(h);kopier(t);merk(h.dataset.o,r);erfGib();offen=h;setTimeout(zurueck,1500);}});
  addEventListener('pageshow',reihe);document.addEventListener('visibilitychange',()=>{if(!document.hidden)zurueck();});reihe();return{auf};})();</script>
 <script>/* Suche: Berufe, Orte und Mitarbeiter (ohne @, Groß-/Kleinschreibung egal) */
 (()=>{const i=document.getElementById('bs'),x=document.getElementById('bx'),l=document.getElementById('bl');
@@ -1072,6 +1129,10 @@ const BEW=(()=>{const K='mt-bew',esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<'
 </body>
 </html>
 """
+    # 28.12. (Alex): Berufsbezeichnung nach dem selbst gewählten Geschlecht (nur wenn eine Bezeichnung dabei ist, die sich ändert)
+    seite = seite.replace("</body>", "<script>" + open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read() + """
+fetch('/api/muscheln?fg=1').then(r=>r.ok?r.json():{}).then(o=>{const G={};for(const k in o)G[k.toLowerCase().replace(/^@/,'')]=o[k];document.querySelectorAll('a.p').forEach(a=>{let n='';try{n=new URL(a.href).searchParams.get('n').toLowerCase().replace(/^@/,'');}catch(e){}const s=G[n]&&a.querySelector(':scope>span');if(!s)return;const v=ANR(s.textContent,G[n]);if(v!==s.textContent){s.textContent=v;a.dataset.s+=' '+v.toLowerCase();}});}).catch(()=>{});</script>
+</body>""")
     seite = seite.replace("__NSUCHT__", str(sum(1 for o in orte if o in SUCHT)))
     open(os.path.join(out, "berufe.html"), "w", encoding="utf-8").write(seite)
 
@@ -1172,13 +1233,25 @@ def baue(rows, out):
     codes = [{"code": re.sub(r"[^A-Z0-9ÄÖÜ]", "", str(c.get("code", "")).upper()), "von": c.get("von", ""), "bis": c.get("bis") or c.get("von", ""), "muscheln": int(c.get("muscheln") or 10), "schild": str(c.get("schild") or "")} for c in codes if c.get("code")]
     # Muschel-Shop: Katalog für Server (Tagesangebot, Kauf) und Seite (DATA.shop)
     shop = json.load(open(os.path.join(HIER, "daten", "shop.json"), encoding="utf-8"))
+    # 🐾 eigene Haustiere (daten/haustiere.json): normaler Gegenstand der Art „Haustier“, Einzigartig, nur für den Käufer
+    eigen, _namen, _nr = json.load(open(os.path.join(HIER, "daten", "haustiere.json"), encoding="utf-8"))["tiere"], {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}, set()
+    ht_an = bool(json.load(open(os.path.join(HIER, "daten", "haustiere.json"), encoding="utf-8")).get("angebot"))  # Angebot „eigenes Haustier“ für alle sichtbar?
+    _geheim = {f"tier_eigen_{t['nr']}" for t in eigen if t["fuer"].lower() == "test.muschel"}  # 🧪 nie in den öffentlichen Daten, bekommt nur der Testspieler vom Server (Feld xi)
+    for t in eigen:
+        if t["nr"] in _nr or not re.fullmatch(r"[\w .'\-!?]{1,16}", t["name"]):
+            raise SystemExit(f"haustiere.json: Nr. doppelt oder Name ungültig: {t}")
+        _nr.add(t["nr"])
+        if t["fuer"].lower().lstrip("@") not in _namen | {"test.muschel"}:
+            print(f"ACHTUNG – eigenes Haustier: @{t['fuer']} ist kein Bewohner")
+        shop["items"].append({"id": f"tier_eigen_{t['nr']}", "name": t["name"], "kat": "tier", "slot": "tier", "stufe": 10, "wert": f"eigen|{t['nr']}|{t['zeichnung']}", "icon": "🐾", "preis": 0})
     with open(os.path.join(lib, "shop.mjs"), "w", encoding="utf-8") as f:
-        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}, ensure_ascii=False) + ";\n")
+        f.write("// automatisch aus daten/shop.json erzeugt (bau.py) – nicht von Hand ändern\nexport const SHOP = " + json.dumps({"stufen": [s["gewicht"] for s in shop["stufen"]], "kat": list(shop["kategorien"]), "items": {i["id"]: [i["kat"], i["slot"], i["stufe"], i["preis"], i.get("cent", 0), i["name"]] for i in shop["items"]}, "bundles": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}, ensure_ascii=False) + ";\nexport const HAUSTIER_AN = " + ("true" if ht_an else "false") + ";\nexport const HAUSTIERE = " + json.dumps([[f"tier_eigen_{t['nr']}", t["fuer"].lower().lstrip("@"), t["name"], f"eigen|{t['nr']}|{t['zeichnung']}"] for t in eigen], ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "codes.mjs"), "w", encoding="utf-8") as f:
         f.write("// automatisch aus daten/codes.json erzeugt (bau.py) – nicht von Hand ändern\nexport const CODES = " + json.dumps(codes, ensure_ascii=False) + ";\n")
     with open(os.path.join(lib, "bewohner.mjs"), "w", encoding="utf-8") as f:
         _bew = {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}
         f.write("// automatisch aus daten/einwohner.csv erzeugt (bau.py) – nicht von Hand ändern\nexport const BEWOHNER = new Set(" + json.dumps(sorted({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}), ensure_ascii=False) + ");\n"
+                + "export const INSTA = " + json.dumps(sorted(n for n in insta_daten()["follower"] if n not in insta_daten()["gleich"] and n in _bew), ensure_ascii=False) + ";\n"  # 📸 über Instagram eingezogen (Suche auf der Statistik-Seite)
                 + "export const NACHBARN = new Set(" + json.dumps(sorted({str(n).lower().lstrip("@") for g in (insel.get("nachbarn") or []) for n in g}), ensure_ascii=False) + ");\n"
                 + "export const NACHBAR_GRUPPEN = " + json.dumps([[str(n).lower().lstrip("@") for n in g] for g in (insel.get("nachbarn") or [])], ensure_ascii=False) + ";\n"  # 👯 Freundschafts-Serie  # Erfolg „Nachbar“ erst, wenn alle aus der Gruppe eingezogen sind
                 + "export const NEUAB = " + json.dumps(einzugszeiten(rows, insel), ensure_ascii=False) + ";\n"  # 🆕 Einzugszeit der letzten 14 Tage (ms)
@@ -1251,12 +1324,14 @@ def baue(rows, out):
     g = web.get("geheim") or {}
     web["geheim"] = g if g.get("offen") else {"name": "???", "emoji": "❔", "offen": False}
     mit_h = _arbeiter_huetten(sauber, insel)
+    web["cappy_ab"] = insel.get("cappy_ab", "2026-12-28")  # an diesem Tag (ab 01:30) läuft Cappy auf der Haupt-Insel, dann täglich im Wechsel
     web["grenzen"] = [g if g != float("inf") else None for g in inselgrenzen(sauber, insel, mit_h)]
     weg = {sauber[j][0].lower().lstrip("@") for j in mit_h}
     web["wohnorte"] = {k: o for k, o in (web.get("wohnorte") or {}).items() if k.lower().lstrip("@") not in weg}
     _ez = json.load(open(os.path.join(HIER, "daten", "einzug.json"), encoding="utf-8"))
     web["jobs_offen"] = sorted(offene_stellen(insel))  # Job-Schilder auf dem Gelände
     # 26.12.: Ideen-Tafeln vor den Gebäuden (insel.json "ideen": Ort -> Name(n); immer der echte Username). Zieht die Person aus, verschwindet die Tafel; bei zwei Namen bleibt nur, wer noch da ist.
+    web["ideen_ig"] = [n.lower() for L in insel.get("ideen", {}).values() for n in L if n.lower().lstrip("@") in insta_daten()["follower"]]  # 27.12.: Ideen-Tafeln – diese Wünsche kamen von Instagram, alle anderen von TikTok
     web["insta_gleich"] = insta_daten()["gleich"]  # 26.12.: Instagram-Name → Name auf der Insel (Suche, Willkommen, PIN)
     web["ideen"] = {o: w for o, v in (insel.get("ideen") or {}).items() if (w := [n for n in (v if isinstance(v, list) else [v]) if n and n.lower().lstrip("@") in _da])}
     web.pop("stellen_soll", None)
@@ -1264,12 +1339,16 @@ def baue(rows, out):
     for o in web["jobs_offen"]:
         if f"'{o}':" not in _jp:
             print(f"ACHTUNG – Job-Schild ohne Platz: {o} (in JOBP eintragen)")
-    data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"]], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", "")}}
+    data = {"neu": {n: t for n, t in _ez.items() if t > dt.datetime.now().timestamp() * 1000 - 49 * 3600e3}, "r": sauber, "insel": web, "s": [[norm(s["name"]), s.get("seit", "")] for s in insel.get("sonder_bewohner") or []], "shop": {"st": [[x["name"], x["farbe"]] for x in shop["stufen"]], "kat": shop["kategorien"], "it": [[i["id"], i["name"], i["kat"], i["slot"], i["stufe"], i["preis"], i["wert"], i["icon"]] for i in shop["items"] if i["id"] not in _geheim], "sonder": {i["id"]: i["cent"] for i in shop["items"] if i.get("sonder")}, "sets": shop.get("sets", {}), "bis": shop.get("sonder_bis", ""), "ht": 1 if ht_an else 0}}
     html = open(VORLAGE, encoding="utf-8").read()
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    html = html.replace("/*LEISTE_JS*/", open(os.path.join(HIER, "leiste.js"), encoding="utf-8").read()).replace("/*LEISTE_CSS*/", open(os.path.join(HIER, "leiste.css"), encoding="utf-8").read())
     html = html.replace("/*QUELLE_JS*/", open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read())
+    html = html.replace("/*ANREDE_JS*/", open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read())
     html = html.replace("/*__DATEN__*/null", js)
     html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
+    import treue_art
+    html = html.replace("/*__TREUE__*/", treue_art.js())
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
     # 24.12.: Erfolgs-Kategorien (für den Hintergrund im Erfolgs-Fenster) direkt aus den Bereichen der Erfolge-Seite lesen
     _kn = [("Entdecken", "entdecken"), ("Tiere", "natur"), ("Unterwegs", "unterwegs"), ("Spiel", "spiel"), ("Gemeinschaft", "gemein"), ("Events", "events"), ("Shoppen", "shop"), ("Fleiß", "fleiss"), ("Besonderes", "besonders")]
@@ -1298,10 +1377,10 @@ def baue(rows, out):
     html = re.sub(r"fischbilder\.js\?v=\w+", "fischbilder.js?v=" + hashlib.sha1(fjs.encode()).hexdigest()[:8], html)
     # 🦫 Cappy (Hilfe-Bot): Antworten liegen in daten/cappy.json, geladen wird die Datei erst beim ersten Öffnen
     # Statistik „Oft gefragt“: Liste aller vorbereiteten Fragen (1 = Antwort verweist auf @muscheltal), der Server zählt nur diese
-    cfr = {x["f"]: 1 if re.search(r"(schreib|frag|meld|wende)[^.!?]*@muscheltal|@muscheltal[^.!?]*(schreib|antwort)", x["a"], re.I) else 0 for x in json.load(open(os.path.join(HIER, "daten", "cappy.json"), encoding="utf-8"))}
+    cfr = {x["f"]: 1 if re.search(r"(schreib|frag|meld|wende)[^.!?]*@muscheltal|@muscheltal[^.!?]*(schreib|antwort)", x["a"], re.I) else 0 for x in [x for x in json.load(open(os.path.join(HIER, "daten", "cappy.json"), encoding="utf-8")) if ht_an or not x["f"].startswith(HT_FRAGEN)]}
     with open(os.path.join(HIER, "netlify", "lib", "cappyfragen.mjs"), "w", encoding="utf-8") as fh:
         fh.write("// automatisch von bau.py erzeugt\nexport const CPFRAGEN = " + json.dumps(cfr, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    cjs = "window.CAPPY_DATA=" + json.dumps(json.load(open(os.path.join(HIER, "daten", "cappy.json"), encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + ";"
+    cjs = "window.CAPPY_DATA=" + json.dumps([x for x in json.load(open(os.path.join(HIER, "daten", "cappy.json"), encoding="utf-8")) if ht_an or not x["f"].startswith(HT_FRAGEN)], ensure_ascii=False, separators=(",", ":")) + ";"
     # Vornamen fürs Ansprechen (cpName in vorlage.html); cappy_namen.json = von Hand geprüfte Ausnahmen je TikTok-Name ("" = nicht ansprechen)
     cjs += "window.CAPPY_NAMEN=" + json.dumps({"l": " ".join(open(os.path.join(HIER, "daten", "vornamen.txt"), encoding="utf-8").read().split()), "x": json.load(open(os.path.join(HIER, "daten", "cappy_namen.json"), encoding="utf-8"))}, ensure_ascii=False, separators=(",", ":")) + ";"
     # Flaschenpost-Quiz: nur die Fragen (ohne Antworten) – die beantwortet Cappy nicht
@@ -1318,6 +1397,13 @@ def baue(rows, out):
         quelle = os.path.join(HIER, datei)
         if os.path.exists(quelle):
             txt = open(quelle, encoding="utf-8").read()
+            txt = txt.replace("/*ANREDE_JS*/", open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read())
+            if datei == "erfolge.html" and not ht_an:  # „Herzenstier“ erst zeigen, wenn man es auch schaffen kann
+                txt = re.sub(r'\n <div class="e" id="herztier">.*', "", txt)
+            if datei == "agb.html" and not ht_an:
+                txt = re.sub(r"\n<p>\(6c\) Eigenes Haustier:.*", "", txt).replace(", beim eigenen Haustier (§ 4 Abs. 6c) mit dessen Bereitstellung im Spiel", "")
+            if datei == "datenschutz.html" and not ht_an:
+                txt = re.sub(r"<li>Eigenes Haustier: .*?</li>", "", txt)
             if datei in ("impressum.html", "datenschutz.html", "agb.html"):  # 23.12.: Kopfbild, Karten, Zeichen (Text bleibt unverändert)
                 import recht
                 txt = recht.verschoenere(datei, txt)
@@ -1337,6 +1423,8 @@ def baue(rows, out):
                        "sticker": {k: i + " " + t for k, i, t in re.findall(r"\['(\w+)','([^']+)','([^']+)'", sb)},
                        "fisch": {k: i + " " + t for k, i, t in re.findall(r"\['(\w+)','([^']+)','([^']+)',\d", fb)},
                        "insel": {**{str(i): x["name"] for i, x in enumerate(json.load(open(os.path.join(HIER, "daten", "insel.json"), encoding="utf-8"))["inseln"])}, "97": "Weltenbaum", "98": "Winter-Herz", "99": "Sunken Pearl"}}
+                ij = json.load(open(os.path.join(HIER, "daten", "insel.json"), encoding="utf-8"))  # Spenden-Ziel „0_2_-1“ → Bauprojekt; fertige Gebäude mit dabei
+                nm3["bau"] = {re.sub("[:,]", "_", g["key"]): g.get("emoji", "") + " " + g["name"] for g in ij.get("gebaeude", []) + ij.get("baustellen", [])}
                 txt = txt.replace("/*NEUN*/{}", json.dumps(nm3, ensure_ascii=False))
             if datei == "erfolge.html":  # Erfolgs-Artworks statt Emojis
                 from erfolg_art import A as ERFART
@@ -1347,6 +1435,9 @@ def baue(rows, out):
                 from svg_fein import fein  # die eingebetteten Bilder (Lupe, Moped …) im selben feinen Stil
                 _z = iter(range(999))
                 txt = re.sub(r'(<div class="ic[^"]*">)(<svg.*?</svg>)', lambda m: m[1] + fein(m[2], f"e{next(_z)}_"), txt)
+            if datei == "erfolge.html":  # 28.12.: gezeichnete Hintergründe der Kategorie-Knöpfe
+                import kategorie_art
+                txt = kategorie_art.einsetzen(txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
                 n = len(set(re.findall(r'<span class=.pct. data-k=.([A-Z0-9]+)', txt)))  # 23.12.: oben feierlich „Über 100/150/200 … Erfolge“ (50er-Schritte, zählt sich selbst)
                 txt = re.sub(r"<span class=.feier.>.*?</span>", f'<span class="feier">🎉 Über {(n - 1) // 50 * 50} Erfolge! 🎉</span>', txt)

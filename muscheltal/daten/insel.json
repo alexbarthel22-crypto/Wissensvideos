@@ -121,16 +121,73 @@
   },
   "start": "2026-11-08",
   "tag_aktuell": 9,
-  "palastfest": {
+  "cappy_ab": "2026-12-28", "palastfest": {
     "start": null,
-    "woechentlich": null,
     "dauer": 60,
-    "info": "Feiern & seltene Fische angeln"
+    "info": "Neuwahl & Jobwechsel"
   },
   "ereignisse": [
-    ["26.12.2026", "🎣", "Angel Fieber verlängert", "Es gibt 7 Tage mehr Zeit: Bis 3. Januar um 14:59 Uhr könnt ihr zusammen die 333 Fische schaffen."],
-    ["26.12.2026", "🎨", "Deine Figur", "Im Muschelpass kannst du deine Hautfarbe wählen und einmal das Geschlecht deiner Figur ändern."],
-    ["26.12.2026", "📸", "Einziehen geht jetzt auch von Instagram", "Wer @muscheltal auf TikTok oder Instagram folgt, bekommt eine Hütte. Eins von beiden reicht."],
+    ["28.12.2026", "🎖️", "Neue Ämter: @sofie9668 & @lucia.krschbr", "@sofie9668 ist neue Bürgermeisterin von Muschel-Tal und @lucia.krschbr leitet den Muschelpalast. Beide sind bis Montag, 4.1.2027, 12 Uhr im Amt. Du findest sie vor dem Muschelpalast: Sag Hallo!"],
+    ["28.12.2026", "🍊", "Cappy läuft über die Insel", "Cappy kennt ihr aus den Videos und aus dem Chat, jetzt spaziert Cappy selbst durchs Muschel-Tal: einen Tag über die Haupt-Insel, am nächsten über Kokos-Küste. Gewechselt wird jede Nacht um 01:30 Uhr. Findest du Cappy, tipp Cappy an und hol dir den Erfolg „Cappy entdeckt“!"], [
+      "28.12.2026",
+      "🎤",
+      "Live-Musik an der Strandbar",
+      "Auf dem Steg der Strandbar steht jetzt eine kleine Bühne: @ce_bear_ singt dort Popmusik für euch. Schau vorbei und hör zu!"
+    ],
+    [
+      "28.12.2026",
+      "🎾",
+      "Neu: Tennisplatz Palm Court",
+      "Im Süden von Kokos-Küste wird jetzt aufgeschlagen: Der Palm Court gehört @ilvana.esn45, die dort auch trainiert. Auf dem Platz wartet Señor Smash, die Tennis-Legende der Inseln. Tritt im Pong gegen Señor Smash an und hol dir einen der 5 Plätze auf der Punktetafel. Für den Platz wird außerdem ein Balljunge oder ein Ballmädchen gesucht: Bewirb dich auf der Berufe-Seite!"
+    ],
+    [
+      "27.12.2026",
+      "🐾",
+      "Dein eigenes Haustier im Spiel",
+      "Im Tierheim Pfotenkuss zeichnen wir jetzt dein echtes Haustier, egal welches Tier. Du schickst uns Fotos, und kurz darauf läuft es neben dir her."
+    ],
+    [
+      "27.12.2026",
+      "💼",
+      "Fünf neue Stellen auf den Inseln",
+      "Föhn & Flut, Game Lagoon, Kokos-Bad, Porto Pizza und Kiosk Kunterbunt suchen je eine Person fürs Team. Tipp auf das Schild am Laden und bewirb dich."
+    ],
+    [
+      "27.12.2026",
+      "🐚",
+      "Login-Bonus läuft jetzt 14 Tage",
+      "Nach Tag 7 startet Woche 2, und an Tag 14 wartet die Truhe mit 35 Muschel-Talern. Danach beginnt die nächste Runde, und jeder Tag bringt 1 Taler mehr. Dazu gibt es neue Erfolge für Tage am Stück und Treue-Geschenke, die man nirgends kaufen kann. Das erste wartet an Tag 8."
+    ],
+    [
+      "27.12.2026",
+      "🏆",
+      "Neue Angel-Rangliste",
+      "Wer hat die meisten verschiedenen Fänge? Jeder zählt einmal. Du findest sie in der Rangliste im Reiter „Fänge“."
+    ],
+    [
+      "27.12.2026",
+      "🎣",
+      "Sieben neue Fänge beim Angeln",
+      "Fünf davon warten bei Sunken Pearl, zwei am Weltenbaum. Manche beißen nur abends, bei Sturm oder in klaren Nächten."
+    ],
+    [
+      "26.12.2026",
+      "🎣",
+      "Angel Fieber verlängert",
+      "Es gibt 7 Tage mehr Zeit: Bis 3. Januar um 14:59 Uhr könnt ihr zusammen die 333 Fische schaffen."
+    ],
+    [
+      "26.12.2026",
+      "🎨",
+      "Deine Figur",
+      "Im Muschelpass kannst du deine Hautfarbe wählen und einmal das Geschlecht deiner Figur ändern."
+    ],
+    [
+      "26.12.2026",
+      "📸",
+      "Einziehen geht jetzt auch von Instagram",
+      "Wer @muscheltal auf TikTok oder Instagram folgt, bekommt eine Hütte. Eins von beiden reicht."
+    ],
     [
       "23.12.2026",
       "🏅",
@@ -748,8 +805,8 @@
       "Team",
       "Golden Pearl"
     ],
-    "jan.kieler47": [
-      "Team",
+    "ce_bear_": [
+      "Live-Musikerin",
       "Strandbar"
     ],
     "lorena_veith": [
@@ -800,6 +857,10 @@
       "Team",
       "Meerkauf"
     ],
+    "ilvana.esn45": [
+      "Inhaberin & Trainerin",
+      "Palm Court"
+    ],
     "laura.ngynn": [
       "Team",
       "Matcha Café"
@@ -839,11 +900,30 @@
     "miriamm.296": [
       "Team",
       "KOK(O)S"
+    ],
+    "talia.ksr": [
+      "Team",
+      "Golden Pearl"
+    ],
+    "johanna_8.12": [
+      "Team",
+      "Tierheim Pfotenkuss"
+    ],
+    "sofie9668": [
+      "Bürgermeisterin",
+      "Muschelpalast",
+      "2027-01-04T12:00"
+    ],
+    "lucia.krschbr": [
+      "Palast-Leitung",
+      "Muschelpalast",
+      "2027-01-04T12:00"
     ]
   },
   "eingeladen_von": {
     "mick06976": "_bxsti7",
-    "johanna_8.12": "_bxsti7"
+    "johanna_8.12": "_bxsti7",
+    "ida_bcm": "louis_a133"
   },
   "umzug_haupt": [
     "buddiesmum91"
@@ -870,6 +950,9 @@
     "buddiesmum91": "einhorn"
   },
   "ideen": {
+    "Werkstatt": [
+      "bruecke.2803"
+    ],
     "Bizeps-Bucht": [
       "sam5961059"
     ],
@@ -1001,6 +1084,10 @@
     ]
   },
   "nachbarn": [
+    [
+      "louis_a133",
+      "ida_bcm"
+    ],
     [
       "priv.greto.2",
       "leana_aaaaaaaa"
@@ -1352,9 +1439,19 @@
       "2026-12-26"
     ],
     [
-      "e_72903",
-      "e_0078777",
-      "2026-12-26"
+      "hny.qd",
+      "hon.qd",
+      "2026-12-27"
+    ],
+    [
+      "ajanseloskiroma",
+      "ajanse4",
+      "2026-12-27"
+    ],
+    [
+      "moheetozbunbun",
+      "woniibear_",
+      "2026-12-27"
     ]
   ],
   "wochenziele": [

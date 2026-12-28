@@ -55,6 +55,11 @@
       "name": "Weihnachtsgeschenk",
       "farbe": "#c0262d",
       "gewicht": 0
+    },
+    {
+      "name": "Treue-Geschenk",
+      "farbe": "#ff8fc4",
+      "gewicht": 0
     }
   ],
   "kategorien": {
@@ -4928,6 +4933,146 @@
       "wert": "moped|#e5383b",
       "icon": "🛵",
       "preis": 180
+    },
+    {
+      "id": "schild_stammgast",
+      "name": "Namensschild Stammgast",
+      "kat": "pass",
+      "slot": "schild",
+      "stufe": 12,
+      "wert": "stammgast",
+      "icon": "🔥",
+      "preis": 0
+    },
+    {
+      "id": "kopf_perlencap",
+      "name": "Perlen-Cap",
+      "kat": "outfit",
+      "slot": "kopf",
+      "stufe": 12,
+      "wert": "perlencap|",
+      "icon": "🧢",
+      "preis": 0
+    },
+    {
+      "id": "titel_seele",
+      "name": "Titel „Seele der Insel“",
+      "kat": "pass",
+      "slot": "titel",
+      "stufe": 12,
+      "wert": "🔥 Seele der Insel",
+      "icon": "🔥",
+      "preis": 0
+    },
+    {
+      "id": "fahne_flamme",
+      "name": "Flammen-Fahne",
+      "kat": "huette",
+      "slot": "fahne",
+      "stufe": 12,
+      "wert": "flamme|",
+      "icon": "🚩",
+      "preis": 0
+    },
+    {
+      "id": "schuhe_leucht",
+      "name": "Leucht-Sneaker",
+      "kat": "outfit",
+      "slot": "schuhe",
+      "stufe": 12,
+      "wert": "#cdb8ff|glitzer|#8ffcff",
+      "icon": "👟",
+      "preis": 0
+    },
+    {
+      "id": "rahmen_korallenriff",
+      "name": "Korallen-Rahmen",
+      "kat": "pass",
+      "slot": "rahmen",
+      "stufe": 12,
+      "wert": "koralle",
+      "icon": "🪸",
+      "preis": 0
+    },
+    {
+      "id": "deko_brunnen",
+      "name": "Perlen-Brunnen",
+      "kat": "huette",
+      "slot": "deko",
+      "stufe": 12,
+      "wert": "perlbrunnen|",
+      "icon": "⛲",
+      "preis": 0
+    },
+    {
+      "id": "brille_muschel",
+      "name": "Muschel-Sonnenbrille",
+      "kat": "outfit",
+      "slot": "brille",
+      "stufe": 12,
+      "wert": "muschel|",
+      "icon": "🕶️",
+      "preis": 0
+    },
+    {
+      "id": "tier_seedrache_1",
+      "name": "Mini-Seedrache",
+      "kat": "tier",
+      "slot": "tier",
+      "stufe": 12,
+      "wert": "seedrache|1",
+      "icon": "🐉",
+      "preis": 0
+    },
+    {
+      "id": "pass_leuchtbucht",
+      "name": "Hintergrund „Leuchtbucht“",
+      "kat": "pass",
+      "slot": "hintergrund",
+      "stufe": 12,
+      "wert": "leuchtbucht",
+      "icon": "🌌",
+      "preis": 0
+    },
+    {
+      "id": "dach_muschel",
+      "name": "Riesenmuschel-Dach",
+      "kat": "huette",
+      "slot": "dach",
+      "stufe": 12,
+      "wert": "muschel",
+      "icon": "🐚",
+      "preis": 0
+    },
+    {
+      "id": "fz_manta",
+      "name": "Manta-Gleiter",
+      "kat": "fahrt",
+      "slot": "fahrzeug",
+      "stufe": 12,
+      "wert": "manta|",
+      "icon": "🌊",
+      "preis": 0
+    },
+    {
+      "id": "komplett_legende",
+      "name": "Legenden-Outfit in Gold",
+      "kat": "outfit",
+      "slot": "komplett",
+      "stufe": 12,
+      "wert": "legende",
+      "icon": "👑",
+      "preis": 0
+    },
+    {
+      "id": "schild_legende",
+      "name": "Namensschild Legende",
+      "kat": "pass",
+      "slot": "schild",
+      "stufe": 12,
+      "wert": "legende",
+      "icon": "👑",
+      "preis": 0
     }
   ],
   "sets": {
