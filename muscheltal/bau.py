@@ -1387,6 +1387,9 @@ def baue(rows, out):
                 from svg_fein import fein  # die eingebetteten Bilder (Lupe, Moped …) im selben feinen Stil
                 _z = iter(range(999))
                 txt = re.sub(r'(<div class="ic[^"]*">)(<svg.*?</svg>)', lambda m: m[1] + fein(m[2], f"e{next(_z)}_"), txt)
+            if datei == "erfolge.html":  # 28.12.: gezeichnete Hintergründe der Kategorie-Knöpfe
+                import kategorie_art
+                txt = kategorie_art.einsetzen(txt)
             if datei == "erfolge.html":  # Bewohner, Gründer und Erfolgs-Entzug für die %-Angaben
                 n = len(set(re.findall(r'<span class=.pct. data-k=.([A-Z0-9]+)', txt)))  # 23.12.: oben feierlich „Über 100/150/200 … Erfolge“ (50er-Schritte, zählt sich selbst)
                 txt = re.sub(r"<span class=.feier.>.*?</span>", f'<span class="feier">🎉 Über {(n - 1) // 50 * 50} Erfolge! 🎉</span>', txt)
