@@ -15,6 +15,11 @@ def mond(P,r,k=5.):
     g=G();g.ell((0,0,0),(r,r,r),'glow','#fff',64)
     def fm(m,n_,b,o,Po):q=n_.ss(n_.noise(Po,1.3/r*2.2,5),.38,.62);e=n_.n('ShaderNodeEmission',i={'Color':n_.mix(q,(.60,.68,.86),(1.,.97,.86)),'Strength':k}).outputs[0];n_.L.new(e,o.inputs[0])
     o=ob(nurmat(g.mesh('mond'),eigen('mond8',fm)),T(*P));o.visible_shadow=False;return o
+def grund(x,y,ohne=()):   # wahre Bodenhöhe per Strahl von oben
+    for o in ohne:o.hide_viewport=True
+    bpy.context.view_layer.update();ok,p,*_=sc.ray_cast(bpy.context.evaluated_depsgraph_get(),Vector((x,y,2.0)),Vector((0,0,-1)))
+    for o in ohne:o.hide_viewport=False
+    print('GRUND',round(x,2),round(y-TYM,2),ok,round(p.z,3),flush=True);return p.z
 def ilvana():A=human(None,'#e8b48a','#4a2616','#ffffff','#ff5f8f',True,wer='f2');return A
 def ballbahn(t,t0,a,b,h):u=max(0,min(1,t-t0));return Vector(a).lerp(Vector(b),u)+Vector((0,0,4*h*u*(1-u)))
 if SHOT=='d1':    # Der Platz fällt Streifen für Streifen ans Meer, das Netz springt hoch
@@ -44,12 +49,27 @@ if SHOT=='d2':    # Ilvana wirft den Ball hoch und schlägt auf
         for q,Z in enumerate(L_):x=(-2.2,-3.0,2.9)[q];tanz(Z,i,t,(x,YB+1.4+.3*q,1.05),-.1*x,t*2.3+q*.2,.8,.12,0);mund(Z,i,t,trocken=False,lach=1.,ruf=.5)
     runde(f);fahrt(lambda u:((.8-.5*u,YB-3.9+.3*u,1.70),(-.05,YB,2.22)),29)
 if SHOT=='d3':    # Spieler retourniert Ball um Ball, die Punktetafel springt auf den Rekord
-    tag(-2.4,.62,4.8);gelaende();PC=tennisplatz(2);YB=TYM+8.6;NMS=['carla.qdflg','melinaa.hrm'];A=figur(5,NMS[0]);B=figur(0,NMS[1]);rk=racket('#25b7ff');inhand(A,'R',rk);rk2=racket('#ffb21f');inhand(B,'R',rk2);BA=ob(tennisball(.09));TR=WO('T2','rekord')-.05;licht((-1.6,YB-4.4,3.0),620,(1.,.80,.62),1.);farbruhe();SP=ob(bpy.data.meshes.new('spb'));SP.visible_shadow=False
+    tag(-2.4,.62,4.8);gelaende();PC=tennisplatz(2);YB=TYM+8.6;NMS=['carla.qdflg','melinaa.hrm'];A=figur(5,NMS[0]);B=figur(0,NMS[1]);rk=racket('#25b7ff');rk2=racket('#ffb21f');inhand(B,'R',rk2);BA=ob(tennisball(.09));TR=WO('T2','rekord')-.05;licht((-1.6,YB-4.4,3.0),620,(1.,.80,.62),1.);farbruhe();SP=ob(bpy.data.meshes.new('spb'));SP.visible_shadow=False
     r=_e(T(3.9,YB+3.2,1.05,0,0,-.35));g=G();g.box((0,0,2.1),(3.3,.22,1.75),'wood','#7a4c26',.06);g.box((0,-.10,2.1),(3.05,.08,1.50),'matte','#10363a',.03);[g.tube([(s*1.3,.05,0),(s*1.3,.05,1.4)],.07,'wood','#7a4c26',10) for s in(-1,1)];ob(g.mesh('taf'),None,r);ob(text('REKORD',FT,.42,.012,2.,'#ffe14a'),T(0,-.15,2.55,math.pi/2),r);Z_=[]
     for v,a,b in((90,-1,.55),(120,.55,TR-.25),(149,TR-.25,TR),(150,TR,99)):o=ob(text(str(v),FT,.85,.02,2.4,'#ffffff' if v<150 else '#ffcf3a'),T(0,-.15,1.78,math.pi/2),r);Z_.append((o,a,b))
-    HOOK.append(funken((3.9,YB+2.9,3.2),80,4,'#ffe28a',1.8,TR,1.,1.4,.035));SL=[(.30,.55),(.98,-.75),(1.62,.45),(2.2,-.5)]
+    HOOK.append(funken((3.9,YB+2.9,3.2),80,4,'#ffe28a',1.8,TR,1.,1.4,.035));SL=[(.42,.22),(1.20,-.18),(1.98,.18)]
+    # Vorhand als Schlüsselposen: Zeit vor/nach dem Treffpunkt -> Arm (Schwung, Beuge, Ausdrehung), Körperdrehung, Schlägerrichtung (Welt), Schlagfläche
+    PZ=[(-.40,(-.75,.95,.35),.10,(.15,-.55,.80),(1.,0,.2)),(-.17,(-.85,.45,1.75),.62,(.75,.45,.50),(.45,-.85,.2)),(0.,(-1.05,.22,1.02),.18,(1.,-.18,.06),(.10,-1.,.10)),(.15,(-1.75,.85,-.10),-.28,(-.15,-.45,.88),(.55,-.75,-.3)),(.38,(-.75,.95,.35),.10,(.15,-.55,.80),(1.,0,.2))]
+    def pose(s):
+        s=max(PZ[0][0],min(PZ[-1][0]-1e-6,s));k=max(q for q in range(len(PZ)-1) if PZ[q][0]<=s);a_,b_=PZ[k],PZ[k+1];h=b_[0]-a_[0];u=(s-a_[0])/h;fl=lambda P:list(P[1])+[P[2]]+list(P[3])+list(P[4]);A_,B_=np.array(fl(a_)),np.array(fl(b_));v=lambda q:(np.array(fl(PZ[q+1]))-np.array(fl(PZ[q-1])))/(PZ[q+1][0]-PZ[q-1][0]) if 0<q<len(PZ)-1 else np.zeros(10)
+        return (2*u**3-3*u*u+1)*A_+(u**3-2*u*u+u)*h*v(k)+(3*u*u-2*u**3)*B_+(u**3-u*u)*h*v(k+1)
+    def lauf_x(t):
+        KX=[(-.6,.0)]+SL+[(3.2,.05)]
+        for (a,xa),(b,xb) in zip(KX,KX[1:]):
+            if a<=t<b:return zw(xa,xb,S_(a+.12,b-.10,t))
+        return 0.
+    def spieler(i,t):
+        s_=min((abs(t-q[0]),t-q[0]) for q in SL)[1];P=pose(s_);x=lauf_x(t);vx=(lauf_x(t+.03)-lauf_x(t-.03))/.06;ge=min(1,abs(vx)/.6);lf=math.sin(t*13);sw=math.exp(-abs(s_)*7)
+        steh(A,i,t,(x,YB,1.05),float(P[3]),(-.05,0,-.7*float(P[3])),.10+.08*sw,1.15,0,(-1.0+.35*sw,.95,0,.25),(float(P[0]),max(0,float(P[1])),0,float(P[2])),(-.22+.30*lf*ge,.42),(-.22-.30*lf*ge,.42))
+        bpy.context.view_layer.update();e=A['k_armR'][0].matrix_world;H=e@Vector((.008,-.05,-.27));un=(e.to_3x3()@Vector((0,0,-1))).normalized();r=(Vector(P[4:7]).normalized()+.35*un).normalized();no=Vector(P[7:10]);no=(no-r*no.dot(r)).normalized();z_=-r;M=Matrix((no.cross(z_),no,z_)).transposed();key(rk,i,Matrix.LocRotScale(H,M,Vector((1.15,)*3)));return H+r*.455*1.15,s_,sw
+    TP_=[spieler(0,q[0])[0] for q in SL]
     def bp(t):
-        P=[(-.35,Vector((1.2,YB-15,2.2)))]+[(s,Vector((x+.35*(1 if x>0 else -1)*0+.42,YB-.62,2.12))) for s,x in SL]
+        P=[(-.35,Vector((1.2,YB-15,2.2)))]+[(q[0],p+Vector((0,-.10,0))) for q,p in zip(SL,TP_)]
         for q in range(len(SL)):
             a=P[q];b=P[q+1];m_=(a[0]+b[0])/2;fern=Vector((.3*(-1)**q,YB-15,1.9))
             if t<b[0]:
@@ -58,21 +78,18 @@ if SHOT=='d3':    # Spieler retourniert Ball um Ball, die Punktetafel springt au
                 u=(t-m_)/(b[0]-m_);return fern.lerp(b[1],u)+Vector((0,0,1.3*4*u*(1-u)*.6))
         u=(t-SL[-1][0])/.35;return P[-1][1].lerp(Vector((0,YB-15,2.4)),u)
     def sph(f_):
-        t=f_/24;g=G();P=[tuple(bp(t-.016*k)) for k in range(9)];g.tube(P,[.060*(1-k/9)+.003 for k in range(9)],'glow','#f4ff9a',8);old=SP.data;SP.data=g.mesh('spb');bpy.data.meshes.remove(old)
+        t=f_/24;g=G();P=[tuple(bp(t-.008*k)) for k in range(9)];r_=min(1,max(.12,(P[0][1]-(YB-5.6))/5.));g.tube(P,[(.034*(1-k/9)+.002)*r_ for k in range(9)],'glow','#f4ff9a',8);old=SP.data;SP.data=g.mesh('spb');bpy.data.meshes.remove(old)
     HOOK.append(sph)
     def f(i,t):
         p=bp(t);key(BA,i,T(p.x,p.y,p.z,t*20))
         for o,a,b in Z_:e=1+.45*math.exp(-max(0,t-a)*8);key(o,i,T(0,-.15,1.78,math.pi/2,0,0,e) if a<=t<b else T(0,0,-90,s=.001))
-        x=0.;KX=[(-.4,0.)]+SL+[(3.,0)]
-        for (a,xa),(b,xb) in zip(KX,KX[1:]):
-            if a<=t<b:x=zw(xa,xb,S_(a+.05,b-.08,t))
-        s=min((abs(t-q[0]),t-q[0]) for q in SL)[1];sw=math.exp(-(s*7)**2) if s<0 else math.exp(-s*4.5);lf=math.sin(t*15);steh(A,i,t,(x,YB,1.05),math.pi*0+.25-.5*S_(-.12,.1,s),(-.05,0,0),.16,1.15,0,(-.9,.8,0,.2),(-1.25-.25*sw,.55-.45*sw,0,1.15-1.7*S_(-.12,.12,s)*sw-.0),(-.35+.35*lf,.55),(-.35-.35*lf,.55));mund(A,i,t,trocken=False,lach=1.,ruf=.6*sw,off=1.05)
+        _,s_,sw=spieler(i,t);mund(A,i,t,trocken=False,lach=1.,ruf=.6*sw,off=1.05)
         tanz(B,i,t,(-2.7,YB+1.6,1.05),.3,t*2.4,1.,.16,0);mund(B,i,t,trocken=False,lach=1.,ruf=.6)
     runde(f);fahrt(lambda u:((-.8+.5*u,YB-5.6+.4*u,1.85),(1.05,YB+.8,2.2)),27)
 def nacht():
     lib.NIGHT[0]=.85;w=himmel(hx('#04082a'),hx('#14246e'),hx('#5a4a9e'),.35,-2.62,(.62,.74,1.),.55,stren=.62,glow=(.4,.45,1.),cl=(.30,.30,.62),cl2=(.05,.06,.20),clouds=.50,stars=1.7,ge=.0);return w
 if SHOT=='d4':    # Flutlicht fällt Mast für Mast aus, Nebel kriecht übers Netz, Cappy davor
-    nacht();gelaende(huetten=False);PC=tennisplatz(2);TW=WO('T2','wartet');TE_=WO('T2','er.') if any(w['display'].lower()=='er.' for w in LI['T2']['words']) else TW+.4;A_=[.18,.42,.68,.94];OR=[1,3,0,2];flutlicht(PC,[[(0,1.),(A_[OR.index(q)],1.),(A_[OR.index(q)]+.05,.12),(A_[OR.index(q)]+.09,.9),(A_[OR.index(q)]+.14,0.),(9,0.)] for q in range(4)],4300);mond((1.5,TYM-150,34),17,1.6);J=cappy(dicht=1.2);YC=TYM+5.6;licht((-2.2,YC+3.4,3.2),230,(.55,.66,1.),.6);licht((1.5,YC-2.5,3.),110,(.75,.82,1.),.6);nebel(34,(-9,9,-14,1.0),(-.2,.9),3.2,.40,5,.7,.75);BL=[ob(tennisball(.10)) for _ in range(7)];[key(o,0,T((-1.7,1.9,2.6,-2.8,.9,-3.6,3.5)[q],YC+(-.9,-.5,-1.9,-2.2,1.0,-.3,.6)[q],1.17)) for q,o in enumerate(BL)]
+    nacht();gelaende(huetten=False);PC=tennisplatz(2);TW=WO('T2','wartet');TE_=WO('T2','er.') if any(w['display'].lower()=='er.' for w in LI['T2']['words']) else TW+.4;A_=[.18,.42,.68,.94];OR=[1,3,0,2];flutlicht(PC,[[(0,1.),(A_[OR.index(q)],1.),(A_[OR.index(q)]+.05,.12),(A_[OR.index(q)]+.09,.9),(A_[OR.index(q)]+.14,0.),(9,0.)] for q in range(4)],4300);mond((1.5,TYM-150,34),17,1.6);J=cappy(dicht=1.2);YC=TYM+5.6;licht((-2.2,YC+3.4,3.2),230,(.55,.66,1.),.6);licht((1.5,YC-2.5,3.),110,(.75,.82,1.),.6);nebel(34,(-9,9,-14,1.0),(-.2,.9),3.2,.40,5,.7,.75);BL=[ob(tennisball(.10)) for _ in range(7)];BP=[(-1.7,-.9),(1.9,-.5),(2.6,-1.9),(-2.8,-2.2),(.9,1.0),(-3.6,-.3),(3.5,.6)];bpy.context.view_layer.update();[key(o,0,T(x,YC+y,grund(x,YC+y,BL)+.099,q*1.1,q*2.,q)) for q,(o,(x,y)) in enumerate(zip(BL,BP))]
     def f(i,t):z=S_(.9,1.3,t);cap(J,i,t,(.012*math.sin(t*46)*z,YC,1.05),math.pi-.55+.25*z,maul=.1,kopf=(-.10,0,-.35*math.sin(t*2.3)*(1-z)+.10),braue=.8,trau=.8,ohr=1.5*z,sq=.08*z);blatt(J,i,t,.4)
     runde(f);fahrt(lambda u:((1.0-.7*u,YC+4.6-1.1*u,2.35-.2*u),(.10,TYM-4,1.95)),27)
 if SHOT=='d5':    # Señor Smash als Schattenriss vor dem Mond: Schritt aus dem Nebel, Schläger hoch, Augen blitzen, Schlag
@@ -105,6 +122,11 @@ if SHOT=='d6':    # Der glühende Ball ist durch den Zaun: Loch dampft, Cappy st
 if SHOT=='d7':    # Licht wieder an: niemand da, nur ein goldener Ball rollt aus
     nacht();gelaende(huetten=False);PC=tennisplatz(2);TL=.10;flutlicht(PC,[[(0,0.),(TL+.05*q,0.),(TL+.05*q+.03,.9),(TL+.05*q+.08,.15),(TL+.05*q+.12,1.),(9,1.)] for q in range(4)],4300);mond((9,TYM-150,38),13,1.6);BA=ob(tennisball(.15,True));nebel(18,(-9,9,-14,-4),(.0,.5),3.,.16,5,.6);licht((0,TYM+4,4.),40,(1.,.86,.6),.8)
     rk=racket('#17171c');key(rk,0,T(.6,TYM-6.2,1.10,math.pi/2,0,.8,2.))
+    ZG=grund(.4,TYM+2.5,[BA] if BA.type=='MESH' else [])+.149;PK=[(-.10,Vector((1.05,TYM-6.0,2.55))),(.62,Vector((.62,TYM+1.35,ZG))),(1.02,Vector((.44,TYM+2.45,ZG))),(1.27,Vector((.36,TYM+2.95,ZG)))];HO=(1.05,.34,.09)
+    def ball_(t):
+        for (a,p),(b,q),h in zip(PK,PK[1:],HO):
+            if t<b:u=(t-a)/(b-a);v=p.lerp(q,u);v.z+=4*h*u*(1-u);return v,0.
+        w=t-PK[-1][0];s_=1.05*(1-math.exp(-w*1.7));return PK[-1][1]+Vector((-.20*s_,s_*.98,0)),s_
     def f(i,t):
-        u=1-(1-min(1,t/2.35))**2.2;p=Vector((-1.5,TYM-5.4,1.21)).lerp(Vector((.15,TYM+3.55,1.21)),u);s=(p-Vector((-1.5,TYM-5.4,1.21))).length;key(BA,i,T(p.x,p.y,p.z,0,0,-.18)@T(rx=-s/.15))
+        p,s_=ball_(t);key(BA,i,T(p.x,p.y,p.z,0,0,.2)@T(rx=-min(t,1.27)*9-s_/.15))
     runde(f);fahrt(lambda u:((.55-.35*u,TYM+6.6-.5*u,2.05-.65*u),(.05,TYM+.6*u,1.75-.35*u)),27)

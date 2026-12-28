@@ -25,10 +25,5 @@ if SHOT=='f2':    # Alle rennen los – mitten durchs große goldene Muschel-Tor
         y0=YH-.2-2.15*t;galopp(J,i,t,(0,y0-1.1,1.),.0,t*2.6,.50,maul=.75,braue=.9,ohr=2.);blatt(J,i,t,1.)
         for q,Z in enumerate(L_):p=PO[q];sprint(Z,i,t*11+q*1.3,(p[0],y0+p[1],1.),.0);mund(Z,i,t,trocken=False,lach=1.,ruf=.7,off=1.08)
     runde(f);fahrt(lambda u:((.7-1.0*u,YH-8.4-2.4*u,1.55),(0,YH-2.2-1.4*u,2.45)),27)
-if SHOT=='f3':    # Cappy mit dem goldenen Ball, dahinter steht plötzlich der Schatten
-    exec(open(HIER+'/shot_d.py').read().split("if SHOT=='d1':")[0].split("exec(open(HIER+'/vorspann8.py').read())")[1]);exec('def nacht():'+open(HIER+'/shot_d.py').read().split('def nacht():')[1].split("if SHOT=='d4'")[0])
-    nacht();gelaende(huetten=False);PC=tennisplatz(2);mond((0,TYM-150,30),19,1.6);YC=TYM+5.2;J=cappy(dicht=1.4);BA=ob(nurmat(tennisball(.17,True),mat('gold')) if 0 else tennisball(.17,True));BL=licht((0,YC+1.3,1.6),0,(1.,.72,.25),.25);X=smash();TB=WO('C5','ball');TW=WO('C5','wem');licht((-1.6,YC+3.0,3.0),70,(.75,.80,1.),.5);licht((1.6,YC+2.2,2.6),50,(1.,.80,.62),.5);nebel(26,(-7,7,-8,3.5),(.0,.7),2.8,.24,5,.6);GR=licht((0,YC-4.4,4.4),420,(.55,.68,1.),1.2)
-    def f(i,t):
-        an=S_(TW-.1,TW+.2,t)*(1+.25*math.sin(t*11));BL.data.energy=34*an+4;BL.data.keyframe_insert('energy',frame=i);dr=S_(TB+.28,TB+.45,t);cap(J,i,t,(0,YC,1.05),math.pi,maul=spr('C5',t)*.7,kopf=(.30*(1-S_(TW-.1,TW+.1,t))+.02,.12*math.sin(t*2),.10*math.sin(t*2.2)),braue=.9,trau=.7,ohr=1.2+dr,blick=(0,-.4*(1-S_(TW-.1,TW+.1,t))),blinz=t<TB,beine=(-.55,0,0,0));blatt(J,i,t,.5);key(BA,i,T(.17,YC+.98,1.05+.17,0,0,.3)@T(rx=.12*math.sin(t*2.4)))
-        g_=S_(TB-.25,TB+.25,t);steh(X,i,t,(-.62,YC-2.4-.5*(1-g_),1.05),math.pi,(.05,0,0),0,1.62,-3.2*(1-g_)**2,(-.3,.5,0,.1),(-2.2*S_(TB+.1,TB+.5,t)-.3,.9,0,.35),boden=False);smashlebt(X,i,t,1.1*S_(TB+.25,TB+.32,t))
-    runde(f);fahrt(lambda u:((.35-.3*u,YC+3.35-.2*u,1.75),(0,YC,1.98)),27)
+if SHOT=='f3':    # Schluss = Vorlauf der Hook, Bild n ist Bild 0 von a1
+    exec(open(HIER+'/shot_a.py').read())

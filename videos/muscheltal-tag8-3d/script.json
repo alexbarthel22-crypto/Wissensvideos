@@ -24,108 +24,91 @@
    "lines": [
     {
      "id": "H1",
-     "tag": "",
-     "text": "WER WILL MUSCHEL-TAL REGIEREN?!"
+     "text": "WER REGIERT MUSCHEL-TAL?!"
     },
     {
      "id": "H2",
-     "tag": "",
      "text": "EINER von euch! Ab HEUTE! Und weiß es noch NICHT!"
     },
     {
      "id": "C1",
-     "tag": "",
      "text": "Ich hab nur den Knopf gedrückt!"
     },
     {
+     "id": "I1",
+     "text": "Muschel-Tal ist eine Insel zum Mitspielen: Jeder Follower bekommt hier seine EIGENE Hütte!"
+    },
+    {
      "id": "L1",
-     "tag": "",
-     "text": "143 aktive Spieler! EINE Krone! Cappy, HEBEL!"
+     "text": "ALLE aktiven Spieler! EINE Krone! Cappy, HEBEL!"
     },
     {
      "id": "L2",
-     "tag": "",
      "text": "Drei … zwei … eins …"
     },
     {
      "id": "C2",
-     "tag": "",
      "text": "Ich kann nicht hinsehen!"
     },
     {
      "id": "L3",
-     "tag": "",
      "text": "SOFIE!!!"
     },
     {
      "id": "L4",
-     "tag": "",
      "text": "Du bestimmst eine Woche lang EINE Regel im Spiel! Bitte melde dich DRINGEND bei uns!"
     },
     {
      "id": "P1",
-     "tag": "",
      "text": "Und wer leitet den Palast? … Sie klemmt!"
     },
     {
      "id": "C3",
-     "tag": "",
      "text": "Ich mach das."
     },
     {
      "id": "P2",
-     "tag": "",
      "text": "LUCIA!!!"
     },
     {
      "id": "P3",
-     "tag": "",
      "text": "Du bestimmst, WANN das Palast-Fest steigt! Auch du: Melde dich DRINGEND!"
     },
     {
      "id": "T1",
-     "tag": "",
      "text": "Und Ilvanas Wunsch wird wahr: ein TENNISPLATZ! Mit Ilvana als Trainerin!"
     },
     {
      "id": "T2",
-     "tag": "",
      "text": "Spiel selbst mit! Knack den Rekord! Aber hinterm Netz … wartet ER."
     },
     {
      "id": "T3",
-     "tag": "",
      "text": "Señor Smash. Seit 1985 … UNGESCHLAGEN."
     },
     {
      "id": "C4",
-     "tag": "",
      "text": "Und wer IST das?"
     },
     {
      "id": "T4",
-     "tag": "",
      "text": "Finde es raus. Auf dem Tennisplatz."
     },
     {
      "id": "W1",
-     "tag": "",
      "text": "Celine macht Live-Musik an der Strandbar! Talia kommt ins Golden Pearl! Und Johanna ins Tierheim! … Johanna?"
     },
     {
      "id": "E1",
-     "tag": "",
      "text": "Und welcher deiner Freunde soll das alles mit dir erleben und direkt NEBEN dich ziehen? Markier ihn oder sie!"
     },
     {
      "id": "E2",
-     "tag": "",
      "text": "Und dann ab auf muscheltal.de!"
     },
     {
-     "id": "C5",
-     "tag": "",
-     "text": "Ähm … wem gehört der Ball?"
+     "id": "E3",
+     "text": "Bleibt nur noch EINE Frage"
     }
    ]
   }

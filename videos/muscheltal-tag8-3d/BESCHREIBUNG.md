@@ -1,6 +1,7 @@
 # Beschreibung – Tag 8: WER REGIERT MUSCHEL-TAL?! (28.12.)
 
-👑 WER REGIERT MUSCHEL-TAL?! Heute ausgelost unter allen, die aktiv mitspielen! 😱 Spiel mit 👉 muscheltal.de (Link in Bio)
+👑 WER REGIERT MUSCHEL-TAL?! Heute ausgelost unter allen, die aktiv mitspielen! 😱 
+🏝️ Muschel-Tal ist eine Insel zum Mitspielen: Wer folgt, bekommt seine eigene Hütte! 👉 muscheltal.de (Link in Bio)
 
 🎉 @sofie9668 bekommt das Bürgermeister-Amt und bestimmt eine Woche lang EINE Regel im Spiel!
 🏰 @lucia.krschbr übernimmt die Palast-Leitung und bestimmt, WANN das Palast-Fest steigt!

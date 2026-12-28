@@ -29,13 +29,16 @@ if SHOT=='b2':    # Licht aus. Eine goldene Kugel rollt in Zeitlupe die Rutsche 
     runde(f)
     def k(u):t=u*(n-1)/FPS;p=rinne(ku(t))+Vector((MX8,MY,1.3));w=S_(.2,TE_+.1,t);o=Vector((-1.5,-2.2,1.0)).lerp(Vector((1.35,-1.65,.80)),w);return tuple(p+o),tuple(p+Vector((0,.10,.02)))
     fahrt(k,31,dof=(1.6,lambda t:1.0) if 0 else None)
-if SHOT=='b3':    # Cappy hält sich die Augen zu und linst durch
-    LM=szene(.22,60,False);Y=MY-8.6;J=cappy(dicht=1.4);spot((-1.2,Y-4.,5.),(0,Y,1.7),1900,(1.,.88,.66),.6);licht((1.8,Y+1.4,2.8),90,(.5,.58,1.),.4);TH=WO('C2','hinsehen')
+if SHOT=='b3':    # Cappy steht auf den Hinterbeinen, hält sich die Augen zu und linst durch
+    LM=szene(.22,60,False);Y=MY-8.6;J=cappy(dicht=1.4);spot((-1.4,Y-4.6,5.),(0,Y,1.6),2300,(1.,.88,.66),.7);licht((1.9,Y+1.4,2.8),100,(.5,.58,1.),.4);licht((0,Y-3.2,1.5),26,(1.,.85,.68),.6);TH=WO('C2','hinsehen');BK=float(os.environ.get('BK','.92'))
     def f(i,t):
-        wirbel(LM,i,t,0.,0.);p=S_(TH+.12,TH+.35,t);z=.012*math.sin(t*44);k_=.62;cap(J,i,t,(0,0,0),0,maul=spr('C2',t)*.6,kopf=(k_-.02,z*2,.05*math.sin(t*5)),braue=.7,trau=1.,lid=.97-.9*p,ohr=1.8,blinz=False,blick=(.2*p,0));key(J['root'],i,T(z,Y,1.,0,0,0)@T(rx=-k_)@T(0,-.10,.05));blatt(J,i,t,.7)
+        wirbel(LM,i,t,0.,0.);p=S_(TH+.12,TH+.35,t);z=.010*math.sin(t*44);k_=BK+.02*math.sin(t*5);tr=.10*math.sin(t*9)
+        cap(J,i,t,(0,0,0),0,maul=spr('C2',t)*.6,kopf=(k_-.06,z*2,.05*math.sin(t*5)),braue=.7,trau=1.*p,lid=1.-.95*p,ohr=1.8,blinz=False,blick=(.2*p,0),beine=(0,0,k_-.04+tr,k_-.04-tr));key(J['root'],i,T(z,Y,1.,0,.03*math.sin(t*9),0)@T(rx=-k_)@T(0,-.62,0));blatt(J,i,t,.7)
         bpy.context.view_layer.update();I=J['root'].matrix_world.inverted();I3=I.to_3x3()
-        for q,s in((0,-1),(1,1)):e=J['auge'][q].matrix_world.translation if hasattr(J['auge'][q],'matrix_world') else Vector((0,0,0));zi=e+Vector((s*(-.02+.17*p*(q==1)),-.25,.03-.18*p*(q==1)));bein(J,i,q,I@zi,I3@Vector((-s*.4,-.2,.9)))
-    runde(f);fahrt(lambda u:((.22-.15*u,Y-2.35+.25*u,1.95),(0,Y-.25,1.82)),31)
+        for q,s in((2,-1),(3,1)):bein(J,i,q,I@Vector((z+s*.31,Y-.34,1.135+.015*math.sin(t*16+q*2))),I3@Vector((s*.35,-.25,1.)))   # sitzt, Hinterpfoten nach vorn gestreckt
+        for q,s in((0,-1),(1,1)):
+            e=J['auge'][q].matrix_world.translation;v=p*(q==1);bein(J,i,q,I@(e+Vector((s*(.015+.13*v),-.17,.055-.20*v))),I3@Vector((-s*.25,-.25,.95)))
+    runde(f);fahrt(lambda u:((.35-.20*u,Y-3.55+.35*u,1.75),(0,Y-.1,1.78)),31)
 if SHOT=='b4':    # Kugel kippt, fällt, springt auf: Gold, Licht, Name
     LM=szene(.30,90,False);TS=WO('L3','sofie');K=loskugel(0,'?',.30,True);SW=spot((0,MY-9.,9.5),(0,MY-7.2,1.5),4200,(1.,.90,.66),.62);YB=MY-7.6;AU=licht((0,YB-.4,1.7),0,(1.,.82,.42),.25)
     H=[]

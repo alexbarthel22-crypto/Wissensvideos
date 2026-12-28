@@ -2,10 +2,11 @@
 import json,subprocess,base64,sys
 from concurrent.futures import ThreadPoolExecutor
 ICH='raYPS0b2ZPlIzZWkcD0G';CAP='CoFoB7a7PXA8RBsMHbua'
-T={'H1':(ICH,'[screaming, epic, thrilled] WER WILL MUSCHELTAL REGIEREN?!'),
+T={'H1':(ICH,'[screaming, epic, thrilled] WER REGIERT MUSCHELTAL?!'),
 'H2':(ICH,'[shouting, breathless, thrilled] EINER von euch! Ab HEUTE! [amazed] Und weiß es noch NICHT!'),
 'C1':(CAP,'[panicked, whining, fast] Ich hab nur den Knopf gedrückt!'),
-'L1':(ICH,'[game show host, excited, fast, loud] Hundertdreiundvierzig aktive Spieler! EINE Krone! Cappy, HEBEL!'),
+'I1':(ICH,'[warm, excited, fast] Muscheltal ist eine Insel zum Mitspielen: Jeder Follower bekommt hier seine EIGENE Hütte!'),
+'L1':(ICH,'[game show host, excited, fast, loud] ALLE aktiven Spieler! EINE Krone! Cappy, HEBEL!'),
 'L2':(ICH,'[tense, quiet, very suspenseful, slow] Drei ... zwei ... eins ...'),
 'C2':(CAP,'[terrified, whispering] Ich kann nicht hinsehen!'),
 'L3':(ICH,'[screaming with joy] SOFIE!!!'),
@@ -22,10 +23,10 @@ T={'H1':(ICH,'[screaming, epic, thrilled] WER WILL MUSCHELTAL REGIEREN?!'),
 'W1':(ICH,'[thrilled, shouting, fast] Sselien macht Live-Musik an der Strandbar! Talia kommt ins Golden Pearl! Und Johanna ins Tierheim! [confused] Johanna?'),
 'E1':(ICH,'[warm, excited, fast] Und welcher deiner Freunde soll das alles mit dir erleben und direkt NEBEN dich ziehen? [urging] Markier ihn oder sie!'),
 'E2':(ICH,'[excited, urging] Und dann ab auf muscheltal punkt de!'),
-'C5':(CAP,'[confused, scared, slow] Ähm ... wem gehört der Ball?')}
+'E3':(ICH,'[building suspense, excited, rising] Bleibt nur noch EINE Frage ...')}
 O=sys.argv[1];Z=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2]!='-' else list(T);S0=int(sys.argv[3]) if len(sys.argv)>3 else 10
 def g(a):
-  n,v=a;vo,tx=T[n];b={"text":tx,"model_id":"eleven_v3","language_code":"de","seed":S0+v,"voice_settings":{"stability":0.0 if n in('H1','C1','C5') else .5,"similarity_boost":.8,"style":.35,"use_speaker_boost":True}}
+  n,v=a;vo,tx=T[n];b={"text":tx,"model_id":"eleven_v3","language_code":"de","seed":S0+v,"voice_settings":{"stability":0.0 if n in('H1','C1','E3') else .5,"similarity_boost":.8,"style":.35,"use_speaker_boost":True}}
   r=subprocess.run(['curl','-sS','-m','60','https://api.elevenlabs.io/v1/text-to-speech/'+vo+'/with-timestamps?output_format=pcm_24000','-H','xi-api-key: proxy-injected','-H','content-type: application/json','-d',json.dumps(b)],capture_output=True,text=True).stdout
   try:d=json.loads(r)
   except Exception:return n,v,'FEHLER',r[:120]
