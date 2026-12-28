@@ -21,6 +21,18 @@ import { unerlaubt } from "../lib/wortfilter.mjs";
 
 // Schlüssel gilt: der vom Beanspruchen (h) oder einer aus einer Anmeldung mit Name + PIN (hs, höchstens 5 Geräte)
 // 🧪 Testspieler: nur mit dem geheimen Code von Alex' Gerät (hier nur der SHA-256)
+/* 🥠 28.12. (Alex): Die ersten 300 bekommen alle einen anderen Spruch. Jede vergebene Nummer liegt unter x/keksnr/<nr>/<name>.
+   Greifen zwei gleichzeitig nach derselben Nummer, sieht mindestens einer beide Einträge und nimmt eine andere. Danach entscheidet der Zufall. */
+async function keksNr(store, nm) {
+  const zufall = () => Math.floor(Math.random() * KEKSE.length); if (nm === TST) return zufall();
+  for (let v = 0; v < 6; v++) {
+    const weg = new Set((await liste(store, "x/keksnr/")).map(k => +k.split("/")[2])), frei = KEKSE.map((_, i) => i).filter(i => !weg.has(i)); if (!frei.length) return zufall();
+    const i = frei[Math.floor(Math.random() * frei.length)], pre = "x/keksnr/" + i + "/"; await store.set(pre + nm, "1");
+    if ((await liste(store, pre)).length === 1) return i;
+    await store.delete(pre + nm);
+  }
+  return zufall();
+}
 const TST = "test.muschel", ohneTest = L => L.filter(k => !k.split("/").includes(TST));// 🧪 24.12.: Testspieler zählt nirgends mit (Events, Forschung, Weltenbaum, Sandburg, Inselkasse, Duelle, Einladungen)
 const testOk = async d => (await sha(String(d.test || ""))) === "cd83e68f662ac07d487af405bd46f7fa90f75dd338ac4b4da95d441131ab07e7";
 const tokOk = (c, h) => !!c && (c.h === h || (Array.isArray(c.hs) && c.hs.includes(h)));
@@ -1476,7 +1488,7 @@ const antwort = async (req) => {
   if (act === "keks") {
     const bk = await buch(store, nm); if (!CODES.some(c => c.keks && bk.some(e => e.art === "code" && e.id === c.code))) return json({ ok: false, grund: "keiner" });
     let z = await store.get("x/keks/" + nm);
-    if (z == null) { z = String(Math.floor(Math.random() * KEKSE.length)); await store.set("x/keks/" + nm, z); }
+    if (z == null) { z = String(await keksNr(store, nm)); await store.set("x/keks/" + nm, z); }
     return json({ ok: true, spruch: KEKSE[Number(z)] || KEKSE[0], story: bk.some(e => e.art === "keksstory") ? 1 : 0 });
   }
   // 📲 Glückskeks-Spruch in der Story geteilt: einmal 5 Taler
