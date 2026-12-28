@@ -9185,7 +9185,7 @@
 {
 "f": "Kann ich dich besuchen?",
 "k": "dich besuchen treffen cappy hütte wohnst",
-"a": "Du findest mich immer hier im Chat, Tag und Nacht. Tür ist offen! 🤍",
+"a": "Ja! 🤍 Ich spaziere jetzt selbst über die Insel, an einem Tag auf der Haupt-Insel, am nächsten auf Kokos-Küste. Lauf los, finde mich und tipp mich an!",
 "s": [
 "darf ich dich besuchen",
 "wo ist deine hütte",
@@ -9193,6 +9193,21 @@
 "wo finde ich dich"
 ],
 "n": 1
+},
+{
+"f": "Wo läufst du auf der Insel herum?",
+"k": "wo läufst laufen cappy insel finden finde ich dich wo ist cappy suchen spaziert entdecken entdeckt standort",
+"a": "Ich bin jeden Tag auf einer anderen Insel unterwegs: einen Tag Haupt-Insel, am nächsten Kokos-Küste. 🍊 Ich wechsle jede Nacht um 01:30 Uhr und spaziere über die Wege zwischen den Hütten. Achte auf mein goldenes Leuchten und tipp mich an, dann bekommst du beim ersten Mal den Erfolg „Cappy entdeckt“ und 5 Taler!",
+"s": [
+"wo bist du gerade",
+"wo bist du",
+"cappy entdeckt",
+"erfolg cappy entdeckt",
+"wie bekomme ich den erfolg cappy entdeckt",
+"auf welcher insel bist du",
+"wie finde ich dich",
+"wo finde ich dich"
+]
 },
 {
 "f": "Wann hast du Geburtstag?",
@@ -11400,7 +11415,7 @@
 {
 "f": "Wo finde ich Cappy?",
 "k": "cappy finden wieder wo chat icon öffnen",
-"a": "Tipp rechts auf der Karte auf mein Bild, da bin ich immer. Oder ganz unten auf der Seite auf „Frag Cappy!“ 🦫",
+"a": "Zum Fragen bin ich immer da: Beim Erkunden tippst du rechts am Rand auf mein Bild. 🍊 Und ich spaziere auch selbst über die Insel, einen Tag Haupt-Insel, am nächsten Kokos-Küste (Wechsel um 01:30 Uhr). Findest du mich, bekommst du beim ersten Mal den Erfolg „Cappy entdeckt“ und 5 Taler!",
 "s": [
 "wo finde ich cappy wieder",
 "wo ist cappy"

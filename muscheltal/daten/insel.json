@@ -121,13 +121,13 @@
   },
   "start": "2026-11-08",
   "tag_aktuell": 9,
-  "palastfest": {
+  "cappy_ab": "2026-12-28", "palastfest": {
     "start": null,
     "dauer": 60,
     "info": "Neuwahl & Jobwechsel"
   },
   "ereignisse": [
-    [
+    ["28.12.2026", "🍊", "Cappy läuft über die Insel", "Cappy kennt ihr aus den Videos und aus dem Chat, jetzt spaziert Cappy selbst durchs Muschel-Tal: einen Tag über die Haupt-Insel, am nächsten über Kokos-Küste. Gewechselt wird jede Nacht um 01:30 Uhr. Findest du Cappy, tipp Cappy an und hol dir den Erfolg „Cappy entdeckt“!"], [
       "28.12.2026",
       "🎤",
       "Live-Musik an der Strandbar",

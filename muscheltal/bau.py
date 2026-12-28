@@ -1279,6 +1279,7 @@ def baue(rows, out):
     g = web.get("geheim") or {}
     web["geheim"] = g if g.get("offen") else {"name": "???", "emoji": "❔", "offen": False}
     mit_h = _arbeiter_huetten(sauber, insel)
+    web["cappy_ab"] = insel.get("cappy_ab", "2026-12-28")  # an diesem Tag (ab 01:30) läuft Cappy auf der Haupt-Insel, dann täglich im Wechsel
     web["grenzen"] = [g if g != float("inf") else None for g in inselgrenzen(sauber, insel, mit_h)]
     weg = {sauber[j][0].lower().lstrip("@") for j in mit_h}
     web["wohnorte"] = {k: o for k, o in (web.get("wohnorte") or {}).items() if k.lower().lstrip("@") not in weg}
