@@ -1880,3 +1880,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. 300 Glückskeks-Sprüche (Alex):** `netlify/lib/keks.mjs` hat 300 Sprüche, die ersten 300 Öffnenden bekommen garantiert verschiedene (`keksNr`, Vergabe unter `x/keksnr/`), danach zufällig. Der Testspieler verbraucht keinen.
 - **28.12.: liaxx_1807** zieht ein, von Alex gemeldet.
 - **28.12.: cold_cola2** zieht ein, von Alex gemeldet.
+- **28.12.: pingulaxo** zieht ein, von Alex gemeldet.
