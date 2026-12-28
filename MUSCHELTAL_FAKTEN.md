@@ -1816,3 +1816,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. Erfolge:** Zahlen der Kategorien als große gelbe Marke an der Ecke, grün wenn alles geschafft.
 - **28.12. Überschrift in der Leiste (Alex):** Jede Menü-Seite zeigt ihre Überschrift schön gezeichnet (weiß mit dunklem Rand + Bild) in der Leiste oben, immer sichtbar; auf der Seite selbst entfällt sie (nur Rechtstexte und Läden mit Logo behalten ihre). Schrift passt sich an, unter 361 px Breite wird der Zurück-Knopf zum Pfeil.
 - **28.12.:** Der Zurück-Knopf heißt überall einheitlich „← Erkunden“ (früher „Zur Karte“ und „Zurück zur Insel“).
+- **28.12. Cappy in der Leiste** leuchtet nach denselben Regeln wie auf der Karte: Leuchten und Sprechblase werden gespiegelt (`obSpiegel`), solange die Leiste zu sehen ist. Auf eigenen Unterseiten (News, Erfolge …) leuchtet Cappy nicht.
