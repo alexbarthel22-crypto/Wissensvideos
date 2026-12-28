@@ -1,0 +1,136 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 8: Wer regiert Muschel-Tal?",
+ "notes": "28.12.: Trickfilm mit Cappy. Text und Wortzeiten: werkzeug/stimme.py, stimme_bau.py",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.167,
+   "lines": [
+    {
+     "id": "H1",
+     "tag": "",
+     "text": "WER WILL MUSCHEL-TAL REGIEREN?!"
+    },
+    {
+     "id": "H2",
+     "tag": "",
+     "text": "EINER von euch! Ab HEUTE! Und weiß es noch NICHT!"
+    },
+    {
+     "id": "C1",
+     "tag": "",
+     "text": "Ich hab nur den Knopf gedrückt!"
+    },
+    {
+     "id": "L1",
+     "tag": "",
+     "text": "143 aktive Spieler! EINE Krone! Cappy, HEBEL!"
+    },
+    {
+     "id": "L2",
+     "tag": "",
+     "text": "Drei … zwei … eins …"
+    },
+    {
+     "id": "C2",
+     "tag": "",
+     "text": "Ich kann nicht hinsehen!"
+    },
+    {
+     "id": "L3",
+     "tag": "",
+     "text": "SOFIE!!!"
+    },
+    {
+     "id": "L4",
+     "tag": "",
+     "text": "Du bestimmst eine Woche lang EINE Regel im Spiel! Bitte melde dich DRINGEND bei uns!"
+    },
+    {
+     "id": "P1",
+     "tag": "",
+     "text": "Und wer leitet den Palast? … Sie klemmt!"
+    },
+    {
+     "id": "C3",
+     "tag": "",
+     "text": "Ich mach das."
+    },
+    {
+     "id": "P2",
+     "tag": "",
+     "text": "LUCIA!!!"
+    },
+    {
+     "id": "P3",
+     "tag": "",
+     "text": "Du bestimmst, WANN das Palast-Fest steigt! Auch du: Melde dich DRINGEND!"
+    },
+    {
+     "id": "T1",
+     "tag": "",
+     "text": "Und Ilvanas Wunsch wird wahr: ein TENNISPLATZ! Mit Ilvana als Trainerin!"
+    },
+    {
+     "id": "T2",
+     "tag": "",
+     "text": "Spiel selbst mit! Knack den Rekord! Aber hinterm Netz … wartet ER."
+    },
+    {
+     "id": "T3",
+     "tag": "",
+     "text": "Señor Smash. Seit 1985 … UNGESCHLAGEN."
+    },
+    {
+     "id": "C4",
+     "tag": "",
+     "text": "Und wer IST das?"
+    },
+    {
+     "id": "T4",
+     "tag": "",
+     "text": "Finde es raus. Auf dem Tennisplatz."
+    },
+    {
+     "id": "W1",
+     "tag": "",
+     "text": "Celine macht Live-Musik an der Strandbar! Talia kommt ins Golden Pearl! Und Johanna ins Tierheim! … Johanna?"
+    },
+    {
+     "id": "E1",
+     "tag": "",
+     "text": "Und welcher deiner Freunde soll das alles mit dir erleben und direkt NEBEN dich ziehen? Markier ihn oder sie!"
+    },
+    {
+     "id": "E2",
+     "tag": "",
+     "text": "Und dann ab auf muscheltal.de!"
+    },
+    {
+     "id": "C5",
+     "tag": "",
+     "text": "Ähm … wem gehört der Ball?"
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}
