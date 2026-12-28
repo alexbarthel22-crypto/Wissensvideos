@@ -1345,6 +1345,7 @@ def baue(rows, out):
     html = html.replace("/*LEISTE_JS*/", open(os.path.join(HIER, "leiste.js"), encoding="utf-8").read()).replace("/*LEISTE_CSS*/", open(os.path.join(HIER, "leiste.css"), encoding="utf-8").read())
     html = html.replace("/*QUELLE_JS*/", open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read())
     html = html.replace("/*ANREDE_JS*/", open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read())
+    html = html.replace("/*NETT_JS*/", open(os.path.join(HIER, "nett.js"), encoding="utf-8").read())
     html = html.replace("/*__DATEN__*/null", js)
     html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
     import treue_art

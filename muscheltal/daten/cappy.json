@@ -9760,9 +9760,19 @@
 ]
 },
 {
+"f": "Was kann man hier alles antippen?",
+"k": "antippen antippbar tippen gegenstände sachen gebäude gelände glitzert funkelt funkeln kleinigkeiten katze ball überraschung was passiert",
+"a": "Ganz viel! Auf jedem Gelände reagieren ein paar Dinge auf dich: Katzen schnurren, Bälle hüpfen, Brunnen spritzen. 🐱 Achte beim Erkunden auf das kleine Funkeln, dort lohnt sich ein Tipp. Ist nur zum Spaß, ganz ohne Taler."
+},
+{
+"f": "Warum ist alles so unscharf?",
+"k": "unscharf karte welt bild verschwommen pixelig matschig grafik schärfe verpixelt",
+"a": "Dein Handy hatte kurz viel zu tun, dann zeigt das Spiel die Welt etwas weicher, damit nichts ruckelt. 🔍 Nach ein paar Sekunden wird sie wieder scharf. Bleibt es so, lade die Seite einmal neu."
+},
+{
 "f": "Wo steht der Weihnachtsbaum?",
 "k": "tannenbaum weihnachtsbaum christbaum wo steht geschenke",
-"a": "Auf dem Winter-Herz! Darunter liegt jeden Tag ein Geschenk für dich. 🎄",
+"a": "Weihnachten ist vorbei, der Baum hat Platz für die große Silvester-Bühne auf dem Winter-Herz gemacht! 🎆 Davor liegt weiter jeden Tag ein Geschenk für dich.",
 "z": [
 "nav:winterherz"
 ],
@@ -11529,7 +11539,7 @@
 {
 "f": "Kann ich einen Weihnachtsbaum an meine Hütte stellen?",
 "k": "weihnachtsbaum tannenbaum hütte stellen deko weihnachten",
-"a": "Ja! Weihnachtsdeko steckt manchmal im Geschenk unterm Baum auf dem Winter-Herz. Jeden Tag eins, bis 23. Januar! 🎄",
+"a": "Ja! Weihnachtsdeko steckt manchmal im Geschenk vor der Bühne auf dem Winter-Herz. Jeden Tag eins, bis 23. Januar! 🎁",
 "z": [
 "nav:winterherz"
 ],
