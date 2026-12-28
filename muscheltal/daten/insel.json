@@ -121,14 +121,26 @@
   },
   "start": "2026-11-08",
   "tag_aktuell": 9,
-  "cappy_ab": "2026-12-28", "palastfest": {
+  "cappy_ab": "2026-12-28",
+  "palastfest": {
     "start": null,
     "dauer": 60,
     "info": "Neuwahl & Jobwechsel"
   },
   "ereignisse": [
-    ["28.12.2026", "🎖️", "Neue Ämter: @sofie9668 & @lucia.krschbr", "@sofie9668 ist neue Bürgermeisterin von Muschel-Tal und @lucia.krschbr leitet den Muschelpalast. Beide sind bis Montag, 4.1.2027, 12 Uhr im Amt. Du findest sie vor dem Muschelpalast: Sag Hallo!"],
-    ["28.12.2026", "🍊", "Cappy läuft über die Insel", "Cappy kennt ihr aus den Videos und aus dem Chat, jetzt spaziert Cappy selbst durchs Muschel-Tal: einen Tag über die Haupt-Insel, am nächsten über Kokos-Küste. Gewechselt wird jede Nacht um 01:30 Uhr. Findest du Cappy, tipp Cappy an und hol dir den Erfolg „Cappy entdeckt“!"], [
+    [
+      "28.12.2026",
+      "🎖️",
+      "Neue Ämter: @sofie9668 & @lucia.krschbr",
+      "@sofie9668 ist neue Bürgermeisterin von Muschel-Tal und @lucia.krschbr leitet den Muschelpalast. Beide sind bis Montag, 4.1.2027, 12 Uhr im Amt. Du findest sie vor dem Muschelpalast: Sag Hallo!"
+    ],
+    [
+      "28.12.2026",
+      "🍊",
+      "Cappy läuft über die Insel",
+      "Cappy kennt ihr aus den Videos und aus dem Chat, jetzt spaziert Cappy selbst durchs Muschel-Tal: einen Tag über die Haupt-Insel, am nächsten über Kokos-Küste. Gewechselt wird jede Nacht um 01:30 Uhr. Findest du Cappy, tipp Cappy an und hol dir den Erfolg „Cappy entdeckt“!"
+    ],
+    [
       "28.12.2026",
       "🎤",
       "Live-Musik an der Strandbar",
@@ -950,7 +962,42 @@
     "georg.traden1": "doener",
     "buddiesmum91": "einhorn"
   },
-  "ideen": {"Werkstatt": ["bruecke.2803"], "Bizeps-Bucht": ["sam5961059"], "Porto Pizza": ["charlie._.pink"], "Kiosk Kunterbunt": ["ju1e_smt"], "Meerkauf": ["mia_04_"], "Ocean Nails": ["lisann.lmp", "al1na.mai5"], "Palm Court": ["ilvana.esn45"], "CocoCare": ["ami652396"], "KOK(O)S": ["luisedbr.11"], "Matcha Café": ["laura.ngynn"], "Açaí-Stand": ["vidafilipa"]},
+  "ideen": {
+    "Werkstatt": [
+      "bruecke.2803"
+    ],
+    "Bizeps-Bucht": [
+      "sam5961059"
+    ],
+    "Porto Pizza": [
+      "charlie._.pink"
+    ],
+    "Kiosk Kunterbunt": [
+      "ju1e_smt"
+    ],
+    "Meerkauf": [
+      "mia_04_"
+    ],
+    "Ocean Nails": [
+      "lisann.lmp",
+      "al1na.mai5"
+    ],
+    "Palm Court": [
+      "ilvana.esn45"
+    ],
+    "CocoCare": [
+      "ami652396"
+    ],
+    "KOK(O)S": [
+      "luisedbr.11"
+    ],
+    "Matcha Café": [
+      "laura.ngynn"
+    ],
+    "Açaí-Stand": [
+      "vidafilipa"
+    ]
+  },
   "pool": [
     "so.so_403",
     "luisedbr.11"
@@ -1433,6 +1480,11 @@
       "moheetozbunbun",
       "woniibear_",
       "2026-12-27"
+    ],
+    [
+      "moin42059",
+      "roglucas2",
+      "2026-12-28"
     ]
   ],
   "wochenziele": [

@@ -1847,4 +1847,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. Fehler behoben, Schild mal vor, mal hinter der Hecke (Palm Court):** Die Hecke wurde für die Figur neu gemalt und überdeckte dabei das Schild. Job-Schilder und Ideen-Tafeln stehen jetzt überall immer vor Hecke und Zaun (`hutsFront` spart sie aus).
 - **28.12.: 4d3l1xx** wurde von luana.mus1c eingeladen (Alex): `eingeladen_von` eingetragen, zählt beim Verknüpfen auch ohne Link.
 - **28.12. Offen, Nachbarn (Alex):** luana.mus1c (0:429) und 4d3l1xx werden erst Nachbarn, wenn nach einer neuen Followerliste durch einen Auszug eine passende Hütte auf der Haupt-Insel frei ist. Niemand muss dafür umziehen. Bei jeder neuen Liste prüfen, dann in insel.json `nachbarn` eintragen.
-- **28.12.: roglucas2** zieht ein, von Alex gemeldet.
+- **28.12.:** moin42059 heißt jetzt **roglucas2** (umbenannt, Alex); Hütte 0:18, Taler und Erfolge ziehen beim Update automatisch mit.

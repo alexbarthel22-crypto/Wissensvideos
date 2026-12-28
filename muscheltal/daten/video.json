@@ -1,7 +1,7 @@
 {
- "stand": "28. Dezember 2026, 13:46 Uhr",
+ "stand": "28. Dezember 2026, 13:51 Uhr",
  "tag": 8,
- "einwohner": 1255,
+ "einwohner": 1254,
  "muscheln": 0,
  "aemter": [
   [
@@ -109,7 +109,7 @@
   },
   {
    "nr": 10,
-   "name": "@moin42059",
+   "name": "@roglucas2",
    "insel": "Haupt-Insel",
    "seit": "7.11.2026",
    "markierung": ""
@@ -8818,13 +8818,6 @@
   {
    "nr": 1254,
    "name": "@4d3l1xx",
-   "insel": "Kokos-Küste",
-   "seit": "28.12.2026",
-   "markierung": ""
-  },
-  {
-   "nr": 1255,
-   "name": "@roglucas2",
    "insel": "Kokos-Küste",
    "seit": "28.12.2026",
    "markierung": ""
