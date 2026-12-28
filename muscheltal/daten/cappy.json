@@ -4146,9 +4146,9 @@
 {
 "f": "Was ist das Palast-Fest?",
 "k": "palast fest feier wann palastfest",
-"a": "Die große Sause am Palast! 🎉 Den Termin bestimmt die Palast-Leitung. Sobald er feststeht, steht er in den News.",
+"a": "Die große Sause am Palast! 🎉 {PF} Den Termin bestimmt die Palast-Leitung.",
 "z": [
-"news"
+"event"
 ]
 },
 {

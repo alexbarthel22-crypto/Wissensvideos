@@ -123,11 +123,17 @@
   "tag_aktuell": 9,
   "cappy_ab": "2026-12-28",
   "palastfest": {
-    "start": null,
+    "start": "2027-01-02T19:00",
     "dauer": 60,
-    "info": "Neuwahl & Jobwechsel"
+    "info": ""
   },
   "ereignisse": [
+    [
+      "28.12.2026",
+      "🎉",
+      "Das Palast-Fest steht fest!",
+      "Am Samstag, 2. Januar 2027, von 19 bis 20 Uhr wird am Muschelpalast gefeiert. Komm beim Erkunden vorbei, mach mit und hol dir den Event-Sticker!"
+    ],
     [
       "28.12.2026",
       "🔎",
