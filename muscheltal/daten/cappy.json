@@ -3208,7 +3208,7 @@
 {
 "f": "Welche Hunde gibt es?",
 "k": "welche hunde hunderassen rassen labrador mops corgi husky",
-"a": "Zum Beispiel Labrador, Dackel, Mops, Corgi, Husky und ganz neu den Riesenschnauzer. Alles sehr gute Jungs. 🐶",
+"a": "Zum Beispiel Labrador, Dackel, Mops, Corgi, Husky und den Riesenschnauzer. Alles sehr gute Jungs. 🐶",
 "z": [
 "nav:tierheim"
 ],
@@ -5316,7 +5316,7 @@
 {
 "f": "Wie viele Hunde gibt es?",
 "k": "hunde anzahl rassen",
-"a": "Elf verschiedene! Ganz neu dabei: der Riesenschnauzer. 🐕",
+"a": "Elf verschiedene, vom Dackel bis zum Riesenschnauzer. 🐕",
 "z": [
 "nav:tierheim"
 ]
@@ -5324,7 +5324,7 @@
 {
 "f": "Was ist neu im Tierheim?",
 "k": "tierheim neu neues tier",
-"a": "Der Riesenschnauzer ist neu eingezogen! 🐕 Welche Tiere heute da sind, siehst du vor Ort.",
+"a": "Du kannst jetzt dein eigenes echtes Haustier ins Spiel holen! 🐾 Welche anderen Tiere heute da sind, siehst du vor Ort.",
 "z": [
 "nav:tierheim"
 ]
@@ -11791,7 +11791,7 @@
 {
 "f": "Was ist neu im Update?",
 "k": "neu update neuerungen neueste änderung",
-"a": "Mich! 🦫 Dazu Tuning in der Werkstatt, Kleider und Pullover, der Riesenschnauzer und Aufgaben in allen Läden.",
+"a": "Das Vermissten-Brett am Muschelpalast, Silvester mit Muschel-Feuerwerk, das Palast-Fest, das Tennis-Match gegen Señor Smash und dein echtes Haustier im Spiel. Und ich laufe jetzt selbst über die Insel! 🦫",
 "z": [
 "news"
 ],
