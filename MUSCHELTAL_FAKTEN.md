@@ -1886,3 +1886,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12.: emi_clpp** zieht ein, von Alex gemeldet.
 - **28.12.:** Taler-Karte auf der Startseite ist genau so breit wie der Erkunden-Knopf darüber.
 - **28.12. Taler-Karte (Alex):** zwei gleich große Knöpfe: „Shoppen“ (direkt zum Shop) und „Verdienen“ (`verdPop`: nur Offenes mit Betrag, höchstens 6 Zeilen; ist der Login-Bonus offen, steht dort „Abholen“). Neue Taler-Quellen dort ergänzen.
+- **28.12. Ladezeit:** `shopbilder.webp` lädt erst beim Scrollen in die Nähe der Shop-Karten (`html.sbild`), nicht beim Start. Neue Bilder unterhalb der Karte immer so laden.
