@@ -660,7 +660,7 @@ def nachrichten(insel, out):
     gruppen = {}
     for e in insel.get("ereignisse", []):
         gruppen.setdefault(e[0], []).append(e)
-    teile, vorher = [], []
+    teile, vorher, spaeter = [], [], []
     try:
         from zoneinfo import ZoneInfo
         heute = dt.datetime.now(ZoneInfo("Europe/Berlin")).date()
@@ -673,11 +673,13 @@ def nachrichten(insel, out):
         alt = gestartet and d < SPIELSTART
         tag = (d - SPIELSTART).days if gestartet else ((d - start).days + 1 if start else 0)
         kopf = f"{t}. {MONATE[m - 1]} {j}" + (f" <span>Tag {tag}</span>" if tag >= 1 and not alt else "")
-        karten = "".join(f'<div class="n"><div class="em">{H.escape(e[1])}</div><div><h3>{H.escape(e[2])}</h3><p>{H.escape(e[3])}</p>{news_links(e[2], e[3])}</div></div>' for e in liste)
-        (vorher if alt else teile).append(f"<section><h2>{kopf}</h2>{karten}</section>")
+        karten = "".join(f'<div class="n"{f""" data-ab="{e[4]}" hidden""" if len(e) > 4 else ""}><div class="em">{H.escape(e[1])}</div><div><h3>{H.escape(e[2])}</h3><p>{H.escape(e[3])}</p>{news_links(e[2], e[3])}</div></div>' for e in liste)
+        spaet = all(len(e) > 4 for e in liste)
+        (vorher if alt else spaeter if spaet else teile).append(f"<section{' hidden' if spaet else ''}><h2>{kopf}</h2>{karten}</section>")
     seite = head + "\n" + keep + """
 section h2{font-size:18px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
 section h2 span{background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:14px}
+.n[hidden],section[hidden]{display:none!important}
 .n{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:3px 3px 0 var(--ink)}
 .n .em{width:46px;height:46px;border-radius:50%;background:var(--sand);border:2px solid var(--ink);display:grid;place-items:center;font-size:24px}
 .n h3{margin:2px 0 2px;font-size:18px;line-height:1.25}
@@ -690,7 +692,8 @@ section h2 span{background:var(--sun);border:2px solid var(--ink);border-radius:
 <header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>📰 News</h1><p>Alles, was auf den Inseln passiert ist – neue Inseln, Gebäude, Events, Jobs und Bürgermeister.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
-""" + "\n".join(teile[:3]) + (f'''<details class="alt"><summary>📂 Ältere News</summary>{"".join(teile[3:])}</details>''' if len(teile) > 3 else "") + (f'''<details class="alt"{" open" if not teile else ""}><summary>🕰️ Vor Spielstart (bis 19.12.2026)</summary>{"".join(vorher)}</details>''' if vorher else "") + """
+""" + "\n".join(spaeter) + "\n".join(teile[:3]) + (f'''<details class="alt"><summary>📂 Ältere News</summary>{"".join(teile[3:])}</details>''' if len(teile) > 3 else "") + (f'''<details class="alt"{" open" if not teile else ""}><summary>🕰️ Vor Spielstart (bis 19.12.2026)</summary>{"".join(vorher)}</details>''' if vorher else "") + """
+<script>/* News mit Startzeit (daten/insel.json, 5. Feld) erscheinen von selbst */function nab(){document.querySelectorAll('[data-ab]').forEach(e=>{if(Date.now()>=Date.parse(e.dataset.ab)){e.hidden=false;e.closest('section').hidden=false;}});}nab();setInterval(nab,30000);</script>
  <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">➕ @muscheltal folgen und einziehen</a>
 </main>
 </body>
@@ -1309,7 +1312,7 @@ def baue(rows, out):
     if jetzt.date() >= SPIELSTART:  # ab Spielstart zählt der Tag neu: 21.12.2026 = Tag 1
         insel["tag"] = max(1, (jetzt.date() - SPIELSTART).days)
     if insel.get("ereignisse"):  # „Neu:“-Kasten auf der Startseite = neuestes Ereignis
-        e = insel["ereignisse"][0]
+        e = next(x for x in insel["ereignisse"] if len(x) < 5)  # 5. Feld = erscheint erst ab diesem Zeitpunkt
         insel["news"] = [f"{e[1]} {e[2]} – {e[3]}"]
     sauber, gesehen, quelle = [], set(), []
     for pos, r in enumerate(rows):

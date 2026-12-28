@@ -8877,6 +8877,14 @@
 ]
 },
 {
+"f": "Wie fange ich den Kronen-Karpfen?",
+"k": "kronen karpfen kronenkarpfen fest besonderer fang palast weltenbaum",
+"a": "Nur während des Palast-Fests, am Angelsteg vom Weltenbaum. 👑 Er ist sehr selten, also heb dir für die Stunde deinen Wurf auf! {PF}",
+"z": [
+"nav:angeln_wb"
+]
+},
+{
 "f": "Wie begrüße ich einen neuen Bewohner?",
 "k": "begrüßen begrüße neuen bewohner neuer anklopfen aufgabe hallo",
 "a": "Lauf zur Hütte, tipp sie an und klopf an. 👋 Neue erkennst du am NEU-Schild. Ist es deine Tagesaufgabe, bekommst du dafür 5 Taler.",
