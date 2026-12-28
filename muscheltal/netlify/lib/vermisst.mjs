@@ -2,7 +2,7 @@
 // Eine Anzeige bleibt, bis die Person wieder spielt; erst dann rückt jemand nach. Niemand steht gleichzeitig hier und in der Video-Liste der Statistik.
 // "x/vermisst" = [{n: Name, l: letzter Tag, t: seit wann am Brett}] · "x/verman/<vermisst>/<Helfer>" = Zeitpunkt der Annahme
 // "x/vermda/<vermisst>" = {t, H: [Helfer], von?} (Fenster für den Rückkehrer) · "x/vermneu/<Helfer>/<vermisst>" (Fenster für den Helfer) · "x/vermalt/<Name>" = letzte Rückkehr
-export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 30, MAX_HELFER = 12, PAUSE = 30 * 864e5;
+export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 30, MAX_HELFER = 10, PAUSE = 30 * 864e5;
 /* Erfolg „Finderlohn“: gelöste Fälle, Kennung, Taler */
 export const STUFEN = [[1, "FINDER1", 5], [3, "FINDER2", 5], [5, "FINDER3", 10], [7, "FINDER4", 10], [10, "FINDER5", 25]];
 export const geloest = async (st, n) => (await alle(st, "x/vermerf/" + n + "/")).length;
