@@ -1844,3 +1844,5 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. Ideen-Tafeln ergänzt (Alex):** CocoCare = @ami652396, KOK(O)S = @luisedbr.11, Matcha Café = @laura.ngynn, Açaí-Stand = @vidafilipa.
 - **28.12. Danke an alle Ideengeber (Alex):** Wer in insel.json `ideen` steht, bekommt beim nächsten Besuch nach dem Login-Bonus einmalig ein großes Danke-Fenster (`ideeDanke`, eigene Figur, eigene Tafel, Cappy, Konfetti) und 10 Muschel-Taler (Buchungsart `idee`, zählt nicht für die Rangliste). Je Person einmal, neue Ideengeber automatisch (`IDEENGEBER` in jobs.mjs, gesehen: `x/ideeda/<name>`).
 - **28.12.: 4d3l1xx** zieht ein, von Alex gemeldet.
+- **28.12. Fehler behoben, Schild mal vor, mal hinter der Hecke (Palm Court):** Die Hecke wurde für die Figur neu gemalt und überdeckte dabei das Schild. Job-Schilder und Ideen-Tafeln stehen jetzt überall immer vor Hecke und Zaun (`hutsFront` spart sie aus).
+- **28.12.: 4d3l1xx** wurde von luana.mus1c eingeladen (Alex): `eingeladen_von` eingetragen, zählt beim Verknüpfen auch ohne Link.
