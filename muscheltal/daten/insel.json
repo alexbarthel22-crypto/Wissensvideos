@@ -661,10 +661,6 @@
       "Leitung",
       "Strandbar"
     ],
-    "ajana.mrsli06": [
-      "Team",
-      "Strandbar"
-    ],
     "prvt.lott1": [
       "Palast-Leitung",
       "Muschelpalast",
@@ -1482,6 +1478,16 @@
       "moin42059",
       "roglucas2",
       "2026-12-28"
+    ],
+    [
+      "m.mentense2015",
+      "m.mentese2015",
+      "2026-12-28"
+    ],
+    [
+      "user2013734471497",
+      "n931973",
+      "2026-12-28"
     ]
   ],
   "wochenziele": [
@@ -1522,6 +1528,11 @@
     "Açaí-Stand": {
       "Leitung": 1,
       "Team": 3
+    },
+    "Strandbar": {
+      "Team": 2,
+      "Live-Musikerin": 1,
+      "Leitung": 1
     }
   },
   "vermisst_nie": [
