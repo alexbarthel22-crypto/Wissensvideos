@@ -1852,3 +1852,6 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12. Baustellen-Tafel (Alex):** Vor jedem Bauprojekt. Mit `"idee": "name"` in insel.json `baustellen` steht dort „Hier entsteht die Idee von @…“, ohne Namen „Was fehlt dir noch? Deine Idee in die Kommentare!“. Ist das Gebäude fertig: Name nach `ideen` übernehmen + `IDEEP`.
 - **28.12. Muschel-Shop auf der Startseite:** gezeichnete Spielfiguren statt Emojis (`site/shopbilder.webp`, ein Bild mit 5 Feldern; bei Änderung neuer Dateiname, da dauerhaft gespeichert).
 - **28.12.: linx_1998** zieht ein, von Alex gemeldet.
+- **28.12.: david.eduard24** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **28.12.: diese.miasophie** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
+- **28.12.: mila.wueee** zieht ein (Instagram, in `instagram.json` eingetragen), von Alex gemeldet.
