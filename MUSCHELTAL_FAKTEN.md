@@ -1881,3 +1881,4 @@ Allgemeine Feier ohne Datum: Palast mit Feuerwerk, Cappy; „Einzigartig auf Tik
 - **28.12.: liaxx_1807** zieht ein, von Alex gemeldet.
 - **28.12.: cold_cola2** zieht ein, von Alex gemeldet.
 - **28.12.: pingulaxo** zieht ein, von Alex gemeldet.
+- **28.12. Startseite (Alex):** „↑ Erkunden“ in der Leiste (heruntergescrollte Startseite) geht nach oben und startet sofort den Erkundungs-Modus (`insel(los)`), auch „← Erkunden“ aus Menüs für Verknüpfte. „Meine Sammlung“ und „Insel-Infos“ mit gezeichneten Bannern (`menue_art.py`, Bilder `mn_…` in fischbilder.js). Ranglisten-Kasten zeigt auch „Meiste Fänge“. Fragen unten eingeklappt unter „Die wichtigsten Fragen“. Eltern-Punkt: eigene Altersempfehlung ab 0 Jahren, ausdrücklich keine USK-Freigabe (nie als offizielle Freigabe darstellen).

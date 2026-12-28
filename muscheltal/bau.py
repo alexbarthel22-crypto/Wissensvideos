@@ -1371,7 +1371,7 @@ def baue(rows, out):
     html = html.replace("/*ANREDE_JS*/", open(os.path.join(HIER, "anrede.js"), encoding="utf-8").read())
     html = html.replace("/*NETT_JS*/", open(os.path.join(HIER, "nett.js"), encoding="utf-8").read())
     html = html.replace("/*__DATEN__*/null", js)
-    html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 Aktuell {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
+    html = html.replace("%%SUCHTHINWEIS%%", (f"<em class=jobs>🔎 {sum(n for _, n in offene_stellen(insel).values())} Stellen offen</em>" if offene_stellen(insel) else ""))
     import treue_art
     html = html.replace("/*__TREUE__*/", treue_art.js())
     from erfolg_art import A as ERFART  # eigene Erfolgs-Artworks statt Emojis
@@ -1395,6 +1395,8 @@ def baue(rows, out):
     _u = lambda x: re.sub(r'src="data:image/svg\+xml,([^"]*)"', lambda m: 'src="data:image/svg+xml,' + urllib.parse.quote(fein(urllib.parse.unquote(m[1]))) + '"', x)
     fq = {k: _u(b) for k, b in fq.items()}
     fq.update({(k if k.startswith("gb_") else "stk_" + k): '<img class="fimg" alt="" decoding="async" width="64" height="64" src="data:image/svg+xml,' + urllib.parse.quote(fein(b)) + '">' for k, b in STKART.items()})
+    import menue_art as _ma  # 28.12.: Banner in „Meine Sammlung“ und „Insel-Infos“
+    fq.update(_ma.bilder())
     import kategorie_art as _ka  # 28.12.: gezeichnete Kategorien der Sticker-Seite
     fq.update({'kat_' + k: _ka.svg(k) for k in ('haupt', 'kokos', 'perle', 'event', 'natur', 'besond', 'fisch0', 'fisch1', 'fisch2', 'fisch3')})
     for _n in ("SCOOT_SVG", "LUPE_SVG"):  # kleine Abzeichen im Programmcode ebenfalls fein
