@@ -442,7 +442,7 @@ const hofMix = (k, A, B) => { const vgl = spVgl(k), M = new Map(); for (const x 
 // 🎾 Palm Court: Rekord von Señor Smash (gleich wie PCREK in vorlage.html), Bestwerte nur aus den Schlüsseln lesen (keine Einzelabfragen)
 const PALMREK = 150;
 const palmAlle = async store => { const G = new Set(); return (await liste(store, "x/palm/")).sort().map(k => { const m = /^x\/palm\/(\d{5})-(\d{7})-(.+)$/.exec(k); return m ? { k, s: 99999 - Number(m[1]), d: Number(m[2]), nm: m[3] } : null; }).filter(x => x && !G.has(x.nm) && G.add(x.nm)); };
-const palmMix = L => { const M = L.map(x => ({ n: "@" + x.nm, s: x.s, d: x.d })); let i = M.findIndex(x => x.s < PALMREK); if (i < 0) i = M.length; M.splice(i, 0, { n: "Señor Smash", s: PALMREK, smash: 1 }); return M; };
+const palmMix = L => { const M = L.map(x => ({ n: "@" + x.nm, s: x.s, d: x.d })); let i = M.findIndex(x => x.s <= PALMREK); if (i < 0) i = M.length; M.splice(i, 0, { n: "Señor Smash", s: PALMREK, smash: 1 }); return M; };
 const hofWohnt = x => BEWOHNER.has(x.n.slice(1));// Ausgezogene erscheinen nicht mehr (Datenschutz)
 // Erfolg an jemanden vergeben, der gerade nicht selbst anfragt (einmalig, mit Talern und Meldung beim nächsten Besuch)
 async function erfStill(store, nm, k) { const es = getStore("erfolge"), ep = "e/" + nm + "/" + k + "/"; if ((await es.list({ prefix: ep })).blobs.length) return; await es.set(ep + Date.now(), "1"); const bp = "b/" + nm + "/erf/" + k + "/"; if (!(await liste(store, bp)).length) await store.set(bp + erfTaler(k), String(Date.now())); await store.set("x/erfmeld/" + nm + "/" + k, "1"); }
