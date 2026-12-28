@@ -2689,7 +2689,7 @@
 {
 "f": "Wie wechsle ich mein Fahrzeug?",
 "k": "fahrzeug wechseln wechsel roller umsteigen absteigen aufsteigen fuss",
-"a": "Beim Erkunden unten links auf den Fahrzeug-Knopf tippen.",
+"a": "Das geht in deinem Inventar: Tippe beim Fahrzeug auf „Anlegen“. 🛴 Dein E-Roller vom Anfang bleibt immer da, auch wenn du dir ein Moped kaufst, und getunt bleibt getunt! Zum Auf- und Absteigen tippst du beim Erkunden unten auf den Fahrzeug-Knopf.",
 "z": [
 "los"
 ],
@@ -8698,7 +8698,7 @@
 {
 "f": "Wie hole ich jemanden zurück ins Muschel-Tal?",
 "k": "jemanden zurückholen vermisste person anzeige annehmen freund spielt nicht mehr inaktiv tipps anschreiben",
-"a": "Übernimm zuerst den Fall am Vermissten-Brett. Folge der Person, schreib locker „Hey, wie gehts?“ und erzähl später, was es Neues gibt. Bleib entspannt und höflich: Einmal fragen reicht, und Nein heißt Nein. 🤍",
+"a": "Am Vermissten-Brett kannst du einen Fall übernehmen. 🔎 Ein paar Ideen: Du könntest der Person folgen, locker „Hey, wie gehts?“ schreiben und später erzählen, was es Neues gibt. Ganz entspannt, und Nein heißt Nein. 🤍",
 "z": [
 "verm"
 ]
