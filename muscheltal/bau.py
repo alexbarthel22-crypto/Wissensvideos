@@ -1019,21 +1019,22 @@ def berufe(sauber, insel, out):
         return (f'<div class="sps" role="button" tabindex="0" data-ps="1"><b{' style="white-space:normal"' if len(t) > 23 else ''}>🔎 {t}</b><span>Tippen</span></div>'
                 f'<div class="psh" hidden data-o="{H.escape(ort)}" data-b="{H.escape(json.dumps(bewerbungen(ort, t), ensure_ascii=False))}"></div>')
     # 28.12. (Alex): beide Ämter immer ganz oben mit Restzeit, Vorteilen und „So wirst du das auch“
+    # Auf den ersten Blick nur, wer was ist; alles andere kurz und eingeklappt (Alex)
     aemter = ""
     if "Muschelpalast" in orte:
-        AMT = {"👑": ("der Termin für das Palast-Fest, den nur du bestimmst", "Die Palast-Leitung wird in einem Video von @muscheltal unter den Bewohnern ausgelost."),
-               "🎖️": ("eine Amtshandlung: Du entscheidest etwas für die ganze Insel", "Ausgelost wird in einem Video von @muscheltal. Im Lostopf bist du automatisch, wenn du in den letzten 7 Tagen mindestens einmal eingeloggt warst.")}
+        zeilen, ende = "", None
         for beruf, n, bis in sorted(orte.pop("Muschelpalast"), key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()])):
             em = "👑" if beruf == "Palast-Leitung" else "🎖️" if rang.get(beruf) == 0 else ""
             if not em:
                 continue
-            extra, weg = AMT[em]
-            ende = _dt.datetime.strptime(bis, "%Y-%m-%dT%H:%M") if bis and len(bis) > 10 else None
-            aemter += (f'<div class="amt"{f' data-bis="{bis}"' if bis else ""}><a class="p chef" data-s="{H.escape((n + " " + beruf + " amt muschelpalast").lower())}" href="./?n={quote("@" + n)}"><b>{em} @{H.escape(n)}</b><span>{H.escape(beruf)}</span></a>'
-                       + (f'<p class="amtz">⏳ Bis {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][ende.weekday()]}, {ende.day}.{ende.month}., {ende.hour} Uhr<em data-rest="{ZoneInfo and ende.replace(tzinfo=ZoneInfo("Europe/Berlin")).isoformat()}"></em></p>' if ende else "")
-                       + f'<p><b>Deine Vorteile im Amt:</b> +4 🐚 extra an jedem Login-Tag, ein Platz vor dem Muschelpalast und {extra}.</p><p><b>So wirst du das auch:</b> {weg}</p></div>')
-        if aemter:
-            aemter = f'<section class="aemter" data-ort="muschelpalast"><a class="ort" href="./?ort=Muschelpalast">🏰 Muschelpalast <small>auf der Karte ansehen →</small></a>{aemter}</section>'
+            if bis and len(bis) > 10:
+                ende = _dt.datetime.strptime(bis, "%Y-%m-%dT%H:%M")
+            zeilen += f'<a class="p chef"{f' data-bis="{bis}"' if bis else ""} data-s="{H.escape((n + " " + beruf + " amt muschelpalast").lower())}" href="./?n={quote("@" + n)}"><b>{em} @{H.escape(n)}</b><span>{H.escape(beruf)}</span></a>'
+        if zeilen:
+            zeit = f'<li class="amtz">⏳ Bis {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][ende.weekday()]}, {ende.day}.{ende.month}., {ende.hour} Uhr <em data-rest="{ende.replace(tzinfo=ZoneInfo("Europe/Berlin")).isoformat()}"></em></li>' if ende else ""
+            aemter = (f'<section class="aemter" data-ort="muschelpalast"><div class="pl">{zeilen}</div><details class="amt"><summary>Amtszeit &amp; Vorteile</summary><ul>{zeit}'
+                      '<li>🐚 +4 Taler pro Login-Tag</li><li>🎖️ Entscheidet etwas für die Insel</li><li>👑 Bestimmt das Palast-Fest</li>'
+                      '<li>🎬 Auslosung im Video: Logg dich jede Woche ein!</li></ul></details></section>')
     gruppen = {}
     for ort in sorted(orte, key=lambda o: (o != "Muschelpalast", o)):
         leute = sorted(orte[ort], key=lambda x: (rang.get(x[0], 5), nr[x[1].lower()]))
@@ -1070,7 +1071,7 @@ section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1
 .such:before{content:"🔎";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
 .such button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f0e2c8;border-radius:50%;width:28px;height:28px;font:900 15px var(--f);cursor:pointer;color:var(--ink)}
 .p[hidden],section[hidden]{display:none}
-.aemter{background:linear-gradient(#fff7da,#fff);border-color:#d79a10}.amt+.amt{margin-top:16px;padding-top:16px;border-top:2px dashed #e6cf9a}.amt p{margin:9px 2px 0;font-size:15px;line-height:1.4;font-weight:600}.amt p b{font-weight:900}.amt .amtz{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-weight:900}.amtz em{font-style:normal;background:#ffd23f;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px}.amtz em:empty{display:none}.amt .p.chef{border-color:#e8b93a;background:#fff3c4}
+.aemter{background:linear-gradient(#fff7da,#fff);border-color:#d79a10;padding:12px}.aemter .p.chef{border-color:#e8b93a;background:#fff3c4}.amt{margin-top:8px}.amt summary{list-style:none;cursor:pointer;text-align:center;font-size:14px;font-weight:900;color:#0a6fa8;padding:8px 4px 2px}.amt summary::-webkit-details-marker{display:none}.amt summary:after{content:" ▾"}.amt[open] summary:after{content:" ▴"}.amt ul{list-style:none;margin:6px 4px 2px;padding:0;display:grid;gap:7px;font-size:15px;font-weight:700;line-height:1.35}.amtz em{font-style:normal;white-space:nowrap;background:#ffd23f;border:2px solid var(--ink);border-radius:999px;padding:0 9px;font-size:13px}.amtz em:empty{display:none}
 .sps{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff3c4;border:2px dashed #e8a21a;border-radius:12px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:900}
 .sps span{font-size:13px;font-weight:900;color:#fff;background:#e8a21a;border-radius:999px;padding:2px 10px}
 .psh{margin:0;background:#fffaf0;border:2px solid #e8a21a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4}
