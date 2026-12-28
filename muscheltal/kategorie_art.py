@@ -30,7 +30,7 @@ def szenen():
     A['entdecken'] = (G('entdecken', '#8fd8f8', '#d8f4ff', '#fff3c8'),
         ''.join(f'<path d="M{176 + k * 3.6:.1f} 66a{44 - k * 3.6:.1f} {44 - k * 3.6:.1f} 0 0 1 {88 - k * 7.2:.1f} 0" fill="none" stroke="{f}" stroke-width="3.8"/>' for k, f in enumerate(('#ff7b8a', '#ffb055', '#ffe26a', '#7fdc8a', '#7ab8f5')))
         + '<path d="M0 58Q60 44 130 55T260 52 360 56V66H0Z" fill="#9bdc7c"/><path d="M0 63Q90 53 190 61T360 60V66H0Z" fill="#6cc25f"/>'
-        + ''.join(f'<path d="M282 18L{282 + math.cos(a * math.pi / 5) * 15:.1f} {18 + math.sin(a * math.pi / 5) * 15:.1f}" stroke="#ffb01f" stroke-width="2.6"/>' for a in range(10)) + '<circle cx="282" cy="18" r="9.5" fill="#ffd84a"/>' + ges(282, 17)
+        + ''.join(f'<path d="M272 24L{272 + math.cos(a * math.pi / 5) * 15:.1f} {24 + math.sin(a * math.pi / 5) * 15:.1f}" stroke="#ffb01f" stroke-width="2.6"/>' for a in range(10)) + '<circle cx="272" cy="24" r="9.5" fill="#ffd84a"/>' + ges(272, 23)
         + wolke(202, 18, .95) + ''.join(f'<path d="M{x} 27q-2.2 3.6 0 4.6 2.2-1 0-4.600Z" fill="#4fb0ee" stroke-width=".9"/>' for x in (194, 202, 210))
         + g(246, 57, .9, '<path d="M-1.5 0V-24h3V0Z" fill="#a8703c"/><path d="M-13-23H8l5 4-5 4H-13Z" fill="#ffe9b8"/><path d="M13-13H-8l-5 4 5 4H13Z" fill="#ffc87a"/><path d="M-8-19H4M-4-9H8" stroke-width="1.1"/>')
         + ''.join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{f}" stroke-width=".8"/>' for x, y, f in ((228, 60, '#ff8fb3'), (262, 61, '#fff'), (300, 58, '#ffd23f'), (214, 62, '#fff'), (318, 61, '#ff8fb3'))))
@@ -41,7 +41,7 @@ def szenen():
         + g(296, 52, .9, '<ellipse cx="-12" cy="6" rx="4.5" ry="2.5" fill="#8fd67a" transform="rotate(-25-12 6)"/><ellipse cx="8" cy="7" rx="4.5" ry="2.5" fill="#8fd67a" transform="rotate(25 8 7)"/><circle cx="14" cy="-1" r="5.5" fill="#a8e492"/><path d="M-14 4C-13-11 9-11 10 4Z" fill="#4c9a5a"/><path d="M-7-5l5-1 4 3-2 5h-6l-3-3Z" fill="#7cc47a" stroke-width="1"/><circle cx="16" cy="-2.5" r="1.1" fill="#2a1b12" stroke="none"/><path d="M14 1.500q2 1.5 4 0" fill="none" stroke-width=".9"/>')
         + g(240, 56, .7, '<path d="M-7 0Q0-7 8 0 0 7-7 0ZM-7 0l-6-5v10Z" fill="#ffb347"/><path d="M1-4v8" stroke="#fff" stroke-width="2"/><circle cx="4" cy="-1" r="1.1" fill="#2a1b12" stroke="none"/>')
         + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-width=".8"/>' for x, y, r in ((178, 52, 2.5), (184, 44, 1.6), (274, 58, 2), (280, 50, 1.4), (316, 42, 2.4), (322, 34, 1.5), (180, 34, 1.3)))
-        + '<path d="M250 14q3-4 6 0 3-4 6 0M282 10q2.5-3.5 5 0 2.5-3.5 5 0" fill="none" stroke-width="1.3"/>')
+        + '<path d="M250 14q3-4 6 0 3-4 6 0" fill="none" stroke-width="1.3"/>')
     A['unterwegs'] = (G('unterwegs', '#ffd9a0', '#ffeecb', '#a8e4ee'),
         '<circle cx="300" cy="22" r="10" fill="#ff9d5c" stroke="none" opacity=".85"/><path d="M0 38H360V66H0Z" fill="#58c0d8" stroke="none"/><path d="M0 44q12-4 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="#c9f2f7" stroke-width="1.4"/><path d="M0 54Q110 47 210 55T360 58V66H0Z" fill="#f3d79b"/>'
         + palme(186, 60, .85)
@@ -57,14 +57,14 @@ def szenen():
         + g(290, 40, .95, '<path d="M-7-22L-1-6 5-22Z" fill="#ff5f7a"/><path d="M5-22L0-8-4-22Z" fill="#5aa8f0"/><circle cy="2" r="10" fill="#dfe6ee"/><circle cy="2" r="7" fill="#c3cedb" stroke-width="1"/>' + ges(0, 1, 2.7, .95))
         + konf([(182, 14, '#ff6f91', 20), (196, 22, '#4fb0ee', -30), (222, 10, '#5fc97a', 40), (270, 14, '#b07ae8', 15), (312, 18, '#ff9d3c', -20), (306, 52, '#4fb0ee', 30), (186, 46, '#b07ae8', -15), (322, 44, '#ff6f91', 35)]))
     A['gemein'] = (G('gemein', '#ffc4dc', '#ffe3ea', '#fff0d6'),
-        '<path d="M160 4Q210 24 262 8T360 10" fill="none" stroke-width="1.2"/>' + herz(184, 13, .7, '#ff8fb3') + herz(212, 18, .75) + herz(240, 15, .7, '#ffc14a') + herz(270, 12, .7, '#8fd0ee') + herz(300, 15, .75)
+        '<path d="M160 4Q210 24 262 8T360 10" fill="none" stroke-width="1.2"/>' + herz(184, 13, .7, '#ff8fb3') + herz(212, 18, .75) + herz(240, 15, .7, '#ffc14a') + herz(270, 12, .7, '#8fd0ee')
         + '<path d="M0 57Q100 48 200 56T360 55V66H0Z" fill="#a8dc8a"/>' + huette(198, 60, .78) + huette(312, 60, .9, '#7cc47a', '#e0a070')
         + kopf(222, 44, 1, '#f6cda8', '#7a4526', '#4fb8b0', 0) + kopf(246, 45, 1, '#b9815a', '#2f1d16', '#ff8a5c', 1)
         + kopf(270, 44, 1, '#fbdcc0', '#f0b84a', '#8f7ae0', 1) + herz(234, 33, .65) + herz(258, 33, .65, '#ff8fb3'))
     A['events'] = (G('events', '#6a5ac8', '#b98ae6', '#ffc3dd'),
         ''.join(f'<circle cx="{x}" cy="{y}" r="1" fill="#fff" stroke="none" opacity=".9"/>' for x, y in ((170, 22), (192, 34), (236, 26), (262, 40), (292, 24), (322, 34), (214, 16), (306, 10)))
         + ''.join(f'<path d="M{x + math.cos(a) * 3:.1f} {y + math.sin(a) * 3:.1f}L{x + math.cos(a) * r:.1f} {y + math.sin(a) * r:.1f}" stroke="{f}" stroke-width="1.9"/>' for x, y, r, f in ((228, 24, 11, '#ffe26a'), (290, 28, 9, '#7ff0e0')) for a in [k * math.pi / 5 for k in range(10)])
-        + '<path d="M150 2Q205 18 260 6T362 4" fill="none" stroke-width="1.3"/>' + ''.join(f'<path d="M{x} {y}h9l-4.5 9Z" fill="{f}" stroke-width="1.2"/>' for x, y, f in ((166, 6, '#ff6f91'), (184, 10, '#ffd23f'), (202, 11, '#6fd0f0'), (244, 9, '#ff9d3c'), (264, 5, '#7fdc8a'), (308, 5, '#ffd23f')))
+        + '<path d="M150 2Q205 18 260 6T362 4" fill="none" stroke-width="1.3"/>' + ''.join(f'<path d="M{x} {y}h9l-4.5 9Z" fill="{f}" stroke-width="1.2"/>' for x, y, f in ((166, 6, '#ff6f91'), (184, 10, '#ffd23f'), (202, 11, '#6fd0f0'), (244, 9, '#ff9d3c'), (264, 5, '#7fdc8a')))
         + ''.join(g(x, y, .85, f'<path d="M0 10Q-3 18 1 27" fill="none" stroke-width="1.1"/><path d="M-8-1a8 9.5 0 0 1 16 0C8 6 3 9 0 10-3 9-8 6-8-1Z" fill="{f}"/><path d="M-4.5-4q1-3 3-3.5" stroke="#fff" stroke-width="1.5" fill="none"/>' + ges(0, 0, 2.6, .95)) for x, y, f in ((194, 35, '#ff7fa6'), (212, 41, '#6fd0f0')))
         + '<path d="M0 60Q90 54 200 60T360 59V66H0Z" fill="#7c4fb8"/>'
         + g(262, 48, 1, '<path d="M-20-9H20V-3.500a3.5 3.5 0 0 0 0 7V9H-20V3.500a3.5 3.5 0 0 0 0-7Z" fill="#ffd86a"/><path d="M10-8V8" stroke-dasharray="2 2" stroke-width="1.2"/>' + ges(-5, -1, 3.2, 1.1) + stern(15, 0, 3, '#ff7f5c', 1), -8)

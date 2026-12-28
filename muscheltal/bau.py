@@ -805,6 +805,7 @@ addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,
 const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&(r.pathname==='/'||r.pathname.endsWith('/index.html'))&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();</script>"""
     # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe führt zur Lupe unten auf der Startseite
     lupe = re.search(r"const LUPE_SVG='(.*?)';", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1)
+    cappy = re.search(r"const cpBild=\(\)=>'(<svg.*?</svg>)'", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1).replace("#(", "(").replace('f#"', 'f"').replace('m#"', 'm"').replace('o#"', 'o"').replace("f#)", "f)").replace("m#)", "m)").replace("o#)", "o)")
     # 26.12.: quelle.js – Texte und Links je nach Herkunft (TikTok, Instagram, beides)
     quelle = open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read()
     FUSS = ('<footer class="ft"><a class="cpfuss" href="./?aktion=cappy">🦫 Hilfe oder eine Frage? <b>Frag Cappy!</b></a><a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok<a class="ftl" href="./#foot" aria-label="Lupe">' + lupe + '</a>'
@@ -821,11 +822,22 @@ const z=document.querySelector('header.top a[href="./"]');if(z)z.addEventListene
         t = t.replace("</body>", vor + "</body>", 1) if "</body>" in t else t + vor
         if name != "index.html" and "/api/stat" not in t:  # Unterseiten zählen als eigener Besuch (Neuladen nicht)
             t = t.replace("</body>", STAT_UNTER.replace("@SEITE@", name[:-5]) + "</body>", 1)
+        if name != "index.html":  # 28.12. (Alex): feste Leiste oben, Cappy immer an derselben Stelle rechts, nichts wird verdeckt
+            ti = re.sub(r"&shy;", "", re.search(r'<header class="top">.*?<h1>(.*?)</h1>', t, re.S).group(1))
+            ti = {"AGB und Widerrufsbelehrung": "AGB", "🏗️ Aktuelle Bauprojekte": "🏗️ Bauprojekte"}.get(ti, ti)
+            t = t.replace("</header>", '</header><div id="oleiste" aria-hidden="true"><span>' + ti + '</span></div><a id="ocappy" href="./?aktion=cappy" aria-label="Cappy fragen: Hilfe zum Spiel"><i>' + cappy + '</i></a>', 1)
+            t = t.replace("</head>", OLEISTE_CSS + "</head>", 1)
+            t = t.replace("</body>", OLEISTE_JS + "</body>", 1)
         if name != "index.html" and 'class="legal-fuss"' not in t:  # Impressum/Datenschutz von jeder Seite erreichbar
             t = t.replace("</body>", FUSS + "</body>", 1)
         if name != "index.html":
             t = t.replace("</body>", "<script>(()=>{" + quelle + "qSeite(document.body);window.qT=qT;window.QW=QW;window.QTT=QTT;window.QIG=QIG;})();</script></body>", 1)
         open(f, "w", encoding="utf-8").write(t)
+
+# 28.12.: feste Leiste der Unterseiten (erscheint beim Scrollen); Cappy sitzt immer rechts oben an derselben Stelle
+OLEISTE_CSS = """<style>#oleiste{position:fixed;z-index:7;left:0;right:0;top:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 66px 0 146px;display:flex;align-items:center;justify-content:center;background:linear-gradient(100deg,#0fb3b0,#0a8fd0);border-bottom:3px solid #2a1b12;color:#fff;font-weight:900;font-size:17px;visibility:hidden;opacity:0;transition:opacity .15s}#oleiste span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#oleiste.an{visibility:visible;opacity:1}
+.top a[href="./"]{top:calc(10px + env(safe-area-inset-top,0px))!important}#ocappy{position:fixed;z-index:8;right:12px;top:calc(5px + env(safe-area-inset-top,0px));box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border:3px solid #2a1b12;border-radius:50%;background:#fff;box-shadow:0 2px 0 #2a1b12;-webkit-tap-highlight-color:transparent}#ocappy i{display:block;width:34px;height:34px}#ocappy svg{display:block;width:100%;height:100%}html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}@media(max-width:330px){#oleiste span{display:none}}@media print{#oleiste,#ocappy{display:none}}</style>"""
+OLEISTE_JS = "<script>(()=>{const k=document.querySelector('header.top'),l=document.getElementById('oleiste');if(!k||!l)return;const f=()=>{const a=scrollY>6;if(a!==l.classList.contains('an'))l.classList.toggle('an',a);};addEventListener('scroll',f,{passive:true});f();})();</script>"
 
 # Anonyme Besuchs-Statistik für Unterseiten (wie auf der Startseite: zufällige Nummer nur im Arbeitsspeicher, zählt ab 3 s sichtbar)
 STAT_UNTER = """<script>(()=>{if(navigator.webdriver)return;try{if(localStorage.getItem('mt-nostat'))return;}catch(e){}
