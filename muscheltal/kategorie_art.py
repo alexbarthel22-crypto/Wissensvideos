@@ -101,6 +101,38 @@ def szenen():
         + g(204, 46, 1, '<circle cy="-8" r="7" fill="#ffd23f"/><circle cy="-8" r="2.8" fill="#8a72cc"/><path d="M-1.8-1H1.800V14H-1.800ZM1.8 6H7V9H1.800ZM1.8 11H6V14H1.800Z" fill="#ffd23f"/>', 24)
         + g(284, 50, .95, '<path d="M-6-11Q0-21 6-11" fill="none" stroke-width="1.7"/><rect x="-7" y="-11" width="14" height="19" rx="3" fill="#5a4a3a"/><rect x="-4.5" y="-8" width="9" height="13" rx="2" fill="#ffe26a" stroke-width="1"/><path d="M0-5q4 4 0 8-4-4 0-8Z" fill="#ff8a3c" stroke-width=".8"/>')
         + ''.join(f'<text x="{x}" y="{y}" font-size="{z}" font-weight="900" fill="#fff" stroke-width="2.6" paint-order="stroke" text-anchor="middle" transform="rotate({r} {x} {y})">?</text>' for x, y, z, r in ((222, 28, 17, -12), (264, 32, 14, 12), (318, 52, 15, 10))))
+    # --- 28.12.: Sticker-Seite
+    gras = lambda f1, f2: f'<path d="M0 56Q90 46 190 55T360 53V66H0Z" fill="{f1}"/><path d="M0 62Q110 54 220 61T360 60V66H0Z" fill="{f2}"/>'
+    bl = lambda P: ''.join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{f}" stroke-width=".8"/>' for x, y, f in P)
+    muschel = lambda x, y, s, f: g(x, y, s, f'<path d="M-15 0C-19-13-9-20 0-21 9-20 19-13 15 0L8 4H-8Z" fill="{f}"/><path d="M0-20V2M-7-18L-4 2M7-18L4 2M-13-11L-7 2M13-11L7 2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>' + ges(0, -5, 4, 1.3))
+    fisch = lambda x, y, s, f, r=0: g(x, y, s, f'<path d="M-9 0Q0-9 10 0 0 9-9 0ZM-9 0l-7-6v12Z" fill="{f}"/><path d="M1-5Q-2 0 1 5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/><circle cx="5.5" cy="-1.4" r="1.3" fill="{K}" stroke="none"/><circle cx="5.9" cy="-1.8" r=".45" fill="#fff" stroke="none"/><path d="M6 2q1.500 .6 2.4-.6" fill="none" stroke-width=".9"/>', r)
+    welle = lambda y, f: f'<path d="M0 {y}q15-6 30 0' + 't30 0' * 11 + f'V66H0Z" fill="{f}" stroke="none"/>'
+    blas = lambda P: ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width=".8"/>' for x, y, r in P)
+    A['haupt'] = (G('haupt', '#9adcf6', '#d9f5ff', '#fdf3cf'),
+        wolke(196, 16, .8) + wolke(318, 14, .6, ge=False) + gras('#9bdc7c', '#6cc25f')
+        + g(252, 58, 1.05, '<path d="M-28 0V-22H28V0Z" fill="#ffd9e6"/><path d="M-32-20V-34H-20V-20ZM20-20V-34H32V-20Z" fill="#ffc4d8"/><path d="M-34-34Q-26-50-18-34ZM18-34Q26-50 34-34Z" fill="#ff7fa8"/><path d="M-15-22C-17-36-8-43 0-44 8-43 17-36 15-22Z" fill="#ff9dbd"/><path d="M0-43V-22M-7-40L-4-22M7-40L4-22" stroke="#fff" stroke-width="1.2" fill="none"/><path d="M-6 0V-9a6 6 0 0 1 12 0V0Z" fill="#8a4a2a"/><circle cx="-17" cy="-11" r="3" fill="#ffe99a"/><circle cx="17" cy="-11" r="3" fill="#ffe99a"/>')
+        + huette(196, 60, .72) + huette(306, 61, .72, '#7cc47a', '#e0a070') + bl(((178, 61, '#ff8fb3'), (216, 62, '#fff'), (288, 62, '#ffd23f'), (322, 60, '#ff8fb3'))))
+    A['kokos'] = (G('kokos', '#ffd3a0', '#ffeecb', '#a9ecec'),
+        '<circle cx="236" cy="30" r="13" fill="#ff9d5c" stroke="none" opacity=".9"/>' + welle(40, '#58c9da') + welle(47, '#38b4cf') + '<path d="M150 66Q230 46 360 56V66Z" fill="#ffe2a8"/>'
+        + palme(214, 60, 1.1) + palme(312, 61, 1.3) + g(262, 56, .85, '<circle r="9" fill="#8a5632"/><path d="M-9-1Q0 4 9-1 8-10 0-10-8-10-9-1Z" fill="#fffaf0"/><path d="M2-8L10-20" stroke="#ff6f91" stroke-width="2.2"/>' + ges(0, -3, 3, 1.1))
+        + g(286, 60, .6, stern(0, 0, 8, '#ff9f6a') + ges(0, 0, 2.4, 1)))
+    A['perle'] = (G('perle', '#8fe0ee', '#4fb8d8', '#2a7fae'),
+        blas(((178, 40, 2.6), (186, 28, 1.8), (232, 20, 2.2), (300, 18, 2.4), (320, 36, 1.8), (274, 30, 1.500))) + '<path d="M0 60Q100 52 200 60T360 58V66H0Z" fill="#f3dca2"/>'
+        + g(226, 58, .9, '<path d="M-22 0C-26-26-12-38 0-38S26-26 22 0Z" fill="#d8f8ff" fill-opacity=".85"/><path d="M-9 0V-14H9V0Z" fill="#ffd9a0"/><path d="M-12-13Q0-26 12-13Z" fill="#ff8fb3"/><path d="M-15-24Q-10-32-4-33" fill="none" stroke="#fff" stroke-width="2"/>')
+        + g(290, 61, 1, '<path d="M-6 0C-3-10-5-18-8-24L8-24C5-18 3-10 6 0Z" fill="#a8703c"/><path d="M-26-24C-30-38-14-44-8-42-4-50 8-50 11-42 24-44 28-30 22-24 12-18-14-18-26-24Z" fill="#7fce7a"/>' + ges(0, -31, 5, 1.4)) + fisch(252, 40, .75, '#ffb347'))
+    A['event'] = (A['events'][0].replace('kgevents', 'kgevent'), A['events'][1])
+    A['natur'] = (G('natur', '#ffd9b0', '#ffeed0', '#d8f2c0'),
+        '<circle cx="300" cy="24" r="12" fill="#ffb35c" stroke="none" opacity=".85"/>' + gras('#a9dc7c', '#7cc661')
+        + g(236, 52, 1.1, '<path d="M-22 7C-26-9-10-15 4-14 6-20 22-20 24-9 26-3 22 1 18 2 18 6 16 8 14 8H-17Q-21 9-22 7Z" fill="#c08a55"/><path d="M7-15q-1-5 3-5 3 1 2 5ZM16-16q0-4 3-4 3 2 1 5Z" fill="#a8703c"/><circle cx="15" cy="-9" r="1.4" fill="#2a1b12" stroke="none"/><path d="M20-6q3-1 3 1M17-2q3 2 5 0" fill="none" stroke-width="1.1"/><circle cx="11" cy="-5" r="2" fill="#ff8fa8" stroke="none" opacity=".7"/><path d="M-8-15q4-7 9-5 0 6-9 5Z" fill="#7fbf4a"/>')
+        + g(288, 40, .9, '<path d="M0 0C-4-12-15-10-13-3-12 2-5 3 0 0ZM0 0C4-12 15-10 13-3 12 2 5 3 0 0ZM0 0C-4 8-11 9-10 4ZM0 0C4 8 11 9 10 4Z" fill="#b58af0"/><path d="M0-5V6" stroke-width="2"/>', 12)
+        + g(196, 58, .8, '<path d="M-13 0H13L10 12H-10Z" fill="#d99a54"/><path d="M-13 0Q0-20 13 0" fill="none"/><circle cx="-5" cy="-2" r="4" fill="#ff5f6d"/><circle cx="4" cy="-2" r="4" fill="#8fd05a"/>') + bl(((214, 62, '#fff'), (272, 62, '#ff8fb3'), (314, 60, '#ffd23f'))))
+    A['besond'] = (A['geheim'][0].replace('kggeheim', 'kgbesond'), A['geheim'][1])
+    for n_, (f1, f2, f3, w1, w2) in enumerate((('#c9f1ff', '#8fdcf2', '#3fa9d0', '#5cc4e2', '#38a6cc'), ('#ffdcae', '#ffeecb', '#6fd6dc', '#5ed0d6', '#35b0bf'), ('#a9e6f4', '#4fb4d6', '#1f6a9c', '#3f9dc8', '#2478a8'), ('#d6f6cf', '#a8e6cf', '#3f9f8c', '#5cc2a8', '#37997f'))):
+        bei = ('<path d="M176 32H226V37H176ZM182 37V66M218 37V66" fill="#c98d55" stroke-width="1.7"/>' + '<path d="M222 32L262 8" stroke="#8a5a30" stroke-width="2.2"/><path d="M262 8V40" stroke-width=".9"/><path d="M262 40q0 5 3 4" fill="none" stroke-width="1.4"/>',
+               palme(216, 62, 1.05) + '<path d="M170 66Q214 54 250 66Z" fill="#ffe2a8"/>', muschel(214, 58, 1.0, '#c8a8f4'),
+               g(214, 62, .85, '<path d="M-6 0C-3-10-5-18-8-24L8-24C5-18 3-10 6 0Z" fill="#a8703c"/><path d="M-26-24C-30-38-14-44-8-42-4-50 8-50 11-42 24-44 28-30 22-24 12-18-14-18-26-24Z" fill="#7fce7a"/>' + ges(0, -31, 5, 1.4)))[n_]
+        P = ((262, 52, 1, '#ff9f4a', 0), (300, 42, 1.15, '#ffd23f', -10), (322, 57, .7, '#ff7fa0', 0)) if n_ == 0 else ((250, 48, 1.05, '#ff7f6a', -6), (290, 56, .85, '#6fd0f0', 0), (314, 42, .95, '#ffd23f', 8)) if n_ == 1 else ((246, 40, .9, '#7fe0d0', -8), (282, 52, 1.2, '#ffb347', 0), (320, 38, .7, '#ff8fd0', 0)) if n_ == 2 else ((252, 54, .9, '#ffe26a', 0), (290, 44, 1.2, '#ff8f5a', -6), (324, 57, .7, '#b58af0', 0))
+        A[f'fisch{n_}'] = (G(f'fisch{n_}', f1, f2, f3), welle(30, w1) + welle(42, w2) + bei + ''.join(fisch(*p) for p in P) + blas(((238, 58, 1.8), (274, 36, 2), (308, 30, 1.6), (334, 46, 2))))
     A['planung'] = (G('planung', '#bfe6fa', '#e6f6ff', '#ffeac2'),
         '<path d="M0 11H360M0 22H360M0 33H360M0 44H360' + ''.join(f'M{x} 0V66' for x in range(11, 360, 11)) + '" stroke="#fff" stroke-width=".7" opacity=".75"/>' + wolke(290, 14, .7)
         + '<path d="M0 58H360V66H0Z" fill="#e0b478"/>'

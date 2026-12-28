@@ -592,7 +592,7 @@ li .g{{flex:none;width:16px;height:16px;background:url("{coin_uri}") center/cont
  <input class="such" id="such" type="search" placeholder="Namen suchen …" autocomplete="off" autocapitalize="off" spellcheck="false">
  {"".join(teile)}
  <p class="nix" id="nix" hidden>Niemand gefunden – folgst du schon @muscheltal?</p>
- <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">➕ @muscheltal folgen und einziehen</a>
+ <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">➕ @muscheltal folgen und einziehen</a>
 </main>
 <script>
 const f=document.getElementById('such');f.addEventListener('input',()=>{{const t=f.value.trim().toLowerCase().replace(/^@/,'');let n=0;
@@ -691,7 +691,7 @@ section h2 span{background:var(--sun);border:2px solid var(--ink);border-radius:
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
 """ + "\n".join(teile[:3]) + (f'''<details class="alt"><summary>📂 Ältere News</summary>{"".join(teile[3:])}</details>''' if len(teile) > 3 else "") + (f'''<details class="alt"{" open" if not teile else ""}><summary>🕰️ Vor Spielstart (bis 19.12.2026)</summary>{"".join(vorher)}</details>''' if vorher else "") + """
- <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">➕ @muscheltal folgen und einziehen</a>
+ <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">➕ @muscheltal folgen und einziehen</a>
 </main>
 </body>
 </html>
@@ -746,7 +746,7 @@ def bauprojekte(sauber, insel, out):
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
 """ + ('<p class="shint">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
- <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
+ <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
 fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,""" + str(basis) + """+d.bonus);const f=x=>x.toLocaleString('de-DE');
@@ -803,15 +803,25 @@ def schnell(out):
 const h=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)pre(u.pathname);};
 addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,{passive:true});addEventListener('touchstart',h,{passive:true});
 })();</script>"""
-    # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe führt zur Lupe unten auf der Startseite
+    # 23.12.: Fußzeile auf allen Seiten genau wie auf der Startseite (Vorlage: $('foot') in vorlage.html); die Lupe öffnet seit 28.12. ihr Fenster direkt auf der Seite (kein Seitenwechsel mehr)
     lupe = re.search(r"const LUPE_SVG='(.*?)';", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1)
     leiste = OLEISTE_JS.replace("@LEISTE@", open(os.path.join(HIER, "leiste.js"), encoding="utf-8").read())
     cappy = re.search(r"const cpBild=\(\)=>'(<svg.*?</svg>)'", open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()).group(1).replace("#(", "(").replace('f#"', 'f"').replace('m#"', 'm"').replace('o#"', 'o"').replace("f#)", "f)").replace("m#)", "m)").replace("o#)", "o)")
     # 26.12.: quelle.js – Texte und Links je nach Herkunft (TikTok, Instagram, beides)
     quelle = open(os.path.join(HIER, "quelle.js"), encoding="utf-8").read()
-    FUSS = ('<footer class="ft"><a class="cpfuss" href="./?aktion=cappy">🦫 Hilfe oder eine Frage? <b>Frag Cappy!</b></a><a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok<a class="ftl" href="./#foot" aria-label="Lupe">' + lupe + '</a>'
+    FUSS = ('<footer class="ft"><a class="cpfuss" href="./?aktion=cappy">🦫 Hilfe oder eine Frage? <b>Frag Cappy!</b></a><a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> auf TikTok<button type="button" class="ftl" aria-label="Lupe">' + lupe + '</button>'
             '<div class="legal-fuss"><a href="regeln.html">📜 Regeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></div></footer>'
-            '<style>footer.ft a.cpfuss{display:block;width:max-content;max-width:100%;margin:0 auto 18px;padding:10px 18px;border:2.5px solid #2a1b12;border-radius:999px;background:#fff3d6;box-shadow:0 3px 0 #2a1b12;color:#2a1b12!important;text-decoration:none!important;font-size:15px;font-weight:700!important;box-sizing:border-box}footer.ft{padding:30px 16px 14px;margin:0;text-align:center;color:#7a5a45;font-size:14px;font-weight:600;line-height:1.5;background:none;border:0}footer.ft a{color:#7a5a45;font-weight:600;text-decoration:underline}footer.ft .ftl{display:block;margin:16px auto 0;width:30px;height:30px;opacity:.28;animation:lupeblink 6s ease-in-out infinite}footer.ft .ftl svg{width:100%;height:100%;display:block}footer.ft .legal-fuss{font-size:13px;margin-top:8px;opacity:.8}@keyframes lupeblink{0%,84%,100%{opacity:.28;filter:none;transform:none}90%{opacity:1;filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #ffb000);transform:scale(1.15) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){footer.ft .ftl{animation:none}}</style>')
+            '<script>try{if((JSON.parse(localStorage.getItem("mt-claim")||"null")||{}).n)document.documentElement.classList.add("verkn");}catch(e){}</script><style>/* wer schon mitspielt, braucht kein „folgen und einziehen“ */.verkn .cta.einz{display:none!important}footer.ft button.ftl{padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#lupf{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(42,27,18,.55)}#lupf .lb{position:relative;box-sizing:border-box;width:100%;max-width:330px;max-height:100%;overflow:auto;background:#fff8ec;border:3px solid #2a1b12;border-radius:22px;box-shadow:0 6px 0 #2a1b12;padding:22px 18px 18px;text-align:center;color:#2a1b12;font-size:15px;font-weight:600;line-height:1.4}#lupf h2{margin:8px 0 2px;font-size:22px;line-height:1.15}#lupf p{margin:6px 0 0}#lupf .lm{width:92px;height:92px;margin:0 auto;border-radius:50%;border:4px solid #2a1b12;background:radial-gradient(circle at 35% 28%,#fff6c8,#ffc83a 60%,#e79a12);box-shadow:inset 0 0 0 5px rgba(255,255,255,.45),0 4px 0 #2a1b12;display:grid;place-items:center}#lupf .lm svg{width:56px;height:56px}#lupf .lg{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;border:2.5px solid #2a1b12;background:#ffd23f;font-weight:900}#lupf .lk{display:block;margin-top:14px;padding:11px;border:3px solid #2a1b12;border-radius:999px;background:#ff5d8f;color:#fff!important;font-weight:900;text-decoration:none!important;box-shadow:0 3px 0 #2a1b12}#lupf .lz{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;font-size:26px;font-weight:900;color:#2a1b12;cursor:pointer}</style><style>footer.ft a.cpfuss{display:block;width:max-content;max-width:100%;margin:0 auto 18px;padding:10px 18px;border:2.5px solid #2a1b12;border-radius:999px;background:#fff3d6;box-shadow:0 3px 0 #2a1b12;color:#2a1b12!important;text-decoration:none!important;font-size:15px;font-weight:700!important;box-sizing:border-box}footer.ft{padding:30px 16px 14px;margin:0;text-align:center;color:#7a5a45;font-size:14px;font-weight:600;line-height:1.5;background:none;border:0}footer.ft a{color:#7a5a45;font-weight:600;text-decoration:underline}footer.ft .ftl{display:block;margin:16px auto 0;width:30px;height:30px;opacity:.28;animation:lupeblink 6s ease-in-out infinite}footer.ft .ftl svg{width:100%;height:100%;display:block}footer.ft .legal-fuss{font-size:13px;margin-top:8px;opacity:.8}@keyframes lupeblink{0%,84%,100%{opacity:.28;filter:none;transform:none}90%{opacity:1;filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #ffb000);transform:scale(1.15) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){footer.ft .ftl{animation:none}}</style>')
+    vor_lupe = """<script>/* 28.12. (Alex): Lupe in der Fußzeile öffnet ihr Fenster direkt hier, ohne Seitenwechsel */(()=>{let k;const J=(x,v)=>{try{return JSON.parse(localStorage.getItem(x)||'null')||v;}catch(e){return v;}},esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const zeig=(h,t,g,l)=>{const a=document.getElementById('lupf');if(a)a.remove();const d=document.createElement('div');d.id='lupf';d.innerHTML='<div class="lb" role="dialog" aria-modal="true"><button class="lz" type="button" aria-label="Schließen">×</button><div class="lm">'+k.innerHTML+'</div><h2>'+h+'</h2>'+t+(g?'<div class="lg">'+g+'</div>':'')+(l||'')+'</div>';d.onclick=e=>{if(e.target===d||e.target.closest('.lz'))d.remove();};document.body.appendChild(d);};
+addEventListener('keydown',e=>{const d=document.getElementById('lupf');if(d&&e.key==='Escape')d.remove();});
+const hab=()=>zeig('Schon gefunden 🔍','<p>Die Lupe hast du bereits. Gute Augen!</p>','','<a class="lk" href="erfolge.html">🏅 Zu den Erfolgen</a>');
+const los=async()=>{const c=J('mt-claim',null);if(!c||!c.n){zeig('Gut entdeckt! 🔍','<p>Den geheimen Erfolg <b>„Die Lupe“</b> bekommst du, sobald du deinen Namen verknüpft hast.</p>','','<a class="lk" href="./?aktion=verknüpfen">🔐 Namen verknüpfen</a>');return;}
+const n=String(c.n).toLowerCase(),L=J('mt-erf',{});if((L[n]||{}).LUPE){hab();return;}if(k.disabled)return;k.disabled=true;const ts=Date.now(),P=(u,d)=>fetch(u,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify(d)});let ok=0;
+try{const r=await P('/api/muscheln',{act:'erf',name:c.n,token:c.t,key:'LUPE'}),d=r.ok?await r.json():null;ok=d&&d.ok===true?1:d&&d.ok===false?2:0;}catch(e){}k.disabled=false;
+if(!ok){zeig('Kein Netz 📶','<p>Gerade klappt die Verbindung nicht. Tipp gleich nochmal auf die Lupe!</p>');return;}
+const M=J('mt-erf',{});(M[n]=M[n]||{}).LUPE=ts;try{localStorage.setItem('mt-erf',JSON.stringify(M));}catch(e){}if(ok===2){hab();return;}P('/api/erfolge',{name:n,key:'LUPE',ts}).catch(()=>{});
+zeig('Geheimer Erfolg! ✨','<p style="font-size:18px;font-weight:900">Die Lupe</p><p>Du bist richtig neugierig, '+esc(c.n)+'! Genau das wird hier belohnt.</p>','+5&nbsp;🐚 Muschel-Taler','<a class="lk" href="erfolge.html">🏅 Zu meinen Erfolgen</a>');};document.addEventListener('click',e=>{k=e.target.closest('footer.ft .ftl');if(k)los();});})();</script>"""
     for name in ["index.html"] + unter:
         f = os.path.join(out, name)
         if not os.path.exists(f):
@@ -821,6 +831,8 @@ addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,
             continue
         t = t.replace("</head>", css + (spec if name == "index.html" else "") + "</head>", 1)
         t = t.replace("</body>", vor + "</body>", 1) if "</body>" in t else t + vor
+        if name != "index.html":
+            t = t.replace("</body>", vor_lupe + "</body>", 1)
         if name != "index.html" and "/api/stat" not in t:  # Unterseiten zählen als eigener Besuch (Neuladen nicht)
             t = t.replace("</body>", STAT_UNTER.replace("@SEITE@", name[:-5]) + "</body>", 1)
         if name != "index.html":  # 28.12. (Alex): feste Leiste oben, Cappy immer an derselben Stelle rechts, nichts wird verdeckt
@@ -1373,6 +1385,8 @@ def baue(rows, out):
     _u = lambda x: re.sub(r'src="data:image/svg\+xml,([^"]*)"', lambda m: 'src="data:image/svg+xml,' + urllib.parse.quote(fein(urllib.parse.unquote(m[1]))) + '"', x)
     fq = {k: _u(b) for k, b in fq.items()}
     fq.update({(k if k.startswith("gb_") else "stk_" + k): '<img class="fimg" alt="" decoding="async" width="64" height="64" src="data:image/svg+xml,' + urllib.parse.quote(fein(b)) + '">' for k, b in STKART.items()})
+    import kategorie_art as _ka  # 28.12.: gezeichnete Kategorien der Sticker-Seite
+    fq.update({'kat_' + k: _ka.svg(k) for k in ('haupt', 'kokos', 'perle', 'event', 'natur', 'besond', 'fisch0', 'fisch1', 'fisch2', 'fisch3')})
     for _n in ("SCOOT_SVG", "LUPE_SVG"):  # kleine Abzeichen im Programmcode ebenfalls fein
         html = re.sub(r"(const " + _n + r"=')(<svg.*?</svg>)(')", lambda m: m[1] + fein(m[2], pre=_n[:2].lower() + "z") + m[3], html, count=1, flags=re.S)
     fjs = "window.FBILD_DATA=" + json.dumps(fq, ensure_ascii=False, separators=(",", ":")) + ";"

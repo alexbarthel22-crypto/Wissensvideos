@@ -343,10 +343,10 @@ async function videoListe(store) {
   const [P, K, VB] = await Promise.all([spieler(), liste(store, "vl/"), brett(getStore({ name: "muscheln", consistency: "strong" }))]), amBrett = new Set(VB.map(x => x.n)); let L = js(await store.get("vl/" + stich));
   if (!L || !L.length) {
     const F = new Map(); for (const k of K.sort()) { const d = k.slice(3); if (d < minus(stich, 60)) { await store.delete(k); continue; } if (d >= minus(stich, 14) && d < stich) for (const [w] of js(await store.get(k)) || []) F.set(w, d); }
-    L = videoWahl(P, stich, F, w => BEWOHNER.has(w) && !amBrett.has(w)/* 🔎 nie gleichzeitig am Vermissten-Brett */ && !["test.muschel", "echter.alex", "alex.erklaert", "muscheltal"].includes(w)); if (L.length) await store.set("vl/" + stich, JSON.stringify(L));
+    L = videoWahl(P, stich, F, w => BEWOHNER.has(w) && !VERMISST_NIE.includes(w) && !amBrett.has(w)/* 🔎 nie gleichzeitig am Vermissten-Brett */ && !["test.muschel", "echter.alex", "alex.erklaert", "muscheltal"].includes(w)); if (L.length) await store.set("vl/" + stich, JSON.stringify(L));
   }
   const M = new Map(P.map(p => [p.name, p])), h = tag(n);
-  return { stand: stich, liste: L.filter(([w]) => BEWOHNER.has(w.slice(1))).map(([w, l]) => { const z = (M.get(w) || {}).letzter || l; return { name: w, tage: Math.round((Date.parse(h + "T12:00:00Z") - Date.parse(l + "T12:00:00Z")) / 864e5), zurueck: z > l ? 1 : 0 }; }) };
+  return { stand: stich, liste: L.filter(([w]) => BEWOHNER.has(w.slice(1)) && !VERMISST_NIE.includes(w.slice(1))).map(([w, l]) => { const z = (M.get(w) || {}).letzter || l; return { name: w, tage: Math.round((Date.parse(h + "T12:00:00Z") - Date.parse(l + "T12:00:00Z")) / 864e5), zurueck: z > l ? 1 : 0 }; }) };
 }
 /* 🔎 28.12. (Alex): Vermissten-Brett am Muschelpalast (öffentlich: nur Name, Plattform und wie viele schon helfen). Zuerst steht die Video-Liste fest, dann füllt sich das Brett ohne diese Namen */
 let VBC = { t: 0, v: null };
