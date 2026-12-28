@@ -205,7 +205,7 @@
 {
 "f": "Wie laufe ich herum?",
 "k": "laufen gehen bewegen steuern steuerung erkunden joystick tippen halten figur",
-"a": "„Jetzt die Welt erkunden“ tippen, dann Finger dahin halten, wo du hinwillst. Auf Tablets gibts unten rechts einen Joystick.",
+"a": "„Weiter erkunden“ (beim ersten Mal „Jetzt die Welt erkunden“) tippen, dann Finger dahin halten, wo du hinwillst. Auf Tablets gibts unten rechts einen Joystick.",
 "z": [
 "los"
 ],
@@ -8643,9 +8643,14 @@
 ]
 },
 {
+"f": "Wo starte ich, wenn ich die Seite neu lade?",
+"k": "neu laden seite aktualisieren wieder öffnen position stelle stehen geblieben weitermachen aufgehört",
+"a": "Genau dort, wo du aufgehört hast! 👣 Deine Figur wartet da und winkt dir zu. Tipp sie an oder drück auf „Weiter erkunden“, dann gehts sofort weiter."
+},
+{
 "f": "Wie bewege ich mich?",
 "k": "bewegen bewege laufen steuern figur gehen kann nicht",
-"a": "„Jetzt die Welt erkunden“ antippen und den Finger dahin halten, wo du hinwillst. Loslassen = stehen bleiben. 🚶",
+"a": "„Weiter erkunden“ (beim ersten Mal „Jetzt die Welt erkunden“) antippen und den Finger dahin halten, wo du hinwillst. Loslassen = stehen bleiben. 🚶",
 "z": [
 "neu"
 ],
@@ -9985,7 +9990,7 @@
 {
 "f": "Ich bin aus Versehen rausgegangen",
 "k": "aus versehen verlassen beendet geschlossen weg raus",
-"a": "Nichts passiert! Einfach wieder auf „Jetzt die Welt erkunden“ tippen, alles ist gespeichert. 😊",
+"a": "Nichts passiert! Einfach wieder auf „Weiter erkunden“ (beim ersten Mal „Jetzt die Welt erkunden“) tippen, alles ist gespeichert. 😊",
 "z": [
 "neu"
 ],
