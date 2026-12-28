@@ -76,7 +76,7 @@ function fischGroesse(f, p) {
   return { cm: g[1] <= 20 ? Math.round(roh * 10) / 10 : Math.round(roh), stufe: p < 0.05 ? 0 : p < 0.8 ? 1 : p < 0.95 ? 2 : p < 0.99 ? 3 : 4 };
 }
 const zz = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
-const SONDERFANG = new Set(["vollmond", "nebel"]);// zählen nicht zu den normalen Güteklassen, sondern haben je Bedingung zusammen eine feste Chance
+const SONDERFANG = new Set(["vollmond", "nebel", "fest"]);// zählen nicht zu den normalen Güteklassen, sondern haben je Bedingung zusammen eine feste Chance
 const PRO = {}; for (const [t, i, b] of Object.values(FISCHE)) if (!SONDERFANG.has(b)) PRO[i + "/" + t] = (PRO[i + "/" + t] || 0) + 1;// Fänge je Insel und Güteklasse
 const ERKC = new Map();// letzte Erkunden-Prüfung je Person
 let WJ = { t: 0, code: 0, wind: 0 };
@@ -103,7 +103,7 @@ async function fischZiehen(insel, bonus = 0) {// bonus: 🪱 Premium-Köder – 
   // 24.11.: Wetter-Fänge (Regen, Sturm, Sonne) sind bei ihrem Wetter 3× so wahrscheinlich – man hat ja nur einen Versuch am Tag; Tageszeit-Fänge unverändert
   const vmG = L.reduce((a, [, [t, i, b]]) => SONDERFANG.has(b) ? a : a + GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1), 0) * .25;// Vollmond-Fisch: 20 % Chance; Nebel-Fische: zusammen 20 % (2 je Insel)
   const nbN = L.filter(([, [, , b]]) => b === "nebel").length;
-  const gw0 = (t, i, b) => b === "vollmond" ? vmG : b === "nebel" ? vmG / nbN : GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1);
+  const gw0 = (t, i, b) => b === "vollmond" || b === "fest" ? vmG :/* 28.12. (Alex): Kronen-Karpfen beim Palast-Fest: 20 % */ b === "nebel" ? vmG / nbN : GUETE[t] / PRO[i + "/" + t] * (WETTERFANG.has(b) ? 3 : 1);
   let fS = 1, fN = 1; if (bonus) { let a = 0, s0 = 0; for (const [, [t, i, b]] of L) { const g = gw0(t, i, b); s0 += g; if (t >= 2) a += g; } const q = a / s0; if (q > 0 && q < 1) { const z = Math.min(.95, q + bonus); fS = z / q; fN = (1 - z) / (1 - q); } }
   const gw = (t, i, b) => gw0(t, i, b) * (t >= 2 ? fS : fN);
   const sum = L.reduce((a, [, [t, i, b]]) => a + gw(t, i, b), 0), r = zz() * sum; let s = 0;
