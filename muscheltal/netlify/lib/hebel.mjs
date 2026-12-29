@@ -4,8 +4,8 @@ export const START = "2026-12-20";
 const FEHLER_AB = "2026-12-25";// Alex, 24.12.: alle Fehlermeldungen seit Spielstart sind behoben → nur neue ab dem Update zählen
 const fehlerN = T => Object.entries((T && T.ereignisse) || {}).reduce((a, [k, v]) => a + (k.startsWith("fehler") ? v : 0), 0);
 const plus = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
-const TUN = new Set(["quest", "angeln", "reuse", "giessen", "natur", "treibgut", "tierfund", "stern", "shell", "cappy", "shake", "tuning", "schenken", "spieltag", "moewe", "flasche", "drache", "regatta", "gebaeck", "kauf", "koeder", "retter"]);
-const DA = new Set([...TUN, "login", "geschenk", "neupaket", "advgeschenk", "zurueck", "qbonus"]);
+const TUN = new Set(["quest", "quest2", "angeln", "reuse", "giessen", "natur", "treibgut", "tierfund", "stern", "shell", "cappy", "shake", "tuning", "schenken", "spieltag", "moewe", "flasche", "drache", "regatta", "gebaeck", "kauf", "koeder", "retter"]);
+const DA = new Set([...TUN, "login", "geschenk", "neupaket", "advgeschenk", "zurueck", "qbonus", "qbonus2"]);
 // was man am ersten Tag machen kann: Kürzel → [Arten, „wer am ersten Tag …“, Aufforderung]
 const TAT = { quest: [["quest"], "eine Aufgabe erledigt", "die erste Aufgabe"], angeln: [["angeln", "reuse"], "angelt", "den ersten Fisch"], giessen: [["giessen"], "den Weltenbaum gießt", "das erste Gießen am Weltenbaum"], kauf: [["kauf"], "etwas im Shop kauft", "den ersten Kauf im Shop"] };
 // Maßnahmen je Hebel: stärkste zuerst, je eine außerhalb (o = wo) und eine im Spiel; alles ohne Kosten. t = was tun, w = warum gerade das, m = Minuten Aufwand. Schon Ausprobiertes macht der nächsten Platz

@@ -320,7 +320,7 @@
 {
 "f": "Wie verdiene ich Muschel-Taler?",
 "k": "taler verdienen bekommen sammeln muscheln geld mehr schnell coins münzen farmen woher reich pleite arm keine",
-"a": "💰 Login-Bonus: bis 35\n📋 3 Aufgaben: 5 + 5 + 5, alle fertig +5\n🐚 Schwebende Taler: bis 20 am Tag\n🏅 Erfolge: 5 bis 25\n🌳 Weltenbaum gießen: +4\n💌 Freunde einladen: +20",
+"a": "💰 Login-Bonus: bis 35\n📋 3 Aufgaben: 5 + 5 + 5, alle fertig +5\n⏰ Ab 12 Uhr 3 neue: 2 + 2 + 2, alle fertig +2\n🐚 Schwebende Taler: bis 20 am Tag\n🏅 Erfolge: 5 bis 25\n🌳 Weltenbaum gießen: +4\n💌 Freunde einladen: +20",
 "z": [
 "konto"
 ],
@@ -456,7 +456,7 @@
 {
 "f": "Wie funktionieren die Aufgaben?",
 "k": "aufgaben aufgabe quest quests täglich erledigen mission missionen",
-"a": "3 am Tag, je 5 Taler, alle drei = 5 extra. Auf „Aufgaben“ tippen und Weg zeigen lassen.",
+"a": "Um 0 Uhr bekommst du 3 Aufgaben mit je 5 Talern, alle drei geben 5 extra. Ab 12 Uhr kommen 3 neue dazu, mit je 2 Talern und 2 extra. Tipp auf „Aufgaben“ und lass dir den Weg zeigen! 📋",
 "z": [
 "aufg"
 ],
@@ -482,8 +482,8 @@
 },
 {
 "f": "Wann gibt es neue Aufgaben?",
-"k": "neue aufgaben wann zurückgesetzt reset uhrzeit mitternacht",
-"a": "Jede Nacht um 0 Uhr. Ja, du solltest da schlafen. 😴",
+"k": "neue aufgaben wann zurückgesetzt reset uhrzeit mitternacht mittag 12 zweite runde",
+"a": "Zweimal am Tag: 3 um 0 Uhr und 3 weitere ab 12 Uhr mittags, ab deinem zweiten Spieltag. Was du morgens nicht schaffst, bleibt bis Mitternacht offen. ⏰",
 "z": [
 "aufg"
 ]
@@ -5248,7 +5248,7 @@
 {
 "f": "Ich habe alle Aufgaben fertig",
 "k": "aufgaben fertig alle geschafft erledigt weiter",
-"a": "Stark, danke für deinen Einsatz! 💪 Um 0 Uhr gibts neue. Bis dahin: angeln, backen oder ins Golden Pearl.",
+"a": "Stark, danke für deinen Einsatz! 💪 Neue gibts um 0 Uhr und ab 12 Uhr mittags. Bis dahin: angeln, backen oder ins Golden Pearl.",
 "z": [
 "nav:angeln",
 "nav:gpearl"
@@ -8028,7 +8028,7 @@
 {
 "f": "Warum habe ich keine Aufgaben?",
 "k": "keine aufgaben warum aufgaben weg leer",
-"a": "Hast du deinen Namen verknüpft? Dann bekommst du jeden Tag 3 Stück. Alle fertig? Um 0 Uhr gibts neue! 📋",
+"a": "Hast du deinen Namen verknüpft? Dann bekommst du um 0 Uhr 3 Stück und ab dem zweiten Spieltag um 12 Uhr noch 3. 📋",
 "z": [
 "pin",
 "aufg"
@@ -8043,7 +8043,7 @@
 {
 "f": "Wie viele Taler bringen Aufgaben?",
 "k": "aufgaben taler bringen belohnung drei 3",
-"a": "5 Taler pro Aufgabe. Schaffst du alle 3, gibts 5 obendrauf, also 20 am Tag! 📋",
+"a": "Morgens 5 Taler pro Aufgabe und 5 obendrauf, wenn du alle 3 schaffst. Ab 12 Uhr gibts 3 neue mit je 2 Talern und 2 obendrauf. Zusammen bis zu 28 am Tag! 📋",
 "z": [
 "aufg"
 ],
@@ -12001,7 +12001,7 @@
 {
 "f": "Was ist neu im Update?",
 "k": "neu update neuerungen neueste änderung",
-"a": "Die Wunsch-Laternen: Am Nordstrand der Haupt-Insel schickst du jeden Tag einen Wunsch für 2027 in den Himmel. Dazu gibts das Vermissten-Brett, Silvester mit Muschel-Feuerwerk und das Palast-Fest am 2. Januar. 🏮",
+"a": "Die Wunsch-Laternen: Am Nordstrand der Haupt-Insel schickst du jeden Tag einen Wunsch für 2027 in den Himmel. Neu sind auch 3 weitere Aufgaben ab 12 Uhr mittags. Dazu gibts das Vermissten-Brett, Silvester mit Muschel-Feuerwerk und das Palast-Fest am 2. Januar. 🏮",
 "z": [
 "nav:laterne",
 "news"

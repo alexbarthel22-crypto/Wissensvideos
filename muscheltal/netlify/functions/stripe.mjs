@@ -13,16 +13,16 @@ const haustierAn = () => HAUSTIER_AN || process.env.HAUSTIER_TEST === "1";
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
 export const PAKETE = {
-  p150: { cent: 199, muscheln: 115 },// 20.12.: alle Pakete +10 % Muschel-Taler (auf volle 10 gerundet); 27.12.: 1,99 € +5, 4,99 € +10
-  p250: { cent: 299, muscheln: 180 },
-  p450: { cent: 499, muscheln: 320 },
-  p800: { cent: 799, muscheln: 530 },
-  p1100: { cent: 999, muscheln: 690 },
-  p1750: { cent: 1499, muscheln: 1100 },
-  start: { cent: 399, muscheln: 330, einmal: true },// Startangebot: nur einmal je Name
+  p150: { cent: 199, muscheln: 130 },// 20.12.: alle Pakete +10 % Muschel-Taler (auf volle 10 gerundet); 27.12.: 1,99 € +5, 4,99 € +10; 29.12.: alle rund +13 % (zweite Aufgaben-Runde)
+  p250: { cent: 299, muscheln: 205 },
+  p450: { cent: 499, muscheln: 360 },
+  p800: { cent: 799, muscheln: 600 },
+  p1100: { cent: 999, muscheln: 780 },
+  p1750: { cent: 1499, muscheln: 1250 },
+  start: { cent: 399, muscheln: 375, einmal: true },// Startangebot: nur einmal je Name
 };
-// alte Mengen (vor dem 20.12. und vor dem 27.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
-export const PAKETE_ALT = { p150: [100, 110], p250: [160], p450: [280, 310], p800: [480], p1100: [630], p1750: [1000], start: [300] };
+// alte Mengen (vor dem 20.12., 27.12. und 29.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
+export const PAKETE_ALT = { p150: [100, 110, 115], p250: [160, 180], p450: [280, 310, 320], p800: [480, 530], p1100: [630, 690], p1750: [1000, 1100], start: [300, 330] };
 // 🎉 Follower-Rabatt (22.12.): 10 % auf alle Echtgeld-Preise, freigeschaltet per Knopf im Shop
 export const nachlass = (cent) => Math.round(cent * .9);
 const SEITE = "https://muscheltal.de";

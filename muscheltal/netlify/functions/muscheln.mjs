@@ -545,7 +545,7 @@ async function zuruecksetzen(store) {
     const mk = "x/reset/" + n + "/" + nr;
     if (await store.get(mk)) continue;
     await store.set(mk, String(Date.now()));
-    for (const pre of ["c/" + n, "b/" + n + "/", "q/" + n + "/"])
+    for (const pre of ["c/" + n, "b/" + n + "/", "q/" + n + "/", "q2/" + n + "/"])
       for (const k of await liste(store, pre)) if (k === "c/" + n || pre.endsWith("/")) await store.delete(k);
     for (const k of await liste(store, "r/")) {
       const L = JSON.parse((await store.get(k)) || "[]");
@@ -580,7 +580,7 @@ async function zurueckAuf(store) {
     const c = JSON.parse((await store.get("c/" + n)) || "null");
     if (c && Number(c.ts) >= ab) await store.delete("c/" + n);
     for (const k of await liste(store, "b/" + n + "/")) if (Number(await store.get(k)) >= ab) await store.delete(k);
-    for (const k of await liste(store, "q/" + n + "/")) if (k.endsWith("/" + tag(ab))) await store.delete(k);
+    for (const Q of ["q/", "q2/"]) for (const k of await liste(store, "q/" + n + "/")) if (k.endsWith("/" + tag(ab))) await store.delete(k);
     const kasse = getStore({ name: "inselkasse", consistency: "strong" });
     for (const k of await liste(kasse, "s/" + n + "/")) if (Number(String(k.split("/")[2]).split("-")[0]) >= ab) await kasse.delete(k);
     for (const k of await liste(kasse, "b/" + n + "/")) if (Number(String(k.split("/").pop()).split("-")[0]) >= ab) await kasse.delete(k);
@@ -668,7 +668,7 @@ async function aufraeumen(store) {
   await store.set(mk, String(Date.now()));
   if (!BEWOHNER || BEWOHNER.size < 100) return; // Sicherheitsnetz: nie bei leerer/kaputter Liste
   const weg = n => !!n && !n.startsWith("~") && n !== "test.muschel" && !BEWOHNER.has(n);// 🧪 Testspieler bleibt
-  for (const pre of ["c/", "b/", "q/"])
+  for (const pre of ["c/", "b/", "q/", "q2/"])
     for (const k of await liste(store, pre)) { const n = pre === "c/" ? k.slice(2) : k.split("/")[1]; if (weg(n)) await store.delete(k); }
   for (const k of await liste(store, "r/")) {
     const L = JSON.parse((await store.get(k)) || "[]");
@@ -696,7 +696,7 @@ const ghostN = async (store, nm, nur) => {
   return 0;
 };
 const gesehenVon = async (store, nm) => { let L = []; try { L = JSON.parse((await store.get("x/einmal/" + nm)) || "[]"); } catch (e) {} return [...new Set([...(GESEHEN0[nm] || []), ...L])]; };
-const TEXT = { laterne: "Wunsch-Laternen: gemeinsam geschafft 🏮", vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", keksstory: "Glückskeks in der Story geteilt 🥠", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "❄️ Winter-Geschenk des Tages" };
+const TEXT = { laterne: "Wunsch-Laternen: gemeinsam geschafft 🏮", vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", quest2: "Aufgabe", qbonus2: "Alle 3 Aufgaben ab 12 Uhr", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", keksstory: "Glückskeks in der Story geteilt 🥠", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "❄️ Winter-Geschenk des Tages" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -1099,7 +1099,7 @@ const antwort = async (req) => {
     const namen = Object.keys(JOBS);
     for (let i = 0; i < namen.length; i += 20) await Promise.all(namen.slice(i, i + 20).map(async n => {
       const c = JSON.parse((await store.get("c/" + n)) || "null"); let z = Math.max(start, Date.parse((SEIT[n] || "") + "T12:00:00Z") || 0, c ? Number(c.ts) || 0 : 0);
-      for (const e of await buch(store, n)) { const m = /^(\d{4}-\d\d-\d\d)/.exec(e.id); if (m && ["login", "quest", "angeln", "reuse", "giessen"].includes(e.art)) z = Math.max(z, Date.parse(m[1] + "T12:00:00Z")); }
+      for (const e of await buch(store, n)) { const m = /^(\d{4}-\d\d-\d\d)/.exec(e.id); if (m && ["login", "quest", "quest2", "angeln", "reuse", "giessen"].includes(e.art)) z = Math.max(z, Date.parse(m[1] + "T12:00:00Z")); }
       z = Math.max(z, Number(await store.get("x/da/" + n)) || 0);
       for (const k of await liste(store, "x/fahrt/" + n + "/")) z = Math.max(z, Number(k.split("/")[3]) || 0);
       const tage = Math.floor((jt - z) / 864e5); if (tage >= 14) ruhig.push([n, tage, JOBS[n], c ? 1 : 0]);
@@ -1412,11 +1412,33 @@ const antwort = async (req) => {
       }
       if (da) await store.set("x/vmq/" + nm, heute);
     }
-    return json({ ok: true, quests: q });
+    // 29.12. (Alex): zweite Aufgaben-Runde ab 12 Uhr (je 2 Taler, alle drei +2). Runde 1 bleibt bis Mitternacht offen; am allerersten Spieltag gibt es nur Runde 1.
+    // Eigene Buchungsarten quest2/qbonus2: zählen NICHT für Aufgaben-Erfolge und Forschungspunkte
+    let r2 = []; const r2ab = q.length > 0 && (await liste(store, "q/" + nm + "/")).some(k => !String(k.key || k).endsWith(heute));
+    if (r2ab && berlinStunde() >= 12) {
+      const K = (Array.isArray(d.vorschlag2) ? d.vorschlag2 : []).slice(0, 3).map(L => (Array.isArray(L) ? L : []).slice(0, 40).map(x => String(x).slice(0, 80)).filter(x => !leer.includes(x)));
+      const da = JSON.parse((await store.get("q2/" + nm + "/" + heute)) || "null"), nimm = (L, weg) => L.find(x => !q.includes(x) && !weg.includes(x));
+      if (da) {
+        r2 = da; const vor = r2.join();
+        if (r2.some(x => leer.includes(x))) { const f2 = (await buch(store, nm)).filter(e => e.art === "quest2" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()) - q.length); r2 = r2.map((x, k) => leer.includes(x) && !f2.includes(k) ? nimm(K.flat(), r2) || x : x); }
+        if (r2.join() !== vor) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2));
+      } else {
+        for (const L of K) { const x = nimm(L, r2) || nimm(K.flat(), r2); if (x) r2.push(x); }
+        if (r2.length === 3) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2)); else r2 = [];
+      }
+    }
+    return json({ ok: true, quests: q, r2, r2ab });
   }
   if (act === "quest") {
     const i = Number(d.i);
     const q = JSON.parse((await store.get("q/" + nm + "/" + heute)) || "[]");
+    if (q.length && i >= q.length) {// zweite Runde
+      const r2 = JSON.parse((await store.get("q2/" + nm + "/" + heute)) || "[]");
+      if (!(Number.isInteger(i) && i < q.length + r2.length)) return json({ fehler: "Aufgabe" }, 400);
+      const ok = await setze("quest2", heute + "-" + i, 2), B = await buch(store, nm);
+      const bonus = B.filter(e => e.art === "quest2" && e.id.startsWith(heute)).length >= r2.length ? await setze("qbonus2", heute, 2) : false;
+      return json({ ok, bonus, neu: [], w: 2 });
+    }
     if (!(i >= 0 && i < q.length)) return json({ fehler: "Aufgabe" }, 400);
     const ok = await setze("quest", heute + "-" + i, 5);
     if (ok && q[i] === "hof") try { await store.set("x/hofq/" + nm, heute); } catch (e) {}// Woche zählt ab dem Ansehen
@@ -2479,7 +2501,7 @@ const antwort = async (req) => {
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, koederH: koederTag(B, heute), tune: tuneVon(B), ticket: ticketVon(B), schaufel: B.some(e => e.art === "schaufel") ? 1 : 0, schatz: schatzVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
       start: startL, startT: startTaler, login1: !B.some(e => e.art === "login"),// 26.12.: noch nie einen Login-Bonus geholt
-      questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
+      questsDone: B.filter(e => (e.art === "quest" || e.art === "quest2") && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
       lat: latS, vermDa: JSON.parse((await store.get("x/vermda/" + nm)) || "null") || undefined, vermNeu: (await liste(store, "x/vermneu/" + nm + "/")).map(k => k.split("/")[3]),
       keks: CODES.some(c => c.keks && B.some(e => e.art === "code" && e.id === c.code)) ? ((await store.get("x/keks/" + nm)) == null ? 1 : 2) : undefined,// 🥠 1 = noch zu, 2 = geöffnet
       ideeNeu: IDEENGEBER.includes(nm) && !(await store.get("x/ideeda/" + nm)) ? 1 : undefined, freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}"), xi: nm === TST ? HAUSTIERE.filter(h => h[1] === TST).map(h => [h[0], h[2], h[3]]) : undefined, tierNeu: (await Promise.all(besitz(B).filter(x => x.startsWith("tier_eigen_")).map(async x => { try { const v = JSON.parse((await store.get("x/eigentier/" + x)) || "null"); return v && v.neu ? x : null; } catch (e) { return null; } }))).filter(Boolean)
