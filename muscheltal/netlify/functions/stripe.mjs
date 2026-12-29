@@ -14,7 +14,7 @@ const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/B
 
 export const PAKETE = {
   p150: { cent: 199, muscheln: 130 },// 20.12.: alle Pakete +10 % Muschel-Taler (auf volle 10 gerundet); 27.12.: 1,99 € +5, 4,99 € +10; 29.12.: alle rund +13 % (zweite Aufgaben-Runde)
-  p250: { cent: 299, muscheln: 205 },
+  p250: { cent: 299, muscheln: 210 },
   p450: { cent: 499, muscheln: 360 },
   p800: { cent: 799, muscheln: 600 },
   p1100: { cent: 999, muscheln: 780 },

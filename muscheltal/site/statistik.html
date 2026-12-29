@@ -338,7 +338,7 @@ function codesBox(){const C=DATA.codes||[],N=C.length,P=new Set(C.map(x=>x.name)
  const pc={};C.forEach(x=>{pc[x.code]=(pc[x.code]||0)+1;});hb('codehb',pc,{max:15});
  $('codeli').innerHTML='<tr><th>Zeit</th><th>Name</th><th>Code</th></tr>'+(C.map(x=>'<tr><td>'+(x.zeit?new Date(x.zeit).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–')+'</td><td>'+x.name+'</td><td>'+x.code+'</td></tr>').join('')||'<tr><td colspan="3" class="mut">Noch keine Codes eingelöst</td></tr>');}
 
-const PAKN={haustier:'🐾 Eigenes Haustier 1,99 €',sonder:'💎 Sonderangebote (Einzigartig)',start:'Startangebot 3,99 € (375 🐚)',p150:'1,99 € (130 🐚)',p250:'2,99 € (205 🐚)',p450:'4,99 € (360 🐚)',p800:'7,99 € (600 🐚)',p1100:'9,99 € (780 🐚)',p1750:'14,99 € (1.250 🐚)'};
+const PAKN={haustier:'🐾 Eigenes Haustier 1,99 €',sonder:'💎 Sonderangebote (Einzigartig)',start:'Startangebot 3,99 € (375 🐚)',p150:'1,99 € (130 🐚)',p250:'2,99 € (210 🐚)',p450:'4,99 € (360 🐚)',p800:'7,99 € (600 🐚)',p1100:'9,99 € (780 🐚)',p1750:'14,99 € (1.250 🐚)'};
 const eur=c=>(c/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 /* 💛 26.12.: freiwillige Unterstützung */
 function unterst(){const U=(DATA.echtgeld||{}).unterst||{n:0,cent:0,gesN:0,gesCent:0,liste:[]},k=(DATA.gesamt.ereignisse||{}).unterstuetzen||0;

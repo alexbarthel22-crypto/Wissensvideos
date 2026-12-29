@@ -1361,32 +1361,41 @@ const antwort = async (req) => {
     return json({ ok, tag: s.tag, betrag: s.betrag, treue: s.treue, job: J, summe: sum, neu, ...trg });
   }
   if (act === "quests") {
-    // Aufgaben des Tages: Wer gestern keine erledigt hat, behält die alten; sonst gelten die neu vorgeschlagenen
+    // 29.12. (Alex): Keine Aufgabe (beide Runden) kommt innerhalb von 3 Tagen noch einmal. Der Browser schickt je Platz eine gemischte Kandidatenliste (kand), der Server nimmt die erste freie.
+    // Deshalb werden unerledigte Aufgaben auch nicht mehr auf den nächsten Tag übernommen.
+    const qKey = x => String(x).replace(/^(idee|jobtafel|neu):.*/, "$1").replace(/^angeln_.*/, "angeln");// Tafeln/Neue zählen als dieselbe Aufgabe, auch wenn der Ort wechselt
+    const VT = [gestern(heute)]; VT.push(gestern(VT[0])); VT.push(gestern(VT[1]));
+    const zuletzt = await Promise.all(VT.map(async t => new Set((await Promise.all(["q/", "q2/"].map(k => store.get(k + nm + "/" + t)))).flatMap(x => JSON.parse(x || "[]") || []).map(qKey))));
+    const listen = L => (Array.isArray(L) ? L : []).slice(0, 3).map(l => (Array.isArray(l) ? l : []).slice(0, 60).map(x => String(x).slice(0, 80)));
+    // erste Aufgabe, die heute noch nicht vergeben ist und in den letzten 3 (notfalls 2, 1, 0) Tagen nicht dran war
+    const waehl = (l, alle, weg) => { const W = new Set(weg.map(qKey)); for (let n = 3; n >= 0; n--) for (const L of [l, alle]) { const x = L.find(x => !W.has(qKey(x)) && !zuletzt.slice(0, n).some(z => z.has(qKey(x)))); if (x) return x; } };
+    const kurz = x => zuletzt.some(z => z.has(qKey(x)));
     let q = JSON.parse((await store.get("q/" + nm + "/" + heute)) || "null");
     if (!q) {
-      const alt = JSON.parse((await store.get("q/" + nm + "/" + gestern(heute))) || "null");
-      const B = await buch(store, nm), gDone = B.some(e => e.art === "quest" && e.id.startsWith(gestern(heute)));
-      q = alt && !gDone ? alt : (Array.isArray(d.vorschlag) ? d.vorschlag.slice(0, 3).map(x => String(x).slice(0, 80)) : []);
-      // 20.12.: Am allerersten Tag nach dem Verknüpfen: Angeln, Minispiel im Golden Pearl, zufälliger Ort
-      if (!alt && Array.isArray(d.start) && d.start.length >= 2 && !(await liste(store, "q/" + nm + "/")).length) q = d.start.slice(0, 3).map(x => String(x).slice(0, 80));
-      // 1.12.: Die allerersten Aufgaben nach dem Verknüpfen enthalten immer „Minispiel im Golden Pearl“
-      if (!alt && q.length >= 2 && !q.includes("gpspiel") && !(await liste(store, "q/" + nm + "/")).length) q[1] = "gpspiel";
-      if (q.includes("hof") && q !== alt) { const hk = "x/hofq/" + nm, l = await store.get(hk);// 🏆 „Wall of Fame ansehen“: höchstens 1× in 7 Tagen
-        if (l && Date.parse(heute) - Date.parse(l) < 7 * 864e5) { const e2 = ["pass", "anleger"].find(x => !q.includes(x)); q = q.map(x => x === "hof" ? e2 : x); } else await store.set(hk, heute); }
+      const erst = !(await liste(store, "q/" + nm + "/")).length, hk = "x/hofq/" + nm, hl = await store.get(hk);
+      if (erst && Array.isArray(d.start) && d.start.length >= 2) {
+        // 20.12.: Am allerersten Tag nach dem Verknüpfen: Angeln, Minispiel im Golden Pearl (1.12.: immer dabei), zufälliger Ort
+        q = d.start.slice(0, 3).map(x => String(x).slice(0, 80)); if (!q.includes("gpspiel")) q[1] = "gpspiel";
+      } else {
+        const hofZu = hl && Date.parse(heute) - Date.parse(hl) < 7 * 864e5;// 🏆 „Wall of Fame ansehen“: höchstens 1× in 7 Tagen
+        const K = listen(Array.isArray(d.kand) ? d.kand : (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => [x])).map(l => l.filter(x => !(x === "hof" && hofZu)));
+        q = []; for (const l of K) { const x = waehl(l, K.flat(), q); if (x) q.push(x); }
+      }
+      if (q.includes("hof")) await store.set(hk, heute);
       if (q.length) await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
     // 22.12.: Aufgaben für unbesetzte Ämter (Bürgermeister/in, Palast-Leitung) durch andere ersetzen, solange sie noch offen sind
     const leer = ["bm", "beet", "palast"].filter(k => Array.isArray(d.leer) && d.leer.includes(k));
     if (q.some(x => leer.includes(x))) {
       const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
-      const neu = (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => String(x).slice(0, 80)).concat("pass", "anleger", "shop_meer").filter(x => !leer.includes(x) && !q.includes(x));
+      const neu = (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => String(x).slice(0, 80)).concat(listen(d.kand).flat(), "pass", "anleger", "shop_meer").filter(x => !leer.includes(x) && !q.includes(x)).sort((a, b) => kurz(a) - kurz(b));
       q = q.map((x, k) => leer.includes(x) && !fertig.includes(k) && neu.length ? neu.shift() : x);
       await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
     // 27.12. (Alex): „Laden ansehen“ – ab 28.12. bekommt jede/r einmal sicher eine solche Aufgabe (nicht am allerersten Spieltag), danach zufällig; nie dieselbe an zwei Tagen hintereinander
     if (heute >= "2026-12-28" && q.length && Array.isArray(d.shop)) {
       const SH = ["shop_fr", "shop_mo", "shop_th", "shop_meer", "shop_tune"], L = d.shop.filter(x => SH.includes(x)), vor = q.join();
-      const g = JSON.parse((await store.get("q/" + nm + "/" + gestern(heute))) || "null") || [], fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
+      const g = SH.filter(kurz), fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
       const frei = () => L.find(x => !g.includes(x) && !q.includes(x));
       q.forEach((x, k) => { if (SH.includes(x) && g.includes(x) && !fertig.includes(k)) q[k] = frei() || "pass"; });
       if (!(await store.get("x/shopq/" + nm)) && (await liste(store, "q/" + nm + "/")).some(k => !String(k.key || k).endsWith(heute))) {
@@ -1404,7 +1413,7 @@ const antwort = async (req) => {
     }
     // 🔎 28.12. (Alex): Wer bis dahin verknüpft war, bekommt beim nächsten Besuch ab 29.12. genau einmal „Steckbriefe am Vermissten-Brett ansehen“
     if (heute >= "2026-12-29" && d.vmb && q.length && Number(c.ts) < tagBeginn("2026-12-29") && !(await store.get("x/vmq/" + nm))) {
-      let da = q.includes("vermisst");
+      let da = q.includes("vermisst") || kurz("vermisst");
       if (!da) {
         const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())), offen = q.map((x, k) => k).filter(k => !fertig.includes(k));
         const i = offen.find(k => !q[k].startsWith("shop_")) ?? offen[0];
@@ -1416,14 +1425,14 @@ const antwort = async (req) => {
     // Eigene Buchungsarten quest2/qbonus2: zählen NICHT für Aufgaben-Erfolge und Forschungspunkte
     let r2 = []; const r2ab = q.length > 0 && (await liste(store, "q/" + nm + "/")).some(k => !String(k.key || k).endsWith(heute));
     if (r2ab && berlinStunde() >= 12) {
-      const K = (Array.isArray(d.vorschlag2) ? d.vorschlag2 : []).slice(0, 3).map(L => (Array.isArray(L) ? L : []).slice(0, 40).map(x => String(x).slice(0, 80)).filter(x => !leer.includes(x)));
-      const da = JSON.parse((await store.get("q2/" + nm + "/" + heute)) || "null"), nimm = (L, weg) => L.find(x => !q.includes(x) && !weg.includes(x));
+      const K = listen(d.vorschlag2).map(L => L.filter(x => !leer.includes(x)));
+      const da = JSON.parse((await store.get("q2/" + nm + "/" + heute)) || "null");
       if (da) {
         r2 = da; const vor = r2.join();
-        if (r2.some(x => leer.includes(x))) { const f2 = (await buch(store, nm)).filter(e => e.art === "quest2" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()) - q.length); r2 = r2.map((x, k) => leer.includes(x) && !f2.includes(k) ? nimm(K.flat(), r2) || x : x); }
+        if (r2.some(x => leer.includes(x))) { const f2 = (await buch(store, nm)).filter(e => e.art === "quest2" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()) - q.length); r2 = r2.map((x, k) => leer.includes(x) && !f2.includes(k) ? waehl(K.flat(), [], [...q, ...r2]) || x : x); }
         if (r2.join() !== vor) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2));
       } else {
-        for (const L of K) { const x = nimm(L, r2) || nimm(K.flat(), r2); if (x) r2.push(x); }
+        for (const L of K) { const x = waehl(L, K.flat(), [...q, ...r2]); if (x) r2.push(x); }
         if (r2.length === 3) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2)); else r2 = [];
       }
     }
