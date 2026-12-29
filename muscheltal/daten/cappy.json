@@ -931,7 +931,7 @@
 {
 "f": "Wie ändere ich mein Aussehen?",
 "k": "aussehen avatar figur ändern hässlich gefällt anders look style mädchen junge",
-"a": "🎨 Haut: Muschelpass, aufs Bild tippen\n💇 Haare: Föhn & Flut\n👗 Klamotten: Coast & Cotton\nGlow-up incoming! ✨",
+"a": "So machst du deine Figur ganz zu deiner! ✨\n🎨 Hautfarbe: Öffne deinen Muschelpass und tipp auf dein Profilbild. Dort kannst du auch einmal das Geschlecht ändern.\n💇 Frisur und Haarfarbe: beim Friseur Föhn & Flut auf Kokos-Küste, ab 25 Taler. Die Farbe gehört immer zur Frisur.\n👗 Kleidung: bei Coast & Cotton auf Kokos-Küste, ab 25 Taler.\nAnlegen und wechseln kannst du alles in deinem Inventar.",
 "z": [
 "haut",
 "nav:friseur",
@@ -940,7 +940,15 @@
 "s": [
 "wie ändere ich meine figur",
 "wie ändere ich meinen avatar",
-"ich will anders aussehen"
+"ich will anders aussehen",
+"wie kann man seinen avatar verändern also haarfarbe und frisur",
+"wie kann man seinen avatar verändern",
+"wie verändere ich meinen avatar",
+"avatar verändern",
+"wie kann ich meine figur bearbeiten",
+"haarfarbe und frisur ändern",
+"wie ändert man haare und hautfarbe",
+"wie kann ich meinen charakter ändern"
 ]
 },
 {
@@ -958,7 +966,7 @@
 {
 "f": "Wo bekomme ich eine neue Frisur?",
 "k": "frisur haare haarschnitt kostet friseur haarfarbe schneiden frisör kaufen haare ändern friseur",
-"a": "Bei Föhn & Flut auf Kokos-Küste, ab 25 Taler. Besser als Selberschneiden, trust me. ✂️",
+"a": "Beim Friseur Föhn & Flut auf Kokos-Küste! ✂️ Frisuren gibt es ab 25 Talern, und die Haarfarbe ist gleich dabei. Deine alten gekauften Frisuren bleiben im Inventar, du kannst also jederzeit wechseln.",
 "z": [
 "nav:friseur"
 ]
@@ -3354,9 +3362,14 @@
 {
 "f": "Kann ich meine Haarfarbe ändern?",
 "k": "haarfarbe haare färben blond rot braun schwarz bunt",
-"a": "Ja, bei Föhn & Flut eine Frisur in deiner Farbe aussuchen. 💇",
+"a": "Ja! 💇 Die Haarfarbe gehört immer zur Frisur. Such dir beim Friseur Föhn & Flut auf Kokos-Küste einfach eine Frisur in deiner Wunschfarbe aus, ab 25 Taler.",
 "z": [
 "nav:friseur"
+],
+"s": [
+"wie ändere ich meine haarfarbe",
+"wie kann man die haarfarbe ändern",
+"haare färben"
 ]
 },
 {
