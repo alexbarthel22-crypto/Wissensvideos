@@ -1374,6 +1374,7 @@ const antwort = async (req) => {
     let zuCache = null; const gehtNicht = () => zuCache = zuCache || (async () => {
       const Z = new Set(), [BU, vor, fl, kl, lat] = await Promise.all([buch(store, nm), jget(store, "x/vorrat/" + nm, []), liste(store, "x/flasche/" + nm + "/" + heute + "/"), liste(store, "x/klopft/" + nm + "/" + heute + "/"), store.get("x/lat/" + heute + "/" + nm)]);
       if (BU.some(e => e.art === "schenken" && e.id.startsWith(heute)) || BU.reduce((s, e) => s + e.a, 0) < 5) Z.add("schenken");
+      if (BU.reduce((s, e) => s + e.a, 0) < 5) Z.add("spende");
       if (!vor.length) Z.add("gebaeck"); if (fl.length >= 3) Z.add("flasche"); if (kl.length >= 15) Z.add("klopf"); if (lat || heute >= "2027-01-02") Z.add("laterne");
       return Z; })();
     let q = JSON.parse((await store.get("q/" + nm + "/" + heute)) || "null");
