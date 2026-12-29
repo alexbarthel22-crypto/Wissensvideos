@@ -10,9 +10,9 @@ def f(i,t):
         B_=T(0,-1.25,z,0,wa+.04*math.sin(t*1.7),.10*math.sin(t*1.5),(SA*(1+.4*sq),SA*(1+.4*sq),SA*(1-sq)));M=B_@T(s*.40*au,-.10*au,-.16*au,.42,s*.42*au,s*-.35*au)@T(0,0,-.42)
         if s>0 and ess>0:   # die rechte Hälfte wandert in Cappys Maul
             q=1-.70*ess;Z=T(.10,-.95,1.12,0,1.2,0,.42);p=M.translation.lerp(Z.translation,ess);bi=S_(TM+.05,TM+.60,t);M=Matrix.LocRotScale(p+Vector((0,-.25*math.sin(math.pi*ess),0)),M.to_quaternion().slerp(Z.to_quaternion(),ess),None)@T(s=SA*q*(1-.75*bi)) if bi<.98 else T(0,0,-60,s=.001)
-        if s<0 and ess>0:M=T(-.28*ess,0,.12*ess)@M
+        if s<0 and ess>0:M=T(.12*ess,.15*ess,-.05*ess)@M
         key(k,i,M)
     r_=S_(TB+.02,TB+.40,t);key(SP,i,T(0,-1.42-.10*r_,z-.02+.12*r_+.52*ess,-.08,.04*math.sin(t*2),0,(max(.02,r_)*1.0,1,1)) if b>.0 else T(0,0,-60,s=.001));key(GL,i,T(0,-1.2,2.0));GL.data.energy=170*S_(TB,TB+.08,t)*(1-.6*S_(TB+.5,TB+1.2,t));GL.data.keyframe_insert('energy',frame=i)
-    u=t-TB-.05;key(TL[0],i,T(.95,-1.35,2.75+.20*math.sin(t*3),PI_/2,0,.5*math.sin(t*3),1.5*min(1,u/.2)) if u>0 else T(0,0,-60,s=.001));knu=abs(math.sin((t-TM)*13))*S_(TM,TM+.05,t)
+    u=t-TB-.05;key(TL[0],i,T(.74,-1.30,1.62+.06*math.sin(t*3),PI_/2,0,.5*math.sin(t*3),1.5*min(1,u/.2)) if u>0 else T(0,0,-60,s=.001));knu=abs(math.sin((t-TM)*13))*S_(TM,TM+.05,t)
     cap(J,i,t,(0,.10,0),.0,maul=max(spr('K1',t)*(t<TM),.85*S_(TM-.40,TM-.15,t)*(1-S_(TM,TM+.06,t)),.38*knu,.12),kopf=(-.02-.16*S_(TK-.3,TK,t)*(1-ess)+.05*knu,.07*math.sin(t*2.4),.10*math.sin(t*2)),lid=.55*S_(TM+.1,TM+.25,t),braue=.9,ohr=1.4,blinz=t<TM,blick=(0,.8*S_(TK-.3,TK,t)*(1-ess)),hop=.14*math.sin(math.pi*min(1,max(0,w/.28)))*(w>0));key(J['mand'],i,T(0,0,-90,s=.001))
 runde(f);fahrt(lambda u:(lambda t,b:(tuple(W3@Vector((b*math.sin(t*57),-5.7+.55*S_(TB-.3,TB+.2,t)+.45*S_(TM-.3,TM,t),1.95+b*math.cos(t*49)))),tuple(W3@Vector((0,-.6,1.85-.22*S_(TM-.4,TM,t))))))(u*(n-1)/FPS,.06*(math.exp(-max(0,u*(n-1)/FPS-TK)*7)*(u*(n-1)/FPS>TK)+.7*math.exp(-max(0,u*(n-1)/FPS-TB)*7)*(u*(n-1)/FPS>TB))),25)

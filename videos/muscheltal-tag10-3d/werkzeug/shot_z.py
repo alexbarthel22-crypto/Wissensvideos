@@ -33,15 +33,15 @@ if SHOT=='d1':   # ächzen, der Döner sitzt auf Cappys Kopf
         fl=1 if t<TK-.5 else (.25+.75*(int(t*18)%2));[(x.__setattr__('color',(k_,)*3+(1,)),x.keyframe_insert('color',frame=i)) for x,k_ in((LATP[LAT.name][0],.35+.65*fl if t<TK else .10),)];PL.data.energy=130*fl if t<TK else 6;PL.data.keyframe_insert('energy',frame=i)
     runde(f);fahrt(lambda u:(lambda t,b:((-.35+.7*u,P.y-6.0+1.3*S_(TD-.3,TD+.1,t),P.z+1.0+.62*S_(TD-.3,TD+.1,t)+b*math.sin(t*50)),(0,P.y,P.z+.75+.72*S_(TD-.3,TD+.1,t))))(u*(n-1)/FPS,.02*S_(TK-.5,TK,u*(n-1)/FPS)),25)
 if SHOT=='f1':   # Absturz: alle purzeln, die Insel kommt näher
-    rr=random.Random(6);BZ=[(rr.uniform(-1,1),rr.uniform(.4,1.6)*(-1)**q,rr.uniform(-.6,.6)) for q in range(10)];OR=[(-1.75,-.3,2.9),(1.8,0,2.6),(-1.95,.6,.9),(1.95,.4,.5),(-1.5,-.4,-1.15),(1.5,-.5,-1.35),(0,1.6,3.6),(-.1,1.4,-2.5),(2.4,2.6,-2.6),(-2.5,2.6,-2.9)]
-    dz=lambda t:3.*t+9.5*t*t;licht((0,0,0),0,(1,1,1));LK=[(licht((0,0,0),260,(1.,.88,.76),1.),(-2.,-4.6,2.6)),(licht((0,0,0),240,(.84,.88,1.),1.),(2.2,-4.4,-1.))]
+    rr=random.Random(6);BZ=[(rr.uniform(-1,1),rr.uniform(.4,1.6)*(-1)**q,rr.uniform(-.6,.6)) for q in range(10)];OR=[(-1.75,-.3,2.9),(1.8,0,2.6),(-1.95,.6,.9),(1.95,.4,.5),(-1.5,-.4,-1.15),(1.5,-.5,-1.35),(0,1.6,3.6),(-.1,1.4,-2.5),(-.95,1.8,4.7),(.95,2.2,-3.6)]
+    dz=lambda t:2.5*t+6.2*t*t;licht((0,0,0),0,(1,1,1));LK=[(licht((0,0,0),260,(1.,.88,.76),1.),(-2.,-4.6,2.6)),(licht((0,0,0),240,(.84,.88,1.),1.),(2.2,-4.4,-1.))]
     def f(i,t):
         A=Vector((P.x,P.y+dz(t)*1.05,P.z-dz(t)));[key(l,i,Matrix.Translation(A+Vector(p))) for l,p in LK];key(PL,i,Matrix.Translation(A+Vector((0,1,5))));key(KET,i,Matrix.Translation(A))
         key(L_,i,Matrix.Translation(A)@T(.5,2.4,1.6,.7,.5*math.sin(t*3),t*1.2));W=Matrix.Translation(A)@T(0,-.4,.0,0,0,.18*math.sin(t*3));a=t*13
         cap(J,i,t,(0,0,0),0,maul=1.15+.15*math.sin(t*40),kopf=(.15+.08*math.sin(t*17),.1*math.sin(t*12),.12*math.sin(t*9)),braue=1.,trau=.8,ohr=2.2,blinz=False,beine=(-1.15+.4*math.sin(a),-1.15-.4*math.sin(a),.95+.4*math.sin(a+1),.95-.4*math.sin(a+1)));key(J['root'],i,W@T(0,-.2,.35,-.62,.10*math.sin(t*5),0));blatt(J,i,t,1.6)
         for Z,g_,s,sch,q in O:
             p=OR[q];w=t*9+q;b=BZ[q];key(Z['body'],i,T());[glied(Z,i,'arm'+m,-2.4-.6*math.sin(w+z),.5+.4*math.sin(w*1.3+z),0,-.55*k_) for m,z,k_ in(('L',0,1),('R',2.,-1))];[glied(Z,i,'leg'+m,-.3+.8*math.sin(w+z),.7+.6*math.cos(w+z)) for m,z in(('L',0),('R',PI_))];key(Z['head'],i,T(0,0,1.2,-.15+.1*math.sin(w),.1*math.sin(w*.7),.12*math.sin(w*.6)))
-            key(Z['root'],i,T(p[0]+.12*math.sin(t*4+q),p[1],p[2]+.25*math.sin(t*3+q),.35*b[0]+.25*math.sin(t*5+q),.55*math.sin(t*3.2*b[1]+q),.35*b[2],Z['gr'])@T(0,0,-1.));mund(Z,i,t,trocken=False,lach=.1,ruf=1.,br=.02);key(sch,i,T(max(-1.9,min(1.9,p[0])),p[1]-.75,p[2]-1.25) if q<8 else T(0,0,-90,s=.001))
+            key(Z['root'],i,T(p[0]+.12*math.sin(t*4+q),p[1],p[2]+.25*math.sin(t*3+q),.35*b[0]+.25*math.sin(t*5+q),.55*math.sin(t*3.2*b[1]+q),.35*b[2],Z['gr'])@T(0,0,-1.));mund(Z,i,t,trocken=False,lach=.1,ruf=1.,br=.02);key(sch,i,T(max(-1.9,min(1.9,p[0])),p[1]-.75,p[2]-1.25) if False else T(0,0,-90,s=.001))
     runde(f);fahrt(lambda u:(lambda t:((.1*math.sin(t*37)*.4,P.y+dz(t)*1.05-8.0,P.z-dz(t)+2.6),(0,P.y+dz(t)*1.05,P.z-dz(t)+.75)))(u*(n-1)/FPS),25)
 else:
     HOOK.append(lambda f_:0)
