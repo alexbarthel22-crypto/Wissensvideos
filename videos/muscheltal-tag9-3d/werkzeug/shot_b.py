@@ -3,19 +3,19 @@ if SHOT=='b1':    # Cappy galoppiert durch die dunkle Straße, bei jedem Namen f
     HH=strasse();NW=['valentina','marina','eva','antonia','aylin','charlie','linus','vika','liona'];TT_=[WO('A1',w) for w in NW]+[n/FPS+.4];J=cappy(dicht=1.);SI=[namenszug(k,.80) for k in VERMISST];CL=licht((0,0,0),75,(1.,.84,.62),.5);CL2=licht((0,0,0),75,(.45,.58,1.),.8)
     for q,H in enumerate(HH):hlicht(H,[(-1,0.),(TT_[q]-.04,0.),(TT_[q]+.05,.85)],80);H['kette'].color=(0,0,0,1);schalte(H['kette'],[(-1,0.)])
     def yk(t):   # Kamera bleibt kurz vor der jeweils gerufenen Reihe
-        K=[(-.4,-108.2)]+[(TT_[q],SY[q//2]-6.6+(.9 if q%2 else 0)) for q in range(9)]+[(n/FPS+.3,SY[4]-4.4)]
+        K=[(-.4,-113.2)]+[(TT_[q],SY[q//2]-11.2+(.9 if q%2 else 0)) for q in range(9)]+[(n/FPS+.3,SY[4]-9.0)]
         for (a,x),(b,y) in zip(K,K[1:]):
             if a<=t<b:u=(t-a)/(b-a);return x+(y-x)*u
         return K[-1][1]
     ys=lambda t:sum(yk(t+d*.09) for d in range(-3,4))/7
     def f(i,t):
-        for q,H in enumerate(HH):w=t-TT_[q];a=2.15*(1-math.exp(-max(0,w)*13)*math.cos(max(0,w)*15)) if w>0 else 0;htuer(H,i,a);nx=TT_[(q//2)*2+2] if q<8 else 99;dk=max(3.75,SY[q//2]-1.35-ys(t));sx=min(.92,max(0,dk*.40-1.02));plopp(SI[q],i,t if t<nx-.06 else -9,TT_[q],T((-1 if q%2==0 else 1)*sx,ys(t)+dk,3.12+(.66 if q%2 else 0),.05,0,0))
-        Y=ys(t)+3.15;v=(ys(t+.05)-ys(t-.05))/.1;q=max([k for k in range(9) if TT_[k]<=t+.10],default=0);lk=(-1 if q%2==0 else 1);w=S_(TT_[q]-.10,TT_[q]+.05,t);u_=(ys(t)+108)/1.55
+        for q,H in enumerate(HH):w=t-TT_[q];a=2.15*(1-math.exp(-max(0,w)*13)*math.cos(max(0,w)*15)) if w>0 else 0;htuer(H,i,a);nx=TT_[(q//2)*2+2] if q<8 else 99;dk=4.4;sx=min(.92,max(0,dk*.40-1.02));plopp(SI[q],i,t if t<nx-.06 else -9,TT_[q],T((-1 if q%2==0 else 1)*sx,ys(t)+dk,3.12+(.66 if q%2 else 0),.05,0,0))
+        Y=ys(t)+3.15;v=(ys(t+.05)-ys(t-.05))/.1;q=max([k for k in range(9) if TT_[k]<=t+.10],default=0);lk=(-1 if q%2==0 else 1);w=S_(TT_[q]-.10,TT_[q]+.05,t);u_=(ys(t)+113.2)/1.55
         galopp(J,i,t,(.0,Y,1.),math.pi+.10*math.sin(t*5),u_,.50,k=min(1,max(.35,v/3.6)),kopf=(.02,0,-lk*.75*w),maul=max(spr('A1',t),.2),braue=1.,ohr=1.8,trau=.5);blatt(J,i,t,1.2);key(CL,i,T(.9,Y-2.4,3.0));key(CL2,i,T(-1.2,Y+2.2,3.4))
     runde(f);fahrt(lambda u:(lambda t:((.18*math.sin(t*2.2),ys(t),2.62),(0,ys(t)+5.4,2.30)))(u*(n-1)/FPS),21)
 if SHOT=='b2':    # Hütte der besten Person: die Tür kippt einfach um. Niemand da.
     HH=strasse();H=HH[9];HH[8]['root'].location.z=1;TW=WO('A2','weg')-.02;TB=WO('A2','beste')-.03;[hlicht(h,[(-1,0.)]) for h in HH[:9]];hlicht(H,[(-1,1.)],120);schalte(H['kette'],[(-1,0.)]);[htuer(h,-1,2.1) for h in HH[:9]]
-    M=T(1.2,-86.,1.,0,0,-.10,1.);key(H['root'],0,M);H['licht'].location=M@Vector((0,-1.0,1.3));HH[7]['root'].location.x=5.6;HH[5]['root'].location.x=5.4;J=cappy(dicht=1.2);SI=namenszug('besteperson29.04.2015',1.28);licht((-1.6,-91.2,3.2),150,(1.,.86,.70),.6);licht((3.8,-89.5,3.6),110,(.42,.56,1.),.8);staubstoss((1.0,-89.4,1.02),TB+.16,26,2.6,4,.7,.9,.55)
+    M=T(1.2,-86.,1.,0,0,-.10,1.);key(H['root'],0,M);H['licht'].location=M@Vector((0,-1.0,1.3));HH[7]['root'].location.x=5.6;HH[5]['root'].location.x=5.4;J=cappy(dicht=1.2);SI=namenszug('besteperson29.04.2015',1.28);licht((-1.6,-91.2,3.2),150,(1.,.86,.70),.6);licht((3.8,-89.5,3.6),110,(.42,.56,1.),.8)
     def f(i,t):
         w=max(0,min(1,(t-TB)/.17));a=1.52*w*w if t<TB+.17 else 1.52-.10*math.exp(-(t-TB-.17)*9)*abs(math.sin((t-TB-.17)*20));key(H['tuer'],i,T(H['ta'][0],H['ta'][1]-.02,.08+.02*w,a,0,0));plopp(SI,i,t,TB+.10,T(.42,-89.0,4.35))
         h=.20*max(0,math.sin(math.pi*min(1,max(0,(t-TB-.14)/.26))));cap(J,i,t,(-.80,-90.0,1.),2.45-.9*S_(TW-.15,TW+.05,t),maul=.9*S_(TB+.12,TB+.25,t)*(1-.4*S_(TW,TW+.3,t)),kopf=(-.05,0,.25-1.0*S_(TW-.15,TW+.05,t)),braue=1.,trau=.6,ohr=1.7,hop=h,blick=(0,0));blatt(J,i,t,.9)
