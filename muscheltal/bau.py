@@ -86,6 +86,65 @@ def importiere(pfad, rows):
 FAKTEN = os.path.join(os.path.dirname(HIER), "MUSCHELTAL_FAKTEN.md")
 
 
+def news_ohne(e, n):
+    """29.12. (Alex): Namen aus einem News-Eintrag nehmen. Der Rest bleibt ein sauberer Satz; dreht sich der Eintrag nur um die Person: None (Eintrag ganz weg)."""
+    N = r"@" + re.escape(n) + r"(?![a-z0-9_]|\.[a-z0-9_])(?:\s*\([^()]*\))?"
+    if not re.search("(?i)" + N, e[2] + " " + e[3]):
+        return e
+    if re.search("(?i)" + N, e[2]):
+        return None
+    t = e[3]
+    for muster, neu in ((N + r"(?:,\s*|\s+und\s+)(?=@)", ""), (r"(?<=[\w.)])(?:,\s*|\s+und\s+)" + N, ""), (r"(?:[,.]?\s*)(?:im Team|Leitung|Team|mit dabei):\s*" + N, ""), (r"(?:,\s*|\s+)(?:zusammen )?mit\s+" + N, "")):
+        # (steht der Name hinter „Leitung: @a, im Team: @b“, greift die dritte Regel)
+        t2 = re.sub("(?i)" + muster, neu, t)
+        if t2 != t:
+            t = t2
+            break
+    else:
+        return None
+    if re.search("(?i)" + N, t):
+        return None
+    A = r"@[\w.]*\w(?:\s*\([^()]*\))?"
+    t = re.sub(r"(" + A + r"), (" + A + r")(?=\s*(?:[.!–]|$))", r"\1 und \2", t)  # letzte zwei wieder mit „und“
+    t = re.sub(r"\s{2,}", " ", t).replace("..", ".").replace(" .", ".").strip()
+    t = re.sub(r"(^|\. |(?<=[a-zäöüß])(?=,)|^)(?:, )im Team:", lambda m: (m[1].strip() or ("" if m.start() == 0 else ".")) + (" " if m.start() else "") + "Im Team:", t)
+    return [e[0], e[1], e[2], t] + list(e[4:])
+
+
+def news_aufraeumen(rows):
+    """29.12. (Alex): Wer auszieht oder seinen Job verliert oder wechselt, verschwindet bei jedem Bau von selbst aus den News.
+    Job: Vergleich mit dem Stand des letzten Baus (netlify/lib/jobs.mjs), nur in Einträgen zu diesem Ort. Ämter mit Ablaufdatum bleiben stehen."""
+    insel = json.load(open(INSEL, encoding="utf-8"))
+    wohnt = {r["name"].lower().lstrip("@") for r in rows} | {s["name"].lower().lstrip("@") for s in insel.get("sonder_bewohner") or []} | {"muscheltal"}
+    jobs = {k.lower(): v for k, v in (insel.get("jobs") or {}).items()}
+    alt = {}
+    try:
+        m = re.search(r"JOBS = (\{.*?\});?\s*$", open(os.path.join(HIER, "netlify", "lib", "jobs.mjs"), encoding="utf-8").read(), re.M)
+        alt = {k.lower(): v for k, v in json.loads(m[1]).items()} if m else {}
+    except (OSError, ValueError):
+        pass
+    if not alt:
+        print("ACHTUNG – Job-Stand vom letzten Bau nicht lesbar, News nicht nach Jobs aufgeräumt")
+    verloren = [(n, v[1]) for n, v in alt.items() if len(v) == 2 and (n not in jobs or jobs[n][1] != v[1])]
+    neu, weg = [], 0
+    for e in insel["ereignisse"]:
+        text = e[2] + " " + e[3]
+        namen = {x.lower() for x in re.findall(r"@([\w.]+)", text)}
+        raus = [x.rstrip(".") for x in namen if x not in wohnt and x.rstrip(".") not in wohnt]
+        raus += [n for n, ort in verloren if ort in text and n in {x.rstrip(".") for x in namen} | namen]
+        f = e
+        for n in raus:
+            f = f and news_ohne(f, n)
+        if f != e:
+            weg += 1
+            print("🧹 News angepasst:", e[2], "→", f[3] if f else "Eintrag entfernt")
+        if f:
+            neu.append(f)
+    if weg:
+        insel["ereignisse"] = neu
+        json.dump(insel, open(INSEL, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+
 def entferne_ausgezogene(namen):
     """Wer ausgezogen ist (entfolgt), wird ausnahmslos überall entfernt: Jobs (mit Nachfolge der Leitung),
     Wohnorte, Nachbarn, Pool, Erfolgs-Entzug, Ämter, alle Texte (News, Chronik …) und die Faktenliste.
@@ -132,12 +191,14 @@ def entferne_ausgezogene(namen):
         if isinstance(x, str):
             y = x
             for n in namen:
-                y = re.sub(r"(?i)(,?\s*(Leitung|Team|von|mit|und)?:?\s*)@" + re.escape(n) + r"(?![a-z0-9._])", "", y)
+                y = re.sub(r"(?i)(,?\s*(Leitung|Team|von|mit|und)?:?\s*)@" + re.escape(n) + r"(?![a-z0-9_]|\.[a-z0-9_])", "", y)
             y = re.sub(r"\s{2,}", " ", y).replace(" .", ".").replace(" ,", ",").replace("( )", "").strip()
             if y != x:
                 texte.append(y[:80])
             return y
         return x
+    for n in namen:  # News sauber umformulieren, bevor der Name überall sonst gelöscht wird
+        insel["ereignisse"] = [f for f in (news_ohne(e, n) for e in insel.get("ereignisse") or []) if f]
     insel = weg(insel)
     insel["nachbarn"] = [g for g in (insel.get("nachbarn") or []) if isinstance(g, list) and len(g) >= 2]
     insel["jobs"] = {k: v for k, v in jobs.items() if k.lower().lstrip("@") not in namen}
@@ -147,7 +208,7 @@ def entferne_ausgezogene(namen):
         f = open(FAKTEN, encoding="utf-8").read()
         f2 = f
         for n in namen:
-            f2 = re.sub(r"(?i)@" + re.escape(n) + r"(?![a-z0-9._])", "(ausgezogen)", f2)
+            f2 = re.sub(r"(?i)@" + re.escape(n) + r"(?![a-z0-9_]|\.[a-z0-9_])", "(ausgezogen)", f2)
         if f2 != f:
             open(FAKTEN, "w", encoding="utf-8").write(f2)
     if verloren:
@@ -1253,6 +1314,7 @@ def nachbarn_ergaenzen(paare, namen, insel):
 
 
 def baue(rows, out):
+    news_aufraeumen(rows)
     insel = json.load(open(INSEL, encoding="utf-8"))
     # Nachbarn-Gruppen: wer schon eingezogen ist, wohnt sofort zusammen; Fehlende kommen beim Einzug dazu (Gruppe ab 2 Anwesenden aktiv)
     _da = {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}
