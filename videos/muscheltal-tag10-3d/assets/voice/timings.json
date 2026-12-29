@@ -1,0 +1,1068 @@
+{
+ "lines": [
+  {
+   "id": "H1",
+   "start": 0.1,
+   "end": 3.1,
+   "text": "HILFE! Meine Laterne nimmt mich MIT!",
+   "words": [
+    {
+     "display": "HILFE!",
+     "text": "HILFE!",
+     "group": 0,
+     "start": 0.1,
+     "end": 1.08
+    },
+    {
+     "display": "Meine",
+     "text": "Meine",
+     "group": 0,
+     "start": 1.08,
+     "end": 1.34
+    },
+    {
+     "display": "Laterne",
+     "text": "Laterne",
+     "group": 0,
+     "start": 1.34,
+     "end": 1.9
+    },
+    {
+     "display": "nimmt",
+     "text": "nimmt",
+     "group": 0,
+     "start": 1.9,
+     "end": 2.06
+    },
+    {
+     "display": "mich",
+     "text": "mich",
+     "group": 0,
+     "start": 2.06,
+     "end": 2.36
+    },
+    {
+     "display": "MIT!",
+     "text": "MIT!",
+     "group": 0,
+     "start": 2.36,
+     "end": 3.1
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "start": 3.32,
+   "end": 10.18,
+   "text": "Oh, schöne Aussicht! Das ist Muschel-Tal: ein kostenloses Spiel, und jeder Follower bekommt hier seine eigene Hütte!",
+   "words": [
+    {
+     "display": "Oh,",
+     "text": "Oh,",
+     "group": 0,
+     "start": 3.32,
+     "end": 3.82
+    },
+    {
+     "display": "schöne",
+     "text": "schöne",
+     "group": 0,
+     "start": 3.82,
+     "end": 4.22
+    },
+    {
+     "display": "Aussicht!",
+     "text": "Aussicht!",
+     "group": 0,
+     "start": 4.22,
+     "end": 5.28
+    },
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 5.28,
+     "end": 5.4
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 5.4,
+     "end": 5.66
+    },
+    {
+     "display": "Muschel-Tal:",
+     "text": "Muschel-Tal:",
+     "group": 0,
+     "start": 5.66,
+     "end": 6.58
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 6.58,
+     "end": 6.68
+    },
+    {
+     "display": "kostenloses",
+     "text": "kostenloses",
+     "group": 0,
+     "start": 6.68,
+     "end": 7.22
+    },
+    {
+     "display": "Spiel,",
+     "text": "Spiel,",
+     "group": 0,
+     "start": 7.22,
+     "end": 7.74
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 7.74,
+     "end": 7.76
+    },
+    {
+     "display": "jeder",
+     "text": "jeder",
+     "group": 0,
+     "start": 7.76,
+     "end": 8.04
+    },
+    {
+     "display": "Follower",
+     "text": "Follower",
+     "group": 0,
+     "start": 8.04,
+     "end": 8.52
+    },
+    {
+     "display": "bekommt",
+     "text": "bekommt",
+     "group": 0,
+     "start": 8.52,
+     "end": 8.84
+    },
+    {
+     "display": "hier",
+     "text": "hier",
+     "group": 0,
+     "start": 8.84,
+     "end": 9.14
+    },
+    {
+     "display": "seine",
+     "text": "seine",
+     "group": 0,
+     "start": 9.14,
+     "end": 9.4
+    },
+    {
+     "display": "eigene",
+     "text": "eigene",
+     "group": 0,
+     "start": 9.4,
+     "end": 9.72
+    },
+    {
+     "display": "Hütte!",
+     "text": "Hütte!",
+     "group": 0,
+     "start": 9.72,
+     "end": 10.18
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "start": 10.33,
+   "end": 17.71,
+   "text": "Und gerade ist LATERNENFEST! Schreib deinen Wunsch für 2027 auf und lass ihn fliegen. Jeden Tag einen, nur bis 2. Januar, 12 Uhr!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 10.33,
+     "end": 10.53
+    },
+    {
+     "display": "gerade",
+     "text": "gerade",
+     "group": 0,
+     "start": 10.53,
+     "end": 10.83
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 10.83,
+     "end": 11.05
+    },
+    {
+     "display": "LATERNENFEST!",
+     "text": "LATERNENFEST!",
+     "group": 0,
+     "start": 11.05,
+     "end": 12.01
+    },
+    {
+     "display": "Schreib",
+     "text": "Schreib",
+     "group": 0,
+     "start": 12.01,
+     "end": 12.17
+    },
+    {
+     "display": "deinen",
+     "text": "deinen",
+     "group": 0,
+     "start": 12.17,
+     "end": 12.31
+    },
+    {
+     "display": "Wunsch",
+     "text": "Wunsch",
+     "group": 0,
+     "start": 12.31,
+     "end": 12.65
+    },
+    {
+     "display": "für",
+     "text": "für",
+     "group": 0,
+     "start": 12.65,
+     "end": 12.75
+    },
+    {
+     "display": "2027",
+     "text": "2027",
+     "group": 0,
+     "start": 12.75,
+     "end": 13.71
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 13.71,
+     "end": 14.03
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 14.03,
+     "end": 14.25
+    },
+    {
+     "display": "lass",
+     "text": "lass",
+     "group": 0,
+     "start": 14.25,
+     "end": 14.49
+    },
+    {
+     "display": "ihn",
+     "text": "ihn",
+     "group": 0,
+     "start": 14.49,
+     "end": 14.65
+    },
+    {
+     "display": "fliegen.",
+     "text": "fliegen.",
+     "group": 0,
+     "start": 14.65,
+     "end": 15.25
+    },
+    {
+     "display": "Jeden",
+     "text": "Jeden",
+     "group": 0,
+     "start": 15.25,
+     "end": 15.43
+    },
+    {
+     "display": "Tag",
+     "text": "Tag",
+     "group": 0,
+     "start": 15.43,
+     "end": 15.61
+    },
+    {
+     "display": "einen,",
+     "text": "einen,",
+     "group": 0,
+     "start": 15.61,
+     "end": 16.03
+    },
+    {
+     "display": "nur",
+     "text": "nur",
+     "group": 0,
+     "start": 16.03,
+     "end": 16.11
+    },
+    {
+     "display": "bis",
+     "text": "bis",
+     "group": 0,
+     "start": 16.11,
+     "end": 16.23
+    },
+    {
+     "display": "2.",
+     "text": "2.",
+     "group": 0,
+     "start": 16.23,
+     "end": 16.65
+    },
+    {
+     "display": "Januar,",
+     "text": "Januar,",
+     "group": 0,
+     "start": 16.65,
+     "end": 17.11
+    },
+    {
+     "display": "12",
+     "text": "12",
+     "group": 0,
+     "start": 17.11,
+     "end": 17.31
+    },
+    {
+     "display": "Uhr!",
+     "text": "Uhr!",
+     "group": 0,
+     "start": 17.31,
+     "end": 17.71
+    }
+   ]
+  },
+  {
+   "id": "W1",
+   "start": 17.93,
+   "end": 23.32,
+   "text": "Mein Wunsch? Dass ALLE da sind! Moment … fliegt die mich etwa zu ihnen?!",
+   "words": [
+    {
+     "display": "Mein",
+     "text": "Mein",
+     "group": 0,
+     "start": 17.93,
+     "end": 18.09
+    },
+    {
+     "display": "Wunsch?",
+     "text": "Wunsch?",
+     "group": 0,
+     "start": 18.09,
+     "end": 18.93
+    },
+    {
+     "display": "Dass",
+     "text": "Dass",
+     "group": 0,
+     "start": 18.93,
+     "end": 19.03
+    },
+    {
+     "display": "ALLE",
+     "text": "ALLE",
+     "group": 0,
+     "start": 19.03,
+     "end": 19.63
+    },
+    {
+     "display": "da",
+     "text": "da",
+     "group": 0,
+     "start": 19.63,
+     "end": 19.87
+    },
+    {
+     "display": "sind!",
+     "text": "sind!",
+     "group": 0,
+     "start": 19.87,
+     "end": 20.71
+    },
+    {
+     "display": "Moment",
+     "text": "Moment",
+     "group": 0,
+     "start": 20.71,
+     "end": 21.55
+    },
+    {
+     "display": "fliegt",
+     "text": "fliegt",
+     "group": 0,
+     "start": 21.55,
+     "end": 21.95
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 21.95,
+     "end": 22.07
+    },
+    {
+     "display": "mich",
+     "text": "mich",
+     "group": 0,
+     "start": 22.07,
+     "end": 22.27
+    },
+    {
+     "display": "etwa",
+     "text": "etwa",
+     "group": 0,
+     "start": 22.27,
+     "end": 22.53
+    },
+    {
+     "display": "zu",
+     "text": "zu",
+     "group": 0,
+     "start": 22.53,
+     "end": 22.89
+    },
+    {
+     "display": "ihnen?!",
+     "text": "ihnen?!",
+     "group": 0,
+     "start": 22.89,
+     "end": 23.32
+    }
+   ]
+  },
+  {
+   "id": "Z1",
+   "start": 23.47,
+   "end": 26.87,
+   "text": "Festhalten! Du auch! Und du! ZEHN Stück?!",
+   "words": [
+    {
+     "display": "Festhalten!",
+     "text": "Festhalten!",
+     "group": 0,
+     "start": 23.47,
+     "end": 24.23
+    },
+    {
+     "display": "Du",
+     "text": "Du",
+     "group": 0,
+     "start": 24.23,
+     "end": 24.43
+    },
+    {
+     "display": "auch!",
+     "text": "auch!",
+     "group": 0,
+     "start": 24.43,
+     "end": 25.05
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 25.05,
+     "end": 25.11
+    },
+    {
+     "display": "du!",
+     "text": "du!",
+     "group": 0,
+     "start": 25.11,
+     "end": 25.75
+    },
+    {
+     "display": "ZEHN",
+     "text": "ZEHN",
+     "group": 0,
+     "start": 25.75,
+     "end": 26.23
+    },
+    {
+     "display": "Stück?!",
+     "text": "Stück?!",
+     "group": 0,
+     "start": 26.23,
+     "end": 26.87
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "start": 27.32,
+   "end": 30.29,
+   "text": "Wer hat hier so viel DÖNER gegessen?",
+   "words": [
+    {
+     "display": "Wer",
+     "text": "Wer",
+     "group": 0,
+     "start": 27.32,
+     "end": 27.7
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 27.7,
+     "end": 27.96
+    },
+    {
+     "display": "hier",
+     "text": "hier",
+     "group": 0,
+     "start": 27.96,
+     "end": 28.12
+    },
+    {
+     "display": "so",
+     "text": "so",
+     "group": 0,
+     "start": 28.12,
+     "end": 28.28
+    },
+    {
+     "display": "viel",
+     "text": "viel",
+     "group": 0,
+     "start": 28.28,
+     "end": 28.58
+    },
+    {
+     "display": "DÖNER",
+     "text": "DÖNER",
+     "group": 0,
+     "start": 28.58,
+     "end": 29.34
+    },
+    {
+     "display": "gegessen?",
+     "text": "gegessen?",
+     "group": 0,
+     "start": 29.34,
+     "end": 30.29
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "start": 30.59,
+   "end": 32.62,
+   "text": "AAAAAAAH!",
+   "words": [
+    {
+     "display": "AAAAAAAH!",
+     "text": "AAAAAAAH!",
+     "group": 0,
+     "start": 30.59,
+     "end": 32.62
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "start": 33.17,
+   "end": 34.07,
+   "text": "Pünktlich!",
+   "words": [
+    {
+     "display": "Pünktlich!",
+     "text": "Pünktlich!",
+     "group": 0,
+     "start": 33.17,
+     "end": 34.07
+    }
+   ]
+  },
+  {
+   "id": "S1",
+   "start": 34.25,
+   "end": 40.07,
+   "text": "SILVESTER-PARTY auf allen Inseln! Vom 30. Dezember bis 2. Januar, jeweils 12 Uhr!",
+   "words": [
+    {
+     "display": "SILVESTER-PARTY",
+     "text": "SILVESTER-PARTY",
+     "group": 0,
+     "start": 34.25,
+     "end": 35.07
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 35.07,
+     "end": 35.25
+    },
+    {
+     "display": "allen",
+     "text": "allen",
+     "group": 0,
+     "start": 35.25,
+     "end": 35.71
+    },
+    {
+     "display": "Inseln!",
+     "text": "Inseln!",
+     "group": 0,
+     "start": 35.71,
+     "end": 36.31
+    },
+    {
+     "display": "Vom",
+     "text": "Vom",
+     "group": 0,
+     "start": 36.31,
+     "end": 36.45
+    },
+    {
+     "display": "30.",
+     "text": "30.",
+     "group": 0,
+     "start": 36.45,
+     "end": 37.03
+    },
+    {
+     "display": "Dezember",
+     "text": "Dezember",
+     "group": 0,
+     "start": 37.03,
+     "end": 37.43
+    },
+    {
+     "display": "bis",
+     "text": "bis",
+     "group": 0,
+     "start": 37.43,
+     "end": 37.61
+    },
+    {
+     "display": "2.",
+     "text": "2.",
+     "group": 0,
+     "start": 37.61,
+     "end": 38.15
+    },
+    {
+     "display": "Januar,",
+     "text": "Januar,",
+     "group": 0,
+     "start": 38.15,
+     "end": 38.67
+    },
+    {
+     "display": "jeweils",
+     "text": "jeweils",
+     "group": 0,
+     "start": 38.67,
+     "end": 39.07
+    },
+    {
+     "display": "12",
+     "text": "12",
+     "group": 0,
+     "start": 39.07,
+     "end": 39.43
+    },
+    {
+     "display": "Uhr!",
+     "text": "Uhr!",
+     "group": 0,
+     "start": 39.43,
+     "end": 40.07
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "start": 40.29,
+   "end": 47.89,
+   "text": "Und DAS ist für dich! Auf muscheltal.de einloggen, Muschel-Taler antippen, ganz nach unten, Code eingeben, einlösen!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 40.29,
+     "end": 40.47
+    },
+    {
+     "display": "DAS",
+     "text": "DAS",
+     "group": 0,
+     "start": 40.47,
+     "end": 40.91
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 40.91,
+     "end": 41.53
+    },
+    {
+     "display": "für",
+     "text": "für",
+     "group": 0,
+     "start": 41.53,
+     "end": 41.83
+    },
+    {
+     "display": "dich!",
+     "text": "dich!",
+     "group": 0,
+     "start": 41.83,
+     "end": 42.65
+    },
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 42.65,
+     "end": 42.93
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 42.93,
+     "end": 43.85
+    },
+    {
+     "display": "einloggen,",
+     "text": "einloggen,",
+     "group": 0,
+     "start": 43.85,
+     "end": 44.47
+    },
+    {
+     "display": "Muschel-Taler",
+     "text": "Muschel-Taler",
+     "group": 0,
+     "start": 44.47,
+     "end": 44.99
+    },
+    {
+     "display": "antippen,",
+     "text": "antippen,",
+     "group": 0,
+     "start": 44.99,
+     "end": 45.63
+    },
+    {
+     "display": "ganz",
+     "text": "ganz",
+     "group": 0,
+     "start": 45.63,
+     "end": 45.71
+    },
+    {
+     "display": "nach",
+     "text": "nach",
+     "group": 0,
+     "start": 45.71,
+     "end": 45.95
+    },
+    {
+     "display": "unten,",
+     "text": "unten,",
+     "group": 0,
+     "start": 45.95,
+     "end": 46.37
+    },
+    {
+     "display": "Code",
+     "text": "Code",
+     "group": 0,
+     "start": 46.37,
+     "end": 46.61
+    },
+    {
+     "display": "eingeben,",
+     "text": "eingeben,",
+     "group": 0,
+     "start": 46.61,
+     "end": 47.31
+    },
+    {
+     "display": "einlösen!",
+     "text": "einlösen!",
+     "group": 0,
+     "start": 47.31,
+     "end": 47.89
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "start": 48.04,
+   "end": 51.6,
+   "text": "Und da ist sogar ein GLÜCKSKEKS drin! Mmmh!",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 48.04,
+     "end": 48.16
+    },
+    {
+     "display": "da",
+     "text": "da",
+     "group": 0,
+     "start": 48.16,
+     "end": 48.3
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 48.3,
+     "end": 48.44
+    },
+    {
+     "display": "sogar",
+     "text": "sogar",
+     "group": 0,
+     "start": 48.44,
+     "end": 48.68
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 48.68,
+     "end": 48.98
+    },
+    {
+     "display": "GLÜCKSKEKS",
+     "text": "GLÜCKSKEKS",
+     "group": 0,
+     "start": 48.98,
+     "end": 50.0
+    },
+    {
+     "display": "drin!",
+     "text": "drin!",
+     "group": 0,
+     "start": 50.0,
+     "end": 51.06
+    },
+    {
+     "display": "Mmmh!",
+     "text": "Mmmh!",
+     "group": 0,
+     "start": 51.06,
+     "end": 51.6
+    }
+   ]
+  },
+  {
+   "id": "N1",
+   "start": 51.95,
+   "end": 56.91,
+   "text": "Wer soll dein NACHBAR werden? Markier deine Freunde! Folgt mir, und morgen früh stehen eure Hütten!",
+   "words": [
+    {
+     "display": "Wer",
+     "text": "Wer",
+     "group": 0,
+     "start": 51.95,
+     "end": 52.15
+    },
+    {
+     "display": "soll",
+     "text": "soll",
+     "group": 0,
+     "start": 52.15,
+     "end": 52.31
+    },
+    {
+     "display": "dein",
+     "text": "dein",
+     "group": 0,
+     "start": 52.31,
+     "end": 52.47
+    },
+    {
+     "display": "NACHBAR",
+     "text": "NACHBAR",
+     "group": 0,
+     "start": 52.47,
+     "end": 52.95
+    },
+    {
+     "display": "werden?",
+     "text": "werden?",
+     "group": 0,
+     "start": 52.95,
+     "end": 53.53
+    },
+    {
+     "display": "Markier",
+     "text": "Markier",
+     "group": 0,
+     "start": 53.53,
+     "end": 53.77
+    },
+    {
+     "display": "deine",
+     "text": "deine",
+     "group": 0,
+     "start": 53.77,
+     "end": 53.91
+    },
+    {
+     "display": "Freunde!",
+     "text": "Freunde!",
+     "group": 0,
+     "start": 53.91,
+     "end": 54.61
+    },
+    {
+     "display": "Folgt",
+     "text": "Folgt",
+     "group": 0,
+     "start": 54.61,
+     "end": 54.93
+    },
+    {
+     "display": "mir,",
+     "text": "mir,",
+     "group": 0,
+     "start": 54.93,
+     "end": 55.27
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 55.27,
+     "end": 55.33
+    },
+    {
+     "display": "morgen",
+     "text": "morgen",
+     "group": 0,
+     "start": 55.33,
+     "end": 55.51
+    },
+    {
+     "display": "früh",
+     "text": "früh",
+     "group": 0,
+     "start": 55.51,
+     "end": 55.83
+    },
+    {
+     "display": "stehen",
+     "text": "stehen",
+     "group": 0,
+     "start": 55.83,
+     "end": 56.13
+    },
+    {
+     "display": "eure",
+     "text": "eure",
+     "group": 0,
+     "start": 56.13,
+     "end": 56.43
+    },
+    {
+     "display": "Hütten!",
+     "text": "Hütten!",
+     "group": 0,
+     "start": 56.43,
+     "end": 56.91
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "start": 57.13,
+   "end": 60.81,
+   "text": "So, neuer Wunsch! Und diesmal lass ich rechtzeitig lo…",
+   "words": [
+    {
+     "display": "So,",
+     "text": "So,",
+     "group": 0,
+     "start": 57.13,
+     "end": 57.77
+    },
+    {
+     "display": "neuer",
+     "text": "neuer",
+     "group": 0,
+     "start": 57.77,
+     "end": 58.03
+    },
+    {
+     "display": "Wunsch!",
+     "text": "Wunsch!",
+     "group": 0,
+     "start": 58.03,
+     "end": 58.71
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 58.71,
+     "end": 58.81
+    },
+    {
+     "display": "diesmal",
+     "text": "diesmal",
+     "group": 0,
+     "start": 58.81,
+     "end": 59.37
+    },
+    {
+     "display": "lass",
+     "text": "lass",
+     "group": 0,
+     "start": 59.37,
+     "end": 59.59
+    },
+    {
+     "display": "ich",
+     "text": "ich",
+     "group": 0,
+     "start": 59.59,
+     "end": 59.73
+    },
+    {
+     "display": "rechtzeitig",
+     "text": "rechtzeitig",
+     "group": 0,
+     "start": 59.73,
+     "end": 60.35
+    },
+    {
+     "display": "lo…",
+     "text": "lo…",
+     "group": 0,
+     "start": 60.35,
+     "end": 60.81
+    }
+   ]
+  }
+ ],
+ "duration": 60.916666666666664
+}

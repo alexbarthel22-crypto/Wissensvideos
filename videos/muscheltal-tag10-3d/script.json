@@ -1,0 +1,83 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 10: Meine Laterne nimmt mich MIT!",
+ "notes": "29.12.: Trickfilm mit Cappy. Text und Wortzeiten: werkzeug/stimme.py, stimme_bau.py",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.34,
+   "lines": [
+    {
+     "id": "H1",
+     "text": "HILFE! Meine Laterne nimmt mich MIT!"
+    },
+    {
+     "id": "M1",
+     "text": "Oh, schöne Aussicht! Das ist Muschel-Tal: ein kostenloses Spiel, und jeder Follower bekommt hier seine eigene Hütte!"
+    },
+    {
+     "id": "L1",
+     "text": "Und gerade ist LATERNENFEST! Schreib deinen Wunsch für 2027 auf und lass ihn fliegen. Jeden Tag einen, nur bis 2. Januar, 12 Uhr!"
+    },
+    {
+     "id": "W1",
+     "text": "Mein Wunsch? Dass ALLE da sind! Moment fliegt die mich etwa zu ihnen?!"
+    },
+    {
+     "id": "Z1",
+     "text": "Festhalten! Du auch! Und du! ZEHN Stück?!"
+    },
+    {
+     "id": "D1",
+     "text": "Wer hat hier so viel DÖNER gegessen?"
+    },
+    {
+     "id": "F1",
+     "text": "AAAAAAAH!"
+    },
+    {
+     "id": "F2",
+     "text": "Pünktlich!"
+    },
+    {
+     "id": "S1",
+     "text": "SILVESTER-PARTY auf allen Inseln! Vom 30. Dezember bis 2. Januar, jeweils 12 Uhr!"
+    },
+    {
+     "id": "C1",
+     "text": "Und DAS ist für dich! Auf muscheltal.de einloggen, Muschel-Taler antippen, ganz nach unten, Code eingeben, einlösen!"
+    },
+    {
+     "id": "K1",
+     "text": "Und da ist sogar ein GLÜCKSKEKS drin! Mmmh!"
+    },
+    {
+     "id": "N1",
+     "text": "Wer soll dein NACHBAR werden? Markier deine Freunde! Folgt mir, und morgen früh stehen eure Hütten!"
+    },
+    {
+     "id": "E1",
+     "text": "So, neuer Wunsch! Und diesmal lass ich rechtzeitig lo…"
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}
