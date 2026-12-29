@@ -2040,7 +2040,7 @@
 {
 "f": "Was ist das Café Miau?",
 "k": "cafe miau katzencafe katzen",
-"a": "Café voller Katzen auf Kokos-Küste. Bei Regen besonders gemütlich. 🐱",
+"a": "Café voller Katzen auf Kokos-Küste. Du kannst dich dort an einen Tisch setzen. Bei Regen besonders gemütlich. 🐱",
 "z": [
 "nav:katzencafe"
 ]
@@ -3647,7 +3647,7 @@
 {
 "f": "Wo gibt es Matcha?",
 "k": "matcha café grün trinken latte",
-"a": "Im Matcha Café auf Kokos-Küste. Sehr ästhetisch. 🍵",
+"a": "Im Matcha Café auf Kokos-Küste. Setz dich auf ein Sitzkissen und genieß deinen Matcha-Latte. 🍵",
 "z": [
 "nav:matcha"
 ],
@@ -7907,7 +7907,7 @@
 {
 "f": "Was mache ich am Lagerfeuer?",
 "k": "lagerfeuer feuer sitzen gemütlich",
-"a": "Stehen bleiben, Funken gucken und die Augen offen halten. Mehr verrat ich nicht … 🔥",
+"a": "Setz dich auf einen Baumstumpf, wärm dich auf und halte die Augen offen. Mehr verrat ich nicht … 🔥",
 "z": [
 "nav:feuer"
 ],
@@ -8624,7 +8624,7 @@
 {
 "f": "Wo kann ich mich hinsetzen?",
 "k": "hinsetzen setzen sitzen bank stuhl stühle chillen ausruhen café sitzplatz",
-"a": "Hinsetzen geht noch nicht, auch in den Cafés nicht. Aber chillen klappt trotzdem! ☕ Besuch das Matcha Café oder die Katzen im Café Miau, oder mach es dir am Lagerfeuer gemütlich. 🔥",
+"a": "Ja, das geht! Im Café Miau, im Matcha Café und am Lagerfeuer, alle auf Kokos-Küste. ☕ Geh zu einem freien Platz und tippe auf „Hinsetzen“. Zum Aufstehen läufst du einfach los.",
 "z": [
 "nav:matcha",
 "nav:katzencafe",
