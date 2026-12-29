@@ -1,12 +1,12 @@
 exec(open(HIER+'/vorspann8.py').read())
 if SHOT=='g1':    # Ein Geschenk plumpst Cappy auf den Kopf, springt auf, der Code fliegt heraus
-    L_=saal(True);J=cappy(dicht=1.5);Y=-10.4;TB=.42;TD=WO('G1','dich')-.05;TC=WO('G1','weihnacht')-.10;licht((-1.8,Y-3.4,4.2),260,(1.,.88,.72),.8);licht((2.2,Y-2.6,3.2),140,(1.,.62,.78),.8);GR_=.62;P_=_e();g=G();w=GR_
+    L_=saal(True,band=False);J=cappy(dicht=1.5);Y=-10.4;TB=.42;TD=WO('G1','dich')-.05;TC=WO('G1','weihnacht')-.10;licht((-1.8,Y-3.4,4.2),260,(1.,.88,.72),.8);licht((2.2,Y-2.6,3.2),140,(1.,.62,.78),.8);GR_=.62;P_=_e();g=G();w=GR_
     g.box((0,0,.24),(w,w,.48),'shell','#c8102e',.02);[g.box((0,0,.245),(a,b,.484),'shell','#ffd257',.008) for a,b in((.13,w*1.012),(w*1.012,.13))];ob(g.mesh('unten'),None,P_);DK=_e(None,P_);g=G();g.box((0,0,.05),(w*1.09,w*1.09,.11),'shell','#e3263a',.015);[g.box((0,0,.052),(a,b,.116),'shell','#ffd257',.008) for a,b in((.13,w*1.105),(w*1.105,.13))]
     for s in(-1,1):
         vs=[];m=18
         for q in range(m+1):a=q/m*math.tau;rx=(1-math.cos(a))/2;vs+=[(s*.27*rx,-.05,.11+.15*(math.sin(a)*.5+.55*rx)),(s*.27*rx,.05,.11+.15*(math.sin(a)*.5+.55*rx))]
         g.add(vs,[(q*2,q*2+2,q*2+3,q*2+1) for q in range(m)],'shell','#ffd257')
-    g.ell((0,0,.14),(.055,.055,.05),'shell','#ffd257',14);ob(g.mesh('deckel'),None,DK);GL=licht((0,0,0),0,(1.,.85,.45),.3);CO=[ob(text(ch,FT,.78,.09,9,('#ffd23f' if q%2 else '#ffffff') if 0 else '#ffcf3a',mat('gold') if 0 else None,.012)) for q,ch in enumerate('WEIHNACHT26')];X0=[-1.42,-.86,-.42,-.06,.38,.90,1.42,0,0,0,0]
+    g.ell((0,0,.14),(.055,.055,.05),'shell','#ffd257',14);ob(g.mesh('deckel'),None,DK);GL=licht((0,0,0),0,(1.,.85,.45),.3);CO=[ob(text(ch,FT,.78,.09,9,('#ffd23f' if q%2 else '#ffffff') if 0 else '#ffb300',mat('gold') if 0 else None,.012)) for q,ch in enumerate('WEIHNACHT26')];X0=[-1.42,-.86,-.42,-.06,.38,.90,1.42,0,0,0,0]
     # zwei Zeilen: WEIH NACHT 26 passend zur Breite
     ZL=[('WEIH',0,3.02),('NACHT',4,0),('26',9,0)];PO=[];W1=[max(v.co.x for v in o.data.vertices)-min(v.co.x for v in o.data.vertices)+.055 for o in CO];tot=sum(W1);x=-tot/2;FA=2.02/tot
     for w_ in W1:PO.append((x+w_/2)*FA);x+=w_
@@ -35,7 +35,7 @@ if SHOT=='g2':    # Handy groß im Bild: Homepage -> Muschel-Taler antippen -> g
         key(S1[0],i,T(-PB*.0,-.046,1.02,s=1) if a<1 else T(0,0,-60,s=.001));dx=PB*(1-a)
         for q,S_n in enumerate((S2,S3)):
             an_=(a>0) and (tipp==(q==1));key(S_n[0],i,T(0,-.050,1.02+0*dx,0,0,0,1) if an_ and a>=.5 else T(0,0,-60,s=.001));S_n[1].default_value=(0,(1-S_n[2])*(1-sc_),0);S_n[1].keyframe_insert('default_value',frame=i)
-        ZZ=[(TM-.25,px(215,707)),(TA+.02,px(215,707)),(TG-.02,px(215,560)),(TU+.10,px(215,560)),(TE-.05,px(120,722)),(TE+.35,px(120,722)),(TE+.55,px(348,722)),(99,px(348,722))]
+        ZZ=[(TM-.25,px(215,603)),(TA+.02,px(215,603)),(TG-.02,px(215,560)),(TU+.10,px(215,560)),(TE-.05,px(120,722)),(TE+.35,px(120,722)),(TE+.55,px(348,722)),(99,px(348,722))]
         for (ta,p0),(tb,p1) in zip(ZZ,ZZ[1:]):
             if t<tb or tb==99:p=Vector(p0).lerp(Vector(p1),S_(ta,tb,t));break
         if TG<=t<=TU+.1:p=Vector(px(215,620-330*(((t-TG)/(TU+.1-TG)*2)%1)))

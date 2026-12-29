@@ -34,11 +34,11 @@ if SHOT=='f2':    # Angelsteg am Weltenbaum: Sticker klatscht drauf, der Kronen-
     ST=_e();g=G();g.lathe([(.001,.0),(.80,.0),(.80,.05),(.001,.05)],'shell','#ffffff',64);sm_=ob(g.mesh('st1'),T(0,0,0,math.pi/2),ST);g=G();g.lathe([(.001,.05),(.72,.05),(.72,.065),(.001,.065)],'shell','#7a2fc0',64);g.tube([(.72*math.cos(a),.72*math.sin(a),.055) for a in(k/64*math.tau for k in range(64))],.028,'gold','#ffc64a',8,closed=True);ob(g.mesh('st2'),T(0,0,0,math.pi/2),ST);ob(krone(),T(0,-.10,.02,.0,0,0,1.55),ST);[ob(text(s,FT,h_,.015,1.2,c_,None,.003),T(0,-.09,z,math.pi/2),ST) for s,h_,c_,z in(('PALAST-FEST',.20,'#ffffff',-.22),('2027',.20,'#ffe14a',-.44))]
     H_=T(.0,-139.6,0);PF=Vector((.25,YC-.5,.0))
     def fp(t):   # Sprungbogen des Fischs: links aus dem Wasser, über den Steg
-        w=t-TK+.18;u=w/1.75;return Vector((-3.0+6.0*u,YC-1.05,-1.2+5.9*4*u*(1-u))),u
+        w=t-TK+.18;u=w/2.2;return Vector((-3.0+6.0*u,YC-1.05,-1.2+5.9*4*u*(1-u))),u
     def f(i,t):
         p,u=fp(t);on=-.02<u<1.02;sl=math.atan2(5.9*4*(1-2*u),6.0)
         edel(F,i,t,T(*p,0,0,math.pi/2)@T(0,0,0,-sl*.85,.25*math.sin(t*4),0,.60) if on else T(0,0,-60,s=.001),13.,.55);key(FL,i,T(p.x,p.y-1.6,p.z+.6));FL.data.energy=30*on;FL.data.keyframe_insert('energy',frame=i)
         w=t-TS;k=0 if w<0 else 1+2.6*max(0,1-w/.11);weg=S_(TK-.12,TK+.10,t);sp=T(-.05+2.0*weg*0,YC-1.55,3.05+.03*math.sin(t*5)+3.*weg,-.10,.0,.08*math.sin(t*4)-.10,.92*k*(1-.06*math.exp(-max(0,w-.11)*9)*math.cos(max(0,w-.11)*30)));key(ST,i,sp if w>=0 and weg<.99 else T(0,0,-60,s=.001))
         fo=S_(TK-.15,TK+.15,t);lx=max(-1,min(1,p.x*.45))*fo*(1-S_(.95,1.1,u));cap(J,i,t,(0,YC,ZP),.0,maul=max(.35,.95*fo*(1-S_(TN+.4,TN+.7,t))),kopf=(-.12-.40*fo*(1-abs(lx)*.4)*(1-S_(.95,1.15,u)),.05*math.sin(t*3),1.0*lx),braue=1.,ohr=1.8,hop=.16*abs(math.sin(t*7))*max(S_(TS,TS+.1,t)*(1-fo),S_(TN-.05,TN+.1,t)),blick=(lx,.4*fo));blatt(J,i,t,1.)
-    runde(f);t0=TK-.18+.12;P0=(-3.2,YC-1.25,.2);tropfen(P0,t0,60,6.5,3,.045,(.35,-.05,1.));tropfen((3.0,YC-1.25,.2),TK-.18+1.62,60,6.,5,.045,(.1,-.05,1.));staubstoss((-3.2,YC-1.25,.1),t0,16,1.6,4,2.2,.8,.5) if 0 else None;h_=funken((-.05,YC-1.7,3.05),60,3,'#ffe28a',1.6,TS+.10,.9,1.2,.03);HOOK.append(h_)
+    runde(f);t0=TK-.18+.12;P0=(-3.2,YC-1.25,.2);tropfen(P0,t0,60,6.5,3,.045,(.35,-.05,1.));tropfen((3.0,YC-1.25,.2),TK-.18+2.05,60,6.,5,.045,(.1,-.05,1.));staubstoss((-3.2,YC-1.25,.1),t0,16,1.6,4,2.2,.8,.5) if 0 else None;h_=funken((-.05,YC-1.7,3.05),60,3,'#ffe28a',1.6,TS+.10,.9,1.2,.03);HOOK.append(h_)
     fahrt(lambda u:(lambda t:((.15-.3*u,YC-6.1+.3*S_(TK,TK+1.6,t),2.6),(0,YC,3.15+.25*S_(TK-.1,TK+.5,t))))(u*(n-1)/FPS),25)

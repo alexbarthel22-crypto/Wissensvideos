@@ -130,7 +130,7 @@ q=C['e2'];tapp(q-.10,2.);explosion(q+.02,.55);jubel(q+.03,1.4);[feuerwerk_(q+a_,
 # Plakat, Sticker, Karpfen
 x=WO('F1','entsch')-.05;zisch(x+.05,1.);k=int(.62*SR);u=np.linspace(0,1,k);put(bp(rg.normal(0,1,k),700,4200)*(.6+.4*np.sin(2*np.pi*34*u))*np.sin(np.pi*u)**.6*.26,x);feder(x+.62,.6);wumms(x+.62,.8)
 for w in('samstag','2.','19','eine'):y=WO('F1',w)-.04;wumms(y,1.1);plopp(y,420,1.)
-gong(WO('F1','eine')-.04,69,1.1);q=C['f2'];wellen(q,C['g1'],.12);x=WO('F2','fest')-.04;zisch(x-.02,1.2);schlag(x+.10,1.);pling(x+.14,1.3);x=WO('F2','kronen')-.02;platsch(x-.06,1.9);zauber(x+.15,1.4);put(chor(64,1.5),x,.9);x+1.44<C['g1'] and platsch(x+1.44,1.8);x=WO('F2','nur')-.05;pling(x,1.2)
+gong(WO('F1','eine')-.04,69,1.1);q=C['f2'];wellen(q,C['g1'],.12);x=WO('F2','fest')-.04;zisch(x-.02,1.2);schlag(x+.10,1.);pling(x+.14,1.3);x=WO('F2','kronen')-.02;platsch(x-.06,1.9);zauber(x+.15,1.4);put(chor(64,1.5),x,.9);x+1.88<C['g1'] and platsch(x+1.88,1.8);x=WO('F2','nur')-.05;pling(x,1.2)
 # Geschenk und Code
 q=C['g1'];fall(q+.02,.40,1.1);wumms(q+.42,1.6);feder(q+.44,1.);x=WO('G1','dich')-.05;plopp(x,300,1.4);zauber(x,1.5);explosion(x,.25);x=WO('G1','weihnacht')-.10;[put(glocke(79+2*j,.5),x+.028*j+.05,.75) for j in range(11)];jubel(x+.35,.8)
 for y in(WO('G1','antippen')+.14,WO('G1','eingeben')-.03,WO('G1','eingeben')+.57):tapp(y,1.4);plopp(y,620,1.2)

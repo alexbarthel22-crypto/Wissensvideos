@@ -93,7 +93,7 @@ def plopp(o,i,t,t0,M,s=1.):   # Schild springt auf
     w=t-t0;k=0 if w<0 else min(1,w/.10)*(1+.35*math.exp(-w*9)*math.cos(w*26));key(o,i,M@T(s=s*k) if k>.01 else T(0,0,-70,s=.001))
 
 exec(inspect.getsource(tanz).replace("def tanz(","def tanz9(").replace(",1.,hoch*luft",",J.get('gr',1.),hoch*luft")) if 0 else exec(open(HIER+'/buehne6.py').read().split("def tanz(")[1].join(["def tanz9(",""]).split("\ndef ich()")[0].replace(",1.,hoch*luft",",J.get('gr',1.),hoch*luft"))
-def saal(party=True,an=None):
+def saal(party=True,an=None,band=True):
     """Palastsaal; geschmückt für das Fest. an = [(t,k)] Licht-Verlauf"""
     lib.NIGHT[0]=.8;himmel(hx('#050a2c'),hx('#17307c'),hx('#7a55c8'),.5,-2.5,(.62,.76,1.),.6,stren=.35,stars=3.);vor=set(bpy.data.objects);thronsaal()
     if party:
@@ -110,7 +110,7 @@ def saal(party=True,an=None):
                 for k in range(9):
                     a=k*2.4;p=(s*2.95+.30*math.cos(a)*(1-.03*k),y-.25+.30*math.sin(a),3.0+.20*k);g.ell(p,(.21,.21,.255),'shell',('#ff4f8b','#ffc62e','#36b6ff','#9a5bff','#ffffff')[k%5],22);g.tube([(p[0],p[1],p[2]-.25),(s*3.1,y-.1,2.6)],.006,'cloth','#ffffff',4)
                 ob(g.mesh('ballons'))
-        r=_e(T(0,-4.4,6.95));g=G();pille(g,(0,0,0),4.5,1.0,'gold','#ffc64a',.12);pille(g,(0,-.04,0),4.3,.80,'cloth','#b5123c',.12);ob(g.mesh('fb'),None,r);ob(text('PALAST-FEST',FT,.62,.03,3.9,'#fff2b8',None,.005),T(0,-.12,-.01,math.pi/2),r)
+        r=_e(T(0,-4.4,6.95) if band else T(0,40,-60));g=G();pille(g,(0,0,0),4.5,1.0,'gold','#ffc64a',.12);pille(g,(0,-.04,0),4.3,.80,'cloth','#b5123c',.12);ob(g.mesh('fb'),None,r);ob(text('PALAST-FEST',FT,.62,.03,3.9,'#fff2b8',None,.005),T(0,-.12,-.01,math.pi/2),r)
     L_=[o for o in set(bpy.data.objects)-vor if o.type=='LIGHT']
     if an:neon_dimm(an);licht_dimm(L_,an)
     return L_
