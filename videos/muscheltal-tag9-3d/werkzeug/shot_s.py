@@ -41,3 +41,47 @@ if SHOT=='s2':
     tropfen((2.25,YC-1.5,.45),.02,90,6.5,3,.036,(.05,-.05,1.));licht((1.7,YC-3.4,3.3),170,(1.,.84,.60),.4)
     licht((-1.9,YC-3.6,4.2),240,(1.,.88,.70),.7);licht((2.6,YC-1.2,3.6),90,(.6,.74,1.),.8);licht((CX,YC-2.6,CZ+1.2),120,(.80,.86,1.),.8);licht((-.2,YC+2.2,4.2),150,(.7,.8,1.),.6)
     fahrt(lambda u:((.35,YC-6.1,2.45),(.45,YC,3.02)),27)
+# ---- Story „Wunsch-Laternen“ (29.12.): Laternen-Bogen am Nordstrand, Cappy lässt ihren Wunsch steigen
+def papier():
+    def f(m,n,b,o,P):
+        c=n.n('ShaderNodeAttribute',attribute_name='Col').outputs[0];n.set(b,'Base Color',c);n.set(b,'Roughness',.8);n.set(b,'Emission Color',c);n.set(b,'Emission Strength',.62)
+    return eigen('papier9',f)
+def laterne(c,s=1.):   # Papierlaterne wie im Spiel: unten schmal und hell, oben bauchig
+    PR=[(.60,-1.18),(.70,-.95),(.84,-.60),(.96,-.20),(1.04,.20),(1.05,.55),(.98,.88),(.78,1.14),(.45,1.32),(.02,1.40)];m=48;g=G();vs=[];co=[];F=[];K=[C('#ffe9a0'),C('#ffc860'),C(c),C(c)]
+    for q,(r,z) in enumerate(PR):
+        u=q/(len(PR)-1)*3;a=min(2,int(u));w=u-a
+        for j in range(m):
+            t=j/m*math.tau;k=1-.045*(math.cos(t*8)>.86);R=r*(1-.025*math.cos(t*8));vs.append((R*math.cos(t),R*math.sin(t),z));x=lerp(K[a],K[a+1],w);co.append(tuple(min(1,e*k*(1 if q<8 else .86)) for e in x))
+    for q in range(len(PR)-1):
+        for j in range(m):i=(j+1)%m;F.append((q*m+j,q*m+i,(q+1)*m+i,(q+1)*m+j))
+    g.add(vs,F,'cloth',co);e=_e();ob(nurmat(g.mesh('papier'),papier()),None,e);g=G();g.tube([(.61*math.cos(a),.61*math.sin(a),-1.19) for a in(k/40*math.tau for k in range(40))],.045,'wood','#8a4a1c',10,closed=True);[g.tube([(.6*math.cos(a),.6*math.sin(a),-1.19),(0,0,-1.19)],.02,'wood','#8a4a1c',6) for a in(0,math.pi/2,math.pi,-math.pi/2)]
+    ob(g.mesh('ring'),None,e);g=G();g.ell((0,0,-1.0),(.17,.17,.26),'glow','#fff',16);ob(nurmat(g.mesh('flamme'),neon('#ffe08a',9.)),None,e);return e
+if SHOT=='s3':
+    lib.NIGHT[0]=1.;himmel(hx('#060a38'),hx('#1b2f94'),hx('#c25aa8'),.5,-2.5,(.70,.78,1.),.6,stren=.60,glow=(.5,.35,.7),cl=(.55,.38,.70),cl2=(.10,.12,.34),clouds=.60,stars=3.4,ge=.0);EXPO=.18
+    insel(paths=False);meer(.7,wave=.6);CY=-125.4;Z=lambda x,y:hoehe(x,y);GZ=Z(0,CY);PI_=math.pi;LF=['#ff9a1f','#ff4f3a','#ff4f9a','#ffc21f','#8a5cff','#2fb4ff']
+    # Bogen aus Treibholz (Blick +Y zur Kamera)
+    YB=CY-2.0;B=_e(T(0,YB,Z(0,YB)-.05,0,0,PI_));g=G();holz=lambda P,r0,c:g.tube(P,r0,'wood',c,18)
+    qb=lambda a,b,c,n=14:[tuple((1-u)**2*a[k]+2*u*(1-u)*b[k]+u*u*c[k] for k in range(3)) for u in(i/n for i in range(n+1))]
+    for s in(-1,1):
+        holz(qb((s*2.35,0,-.3),(s*2.62,.05,2.),(s*2.28,0,4.15)),[.20-.05*k/14 for k in range(15)],'#a9794a')
+        for z in(3.72,3.82,3.92):g.tube([(s*2.31+.21*math.cos(a),.21*math.sin(a),z+.03*math.cos(a)) for a in(k/20*math.tau for k in range(20))],.035,'cloth','#e9d3a0',8,closed=True)
+        for k in range(9):a=k/9*math.tau;g.ell((s*2.4+.38*math.cos(a),.34*math.sin(a),.06),(.14,.12,.10),'shell' if k%3==0 else 'stone',['#ff9fb0','#cfc6b6','#e5ddcd','#ffd0a0'][k%4],14)
+    top=lambda x:3.86+.62*(1-(x/2.95)**2);holz([(x/10,.0,top(x/10)) for x in range(-29,30,2)],[.17]*30,'#b58650')
+    ob(g.mesh('bogen'),None,B);g=G()
+    for k in range(27):x=-2.6+k*.2;g.ell((x,-.2,top(x)-.20-.10*abs(math.sin(k*.78))),(.045,.045,.055),'glow','#fff',12)
+    ob(nurmat(g.mesh('kette'),neon('#ffd98a',5.)),None,B);g=G()
+    for x,l,k,i in((-1.82,.62,.36,0),(-1.18,.28,.25,4),(1.18,.28,.25,5),(1.82,.62,.36,2)):
+        g.tube([(x,0,top(x)),(x,0,top(x)-l)],.014,'wood','#5a3a1c',6);e=laterne(LF[i]);e.parent=B;e.matrix_basis=T(x,0,top(x)-l-1.40*k,0,0,0,k)
+    for x in(-.62,.62):g.tube([(x,0,top(x)),(x,0,4.02)],.018,'wood','#5a3a1c',6)
+    g.box((0,0,3.66),(1.75,.12,.78),'wood','#ffd76a',.08);g.box((0,-.03,3.66),(1.66,.12,.69),'wood','#24306e',.07);ob(g.mesh('schild'),None,B)
+    for s_,z in(('WUNSCH-',3.80),('LATERNEN',3.51)):ob(nurmat(text(s_,FT,.27,.015,1.45,'#ffe9a8',None,.003),neon('#ffe9a8',1.4)),T(0,-.105,z,PI_/2),B)
+    # Cappy schaut ihrer Laterne nach
+    K=cappy(dicht=1.6);cap(K,2,.4,(-.10,CY,Z(0,CY)),PI_+.10,1.25,.85,(-.34,.05,-.42),blinz=False,braue=.95,ohr=1.7,blick=(-.30,.35))
+    e=laterne(LF[0]);e.matrix_basis=T(1.18,CY+.45,GZ+2.02,.05,.10,0,.36);licht((1.18,CY+.9,GZ+1.7),60,(1.,.74,.38),.4)
+    rr=random.Random(8);P=[(-1.5,-134,8.6,.80,2),(1.75,-135,10.6,.80,4),(-3.2,-139,12.6,.9,5),(3.6,-140,8.7,.85,3),(.2,-143,15.4,.95,1),(-4.9,-148,10.8,.9,0),(5.9,-150,16.6,1.,2),(-6.2,-152,18.5,1.,3),(1.6,-156,21.,1.,0),(7.6,-158,12.,.95,5),(-2.2,-160,16.,.95,4),(-9.,-165,15.,1.,1),(10.,-170,21.5,1.,4),(3.4,-172,16.4,1.,2),(-6.,-178,24.5,1.,5),(-12.5,-180,21.,1.,2),(13.,-182,15.,1.,0),(6.5,-185,26.,1.,3)]
+    for x,y,z,s,i in P:e=laterne(LF[i]);e.matrix_basis=T(x,y,GZ+(z-GZ)*.93,rr.uniform(-.08,.08),rr.uniform(-.10,.10),0,s)
+    PA=[palm(8,k) for k in(1,2)]
+    for k,(x,y,r,s) in enumerate(((-4.3,-128.4,.14,.60),(4.5,-128.8,-.14,.58))):ob(PA[k],T(x,y,Z(x,y)-.1,0,r,k*2.3,s))
+    for q,(x,yy) in enumerate(((-2.2,CY+1.2),(2.1,CY+1.4),(-1.3,CY+2.3),(1.4,CY+2.5))):ob(strandkram()[q%5],T(x,yy,Z(x,yy),0,0,q*1.7,1.3))
+    licht((-2.4,CY+4.6,GZ+3.0),300,(.80,.82,1.),1.2);licht((2.6,CY+4.2,GZ+2.4),300,(1.,.80,.56),1.);licht((0,YB+.9,GZ+3.9),170,(1.,.74,.42),.6);licht((0,YB-2.5,GZ+3.),160,(.9,.6,.9),.8)
+    fahrt(lambda u:((0,CY+8.4,GZ+1.9),(0,CY,GZ+2.50)),26)

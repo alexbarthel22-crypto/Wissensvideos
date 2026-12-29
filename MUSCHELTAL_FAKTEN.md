@@ -1957,3 +1957,6 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 `videos/muscheltal-story-brett-nacht` (3D, `szenen_s1_s2.py` = `shot_s.py` im Werkzeug von `muscheltal-tag9-3d`, `HOCH=1080`). Aussagen: Vermissten-Brett am Palast, 30 Muschel-Taler für beide; Sternschnuppen-Nacht 29./30.12., 19–6 Uhr, antippen und Los rubbeln; Regen laut Vorhersage ab ca. Mitternacht, seltene Fische 3× häufiger. Steckbriefe ohne echte Namen („@dein.name?“).
 
 - **29.12. abends:** Das Update (Push 21:20 Uhr) wurde von Netlify zunächst nicht gebaut. Auf Alex’ „Jetzt veröffentlichen“ um 21:46 Uhr einmal neu angestoßen.
+
+## Story-Bild „Wunsch-Laternen“ (29.12.2026)
+`videos/muscheltal-story-laternen` (3D, Szene `s3` in `szene_s3.py` = `shot_s.py` im Werkzeug von `muscheltal-tag9-3d`, `HOCH=1920`). Aussagen: bis Sa 2.1., 12 Uhr; einloggen, zum Bogen am Nordstrand der Haupt-Insel, Wunsch schreiben und steigen lassen; jeden Tag ein Wunsch; ab 50 Wünschen zusammen geheime Geschenke (Inhalt nicht verraten).
