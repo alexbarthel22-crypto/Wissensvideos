@@ -1,7 +1,7 @@
 """Zwischenbilder für ruhige Szenen aus dem Bildfluss (jedes 2. Bild ist gerendert). zwischen.py <bilder>; zwischen.py <bilder> warte = Zahl fehlender Pflichtbilder"""
 import sys,os,json,numpy as np
 D=sys.argv[1];RE=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/schnitt.json'))['reihe'];p=lambda s,f:f'{D}/{s}_{f:04d}.png'
-V=[(0,999)];SCHNELL=dict(a1=V,b1=V,c2=V,e2=V,b2=[(10,30)],b3=[(50,76)],c1=[(0,28),(48,60)],c3=[(0,24)],d1=[(9,30)],f1=[(12,42)],f2=[(10,22),(26,98)],g1=[(4,26),(24,44)],g2=[(0,12),(52,86)],h2=[(86,999)])
+V=[(0,999)];SCHNELL=dict(a1=V,b1=V,c2=V,c3=V,e1=V,e2=V,e3=V,h1=V,b2=[(10,30),(38,48)],b3=[(0,18),(32,34),(46,92),(94,96)],c1=[(0,30),(48,62),(66,70)],d1=[(9,30),(36,40),(44,50)],d3=[(4,8)],f1=[(12,42),(62,64),(88,90)],f2=[(10,98)],g1=[(0,62)],g2=[(0,96)],h2=[(6,18),(86,999)])
 mu=lambda s,f:f%2==0 or any(a<=f<b for a,b in SCHNELL.get(s,[]))
 if len(sys.argv)>2 and sys.argv[2]=='plan':   # Aufträge: erst gerade Bilder, dann schnelle Stellen
     for s in sys.argv[3].split():
