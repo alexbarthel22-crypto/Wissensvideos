@@ -19,7 +19,7 @@ if SHOT=='d1':    # Lana fängt den Schmetterball lässig aus der Luft, ihre Kat
     A,_=arm(T_F);steh(L,0,T_F,(-.05,YL,1.05),0,(0,0,0),.02,L['gr']*1.05,0,(-.12,.95,0,-.35),A,(-.06,.12),(.05,.10));FZ=hand(L,'R')+Vector((0,-.045,0));runde(f)
     def sph(f_):
         t=f_/24;g=G();g.ell((0,0,-60),.01,'glow','#fff',5)
-        if -.32<t-T_F<.10:u=min(1,1+(t-T_F)/.32);P=[tuple(AN.lerp(FZ,max(0,u-.030*k))) for k in range(12)];g.tube(P,[.085*(1-k/12)+.003 for k in range(12)],'glow','#eaff6a',8)
+        if -.32<t-T_F<.10:u=min(1,1+(t-T_F)/.32);P=[tuple(AN.lerp(FZ,max(0,u-.013*k))) for k in range(12)];g.tube(P,[.075*(1-k/12)+.002 for k in range(12)],'glow','#eaff6a',8)
         old=SPU.data;SPU.data=g.mesh('sg');bpy.data.meshes.remove(old)
     HOOK.append(sph);HOOK.append(funken(tuple(FZ),34,3,'#f4ff9a',.55,T_F,.4,.8,.018));fahrt(lambda u:(lambda t:((.30-.2*u,YL-4.5+.45*S_(.5,1.1,t)+.03*math.sin(t*60)*math.exp(-max(0,t-T_F)*8)*(t>T_F),1.95),(-.08,YL,2.30)))(u*(n-1)/FPS),25)
 if SHOT=='d2':    # „War ER es?“ – hinter ihnen hebt der Schatten langsam den Schläger

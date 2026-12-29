@@ -1,14 +1,14 @@
 exec(open(HIER+'/vorspann8.py').read())
 if SHOT=='f1':    # Lucia zieht am goldenen Seil, das Plakat rollt sich auf
-    L_=saal(True);TA_=WO('F1','entsch')-.05;LU=bewohner('lucia.krschbr');Y=-8.6;PW_=3.1;PH=3.75;ZO=5.55;r=_e(T(.42,Y+1.1,0));licht((-1.6,Y-4.4,4.2),330,(1.,.88,.72),.9);licht((2.6,Y-3.,3.2),150,(1.,.62,.78),.9)
+    L_=saal(True);TA_=WO('F1','entsch')-.05;LU=bewohner('lucia.krschbr');Y=-8.6;PW_=3.1;PH=3.75;ZO=5.55;r=_e(T(.32,Y+1.1,0));licht((-1.6,Y-4.4,4.2),330,(1.,.88,.72),.9);licht((2.6,Y-3.,3.2),150,(1.,.62,.78),.9)
     g=G();g.tube([(-PW_/2-.22,0,ZO+.05),(PW_/2+.22,0,ZO+.05)],.075,'gold','#ffc64a',16);[g.ell((s*(PW_/2+.25),0,ZO+.05),(.12,.12,.12),'gold','#ffe08a',18) for s in(-1,1)];[g.tube([(s*1.2,0,ZO+.1),(s*1.2,0,9.)],.025,'gold','#ffc64a',8) for s in(-1,1)];ob(g.mesh('stange'),None,r)
     BL_=_e(T(0,0,ZO),r);g=G();g.box((0,0,-.5),(PW_,.03,1.),'cloth','#fff3d6',0);ob(g.mesh('blatt'),None,BL_);RD=[]
     for s in(-1,1):e=_e(T(s*(PW_/2-.10),-.022,ZO),r);g=G();g.box((0,0,-.5),(.07,.012,1.),'gold','#ffc64a',0);ob(g.mesh('rd'),None,e);RD.append((e,s))
     ROL=_e(None,r);g=G();g.tube([(-PW_/2-.06,0,0),(PW_/2+.06,0,0)],.16,'cloth','#f0dfb8',24);[g.tube([(s*(PW_/2+.02),0,0),(s*(PW_/2+.16),0,0)],.085,'gold','#ffc64a',14) for s in(-1,1)];[g.tube([(s*(PW_/2+.061),r_*math.cos(a),r_*math.sin(a)) for a,r_ in((k*.35,.15-.0035*k) for k in range(36))],.006,'cloth','#b99a5a',4) for s in(-1,1)];ob(g.mesh('rolle'),None,ROL)
-    TX=[('PALAST-FEST',FT,.56,2.7,'#c4175f',-.55,None),('SAMSTAG',FT,.40,2.4,'#5b1f9e',-1.18,'samstag'),('2. JANUAR',FT,.62,2.6,'#1f2a55',-1.75,'2.'),('19 UHR',FT,.78,2.6,'#c4175f',-2.48,'19'),('NUR 1 STUNDE!',FT,.44,2.7,'#ffffff',-3.24,'eine')];TE=[]
+    TX=[('PALAST-FEST',FT,.56,2.7,'#c4175f',-.55,None),('SAMSTAG',FT,.40,2.4,'#5b1f9e',-1.10,'samstag'),('2. JANUAR',FT,.62,2.6,'#1f2a55',-1.60,'2.'),('19 UHR',FT,.78,2.6,'#c4175f',-2.21,'19'),('NUR 1 STUNDE',FT,.42,2.35,'#ffffff',-2.80,'eine')];TE=[]
     for s,f_,h_,w_,c_,z,w in TX:
         e=_e(None,r)
-        if w=='eine':g=G();pille(g,(0,.02,0),2.76,.62,'shell','#e3263a',.05);ob(g.mesh('pi'),None,e)
+        if w=='eine':g=G();pille(g,(0,.02,0),2.55,.60,'shell','#e3263a',.05);ob(g.mesh('pi'),None,e)
         ob(text(s,f_,h_,.02,w_,c_,None,.003),T(0,-.045,-.01,math.pi/2),e);TE.append((e,z,WO('F1',w)-.04 if w else TA_+.28))
     SEIL=ob(bpy.data.meshes.new('seil'));J=cappy(dicht=1.3)
     un=lambda t:.10+(PH-.10)*(lambda u:u*u*(3-2*u)+.035*math.sin(max(0,t-TA_-.62)*13)*math.exp(-max(0,t-TA_-.62)*4)*(t>TA_+.62))(max(0,min(1,(t-TA_)/.62)))
@@ -17,7 +17,7 @@ if SHOT=='f1':    # Lucia zieht am goldenen Seil, das Plakat rollt sich auf
         for e,zz,t0 in TE:w=t-t0;k=0 if(w<0 or z<-zz+.2) else min(1,max(0,w)/.10)*(1+.30*math.exp(-w*9)*math.cos(w*26));key(e,i,T(0,-.03,ZO+zz,s=k) if k>.01 else T(0,0,-60,s=.001))
         zug=S_(TA_-.28,TA_-.02,t)*(1-S_(TA_+.55,TA_+.95,t));zg=S_(TA_+.7,TA_+1.1,t);jb=S_(WO('F1','eine')-.05,WO('F1','eine')+.1,t);h=.14*abs(math.sin(t*7))*jb
         steh(LU,i,t,(-1.12,Y-.65,1.),.30-.15*zg,(-.03,.05*math.sin(t*2.2),.10*math.sin(t*1.4)),.05*zug,LU['gr']*1.05,h,(-.12-2.4*jb,.35,0,-.10-.3*jb),(-2.75+1.35*zug*(1-zg)-.15*zg*(1-0)+.0,.12+.55*zug,0,-.02+.75*zg),(-.08-.2*zug,.12+.3*zug),(.06-.2*zug,.10+.3*zug),boden=h<.02);mund(LU,i,t,'F1',trocken=False,off=.9)
-        cap(J,i,t,(1.25,Y-1.35,1.),-.55,maul=.55+.3*math.sin(t*6)*(t>TA_),kopf=(-.22,.06*math.sin(t*3),.55+.1*math.sin(t*2)),braue=1.,ohr=1.6,hop=.10*abs(math.sin(t*7))*jb,blick=(.3,.5));blatt(J,i,t,.8)
+        cap(J,i,t,(1.38,Y-1.85,1.),-.55,maul=.55+.3*math.sin(t*6)*(t>TA_),kopf=(-.22,.06*math.sin(t*3),.55+.1*math.sin(t*2)),braue=1.,ohr=1.6,hop=.10*abs(math.sin(t*7))*jb,blick=(.3,.5));blatt(J,i,t,.8)
     runde(f)
     def seil(f_):
         t=f_/24;sc.frame_set(f_) if 0 else None;h=hand(LU,'R') if t<TA_+.65 else None;g=G();a=Vector((-1.35,Y+1.0,9.));b=h if h else Vector((-1.35,Y+.9,3.2))
