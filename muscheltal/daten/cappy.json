@@ -7907,7 +7907,7 @@
 {
 "f": "Was mache ich am Lagerfeuer?",
 "k": "lagerfeuer feuer sitzen gemütlich",
-"a": "Hinsetzen, Funken gucken und die Augen offen halten. Mehr verrat ich nicht … 🔥",
+"a": "Stehen bleiben, Funken gucken und die Augen offen halten. Mehr verrat ich nicht … 🔥",
 "z": [
 "nav:feuer"
 ],
@@ -8623,9 +8623,11 @@
 },
 {
 "f": "Wo kann ich mich hinsetzen?",
-"k": "hinsetzen sitzen bank stuhl chillen ausruhen",
-"a": "Stehen bleiben und Aussicht genießen geht überall! Am schönsten ist es am Lagerfeuer. 🔥",
+"k": "hinsetzen setzen sitzen bank stuhl stühle chillen ausruhen café sitzplatz",
+"a": "Hinsetzen geht noch nicht, auch in den Cafés nicht. Aber chillen klappt trotzdem! ☕ Besuch das Matcha Café oder die Katzen im Café Miau, oder mach es dir am Lagerfeuer gemütlich. 🔥",
 "z": [
+"nav:matcha",
+"nav:katzencafe",
 "nav:feuer"
 ],
 "s": [
