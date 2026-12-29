@@ -44,14 +44,14 @@ if SHOT=='s2':
 # ---- Story „Wunsch-Laternen“ (29.12.): Laternen-Bogen am Nordstrand, Cappy lässt ihren Wunsch steigen
 def papier():
     def f(m,n,b,o,P):
-        c=n.n('ShaderNodeAttribute',attribute_name='Col').outputs[0];n.set(b,'Base Color',c);n.set(b,'Roughness',.8);n.set(b,'Emission Color',c);n.set(b,'Emission Strength',.62)
+        c=n.n('ShaderNodeAttribute',attribute_name='Col').outputs[0];n.set(b,'Base Color',c);n.set(b,'Roughness',.8);n.set(b,'Emission Color',c);n.set(b,'Emission Strength',.78)
     return eigen('papier9',f)
 def laterne(c,s=1.):   # Papierlaterne wie im Spiel: unten schmal und hell, oben bauchig
-    PR=[(.60,-1.18),(.70,-.95),(.84,-.60),(.96,-.20),(1.04,.20),(1.05,.55),(.98,.88),(.78,1.14),(.45,1.32),(.02,1.40)];m=48;g=G();vs=[];co=[];F=[];K=[C('#ffe9a0'),C('#ffc860'),C(c),C(c)]
+    PR=[(.60,-1.18),(.70,-.95),(.84,-.60),(.96,-.20),(1.04,.20),(1.05,.55),(.98,.88),(.78,1.14),(.45,1.32),(.02,1.40)];m=64;g=G();PR=[tuple(.5*(2*b[k]+(c_[k]-a[k])*t+(2*a[k]-5*b[k]+4*c_[k]-d[k])*t*t+(3*b[k]-a[k]-3*c_[k]+d[k])*t**3) for k in(0,1)) for a,b,c_,d in((PR[max(0,i-1)],PR[i],PR[i+1],PR[min(len(PR)-1,i+2)]) for i in range(len(PR)-1)) for t in(0,.25,.5,.75)]+[PR[-1]];vs=[];co=[];F=[];K=[C('#ffe9a0'),C('#ffc860'),C(c),C(c)]
     for q,(r,z) in enumerate(PR):
         u=q/(len(PR)-1)*3;a=min(2,int(u));w=u-a
         for j in range(m):
-            t=j/m*math.tau;k=1-.045*(math.cos(t*8)>.86);R=r*(1-.025*math.cos(t*8));vs.append((R*math.cos(t),R*math.sin(t),z));x=lerp(K[a],K[a+1],w);co.append(tuple(min(1,e*k*(1 if q<8 else .86)) for e in x))
+            t=j/m*math.tau;k=1-.045*(math.cos(t*8)>.86);R=r*(1-.025*math.cos(t*8));vs.append((R*math.cos(t),R*math.sin(t),z));x=lerp(K[a],K[a+1],w);co.append(tuple(min(1,e*k*(1 if q<32 else .90)) for e in x))
     for q in range(len(PR)-1):
         for j in range(m):i=(j+1)%m;F.append((q*m+j,q*m+i,(q+1)*m+i,(q+1)*m+j))
     g.add(vs,F,'cloth',co);e=_e();ob(nurmat(g.mesh('papier'),papier()),None,e);g=G();g.tube([(.61*math.cos(a),.61*math.sin(a),-1.19) for a in(k/40*math.tau for k in range(40))],.045,'wood','#8a4a1c',10,closed=True);[g.tube([(.6*math.cos(a),.6*math.sin(a),-1.19),(0,0,-1.19)],.02,'wood','#8a4a1c',6) for a in(0,math.pi/2,math.pi,-math.pi/2)]
@@ -86,12 +86,15 @@ if SHOT=='s3':
     g.box((0,0,3.47),(2.62,.14,1.20),'gold','#ffc64a',.10);g.box((0,-.03,3.47),(2.48,.14,1.06),'shell','#1b2466',.09);ob(g.mesh('schild'),None,B)
     for s_,z in(('WUNSCH-',3.71),('LATERNEN',3.25)):ob(nurmat(text(s_,FT,.46,.018,2.25,'#ffe9a8',None,.003),neon('#ffe9a8',1.4)),T(0,-.125,z,PI_/2),B)
     # Cappy schaut ihrer Laterne nach
-    K=cappy(dicht=1.6,blatt=False);partyhut(K);cap(K,2,.4,(-.10,CY,Z(0,CY)),PI_+.10,1.25,.85,(-.34,.05,-.42),blinz=False,braue=.95,ohr=1.7,blick=(-.30,.35))
-    e=laterne(LF[0]);e.matrix_basis=T(1.18,CY+.45,GZ+2.02,.05,.10,0,.36);licht((1.18,CY+.9,GZ+1.7),60,(1.,.74,.38),.4)
-    rr=random.Random(8);P=[(-1.5,-134,8.6,.80,2),(1.75,-135,10.6,.80,4),(-3.2,-139,12.6,.9,5),(3.6,-140,8.7,.85,3),(.2,-143,15.4,.95,1),(-4.9,-148,10.8,.9,0),(5.9,-150,16.6,1.,2),(-6.2,-152,18.5,1.,3),(1.6,-156,21.,1.,0),(7.6,-158,12.,.95,5),(-2.2,-160,16.,.95,4),(-9.,-165,15.,1.,1),(10.,-170,21.5,1.,4),(3.4,-172,16.4,1.,2),(-6.,-178,24.5,1.,5),(-12.5,-180,21.,1.,2),(13.,-182,15.,1.,0),(6.5,-185,26.,1.,3)]
-    for x,y,z,s,i in P:e=laterne(LF[i]);e.matrix_basis=T(x,y,GZ+(z-GZ)*.80,rr.uniform(-.08,.08),rr.uniform(-.10,.10),0,s)
+    K=cappy(dicht=1.6,blatt=False);partyhut(K);cap(K,2,.4,(-.25,CY+2,Z(0,CY+2)),PI_+.10,1.30,.85,(-.34,.05,-.42),blinz=False,braue=.95,ohr=1.7,blick=(-.30,.35))
+    e=laterne(LF[0]);e.matrix_basis=T(1.25,CY+2.3,GZ+1.95,.05,.10,0,.42);licht((1.25,CY+2.8,GZ+1.6),70,(1.,.74,.38),.4)
+    rr=random.Random(11);P=[(-3.9,-131,5.6,.62,2),(3.9,-131.5,6.3,.62,4),(-4.6,-134,3.5,.55,0),(4.9,-134.5,3.9,.55,5),(-3.4,-136,8.1,.66,5),(2.9,-137,8.6,.66,1),(-6.3,-139,6.0,.75,4),(6.6,-140,7.2,.75,2),(-.6,-141,9.6,.75,3)]
+    for q in range(34):
+        d=rr.uniform(18,75);yy=-131-d;x=rr.uniform(-1,1)*(d+13)*.31;P.append((x,yy,1.9+(d+13)*rr.uniform(-.01,.27),rr.uniform(.65,.95),q%6))
+    for x,y,z,s,i in P:e=laterne(LF[i]);e.matrix_basis=T(x,y,GZ+max(1.6,z-GZ),rr.uniform(-.08,.08),rr.uniform(-.10,.10),0,s)
+    for x,y in((-4.6,-134),(4.9,-134.5),(0,-137),(-8,-142),(8,-142)):licht((x,y,1.5),240,(1.,.62,.26),.5)
     PA=[palm(8,k) for k in(1,2)]
-    for k,(x,y,r,s) in enumerate(((-4.3,-128.4,.14,.60),(4.5,-128.8,-.14,.58))):ob(PA[k],T(x,y,Z(x,y)-.1,0,r,k*2.3,s))
+    for k,(x,y,r,s) in enumerate(((-5.3,-128.2,.16,.60),(5.4,-128.6,-.16,.58))):ob(PA[k],T(x,y,Z(x,y)-.1,0,r,k*2.3,s))
     for q,(x,yy) in enumerate(((-2.2,CY+1.2),(2.1,CY+1.4),(-1.3,CY+2.3),(1.4,CY+2.5))):ob(strandkram()[q%5],T(x,yy,Z(x,yy),0,0,q*1.7,1.3))
-    licht((-2.4,CY+4.6,GZ+3.0),300,(.80,.82,1.),1.2);licht((2.6,CY+4.2,GZ+2.4),300,(1.,.80,.56),1.);licht((0,YB+.9,GZ+3.9),170,(1.,.74,.42),.6);licht((0,YB-2.5,GZ+3.),160,(.9,.6,.9),.8)
-    fahrt(lambda u:((0,CY+8.4,GZ+1.9),(0,CY,GZ+2.50)),26)
+    licht((-2.4,CY+6.6,GZ+3.0),300,(.80,.82,1.),1.2);licht((2.6,CY+6.2,GZ+2.4),300,(1.,.80,.56),1.);licht((0,YB+.9,GZ+3.9),170,(1.,.74,.42),.6);licht((0,YB-2.5,GZ+3.),160,(.9,.6,.9),.8)
+    fahrt(lambda u:((0,CY+12.9,GZ+1.9),(0,CY,GZ+1.22)),26)
