@@ -21,13 +21,13 @@ for i,w in enumerate(W):
     s='muscheltal.de' if 'muscheltal' in w['display'] else w['display'].strip('„“.,:');e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR);kl=s.lower().strip('!?:').replace(' ','')
     H+=f'<div class="w{" hi" if kl in [h.strip('!?:') for h in HI] else ""}" id="s01-w{i}" style="top:{1290}px;font-size:{min(150,int(1480/max(1,len(s))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 PI=[('a1','al','🔦 ALLE WEG?!',.0,C['b1']-.05,236),
-('b1','ti','🚪 10 Hütten – alle leer!',C['b1']+.05,C['k1']-.05,226),('k1','al','🔎 NEU: Vermissten-Brett',C['k1']+.05,WO('B1','hol')-.06,236),('k2','ti','🤍 Hol jemanden zurück!',WO('B1','hol')-.02,WO('B1','beide')-.06,226),('k3','sc','30 Muschel-Taler für euch beide!',WO('B1','beide')-.02,C['b2']-.05,226),('b3','sc','🔍 Eine Spur!',WO('A3','das')-.05,C['c1']-.05,226),
+('b1','ti','🚪 10 Hütten – alle leer!',C['b1']+.05,C['k1']-.05,226),('k1','al','🔎 NEU im Spiel!',C['k1']+.05,WO('B1','hol')-.06,236),('k2','ti','🤍 Hol jemanden zurück!',WO('B1','hol')-.02,WO('B1','beide')-.06,226),('k3','sc','30 Muschel-Taler für euch beide!',WO('B1','beide')-.02,C['b2']-.05,226),('b3','sc','🔍 Eine Spur!',WO('A3','das')-.05,C['c1']-.05,226),
 ('c1','ti','⛈️ Señor Smash',WO('S1','smash')-.05,C['c2']-.05,226),('c2','al','😱 Fast unbesiegbar!',C['c2']+.05,C['c3']-.05,236),
 ('d1','sc','🎾 Neu: Ballmädchen',WO('V1','unser')-.05,C['d2']-.05,226),('d3','ti','👉 Zum Palast!',C['d3']+.05,C['e1']-.05,226),
 ('e3','ti','🎉 Das Palast-Fest!',WO('P2','palast')-.05,C['f1']-.05,226),('f1','sc','🏰 Lucia, Palast-Leitung',C['f1']+.05,C['f2']-.05,226),
 ('f2','ti','⭐ Fest-Sticker sichern!',WO('F2','fest')-.02,WO('F2','kronen')-.08,226),('f3','ti','👑 Kronen-Karpfen angeln!',WO('F2','kronen')-.02,WO('F2','nur')-.08,226),('f4','al','⏰ NUR beim Fest!',WO('F2','nur')-.03,C['g1']-.05,236),
 ('g1','ti','🎁 Geschenk-Code',WO('G1','dich')-.05,C['g2']-.05,226),('g2','ms','muscheltal.de',C['g2']+.05,WO('G1','muschel-taler')-.06,212),('g3','ti','1. Muschel-Taler antippen',WO('G1','muschel-taler')-.02,WO('G1','ganz')-.06,218),('g4','ti','2. Ganz nach unten',WO('G1','ganz')-.02,WO('G1','eingeben')-.08,218),('g5','ti','3. Code eingeben',WO('G1','eingeben')-.04,C['q1']-.05,218),('q1','ti','💬 Frag Cappy im Spiel!',C['q1']+.05,WO('Q1','und')-.05,218),('q2','al','🤫 Geheimer Erfolg 🍉',WO('Q1','und')-.0,C['h1']-.05,222),
-('h0','sc','🛖 Und DEINE Hütte?',C['h1']+.05,WO('E1','folg')-.06,226),('h1','al','➕ Jetzt folgen!',WO('E1','folg')-.02,WO('E1','dann')-.06,236),('h3','ms','muscheltal.de',WO('E1','dann')-.02,C['h2']-.05,220),('h2','sc','🕵️ Fall gelöst!',WO('E2','gel')-.05,WO('E2','licht')-.10,226)]
+('h0','sc','🛖 Und DEINE Hütte?',C['h1']+.05,WO('E1','folg')-.06,226),('h1','al','➕ Jetzt folgen!',WO('E1','folg')-.02,WO('E1','dann')-.06,236),('h3','ms','muscheltal.de',WO('E1','dann')-.02,C['h2']-.05,1490),('h2','sc','🕵️ Fall gelöst!',WO('E2','gel')-.05,WO('E2','licht')-.10,226)]
 KH=[];BI=[];AL=[(q[0],q[3],q[4]) for q in PI]
 html=f"""<template>
   <style>

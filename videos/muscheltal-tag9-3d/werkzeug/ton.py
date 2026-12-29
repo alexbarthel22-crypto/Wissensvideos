@@ -124,7 +124,7 @@ q=C['b3'];TG=WO('A3','ein')-.02;k=int(.9*SR);put(lp(rg.normal(0,1,k),420)*np.lin
 # Gewitter und Señor Smash
 q=C['c1'];regen(q,C['c3']-.05,1.);[donner(x,1.15) for x in(q+.02,WO('S1','smash')-.06,WO('S1','motiv')-.03)];put(chor(45,3.),q,1.2);put(glocke(100,.6),WO('S1','smash')+.06,.9)
 for z in(.60,1.30,2.0):ball(C['c2']+z,2.);schlag(C['c2']+z,1.1);zisch(C['c2']+z+.18,1.7);C['c2']+z+.25<C['c3'] and wumms(C['c2']+z+.25,1.2)
-donner(C['c2']+.60,.7);donner(C['c2']+2.0,.7);x=WO('S2','fünf')-.05;fall(x-.35,.33,1.);haus(x,1.2);jubel(x+.05,1.);[plopp(x+.12+.09*j,420+90*j,1.) for j in range(5)];[klatsch(x+.3+.13*j,.6) for j in range(12)]
+donner(C['c2']+.60,.7);donner(C['c2']+2.0,.25);x=WO('S2','fünf')-.05;fall(x-.35,.33,1.);haus(x,1.2);jubel(x+.05,1.);[plopp(x+.12+.09*j,420+90*j,1.) for j in range(5)];[klatsch(x+.3+.13*j,.6) for j in range(12)]
 # Lana, Schatten, Palast
 q=C['d1'];zisch(q+.62,1.5);klatsch(q+.78,2.6);wumms(q+.78,1.1);pling(q+.9,.8);miau(q+1.45,.9);x=WO('V1','er');regen(C['d2'],C['d3'],.8);grollen(C['d2'],C['d3'],1.);bumm(x+.3,.9);put(glocke(100,.5),x+.32,.8);[herz(y,.8) for y in(C['d2']+.2,C['d2']+.85,C['d2']+1.5)]
 donner(C['d3']+.02,.8);x=WO('P0','palast');zauber(x-.05,.9);q=C['e1'];knarz(q-.1,q+.8,1.2);[tapp(q+.35+.19*j,.9) for j in range(3)]
@@ -148,4 +148,4 @@ fx=np.stack([L,Rr],1);mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.sta
 assert ms==SR;mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.sqrt((mu**2).mean())*.085
 KG=[(0,.9),(C['b1']-.05,.9),(C['b1'],1.),(C['c1'],1.),(C['c3']-.05,1.),(C['c3'],1.1),(C['d3'],1.),(C['e1'],.7),(C['e2']-.12,.0),(C['e2']-.02,.0),(C['e2'],1.2),(C['g1'],1.),(C['h2'],1.1),(DUR-.5,.8),(DUR-.02,.5)];g=np.interp(t,*zip(*KG))
 vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.72*e)[:,None]
-m=mu*g[:,None]*du+fx*(.30+.70*du)*.85;fo=np.ones(N);k=int(.012*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())
+m=mu*g[:,None]*du+fx*(.30+.70*du)*.85;y=WO('S2','unm');m*=np.interp(t,[y-.6,y-.4,y+.7,y+1.],[1,.45,.45,1])[:,None];fo=np.ones(N);k=int(.012*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())
