@@ -1195,7 +1195,7 @@ details.ins:not([open]) .obild{display:none}
  <div class="filt"><button type="button" id="bj" aria-pressed="false">🔎 Nur Orte mit Jobsuche <small>(__NSUCHT__)</small></button></div>
  <p class="leer" id="bl" hidden>Nichts gefunden 🐚</p>
 """ + aemter + berufe_art.vorrat() + """
- <p class="hint">💼 Du willst auch einen Job auf Muschel-Tal? Tipp bei einem Ort auf <b>🔎 gesucht</b>, dein Bewerbungstext ist dann schon fertig!</p>
+ <p class="hint">💼 Du willst auch einen Job in Muschel-Tal? Tipp bei einem Ort auf <b>🔎 gesucht</b>, dein Bewerbungstext ist dann schon fertig!</p>
 """ + "\n".join(teile) + """
  <a class="cta" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">💬 Jetzt kommentieren</a>
 </main>
