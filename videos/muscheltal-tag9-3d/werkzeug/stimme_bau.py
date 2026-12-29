@@ -6,12 +6,12 @@ from faster_whisper import WhisperModel
 M=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
 O=sys.argv[1];SR=44100;T0={}
 # Zeile: Aufnahme, Lautheit, Pause danach, Anzeigetext
-Z=[('H1',0,.31,.18,'WO sind die ALLE hin?!'),('A1',0,.25,.10,'Valentina? Marina? Eva? Antonia? Aylin? Charlie? Linus? Vika? Liona?'),('A2',0,.26,.20,'Sogar die BESTE PERSON ist weg!'),('A3',1,.23,.30,'Und was ist DAS? Ein GOLDENER Tennisball!'),
+Z=[('H1',0,.31,.18,'WO sind die ALLE hin?!'),('A1',1,.25,.12,'Zehn Hütten, und ALLE leer!'),('B1',0,.25,.18,'Zum Glück gibt es jetzt das VERMISSTEN-BRETT! Hol jemanden zurück, und ihr bekommt BEIDE 30 Muschel-Taler!'),('A2',0,.26,.20,'Sogar die BESTE PERSON ist weg!'),('A3',1,.23,.30,'Und was ist DAS? Ein GOLDENER Tennisball!'),
 ('S1',2,.26,.18,'Señor Smash! Der hat ein MOTIV!'),('S2',1,.24,.25,'Ihn zu besiegen ist fast unmöglich. Aber FÜNF von euch haben es geschafft!'),('V1',2,.23,.75,'Lana! Unser neues Ballmädchen! War ER es?'),('P0',1,.17,1.0,'Der Palast …'),
 ('P1',9,.31,.15,'ÜBERRASCHUNG!!!'),('P2',1,.25,.20,'Ihr bereitet heimlich das PALAST-FEST vor?!'),('F1',2,.25,.12,'Lucia hat entschieden: Samstag, 2. Januar, 19 Uhr! Nur EINE Stunde!'),('F2',1,.24,.30,'Schnapp dir den Fest-Sticker und den Kronen-Karpfen. Den gibt es NUR dann!'),
-('G1',2,.24,.28,'Und das ist für DICH: Code WEIHNACHT26! Auf muscheltal.de deine Muschel-Taler antippen, ganz nach unten, eingeben!'),('E1',0,.24,.25,'Und ihr zehn: Ohne euch wird das kein Fest! Markiert sie!'),('E2',1,.22,.42,'Fall gelöst! Alle zu Hause. Licht aus, gute Na…')]
-TEMPO=dict(H1=1.08,A1=1.24,A2=1.10,A3=1.12,S1=1.10,S2=1.10,V1=1.08,P0=1.0,P1=1.0,P2=1.12,F1=1.06,F2=1.08,G1=1.06,E1=1.08,E2=1.08);HOCH=dict();AB=dict()
-MXZ=dict(A1=7,A3=22,S2=20,V1=24,G1=16,E1=20,E2=18,F1=16)
+('G1',2,.24,.28,'Und das ist für DICH: Code WEIHNACHT26! Auf muscheltal.de deine Muschel-Taler antippen, ganz nach unten, eingeben!'),('Q1',1,.25,.22,'Fragen? Tipp auf mein Gesicht! Und in meinem Chat steckt ein geheimer Erfolg! Mmmh, lecker!'),('E1',1,.26,.28,'Und DEINE Hütte? Folg mir, und morgen früh steht sie da! Dann spiel mit auf muscheltal.de!'),('E2',1,.22,.42,'Fall gelöst! Alle zu Hause. Licht aus, gute Na…')]
+TEMPO=dict(H1=1.08,A1=1.14,B1=1.10,Q1=1.20,A2=1.10,A3=1.12,S1=1.10,S2=1.10,V1=1.08,P0=1.0,P1=1.0,P2=1.12,F1=1.06,F2=1.08,G1=1.06,E1=1.16,E2=1.08);HOCH=dict();AB=dict()
+MXZ=dict(A1=10,B1=9,Q1=14,A3=22,S2=20,V1=24,G1=16,E1=12,E2=18,F1=16)
 MX=13   # längste Atempause innerhalb einer Zeile (1/100 s)
 def eng(x,k=441,MX=13):
     m=len(x)//k;e=np.sqrt((x[:m*k].reshape(m,k)**2).mean(1));st=e<np.percentile(e,95)*.05;on=np.where(~st)[0];a,b=max(0,on[0]-2),min(m,on[-1]+6);y=[];i=a

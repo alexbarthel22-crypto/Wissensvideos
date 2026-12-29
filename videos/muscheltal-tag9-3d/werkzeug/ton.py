@@ -99,7 +99,7 @@ def trommel(p,q,g=1.):
     while x<q:raschel(x,.10,1.1*g);tapp(x+.03,.35*g);x+=.13
 w1=lambda l,k:[x['start'] for z in T['lines'] if z['id']==l for x in z['words']][k]
 ENDE=lambda l:[x['end'] for z in T['lines'] if z['id']==l for x in z['words']][-1]
-for q in('b1','b2','c1','c3','d1','d2','d3','f1','f2','g2','h1','h2'):zisch(C[q],.85)
+for q in('b1','k1','b2','q1','c1','c3','d1','d2','d3','f1','f2','g2','h1','h2'):zisch(C[q],.85)
 def rumpel(p,q,g=1.):   # Kugeln prasseln in der Glaskugel
     x=p
     while x<q:tapp(x,.55*g*rg.uniform(.6,1.2));plopp(x+.02,rg.uniform(600,1150),.22*g);x+=.052
@@ -115,8 +115,11 @@ def regen(p,q,g=1.):put(ein(rausch(q-p,1200,9000),.2,.3)*.05*g,p)
 # Hook: Lichter aus, zack zack zack
 for j,x in enumerate((.02,.13,.24,.35,.46)):[(schlag(x+d,.55+.08*j),put(glocke(50-3*j,.22),x+d,.9)) for d in(0,.045)]
 aus(.48);TA=WO('H1','wo');bumm(TA-.02,1.4);wumms(TA-.02,1.3);feder(.14,.9);bumm(WO('H1','alle')-.02,1.5);schlag(WO('H1','alle')-.02,.8);bumm(WO('H1','hin'),1.2);[grille(x,1.) for x in(2.72,2.95)];put(anstieg(.6),C['b1']-.55,1.2)
-for q,w in enumerate('valentina marina eva antonia aylin charlie linus vika liona'.split()):x=WO('A1',w)-.03;tuer(x,1.1,-.5 if q%2==0 else .5);pling(x+.05,.55)
-[tapp(x,.8) for x in np.arange(C['b1']+.1,C['b2'],.115)];x=WO('A2','beste')-.03;knarz(x-.42,x-.02,.9);haus(x+.15,.9);pling(x+.12,.8);[grille(C['b2']+1.75+y,1.) for y in(0,.16)]
+for q in range(10):x=WO('A1','zehn')+.04+.135*q if q<9 else WO('A1','leer')-.02;tuer(x,.85 if q<9 else 1.4,-.5 if q%2==0 else .5);pling(x+.05,.40)
+[tapp(x,.8) for x in np.arange(C['b1']+.1,C['k1'],.115)]
+# Vermissten-Brett: Zettel klatschen an, zwei Taler
+q=C['k1'];[(tapp(q+.23+.085*j,1.3),raschel(q+.12+.085*j,.10,.8)) for j in range(10)];[tapp(q+.05+.12*j,.5) for j in range(6)];gong(WO('B1','vermi')-.03,64,.9);zisch(WO('B1','vermi')+.1,1.);x=WO('B1','beide')-.04;[(pling(x+.16*j,1.3),muenzen(x+.16*j,8,.35,1.)) for j in(0,1)];zauber(x+.2,.9)
+x=WO('A2','beste')-.03;knarz(x-.42,x-.02,.9);haus(x+.15,.9);pling(x+.12,.8);[grille(C['b2']+1.75+y,1.) for y in(0,.16)]
 q=C['b3'];TG=WO('A3','ein')-.02;k=int(.9*SR);put(lp(rg.normal(0,1,k),420)*np.linspace(1,.2,k)*.9,q);[tapp(q+.02+.13*j,.5*(.85**j)) for j in range(6)];[raschel(q+x,.12,.8) for x in(.62,.85,1.1)];zauber(TG,1.5);pling(WO('A3','golden'),1.1);put(chor(62,1.6),TG,.8)
 # Gewitter und Señor Smash
 q=C['c1'];regen(q,C['c3']-.05,1.);[donner(x,1.15) for x in(q+.02,WO('S1','smash')-.06,WO('S1','motiv')-.03)];put(chor(45,3.),q,1.2);put(glocke(100,.6),WO('S1','smash')+.06,.9)
@@ -135,7 +138,10 @@ gong(WO('F1','eine')-.04,69,1.1);q=C['f2'];wellen(q,C['g1'],.12);x=WO('F2','fest
 q=C['g1'];fall(q+.02,.40,1.1);wumms(q+.42,1.6);feder(q+.44,1.);x=WO('G1','dich')-.05;plopp(x,300,1.4);zauber(x,1.5);explosion(x,.25);x=WO('G1','weihnacht')-.10;[put(glocke(79+2*j,.5),x+.028*j+.05,.75) for j in range(11)];jubel(x+.35,.8)
 for y in(WO('G1','antippen')+.14,WO('G1','eingeben')-.03,WO('G1','eingeben')+.57):tapp(y,1.4);plopp(y,620,1.2)
 pling(WO('G1','muscheltal'),1.2);zisch(WO('G1','ganz')+.15,1.2);[tapp(WO('G1','eingeben')+.05+.035*j,.6) for j in range(10)];muenzen(WO('G1','eingeben')+.60,22,.6,1.);zauber(WO('G1','eingeben')+.60,1.)
-x=WO('E1','markiert')-.05;jubel(x,1.1);[klatsch(x+.09*j,.7) for j in range(int((C['h2']-x)/.09))];pling(x+.1,1.3)
+# Cappy-Chat und Melone
+x=WO('Q1','gesicht')+.12;tapp(x+.03,1.6);plopp(x+.08,560,1.5);pling(x+.16,1.1);x=WO('Q1','geheimer')-.04;zauber(x,1.4);plopp(x,380,1.5);put(chor(66,1.3),x,.8);x=WO('Q1','mmmh')-.02;zisch(x+.05,1.);[knusper(WO('Q1','lecker')-.02+.17*j,1.5) for j in range(4)]
+# Deine Hütte plumpst herunter
+x=WO('E1','folg')-.04;pling(x,1.4);plopp(x,640,1.4);x=WO('E1','steht')-.04;fall(x-.55,.53,1.3);haus(x,1.5);bumm(x,.9);x=WO('E1','da')-.02;knarz(x-.02,x+.35,.6);jubel(x,1.1);[klatsch(x+.1*j,.55) for j in range(14)];pling(WO('E1','muscheltal'),1.2)
 q=C['h2'];[pling(q+.30+.07*j,.40) for j in range(10)];[grille(x,.8) for x in(q+1.7,q+2.1,q+2.6,q+3.1)]
 
 fx=np.stack([L,Rr],1);mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.stack([mu,mu],1)

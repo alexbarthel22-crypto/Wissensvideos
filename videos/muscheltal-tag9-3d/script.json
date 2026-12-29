@@ -28,7 +28,11 @@
     },
     {
      "id": "A1",
-     "text": "Valentina? Marina? Eva? Antonia? Aylin? Charlie? Linus? Vika? Liona?"
+     "text": "Zehn Hütten, und ALLE leer!"
+    },
+    {
+     "id": "B1",
+     "text": "Zum Glück gibt es jetzt das VERMISSTEN-BRETT! Hol jemanden zurück, und ihr bekommt BEIDE 30 Muschel-Taler!"
     },
     {
      "id": "A2",
@@ -52,7 +56,7 @@
     },
     {
      "id": "P0",
-     "text": "Der Palast"
+     "text": "Der Palast …"
     },
     {
      "id": "P1",
@@ -75,8 +79,12 @@
      "text": "Und das ist für DICH: Code WEIHNACHT26! Auf muscheltal.de deine Muschel-Taler antippen, ganz nach unten, eingeben!"
     },
     {
+     "id": "Q1",
+     "text": "Fragen? Tipp auf mein Gesicht! Und in meinem Chat steckt ein geheimer Erfolg! Mmmh, lecker!"
+    },
+    {
      "id": "E1",
-     "text": "Und ihr zehn: Ohne euch wird das kein Fest! Markiert sie!"
+     "text": "Und DEINE Hütte? Folg mir, und morgen früh steht sie da! Dann spiel mit auf muscheltal.de!"
     },
     {
      "id": "E2",
