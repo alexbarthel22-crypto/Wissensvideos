@@ -426,6 +426,8 @@ def einzugszeiten(rows, insel):
         n = r["name"].lower().lstrip("@")
         if n in umb and n not in E:
             continue  # nur umbenannt, nicht neu
+        if online and n not in online and _iso(r.get("datum")) < (dt.date.today() - dt.timedelta(days=30)).isoformat():
+            continue  # Rückkehrer mit altem Einzugsdatum (29.12.): kein „NEU“-Schild
         if online and n not in online:
             neu[n] = jetzt
         elif n in E:
