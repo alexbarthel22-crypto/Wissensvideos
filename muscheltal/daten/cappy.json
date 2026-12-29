@@ -8910,15 +8910,7 @@
 "wie komme ich zurück auf die insel",
 "was macht der knopf erkunden",
 "wie komme ich aus dem menü raus",
-"wie komme ich wieder auf die inselWas sind die Wunsch-Laternen?=wie oft kann ich eine laterne steigen lassen",
-"bis wann geht das neujahrs event",
-"bis wann gehen die wunsch laternen",
-"wo ist der laternen bogen",
-"wo ist der laternenbogen",
-"wo sind die laternen",
-"wo kann ich mir was wünschen",
-"wie viele wünsche habe ich",
-"kann ich mir jeden tag was wünschen"
+"wie komme ich wieder auf die insel"
 ]
 },
 {
@@ -12026,6 +12018,17 @@
 "a": "Damit schickst du deinen Wunsch für 2027 in den Himmel! 🏮 Geh zum Laternen-Bogen am Nordstrand der Haupt-Insel, schreib deinen Wunsch auf und schau zu, wie er losfliegt. Das geht jeden Tag einmal, bis Samstag, 2. Januar, 12 Uhr.",
 "z": [
 "nav:laterne"
+],
+"s": [
+"wie oft kann ich eine laterne steigen lassen",
+"bis wann geht das neujahrs event",
+"bis wann gehen die wunsch laternen",
+"wo ist der laternen bogen",
+"wo ist der laternenbogen",
+"wo sind die laternen",
+"wo kann ich mir was wünschen",
+"wie viele wünsche habe ich",
+"kann ich mir jeden tag was wünschen"
 ]
 },
 {
