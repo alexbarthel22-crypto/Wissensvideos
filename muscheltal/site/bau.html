@@ -22,6 +22,7 @@ main{max-width:560px;margin:0 auto;padding:6px 16px 4px}
 .cta{display:block;text-align:center;margin:18px auto 0;max-width:360px;background:var(--hib);color:#fff;text-decoration:none;font-weight:900;font-size:18px;border:3px solid var(--ink);border-radius:16px;padding:12px;box-shadow:3px 3px 0 var(--ink)}
 main{max-width:720px}
 .hint{background:#fff;border:3px dashed var(--ink);border-radius:18px;padding:14px;margin:4px 0 18px;font-weight:800;text-align:center}
+#projekte,.bp{scroll-margin-top:14px}
 .bp{display:block;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none}
 .kopf{display:flex;align-items:center;gap:12px}
 .em{font-size:34px;line-height:1}
@@ -68,9 +69,9 @@ z.onclick=e=>{if(!von&&!karte)return;e.preventDefault();S('mt-zu',von?(karte?'me
 /* 🏝️: zurück bis zur noch geladenen Karte, sonst neu öffnen */l.querySelector('.obi').onclick=e=>{try{const v=JSON.parse(sessionStorage.getItem('mt-von')||'null'),c=window.navigation&&navigation.currentEntry;if(v&&v.i>=0&&c&&v.i<c.index&&new URL(navigation.entries()[v.i].url).pathname==='/'){e.preventDefault();S('mt-zu','insel');history.go(v.i-c.index);}}catch(x){}};
 })();</script>
 <main>
-<p class="shint">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p><div class="bp" data-preis="1650" data-z="1_2_-3"><div class="kopf"><span class="em">🛋️</span><div><b>Möbel &amp; Möwen</b><small>auf Kokos-Küste</small></div></div>
+<p class="shint" id="projekte">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p><div class="bp" id="moebel-moewen" data-preis="1650" data-z="1_2_-3"><div class="kopf"><span class="em">🛋️</span><div><b>Möbel &amp; Möwen</b><small>auf Kokos-Küste</small></div></div>
 <div class="bar"><i style="width:41%"></i></div><div class="zl"><span class="ist">680 von 1.650 🐚</span><span class="noch">noch 970 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden=1_2_-3">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort=M%C3%B6bel%20%26%20M%C3%B6wen">📍 Auf der Karte ansehen →</a></div></div>
-<div class="bp" data-preis="2000" data-z="0_2_-1"><div class="kopf"><span class="em">🏛️</span><div><b>Insel-Museum</b><small>auf der Haupt-Insel</small></div></div>
+<div class="bp" id="insel-museum" data-preis="2000" data-z="0_2_-1"><div class="kopf"><span class="em">🏛️</span><div><b>Insel-Museum</b><small>auf der Haupt-Insel</small></div></div>
 <div class="bar"><i style="width:0%"></i></div><div class="zl"><span class="ist">0 von 2.000 🐚</span><span class="noch">noch 2.000 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden=0_2_-1">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort=Insel-Museum">📍 Auf der Karte ansehen →</a></div></div>
  <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>

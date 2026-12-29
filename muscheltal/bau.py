@@ -689,7 +689,7 @@ NEWS_LINKS = [
     (r"Login-Bonus", "🔥 Zum Login-Bonus", "./?aktion=bonus"),
     (r"Angel-Rangliste", "🏆 Zur Rangliste", "./index.html#rangliste"),
     (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
-    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Bauprojekte", "bau.html"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
+    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Zum Bauprojekt", "bau.html#insel-museum"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
 ] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Palm Court", "Palm Court"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
     (r"Café Miau", "Café Miau"), (r"Golden Pearl", "Golden Pearl"), (r"KOK\(O\)S", "KOK(O)S"), (r"Sandburg(en-Platz)?\b(?!-)", "Sandburg"), (r"Sunken Pearl", "Sunken Pearl"), (r"Weltenbaum", "Weltenbaum"), (r"Angelst|angeln|Angelstelle", "Angelsteg"), (r"Freiluftkino", "Freiluftkino"), (r"Game Lagoon", "Game Lagoon"),
     (r"Kiosk", "Kiosk Kunterbunt"), (r"Boba", "Boba Beach"), (r"Strandbar", "Strandbar"), (r"Porto Pizza", "Porto Pizza"), (r"Tierheim (Pfotenkuss|zuerst)", "Tierheim Pfotenkuss"), (r"CocoCare", "CocoCare"), (r"Werkstatt", "Werkstatt"), (r"Bäckerei", "Bäckerei"), (r"Coco Bay", "Coco Bay"),
@@ -783,11 +783,12 @@ def bauprojekte(sauber, insel, out):
         pr = min(100, round(ist * 100 / b["preis"]))
         ort = "am Steg der Haupt-Insel" if b.get("ort") == "steg" else (lambda n: "auf der " + n if n.startswith("Haupt") else "auf " + n)(insel["inseln"][int(b["key"].split(":")[0])]["name"] if b.get("key") else "Haupt-Insel")
         zk = re.sub(r"[^0-9a-zA-Z_-]", "", str(b.get("key") or b["name"]).replace(":", "_", 1).replace(",", "_", 1))  # wie zielKey() in vorlage.html
-        teile.append(f'''<div class="bp" data-preis="{b["preis"]}" data-z="{zk}"><div class="kopf"><span class="em">{H.escape(b.get("emoji", "🏗️"))}</span><div><b>{H.escape(b["name"])}</b><small>{H.escape(ort)}</small></div></div>
+        teile.append(f'''<div class="bp" id="{re.sub(r"[^a-z]+", "-", b["name"].lower().replace("ö","oe").replace("ü","ue").replace("ä","ae")).strip("-")}" data-preis="{b["preis"]}" data-z="{zk}"><div class="kopf"><span class="em">{H.escape(b.get("emoji", "🏗️"))}</span><div><b>{H.escape(b["name"])}</b><small>{H.escape(ort)}</small></div></div>
 <div class="bar"><i style="width:{pr}%"></i></div><div class="zl"><span class="ist">{tz(ist)} von {tz(b["preis"])} 🐚</span><span class="noch">noch {tz(b["preis"] - ist)} 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden={zk}">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort={quote(b["name"])}">📍 Auf der Karte ansehen →</a></div></div>''')
     leer = '<p class="hint">Gerade wird nichts gebaut. Neue Projekte kommen bald!</p>' if not teile else ""
     seite = head + "\n" + keep + """
 .hint{background:#fff;border:3px dashed var(--ink);border-radius:18px;padding:14px;margin:4px 0 18px;font-weight:800;text-align:center}
+#projekte,.bp{scroll-margin-top:14px}
 .bp{display:block;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none}
 .kopf{display:flex;align-items:center;gap:12px}
 .em{font-size:34px;line-height:1}
@@ -809,7 +810,7 @@ def bauprojekte(sauber, insel, out):
 <header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird. Die Inselkasse füllt sich durch Spenden und 1 Muschel-Taler von jeder Fährfahrt – sie bezahlt zuerst das oberste Projekt, dann das nächste. Mit einer Spende entscheidest du selbst, welches Projekt deine Muschel-Taler bekommt.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
-""" + ('<p class="shint">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
+""" + ('<p class="shint" id="projekte">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
  <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
@@ -1227,6 +1228,8 @@ const BEW=(()=>{const K='mt-bew',esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<'
  const f=()=>{const q=i.value.trim().toLowerCase().replace(/^@/,''),bj=document.getElementById('bj'),nur=!!(bj&&bj.classList.contains('on'));x.hidden=!q;let n=0;
   document.querySelectorAll('section').forEach(s=>{const ortTreffer=!q||s.dataset.ort.includes(q);let k=0;s.querySelectorAll('.p').forEach(p=>{const ok=ortTreffer||p.dataset.s.includes(q);p.hidden=!ok;if(ok)k++;});s.querySelectorAll('.sps').forEach(e=>{const h=!!q&&!ortTreffer;e.hidden=h;if(!h)k++;if(h&&e.nextElementSibling)e.nextElementSibling.hidden=true;});if(nur&&!s.querySelector('.sps')){s.hidden=true;return;}s.hidden=!k;n+=k;});document.querySelectorAll('details.ins').forEach(g=>{const k=[...g.querySelectorAll('section')].some(x=>!x.hidden);g.hidden=!k;if(q||nur)g.open=k;});l.hidden=n>0;};
  document.addEventListener('click',e=>{const t=e.target.closest('.sps');if(t){const h=t.nextElementSibling;if(h){h.hidden=!h.hidden;if(!h.hidden)BEW.auf(h);}}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sps')){e.preventDefault();e.target.click();}});i.addEventListener('input',f);{const bj=document.getElementById('bj');if(bj)bj.onclick=()=>{const on=bj.classList.toggle('on');bj.setAttribute('aria-pressed',on?'true':'false');f();};}x.onclick=()=>{i.value='';f();i.focus();};
+ /* 29.12. (Alex): Links landen direkt an der passenden Stelle: ?frei=1 = nur Orte mit Jobsuche, ?bereich=amt = Ämter aufgeklappt. mt-qseite: Tagesaufgabe „Beruf entdecken“ */
+ {const P=new URLSearchParams(location.search),hin=(e,b)=>{if(!e)return;const z=()=>scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-84));z();addEventListener('load',z);};if(P.get('frei')){const bj=document.getElementById('bj');if(bj){bj.click();hin(bj);}}if(P.get('bereich')==='amt'){const a=document.querySelector('.aemter');if(a){const d=a.querySelector('details');if(d)d.open=true;hin(a);}}try{localStorage.setItem('mt-qseite',JSON.stringify({t:new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'}),jobs:1}));}catch(e){}}
  {const j=(new URLSearchParams(location.search).get('job')||'').toLowerCase(),s=j&&[...document.querySelectorAll('section')].find(s=>s.dataset.ort===j);if(s){const g=s.closest('details.ins');if(g)g.open=true;const e=s.querySelector('.sps');/* nicht von selbst aufklappen: erst das Antippen darf den Text kopieren (Browser-Regel) */(e||s).classList.add('jobda');const z=()=>(e||s).scrollIntoView({block:'center'});z();addEventListener('load',z);}}})();</script>
 </body>
 </html>

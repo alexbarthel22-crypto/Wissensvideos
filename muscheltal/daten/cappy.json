@@ -367,7 +367,7 @@
 "k": "taler verschwunden weniger abgezogen verloren kontoauszug wofür ausgegeben hin",
 "a": "Guck in „Meine Muschel-Taler“, da steht jede Buchung. Meistens war es der Shop. 👀",
 "z": [
-"konto"
+"verlauf"
 ],
 "s": [
 "ich hab weniger taler als gestern",
@@ -411,7 +411,7 @@
 "k": "kauf angekommen fehlt bezahlt problem zahlung geld bekommen nichts",
 "a": "Kurz warten und die Seite neu laden. Immer noch nichts? Schreib @muscheltal auf TikTok.",
 "z": [
-"konto"
+"verlauf"
 ]
 },
 {
@@ -650,7 +650,7 @@
 "k": "fischalbum fisch album gefangen sammlung",
 "a": "In deinem Fisch-Album bei „Meine Muschel-Taler“. Tipp einen Fang an, dann bekommst du auch Hinweise zu denen, die dir noch fehlen! 🎣",
 "z": [
-"konto"
+"fische"
 ],
 "s": [
 "was mache ich mit den fischen",
@@ -662,7 +662,7 @@
 "k": "fische essen verkaufen kochen grillen",
 "a": "Nee, die sind fürs Album. Bitte nicht dem Otter erzählen.",
 "z": [
-"konto"
+"fische"
 ]
 },
 {
@@ -1328,7 +1328,7 @@
 "k": "sticker album sammeln stickeralbum aufkleber",
 "a": "Orte und Events besuchen, der Sticker kommt von selbst. Im Album siehst du, was fehlt.",
 "z": [
-"konto"
+"sticker"
 ],
 "s": [
 "wie bekomme ich das sticker album voll",
@@ -1340,7 +1340,7 @@
 "k": "sticker kommt bekomme keinen fehlt gelände",
 "a": "Lauf am besten direkt auf das Gelände, nur dran vorbei reicht leider nicht. Klappt es dann immer noch nicht, lade die Seite einmal neu. 🧩",
 "z": [
-"konto"
+"sticker"
 ],
 "s": [
 "mein sticker ist weg"
@@ -1518,7 +1518,7 @@
 "k": "natur naturevents delfine wale schildkröten otter papagei möwe drachen picknick ballon glühwürmchen sehe tiere",
 "a": "Alle paar Minuten passiert irgendwo was, z. B. ein frecher Papagei. Im Navi unter „Gerade los“.",
 "z": [
-"jetzt"
+"natur"
 ]
 },
 {
@@ -1628,7 +1628,7 @@
 "k": "job jobs arbeit arbeiten beruf bewerben stelle gesucht mitarbeiter schild",
 "a": "Freie Stellen stehen auf der Berufe-Seite. Tipp dort auf „gesucht“, dein Bewerbungstext wird gleich kopiert. Dann „Jetzt bewerben“ und bei @muscheltal einfügen. 💌 Die erste Bewerbung bringt dir den Erfolg „Traumjob gesucht“ und 5 Taler.",
 "z": [
-"berufe"
+"jobs"
 ],
 "s": [
 "wie bekomme ich einen job in der dönerbude",
@@ -1671,7 +1671,7 @@
 "k": "bürgermeister bürgermeisterin wahl gewählt amt auslosung los lostopf",
 "a": "Das entscheidet das Los! 🎖️ Mit im Lostopf bist du, wenn du in den letzten 7 Tagen mindestens einmal eingeloggt warst.",
 "z": [
-"berufe"
+"amt"
 ],
 "s": [
 "kann ich mich als bürgermeister bewerben",
@@ -1713,7 +1713,7 @@
 "k": "geheimcode code video einlösen geheimwort eingeben",
 "a": "Bei „Meine Muschel-Taler“ ganz unten ist ein Feld dafür. Code eintippen, auf „Einlösen“ tippen, und schon sind die Taler da! 🐚",
 "z": [
-"konto"
+"code"
 ]
 },
 {
@@ -1738,7 +1738,7 @@
 "k": "feuerwerk silvester raketen wann party böller neujahr",
 "a": "Ja, das gibts! 🎆 Vom 30. Dezember, 18 Uhr, bis 1. Januar, 22 Uhr steigen auf allen Inseln etwa jede Minute Muschel-Raketen auf. Die Hütten sind dann auch für die Party geschmückt.",
 "z": [
-"event"
+"woche"
 ]
 },
 {
@@ -1768,7 +1768,7 @@
 "k": "code ungültig abgelaufen falsch klappt schon benutzt",
 "a": "Schau nochmal, ob du dich vertippt hast. Vielleicht ist der Code auch abgelaufen oder du hast ihn schon benutzt. Pro Tag hast du 10 Versuche. 🍀",
 "z": [
-"konto"
+"code"
 ]
 },
 {
@@ -2279,7 +2279,7 @@
 "k": "viele sticker gibt anzahl insgesamt alle",
 "a": "In deinem Sticker-Album siehst du genau, wie viele es gibt und welche dir noch fehlen. Dort steht auch, auf welcher Insel du suchen musst! 🧩",
 "z": [
-"konto"
+"sticker"
 ],
 "s": [
 "wie viele sticker fehlen"
@@ -2372,7 +2372,7 @@
 "k": "sehen andere fragen liest mit gespeichert gespräch",
 "a": "Nein, andere Spieler sehen sie nie. 🤝 Nur wenn ich nicht weiterhelfen kann oder du einen Fehler meldest, geht die Frage ohne deinen Namen ans Team, damit ich dazulerne.",
 "z": [
-"datenschutz"
+"dscappy"
 ],
 "s": [
 "speichert ihr meine nachrichten",
@@ -2638,8 +2638,7 @@
 "k": "herzenstier eigenes haustier gekauft erfolg",
 "a": "Hol dir im Tierheim dein eigenes Haustier, gezeichnet nach deinen Fotos. Dafür gibt es 10 Taler.",
 "z": [
-"nav:tierheim",
-"erf"
+"erf:HERZTIER"
 ]
 },
 {
@@ -2782,7 +2781,7 @@
 "k": "codes taler gratis free kostenlos gutscheincode",
 "a": "Ja, in den Videos von @muscheltal versteckt. Einlösen bei „Meine Muschel-Taler“ ganz unten.",
 "z": [
-"konto"
+"code"
 ]
 },
 {
@@ -2790,7 +2789,7 @@
 "k": "beste fisch seltenste grösste wertvollste",
 "a": "Der, den du noch nicht hast! 🎣 In deinem Fisch-Album siehst du, welche dir noch fehlen. Besonders selten sind die mythischen.",
 "z": [
-"konto"
+"fische"
 ]
 },
 {
@@ -3500,7 +3499,7 @@
 "k": "welche jobs frei offen stellen gesucht gerade",
 "a": "Die aktuellen freien Stellen stehen immer auf der Berufe-Seite. Ich hab leider schon einen.",
 "z": [
-"berufe"
+"jobs"
 ]
 },
 {
@@ -3790,7 +3789,7 @@
 "k": "viele fische arten album fischarten",
 "a": "60 Fänge gibt es! Dein Fisch-Album zeigt dir jede Lücke. Tipp dort auf ein Fragezeichen, dann verrät es dir, wo und wann es beißt. 🎣",
 "z": [
-"konto"
+"fische"
 ]
 },
 {
@@ -4180,7 +4179,7 @@
 "k": "nächstes event wann heute abend heute",
 "a": "Guck im Navi unter „Gerade los“ oder frag mich „Welche Events gibt es?“. Dann hast du den ganzen Wochenplan.",
 "z": [
-"jetzt"
+"natur"
 ]
 },
 {
@@ -4188,7 +4187,7 @@
 "k": "palast fest feier wann palastfest",
 "a": "Die große Sause am Palast! 🎉 {PF} Den Termin bestimmt die Palast-Leitung.",
 "z": [
-"event"
+"fest"
 ]
 },
 {
@@ -4251,7 +4250,7 @@
 "k": "möbel möwen möbelhaus sofa einrichten",
 "a": "Ein Möbelhaus, das gerade gebaut wird. Den Stand siehst du auf der Bau-Seite. 🛋️",
 "z": [
-"bau"
+"moebel"
 ]
 },
 {
@@ -4259,7 +4258,7 @@
 "k": "museum insel bau ausstellung",
 "a": "Ein Bauprojekt auf der Haupt-Insel. Hilf mit Talern, dann wirds schneller fertig. 🏛️",
 "z": [
-"bau"
+"museum"
 ]
 },
 {
@@ -4311,7 +4310,7 @@
 "k": "sticker album sammeln heft",
 "a": "Da kleben alle Orte und Events, bei denen du warst. Fast wie Fußball-Bilder, nur besser. 📒",
 "z": [
-"konto"
+"sticker"
 ]
 },
 {
@@ -4496,8 +4495,7 @@
 "k": "mail email kontakt adresse schreiben",
 "a": "Muscheltal@gmail.com. Oder auf TikTok an @muscheltal. 📬",
 "z": [
-"tt",
-"impressum"
+"kontakt"
 ]
 },
 {
@@ -5333,7 +5331,7 @@
 "k": "fische nachts nacht abends dunkel",
 "a": "Nachts beißen Fische, die tagsüber schlafen. Tipp im Fisch-Album auf ein Fragezeichen, dann siehst du, wo und wann es beißt. 🌙",
 "z": [
-"konto"
+"fische"
 ],
 "s": [
 "welche fische gibt es bei nacht"
@@ -5355,7 +5353,7 @@
 "k": "sticker schwersten schwer selten",
 "a": "Die Event-Sticker, weil du da pünktlich sein musst. Der Wochenplan hilft dir dabei! 📒",
 "z": [
-"konto"
+"sticker"
 ]
 },
 {
@@ -5514,7 +5512,7 @@
 "k": "leuchtfeuer erfolg unterstützen freiwillig",
 "a": "Ein Ehren-Erfolg für alle, die Muschel-Tal freiwillig unterstützen. Kein Muss, nur ein dickes Danke! 🤍",
 "z": [
-"erf"
+"erf:LEUCHTFEUER"
 ]
 },
 {
@@ -5522,7 +5520,7 @@
 "k": "palast leitung palastleitung amt schloss",
 "a": "Das Los entscheidet! 🏰 Die Palast-Leitung wird in einem Video von @muscheltal ausgelost. Wer gerade im Amt ist und wie lange noch, steht ganz oben auf der Berufe-Seite.",
 "z": [
-"berufe"
+"amt"
 ]
 },
 {
@@ -5530,7 +5528,7 @@
 "k": "bürgermeister bürgermeisterin aufgabe macht amt",
 "a": "Der Bürgermeister oder die Bürgermeisterin vertritt eine Woche lang die Insel und darf Ideen einbringen. 🎖️",
 "z": [
-"berufe"
+"amt"
 ],
 "s": [
 "was kann der bürgermeister",
@@ -5550,7 +5548,7 @@
 "k": "gesetze gesetz regeln gelten",
 "a": "Die Regeln stehen auf der Regel-Seite. Das Wichtigste: nett sein! 🤍",
 "z": [
-"regeln"
+"gesetze"
 ]
 },
 {
@@ -6623,7 +6621,7 @@
 "k": "raketenstart rakete rangliste plätze klettern aufsteigen",
 "a": "Klettere an einem Tag 5 Plätze in der Erfolge-Rangliste hoch! 🚀\nHol dir dafür am besten mehrere Erfolge am selben Tag. Es zählt ab dem Tag nach deinem ersten Erfolg.",
 "z": [
-"erf"
+"erf:RAKETE"
 ],
 "s": [
 "wie bekomme ich raketenstart",
@@ -6637,7 +6635,7 @@
 "k": "kleingeldjäger kleingeld schwebende taler sammeln",
 "a": "Sammle insgesamt 25 schwebende Taler! 🪙\nEinfach beim Erkunden hinlaufen. Bis zu 20 schaffst du am Tag, also klappt es schon am zweiten.",
 "z": [
-"erf"
+"erf:KLEINGELD"
 ],
 "s": [
 "wie bekomme ich kleingeldjäger",
@@ -7854,7 +7852,7 @@
 "k": "rekord größter fisch groß album goldener",
 "a": "In deinem Fisch-Album siehst du, was du schon gefangen hast. Schnapp dir alle Arten! 📖",
 "z": [
-"konto"
+"fische"
 ],
 "s": [
 "gibt es einen angel rekord",
@@ -7934,7 +7932,7 @@
 "k": "palastleitung leitet palast chef schloss",
 "a": "Auf der Berufe-Seite siehst du, wer den Palast gerade leitet. 👑",
 "z": [
-"berufe"
+"amt"
 ],
 "s": [
 "wer ist die palastleitung",
@@ -8041,9 +8039,25 @@
 ]
 },
 {
+"f": "Welches Natur-Event kommt als Nächstes?",
+"k": "nächstes natur event wann kommt wal delfine schildkröte uhrzeit natur",
+"a": "Das steht bei den Events unter „Natur & Wetter“: was gerade läuft, was als Nächstes kommt, um wie viel Uhr und wo. 🌿 Lauf rechtzeitig hin und mach mit!",
+"z": [
+"natur"
+]
+},
+{
+"f": "Wo kann ich heute noch angeln?",
+"k": "wo angeln heute noch angelstelle frei wieder jetzt",
+"a": "In deinem Fisch-Album siehst du ganz oben alle Angelstellen und ab wann dort wieder etwas anbeißt. 🎣 Tipp auf eine, dann führt dich die Linie hin.",
+"z": [
+"angel"
+]
+},
+{
 "f": "Welche Aufgaben gibt es?",
 "k": "welche aufgaben arten aufgabentypen möglich neue abwechslung",
-"a": "Ganz verschiedene! 📋 Läden besuchen, anklopfen, ein Herz verschenken, Taler oder Gebäck verschenken, 3 Bewohner treffen, für ein Bauprojekt spenden, eine Flaschenpost-Frage beantworten und mehr. Keine davon kommt innerhalb von 3 Tagen noch mal.",
+"a": "Ganz verschiedene! 📋 Läden besuchen, anklopfen, ein Herz verschenken, Taler oder Gebäck verschenken, 3 Bewohner treffen, für ein Bauprojekt spenden, zwei Ideen-Tafeln lesen, eine Flaschenpost-Frage beantworten und mehr. Keine davon kommt innerhalb von 3 Tagen noch mal.",
 "z": [
 "aufg"
 ]
@@ -8333,7 +8347,7 @@
 "k": "album voll alle sticker komplett fertig vollständig",
 "a": "Dann bist du offiziell eine Sammel-Legende! 📒 Mit neuen Gebäuden kommen auch neue Sticker dazu.",
 "z": [
-"konto"
+"sticker"
 ],
 "s": [
 "was passiert wenn ich alle sticker habe",
@@ -8346,7 +8360,7 @@
 "k": "quiz gewinnen preis belohnung quizabend",
 "a": "Einen eigenen Sticker und den Erfolg „Quizfuchs“. Dienstags 19–20 Uhr auf dem Muschelplatz! 🦊",
 "z": [
-"event"
+"woche"
 ],
 "s": [
 "wie viel gewinnt man beim quiz",
@@ -8636,7 +8650,7 @@
 "k": "ausgegeben buchungen verlauf übersicht konto historie",
 "a": "Bei „Meine Muschel-Taler“ stehen alle Buchungen, sauber nach Tagen. 📊",
 "z": [
-"konto"
+"verlauf"
 ],
 "s": [
 "wo sehe ich meine ausgaben",
@@ -8881,7 +8895,7 @@
 "k": "wo sticker sehe finde album meine",
 "a": "In deinem Sticker-Album! 🧩 Du findest es auf der Startseite unter „Meine Sammlung“. Dort siehst du auch, welche dir noch fehlen.",
 "z": [
-"konto"
+"sticker"
 ],
 "s": [
 "wo sind meine sticker",
@@ -9461,7 +9475,7 @@
 "k": "bürgermeister lange amt dauer woche",
 "a": "Meistens eine Woche, dann ist jemand Neues dran. Wie lange das Amt gerade noch läuft, steht ganz oben auf der Berufe-Seite. 🎖️",
 "z": [
-"berufe"
+"amt"
 ],
 "s": [
 "wie lange ist man bürgermeister",
@@ -9473,8 +9487,7 @@
 "k": "arbeiten will bewerben bewerbung stelle bäckerei meerkauf",
 "a": "Cool! Schau auf die Berufe-Seite, wo gesucht wird. Antippen, „Jetzt bewerben“ und den fertigen Text bei @muscheltal einfügen. 💼",
 "z": [
-"berufe",
-"tt"
+"jobs"
 ],
 "s": [
 "ich will bei der bäckerei arbeiten",
@@ -9913,7 +9926,7 @@
 "k": "vorteile bürgermeister bürgermeisterin amt bringt lohn palast leitung",
 "a": "Einige! 🎖️ Du bekommst an jedem Login-Tag 4 Muschel-Taler extra, stehst vor dem Muschelpalast und darfst etwas für die ganze Insel entscheiden. Die Palast-Leitung bestimmt den Termin vom Palast-Fest.",
 "z": [
-"berufe"
+"amt"
 ]
 },
 {
@@ -9929,7 +9942,7 @@
 "k": "bürgermeister wer wo gerade aktuell amt",
 "a": "Das steht ganz oben auf der Berufe-Seite, zusammen mit der Restzeit im Amt. 🎖️",
 "z": [
-"berufe"
+"amt"
 ],
 "s": [
 "wo ist der bürgermeister",
@@ -10079,8 +10092,7 @@
 "k": "inselbotschafter inselbotschafterin erfolg einladen",
 "a": "Ein Erfolg fürs Einladen! Dein Freund kommt über deinen Link dazu, und schon trägst du ihn. 🏅",
 "z": [
-"einladen",
-"erf"
+"erf:BOTSCHAFTER"
 ],
 "s": [
 "was heißt inselbotschafter",
@@ -10232,7 +10244,7 @@
 "k": "fische verschenken verkaufen essen behalten aquarium",
 "a": "Die schwimmen wieder zurück ins Meer. 🐟 Der Eintrag im Fisch-Album bleibt dir aber für immer!",
 "z": [
-"konto"
+"fische"
 ],
 "s": [
 "kann ich fische verschenken",
@@ -10427,7 +10439,7 @@
 "k": "rückenwind erfolg dankeschön kauf",
 "a": "Ein Dankeschön-Erfolg für den ersten Kauf von Talern mit echtem Geld. Muss keiner haben, spielen geht immer kostenlos! 🤍",
 "z": [
-"erf"
+"erf:RUECKENWIND"
 ],
 "s": [
 "wie bekomme ich rückenwind"
@@ -10803,8 +10815,7 @@
 "k": "gespendet viel ich spende gesamt bau",
 "a": "Bei „Meine Muschel-Taler“ steht jede Spende in deinen Buchungen. Danke dir! 🤍",
 "z": [
-"konto",
-"bau"
+"verlauf"
 ],
 "s": [
 "wieviel hab ich gespendet",

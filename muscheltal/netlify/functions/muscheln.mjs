@@ -1363,7 +1363,7 @@ const antwort = async (req) => {
   if (act === "quests") {
     // 29.12. (Alex): Keine Aufgabe (beide Runden) kommt innerhalb von 3 Tagen noch einmal. Der Browser schickt je Platz eine gemischte Kandidatenliste (kand), der Server nimmt die erste freie.
     // Deshalb werden unerledigte Aufgaben auch nicht mehr auf den nächsten Tag übernommen.
-    const qKey = x => String(x).replace(/^(idee|jobtafel|neu):.*/, "$1").replace(/^angeln_.*/, "angeln");// Tafeln/Neue zählen als dieselbe Aufgabe, auch wenn der Ort wechselt
+    const qKey = x => String(x).replace(/^(idee|jobtafel|neu):.*/, "$1").replace(/^ideen$/, "idee").replace(/^angeln_.*/, "angeln");// Tafeln/Neue zählen als dieselbe Aufgabe, auch wenn der Ort wechselt
     const VT = [gestern(heute)]; VT.push(gestern(VT[0])); VT.push(gestern(VT[1]));
     const zuletzt = await Promise.all(VT.map(async t => new Set((await Promise.all(["q/", "q2/"].map(k => store.get(k + nm + "/" + t)))).flatMap(x => JSON.parse(x || "[]") || []).map(qKey))));
     const listen = L => (Array.isArray(L) ? L : []).slice(0, 3).map(l => (Array.isArray(l) ? l : []).slice(0, 60).map(x => String(x).slice(0, 80)));
