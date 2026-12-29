@@ -8070,7 +8070,7 @@
 {
 "f": "Welche Aufgaben gibt es?",
 "k": "welche aufgaben arten aufgabentypen möglich neue abwechslung",
-"a": "Ganz verschiedene! 📋 Läden besuchen, anklopfen, ein Herz verschenken, Taler oder Gebäck verschenken, 3 Bewohner treffen, für ein Bauprojekt spenden, zwei Ideen-Tafeln lesen, eine Flaschenpost-Frage beantworten und mehr. Keine davon kommt innerhalb von 3 Tagen noch mal.",
+"a": "Ganz verschiedene! 📋 Läden besuchen, anklopfen, ein Herz verschenken, jemandem oder einem neuen Bewohner Taler schenken, Gebäck verschenken, 3 Bewohner treffen, für ein Bauprojekt spenden, zwei Ideen-Tafeln lesen, eine Flaschenpost-Frage beantworten und mehr. Keine davon kommt innerhalb von 3 Tagen noch mal.",
 "z": [
 "aufg"
 ]
@@ -8935,6 +8935,19 @@
 "a": "Nur während des Palast-Fests, am Angelsteg vom Weltenbaum. 👑 Dann ist es etwa jeder fünfte Fang, also heb dir für die Stunde deinen Wurf auf! {PF}",
 "z": [
 "nav:angeln_wb"
+]
+},
+{
+"f": "Wie schenke ich einem neuen Bewohner Taler?",
+"k": "neuen neuer neues bewohner taler schenken neu schild aufgabe wem",
+"a": "Tipp eine Hütte mit NEU-Schild an und wähl unten „Muschel-Taler schenken“. 🎁 Das geht von überall, und 1 Taler reicht schon. Du kannst einmal am Tag etwas verschenken. Ist es deine Tagesaufgabe, zählt nur jemand mit NEU-Schild.",
+"z": [
+"neuhut"
+],
+"s": [
+"wem soll ich taler schenken neuer bewohner",
+"wie schenke ich einem neuen user taler",
+"wo finde ich neue bewohner zum beschenken"
 ]
 },
 {

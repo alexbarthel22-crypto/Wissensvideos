@@ -1369,7 +1369,7 @@ const antwort = async (req) => {
   if (act === "quests") {
     // 29.12. (Alex): Keine Aufgabe (beide Runden) kommt innerhalb von 3 Tagen noch einmal. Der Browser schickt je Platz eine gemischte Kandidatenliste (kand), der Server nimmt die erste freie.
     // Deshalb werden unerledigte Aufgaben auch nicht mehr auf den nächsten Tag übernommen.
-    const qKey = x => String(x).replace(/^(idee|jobtafel|neu):.*/, "$1").replace(/^ideen$/, "idee").replace(/^angeln_.*/, "angeln");// Tafeln/Neue zählen als dieselbe Aufgabe, auch wenn der Ort wechselt
+    const qKey = x => String(x).replace(/^(idee|jobtafel|neu):.*/, "$1").replace(/^schenkneu:.*/, "schenken")/* 29.12. (Alex): nie zwei Aufgaben „Taler schenken“ an einem Tag */.replace(/^ideen$/, "idee").replace(/^angeln_.*/, "angeln");// Tafeln/Neue zählen als dieselbe Aufgabe, auch wenn der Ort wechselt
     const VT = [gestern(heute)]; VT.push(gestern(VT[0])); VT.push(gestern(VT[1]));
     const zuletzt = await Promise.all(VT.map(async t => new Set((await Promise.all(["q/", "q2/"].map(k => store.get(k + nm + "/" + t)))).flatMap(x => JSON.parse(x || "[]") || []).map(qKey))));
     const listen = L => (Array.isArray(L) ? L : []).slice(0, 3).map(l => (Array.isArray(l) ? l : []).slice(0, 60).map(x => String(x).slice(0, 80)));
@@ -1391,7 +1391,7 @@ const antwort = async (req) => {
         q = d.start.slice(0, 3).map(x => String(x).slice(0, 80)); if (!q.includes("gpspiel")) q[1] = "gpspiel";
       } else {
         const zu = await gehtNicht(), hofZu = hl && Date.parse(heute) - Date.parse(hl) < 7 * 864e5;// 🏆 „Wall of Fame ansehen“: höchstens 1× in 7 Tagen
-        const K = listen(Array.isArray(d.kand) ? d.kand : (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => [x])).map(l => l.filter(x => !(x === "hof" && hofZu) && !zu.has(x)));
+        const K = listen(Array.isArray(d.kand) ? d.kand : (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => [x])).map(l => l.filter(x => !(x === "hof" && hofZu) && !zu.has(qKey(x)) && !zu.has(x)));
         q = []; for (const l of K) { const x = waehl(l, K.flat(), q); if (x) q.push(x); }
       }
       if (q.includes("hof")) await store.set(hk, heute);
@@ -1401,7 +1401,7 @@ const antwort = async (req) => {
     const leer = ["bm", "beet", "palast"].filter(k => Array.isArray(d.leer) && d.leer.includes(k));
     if (q.some(x => leer.includes(x))) {
       const fertig = (await buch(store, nm)).filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()));
-      const neu = (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => String(x).slice(0, 80)).concat(listen(d.kand).flat(), "pass", "anleger", "shop_meer").filter(x => !leer.includes(x) && !q.includes(x)).sort((a, b) => kurz(a) - kurz(b));
+      const neu = (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => String(x).slice(0, 80)).concat(listen(d.kand).flat(), "pass", "anleger", "shop_meer").filter(x => !leer.includes(x) && !q.some(y => qKey(y) === qKey(x))).sort((a, b) => kurz(a) - kurz(b));
       q = q.map((x, k) => leer.includes(x) && !fertig.includes(k) && neu.length ? neu.shift() : x);
       await store.set("q/" + nm + "/" + heute, JSON.stringify(q));
     }
@@ -1445,13 +1445,13 @@ const antwort = async (req) => {
         if (r2.some(x => leer.includes(x))) { const f2 = (await buch(store, nm)).filter(e => e.art === "quest2" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()) - q.length); r2 = r2.map((x, k) => leer.includes(x) && !f2.includes(k) ? waehl(K.flat(), [], [...q, ...r2]) || x : x); }
         if (r2.join() !== vor) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2));
       } else {
-        const zu = await gehtNicht(); K.forEach((L, k) => K[k] = L.filter(x => !zu.has(x)));
+        const zu = await gehtNicht(); K.forEach((L, k) => K[k] = L.filter(x => !zu.has(qKey(x)) && !zu.has(x)));
         for (const L of K) { const x = waehl(L, K.flat(), [...q, ...r2]); if (x) r2.push(x); }
         if (r2.length === 3) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2)); else r2 = [];
       }
     }
     // heute schon getan, aber (z. B. Verbindung weg) noch nicht abgehakt → der Browser holt es nach
-    const tat = []; if ([...q, ...r2].some(x => x === "schenken" || x === "laterne")) { const Z = await gehtNicht(); if (Z.has("schenken") && (await buch(store, nm)).some(e => e.art === "schenken" && e.id.startsWith(heute))) tat.push("schenken"); if (await store.get("x/lat/" + heute + "/" + nm)) tat.push("laterne"); }
+    const tat = []; if ([...q, ...r2].some(x => qKey(x) === "schenken" || x === "laterne")) { const Z = await gehtNicht(); if (Z.has("schenken") && (await buch(store, nm)).some(e => e.art === "schenken" && e.id.startsWith(heute))) { tat.push("schenken"); const sn = [...q, ...r2].find(x => x.startsWith("schenkneu:")); if (sn && await store.get("x/schenkneu/" + nm + "/" + heute)) tat.push(sn); } if (await store.get("x/lat/" + heute + "/" + nm)) tat.push("laterne"); }
     return json({ ok: true, quests: q, r2, r2ab, tat });
   }
   if (act === "quest") {
@@ -2017,10 +2017,11 @@ const antwort = async (req) => {
     const an = String(d.an || "").toLowerCase().replace(/^@/, ""), betrag = Math.floor(Number(d.betrag));
     if (!BEWOHNER.has(an) || an === nm) return json({ ok: false, grund: "wer" });
     if (![1, 5, 10].includes(betrag)) return json({ ok: false, grund: "betrag" });
-    const frei = !(await store.get("c/" + an));// 17.12.: auch an noch nicht verknüpfte Bewohner – die Muschel-Taler liegen bereit, bis sie verknüpfen
+    const beiNeu = istNeu(an), frei = !(await store.get("c/" + an));// 17.12.: auch an noch nicht verknüpfte Bewohner – die Muschel-Taler liegen bereit, bis sie verknüpfen
     const st = (await buch(store, nm)).reduce((s, e) => s + e.a, 0);
     if (st < betrag) return json({ ok: false, grund: "wenig" });
     if (!(await setze("schenken", heute, -betrag))) return json({ ok: false, grund: "heute" });
+    if (beiNeu) try { await store.set("x/schenkneu/" + nm + "/" + heute, "1"); } catch (e) {}// für die Aufgabe „neuem Bewohner schenken“, falls das Abhaken nicht ankam
     await store.set("b/" + an + "/geschenk_in/" + heute + "-" + nm + "/" + betrag, String(Date.now()));
     await store.set("x/geschenkt/" + an + "/" + Date.now() + "-" + nm, JSON.stringify({ von: nm, m: betrag }));
     const erfNeu = []; try { if ((await buch(store, nm)).filter(e => e.art === "schenken").length >= 10 && (await erfGib("SPENDABEL"))) erfNeu.push("SPENDABEL"); if (await tausch(store, nm, an, heute)) erfNeu.push("TAUSCH"); if (!frei) await weckMerken(store, nm, an, heute); } catch (e) {}// 14.12.: „Spendabel“ – 10× verschenkt
