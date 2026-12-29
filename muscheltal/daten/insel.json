@@ -143,6 +143,12 @@
     ],
     [
       "29.12.2026",
+      "🎣",
+      "Angel Fieber geschafft!",
+      "Ihr habt zusammen mehr als 333 Fische gefangen. Danke an alle, die mitgeangelt haben! Jeder von euch bekommt 10 Muschel-Taler. Als Nächstes geht es mit den Wunsch-Laternen weiter."
+    ],
+    [
+      "29.12.2026",
       "⏰",
       "Neue Aufgaben ab 12 Uhr",
       "Ab sofort gibt es zweimal am Tag Aufgaben: 3 wie gewohnt ab 0 Uhr und 3 neue ab 12 Uhr mittags. Die neuen bringen je 2 Taler und 2 extra, wenn du alle schaffst. Zusammen sind das bis zu 28 Taler am Tag."
@@ -1523,6 +1529,7 @@
       "ziel": 333,
       "belohnung": 10,
       "start": "2026-12-20T14:59",
+      "schluss": "2026-12-29T20:45",
       "tage": 7,
       "verlaengerung": {
         "tage": 7,

@@ -358,7 +358,13 @@ async function wzZaehlen(store, z, pid) {
 }
 /* ⏰ 24.12.: insel.json → verlaengerung {tage, text}: Ist das Ziel am Ende nicht geschafft, läuft das Event von selbst weiter. Entschieden wird genau einmal je Event (x/wzverl/…: 1 = verlängert, 0 = rechtzeitig geschafft) */
 const VERLC = new Map();
-async function wzVerl(store, z, t) {
+/* 🏁 29.12. (Alex): insel.json → schluss (Berliner Zeit) beendet ein Event vorzeitig, Lohn gibt es dann noch 25 Tage */
+async function wzVerl(store, z, t0) {
+  const t = await wzVerl0(store, z, t0); if (!z.schluss || !t.e) return t;
+  const e = Math.min(t.e, berlinMs(z.schluss)), n = Date.now(); return { ...t, e, status: n < e ? t.status : "vorbei", nachher: n < e + 25 * 864e5 };
+}
+const latZahl = async store => Date.now() < LAT_BIS ? ohneTest(await liste(store, "x/lat/")).length : 0;
+async function wzVerl0(store, z, t) {
   const v = z.verlaengerung, n = Date.now(); if (!v || !t.e || !t.pid || (n < t.e && !v.sofort)) return t;// sofort (26.12.): gilt gleich ab Veröffentlichung, nicht erst am alten Ende
   const k = "x/wzverl/" + t.pid + "-" + z.id; let f = VERLC.get(k);
   if (!f) { f = await store.get(k); if (f === null) { f = (await wzZaehlen(store, z, t.pid)).gesamt < z.ziel ? "1" : "0"; await store.set(k, f); } VERLC.set(k, f); }
@@ -1034,7 +1040,7 @@ const antwort = async (req) => {
   await vorarbeit(store);
   const url = new URL(req.url);
   if (req.method === "GET" && url.searchParams.get("weltenbaum")) return json({ ok: true, ...(await wbInfo(store, null)) });// 🌳
-  if (req.method === "GET" && url.searchParams.get("wochenziele")) { const S = await wzStand(store); return jsonCdn({ ok: true, ziele: wzListe(S) }); }
+  if (req.method === "GET" && url.searchParams.get("wochenziele")) { const S = await wzStand(store); return jsonCdn({ ok: true, ziele: wzListe(S), lat: await latZahl(store) }); }
   if (req.method === "GET" && url.searchParams.get("forschung")) { const F = await forschStand(store, tag()); return jsonCdn({ ok: true, gesamt: F.gesamt, stufen: FORSCH_STUFEN, top: F.top, forscher: F.forscher, max: FORSCH_MAX }); }
   if (req.method === "GET" && url.searchParams.get("duell")) { const id = String(url.searchParams.get("duell")).replace(/[^a-z0-9]/g, "").slice(0, 12); return json(await duellInfo(store, id)); }
   if (req.method === "GET" && url.searchParams.get("spielrang")) { { const [R, T] = await Promise.all([spRang(store, null), spTagStand(store, null), spPreise(store).catch(() => {})]); return json({ ...R, schwer: T }); } }
@@ -1545,6 +1551,17 @@ const antwort = async (req) => {
     if (ich.length) for (const [z, taler, item] of LAT_STUFEN) if (n >= z && await setze("laterne", "s" + z, taler)) { if (item) await store.set("b/" + nm + "/kauf/" + tag() + "-" + item + "/0", String(Date.now())); neu.push(z); }
     return { n, h: ich.some(k => k.split("/")[2] === heute) ? 1 : 0, m: ich.length, an: START < LAT_BIS ? 1 : 0, neu: neu.length ? neu : undefined };
   };
+  // 🏁 Event vorbei: allen, die mitgemacht haben, einmal danken; der Lohn wird von selbst gutgeschrieben (falls noch nicht abgeholt)
+  const wzDank = async () => {
+    if (nm === TST) return;
+    for (const z of WOCHENZIELE || []) if (z.schluss) {
+      const t = await wzVerl(store, z, wzZeit(z)); if (t.status !== "vorbei" || !t.nachher) continue;
+      const [m, da] = await Promise.all([store.get("x/wz/" + t.pid + "/" + z.id + "/" + nm), store.get("x/wzdank/" + nm)]); if (!(Number(m) > 0) || da) continue;
+      const g = (await wzStand(store)).d[z.id] || {}; if (!(g.gesamt >= z.ziel)) continue;
+      const b = Number(z.belohnung) || 10; await setze("wochenziel", t.pid + "-" + z.id, b); return { m: Number(m), n: g.gesamt, h: g.helfer, b };
+    }
+  };
+  if (act === "wzDankOk") { await store.set("x/wzdank/" + nm, "1"); return json({ ok: true }); }
   if (act === "laterne") {
     if (START >= LAT_BIS) return json({ ok: false, grund: "vorbei" });
     const p = wunschPruefen(d.wunsch); if (p.grund) return json({ ok: false, grund: p.grund });
@@ -2135,7 +2152,7 @@ const antwort = async (req) => {
       ich[z.id] = { ich: mein, abholbar: !!(mein > 0 && geschafft && t.nachher && !hat(t.pid, z)), abgeholt: !!(t.pid && hat(t.pid, z)) };
     }
     const B = gut.length ? await buch(store, nm) : B0;
-    return json({ ok: true, ziele: wzListe(S, ich), gut, stand: B.reduce((s, e) => s + e.a, 0) });
+    return json({ ok: true, lat: await latZahl(store), ziele: wzListe(S, ich), gut, stand: B.reduce((s, e) => s + e.a, 0) });
   }
   if (act === "forschung") {
     const [F, ich] = await Promise.all([forschStand(store, heute), nm === TST ? 0 : store.get("x/fpt/" + heute + "/" + nm)]);
@@ -2457,7 +2474,7 @@ const antwort = async (req) => {
     } catch (e) {}
   }
   if (act === "stand") {
-    const latS = await latStand();// 🏮 vor dem Kontobuch, damit frischer Lohn gleich mitzählt
+    const [latS, dankS] = await Promise.all([latStand(), wzDank()]);// 🏮 vor dem Kontobuch, damit frischer Lohn gleich mitzählt
     // Alles Unabhängige gleichzeitig laden (deutlich schneller als nacheinander)
     const [einlL, live, likeL, klopfL, geschL, nachbar, premRoh, startRoh, stkL, fisL, sandRoh, ausRoh, fcmL] = await Promise.all([
       liste(store, "b/" + nm + "/einladung/"), liveErf(store, nm), liste(store, "x/like/" + nm + "/"), liste(store, "x/klopfan/" + nm + "/"),
@@ -2521,7 +2538,7 @@ const antwort = async (req) => {
       gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, koederH: koederTag(B, heute), tune: tuneVon(B), ticket: ticketVon(B), schaufel: B.some(e => e.art === "schaufel") ? 1 : 0, schatz: schatzVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
       start: startL, startT: startTaler, login1: !B.some(e => e.art === "login"),// 26.12.: noch nie einen Login-Bonus geholt
       questsDone: B.filter(e => (e.art === "quest" || e.art === "quest2") && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      lat: latS, vermDa: JSON.parse((await store.get("x/vermda/" + nm)) || "null") || undefined, vermNeu: (await liste(store, "x/vermneu/" + nm + "/")).map(k => k.split("/")[3]),
+      lat: latS, wzdank: dankS, vermDa: JSON.parse((await store.get("x/vermda/" + nm)) || "null") || undefined, vermNeu: (await liste(store, "x/vermneu/" + nm + "/")).map(k => k.split("/")[3]),
       keks: CODES.some(c => c.keks && B.some(e => e.art === "code" && e.id === c.code)) ? ((await store.get("x/keks/" + nm)) == null ? 1 : 2) : undefined,// 🥠 1 = noch zu, 2 = geöffnet
       ideeNeu: IDEENGEBER.includes(nm) && !(await store.get("x/ideeda/" + nm)) ? 1 : undefined, freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}"), xi: nm === TST ? HAUSTIERE.filter(h => h[1] === TST).map(h => [h[0], h[2], h[3]]) : undefined, tierNeu: (await Promise.all(besitz(B).filter(x => x.startsWith("tier_eigen_")).map(async x => { try { const v = JSON.parse((await store.get("x/eigentier/" + x)) || "null"); return v && v.neu ? x : null; } catch (e) { return null; } }))).filter(Boolean)
     }), nm, String(d.token || ""));

@@ -1607,7 +1607,7 @@
 {
 "f": "Was ist das Angel Fieber?",
 "k": "angelfieber angel fieber gemeinsames ziel zusammen",
-"a": "Das ist unser großes Angel-Event! Alle angeln zusammen für ein gemeinsames Ziel, und jeder einzelne Fisch zählt. Mach gern mit! 🎣",
+"a": "Das war unser großes Angel-Event zum Spielstart. Ihr habt zusammen mehr als 333 Fische gefangen, richtig stark! 🎣 Jetzt läuft das nächste Event: die Wunsch-Laternen, bis Samstag, 2. Januar, 12 Uhr.",
 "z": [
 "event"
 ],
@@ -4193,15 +4193,15 @@
 {
 "f": "Wann bekomme ich die Belohnung vom Angel Fieber?",
 "k": "angel fieber belohnung abholen geschafft geschenk",
-"a": "Wenn alle zusammen das Ziel schaffen und du mindestens 1 Fisch gefangen hast. Dann im Event abholen. 🎁",
+"a": "Du bekommst sie von selbst! Wenn du mindestens 1 Fisch gefangen hast, landen 10 Muschel-Taler auf deinem Konto, sobald du wieder im Spiel bist. 🎁",
 "z": [
-"event"
+"konto"
 ]
 },
 {
 "f": "Wie lange geht das Angel Fieber?",
 "k": "angel fieber lange ende noch wann",
-"a": "Es wurde um 7 Tage verlängert, bis zum 3. Januar um 14:59 Uhr. Die Restzeit steht auch auf der Event-Seite. Angel raus, los!",
+"a": "Das Angel Fieber ist geschafft und vorbei. Danke fürs Mitangeln! 🎣 Angeln kannst du natürlich weiter jeden Tag. Das neue Event heißt Wunsch-Laternen.",
 "z": [
 "event"
 ],
@@ -5833,7 +5833,7 @@
 {
 "f": "Wie viele Fische fehlen beim Angel Fieber?",
 "k": "angel fieber fehlen stand fische noch",
-"a": "Den aktuellen Stand siehst du auf der Event-Seite. Jeder Fang zählt, danke fürs Mitangeln! 🎣",
+"a": "Kein einziger mehr! Ihr habt das Ziel von 333 Fischen zusammen geschafft. 🎣 Mach jetzt bei den Wunsch-Laternen mit, da zählt jeder Wunsch.",
 "z": [
 "event"
 ]
