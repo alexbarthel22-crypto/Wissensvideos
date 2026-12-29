@@ -1924,3 +1924,6 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - Zehn Hütten nachts leer (@val3n14tina @xaq.marinaa @eva_lisches @n0t.antoniaa @the0fficial.aylin @charlie._.pink @l1nus7785 @vikaaaa_kopp @lionaaa013 @besteperson29.04.2015), Spur: goldener Tennisball, Verdacht: Señor Smash. Auflösung: Sie bereiten im Palast heimlich das Palast-Fest vor.
 - Gesagt wird: Señor Smash ist fast unmöglich zu besiegen, **fünf** haben es geschafft (Stand 29.12.: @minuscha99, @ilvana.esn45, @wilma.bchmn, @_bxsti7, @l4n4.2202). @l4n4.2202 ist Ballmädchen.
 - Palast-Fest: Samstag, 2. Januar, 19 Uhr, nur eine Stunde, Fest-Sticker und Kronen-Karpfen nur dann. Code WEIHNACHT26 mit Weg (muscheltal.de → Muschel-Taler antippen → ganz nach unten).
+
+## Story-Bild „Hängst du hier? · Nur heute Nacht“ (29.12.2026)
+`videos/muscheltal-story-brett-nacht` (3D, `szenen_s1_s2.py` = `shot_s.py` im Werkzeug von `muscheltal-tag9-3d`, `HOCH=1080`). Aussagen: Vermissten-Brett am Palast, 30 Muschel-Taler für beide; Sternschnuppen-Nacht 29./30.12., 19–6 Uhr, antippen und Los rubbeln; Regen laut Vorhersage ab ca. Mitternacht, seltene Fische 3× häufiger. Steckbriefe ohne echte Namen („@dein.name?“).

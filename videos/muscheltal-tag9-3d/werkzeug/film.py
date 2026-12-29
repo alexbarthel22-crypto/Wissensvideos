@@ -8,7 +8,7 @@ for o in list(bpy.data.objects):bpy.data.objects.remove(o)
 SHOT=sys.argv[1];F0,F1,STEP=map(int,sys.argv[2:5]);OUT=sys.argv[5];PCT=int(sys.argv[6]) if len(sys.argv)>6 else 100;SPP=int(sys.argv[7]) if len(sys.argv)>7 else 40
 exec(open(HIER+"/tag5_3d.py").read())
 import json;LEN={k:v for k,v in json.load(open(HIER+'/schnitt.json'))['neu'].items()};LEN['td']=2;LEN['cl']=2;LEN['w1']=2;LEN['z1']=2
-n=LEN[SHOT];F1=min(F1,n-1)
+n=LEN.get(SHOT,24);F1=min(F1,n-1)
 FT=bpy.data.fonts.load(PROJ+'/assets/fonts/LilitaOne.ttf');FI=bpy.data.fonts.load('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf')
 # ---------- Insel ----------
 def rad(a,seed=0,base=135):return base*(1+.05*math.sin(2*a+1+seed)+.035*math.sin(3*a+2.2*seed)+.022*math.sin(5*a+.7)+.012*math.sin(9*a+3))
@@ -176,7 +176,7 @@ def fahrt(fn,lens=28,f=None,dof=None):
 ANZ[0]=int(os.environ.get('HAARE','22000'));EXPO=0.;HOOK=[]
 exec(open(HIER+'/shot_'+SHOT[0]+'.py').read())
 # ---------- Rendern ----------
-r=sc.render;r.engine='CYCLES';sc.cycles.device='CPU';r.resolution_x=1080;r.resolution_y=1920;r.resolution_percentage=PCT;r.fps=FPS
+r=sc.render;r.engine='CYCLES';sc.cycles.device='CPU';r.resolution_x=1080;r.resolution_y=int(os.environ.get('HOCH','1920'));r.resolution_percentage=PCT;r.fps=FPS
 c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.06;c.adaptive_min_samples=4;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL';c.denoising_prefilter='FAST'
 c.max_bounces=3;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=2;c.transparent_max_bounces=26 if SHOT in('c1','c2','d2','g1') else 8;c.sample_clamp_indirect=4;c.caustics_reflective=False;c.caustics_refractive=False;c.use_light_tree=True;c.blur_glossy=1.
 r.use_persistent_data=True;r.use_motion_blur=True;r.motion_blur_shutter=.45;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=EXPO
