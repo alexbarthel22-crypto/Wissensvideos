@@ -17,6 +17,7 @@ import { wegProzent } from "../lib/weg.mjs";
 import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
 import { geloest, rueckkehr, annehmen, abgeben, meine, gewaehlt } from "../lib/vermisst.mjs";
+import { LAT_BIS, LAT_WEG, LAT_STUFEN, wunschPruefen } from "../lib/laterne.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
 
 // Schlüssel gilt: der vom Beanspruchen (h) oder einer aus einer Anmeldung mit Name + PIN (hs, höchstens 5 Geräte)
@@ -695,7 +696,7 @@ const ghostN = async (store, nm, nur) => {
   return 0;
 };
 const gesehenVon = async (store, nm) => { let L = []; try { L = JSON.parse((await store.get("x/einmal/" + nm)) || "[]"); } catch (e) {} return [...new Set([...(GESEHEN0[nm] || []), ...L])]; };
-const TEXT = { vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", keksstory: "Glückskeks in der Story geteilt 🥠", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "❄️ Winter-Geschenk des Tages" };
+const TEXT = { laterne: "Wunsch-Laternen: gemeinsam geschafft 🏮", vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", keksstory: "Glückskeks in der Story geteilt 🥠", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "❄️ Winter-Geschenk des Tages" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -983,7 +984,7 @@ const SCHATZ_LOHN = [[1, "rahmen_schatz"], [1, "titel_schatz1"]];
 const schatzVon = B => ({ karte: B.filter(e => e.art === "schatzkarte").map(e => e.id), fund: B.filter(e => e.art === "schatz").map(e => e.id) });
 // 🎁 27.12.: Treue-Geschenke, je einmal ab so vielen Tagen am Stück; gibt es nur hier (Zeichnungen: treue_art.py)
 const TREUEG = [[8, "schild_stammgast"], [15, "kopf_perlencap"], [29, "titel_seele"], [43, "fahne_flamme"], [57, "schuhe_leucht"], [85, "rahmen_korallenriff"], [113, "deko_brunnen"], [141, "brille_muschel"], [183, "tier_seedrache_1"], [225, "pass_leuchtbucht"], [267, "dach_muschel"], [309, "fz_manta"], [365, "komplett_legende"], [365, "schild_legende"]];
-const SCHILD_FEST = new Set([...TREUEG.map(x => x[1]), "schild_sunrise", "rahmen_schatz", "titel_schatz1", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
+const SCHILD_FEST = new Set([...TREUEG.map(x => x[1]), "schild_sunrise", "rahmen_schatz", "titel_schatz1", "titel_lichtblick", "deko_himmelslaterne", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
 // 🎄 23.12.: Code-Namensschild ist ein richtiger Inventar-Gegenstand (vorher nur in x/nschild – ein anderes Schild verdeckte es, zurückwechseln ging nicht). Trägt man noch keins, wird es angelegt.
 async function schildGeben(store, nm, c) {
   const id = "schild_" + c.schild; if (!SHOP.items[id]) return false;
@@ -1496,6 +1497,19 @@ const antwort = async (req) => {
     return json({ ok, grund: ok ? null : "schon", betrag, keks: ok && c.keks ? 1 : undefined, schild: ok && c.schild ? c.schild : undefined, frage: ok && c.schild ? !an : undefined });
   }
   // 🥠 28.12. (Alex): Glückskeks aus dem Code – liegt im Inventar, geht genau einmal auf; der Spruch bleibt danach lesbar
+  // 🏮 Wunsch-Laternen: Stand der gemeinsamen Wünsche und Lohn für alle, die mitgemacht haben (jede Stufe genau einmal)
+  const latStand = async () => {
+    if (START > LAT_WEG) { if (!(await store.get("x/latweg"))) { for (const k of await liste(store, "x/lat/")) await store.delete(k); await store.set("x/latweg", "1"); } return undefined; }
+    const L = await liste(store, "x/lat/"), n = ohneTest(L).length, ich = L.filter(k => k.split("/")[3] === nm), neu = [];
+    if (ich.length) for (const [z, taler, item] of LAT_STUFEN) if (n >= z && await setze("laterne", "s" + z, taler)) { if (item) await store.set("b/" + nm + "/kauf/" + tag() + "-" + item + "/0", String(Date.now())); neu.push(z); }
+    return { n, h: ich.some(k => k.split("/")[2] === heute) ? 1 : 0, m: ich.length, an: START < LAT_BIS ? 1 : 0, neu: neu.length ? neu : undefined };
+  };
+  if (act === "laterne") {
+    if (START >= LAT_BIS) return json({ ok: false, grund: "vorbei" });
+    const p = wunschPruefen(d.wunsch); if (p.grund) return json({ ok: false, grund: p.grund });
+    const k = "x/lat/" + heute + "/" + nm; if (await store.get(k)) return json({ ok: false, grund: "schon", lat: await latStand() });
+    await store.set(k, JSON.stringify({ t: Date.now(), w: p.w })); return json({ ok: true, lat: await latStand() });
+  }
   if (act === "keks") {
     const bk = await buch(store, nm); if (!CODES.some(c => c.keks && bk.some(e => e.art === "code" && e.id === c.code))) return json({ ok: false, grund: "keiner" });
     let z = await store.get("x/keks/" + nm);
@@ -2402,6 +2416,7 @@ const antwort = async (req) => {
     } catch (e) {}
   }
   if (act === "stand") {
+    const latS = await latStand();// 🏮 vor dem Kontobuch, damit frischer Lohn gleich mitzählt
     // Alles Unabhängige gleichzeitig laden (deutlich schneller als nacheinander)
     const [einlL, live, likeL, klopfL, geschL, nachbar, premRoh, startRoh, stkL, fisL, sandRoh, ausRoh, fcmL] = await Promise.all([
       liste(store, "b/" + nm + "/einladung/"), liveErf(store, nm), liste(store, "x/like/" + nm + "/"), liste(store, "x/klopfan/" + nm + "/"),
@@ -2465,7 +2480,7 @@ const antwort = async (req) => {
       gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, koederH: koederTag(B, heute), tune: tuneVon(B), ticket: ticketVon(B), schaufel: B.some(e => e.art === "schaufel") ? 1 : 0, schatz: schatzVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
       start: startL, startT: startTaler, login1: !B.some(e => e.art === "login"),// 26.12.: noch nie einen Login-Bonus geholt
       questsDone: B.filter(e => e.art === "quest" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop())),
-      vermDa: JSON.parse((await store.get("x/vermda/" + nm)) || "null") || undefined, vermNeu: (await liste(store, "x/vermneu/" + nm + "/")).map(k => k.split("/")[3]),
+      lat: latS, vermDa: JSON.parse((await store.get("x/vermda/" + nm)) || "null") || undefined, vermNeu: (await liste(store, "x/vermneu/" + nm + "/")).map(k => k.split("/")[3]),
       keks: CODES.some(c => c.keks && B.some(e => e.art === "code" && e.id === c.code)) ? ((await store.get("x/keks/" + nm)) == null ? 1 : 2) : undefined,// 🥠 1 = noch zu, 2 = geöffnet
       ideeNeu: IDEENGEBER.includes(nm) && !(await store.get("x/ideeda/" + nm)) ? 1 : undefined, freunde, reuse: XI[0], wb: XI[1], ofen: XI[2], tierFunde: tfL.length, gespendet: -B.filter(e => e.art === "spende").reduce((s, e) => s + e.a, 0), posten, heute, inv: besitz(B), aus: JSON.parse(ausRoh || "{}"), tn: JSON.parse(tnRoh || "{}"), xi: nm === TST ? HAUSTIERE.filter(h => h[1] === TST).map(h => [h[0], h[2], h[3]]) : undefined, tierNeu: (await Promise.all(besitz(B).filter(x => x.startsWith("tier_eigen_")).map(async x => { try { const v = JSON.parse((await store.get("x/eigentier/" + x)) || "null"); return v && v.neu ? x : null; } catch (e) { return null; } }))).filter(Boolean)
     }), nm, String(d.token || ""));

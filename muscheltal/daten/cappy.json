@@ -8910,7 +8910,15 @@
 "wie komme ich zurück auf die insel",
 "was macht der knopf erkunden",
 "wie komme ich aus dem menü raus",
-"wie komme ich wieder auf die insel"
+"wie komme ich wieder auf die inselWas sind die Wunsch-Laternen?=wie oft kann ich eine laterne steigen lassen",
+"bis wann geht das neujahrs event",
+"bis wann gehen die wunsch laternen",
+"wo ist der laternen bogen",
+"wo ist der laternenbogen",
+"wo sind die laternen",
+"wo kann ich mir was wünschen",
+"wie viele wünsche habe ich",
+"kann ich mir jeden tag was wünschen"
 ]
 },
 {
@@ -12001,14 +12009,69 @@
 {
 "f": "Was ist neu im Update?",
 "k": "neu update neuerungen neueste änderung",
-"a": "Das Vermissten-Brett am Muschelpalast, Silvester mit Muschel-Feuerwerk, das Palast-Fest, das Tennis-Match gegen Señor Smash und dein echtes Haustier im Spiel. Und ich laufe jetzt selbst über die Insel! 🦫",
+"a": "Die Wunsch-Laternen: Am Nordstrand der Haupt-Insel schickst du jeden Tag einen Wunsch für 2027 in den Himmel. Dazu gibts das Vermissten-Brett, Silvester mit Muschel-Feuerwerk und das Palast-Fest am 2. Januar. 🏮",
 "z": [
+"nav:laterne",
 "news"
 ],
 "s": [
 "was ist neu",
 "welche neuerungen gibt es",
 "was kam im letzten update"
+]
+},
+{
+"f": "Was sind die Wunsch-Laternen?",
+"k": "wunsch laternen laterne wunschlaterne wünsche neujahr event bogen",
+"a": "Damit schickst du deinen Wunsch für 2027 in den Himmel! 🏮 Geh zum Laternen-Bogen am Nordstrand der Haupt-Insel, schreib deinen Wunsch auf und schau zu, wie er losfliegt. Das geht jeden Tag einmal, bis Samstag, 2. Januar, 12 Uhr.",
+"z": [
+"nav:laterne"
+]
+},
+{
+"f": "Was bekomme ich für meinen Wunsch?",
+"k": "bekomme wunsch wünsche geschenk belohnung laterne 50 75 100 stufen",
+"a": "Das schafft ihr zusammen! 🎁 Bei 50 Wünschen gibts 10 Taler, bei 75 sind es 15 Taler und der Titel „Lichtblick“, bei 100 dann 25 Taler und eine Himmelslaterne für deine Hütte. Das bekommen alle, die mindestens einen Wunsch abgeschickt haben.",
+"z": [
+"nav:laterne",
+"event"
+],
+"s": [
+"was gibt es für die laternen",
+"was bekommt man bei den laternen",
+"wie bekomme ich den titel lichtblick",
+"wie bekomme ich die himmelslaterne",
+"was passiert bei 100 wünschen"
+]
+},
+{
+"f": "Wer kann meinen Wunsch lesen?",
+"k": "liest lesen wunsch sehen sieht jemand öffentlich geheim laterne",
+"a": "Nur das Muschel-Tal-Team, andere Bewohner sehen ihn nicht. 🤍 Schreib trotzdem nichts Privates rein, zum Beispiel deine Adresse. Am 1. Februar werden alle Wünsche gelöscht.",
+"z": [
+"nav:laterne"
+]
+},
+{
+"f": "Wie lege ich die Himmelslaterne an?",
+"k": "himmelslaterne lichtblick titel anlegen ausrüsten finden inventar laterne hütte",
+"a": "Öffne dein Inventar: Die Himmelslaterne findest du bei der Hütte, den Titel „Lichtblick“ beim Muschelpass. Antippen, anlegen, fertig! 🏮",
+"z": [
+"inv"
+]
+},
+{
+"f": "Wo ist mein Wunsch jetzt?",
+"k": "wunsch weg laterne verschwunden wieder ansehen zweiter wunsch noch mal",
+"a": "Der fliegt mit den anderen am Himmel über dem Nordstrand. ✨ Morgen hast du wieder einen Wunsch frei, das geht bis zum 2. Januar, 12 Uhr.",
+"z": [
+"nav:laterne"
+],
+"s": [
+"wo ist meine laterne hin",
+"wo ist meine laterne",
+"wo ist mein wunsch hin",
+"kann ich mir noch was wünschen"
 ]
 }
 ]

@@ -731,6 +731,16 @@
       "preis": 7500
     },
     {
+      "id": "deko_himmelslaterne",
+      "name": "Himmelslaterne",
+      "kat": "huette",
+      "slot": "deko",
+      "stufe": 7,
+      "wert": "himmelslaterne|#ffb648",
+      "icon": "🏮",
+      "preis": 0
+    },
+    {
       "id": "fz_scooter_schwarz",
       "name": "E-Scooter Schwarz",
       "kat": "fahrt",
@@ -1698,6 +1708,16 @@
       "stufe": 6,
       "wert": "🗺️ Schatzjäger",
       "icon": "🏷️",
+      "preis": 0
+    },
+    {
+      "id": "titel_lichtblick",
+      "name": "Titel „Lichtblick“",
+      "kat": "pass",
+      "slot": "titel",
+      "stufe": 5,
+      "wert": "🏮 Lichtblick",
+      "icon": "🏮",
       "preis": 0
     },
     {

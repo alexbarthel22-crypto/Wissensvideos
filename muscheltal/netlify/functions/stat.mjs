@@ -453,6 +453,10 @@ export default async (req) => {
     return json({ jetzt: L.sort((a, b) => a.seit - b.seit) });
   }
   if (new URL(req.url).searchParams.get("verm")) return json(await vermisstZahlen(store));
+  if (new URL(req.url).searchParams.get("wuensche")) {// 🏮 Wunsch-Laternen: alle Wünsche, neueste zuerst (nur mit Passwort)
+    const st = getStore({ name: "muscheln", consistency: "strong" }), L = (await Promise.all((await liste(st, "x/lat/")).map(async k => { const v = js(await st.get(k)); return v ? { n: k.split("/")[3], tag: k.split("/")[2], t: v.t, w: v.w } : null; }))).filter(x => x && x.n !== "test.muschel").sort((a, b) => b.t - a.t);
+    return json({ wuensche: L });
+  }
   if (new URL(req.url).searchParams.get("video")) return json(await videoListe(store));
   if (new URL(req.url).searchParams.get("nichtgefunden")) {// 🔎 neueste zuerst; nach 30 Tagen gelöscht; da = inzwischen eingezogen
     const L = []; await Promise.all((await liste(store, "nf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ n: k.slice(3), ...v, da: BEWOHNER.has(k.slice(3)) }); }));
