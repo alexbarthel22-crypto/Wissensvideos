@@ -1946,3 +1946,12 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **29.12. Laternen-Geschenke geheim (Alex):** Im Fenster am Bogen und auf der Event-Seite stehen Schattenbilder mit „Geheim“, erst nach geschaffter Stufe sieht man den Inhalt. News und Cappy verraten nichts. Überall steht jetzt „jeden Tag ein Wunsch“.
 
 - **Followerlisten 29.12.2026 (TikTok 11:57 UTC + Instagram 88 Follower): 1251 Einwohner** – 2 neu eingezogen und 1 zurück: @aleaxoxoo (war am 28.12. ausgezogen, wohnt wieder als Gründer seit 7.11. auf der Haupt-Insel, 0:477; war nie verknüpft, daher kein Spielstand auf dem Server). Neu: (@anaiserica1 von TikTok, @mia984269 von Instagram), 11 ausgezogen (niemand davon mit Job), 3 umbenannt (@mira_stay, @magdalena_mlsc, @holy.thea). 3 Hütten der Haupt-Insel von Kokos-Küste aufgefüllt.
+
+## Video Tag 9 (29.12.2026): „WO sind die ALLE hin?!“
+- **Neue Fassung (29.12., Wunsch von Alex):** Namen werden nicht mehr einzeln vorgelesen. Neu drin: **Vermissten-Brett** („Hol jemanden zurück, und ihr bekommt beide 30 Muschel-Taler“), **Cappy-Chat** (Knopf am Kartenrand, „geheimer Erfolg“ mit 🍉 nur angedeutet, nicht erklärt), Schluss: „Folg mir, und morgen früh steht deine Hütte da“ + muscheltal.de statt „Markiert die zehn“. Am Brett im Video hängen die zehn aus der Geschichte, im Spiel hängen dort die aktuell am längsten Fehlenden.
+- Zehn Hütten nachts leer (@val3n14tina @xaq.marinaa @eva_lisches @n0t.antoniaa @the0fficial.aylin @charlie._.pink @l1nus7785 @vikaaaa_kopp @lionaaa013 @besteperson29.04.2015), Spur: goldener Tennisball, Verdacht: Señor Smash. Auflösung: Sie bereiten im Palast heimlich das Palast-Fest vor.
+- Gesagt wird: Señor Smash ist fast unmöglich zu besiegen, **fünf** haben es geschafft (Stand 29.12.: @minuscha99, @ilvana.esn45, @wilma.bchmn, @_bxsti7, @l4n4.2202). @l4n4.2202 ist Ballmädchen.
+- Palast-Fest: Samstag, 2. Januar, 19 Uhr, nur eine Stunde, Fest-Sticker und Kronen-Karpfen nur dann. Code WEIHNACHT26 mit Weg (muscheltal.de → Muschel-Taler antippen → ganz nach unten).
+
+## Story-Bild „Hängst du hier? · Nur heute Nacht“ (29.12.2026)
+`videos/muscheltal-story-brett-nacht` (3D, `szenen_s1_s2.py` = `shot_s.py` im Werkzeug von `muscheltal-tag9-3d`, `HOCH=1080`). Aussagen: Vermissten-Brett am Palast, 30 Muschel-Taler für beide; Sternschnuppen-Nacht 29./30.12., 19–6 Uhr, antippen und Los rubbeln; Regen laut Vorhersage ab ca. Mitternacht, seltene Fische 3× häufiger. Steckbriefe ohne echte Namen („@dein.name?“).

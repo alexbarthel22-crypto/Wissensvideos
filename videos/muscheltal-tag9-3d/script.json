@@ -1,0 +1,99 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 9: WO sind die ALLE hin?!",
+ "notes": "29.12.: Trickfilm mit Cappy. Text und Wortzeiten: werkzeug/stimme.py, stimme_bau.py",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.34,
+   "lines": [
+    {
+     "id": "H1",
+     "text": "WO sind die ALLE hin?!"
+    },
+    {
+     "id": "A1",
+     "text": "Zehn Hütten, und ALLE leer!"
+    },
+    {
+     "id": "B1",
+     "text": "Zum Glück gibt es jetzt das VERMISSTEN-BRETT! Hol jemanden zurück, und ihr bekommt BEIDE 30 Muschel-Taler!"
+    },
+    {
+     "id": "A2",
+     "text": "Sogar die BESTE PERSON ist weg!"
+    },
+    {
+     "id": "A3",
+     "text": "Und was ist DAS? Ein GOLDENER Tennisball!"
+    },
+    {
+     "id": "S1",
+     "text": "Señor Smash! Der hat ein MOTIV!"
+    },
+    {
+     "id": "S2",
+     "text": "Ihn zu besiegen ist fast unmöglich. Aber FÜNF von euch haben es geschafft!"
+    },
+    {
+     "id": "V1",
+     "text": "Lana! Unser neues Ballmädchen! War ER es?"
+    },
+    {
+     "id": "P0",
+     "text": "Der Palast …"
+    },
+    {
+     "id": "P1",
+     "text": "ÜBERRASCHUNG!!!"
+    },
+    {
+     "id": "P2",
+     "text": "Ihr bereitet heimlich das PALAST-FEST vor?!"
+    },
+    {
+     "id": "F1",
+     "text": "Lucia hat entschieden: Samstag, 2. Januar, 19 Uhr! Nur EINE Stunde!"
+    },
+    {
+     "id": "F2",
+     "text": "Schnapp dir den Fest-Sticker und den Kronen-Karpfen. Den gibt es NUR dann!"
+    },
+    {
+     "id": "G1",
+     "text": "Und das ist für DICH: Code WEIHNACHT26! Auf muscheltal.de deine Muschel-Taler antippen, ganz nach unten, eingeben!"
+    },
+    {
+     "id": "Q1",
+     "text": "Fragen? Tipp auf mein Gesicht! Und in meinem Chat steckt ein geheimer Erfolg! Mmmh, lecker!"
+    },
+    {
+     "id": "E1",
+     "text": "Und DEINE Hütte? Folg mir, und morgen früh steht sie da! Dann spiel mit auf muscheltal.de!"
+    },
+    {
+     "id": "E2",
+     "text": "Fall gelöst! Alle zu Hause. Licht aus, gute Na…"
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}
