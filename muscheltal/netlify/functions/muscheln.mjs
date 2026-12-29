@@ -1370,6 +1370,12 @@ const antwort = async (req) => {
     // erste Aufgabe, die heute noch nicht vergeben ist und in den letzten 3 (notfalls 2, 1, 0) Tagen nicht dran war
     const waehl = (l, alle, weg) => { const W = new Set(weg.map(qKey)); for (let n = 3; n >= 0; n--) for (const L of [l, alle]) { const x = L.find(x => !W.has(qKey(x)) && !zuletzt.slice(0, n).some(z => z.has(qKey(x)))); if (x) return x; } };
     const kurz = x => zuletzt.some(z => z.has(qKey(x)));
+    // 29.12.: Aufgaben, die gerade gar nicht gehen (heute schon gemacht, kein Gebäck, zu wenig Taler, Event vorbei), werden nicht vergeben
+    let zuCache = null; const gehtNicht = () => zuCache = zuCache || (async () => {
+      const Z = new Set(), [BU, vor, fl, kl, lat] = await Promise.all([buch(store, nm), jget(store, "x/vorrat/" + nm, []), liste(store, "x/flasche/" + nm + "/" + heute + "/"), liste(store, "x/klopft/" + nm + "/" + heute + "/"), store.get("x/lat/" + heute + "/" + nm)]);
+      if (BU.some(e => e.art === "schenken" && e.id.startsWith(heute)) || BU.reduce((s, e) => s + e.a, 0) < 5) Z.add("schenken");
+      if (!vor.length) Z.add("gebaeck"); if (fl.length >= 3) Z.add("flasche"); if (kl.length >= 15) Z.add("klopf"); if (lat || heute >= "2027-01-02") Z.add("laterne");
+      return Z; })();
     let q = JSON.parse((await store.get("q/" + nm + "/" + heute)) || "null");
     if (!q) {
       const erst = !(await liste(store, "q/" + nm + "/")).length, hk = "x/hofq/" + nm, hl = await store.get(hk);
@@ -1377,8 +1383,8 @@ const antwort = async (req) => {
         // 20.12.: Am allerersten Tag nach dem Verknüpfen: Angeln, Minispiel im Golden Pearl (1.12.: immer dabei), zufälliger Ort
         q = d.start.slice(0, 3).map(x => String(x).slice(0, 80)); if (!q.includes("gpspiel")) q[1] = "gpspiel";
       } else {
-        const hofZu = hl && Date.parse(heute) - Date.parse(hl) < 7 * 864e5;// 🏆 „Wall of Fame ansehen“: höchstens 1× in 7 Tagen
-        const K = listen(Array.isArray(d.kand) ? d.kand : (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => [x])).map(l => l.filter(x => !(x === "hof" && hofZu)));
+        const zu = await gehtNicht(), hofZu = hl && Date.parse(heute) - Date.parse(hl) < 7 * 864e5;// 🏆 „Wall of Fame ansehen“: höchstens 1× in 7 Tagen
+        const K = listen(Array.isArray(d.kand) ? d.kand : (Array.isArray(d.vorschlag) ? d.vorschlag : []).map(x => [x])).map(l => l.filter(x => !(x === "hof" && hofZu) && !zu.has(x)));
         q = []; for (const l of K) { const x = waehl(l, K.flat(), q); if (x) q.push(x); }
       }
       if (q.includes("hof")) await store.set(hk, heute);
@@ -1432,11 +1438,14 @@ const antwort = async (req) => {
         if (r2.some(x => leer.includes(x))) { const f2 = (await buch(store, nm)).filter(e => e.art === "quest2" && e.id.startsWith(heute)).map(e => Number(e.id.split("-").pop()) - q.length); r2 = r2.map((x, k) => leer.includes(x) && !f2.includes(k) ? waehl(K.flat(), [], [...q, ...r2]) || x : x); }
         if (r2.join() !== vor) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2));
       } else {
+        const zu = await gehtNicht(); K.forEach((L, k) => K[k] = L.filter(x => !zu.has(x)));
         for (const L of K) { const x = waehl(L, K.flat(), [...q, ...r2]); if (x) r2.push(x); }
         if (r2.length === 3) await store.set("q2/" + nm + "/" + heute, JSON.stringify(r2)); else r2 = [];
       }
     }
-    return json({ ok: true, quests: q, r2, r2ab });
+    // heute schon getan, aber (z. B. Verbindung weg) noch nicht abgehakt → der Browser holt es nach
+    const tat = []; if ([...q, ...r2].some(x => x === "schenken" || x === "laterne")) { const Z = await gehtNicht(); if (Z.has("schenken") && (await buch(store, nm)).some(e => e.art === "schenken" && e.id.startsWith(heute))) tat.push("schenken"); if (await store.get("x/lat/" + heute + "/" + nm)) tat.push("laterne"); }
+    return json({ ok: true, quests: q, r2, r2ab, tat });
   }
   if (act === "quest") {
     const i = Number(d.i);

@@ -8041,6 +8041,30 @@
 ]
 },
 {
+"f": "Welche Aufgaben gibt es?",
+"k": "welche aufgaben arten aufgabentypen möglich neue abwechslung",
+"a": "Ganz verschiedene! 📋 Läden besuchen, anklopfen, ein Herz verschenken, Taler oder Gebäck verschenken, 3 Bewohner treffen, eine Flaschenpost-Frage beantworten und mehr. Keine davon kommt innerhalb von 3 Tagen noch mal.",
+"z": [
+"aufg"
+]
+},
+{
+"f": "Warum kann ich nicht anklopfen?",
+"k": "anklopfen geht nicht grau knopf klopfen warum hütte",
+"a": "Anklopfen geht nur direkt vor der Hütte. 👋 Lauf beim Erkunden hin, tipp die Hütte an und drück „Anklopfen“. Bei jeder Hütte geht das einmal am Tag.",
+"z": [
+"aufg"
+]
+},
+{
+"f": "Wo finde ich die Flaschenpost für meine Aufgabe?",
+"k": "flaschenpost aufgabe finden wo flasche suchen",
+"a": "Wenn die Flaschenpost deine Aufgabe ist, liegt die ganze Zeit eine Flasche für dich am Strand. 🍾 Tipp bei deinen Aufgaben auf „Hin da!“ und folge der Linie. Auch eine falsche Antwort zählt.",
+"z": [
+"aufg"
+]
+},
+{
 "f": "Wie viele Taler bringen Aufgaben?",
 "k": "aufgaben taler bringen belohnung drei 3",
 "a": "Morgens 5 Taler pro Aufgabe und 5 obendrauf, wenn du alle 3 schaffst. Ab 12 Uhr gibts 3 neue mit je 2 Talern und 2 obendrauf. Zusammen bis zu 28 am Tag! 📋",
