@@ -19,7 +19,7 @@ export const PAKETE = {
   p800: { cent: 799, muscheln: 600 },
   p1100: { cent: 999, muscheln: 780 },
   p1750: { cent: 1499, muscheln: 1250 },
-  start: { cent: 399, muscheln: 375, einmal: true },// Startangebot: nur einmal je Name
+  start: { cent: 399, muscheln: 380, einmal: true },// Startangebot: nur einmal je Name
 };
 // alte Mengen (vor dem 20.12., 27.12. und 29.12.) – damit frühere Käufe in der Statistik dem richtigen Paket zugeordnet werden
 export const PAKETE_ALT = { p150: [100, 110, 115], p250: [160, 180], p450: [280, 310, 320], p800: [480, 530], p1100: [630, 690], p1750: [1000, 1100], start: [300, 330] };

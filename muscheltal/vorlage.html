@@ -10803,7 +10803,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sond
 function shopUhr(){if(!SHD)return'';const ms=Math.max(0,SHD.bis-(Date.now()-SHD.t)),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h+'&nbsp;Std. '+m+'&nbsp;Min.';}
 // Shop-Angebot schon vorab holen (parallel zu Konto/Aufgaben)
 // 💎 Taler-Pakete (Echtgeld über Stripe): feste Preise, kein Zufall; gekaufte Muschel-Taler zählen nicht für die Rangliste
-const PAK=[['start',399,375,'+87 %'],['p150',199,130,'+30 %'],['p250',299,210,'+40 %'],['p450',499,360,'+43 %','Beliebt'],['p800',799,600,'+49 %'],['p1100',999,780,'+55 %'],['p1750',1499,1250,'+65 %','Bester Wert']];
+const PAK=[['start',399,380,'+89 %'],['p150',199,130,'+30 %'],['p250',299,210,'+40 %'],['p450',499,360,'+43 %','Beliebt'],['p800',799,600,'+49 %'],['p1100',999,780,'+55 %'],['p1750',1499,1250,'+65 %','Bester Wert']];
 const eur=c=>(c/100).toFixed(2).replace('.',',')+'\u00a0€';
 const startZeigen=()=>{if(!MK.d||MK.d.startDa!==true)return false;try{const c=mkClaim();if(c&&localStorage.getItem('mt-start-'+c.n.toLowerCase()))return false;}catch(e){}return true;};
 /* 20.12.: Premium-Shop-Angebote (Pakete, Sonderangebote) sind für alle offen – nur das einmalige Startangebot muss entsperrt werden */const startOffen=()=>{if(MK.d&&MK.d.premium)return true;try{const c=mkClaim();return !!(c&&localStorage.getItem('mt-premium-'+c.n.toLowerCase()));}catch(e){return false;}};const premOffen=()=>true;
