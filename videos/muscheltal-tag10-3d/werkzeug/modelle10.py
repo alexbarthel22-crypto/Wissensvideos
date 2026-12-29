@@ -147,10 +147,10 @@ def zettel(Z_,w=1.5,h=1.0,titel=None):
     """Wunschzettel, leicht gewölbt, mit Schrift; Mitte oben im Ursprung"""
     e=_e();g=G();N_=14;vs=[];F=[]
     for i in range(N_+1):
-        for j in range(2):x=(-.5+j)*w;z=-h*i/N_;vs.append((x,.05*math.sin(i/N_*PI_),z))
+        for j in range(2):x=(-.5+j)*w;z=-h*i/N_;vs.append((x,-.0*math.sin(i/N_*PI_),z))
     g.add(vs,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(N_)],'cloth','#fff6dc');ob(g.mesh('zettel'),None,e);g=G()
-    P=[(-w/2,0,0),(w/2,0,0),(w/2,.0,-h),(-w/2,0,-h)];[g.tube([P[q],P[(q+1)%4]],.014,'gold','#ffc64a',6) for q in(0,2)];ob(g.mesh('zr'),None,e);y=-.055
-    if titel:ob(text(titel,FT,h*.13,.002,w*.8,'#8a5cff'),T(0,y+.03,-h*.16,PI_/2),e)
+    P=[(-w/2,0,0),(w/2,0,0),(w/2,.0,-h),(-w/2,0,-h)];[g.tube([P[q],P[(q+1)%4]],.014,'gold','#ffc64a',6) for q in(0,2)];ob(g.mesh('zr'),None,e);y=-.008
+    if titel:ob(text(titel,FT,h*.13,.002,w*.8,'#8a5cff'),T(0,y,-h*.16,PI_/2),e)
     O=[]
     for q,s in enumerate(Z_):O.append(ob(text(s,FT,h*(.21 if len(Z_)>2 else .25),.003,w*.88,'#c3135f'),T(0,y,-h*(.38+q*(.26 if len(Z_)<3 else .25) if len(Z_)>1 else .55),PI_/2),e))
     return e,O
