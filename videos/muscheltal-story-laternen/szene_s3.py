@@ -56,6 +56,16 @@ def laterne(c,s=1.):   # Papierlaterne wie im Spiel: unten schmal und hell, oben
         for j in range(m):i=(j+1)%m;F.append((q*m+j,q*m+i,(q+1)*m+i,(q+1)*m+j))
     g.add(vs,F,'cloth',co);e=_e();ob(nurmat(g.mesh('papier'),papier()),None,e);g=G();g.tube([(.61*math.cos(a),.61*math.sin(a),-1.19) for a in(k/40*math.tau for k in range(40))],.045,'wood','#8a4a1c',10,closed=True);[g.tube([(.6*math.cos(a),.6*math.sin(a),-1.19),(0,0,-1.19)],.02,'wood','#8a4a1c',6) for a in(0,math.pi/2,math.pi,-math.pi/2)]
     ob(g.mesh('ring'),None,e);g=G();g.ell((0,0,-1.0),(.17,.17,.26),'glow','#fff',16);ob(nurmat(g.mesh('flamme'),neon('#ffe08a',9.)),None,e);return e
+def partyhut(J):
+    H=ob(None,T(.02,.03,.27,-.12,.10),J['head']) if 0 else _e(T(.02,.03,.27,-.12,.10),J['head']);g=G();n=40;vs=[];co=[];F=[];FA=[C('#ff3f8f'),C('#ffd23f'),C('#3fc8ff'),C('#8a5cff')]
+    for q in range(25):
+        u=q/24
+        for j in range(n):a=j/n*math.tau;rr_=.185*(1-u)+.004;vs.append((rr_*math.cos(a),rr_*math.sin(a),.46*u));co.append(FA[int((u*5+j/n*2)%2*2)%4])
+    for q in range(24):
+        for j in range(n):i=(j+1)%n;F.append((q*n+j,q*n+i,(q+1)*n+i,(q+1)*n+j))
+    g.add(vs,F,'shell',co);g.tube([(.187*math.cos(a),.187*math.sin(a),.005) for a in(k/40*math.tau for k in range(40))],.018,'gold','#ffd77a',8,closed=True);r2=random.Random(3)
+    for q in range(60):u=r2.uniform(-1,1);a=r2.random()*math.tau;c=math.sqrt(1-u*u);g.tube([(0,0,.47),(.085*c*math.cos(a),.085*c*math.sin(a),.47+.085*u)],[.012,.006],'cloth','#fff2a8',5)
+    ob(g.mesh('hut'),None,H)
 if SHOT=='s3':
     lib.NIGHT[0]=1.;himmel(hx('#060a38'),hx('#1b2f94'),hx('#c25aa8'),.5,-2.5,(.70,.78,1.),.6,stren=.60,glow=(.5,.35,.7),cl=(.55,.38,.70),cl2=(.10,.12,.34),clouds=.60,stars=3.4,ge=.0);EXPO=.18
     insel(paths=False);meer(.7,wave=.6);CY=-125.4;Z=lambda x,y:hoehe(x,y);GZ=Z(0,CY);PI_=math.pi;LF=['#ff9a1f','#ff4f3a','#ff4f9a','#ffc21f','#8a5cff','#2fb4ff']
@@ -70,16 +80,16 @@ if SHOT=='s3':
     ob(g.mesh('bogen'),None,B);g=G()
     for k in range(27):x=-2.6+k*.2;g.ell((x,-.2,top(x)-.20-.10*abs(math.sin(k*.78))),(.045,.045,.055),'glow','#fff',12)
     ob(nurmat(g.mesh('kette'),neon('#ffd98a',5.)),None,B);g=G()
-    for x,l,k,i in((-1.82,.62,.36,0),(-1.18,.28,.25,4),(1.18,.28,.25,5),(1.82,.62,.36,2)):
+    for x,l,k,i in((-1.82,.62,.36,0),(1.82,.62,.36,2)):
         g.tube([(x,0,top(x)),(x,0,top(x)-l)],.014,'wood','#5a3a1c',6);e=laterne(LF[i]);e.parent=B;e.matrix_basis=T(x,0,top(x)-l-1.40*k,0,0,0,k)
-    for x in(-.62,.62):g.tube([(x,0,top(x)),(x,0,4.02)],.018,'wood','#5a3a1c',6)
-    g.box((0,0,3.66),(1.75,.12,.78),'wood','#ffd76a',.08);g.box((0,-.03,3.66),(1.66,.12,.69),'wood','#24306e',.07);ob(g.mesh('schild'),None,B)
-    for s_,z in(('WUNSCH-',3.80),('LATERNEN',3.51)):ob(nurmat(text(s_,FT,.27,.015,1.45,'#ffe9a8',None,.003),neon('#ffe9a8',1.4)),T(0,-.105,z,PI_/2),B)
+    for x in(-1.0,1.0):g.tube([(x,0,top(x)),(x,0,4.05)],.018,'wood','#5a3a1c',6)
+    g.box((0,0,3.47),(2.62,.14,1.20),'gold','#ffc64a',.10);g.box((0,-.03,3.47),(2.48,.14,1.06),'shell','#1b2466',.09);ob(g.mesh('schild'),None,B)
+    for s_,z in(('WUNSCH-',3.71),('LATERNEN',3.25)):ob(nurmat(text(s_,FT,.46,.018,2.25,'#ffe9a8',None,.003),neon('#ffe9a8',1.4)),T(0,-.125,z,PI_/2),B)
     # Cappy schaut ihrer Laterne nach
-    K=cappy(dicht=1.6);cap(K,2,.4,(-.10,CY,Z(0,CY)),PI_+.10,1.25,.85,(-.34,.05,-.42),blinz=False,braue=.95,ohr=1.7,blick=(-.30,.35))
+    K=cappy(dicht=1.6,blatt=False);partyhut(K);cap(K,2,.4,(-.10,CY,Z(0,CY)),PI_+.10,1.25,.85,(-.34,.05,-.42),blinz=False,braue=.95,ohr=1.7,blick=(-.30,.35))
     e=laterne(LF[0]);e.matrix_basis=T(1.18,CY+.45,GZ+2.02,.05,.10,0,.36);licht((1.18,CY+.9,GZ+1.7),60,(1.,.74,.38),.4)
     rr=random.Random(8);P=[(-1.5,-134,8.6,.80,2),(1.75,-135,10.6,.80,4),(-3.2,-139,12.6,.9,5),(3.6,-140,8.7,.85,3),(.2,-143,15.4,.95,1),(-4.9,-148,10.8,.9,0),(5.9,-150,16.6,1.,2),(-6.2,-152,18.5,1.,3),(1.6,-156,21.,1.,0),(7.6,-158,12.,.95,5),(-2.2,-160,16.,.95,4),(-9.,-165,15.,1.,1),(10.,-170,21.5,1.,4),(3.4,-172,16.4,1.,2),(-6.,-178,24.5,1.,5),(-12.5,-180,21.,1.,2),(13.,-182,15.,1.,0),(6.5,-185,26.,1.,3)]
-    for x,y,z,s,i in P:e=laterne(LF[i]);e.matrix_basis=T(x,y,GZ+(z-GZ)*.93,rr.uniform(-.08,.08),rr.uniform(-.10,.10),0,s)
+    for x,y,z,s,i in P:e=laterne(LF[i]);e.matrix_basis=T(x,y,GZ+(z-GZ)*.80,rr.uniform(-.08,.08),rr.uniform(-.10,.10),0,s)
     PA=[palm(8,k) for k in(1,2)]
     for k,(x,y,r,s) in enumerate(((-4.3,-128.4,.14,.60),(4.5,-128.8,-.14,.58))):ob(PA[k],T(x,y,Z(x,y)-.1,0,r,k*2.3,s))
     for q,(x,yy) in enumerate(((-2.2,CY+1.2),(2.1,CY+1.4),(-1.3,CY+2.3),(1.4,CY+2.5))):ob(strandkram()[q%5],T(x,yy,Z(x,yy),0,0,q*1.7,1.3))
