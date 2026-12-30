@@ -8978,6 +8978,22 @@
 ]
 },
 {
+"f": "Was bedeutet NEU auf dem Brett?",
+"k": "neu markierung vermissten brett roter hinweis fall neuester wechselt tausch täglich",
+"a": "Dieser Fall ist zuletzt dazugekommen. 🔎 Jeden Tag wechselt ein Fall, den gerade niemand übernommen hat.",
+"z": [
+"verm"
+]
+},
+{
+"f": "Was bedeutet NEU in Meine Sammlung?",
+"k": "neu markierung sammlung sticker erfolge fänge blinkt punkt",
+"a": "Das hast du neu bekommen und noch nicht angeschaut! ✨ Schau es dir in deiner Sammlung kurz an, dann verschwindet der Hinweis.",
+"z": [
+"sticker"
+]
+},
+{
 "f": "Wie viele Anzeigen kann ich annehmen?",
 "k": "wie viele anzeigen gleichzeitig vermisst annehmen abgeben mehrere drei",
 "a": "Bis zu 3 Fälle gleichzeitig. Einen Fall, den du nicht mehr möchtest, kannst du jederzeit wieder abgeben.",
@@ -12072,7 +12088,7 @@
 {
 "f": "Was ist neu im Update?",
 "k": "neu update neuerungen neueste änderung",
-"a": "Die Wunsch-Laternen: Am Nordstrand der Haupt-Insel schickst du jeden Tag einen Wunsch für 2027 in den Himmel. Neu sind auch 3 weitere Aufgaben ab 12 Uhr mittags. Dazu gibts das Vermissten-Brett, Silvester mit Muschel-Feuerwerk und das Palast-Fest am 2. Januar. 🏮",
+"a": "Die Wunsch-Laternen: Am Nordstrand der Haupt-Insel schickst du jeden Tag einen Wunsch für 2027 in den Himmel. Neu sind auch 3 weitere Aufgaben ab 12 Uhr mittags. Neue Fänge, Sticker und Erfolge sind jetzt mit „NEU“ markiert, und am Vermissten-Brett wechselt jeden Tag ein Fall. Dazu gibts Silvester mit Muschel-Feuerwerk und das Palast-Fest am 2. Januar. 🏮",
 "z": [
 "nav:laterne",
 "news"
