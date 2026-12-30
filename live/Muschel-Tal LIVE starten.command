@@ -39,14 +39,6 @@ trap 'kill $BEREIT $TONTAB 2>/dev/null; stoppe_tunnel' EXIT
 # Ton-Tab im Browser öffnen: Kerstin + Musik laufen dort (einmal „Ton starten“ klicken, Tab offen lassen)
 ( warte_auf_spiel >/dev/null; open "http://localhost:8790/?ton" ) &
 TONTAB=$!
-# Einmalig: den beim Silvester-Update verlorenen Spielstand suchen und zurückholen (danach nie wieder)
-RETTUNG="$HOME/.muscheltal/rettung-2026-12-30.txt"
-if [ ! -f "$RETTUNG" ] && [ -f spielstand-retten.mjs ] && ! pgrep -f "node server.mjs" >/dev/null; then
-  node spielstand-retten.mjs --auto "$PWD" & SUCHE=$!
-  for i in $(seq 1 20); do kill -0 $SUCHE 2>/dev/null || break; sleep 1; done      # höchstens 20 s, danach startet das Spiel auf jeden Fall
-  if kill -0 $SUCHE 2>/dev/null; then kill -9 $SUCHE 2>/dev/null; wait $SUCHE 2>/dev/null; echo "ℹ️  Spielstand-Suche dauert zu lange – das Spiel startet jetzt trotzdem. Nach dem Stream „Spielstand retten.command“ doppelklicken."
-  else wait $SUCHE && date > "$RETTUNG"; fi
-fi
 while true; do
   caffeinate -dimsu node server.mjs      # Mac bleibt wach, solange das Programm läuft
   [ $? -eq 2 ] && { read -r -p "Enter drücken zum Schließen"; exit 0; }   # läuft schon in einem anderen Fenster
