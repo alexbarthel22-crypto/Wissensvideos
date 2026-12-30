@@ -1979,3 +1979,5 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **30.12.: Cappy kennt den „Fährenpass“** (Frage aus dem Chat): führt zum Fähren-Ticket im Meerkauf mit Preisen und Weg. Meerkauf-Antworten ausführlicher, dazu Öffnungszeit und „Wo bekomme ich den Muschelpass?“.
 - **30.12.: Meerkauf unter anderen Namen** („meeres shop“, „Mehrkauf“, Angel-, Köder-, Fisch-, Ticket-Laden …): `CPN()` macht daraus „meerkauf“, gilt für alle Fragen an Cappy.
 - **30.12.: alexa.bckm** ausgezogen (von Alex gemeldet), kein Job. In die Hütte 0:73 auf der Haupt-Insel ist @jaydenisteinfachbesser nachgerückt.
+- **31.12.: wazza_693** zieht ein, von Alex gemeldet.
+- **31.12.: user2746501462** zieht ein, von Alex gemeldet.
