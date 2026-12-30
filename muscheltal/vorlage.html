@@ -4852,7 +4852,7 @@ function advBasis0(c){const X=0,Y=0,nl=nightLevel(),TW=TAU;
  for(const [x,y,q] of [...ADVZ].sort((a,b)=>a[1]-b[1])){if(!aS(x,y-9,18))continue;wSch(c,x+1.4,y+.3,3.2*q,1);wZucker(c,x,y,14*q,2.5*q,2.2*q);wHaube(c,x-2.4*q,y+1.5*q,4.8*q,2*q);}
  if(aS(102,-3,40))wSchild(c,102,-3,'💎 KRISTALL-WALD',3.2,'#2360a8');
  // Schneemann + Geschenke am Platz
- if(aS(30,10,18))advSchneemann(c,30,18,1);
+ if(aS(ADVSM[0][0],10,18))advSchneemann(c,ADVSM[0][0],18,1);/* 30.12. (Alex): neben der Silvester-Bühne, nicht dahinter */
  // Weihnachtsbaum in der Mitte
  if(aS(0,-36,50)){if(SILV)advSilvF(c);else advBaumF(c);}
  // Pinguin-Eisscholle
@@ -4933,7 +4933,7 @@ const advSicht=(x,y,r)=>Math.abs(x-cam.x)<W/2/cam.z+r&&Math.abs(y-cam.y)<H/2/cam
 // 🎄 1.12.: mehr Details (Weihnachtsmarkt, Zuckerstangen-Tor, Laternen mit Lichterketten, Karussell, Schlitten, Briefkasten, Schneemänner, Nordlicht) + Geschenk unter dem Baum
 const ADVLAT=[[10,34],[-10,34],[10,74],[-10,64],[-10,96],[22,134],[-22,134],[-40,6],[-62,8],[40,30],[-30,-32],[-60,-58],...(SILV?[]:[[10,-44],[-10,-44]])];/* Silvester: diese zwei stünden vor „PROSIT NEUJAHR!“ */
 const ADVBUD=[[22,56,'GLÜHPUNSCH','#2f6fc0'],[22,108,'HEISSER KAKAO','#6a55c0']];
-const ADVKAR=[SILV?50:40,-46],ADVSL=[84,-103]/* 3.12.: weiter rechts – Rentiere standen sonst vor/in der Werkstatt */,ADVSM=[[30,18],[54,-12],[-52,36]],ADVBK=[-28,24],ADVTOR=142;
+const ADVKAR=[SILV?50:40,-46],ADVSL=[84,-103]/* 3.12.: weiter rechts – Rentiere standen sonst vor/in der Werkstatt */,ADVSM=[[SILV?45:30,18],[54,-12],[-52,36]],ADVBK=[-28,24],ADVTOR=142;
 /* Text passend in eine Box: füllt ca. 80 % der Breite, nie bis an den Rand */
 function advFit(c,t,x,y,w,px,col,max){c.font='900 '+px+'px '+FONT;const m=c.measureText(t).width||1;const f=Math.min((max||1.3),w*.8/m);c.font='900 '+(px*f).toFixed(2)+'px '+FONT;c.textAlign='center';c.textBaseline='middle';if(col)c.fillStyle=col;c.fillText(t,x,y);c.textBaseline='alphabetic';}
 /* Zuckerstangen-Tor mit Willkommens-Schild (lokale Koordinaten) – auch über der Figur nachgezeichnet, wenn sie dahinter steht */
@@ -5020,7 +5020,7 @@ let ADVGL=0;async function advGeschenk(){if(ADVGL)return;if(MK.d&&MK.d.advHeute)
 /* 🎄 1.12.: weihnachtliches Geschenk-Popup – roter Kopf mit fallendem Schnee und Lichterkette, Bild der Deko, Knopf „neben meine Hütte stellen“ */
 function xmasDekoBild(id,px){const it=SIT[id];if(!it)return'';const [typ,col]=String(it.wert).split('|');const cv2=document.createElement('canvas');cv2.width=cv2.height=px*2;const g=cv2.getContext('2d');g.scale(2,2);g.translate(px/2,px*.86);g.scale(px/9.5,px/9.5);try{dekoZ(g,typ,col,0,0);}catch(e){}return cv2.toDataURL();}
 function advGeschenkPop(r){if(!$('xmcss')){const st=document.createElement('style');st.id='xmcss';st.textContent=`
-.xmw{position:relative;margin:-14px -14px 0;padding:20px 14px 14px;border-radius:21px 21px 0 0;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,#5fb0f0 0%,#2f6fc0 60%,#1c3f7c 100%);color:#fff}
+#pgb .xmw{margin:20px 0 0}.xmw{position:relative;padding:20px 14px 14px;border-radius:18px;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,#5fb0f0 0%,#2f6fc0 60%,#1c3f7c 100%);color:#fff}
 .xmw h2{color:#ffd23f;font-size:24px;margin:4px 0 0;text-shadow:0 2px 0 #173a70,0 0 12px rgba(255,210,63,.6)}
 .xmw .xms{position:absolute;top:-10px;color:#fff;opacity:.85;animation:xmfall linear infinite;pointer-events:none}
 @keyframes xmfall{to{transform:translateY(260px) rotate(180deg)}}
@@ -5031,6 +5031,7 @@ function advGeschenkPop(r){if(!$('xmcss')){const st=document.createElement('styl
 .xmbild img{width:76px;height:76px}.xmbild b{font-size:38px;color:#2360a8;font-weight:900}
 @keyframes xmpop{from{transform:scale(.3) rotate(-15deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){#pgb .xmw *,#pgb .xmw{animation:none!important}.xms{display:none}}
+.xmlat{margin-top:12px;padding:10px 12px 14px;border:3px solid #ffb648;border-radius:16px;background:linear-gradient(#2b2f6b,#4a2f7c);color:#ffe9b0;font-size:16px}.xmlat .xmbtn{margin-top:8px;font-size:16px;padding:10px 6px;background:linear-gradient(#ffd45c,#f7a63a);color:#2a1b12}
 .xmname{display:inline-block;margin-top:6px;background:#fff;color:#2360a8;border:3px solid #ffd23f;border-radius:999px;padding:5px 16px;font-weight:900;font-size:18px}
 .xmtxt{margin:10px 2px 0;font-weight:800;color:#2a1b12;font-size:15px}#pgb .xmft{font-size:13.5px;font-weight:800;color:#2360a8;margin:24px 0 2px;line-height:1.35}
 .xmbtn{display:block;width:100%;margin-top:10px;border:3px solid #2a1b12;border-radius:16px;padding:12px;font-weight:900;font-size:17px;background:linear-gradient(#2fb34a,#1f8a3a);color:#fff;box-shadow:0 4px 0 #2a1b12;cursor:pointer}`;document.head.appendChild(st);}
@@ -5038,8 +5039,9 @@ function advGeschenkPop(r){if(!$('xmcss')){const st=document.createElement('styl
  const lichter='<div class="xml" aria-hidden="true">'+[...Array(11)].map((_,i)=>'<i style="background:'+XMB[i%5]+';color:'+XMB[i%5]+';animation-delay:'+(i%3*.4)+'s"></i>').join('')+'</div>';
  const bild=r.item?'<div class="xmbild"><img alt="" src="'+xmasDekoBild(r.item,96)+'"></div>':'<div class="xmbild"><b>+'+r.betrag+'</b></div>';
  popup('<div class="xmw">'+lichter+flocken+'<h2>'+(PARTY?'🎆 Guten Rutsch!':'❄️ Dein Winter-Geschenk!')+'</h2>'+bild+'<div class="xmname">'+(r.item?esc(XMASN[r.item]||r.item):r.betrag+' Muschel-Taler 🐚')+'</div></div>'
-  +'<p class="xmtxt">'+(r.item?'Neue Deko für deine Hütte – liegt in deinem Inventar.':'Schon auf deinem Konto gutgeschrieben.')+'</p>'
-  +(r.item?'<button class="xmbtn" type="button" id="xmstell">🏠 Gleich neben meine Hütte stellen</button>':'')+'<p class="xmft">❄️ Jeden Tag gibt’s hier ein neues Geschenk – komm morgen wieder! ✨</p>');
+  +'<p class="xmtxt">'+(r.item?'Neue Deko! Liegt in deinem Inventar.':'Schon auf deinem Konto gutgeschrieben.')+'</p>'
+  +(r.item?'<button class="xmbtn" type="button" id="xmstell">🏠 Neben meine Hütte stellen</button>':'')+(latOffen()?'':'<p class="xmft">❄️ Jeden Tag gibt’s hier ein neues Geschenk – komm morgen wieder! ✨</p>')
+  /* 30.12. (Alex): Wunsch für heute noch frei → direkt zu den Laternen */+(latOffen()?'<div class="xmlat"><b>🏮 Heute noch ein Wunsch frei!</b><button class="xmbtn" type="button" id="xmlat">Zu den Wunsch-Laternen</button></div>':''));if($('xmlat'))$('xmlat').onclick=()=>{$('pg').hidden=true;cpGeh('nav:laterne');};pgPass();setTimeout(pgPass,120);
  if(r.item&&$('xmstell'))$('xmstell').onclick=async()=>{const b=$('xmstell');b.disabled=true;b.textContent='⏳ Einen Moment …';try{await shopAnlegen(r.item,true);}catch(e){}const ok=MK.d&&MK.d.aus&&Object.values(MK.d.aus).includes(r.item);b.textContent=ok?'✅ Steht neben deiner Hütte!':'😕 Hat nicht geklappt – im Inventar nochmal versuchen';b.disabled=!!ok;};}
 function angelWalk(x,y){for(const g of ANGELN){if(!g.v.open)continue;const fx=x-g.s[0],fy=y+4.4-g.s[1],u=fx*g.d[0]+fy*g.d[1],w=fx*g.n[0]+fy*g.n[1];if(u<-10||u>g.L+1||Math.abs(w)>g.hw+1)continue;return Math.abs(w)<g.hw-.3&&u<g.L-1.2?true:null;}return null;}
 function drawAngelSteg(c,g){t=REDUCED?0:T;for(const u of[8,g.L*.5,g.L-2])for(const w of[-g.hw,g.hw]){const [px,py]=g.pt(u,w),ph=((t*.6+u*.05)%1+1)%1;c.strokeStyle=`rgba(255,255,255,${.45*(1-ph)})`;c.lineWidth=.35;c.beginPath();c.ellipse(px,py+1.6,1.4+ph*2.6,.6+ph,0,0,TAU);c.stroke();}
