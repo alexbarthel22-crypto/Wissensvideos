@@ -1967,7 +1967,7 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **30.12.2026 (Alex, noch nicht veröffentlicht):** Winter-Herz: großer Schneemann steht neben der Silvester-Bühne statt dahinter (`ADVSM`, bei `SILV` weiter rechts). Geschenk-Fenster zeigt bei freiem Tageswunsch einen Knopf zu den Wunsch-Laternen (startet die Navigation). Fehler war: Bühne ist breiter als der frühere Baum.
 - **30.12.2026 Spielfehler „halbe goldene Hütte“ (behoben, noch nicht veröffentlicht):** `baseBuild(true)` zeichnet beim Laufen nur den neuen Randstreifen. Objekte wurden aber erst gezeichnet, wenn ihre Mitte höchstens 40 px außerhalb lag → große Objekte (goldene Hütte mit Garten, nah auch normale Hütten) blieben abgeschnitten. Jetzt `vis(x,y,r)` in `drawBase` mit r = Ausdehnung in Karten-Einheiten (Standard 26, goldene Hütte 48, Bauplätze 110). **Neue große Dinge auf der Grundkarte immer mit passendem r prüfen.**
 - **30.12.2026 (Alex):** Knopf „Muschel-Tal unterstützen“ pulsiert leicht (`hilfpuls`).
-- **30.12.: _joelin.a** ausgezogen (von Alex gemeldet), kein Job. Hütte 0:455 auf der Haupt-Insel ist frei.
+- **30.12.: _joelin.a** ausgezogen (von Alex gemeldet), kein Job. In die Hütte 0:455 auf der Haupt-Insel ist @tonann11 nachgerückt.
 - **30.12.: Vermissten-Brett – jeden Tag ein Tausch** (Alex, ersetzt die 14-Tage-Regel): Einmal am Tag geht der am längsten hängende Fall ohne Helfer und jemand anderes, der lange fehlt, kommt dran (`x/vermtag` = Tag des letzten Tauschs; Getauschte pausieren 60 Tage, außer es gibt sonst niemanden). Übernommene Fälle bleiben. Die zuletzt dazugekommenen Fälle tragen auf dem Brett und in der Liste immer „NEU“ (`neu:1` aus `/api/stat?brett=1`).
 - **30.12.: Cappy-News bei jedem Laden anders** (Alex): Die Blase nennt direkt die erste Neuigkeit, im Chat stehen sofort bis zu 4 Zeilen. Reihenfolge `cpNWahl()`: ungelesene News → was die Person noch nicht gemacht hat → am längsten nicht Gezeigtes. Gemerkt in `mt-cpfd` = {n,s}. Offene Dinge des Tages (`cpKurz`) kommen danach weiterhin einmal am Tag.
 ## Story-Bild „Wunsch-Laternen“ (29.12.2026)
@@ -1975,6 +1975,12 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 
 ## Video Tag 10 (30.12.2026): „Meine Laterne nimmt mich MIT!“
 `videos/muscheltal-tag10-3d` (3D, 61 s, Ende geht nahtlos in Bild 0 über). Aussagen: Muschel-Tal kostenlos, jeder Follower bekommt eine Hütte; Laternenfest (auf der Homepage „Wunsch-Laternen“): jeden Tag ein Wunsch, bis 2.1., 12 Uhr; Silvester-Party auf allen Inseln 30.12. bis 2.1., je 12 Uhr; Code MUSCHELTAL2027 (1 Glücks-Taler, Glückskeks, Feuerwerk-Namensschild, bis 23.1.): einloggen → Muschel-Taler → ganz nach unten → eingeben → einlösen. Gezeigte Bewohner: priv.greto.2, seyit.koyuncu7, ju1e_smt, elikk.xxn, emma_nagel10, just.elina57, ann4.lg, m_hmb1307, mimposible, emma_lou117.
+- **30.12.: Cappy leuchtet sofort beim Laden** (Alex): Auf der Startseite leuchtet er ab dem Laden, bis man ihn antippt oder losläuft (Klasse `wach`), die Blase steht dort 12 s. Antippen startet das Erkunden und öffnet sein Fenster (`cpTipp()`); Gäste und ganz Neue bekommen nur das Fenster.
+- **30.12.: Cappy kennt den „Fährenpass“** (Frage aus dem Chat): führt zum Fähren-Ticket im Meerkauf mit Preisen und Weg. Meerkauf-Antworten ausführlicher, dazu Öffnungszeit und „Wo bekomme ich den Muschelpass?“.
+- **30.12.: Meerkauf unter anderen Namen** („meeres shop“, „Mehrkauf“, Angel-, Köder-, Fisch-, Ticket-Laden …): `CPN()` macht daraus „meerkauf“, gilt für alle Fragen an Cappy.
+- **30.12.: alexa.bckm** ausgezogen (von Alex gemeldet), kein Job. In die Hütte 0:73 auf der Haupt-Insel ist @jaydenisteinfachbesser nachgerückt.
+- **31.12.: wazza_693** zieht ein, von Alex gemeldet.
+- **31.12.: user2746501462** zieht ein, von Alex gemeldet.
 
 ## Video Tag 11 (31.12.2026, `videos/muscheltal-tag11-3d/`)
 - „Also. Der Mond ist kaputt.“: Señor Smash (nur Silhouette) schießt den Mond vom Himmel, die Palast-Uhr geht in Rente, Günther verkauft Käse-Monde, zu „Huss huss huss“ (Original-Sound) fliegt allerlei an den Himmel, Oma leuchtet als Mond, am Ende hängt ein Riesen-Glückskeks dort.
