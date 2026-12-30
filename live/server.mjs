@@ -25,7 +25,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-30 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-30 b';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -64,11 +64,24 @@ if (!TEST) console.log(LIVE_KEY ? '📺 Erfolg „Live dabei“: Zuschauer werde
 // ---------- Spielstand ----------
 const leer = () => ({ spieler: {}, reihenfolge: [], projekt: null, fertig: [], likesGesamt: 0, kasse: 0, staedte: {} });
 let S = leer();
-try { S = { ...leer(), ...JSON.parse(fs.readFileSync(STAND, 'utf8')) }; } catch {}
+// Sicherungen liegen außerhalb des Programmordners (~/.muscheltal/spielstand): pro Programmstart eine Datei, alle 5 Minuten aufgefrischt, die letzten 40 bleiben.
+// Fehlt der Spielstand oder ist er beschädigt, wird die neueste Sicherung geladen – so geht beim Ordnerwechsel oder Update nichts verloren.
+const SICHER = process.env.MUSCHELTAL_SICHERUNG || path.join(os.homedir(), '.muscheltal', 'spielstand'), SICHER_DATEI = path.join(SICHER, `stand-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`);
+const sicherungen = () => { try { return fs.readdirSync(SICHER).filter(f => /^stand-\d.*\.json$/.test(f)).sort(); } catch { return []; } };
+const standLesen = f => { const s = JSON.parse(fs.readFileSync(f, 'utf8')); if (!s || typeof s.spieler !== 'object' || !Array.isArray(s.reihenfolge)) throw new Error('kein Spielstand'); return { ...leer(), ...s }; };
+let standWarSchon = false;
+try { S = standLesen(STAND); standWarSchon = true; } catch (e) {
+  if (fs.existsSync(STAND)) { console.log(`⚠️  Der Spielstand ließ sich nicht lesen (${e.message}). Die Datei bleibt als stand-beschaedigt-….json liegen.`); if (!TEST) try { fs.copyFileSync(STAND, path.join(DIR, `stand-beschaedigt-${Date.now()}.json`)); } catch {} }
+  if (!TEST) for (const f of sicherungen().reverse()) try { S = standLesen(path.join(SICHER, f)); standWarSchon = true; console.log(`💾 Spielstand aus der Sicherung geladen: ${f}`); break; } catch {}
+}
+if (!TEST) console.log(standWarSchon ? `💾 Spielstand geladen: ${Object.keys(S.spieler).length} Spieler.` : '🌱 Kein früherer Spielstand gefunden – alle fangen neu an. Falls das falsch ist: „Spielstand retten.command“ doppelklicken.');
 if (TEST && process.argv.includes('--neu')) S = leer();
 merkeIn(S.gesagt = S.gesagt && typeof S.gesagt === 'object' ? S.gesagt : {});   // Rotation der Sätze
-let geaendert = false;
-const speichern = () => { if (!geaendert || TEST) return; fs.writeFileSync(STAND, JSON.stringify(S)); geaendert = false; };
+let geaendert = false, sicherZeit = 0;
+const speichern = () => { if (!geaendert || TEST) return; const j = JSON.stringify(S);
+  try { fs.writeFileSync(STAND + '.neu', j); fs.renameSync(STAND + '.neu', STAND); geaendert = false; } catch (e) { console.log(`⚠️  Spielstand konnte nicht gespeichert werden (${e.code || e.message}) – ist die Festplatte voll? Der letzte gespeicherte Stand bleibt erhalten.`); return; }   // erst fertig schreiben, dann austauschen: nie eine halbe Datei
+  if (Date.now() - sicherZeit > 300000 && S.reihenfolge.length) { sicherZeit = Date.now(); try { fs.mkdirSync(SICHER, { recursive: true }); fs.writeFileSync(SICHER_DATEI + '.neu', j); fs.renameSync(SICHER_DATEI + '.neu', SICHER_DATEI); for (const f of sicherungen().slice(0, -40)) fs.unlinkSync(path.join(SICHER, f)); } catch {} }
+};
 setInterval(speichern, 10000);
 
 // ---------- Schutz vor anstößigen Namen (filter.mjs, sperrliste.txt) ----------
@@ -1453,4 +1466,4 @@ for (const art of ['uncaughtException', 'unhandledRejection']) process.on(art, e
   console.log('⚠️  Interner Fehler (Programm läuft weiter):', e?.stack?.split('\n').slice(0, 3).join(' | ') || e);
   if (spricht && Date.now() - sprichtSeit > 3000) fertig();
 });
-for (const sig of ['SIGINT', 'SIGHUP', 'SIGTERM']) process.on(sig, () => { geaendert = true; speichern(); TONWACHE.zurueck(); process.exit(0); });
+for (const sig of ['SIGINT', 'SIGHUP', 'SIGTERM']) process.on(sig, () => { geaendert = true; sicherZeit = 0; speichern(); TONWACHE.zurueck(); process.exit(0); });

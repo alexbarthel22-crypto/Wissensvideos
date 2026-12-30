@@ -1,7 +1,6 @@
-stand.json
+stand*.json*
 werkzeug/
 live-schluessel.txt
 gemini-schluessel.txt
 google-tts-schluessel.txt
-stand-alt-*.json
 elevenlabs-schluessel.txt
