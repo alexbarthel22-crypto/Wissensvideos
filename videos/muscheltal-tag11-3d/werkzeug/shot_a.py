@@ -1,7 +1,7 @@
 exec(open(HIER+'/vorspann8.py').read())
 # a1: Ball trifft den Mond, der wie ein Luftballon davonzischt; a9: dieselbe Szene davor (nahtlose Schleife). t=0 = Bild 0 von a1
 T3=n/FPS if SHOT=='a9' else 0.;EXPO=.34;nachtstrand();R0=9.5;MO=mondkugel(R0);P0=Vector((9.5,96,34.));TH=.20;TP_=1.72;J=cappy11(dicht=1.7);TI_,TA=teetisch(WU,T(.50,-.42,hl(.5,-.4),s=.80));LO=loeffel(WU);DA=lambda i,t:0;ML=licht3((2.6,4.2,4.6),330,(.80,.86,1.),1.2);licht3((-2.4,-4.4,3.0),260,(1.,.84,.64),.8);licht3((2.2,-3.6,1.7),60,(1.,.62,.72),.6)
-BA=ob(tennisball(.55),None,WU);TR=ob(bpy.data.meshes.new('tr'));TR.visible_shadow=False
+BA=ob(nurmat(tennisball(.75),neon('#cdf02a',.9)),None,WU);TR=ob(bpy.data.meshes.new('tr'));TR.visible_shadow=False
 KP=[(TH,P0),(.42,Vector((-6,84,31))),(.62,Vector((-17,70,40))),(.82,Vector((2,62,33.5))),(1.02,Vector((13,58,26))),(1.24,Vector((-3,56,31))),(1.48,Vector((-13,52,20))),(TP_,Vector((-9.2,50,-1.5)))]
 def mp(t):
     if t<=TH:return P0+Vector((0,0,.25*math.sin(t*1.1)))
