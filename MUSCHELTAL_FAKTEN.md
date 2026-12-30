@@ -1975,3 +1975,8 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 
 ## Video Tag 10 (30.12.2026): „Meine Laterne nimmt mich MIT!“
 `videos/muscheltal-tag10-3d` (3D, 61 s, Ende geht nahtlos in Bild 0 über). Aussagen: Muschel-Tal kostenlos, jeder Follower bekommt eine Hütte; Laternenfest (auf der Homepage „Wunsch-Laternen“): jeden Tag ein Wunsch, bis 2.1., 12 Uhr; Silvester-Party auf allen Inseln 30.12. bis 2.1., je 12 Uhr; Code MUSCHELTAL2027 (1 Glücks-Taler, Glückskeks, Feuerwerk-Namensschild, bis 23.1.): einloggen → Muschel-Taler → ganz nach unten → eingeben → einlösen. Gezeigte Bewohner: priv.greto.2, seyit.koyuncu7, ju1e_smt, elikk.xxn, emma_nagel10, just.elina57, ann4.lg, m_hmb1307, mimposible, emma_lou117.
+
+## Video Tag 11 (31.12.2026, `videos/muscheltal-tag11-3d/`)
+- „Also. Der Mond ist kaputt.“: Señor Smash (nur Silhouette) schießt den Mond vom Himmel, die Palast-Uhr geht in Rente, Günther verkauft Käse-Monde, zu „Huss huss huss“ (Original-Sound) fliegt allerlei an den Himmel, Oma leuchtet als Mond, am Ende hängt ein Riesen-Glückskeks dort.
+- Aussagen: Erfolg **„Silvester“** nur am 31.12., Einloggen reicht (ohne Taler-Zahl). Code **MUSCHELTAL2027** (Muschel-Taler antippen → ganz nach unten → eingeben): Glückskeks, Glücks-Taler, Feuerwerk-Namensschild, bis 23. Januar.
+- Mit dabei: @nurmalgucken24, @jxn.hg21, @lotta.xo4, @flx.0304, @hon.qd, @johanna.shiva, @jonas130202, @louisw145, @sonnenschein_20008, @angelina_03183.

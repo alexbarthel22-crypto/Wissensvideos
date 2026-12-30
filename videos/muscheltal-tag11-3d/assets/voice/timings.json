@@ -1,0 +1,1002 @@
+{
+ "lines": [
+  {
+   "id": "H1",
+   "start": 0.72,
+   "end": 2.42,
+   "text": "Also. Der Mond ist kaputt.",
+   "words": [
+    {
+     "display": "Also.",
+     "text": "Also.",
+     "group": 0,
+     "start": 0.72,
+     "end": 1.42
+    },
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 1.42,
+     "end": 1.58
+    },
+    {
+     "display": "Mond",
+     "text": "Mond",
+     "group": 0,
+     "start": 1.58,
+     "end": 1.76
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 1.76,
+     "end": 1.94
+    },
+    {
+     "display": "kaputt.",
+     "text": "kaputt.",
+     "group": 0,
+     "start": 1.94,
+     "end": 2.42
+    }
+   ]
+  },
+  {
+   "id": "S1",
+   "start": 2.72,
+   "end": 4.38,
+   "text": "Señor Smash hat aufgeschlagen.",
+   "words": [
+    {
+     "display": "Señor",
+     "text": "Señor",
+     "group": 0,
+     "start": 2.72,
+     "end": 2.98
+    },
+    {
+     "display": "Smash",
+     "text": "Smash",
+     "group": 0,
+     "start": 2.98,
+     "end": 3.3
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 3.3,
+     "end": 3.54
+    },
+    {
+     "display": "aufgeschlagen.",
+     "text": "aufgeschlagen.",
+     "group": 0,
+     "start": 3.54,
+     "end": 4.38
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 4.6,
+   "end": 5.04,
+   "text": "Ups.",
+   "words": [
+    {
+     "display": "Ups.",
+     "text": "Ups.",
+     "group": 0,
+     "start": 4.6,
+     "end": 5.04
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "start": 5.39,
+   "end": 12.09,
+   "text": "Oh! Da war ein ERFOLG drin! SILVESTER! Den gibt es nur HEUTE! Einloggen auf muscheltal.de reicht!",
+   "words": [
+    {
+     "display": "Oh!",
+     "text": "Oh!",
+     "group": 0,
+     "start": 5.39,
+     "end": 5.87
+    },
+    {
+     "display": "Da",
+     "text": "Da",
+     "group": 0,
+     "start": 5.87,
+     "end": 5.97
+    },
+    {
+     "display": "war",
+     "text": "war",
+     "group": 0,
+     "start": 5.97,
+     "end": 6.11
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 6.11,
+     "end": 6.19
+    },
+    {
+     "display": "ERFOLG",
+     "text": "ERFOLG",
+     "group": 0,
+     "start": 6.19,
+     "end": 6.59
+    },
+    {
+     "display": "drin!",
+     "text": "drin!",
+     "group": 0,
+     "start": 6.59,
+     "end": 7.39
+    },
+    {
+     "display": "SILVESTER!",
+     "text": "SILVESTER!",
+     "group": 0,
+     "start": 7.39,
+     "end": 8.25
+    },
+    {
+     "display": "Den",
+     "text": "Den",
+     "group": 0,
+     "start": 8.25,
+     "end": 8.39
+    },
+    {
+     "display": "gibt",
+     "text": "gibt",
+     "group": 0,
+     "start": 8.39,
+     "end": 8.57
+    },
+    {
+     "display": "es",
+     "text": "es",
+     "group": 0,
+     "start": 8.57,
+     "end": 8.73
+    },
+    {
+     "display": "nur",
+     "text": "nur",
+     "group": 0,
+     "start": 8.73,
+     "end": 8.89
+    },
+    {
+     "display": "HEUTE!",
+     "text": "HEUTE!",
+     "group": 0,
+     "start": 8.89,
+     "end": 9.71
+    },
+    {
+     "display": "Einloggen",
+     "text": "Einloggen",
+     "group": 0,
+     "start": 9.71,
+     "end": 10.27
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 10.27,
+     "end": 10.45
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 10.45,
+     "end": 11.55
+    },
+    {
+     "display": "reicht!",
+     "text": "reicht!",
+     "group": 0,
+     "start": 11.55,
+     "end": 12.09
+    }
+   ]
+  },
+  {
+   "id": "U1",
+   "start": 12.31,
+   "end": 17.11,
+   "text": "Ohne Mond keine Mitternacht. Ohne Mitternacht kein 2027!",
+   "words": [
+    {
+     "display": "Ohne",
+     "text": "Ohne",
+     "group": 0,
+     "start": 12.31,
+     "end": 12.61
+    },
+    {
+     "display": "Mond",
+     "text": "Mond",
+     "group": 0,
+     "start": 12.61,
+     "end": 12.91
+    },
+    {
+     "display": "keine",
+     "text": "keine",
+     "group": 0,
+     "start": 12.91,
+     "end": 13.43
+    },
+    {
+     "display": "Mitternacht.",
+     "text": "Mitternacht.",
+     "group": 0,
+     "start": 13.43,
+     "end": 14.41
+    },
+    {
+     "display": "Ohne",
+     "text": "Ohne",
+     "group": 0,
+     "start": 14.41,
+     "end": 14.63
+    },
+    {
+     "display": "Mitternacht",
+     "text": "Mitternacht",
+     "group": 0,
+     "start": 14.63,
+     "end": 15.27
+    },
+    {
+     "display": "kein",
+     "text": "kein",
+     "group": 0,
+     "start": 15.27,
+     "end": 15.67
+    },
+    {
+     "display": "2027!",
+     "text": "2027!",
+     "group": 0,
+     "start": 15.67,
+     "end": 17.11
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "start": 17.56,
+   "end": 19.21,
+   "text": "Psst! Mond. Gebraucht.",
+   "words": [
+    {
+     "display": "Psst!",
+     "text": "Psst!",
+     "group": 0,
+     "start": 17.56,
+     "end": 17.98
+    },
+    {
+     "display": "Mond.",
+     "text": "Mond.",
+     "group": 0,
+     "start": 17.98,
+     "end": 18.6
+    },
+    {
+     "display": "Gebraucht.",
+     "text": "Gebraucht.",
+     "group": 0,
+     "start": 18.6,
+     "end": 19.21
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "start": 19.36,
+   "end": 21.3,
+   "text": "Der ist aus KÄSE!",
+   "words": [
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 19.36,
+     "end": 19.5
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 19.5,
+     "end": 19.84
+    },
+    {
+     "display": "aus",
+     "text": "aus",
+     "group": 0,
+     "start": 19.84,
+     "end": 20.12
+    },
+    {
+     "display": "KÄSE!",
+     "text": "KÄSE!",
+     "group": 0,
+     "start": 20.12,
+     "end": 21.3
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "start": 21.42,
+   "end": 22.45,
+   "text": "Darum gebraucht.",
+   "words": [
+    {
+     "display": "Darum",
+     "text": "Darum",
+     "group": 0,
+     "start": 21.42,
+     "end": 21.76
+    },
+    {
+     "display": "gebraucht.",
+     "text": "gebraucht.",
+     "group": 0,
+     "start": 21.76,
+     "end": 22.45
+    }
+   ]
+  },
+  {
+   "id": "V1",
+   "start": 22.85,
+   "end": 26.58,
+   "text": "Da seid ihr ja! Wir brauchen einen MOND! SOFORT!",
+   "words": [
+    {
+     "display": "Da",
+     "text": "Da",
+     "group": 0,
+     "start": 22.85,
+     "end": 22.99
+    },
+    {
+     "display": "seid",
+     "text": "seid",
+     "group": 0,
+     "start": 22.99,
+     "end": 23.21
+    },
+    {
+     "display": "ihr",
+     "text": "ihr",
+     "group": 0,
+     "start": 23.21,
+     "end": 23.41
+    },
+    {
+     "display": "ja!",
+     "text": "ja!",
+     "group": 0,
+     "start": 23.41,
+     "end": 23.97
+    },
+    {
+     "display": "Wir",
+     "text": "Wir",
+     "group": 0,
+     "start": 23.97,
+     "end": 24.09
+    },
+    {
+     "display": "brauchen",
+     "text": "brauchen",
+     "group": 0,
+     "start": 24.09,
+     "end": 24.49
+    },
+    {
+     "display": "einen",
+     "text": "einen",
+     "group": 0,
+     "start": 24.49,
+     "end": 24.79
+    },
+    {
+     "display": "MOND!",
+     "text": "MOND!",
+     "group": 0,
+     "start": 24.79,
+     "end": 25.69
+    },
+    {
+     "display": "SOFORT!",
+     "text": "SOFORT!",
+     "group": 0,
+     "start": 25.69,
+     "end": 26.58
+    }
+   ]
+  },
+  {
+   "id": "O1",
+   "start": 30.63,
+   "end": 32.54,
+   "text": "Oma hält. Aber sie blendet.",
+   "words": [
+    {
+     "display": "Oma",
+     "text": "Oma",
+     "group": 0,
+     "start": 30.63,
+     "end": 30.93
+    },
+    {
+     "display": "hält.",
+     "text": "hält.",
+     "group": 0,
+     "start": 30.93,
+     "end": 31.63
+    },
+    {
+     "display": "Aber",
+     "text": "Aber",
+     "group": 0,
+     "start": 31.63,
+     "end": 31.89
+    },
+    {
+     "display": "sie",
+     "text": "sie",
+     "group": 0,
+     "start": 31.89,
+     "end": 32.05
+    },
+    {
+     "display": "blendet.",
+     "text": "blendet.",
+     "group": 0,
+     "start": 32.05,
+     "end": 32.54
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "start": 32.89,
+   "end": 36.91,
+   "text": "Der ist krumm. Der ist PERFEKT! SMASH!",
+   "words": [
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 32.89,
+     "end": 33.07
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 33.07,
+     "end": 33.25
+    },
+    {
+     "display": "krumm.",
+     "text": "krumm.",
+     "group": 0,
+     "start": 33.25,
+     "end": 34.13
+    },
+    {
+     "display": "Der",
+     "text": "Der",
+     "group": 0,
+     "start": 34.13,
+     "end": 34.27
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 34.27,
+     "end": 34.55
+    },
+    {
+     "display": "PERFEKT!",
+     "text": "PERFEKT!",
+     "group": 0,
+     "start": 34.55,
+     "end": 35.81
+    },
+    {
+     "display": "SMASH!",
+     "text": "SMASH!",
+     "group": 0,
+     "start": 35.81,
+     "end": 36.91
+    }
+   ]
+  },
+  {
+   "id": "N3",
+   "start": 37.86,
+   "end": 40.06,
+   "text": "DREI! ZWEI! EINS!",
+   "words": [
+    {
+     "display": "DREI!",
+     "text": "DREI!",
+     "group": 0,
+     "start": 37.86,
+     "end": 38.56
+    },
+    {
+     "display": "ZWEI!",
+     "text": "ZWEI!",
+     "group": 0,
+     "start": 38.56,
+     "end": 39.46
+    },
+    {
+     "display": "EINS!",
+     "text": "EINS!",
+     "group": 0,
+     "start": 39.46,
+     "end": 40.06
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "start": 40.16,
+   "end": 45.23,
+   "text": "FROHES NEUES JAHR! Und der Mond hat einen CODE!",
+   "words": [
+    {
+     "display": "FROHES",
+     "text": "FROHES",
+     "group": 0,
+     "start": 40.16,
+     "end": 40.64
+    },
+    {
+     "display": "NEUES",
+     "text": "NEUES",
+     "group": 0,
+     "start": 40.64,
+     "end": 41.1
+    },
+    {
+     "display": "JAHR!",
+     "text": "JAHR!",
+     "group": 0,
+     "start": 41.1,
+     "end": 42.12
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 42.12,
+     "end": 42.28
+    },
+    {
+     "display": "der",
+     "text": "der",
+     "group": 0,
+     "start": 42.28,
+     "end": 42.64
+    },
+    {
+     "display": "Mond",
+     "text": "Mond",
+     "group": 0,
+     "start": 42.64,
+     "end": 43.2
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 43.2,
+     "end": 43.78
+    },
+    {
+     "display": "einen",
+     "text": "einen",
+     "group": 0,
+     "start": 43.78,
+     "end": 44.26
+    },
+    {
+     "display": "CODE!",
+     "text": "CODE!",
+     "group": 0,
+     "start": 44.26,
+     "end": 45.23
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "start": 45.48,
+   "end": 50.3,
+   "text": "Auf muscheltal.de einloggen, Muschel-Taler antippen, ganz nach unten, Code eingeben, einlösen!",
+   "words": [
+    {
+     "display": "Auf",
+     "text": "Auf",
+     "group": 0,
+     "start": 45.48,
+     "end": 45.62
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 45.62,
+     "end": 46.4
+    },
+    {
+     "display": "einloggen,",
+     "text": "einloggen,",
+     "group": 0,
+     "start": 46.4,
+     "end": 46.98
+    },
+    {
+     "display": "Muschel-Taler",
+     "text": "Muschel-Taler",
+     "group": 0,
+     "start": 46.98,
+     "end": 47.56
+    },
+    {
+     "display": "antippen,",
+     "text": "antippen,",
+     "group": 0,
+     "start": 47.56,
+     "end": 48.16
+    },
+    {
+     "display": "ganz",
+     "text": "ganz",
+     "group": 0,
+     "start": 48.16,
+     "end": 48.24
+    },
+    {
+     "display": "nach",
+     "text": "nach",
+     "group": 0,
+     "start": 48.24,
+     "end": 48.5
+    },
+    {
+     "display": "unten,",
+     "text": "unten,",
+     "group": 0,
+     "start": 48.5,
+     "end": 48.92
+    },
+    {
+     "display": "Code",
+     "text": "Code",
+     "group": 0,
+     "start": 48.92,
+     "end": 49.14
+    },
+    {
+     "display": "eingeben,",
+     "text": "eingeben,",
+     "group": 0,
+     "start": 49.14,
+     "end": 49.74
+    },
+    {
+     "display": "einlösen!",
+     "text": "einlösen!",
+     "group": 0,
+     "start": 49.74,
+     "end": 50.3
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "start": 50.45,
+   "end": 56.23,
+   "text": "Und du kriegst deinen eigenen GLÜCKSKEKS! In meinem steht: Kauf Oma einen Helm.",
+   "words": [
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 50.45,
+     "end": 50.61
+    },
+    {
+     "display": "du",
+     "text": "du",
+     "group": 0,
+     "start": 50.61,
+     "end": 50.77
+    },
+    {
+     "display": "kriegst",
+     "text": "kriegst",
+     "group": 0,
+     "start": 50.77,
+     "end": 51.11
+    },
+    {
+     "display": "deinen",
+     "text": "deinen",
+     "group": 0,
+     "start": 51.11,
+     "end": 51.27
+    },
+    {
+     "display": "eigenen",
+     "text": "eigenen",
+     "group": 0,
+     "start": 51.27,
+     "end": 51.71
+    },
+    {
+     "display": "GLÜCKSKEKS!",
+     "text": "GLÜCKSKEKS!",
+     "group": 0,
+     "start": 51.71,
+     "end": 53.17
+    },
+    {
+     "display": "In",
+     "text": "In",
+     "group": 0,
+     "start": 53.17,
+     "end": 53.27
+    },
+    {
+     "display": "meinem",
+     "text": "meinem",
+     "group": 0,
+     "start": 53.27,
+     "end": 53.55
+    },
+    {
+     "display": "steht:",
+     "text": "steht:",
+     "group": 0,
+     "start": 53.55,
+     "end": 53.99
+    },
+    {
+     "display": "Kauf",
+     "text": "Kauf",
+     "group": 0,
+     "start": 53.99,
+     "end": 54.69
+    },
+    {
+     "display": "Oma",
+     "text": "Oma",
+     "group": 0,
+     "start": 54.69,
+     "end": 55.27
+    },
+    {
+     "display": "einen",
+     "text": "einen",
+     "group": 0,
+     "start": 55.27,
+     "end": 55.59
+    },
+    {
+     "display": "Helm.",
+     "text": "Helm.",
+     "group": 0,
+     "start": 55.59,
+     "end": 56.23
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "start": 56.63,
+   "end": 62.67,
+   "text": "Wer soll 2027 neben dir wohnen? Markier deine Freunde! Folgt mir, und morgen früh stehen eure Hütten!",
+   "words": [
+    {
+     "display": "Wer",
+     "text": "Wer",
+     "group": 0,
+     "start": 56.63,
+     "end": 56.83
+    },
+    {
+     "display": "soll",
+     "text": "soll",
+     "group": 0,
+     "start": 56.83,
+     "end": 57.07
+    },
+    {
+     "display": "2027",
+     "text": "2027",
+     "group": 0,
+     "start": 57.07,
+     "end": 58.13
+    },
+    {
+     "display": "neben",
+     "text": "neben",
+     "group": 0,
+     "start": 58.13,
+     "end": 58.47
+    },
+    {
+     "display": "dir",
+     "text": "dir",
+     "group": 0,
+     "start": 58.47,
+     "end": 58.63
+    },
+    {
+     "display": "wohnen?",
+     "text": "wohnen?",
+     "group": 0,
+     "start": 58.63,
+     "end": 59.13
+    },
+    {
+     "display": "Markier",
+     "text": "Markier",
+     "group": 0,
+     "start": 59.13,
+     "end": 59.41
+    },
+    {
+     "display": "deine",
+     "text": "deine",
+     "group": 0,
+     "start": 59.41,
+     "end": 59.55
+    },
+    {
+     "display": "Freunde!",
+     "text": "Freunde!",
+     "group": 0,
+     "start": 59.55,
+     "end": 60.25
+    },
+    {
+     "display": "Folgt",
+     "text": "Folgt",
+     "group": 0,
+     "start": 60.25,
+     "end": 60.57
+    },
+    {
+     "display": "mir,",
+     "text": "mir,",
+     "group": 0,
+     "start": 60.57,
+     "end": 60.99
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 60.99,
+     "end": 61.05
+    },
+    {
+     "display": "morgen",
+     "text": "morgen",
+     "group": 0,
+     "start": 61.05,
+     "end": 61.27
+    },
+    {
+     "display": "früh",
+     "text": "früh",
+     "group": 0,
+     "start": 61.27,
+     "end": 61.59
+    },
+    {
+     "display": "stehen",
+     "text": "stehen",
+     "group": 0,
+     "start": 61.59,
+     "end": 61.99
+    },
+    {
+     "display": "eure",
+     "text": "eure",
+     "group": 0,
+     "start": 61.99,
+     "end": 62.23
+    },
+    {
+     "display": "Hütten!",
+     "text": "Hütten!",
+     "group": 0,
+     "start": 62.23,
+     "end": 62.67
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "start": 62.92,
+   "end": 66.28,
+   "text": "So. Jetzt kann wirklich nichts mehr …",
+   "words": [
+    {
+     "display": "So.",
+     "text": "So.",
+     "group": 0,
+     "start": 62.92,
+     "end": 63.68
+    },
+    {
+     "display": "Jetzt",
+     "text": "Jetzt",
+     "group": 0,
+     "start": 63.68,
+     "end": 63.9
+    },
+    {
+     "display": "kann",
+     "text": "kann",
+     "group": 0,
+     "start": 63.9,
+     "end": 64.28
+    },
+    {
+     "display": "wirklich",
+     "text": "wirklich",
+     "group": 0,
+     "start": 64.28,
+     "end": 64.68
+    },
+    {
+     "display": "nichts",
+     "text": "nichts",
+     "group": 0,
+     "start": 64.68,
+     "end": 65.38
+    },
+    {
+     "display": "mehr",
+     "text": "mehr",
+     "group": 0,
+     "start": 65.38,
+     "end": 66.28
+    }
+   ]
+  }
+ ],
+ "duration": 66.5
+}
