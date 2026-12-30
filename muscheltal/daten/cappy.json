@@ -1130,7 +1130,7 @@
 {
 "f": "Was gibt es im Meerkauf?",
 "k": "meerkauf supermarkt köder schaufel ticket regal angebot woche offen öffnungszeiten",
-"a": "Alles Nützliche für die Insel! 🛒 Köder zum Angeln, Fähren-Tickets für günstige oder kostenlose Fahrten, Serien-Retter für deine Login-Serie, dazu Keksregal und Schaufel. Jede Woche ist etwas anderes im Angebot, und der Laden hat immer offen.",
+"a": "Im Meerkauf gibts Köder zum Angeln, Fähren-Tickets für günstige oder kostenlose Fahrten, Serien-Retter für deine Login-Serie, dazu Keksregal und Schaufel. 🛒 Jede Woche ist etwas anderes im Angebot, und der Laden hat immer offen.",
 "z": [
 "nav:markt"
 ]
@@ -3747,10 +3747,20 @@
 },
 {
 "f": "Wo ist der Supermarkt?",
-"k": "supermarkt einkaufen laden lebensmittel",
-"a": "Heißt hier Meerkauf und hat immer offen. 🛒",
+"k": "supermarkt einkaufen laden lebensmittel meerkauf wo",
+"a": "Unser Laden dafür ist der Meerkauf! 🛒 Du findest ihn auf der Haupt-Insel, gleich unterhalb vom Muschelplatz, und er hat immer offen. Dort gibts Köder zum Angeln, Fähren-Tickets, Serien-Retter und mehr. Tipp auf den Knopf, dann führt dich die Linie hin.",
 "z": [
 "nav:markt"
+],
+"s": [
+"wo ist der meerkauf",
+"wo ist meerkauf",
+"wo finde ich den meerkauf",
+"wo liegt der meerkauf",
+"wie komme ich zum meerkauf",
+"wo kann ich köder kaufen",
+"wo ist der laden für tickets",
+"wo kann ich ein ticket kaufen"
 ]
 },
 {
