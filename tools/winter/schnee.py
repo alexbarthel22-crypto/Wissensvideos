@@ -5,7 +5,9 @@ from PIL import Image,ImageColor
 from scipy import ndimage as nd
 B='../bau/'
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
-LICHT=[(255,60,45),(255,190,50),(60,225,95),(70,150,255),(255,95,190)]
+SILV=os.environ.get('FEST')=='silvester'; XS='xv/' if SILV else 'xs/'   # FEST=silvester: Raketen, Sekt, Glücksschweine, Partyhüte statt Weihnachtsdeko
+LICHT=[(255,196,40),(255,240,190),(255,95,190),(40,215,220),(255,170,30)] if SILV else [(255,60,45),(255,190,50),(60,225,95),(70,150,255),(255,95,190)]
+TAUSCH={'tanne':('raketen',1.25),'pakete':('sekt',.95),'stange':('schwein',1.1),'schneemann':('schwein',1.15),'muetze':('hut',1.)} if SILV else {}
 def rausch(h,w,s,seed): r=np.random.default_rng(seed); a=nd.gaussian_filter(r.normal(size=(h,w)),s); return a/(a.std()+1e-6)
 def licht(bild,x,y,r,f):                      # leuchtende Birne mit weichem Schein (nur auf dem Bild)
   h,w=bild.shape[:2]; R=int(r*4)+2; x0,x1,y0,y1=max(0,int(x)-R),min(w,int(x)+R+1),max(0,int(y)-R),min(h,int(y)+R+1)
@@ -14,7 +16,8 @@ def licht(bild,x,y,r,f):                      # leuchtende Birne mit weichem Sch
   t[...,:3]+=(f-t[...,:3])*(g*(t[...,3]/255))[...,None]; hell=f+(255-f)*(np.exp(-(np.hypot(xx-x+r*.3,yy-y+r*.35)/(r*.55))**2)*.9)[...,None]
   t[...,:3]=t[...,:3]*(1-k[...,None])+hell*k[...,None]; t[...,3]=np.maximum(t[...,3],k*255)
 def legen(bild,n,x,y,sk,mitte=False):         # Deko-Bild mit Fußpunkt auf (x,y), sk = Pixel je Modell-Einheit
-  m=Image.open('xs/'+n+'.png'); q=DEKO[n]; f=sk/q['sk']; m=m.resize((max(1,round(m.width*f)),max(1,round(m.height*f))),Image.LANCZOS); h,w=bild.shape[:2]
+  if SILV and n=='kranz': return
+  n,gr=TAUSCH.get(n,(n,1.)); sk=sk*gr; m=Image.open(XS+n+'.png'); q=DEKO[n]; f=sk/q['sk']; m=m.resize((max(1,round(m.width*f)),max(1,round(m.height*f))),Image.LANCZOS); h,w=bild.shape[:2]
   px=round(x-m.width/2); px=min(max(px,2),w-m.width-2); py=round(y-m.height+q['fuss']*f); o=Image.new('RGBA',(w,h)); o.paste(m,(px,py)); a=np.asarray(o,float); k=a[...,3:4]/255; ka=bild[...,3:4]/255; aus=k+ka*(1-k)
   bild[...,:3]=np.where(aus>0,(a[...,:3]*k+bild[...,:3]*ka*(1-k))/np.maximum(aus,1e-6),0); bild[...,3:4]=aus*255
 def beschneien(q,karte,seed,sk,staerke=1.,dick=.050,aus=(4,12,19),laub=.62):
@@ -122,4 +125,8 @@ def deko():
         lab,c=nd.label(mat==q)
         for (y,x),g in zip(nd.center_of_mass(mat==q,lab,range(1,c+1)),np.bincount(lab.ravel())[1:]):
           if g>12: licht(im,x,y,j['sk']*.034,LICHT[q-90])
-    Image.fromarray(np.clip(im,0,255).astype('uint8')).save('xs/'+n+'.png')
+    Image.fromarray(np.clip(im,0,255).astype('uint8')).save(XS+n+'.png')
+  if SILV:
+    for n in ('raketen','sekt','schwein','zahl','hut','hutg'):      # reines Gelb wird wärmeres Gold
+      a=np.asarray(Image.open('sx/'+n+'.png').convert('RGBA'),float).copy(); k=np.clip((np.minimum(a[...,0],a[...,1])-a[...,2]*1.6)/60,0,1)*(a[...,0]>a[...,1]*.95); a[...,1]*=1-.15*k; a[...,0]=np.minimum(255,a[...,0]*(1+.06*k)); Image.fromarray(a.astype('uint8')).save(XS+n+'.png')
+if SILV: DEKO.update({os.path.basename(j['aus'])[:-4]:dict(sk=j['sk'],fuss=j['fuss']) for j in json.load(open('sdeko.json'))})

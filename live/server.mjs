@@ -25,7 +25,7 @@ import { anstoessig, satzAnstoessig, ladeSperrliste, gesperrt, normal } from './
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(DIR, 'einstellungen.json'), 'utf8'));
 const STAND = path.join(DIR, 'stand.json');
-const VERSION = '2026-12-27 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
+const VERSION = '2026-12-30 a';                          // bei jeder Änderung hochzählen – steht beim Start im Terminal
 const TEST = process.argv.includes('--test');
 const STILL = process.argv.includes('--still') || !CFG.stimme.an;
 const RUHIG = process.argv.includes('--ruhig');      // Test: wenig Betrieb, kaum Geschenke
@@ -1302,7 +1302,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/bilder/masse.js' && CFG.look === 'alt') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(''); }   // Notansicht: alte Zeichnungen
   let datei = path.join(DIR, 'seite', path.normalize(url.pathname === '/' ? '/index.html' : url.pathname).replace(/^(\.\.[/\\])+/, ''));
   if (!datei.startsWith(path.join(DIR, 'seite'))) { res.writeHead(403); return res.end(); }
-  if (CFG.jahreszeit === 'winter' && url.pathname.startsWith('/bilder/')) { const w = datei.replace(path.join(DIR, 'seite', 'bilder'), path.join(DIR, 'seite', 'bilder-winter')); if (fs.existsSync(w)) datei = w; }   // verschneite Fassung, sonst das normale Bild
+  if (/^(winter|silvester)$/.test(CFG.jahreszeit) && url.pathname.startsWith('/bilder/')) for (const o of CFG.jahreszeit === 'silvester' ? ['bilder-silvester', 'bilder-winter'] : ['bilder-winter']) { const w = datei.replace(path.join(DIR, 'seite', 'bilder'), path.join(DIR, 'seite', o)); if (fs.existsSync(w)) { datei = w; break; } }   // verschneite Fassung, sonst das normale Bild
   fs.readFile(datei, (e, d) => {
     if (e) { res.writeHead(404); return res.end('nicht gefunden'); }
     res.writeHead(200, { 'Content-Type': TYPEN[path.extname(datei)] || 'application/octet-stream' }); res.end(d);

@@ -4,7 +4,7 @@
 var cappyHops = () => {}, cappyNiest = () => {}, cappySucht = () => {}, cappyLauf = () => {};
 var NEU = new URLSearchParams(location.search).get('look') !== 'alt' && !!window.MASSE;
 var BILDER = new Map();
-var WINTER = NEU && !!window.WINTER;                                // verschneite Bilder aus bilder-winter (einstellungen.json → "jahreszeit")
+var SILVESTER = NEU && !!window.SILVESTER, WINTER = NEU && !!window.WINTER;                                // verschneite Bilder aus bilder-winter (einstellungen.json → "jahreszeit")
 function bildVon(n) {                                             // lädt bei Bedarf, null solange es fehlt
   let b = BILDER.get(n);
   if (!b) { b = new Image(); b.decoding = 'async'; b.src = 'bilder/' + n + '.webp'; BILDER.set(n, b); b.addEventListener('error', () => setTimeout(() => { if (BILDER.get(n) === b) BILDER.delete(n); }, 4000)); }
@@ -24,7 +24,7 @@ function mittig(c, n, x, y, h, dreh) {                            // Symbol mit 
   return true;
 }
 // Diese Bilder müssen da sein, bevor die Insel vorgezeichnet wird
-var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', ...Object.keys(window.TAFELN || {}).map(n => 'u/' + n), 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'c/gang', 'd/palme0', ...(WINTER ? ['c/muetze', 'd/tanne', 'd/schneemann', 'd/baum'] : []), 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
+var GRUND = ['gras', 'sand', 'weg', 'wasser', 'marmor', 'netz1', 'netz2', 'c/raum', ...Object.keys(window.TAFELN || {}).map(n => 'u/' + n), 'c/q0', 'c/q1', 'c/q2', 'c/q3', 'c/q4', 'c/q5', 'c/z0', 'c/h0', 'c/gang', 'd/palme0', ...(WINTER ? ['c/muetze', 'd/tanne', 'd/schneemann', 'd/baum'] : []), ...(SILVESTER ? ['d/zahl', 'd/raketen', 'd/schwein'] : []), 'd/busch', 'd/laterne', 'd/schirm_rot', 'd/schirm_blau', 'd/schirm_gelb', 'd/schirm_rosa', 'd/handtuch_rosa', 'd/handtuch_blau', 'd/handtuch_gelb', 'd/handtuch_tuerkis', 'd/sandburg', 'd/seestern', 'd/muschel', 'd/ball', 'd/rettung', 'd/steg', 'd/segel_rot', 'd/segel_blau', 'd/baum', 'd/bank', 'd/blumen', 'd/palme1', 'd/palme2', 'd/palme3', 'd/palme4', 'd/palme5', 'd/palme6', 'd/palme7', 'd/brunnen0', 'h/000'];
 var grundDa = !NEU;
 if (NEU) { PLATZ_CV = null; BASIS = null; KACHELN.clear(); STR_BILD = {}; LEUTE.length = 0; }   // evtl. schon in alter Zeichnung Vorgemaltes verwerfen
 if (NEU) {
@@ -98,7 +98,7 @@ inselMalen = (b, k) => {
   for (let i = 0; i < umfang; i++) { const a = i / umfang * 6.283 + .07, [x, y] = amRand(a, k * .985); if (Math.abs(a - Math.PI / 2) > .12 && drin(x, y, 90)) D.push([y, () => palme(b, x, y, .72 + (i * 7 % 5) * .05, i * 300)]); }
   for (let i = 0; i < 26 * k; i++) {
     const a = R() * 6.283, r = R(), w = R(); if (Math.abs(a - Math.PI / 2) < .14) continue; const [x, y] = amRand(a, k * (.995 + r * .022)); if (!drin(x, y, 60)) continue;
-    D.push([y, () => WINTER && w < .56 ? setze(b, w < .24 ? 'd/schneemann' : 'd/tanne', x, y, w < .24 ? 19 : 19 + i % 4 * 2) : w < .3 ? schirm(b, x, y, i % 4) : w < .5 ? handtuch(b, x, y, a, i % 4) : w < .64 ? setze(b, 'd/sandburg', x, y, 17) : w < .8 ? setze(b, 'd/seestern', x, y, 13) : w < .9 ? mittig(b, 'd/muschel', x, y, 11) : setze(b, 'd/ball', x, y, 11)]);
+    D.push([y, () => WINTER && w < .56 ? setze(b, w < .24 ? 'd/schneemann' : SILVESTER && i % 2 ? 'd/raketen' : 'd/tanne', x, y, w < .24 ? 19 : 19 + i % 4 * 2) : w < .3 ? schirm(b, x, y, i % 4) : w < .5 ? handtuch(b, x, y, a, i % 4) : w < .64 ? setze(b, 'd/sandburg', x, y, 17) : w < .8 ? setze(b, 'd/seestern', x, y, 13) : w < .9 ? mittig(b, 'd/muschel', x, y, 11) : setze(b, 'd/ball', x, y, 11)]);
   }
   { const [x, y] = amRand(2.6, k * 1.0); if (drin(x, y, 90)) D.push([y, () => setze(b, 'd/rettung', x, y, 26)]); }
   const [sx, sy] = amRand(Math.PI / 2, k * 1.0);
@@ -140,8 +140,8 @@ const platzBild = () => {
     for (let i = 0; i < 24; i++) { if (i % 2) continue; c.fillStyle = 'rgba(214,176,120,.30)'; c.beginPath(); c.moveTo(IX, IY); c.arc(IX, IY, R - 14, i / 24 * 6.283, (i + 1) / 24 * 6.283); c.fill(); }
     for (const [r, w, f] of [[R - 6, 9, 'rgba(236,150,160,.75)'], [R - 12, 1.6, '#d9a23a'], [R - 1, 1.8, '#d9a23a'], [106, 2, '#d9a23a'], [101, 6, 'rgba(120,205,200,.6)']]) { c.strokeStyle = f; c.lineWidth = w; kreis(r); c.stroke(); }
     c.strokeStyle = 'rgba(120,90,50,.16)'; c.lineWidth = .8; for (let r = 60; r < R - 14; r += 21) { kreis(r); c.stroke(); } for (let i = 0; i < 48; i++) { const a = i / 48 * 6.283; c.beginPath(); c.moveTo(IX + Math.cos(a) * 60, IY + Math.sin(a) * 60); c.lineTo(IX + Math.cos(a) * (R - 14), IY + Math.sin(a) * (R - 14)); c.stroke(); }
-    const D = []; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + Math.PI / 8, x = IX + Math.cos(a) * (R - 26), y = IY + Math.sin(a) * (R - 26); D.push([y, () => { setze(c, 'd/busch', x, y + 4, 40); setze(c, 'd/blumen', x + 2, y + 9, 17); }]); const a2 = i / 8 * 6.283, lx = IX + Math.cos(a2) * (R - 22), ly = IY + Math.sin(a2) * (R - 22); D.push([ly, () => setze(c, 'd/laterne', lx, ly, 22)]); if (i % 2) D.push([y + 1, () => setze(c, 'd/bank', IX + Math.cos(a) * (R - 58), IY + Math.sin(a) * (R - 58), 22)]); }
-    if (WINTER) for (const [dx, dy, n, u] of [[-84, 6, 'd/tanne', 58], [84, 6, 'd/tanne', 58], [-56, 62, 'd/schneemann', 30], [58, 62, 'd/blumen', 34]]) D.push([IY + dy, () => setze(c, n, IX + dx, IY + dy, u)]);
+    const D = []; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + Math.PI / 8, x = IX + Math.cos(a) * (R - 26), y = IY + Math.sin(a) * (R - 26); D.push([y, () => { setze(c, 'd/busch', x, y + 4, 40); setze(c, 'd/blumen', x + 2, y + 9, 17); }]); const a2 = i / 8 * 6.283, lx = IX + Math.cos(a2) * (R - 22), ly = IY + Math.sin(a2) * (R - 22); D.push([ly, () => setze(c, 'd/laterne', lx, ly, 22)]); if (i % 2 && !(SILVESTER && i === 1)) D.push([y + 1, () => setze(c, 'd/bank', IX + Math.cos(a) * (R - 58), IY + Math.sin(a) * (R - 58), 22)]); }
+    if (WINTER) for (const [dx, dy, n, u] of SILVESTER ? [[-84, 6, 'd/raketen', 50], [84, 6, 'd/raketen', 50], [0, 122, 'd/zahl', 36], [-98, 62, 'd/schwein', 36], [98, 62, 'd/blumen', 36]] : [[-84, 6, 'd/tanne', 58], [84, 6, 'd/tanne', 58], [-56, 62, 'd/schneemann', 30], [58, 62, 'd/blumen', 34]]) D.push([IY + dy, () => setze(c, n, IX + dx, IY + dy, u)]);
     D.sort((a, b) => a[0] - b[0]).forEach(d => d[1]());
   }
   return PLATZ_CV;
@@ -159,7 +159,7 @@ function gartenBild(art, gross) {
   const key = art + (gross ? 'g' : ''); if (GARTEN[key]) return GARTEN[key]; const w = gross ? 200 : 90, h = gross ? 130 : 88, cv = document.createElement('canvas'); cv.width = w * NAH; cv.height = h * NAH; const c = cv.getContext('2d'); c.setTransform(NAH, 0, 0, NAH, w / 2 * NAH, (h - 14) * NAH);
   const R = zufall(art * 77 + (gross ? 5 : 1)), D = [], dazu = (y, f) => D.push([y, f]), n = gross ? 9 : 3;
   for (let i = 0; i < n; i++) { const x = (R() - .5) * (w - 44), y = -R() * (h - 62), k = (i + art) % 6; dazu(y, () => k === 0 ? setze(c, 'd/baum', x, y, 17) : k === 1 ? setze(c, 'd/palme' + (art * 3 + i) % 8, x, y, 17) : k === 2 ? setze(c, 'd/blumen', x, y, 21) : k === 3 ? setze(c, 'd/busch', x, y, 27) : k === 4 ? setze(c, 'd/bank', x, y, 20) : setze(c, 'd/blumen', x, y, 16)); }
-  if (gross && art % 2) dazu(-h * .3, () => WINTER ? setze(c, 'd/schneemann', 0, -h * .3, 25) : setze(c, 'd/schirm_' + ['rosa', 'gelb', 'blau', 'rot'][art % 4], 0, -h * .3, 24));
+  if (gross && art % 2) dazu(-h * .3, () => WINTER ? setze(c, SILVESTER && art % 4 === 1 ? 'd/schwein' : 'd/schneemann', 0, -h * .3, 25) : setze(c, 'd/schirm_' + ['rosa', 'gelb', 'blau', 'rot'][art % 4], 0, -h * .3, 24));
   D.sort((a, b) => a[0] - b[0]).forEach(d => d[1]()); return GARTEN[key] = { cv, w, h };
 }
 let BELEGT = { n: 0, s: new Set(), g: new Set() };
@@ -691,8 +691,9 @@ nachtZeichnen = t => {
 // Leichter Schneefall: ein vorgemaltes Flöckchen, 28-mal verschoben eingesetzt (kaum Rechenarbeit)
 if (WINTER) {
   const FL = document.createElement('canvas'); FL.width = FL.height = 24; { const c = FL.getContext('2d'), g = c.createRadialGradient(12, 12, 0, 12, 12, 12); g.addColorStop(0, '#fff'); g.addColorStop(.45, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(190,215,250,0)'); c.fillStyle = g; c.fillRect(0, 0, 24, 24); }
+  const GOLD = document.createElement('canvas'); GOLD.width = GOLD.height = 24; if (SILVESTER) { const c = GOLD.getContext('2d'); c.translate(12, 12); c.fillStyle = '#ffc83a'; c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 3.6 : 11, w = k * Math.PI / 4; c.lineTo(Math.cos(w) * r, Math.sin(w) * r); } c.fill(); }   // Silvester: jede zweite Flocke ist ein goldener Funke
   const F = Array.from({ length: 28 }, (_, i) => { const n = i % 5 / 4; return { x: i * 397 % 1080, y: i * 811 % 1500, v: .045 + n * .06, g: 7 + n * 9, w: i * 1.7 }; }), nacht = nachtZeichnen;
-  nachtZeichnen = t => { nacht(t); X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.globalAlpha = .9; for (const f of F) X.drawImage(FL, (f.x + Math.sin(t * .0006 + f.w) * 34 + 1080) % 1080, 440 + (f.y + t * f.v) % 1500, f.g, f.g); X.restore(); };
+  nachtZeichnen = t => { nacht(t); X.save(); X.setTransform(Q0, 0, 0, Q0, 0, 0); X.globalAlpha = .9; for (let i = 0; i < 28; i++) { const f = F[i]; X.drawImage(SILVESTER && i % 2 ? GOLD : FL, (f.x + Math.sin(t * .0006 + f.w) * 34 + 1080) % 1080, 440 + (f.y + t * f.v) % 1500, f.g, f.g); } X.restore(); };
 }
 
 // ---------- Events auf der Insel ----------
