@@ -149,4 +149,6 @@ bewache_link() {
 
 stoppe_tunnel() { [ -s werkzeug/tunnel.pid ] && kill "$(cat werkzeug/tunnel.pid)" 2>/dev/null; : > werkzeug/tunnel.pid; }
 # Erst wenn die Insel läuft, den Link erzeugen (läuft im Hintergrund neben dem Programm)
-tunnel_wenn_bereit() { local i; for i in $(seq 1 120); do curl -fsS -m 2 http://localhost:8790/ >/dev/null 2>&1 && break; sleep 1; done; starte_tunnel; }
+# Wartet so lange, wie das Spiel zum Starten braucht (keine Zeitgrenze: sonst gäbe es bei einem langsamen Start gar keinen Link)
+warte_auf_spiel() { local i=0; until curl -fsS -m 3 http://localhost:8790/ >/dev/null 2>&1; do sleep 1; i=$((i + 1)); [ $((i % 30)) = 0 ] && echo "⏳ Das Spiel startet noch ($i s) – der Link kommt gleich danach."; done; }
+tunnel_wenn_bereit() { warte_auf_spiel; starte_tunnel; }

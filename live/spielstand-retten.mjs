@@ -6,7 +6,7 @@ const H = os.homedir(), SICHER = path.join(H, '.muscheltal', 'spielstand'), ordn
 const AUS = /^(node_modules|bilder|bilder-winter|bilder-silvester|stimme|seite)$/;
 function suche(d, tiefe) {
   let l; try { l = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { if (/EPERM|EACCES/.test(e.code)) gesperrt.push(d); return; }
-  if (l.some(e => e.name === 'Muschel-Tal LIVE starten.command')) ordner.push(d);
+  if (l.some(e => e.name === 'Muschel-Tal LIVE starten.command') && !ordner.includes(d)) ordner.push(d);
   for (const e of l) {
     const p = path.join(d, e.name);
     if (e.isFile() && /^(stand|vor-rettung).*\.json$/i.test(e.name)) pruefe(p);
@@ -15,6 +15,7 @@ function suche(d, tiefe) {
   if (d === H) suche(path.join(H, 'Library', 'Mobile Documents', 'com~apple~CloudDocs'), 4);   // iCloud Drive
 }
 function pruefe(p) {
+  if (funde.some(f => f.p === p)) return;
   try {
     const st = fs.statSync(p); let s; try { s = JSON.parse(fs.readFileSync(p, 'utf8')); } catch { funde.push({ p, kaputt: true, zeit: st.mtime, n: 0, taler: 0, bytes: st.size }); return; }
     if (!Array.isArray(s.reihenfolge) || !s.spieler) return;                 // anderes Spiel (z. B. Leuchtturm-Rennen)
@@ -36,7 +37,10 @@ function einsetzen(inhalt, jetzt) {                                           //
   if (fs.existsSync(jetzt)) { fs.mkdirSync(SICHER, { recursive: true }); const s = path.join(SICHER, `vor-rettung-${Date.now()}.json`); fs.copyFileSync(jetzt, s); console.log(`💾 Bisheriger Stand gesichert: ${kurz(s)}`); }
   fs.writeFileSync(jetzt + '.neu', inhalt); fs.renameSync(jetzt + '.neu', jetzt);
 }
-console.log('🔎 Suche Spielstände auf diesem Mac …'); suche(H, 6); { const d = process.argv[3]; if (AUTO && !ordner.includes(d)) suche(d, 0); }
+console.log('🔎 Suche Spielstände auf diesem Mac …'); if (AUTO) {                                                                  // beim Start zählt jede Sekunde: erst der eigene Ordner, nur wenn dort nichts liegt die üblichen Orte
+  const da = () => funde.some(f => f.p !== path.join(process.argv[3], 'stand.json') && !f.kaputt && f.n && f.zeit >= AB && !/^vor-rettung/.test(path.basename(f.p)));
+  suche(process.argv[3], 0); if (!da()) { suche(SICHER, 0); for (const o of ['Desktop', 'Downloads', 'Documents', '.Trash']) suche(path.join(H, o), 3); }
+} else suche(H, 6);
 const kurz = p => p.replace(H, '~'), zeit = p => { try { return +fs.statSync(path.join(p, 'stand.json')).mtime; } catch { return 0; } };
 const nichtMuell = ordner.filter(d => !d.includes('/.Trash/')), tisch = path.join(H, 'Desktop', 'Muschel-Tal LIVE');
 const ziel = nichtMuell.includes(tisch) ? tisch : nichtMuell.sort((a, b) => zeit(b) - zeit(a))[0];
