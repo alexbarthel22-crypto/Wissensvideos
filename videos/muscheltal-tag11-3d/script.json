@@ -1,0 +1,99 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 11: Der Mond ist kaputt.",
+ "notes": "30.12.: Trickfilm mit Cappy. Text und Wortzeiten: werkzeug/stimme.py, stimme_bau.py",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 0.34,
+   "lines": [
+    {
+     "id": "H1",
+     "text": "Also. Der Mond ist kaputt."
+    },
+    {
+     "id": "S1",
+     "text": "Señor Smash hat aufgeschlagen."
+    },
+    {
+     "id": "S2",
+     "text": "Ups."
+    },
+    {
+     "id": "E1",
+     "text": "Oh! Da war ein ERFOLG drin! SILVESTER! Den gibt es nur HEUTE! Einloggen auf muscheltal.de reicht!"
+    },
+    {
+     "id": "U1",
+     "text": "Ohne Mond keine Mitternacht. Ohne Mitternacht kein 2027!"
+    },
+    {
+     "id": "G1",
+     "text": "Psst! Mond. Gebraucht."
+    },
+    {
+     "id": "G2",
+     "text": "Der ist aus KÄSE!"
+    },
+    {
+     "id": "G3",
+     "text": "Darum gebraucht."
+    },
+    {
+     "id": "V1",
+     "text": "Da seid ihr ja! Wir brauchen einen MOND! SOFORT!"
+    },
+    {
+     "id": "O1",
+     "text": "Oma hält. Aber sie blendet."
+    },
+    {
+     "id": "K1",
+     "text": "Der ist krumm. Der ist PERFEKT! SMASH!"
+    },
+    {
+     "id": "N3",
+     "text": "DREI! ZWEI! EINS!"
+    },
+    {
+     "id": "N2",
+     "text": "FROHES NEUES JAHR! Und der Mond hat einen CODE!"
+    },
+    {
+     "id": "C1",
+     "text": "Auf muscheltal.de einloggen, Muschel-Taler antippen, ganz nach unten, Code eingeben, einlösen!"
+    },
+    {
+     "id": "K2",
+     "text": "Und du kriegst deinen eigenen GLÜCKSKEKS! In meinem steht: Kauf Oma einen Helm."
+    },
+    {
+     "id": "F1",
+     "text": "Wer soll 2027 neben dir wohnen? Markier deine Freunde! Folgt mir, und morgen früh stehen eure Hütten!"
+    },
+    {
+     "id": "E2",
+     "text": "So. Jetzt kann wirklich nichts mehr"
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

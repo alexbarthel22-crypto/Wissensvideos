@@ -1981,3 +1981,8 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **30.12.: alexa.bckm** ausgezogen (von Alex gemeldet), kein Job. In die Hütte 0:73 auf der Haupt-Insel ist @jaydenisteinfachbesser nachgerückt.
 - **31.12.: wazza_693** zieht ein, von Alex gemeldet.
 - **31.12.: user2746501462** zieht ein, von Alex gemeldet.
+
+## Video Tag 11 (31.12.2026, `videos/muscheltal-tag11-3d/`)
+- „Also. Der Mond ist kaputt.“: Señor Smash (nur Silhouette) schießt den Mond vom Himmel, die Palast-Uhr geht in Rente, Günther verkauft Käse-Monde, zu „Huss huss huss“ (Original-Sound) fliegt allerlei an den Himmel, Oma leuchtet als Mond, am Ende hängt ein Riesen-Glückskeks dort.
+- Aussagen: Erfolg **„Silvester“** nur am 31.12., Einloggen reicht (ohne Taler-Zahl). Code **MUSCHELTAL2027** (Muschel-Taler antippen → ganz nach unten → eingeben): Glückskeks, Glücks-Taler, Feuerwerk-Namensschild, bis 23. Januar.
+- Mit dabei: @nurmalgucken24, @jxn.hg21, @lotta.xo4, @flx.0304, @hon.qd, @johanna.shiva, @jonas130202, @louisw145, @sonnenschein_20008, @angelina_03183.
