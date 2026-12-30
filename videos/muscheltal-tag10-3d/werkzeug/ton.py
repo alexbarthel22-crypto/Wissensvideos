@@ -148,4 +148,5 @@ fx=np.stack([L,Rr],1);mu,ms=sf.read(sys.argv[1]);mu=mu if mu.ndim==2 else np.sta
 assert ms==SR;mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N];mu=mu/np.sqrt((mu**2).mean())*.085
 KG=[(0,1.1),(C['m1']-.05,1.1),(C['m1'],.9),(C['l1'],1.05),(C['w1'],.9),(C['z1'],1.05),(C['d1'],.75),(C['f1']-.42,.0),(C['f1'],1.),(C['f2'],.6),(C['s1'],1.2),(C['c1'],1.),(C['n1'],1.05),(C['e1'],.85),(DUR-.7,.7),(DUR-.02,1.)];g=np.interp(t,*zip(*KG))
 vi=np.interp(t,np.arange(len(n))/sr,np.abs(n));e=lp(vi,4,1);e=np.clip(e/(np.percentile(e,95)+1e-9),0,1);du=(1-.72*e)[:,None]
+lei=np.interp(t,[C['s1']-.05,C['s1']+.12,C['c1']-.25,C['c1']-.05],[1,.36,.36,1])[:,None];fx=fx*lei;mu=mu*(.45+.55*lei)   # Silvester-Datum gut verständlich
 m=mu*g[:,None]*du+fx*(.30+.70*du)*.85;fo=np.ones(N);k=int(.012*SR);fo[-k:]=np.linspace(1,0,k);m=np.tanh(m*fo[:,None]*.85)/.85;sf.write('assets/music/film.wav',m*.84,SR);print('ok',DUR,np.abs(m).max())
