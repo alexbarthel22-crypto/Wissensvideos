@@ -1,11 +1,12 @@
 // 🔎 Vermissten-Brett am Muschelpalast (28.12.2026, Alex): 10 verknüpfte Bewohner, die am längsten nicht da waren.
-// Eine Anzeige bleibt, bis die Person wieder spielt oder 14 Tage lang niemand den Fall übernommen hat; dann rückt jemand nach. Niemand steht gleichzeitig hier und in der Video-Liste der Statistik.
+// Eine Anzeige bleibt, bis die Person wieder spielt ; dann rückt jemand nach. Dazu wird jeden Tag ein Fall getauscht, den gerade niemand übernommen hat (30.12., Alex). "x/vermtag" = Tag des letzten Tauschs. Niemand steht gleichzeitig hier und in der Video-Liste der Statistik.
 // "x/vermisst" = [{n: Name, l: letzter Tag, t: seit wann am Brett}] · "x/verman/<vermisst>/<Helfer>" = Zeitpunkt der Annahme
 // "x/vermda/<vermisst>" = {t, H: [Helfer], von?} (Fenster für den Rückkehrer) · "x/vermneu/<Helfer>/<vermisst>" (Fenster für den Helfer) · "x/vermalt/<Name>" = letzte Rückkehr
-export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 30, MAX_HELFER = 10, PAUSE = 30 * 864e5, TAUSCH = 14 * 864e5;
+export const BRETT = 10, MIN_TAGE = 3, MAX_OFFEN = 3, LOHN = 30, MAX_HELFER = 10, PAUSE = 30 * 864e5;
 /* Erfolg „Finderlohn“: gelöste Fälle, Kennung, Taler */
 export const STUFEN = [[1, "FINDER1", 5], [3, "FINDER2", 5], [5, "FINDER3", 10], [7, "FINDER4", 10], [10, "FINDER5", 25]];
 export const geloest = async (st, n) => (await alle(st, "x/vermerf/" + n + "/")).length;
+const tagVon = t => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const js = (s, d = null) => { try { return JSON.parse(s) ?? d; } catch (e) { return d; } };
 const alle = async (st, prefix) => { const out = []; let cursor; do { const r = await st.list({ prefix, cursor }); out.push(...r.blobs.map(b => b.key)); cursor = r.cursor; } while (cursor); return out; };
 export const brett = async st => js(await st.get("x/vermisst"), []) || [];
@@ -58,8 +59,9 @@ export async function auffuellen(st, erf, holeP, heute, tabu, darf) {
   for (const k of await alle(st, "x/vermda/")) { const d = js(await st.get(k)); if (d && !d.von && Date.now() - d.t > 3 * 864e5) await gewaehlt(st, erf, k.slice(9), d.H[0]); }
   for (const x of await brett(st)) if ((await alle(st, "x/tagda/" + x.n + "/")).some(k => k.split("/")[3] > x.l)) await rueckkehr(st, erf, x.n, darf);// Sicherheitsnetz: war schon wieder da, hängt aber noch am Brett
   let B = await brett(st); const alt = JSON.stringify(B); B = B.filter(x => darf(x.n));
-  // 29.12. (Alex): 14 Tage lang hat niemand den Fall übernommen → jemand anderes, der lange fehlt, kommt dran (nur wenn es Ersatz gibt; sonst morgen wieder prüfen: p)
-  const still = []; for (const x of B) if (Date.now() - x.t > TAUSCH && x.p !== heute && !(await alle(st, "x/verman/" + x.n + "/")).length) still.push(x);
+  // 30.12. (Alex): jeden Tag kommt für einen Fall ohne Helfer jemand anderes dran – der am längsten hängt zuerst
+  const still = []; if ((await st.get("x/vermtag")) !== heute) for (const x of B.filter(x => tagVon(x.t) < heute).sort((a, b) => a.t - b.t || (a.l < b.l ? -1 : 1))) if (!(await alle(st, "x/verman/" + x.n + "/")).length) { still.push(x); break; }
+  if (still.length) await st.set("x/vermtag", heute);
   if (B.length < BRETT || still.length) {
     const P = await holeP(), M = new Map(P.map(p => [p.name.slice(1), p.letzter]));
     for (const x of B) if ((M.get(x.n) || "") > x.l) await rueckkehr(st, erf, x.n, darf);
@@ -71,8 +73,8 @@ export async function auffuellen(st, erf, holeP, heute, tabu, darf) {
     B = nachruecken(B, P, heute, tabu, da);
     for (const x of still) {
       const i = B.findIndex(y => y.n === x.n); if (i < 0) continue;
-      const neu = nachruecken(B, P, heute, tabu, da, B.length + 1)[B.length];
-      if (!neu) { B[i] = { ...x, p: heute }; continue; }
+      const neu = nachruecken(B, P, heute, tabu, da, B.length + 1)[B.length] || nachruecken(B, P, heute, tabu, n => darf(n) && !frisch.has(n), B.length + 1)[B.length];// alle schon einmal dran gewesen → von vorn
+      if (!neu) continue;
       if ((await alle(st, "x/verman/" + x.n + "/")).length) continue;// gerade eben doch übernommen
       B.splice(i, 1); B.push(neu); pause.add(x.n); await st.set("x/vermweg/" + x.n, String(Date.now()));
     }

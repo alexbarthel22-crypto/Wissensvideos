@@ -356,7 +356,8 @@ async function vermisstBrett(store) {
   const darfB = n => BEWOHNER.has(n) && !VERMISST_NIE.includes(n) && !["test.muschel", "echter.alex", "alex.erklaert", "muscheltal"].includes(n);
   const V = await videoListe(store), tabu = new Set(V.liste.map(x => x.name.slice(1)));
   const B = await auffuellen(st, es, spieler, tag(Date.now()), tabu, darfB);
-  const L = await Promise.all(B.slice(0, BRETT).map(async x => ({ n: x.n, ...(IG.has(x.n) ? { ig: 1 } : {}), h: (await helfer(st, x.n)).length })));
+  const letzt = B.map(x => tag(x.t)).sort().pop(), frisch = B.filter(x => tag(x.t) === letzt).length <= 5 ? letzt : "";// 30.12. (Alex): die zuletzt dazugekommenen Fälle tragen immer „NEU“ (nicht, wenn das ganze Brett neu ist)
+  const L = await Promise.all(B.slice(0, BRETT).map(async x => ({ n: x.n, ...(tag(x.t) === frisch ? { neu: 1 } : {}), ...(IG.has(x.n) ? { ig: 1 } : {}), h: (await helfer(st, x.n)).length })));
   VBC = { t: Date.now(), v: { ok: true, brett: L } }; return VBC.v;
 }
 /* 🔎 28.12. (Alex): Zahlen zum Vermissten-Brett für die Statistik-Seite (nur mit Passwort): wer hängt da, wer sucht, was wurde gelöst */
