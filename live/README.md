@@ -256,4 +256,5 @@ Mit demselben Schlüssel schickt die App alle 2 Minuten (nur bei Änderungen) un
 Bei „Gerät mit mehreren Ausgängen“ sperrt macOS die Lautstärketasten. Dafür gibt es im Ton-Tab einen Regler; er ändert nur die Lautsprecher, nicht den Ton für die Zuschauer. Beim Beenden stellt das Programm die vorige Ausgabe wieder her, wenn es selbst umgestellt hat.
 
 ## Spielstand
-Sicherungen liegen in `~/.muscheltal/spielstand` (eine je Programmstart, alle 5 Minuten aufgefrischt, 40 Stück). Fehlt `stand.json` oder ist sie beschädigt, lädt das Programm die neueste Sicherung. „Spielstand retten.command“ sucht alle Stände auf dem Mac und holt einen zurück. Updates ab 30.12. b ohne `neustart.txt` packen, außer der Nutzer wünscht ausdrücklich einen Neustart.
+Sicherungen liegen in `~/.muscheltal/spielstand` (eine je Programmstart, alle 5 Minuten aufgefrischt, 40 Stück). Fehlt `stand.json` oder ist sie beschädigt, lädt das Programm die neueste Sicherung. „Spielstand retten.command“ sucht alle Stände auf dem Mac und holt einen zurück.
+Das Update-Programm setzt den Spielstand seit 30.12. c nie mehr zurück. Beim ersten Start danach sucht `spielstand-retten.mjs --auto` den verlorenen Stand und holt ihn zurück.

@@ -38,6 +38,9 @@ BEREIT=$!
 trap 'kill $BEREIT 2>/dev/null; stoppe_tunnel' EXIT
 # Ton-Tab im Browser öffnen: Kerstin + Musik laufen dort (einmal „Ton starten“ klicken, Tab offen lassen)
 ( sleep 4; open "http://localhost:8790/?ton" ) &
+# Einmalig: den beim Silvester-Update verlorenen Spielstand suchen und zurückholen (danach nie wieder)
+RETTUNG="$HOME/.muscheltal/rettung-2026-12-30.txt"
+if [ ! -f "$RETTUNG" ] && [ -f spielstand-retten.mjs ] && ! pgrep -f "node server.mjs" >/dev/null; then node spielstand-retten.mjs --auto "$PWD" && date > "$RETTUNG"; fi
 while true; do
   caffeinate -dimsu node server.mjs      # Mac bleibt wach, solange das Programm läuft
   [ $? -eq 2 ] && { read -r -p "Enter drücken zum Schließen"; exit 0; }   # läuft schon in einem anderen Fenster

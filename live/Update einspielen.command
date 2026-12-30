@@ -30,19 +30,12 @@ pkill -f "node server.mjs" 2>/dev/null && echo "⏹  Laufendes Programm beendet.
 FEHLER=0
 for d in "${ORDNER[@]}"; do
   ALT=$(grep -o "const VERSION = '[^']*'" "$d/server.mjs" 2>/dev/null | cut -d"'" -f2)
-  if (cd "$NEU" && tar -cf - --exclude './stand.json' --exclude './neustart.txt' --exclude '*schluessel.txt' --exclude './werkzeug' --exclude './node_modules' --exclude './Update einspielen.command' .) | (cd "$d" && tar -xf -); then
+  if (cd "$NEU" && tar -cf - --exclude './stand*.json*' --exclude './neustart.txt' --exclude '*schluessel.txt' --exclude './werkzeug' --exclude './node_modules' --exclude './Update einspielen.command' .) | (cd "$d" && tar -xf -); then
     V=$(grep -o "const VERSION = '[^']*'" "$d/server.mjs" | cut -d"'" -f2)
     [ "$V" = "$NV" ] && echo "✅ $d  (${ALT:-?} → $V)" || { echo "❌ $d  (Version $V statt $NV)"; FEHLER=1; }
   else echo "❌ $d  – Kopieren hat nicht geklappt"; FEHLER=1; fi
-  # Liegt dem Update eine neustart.txt bei: Spielstand genau einmal zurücksetzen, der alte bleibt als Sicherung liegen
-  if [ -f "$NEU/neustart.txt" ] && ! cmp -s "$NEU/neustart.txt" "$d/werkzeug/neustart-erledigt.txt"; then
-    OK=1
-    if [ -f "$d/stand.json" ]; then SICHER="stand-alt-$(date +%Y-%m-%d-%H%M%S).json"; mv "$d/stand.json" "$d/$SICHER" || OK=0; fi
-    if [ $OK = 1 ]; then mkdir -p "$d/werkzeug"; cp "$NEU/neustart.txt" "$d/werkzeug/neustart-erledigt.txt"; NEUSTART=1; echo "🌱 Spielstand zurückgesetzt – alle fangen neu an.${SICHER:+ (Alter Stand: $SICHER)}"
-    else echo "❌ Spielstand konnte nicht zurückgesetzt werden: $d"; FEHLER=1; fi
-  fi
 done
 [ ${#ORDNER[@]} -gt 1 ] && echo "" && echo "ℹ️  Du hast ${#ORDNER[@]} Muschel-Tal-Ordner. Alle sind jetzt aktuell. Tipp: alte Kopien in den Papierkorb legen, dein Spielstand liegt in: $HAUPT"
-echo ""; [ $FEHLER = 0 ] && echo "✅ Update eingespielt – Version $NV. $([ -n "$NEUSTART" ] && echo "Neuer Spielstand." || echo "Spielstand erhalten.") Schlüssel, Musik und Stimmen sind erhalten."
+echo ""; [ $FEHLER = 0 ] && echo "✅ Update eingespielt – Version $NV. Spielstand erhalten. Schlüssel, Musik und Stimmen sind erhalten."
 read -r -p "Jetzt Muschel-Tal LIVE starten (Ordner mit deinem Spielstand)? (Enter = ja, n = nein) " A
 [ "$A" != "n" ] && open "$HAUPT/Muschel-Tal LIVE starten.command"
