@@ -1960,3 +1960,6 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 
 ## Story-Bild „Wunsch-Laternen“ (29.12.2026)
 `videos/muscheltal-story-laternen` (3D, Szene `s3` in `szene_s3.py` = `shot_s.py` im Werkzeug von `muscheltal-tag9-3d`, `HOCH=1920`). Aussagen: bis Sa 2.1., 12 Uhr; einloggen, zum Bogen am Nordstrand der Haupt-Insel, Wunsch schreiben und steigen lassen; jeden Tag ein Wunsch; ab 50 Wünschen zusammen geheime Geschenke (Inhalt nicht verraten). Endfassung: Überschrift „Laternenfest“ (auf der Homepage heißt das Event „Wunsch-Laternen“, so steht es auch auf dem Schild im Bild), „ab sofort, streng limitiertes Event“, Zeitleiste jetzt – 31.12. – Sa 2.1., 12 Uhr. Keine Silvester-Party im Bild.
+
+## Video Tag 10 (30.12.2026): „Meine Laterne nimmt mich MIT!“
+`videos/muscheltal-tag10-3d` (3D, 61 s, Ende geht nahtlos in Bild 0 über). Aussagen: Muschel-Tal kostenlos, jeder Follower bekommt eine Hütte; Laternenfest (auf der Homepage „Wunsch-Laternen“): jeden Tag ein Wunsch, bis 2.1., 12 Uhr; Silvester-Party auf allen Inseln 30.12. bis 2.1., je 12 Uhr; Code MUSCHELTAL2027 (1 Glücks-Taler, Glückskeks, Feuerwerk-Namensschild, bis 23.1.): einloggen → Muschel-Taler → ganz nach unten → eingeben → einlösen. Gezeigte Bewohner: priv.greto.2, seyit.koyuncu7, ju1e_smt, elikk.xxn, emma_nagel10, just.elina57, ann4.lg, m_hmb1307, mimposible, emma_lou117.

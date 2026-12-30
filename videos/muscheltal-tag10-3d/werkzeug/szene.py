@@ -16,6 +16,7 @@ for l in T['lines']:
         elif d=='…':i+=1
         else:W.append(q[i]);i+=1
 W.sort(key=lambda w:w['start'])
+W=[w for w in W if not C['z2']+.1<w['start']<C['d1']-.1]   # Namensschilder der Seilkette frei lassen
 for a,b in zip(W,W[1:]):b['start']=max(b['start'],a['start']+.1)
 H='';J=[]
 for i,w in enumerate(W):
@@ -24,7 +25,7 @@ for i,w in enumerate(W):
 PI=[('a1','al','🚨 HILFE!!!',.0,C['m1']-.05,236),
 ('m1','ms','Das ist Muschel-Tal!',WO('M1','das')-.05,WO('M1','kostenlos')-.06,222),('m2','sc','🎮 Kostenloses Online-Spiel',WO('M1','kostenlos')-.02,C['m2']-.05,226),('m3','ti','🛖 Jeder Follower: eigene Hütte!',C['m2']+.05,C['l1']-.05,226),
 ('l1','al','🏮 LATERNENFEST!',WO('L1','laternen')-.05,C['l2']-.05,236),('l2','ti','✍️ Wunsch aufschreiben',C['l2']+.05,WO('L1','fliegen')-.10,226),('l3','ti','🏮 Und fliegen lassen!',WO('L1','fliegen')-.05,C['l3']-.05,226),('l4','al','⏰ Nur bis 2. Januar!',WO('L1','nur')-.05,C['w1']-.05,236),
-('w2','sc','😳 Moment mal …',WO('W1','moment')-.05,C['z1']-.05,226),('z2','al','🔟 ZEHN Stück?!',WO('Z1','zehn')-.05,C['d1']-.05,236),('d1','sc','🥙 Wer war das?!',WO('D1','döner')-.05,C['f1']-.05,226),
+('mo','sc','😳 Moment mal …',WO('W1','moment')-.05,C['z1']-.05,226),('z2','al','🔟 ZEHN Stück?!',WO('Z1','zehn')-.05,C['d1']-.05,236),('d1','sc','🥙 Wer war das?!',WO('D1','döner')-.05,C['f1']-.05,226),
 ('s1','al','🎆 SILVESTER-PARTY!',C['s1']+.05,WO('S1','vom')-.08,236),('s2','ti','30.12. – 2.1. · je 12 Uhr',WO('S1','vom')-.03,C['c1']-.05,226),
 ('c1','ti','🎁 Dein Geschenk-Code!',WO('C1','das')-.02,C['c2']-.05,226),('c2','ms','muscheltal.de',C['c2']+.05,WO('C1','muschel-taler')-.06,212),('c3','ti','1. Muschel-Taler antippen',WO('C1','muschel-taler')-.02,WO('C1','ganz')-.06,218),('c4','ti','2. Ganz nach unten',WO('C1','ganz')-.02,WO('C1','eingeben')-.28,218),('c5','ti','3. MUSCHELTAL2027 eingeben',WO('C1','eingeben')-.24,C['k1']-.05,218),
 ('k1','al','🥠 GLÜCKSKEKS!',WO('K1','glücks')-.05,C['n1']-.05,226),('k2','co','🔑 MUSCHELTAL2027',WO('K1','glücks')+.35,C['n1']-.05,1478),('k3','kl','+ Glücks-Taler + Feuerwerk-Schild · bis 23. Januar',WO('K1','glücks')+.50,C['n1']-.05,1602),
