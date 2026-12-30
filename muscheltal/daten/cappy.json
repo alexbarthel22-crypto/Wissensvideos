@@ -725,9 +725,28 @@
 ]
 },
 {
+"f": "Wo bekomme ich den Fährenpass?",
+"k": "fährenpass fährpass fähr pass faehrenpass faerenpass fährenkarte fahrkarte fährkarte ticket fährenticket kaufen bekomme wo her",
+"a": "Den bekommst du im Meerkauf auf der Haupt-Insel, dort heißt er „Fähren-Ticket“. ⛴️ Silber kostet 60 Taler, dann zahlst du pro Fahrt nur noch 1 statt 2 Taler. Gold kostet 130 Taler (mit Silber nur 70), damit fährst du immer kostenlos. Einmal gekauft, gilt es für immer.",
+"z": [
+"nav:markt"
+],
+"s": [
+"wo bekomme ich den faerenpass",
+"wo gibt es den fährenpass",
+"wo kriege ich den fährpass",
+"wie bekomme ich einen fährenpass",
+"wo kann ich ein fährenticket kaufen",
+"wo bekomme ich das fährenticket",
+"wo gibts tickets für die fähre",
+"wo bekomme ich den fähren pass",
+"was kostet der fährenpass"
+]
+},
+{
 "f": "Was bringt das Fähren-Ticket?",
 "k": "ticket fährenticket silber gold dauerkarte wieviel preis",
-"a": "Gilt für immer. Silber (60): Fahrt kostet 1. Gold (130, mit Silber nur 70): alles umsonst. Alle 5 Wochen sind Tickets das Angebot der Woche: Silber 54, Gold 117. 🏷️",
+"a": "Damit wird Fährefahren günstiger, und zwar für immer! ⛴️ Mit Silber (60 Taler) kostet jede Fahrt nur 1 statt 2 Taler. Mit Gold (130 Taler, mit Silber nur 70) fährst du immer kostenlos. Du bekommst beide im Meerkauf. Alle 5 Wochen sind Tickets das Angebot der Woche: Silber 54, Gold 117. 🏷️",
 "z": [
 "nav:markt"
 ]
@@ -1095,9 +1114,23 @@
 ]
 },
 {
+"f": "Wann hat der Meerkauf offen?",
+"k": "meerkauf offen öffnet öffnungszeiten geöffnet wann schließt",
+"a": "Der Meerkauf hat immer offen, Tag und Nacht! 🛒 Du findest ihn auf der Haupt-Insel, gleich unterhalb vom Muschelplatz.",
+"z": [
+"nav:markt"
+],
+"s": [
+"wann öffnet meerkauf",
+"wann öffnet der meerkauf",
+"hat der meerkauf offen",
+"wie lange hat meerkauf auf"
+]
+},
+{
 "f": "Was gibt es im Meerkauf?",
 "k": "meerkauf supermarkt köder schaufel ticket regal angebot woche offen öffnungszeiten",
-"a": "Köder, Fähren-Tickets, Serien-Retter, Keksregal, Schaufel. Dazu jede Woche ein Angebot. Immer offen!",
+"a": "Alles Nützliche für die Insel! 🛒 Köder zum Angeln, Fähren-Tickets für günstige oder kostenlose Fahrten, Serien-Retter für deine Login-Serie, dazu Keksregal und Schaufel. Jede Woche ist etwas anderes im Angebot, und der Laden hat immer offen.",
 "z": [
 "nav:markt"
 ]
@@ -1290,9 +1323,14 @@
 {
 "f": "Was ist der Muschelpass?",
 "k": "muschelpass pass ausweis profil",
-"a": "Dein Insel-Ausweis mit Name, Hütte und Erfolgen. Ohne Passfoto-Trauma.",
+"a": "Dein Insel-Ausweis mit Name, Hütte und Erfolgen, ganz ohne Passfoto-Trauma. Du hast ihn automatisch und kostenlos: Tipp auf der Karte auf „Mein Muschelpass“. 🤍",
 "z": [
 "pass"
+],
+"s": [
+"wo bekomme ich den muschelpass",
+"wo finde ich den muschelpass",
+"wie bekomme ich einen muschelpass"
 ]
 },
 {
@@ -3591,7 +3629,7 @@
 {
 "f": "Was mache ich beim Meerkauf?",
 "k": "meerkauf supermarkt einkaufen machen",
-"a": "Köder, Tickets, Serien-Retter und mehr shoppen. Pfandautomat hab ich nicht gefunden.",
+"a": "Einkaufen! 🛒 Hol dir Köder zum Angeln, ein Fähren-Ticket oder einen Serien-Retter, falls du mal einen Tag verpasst. Lauf hin und tipp auf den Knopf am Laden. Einen Pfandautomaten hab ich dort noch nicht gefunden.",
 "z": [
 "nav:markt"
 ]
@@ -9156,6 +9194,9 @@
 "inv"
 ],
 "s": [
+"wo ist mein fährenticket",
+"wo ist mein fährenpass",
+"wo finde ich mein fährenticket",
 "wo ist mein ticket",
 "wie benutze ich das ticket",
 "muss ich das ticket vorzeigen"
