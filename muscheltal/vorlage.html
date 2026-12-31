@@ -7719,7 +7719,8 @@ function torte(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#fff
 // Bäckerei: breites Fachwerk-Häuschen hinten, Verkaufstheke unter der Markise vor der offenen Tür, gepflasterter Hof,
 // Sitzplätze links, Brotwagen/Bank/Kreidetafel rechts, niedrige Hecke mit Eingang unten in der Mitte (ohne Torbogen)
 const BKX=[0,-7,7,-12];// Plätze des Bäckerei-Teams hinter der Verkaufstheke
-const kioPos=(g,k)=>g.typ==='nagel'?{x:g.cx+NAX[k%NAX.length],y:g.cy-2.2}:g.typ==='baeckerei'?{x:g.cx+BKX[k%BKX.length],y:g.cy-9}:{x:g.cx+ACAI_X[k%ACAI_X.length],y:g.cy-3};
+/* 31.12. (Alex): Team von Hotel und Tierheim steht als Empfang dicht an der Hauswand links und rechts der Tür – niemand steht mehr vor dem Eingang oder verdeckt die eigene Figur */const HTX=[-15.4,15.4,-20.2,20.2,-11,11],THTX=[-7.6,18.4,-12.5,-17.4];/* rechts frei fürs OFFEN-Schild */
+const kioPos=(g,k)=>g.typ==='hotel'?{x:g.cx+HTX[k%HTX.length],y:g.cy-7.9}:g.typ==='tierheim'?{x:g.cx+THTX[k%THTX.length],y:g.cy-10.7}:g.typ==='nagel'?{x:g.cx+NAX[k%NAX.length],y:g.cy-2.2}:g.typ==='baeckerei'?{x:g.cx+BKX[k%BKX.length],y:g.cy-9}:{x:g.cx+ACAI_X[k%ACAI_X.length],y:g.cy-3};
 function baeckSchild(c){c.fillStyle='#7a4a24';c.beginPath();c.roundRect(-14,-33,28,7,2.4);c.fill();c.strokeStyle='#e0a93a';c.lineWidth=.5;c.stroke();
  c.fillStyle='#ffe9b8';c.font='900 3.6px '+FONT;c.textAlign='center';c.fillText('BÄCKEREI',0,-28.4);c.fillStyle='#e0a93a';c.font='800 1.5px '+FONT;c.fillText('★ frisch gebacken seit 2026 ★',0,-26.9);
  for(const s of[-1,1]){c.strokeStyle='#5a3418';c.lineWidth=.35;c.beginPath();c.moveTo(s*13,-26);c.lineTo(s*13,-23.5);c.stroke();}bread(c,0,-35.6,.9,'brezel');}
