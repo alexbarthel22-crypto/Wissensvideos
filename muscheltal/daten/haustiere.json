@@ -3,5 +3,5 @@
  "angebot": true,
  "tiere": [{"nr": 1, "fuer": "test.muschel", "name": "Milo", "zeichnung": "corgi"},
   {"nr": 2, "fuer": "buddiesmum91", "name": "Buddy", "zeichnung": "buddy"},
-  {"nr": 3, "fuer": "minuscha99", "name": "Milo", "zeichnung": "corgi"}]
+  {"nr": 3, "fuer": "minuscha99", "name": "Pi-Maus", "zeichnung": "corgi"}]
 }
