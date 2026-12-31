@@ -16,7 +16,7 @@ import { UMZUG } from "../lib/umzug.mjs";
 import { wegProzent } from "../lib/weg.mjs";
 import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
-import { geloest, rueckkehr, annehmen, abgeben, meine, gewaehlt } from "../lib/vermisst.mjs";
+import { belohnen, geloest, rueckkehr, annehmen, abgeben, meine, gewaehlt } from "../lib/vermisst.mjs";
 import { LAT_BIS, LAT_WEG, LAT_STUFEN, wunschPruefen } from "../lib/laterne.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
 
@@ -262,6 +262,21 @@ async function bummlerN(store, nm, W) {
   return n + (Number(b) || 0);
 }
 async function erfMeld(store, name, id) { if (!(await erfFuer(store, name, id))) return false; await store.set("x/erfmeld/" + name + "/" + id, "1"); return true; }
+// 🔎 31.12. (Alex): Rückhol-Bonus einmalig nachtragen, der durch einen versehentlichen Auszug verloren ging: [Helfer, zurückgeholt]. Schon bezahlt → nur fehlende Buchungen ergänzen, nie doppelt
+const VERMN = [["wilma.bchmn", "_joelin.a"]]; let VNOK = false;
+async function vermNachtrag(store) {
+  if (VNOK) return;
+  try {
+    for (const [von, n] of VERMN) {
+      const mk = "x/bereinigt/verm-" + von + "-" + n; if (await store.get(mk)) continue; if (!BEWOHNER.has(von) || !BEWOHNER.has(n)) continue;
+      const da = (await liste(store, "x/vermerf/" + von + "/" + n + "-")).map(k => Number(k.slice(k.lastIndexOf("-") + 1)) || 0).sort().pop(), d = JSON.parse((await store.get("x/vermda/" + n)) || "null");
+      if (da) await store.set("b/" + n + "/vermisst/" + von + "-" + da + "/30", String(da));
+      else await belohnen(store, getStore({ name: "erfolge", consistency: "strong" }), n, von, (d && (d.seit || d.t)) || 1798639200000);
+      await store.delete("x/vermda/" + n); await store.set(mk, String(Date.now()));
+    }
+    VNOK = true;
+  } catch (e) {}
+}
 // 💝 23.12.: „Rückenwind“ gibt es für jeden ersten Echtgeld-Kauf – bisherige Käufer einmalig nachtragen (x/euro/<Zahlung> = {nm, von, item}); erstattete Käufe zählen nicht
 let RWN = false;
 async function rueckenwindNachtrag(store) {
@@ -2504,7 +2519,7 @@ const antwort = async (req) => {
     if (nm === "buddiesmum91") try { const mk = "x/bereinigt/detektiv-" + nm; if (!(await store.get(mk))) { if (await erfGib("DETEKTIV")) erfNeu.push("DETEKTIV"); await store.set(mk, String(Date.now())); } } catch (e) {}
     if (JOBNEU.has(nm)) try { const mk = "x/bereinigt/bewerber-" + nm; if (!(await store.get(mk))) { if (await erfGib("BEWERBER")) erfNeu.push("BEWERBER"); await store.set(mk, String(Date.now())); } } catch (e) {}// 27.12. (Alex): „Traumjob gesucht“ für alle, die vom 20. bis 27.12. einen Job bekommen haben
     if (IDEENGEBER.includes(nm)) WARTE.push(setze("idee", "danke", 10));// 💡 28.12. (Alex): Dank an alle Ideengeber, einmalig, zählt nicht für die Rangliste
-    await rueckenwindNachtrag(store);// 💝 frühere Echtgeld-Käufe (läuft nur ein einziges Mal)
+    await rueckenwindNachtrag(store); await vermNachtrag(store);// 💝 frühere Echtgeld-Käufe (läuft nur ein einziges Mal)
     // 🏡 26.12.: Alex' Entscheidung – Luana und Buddys Mom haben gegenseitig geklopft, der Erfolg kam nicht an → einmalig nachtragen
     if (nm === "luana.mus1c" || nm === "buddiesmum91") WARTE.push((async () => { try { if (await erfFuer(store, nm, "GUTNACHBAR")) { erfNeu.push("GUTNACHBAR"); erfMeldL.push("GUTNACHBAR"); } } catch (e) {} })());
     // 💝 23.12.: Alex' Entscheidung – @buddiesmum91 „Rückenwind“ + „Wunschdenken“ kamen nicht an → einmalig nachtragen
