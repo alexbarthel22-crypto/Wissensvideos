@@ -1103,7 +1103,7 @@ function person(c,L,st,front,wave){if(front==='back')return personBack(c,L,st);L
  c.fillStyle='rgba(255,120,120,.35)';c.beginPath();c.arc(front?-.85:.6,-3.55,.32,0,TAU);if(front)c.arc(.85,-3.55,.32,0,TAU);c.fill();
  c.strokeStyle='#8a2f22';c.lineWidth=.22;c.lineCap='round';c.beginPath();if(front)c.arc(0,-3.6,.42,.2,Math.PI-.2);else{c.moveTo(.75,-3.35);c.quadraticCurveTo(1.05,-3.15,1.3,-3.4);}c.stroke();
  kopfDeko(c,L,0,-4.15,front?'front':'side');c.restore();}
-const WALKERS=FREE.filter((p,i)=>hash(i,77)<.17).slice(0,72).map((q,i)=>{const vert=hash(i,78)<.5,gx=q.p.gx,gy=q.p.gy,v=q.isl,mode=['walk','walk','walk','scooter','inline','walk','skate','walk'][i%8]/* 1.1.2027 (Alex): keine Fahrräder, man kann sie nicht kaufen */,fast=mode!=='walk',phone=mode==='walk'&&hash(i,83)<.1;
+const WALKERS=FREE.filter((p,i)=>hash(i,77)<.17).slice(0,72).map((q,i)=>{const vert=hash(i,78)<.5,gx=q.p.gx,gy=q.p.gy,v=q.isl,mode=['walk','walk','walk','scooter','walk','walk','skate','walk'][i%8]/* 1.1.2027 (Alex): keine Fahrräder und Inlineskates, man kann sie nicht kaufen */,fast=mode!=='walk',phone=mode==='walk'&&hash(i,83)<.1;
  return{q,vert,mode,rx:v.x+Math.round(gx/5)*5*S,ry:v.y+Math.round(gy/4)*4*S*.9,x0:q.p.x,y0:q.p.y,len:(fast?45:22)+hash(i,79)*(fast?45:30),sp:(fast?.35:.22)+hash(i,80)*.2,ph:hash(i,81)*TAU,
   fw:hash(i,82)<.5?1:-1,phone,...look(q.k),bikec:['#ff3d7f','#0a8fd0','#2fb3a0','#ff8a2a'][i%4]};}).filter(w=>{const v=w.q.isl,cx=w.vert?w.rx:Math.max(w.x0-w.len,Math.min(w.x0+w.len,v.x)),cy=w.vert?Math.max(w.y0-w.len,Math.min(w.y0+w.len,v.y)):w.ry;return Math.hypot(cx-v.x,cy-v.y)>v.plaza+8;});
 const byName=new Map(PEOPLE.map(p=>[p.name.toLowerCase(),p]));{const a=byName.get('@echter.alex');if(a){ALXK=a.k;a.L=null;a.avURL=null;}}
