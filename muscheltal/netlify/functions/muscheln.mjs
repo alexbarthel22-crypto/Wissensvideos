@@ -230,7 +230,8 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   // 27.12.: göttlicher/kosmischer Fang, 25 schwebende Taler, 5 Plätze an einem Tag
   SMASH: 15, HERZTIER: 10, KOSMOS: 10, JACKPOT: 15, KLEINGELD: 5, RAKETE: 5 };
 const KLEING_ZIEL = 25, RAKETE_ZIEL = 5, JACKPOT_AB = 7;
-const ERFW = {FINDER1:5,FINDER2:5,FINDER3:10,FINDER4:10,FINDER5:25,CAPFUND:5,COZY:5,CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,SMASH:15,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG3:5,TAG14:15,TAG21:15,TAG30:20,TAG50:20,TAG75:20,TAG100:25,TAG150:25,TAG200:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const abcN = N => new Set([...N].map(n => (/[a-z]/.exec(String(n).toLowerCase()) || [""])[0]).filter(Boolean)).size;// 🔤 verschiedene Anfangsbuchstaben (Zahlen, Punkte und Striche davor zählen nicht)
+const ERFW = {FINDER1:5,FINDER2:5,FINDER3:10,FINDER4:10,FINDER5:25,CAPFUND:5,COZY:5,CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,SMASH:15,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,ABC:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG3:5,TAG14:15,TAG21:15,TAG30:20,TAG50:20,TAG75:20,TAG100:25,TAG150:25,TAG200:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -2053,6 +2054,7 @@ const antwort = async (req) => {
     await Promise.all([store.set(k, an), store.set("x/klopfan/" + an + "/" + Date.now() + "-" + nm, "1")]);
     const verschieden = new Set([...alleK.map(x => x.split("/")[4]).filter(Boolean), an]);
     const kn = verschieden.size >= 20 && (await erfGib("KLOPF")) ? ["KLOPF"] : [];
+    if (abcN(verschieden) >= 10 && (await erfGib("ABC"))) kn.push("ABC");// 1.1.2027: Buchstabensuppe
     try { const ander = checkNachbarn(nm, d.nb); if (ander.length && ander.every(x => verschieden.has(x)) && (await erfGib("NACHBARCHECK"))) kn.push("NACHBARCHECK"); } catch (e) {}
     const erfNeu = [...kn]; try {// 22.12.: Begrüßungskomitee, Gute Nachbarschaft, Weltenbummler
       if (istNeu(an)) { await store.set("x/gruss/" + an + "/" + nm, String(Date.now())); if (await erfFuer(store, nm, "BEGRUESS")) erfNeu.push("BEGRUESS"); }
@@ -2209,6 +2211,7 @@ const antwort = async (req) => {
       LABORRATTE: async () => { const T = await arten("x/fday/"); let n = 0, t = T.has(heute) ? heute : gestern(heute); while (T.has(t) && n < 400) { n++; t = gestern(t); } return n; },
       NACHBARCHECK: async () => { const g = checkNachbarn(nm, d.nb); if (!g.length) return null; return von(g, new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k))))); },
       GHOSTING: async () => ({ n: Math.min(5, await ghostN(store, nm)), z: 5 }),
+      ABC: async () => abcN(await arten("x/klopft/", 4)),
       KLOPF: async () => new Set(await Promise.all((await liste(store, "x/klopft/" + nm + "/")).map(k => store.get(k)))).size,
       EVENTPROFI: async () => von(EVENTPROFI_ST, await arten("x/sticker/")), WETTERNERD: async () => von(["sonne", "regen", "sturm", "gewitter"], await arten("x/wetter/")),
       ALLROUNDER: async () => ({ n: await viele("x/spielt/" + nm + "/"), z: Object.keys(SPIELE).length }), STURM: () => viele("x/treibgut/" + nm + "/" + heute + "/"),
@@ -2231,7 +2234,7 @@ const antwort = async (req) => {
     const w = await F[G](); if (w === null) return json({ ok: true, ohne: true, hat });
     const R = typeof w === "object" ? w : { n: w };
     // Ziel erreicht, aber der Erfolg fehlt noch (z. B. Zählung später angepasst) → jetzt vergeben, Pop-up beim nächsten Besuch
-    const Z1 = { KLEINGELD: KLEING_ZIEL, GUTNACHBAR: 1, STIEFEL: 5, MOEWE: 5, DRACHE: 5, REGPROFI: 10, SCHMETT5: 5, SEEBAER: 10, PENDLER: 5, FREUND: 100, GROSSHERZ: 500, TYPWECHSEL: 5, DUELLSERIE: 3, KLUG: 10, REKORD: 5, ANGELMARA: 100, SPENDABEL: 10, REGENBOGEN: 3, TORTENFAN: 3, LABORRATTE: 7, KLOPF: 20, STURM: 5, HERZ: 25, DETEKTIV: 50, FORSCHALL: 9 };
+    const Z1 = { KLEINGELD: KLEING_ZIEL, GUTNACHBAR: 1, STIEFEL: 5, MOEWE: 5, DRACHE: 5, REGPROFI: 10, SCHMETT5: 5, SEEBAER: 10, PENDLER: 5, FREUND: 100, GROSSHERZ: 500, TYPWECHSEL: 5, DUELLSERIE: 3, KLUG: 10, REKORD: 5, ANGELMARA: 100, SPENDABEL: 10, REGENBOGEN: 3, TORTENFAN: 3, LABORRATTE: 7, KLOPF: 20, ABC: 10, STURM: 5, HERZ: 25, DETEKTIV: 50, FORSCHALL: 9 };
     for (const [z, id] of G === "BUMMLER" ? BUMMLER_ST : Object.hasOwn(einmal, G) && (R.z || Z1[G]) ? [[R.z || Z1[G], G]] : []) if (R.n >= z && !hat.includes(id)) { try { await erfMeld(store, nm, id); } catch (e) {} hat.push(id); }
     return json({ ok: true, ...R, hat });
   }
