@@ -349,6 +349,7 @@ def importiere_liste(pfad, rows):
     weg = 0
     weg_namen, weg_rows = [], []
     sonder = {s["name"].lower().lstrip("@") for s in (json.load(open(INSEL, encoding="utf-8")).get("sonder_bewohner") or [])}
+    sonder |= {n for n, bis in (json.load(open(INSEL, encoding="utf-8")).get("bleibt_wohnen") or {}).items() if not bis or dt.datetime.now().isoformat() < bis}  # 1.1.2027 (Alex): bleibt trotz Entfolgen, leer = für immer
     for r in list(rows):  # Entfolgte ziehen aus und verschwinden komplett aus der Liste (Sonder-Bewohner bleiben)
         if r["name"].lower().lstrip("@") not in drin and r["name"].lower().lstrip("@") not in sonder:
             rows.remove(r)
@@ -1445,6 +1446,7 @@ def baue(rows, out):
     web["insta_gleich"] = insta_daten()["gleich"]  # 26.12.: Instagram-Name → Name auf der Insel (Suche, Willkommen, PIN)
     web["ideen"] = {o: w for o, v in (insel.get("ideen") or {}).items() if (w := [n for n in (v if isinstance(v, list) else [v]) if n and n.lower().lstrip("@") in _da])}
     web.pop("stellen_soll", None)
+    web.pop("bleibt_wohnen", None); web.pop("vermisst_nie", None)  # intern, nie auf die öffentliche Seite
     _jp = open(VORLAGE, encoding="utf-8").read().split("const JOBP={", 1)[1].split("};", 1)[0]
     for o in web["jobs_offen"]:
         if f"'{o}':" not in _jp:
