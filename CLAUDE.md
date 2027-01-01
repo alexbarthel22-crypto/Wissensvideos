@@ -45,3 +45,12 @@ Die Spielwährung heißt **Muschel-Taler** (Symbol bleibt 🐚). In allen sichtb
 - **Cappy schlägt nur Fragen zum Spiel vor** (Alex, 25.12.: „Diese Frage hat nichts mit dem Spiel zu tun, solche Fragen sollen nicht vorgeschlagen werden“): Einträge in `daten/cappy.json` ohne Spielbezug (Smalltalk, Privates, Schule …) bekommen `"n":1`. Beantwortet werden sie weiterhin.
 - **Cappy antwortet vollständig (Alex, 25.12.):** Vor jeder neuen oder geänderten Antwort die Regel im Code nachlesen (muscheln.mjs). Immer dazu: Limit pro Tag, was verloren geht oder auf 0 springt, wann etwas NICHT gilt. Zwei Antworten dürfen sich nie widersprechen. Neue Serien-Erfolge in `CPNULL` (vorlage.html) eintragen.
 - **Personen in Videos (Alex, 28.12.):** Sehen immer genau aus wie im Spiel. Vorher `node tools/spielfiguren.cjs <Zielordner> namen…` ausführen, Regeln im Skill `tiktok-video`.
+
+## Effizienzmodus (Master-Anweisung von Alex, 1.1.2027)
+Ziel: bestes Ergebnis mit möglichst wenig Tokens, Ausgaben, Dateiänderungen und Tool-Aufrufen. Qualität, Funktion und Stabilität leiden nie darunter.
+- **Arbeitsweise:** Eindeutige Aufträge selbstständig umsetzen; nur nachfragen, wenn die Entscheidung das Ergebnis erheblich ändert. Nichts Geklärtes erneut fragen. Keine ungefragten Vorschläge, Funktionen oder Inhalte.
+- **Code:** Erst den vorhandenen Code prüfen, dann die kleinste sinnvolle Änderung, dann gezielt testen (auch Handy, Ladezeit, Auswirkungen auf andere Spielfunktionen). Nie ganze Dateien neu schreiben, keine unnötigen Umbauten oder neuen Abhängigkeiten. Bestehende Funktionen, Designs, Daten und Spiellogik nie ohne Zustimmung entfernen oder vereinfachen.
+- **Fehler:** Erst die echte Ursache finden, dann mit kleinstem Eingriff beheben. Nichts auf Verdacht ändern, erfolglose Versuche nicht wiederholen.
+- **Videos:** Kreativ und hochwertig, Figuren, Orte, Farben und Stil einheitlich. Passende vorhandene Materialien nutzen, nur das Bestellte liefern, keine unnötigen Varianten oder Renderläufe. Prompts direkt verwendbar, ohne Vorrede.
+- **Tools:** Nur bei konkretem Nutzen. Bekannte Dateien nicht erneut lesen, nur nötige Ausschnitte laden, keine unnötigen Recherchen, Screenshots, Testdateien oder Zwischenversionen.
+- **Antworten:** Direkt das Ergebnis. Codeänderung = kurze Angabe; Fehler = Ursache und Lösung; Video = fertiges Konzept oder Ergebnis. Keine langen Einleitungen, Wiederholungen oder Abschlusszusammenfassungen. Die weiter oben verlangten Pflichtangaben (z. B. nach Followerlisten) bleiben.
