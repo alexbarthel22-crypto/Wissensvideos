@@ -4314,6 +4314,14 @@
 ]
 },
 {
+"f": "Was ist TCG Beach?",
+"k": "tcg beach sammelkarten karten laden trading cards",
+"a": "Ein Sammelkarten-Laden, er entsteht gerade am Strand der Kokos-Küste. Hilf mit Talern! 🃏",
+"z": [
+"bau"
+]
+},
+{
 "f": "Wie sehe ich die Erfolge von anderen?",
 "k": "erfolge anderen sehen spieler pass",
 "a": "Muschelpass der Person öffnen, da steht alles. Ein Like freut sie bestimmt! 🤍",
@@ -8009,7 +8017,7 @@
 {
 "f": "Was sind die Baustellen?",
 "k": "baustelle baustellen kran bauen arbeiter gebaut",
-"a": "Da entsteht etwas Neues: Möbel & Möwen und danach das Insel-Museum. Bezahlt wird mit Talern aus der Inselkasse. 🏗️",
+"a": "Da entsteht etwas Neues: Möbel & Möwen, das Insel-Museum und der Sammelkarten-Laden TCG Beach. Bezahlt wird mit Talern aus der Inselkasse. 🏗️",
 "z": [
 "bau"
 ],
