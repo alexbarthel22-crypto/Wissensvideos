@@ -18,6 +18,7 @@ import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
 import { belohnen, geloest, rueckkehr, annehmen, abgeben, meine, gewaehlt } from "../lib/vermisst.mjs";
 import { LAT_BIS, LAT_WEG, LAT_STUFEN, wunschPruefen } from "../lib/laterne.mjs";
+import { BW_VON, BW_BIS, BW_ICH, BW_ALLE } from "../lib/bauwahn.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
 
 // Schlüssel gilt: der vom Beanspruchen (h) oder einer aus einer Anmeldung mit Name + PIN (hs, höchstens 5 Geräte)
@@ -1014,7 +1015,7 @@ const SCHATZ_LOHN = [[1, "rahmen_schatz"], [1, "titel_schatz1"]];
 const schatzVon = B => ({ karte: B.filter(e => e.art === "schatzkarte").map(e => e.id), fund: B.filter(e => e.art === "schatz").map(e => e.id) });
 // 🎁 27.12.: Treue-Geschenke, je einmal ab so vielen Tagen am Stück; gibt es nur hier (Zeichnungen: treue_art.py)
 const TREUEG = [[8, "schild_stammgast"], [15, "kopf_perlencap"], [29, "titel_seele"], [43, "fahne_flamme"], [57, "schuhe_leucht"], [85, "rahmen_korallenriff"], [113, "deko_brunnen"], [141, "brille_muschel"], [183, "tier_seedrache_1"], [225, "pass_leuchtbucht"], [267, "dach_muschel"], [309, "fz_manta"], [365, "komplett_legende"], [365, "schild_legende"]];
-const SCHILD_FEST = new Set([...TREUEG.map(x => x[1]), "schild_sunrise", "rahmen_schatz", "titel_schatz1", "titel_lichtblick", "deko_himmelslaterne", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
+const SCHILD_FEST = new Set([...TREUEG.map(x => x[1]), "schild_sunrise", "rahmen_schatz", "titel_schatz1", "titel_lichtblick", "deko_himmelslaterne", "hose_bauhelfer", "titel_polier", "deko_bagger", "kopf_bauhelm", "shirt_warnweste", "schild_baumeister", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
 // 🎄 23.12.: Code-Namensschild ist ein richtiger Inventar-Gegenstand (vorher nur in x/nschild – ein anderes Schild verdeckte es, zurückwechseln ging nicht). Trägt man noch keins, wird es angelegt.
 async function schildGeben(store, nm, c) {
   const id = "schild_" + c.schild; if (!SHOP.items[id]) return false;
@@ -1599,6 +1600,38 @@ const antwort = async (req) => {
     }
   };
   if (act === "wzDankOk") { await store.set("x/wzdank/" + nm, "1"); return json({ ok: true }); }
+  // 🏗️ Bau-Wahn: Spielzeit zählt nur in Schritten von höchstens 60 Sek. (mehrere Tabs zählen nicht doppelt), gesammelt über alle Besuche
+  if (act === "bauwahn") {
+    const jetzt = Date.now(), an = jetzt >= BW_VON && jetzt < BW_BIS, kasse = getStore({ name: "inselkasse", consistency: "strong" });
+    if (jetzt < BW_VON || jetzt > BW_BIS + 14 * 864e5) return json({ ok: true, an: false, von: BW_VON, bis: BW_BIS });
+    let Z = null; try { Z = JSON.parse((await store.get("x/bwz/" + nm)) || "null"); } catch (e) {}
+    Z = Z || { t: 0, sek: 0, tag: "", h: 0 };
+    if (Z.tag !== heute) { Z.tag = heute; Z.h = 0; }
+    let plus = 0;
+    if (an && d.tick) {
+      const dt = (jetzt - Z.t) / 1000;
+      if (dt >= 45) { if (dt <= 100) Z.sek += Math.min(60, dt); Z.t = jetzt; }
+      if (Z.sek >= 300 && Z.h < 100) {
+        Z.sek -= 300; Z.h += 10; plus = 10;
+        const ziel = /^[0-9]_-?[0-9]{1,2}_-?[0-9]{1,2}$/.test(String(d.ziel || "")) ? "-Z" + d.ziel : "";
+        if (nm !== TST) await kasse.set("s/" + nm + "/" + jetzt + "-bw" + ziel + "/10", "1");
+      }
+      if (Z.h >= 100) Z.sek = 0;
+      await store.set("x/bwz/" + nm, JSON.stringify(Z));
+    }
+    const je = {}; let alle = 0;
+    for (const k of await liste(kasse, "s/")) { const p = k.split("/"); if (!String(p[2]).includes("-bw")) continue; const a = Number(p[3]) || 0; alle += a; je[p[1]] = (je[p[1]] || 0) + a; }
+    const ich = je[nm] || 0, neu = [];
+    for (const [z, item, wert] of [...BW_ICH.map(x => [...x, ich]), ...BW_ALLE.map(x => [...x, ich ? alle : 0])]) {
+      if (wert < z || (await store.get("x/bwl/" + nm + "/" + item)) !== null) continue;
+      await store.set("x/bwl/" + nm + "/" + item, "1");
+      if (item === "sticker") await store.set("x/sticker/" + nm + "/bauhelfer", String(jetzt));
+      else if (item !== "richtfest") await store.set("b/" + nm + "/kauf/" + tag() + "-" + item + "/0", String(jetzt));
+      neu.push(item);
+    }
+    const top = Object.entries(je).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, p]) => ({ n: "@" + n, p }));
+    return json({ ok: true, an, von: BW_VON, bis: BW_BIS, alle, ich, heute: Z.h, sek: Math.floor(Z.sek), plus, neu, top, helfer: Object.keys(je).length });
+  }
   if (act === "laterne") {
     if (START >= LAT_BIS) return json({ ok: false, grund: "vorbei" });
     const p = wunschPruefen(d.wunsch); if (p.grund) return json({ ok: false, grund: p.grund });
