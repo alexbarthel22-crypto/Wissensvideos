@@ -5659,6 +5659,15 @@ function drawIsland(c,v,vis,z){
 }
    else{c.fillStyle='rgba(150,170,195,.45)';for(let k=0;k<4;k++){const ox=onX&&!onY?((k%2)-.5)*1.4:k*2.4-3.6,oy=onX&&!onY?k*2.4-3.6:((k%2)-.5)*1.4;c.beginPath();c.ellipse(x+ox,y+oy,.55,.8,0,0,TAU);c.fill();}}}
   c.restore();}
+ /* 2.1.: Wiesen prozedural beleben – Grasbüschel, Gänseblümchen, Kiesel; fest aus der Position berechnet, nur nah, landet im zwischengespeicherten Hintergrund */
+ if(!snow&&v.tier!==4&&v.plots.length&&z*S>14){if(!v.wiese){const L=[],n=Math.ceil(v.R/7)+1;for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const h=hash(i*7+v.i,j*13+5);if(h>.42)continue;const x=v.x+(i+hash(i,j+31)-.5)*7,y=v.y+(j+hash(i+31,j)-.5)*7,ax=(x-v.x)/S,ay=(y-v.y)/(S*.9);
+    if(Math.abs(ax-Math.round(ax/5)*5)*S<7||Math.abs(ay-Math.round(ay/4)*4)*S*.9<7||Math.hypot(x-v.x,y-v.y)<v.plaza+4||!inside(v,x,y,-6))continue;L.push(x,y,h<.3?0:h<.36?1:2,hash(j,i+77));}v.wiese=new Float32Array(L);}
+  const Q=v.wiese,D=[];for(let i=0;i<Q.length;i+=4)if(vis(Q[i],Q[i+1]))D.push(i);
+  c.save();c.lineCap='round';c.strokeStyle=kok?'rgba(110,125,40,.75)':'rgba(70,140,50,.75)';c.lineWidth=.35;c.beginPath();for(const i of D){if(Q[i+2])continue;const x=Q[i],y=Q[i+1],k=.7+Q[i+3]*.7;c.moveTo(x,y);c.quadraticCurveTo(x-.4*k,y-1*k,x-1.2*k,y-1.7*k);c.moveTo(x,y);c.lineTo(x+.1,y-2.2*k);c.moveTo(x,y);c.quadraticCurveTo(x+.4*k,y-1*k,x+1.3*k,y-1.5*k);}c.stroke();
+  c.fillStyle='rgba(255,255,255,.92)';c.beginPath();for(const i of D){if(Q[i+2]!==1)continue;for(let k=0;k<5;k++){const a=k/5*TAU+Q[i+3]*6,x=Q[i]+Math.cos(a)*.55,y=Q[i+1]+Math.sin(a)*.45;c.moveTo(x+.34,y);c.arc(x,y,.34,0,TAU);}}c.fill();
+  c.fillStyle='#ffd23f';c.beginPath();for(const i of D){if(Q[i+2]!==1)continue;c.moveTo(Q[i]+.3,Q[i+1]);c.arc(Q[i],Q[i+1],.3,0,TAU);}c.fill();
+  c.fillStyle='rgba(120,125,110,.55)';c.beginPath();for(const i of D){if(Q[i+2]!==2)continue;const x=Q[i],y=Q[i+1],r=.45+Q[i+3]*.6;c.moveTo(x+r,y);c.ellipse(x,y,r,r*.62,0,0,TAU);}c.fill();
+  c.restore();}
  if(z>.9)for(const f of v.rflow||[]){if(!vis(f.x,f.y)||inBau(f.x,f.y)||GEB.some(g=>f.x>g.x0&&f.x<g.x1&&f.y>g.y0&&f.y<g.y1))continue;const {x,y}=f;blumeZ(c,x,y,(v.i===1?['#fff8ec','#ffb36b','#ffd3e6']:['#ff9ab8','#ffffff','#ffb08a'])[f.t],.62);continue;
   if(v.i===1){const pal=[['#fff8ec','#ffd23f'],['#ffb36b','#fff3a0'],['#fff8ec','#ff8fb8']][f.t];c.fillStyle='#3f9b45';c.fillRect(x-.15,y,.3,1.2);for(let k=0;k<5;k++){const a=k/5*TAU+.3;c.fillStyle=pal[0];c.beginPath();c.ellipse(x+Math.cos(a)*.75,y-.2+Math.sin(a)*.75,.62,.36,a,0,TAU);c.fill();}c.fillStyle=pal[1];c.beginPath();c.arc(x,y-.2,.35,0,TAU);c.fill();}
   else{const pal=[['#ffb6c8','#e8467c'],['#fff','#ffd23f'],['#ffd0b5','#ff7a59']][f.t];c.fillStyle='#3f9b45';c.fillRect(x-.15,y,.3,1.2);c.fillStyle=pal[0];c.beginPath();c.moveTo(x,y+.2);for(let k=0;k<=6;k++){const a=Math.PI*1.08+k/6*Math.PI*.84;c.lineTo(x+Math.cos(a)*1.05,y+.2+Math.sin(a)*1.05);}c.closePath();c.fill();c.strokeStyle=pal[1];c.lineWidth=.12;c.beginPath();for(let k=1;k<6;k++){const a=Math.PI*1.08+k/6*Math.PI*.84;c.moveTo(x,y+.15);c.lineTo(x+Math.cos(a)*.95,y+.15+Math.sin(a)*.95);}c.stroke();}}
