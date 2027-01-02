@@ -2018,3 +2018,4 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** „Jetzt einziehen“: Seite lädt sofort neu und steht ohne Flug direkt bei der eigenen Hütte (`select(p,"sofort")`), Bau-Fenster kommt danach darüber; Login-Bonus Tag 1 nennt auch Erfolge.
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Wiesen prozedural belebt (Grasbüschel, Gänseblümchen, Kiesel; `v.wiese` in drawIsland, aus der Position berechnet, nur nah und ohne Schnee, im Hintergrund-Cache).
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Displacement: Sandwege verlaufen nah leicht wellig (`v.rwell`, einmal berechnet, nur Darstellung; Holzstege der Kokos-Küste bleiben gerade).
+- **2.1.2027 (Alex, noch nicht veröffentlicht):** Volumetric Light: Straßenlaternen haben nachts einen Lichtkegel bis zum Boden (`kegelSpr()`, einmal vorberechnet; nicht im LITE-Modus).
