@@ -3497,6 +3497,8 @@ function sunUpdate(){const now=Date.now();if(now-SUN.t<10000&&SUN.key)return;SUN
 const sxh=h=>SUN.dx*h*.35,syh=h=>SUN.dy*h*.35;
 // gestreckter Schatten ab dem Fußpunkt (x,y) in Sonnen-Gegenrichtung: Breite w, Objekthöhe h, m = Spiegelung (-1 wenn Kontext gespiegelt)
 function shE(c,x,y,w,h,m=1){const L=Math.min(2.4,Math.hypot(SUN.dx,SUN.dy))*h*.55,a=Math.atan2(SUN.dy,SUN.dx*m);c.save();c.translate(x+Math.cos(a)*L/2,y+Math.sin(a)*L/2);c.rotate(a);c.beginPath();c.ellipse(0,0,L/2+w*.45,w*.3,0,0,TAU);c.restore();}
+/* 2.1.: Golden Hour – warmes Licht bei tiefer Sonne, kommt von der Sonnenseite (morgens rechts, abends links) */function goldLicht(c,K){const el=SUN.el,W0=K==='clear'||K==='fair'?1:K==='clouds'?.45:0;if(!W0||el==null)return;const k=Math.max(0,Math.min(1,(el+4)/4,(12-el)/7))*W0*(1-.6*nightLevel());if(k<.03)return;
+ const ost=SUN.az<180,g=c.createLinearGradient(ost?W:0,0,ost?0:W,H*.6);g.addColorStop(0,'rgba(255,190,70,'+(.34*k).toFixed(3)+')');g.addColorStop(.5,'rgba(255,140,60,'+(.17*k).toFixed(3)+')');g.addColorStop(1,'rgba(150,70,140,'+(.13*k).toFixed(3)+')');c.fillStyle=g;c.fillRect(0,0,W,H);}
 function sunTimes(){let sr=WX.sunrise,ss=WX.sunset;if(!sr){const b=berlin(),off=Date.now()-(+b);const d=new Date(+b);d.setHours(7,45,0,0);sr=+d+off;d.setHours(16,30,0,0);ss=+d+off;}return[sr,ss];}
 function sunPhase(){const z=QP.get('zeit');if(z==='aufgang')return{k:'auf',p:+(QP.get('p')||.5)};if(z==='untergang')return{k:'unter',p:+(QP.get('p')||.5)};if(z)return{k:null,p:0};
  const now=Date.now(),[sr,ss]=sunTimes();if(now>=sr&&now<sr+SUNW)return{k:'auf',p:(now-sr)/SUNW};if(now>=ss&&now<ss+SUNW)return{k:'unter',p:(now-ss)/SUNW};return{k:null,p:0};}
@@ -8942,6 +8944,7 @@ function draw(){SUNT=null;BILDNR++;FEIN=0;if(REDUCED&&BAUOFFEN){BAUOFFEN=0;setTi
   lab(XM.open?'❄️ Winter-Herz':'???',XM.x,XM.y+XM.r+30*fz/z,18,'#fff');{const yb=LV.y+LV.r*.82+30*fz/z;lab('🔴 TikTok LIVE-Insel',LV.x,yb,14,'#fff');lab('Mitbauen nur im LIVE',LV.x,yb+16*fz/z,10,'#ffd23f');}}
  if(z*SCH.r<14){const pr=REDUCED?1:.85+.15*Math.sin(T*2.2),gr=c.createRadialGradient(SCH.x,SCH.y,0,SCH.x,SCH.y,22/z);gr.addColorStop(0,`rgba(255,215,120,${.55*pr})`);gr.addColorStop(1,'rgba(255,215,120,0)');c.fillStyle=gr;c.beginPath();c.arc(SCH.x,SCH.y,22/z,0,TAU);c.fill();c.font=(20/z)+'px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('🏰',SCH.x,SCH.y);c.textBaseline='alphabetic';}
  c.setTransform(DPR,0,0,DPR,0,0);
+ goldLicht(c,K);
  if(K==='rain'||K==='storm'){// Regen fällt senkrecht nach unten, bei Wind nur leicht schräg; der Streifen zeigt genau in Flugrichtung (Schweif oben)
   const vx=Math.max(-90,Math.min(90,WFg*(K==='storm'?60:30))),Tm=T%3600;c.strokeStyle='rgba(215,230,255,.5)';c.lineWidth=1.1;c.beginPath();for(let i=0;i<(K==='storm'?170:120);i++){const sp=620+hash(i,42)*260,k=.03,y=((hash(i,41)*(H+60)+Tm*sp)%(H+60))-30,x=(((hash(i,40)*W*1.2+Tm*vx)%(W*1.2))+W*1.2)%(W*1.2)-W*.1;c.moveTo(x,y);c.lineTo(x-vx*k,y-sp*k);}c.stroke();}
  if(K==='snow'){c.fillStyle='rgba(235,242,255,.14)';c.fillRect(0,0,W,H);c.fillStyle='#fff';c.strokeStyle='rgba(70,95,130,.45)';c.lineWidth=.8;for(let i=0;i<110;i++){const sp=28+hash(i,43)*40,y=((hash(i,41)*(H+20)+T*sp)%(H+20))-10,x=(((hash(i,40)*W+Math.sin(T*.8+i)*14+T*WFg*10)%W)+W)%W;c.beginPath();c.arc(x,y,1.5+hash(i,44)*2,0,TAU);c.fill();c.stroke();}}

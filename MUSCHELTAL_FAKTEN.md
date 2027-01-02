@@ -2030,3 +2030,4 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1., Muschelpass-Namensschilder:** lange Namen werden bis 13 px kleiner, reicht das nicht, bekommt der Name eine eigene Zeile (`nmFit`). Event-Kacheln trennen lange Titel.
 - **2.1., Instanced Foliage:** Busch, Farn, Blumenbüschel einmal vorgezeichnet (`folSp`) und auf die Wiesen gestempelt (Typ 3 in `v.wiese`), liegt im Hintergrund-Cache.
 - **2.1., Surface Imperfections:** Boden mit dunklen und trockenen Flecken und Körnchen (`fleckSp`, `v.fleck`), im Hintergrund-Cache, sehr dezent.
+- **2.1., Golden Hour:** warmes Licht bei tiefer Sonne (`goldLicht`, Sonnenstand Hamburg, nur bei klarem bis bewölktem Wetter).
