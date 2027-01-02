@@ -2011,3 +2011,4 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1.2027 (Alex):** Alle Fenster passen ohne Scrollen auf jedes Gerät (`pgPass` misst die Fensterkarte, auch bei späteren Änderungen und Drehen). Etwas weniger Passanten. Vor dem Zurückholen aus verlassenen Hütten stehen die Tipps. Bau-Fenster mit kurzer Baustellen-Animation. „Fast geschafft“: Mitgestalten, Ranglisten, Sammeln, Entdecken, eigenes Haustier. Neue Tagesaufgabe „verlassene Hütte anschauen“ (`verlassen`).
 - **2.1.2027 (Alex):** Willkommens-Bild höher und breiter, Überschrift größer; Baustellen-Animation ohne Kran.
 - **2.1.2027 (Alex):** Im Bau-Fenster leuchten nach der Baustellen-Animation erst das grüne, dann das rote Feld einmal auf.
+- **2.1.2027 (Alex, noch nicht veröffentlicht):** Bauprojekte-Seite zeigt keinen alten Kassenstand mehr: Abruf startet schon im Seitenkopf, bis dahin „Stand wird geladen …“, kasse.mjs liest beide Listen gleichzeitig und nur einmal.

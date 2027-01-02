@@ -7,6 +7,7 @@
 <title>Bauprojekte – Muschel-Tal</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="description" content="Aktuelle Bauprojekte in Muschel-Tal und wann sie fertig werden.">
+<script>window.KS=()=>fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);window.KS1=KS();</script>
 <style>
 :root{--ink:#2a1b12;--sand:#fff4e0;--lagoon:#0fb3b0;--hib:#e8467c;--sun:#ffd23f;--leaf:#2e9e5b;--soft:#7a5a45;
  --f:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI",system-ui,sans-serif;color-scheme:only light}
@@ -37,6 +38,7 @@ main{max-width:720px}
 .spb[hidden]{display:none}
 .kl{font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
 @media (min-width:900px){main{max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}main>.shint,main>.hint,main>.cta{grid-column:1/-1}}
+.laedt .bar i{width:0!important}.laedt .zl{position:relative}.laedt .zl span{visibility:hidden}.laedt .zl::after{content:'Stand wird geladen …';position:absolute;left:0;color:#7a5a2b}
 .shint{font-size:13px;font-weight:800;color:#7a5a2b;text-align:center;margin:0 0 16px}
 </style>
 <style>@view-transition{navigation:auto}</style><style>/* 28.12. (Alex): feste Leiste oben in allen Menüs – links zurück, daneben 🏝️ (nur wenn „zurück“ in ein anderes Menü führt), rechts immer Cappy; Inhalte laufen darunter durch */
@@ -68,7 +70,7 @@ const f=()=>obSetz(l,'🏗️ Bauprojekte',von||'Erkunden',!!von);f();let b=inne
 z.onclick=e=>{if(!von&&!karte)return;e.preventDefault();S('mt-zu',von?(karte?'menue':''):'insel');history.back();};
 /* 🏝️: zurück bis zur noch geladenen Karte, sonst neu öffnen */l.querySelector('.obi').onclick=e=>{try{const v=JSON.parse(sessionStorage.getItem('mt-von')||'null'),c=window.navigation&&navigation.currentEntry;if(v&&v.i>=0&&c&&v.i<c.index&&new URL(navigation.entries()[v.i].url).pathname==='/'){e.preventDefault();S('mt-zu','insel');history.go(v.i-c.index);}}catch(x){}};
 })();</script>
-<main>
+<main class="laedt">
 <p class="shint" id="projekte">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p><div class="bp" id="moebel-moewen" data-preis="1650" data-z="1_2_-3"><div class="kopf"><span class="em">🛋️</span><div><b>Möbel &amp; Möwen</b><small>auf Kokos-Küste</small></div></div>
 <div class="bar"><i style="width:41%"></i></div><div class="zl"><span class="ist">680 von 1.650 🐚</span><span class="noch">noch 970 🐚</span></div><div class="bpk"><a class="spb" href="./#spenden=1_2_-3">💛 Für dieses Projekt spenden</a><a class="kl" href="./?ort=M%C3%B6bel%20%26%20M%C3%B6wen">📍 Auf der Karte ansehen →</a></div></div>
 <div class="bp" id="insel-museum" data-preis="2000" data-z="0_2_-1"><div class="kopf"><span class="em">🏛️</span><div><b>Insel-Museum</b><small>auf der Haupt-Insel</small></div></div>
@@ -76,9 +78,12 @@ z.onclick=e=>{if(!von&&!karte)return;e.preventDefault();S('mt-zu',von?(karte?'me
  <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
-fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,680+d.bonus);const f=x=>x.toLocaleString('de-DE');
+const zeig=d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,680+d.bonus);const f=x=>x.toLocaleString('de-DE');
 const Z=d.ziel||{},B=[...document.querySelectorAll('.bp[data-preis]')];B.forEach(a=>{k-=Math.min(+a.dataset.preis,Z[a.dataset.z]||0);});
-B.forEach(a=>{const p=+a.dataset.preis,z=Math.min(p,Z[a.dataset.z]||0),t=Math.max(0,Math.min(p-z,k)),i=z+t;k-=t;const sb=a.querySelector('.spb');if(sb)sb.hidden=i>=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});}).catch(()=>{});</script>
+B.forEach(a=>{const p=+a.dataset.preis,z=Math.min(p,Z[a.dataset.z]||0),t=Math.max(0,Math.min(p-z,k)),i=z+t;k-=t;const sb=a.querySelector('.spb');if(sb)sb.hidden=i>=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});};
+const fertig=()=>document.querySelector('main').classList.remove('laedt');
+const lade=p=>p.then(d=>{zeig(d);fertig();});lade(window.KS1);setTimeout(fertig,6000);
+addEventListener('pageshow',e=>{if(e.persisted)lade(KS());});</script>
 <script>(()=>{const done=new Set(),pre=u=>{if(done.has(u))return;done.add(u);try{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);fetch(u,{credentials:'same-origin'}).catch(()=>{});}catch(e){}};
 const h=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)pre(u.pathname);};
 addEventListener('pointerdown',h,{passive:true});addEventListener('mouseover',h,{passive:true});addEventListener('touchstart',h,{passive:true});
