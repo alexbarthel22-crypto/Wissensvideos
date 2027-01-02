@@ -12177,11 +12177,8 @@
 {
 "f": "Was ist neu im Update?",
 "k": "neu update neuerungen neueste änderung",
-"a": "Die Wunsch-Laternen: Am Nordstrand der Haupt-Insel schickst du jeden Tag einen Wunsch für 2027 in den Himmel. Neu sind auch 3 weitere Aufgaben ab 12 Uhr mittags. Ganz frisch: Neue Spieler können sofort einziehen und losspielen. Dazu kam der Erfolg „Buchstabensuppe“, und das Spiel läuft jetzt flüssiger. Neue Fänge, Sticker und Erfolge sind mit „NEU“ markiert, und am Vermissten-Brett wechselt jeden Tag ein Fall. Dazu gibts Silvester mit Muschel-Feuerwerk und das Palast-Fest am 2. Januar. 🏮",
-"z": [
-"nav:laterne",
-"news"
-],
+"a": "Der Bau-Wahn! 🏗️ Vom 2. Januar, 15 Uhr, bis 16. Januar, 22 Uhr, gehen alle 5 Minuten im Spiel 10 geschenkte Taler an dein Bauprojekt, mit neuen Belohnungen. Neu sind auch die Baustelle TCG Muscheltal, belebte Wiesen und Laternenlicht, und Neue können direkt einziehen.",
+"z": ["bauwahl","event"],
 "s": [
 "was ist neu",
 "welche neuerungen gibt es",
