@@ -194,7 +194,8 @@ async function zahlungen(st) {
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
   const [cL, bL, eL, ZA, dL] = await Promise.all([liste(st, "c/"), buchKeys(st), liste(es, "e/"), zahlungen(st), liste(st, "x/tagda/")]);
-  const claimed = new Map(); for (const k of cL) claimed.set(k.slice(2), null);
+  /* 2.1.2027 (Alex): verknüpft ist nur, wer auf der Insel wohnt – Hütten im Bau zählen erst nach Bestätigung durch die Followerliste */
+  const claimed = new Map(); for (const k of cL) { const n = k.slice(2); if (BEWOHNER.has(n) || n === "echter.alex") claimed.set(n, null); }
   claimed.delete("test.muschel"); const EIN = {}, VT = [];
   const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, serieBest: 0, einladAktiv: 0, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0, euroN: 0, l7: 0, tageDa: 0 };
   for (const z of ZA) if (P[z.n]) { P[z.n].euro += z.cent; P[z.n].euroN += z.zahl; }// 25.12.: alle Echtgeld-Käufe (Taler-Pakete, Premium-Gegenstände, Geschenke) beim Bezahlenden
@@ -298,7 +299,7 @@ async function neueste() {
   if (NEUE.d && Date.now() - NEUE.t < 2000) return NEUE.d;
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
   const [C, spiele, D] = await Promise.all([liste(st, "c/"), liste(st, "x/spiel/"), zuletztDa(st)]);
-  const o = C.map(k => k.slice(2)).filter(n => n !== "test.muschel" && !CTS.has(n)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async n => { const t = (js(await st.get("c/" + n)) || {}).ts || 0; if (t) CTS.set(n, t); }));
+  const o = C.map(k => k.slice(2)).filter(n => n !== "test.muschel" && (BEWOHNER.has(n) || n === "echter.alex") && !CTS.has(n)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async n => { const t = (js(await st.get("c/" + n)) || {}).ts || 0; if (t) CTS.set(n, t); }));
   const top = C.map(k => k.slice(2)).filter(n => CTS.has(n)).sort((a, b) => CTS.get(b) - CTS.get(a)).slice(0, 10);
   const out = await Promise.all(top.map(async n => { const { login, ...p } = await kurz(st, es, spiele, n); return { ...p, zuletzt: Math.max(p.seit, D.Z.get(n) || (login && Number(await st.get(login))) || 0), online: D.an.has(n) }; }));
   NEUE = { t: Date.now(), d: out }; return out;
