@@ -21,7 +21,7 @@ for i,w in enumerate(W):
     s='muscheltal.de' if 'muscheltal' in w['display'] else w['display'].strip('„“.,:');e=min(max(w['end'],w['start']+.1)+.30,W[i+1]['start'] if i+1<len(W) else DUR);kl=s.lower().strip('!?:').replace(' ','')
     H+=f'<div class="w{" hi" if (kl in [h.strip('!?:') for h in HI] or kl[:2] in('19','20')) else ""}" id="s01-w{i}" style="top:{1330 if C['f2']<=w['start']<C['f3'] else 1290}px;font-size:{min(150,int(1480/max(1,len(s))))}px">{s}</div>';J.append([i,round(w['start'],3),round(e,3)])
 PI=[('h1','al','🚨 PALAST VERSTOPFT!',0,C['a2']-.04,232),('k1','al','👑 KRONE GEKLAUT!',WO('K1','krone')-.05,C['d2']-.05,232),
-('w1','al','⏰ NUR HEUTE!',WO('W2','heute')-.04,WO('W2','von')-.08,232),('w2','al','🎣 19–20 UHR!',WO('W2','von')-.04,C['f3']-.05,232),('w3','ti','📍 Angelsteg, Weltenbaum',C['f3']+.02,C['g1']-.05,232),
+('pw1','al','⏰ NUR HEUTE!',WO('W2','heute')-.04,WO('W2','von')-.08,232),('pw2','al','🎣 19–20 UHR!',WO('W2','von')-.04,C['f3']-.05,232),('pw3','ti','📍 Angelsteg, Weltenbaum',C['f3']+.02,C['g1']-.05,232),
 ('g1','al','🎉 HEUTE 19 UHR!',C['g1']+.10,C['g2']-.05,232),('g3','ti','🏅 Nur beim Fest!',WO('P1','gibt')-.05,C['p2']-.05,1478),('p2','sc','🕖 Heute, 19 Uhr',C['p2']+.10,C['m1']-.05,222),
 ('m1','ti','👇 Kommentier: ICH!',WO('M1','schreib')-.05,WO('M1','und')-.06,232),('m2','ti','🎣 Markier deine Crew!',WO('M1','und')-.02,C['o1']-.05,232),('h2','al','🚨 PALAST VERSTOPFT!',DUR-.44,DUR,232)]
 KH=[];BI=[];AL=[(q[0],q[3],q[4]) for q in PI]

@@ -28,7 +28,7 @@ else:
         if SHOT=='o2':z=math.sin(t*9);ab=1-S_(EIN-1.15,EIN-.95,t);steh(OM,i,t,(OP.x,OP.y,OP.z),1.35,(0,0,.1*z),-.10*ab,1.05,.25*(1-ab)*abs(z),(-1.5-.9*(1-ab),.5,0,.3),(-1.6-.9*(1-ab),.5,0,-.3),(-.2,.3),(.1,.2))
     runde(f)
     if SHOT=='o2':
-        for q in(0,1):staubstoss((0,TY-1.0,TZ-1.6),T3+EIN,16,2.6,4+q,1.6,.8,.75)
+        for q in():staubstoss((0,TY-1.0,TZ-1.6),T3+EIN,16,2.6,4+q,1.6,.8,.75)
         HOOK.append(funken((0,TY-1.,TZ),60,3,'#ffe28a',3.4,T3+EIN,.7,1.4,.06))
     def k1(t):   # Kamera des Hooks, t ab Bild 0
         u=S_(0,2.3,t);b=.0
