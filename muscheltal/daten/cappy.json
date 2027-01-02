@@ -1,4 +1,5 @@
 [
+{"f": "Was ist der Bau-Wahn?", "k": "bauwahn bau wahn event bauprojekt spenden bauhelm warnweste polier bagger baumeister bauhelfer richtfest", "a": "Vom 2. Januar, 15 Uhr, bis 16. Januar, 22 Uhr: Alle 5 Minuten im Spiel gehen 10 🐚 geschenkt an dein Bauprojekt, höchstens 100 am Tag. 🏗️ Es gibt Belohnungen für dich (Erfolg Bauhelfer +5 🐚, Hose, Titel Bauarbeiter:in, Mini-Bagger) und für alle zusammen (Bauhelm, Warnweste, Richtfest, Goldschild). Wer beim Richtfest von 19 bis 20 Uhr dabei ist, bekommt einen exklusiven Sticker und 5 🐚. Wähle ein Projekt, bei dem du mitmachen willst. Ist es fertig, sage ich dir Bescheid. Alles findest du bei den Events.", "z": ["los"], "s": ["was ist bau wahn", "wie funktioniert das bau event", "was bekomme ich beim bauwahn"]},
 {
 "f": "Was ist Muschel-Tal?",
 "k": "spiel worum geht muscheltal erklären das hier insel sinn ziel",
@@ -62,7 +63,7 @@
 {
 "f": "Wo ist meine Hütte?",
 "k": "hütte haus zuhause suchen wohne wohnen hause heim nachhause",
-"a": "Such oben deinen Namen von TikTok oder Instagram, zack, da ist sie! 🔍 Noch nicht dabei? Folge @muscheltal, am nächsten Morgen steht sie. 🏠",
+"a": "Such oben deinen Namen von TikTok oder Instagram, zack, da ist sie! 🔍 Noch nicht dabei? Tipp deinen Namen ein und auf „Jetzt einziehen“, dann kannst du sofort loslegen. 🔨",
 "z": [
 "tt"
 ]
@@ -70,7 +71,7 @@
 {
 "f": "Wann ist meine Hütte fertig?",
 "k": "hütte fertig gebaut dauert lange warten einzug eingezogen einziehen noch keine sehe gefolgt",
-"a": "Du folgst, wir hämmern über Nacht, und am nächsten Morgen steht sie! 🔨 Rumstromern kannst du schon jetzt.",
+"a": "Du kannst sofort spielen, auch wenn noch das Baugerüst steht! 🔨 Folgst du @muscheltal, wird deine Hütte über Nacht fertig und alles Gesammelte gehört dir. Folgst du nicht, wird der Bau abgebrochen.",
 "z": [
 "neu"
 ],
@@ -1760,15 +1761,6 @@
 "a": "Bei „Meine Muschel-Taler“ ganz unten ist ein Feld dafür. Code eintippen, auf „Einlösen“ tippen, und schon sind die Taler da! 🐚",
 "z": [
 "code"
-]
-},
-{
-"f": "Was ist der Glückskeks?",
-"k": "glückskeks keks spruch öffnen wo inventar neujahr",
-"a": "Ein kleiner Neujahrsgruß! 🥠 Du bekommst ihn mit einem Geheimcode aus den Videos von @muscheltal. Danach liegt er in deinem Inventar, drin steckt dein Spruch fürs neue Jahr. Teilst du ihn in deiner Story, gibts einmal 5 Taler dazu.",
-"z": [
-"inv",
-"konto"
 ]
 },
 {
@@ -4038,7 +4030,7 @@
 {
 "f": "Mein Freund ist noch nicht da",
 "k": "freund noch nicht da eingeladen wartet hütte freundin meine nicht",
-"a": "Danke, dass du jemanden mitbringst! 🤍 Sobald dein Freund @muscheltal auf TikTok oder Instagram folgt, steht die Hütte am nächsten Morgen. Danach nur noch Namen verknüpfen.",
+"a": "Danke, dass du jemanden mitbringst! 🤍 Dein Freund öffnet deinen Einladungslink, tippt seinen Namen ein und spielt sofort los. Folgt er @muscheltal, wird seine Hütte über Nacht fertig, und dann gibt es für euch beide die Taler.",
 "z": [
 "einladen"
 ],
@@ -4320,6 +4312,14 @@
 "a": "Ein Bauprojekt auf der Haupt-Insel. Hilf mit Talern, dann wirds schneller fertig. 🏛️",
 "z": [
 "museum"
+]
+},
+{
+"f": "Was ist TCG Muscheltal?",
+"k": "tcg muscheltal beach sammelkarten karten laden trading cards",
+"a": "Ein Sammelkarten-Laden, er entsteht gerade am Strand der Kokos-Küste. Hilf mit Talern! 🃏",
+"z": [
+"bau"
 ]
 },
 {
@@ -5043,7 +5043,7 @@
 {
 "f": "Ich folge schon, habe aber keine Hütte",
 "k": "folge hütte fehlt nicht da noch keine",
-"a": "Danke fürs Folgen! 🤍 Am nächsten Morgen steht deine Hütte! 🏠 Siehst du sie dann nicht, schreib @muscheltal kurz auf TikTok.",
+"a": "Danke fürs Folgen! 🤍 Tipp einfach deinen Namen ein und auf „Jetzt einziehen“, dann spielst du sofort los. Über Nacht wird die Hütte fertig. Klappt das nicht, schreib @muscheltal kurz auf TikTok oder Instagram.",
 "z": [
 "tt"
 ],
@@ -5060,7 +5060,7 @@
 {
 "f": "Mein Name wird nicht gefunden",
 "k": "name nicht gefunden suche unbekannt existiert",
-"a": "Schau, ob er genau wie auf TikTok oder Instagram geschrieben ist, mit Punkten und Strichen. Folgst du erst seit heute? Dann ist er morgen früh da! 🌅",
+"a": "Schau, ob er genau wie auf TikTok oder Instagram geschrieben ist, mit Punkten und Strichen. Bist du neu hier? Dann tipp auf „Jetzt einziehen“ und spiel gleich los. 🔨",
 "z": [
 "tt"
 ],
@@ -7295,7 +7295,7 @@
 {
 "f": "Wie spiele ich mit?",
 "k": "mitspielen mitmachen teilnehmen dabei",
-"a": "Geht ruckzuck und kostet nichts! 🎉\n1. Folge @muscheltal auf TikTok oder Instagram (eins reicht)\n2. Am nächsten Morgen steht deine Hütte 🏠\n3. Namen verknüpfen und Taler einsacken",
+"a": "Geht ruckzuck und kostet nichts! 🎉\n1. Tipp deinen TikTok- oder Instagram-Namen ein und zieh ein\n2. Folge @muscheltal, dann wird deine Hütte über Nacht fertig 🏠\n3. Aufgaben machen und Taler einsacken",
 "z": [
 "pin",
 "tt"
@@ -7329,7 +7329,7 @@
 {
 "f": "Wie bekomme ich meine eigene Hütte?",
 "k": "eigene hütte bekommen haus kostenlos folgen",
-"a": "Folge @muscheltal auf TikTok oder Instagram. Eins reicht und kostet nichts. Am nächsten Morgen steht deine Hütte hier, versprochen! 🏠",
+"a": "Tipp auf der Startseite deinen TikTok- oder Instagram-Namen ein, und deine Hütte wird sofort gebaut. 🔨 Wichtig: Folge @muscheltal, sonst wird der Bau über Nacht abgebrochen. Eins reicht und kostet nichts. 🏠",
 "z": [
 "tt"
 ],
@@ -8018,7 +8018,7 @@
 {
 "f": "Was sind die Baustellen?",
 "k": "baustelle baustellen kran bauen arbeiter gebaut",
-"a": "Da entsteht etwas Neues: Möbel & Möwen und danach das Insel-Museum. Bezahlt wird mit Talern aus der Inselkasse. 🏗️",
+"a": "Da entsteht etwas Neues: Möbel & Möwen, das Insel-Museum und der Sammelkarten-Laden TCG Muscheltal. Bezahlt wird mit Talern aus der Inselkasse. 🏗️",
 "z": [
 "bau"
 ],
@@ -8981,7 +8981,7 @@
 {
 "f": "Wie bekomme ich das Silvester-Namensschild?",
 "k": "silvester schild namensschild feuerwerk bekomme",
-"a": "Mit dem Neujahrs-Geheimcode aus den Videos von @muscheltal! 🎆 Er bringt dir das Feuerwerk-Schild, einen Glückskeks und 1 Glücks-Taler. Einlösen kannst du ihn bis 23. Januar.",
+"a": "Mit dem Neujahrs-Geheimcode aus den Videos von @muscheltal! 🎆 Er bringt dir das Feuerwerk-Schild und 1 Glücks-Taler. Einlösen kannst du ihn bis 23. Januar.",
 "z": [
 "konto"
 ],
@@ -9753,7 +9753,7 @@
 {
 "f": "Gibt es eine Mini-Karte?",
 "k": "minikarte minimap kleine karte übersicht",
-"a": "Brauchst du nicht, das Navi führt dich überall hin! Und auf der großen Karte siehst du alle Inseln. 🧭",
+"a": "Brauchst du nicht, das Navi führt dich überall hin! Und mit „Weltkarte“ siehst du alle Inseln. 🧭",
 "z": [
 "navi"
 ],
@@ -9762,6 +9762,11 @@
 "wo ist die minimap",
 "gibt es eine minimap"
 ]
+},
+{
+"f": "Was bedeutet eine verlassene Hütte?",
+"k": "verlassen verlassene hütte bretter spinnweben schild zurückholen",
+"a": "Dort war schon länger niemand mehr da. 🏠 Tipp auf die Hütte, dann kannst du im Muschelpass anbieten, die Person zurückzuholen. Kommt sie wieder, gibt es 30 Taler für euch beide. Manchmal ist eine verlassene Hütte auch eine Tagesaufgabe."
 },
 {
 "f": "Was ist der goldene Knopf mit den Talern?",
@@ -10159,13 +10164,37 @@
 {
 "f": "Warum hat mein Freund keine Hütte?",
 "k": "freund keine hütte warum fehlt nicht da",
-"a": "Folgt er @muscheltal auf TikTok oder Instagram? Eins reicht. Wenn ja: Am nächsten Morgen steht die Hütte! 🏠",
+"a": "Dein Freund kann selbst einziehen: auf muscheltal.de den eigenen Namen eintippen und @muscheltal folgen. Solange die Hütte im Bau ist, sieht nur er sie. Danach steht sie für alle da! 🏠",
 "z": [
 "tt"
 ],
 "s": [
 "meine freundin hat keine hütte",
 "mein freund ist nicht auf der karte"
+]
+},
+{
+"f": "Warum steht an meiner Hütte ein Baugerüst?",
+"k": "baugerüst gerüst im bau schild baustelle hütte gebaut wird",
+"a": "Deine Hütte wird noch gebaut! 🔨 Spielen kannst du trotzdem schon, und alles zählt. Folge @muscheltal auf TikTok oder Instagram, dann verschwindet das Gerüst über Nacht.",
+"z": [
+"tt"
+]
+},
+{
+"f": "Was geht nicht, solange meine Hütte im Bau ist?",
+"k": "im bau gesperrt geht nicht hütte fertig warum kann ich nicht",
+"a": "Verschenken, Anklopfen, Duelle, Ranglisten und Einkäufe mit echtem Geld gehen erst, wenn deine Hütte fertig ist. 🔨 Alles andere kannst du schon: Aufgaben, Angeln, Minispiele und mit Talern shoppen.",
+"z": [
+"tt"
+]
+},
+{
+"f": "Warum wurde mein Bau abgebrochen?",
+"k": "bau abgebrochen hütte weg gelöscht nicht gefolgt spielstand verloren",
+"a": "Dann haben wir deinen Namen nicht unter den Followern gefunden. Folge @muscheltal, prüf die Schreibweise deines Namens und zieh auf der Startseite einfach neu ein. 🔨",
+"z": [
+"tt"
 ]
 },
 {
@@ -10959,8 +10988,8 @@
 ]
 },
 {
-"f": "Was ist der Knopf „Alle Inseln“?",
-"k": "button knopf alle inseln übersicht",
+"f": "Was ist der Knopf „Weltkarte“?",
+"k": "button knopf weltkarte alle inseln übersicht",
 "a": "Der zoomt raus und zeigt dir ganz Muschel-Tal auf einen Blick. 🗺️",
 "s": [
 "was macht der knopf alle inseln"
@@ -10973,11 +11002,6 @@
 "s": [
 "was macht der lautsprecher knopf"
 ]
-},
-{
-"f": "Wofür ist der Kompass?",
-"k": "kompass norden richtung himmelsrichtung",
-"a": "Der zeigt dir auf der Karte, wo Norden ist. Echte Seefahrer brauchen nicht mehr! 🧭"
 },
 {
 "f": "Was machen Plus und Minus auf der Karte?",
@@ -12153,11 +12177,8 @@
 {
 "f": "Was ist neu im Update?",
 "k": "neu update neuerungen neueste änderung",
-"a": "Die Wunsch-Laternen: Am Nordstrand der Haupt-Insel schickst du jeden Tag einen Wunsch für 2027 in den Himmel. Neu sind auch 3 weitere Aufgaben ab 12 Uhr mittags. Ganz frisch ist der Erfolg „Buchstabensuppe“, und das Spiel läuft jetzt flüssiger. Neue Fänge, Sticker und Erfolge sind mit „NEU“ markiert, und am Vermissten-Brett wechselt jeden Tag ein Fall. Dazu gibts Silvester mit Muschel-Feuerwerk und das Palast-Fest am 2. Januar. 🏮",
-"z": [
-"nav:laterne",
-"news"
-],
+"a": "Der Bau-Wahn! 🏗️ Vom 2. Januar, 15 Uhr, bis 16. Januar, 22 Uhr, gehen alle 5 Minuten im Spiel 10 geschenkte Taler an dein Bauprojekt, mit neuen Belohnungen. Neu sind auch die Baustelle TCG Muscheltal, belebte Wiesen und Laternenlicht, und Neue können direkt einziehen.",
+"z": ["bauwahl","event"],
 "s": [
 "was ist neu",
 "welche neuerungen gibt es",

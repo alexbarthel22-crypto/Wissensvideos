@@ -148,7 +148,7 @@ main{max-width:720px}
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
 <main>
 <p class="spielhint">Erfolge sammelst du auf der Karte – such deine Hütte!</p>
- <div class="mitspiel" id="mitspiel"><b>🔐 Du willst mitspielen und Erfolge sammeln?</b><span>Dafür musst du deinen Namen verknüpfen. Du wohnst noch nicht in Muschel-Tal? Folge zuerst <a href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">@muscheltal</a> – am nächsten Morgen steht deine Hütte.</span><a class="mbtn" href="./?aktion=verknüpfen">🔐 Namen verknüpfen</a></div>
+ <div class="mitspiel" id="mitspiel"><b>🔐 Du willst mitspielen und Erfolge sammeln?</b><span>Dafür musst du deinen Namen verknüpfen. Du wohnst noch nicht in Muschel-Tal? Dann tipp deinen Namen ein und zieh sofort ein.</span><a class="mbtn" href="./?aktion=verknüpfen">🔐 Namen verknüpfen</a></div>
 <script>try{if(JSON.parse(localStorage.getItem('mt-claim')||'null'))document.getElementById('mitspiel').hidden=true;}catch(e){}</script>
  <div class="count"><span class="feier">🎉 Über 100 Erfolge! 🎉</span><span>🔜 In Planung</span></div>
 
@@ -385,7 +385,8 @@ function geheimZeigen(mine){let ich='';try{ich=String((JSON.parse(localStorage.g
   G.hidden=!da.length;if(g==='abzg')document.getElementById('abzh').hidden=!da.length;}
  document.querySelectorAll('.plan[data-geh]').forEach(e=>{e.style.display=hat.has(e.dataset.geh)?'none':'';});for(const k of hat)mine[k]=mine[k]||1;zeige(ZL);}
 /* 30.12.: hat jedes Ziel seine eigene Kachel (TAG3, TAG7 …), zählt genau dieses Ziel – sonst galten mit einer Tage-Muschel alle als geschafft */const EINZM={};document.querySelectorAll('.grid .e:not(.plan) .pct').forEach(x=>{if(/\d$/.test(x.dataset.k)){const b=x.dataset.k.replace(/\d+$/,'');EINZM[b]=(EINZM[b]||0)+1;}});const EINZ=k=>/\d$/.test(k)&&EINZM[k.replace(/\d+$/,'')]>1;
-function wendeAn(mine){if(!CN)return;mine={...mine};geheimZeigen(mine);
+let MINE={};
+function wendeAn(mine){if(!CN)return;MINE={...mine};mine={...mine};geheimZeigen(mine);
  if(QN&&!document.getElementById('qnban')){const g=document.querySelector('.grid');if(g){const bn=document.createElement('div');bn.id='qnban';bn.style.cssText='margin:10px 0;padding:10px 14px;border:3px solid #2a1b12;border-radius:14px;background:#fff4c9;font-weight:800;text-align:center';bn.textContent='👀 Erfolge von @'+QN+' – farbig = schon geschafft, grau = noch offen';g.parentNode.insertBefore(bn,g);}}
  document.querySelectorAll('.habtag').forEach(x=>x.remove());
  const ks=Object.keys(mine);document.querySelectorAll('.grid .e:not(.plan)').forEach(el=>{el.classList.remove('hab','nein');const pc=el.querySelector('.pct');if(!pc)return;const k=pc.dataset.k,st=/\d$/.test(k)&&!EINZ(k),base=k.replace(/\d+$/,''),re=new RegExp('^'+base+'\\d*$'),n=EINZ(k)?(ks.includes(k)?1:0):st?ks.filter(x=>new RegExp('^'+base+'\\d+$').test(x)).length:(ks.some(x=>re.test(x))?1:0),mx=STMAX(base);
@@ -469,7 +470,8 @@ async function stufen(k,inh){const j=++STFJ,G=Object.keys(STF).find(g=>STF[g].k.
  const b=document.createElement('div');b.className='stf';b.innerHTML='<div class="stfr">⏳ Dein Fortschritt …</div>';inh.insertBefore(b,inh.querySelector('.tags'));
  if(S.lokal){let n=0;try{n=S.lokal();}catch(e){}b.innerHTML=stufenHTML(S,{n,hat:document.querySelector('.e.hab .pct[data-k="'+k+'"]')?[k]:[]});return;}
  let r=STFC[G]&&Date.now()-STFC[G].t<3e4?STFC[G].r:null;if(!r)try{const q=await fetch('/api/muscheln',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act:'fortschritt',k:G,nb:G==='NACHBARCHECK'?nbL():undefined,name:c.n,token:c.t})});r=q.ok?await q.json():null;if(r&&r.ok)STFC[G]={t:Date.now(),r};}catch(e){r=null;}
- if(j!==STFJ)return;if(r&&r.ok&&r.ohne&&G==='NACHBARCHECK'){b.innerHTML='<div class="stfr">Neben dir wohnt gerade niemand. Sobald links oder rechts jemand einzieht, kannst du dort anklopfen.</div>';return;}if(r&&r.ok&&r.ohne){b.remove();return;}b.innerHTML=r&&r.ok?stufenHTML(S,r):'<div class="stfr">Dein Fortschritt lädt gerade nicht – bitte später nochmal antippen.</div>';}
+ if(j!==STFJ)return;if(r&&r.ok&&r.ohne&&G==='NACHBARCHECK'){b.innerHTML='<div class="stfr">Neben dir wohnt gerade niemand. Sobald links oder rechts jemand einzieht, kannst du dort anklopfen.</div>';return;}if(r&&r.ok&&r.ohne){b.remove();return;}b.innerHTML=r&&r.ok?stufenHTML(S,r):'<div class="stfr">Dein Fortschritt lädt gerade nicht – bitte später nochmal antippen.</div>';
+ if(r&&r.ok&&r.hat){const neu=r.hat.filter(x=>!(x in MINE));/* 2.1.: dabei gutgeschriebene Erfolge sofort auf der Kachel zeigen */if(neu.length){const m={...MINE};neu.forEach(x=>m[x]=Date.now());wendeAn(m);}}}
 /* 💝 23.12.: Leuchtfeuer – direkt zur Unterstützung (Stripe); der verknüpfte Name geht wie auf der Startseite als Kennung mit, damit der Erfolg ankommt */
 function hilfLink(inh){let n='';try{n=String((JSON.parse(localStorage.getItem('mt-claim')||'null')||{}).n||'').toLowerCase().replace(/^@/,'');}catch(e){}
  const d=document.createElement('div');d.className='hilfl';d.innerHTML='<a target="_blank" rel="noopener">💝 Muschel-Tal unterstützen</a><small></small>';d.querySelector('a').href='https://buy.stripe.com/aFa28r8Q57507TVgsa9fW00'+(/^[a-z0-9._]{1,40}$/.test(n)?'?client_reference_id=ut-'+[...n].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(''):'');

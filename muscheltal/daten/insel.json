@@ -128,12 +128,31 @@
     "info": ""
   },
   "ereignisse": [
+    ["02.01.2027", "🏗️", "Bau-Wahn ab heute 15 Uhr", "Vom 2. Januar, 15 Uhr, bis 16. Januar, 22 Uhr: Alle 5 Minuten im Spiel gehen 10 Muschel-Taler an dein Bauprojekt. Dazu warten neue Belohnungen."],
+    [
+      "02.01.2027",
+      "🃏",
+      "Neue Baustelle: TCG Muscheltal",
+      "Am Südstrand der Kokos-Küste entsteht ein Sammelkarten-Laden. Er kostet 2.500 Muschel-Taler und wird nach dem Insel-Museum aus der Inselkasse bezahlt. Spenden gezielt auf der Bauprojekte-Seite."
+    ],
+    [
+      "02.01.2027",
+      "🏠",
+      "Verlassene Hütten",
+      "Manche Hütten sind gerade verlassen. Tipp darauf und hol die Person zurück – 30 Muschel-Taler für euch beide."
+    ],
     [
       "02.01.2027",
       "🎉",
       "Palast-Fest am Muschelpalast",
       "Von 19 bis 20 Uhr wird gefeiert, mit Wimpeln, Ballons und Konfetti! Wer in der Zeit auf den Muschelplatz kommt, bekommt den Sticker „Palast-Fest“. Nur in dieser Stunde beißt am Weltenbaum-Angelsteg der legendäre Kronen-Karpfen an. Heb dir dafür einen Wurf auf! Davor ist von 10 bis 18 Uhr Flohmarkt, danach ab 20:30 Uhr Freiluftkino.",
       "2027-01-02T00:01+01:00"
+    ],
+    [
+      "02.01.2027",
+      "🔨",
+      "Sofort einziehen und losspielen",
+      "Neue Bewohner müssen nicht mehr bis zum nächsten Morgen warten: Name eintippen, einziehen, losspielen. Wer @muscheltal folgt, dessen Hütte wird über Nacht fertig. Lade deine Freunde ein!"
     ],
     [
       "01.01.2027",
@@ -1113,6 +1132,12 @@
       "emoji": "🏛️",
       "preis": 2000,
       "etagen": 3
+    },
+    {
+      "key": "1:-1,6",
+      "name": "TCG Muscheltal",
+      "emoji": "🃏",
+      "preis": 2500
     }
   ],
   "erfolg_entzug_alle": {
@@ -1248,6 +1273,13 @@
     ]
   ],
   "platz_neu": [
+    [
+      1,
+      [
+        -1,
+        6
+      ]
+    ],
     [
       0,
       [
@@ -1553,6 +1585,11 @@
       "i_wont_tell_my_name_0_0",
       "i_just_love_fastfood",
       "2026-12-31"
+    ],
+    [
+      "sophieee_nrb",
+      "akara622",
+      "2027-01-02"
     ]
   ],
   "wochenziele": [

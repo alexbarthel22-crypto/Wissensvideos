@@ -33,21 +33,24 @@ export default async (req) => {
   const alt = (await store.get("stand", { type: "json" })) || { bonus: 0 };
   const altZeit = async n => Number(await store.get("geteilt/" + n)) || 0;
   const spenden = async () => (await liste(store, "s/")).reduce((s, k) => s + (Number(k.split("/").pop()) || 0), 0); // Spenden aus den Taler-Konten
-  const summe = async () => { const ok = gueltig(await liste(store, "b/"), {}); let c = 0; for (const L of Object.values(ok)) c += L.length; return (alt.bonus || 0) + c * BONUS + (await spenden()); };
+  const summeAus = (b, s) => { let c = 0; for (const L of Object.values(gueltig(b, {}))) c += L.length; return (alt.bonus || 0) + c * BONUS + s.reduce((x, k) => x + (Number(k.split("/").pop()) || 0), 0); };
+  const summe = async () => { const [b, s] = await Promise.all([liste(store, "b/"), liste(store, "s/")]); return summeAus(b, s); };
 
   if (req.method === "GET") {
     const n = (new URL(req.url).searchParams.get("name") || "").trim().toLowerCase();
+    if (!NAME.test(n) && !new URL(req.url).searchParams.get("spenden")) { // Bauprojekte-Seite: beide Listen gleichzeitig, jede nur einmal
+      const [b, s] = await Promise.all([liste(store, "b/"), liste(store, "s/")]), ziel = {};
+      // 26.11.: gezielte Spenden je Bauprojekt (Kennung „…-Z<ziel>“) – zählen zuerst für dieses Projekt
+      for (const k of s) { const p = k.split("/"), i = String(p[2] || "").indexOf("-Z"); if (i >= 0) { const z = p[2].slice(i + 2); ziel[z] = (ziel[z] || 0) + (Number(p[p.length - 1]) || 0); } }
+      return json({ bonus: summeAus(b, s), ziel });
+    }
     const bonus = await summe();
     if (NAME.test(n)) {
       const nm = n.slice(1), a = await altZeit(nm), ok = gueltig(await liste(store, "b/" + nm + "/"), { [nm]: a })[nm] || [];
       const z = Math.max(a, ok.length ? ok[ok.length - 1].ts : 0);
       return json({ bonus, naechstes: z ? z + WOCHE : 0 });
     }
-    if (new URL(req.url).searchParams.get("spenden")) return json({ bonus, spenden: await spenden() });
-    // 26.11.: gezielte Spenden je Bauprojekt (Kennung „…-Z<ziel>“) – zählen zuerst für dieses Projekt
-    const ziel = {};
-    for (const k of await liste(store, "s/")) { const p = k.split("/"), i = String(p[2] || "").indexOf("-Z"); if (i >= 0) { const z = p[2].slice(i + 2); ziel[z] = (ziel[z] || 0) + (Number(p[p.length - 1]) || 0); } }
-    return json({ bonus, ziel });
+    return json({ bonus, spenden: await spenden() });
   }
   if (req.method !== "POST") return json({ fehler: "Methode" }, 405);
   // Story-Bonus für die Inselkasse ist eingestellt (12.11.): keine neuen Buchungen mehr

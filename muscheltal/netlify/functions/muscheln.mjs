@@ -8,7 +8,7 @@ import { JOBS, PALASTFEST, WOCHENZIELE, IDEENGEBER } from "../lib/jobs.mjs";
 const berlinMs = (t) => { const g = Date.parse(t + ":00Z"); if (!isFinite(g)) return NaN; const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(g)).map(x => [x.type, x.value])); const als = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); return g - (als - g); };
 function festStartStr(P,n){if(P.start)return P.start;const w=P.woechentlich;if(!w)return null;const ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date(n)),b=Date.parse(ymd+'T00:00:00Z');for(let d=-1;d<8;d++){const t=new Date(b+d*864e5);if(t.getUTCDay()!==w.tag)continue;const s=t.toISOString().slice(0,10)+'T'+w.zeit;if(berlinMs(s)+(P.dauer||60)*60000>n)return s;}return null;}/* 7.12.: wöchentlich (insel.json → palastfest.woechentlich {tag: 0=So…1=Mo, zeit}) */
 const festJetzt = () => { const P = PALASTFEST || {}, n = Date.now(), st = festStartStr(P, n); if (!st) return false; const s = berlinMs(st); return n >= s && n < s + (P.dauer || 60) * 60000; };
-import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, EINGELADEN_VON, UMBENANNT, NEUAB, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE } from "../lib/bewohner.mjs";
+import { BEWOHNER, NACHBARN, NACHBAR_GRUPPEN, SEIT, INSEL, INSEL_AB, EINGELADEN_VON, UMBENANNT, NEUAB, ERF_GUELTIG, ENTZUG, ENTZUG_ALLE, LISTE_AB, AUSGESCHLOSSEN } from "../lib/bewohner.mjs";
 import { liveVergeben } from "./live.mjs";
 import { KEKSE } from "../lib/keks.mjs";
 import { CODES } from "../lib/codes.mjs";
@@ -18,6 +18,7 @@ import { SHOP, HAUSTIERE } from "../lib/shop.mjs";
 import { QUIZ } from "../lib/quiz.mjs";
 import { belohnen, geloest, rueckkehr, annehmen, abgeben, meine, gewaehlt } from "../lib/vermisst.mjs";
 import { LAT_BIS, LAT_WEG, LAT_STUFEN, wunschPruefen } from "../lib/laterne.mjs";
+import { BW_VON, BW_BIS, BW_ICH, BW_ALLE } from "../lib/bauwahn.mjs";
 import { unerlaubt } from "../lib/wortfilter.mjs";
 
 // Schlüssel gilt: der vom Beanspruchen (h) oder einer aus einer Anmeldung mit Name + PIN (hs, höchstens 5 Geräte)
@@ -45,6 +46,13 @@ const mitCookie = (res, nm, token) => { res.headers.append("set-cookie", "mt-k="
 // 10.12.: öffentliche Stände (Events, Forschung) dürfen 30 s im Netlify-Zwischenspeicher liegen – spart Server-Aufrufe bei vielen Besuchern
 const jsonCdn = (d) => new Response(JSON.stringify(d), { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, s-maxage=30, stale-while-revalidate=60" } });
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+// 🔨 2.1.2027 (Alex): „Deine Hütte wird gebaut“ – sofort mitspielen mit eingetipptem Namen, bestätigt erst die nächste Followerliste.
+// x/bau/<name> = {ts, q (tt/ig), kt, von}. Fehlt der Name in einer Liste, die nach dem Eintragen eingespielt wurde, ist der Bau abgebrochen.
+// 6 Stunden Puffer: Die Liste wird etwas früher heruntergeladen als eingespielt.
+const bauAlt = B => !B || !(B.ts >= LISTE_AB - 6 * 36e5), imBau = n => !!n && !n.startsWith("~") && n !== TST && n !== "echter.alex" && !BEWOHNER.has(n);
+// Im Bau gesperrt: alles, was anderen Talern bringt oder den (ungeprüften) Namen anderen zeigt
+const BAU_NIE = AUSGESCHLOSSEN;
+const BAUZU = new Set(["schenken", "geschenk", "like", "gruss", "klopf", "duellNeu", "duellAn", "duellAblehnen", "duellGeteilt", "spende", "laterne", "vermAn", "premium", "keksstory"]);
 const NAME = /^@[a-z0-9._]{1,40}$/;
 const DEZEMBER = () => { if (process.env.ADVENT_TEST === "1") return true; const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "numeric", day: "numeric" }).formatToParts(new Date()), g = k => +p.find(x => x.type === k).value; return g("month") === 12 || (g("month") === 1 && g("day") <= 23); };// 🎄 Winter-Herz nur im Dezember
 const XMASZEIT = () => DEZEMBER();// ❄️ Winter-Platz an der Hütte: 1.12. bis 23.1. (28.12., Alex: angelegte Deko bleibt stehen)
@@ -231,7 +239,7 @@ const ERFW_NEU = { STARTHILFE1: 10, STARTHILFE2: 15, STARTHILFE3: 25, GIESSER1: 
   SMASH: 15, HERZTIER: 10, KOSMOS: 10, JACKPOT: 15, KLEINGELD: 5, RAKETE: 5 };
 const KLEING_ZIEL = 25, RAKETE_ZIEL = 5, JACKPOT_AB = 7;
 const abcN = N => new Set([...N].map(n => (/[a-z]/.exec(String(n).toLowerCase()) || [""])[0]).filter(Boolean)).size;// 🔤 verschiedene Anfangsbuchstaben (Zahlen, Punkte und Striche davor zählen nicht)
-const ERFW = {FINDER1:5,FINDER2:5,FINDER3:10,FINDER4:10,FINDER5:25,CAPFUND:5,COZY:5,CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,SMASH:15,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,ABC:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG3:5,TAG14:15,TAG21:15,TAG30:20,TAG50:20,TAG75:20,TAG100:25,TAG150:25,TAG200:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
+const ERFW = {BAUHELFER:5,FINDER1:5,FINDER2:5,FINDER3:10,FINDER4:10,FINDER5:25,CAPFUND:5,COZY:5,CAPPYGLUECK:5,PLEITE:5,UNDERCOVER:5,GHOSTING:5,ZWILLING:5,TIMING:5,JOBRADAR:5,BEWERBER:5,IDEENSCOUT:5,SMASH:15,HERZTIER:10,KOSMOS:10,JACKPOT:15,KLEINGELD:5,ABC:5,RAKETE:5,HAERTE:5,HAERTE4:5,KAMPFANSAGE:5,ENDGEGNER:10,THRON:10,UNANTAST:10,SCHATZ:10,MOEWE:5,DRACHE:5,CAPY:5,OTTER:5,PAPAGEI:5,BALLON:5,QUALLE:5,GLUEHW:5,EWIG:10,STIEFEL:5,CARDIO:5,PFAU:5,BADHAIR:5,GRANDSLAM:25,RUECKENWIND:0,LEUCHTFEUER:0,GYMRAT1:5,GYMRAT3:5,GYMRAT5:5,GYMRAT8:5,GYMRAT10:5,ANGEKOMMEN:5,REGPROFI:25,SCHMETT5:15,DELFIN:5,SCHMETTER:5,TINTE:10,STARTHILFE1:10,STARTHILFE2:15,STARTHILFE3:25,GIESSER1:5,GIESSER2:10,GIESSER3:15,FORSCHALL:5,EVENTPROFI:25,TESTER:0,OG:0,ERSTER:0,SCHOEPFER:0,ERSTFOL:0,GRUENDER:0,GEBBOTE1:5,GEBBOTE3:5,SHOPPER1:5,SHOPPER2:5,BAECKER1:5,BAECKER2:5,BOTSCHAFTER1:5,BOTSCHAFTER2:5,LEBKUCHEN:5,LUPE:5,TIERFREUND:5,DUELLANT:5,LIVE:5,FAULPELZ:5,REGENGANG:5,WAL:5,SCHILD:5,NACHBAR:5,HEILIG:5,SILVESTER:5,SCOOT:5,NASCHKATZE:5,NASCHDEALER:5,AUFG10:5,GEBBOTE25:15,SHOPPER5:15,BAECKER5:15,ANGELMARA:15,MEISTERANGLER:15,WOCHENSIEGER:15,DUELLSERIE:15,REKORD:15,AUFG100:15,MARATHON:15,KLUG:15,GROSSHERZ:15,FREUNDE30:25,TAG3:5,TAG14:15,TAG21:15,TAG30:20,TAG50:20,TAG75:20,TAG100:25,TAG150:25,TAG200:25,TAG365:25,AUFG500:25,FREUNDE7:10,MITTERNACHT:10,BOTSCHAFTER5:25};
 const erfTaler = id => ERFW[id] ?? ERFW_NEU[id] ?? 10;// Muschel-Taler je Erfolg (gleiche Tabelle wie im Browser)
 const NBFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "nebel");
 const VMFISCHE = Object.keys(FISCHE).filter(f => FISCHE[f][2] === "vollmond");
@@ -473,7 +481,7 @@ const SP_PREIS = [20, 10, 5];// Platz 1–3 je Spiel (wird im Spiel nicht verrat
 function spWoche(t = Date.now()) { /* 18.12.: Ausnahme zum Spielstart – die erste Wertung läuft vom 20.12. bis So 27.12. 20 Uhr, danach wöchentlich wie gewohnt */ if (t >= berlinMs("2026-12-20T00:00") && t < berlinMs("2026-12-27T20:00")) return woche("2026-12-21"); const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date(t)).map(x => [x.type, x.value])), d = tag(t); return p.weekday === "Sun" && +p.hour >= 20 ? woche(new Date(new Date(d + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10)) : woche(d); }// ab So 20 Uhr zählt schon die neue Woche
 async function spTop(store, w, k) {
   const L = (await Promise.all((await liste(store, "x/spiel/" + w + "/" + k + "/")).filter(key => !key.endsWith("/test.muschel")).map(async key => { try { const v = JSON.parse((await store.get(key)) || "null"); return v ? { n: "@" + key.split("/").pop(), s: v.s, t: v.t, d: v.d } : null; } catch (e) { return null; } }))).filter(Boolean);/* 23.12. (Tempo): gleichzeitig laden */
-  return L.sort(spVgl(k)); }
+  return L.filter(x => !imBau(x.n.slice(1)))/* 🔨 Hütten im Bau und Ausgezogene zählen nicht */.sort(spVgl(k)); }
 // 🏆 Wall of Fame (23.12.): bester Spieler aller Zeiten je Spiel. Jede fertige Woche (So 20 Uhr) wird einmalig in x/hof eingetragen; gespeichert Top 10 (Nachrücker, falls jemand auszieht), gezeigt wird nur Platz 1
 const hofMix = (k, A, B) => { const vgl = spVgl(k), M = new Map(); for (const x of [...A, ...B]) { const a = M.get(x.n); if (!a || vgl(x, a) < 0) M.set(x.n, x); }
   return [...M.values()].sort(vgl); };
@@ -689,7 +697,8 @@ async function aufraeumen(store) {
   if (await store.get(mk)) return;
   await store.set(mk, String(Date.now()));
   if (!BEWOHNER || BEWOHNER.size < 100) return; // Sicherheitsnetz: nie bei leerer/kaputter Liste
-  const weg = n => !!n && !n.startsWith("~") && n !== "test.muschel" && !BEWOHNER.has(n);// 🧪 Testspieler bleibt
+  const BAU = new Set(); for (const k of await liste(store, "x/bau/")) { const n = k.slice(6); let B = null; try { B = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (BEWOHNER.has(n)) continue; if (bauAlt(B)) await store.delete(k); else BAU.add(n); }// 🔨 Hütten im Bau behalten ihren Spielstand
+  const weg = n => !!n && !n.startsWith("~") && n !== "test.muschel" && !BEWOHNER.has(n) && !BAU.has(n);// 🧪 Testspieler bleibt
   for (const pre of ["c/", "b/", "q/", "q2/"])
     for (const k of await liste(store, pre)) { const n = pre === "c/" ? k.slice(2) : k.split("/")[1]; if (weg(n)) await store.delete(k); }
   for (const k of await liste(store, "r/")) {
@@ -718,7 +727,7 @@ const ghostN = async (store, nm, nur) => {
   return 0;
 };
 const gesehenVon = async (store, nm) => { let L = []; try { L = JSON.parse((await store.get("x/einmal/" + nm)) || "[]"); } catch (e) {} return [...new Set([...(GESEHEN0[nm] || []), ...L])]; };
-const TEXT = { laterne: "Wunsch-Laternen: gemeinsam geschafft 🏮", vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", quest2: "Aufgabe", qbonus2: "Alle 3 Aufgaben ab 12 Uhr", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", keksstory: "Glückskeks in der Story geteilt 🥠", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "❄️ Winter-Geschenk des Tages" };
+const TEXT = { richtfest: "Beim Richtfest dabei gewesen 🎏", laterne: "Wunsch-Laternen: gemeinsam geschafft 🏮", vermisst: "Vermissten-Anzeige gelöst 🔎", idee: "Danke für deine Gebäude-Idee 💡", palmtag: "Tennis auf dem Palm Court 🎾", cappy: "Von Cappy geschenkt 🤍", natur: "Natur-Event 🌿", verkauf: "Im Inventar verkauft 💰", schenken: "Muschel-Taler verschenkt 🎁", geschenk_in: "Geschenk von einem Freund 🎁", giessen: "Weltenbaum gegossen 🌳", gebaeck: "Gebäck verkauft 🧁", shake: "Protein-Shake an der Gymbar 🥤", tuning: "Fahrzeug-Tuning in der Werkstatt 🔧", ticket: "Fähren-Ticket im Meerkauf 🎟️", koeder: "Köder im Meerkauf 🪱", retter: "Serien-Retter im Meerkauf 🛟", regal: "Keksregal im Meerkauf 🍪", schaufel: "Schaufel im Meerkauf 🛒", schatz: "Schatz gefunden 🗺️", tierfund: "Fund deines Haustiers 🐾", reuse: "Reuse 🧺", boot: "Bootsfahrt ⛵", eingeladen: "Von einem Freund eingeladen", spielpreis: "Golden Pearl: Wochen-Preis", spieltag: "Golden Pearl: Schwere Tagesrunde", wochenziel: "Wochenziel geschafft 🎯", treibgut: "Sturm-Treibgut", login: "Login-Serie", starter: "Starter-Pfad geschafft 🧭", zurueck: "Willkommen zurück 🤗", quest: "Aufgabe", qbonus: "Alle 3 Aufgaben", quest2: "Aufgabe", qbonus2: "Alle 3 Aufgaben ab 12 Uhr", shell: "Schwebende Muschel", erf: "Neuer Erfolg", story: "Story geteilt", keksstory: "Glückskeks in der Story geteilt 🥠", spende: "Spende Inselkasse", tresor: "Tresor des Schöpfers", code: "Geheimcode aus dem Video", einladung: "Freund eingeladen", kauf: "Muschel-Shop", null: "Neustart: alle Konten auf 0", stern: "Sternschnuppe 🌠", angeln: "Fang am Angelsteg 🎣", euro: "Taler-Paket gekauft/geschenkt 💎", "euro-zurueck": "Taler-Paket erstattet", regenbogen: "Schatz am Regenbogen 🌈", flasche: "Flaschenpost-Quiz 🍾", geschenk: "Tagesgeschenk 🎁", neupaket: "Willkommens-Paket 🎁", advgeschenk: "❄️ Winter-Geschenk des Tages" };
 
 // Einmal-Aufgaben (Zurücksetzen, Aufräumen) nur einmal pro Tag und Server-Instanz prüfen – spart bei jeder Muschel-Aktion
 // rund 10 Speicherabfragen (schnellere Gutschriften)
@@ -1006,7 +1015,7 @@ const SCHATZ_LOHN = [[1, "rahmen_schatz"], [1, "titel_schatz1"]];
 const schatzVon = B => ({ karte: B.filter(e => e.art === "schatzkarte").map(e => e.id), fund: B.filter(e => e.art === "schatz").map(e => e.id) });
 // 🎁 27.12.: Treue-Geschenke, je einmal ab so vielen Tagen am Stück; gibt es nur hier (Zeichnungen: treue_art.py)
 const TREUEG = [[8, "schild_stammgast"], [15, "kopf_perlencap"], [29, "titel_seele"], [43, "fahne_flamme"], [57, "schuhe_leucht"], [85, "rahmen_korallenriff"], [113, "deko_brunnen"], [141, "brille_muschel"], [183, "tier_seedrache_1"], [225, "pass_leuchtbucht"], [267, "dach_muschel"], [309, "fz_manta"], [365, "komplett_legende"], [365, "schild_legende"]];
-const SCHILD_FEST = new Set([...TREUEG.map(x => x[1]), "schild_sunrise", "rahmen_schatz", "titel_schatz1", "titel_lichtblick", "deko_himmelslaterne", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
+const SCHILD_FEST = new Set([...TREUEG.map(x => x[1]), "schild_sunrise", "rahmen_schatz", "titel_schatz1", "titel_lichtblick", "deko_himmelslaterne", "hose_bauhelfer", "titel_polier", "deko_bagger", "kopf_bauhelm", "shirt_warnweste", "schild_baumeister", ...CODES.filter(c => c.schild).map(c => "schild_" + c.schild)]);
 // 🎄 23.12.: Code-Namensschild ist ein richtiger Inventar-Gegenstand (vorher nur in x/nschild – ein anderes Schild verdeckte es, zurückwechseln ging nicht). Trägt man noch keins, wird es angelegt.
 async function schildGeben(store, nm, c) {
   const id = "schild_" + c.schild; if (!SHOP.items[id]) return false;
@@ -1113,7 +1122,7 @@ const antwort = async (req) => {
   }
   // 28.12. (Alex): selbst gewählte Geschlechter für die Anrede auf Erfolge- und Berufe-Seite (steht genauso in ?aus=1)
   if (req.method === "GET" && url.searchParams.get("fg")) return new Response(JSON.stringify({ ...JSON.parse((await store.get("x/figuren")) || "{}"), ...FIG_HAND, [TST]: undefined }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
-  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...(await ausruestungAlle(store)), [TST]: undefined, _weg: await wegProzent(store)/* 📱 Balken zur App, nur Prozent */, _tn: { ...JSON.parse((await store.get("x/tnamen")) || "{}"), [TST]: undefined }/* 🧪 Ausrüstung des Testspielers sieht niemand */, _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: { ...JSON.parse((await store.get("x/figuren")) || "{}"), ...FIG_HAND }, _opt: await optikAlt(store), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
+  if (req.method === "GET" && url.searchParams.get("aus")) return new Response(JSON.stringify({ ...Object.fromEntries(Object.entries(await ausruestungAlle(store)).filter(([n]) => !imBau(n)))/* 🔨 ungeprüfte Namen nie öffentlich */, [TST]: undefined, _weg: await wegProzent(store)/* 📱 Balken zur App, nur Prozent */, _tn: { ...JSON.parse((await store.get("x/tnamen")) || "{}"), [TST]: undefined }/* 🧪 Ausrüstung des Testspielers sieht niemand */, _hf: JSON.parse((await store.get("x/hauttoene")) || "{}"), _fg: { ...JSON.parse((await store.get("x/figuren")) || "{}"), ...FIG_HAND }, _opt: await optikAlt(store), _ns: JSON.parse((await store.get("x/nschild")) || "{}") }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=30" } });
   if (req.method === "GET" && url.searchParams.get("jobruhe")) {
     // 💼 23.12.: wer mit Job seit mindestens 14 Tagen nicht aktiv war (gezählt ab Spielstart 20.12. 15 Uhr bzw. Einzug) – Hinweis für Alex bei
     // jedem Update und jeder Followerliste. Nie Verknüpfte zählen als nicht eingeloggt (4. Wert = verknüpft 1/0).
@@ -1159,7 +1168,7 @@ const antwort = async (req) => {
     if (!n || !t) return json({ ok: false });
     const c = JSON.parse((await store.get("c/" + n)) || "null");
     if (!tokOk(c, await sha(t))) return json({ ok: false });
-    return mitCookie(json({ ok: true, n: "@" + n, t }), n, t);
+    return mitCookie(json({ ok: true, n: "@" + n, t, bau: imBau(n) ? 1 : undefined }), n, t);
   }
   if (act === "pinLogin") {
     // 🔑 Anmelden mit Name + Muschel-PIN (in jedem Browser); nach 5 falschen Versuchen 1 Stunde gesperrt
@@ -1176,7 +1185,7 @@ const antwort = async (req) => {
     const t = crypto.randomUUID() + "-" + crypto.randomUUID();
     c.hs = [...(Array.isArray(c.hs) ? c.hs : []), await sha(t)].slice(-5);
     await store.set("c/" + n, JSON.stringify(c));
-    return mitCookie(json({ ok: true, n: "@" + n, t }), n, t);
+    return mitCookie(json({ ok: true, n: "@" + n, t, bau: imBau(n) ? 1 : undefined }), n, t);
   }
   if (act === "pinNeu") {
     // 🔑 26.12.: PIN vergessen – Alex erzeugt auf der Statistik-Seite einen Einmal-Code (x/pinreset/<Name> = {h, bis, v}). Hier wird nur PIN + Schlüssel in c/<Name> ausgetauscht, sonst nichts angefasst
@@ -1189,7 +1198,7 @@ const antwort = async (req) => {
     const t = crypto.randomUUID() + "-" + crypto.randomUUID();
     await store.set("c/" + n, JSON.stringify({ ...c, h: await sha(t), hs: [], pin: await sha(n + "|" + pin) }));
     await store.delete(k); await store.delete("x/pinfail/" + n).catch(() => {});
-    return mitCookie(json({ ok: true, n: "@" + n, t }), n, t);
+    return mitCookie(json({ ok: true, n: "@" + n, t, bau: imBau(n) ? 1 : undefined }), n, t);
   }
   if (!NAME.test(name)) return json({ fehler: "Name" }, 400);
   const nm = name.slice(1), heute = tag();
@@ -1200,19 +1209,32 @@ const antwort = async (req) => {
     if (await store.get("c/" + nm)) return json({ ok: false, beansprucht: true });
     const pin = String(d.pin || "");
     if (!/^\d{4}$/.test(pin)) return json({ ok: false, grund: "pin" });// Muschel-PIN (4 Ziffern) ist Pflicht
+    const neuBau = imBau(nm);
+    if (neuBau) {// 🔨 noch keine Hütte: nur mit ausdrücklichem „bau“, erlaubten Namen und höchstens 600 offenen Baustellen
+      if (!d.bau || !/^(?=.*[a-z])[a-z0-9._]{2,30}$/.test(nm) || unerlaubt(nm.replace(/[._]/g, " ")) || BAU_NIE.includes(nm)) return json({ ok: false, grund: "name" });
+      if ((await liste(store, "x/bau/")).length >= 600) return json({ ok: false, grund: "voll" });
+      await store.set("x/bau/" + nm, JSON.stringify({ ts: Date.now(), q: d.q === "ig" ? "ig" : d.q === "tt" ? "tt" : "", kt: String(d.kt || "").slice(0, 400), von: String(d.von || "").slice(0, 41) }));
+    }
     const token = crypto.randomUUID() + "-" + crypto.randomUUID();
     await store.set("c/" + nm, JSON.stringify({ h: await sha(token), ts: Date.now(), pin: await sha(nm + "|" + pin) }));
     // bei gleichzeitigem Beanspruchen gewinnt, wessen Eintrag gespeichert blieb
     await new Promise(r => setTimeout(r, 300));
     const c = JSON.parse((await store.get("c/" + nm)) || "{}");
     if (c.h !== (await sha(token))) return json({ ok: false, beansprucht: true });
+    if (neuBau) return mitCookie(json({ ok: true, token, bau: 1, neu: [] }), nm, token);
     const nachbar = await nachbarErf(store, nm), live = await liveErf(store, nm);
     const von = await einladungPruefen(store, nm, String(d.kt || "").slice(0, 400)) || await einladungName(store, nm, d.von);
     return mitCookie(json({ ok: true, token, von, neu: [...(nachbar ? ["NACHBAR"] : []), ...(live ? ["LIVE"] : [])] }), nm, token);
   }
   // alle weiteren Aktionen nur mit dem Schlüssel des Besitzers
   const c = JSON.parse((await store.get("c/" + nm)) || "null");
-  if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0 }, 403);
+  if (!tokOk(c, await sha(String(d.token || "")))) return json({ fehler: "Nicht beansprucht", nr: Number(await store.get(NULL_ALLES)) || 0, bauweg: !c && imBau(nm) ? 1 : undefined }, 403);
+  // 🔨 Hütte im Bau: abgebrochen (Liste ohne den Namen) oder fertig (Name steht in der Liste)
+  const BAUT = imBau(nm); let bauFertig = null;
+  if (BAUT || act === "stand") { let B = null; try { B = JSON.parse((await store.get("x/bau/" + nm)) || "null"); } catch (e) {}
+    if (BAUT && B && bauAlt(B)) { await store.delete("c/" + nm); await store.delete("x/bau/" + nm); return json({ fehler: "Bau abgebrochen", bauweg: 1 }, 403); }
+    if (!BAUT && B) { await store.delete("x/bau/" + nm); bauFertig = { von: await einladungPruefen(store, nm, B.kt).catch(() => null) || await einladungName(store, nm, B.von).catch(() => null) }; } }
+  if (BAUT && (BAUZU.has(act) || act === "ofen" && d.was === "schenken")) return json({ ok: false, grund: "bau", bau: 1 });
   store.akteur = nm;
   // 📅 25.12.: einmal am Tag merken, dass jemand da war – auch ohne abgeholten Tagesbonus (für die Betreiber-Statistik)
   if (nm !== "test.muschel" && TAGDA.get(nm) !== heute) { TAGDA.set(nm, heute); const k = "x/tagda/" + nm + "/" + heute; try { if (!(await store.get(k))) { await store.set(k, "1"); await rueckkehr(store, getStore("erfolge"), nm, h => BEWOHNER.has(h) && h !== TST).catch(() => {});/* 🔎 stand am Vermissten-Brett */ await rueckPaket(store, nm, heute, Number(c.ts)); } } catch (e) {} }
@@ -1394,7 +1416,7 @@ const antwort = async (req) => {
     const kurz = x => zuletzt.some(z => z.has(qKey(x)));
     // 29.12.: Aufgaben, die gerade gar nicht gehen (heute schon gemacht, kein Gebäck, zu wenig Taler, Event vorbei), werden nicht vergeben
     let zuCache = null; const gehtNicht = () => zuCache = zuCache || (async () => {
-      const Z = new Set(), [BU, vor, fl, kl, lat] = await Promise.all([buch(store, nm), jget(store, "x/vorrat/" + nm, []), liste(store, "x/flasche/" + nm + "/" + heute + "/"), liste(store, "x/klopft/" + nm + "/" + heute + "/"), store.get("x/lat/" + heute + "/" + nm)]);
+      const Z = new Set(BAUT ? ["schenken", "schenkneu", "spende", "klopf", "herz", "gebaeck", "laterne", "treffen", "nachbar"] : []), [BU, vor, fl, kl, lat] = await Promise.all([buch(store, nm), jget(store, "x/vorrat/" + nm, []), liste(store, "x/flasche/" + nm + "/" + heute + "/"), liste(store, "x/klopft/" + nm + "/" + heute + "/"), store.get("x/lat/" + heute + "/" + nm)]);
       if (BU.some(e => e.art === "schenken" && e.id.startsWith(heute)) || BU.reduce((s, e) => s + e.a, 0) < 5) Z.add("schenken");
       if (BU.reduce((s, e) => s + e.a, 0) < 5) Z.add("spende");
       if (!vor.length) Z.add("gebaeck"); if (fl.length >= 3) Z.add("flasche"); if (kl.length >= 15) Z.add("klopf"); if (lat || heute >= "2027-01-02") Z.add("laterne");
@@ -1578,6 +1600,42 @@ const antwort = async (req) => {
     }
   };
   if (act === "wzDankOk") { await store.set("x/wzdank/" + nm, "1"); return json({ ok: true }); }
+  // 🏗️ Bau-Wahn: Spielzeit zählt nur in Schritten von höchstens 60 Sek. (mehrere Tabs zählen nicht doppelt), gesammelt über alle Besuche
+  if (act === "bauwahn") {
+    const jetzt = Date.now(), an = jetzt >= BW_VON && jetzt < BW_BIS, kasse = getStore({ name: "inselkasse", consistency: "strong" });
+    if (jetzt < BW_VON || jetzt > BW_BIS + 14 * 864e5) return json({ ok: true, an: false, von: BW_VON, bis: BW_BIS });
+    let Z = null; try { Z = JSON.parse((await store.get("x/bwz/" + nm)) || "null"); } catch (e) {}
+    Z = Z || { t: 0, sek: 0, tag: "", h: 0 };
+    if (Z.tag !== heute) { Z.tag = heute; Z.h = 0; }
+    let plus = 0;
+    if (an && d.tick) {
+      const dt = (jetzt - Z.t) / 1000;
+      if (dt >= 45) { if (dt <= 100) Z.sek += Math.min(60, dt); Z.t = jetzt; }
+      if (Z.sek >= 300 && Z.h < 100) {
+        Z.sek -= 300; Z.h += 10; plus = 10;
+        const ziel = /^[0-9]_-?[0-9]{1,2}_-?[0-9]{1,2}$/.test(String(d.ziel || "")) ? "-Z" + d.ziel : "";
+        if (nm !== TST) await kasse.set("s/" + nm + "/" + jetzt + "-bw" + ziel + "/10", "1");
+      }
+      if (Z.h >= 100) Z.sek = 0;
+      await store.set("x/bwz/" + nm, JSON.stringify(Z));
+    }
+    const je = {}; let alle = 0;
+    for (const k of await liste(kasse, "s/")) { const p = k.split("/"); if (!String(p[2]).includes("-bw")) continue; const a = Number(p[3]) || 0; alle += a; je[p[1]] = (je[p[1]] || 0) + a; }
+    const ich = je[nm] || 0, neu = [];
+    for (const [z, item, wert] of [...BW_ICH.map(x => [...x, ich]), ...BW_ALLE.map(x => [...x, ich ? alle : 0])]) {
+      if (wert < z || (await store.get("x/bwl/" + nm + "/" + item)) !== null) continue;
+      await store.set("x/bwl/" + nm + "/" + item, "1");
+      if (item === "erfolg") await erfGib("BAUHELFER");
+      else if (item !== "richtfest") await store.set("b/" + nm + "/kauf/" + tag() + "-" + item + "/0", String(jetzt));
+      neu.push(item);
+    }
+    // 🎏 Richtfest: wer 19–20 Uhr beim Feuerwerk im Spiel ist, bekommt einmal Sticker + 5 Taler
+    if (an && alle >= 4000 && new Date(jetzt).toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit" }).startsWith("19") && (await setze("richtfest", "2027", 5))) {
+      await store.set("x/sticker/" + nm + "/richtfest", String(jetzt)); neu.push("dabei");
+    }
+    const top = Object.entries(je).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, p]) => ({ n: "@" + n, p }));
+    return json({ ok: true, an, von: BW_VON, bis: BW_BIS, alle, ich, heute: Z.h, sek: Math.floor(Z.sek), plus, neu, top, helfer: Object.keys(je).length });
+  }
   if (act === "laterne") {
     if (START >= LAT_BIS) return json({ ok: false, grund: "vorbei" });
     const p = wunschPruefen(d.wunsch); if (p.grund) return json({ ok: false, grund: p.grund });
@@ -2552,7 +2610,7 @@ const antwort = async (req) => {
     }));
     const posten = posten0.sort((x, y) => (y.z - x.z) || (y.id > x.id ? 1 : -1)).slice(0, 300);/* 16.12.: Kontoauszug mit Tages-/Monatsgruppen braucht mehr Verlauf */
     return mitCookie(json({
-      ok: true, erfMeld: erfMeldL, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...eListe.map(k => k.split("/")[2])])], jetzt: START, verdient: verdient(B.map(e => "b/x/" + e.art + "/x/" + e.a)), erfAnz: erfAnzahl(nm, B.map(e => "b/x/" + e.art + "/" + e.id), eListe),/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, einlVon, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: erfNeu, sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => (e.art === "geschenk" || e.art === "neupaket") && e.id === heute), neuP: await paketDa(B), gut: gutRest(B), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
+      ok: true, bau: BAUT ? 1 : undefined, bauFertig: bauFertig || undefined, erfMeld: erfMeldL, erfIds: [...new Set([...B.filter(e => e.art === "erf").map(e => e.id), ...eListe.map(k => k.split("/")[2])])], jetzt: START, verdient: verdient(B.map(e => "b/x/" + e.art + "/x/" + e.a)), erfAnz: erfAnzahl(nm, B.map(e => "b/x/" + e.art + "/" + e.id), eListe),/* 1.12.: Erfolge laut Server – der Browser gleicht seinen Zwischenspeicher daran an (z. B. nach einem Zurücksetzen) */ advHeute: B.some(e => e.art === "advgeschenk" && e.id === heute), pinFehlt: !c.pin, nachbar, live, willkommen: klopfL.map(k => k.split("/")[3]).filter(x => istNeu(nm, Number(x.split("-")[0]))).map(x => x.split("-").slice(1).join("-")).filter((n, i, A) => n && A.indexOf(n) === i), eingeladen, einlVon, eingeladenAnz: einlL.length, klopfer, geschenke, duelle, spielpreise, duellein, premium: !!premRoh, startDa: !startRoh, likes: { n: likeN }, neu: erfNeu, sticker: stkL.map(k => k.split("/")[3]), fische: fisL.map(k => k.split("/")[3]), fischCm: Object.fromEntries(fcmL.map(k => { const t = k.split("/"); return [t[3], Number(t[4])]; })), angelnHeute: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i) > Date.now() ? angelLetzt(B, i).f : null])), angelnAb: Object.fromEntries([0, 1, 2, 3].map(i => [i, angelAb(B, i)])),/* 1.12.: Fisch-Ids mit „_“ (sp_falter) nicht abschneiden; alle 6 h angeln */ sandHeute: !!sandRoh, geschenk: B.some(e => (e.art === "geschenk" || e.art === "neupaket") && e.id === heute), neuP: await paketDa(B), gut: gutRest(B), stand: B.reduce((s, e) => s + e.a, 0), serie: s,
       shells: B.filter(e => e.art === "shell" && e.id.startsWith(heute) && e.id.split("-").length === 6).map(e => e.id.split("-").slice(3).map(Number).join("-")),
       gesehen: gesehenL, seitV: Number(c.ts) || 0, markt: meerInfo(heute), retter: Number(retterN || 0), koeder: koederL, koederH: koederTag(B, heute), tune: tuneVon(B), ticket: ticketVon(B), schaufel: B.some(e => e.art === "schaufel") ? 1 : 0, schatz: schatzVon(B), ticketS: B.some(e => e.art === "ticket" && e.id === "silber"), shakeBis: Number(shakeB || 0),
       start: startL, startT: startTaler, login1: !B.some(e => e.art === "login"),// 26.12.: noch nie einen Login-Bonus geholt

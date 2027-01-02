@@ -4,7 +4,7 @@
 // Betreiber: GET mit Passwort (eigenes Passwort, nur als SHA-256-Hash hier) → Auswertung + Übersicht der
 // beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
 import { CPFRAGEN } from "../lib/cappyfragen.mjs";
-import { auffuellen, brett, helfer, BRETT, LOHN } from "../lib/vermisst.mjs";
+import { auffuellen, brett, verlassen, helfer, BRETT, LOHN } from "../lib/vermisst.mjs";
 import { getStore } from "@netlify/blobs";
 import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
@@ -194,7 +194,8 @@ async function zahlungen(st) {
 async function spieler() {
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
   const [cL, bL, eL, ZA, dL] = await Promise.all([liste(st, "c/"), buchKeys(st), liste(es, "e/"), zahlungen(st), liste(st, "x/tagda/")]);
-  const claimed = new Map(); for (const k of cL) claimed.set(k.slice(2), null);
+  /* 2.1.2027 (Alex): verknüpft ist nur, wer auf der Insel wohnt – Hütten im Bau zählen erst nach Bestätigung durch die Followerliste */
+  const claimed = new Map(); for (const k of cL) { const n = k.slice(2); if (BEWOHNER.has(n) || n === "echter.alex") claimed.set(n, null); }
   claimed.delete("test.muschel"); const EIN = {}, VT = [];
   const P = {}; for (const n of claimed.keys()) P[n] = { name: "@" + n, serieBest: 0, einladAktiv: 0, stand: 0, logins: 0, letzter: "", serie: 0, aufgaben: 0, kaeufe: 0, ausgegeben: 0, erfolge: 0, tresor: false, code: 0, einladungen: 0, euro: 0, euroN: 0, l7: 0, tageDa: 0 };
   for (const z of ZA) if (P[z.n]) { P[z.n].euro += z.cent; P[z.n].euroN += z.zahl; }// 25.12.: alle Echtgeld-Käufe (Taler-Pakete, Premium-Gegenstände, Geschenke) beim Bezahlenden
@@ -298,7 +299,7 @@ async function neueste() {
   if (NEUE.d && Date.now() - NEUE.t < 2000) return NEUE.d;
   const st = getStore({ name: "muscheln", consistency: "strong" }), es = getStore({ name: "erfolge", consistency: "strong" });
   const [C, spiele, D] = await Promise.all([liste(st, "c/"), liste(st, "x/spiel/"), zuletztDa(st)]);
-  const o = C.map(k => k.slice(2)).filter(n => n !== "test.muschel" && !CTS.has(n)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async n => { const t = (js(await st.get("c/" + n)) || {}).ts || 0; if (t) CTS.set(n, t); }));
+  const o = C.map(k => k.slice(2)).filter(n => n !== "test.muschel" && (BEWOHNER.has(n) || n === "echter.alex") && !CTS.has(n)); for (let j = 0; j < o.length; j += 200) await Promise.all(o.slice(j, j + 200).map(async n => { const t = (js(await st.get("c/" + n)) || {}).ts || 0; if (t) CTS.set(n, t); }));
   const top = C.map(k => k.slice(2)).filter(n => CTS.has(n)).sort((a, b) => CTS.get(b) - CTS.get(a)).slice(0, 10);
   const out = await Promise.all(top.map(async n => { const { login, ...p } = await kurz(st, es, spiele, n); return { ...p, zuletzt: Math.max(p.seit, D.Z.get(n) || (login && Number(await st.get(login))) || 0), online: D.an.has(n) }; }));
   NEUE = { t: Date.now(), d: out }; return out;
@@ -358,7 +359,7 @@ async function vermisstBrett(store) {
   const B = await auffuellen(st, es, spieler, tag(Date.now()), tabu, darfB);
   const letzt = B.map(x => tag(x.t)).sort().pop(), frisch = B.filter(x => tag(x.t) === letzt).length <= 5 ? letzt : "";// 30.12. (Alex): die zuletzt dazugekommenen Fälle tragen immer „NEU“ (nicht, wenn das ganze Brett neu ist)
   const L = await Promise.all(B.slice(0, BRETT).map(async x => ({ n: x.n, ...(tag(x.t) === frisch ? { neu: 1 } : {}), ...(IG.has(x.n) ? { ig: 1 } : {}), h: (await helfer(st, x.n)).length })));
-  VBC = { t: Date.now(), v: { ok: true, brett: L } }; return VBC.v;
+  VBC = { t: Date.now(), v: { ok: true, brett: L, verl: (await verlassen(st)).map(x => ({ n: x.n, ...(IG.has(x.n) ? { ig: 1 } : {}) })) } }; return VBC.v;
 }
 /* 🔎 28.12. (Alex): Zahlen zum Vermissten-Brett für die Statistik-Seite (nur mit Passwort): wer hängt da, wer sucht, was wurde gelöst */
 async function vermisstZahlen(store) {
@@ -461,7 +462,8 @@ export default async (req) => {
   if (new URL(req.url).searchParams.get("video")) return json(await videoListe(store));
   if (new URL(req.url).searchParams.get("nichtgefunden")) {// 🔎 neueste zuerst; nach 30 Tagen gelöscht; da = inzwischen eingezogen
     const L = []; await Promise.all((await liste(store, "nf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ n: k.slice(3), ...v, da: BEWOHNER.has(k.slice(3)) }); }));
-    return json({ nichtgefunden: L.sort((a, b) => b.z - a.z) });
+    const bau = await Promise.all((await liste(getStore("muscheln"), "x/bau/")).map(async k => { let B = {}; try { B = JSON.parse((await getStore("muscheln").get(k)) || "{}"); } catch (e) {} return { n: k.slice(6), ts: B.ts || 0, q: B.q || "", da: BEWOHNER.has(k.slice(6)) }; }));// 🔨 Hütten im Bau
+    return json({ nichtgefunden: L.sort((a, b) => b.z - a.z), bau: bau.sort((a, b) => b.ts - a.ts) });
   }
   if (new URL(req.url).searchParams.get("cappy")) {// 🦫 offene Fragen: häufigste zuerst
     const L = []; await Promise.all((await liste(store, "cf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ id: k.slice(3), ...v }); }));

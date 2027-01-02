@@ -346,6 +346,7 @@ def importiere_liste(pfad, rows):
         for a, n in umbenannt:
             print(f"Umbenannt: @{a} → @{n} (alles bleibt, nur der Name ändert sich)")
     json.dump({p[4].lower().lstrip("@"): f"{p[0]}-{p[1]}-{p[2]} {p[3]}" for p in paare}, open(fz_pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    json.dump({"ms": int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)}, open(os.path.join(HIER, "daten", "listenstand.json"), "w"))  # 2.1.2027: Zeitpunkt der letzten Followerliste – entscheidet über „Hütte im Bau“
     weg = 0
     weg_namen, weg_rows = [], []
     sonder = {s["name"].lower().lstrip("@") for s in (json.load(open(INSEL, encoding="utf-8")).get("sonder_bewohner") or [])}
@@ -692,7 +693,7 @@ NEWS_LINKS = [
     (r"Login-Bonus", "🔥 Zum Login-Bonus", "./?aktion=bonus"),
     (r"Angel-Rangliste", "🏆 Zur Rangliste", "./index.html#rangliste"),
     (r"Angel Fieber", "🎣 Zum Event", "./?aktion=event"), (r"Deine Figur", "🎨 Figur ansehen", "./?aktion=figur"), (r"Freunde.*einladen|von Instagram", "💌 Einladen", "./?aktion=einladen"),
-    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Zum Bauprojekt", "bau.html#insel-museum"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
+    (r"Alle Erfolge|neue Erfolge", "🏅 Alle Erfolge", "erfolge.html"), (r"Insel-Museum", "🏗️ Zum Bauprojekt", "bau.html#insel-museum"), (r"TCG Muscheltal", "🏗️ Zum Bauprojekt", "bau.html#tcg-muscheltal"), (r"Neu in den Teams|neue Stellen|Neue Ämter|hat eine Bürgermeisterin", "💼 Berufe", "berufe.html"),
 ] + [(m, "📍 " + n, n) for m, n in [(r"Bizeps-Bucht", "Bizeps-Bucht"), (r"Meerkauf", "Meerkauf"), (r"Coast & Cotton", "Coast & Cotton"), (r"Matcha", "Matcha Café"), (r"Palm Court", "Palm Court"), (r"Föhn & Flut", "Föhn & Flut"), (r"Hotel Sandkorn", "Hotel Sandkorn"),
     (r"Café Miau", "Café Miau"), (r"Golden Pearl", "Golden Pearl"), (r"KOK\(O\)S", "KOK(O)S"), (r"Sandburg(en-Platz)?\b(?!-)", "Sandburg"), (r"Sunken Pearl", "Sunken Pearl"), (r"Weltenbaum", "Weltenbaum"), (r"Angelst|angeln|Angelstelle", "Angelsteg"), (r"Freiluftkino", "Freiluftkino"), (r"Game Lagoon", "Game Lagoon"),
     (r"Kiosk", "Kiosk Kunterbunt"), (r"Boba", "Boba Beach"), (r"Strandbar", "Strandbar"), (r"Porto Pizza", "Porto Pizza"), (r"Tierheim (Pfotenkuss|zuerst)", "Tierheim Pfotenkuss"), (r"CocoCare", "CocoCare"), (r"Werkstatt", "Werkstatt"), (r"Bäckerei", "Bäckerei"), (r"Coco Bay", "Coco Bay"),
@@ -775,6 +776,8 @@ def bauprojekte(sauber, insel, out):
     head = erf[:erf.index("<style>") + len("<style>")].replace("<title>Erfolge – Muschel-Tal</title>", "<title>Bauprojekte – Muschel-Tal</title>").replace(
         "Alle Erfolge und Abzeichen der Bewohner von Muschel-Tal.", "Aktuelle Bauprojekte in Muschel-Tal und wann sie fertig werden.")
     css = erf[erf.index("<style>") + len("<style>"):erf.index("</style>")]
+    # 2.1. (Alex): Kassenstand schon beim Betreten abrufen, bis dahin keinen alten Stand zeigen
+    head = head[:-len("<style>")] + "<script>window.KS=()=>fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);window.KS1=KS();</script>\n<style>"
     keep = "\n".join(l for l in css.split("\n") if l.startswith((":root", " --f", "*{", "body{", ".top", "main{", ".cta{")))
     n = len(sauber)
     tz = lambda x: f"{x:,}".replace(",", ".")
@@ -806,20 +809,24 @@ def bauprojekte(sauber, insel, out):
 .spb[hidden]{display:none}
 .kl{font-size:14px;font-weight:900;color:#0a8fd0;text-decoration:none}
 @media (min-width:900px){main{max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}main>.shint,main>.hint,main>.cta{grid-column:1/-1}}
+.laedt .bar i{width:0!important}.laedt .zl{position:relative}.laedt .zl span{visibility:hidden}.laedt .zl::after{content:'Stand wird geladen …';position:absolute;left:0;color:#7a5a2b}
 .shint{font-size:13px;font-weight:800;color:#7a5a2b;text-align:center;margin:0 0 16px}
 </style>
 </head>
 <body>
 <header class="top"><a href="./">← Zur Karte</a><small>MUSCHEL-TAL</small><h1>🏗️ Aktuelle Bauprojekte</h1><p>Was gerade gebaut wird. Die Inselkasse füllt sich durch Spenden und 1 Muschel-Taler von jeder Fährfahrt – sie bezahlt zuerst das oberste Projekt, dann das nächste. Mit einer Spende entscheidest du selbst, welches Projekt deine Muschel-Taler bekommt.</p>
 <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 V24 H0Z" fill="#fff4e0"/></svg></header>
-<main>
+<main class="laedt">
 """ + ('<p class="shint" id="projekte">Such dir aus, wohin deine Muschel-Taler gehen: Tipp bei einem Projekt auf „💛 Für dieses Projekt spenden“.</p>' if teile else "") + leer + "\n".join(teile) + """
  <a class="cta einz" href="https://www.tiktok.com/@muscheltal" target="_blank" rel="noopener">🐚 Folgen &amp; mitbauen</a>
 </main>
 <script>/* Inselkasse live: Story-Boni + Spenden dazu, Projekte der Reihe nach füllen */
-fetch('/api/kasse',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,""" + str(basis) + """+d.bonus);const f=x=>x.toLocaleString('de-DE');
+const zeig=d=>{if(!d||!(d.bonus>=0))return;let k=Math.max(0,""" + str(basis) + """+d.bonus);const f=x=>x.toLocaleString('de-DE');
 const Z=d.ziel||{},B=[...document.querySelectorAll('.bp[data-preis]')];B.forEach(a=>{k-=Math.min(+a.dataset.preis,Z[a.dataset.z]||0);});
-B.forEach(a=>{const p=+a.dataset.preis,z=Math.min(p,Z[a.dataset.z]||0),t=Math.max(0,Math.min(p-z,k)),i=z+t;k-=t;const sb=a.querySelector('.spb');if(sb)sb.hidden=i>=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});}).catch(()=>{});</script>
+B.forEach(a=>{const p=+a.dataset.preis,z=Math.min(p,Z[a.dataset.z]||0),t=Math.max(0,Math.min(p-z,k)),i=z+t;k-=t;const sb=a.querySelector('.spb');if(sb)sb.hidden=i>=p;a.querySelector('.bar i').style.width=Math.min(100,Math.round(i*100/p))+'%';a.querySelector('.ist').textContent=f(i)+' von '+f(p)+' 🐚';a.querySelector('.noch').textContent='noch '+f(p-i)+' 🐚';});};
+const fertig=()=>document.querySelector('main').classList.remove('laedt');
+const lade=p=>p.then(d=>{zeig(d);fertig();});lade(window.KS1);setTimeout(fertig,6000);
+addEventListener('pageshow',e=>{if(e.persisted)lade(KS());});</script>
 </body>
 </html>
 """
@@ -1361,6 +1368,7 @@ def baue(rows, out):
     with open(os.path.join(lib, "bewohner.mjs"), "w", encoding="utf-8") as f:
         _bew = {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}
         f.write("// automatisch aus daten/einwohner.csv erzeugt (bau.py) – nicht von Hand ändern\nexport const BEWOHNER = new Set(" + json.dumps(sorted({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}), ensure_ascii=False) + ");\n"
+                + "export const LISTE_AB = " + str(json.load(open(os.path.join(HIER, "daten", "listenstand.json")))["ms"]) + ";\nexport const AUSGESCHLOSSEN = " + json.dumps(sorted(ausgeschlossen())) + ";\n"  # 🔨 Zeitpunkt der letzten Followerliste
                 + "export const VERMISST_NIE = " + json.dumps(sorted(x.lower() for x in insel.get("vermisst_nie", []))) + ";\n"  # 🔎 möchten nicht ans Vermissten-Brett
                 + "export const INSTA = " + json.dumps(sorted(n for n in insta_daten()["follower"] if n not in insta_daten()["gleich"] and n in _bew), ensure_ascii=False) + ";\n"  # 📸 über Instagram eingezogen (Suche auf der Statistik-Seite)
                 + "export const NACHBARN = new Set(" + json.dumps(sorted({str(n).lower().lstrip("@") for g in (insel.get("nachbarn") or []) for n in g}), ensure_ascii=False) + ");\n"
