@@ -2022,3 +2022,4 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Wunsch-Laternen-Abschnitt aus der Statistik-Seite entfernt (Daten und `?wuensche=1` im Server bleiben).
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Ideen-Glühbirne wird über den Namensschildern gezeichnet. Der wandernde Cappy erscheint nicht mehr, wenn man den Erfolg „Cappy entdeckt“ (CAPFUND) hat; der Cappy-Knopf bleibt.
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Tablet: Joystick ist ausgeblendet, solange ein Fenster unten (`.qsheet`, z. B. Aufgaben) offen ist – er lag über den Aufgaben.
+- **2.1.2027 (Alex, noch nicht veröffentlicht):** „Mein Muschelpass“ flackerte bei fremder Hütte: `passFremd` zählt jetzt auch den Namen im Suchfeld, wenn die Auswahl aufgehoben ist.
