@@ -52,4 +52,4 @@ if SHOT=='m1':
             x,y=PO[q];w=math.sin(t*9+q*1.3);h=.16*abs(w)*jub;ar=zw(-.2,-2.5,jub)
             L=(-2.55+.1*w,.25,0,-.30) if q==0 else (ar+.2*w*jub,.3,0,-.10-.30*jub);R_=(-2.55+.1*w,.25,0,.30) if q==1 else (ar-.2*w*jub,.3,0,.10+.30*jub);steh(J_,i,t,(x,YC+y,ZP),-x*.10,(-.04,.06*w*jub,.1*math.sin(t*1.7+q)),.02,J_['gr'],h,L,R_,(-.06,.12),(.04,.10),boden=False);mimik(J_['F'],i,t,dict(lach=.8+.2*jub),1.,.9)
         plopp(BL,i,t,TI_,T(.52,YC-.6,4.62+.04*math.sin(t*4),0,.05*math.sin(t*3),-.05))
-    runde(f);HOOK.append(funken((.52,YC-.8,4.6),46,3,'#ffe28a',1.7,TI_,.6,1.,.035));fahrt(lambda u:(lambda t:((.15-.3*u,YC-6.7+.5*S_(TI_-.1,TI_+.15,t),4.35),(0,YC+.5,2.95)))(u*(n-1)/FPS),25)
+    runde(f);HOOK.append(funken((.52,YC-.8,4.6),46,3,'#ffe28a',1.7,TI_,.6,1.,.035));fahrt(lambda u:(lambda t:((.15-.3*u,YC-5.8+.4*S_(TI_-.1,TI_+.15,t),4.35),(0,YC+.5,2.95)))(u*(n-1)/FPS),25)
