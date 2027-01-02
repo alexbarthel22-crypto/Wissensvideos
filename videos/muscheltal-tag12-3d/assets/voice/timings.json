@@ -1,0 +1,759 @@
+{
+ "lines": [
+  {
+   "id": "H1",
+   "start": 0.1,
+   "end": 3.5,
+   "text": "Fragt nicht. Im Palast steckt ein Fischpopo.",
+   "words": [
+    {
+     "display": "Fragt",
+     "text": "Fragt",
+     "group": 0,
+     "start": 0.15,
+     "end": 0.52
+    },
+    {
+     "display": "nicht.",
+     "text": "nicht.",
+     "group": 0,
+     "start": 0.52,
+     "end": 1.16
+    },
+    {
+     "display": "Im",
+     "text": "Im",
+     "group": 0,
+     "start": 1.16,
+     "end": 1.3
+    },
+    {
+     "display": "Palast",
+     "text": "Palast",
+     "group": 0,
+     "start": 1.3,
+     "end": 1.82
+    },
+    {
+     "display": "steckt",
+     "text": "steckt",
+     "group": 0,
+     "start": 1.82,
+     "end": 2.32
+    },
+    {
+     "display": "ein",
+     "text": "ein",
+     "group": 0,
+     "start": 2.32,
+     "end": 2.48
+    },
+    {
+     "display": "Fischpopo.",
+     "text": "Fischpopo.",
+     "group": 0,
+     "start": 2.48,
+     "end": 3.5
+    }
+   ]
+  },
+  {
+   "id": "V1",
+   "start": 3.8,
+   "end": 7.04,
+   "text": "Alle zehn an die Flosse! HAU! RUCK!",
+   "words": [
+    {
+     "display": "Alle",
+     "text": "Alle",
+     "group": 0,
+     "start": 3.8,
+     "end": 4.06
+    },
+    {
+     "display": "zehn",
+     "text": "zehn",
+     "group": 0,
+     "start": 4.06,
+     "end": 4.34
+    },
+    {
+     "display": "an",
+     "text": "an",
+     "group": 0,
+     "start": 4.34,
+     "end": 4.78
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 4.78,
+     "end": 4.9
+    },
+    {
+     "display": "Flosse!",
+     "text": "Flosse!",
+     "group": 0,
+     "start": 4.9,
+     "end": 5.6
+    },
+    {
+     "display": "HAU!",
+     "text": "HAU!",
+     "group": 0,
+     "start": 5.6,
+     "end": 6.48
+    },
+    {
+     "display": "RUCK!",
+     "text": "RUCK!",
+     "group": 0,
+     "start": 6.48,
+     "end": 7.04
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "start": 8.19,
+   "end": 9.15,
+   "text": "Tschüssi!",
+   "words": [
+    {
+     "display": "Tschüssi!",
+     "text": "Tschüssi!",
+     "group": 0,
+     "start": 8.19,
+     "end": 9.15
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "start": 9.3,
+   "end": 14.51,
+   "text": "Er hat die KRONE! Ohne Krone kein Palast-Fest! Und das ist HEUTE!",
+   "words": [
+    {
+     "display": "Er",
+     "text": "Er",
+     "group": 0,
+     "start": 9.3,
+     "end": 9.5
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 9.5,
+     "end": 9.86
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 9.86,
+     "end": 10.1
+    },
+    {
+     "display": "KRONE!",
+     "text": "KRONE!",
+     "group": 0,
+     "start": 10.1,
+     "end": 11.28
+    },
+    {
+     "display": "Ohne",
+     "text": "Ohne",
+     "group": 0,
+     "start": 11.28,
+     "end": 11.5
+    },
+    {
+     "display": "Krone",
+     "text": "Krone",
+     "group": 0,
+     "start": 11.5,
+     "end": 11.82
+    },
+    {
+     "display": "kein",
+     "text": "kein",
+     "group": 0,
+     "start": 11.82,
+     "end": 12.18
+    },
+    {
+     "display": "Palast-Fest!",
+     "text": "Palast-Fest!",
+     "group": 0,
+     "start": 12.18,
+     "end": 13.08
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 13.08,
+     "end": 13.16
+    },
+    {
+     "display": "das",
+     "text": "das",
+     "group": 0,
+     "start": 13.16,
+     "end": 13.38
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 13.38,
+     "end": 13.68
+    },
+    {
+     "display": "HEUTE!",
+     "text": "HEUTE!",
+     "group": 0,
+     "start": 13.68,
+     "end": 14.51
+    }
+   ]
+  },
+  {
+   "id": "S1",
+   "start": 15.26,
+   "end": 16.11,
+   "text": "Ich hab ihn.",
+   "words": [
+    {
+     "display": "Ich",
+     "text": "Ich",
+     "group": 0,
+     "start": 15.26,
+     "end": 15.48
+    },
+    {
+     "display": "hab",
+     "text": "hab",
+     "group": 0,
+     "start": 15.48,
+     "end": 15.76
+    },
+    {
+     "display": "ihn.",
+     "text": "ihn.",
+     "group": 0,
+     "start": 15.76,
+     "end": 16.11
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 16.86,
+   "end": 17.89,
+   "text": "Das war Oma.",
+   "words": [
+    {
+     "display": "Das",
+     "text": "Das",
+     "group": 0,
+     "start": 16.86,
+     "end": 17.04
+    },
+    {
+     "display": "war",
+     "text": "war",
+     "group": 0,
+     "start": 17.04,
+     "end": 17.26
+    },
+    {
+     "display": "Oma.",
+     "text": "Oma.",
+     "group": 0,
+     "start": 17.26,
+     "end": 17.89
+    }
+   ]
+  },
+  {
+   "id": "W1",
+   "start": 18.84,
+   "end": 21.25,
+   "text": "Ja, toll. Jetzt ist er im Wasser.",
+   "words": [
+    {
+     "display": "Ja,",
+     "text": "Ja,",
+     "group": 0,
+     "start": 18.84,
+     "end": 19.68
+    },
+    {
+     "display": "toll.",
+     "text": "toll.",
+     "group": 0,
+     "start": 19.68,
+     "end": 20.2
+    },
+    {
+     "display": "Jetzt",
+     "text": "Jetzt",
+     "group": 0,
+     "start": 20.2,
+     "end": 20.38
+    },
+    {
+     "display": "ist",
+     "text": "ist",
+     "group": 0,
+     "start": 20.38,
+     "end": 20.6
+    },
+    {
+     "display": "er",
+     "text": "er",
+     "group": 0,
+     "start": 20.6,
+     "end": 20.76
+    },
+    {
+     "display": "im",
+     "text": "im",
+     "group": 0,
+     "start": 20.76,
+     "end": 20.84
+    },
+    {
+     "display": "Wasser.",
+     "text": "Wasser.",
+     "group": 0,
+     "start": 20.84,
+     "end": 21.25
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "start": 21.5,
+   "end": 26.49,
+   "text": "Den Kronen-Karpfen fängst du nur HEUTE! Von 19 bis 20 Uhr, am Angelsteg vom Weltenbaum!",
+   "words": [
+    {
+     "display": "Den",
+     "text": "Den",
+     "group": 0,
+     "start": 21.5,
+     "end": 21.62
+    },
+    {
+     "display": "Kronen-Karpfen",
+     "text": "Kronen-Karpfen",
+     "group": 0,
+     "start": 21.62,
+     "end": 22.4
+    },
+    {
+     "display": "fängst",
+     "text": "fängst",
+     "group": 0,
+     "start": 22.4,
+     "end": 22.7
+    },
+    {
+     "display": "du",
+     "text": "du",
+     "group": 0,
+     "start": 22.7,
+     "end": 22.76
+    },
+    {
+     "display": "nur",
+     "text": "nur",
+     "group": 0,
+     "start": 22.76,
+     "end": 22.9
+    },
+    {
+     "display": "HEUTE!",
+     "text": "HEUTE!",
+     "group": 0,
+     "start": 22.9,
+     "end": 23.6
+    },
+    {
+     "display": "Von",
+     "text": "Von",
+     "group": 0,
+     "start": 23.6,
+     "end": 23.68
+    },
+    {
+     "display": "19",
+     "text": "19",
+     "group": 0,
+     "start": 23.68,
+     "end": 24.04
+    },
+    {
+     "display": "bis",
+     "text": "bis",
+     "group": 0,
+     "start": 24.04,
+     "end": 24.24
+    },
+    {
+     "display": "20",
+     "text": "20",
+     "group": 0,
+     "start": 24.24,
+     "end": 24.64
+    },
+    {
+     "display": "Uhr,",
+     "text": "Uhr,",
+     "group": 0,
+     "start": 24.64,
+     "end": 24.98
+    },
+    {
+     "display": "am",
+     "text": "am",
+     "group": 0,
+     "start": 24.98,
+     "end": 25.08
+    },
+    {
+     "display": "Angelsteg",
+     "text": "Angelsteg",
+     "group": 0,
+     "start": 25.08,
+     "end": 25.58
+    },
+    {
+     "display": "vom",
+     "text": "vom",
+     "group": 0,
+     "start": 25.58,
+     "end": 25.74
+    },
+    {
+     "display": "Weltenbaum!",
+     "text": "Weltenbaum!",
+     "group": 0,
+     "start": 25.74,
+     "end": 26.49
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "start": 26.74,
+   "end": 32.67,
+   "text": "Um 19 Uhr steigt das PALAST-FEST! Nur EINE Stunde! Und den Fest-Sticker gibt es NUR dann!",
+   "words": [
+    {
+     "display": "Um",
+     "text": "Um",
+     "group": 0,
+     "start": 26.74,
+     "end": 26.86
+    },
+    {
+     "display": "19",
+     "text": "19",
+     "group": 0,
+     "start": 26.86,
+     "end": 27.26
+    },
+    {
+     "display": "Uhr",
+     "text": "Uhr",
+     "group": 0,
+     "start": 27.26,
+     "end": 27.52
+    },
+    {
+     "display": "steigt",
+     "text": "steigt",
+     "group": 0,
+     "start": 27.52,
+     "end": 27.86
+    },
+    {
+     "display": "das",
+     "text": "das",
+     "group": 0,
+     "start": 27.86,
+     "end": 28.0
+    },
+    {
+     "display": "PALAST-FEST!",
+     "text": "PALAST-FEST!",
+     "group": 0,
+     "start": 28.0,
+     "end": 29.08
+    },
+    {
+     "display": "Nur",
+     "text": "Nur",
+     "group": 0,
+     "start": 29.08,
+     "end": 29.18
+    },
+    {
+     "display": "EINE",
+     "text": "EINE",
+     "group": 0,
+     "start": 29.18,
+     "end": 29.62
+    },
+    {
+     "display": "Stunde!",
+     "text": "Stunde!",
+     "group": 0,
+     "start": 29.62,
+     "end": 30.36
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 30.36,
+     "end": 30.46
+    },
+    {
+     "display": "den",
+     "text": "den",
+     "group": 0,
+     "start": 30.46,
+     "end": 30.6
+    },
+    {
+     "display": "Fest-Sticker",
+     "text": "Fest-Sticker",
+     "group": 0,
+     "start": 30.6,
+     "end": 31.28
+    },
+    {
+     "display": "gibt",
+     "text": "gibt",
+     "group": 0,
+     "start": 31.28,
+     "end": 31.54
+    },
+    {
+     "display": "es",
+     "text": "es",
+     "group": 0,
+     "start": 31.54,
+     "end": 31.74
+    },
+    {
+     "display": "NUR",
+     "text": "NUR",
+     "group": 0,
+     "start": 31.74,
+     "end": 32.16
+    },
+    {
+     "display": "dann!",
+     "text": "dann!",
+     "group": 0,
+     "start": 32.16,
+     "end": 32.67
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "start": 32.87,
+   "end": 35.03,
+   "text": "Einloggen auf muscheltal.de und mitfeiern!",
+   "words": [
+    {
+     "display": "Einloggen",
+     "text": "Einloggen",
+     "group": 0,
+     "start": 32.87,
+     "end": 33.29
+    },
+    {
+     "display": "auf",
+     "text": "auf",
+     "group": 0,
+     "start": 33.29,
+     "end": 33.39
+    },
+    {
+     "display": "muscheltal.de",
+     "text": "muscheltal.de",
+     "group": 0,
+     "start": 33.39,
+     "end": 34.25
+    },
+    {
+     "display": "und",
+     "text": "und",
+     "group": 0,
+     "start": 34.25,
+     "end": 34.47
+    },
+    {
+     "display": "mitfeiern!",
+     "text": "mitfeiern!",
+     "group": 0,
+     "start": 34.47,
+     "end": 35.03
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "start": 35.28,
+   "end": 38.8,
+   "text": "Wer holt die Krone zurück? Schreib ICH! Und markier deine Angel-Crew!",
+   "words": [
+    {
+     "display": "Wer",
+     "text": "Wer",
+     "group": 0,
+     "start": 35.28,
+     "end": 35.46
+    },
+    {
+     "display": "holt",
+     "text": "holt",
+     "group": 0,
+     "start": 35.46,
+     "end": 35.72
+    },
+    {
+     "display": "die",
+     "text": "die",
+     "group": 0,
+     "start": 35.72,
+     "end": 35.78
+    },
+    {
+     "display": "Krone",
+     "text": "Krone",
+     "group": 0,
+     "start": 35.78,
+     "end": 36.06
+    },
+    {
+     "display": "zurück?",
+     "text": "zurück?",
+     "group": 0,
+     "start": 36.06,
+     "end": 36.64
+    },
+    {
+     "display": "Schreib",
+     "text": "Schreib",
+     "group": 0,
+     "start": 36.64,
+     "end": 36.94
+    },
+    {
+     "display": "ICH!",
+     "text": "ICH!",
+     "group": 0,
+     "start": 36.94,
+     "end": 37.44
+    },
+    {
+     "display": "Und",
+     "text": "Und",
+     "group": 0,
+     "start": 37.44,
+     "end": 37.5
+    },
+    {
+     "display": "markier",
+     "text": "markier",
+     "group": 0,
+     "start": 37.5,
+     "end": 37.9
+    },
+    {
+     "display": "deine",
+     "text": "deine",
+     "group": 0,
+     "start": 37.9,
+     "end": 38.1
+    },
+    {
+     "display": "Angel-Crew!",
+     "text": "Angel-Crew!",
+     "group": 0,
+     "start": 38.1,
+     "end": 38.8
+    }
+   ]
+  },
+  {
+   "id": "O1",
+   "start": 39.15,
+   "end": 42.62,
+   "text": "Oma hat einen! Oma. Nicht so fest!",
+   "words": [
+    {
+     "display": "Oma",
+     "text": "Oma",
+     "group": 0,
+     "start": 39.15,
+     "end": 39.53
+    },
+    {
+     "display": "hat",
+     "text": "hat",
+     "group": 0,
+     "start": 39.53,
+     "end": 39.85
+    },
+    {
+     "display": "einen!",
+     "text": "einen!",
+     "group": 0,
+     "start": 39.85,
+     "end": 40.79
+    },
+    {
+     "display": "Oma.",
+     "text": "Oma.",
+     "group": 0,
+     "start": 40.79,
+     "end": 41.39
+    },
+    {
+     "display": "Nicht",
+     "text": "Nicht",
+     "group": 0,
+     "start": 41.39,
+     "end": 41.65
+    },
+    {
+     "display": "so",
+     "text": "so",
+     "group": 0,
+     "start": 41.65,
+     "end": 41.83
+    },
+    {
+     "display": "fest!",
+     "text": "fest!",
+     "group": 0,
+     "start": 41.83,
+     "end": 42.62
+    }
+   ]
+  }
+ ],
+ "duration": 43.625
+}
