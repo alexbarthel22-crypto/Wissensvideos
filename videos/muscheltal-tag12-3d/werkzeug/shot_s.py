@@ -28,3 +28,60 @@ if SHOT=='s2':
     def f(i,t):cap(J,i,t,(0,CY+2.35,1.45),.0,1.75,maul=.95,kopf=(-.10,0,.08),braue=1.,ohr=1.7,blinz=False,blick=(0,-.3));blatt(J,i,t,1.)
     runde(f);g=G();g.box((0,0,.22),(2.2,1.9,.46),'wood','#8a552b',.05);ob(g.mesh('podest'),T(0,CY+2.35,1.))
     HOOK.append(funken((0,CY-.3,Z+1.6),40,3,'#ffe9a0',1.9,.1,.9,1.2,.03));fahrt(lambda u:((.0,CY-8.4,4.1),(0,CY,2.68)),29)
+if SHOT=='s3':   # Bau-Wahn: Cappy mit Helm und Warnweste, Mini-Bagger voller Muschel-Taler, halb fertiges Haus mit Gerüst
+    CY=HY-9.;dorfplatz(keep=lambda x,y:-84<y<-40 and abs(x)<56);abendlicht(y=CY,k=1.3);J=cappy(dicht=1.5,kette=False,blatt=False);rr=random.Random(8);Z=1.02;GELB='#ffc21f'
+    # Helm am Kopf
+    H=_e(T(0,.05,.15,-.08)@Matrix.Diagonal((1.24,1.16,1.22,1)),J['head']);g=G();g.lathe([(.30,0),(.315,.02),(.30,.05),(.285,.06),(.27,.15),(.20,.245),(.10,.29),(.001,.30)],'shell',GELB,48)
+    g.ell((0,-.27,.03),(.20,.13,.022),'shell',GELB,24);RI=[(.285,.07),(.281,.10),(.272,.145),(.25,.18),(.225,.215),(.20,.242),(.17,.260),(.135,.277),(.10,.289)]
+    for x in(-.09,0,.09):L_=[(x,-math.sqrt(r_*r_-x*x),z+.004) for r_,z in RI if r_>abs(x)+.005];g.tube(L_+[(x,0,.303 if x==0 else .295)]+[(a_,-b_,c_) for a_,b_,c_ in L_[::-1]],.020,'shell','#ffe07a',8)
+    ob(g.mesh('helm13'),None,H)
+    # Rohbau: Ziegelwand mit Fensterlücken, Gerüst, Ziegelstapel
+    B=CY+5.2;g=G();FZ=['#e2724c','#d9653f','#ea8158','#cf5c3a']
+    for q in range(16):
+        for k in range(13):
+            x=-3.0+k*.5+(.25 if q%2 else 0);z=Z+.13+q*.25
+            if x>3.05 or(5<=q<=10 and(-2.05<x<-.95 or .95<x<2.05)) or(q<9 and abs(x)<.55):continue
+            if q>10+2.2*math.sin(k*.9+.6)+(2 if k<5 else 0):continue
+            g.box((x,B,z),(.475,.42,.225),'stone',rr.choice(FZ),.025)
+    ob(g.mesh('ziegel'))
+    g=G()
+    for x in(-3.5,-1.2,1.2,3.5):g.tube([(x,B-.55,Z),(x,B-.55,Z+4.5)],.055,'shell','#cfd6e0',10);g.tube([(x,B-1.35,Z),(x,B-1.35,Z+4.5)],.055,'shell','#cfd6e0',10)
+    for z in(1.55,3.1):
+        for y in(-.72,-.95,-1.18):g.box((0,B+y,Z+z),(7.3,.21,.06),'wood','#c58a4a',.012)
+        for y in(-.55,-1.35):g.tube([(-3.5,B+y,Z+z+.75),(3.5,B+y,Z+z+.75)],.04,'shell','#cfd6e0',8)
+    for a,b_ in((-3.5,-1.2),(1.2,3.5)):g.tube([(a,B-1.37,Z+.1),(b_,B-1.37,Z+1.5)],.035,'shell','#cfd6e0',8)
+    for k in(-1,1):g.tube([(-2.35+k*.17,B-1.62,Z),(-2.35+k*.17,B-1.40,Z+2.3)],.035,'wood','#8a552b',8)
+    for q in range(8):g.tube([(-2.52,B-1.62+.027*q,Z+.25+.26*q),(-2.18,B-1.62+.027*q,Z+.25+.26*q)],.026,'wood','#8a552b',8)
+    ob(g.mesh('geruest'))
+    lichterkette((-3.5,B-1.4,Z+4.5),(3.5,B-1.4,Z+4.5),.35,15)
+    # Mini-Bagger rechts: Ketten, Aufbau, Kabine, Arm, Schaufel voller Taler
+    BG=_e(T(2.12,CY+.75,Z,0,0,-.95,1.0));g=G();DK='#3a3f4d'
+    for s in(-1,1):
+        P_=[(s*.52,.72*math.cos(a)*1.05,.27+.25*math.sin(a)) for a in(k/28*math.tau for k in range(28))]
+        g.box((s*.52,0,.27),(.30,1.05,.50),'matte',DK,.10);[g.ell((s*.52,y,.27),(.17,.20,.20),'matte','#5b6274',20) for y in(-.52,0,.52)]
+        g.ell((s*.52,-.55,.27),(.15,.25,.25),'matte',DK,24);g.ell((s*.52,.55,.27),(.15,.25,.25),'matte',DK,24)
+    g.lathe([(.30,.44),(.34,.50),(.34,.60),(.30,.62)],'matte','#5b6274',32);g.box((0,.12,.86),(1.12,1.25,.50),'shell',GELB,.12);g.box((0,.62,1.05),(1.08,.36,.55),'shell','#ffae12',.12);g.box((0,.70,.72),(1.14,.10,.16),'shell','#2a2f3c',.02)
+    for x in(-.50,.06):
+        for y in(-.38,.36):g.box((x,y,1.52),(.075,.075,.95),'shell',GELB,.02)
+    g.box((-.22,-.01,2.02),(.76,.94,.11),'shell','#ffae12',.05);g.ell((-.22,.0,2.13),(.10,.10,.10),'glow','#ffb040',16);g.box((-.22,.20,1.22),(.42,.14,.50),'matte','#2a2f3c',.05);g.box((-.22,.02,1.12),(.42,.42,.12),'matte','#2a2f3c',.05)
+    for s in(-1,1):g.ell((-.22+.27*s,-.60,1.00),(.085,.04,.085),'glow','#fff2c0',16)
+    ob(g.mesh('bagger'),None,BG)
+    g=G();A0,A1,A2=(.34,-.42,.95),(.34,-1.02,2.25),(.34,-1.92,1.65)
+    for p_,q_ in((A0,A1),(A1,A2)):
+        g.tube([p_,tuple((a+b)/2+(0 if k else 0) for k,(a,b) in enumerate(zip(p_,q_))),q_],[.13,.14,.10],'shell',GELB,16)
+    for p_ in(A0,A1,A2):g.ell(p_,(.17,.13,.13),'matte',DK,18)
+    g.tube([(.34,-.62,.95),(.34,-.86,1.62)],.05,'shell','#dfe4ec',10);g.tube([(.34,-.95,2.45),(.34,-1.62,2.02)],.045,'shell','#dfe4ec',10);ob(g.mesh('arm'),None,BG)
+    SC=_e(T(.34,-2.02,1.16),BG);g=G();g.lathe([(.001,0),(.26,.02),(.38,.16),(.43,.42),(.46,.44),(.44,.47),(.39,.43),(.001,.36)],'shell','#8b93a5',40);[g.box((.1*k,-math.sqrt(.2025-.01*k*k),.50),(.06,.06,.13),'shell','#e8ecf2',.012) for k in(-3,-1,1,3)];ob(g.mesh('schaufel'),None,SC)
+    TAL=taler(.165)
+    for q in range(40):
+        a=rr.random()*math.tau;r_=.34*math.sqrt(rr.random());ob(TAL,T(r_*math.cos(a),r_*math.sin(a),.44+.34*(1-r_/.36)*rr.random()+.03,rr.uniform(-.7,.7)+.9,rr.uniform(-.6,.6),rr.random()*6),SC)
+    for q,(x,y) in enumerate(((.75,-1.55),(1.05,-1.9),(.45,-1.95),(1.5,-1.6),(1.85,-1.35))):ob(TAL,T(x,CY+y,Z+.05,0 if q%2 else .25,0,q))
+    # Warnkegel, Ziegelstapel, Schubkarre-Ersatz: Holzkiste
+    g=G();g.box((0,0,.03),(.52,.52,.06),'shell','#ff6a1f',.03);g.lathe([(.20,.05),(.155,.24)],'shell','#ff6a1f',32);g.lathe([(.155,.24),(.11,.42)],'shell','#ffffff',32);g.lathe([(.11,.42),(.075,.57)],'shell','#ff6a1f',32);g.lathe([(.075,.57),(.05,.66),(.001,.68)],'shell','#ffffff',32);KE=g.mesh('kegel')
+    [ob(KE,T(x,CY+y,Z,0,0,a,s)) for x,y,a,s in((-2.45,-1.3,.2,1.1),(-3.0,.3,.5,1.1),(3.1,-1.3,.1,1.1))]
+    g=G();[g.box((-.5+.5*i+(.12 if z%2 else 0),.23*(j-.5)*2,.12+.235*z),(.47,.42,.215),'stone',rr.choice(FZ),.025) for z in range(4) for i in range(3-(z>2)) for j in range(2)];ob(g.mesh('stapel'),T(-2.55,CY+1.9,Z,0,0,.25))
+    OM=oma11(True,False)
+    def f(i,t):
+        cap(J,i,t,(-.72,CY-.55,Z),.10,1.62,maul=.9,kopf=(-.14,.04,.10),braue=1.,ohr=1.2,blinz=False,blick=(.1,.0))
+        steh(OM,i,t,(-2.12,CY+.55,Z),.25,(-.05,.08,0),.03,1.15,0.,(-2.6,.3,0,-.4),(-.35,.2,0,.5),(-.05,.1),(0,.1),.04);mimik(OM['F'],i,t,dict(lach=1.),1.,.9)
+    runde(f);HOOK.append(funken((.9,CY-1.2,Z+1.8),40,3,'#ffe9a0',1.9,.1,.9,1.2,.03));fahrt(lambda u:((.0,CY-8.6,3.1),(0,CY,2.60)),28)
