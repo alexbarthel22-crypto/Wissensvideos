@@ -294,4 +294,5 @@ def veredeln(svg):
     svg = svg.replace('<radialGradient id="vsh">', '<linearGradient id="vgl" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/>'
                       '<stop offset=".22" stop-color="#fff" stop-opacity=".35"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="vsh">', 1)
     return svg.replace('stroke="#2a1b12" stroke-width="2.5"', 'stroke="#3b2519" stroke-width="1.8"', 1)
+A['BAUHELFER']=S('<path d="M28 28 36 30 30 60 22 58Z" fill="#a8703c"/><path d="M14 18Q30 6 50 14L56 10 60 30 50 28H38L24 26 18 32Q10 28 14 18Z" fill="#b9c4cf"/><path d="M22 18Q32 12 44 16" stroke="#fff" stroke-width="2.4" fill="none"/>')
 A = {k: v if k == 'ANGEKOMMEN' else veredeln(v) for k, v in A.items()}  # ANGEKOMMEN hat eigene Verläufe
