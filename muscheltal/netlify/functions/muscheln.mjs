@@ -191,7 +191,9 @@ function angelLetzt(B, i) {
   }
   return best;
 }
-const angelAb = (B, i) => { const l = angelLetzt(B, i); return l.t ? l.t + ANGEL_PAUSE : 0; };
+// 🎉 2.1.2027: zum Palast-Fest ab 19 Uhr darf am Weltenbaum noch einmal geangelt werden, wer heute schon vorher dort war
+const FEST_WB = Date.parse("2027-01-02T19:00:00+01:00");
+const angelAb = (B, i) => { const l = angelLetzt(B, i), j = Date.now(); return !l.t || (i === 3 && j >= FEST_WB && j < FEST_WB + 5 * 36e5 && l.t < FEST_WB) ? 0 : l.t + ANGEL_PAUSE; };
 const TIERFUND_MAX = 3, TIERFUND_TAG = 10;// 17.12.: höchstens 3 Funde pro Stunde (gleitend) und 10 pro Tag
 async function tfStunde(store, nm) { let a = []; try { a = JSON.parse((await store.get("x/tfh/" + nm)) || "[]"); } catch (e) {} const g = Date.now() - 3600e3; return a.filter(t => t > g); }
 // 🌳 Weltenbaum (3.12.): Stufen (im Spiel geheim, man sieht nur den Fortschritt bis zur nächsten)

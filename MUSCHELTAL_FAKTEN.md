@@ -2042,3 +2042,6 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - `videos/muscheltal-story-palastfest`: Palast-Fest heute 19–20 Uhr; Fest-Sticker am Muschelplatz, Kronen-Karpfen (7 Muschel-Taler, nur beim Fest, Angelsteg am Weltenbaum), danach Freiluftkino ab 20:30 Uhr.
 - `videos/muscheltal-story-bau-wahn`: Event „Bau-Wahn“ bis 16. Januar: Projekt wählen, je 5 Minuten im Spiel gehen 10 Muschel-Taler geschenkt ans Projekt, Belohnungen Hose, Titel, Helm, Mini-Bagger; kostet nichts.
 - `videos/muscheltal-story-buchstabensuppe`: Erfolg „Buchstabensuppe“: bei Namen mit 10 verschiedenen Anfangsbuchstaben anklopfen, bis zu 20 Hütten am Tag, 5 Muschel-Taler, frühere Besuche zählen mit. Szenen beider Bilder: `muscheltal-tag12-3d/werkzeug/shot_s.py`.
+- **2.1.:** `seyit.koyuncu7` heißt richtig `seyit.koyucu7` (Alex hatte sich verschrieben), in `insel.json` → umbenannt.
+- **2.1.:** Event-Seite wird gescrollt statt verkleinert (`pgPass` verkleinert höchstens bis 72 %).
+- **2.1.:** Weltenbaum-Angeln: Wer vor 19 Uhr dort war, darf zum Palast-Fest ab 19 Uhr noch einmal (`FEST_WB` in muscheln.mjs).
