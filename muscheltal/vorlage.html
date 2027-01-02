@@ -6232,6 +6232,8 @@ function drawBase(){
  const [x0,y0]=s2w(-40,-40),[x1,y1]=s2w(W+40,H+40),/* 30.12. (Alex): halbe goldene Hütte – beim Weiterschieben wird nur der neue Randstreifen gezeichnet. Alles, was in den Streifen ragt, muss deshalb schon mitgezeichnet werden, auch wenn seine Mitte noch draußen liegt: r = größte Ausdehnung in Karten-Einheiten */[vx0,vy0]=s2w(0,0),[vx1,vy1]=s2w(W,H),vz=40/z,vis=(x,y,r)=>{const m=Math.max(r||26,vz);return x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m;};
  c.fillStyle='#3fa9c0';if(!GROWV){if(!XM.open){xmShape(c,30);c.fill();c.fillStyle='#e9f3f7';xmShape(c,6);c.fill();c.fillStyle='#ffffff';xmShape(c,0);c.fill();}/* offen: Winter-Herz zeichnet eigenen Umriss */
   for(const [M,sh] of[[SCH,schShape],[LV,lvShape]])if(M.x+M.r+80>x0&&M.x-M.r-80<x1&&M.y+M.r+80>y0&&M.y-M.r-80<y1)ufer(c,o=>sh(c,o),{gras:'#8fd06a',rand:'#6db54e',w0:40,w1:13,d:-5});}
+  /* 2.1.: Fresnel – zur Ferne (oben) hin spiegelt das Meer mehr Himmel; in Karten-Koordinaten, damit beim Schieben keine Kanten entstehen */
+ {const nl=nightLevel(),gold=SUN.el<10&&SUN.el>-4,f=nl>.5?'150,180,255':gold?'255,205,150':'205,244,255',a=nl>.5?.16:.38;for(const v of ISL){if(GROWV&&v!==GROWV)continue;const r=v.R*1.9,mx=v.x,my=v.y-v.R*1.15;if(mx+r<x0||mx-r>x1||my+r<y0||my-r>y1)continue;const q=c.createRadialGradient(mx,my,v.R*.3,mx,my,r);q.addColorStop(0,'rgba('+f+','+a+')');q.addColorStop(.6,'rgba('+f+','+a*.45+')');q.addColorStop(1,'rgba('+f+',0)');c.fillStyle=q;c.fillRect(mx-r,my-r,r*2,r*2);}}
  for(const v of ISL){const m=v.R+70;if(v.x+m<x0||v.x-m>x1||v.y+m<y0||v.y-m>y1)continue;if(GROWV&&v!==GROWV)continue;drawIsland(c,v,vis,z);}
  if(!NETZ)netzFein(c);
  // Küstenhütten als eigene Ebene (liegt über Wellen/Krabben) – einmal je Ansicht statt in jedem Bild
@@ -8754,7 +8756,7 @@ function draw(){SUNT=null;BILDNR++;FEIN=0;if(REDUCED&&BAUOFFEN){BAUOFFEN=0;setTi
  const c=ctx,z=cam.z,zr=z/fitMain().z;baseBlit(c,base);world(c);
  const [x0,y0]=s2w(-40,-40),[x1,y1]=s2w(W+40,H+40),vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1,visR=(x,y,r)=>x>x0-r&&x<x1+r&&y>y0-r&&y<y1+r;
  const nl=nightLevel(),K=kind(),sunny=K==='clear'||K==='fair';WFg=.6+Math.min(WX.wind,60)/25;
- for(const s of SPARK)if(vis(s.x,s.y)){const a=Math.pow(Math.max(0,Math.sin(T*s.sp+s.ph)),nl>.5?4:12)*(nl>.5?.7:(sunny?1:.3));if(a<.05)continue;c.fillStyle=nl>.5?`rgba(255,245,200,${a})`:`rgba(255,255,255,${a*.9})`;const r=2.2/Math.sqrt(z);c.fillRect(s.x-r,s.y-.3/z,r*2,.6/z);c.fillRect(s.x-.3/z,s.y-r,.6/z,r*2);}
+ for(const s of SPARK)if(vis(s.x,s.y)){const a=Math.min(1,Math.pow(Math.max(0,Math.sin(T*s.sp+s.ph)),nl>.5?4:12)*(nl>.5?.7:(sunny?1:.3))*(.35+1.3*Math.max(0,1-((s.y-cam.y)*z+H/2)/H)));if(a<.05)continue;c.fillStyle=nl>.5?`rgba(255,245,200,${a})`:`rgba(255,255,255,${a*.9})`;const r=2.2/Math.sqrt(z);c.fillRect(s.x-r,s.y-.3/z,r*2,.6/z);c.fillRect(s.x-.3/z,s.y-r,.6/z,r*2);}
  for(const v of ISL){if(!visR(v.x,v.y,v.R+80)||(GROWV&&v!==GROWV))continue;
   c.lineWidth=2.2;for(let k=0;k<3;k++){const ph=REDUCED?k/3:(T*.18*WFg+k/3)%1;c.strokeStyle=`rgba(255,255,255,${(1-ph)*.5})`;shape(c,v,12+ph*34,1.5*WFg,T+k);c.stroke();}
   c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.6;shape(c,v,11,1.2*WFg,T*1.4);c.stroke();
