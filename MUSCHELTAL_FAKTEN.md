@@ -2032,3 +2032,4 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1., Surface Imperfections:** Boden mit dunklen und trockenen Flecken und Körnchen (`fleckSp`, `v.fleck`), im Hintergrund-Cache, sehr dezent.
 - **2.1., Golden Hour:** warmes Licht bei tiefer Sonne (`goldLicht`, Sonnenstand Hamburg, nur bei klarem bis bewölktem Wetter).
 - **2.1., Fresnel:** Himmels-Spiegelung auf dem Meer zur Ferne hin (in `drawBase`, Karten-Koordinaten), Glitzern oben stärker.
+- **2.1., Leistung:** Zierde (Wellenwege, Wiesen, Flecken, Golden Hour) nur bei flüssigem Gerät (`QL<2`); Fresnel und Gold als vorgemalte Bilder. Gemessen gegen den Live-Stand: iPad gleich, Handy mittags gleich, in der Golden Hour ca. 10 % mehr je Bild.
