@@ -2020,3 +2020,4 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Displacement: Sandwege verlaufen nah leicht wellig (`v.rwell`, einmal berechnet, nur Darstellung; Holzstege der Kokos-Küste bleiben gerade).
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Volumetric Light: Straßenlaternen haben nachts einen Lichtkegel bis zum Boden (`kegelSpr()`, einmal vorberechnet; nicht im LITE-Modus).
 - **2.1.2027 (Alex, noch nicht veröffentlicht):** Wunsch-Laternen-Abschnitt aus der Statistik-Seite entfernt (Daten und `?wuensche=1` im Server bleiben).
+- **2.1.2027 (Alex, noch nicht veröffentlicht):** Ideen-Glühbirne wird über den Namensschildern gezeichnet. Der wandernde Cappy erscheint nicht mehr, wenn man den Erfolg „Cappy entdeckt“ (CAPFUND) hat; der Cappy-Knopf bleibt.
