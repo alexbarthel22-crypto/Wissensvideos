@@ -74,7 +74,7 @@
     {"id": "shirt_warnweste", "name": "Warnweste", "kat": "outfit", "slot": "shirt", "stufe": 5, "wert": "#ff8a1f|weste|#f1f4f6", "icon": "🦺", "preis": 0},
     {"id": "hose_bauhelfer", "name": "Hose mit Werkzeuggürtel", "kat": "outfit", "slot": "hose", "stufe": 5, "wert": "#4a5a72|guertel|#8a5a2b", "icon": "🔧", "preis": 0},
     {"id": "deko_bagger", "name": "Mini-Bagger", "kat": "huette", "slot": "deko", "stufe": 5, "wert": "bagger|#ffb800", "icon": "🚜", "preis": 0},
-    {"id": "titel_polier", "name": "Titel „Polier“", "kat": "pass", "slot": "titel", "stufe": 5, "wert": "🔨 Polier", "icon": "🔨", "preis": 0},
+    {"id": "titel_polier", "name": "Titel „Bauarbeiter:in“", "kat": "pass", "slot": "titel", "stufe": 5, "wert": "🔨 Bauarbeiter:in", "icon": "🔨", "preis": 0},
     {"id": "schild_baumeister", "name": "Namensschild Baumeister", "kat": "pass", "slot": "schild", "stufe": 5, "wert": "baumeister", "icon": "🏷️", "preis": 0},
     {
       "id": "dach_sand",
