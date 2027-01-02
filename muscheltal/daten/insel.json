@@ -134,7 +134,12 @@
       "Neue Baustelle: TCG Muscheltal",
       "Am Südstrand der Kokos-Küste entsteht ein Sammelkarten-Laden. Er kostet 2.500 Muschel-Taler und wird nach dem Insel-Museum aus der Inselkasse bezahlt. Spenden gezielt auf der Bauprojekte-Seite."
     ],
-    ["02.01.2027", "🏠", "Verlassene Hütten", "Manche Hütten sind gerade verlassen. Tipp darauf und hol die Person zurück – 30 Muschel-Taler für euch beide."],
+    [
+      "02.01.2027",
+      "🏠",
+      "Verlassene Hütten",
+      "Manche Hütten sind gerade verlassen. Tipp darauf und hol die Person zurück – 30 Muschel-Taler für euch beide."
+    ],
     [
       "02.01.2027",
       "🎉",
@@ -1579,6 +1584,11 @@
       "i_wont_tell_my_name_0_0",
       "i_just_love_fastfood",
       "2026-12-31"
+    ],
+    [
+      "sophieee_nrb",
+      "akara622",
+      "2027-01-02"
     ]
   ],
   "wochenziele": [
