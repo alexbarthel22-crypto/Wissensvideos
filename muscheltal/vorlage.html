@@ -5631,7 +5631,9 @@ function drawIsland(c,v,vis,z){
   const EXT=-1,onL=(x,y)=>inside(v,x,y,EXT);
   if(!v.rseg){v.rseg=[];const seg=(x0,y0,dx,dy,L)=>{let a=null;for(let t=0;t<=L;t+=1.2){const x=x0+dx*t,y=y0+dy*t,ok=onL(x,y);if(ok&&a==null)a=t;if((!ok||t+1.2>L)&&a!=null){const b=ok?t:t-1.2;if(b-a>2)v.rseg.push([x0+dx*a,y0+dy*a,x0+dx*b,y0+dy*b]);a=null;}}};
    for(let gx=-g;gx<=g;gx++){if(((gx%5)+5)%5)continue;seg(v.x+gx*S,v.y-v.R-20,0,1,2*v.R+40);}for(let gy=-g;gy<=g;gy++){if(((gy%4)+4)%4)continue;seg(v.x-v.R-20,v.y+gy*S*.9,1,0,2*v.R+40);}}
-  const road=()=>{c.beginPath();for(const [x0,y0,x1,y1] of v.rseg){c.moveTo(x0,y0);c.lineTo(x1,y1);}};
+  /* 2.1.: Displacement – Sandwege verlaufen nah leicht wellig (einmal berechnet, Enden bleiben gerade) */
+  const welle=!kok&&z*S>10;if(welle&&!v.rwell)v.rwell=v.rseg.map(([x0,y0,x1,y1],i)=>{const L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,n=Math.max(1,Math.ceil(L/6)),P=[],h=hash(i,911+v.i)*TAU;for(let k=0;k<=n;k++){const t=L*k/n,o=(Math.sin(t*.11+h)*.75+Math.sin(t*.29+h*3)*.4)*Math.min(1,t/14,(L-t)/14);P.push(x0+ux*t-uy*o,y0+uy*t+ux*o);}return P;});
+  const road=()=>{c.beginPath();if(welle){for(const P of v.rwell){c.moveTo(P[0],P[1]);for(let i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);}return;}for(const [x0,y0,x1,y1] of v.rseg){c.moveTo(x0,y0);c.lineTo(x1,y1);}};
   const RC=kok?(snow?[[7.5,'#8a6a50'],[5.5,'#f4f8fc']]:wet?[[7.5,'#4a2e14'],[5.5,'#7a5230']]:[[7.5,'#6b4423'],[5.5,'#b9854d']]):wet?[[8,'#a8895a'],[5.5,'#b99a68']]:snow?[[8,'#d6e0ea'],[5.5,'#fbfdff']]:[[8,'#e3c48a'],[5.5,'#f3dcac']];
   c.lineCap='butt';if(px0>10&&!snow){c.strokeStyle=kok?'#97a650':'#6cb54c';c.lineWidth=RC[0][0]+1.5;c.setLineDash([.35,.7,.55,.35,.3,.95,.4,.5]);road();c.stroke();c.setLineDash([]);}for(const [w,col] of RC){c.strokeStyle=col;c.lineWidth=w;road();c.stroke();}if(px0>10&&!snow&&!kok){c.strokeStyle=musterSand();c.lineWidth=7;road();c.stroke();}
   // Übergang: der Weg läuft weich aus – der Rand verblasst zuerst, die Wegfläche wird breiter, nimmt die Strandfarbe an und verschwindet (kaum sichtbarer Übergang)
