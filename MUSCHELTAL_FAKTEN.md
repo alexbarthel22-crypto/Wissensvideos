@@ -2037,3 +2037,7 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 ## Video Tag 12 (2.1.2027, `videos/muscheltal-tag12-3d/`): „Wer hat die Krone geklaut?“
 - Kronen-Karpfen steckt in der Palasttür und haut mit der Krone ab, Oma fliegt durch die Gegend (Señor Smash wieder nur als Schatten). Aussagen: Palast-Fest Samstag, 2.1.2027, 19 Uhr, eine Stunde; Kronen-Karpfen nur von 19 bis 20 Uhr am Angelsteg vom Weltenbaum; Fest-Sticker nur während des Fests; muscheltal.de. Aufruf: „ICH“ kommentieren und Angel-Crew markieren.
 - Gezeigt: @nele.west0, @dilara.kss1, @lennardplegt, @laura.ngynn, @lona.js, @k3sandrak3, @alekskabhv, @laura_lumpi, @lp_art18, @p1a.sc
+
+## Story-Bilder 2.1.2027
+- `videos/muscheltal-story-palastfest`: Palast-Fest heute 19–20 Uhr; Fest-Sticker am Muschelplatz, Kronen-Karpfen (7 Muschel-Taler, nur beim Fest, Angelsteg am Weltenbaum), danach Freiluftkino ab 20:30 Uhr.
+- `videos/muscheltal-story-buchstabensuppe`: Erfolg „Buchstabensuppe“: bei Namen mit 10 verschiedenen Anfangsbuchstaben anklopfen, bis zu 20 Hütten am Tag, 5 Muschel-Taler, frühere Besuche zählen mit. Szenen beider Bilder: `muscheltal-tag12-3d/werkzeug/shot_s.py`.
