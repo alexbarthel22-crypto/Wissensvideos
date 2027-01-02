@@ -4,7 +4,7 @@
 // Betreiber: GET mit Passwort (eigenes Passwort, nur als SHA-256-Hash hier) → Auswertung + Übersicht der
 // beanspruchten Spieler aus den Spieldaten (Muschel-Taler, Serie, Aufgaben, Käufe, Erfolge).
 import { CPFRAGEN } from "../lib/cappyfragen.mjs";
-import { auffuellen, brett, helfer, BRETT, LOHN } from "../lib/vermisst.mjs";
+import { auffuellen, brett, verlassen, helfer, BRETT, LOHN } from "../lib/vermisst.mjs";
 import { getStore } from "@netlify/blobs";
 import { createHash, randomInt } from "node:crypto";
 import { PAKETE, PAKETE_ALT } from "./stripe.mjs";
@@ -358,7 +358,7 @@ async function vermisstBrett(store) {
   const B = await auffuellen(st, es, spieler, tag(Date.now()), tabu, darfB);
   const letzt = B.map(x => tag(x.t)).sort().pop(), frisch = B.filter(x => tag(x.t) === letzt).length <= 5 ? letzt : "";// 30.12. (Alex): die zuletzt dazugekommenen Fälle tragen immer „NEU“ (nicht, wenn das ganze Brett neu ist)
   const L = await Promise.all(B.slice(0, BRETT).map(async x => ({ n: x.n, ...(tag(x.t) === frisch ? { neu: 1 } : {}), ...(IG.has(x.n) ? { ig: 1 } : {}), h: (await helfer(st, x.n)).length })));
-  VBC = { t: Date.now(), v: { ok: true, brett: L } }; return VBC.v;
+  VBC = { t: Date.now(), v: { ok: true, brett: L, verl: (await verlassen(st)).map(x => ({ n: x.n, ...(IG.has(x.n) ? { ig: 1 } : {}) })) } }; return VBC.v;
 }
 /* 🔎 28.12. (Alex): Zahlen zum Vermissten-Brett für die Statistik-Seite (nur mit Passwort): wer hängt da, wer sucht, was wurde gelöst */
 async function vermisstZahlen(store) {

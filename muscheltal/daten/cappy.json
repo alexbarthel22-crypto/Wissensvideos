@@ -1763,15 +1763,6 @@
 ]
 },
 {
-"f": "Was ist der Glückskeks?",
-"k": "glückskeks keks spruch öffnen wo inventar neujahr",
-"a": "Ein kleiner Neujahrsgruß! 🥠 Du bekommst ihn mit einem Geheimcode aus den Videos von @muscheltal. Danach liegt er in deinem Inventar, drin steckt dein Spruch fürs neue Jahr. Teilst du ihn in deiner Story, gibts einmal 5 Taler dazu.",
-"z": [
-"inv",
-"konto"
-]
-},
-{
 "f": "Was ist der Glücks-Taler?",
 "k": "glückstaler glücks taler neujahr neues jahr code",
 "a": "Ein Taler, der dir Glück fürs neue Jahr bringen soll! 🍀 Er steckt in einem Geheimcode aus den Videos von @muscheltal.",
@@ -8981,7 +8972,7 @@
 {
 "f": "Wie bekomme ich das Silvester-Namensschild?",
 "k": "silvester schild namensschild feuerwerk bekomme",
-"a": "Mit dem Neujahrs-Geheimcode aus den Videos von @muscheltal! 🎆 Er bringt dir das Feuerwerk-Schild, einen Glückskeks und 1 Glücks-Taler. Einlösen kannst du ihn bis 23. Januar.",
+"a": "Mit dem Neujahrs-Geheimcode aus den Videos von @muscheltal! 🎆 Er bringt dir das Feuerwerk-Schild und 1 Glücks-Taler. Einlösen kannst du ihn bis 23. Januar.",
 "z": [
 "konto"
 ],
@@ -9753,7 +9744,7 @@
 {
 "f": "Gibt es eine Mini-Karte?",
 "k": "minikarte minimap kleine karte übersicht",
-"a": "Brauchst du nicht, das Navi führt dich überall hin! Und auf der großen Karte siehst du alle Inseln. 🧭",
+"a": "Brauchst du nicht, das Navi führt dich überall hin! Und mit „Weltkarte“ siehst du alle Inseln. 🧭",
 "z": [
 "navi"
 ],
@@ -9762,6 +9753,11 @@
 "wo ist die minimap",
 "gibt es eine minimap"
 ]
+},
+{
+"f": "Was bedeutet eine verlassene Hütte?",
+"k": "verlassen verlassene hütte bretter spinnweben schild zurückholen",
+"a": "Dort war schon länger niemand mehr da. 🏠 Tipp auf die Hütte, dann kannst du im Muschelpass anbieten, die Person zurückzuholen. Kommt sie wieder, gibt es 30 Taler für euch beide."
 },
 {
 "f": "Was ist der goldene Knopf mit den Talern?",
@@ -10983,8 +10979,8 @@
 ]
 },
 {
-"f": "Was ist der Knopf „Alle Inseln“?",
-"k": "button knopf alle inseln übersicht",
+"f": "Was ist der Knopf „Weltkarte“?",
+"k": "button knopf weltkarte alle inseln übersicht",
 "a": "Der zoomt raus und zeigt dir ganz Muschel-Tal auf einen Blick. 🗺️",
 "s": [
 "was macht der knopf alle inseln"
@@ -10997,11 +10993,6 @@
 "s": [
 "was macht der lautsprecher knopf"
 ]
-},
-{
-"f": "Wofür ist der Kompass?",
-"k": "kompass norden richtung himmelsrichtung",
-"a": "Der zeigt dir auf der Karte, wo Norden ist. Echte Seefahrer brauchen nicht mehr! 🧭"
 },
 {
 "f": "Was machen Plus und Minus auf der Karte?",
