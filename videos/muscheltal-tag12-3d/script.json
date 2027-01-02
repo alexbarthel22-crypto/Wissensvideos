@@ -1,0 +1,79 @@
+{
+ "voice": "siehe tts-Aufruf",
+ "lead_in": 0.0,
+ "bg": "#05122b",
+ "captions": {
+  "off_scenes": [
+   "s01"
+  ]
+ },
+ "loudness": -14,
+ "pitch": 0,
+ "style": "Style: a real, natural-sounding young man hosting an exciting countdown show for his community: suspenseful when teasing, joyful when announcing winners. Conversational, warm, honest emotion in the voice, not like an announcer or an advertisement. Emphasize the important words naturally.\nPace: brisk but natural.\nLanguage: German.\nRules: read the transcript exactly, word for word. Do not add any words, sounds, laughs, gasps or exclamations.\nRecording: dry, close microphone in a small treated booth. No room sound, no echo, no reverb.",
+ "music": {
+  "src": "assets/music/film.wav",
+  "volume": 1.0
+ },
+ "title": "Muschel-Tal – Tag 12: Wer hat die Krone geklaut?",
+ "notes": "2.1.2027: Trickfilm mit Cappy. Text und Wortzeiten: werkzeug/stimme.py, stimme_bau.py",
+ "scenes": [
+  {
+   "id": "s01",
+   "tag": "",
+   "hold": 1.005,
+   "lines": [
+    {
+     "id": "H1",
+     "text": "Fragt nicht. Im Palast steckt ein Fischpopo."
+    },
+    {
+     "id": "V1",
+     "text": "Alle zehn an die Flosse! HAU! RUCK!"
+    },
+    {
+     "id": "K2",
+     "text": "Tschüssi!"
+    },
+    {
+     "id": "K1",
+     "text": "Er hat die KRONE! Ohne Krone kein Palast-Fest! Und das ist HEUTE!"
+    },
+    {
+     "id": "S1",
+     "text": "Ich hab ihn."
+    },
+    {
+     "id": "S2",
+     "text": "Das war Oma."
+    },
+    {
+     "id": "W1",
+     "text": "Ja, toll. Jetzt ist er im Wasser."
+    },
+    {
+     "id": "W2",
+     "text": "Den Kronen-Karpfen fängst du nur HEUTE! Von 19 bis 20 Uhr, am Angelsteg vom Weltenbaum!"
+    },
+    {
+     "id": "P1",
+     "text": "Um 19 Uhr steigt das PALAST-FEST! Nur EINE Stunde! Und den Fest-Sticker gibt es NUR dann!"
+    },
+    {
+     "id": "P2",
+     "text": "Einloggen auf muscheltal.de und mitfeiern!"
+    },
+    {
+     "id": "M1",
+     "text": "Wer holt die Krone zurück? Schreib ICH! Und markier deine Angel-Crew!"
+    },
+    {
+     "id": "O1",
+     "text": "Oma hat einen! Oma. Nicht so fest!"
+    }
+   ]
+  }
+ ],
+ "bgvideo": {
+  "src": "assets/bg.mp4"
+ }
+}

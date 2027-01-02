@@ -2033,3 +2033,7 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1., Golden Hour:** warmes Licht bei tiefer Sonne (`goldLicht`, Sonnenstand Hamburg, nur bei klarem bis bewölktem Wetter).
 - **2.1., Fresnel:** Himmels-Spiegelung auf dem Meer zur Ferne hin (in `drawBase`, Karten-Koordinaten), Glitzern oben stärker.
 - **2.1., Leistung:** Zierde (Wellenwege, Wiesen, Flecken, Golden Hour) nur bei flüssigem Gerät (`QL<2`); Fresnel und Gold als vorgemalte Bilder. Gemessen gegen den Live-Stand: iPad gleich, Handy mittags gleich, in der Golden Hour ca. 10 % mehr je Bild.
+
+## Video Tag 12 (2.1.2027, `videos/muscheltal-tag12-3d/`): „Wer hat die Krone geklaut?“
+- Kronen-Karpfen steckt in der Palasttür und haut mit der Krone ab, Oma fliegt durch die Gegend (Señor Smash wieder nur als Schatten). Aussagen: Palast-Fest Samstag, 2.1.2027, 19 Uhr, eine Stunde; Kronen-Karpfen nur von 19 bis 20 Uhr am Angelsteg vom Weltenbaum; Fest-Sticker nur während des Fests; muscheltal.de. Aufruf: „ICH“ kommentieren und Angel-Crew markieren.
+- Gezeigt: @nele.west0, @dilara.kss1, @lennardplegt, @laura.ngynn, @lona.js, @k3sandrak3, @alekskabhv, @laura_lumpi, @lp_art18, @p1a.sc
