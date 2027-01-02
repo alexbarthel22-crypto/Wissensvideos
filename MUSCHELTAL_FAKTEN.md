@@ -2045,3 +2045,26 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 - **2.1.:** `seyit.koyuncu7` heißt richtig `seyit.koyucu7` (Alex hatte sich verschrieben), in `insel.json` → umbenannt.
 - **2.1.:** Event-Seite wird gescrollt statt verkleinert (`pgPass` verkleinert höchstens bis 72 %).
 - **2.1.:** Weltenbaum-Angeln: Wer vor 19 Uhr dort war, darf zum Palast-Fest ab 19 Uhr noch einmal (`FEST_WB` in muscheln.mjs).
+
+## ÜBERGABE an neue Chats (Stand 2.1.2027)
+
+**Zuerst:** Branch `claude/sweet-hamilton-2bxep9` holen und dort arbeiten. Dann `CLAUDE.md`, Skill `tiktok-video` und diese Datei lesen.
+
+**So arbeitet Alex:**
+- Immer Deutsch, so kurz wie möglich. Screenshots und Tests nur wenn nötig.
+- Jede Antwort endet mit „Geplant fürs nächste Update: N Commits“ plus kurzer Liste, dann ggf. die Veröffentlichungs-Frage.
+- `muscheltal/` nur lokal committen. Pushen erst bei „Jetzt veröffentlichen“ (jeder Push baut die Website neu).
+- Kleinste sinnvolle Änderung, nichts ohne Ja entfernen, kein Pull Request.
+
+**Vor jedem Push:**
+1. `git fetch` und Merge des Remote-Branches (andere Chats arbeiten an Videos).
+2. `python3 muscheltal/bau.py`, Ausgabe auf „ACHTUNG – ALEX INFORMIEREN“ prüfen.
+3. `node --check` für Functions und Lib, Startseite im Browser ohne Fehler laden.
+4. Diff auf Schlüssel und Passwörter prüfen, Geheimcodes dürfen nicht in `site/` stehen, Testspieler-Code nie committen.
+5. Nach dem Push warten, bis muscheltal.de die neue Version zeigt, dann Seiten prüfen.
+
+**Bei neuen Funktionen:** Cappy-Wissen (`daten/cappy.json`, „Was ist neu im Update?“), News, `datenschutz.html` bei neuen gespeicherten Daten, auf Handy und iPad prüfen (nichts überlappt, nichts wird langsamer, Zierde nur bei `QL<2`).
+
+**Level-Mechanik:** in einem neuen Chat geplant, noch nichts gebaut. Vorhanden und dabei zu beachten: Erfolge (`ERFD`, `ERFW`), Forschungspunkte (`forschDazu`), Titel/Schilder im Shop (`daten/shop.json`), Tagesaufgaben, Ranglisten; Server prüft und vergibt alles (`netlify/functions/muscheln.mjs`).
+
+**Offen:** Komplett-Reset beim Spielstart nur nach ausdrücklichem Ja (Ranglisten bleiben). Bau-Wahn-Gutschrift und Richtfest noch nicht mit echtem Konto bestätigt.
