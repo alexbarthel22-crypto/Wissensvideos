@@ -2048,7 +2048,10 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 
 ## ÜBERGABE an neue Chats (Stand 2.1.2027)
 
-**Zuerst:** Branch `claude/sweet-hamilton-2bxep9` holen und dort arbeiten. Dann `CLAUDE.md`, Skill `tiktok-video` und diese Datei lesen.
+**Zwei Chats nebeneinander:**
+- Haupt-Chat: alle übrigen Änderungen an der Homepage, Branch `claude/sweet-hamilton-2bxep9` (der wird veröffentlicht).
+- Level-Chat: NUR die Level-Mechanik, eigener Branch `claude/level-mechanik`. Vor jeder Arbeit und vor jeder Veröffentlichung `claude/sweet-hamilton-2bxep9` hineinmergen. Auf den Veröffentlichungs-Branch erst bei „Jetzt veröffentlichen“ pushen.
+- Dann `CLAUDE.md`, Skill `tiktok-video` und diese Datei lesen.
 
 **So arbeitet Alex:**
 - Immer Deutsch, so kurz wie möglich. Screenshots und Tests nur wenn nötig.
@@ -2065,6 +2068,6 @@ Echte einmalige Zufallsziehung am 28.12. unter 143 Bewohnern, die vom 22. bis 28
 
 **Bei neuen Funktionen:** Cappy-Wissen (`daten/cappy.json`, „Was ist neu im Update?“), News, `datenschutz.html` bei neuen gespeicherten Daten, auf Handy und iPad prüfen (nichts überlappt, nichts wird langsamer, Zierde nur bei `QL<2`).
 
-**Level-Mechanik:** in einem neuen Chat geplant, noch nichts gebaut. Vorhanden und dabei zu beachten: Erfolge (`ERFD`, `ERFW`), Forschungspunkte (`forschDazu`), Titel/Schilder im Shop (`daten/shop.json`), Tagesaufgaben, Ranglisten; Server prüft und vergibt alles (`netlify/functions/muscheln.mjs`).
+**Level-Mechanik:** im Level-Chat geplant, noch nichts gebaut. Vorhanden und dabei zu beachten: Erfolge (`ERFD`, `ERFW`), Forschungspunkte (`forschDazu`), Titel/Schilder im Shop (`daten/shop.json`), Tagesaufgaben, Ranglisten; Server prüft und vergibt alles (`netlify/functions/muscheln.mjs`).
 
 **Offen:** Komplett-Reset beim Spielstart nur nach ausdrücklichem Ja (Ranglisten bleiben). Bau-Wahn-Gutschrift und Richtfest noch nicht mit echtem Konto bestätigt.
