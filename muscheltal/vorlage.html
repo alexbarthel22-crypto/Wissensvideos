@@ -5626,6 +5626,11 @@ function kokosDeko(c,v){const X=(r,a)=>v.x+Math.cos(a)*r*KOKX,Y=(r,a)=>v.y+Math.
 // lebendige Teile: Tiki-Fackeln am Platzrand und Lichterkette zwischen den Palmen
 function kokosLive(c,v,nl){for(let k=0;k<6;k++){const a=k/6*TAU+.25;torch(c,v.x+Math.cos(a)*68*KOKX,v.y+Math.sin(a)*68*.92);}
  const P=[];for(let k=0;k<5;k++){const a=k/5*TAU+.3;P.push([v.x+Math.cos(a)*30,v.y+Math.sin(a)*26-12]);}for(let k=0;k<5;k++){const [x0,y0]=P[k],[x1,y1]=P[(k+1)%5];lights(c,x0,x1,(y0+y1)/2,2,6,nl);}}
+/* 2.1.: Instanced Foliage – Busch, Farn und Blumenbüschel einmal vorzeichnen, dann nur noch stempeln */const FOLC={};function folSp(kok){return FOLC[+!!kok]||(FOLC[+!!kok]=[0,1,2,3].map(k=>{const e=document.createElement('canvas');e.width=e.height=64;const c=e.getContext('2d'),g=kok?['#6f7f2a','#8f9e34','#b3bd4c']:['#2f7d3a','#47a04a','#7cc35a'],o=(x,y,rx,ry,f,w)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,rx,ry,w||0,0,TAU);c.fill();};
+ o(32,52,22,6,'rgba(20,50,15,.22)');
+ if(k===1){for(let i=0;i<7;i++){const a=-Math.PI*(.08+i*.14),x=32+Math.cos(a)*15,y=50+Math.sin(a)*18;o(x,y,17,4.5,g[i%3],a);}}
+ else{o(21,42,13,11,g[0]);o(43,42,13,11,g[0]);o(32,35,16,14,g[1]);o(27,30,8,7,g[2]);o(42,40,6,5,g[2]);if(k>1){const f=k===2?'#ff8fc0':'#fff6e0';for(const[x,y]of[[20,40],[31,27],[44,37],[34,44]]){o(x,y,4.6,4.6,f);o(x,y,1.8,1.8,'#ffb800');}}}
+ return e;}));}
 function drawIsland(c,v,vis,z){
  const px0=S*z,gold=v.tier===4,kok=v.i===1,WK=kind(),wet=WK==='rain'||WK==='storm',snow=WK==='snow';
  ufer(c,o=>shape(c,v,o),{innen:nurWiese(v),gras:kok?'#c2cd78':v.tier===3?'#97c96a':'#9bd86f',rand:kok?'#a2b058':'#74bb52',sand:gold?'#ffe08a':'#ffe8bf',riff:()=>{for(const r of v.reef)if(vis(r.x,r.y))riffZ(c,r);}});
@@ -5669,9 +5674,10 @@ function drawIsland(c,v,vis,z){
    else{c.fillStyle='rgba(150,170,195,.45)';for(let k=0;k<4;k++){const ox=onX&&!onY?((k%2)-.5)*1.4:k*2.4-3.6,oy=onX&&!onY?k*2.4-3.6:((k%2)-.5)*1.4;c.beginPath();c.ellipse(x+ox,y+oy,.55,.8,0,0,TAU);c.fill();}}}
   c.restore();}
  /* 2.1.: Wiesen prozedural beleben – Grasbüschel, Gänseblümchen, Kiesel; fest aus der Position berechnet, nur nah, landet im zwischengespeicherten Hintergrund */
- if(!snow&&v.tier!==4&&v.plots.length&&z*S>14){if(!v.wiese){const L=[],n=Math.ceil(v.R/7)+1;for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const h=hash(i*7+v.i,j*13+5);if(h>.42)continue;const x=v.x+(i+hash(i,j+31)-.5)*7,y=v.y+(j+hash(i+31,j)-.5)*7,ax=(x-v.x)/S,ay=(y-v.y)/(S*.9);
-    if(Math.abs(ax-Math.round(ax/5)*5)*S<7||Math.abs(ay-Math.round(ay/4)*4)*S*.9<7||Math.hypot(x-v.x,y-v.y)<v.plaza+4||!inside(v,x,y,-6))continue;L.push(x,y,h<.3?0:h<.36?1:2,hash(j,i+77));}v.wiese=new Float32Array(L);}
+ if(!snow&&v.tier!==4&&v.plots.length&&z*S>14){if(!v.wiese){const L=[],n=Math.ceil(v.R/7)+1;for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const h=hash(i*7+v.i,j*13+5);if(h>.52)continue;const x=v.x+(i+hash(i,j+31)-.5)*7,y=v.y+(j+hash(i+31,j)-.5)*7,ax=(x-v.x)/S,ay=(y-v.y)/(S*.9);
+    if(Math.abs(ax-Math.round(ax/5)*5)*S<7||Math.abs(ay-Math.round(ay/4)*4)*S*.9<7||Math.hypot(x-v.x,y-v.y)<v.plaza+4||!inside(v,x,y,-6))continue;L.push(x,y,h<.3?0:h<.36?1:h<.42?2:3,hash(j,i+77));}v.wiese=new Float32Array(L);}
   const Q=v.wiese,D=[];for(let i=0;i<Q.length;i+=4)if(vis(Q[i],Q[i+1]))D.push(i);
+  {const F=folSp(kok);for(const i of D){if(Q[i+2]!==3)continue;const r=Q[i+3],g=4.6+(r*7%1)*2.4;c.drawImage(F[r*F.length|0],Q[i]-g/2,Q[i+1]-g*.8,g,g);}}
   c.save();c.lineCap='round';c.strokeStyle=kok?'rgba(110,125,40,.75)':'rgba(70,140,50,.75)';c.lineWidth=.35;c.beginPath();for(const i of D){if(Q[i+2])continue;const x=Q[i],y=Q[i+1],k=.7+Q[i+3]*.7;c.moveTo(x,y);c.quadraticCurveTo(x-.4*k,y-1*k,x-1.2*k,y-1.7*k);c.moveTo(x,y);c.lineTo(x+.1,y-2.2*k);c.moveTo(x,y);c.quadraticCurveTo(x+.4*k,y-1*k,x+1.3*k,y-1.5*k);}c.stroke();
   c.fillStyle='rgba(255,255,255,.92)';c.beginPath();for(const i of D){if(Q[i+2]!==1)continue;for(let k=0;k<5;k++){const a=k/5*TAU+Q[i+3]*6,x=Q[i]+Math.cos(a)*.55,y=Q[i+1]+Math.sin(a)*.45;c.moveTo(x+.34,y);c.arc(x,y,.34,0,TAU);}}c.fill();
   c.fillStyle='#ffd23f';c.beginPath();for(const i of D){if(Q[i+2]!==1)continue;c.moveTo(Q[i]+.3,Q[i+1]);c.arc(Q[i],Q[i+1],.3,0,TAU);}c.fill();
