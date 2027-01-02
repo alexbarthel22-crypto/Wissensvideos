@@ -346,6 +346,7 @@ def importiere_liste(pfad, rows):
         for a, n in umbenannt:
             print(f"Umbenannt: @{a} → @{n} (alles bleibt, nur der Name ändert sich)")
     json.dump({p[4].lower().lstrip("@"): f"{p[0]}-{p[1]}-{p[2]} {p[3]}" for p in paare}, open(fz_pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    json.dump({"ms": int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)}, open(os.path.join(HIER, "daten", "listenstand.json"), "w"))  # 2.1.2027: Zeitpunkt der letzten Followerliste – entscheidet über „Hütte im Bau“
     weg = 0
     weg_namen, weg_rows = [], []
     sonder = {s["name"].lower().lstrip("@") for s in (json.load(open(INSEL, encoding="utf-8")).get("sonder_bewohner") or [])}
@@ -1361,6 +1362,7 @@ def baue(rows, out):
     with open(os.path.join(lib, "bewohner.mjs"), "w", encoding="utf-8") as f:
         _bew = {(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}
         f.write("// automatisch aus daten/einwohner.csv erzeugt (bau.py) – nicht von Hand ändern\nexport const BEWOHNER = new Set(" + json.dumps(sorted({(r["name"] if isinstance(r, dict) else r[0]).lower().lstrip("@") for r in rows}), ensure_ascii=False) + ");\n"
+                + "export const LISTE_AB = " + str(json.load(open(os.path.join(HIER, "daten", "listenstand.json")))["ms"]) + ";\nexport const AUSGESCHLOSSEN = " + json.dumps(sorted(ausgeschlossen())) + ";\n"  # 🔨 Zeitpunkt der letzten Followerliste
                 + "export const VERMISST_NIE = " + json.dumps(sorted(x.lower() for x in insel.get("vermisst_nie", []))) + ";\n"  # 🔎 möchten nicht ans Vermissten-Brett
                 + "export const INSTA = " + json.dumps(sorted(n for n in insta_daten()["follower"] if n not in insta_daten()["gleich"] and n in _bew), ensure_ascii=False) + ";\n"  # 📸 über Instagram eingezogen (Suche auf der Statistik-Seite)
                 + "export const NACHBARN = new Set(" + json.dumps(sorted({str(n).lower().lstrip("@") for g in (insel.get("nachbarn") or []) for n in g}), ensure_ascii=False) + ");\n"

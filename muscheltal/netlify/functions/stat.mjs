@@ -461,7 +461,8 @@ export default async (req) => {
   if (new URL(req.url).searchParams.get("video")) return json(await videoListe(store));
   if (new URL(req.url).searchParams.get("nichtgefunden")) {// 🔎 neueste zuerst; nach 30 Tagen gelöscht; da = inzwischen eingezogen
     const L = []; await Promise.all((await liste(store, "nf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ n: k.slice(3), ...v, da: BEWOHNER.has(k.slice(3)) }); }));
-    return json({ nichtgefunden: L.sort((a, b) => b.z - a.z) });
+    const bau = await Promise.all((await liste(getStore("muscheln"), "x/bau/")).map(async k => { let B = {}; try { B = JSON.parse((await getStore("muscheln").get(k)) || "{}"); } catch (e) {} return { n: k.slice(6), ts: B.ts || 0, q: B.q || "", da: BEWOHNER.has(k.slice(6)) }; }));// 🔨 Hütten im Bau
+    return json({ nichtgefunden: L.sort((a, b) => b.z - a.z), bau: bau.sort((a, b) => b.ts - a.ts) });
   }
   if (new URL(req.url).searchParams.get("cappy")) {// 🦫 offene Fragen: häufigste zuerst
     const L = []; await Promise.all((await liste(store, "cf/")).map(async k => { let v = null; try { v = JSON.parse((await store.get(k)) || "null"); } catch (e) {} if (!v || Date.now() - v.z > 30 * 864e5) return store.delete(k); L.push({ id: k.slice(3), ...v }); }));

@@ -1,6 +1,7 @@
 // Erfolge dauerhaft speichern: Wer einen Erfolg erzielt, hat ihn für immer auf seinem Muschelpass – auf jedem Gerät.
 // Ein Eintrag je Erfolg: Schlüssel "e/<name>/<ERFOLG>/<zeitstempel>" (kein Überschreiben, keine Wettläufe).
 import { getStore } from "@netlify/blobs";
+import { BEWOHNER } from "../lib/bewohner.mjs";
 
 // 15.12.: alle im Browser vergebenen Erfolge (wie ERF_CLIENT in muscheln.mjs) – sonst löscht der Abgleich sie wieder und sie kommen erneut
 const ERLAUBT = new Set(["CARDIO", "PFAU", "GYMRAT1", "GYMRAT3", "GYMRAT5", "GYMRAT8", "GYMRAT10", "ANGEKOMMEN", "LUPE", "AUF", "UNTER", "CAPFUND", "JOBRADAR", "BEWERBER", "IDEENSCOUT", "SCOOT", "SCHOEPFER", "WAL", "SCHILD", "MOND", "NACHT", "FRUEH", "TIEFSEE", "TUER", "REGENGANG", "LEBKUCHEN", "SCHNAPS", "BRUCH", "FAULPELZ", "PIZZA", "COZY", "AHNEN", "WETTERLEUCHT", "DELFIN", "SCHMETTER", "TINTE"]);
@@ -14,7 +15,7 @@ export default async (req) => {
     do {
       const r = await store.list({ prefix: "e/", cursor });
       for (const b of r.blobs) {
-        const [, n, k, ts] = b.key.split("/");
+        const [, n, k, ts] = b.key.split("/"); if (!BEWOHNER.has(n) && n !== "echter.alex") continue;// 🔨 2.1.2027: Namen von Hütten im Bau nie öffentlich
         const m = (alle["@" + n] = alle["@" + n] || {});
         if (!m[k] || Number(ts) < m[k]) m[k] = Number(ts);
       }
